@@ -1048,9 +1048,11 @@ onUnmounted(() => {
     left: calc(16px + env(safe-area-inset-left, 0px));
     bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
-  /* 心流页珠列：豁免左下避让，保持居中珠列；偏移压缩并把珠体微缩（D7） */
+  /* 心流页珠列：豁免左下避让，保持居中珠列；珠体微缩（D7）。
+     ★ 2026-11-26 真机修复：原偏移压缩到 150px 使珠心(y≈300)与计时文字(y262~300)重叠 24px，
+     且珠体盖住计时点击区（点到镜我球）。230px 实测间隙 18px、距标题 64px。 */
   .mirror-self--home-centered {
-    --column-offset: 150px;
+    --column-offset: 230px;
   }
   .mirror-self--home-centered :deep(.ms-orb) {
     width: 48px;
