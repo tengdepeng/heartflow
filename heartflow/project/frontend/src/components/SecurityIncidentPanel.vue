@@ -535,4 +535,16 @@ function fmtTime(iso: string): string {
   color: #e6e6dc;
   margin: 0;
 }
+
+/* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .sip-sub,
+[data-bg="light"] .sip-badge span,
+[data-bg="light"] .sip-tab,
+[data-bg="light"] .sip-btn,
+[data-bg="light"] .sip-score-label,
+[data-bg="light"] .sip-dash-cell span { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .sip-title,
+[data-bg="light"] .sip-tab.active,
+[data-bg="light"] .sip-btn-primary,
+[data-bg="light"] .sip-score-num { color: #5c410c; }
 </style>

@@ -76,7 +76,7 @@
         <h5 class="section-title">心理安全评分</h5>
         <div class="score-display">
           <div class="score-ring">
-            <span class="score-value" :style="{ color: scoreColor }">{{ psyScore.psychologicalSafety }}</span>
+            <span class="score-value" :style="{ '--w2-psy-score-src': scoreColor }">{{ psyScore.psychologicalSafety }}</span>
             <span class="score-label">/ 25</span>
           </div>
           <div class="score-details">
@@ -392,6 +392,8 @@ function onMoodInput() {
   font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  /* W2 内联色守卫：深底取模板传入的 scoreColor，浅底由下方覆写变量压深。 */
+  color: var(--w2-psy-score-fg, var(--w2-psy-score-src, inherit));
 }
 
 .score-label {
@@ -472,4 +474,8 @@ function onMoodInput() {
 .toggle input:checked + .toggle-slider::before {
   transform: translateX(18px);
 }
+
+/* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .hotline-name { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .score-value { --w2-psy-score-fg: #5c410c; }
 </style>

@@ -10,7 +10,7 @@
       <span class="es-block-label">当前护眼状态</span>
       <div class="es-state">
         <span class="es-phase">{{ phaseMeta.icon }} {{ current.phaseLabel }}</span>
-        <span class="es-chip" :style="{ color: warmthColor(current.effectiveWarmth) }">色温 {{ current.effectiveWarmth }}</span>
+        <span class="es-chip" :style="{ '--w2-es-chip-src': warmthColor(current.effectiveWarmth) }">色温 {{ current.effectiveWarmth }}</span>
         <span class="es-chip" v-if="current.preset">{{ current.presetLabel }}</span>
         <span class="es-chip" v-if="current.grayscale">灰度</span>
         <span class="es-chip" v-if="!config.enabled">已停用</span>
@@ -143,7 +143,8 @@ function warmthColor(w: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-3);
-  color: var(--text-medium);
+  /* W2 内联色守卫：深底取模板传入的 warmthColor，浅底由下方覆写变量压深。 */
+  color: var(--w2-es-chip-fg, var(--w2-es-chip-src, var(--text-medium)));
 }
 .es-curve {
   display: flex;
@@ -202,4 +203,8 @@ function warmthColor(w: number): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
 }
+
+/* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .es-chip { --w2-es-chip-fg: #5c410c; }
+[data-bg="light"] .es-slider-row em { color: #5c410c; }
 </style>

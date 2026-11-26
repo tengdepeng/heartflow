@@ -270,4 +270,7 @@ function onSchedEnd(e: Event) {
     transition: none;
   }
 }
+
+/* W2 guard 路由浅底对比度收编：浅底主按钮实为深靛底，文字须翻浅；深底 base 不动。 */
+[data-bg="light"] .ec-btn-primary { color: rgba(255, 255, 255, 0.95); }
 </style>

@@ -456,4 +456,14 @@ onMounted(() => {
   color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.7);
   cursor: pointer;
 }
+
+/* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .adp-sub,
+[data-bg="light"] .adp-badge span,
+[data-bg="light"] .adp-tab,
+[data-bg="light"] .adp-btn,
+[data-bg="light"] .adp-cell span,
+[data-bg="light"] .adp-hint { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .adp-tab.active,
+[data-bg="light"] .adp-btn-primary { color: #5c410c; }
 </style>

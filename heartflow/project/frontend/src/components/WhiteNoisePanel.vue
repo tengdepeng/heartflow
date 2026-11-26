@@ -16,7 +16,7 @@
           :class="{ active: currentSceneId === s.id, playing: playing && currentSceneId === s.id }"
           @click="toggleScene(s.id)"
         >
-          <span class="wn-scene-icon" :style="{ color: s.color }">{{ s.icon }}</span>
+          <span class="wn-scene-icon" :style="{ '--w2-wn-scene-icon-src': s.color }">{{ s.icon }}</span>
           <span class="wn-scene-label">{{ s.label }}</span>
           <span class="wn-scene-desc">{{ s.desc }}</span>
           <span v-if="playing && currentSceneId === s.id" class="wn-now-playing">停止</span>
@@ -172,6 +172,8 @@ function onVolume(e: Event) {
 }
 .wn-scene-icon {
   font-size: var(--hf-icon-md);
+  /* W2 内联色守卫：深底取模板传入的 scene.color，浅底由下方覆写变量压深。 */
+  color: var(--w2-wn-scene-icon-fg, var(--w2-wn-scene-icon-src, inherit));
 }
 .wn-scene-label {
   font-size: var(--hf-f-sm);
@@ -237,4 +239,7 @@ function onVolume(e: Event) {
   font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
+
+/* W2 guard 路由浅底对比度收编：字形保色相压明度，深底 base 逐字节不动。 */
+[data-bg="light"] .wn-scene-icon { --w2-wn-scene-icon-fg: rgba(32, 20, 123, 0.9); }
 </style>

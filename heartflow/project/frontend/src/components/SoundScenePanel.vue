@@ -392,4 +392,12 @@ watch(scene, () => {
 .ssp-toggle {
   accent-color: var(--accent);
 }
+
+/* W2 guard 路由浅底对比度收编：这三类靠 opacity:0.6 稀释，换色无效，浅底须提 opacity。 */
+[data-bg="light"] .ssp-sub,
+[data-bg="light"] .ssp-active-note,
+[data-bg="light"] .ssp-item-note {
+  color: rgba(31, 27, 22, 1);
+  opacity: 0.85;
+}
 </style>

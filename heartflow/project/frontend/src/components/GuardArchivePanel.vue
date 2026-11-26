@@ -176,4 +176,13 @@ refresh()
 .guardarch-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .guardarch-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.6); }
 .guardarch-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.85); }
+
+/* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .guardarch-tag { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .guardarch-axis-label,
+[data-bg="light"] .guardarch-metric span,
+[data-bg="light"] .guardarch-perm-label,
+[data-bg="light"] .guardarch-insights li { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .guardarch-perm-status.authorized { color: #144a2d; }
+[data-bg="light"] .guardarch-perm-status.unauthorized { color: #5c410c; }
 </style>
