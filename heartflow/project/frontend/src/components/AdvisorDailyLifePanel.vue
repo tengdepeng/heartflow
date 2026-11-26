@@ -134,10 +134,16 @@ onMounted(() => {
 .adp-scene-desc { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-desc-fg, rgba(232, 221, 208, 0.65)); margin: var(--hf-s-xs) 0; line-height: 1.4; }
 .adp-scene-acts { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .adp-scene-empty { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-empty-fg, rgba(232, 221, 208, 0.65)); }
-/* W2 第39批：浅底覆写锁原值（深底 fallback 已提权，浅底像素零变化） */
-[data-bg="light"] .adp-scene-occ { --w2-adp-scene-occ-fg: rgba(232, 221, 208, 0.4); }
-[data-bg="light"] .adp-scene-desc { --w2-adp-scene-desc-fg: rgba(232, 221, 208, 0.45); }
-[data-bg="light"] .adp-scene-empty { --w2-adp-scene-empty-fg: rgba(232, 221, 208, 0.45); }
+/* W2 第39批原锁暖墨 0.4/0.45，实测浅底仅 1.11~1.13（白字白底）⇒ 改深墨 0.9 */
+[data-bg="light"] .adp-scene-occ { --w2-adp-scene-occ-fg: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .adp-scene-desc { --w2-adp-scene-desc-fg: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .adp-scene-empty { --w2-adp-scene-empty-fg: rgba(62, 52, 40, 0.9); }
+/* 浅底：item-state 灰绿 / btn 金 在浅底不达标 ⇒ 深墨 0.9（solver 8.79）；深底 base 不动 */
+[data-bg="light"] .adp-item-state,
+[data-bg="light"] .adp-btn:not(.adp-btn--ghost),
+[data-bg="light"] .adp-btn--ghost { color: rgba(62, 52, 40, 0.9); }
+/* .adp-item-state.off 与本段同特异性且定义更靠后 ⇒ 需 3 类特异性压过（休眠态 solver 8.12） */
+[data-bg="light"] .adp-item-state.off { color: rgba(62, 52, 40, 0.9); }
 
 .adp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .adp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); }

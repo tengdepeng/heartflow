@@ -227,7 +227,8 @@ onMounted(() => {
 .aip-history-delta.is-zero { color: rgba(232, 221, 208, 0.35); }
 
 .aip-none { font-size: var(--hf-f-xs); color: var(--w2-aip-none-fg, rgba(232, 221, 208, 0.6)); text-align: center; padding: var(--hf-s-lg) 0; margin: 0; }
-[data-bg="light"] .aip-none { --w2-aip-none-fg: rgba(232, 221, 208, 0.45); }
+/* 浅底：原锁暖墨 0.45 实测仅 1.12 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
+[data-bg="light"] .aip-none { --w2-aip-none-fg: rgba(62, 52, 40, 0.9); }
 
 @media (max-width: 639px) {
   .aip { padding: var(--hf-s-md) var(--hf-s-md); }

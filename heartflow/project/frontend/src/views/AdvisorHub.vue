@@ -1433,7 +1433,7 @@ function onStickyPin(id: string) {
 [data-bg="light"] .ah-overview-label { --w2-ah-overview-label-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .a-role { --w2-a-role-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .a-personality { --w2-a-personality-fg: rgba(32, 20, 123, 0.9); }
-[data-bg="light"] .ah-aura-desc { --w2-ah-aura-desc-fg: rgba(var(--accent-text-rgb), 0.38); } /* W2 第39批锁原值 */
+[data-bg="light"] .ah-aura-desc { --w2-ah-aura-desc-fg: rgba(62, 52, 40, 0.9); } /* W2 浅底对比度：0.38 accent→2.29，改深墨 0.9→8.19 */
 
 /* W2 第48批：内联只传 --a-affinity-tier-src，浅底在此改语义键；原 color 覆写被内联压过故失效 */
 [data-bg="light"] .a-affinity-tier { --w2-a-tier-fg: rgba(32, 20, 123, 0.92); }

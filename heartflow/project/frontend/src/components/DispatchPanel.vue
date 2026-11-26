@@ -460,6 +460,6 @@ function removeRecord(id: string) {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .dsp-badge { --w2-dsp-badge-fg: #5a6647; }
-[data-bg="light"] .dsp-hint { color: rgba(31, 27, 22, 0.9); }
-[data-bg="light"] .dsp-empty { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .dsp-hint { color: rgba(31, 27, 22, 0.9); opacity: 0.85; }
+[data-bg="light"] .dsp-empty { color: rgba(31, 27, 22, 0.9); opacity: 0.85; }
 </style>
