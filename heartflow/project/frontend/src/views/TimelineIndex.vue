@@ -671,4 +671,15 @@ function percentage(count: number, total: number): number {
   background: rgba(var(--error-rgb), 0.08);
   color: var(--error);
 }
+
+/* W2 timeline-index 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。
+   scope map 把 ti-* 误挂 NarrativeReportPanel，grep 唯一定义 + 模板 text 实证真源在本文件。 */
+[data-bg="light"] .ti-nav-icon,
+[data-bg="light"] .ti-nav-desc,
+[data-bg="light"] .ti-stat-label,
+[data-bg="light"] .ti-gov-label,
+[data-bg="light"] .ti-cache-row span:last-child { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .gov-active .ti-gov-num { color: #1f6b42; }
+[data-bg="light"] .gov-released .ti-gov-num { color: #7a5916; }
+[data-bg="light"] .gov-deleted .ti-gov-num { color: rgba(32, 20, 123, 0.9); }
 </style>

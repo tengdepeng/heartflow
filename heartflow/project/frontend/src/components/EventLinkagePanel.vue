@@ -240,4 +240,11 @@ function roomLabel(room: string): string {
   color: #7a879c;
   margin: var(--hf-s-sm) 0 0;
 }
+
+/* W2 timeline-index 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .el-panel-sub,
+[data-bg="light"] .el-block-label,
+[data-bg="light"] .el-hint,
+[data-bg="light"] .el-tab,
+[data-bg="light"] .el-tab--active { color: rgba(32, 20, 123, 0.9); }
 </style>

@@ -628,4 +628,9 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-text-rgb), 0.85);
 }
+
+/* W2 timeline-index 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。
+   注意 ti-* 真源在 views/TimelineIndex.vue，本文件只管 nrp-*。 */
+[data-bg="light"] .nrp-sub,
+[data-bg="light"] .nrp-empty { color: rgba(32, 20, 123, 0.9); }
 </style>
