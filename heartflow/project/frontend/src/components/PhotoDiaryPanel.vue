@@ -2513,4 +2513,5 @@ async function onImport(e: Event) {
 [data-bg="light"] .pd-stat-label { color: rgb(var(--hf-ink-white-rgb)); } /* 统计标签：2.47 → 5.33:1 */
 [data-bg="light"] .pd-block-label { color: rgb(var(--hf-ink-white-rgb)); } /* 块标签（中间灰底）：1.46 → 4.03:1 */
 [data-bg="light"] .pd-hint { color: rgb(var(--hf-ink-white-rgb)); } /* 提示（中间灰底）：1.19 → 4.03:1 */
+[data-bg="light"] .pd-btn { color: rgba(62, 52, 40, 0.9); } /* 浅灰蓝按钮落在页面浅底 1.85 → 8.2 */
 </style>

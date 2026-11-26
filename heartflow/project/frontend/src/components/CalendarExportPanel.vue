@@ -199,4 +199,5 @@ function downloadResult() {
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .ce-panel-sub { --w2-ce-panel-sub-fg: #4a5a8c; }
 [data-bg="light"] .ce-block-label { --w2-ce-block-label-fg: #4a5a8c; }
+[data-bg="light"] .ce-hint { color: rgba(62, 52, 40, 0.9); } /* 灰 #7a879c 浅底 3.28→8.19 */
 </style>

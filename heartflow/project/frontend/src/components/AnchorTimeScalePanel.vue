@@ -165,4 +165,5 @@ function prioLabel(a: Anchor) {
 .ats-anchor-text { font-size: var(--hf-f-xs); }
 .ats-anchor-meta { font-size: var(--hf-f-micro); opacity: 0.5; }
 .ats-empty { font-size: var(--hf-f-xs); opacity: 0.7; padding: var(--hf-s-sm) 0; }
+[data-bg="light"] .ats-nav-label { color: rgba(62, 52, 40, 0.9); } /* 浅沙 #e8dcc8 浅底 1.19→8.01 */
 </style>

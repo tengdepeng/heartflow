@@ -3022,4 +3022,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .pool-hint { --w2-pool-hint-fg: rgba(32, 20, 123, 0.98); }
 [data-bg="light"] .quick-pill { --w2-quick-pill-fg: rgba(31, 27, 22, 0.98); }
+[data-bg="light"] .ov-label { color: rgba(62, 52, 40, 0.9); } /* α0.38 浅底 2.35→8.6 */
+[data-bg="light"] .ov-note { color: rgba(62, 52, 40, 0.9); } /* α0.28 浅底 1.83→8.6 */
+[data-bg="light"] .orn-diamond { opacity: 0.85; } /* 装饰菱形 0.45 稀释，同 career 批次修法 */
 </style>

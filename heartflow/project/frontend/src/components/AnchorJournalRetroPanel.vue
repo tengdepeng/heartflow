@@ -344,6 +344,8 @@ const searched = computed(() =>
   font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
+[data-bg="light"] .ajr-badge { color: rgba(62, 52, 40, 0.9); } /* 浅灰 #c9c5bc 浅底 1.33→7.19 */
+[data-bg="light"] .ajr-tpl-hint { opacity: 0.8; } /* 0.6 稀释 3.96→6.67（深卡底） */
 .ajr-tpl-scaffold {
   font-size: var(--hf-f-micro);
   opacity: 0.5;
