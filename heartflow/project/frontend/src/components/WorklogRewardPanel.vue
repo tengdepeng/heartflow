@@ -164,7 +164,7 @@ watch(() => reward.records.value, () => {
 .wrp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .wrp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .wrp-title { font-size: var(--hf-f-base); color: var(--w2-wrp-title-fg, rgba(255, 246, 224, 0.92)); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
-.wrp-sub { font-size: var(--hf-f-xs); color: var(--w2-wrp-sub-fg, rgba(232, 192, 96, 0.5)); letter-spacing: 0.5px; }
+.wrp-sub { font-size: var(--hf-f-xs); color: var(--w2-wrp-sub-fg, rgba(232, 192, 96, 0.6)); letter-spacing: 0.5px; }
 .wrp-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(138, 154, 122, 0.15); color: var(--w2-wrp-tag-fg, #8a9a7a); white-space: nowrap; }
 .wrp-tag.off { background: rgba(196, 106, 90, 0.15); color: var(--w2-wrp-tag-fg, #c46a5a); }
 

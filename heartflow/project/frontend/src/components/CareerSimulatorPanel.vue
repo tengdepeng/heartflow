@@ -259,7 +259,7 @@ const scoreRing = computed(() => {
 .csp-scn-desc { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.65); line-height: 1.5; }
 .csp-scn-type { font-size: var(--hf-f-micro); color: var(--scn-color, #8a9a7a); font-style: normal; }
 
-.csp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); margin: var(--hf-s-sm) 0 0; }
+.csp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); margin: var(--hf-s-sm) 0 0; }
 
 .csp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
 .csp-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }

@@ -195,7 +195,7 @@ function formatTime(iso: string) {
 }
 .fts-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 
 /* W2 A4 第72批：与 AggregationPanel 同构中灰簇 —— 深底卡 rgba(20,24,20,0.35) 在浅底

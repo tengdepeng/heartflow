@@ -344,7 +344,7 @@ onMounted(() => {
   display: block;
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
 }
 .dtp-empty {

@@ -529,7 +529,7 @@
 
 .setting-status {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .setting-hint {

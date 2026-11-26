@@ -263,7 +263,7 @@ function typeLabel(type: string): string {
 }
 .ag-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 
 /* W2 A4 第72批：浅底无覆写，深底卡 rgba(20,24,20,0.35) /gran-btn rgba(10,12,10,0.5) /
