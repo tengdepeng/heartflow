@@ -357,4 +357,12 @@ onUnmounted(() => {
     height: 56px;
   }
 }
+
+/* W2 sanctuary 浅底特例：覆盖层自身 rgba(5,3,2,0.85) 两主题皆深（浅底实测 bg rgb(41,39,37)），
+   而 --text-primary-rgb 在浅底翻成深墨 ⇒ 深字压深底真失败。此处不能翻深墨，须覆写浅色字。
+   深底 base 不动（深底 --text-primary-rgb 本就是浅色）。 */
+[data-bg="light"] .indicator-icon { color: rgba(236, 213, 194, 0.95); } /* glyph ✦ need=3 → 9.65 */
+[data-bg="light"] .indicator-text { color: rgba(240, 235, 228, 0.95); } /* → 11.46 */
+[data-bg="light"] .indicator-hint { color: rgba(240, 235, 228, 0.9); }  /* → 10.44 */
+[data-bg="light"] .ring-label { color: rgba(240, 235, 228, 0.9); }     /* α0.15 → 10.44 */
 </style>

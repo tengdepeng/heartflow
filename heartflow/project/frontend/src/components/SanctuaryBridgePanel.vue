@@ -267,4 +267,14 @@ function priLabel(p: string): string {
 .snb-history-reason { font-size: var(--hf-f-xs); }
 .snb-history-meta { font-size: var(--hf-f-micro); opacity: 0.55; flex-shrink: 0; }
 .snb-empty { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.55; line-height: 1.6; }
+
+/* W2 sanctuary 浅底对比度：这几项 opTotal 0.55/0.7 是稀释型，光换色无效 → 提 opacity。
+   实测 opacity:0.8 仍仅 4.46 < 4.5，故取 0.9（≥5.69）；深底 base 不动。 */
+[data-bg="light"] .snb-sub,
+[data-bg="light"] .snb-block-label,
+[data-bg="light"] .snb-empty,
+[data-bg="light"] .snb-rec-action,
+[data-bg="light"] .snb-rec-desc { opacity: 0.9; }
+/* 浅红 #d08a7a → 深红 #a31616（实测 bg rgb(228,206,202)：4.31 → 5.21） */
+[data-bg="light"] .snb-rec-pri.pri--high { color: #a31616; }
 </style>
