@@ -2000,4 +2000,5 @@ function toggleArchive(note: Note) {
 [data-bg="light"] .tag-cloud-hide { --w2-tag-cloud-hide-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .tag-cloud-empty { --w2-tag-cloud-empty-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .climate-empty { --w2-climate-empty-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .overview-label { color: rgba(62, 52, 40, 0.9); } /* accent α0.35 浅底 2.14→8.66 */
 </style>

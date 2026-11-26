@@ -411,6 +411,8 @@ nextTick(openFirstIfAny)
   font-size: 12px;
   color: var(--hf-text-muted, #9aa0a6);
 }
+[data-bg="light"] .pdf-privacy,
+[data-bg="light"] .pdf-empty { color: rgba(62, 52, 40, 0.9); } /* muted α0.6 浅底 4.35→8.19 */
 .pdf-docbar {
   display: flex;
   flex-wrap: wrap;

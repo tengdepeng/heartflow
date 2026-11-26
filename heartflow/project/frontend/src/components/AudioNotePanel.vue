@@ -273,6 +273,8 @@ onBeforeUnmount(() => {
   line-height: 1.6;
   opacity: 0.5;
 }
+[data-bg="light"] .anp-privacy { opacity: 0.8; } /* 0.45 稀释 2.8→8.43 */
+[data-bg="light"] .anp-hint { opacity: 0.8; } /* 0.5 稀释 3.23→8.43 */
 .anp-hint--warn {
   color: #e0a06a;
   opacity: 0.85;

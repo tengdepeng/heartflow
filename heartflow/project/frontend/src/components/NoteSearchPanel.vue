@@ -104,6 +104,7 @@ function contentHtml(r: SearchResult): string {
 .nsearch-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
 .nsearch-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
 .nsearch-stats { font-size: var(--hf-f-xs); opacity: 0.45; }
+[data-bg="light"] .nsearch-stats { opacity: 0.8; } /* 0.45 稀释 2.82→8.72 */
 
 .nsearch-inputbox { position: relative; }
 .nsearch-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: var(--hf-f-sm); }
