@@ -233,4 +233,5 @@ function pick(f: LunarFeature): void {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .mna-chip { --w2-mna-chip-fg: #2f5fc0; }
+[data-bg="light"] .mna-chip.is-active { color: #1a4fb0; } /* .is-active 硬编码 #8ab4ff 压变量，浅底 1.75→5.0 */
 </style>

@@ -223,4 +223,7 @@ function hoverSeasonLabel(c: Constellation): string {
 .sg-card b i { font-style: normal; font-weight: var(--hf-fw-regular); opacity: 0.6; font-size: var(--hf-f-xs); margin-left: var(--hf-s-xs); }
 .sg-card p { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-xs); line-height: 1.5; opacity: 0.85; }
 .sg-card small { font-size: var(--hf-f-xs); opacity: 0.6; }
+/* W2 time-corridor 浅底：亮蓝 #8ab4ff 压浅底 1.76 → 深蓝保语义 */
+[data-bg="light"] .sg-meta,
+[data-bg="light"] .sg-season.active { color: #1a4fb0; }
 </style>

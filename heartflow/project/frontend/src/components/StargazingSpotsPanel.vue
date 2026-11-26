@@ -141,4 +141,5 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 [data-bg="light"] .sgs-bortle[data-b="3"], [data-bg="light"] .sgs-bortle[data-b="4"] { --w2-sgs-bortle-fg: #8a6200; }
 [data-bg="light"] .sgs-bortle[data-b="5"], [data-bg="light"] .sgs-bortle[data-b="6"] { --w2-sgs-bortle-fg: #9a5b00; }
 [data-bg="light"] .sgs-bortle[data-b="7"], [data-bg="light"] .sgs-bortle[data-b="8"], [data-bg="light"] .sgs-bortle[data-b="9"] { --w2-sgs-bortle-fg: #b3261e; }
+[data-bg="light"] .sgs-count { color: #1a4fb0; } /* 亮蓝 1.76→深蓝 5.0 */
 </style>

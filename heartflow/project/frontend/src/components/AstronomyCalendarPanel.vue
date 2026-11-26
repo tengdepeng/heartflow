@@ -262,4 +262,11 @@ function gotoToday() {
 .acld-legend-icon { font-style: normal; }
 .acld-legend-peak {
   display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); opacity: 0.7; margin-left: auto; }
+/* W2 time-corridor 浅底：浅沙 #e8dcc8 压浅底不可读 → 深墨；opacity 稀释提 0.8 */
+[data-bg="light"] .acld-sub { opacity: 0.8; } /* 0.5 稀释 3.25→8.72 */
+[data-bg="light"] .acld-showers-meta { opacity: 0.8; } /* 0.55 稀释 3.78→8.73 */
+[data-bg="light"] .acld-nav-btn,
+[data-bg="light"] .acld-nav-value,
+[data-bg="light"] .acld-showers-name { color: rgba(62, 52, 40, 0.9); } /* 浅沙 1.31→8.66 */
+[data-bg="light"] .acld-day-num { opacity: 1; } /* 0.65 累乘致 day-mark「今」4.06，提到 1 → 达标 */
 </style>
