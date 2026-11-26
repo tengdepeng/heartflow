@@ -302,10 +302,14 @@ describe('属性测试 · 密码学哈希纯函数（零覆盖→确定性/定�
 })
 
 // ───────────────────────── ④ item key 稳定性 ─────────────────────────
-// ⚠️ 已知限制（见 A5 盘点报告④）：这两个函数用冒号裸拼接，**非单射**——
-//   getRiverItemKey({type:'a:b', id:'c'}) 与 {type:'a', id:'b:c'} 真实同键。
-//   修它要改键格式、会让存量台账/索引失配，属独立批次，本次不改生产函数、
-//   也不写会红的单射断言。生成器用 fc.pre 排除含分隔符输入。
+// 📌 单射性订正（2026-11-26 真码核对）：
+//   原 A5 盘点报告④记「非单射」，反例 type:'a:b' + id:'c' vs type:'a' + id:'b:c'。
+//   但 RiverItemType / DomainKey 都是字面量联合类型，全部枚举值都不含冒号，
+//   该反例在真实类型域内构造不出来；且全部消费方只做整体匹配（:key / Set.has /
+//   allow.has），从不 split(':') 反解前缀 ⇒ type:id 在真实域内**是单射的**。
+//   真正的前提是「枚举值不含冒号」，由 K3 锁死：未来若有人加含冒号的枚举值，
+//   K3 会先红，避免存量台账/索引在无声中失配。故生产函数不改键格式。
+//   K1/K2 的 fc.pre 不再是为规避已知 bug，而是保持测试聚焦格式断言。
 const RIVER_TYPES: RiverItemType[] = [
   'crystal', 'note', 'emotion', 'session', 'anchor', 'body',
   'habit', 'movement', 'rest', 'dialogue', 'photo',
@@ -347,6 +351,19 @@ describe('属性测试 · item key 稳定性（确定性 + 格式；单射限制
         },
       ),
       RUNS,
+    )
+  })
+
+  // 单射成立的前提：前缀枚举不得含分隔符。守住它，K1/K2 的 type:id 拼接才安全。
+  it('K3 前缀枚举（type/domain）均不含冒号 ⇒ type:id 拼接在真实域内单射', () => {
+    for (const type of RIVER_TYPES) expect(type, `RiverItemType ${type}`).not.toContain(':')
+    for (const domain of DOMAIN_KEYS) expect(domain, `DomainKey ${domain}`).not.toContain(':')
+    // 同一 id、不同前缀必不同键；相同前缀不同 id 必不同键（即使 id 含冒号）
+    expect(getRiverItemKey({ type: 'note', id: 'a:b' })).not.toBe(
+      getRiverItemKey({ type: 'emotion', id: 'a:b' }),
+    )
+    expect(getRiverItemKey({ type: 'note', id: 'a:b' })).not.toBe(
+      getRiverItemKey({ type: 'note', id: 'a:c' }),
     )
   })
 })
