@@ -31,6 +31,7 @@ mod library_bundle;
 mod library_feed;
 mod library_markdown;
 mod sense;
+mod ssrf;
 pub mod sql_guard;
 mod storage;
 mod touchpoints;

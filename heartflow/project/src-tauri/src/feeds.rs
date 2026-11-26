@@ -184,7 +184,8 @@ pub struct FeedHttpResponse {
 fn build_feed_client() -> Result<reqwest::Client, String> {
     // rustls crypto provider 只装一次（reqwest 走 rustls-no-provider）
     let _ = rustls::crypto::ring::default_provider().install_default();
-    reqwest::Client::builder()
+    #[allow(unused_mut)]
+    let mut builder = reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
         .connect_timeout(Duration::from_secs(6))
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
@@ -200,7 +201,15 @@ fn build_feed_client() -> Result<reqwest::Client, String> {
             }
             attempt.follow()
         }))
-        .user_agent(FEED_UA)
+        .user_agent(FEED_UA);
+    // DNS 解析层防护：域名解析出的每个 IP 都必须是公网，fail-closed。
+    // 测试构建跳过：单元测试用 localhost mock server（解析到回环会被误拦）；
+    // resolver 判定逻辑由 ssrf.rs 独立单测覆盖。
+    #[cfg(not(test))]
+    {
+        builder = builder.dns_resolver(crate::ssrf::SsrfSafeResolver);
+    }
+    builder
         .build()
         .map_err(|e| format!("HTTP 客户端初始化失败：{e}"))
 }
@@ -216,9 +225,9 @@ fn feed_client() -> Result<&'static reqwest::Client, String> {
 
 /// 校验订阅源地址：只允许 http / https，且不得直连内网 / 回环 / 链路本地
 ///
-/// ⚠️ 这里只拦**IP 字面量**（如 `http://127.0.0.1:8080/feed`）。
-///    域名解析到私网 IP（含 `localhost`）与 DNS rebinding 属已知残余风险，
-///    本版接受（架构文档 §6.3 已注明），后续可引入自定义 resolver 收紧。
+/// 本层只拦 IP 字面量（如 `http://127.0.0.1:8080/feed`）；域名解析到私网 IP
+/// 由 `build_feed_client` 装的 `SsrfSafeResolver` 在解析层拦截（见 ssrf.rs）。
+/// 两层配合才构成完整出口防护，缺一不可。
 fn validate_feed_url(url: &str) -> Result<(), String> {
     let trimmed = url.trim();
     let lower = trimmed.to_ascii_lowercase();
@@ -266,30 +275,9 @@ fn extract_host(url: &str) -> Option<String> {
     }
 }
 
-/// 判断 IP 是否属于私网 / 回环 / 链路本地 / 组播
+/// 判断 IP 是否属于私网 / 回环 / 链路本地 / 组播（委托 ssrf.rs 单一真源）
 fn is_private_ip(ip: std::net::IpAddr) -> bool {
-    match ip {
-        std::net::IpAddr::V4(v4) => {
-            let o = v4.octets();
-            o[0] == 0 // 0.0.0.0/8
-                || o[0] == 10 // 10/8
-                || o[0] == 127 // 127/8
-                || (o[0] == 169 && o[1] == 254) // 169.254/16
-                || (o[0] == 172 && (16..=31).contains(&o[1])) // 172.16/12
-                || (o[0] == 192 && o[1] == 168) // 192.168/16
-                || (o[0] == 100 && (64..=127).contains(&o[1])) // 100.64/10 CGNAT
-                || o[0] >= 224 // 组播 / 保留
-        }
-        std::net::IpAddr::V6(v6) => {
-            let seg = v6.segments();
-            let is_zero = seg == [0, 0, 0, 0, 0, 0, 0, 0];
-            let is_loopback = seg == [0, 0, 0, 0, 0, 0, 0, 1];
-            let is_unicast_local = (seg[0] & 0xfe00) == 0xfc00; // fc00::/7
-            let is_link_local = (seg[0] & 0xffc0) == 0xfe80; // fe80::/10
-            let is_multicast = (seg[0] & 0xff00) == 0xff00; // ff00::/8
-            is_zero || is_loopback || is_unicast_local || is_link_local || is_multicast
-        }
-    }
+    crate::ssrf::is_private_ip(ip)
 }
 
 /// 读取响应体，**流式**累计并在超过硬上限时立刻中止
