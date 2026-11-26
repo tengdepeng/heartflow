@@ -597,4 +597,12 @@ onMounted(() => {
 /* W2 A4 第76批：.da-panel-sub 暖墨 α0.55 压浅底中灰卡 rgb(166,166,162) 仅 2.26:1。
    浅底把暖墨提到不透明（rgb(59,55,43)）⇒ 4.87:1；深底 base 不动（值守恒）。 */
 [data-bg="light"] .da-panel-sub { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 1); }
+
+/* W2 knowledge：暖墨 α0.5~0.7 压浅底中灰卡 rgb(211,211,208) 仅 2.46~3.83:1；
+   浅底提到不透明深墨。浅绿 #c9d6b8 大数字压同底仅 1.01:1（need=3）⇒ 浅底改深绿 #1f6b42。深底 base 不动。 */
+[data-bg="light"] .da-block-label,
+[data-bg="light"] .da-stat-label,
+[data-bg="light"] .da-score-label,
+[data-bg="light"] .da-score-num { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 1); }
+[data-bg="light"] .da-stat-num { color: #1f6b42; }
 </style>

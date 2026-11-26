@@ -454,4 +454,8 @@ onMounted(() => {
   color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   padding: var(--hf-s-sm) 0;
 }
+
+/* W2 knowledge：暖墨 α0.4/0.45 压浅底 rgb(245,243,238) 仅 2.16~2.42:1；浅底提到不透明深墨。深底 base 不动。 */
+[data-bg="light"] .srp-sub,
+[data-bg="light"] .srp-empty p { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 1); }
 </style>

@@ -317,4 +317,9 @@ const empty = computed(() => props.nodes.length === 0)
   line-height: 1.7;
   color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.55);
 }
+
+/* W2 knowledge：冷蓝墨 α0.55/0.3 压浅底 rgb(239,238,235) 仅 2.62/1.83:1；浅底提到不透明。深底 base 不动。 */
+[data-bg="light"] .kap-sub { color: rgba(var(--hf-ink-azure-122-138-184-rgb), 1); }
+[data-bg="light"] .kap-empty,
+[data-bg="light"] .kap-empty p { color: rgba(var(--hf-ink-azure-236-238-252-rgb), 1); }
 </style>

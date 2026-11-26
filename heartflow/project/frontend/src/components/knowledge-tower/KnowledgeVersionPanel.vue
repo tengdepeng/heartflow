@@ -587,4 +587,10 @@ function fmtDate(iso: string): string {
   margin: 0;
   line-height: 1.5;
 }
+
+/* W2 knowledge：暖墨 α0.55 压浅底仅 2.19~3.14:1；浅底提到不透明深墨。深底 base 不动。 */
+[data-bg="light"] .kvp-sub,
+[data-bg="light"] .kvp-stat span,
+[data-bg="light"] .kvp-empty p,
+[data-bg="light"] .kvp-sub-empty { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 1); }
 </style>

@@ -399,4 +399,14 @@ function review(cardId: string, q: Sm2Quality) {
    浅底把暖墨提到不透明（rgb(59,55,43)）⇒ 4.87:1；深底 base 不动（值守恒）。
    本组件在 knowledge / morphology 两路由共用，修一次两路由同达标。 */
 [data-bg="light"] .fc-panel-sub { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 1); }
+
+/* W2 knowledge：暖墨 α0.5~0.6 压浅底中灰卡 rgb(211,211,208) 仅 2.46~3.05:1；浅底提到不透明深墨。
+   浅绿 #c9d6b8 大数字压同底仅 1.01:1（need=3）⇒ 浅底改深绿 #1f6b42。
+   .fc-deck-count 在 active 徽标内继承浅色 #e8e4d8 且自身 opacity:0.6（opTotal<1 换色无效）⇒ 浅底深墨并取消稀释。 */
+[data-bg="light"] .fc-block-label,
+[data-bg="light"] .fc-stat-label,
+[data-bg="light"] .fc-easiness,
+[data-bg="light"] .fc-empty { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 1); }
+[data-bg="light"] .fc-stat-num { color: #1f6b42; }
+[data-bg="light"] .fc-deck-count { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.85); opacity: 1; }
 </style>

@@ -624,4 +624,9 @@ onMounted(() => {
    label 走深墨。深底 base 不动（值守恒）。 */
 [data-bg="light"] .dtp-block { background: rgba(255, 255, 255, 0.92); }
 [data-bg="light"] .dtp-block-label { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 1); }
+
+/* W2 knowledge：暖墨 α0.4/0.45 压浅底 rgb(245,243,238)/rgb(250,249,247) 仅 2.16~2.42:1；浅底提到不透明深墨。深底 base 不动。 */
+[data-bg="light"] .dtp-sub,
+[data-bg="light"] .dtp-stat span,
+[data-bg="light"] .dtp-empty p { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 1); }
 </style>

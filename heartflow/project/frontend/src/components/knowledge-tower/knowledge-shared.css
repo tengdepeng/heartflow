@@ -2571,3 +2571,18 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* ============================================================
+   W2 knowledge 浅底对比度（真源由 views/KnowledgeTower.vue 渲染、类定义在本文件；
+   scope map 曾把这批 data-v 错挂到 MasteryDashboardPanel.vue，已按模板原文+text 校正）。
+   overview-label 深靛 α0.35 压 rgb(252,251,249) 2.14:1、kt-lc-sub α0.38 压 2.29:1、
+   kt-lc-seg-range text-primary α0.45 压 rgb(216,214,229) 2.65:1 ⇒ 浅底统一提到不透明。
+   kt-steward-btn 在浅底仍是深色玻璃钮（rgba(20,16,12,0.85) ⇒ 实测 rgb(54,50,46)），
+   而 base color:var(--text-medium) 浅底翻深墨 rgba(31,27,22,0.88) ⇒ 1.31:1；
+   浅底非 active 态改用浅色字。深底 base 全部不动（值守恒）。
+   用 .kt 祖先限定，避免 overview-label 这一通用类名波及其他路由。
+   ============================================================ */
+[data-bg="light"] .kt .overview-label,
+[data-bg="light"] .kt .kt-lc-sub { color: rgba(var(--accent-rgb), 1); }
+[data-bg="light"] .kt .kt-lc-seg-range { color: rgba(var(--text-primary-rgb), 1); }
+[data-bg="light"] .kt .kt-steward-btn:not(.active) { color: rgba(232, 228, 216, 0.95); }
