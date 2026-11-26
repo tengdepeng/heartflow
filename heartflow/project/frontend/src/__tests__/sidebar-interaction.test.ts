@@ -4,7 +4,7 @@
 // 3) 无操作 → chrome-hidden → 吸附最近边框并完全隐藏
 // 4) 对侧栏操作（poke）→ 在原位置（sidebarFloatPos）出现，不回边框隐藏
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { useChromeAutoHide } from '../modules/customization/useChromeAutoHide'
+import { useChromeAutoHide, isInEdgeHotzone } from '../modules/customization/useChromeAutoHide'
 import { useAppearance } from '../modules/customization/useAppearance'
 
 // 复位「显式展开常驻」标志（模块级单例，避免用例间串扰）
@@ -98,6 +98,34 @@ describe('底部悬浮栏 ≡ 与侧边悬浮窗交互链路', () => {
     setSidebarFloatPos(null) // 吸附态（无自由坐标）
     expect(sidebarFloatEdge.value).toBe('right')
     expect(sidebarFloatPos.value).toBeNull()
+  })
+
+  it('⑦ 边缘悬停唤出热区：仅吸附边窄区命中，中央不命中（edgePeek 核心判定）', () => {
+    const ev = (x: number, y: number) => ({ clientX: x, clientY: y } as PointerEvent)
+    // 贴左：左边缘命中，右边缘/中央不命中
+    setSidebarFloatEdge('left')
+    expect(isInEdgeHotzone(ev(5, 450))).toBe(true)
+    expect(isInEdgeHotzone(ev(640, 450))).toBe(false)
+    expect(isInEdgeHotzone(ev(1275, 450))).toBe(false)
+    // 贴右：右边缘命中
+    setSidebarFloatEdge('right')
+    expect(isInEdgeHotzone(ev(1275, 450))).toBe(true)
+    expect(isInEdgeHotzone(ev(5, 450))).toBe(false)
+    // 贴顶/贴底
+    setSidebarFloatEdge('top')
+    expect(isInEdgeHotzone(ev(640, 5))).toBe(true)
+    expect(isInEdgeHotzone(ev(640, 450))).toBe(false)
+    setSidebarFloatEdge('bottom')
+    expect(isInEdgeHotzone(ev(640, 895))).toBe(true)
+    // 角落 tl：左缘或顶缘都命中
+    setSidebarFloatEdge('tl')
+    expect(isInEdgeHotzone(ev(5, 450))).toBe(true)
+    expect(isInEdgeHotzone(ev(640, 5))).toBe(true)
+    expect(isInEdgeHotzone(ev(640, 450))).toBe(false)
+    // free：无吸附边 → 退回现状（任意位置命中）
+    setSidebarFloatEdge('free')
+    expect(isInEdgeHotzone(ev(640, 450))).toBe(true)
+    setSidebarFloatEdge('left')
   })
 
   it('⑥ 显式展开（pinned）后不自动收起：空闲计时不再置 sidebarAutoHidden', async () => {

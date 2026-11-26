@@ -129,6 +129,19 @@ const sidebarBgModeCtrl = createSimple<string>('ui:sidebar-bg-mode', 'glass')
 const sidebarDefaultCollapsedCtrl = createSimple<boolean>('ui:sidebar-default-collapsed', true)
 // 项目组密度：compact / standard / relaxed
 const sidebarDensityCtrl = createSimple<string>('ui:sidebar-density', 'standard')
+// ---- 侧栏边框自定义（超级自定义 · 侧边栏子组）----
+// 四项默认值严格 = 现状（有边框 / 跟随主题色 / 1px / 16px 圆角），关闭开关即弱化隐藏。
+// - enabled：总开关，关闭后 border-width=0 且右侧光条透明（零强制，可随时关掉回到无边框）。
+// - tone：theme=跟随主题（现状 --border-light / --glass-clear-rim）；其余为固定色相。
+// - width：边框粗细 px（0/1/2）；radius：吸附圆角 px（0/8/16/24）。
+const sidebarBorderEnabledCtrl = createSimple<boolean>('ui:sidebar-border-enabled', true)
+const sidebarBorderToneCtrl = createSimple<string>('ui:sidebar-border-tone', 'theme')
+const sidebarBorderWidthCtrl = createSimple<number>('ui:sidebar-border-width', 1)
+const sidebarBorderRadiusCtrl = createSimple<number>('ui:sidebar-border-radius', 16)
+// ---- 边缘悬停唤出（超级自定义 · 默认关闭，零行为变化）----
+// 开启后：侧栏空闲自动贴边隐藏，鼠标移到吸附边（左/右/上/下）窄热区才滑出；
+// 关闭时沿用现状「任意鼠标移动即唤出」。
+const sidebarEdgePeekCtrl = createSimple<boolean>('ui:sidebar-edge-peek', false)
 
 // 桌面端：用户主动收起/展开态（汉堡 ≡ 切换，跨刷新保留）
 const sidebarCollapsedCtrl = createSimple<boolean>('ui:sidebar-collapsed', false)
@@ -215,6 +228,11 @@ export function useAppearance() {
     sidebarBgMode: sidebarBgModeCtrl.state,
     sidebarDefaultCollapsed: sidebarDefaultCollapsedCtrl.state,
     sidebarDensity: sidebarDensityCtrl.state,
+    sidebarBorderEnabled: sidebarBorderEnabledCtrl.state,
+    sidebarBorderTone: sidebarBorderToneCtrl.state,
+    sidebarBorderWidth: sidebarBorderWidthCtrl.state,
+    sidebarBorderRadius: sidebarBorderRadiusCtrl.state,
+    sidebarEdgePeek: sidebarEdgePeekCtrl.state,
     sidebarCollapsed: sidebarCollapsedCtrl.state,
     sidebarCollapseMode: sidebarCollapseModeCtrl.state,
     sidebarFloatPos: sidebarFloatPosCtrl.state,
@@ -248,6 +266,11 @@ export function useAppearance() {
     setSidebarBgMode: sidebarBgModeCtrl.set,
     setSidebarDefaultCollapsed: sidebarDefaultCollapsedCtrl.set,
     setSidebarDensity: sidebarDensityCtrl.set,
+    setSidebarBorderEnabled: sidebarBorderEnabledCtrl.set,
+    setSidebarBorderTone: sidebarBorderToneCtrl.set,
+    setSidebarBorderWidth: sidebarBorderWidthCtrl.set,
+    setSidebarBorderRadius: sidebarBorderRadiusCtrl.set,
+    setSidebarEdgePeek: sidebarEdgePeekCtrl.set,
     setSidebarCollapsed: sidebarCollapsedCtrl.set,
     setSidebarCollapseMode: sidebarCollapseModeCtrl.set,
     setSidebarFloatPos: sidebarFloatPosCtrl.set,

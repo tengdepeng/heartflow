@@ -518,6 +518,10 @@ const {
   sidebarBgMode,
   sidebarDefaultCollapsed,
   sidebarDensity,
+  sidebarBorderEnabled,
+  sidebarBorderTone,
+  sidebarBorderWidth,
+  sidebarBorderRadius,
   edgeBarAlpha,
   autoHideDelay,
   immersiveHint,
@@ -566,6 +570,15 @@ const SIDEBAR_DENSITY: Record<string, { py: string; font: string; gp: string }> 
   standard: { py: '9px', font: '13px', gp: '14px' },
   relaxed: { py: '12px', font: '14px', gp: '18px' },
 }
+// 侧栏边框色调：theme=不注入通道（走 CSS 分态默认 --border-light / --glass-clear-rim，即现状）
+// 其余为固定色相，注入到 --sidebar-border-color 供 border 与光条共用。
+const SIDEBAR_BORDER_TONES: Record<string, string> = {
+  theme: '',
+  accent: 'rgba(var(--accent-rgb), 0.35)',
+  gold: 'rgba(212, 165, 116, 0.45)',
+  jade: 'rgba(124, 204, 160, 0.42)',
+  frost: 'rgba(230, 235, 245, 0.42)',
+}
 const shellStyle = computed<Record<string, string>>(() => {
   const density = SIDEBAR_DENSITY[sidebarDensity.value] ?? SIDEBAR_DENSITY.standard
   const mode = sidebarBgMode.value
@@ -585,6 +598,11 @@ const shellStyle = computed<Record<string, string>>(() => {
     '--nav-item-py': density.py,
     '--nav-item-font': density.font,
     '--nav-group-py': density.gp,
+    // 侧栏边框（超级自定义）：关闭 = border-width:0 + 光条透明（弱化隐藏）。
+    // 默认 tone=theme → 不注入 --sidebar-border-color，CSS 走现状分态默认，像素零变化。
+    '--sidebar-border-width': `${sidebarBorderEnabled.value ? sidebarBorderWidth.value : 0}px`,
+    '--sidebar-corner': `${sidebarBorderRadius.value}px`,
+    '--sidebar-rim-opacity': sidebarBorderEnabled.value ? '1' : '0',
     // 顶栏/底栏（移动/平板端）背景不透明度，与侧边栏同级控制
     // 滑块语义为「不透明度」：值越大越实（100% 完全不透明），直接映射为 rgba alpha
     '--edge-bar-alpha': String(Math.min(100, Math.max(0, edgeBarAlpha.value)) / 100),
@@ -593,6 +611,13 @@ const shellStyle = computed<Record<string, string>>(() => {
   // 默认侧栏宽(220)走 CSS 流式 clamp(200px,17vw,280px)；仅当用户显式自定义(≠220)时才用固定 px 覆盖。
   if (isDesktop.value && sidebarWidth.value !== 220) {
     style['--sidebar-w'] = `${sidebarWidth.value}px`
+  }
+  const toneColor = SIDEBAR_BORDER_TONES[sidebarBorderTone.value]
+  if (toneColor) {
+    style['--sidebar-border-color'] = toneColor
+    // 固定色调：右缘光条与边框同色系（theme 时不注入，光条回落现状强调色渐变）
+    style['--sidebar-rim-color'] = toneColor
+    style['--sidebar-rim-color-mid'] = toneColor
   }
   return style
 })
@@ -695,7 +720,12 @@ const navBarFloatStyle = computed((): Record<string, string> => {
   // 房间链接落在屏外 → 点击不跳转。两条内联 transform 互切，过渡稳定可靠。
   return {
     ...normal,
-    transform: showAt[edge] ?? 'none',
+    // 关键：有自由坐标时 normal.top 已是精确像素值，必须用 normal.transform（'none'）；
+    // 若叠加 showAt[edge] 的 translateY(-50%)（left/right 居中值），侧栏会整体上移半个身位，
+    // 拖放贴边后只剩上半截可见（真机实测 rect.y=-256 / 高544）。
+    // 仅当无坐标（pos=null、完全交 CSS float-edge-* 定位）时才需要 showAt 与 CSS 居中值对齐，
+    // 保障「隐藏内联 → 显示」两态均有内联 transform、不触发过渡冻结。
+    transform: sidebarFloatPos.value ? (normal.transform ?? 'none') : (showAt[edge] ?? 'none'),
     opacity: '1',
     pointerEvents: 'auto',
     transition: 'transform var(--hf-motion-2xl) ease, opacity var(--hf-motion-2xl) ease',
@@ -1871,7 +1901,9 @@ watch(() => nav.currentRoomId.value, () => {
     rgba(var(--bg-primary-rgb), var(--sidebar-bg-alpha, 1)) 0%,
     rgba(16, 14, 12, var(--sidebar-bg-alpha, 1)) 100%
   );
-  border-right: 1px solid var(--border-light);
+  /* 边框超级自定义：默认 width=1px + tone=theme（注入缺失→走 --border-light），与现状像素一致。
+     关闭开关 width=0 即弱化隐藏；选固定色调时 --sidebar-border-color 覆盖 theme 默认。 */
+  border-right: var(--sidebar-border-width, 1px) solid var(--sidebar-border-color, var(--border-light));
   flex-shrink: 0;
   transition: transform var(--hf-motion-md) var(--hf-ease-base), width var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base),
     opacity var(--hf-motion-md) var(--hf-ease-base), box-shadow var(--hf-motion-md) var(--hf-ease-base);
@@ -1890,7 +1922,7 @@ watch(() => nav.currentRoomId.value, () => {
       transparent 72%
     ),
     rgba(26, 24, 30, calc(var(--glass-clear-a-surface) * var(--glass-mul-sidebar, 1)));
-  border-right: 1px solid var(--glass-clear-rim);
+  border-right: var(--sidebar-border-width, 1px) solid var(--sidebar-border-color, var(--glass-clear-rim));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.55)),
     inset -1px 0 10px rgba(0, 0, 0, var(--glass-clear-a-caustic));
@@ -1963,7 +1995,8 @@ watch(() => nav.currentRoomId.value, () => {
   background: rgba(var(--bg-card-rgb), 0.8);
 }
 
-/* 导航栏左侧边缘光 */
+/* 导航栏左侧边缘光（超级自定义：受边框开关 + 色调控制）
+   关闭边框 → --sidebar-rim-opacity=0 隐藏；选固定色调 → 光条与边框同色系。 */
 .nav-bar::before {
   content: '';
   position: absolute;
@@ -1971,12 +2004,13 @@ watch(() => nav.currentRoomId.value, () => {
   right: -1px;
   width: 1px;
   height: 100%;
+  opacity: var(--sidebar-rim-opacity, 1);
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(var(--accent-rgb), 0.08) 20%,
-    rgba(var(--accent-rgb), 0.12) 50%,
-    rgba(var(--accent-rgb), 0.08) 80%,
+    var(--sidebar-rim-color, rgba(var(--accent-rgb), 0.08)) 20%,
+    var(--sidebar-rim-color-mid, rgba(var(--accent-rgb), 0.12)) 50%,
+    var(--sidebar-rim-color, rgba(var(--accent-rgb), 0.08)) 80%,
     transparent 100%
   );
 }
@@ -2626,7 +2660,7 @@ watch(() => nav.currentRoomId.value, () => {
     width: var(--sidebar-w, 220px);
     position: fixed;
     box-shadow: 4px 0 28px rgba(0, 0, 0, 0.38);
-    border-radius: 0 var(--hf-r-lg) var(--hf-r-lg) 0;
+    border-radius: 0 var(--sidebar-corner, var(--hf-r-lg)) var(--sidebar-corner, var(--hf-r-lg)) 0;
     /* 桌面端整栏可抓（JS 门控排除交互元素） */
     cursor: grab;
     touch-action: none;
@@ -2638,47 +2672,47 @@ watch(() => nav.currentRoomId.value, () => {
   .nav-bar.float-edge-left {
     left: 0; top: 50%; bottom: auto; right: auto;
     transform: translateY(-50%);
-    border-radius: 0 var(--hf-r-lg) var(--hf-r-lg) 0;
+    border-radius: 0 var(--sidebar-corner, var(--hf-r-lg)) var(--sidebar-corner, var(--hf-r-lg)) 0;
   }
   .nav-bar.float-edge-right {
     right: 0; top: 50%; bottom: auto; left: auto;
     transform: translateY(-50%);
-    border-radius: var(--hf-r-lg) 0 0 var(--hf-r-lg);
+    border-radius: var(--sidebar-corner, var(--hf-r-lg)) 0 0 var(--sidebar-corner, var(--hf-r-lg));
     box-shadow: var(--hf-shadow-drawer);
   }
   .nav-bar.float-edge-top {
     top: 0; left: 50%; right: auto; bottom: auto;
     width: auto; transform: translateX(-50%);
-    border-radius: 0 0 var(--hf-r-lg) var(--hf-r-lg);
+    border-radius: 0 0 var(--sidebar-corner, var(--hf-r-lg)) var(--sidebar-corner, var(--hf-r-lg));
     box-shadow: 0 4px 28px rgba(0, 0, 0, 0.38);
   }
   .nav-bar.float-edge-bottom {
     bottom: 0; left: 50%; right: auto; top: auto;
     width: auto; transform: translateX(-50%);
-    border-radius: var(--hf-r-lg) var(--hf-r-lg) 0 0;
+    border-radius: var(--sidebar-corner, var(--hf-r-lg)) var(--sidebar-corner, var(--hf-r-lg)) 0 0;
     box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.38);
   }
   /* 四角吸附：同时贴两条边，严丝合缝停角落 */
   .nav-bar.float-edge-tl {
     left: 0; top: 0; right: auto; bottom: auto;
     transform: none;
-    border-radius: 0 0 var(--hf-r-lg) 0;
+    border-radius: 0 0 var(--sidebar-corner, var(--hf-r-lg)) 0;
   }
   .nav-bar.float-edge-tr {
     right: 0; top: 0; left: auto; bottom: auto;
     transform: none;
-    border-radius: 0 0 0 var(--hf-r-lg);
+    border-radius: 0 0 0 var(--sidebar-corner, var(--hf-r-lg));
     box-shadow: var(--hf-shadow-drawer);
   }
   .nav-bar.float-edge-bl {
     left: 0; bottom: 0; right: auto; top: auto;
     transform: none;
-    border-radius: 0 var(--hf-r-lg) 0 0;
+    border-radius: 0 var(--sidebar-corner, var(--hf-r-lg)) 0 0;
   }
   .nav-bar.float-edge-br {
     right: 0; bottom: 0; left: auto; top: auto;
     transform: none;
-    border-radius: var(--hf-r-lg) 0 0 0;
+    border-radius: var(--sidebar-corner, var(--hf-r-lg)) 0 0 0;
     box-shadow: var(--hf-shadow-drawer);
   }
   /* 自由放置：内联 left/top 由 JS 设，此处仅确保不残留吸附类定位 */

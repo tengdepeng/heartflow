@@ -29,7 +29,27 @@ let idleTimer: ReturnType<typeof setTimeout> | null = null
 let sidebarIdleTimer: ReturnType<typeof setTimeout> | null = null
 let initialized = false
 
-const { autoHideChrome, autoHideDelay, immersiveTimer, setImmersiveTimer } = useAppearance()
+const { autoHideChrome, autoHideDelay, immersiveTimer, setImmersiveTimer, sidebarEdgePeek, sidebarFloatEdge } = useAppearance()
+
+/** 边缘悬停唤出热区宽度（px）：仅 sidebarEdgePeek 开启时生效 */
+const EDGE_HOTZONE_PX = 12
+
+/** 指针是否落在侧栏当前吸附边的窄热区内。
+ *  - left/right/top/bottom：对应单边；
+ *  - tl/tr/bl/br：对应两条边任一命中；
+ *  - free（自由位置）：无吸附边可判 → 退回现状「任意移动唤出」，避免隐藏后彻底唤不出。 */
+export function isInEdgeHotzone(ev: PointerEvent): boolean {
+  const edge = sidebarFloatEdge.value || 'left'
+  if (edge === 'free') return true
+  const { clientX: x, clientY: y } = ev
+  const w = window.innerWidth
+  const h = window.innerHeight
+  if (['left', 'tl', 'bl'].includes(edge) && x <= EDGE_HOTZONE_PX) return true
+  if (['right', 'tr', 'br'].includes(edge) && x >= w - EDGE_HOTZONE_PX) return true
+  if (['top', 'tl', 'tr'].includes(edge) && y <= EDGE_HOTZONE_PX) return true
+  if (['bottom', 'bl', 'br'].includes(edge) && y >= h - EDGE_HOTZONE_PX) return true
+  return false
+}
 
 /** 派生：界面是否应处于隐藏态。
  *  - 常驻沉浸开启 → 恒隐藏（不看空闲），用于「只留计时器」的专注全屏；
@@ -79,7 +99,16 @@ function initChromeAutoHide(): void {
     'scroll',
     'resize',
   ]
-  events.forEach((e) => window.addEventListener(e, () => { poke(); pokeSidebar() }, { passive: true }))
+  events.forEach((e) => window.addEventListener(e, (ev) => {
+    poke()
+    // 侧栏唤出：默认（edgePeek 关）任意活动都唤出，保持现状零行为变化；
+    // edgePeek 开启后，pointermove 仅在吸附边热区内才唤出，避免屏幕任意移动都弹侧栏。
+    if (e === 'pointermove' && sidebarEdgePeek.value) {
+      if (isInEdgeHotzone(ev as PointerEvent)) pokeSidebar()
+    } else {
+      pokeSidebar()
+    }
+  }, { passive: true }))
   poke()
   pokeSidebar()
 }

@@ -770,6 +770,85 @@
             >{{ d.label }}</button>
           </div>
         </div>
+
+        <!-- 侧栏边框（超级自定义）：总开关 → 色调 / 粗细 / 圆角 -->
+        <div
+          class="toggle-row"
+          role="switch"
+          :aria-checked="sidebarBorderEnabled"
+          tabindex="0"
+          style="margin-top: var(--hf-s-md)"
+          @click="toggleSidebarBorderEnabled"
+          @keydown.enter="toggleSidebarBorderEnabled"
+          @keydown.space.prevent="toggleSidebarBorderEnabled"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">显示侧栏边框</span>
+            <span class="toggle-desc">关闭后边框与右缘光条一并隐藏，侧栏呈无轮廓悬浮质感</span>
+          </div>
+          <span class="switch" :class="{ on: sidebarBorderEnabled }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
+
+        <template v-if="sidebarBorderEnabled">
+          <div class="seg-row">
+            <span class="seg-label">边框色调</span>
+            <div class="seg" style="flex-wrap: wrap">
+              <button
+                v-for="t in sidebarBorderToneOptions"
+                :key="t.value"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: sidebarBorderTone === t.value }]"
+                @click="setSidebarBorderTone(t.value)"
+              >{{ t.label }}</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="seg-label">边框粗细</span>
+            <div class="seg">
+              <button
+                v-for="w in sidebarBorderWidthOptions"
+                :key="w"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: sidebarBorderWidth === w }]"
+                @click="setSidebarBorderWidth(w)"
+              >{{ w }}px</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="seg-label">吸附圆角</span>
+            <div class="seg">
+              <button
+                v-for="r in sidebarBorderRadiusOptions"
+                :key="r"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: sidebarBorderRadius === r }]"
+                @click="setSidebarBorderRadius(r)"
+              >{{ r }}px</button>
+            </div>
+          </div>
+        </template>
+
+        <!-- 边缘悬停唤出（默认关闭 → 零行为变化） -->
+        <div
+          class="toggle-row"
+          role="switch"
+          :aria-checked="sidebarEdgePeek"
+          tabindex="0"
+          style="margin-top: var(--hf-s-md)"
+          @click="toggleSidebarEdgePeek"
+          @keydown.enter="toggleSidebarEdgePeek"
+          @keydown.space.prevent="toggleSidebarEdgePeek"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">边缘悬停唤出侧栏</span>
+            <span class="toggle-desc">开启后侧栏空闲贴边隐藏，鼠标移到所贴的边才滑出；关闭时任意鼠标移动都会唤出</span>
+          </div>
+          <span class="switch" :class="{ on: sidebarEdgePeek }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
       </div>
 
       <div class="sub-group" :class="{ 'is-collapsed': !openSections.edgebar }">
@@ -1572,6 +1651,11 @@ const {
   sidebarCollapseMode,
   sidebarDefaultCollapsed,
   sidebarDensity,
+  sidebarBorderEnabled,
+  sidebarBorderTone,
+  sidebarBorderWidth,
+  sidebarBorderRadius,
+  sidebarEdgePeek,
   edgeBarAlpha,
   bgVideoRate,
   dialogueShape,
@@ -1590,6 +1674,11 @@ const {
   setSidebarCollapseMode,
   setSidebarDefaultCollapsed,
   setSidebarDensity,
+  setSidebarBorderEnabled,
+  setSidebarBorderTone,
+  setSidebarBorderWidth,
+  setSidebarBorderRadius,
+  setSidebarEdgePeek,
   setEdgeBarAlpha,
   setBgVideoRate,
   setDialogueShape,
@@ -1674,6 +1763,26 @@ const sidebarCollapseModeOptions = [
 // 侧栏通透强度（滑块实时写入）
 function onSidebarGlass(e: Event) {
   setSidebarGlass(+(e.target as HTMLInputElement).value)
+}
+
+// 侧栏边框可选项（超级自定义 · 默认值全 = 现状）
+const sidebarBorderToneOptions = [
+  { value: 'theme', label: '跟随主题' },
+  { value: 'accent', label: '强调色' },
+  { value: 'gold', label: '暖金' },
+  { value: 'jade', label: '青绿' },
+  { value: 'frost', label: '霜白' },
+]
+const sidebarBorderWidthOptions = [0, 1, 2]
+const sidebarBorderRadiusOptions = [0, 8, 16, 24]
+
+// 侧栏边框总开关（关闭 = 弱化隐藏边框，可随时开回）
+function toggleSidebarBorderEnabled() {
+  setSidebarBorderEnabled(!sidebarBorderEnabled.value)
+}
+// 边缘悬停唤出开关（默认关闭 → 零行为变化）
+function toggleSidebarEdgePeek() {
+  setSidebarEdgePeek(!sidebarEdgePeek.value)
 }
 
 // 上下边栏透明度（与侧边栏同级 · 滑块实时写入）
