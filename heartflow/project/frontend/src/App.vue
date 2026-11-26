@@ -319,6 +319,7 @@ import RoomAppearancePopover from './components/RoomAppearancePopover.vue'
 import type { CommandItem } from './modules/command-palette/types'
 import { useAppearance } from './modules/customization/useAppearance'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
+import { showToast } from './modules/toast'
 import { useRoomStyle } from './modules/customization/useRoomStyle'
 import { initDesignTokens, roomTokenVars } from './composables/useDesignTokens'
 import { applyRoomShellAppearance } from './modules/customization/useRoomShellAppearance'
@@ -519,6 +520,9 @@ const {
   sidebarDensity,
   edgeBarAlpha,
   autoHideDelay,
+  immersiveHint,
+  immersiveHintShown,
+  setImmersiveHintShown,
   navMode,
   sidebarCollapsed,
   setSidebarCollapsed,
@@ -532,7 +536,7 @@ const {
 // 侧边浮动窗的「无操作自动吸附最近边框并隐藏」由独立的 sidebarAutoHidden 控制
 // （侧栏显示时全局无操作超时 → 吸附边框滑出完全隐藏；对侧栏操作 → 原位置出现），
 // 与 chromeHidden 解耦、互不打架。
-const { chromeHidden, sidebarAutoHidden, autoHideChrome, poke, pokeSidebar, setSidebarPinned, initChromeAutoHide } =
+const { chromeHidden, sidebarAutoHidden, autoHideChrome, immersiveTimer, poke, pokeSidebar, setSidebarPinned, initChromeAutoHide } =
   useChromeAutoHide()
 // 悬浮侧栏：自由位置（持久化） + 收缩时贴附的最近边（持久化）
 const { sidebarFloatEdge, setSidebarFloatEdge, sidebarFloatPos, setSidebarFloatPos } =
@@ -541,6 +545,18 @@ const { sidebarFloatEdge, setSidebarFloatEdge, sidebarFloatPos, setSidebarFloatP
 watch(autoHideChrome, (on) => { if (on) poke() })
 // 空闲时长变更时，若界面当前可见则重启计时，使新时长即时生效（隐藏态不强行唤醒）
 watch(autoHideDelay, () => { if (!chromeHidden.value) poke() })
+
+// 沉浸首次提示：第一次进入沉浸（含「启动即沉浸」初始态）时，给一次信息性 toast 告知如何唤出导航。
+// - 排除常驻沉浸（immersiveTimer）：那是用户主动进的专注模式，无需提示。
+// - 一次性：shown 持久化，看过即永不再弹；用户可在设置关 immersiveHint，关闭后不再弹也不写 shown。
+// - immediate：启动即沉浸（sidebarDefaultCollapsed）时 chromeHidden 初始即为 true，没有 false→true 转换，
+//   必须 immediate 才能覆盖；flush:post + nextTick 保证 ToastContainer 已挂载。
+watch(chromeHidden, (hidden) => {
+  if (hidden && !immersiveTimer.value && autoHideChrome.value && immersiveHint.value && !immersiveHintShown.value) {
+    setImmersiveHintShown(true)
+    nextTick(() => showToast('界面已进入沉浸 · 移动鼠标或触摸即可唤出导航（设置中可关闭自动隐藏）', 'info'))
+  }
+}, { immediate: true, flush: 'post' })
 
 // ---- 侧边栏自定义：派生 CSS 变量注入壳层（超级自定义 · 侧边栏子组） ----
 // 宽度 / 毛玻璃通透度 / 背景模式 / 项目组密度 统一映射为 :root 级自定义属性，

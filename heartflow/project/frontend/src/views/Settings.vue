@@ -625,6 +625,24 @@
           </span>
         </div>
 
+        <div
+          class="toggle-row"
+          role="switch"
+          :aria-checked="immersiveHint"
+          tabindex="0"
+          @click="toggleImmersiveHint"
+          @keydown.enter="toggleImmersiveHint"
+          @keydown.space.prevent="toggleImmersiveHint"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">首次沉浸提示</span>
+            <span class="toggle-desc">默认开启 · 第一次自动隐藏时提示「移动鼠标唤出导航」，只提示一次</span>
+          </div>
+          <span class="switch" :class="{ on: immersiveHint }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
+
         <div class="slider-group" style="margin-top: var(--hf-s-lg)">
           <label class="slider-label">
             <span>空闲隐藏时长</span>
@@ -1545,6 +1563,9 @@ const {
   glassClearAlpha,
   autoHideChrome,
   autoHideDelay,
+  immersiveHint,
+  setImmersiveHint,
+  setImmersiveHintShown,
   sidebarWidth,
   sidebarGlass,
   sidebarBgMode,
@@ -1614,6 +1635,13 @@ useVideoRateGuard(previewVideoRef, bgVideoRate)
 // 界面自动隐藏开关
 function toggleAutoHide() {
   setAutoHideChrome(!autoHideChrome.value)
+}
+
+// 沉浸首次提示开关：重新开启时重置「已提示」标记，使用户能再看到一次提示
+function toggleImmersiveHint() {
+  const next = !immersiveHint.value
+  setImmersiveHint(next)
+  if (next) setImmersiveHintShown(false)
 }
 
 // 空闲隐藏时长（滑块实时写入）

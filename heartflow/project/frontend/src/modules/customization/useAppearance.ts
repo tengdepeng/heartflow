@@ -110,6 +110,13 @@ function setAutoHideChrome(value: boolean): void {
 // ---- 自动隐藏空闲时长（毫秒）：默认 3000，设置页可调（1s–10s） ----
 const autoHideDelayCtrl = createSimple<number>('ui:auto-hide-delay', 3000)
 
+// ---- 沉浸首次提示（超级自定义 · 信息性微反馈）----
+// 首次因空闲进入沉浸时给一次 toast 告知「移动鼠标唤出导航」，降低新用户 onboarding 成本。
+// 默认开（信息性提示，不改变任何行为/不强制）；可在设置关闭。shown 持久化为一次性标记，
+// 看过一次后永不再弹（重置需清 KV）。二者独立：关 hint 后 shown 不再变化。
+const immersiveHintCtrl = createSimple<boolean>('ui:immersive-hint', true)
+const immersiveHintShownCtrl = createSimple<boolean>('ui:immersive-hint-shown', false)
+
 // ---- 侧边栏自定义（超级自定义 · 侧边栏子组） ----
 // 宽度（px）：默认 220；可选 180 / 220 / 260 / 300
 const sidebarWidthCtrl = createSimple<number>('ui:sidebar-width', 220)
@@ -201,6 +208,8 @@ export function useAppearance() {
     glassClearAlpha: glassClearAlphaCtrl.state,
     autoHideChrome: autoHideChromeState,
     autoHideDelay: autoHideDelayCtrl.state,
+    immersiveHint: immersiveHintCtrl.state,
+    immersiveHintShown: immersiveHintShownCtrl.state,
     sidebarWidth: sidebarWidthCtrl.state,
     sidebarGlass: sidebarGlassCtrl.state,
     sidebarBgMode: sidebarBgModeCtrl.state,
@@ -232,6 +241,8 @@ export function useAppearance() {
     setGlassClearAlpha: glassClearAlphaCtrl.set,
     setAutoHideChrome,
     setAutoHideDelay: autoHideDelayCtrl.set,
+    setImmersiveHint: immersiveHintCtrl.set,
+    setImmersiveHintShown: immersiveHintShownCtrl.set,
     setSidebarWidth: sidebarWidthCtrl.set,
     setSidebarGlass: sidebarGlassCtrl.set,
     setSidebarBgMode: sidebarBgModeCtrl.set,
