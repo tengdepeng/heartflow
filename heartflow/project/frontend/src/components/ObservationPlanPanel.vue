@@ -204,7 +204,7 @@ onMounted(refresh)
   background: rgba(240, 192, 64, 0.08); border: 1px solid rgba(240, 192, 64, 0.16);
 }
 .opp-phase-empty { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.35); }
-.opp-phase-tip { margin: 0; font-size: var(--hf-f-xs); line-height: 1.6; color: var(--w2-opp-phase-tip-fg, rgba(var(--hf-ink-warm-232-221-200-rgb), 0.45)); }
+.opp-phase-tip { margin: 0; font-size: var(--hf-f-xs); line-height: 1.6; color: var(--w2-opp-phase-tip-fg, rgba(var(--hf-ink-warm-232-221-200-rgb), 0.6)); }
 
 .opp-best { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card, var(--bg-surface)); }
 .opp-best-icon { font-size: var(--hf-icon-micro); flex-shrink: 0; }

@@ -136,7 +136,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .bz-pillar-nayin {
   margin: 1px 0 0;
   font-size: 10px;
-  color: var(--w2-bz-pillar-nayin-fg, rgba(var(--text-primary-rgb), 0.45));
+  color: var(--w2-bz-pillar-nayin-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-elements { margin-top: var(--hf-s-sm); }
 .bz-el-label {
@@ -172,7 +172,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   margin: 0 0 3px;
   font-size: 10px;
   line-height: 1.6;
-  color: var(--w2-bz-note-fg, rgba(var(--text-primary-rgb), 0.42));
+  color: var(--w2-bz-note-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 
 /* ---- 中式氛围（.ac-traditional 门控 · 超级自定义 · 默认开）----

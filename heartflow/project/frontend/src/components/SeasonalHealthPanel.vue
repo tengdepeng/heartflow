@@ -145,7 +145,7 @@ refresh()
 .shp-season-label { width: 18px; font-size: var(--hf-f-xs); color: var(--w2-shp-season-label-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65)); }
 .shp-season-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }
 .shp-season-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(150 50% 55%), hsl(168 55% 60%)); transition: width var(--hf-motion-3xl) var(--hf-ease-spring); }
-.shp-season-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: var(--w2-shp-season-count-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5)); }
+.shp-season-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: var(--w2-shp-season-count-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6)); }
 
 .shp-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .shp-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
