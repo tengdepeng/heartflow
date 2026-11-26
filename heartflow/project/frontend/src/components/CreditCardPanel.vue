@@ -247,6 +247,8 @@ function savePlan(id: string): void {
 .ccd-sum-val--debt { color: #c46a5a; }
 .ccd-sum-val--credit { color: var(--accent-text); }
 [data-bg="light"] .ccd-sum-val--credit { color: color-mix(in srgb, var(--accent) 35%, white); }
+/* W2 reward A 类：深底卡红字 #c46a5a 提亮（4.17 → 6.25），深底 base 不动 */
+[data-bg="light"] .ccd-sum-val--debt { color: #e88a76; }
 .ccd-sum-alert { display: flex; gap: var(--hf-s-xs); margin-left: auto; }
 .ccd-alert-tag { font-size: var(--hf-f-xs); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); }
 .ccd-alert-tag--overdue { color: #c46a5a; border: 1px solid #7a4538; }

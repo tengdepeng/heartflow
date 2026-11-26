@@ -327,6 +327,9 @@ const view = ref('compare')
 .rv-delta.down b { color: #c46a5a; }
 .rv-delta.flat b { color: #b7c0a8; }
 .rv-compare-sub { font-size: var(--hf-f-xs); color: #6b7563; }
+/* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动 */
+[data-bg="light"] .rv-section-hint,
+[data-bg="light"] .rv-compare-sub { color: rgba(190, 205, 180, 0.95); }
 
 .rv-kind-switch { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
 .rv-kind-btn {

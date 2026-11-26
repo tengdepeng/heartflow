@@ -116,6 +116,8 @@ function fmt(n: number): string {
 .cu-crate i { color: #6b7563; font-style: normal; font-size: var(--hf-f-micro); }
 .cu-edit { min-width: 0; text-align: right; }
 .cu-note { font-size: var(--hf-f-xs); color: #6b7563; margin: 0 0 var(--hf-s-sm); }
+/* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动 */
+[data-bg="light"] .cu-note { color: rgba(190, 205, 180, 0.95); }
 
 .cu-convert { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .cu-eq { color: #6b7563; }

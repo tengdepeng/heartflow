@@ -53,6 +53,9 @@ onMounted(() => { props.bridge.load() })
   font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
+/* W2 reward B 类：浅底 rgb(251,250,248) 上 rgba(31,27,22,0.6) 仅 4.45 → 提 α 到 0.7（6.19）。
+   真源是 RewardMilestonePanel（--hf-text-muted），非 RecordManagerPanel 的 #8a9a7a 版；深底 base 不动 */
+[data-bg="light"] .rmp-sub { color: rgba(31, 27, 22, 0.7); }
 .rmp-list {
   margin: 0;
   padding: 0;

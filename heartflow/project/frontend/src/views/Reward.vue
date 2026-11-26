@@ -1523,4 +1523,9 @@ function fmt(iso: string) {
   .rw-trend-bars { height: 100px; }
 }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
+
+/* W2 reward B 类：这两项实测浅底 rgb(244,241,232)/rgb(245,241,234)，暖金 0.5 → 深金 #7a5916。
+   scope map 误挂 EmptyState.vue，grep 唯一真源在此文件，深底 base 不动。 */
+[data-bg="light"] .rw-stat-label,
+[data-bg="light"] .rw-date-hint { color: #7a5916; }
 </style>

@@ -302,6 +302,9 @@ function rebuildTimeline() {
   border-color: rgba(138, 154, 122, 0.35);
   color: #b8c4a0;
 }
+/* W2 reward B 类：fg-btn-primary 的 #b8c4a0 压中灰底 rgb(190,193,187) 仅 1.01 → 深墨 7.67。
+   深底 base 不动；failed text=创建/添加/评估 均为 .fg-btn.fg-btn-primary（scope 误挂本文件正确） */
+[data-bg="light"] .fg-btn-primary { color: rgba(31, 27, 22, 0.9); }
 .fg-btn-sm {
   display: inline-flex;
   align-items: center;

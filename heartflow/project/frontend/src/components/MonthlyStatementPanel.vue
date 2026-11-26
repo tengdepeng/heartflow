@@ -134,6 +134,8 @@ function exportCsv(): void {
 .msp-top-it b { float: right; color: #d9decf; }
 
 .msp-empty { font-size: var(--hf-f-xs); color: #6b7563; }
+/* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动 */
+[data-bg="light"] .msp-empty { color: rgba(190, 205, 180, 0.95); }
 
 .msp-actions { display: flex; gap: var(--hf-s-sm); }
 .msp-btn {
