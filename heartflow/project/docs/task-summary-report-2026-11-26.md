@@ -26,7 +26,8 @@
 | | C4 共享 CSS 去重（36 处 scoped src → 全局单次） | ✅ | `cddd1543`（见 4.2） |
 | | C9 首屏静态骨架 + 精选内联 CSS | ✅ | `7a9c5e3f`（见 4.3） |
 | | C8 `PerfGovernor` 接线 + A/B 验证 | ✅ | `46286aba`（见 4.5） |
-| | C7 `routePrefetch` 默认开 + 生产 A/B | ✅ | 本批（见 4.6） |
+| | C7 `routePrefetch` 默认开 + 生产 A/B | ✅ | `487a66a1`（见 4.6） |
+| | C5 空闲期落盘（方案 C 替代 IDB）+ KV 可关 | ✅ | 本批（见 4.7） |
 
 > 台账说明：原 #8–#11 为勘误前旧副本（与 #12–#15 重复，且 ② 的旧归因已被证伪），本轮已删除去重；状态已与真实提交对齐。
 
@@ -163,9 +164,9 @@ head 内联精选深底/字体/布局样式；Vue `app.mount()` 整体替换。�
 
 | 序 | 项 | 预期收益 | 风险 |
 |---|---|---|---|
-| 5 | Web 端存储引入 IndexedDB | 交互卡顿 −100~200ms/次 | **高**（异步化改造，波及全存储层） |
+| 5 | ~~Web 端存储引入 IndexedDB~~ → **方案 C 空闲期落盘** | 落盘挪出交互帧 | **低**（不改格式/API/关闭兜底） |
 
-第 7、8 项已于 2026-11-26 完成并 A/B 验证（见 4.5 / 4.6）。剩余仅第 5 项（架构级，建议单独立项）。
+第 5、7、8 项均已于 2026-11-26 完成并验证（见 4.5 / 4.6 / 4.7）。差距清单 4/5/6/7/8/9 全部收口。
 
 ### 4.6 第 7 项 `routePrefetch` 默认开 + 生产 A/B — ✅ 已实施（2026-11-26）
 
@@ -182,6 +183,29 @@ head 内联精选深底/字体/布局样式；Vue `app.mount()` 整体替换。�
 **验证**：默认态（不写 KV）三轮均观测到 6~9 个分片被预取 ⇒ 默认开生效；首屏 TBT 单轮偏值经交替顺序
 复验证明为负载噪声。`vue-tsc EXIT=0`；原始数据 `audit/_route_prefetch_ab{,2,3}.json`。
 **边界**：不省字节，只挪下载时点；12s 窗口完成 6~10/11 个分片（高频优先）。
+
+### 4.7 第 5 项「空闲期落盘」— ✅ 已实施（2026-11-26）
+
+**方案变更**：原「Web 端引入 IndexedDB」经同口径实测否决——900KB 库 setItem 30.1ms vs IDB put 同步段
+7.5ms，每次仅省 ~22ms，却要推翻关闭前同步落盘 / 跨标签 `storage` 事件 / 启动期同步 `peekRaw()`
+三个安全契约；「按域分片」实测 42ms 反而更慢。详见 `storage-idb-scope-2026-11-26.md`。
+用户拍板改做**方案 C + 默认开可关 KV**。
+
+**实现**：`LocalStorageBackend._schedulePersist()` 防抖到期后，开态改走
+`requestIdleCallback(_flushNow, { timeout: 剩余 maxWait })`；关态或 maxWait 耗尽仍同步落盘。
+开关 `perf:idle-flush` 默认 `true`，读模块级热缓存 `_schemaCache`（零 I/O、无循环依赖），
+设 `false` 立即回归原行为；`_idleHandle` 与 `_saveTimer` 互斥，`clear/flush/load` 统一取消。
+
+| 真机 A/B（390×844 / DPR3 / CPU 4×，834KB 库） | KV=`false` | KV=`true` / 源码默认 |
+|---|---:|---:|
+| 落盘发生在 idle 回调内 | **0/1（交互帧内）** | **1/1** |
+| setItem 中位耗时 | 15.4 ms | 18.8 ms（默认态 62.6ms 为冷缓存噪声） |
+| 运行时错误 | 0 | 0 |
+
+**验证**：新增 `idle-flush.test.ts` **5/5**；存储层全量 HEAD 基线 14 失败/165 通过 vs 本轮
+14 失败/170 通过 ⇒ 零回归；`vue-tsc EXIT=0`。原始数据 `audit/_idle_flush_ab{,_big}.json`。
+**边界**：收益是把阻塞挪出交互帧，不是写更快；不省字节，不改格式/关闭兜底/跨标签/加密态/桌面端；
+localStorage 5MB 容量问题另立 5b 项。
 
 ### 4.5 第 8 项 `PerfGovernor` 接线 — ✅ 已实施（2026-11-26）
 
@@ -214,6 +238,7 @@ SwiftShader 绝对值偏悲观；本项只改善 3D 弱机路由，不改善全�
 1. `backup-recovery.test.ts` 仍有 1 个**既有基线失败**（`payload.v` 期望 1 实为 2，`vault-cipher` PBKDF2_VERSION_CURRENT=2，非本轮改动）。
 2. `constitution-compliance.test.ts` 有 1 条**既有基线失败**：`VisualChartPanel.vue:102` 的 dev-only `fetch('/data/sample.json')`（`3e355bd8` 引入）未纳入 `SANCTIONED_NETWORK_FILES`；本轮未触碰该文件（且工作区有并发线程正在改动），按「非己勿动」不修，留归该线程处理。
 3. 本环境 SwiftShader 软件渲染，GPU 项（WebGL 建上下文、3D 帧率）绝对值偏悲观；横向对比与占比结论不受影响。
-4. 稳态 FPS 与 TBT 未系统改善（第 7/8 项只解决首进房间与 3D 弱机路由），第 5 项 IndexedDB 未实施。
+4. 稳态 FPS 与 TBT 未系统改善（第 7/8/5 项分别解决首进房间、3D 弱机路由、落盘时机）；
+   localStorage 5MB 容量上限仍在，库接近上限时另立 5b 项做 IDB 溢出。
 
 **产物**：实验基线 `audit/_perf_mobile_result.json`、复测 `audit/_perf_mobile_result_opt2.json`；详细方法论见 `perf-mobile-report-2026-11-25.md`。

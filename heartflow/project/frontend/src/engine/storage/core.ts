@@ -33,6 +33,31 @@ export type { StorageSchema }
 const STORAGE_KEY = 'heartflow:storage'
 /** 方案 B 显式开关：只有该键为 '1' 且运行在 Tauri 下才改用单键信封后端 */
 const SQLITE_ENVELOPE_FLAG = 'hf:storage:sqlite-envelope'
+/** 方案 C 开关：空闲期落盘（KV，默认开；设 false 回归交互帧内同步落盘） */
+const IDLE_FLUSH_KV = 'perf:idle-flush'
+
+/**
+ * 空闲期调度器：把防抖到期后的全量落盘从交互帧挪到浏览器空闲期。
+ * ★ timeout 兜底：持续交互导致 idle 永不到来时，浏览器会在 timeout 后强制执行，
+ *   与 STORAGE_MAX_WAIT_MS 共同保证「最坏 2s 内一定落盘」（防崩溃丢输入）。
+ * 无 requestIdleCallback（Tauri WebView / Node 测试环境）时退回 setTimeout，行为不变。
+ */
+function scheduleIdleFlush(cb: () => void, timeoutMs: number): number {
+  const t = Math.max(0, timeoutMs)
+  const w = typeof window !== 'undefined'
+    ? window as unknown as { requestIdleCallback?: (fn: () => void, opts?: { timeout: number }) => number }
+    : null
+  if (w && typeof w.requestIdleCallback === 'function') return w.requestIdleCallback(cb, { timeout: t })
+  return setTimeout(cb, t) as unknown as number
+}
+
+function cancelIdleFlush(handle: number): void {
+  const w = typeof window !== 'undefined'
+    ? window as unknown as { cancelIdleCallback?: (handle: number) => void }
+    : null
+  if (w && typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(handle)
+  else clearTimeout(handle as unknown as ReturnType<typeof setTimeout>)
+}
 
 // 持久化节流参数（与 sqlite-backend.ts 共用同一口径，见 persist-policy.ts）
 export { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
@@ -68,6 +93,8 @@ class LocalStorageBackend implements StorageBackend {
   // 高频连续写（逐字输入、批量导入、跨模块连续写）会把这些开销叠成主线程长任务。
   // ⇒ 与桌面端同一口径做防抖：窗口内多次 save 合并为一次全量落盘。
   private _saveTimer: ReturnType<typeof setTimeout> | null = null
+  /** 方案 C：空闲期落盘句柄（与 _saveTimer 互斥，二者同时至多一个挂起） */
+  private _idleHandle: number | null = null
   /** ★ maxWait 锚点：记录「首次待写」时刻。纯 debounce 在持续输入下会被无限重置 ⇒ 可能一次都不落盘（崩溃/断电即丢全部输入）。 */
   private _firstScheduleAt = 0
   /** 待落盘的最新 schema（防抖窗口内被反复覆盖，只落最后一次） */
@@ -102,19 +129,51 @@ class LocalStorageBackend implements StorageBackend {
    */
   private _schedulePersist(): void {
     const now = Date.now()
-    if (this._saveTimer === null) this._firstScheduleAt = now
-    if (this._saveTimer !== null) clearTimeout(this._saveTimer)
+    // 锚点只在「无任何挂起调度」时重置：idle 挂起期间来新 save 不能重置，
+    // 否则持续输入会把 maxWait 无限后推（丢数据窗口重新变无限）。
+    if (this._saveTimer === null && this._idleHandle === null) this._firstScheduleAt = now
+    this._cancelScheduled()
     const remaining = STORAGE_MAX_WAIT_MS - (now - this._firstScheduleAt)
     const delay = Math.max(0, Math.min(STORAGE_DEBOUNCE_MS, remaining))
+    // 开关直接读模块级热缓存（同文件、零 I/O、无循环依赖）；缓存冷时默认开。
+    // setKV 会把新 schema 写回 _schemaCache ⇒ 用户关掉后下一次 save 立即生效。
+    const idleEnabled = (_schemaCache?.kvStore?.[IDLE_FLUSH_KV] ?? true) !== false
     this._saveTimer = setTimeout(() => {
       this._saveTimer = null
-      this._firstScheduleAt = 0
-      this._flushNow()
+      if (!idleEnabled || delay <= 0) {
+        // 开关关闭 / maxWait 已耗尽 ⇒ 立即同步落盘（守 2s 硬上限）
+        this._firstScheduleAt = 0
+        this._flushNow()
+        return
+      }
+      const idleRemaining = STORAGE_MAX_WAIT_MS - (Date.now() - this._firstScheduleAt)
+      this._idleHandle = scheduleIdleFlush(() => {
+        this._idleHandle = null
+        this._firstScheduleAt = 0
+        this._flushNow()
+      }, idleRemaining)
     }, delay)
+  }
+
+  /** 取消当前挂起的调度（timer 或 idle 句柄），二者互斥 */
+  private _cancelScheduled(): void {
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+    }
+    if (this._idleHandle !== null) {
+      cancelIdleFlush(this._idleHandle)
+      this._idleHandle = null
+    }
   }
 
   /** 把待写快照落盘（同步）。localStorage.setItem 本身是同步 API，故 flush 也是同步完成。 */
   private _flushNow(): void {
+    // 同步落盘可能由 load()/flush() 抢先触发 ⇒ 取消挂起的 idle 回调，防同一快照重复写。
+    if (this._idleHandle !== null) {
+      cancelIdleFlush(this._idleHandle)
+      this._idleHandle = null
+    }
     const snapshot = this._pending
     if (snapshot === null) return
     this._dirty = false
@@ -133,10 +192,7 @@ class LocalStorageBackend implements StorageBackend {
 
   clear(): void {
     // 先取消挂起写入并丢弃待写快照：clear 之后再落盘旧快照会把已清除的数据「复活」
-    if (this._saveTimer !== null) {
-      clearTimeout(this._saveTimer)
-      this._saveTimer = null
-    }
+    this._cancelScheduled()
     this._firstScheduleAt = 0
     this._pending = null
     this._dirty = false
@@ -160,10 +216,7 @@ class LocalStorageBackend implements StorageBackend {
    *   同步写才能保证「关闭前一定落盘」。
    */
   async flush(): Promise<void> {
-    if (this._saveTimer !== null) {
-      clearTimeout(this._saveTimer)
-      this._saveTimer = null
-    }
+    this._cancelScheduled()
     this._firstScheduleAt = 0
     if (this._dirty) this._flushNow()
   }

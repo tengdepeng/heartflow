@@ -221,7 +221,7 @@ main.ts → App.vue
 | **2** | **存储写放大治理**：Web 端 `LocalStorageBackend` 加防抖（300ms+maxWait 2s）、`saveSchema` 保留明文缓存消除写后重读 parse、getter 返回浅拷贝快照保 Vue 身份变化 | 根因 2/3（勘误后），实测单次 `setKV` 113.6ms；**已实施** | 连续 23 写：`setItem` **23→1**、写后重读 parse **23→0** |
 | **3** | **three.js 从入口 chunk 剥离**（`App.vue` 里 CanvasRoom/SurfaceStage 改 `defineAsyncComponent`；`world-shell` 桶文件拆开 three 的 re-export） | 根因 4 | 首屏 gzip **−约 200–300KB**，并让 `three` 只在 3D 路由下载 |
 | **4** | **共享 CSS 去重**（`<style scoped src>` → 拆成「全局一次 + 组件只留差异化部分」，或用 CSS 变量/组合类替代重复规则） | 根因 5 | 单路由 CSS **963KB → 约 60KB** |
-| **5** | **Web 端存储引入 IndexedDB**（异步、不阻塞主线程）+ 写去抖 + 保留缓存 | 根因 3 | 交互卡顿 **−100~200ms/次** |
+| **5** | ~~Web 端存储引入 IndexedDB~~ ✅ **已按方案 C 收口**（2026-11-26，见确认书 / 总报告 4.7） | 根因 3 | 落盘挪出交互帧；IDB 实测仅省 ~22ms，性价比过低 |
 | **6** | **补 `build.rollupOptions.manualChunks`**（vendor:vue / vendor:three / vendor:pdf 分离） | 根因 4 | 长期缓存命中提升，避免整包失效 |
 | **7** | ~~接线 `routePrefetch`（默认开）+ 先在生产构建重做 A/B~~ ✅ **已实施**（2026-11-26，见报告第九节 / 总报告 4.6） | 根因 6 | 首进房间 med **1717→1092ms（−36%，n=9 合并）** |
 | **8** | ~~接线 `PerfGovernor` / `dprCap`~~ ✅ **已实施**（2026-11-26，见总报告 4.5；其中 `dprCap` 部分为原报告误判） | 根因 6 | 弱机 3D 路由：canvas backing store **728→582→473**、FPS **8→15**（KV 关闭时恒定 728） |
@@ -385,3 +385,17 @@ NODE_OPTIONS="--max-old-space-size=8192" npx vitest run src/engine/storage.test.
   （默认态先跑时 TBT 1697 < 同轮关 1826）。
 - 验证：默认态（不写 KV）三轮均观测到 6~9 个分片被预取 ⇒ 默认开生效；`vue-tsc EXIT=0`。
 - 原始数据 `audit/_route_prefetch_ab{,2,3}.json`，探针留盘不入库。
+
+---
+
+## 十、第 5 项收口（2026-11-26）：方案 C 空闲期落盘
+
+- 原「引入 IndexedDB」经同口径实测否决（只省 ~22ms，须推翻三个安全契约），
+  改做空闲期落盘：保留 localStorage 单键 + 同步 flush，仅把防抖到期的落盘
+  从交互帧挪到 `requestIdleCallback`（带 maxWait timeout 兜底）。
+- KV `perf:idle-flush` 默认开、可关（宪法第 2 条）。
+- A/B（CPU 4×，834KB 库）：关态 setItem **不在** idle 回调（0/1），开态与源码默认态 **均在** idle 回调（1/1）；
+  setItem 耗时两态可比（15.4 / 18.8ms）⇒ 收益是「挪出交互帧」而非「写更快」。
+- 验证：新增 5 条定向单测全过；存储层全量 HEAD 基线 14 失败/165 通过 vs 本轮 14/170 ⇒ 零回归；`vue-tsc EXIT=0`。
+- 边界：不省字节、不改格式/关闭兜底/跨标签/加密态/桌面端；库容量接近 5MB 时另立 5b 项。
+- 原始 `audit/_idle_flush_ab.json` / `audit/_idle_flush_big.json`，确认书 `storage-idb-scope-2026-11-26.md`。
