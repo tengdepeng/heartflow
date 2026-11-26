@@ -468,4 +468,10 @@ function branchName(id: string): string {
 .acp-type-cell.on { border-color: rgba(138, 154, 122, 0.5); background: rgba(138, 154, 122, 0.14); }
 .acp-type-check { accent-color: #8a9a7a; }
 .acp-rule-save { align-self: flex-start; }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   scope map 曾把这组 acp-* 误挂 EmptyState.vue；真源在本文件。
+   #f0d9a8/#d9c390 金 → #7a5916 保色相压明度。 */
+[data-bg="light"] .acp-title,
+[data-bg="light"] .acp-badge { color: #7a5916; }
 </style>

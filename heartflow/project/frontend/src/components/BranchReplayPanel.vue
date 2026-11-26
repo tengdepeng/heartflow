@@ -895,4 +895,13 @@ function fmtTime(iso: string) {
 .brp-marker-del:hover {
   opacity: 1;
 }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   opacity 稀释型（0.55~0.6）浅底给深墨色 + opacity:0.8。 */
+[data-bg="light"] .brp-sub,
+[data-bg="light"] .brp-stat span,
+[data-bg="light"] .brp-scope-label {
+  color: rgba(31, 27, 22, 0.9);
+  opacity: 0.8;
+}
 </style>

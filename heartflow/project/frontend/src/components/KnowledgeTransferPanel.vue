@@ -188,4 +188,9 @@ function branchName(id: string): string {
 .ktp-card-meta { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #8a8a80; flex-wrap: wrap; }
 .ktp-card-feedback { color: #a9c08a; }
 .ktp-card-actions { display: flex; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   #a9c08a 绿 → #1f6b42 保色相压明度；#a6a096 浅灰 → 暖墨。 */
+[data-bg="light"] .ktp-badge { color: #1f6b42; }
+[data-bg="light"] .ktp-empty { color: rgba(62, 52, 40, 0.9); }
 </style>

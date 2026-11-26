@@ -30,7 +30,7 @@
         <div class="bwp-block-title">权重配置</div>
         <div v-for="b in branches" :key="b.id" class="bwp-row">
           <div class="bwp-row-head">
-            <span class="bwp-row-name" :style="{ color: b.color }">{{ b.name }}</span>
+            <span class="bwp-row-name" :style="{ '--bwp-row-src': b.color }">{{ b.name }}</span>
             <span v-if="configOf(b.id)" class="bwp-row-priority" :class="'pri-' + configOf(b.id)!.priority">
               {{ PRIORITY_LABELS[configOf(b.id)!.priority] }}
             </span>
@@ -137,7 +137,7 @@ function branchName(id: string): string {
 .bwp-row { padding: var(--hf-s-xs) 0; border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .bwp-row:last-child { border-bottom: none; }
 .bwp-row-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
-.bwp-row-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); flex: 1; }
+.bwp-row-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); flex: 1; color: var(--w2-bwp-row-name-fg, var(--bwp-row-src, inherit)); }
 .bwp-row-priority { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); white-space: nowrap; }
 .bwp-row-priority.pri-critical { background: rgba(196, 106, 90, 0.2); color: #e0a08a; }
 .bwp-row-priority.pri-high { background: rgba(196, 106, 90, 0.14); color: #e0b08a; }
@@ -155,4 +155,14 @@ function branchName(id: string): string {
   color: #e8ddc8;
 }
 .bwp-row-meta { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #8a8a80; margin-top: var(--hf-s-xxs); }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   bwp-row-name 原为内联 :style color（内联优先级压过选择器），改传 --bwp-row-src；
+   base 用 var(--w2-bwp-row-name-fg, var(--bwp-row-src, inherit)) 守卫，深底仍取 b.color。 */
+[data-bg="light"] .bwp-row-name { --w2-bwp-row-name-fg: #1a4fb0; }
+[data-bg="light"] .bwp-title,
+[data-bg="light"] .bwp-block-title,
+[data-bg="light"] .bwp-row-value { color: #7a5916; }
+[data-bg="light"] .bwp-badge { color: #b91c1c; }
+[data-bg="light"] .bwp-row-priority { color: rgba(62, 52, 40, 0.9); }
 </style>

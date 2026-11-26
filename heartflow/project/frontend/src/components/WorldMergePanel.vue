@@ -271,4 +271,9 @@ function strategyLabel(s: MergeStrategy): string {
 .wmp-rollback { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .wmp-rollback-type { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(107, 159, 196, 0.16); color: #a8c8e0; font-size: var(--hf-f-xs); white-space: nowrap; }
 .wmp-rollback-desc { flex: 1; color: #e0d4ba; }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   #d9c390 金 → #7a5916；#a6a096 浅灰 → 暖墨。 */
+[data-bg="light"] .wmp-badge { color: #7a5916; }
+[data-bg="light"] .wmp-empty { color: rgba(62, 52, 40, 0.9); }
 </style>

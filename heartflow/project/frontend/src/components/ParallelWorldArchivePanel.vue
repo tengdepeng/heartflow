@@ -225,4 +225,18 @@ const healthDims: { key: 'breadth' | 'depth' | 'continuity'; label: string }[] =
 @media (max-width: 480px) {
   .pwap-grid { grid-template-columns: 1fr; }
 }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   浅底实测 30 条失败：浅色字/低 α 语义色压浅卡 < 4.5；按色相压明度保语义。
+   金色系 → #7a5916，绿系 → #1f6b42，其余暖墨 → rgba(62,52,40,0.9)。 */
+[data-bg="light"] .pwap-health-num,
+[data-bg="light"] .pwap-depth-text { color: #1f6b42; }
+[data-bg="light"] .pwap-health-label { color: #1f6b42; }
+[data-bg="light"] .pwap-stat-num,
+[data-bg="light"] .pwap-rhythm-num,
+[data-bg="light"] .pwap-dim-value,
+[data-bg="light"] .pwap-block-title { color: #7a5916; }
+[data-bg="light"] .pwap-stat-label,
+[data-bg="light"] .pwap-rhythm-label,
+[data-bg="light"] .pwap-dim-label { color: rgba(62, 52, 40, 0.9); }
 </style>

@@ -607,4 +607,17 @@ function fmtDate(iso: string) {
   font-size: var(--hf-f-micro);
   opacity: 0.5;
 }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   opacity 稀释型（opTotal 0.5~0.6）换色无效：浅底给深墨色并抬 opacity 到 0.8。
+   #e0a96d 橙金作文字 → #7a5916 保色相压明度。 */
+[data-bg="light"] .btl-sub,
+[data-bg="light"] .btl-stat span,
+[data-bg="light"] .btl-empty,
+[data-bg="light"] .btl-compare-vs,
+[data-bg="light"] .btl-evo-meta {
+  color: rgba(31, 27, 22, 0.9);
+  opacity: 0.8;
+}
+[data-bg="light"] .btl-evo-level-label { color: #7a5916; }
 </style>

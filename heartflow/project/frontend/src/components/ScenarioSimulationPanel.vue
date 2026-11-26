@@ -364,4 +364,12 @@ function bestOf(analysisId: string) {
 .ssp-row { display: flex; align-items: center; justify-content: space-between; padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .ssp-row-label { color: #e8ddc8; }
 .ssp-row-count { color: #8a8a80; }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   #d9c390/#f0d9a8 金 → #7a5916；#c9bea6/#a6a096 浅灰 → 暖墨。
+   注意本 ssp-* 属 ScenarioSimulationPanel，与 guard 路由 SoundScenePanel 的同名前缀无关。 */
+[data-bg="light"] .ssp-badge,
+[data-bg="light"] .ssp-tab.active { color: #7a5916; }
+[data-bg="light"] .ssp-tab,
+[data-bg="light"] .ssp-empty { color: rgba(62, 52, 40, 0.9); }
 </style>

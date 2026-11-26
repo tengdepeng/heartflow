@@ -403,4 +403,15 @@ function fmtDate(iso: string) {
   font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   opacity 稀释型（0.55~0.6）浅底给深墨色 + opacity:0.8；#e0a96d → #7a5916。 */
+[data-bg="light"] .bmp-sub,
+[data-bg="light"] .bmp-stat span,
+[data-bg="light"] .bmp-branch-meta,
+[data-bg="light"] .bmp-empty {
+  color: rgba(31, 27, 22, 0.9);
+  opacity: 0.8;
+}
+[data-bg="light"] .bmp-branch-active { color: #7a5916; }
 </style>

@@ -243,4 +243,9 @@ function branchName(id: string): string {
 .ssy-event-status.st-pending, .ssy-event-status.st-in_progress { background: rgba(195, 159, 106, 0.16); color: #d9c390; }
 .ssy-event-status.st-cancelled { background: rgba(138, 154, 122, 0.1); color: #8a8a80; }
 .ssy-event-desc { flex: 1; color: #e0d4ba; }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   #d9c390 金 → #7a5916；#a6a096 浅灰 → 暖墨。 */
+[data-bg="light"] .ssy-badge { color: #7a5916; }
+[data-bg="light"] .ssy-empty { color: rgba(62, 52, 40, 0.9); }
 </style>

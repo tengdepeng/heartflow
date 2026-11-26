@@ -535,4 +535,13 @@ function runPredict() {
   font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   opacity 稀释型（0.6）浅底给深墨色 + opacity:0.8。 */
+[data-bg="light"] .bvp-sub,
+[data-bg="light"] .bvp-stat span,
+[data-bg="light"] .bvp-empty {
+  color: rgba(31, 27, 22, 0.9);
+  opacity: 0.8;
+}
 </style>

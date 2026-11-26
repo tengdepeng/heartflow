@@ -1583,4 +1583,12 @@ section {
    kicker 走全局 .rh-kicker，此处按 .pw 作用域单独接管：深底 8.0:1 / 浅底 8.9:1。 */
 .pw :deep(.rh-kicker) { color: rgba(232, 224, 216, 0.72); }
 [data-bg="light"] .pw :deep(.rh-kicker) { color: rgba(31, 27, 22, 0.82); }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   这三条 class 真源在本文件（scope map 曾误挂 EmptyState.vue）。
+   --text-dim 在浅底解析为 rgba(232,213,192,.45) ⇒ 1.05~1.09，改暖墨；
+   pw-hint 叠加 opacity:.78 属稀释型，浅底给深墨色 + opacity:.8。 */
+[data-bg="light"] .pw-branch-stat-label,
+[data-bg="light"] .pw-overview-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .pw-hint { color: rgba(31, 27, 22, 0.9); opacity: 0.8; }
 </style>

@@ -234,4 +234,9 @@ function sevClass(sev: number): string {
 .wcp-report-row { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); align-items: center; padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); }
 .wcp-report-label { color: #d9c390; white-space: nowrap; }
 .wcp-report-pair { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(195, 159, 106, 0.1); color: #e0d4ba; font-size: var(--hf-f-xs); }
+
+/* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
+   #d9c390 金 → #7a5916；#a6a096 浅灰 → 暖墨。 */
+[data-bg="light"] .wcp-badge { color: #7a5916; }
+[data-bg="light"] .wcp-empty { color: rgba(62, 52, 40, 0.9); }
 </style>
