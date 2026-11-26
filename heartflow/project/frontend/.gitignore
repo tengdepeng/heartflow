@@ -18,6 +18,7 @@ dist-vc-css/
 dist-hf9-base/
 dist-hf9-opt/
 dist-gov/
+dist-pf/
 *.local
 .output/
 coverage/

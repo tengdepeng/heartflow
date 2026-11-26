@@ -185,7 +185,7 @@ main.ts → App.vue
 |---|---|
 | `PerfGovernor`（降 DPR/阴影） | ✅ **已接线**：`useHomeReplicaProceduralScene` 的 rAF 循环；KV `perf:adaptive-governor` 默认开可关；A/B 实测 canvas backing store **728→582→473**、FPS **8→15**（详见总报告 4.5） |
 | `useAdaptiveQuality.dprCap` | ⚠️ **原报告误判**：`git blame` 证明 HomeSpace/VisualizationStudio 的静态 DPR 上限自初始提交 `4dc2157d` 就存在，从未「无消费方」；本次未改 |
-| `routePrefetch`（空闲预取 12 个高频房间） | **默认关闭**（`perf:route-prefetch` 默认 false） |
+| `routePrefetch`（空闲预取 12 个高频房间） | ✅ **已默认开启**（2026-11-26 生产 A/B 推翻旧 dev 结论）：首进房间 med **1717→1092ms（−36%）**；分片下载从导航时 14.3s 前置到空闲期 5.9~7.6s；首屏 FCP/TBT 无恶化。KV `perf:route-prefetch=false` 可关 |
 
 `routePrefetch.ts` 注释自述：「经 A/B 实测未能消除首进卡顿（首进卡顿源于 dev 编译产物 / 渲染管线，非懒加载分片本身）」。
 **这个结论的口径有问题**——A/B 是在 **dev 模式**做的，而生产模式下 4G 网络下 chunk 下载本身就是大头。
@@ -223,7 +223,7 @@ main.ts → App.vue
 | **4** | **共享 CSS 去重**（`<style scoped src>` → 拆成「全局一次 + 组件只留差异化部分」，或用 CSS 变量/组合类替代重复规则） | 根因 5 | 单路由 CSS **963KB → 约 60KB** |
 | **5** | **Web 端存储引入 IndexedDB**（异步、不阻塞主线程）+ 写去抖 + 保留缓存 | 根因 3 | 交互卡顿 **−100~200ms/次** |
 | **6** | **补 `build.rollupOptions.manualChunks`**（vendor:vue / vendor:three / vendor:pdf 分离） | 根因 4 | 长期缓存命中提升，避免整包失效 |
-| **7** | **接线 `routePrefetch`**（默认开），但**必须先在生产构建下重做 A/B** | 根因 6 | 首进房间分片下载前置 |
+| **7** | ~~接线 `routePrefetch`（默认开）+ 先在生产构建重做 A/B~~ ✅ **已实施**（2026-11-26，见报告第九节 / 总报告 4.6） | 根因 6 | 首进房间 med **1717→1092ms（−36%，n=9 合并）** |
 | **8** | ~~接线 `PerfGovernor` / `dprCap`~~ ✅ **已实施**（2026-11-26，见总报告 4.5；其中 `dprCap` 部分为原报告误判） | 根因 6 | 弱机 3D 路由：canvas backing store **728→582→473**、FPS **8→15**（KV 关闭时恒定 728） |
 | **9** | **首屏骨架 + 关键 CSS 内联**（entry CSS 275KB → 只内联首屏所需） | 根因 4 | LCP **−0.3~0.6s** |
 | **10** | ~~把 `getAdvisors` 类模块级存储读取统一改为惰性~~ **已撤销**：该归因经复测证伪（getter 命中缓存不 parse），无需改动 | 勘误 | 零行为变化 |
@@ -362,3 +362,26 @@ NODE_OPTIONS="--max-old-space-size=8192" npx vitest run src/engine/storage.test.
 - 验证：`vue-tsc EXIT=0`；`perf-governor.test.ts` + `useHomeReplicaProceduralScene.test.ts` **9/9 通过**。
 - 诚实边界：SwiftShader 软件渲染下绝对值偏悲观；本项只改善 3D 弱机路由，全路由稳态 FPS 与 TBT 未系统改善。
 - 原始 A/B 数据：`audit/_perf_governor_ab.json`（探针 `audit/_perf_governor_ab.mjs` 留盘不入库）。
+
+---
+
+## 九、routePrefetch 生产构建 A/B（2026-11-26）
+
+- **旧结论证伪**：原「预取无效」来自 dev 模式；生产构建 + 4G 下分片下载是首进房间的大头。
+- 口径：生产构建 / 390×844 / DPR3 / CPU 4× / 4G(4Mbps, RTT100ms) / gzip；
+  三轮交替顺序 × 每态 3 次独立新页，KV 三态（关/开/源码默认）共 27 次导航。
+
+| 指标（合并 n=9/态） | KV=`false` | KV=`true`（及源码默认） |
+|---|---:|---:|
+| 首进房间耗时中位数 | 1717 ms | **1092 ms（−36%）** |
+| Timeline chunk 下载时点 | 导航时 ~14.3 s | **空闲期 5.9~7.6 s** |
+| 首屏 FCP 中位数 | 652~684 ms | 636~708 ms（噪声内） |
+| 首屏 TBT 中位数（三轮） | 1248 / 1350 / 1826 | 1215 / 1344 / 1386（同轮均不高于关） |
+| 预取成功分片 / 运行时错误 | 0 / 0 | 6~10 / 0 |
+
+- **诚实边界**：预取不省字节（Timeline chunk 仍 51.9KB gzip），只是把下载从导航时挪到空闲期；
+  12s 窗口内完成 6~10/11 个分片（高频优先，Timeline 三轮均在前两位被预取）；
+  首屏 TBT 在单轮默认态出现 1676/1697ms 偏值，交替顺序复验证明为负载噪声
+  （默认态先跑时 TBT 1697 < 同轮关 1826）。
+- 验证：默认态（不写 KV）三轮均观测到 6~9 个分片被预取 ⇒ 默认开生效；`vue-tsc EXIT=0`。
+- 原始数据 `audit/_route_prefetch_ab{,2,3}.json`，探针留盘不入库。

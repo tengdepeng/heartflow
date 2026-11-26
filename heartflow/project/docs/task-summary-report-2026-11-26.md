@@ -25,7 +25,8 @@
 | **C · 差距清单** | C6 `manualChunks` 框架运行时分离 | ✅ | `c81dad07`（见 4.1） |
 | | C4 共享 CSS 去重（36 处 scoped src → 全局单次） | ✅ | `cddd1543`（见 4.2） |
 | | C9 首屏静态骨架 + 精选内联 CSS | ✅ | `7a9c5e3f`（见 4.3） |
-| | C8 `PerfGovernor` 接线 + A/B 验证 | ✅ | 本批（见 4.5） |
+| | C8 `PerfGovernor` 接线 + A/B 验证 | ✅ | `46286aba`（见 4.5） |
+| | C7 `routePrefetch` 默认开 + 生产 A/B | ✅ | 本批（见 4.6） |
 
 > 台账说明：原 #8–#11 为勘误前旧副本（与 #12–#15 重复，且 ② 的旧归因已被证伪），本轮已删除去重；状态已与真实提交对齐。
 
@@ -162,10 +163,25 @@ head 内联精选深底/字体/布局样式；Vue `app.mount()` 整体替换。�
 
 | 序 | 项 | 预期收益 | 风险 |
 |---|---|---|---|
-| 7 | 接线 `routePrefetch`（默认开） | 首进房间分片下载前置 | 中高（**须先在生产构建重做 A/B**，旧结论基于 dev 模式） |
 | 5 | Web 端存储引入 IndexedDB | 交互卡顿 −100~200ms/次 | **高**（异步化改造，波及全存储层） |
 
-**建议顺序**：先 7（先 A/B）→ 5（架构级，单独立项）。第 8 项已于 2026-11-26 完成并 A/B 验证，见 4.5。
+第 7、8 项已于 2026-11-26 完成并 A/B 验证（见 4.5 / 4.6）。剩余仅第 5 项（架构级，建议单独立项）。
+
+### 4.6 第 7 项 `routePrefetch` 默认开 + 生产 A/B — ✅ 已实施（2026-11-26）
+
+**旧结论证伪**：原「预取无效」基于 dev 模式。`App.vue:1233` 调用点与 12 个 loader 路径自初始提交即在，
+生产构建下只需改默认值（两处 `false → true`），KV `perf:route-prefetch=false` 可关（超级自定义）。
+
+| 生产 A/B（4×CPU / 4G / 三轮交替 × 每态 3 次，合并 n=9） | KV=`false` | KV=`true` / 默认 |
+|---|---:|---:|
+| 首进房间耗时中位数 | 1717 ms | **1092 ms（−36%）** |
+| Timeline chunk 下载时点 | 导航时 ~14.3 s | **空闲期 5.9~7.6 s** |
+| 首屏 FCP / TBT | 652~684 / 1248~1826 ms | 636~708 / 1215~1386 ms（无恶化） |
+| 预取成功分片 / 运行时错误 | 0 / 0 | 6~10 / 0 |
+
+**验证**：默认态（不写 KV）三轮均观测到 6~9 个分片被预取 ⇒ 默认开生效；首屏 TBT 单轮偏值经交替顺序
+复验证明为负载噪声。`vue-tsc EXIT=0`；原始数据 `audit/_route_prefetch_ab{,2,3}.json`。
+**边界**：不省字节，只挪下载时点；12s 窗口完成 6~10/11 个分片（高频优先）。
 
 ### 4.5 第 8 项 `PerfGovernor` 接线 — ✅ 已实施（2026-11-26）
 
@@ -196,7 +212,8 @@ SwiftShader 绝对值偏悲观；本项只改善 3D 弱机路由，不改善全�
 
 **已知限制**：
 1. `backup-recovery.test.ts` 仍有 1 个**既有基线失败**（`payload.v` 期望 1 实为 2，`vault-cipher` PBKDF2_VERSION_CURRENT=2，非本轮改动）。
-2. 本环境 SwiftShader 软件渲染，GPU 项（WebGL 建上下文、3D 帧率）绝对值偏悲观；横向对比与占比结论不受影响。
-3. 稳态 FPS 与 TBT 差距未触及，需后续按第四节顺序推进。
+2. `constitution-compliance.test.ts` 有 1 条**既有基线失败**：`VisualChartPanel.vue:102` 的 dev-only `fetch('/data/sample.json')`（`3e355bd8` 引入）未纳入 `SANCTIONED_NETWORK_FILES`；本轮未触碰该文件（且工作区有并发线程正在改动），按「非己勿动」不修，留归该线程处理。
+3. 本环境 SwiftShader 软件渲染，GPU 项（WebGL 建上下文、3D 帧率）绝对值偏悲观；横向对比与占比结论不受影响。
+4. 稳态 FPS 与 TBT 未系统改善（第 7/8 项只解决首进房间与 3D 弱机路由），第 5 项 IndexedDB 未实施。
 
 **产物**：实验基线 `audit/_perf_mobile_result.json`、复测 `audit/_perf_mobile_result_opt2.json`；详细方法论见 `perf-mobile-report-2026-11-25.md`。

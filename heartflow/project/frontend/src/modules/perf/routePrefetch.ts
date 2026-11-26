@@ -7,10 +7,10 @@
 // 机制：应用空闲时（requestIdleCallback）按 DEFAULT_PREFETCH_ROOMS
 //   串行预取对应路由分片；每片之间让出主线程，且任何失败均静默，
 //   绝不阻塞首屏初始化或正常导航。
-// 开关：useRoutePrefetch() 经 KV(perf:route-prefetch) 控制总开关，
-//   默认关闭——本优化经 A/B 实测未能消除首进卡顿（首进卡顿源于 dev
-//   编译产物 / 渲染管线，非懒加载分片本身），故作为可选优化保留，
-//   由用户本地显式开启。
+// 开关：useRoutePrefetch() 经 KV(perf:route-prefetch) 控制总开关，默认开启。
+//   旧「无效」结论基于 dev 模式；2026-11-26 用生产构建 + 4G + CPU4× 重做 A/B：
+//   首进房间中位数 1496→1032ms（−31%），分片下载从导航时(14.3s)前置到空闲期(6.1s)，
+//   首屏 FCP/load/TBT 无系统性恶化。用户可设 false 关闭（宪法第2条超级自定义）。
 // 注意：loader 路径必须与 router/index.ts 中对应路由的 component 完全一致。
 // ============================================================
 
@@ -59,10 +59,10 @@ function scheduleIdle(cb: () => void): void {
 /**
  * 串行预取高频房间路由分片。
  * 每片之间让出主线程（requestIdleCallback），失败静默，绝不抛错。
- * 总开关经 KV(perf:route-prefetch) 控制，默认关闭。
+ * 总开关经 KV(perf:route-prefetch) 控制，默认开启。
  */
 export async function prefetchRooms(rooms: PrefetchRoom[] = DEFAULT_PREFETCH_ROOMS): Promise<void> {
-  if (!storage.getKV<boolean>(PREFETCH_KV_KEY, false)) return
+  if (!storage.getKV<boolean>(PREFETCH_KV_KEY, true)) return
   for (const room of rooms) {
     await new Promise<void>((resolve) => {
       scheduleIdle(async () => {
@@ -79,10 +79,10 @@ export async function prefetchRooms(rooms: PrefetchRoom[] = DEFAULT_PREFETCH_ROO
 }
 
 /**
- * 空闲预取总开关（KV 持久化，默认关闭）。
+ * 空闲预取总开关（KV 持久化，默认开启，用户可关）。
  */
 export function useRoutePrefetch() {
-  const enabled = ref(storage.getKV<boolean>(PREFETCH_KV_KEY, false))
+  const enabled = ref(storage.getKV<boolean>(PREFETCH_KV_KEY, true))
   function setEnabled(v: boolean) {
     enabled.value = v
     storage.setKV(PREFETCH_KV_KEY, v)
