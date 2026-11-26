@@ -18,8 +18,8 @@
 //   - 路由转发到已有 cmd_* 函数，不新写业务逻辑
 // ============================================================
 
-use std::net::{IpAddr, SocketAddr};
-use std::sync::{Arc, Mutex, OnceLock};
+use std::net::SocketAddr;
+use std::sync::{Mutex, OnceLock};
 
 use axum::{
     body::Body,
@@ -27,11 +27,11 @@ use axum::{
     http::{header, HeaderMap, StatusCode},
     middleware::{self, Next},
     response::Response,
-    routing::{get, post, put},
+    routing::{get, post},
     Router,
 };
 use serde::Deserialize;
-use tauri::{AppHandle, Emitter};
+use tauri::AppHandle;
 
 use crate::{backup, graph, index, sense, storage, touchpoints};
 

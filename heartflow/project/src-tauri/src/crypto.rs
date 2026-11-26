@@ -30,7 +30,7 @@ use aes_gcm::{
     Aes256Gcm, Nonce,
 };
 use base64::{engine::general_purpose::STANDARD, Engine as _};
-use pbkdf2::pbkdf2;
+// 实际派生走 pbkdf2::pbkdf2_hmac 全路径，无需导入裸 pbkdf2 函数。
 use rand::RngCore;
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;

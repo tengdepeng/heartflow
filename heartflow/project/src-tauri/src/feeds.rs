@@ -48,7 +48,10 @@ use serde::Deserialize;
 use serde_json::Value;
 use tauri::AppHandle;
 
-use crate::feed_parser::{parse_feed, parse_feed_lenient, Feed, FeedEntry};
+use crate::feed_parser::{parse_feed_lenient, Feed, FeedEntry};
+// parse_feed 仅测试用（生产入口已统一走 parse_feed_lenient）；按 cfg 分离，避免生产构建 unused 警告。
+#[cfg(test)]
+use crate::feed_parser::parse_feed;
 
 // ============================================================
 // 常量
