@@ -202,4 +202,13 @@ function difficultyLabel(d: string) {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm);
   background: var(--bg-card, var(--bg-surface)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer;
 }
+
+/* W2 movement 浅底对比度：深底 base 原样不动，仅浅底覆写压深
+   暖墨低 α(0.4~0.5) → 0.9；金色 #e3c08a → 深金 #7a5916（保色相） */
+[data-bg="light"] .wpp-plan-meta { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wpp-plan-desc { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wpp-block-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wpp-hint { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wpp-tag { color: #7a5916; }
+[data-bg="light"] .wpp-btn { color: #7a5916; }
 </style>

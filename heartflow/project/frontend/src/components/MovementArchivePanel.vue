@@ -417,6 +417,9 @@ const archive = computed(() => {
   margin-top: var(--hf-s-xxs);
 }
 
+/* W2 movement 浅底对比度：深底 base 不动，浅底中性灰徽章 → 暖墨 0.9（保中性语义） */
+[data-bg="light"] .mvap-badge-neutral { color: rgba(62, 52, 40, 0.9); }
+
 @media (max-width: 480px) {
   .mvap-grid {
     grid-template-columns: repeat(2, 1fr);

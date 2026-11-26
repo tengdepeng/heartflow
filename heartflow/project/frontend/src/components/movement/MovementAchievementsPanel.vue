@@ -565,4 +565,12 @@ function createPlan() {
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.3);
 }
+
+/* W2 movement 浅底对比度：深底 base 原样不动，浅底低 α 淡金 → 深紫 rgba(32,20,123,0.9) */
+[data-bg="light"] .map2-sub { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .map2-block-label { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .map2-empty { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .map2-ach-label { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .map2-score-label { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .map2-insight { color: rgba(32, 20, 123, 0.9); }
 </style>

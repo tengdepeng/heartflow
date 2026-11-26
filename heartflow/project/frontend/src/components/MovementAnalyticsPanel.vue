@@ -341,4 +341,8 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
+
+/* W2 movement 浅底对比度：深底 base 不动，浅底浅绿 → 深绿 #1a5c37（保色相） */
+[data-bg="light"] .ma-fitness-num { color: #1a5c37; }
+[data-bg="light"] .ma-rest-ok { color: #1a5c37; }
 </style>

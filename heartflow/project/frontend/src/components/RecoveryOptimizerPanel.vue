@@ -242,4 +242,9 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
 .rop-mix-item.im-light { border-color: rgba(138,154,122,0.35); color: #8a9a7a; }
 .rop-mix-item.im-vigorous { border-color: rgba(196,106,90,0.35); color: #c46a5a; }
 .rop-mix-item.im-extreme { border-color: rgba(196,106,90,0.5); color: #c46a5a; }
+
+/* W2 movement 浅底对比度：深底 base 不动，浅底低 α 金 → 深金 #7a5916（保色相）
+   .rop-empty 为 <p> 的 color 来源（子元素继承），改父即改 p */
+[data-bg="light"] .rop-sub { color: #7a5916; }
+[data-bg="light"] .rop-empty { color: #7a5916; }
 </style>
