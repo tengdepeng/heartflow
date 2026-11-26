@@ -282,7 +282,7 @@ async function handleSave() {
 .section-header-icon {
   font-size: var(--hf-icon-md);
   color: var(--accent-text);
-  opacity: 0.5;
+  opacity: 0.6;
   margin-top: var(--hf-s-xxs);
 }
 
@@ -360,7 +360,7 @@ async function handleSave() {
 .locked-article-number {
   font-size: var(--hf-f-xs);
   color: var(--accent-text);
-  opacity: 0.5;
+  opacity: 0.75;
   letter-spacing: 2px;
   font-family: var(--font-heading-zh);
 }
@@ -394,7 +394,7 @@ async function handleSave() {
   font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: var(--text-secondary);
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 /* ---- 可编辑条款 ---- */
