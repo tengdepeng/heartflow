@@ -149,7 +149,7 @@
             :key="s"
             class="mp-sev"
             :class="{ 'is-on': seSeverity === s }"
-            :style="seSeverity === s ? { borderColor: SEV_META[s].color, color: SEV_META[s].color } : undefined"
+            :style="seSeverity === s ? { borderColor: SEV_META[s].color, '--sev-src': SEV_META[s].color } : undefined"
             type="button"
             @click="seSeverity = s"
           >{{ SEV_META[s].label }}</button>
@@ -661,7 +661,7 @@ function syncReminders() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: transparent;
-  color: inherit;
+  color: var(--w2-mp-sev-fg, var(--sev-src, inherit));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -697,4 +697,10 @@ function syncReminders() {
    .mp-hint 深底 #c8a24a 实测 7.64 达标；浅底 2.18 不达标 ⇒
    沿用 RecoveryPanel 范式复用全局暖金通道，浅底自动翻 #5a4209。 */
 [data-bg="light"] .mp-hint { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 2.18→7.88 */
+/* W2 body 路由：opacity 稀释型（换色无效）提浅底 opacity→0.8；mp-sev 继承青色过亮改深青 */
+[data-bg="light"] .mp-form-hint { opacity: 0.8; } /* 0.5 稀释 3.25→8.67 */
+[data-bg="light"] .mp-se-hint { opacity: 0.8; } /* 0.5 稀释 3.25→8.67 */
+[data-bg="light"] .mp-empty { opacity: 0.8; } /* 0.55 稀释 3.74→8.44 */
+[data-bg="light"] .mp-block-sub { opacity: 0.8; } /* 0.55 稀释 3.77→8.67 */
+[data-bg="light"] .mp-sev { color: #0e5c50; } /* 继承 rgb(90,184,160)=2.28 → 7.52 保青语义 */
 </style>

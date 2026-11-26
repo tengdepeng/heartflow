@@ -245,7 +245,7 @@ function trendHeight(tier: number): string {
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .ring-btn { --w2-ring-btn-fg: #2f5fc0; }
+[data-bg="light"] .ring-btn { --w2-ring-btn-fg: #2a55ad; } /* #2f5fc0=4.33 → #2a55ad=5.08 保蓝语义 */
 
 /* W2 第十批-C（补）：白色继承文本在浅底不可读，浅底改深墨 */
 [data-bg="light"] .feeling-btn { color: var(--text-primary); }

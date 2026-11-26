@@ -147,7 +147,11 @@ function fmtTime(iso: string): string {
 .wp-acu:last-child { margin-bottom: 0; }
 .wp-acu-name { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); display: flex; align-items: baseline; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .wp-acu-pos { font-size: var(--hf-f-xs); opacity: 0.65; font-weight: var(--hf-fw-regular); }
-[data-bg="light"] .wp-acu-pos { opacity: 0.55; } /* W2 第39批浅底锁原值 */
+[data-bg="light"] .wp-acu-pos { opacity: 0.8; } /* 第39批锁 0.55=3.47，提 0.8→7.53 */
+[data-bg="light"] .wp-desc { opacity: 0.8; } /* 0.6 稀释 4.35→8.43 */
+[data-bg="light"] .wp-chip-desc { opacity: 0.8; } /* 0.6 稀释 3.88→6.96 */
+[data-bg="light"] .wp-foot { opacity: 0.8; } /* 0.5 稀释 3.23→8.43 */
+[data-bg="light"] .wp-tea-chip { color: #7a5916; } /* 金 rgb(224,189,110)=1.61 → 5.76 保金语义 */
 .wp-acu-tech { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.7; }
 
 .wp-tea { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }

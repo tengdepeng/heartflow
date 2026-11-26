@@ -1871,4 +1871,6 @@ const recentLogs = computed(() =>
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .bg-hide { --w2-bg-hide-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .ov-value small { opacity: 0.8; } /* 0.6 稀释 4.35→6.01（分/h 单位） */
+/* 注：.bg-phase 是 phase-in/out 呼吸动画中间态（opacity 0→1→0），非静态对比度缺陷，探针假阳性豁免 */
 </style>
