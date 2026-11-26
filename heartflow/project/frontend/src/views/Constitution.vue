@@ -1417,6 +1417,8 @@ function onThresholdChange(e: Event): void {
   margin-bottom: var(--hf-s-md);
   opacity: 0.7;
 }
+/* 浅底：继承暖墨在浅底仅 1.12 ⇒ 改走已翻转全局令牌 */
+[data-bg="light"] .pillar-icon { color: var(--text-primary); }
 
 .pillar-content {
   position: relative;
@@ -1693,7 +1695,8 @@ function onThresholdChange(e: Event): void {
   vertical-align: middle;
   border: 1px solid rgba(64, 192, 128, 0.28);
 }
-[data-bg="light"] .badge-runtime-active { color: #1f7a4d; background: rgba(255, 255, 255, 0.92); }
+/* 浅底：#1f7a4d 在禁用态 op0.7 下仅 2.94 ⇒ 压深至 #0a3d1e(禁用态4.92/启用态11.77) */
+[data-bg="light"] .badge-runtime-active { color: #0a3d1e; background: rgba(255, 255, 255, 0.92); }
 
 .badge-runtime-declarative {
   font-size: var(--hf-f-micro);
@@ -1706,6 +1709,8 @@ function onThresholdChange(e: Event): void {
   vertical-align: middle;
   border: 1px solid rgba(180, 180, 190, 0.22);
 }
+/* 浅底：#9a9aa6 在浅底仅 1.4 ⇒ 压深至 #40383a(5.73) */
+[data-bg="light"] .badge-runtime-declarative { color: #40383a; }
 
 .scroll-item-right {
   display: flex;

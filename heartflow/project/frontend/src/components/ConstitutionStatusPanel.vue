@@ -321,6 +321,10 @@ function onAckAll(): void {
 .summary-card--active .summary-num { color: #5fd99a; }
 .summary-card--idle .summary-num { color: #d4b464; }
 .summary-card--decl .summary-num { color: #9a9aa6; }
+/* 浅底：深底亮金/亮绿/亮灰在浅底 1.59/1.8/2.51 ⇒ 压深保留三态色相语义 */
+[data-bg="light"] .summary-card--active .summary-num { color: #12552e; }
+[data-bg="light"] .summary-card--idle .summary-num { color: #7a5916; }
+[data-bg="light"] .summary-card--decl .summary-num { color: #52525c; }
 
 .summary-label {
   font-size: var(--hf-f-base);
@@ -656,6 +660,11 @@ function onAckAll(): void {
   color: var(--text-secondary);
 }
 .backlog-item.acked .backlog-item-state { color: #5fd99a; }
+
+/* 浅底：section 三件套无 scoped 定义，继承暖墨在浅底仅 1.18 ⇒ 改走已翻转全局令牌 */
+[data-bg="light"] .section-header-icon { color: var(--accent-text); }
+[data-bg="light"] .section-title { color: var(--text-primary); }
+[data-bg="light"] .section-subtitle { color: var(--text-secondary); }
 
 @media (max-width: 639px) {
   .status-summary {

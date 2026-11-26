@@ -143,6 +143,8 @@ watch(
   color: var(--text, #e8e0d4);
   font-weight: var(--hf-fw-medium);
 }
+/* 浅底：fallback #e8e0d4 是深底暖墨，在浅底仅 1.09 ⇒ 改走已翻转的全局令牌 */
+[data-bg="light"] .lv-label { color: var(--text-primary); }
 .lv-var {
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.7);

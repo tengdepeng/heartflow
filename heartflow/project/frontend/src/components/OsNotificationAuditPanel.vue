@@ -175,6 +175,10 @@ function onClear(): void {
 .audit-card--blocked .audit-num { color: #d4b464; }
 .audit-card--delivered .audit-num { color: #5fd99a; }
 .audit-card--failed .audit-num { color: #9a9aa6; }
+/* 浅底：深底亮金/亮绿/亮灰在浅底 1.01/1.12/1.41 ⇒ 压深保留三态色相语义 */
+[data-bg="light"] .audit-card--blocked .audit-num { color: #5a3d08; }
+[data-bg="light"] .audit-card--delivered .audit-num { color: #0e4423; }
+[data-bg="light"] .audit-card--failed .audit-num { color: #40383a; }
 
 /* 列表 */
 .audit-list-wrap {
