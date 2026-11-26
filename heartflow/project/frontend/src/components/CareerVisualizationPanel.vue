@@ -223,6 +223,8 @@ function polyPoints(kind: 'current' | 'target') {
 .cvp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
 .cvp-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
 .cvp-empty-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
+/* 浅底：暖墨 0.5 压白卡仅 1.13 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
+[data-bg="light"] .cvp-empty-text { color: rgba(62, 52, 40, 0.9); }
 
 .cvp-block { display: flex; flex-direction: column; gap: var(--hf-s-md); margin-bottom: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
 .cvp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }

@@ -261,6 +261,8 @@ onMounted(() => {
 .lpp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .lpp-metric b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
 .lpp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
+/* 浅底：暖墨 0.4 压白卡仅 1.11 ⇒ 深墨 0.9 抬到 8.79；深底 base 不动 */
+[data-bg="light"] .lpp-metric span { color: rgba(62, 52, 40, 0.9); }
 
 .lpp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
 .lpp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
@@ -311,7 +313,11 @@ onMounted(() => {
 }
 .lpp-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); }
 .lpp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+/* 浅底：暖墨 0.6 压白卡仅 1.16 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
+[data-bg="light"] .lpp-btn:not(.lpp-btn--ghost):not(.lpp-btn--primary) { color: rgba(62, 52, 40, 0.9); }
 .lpp-btn--ghost { background: transparent; color: rgba(232, 221, 208, 0.6); }
+/* 浅底：ghost 按钮暖墨 0.6 压白卡仅 1.16 ⇒ 深墨 0.9 抬到 8.66 */
+[data-bg="light"] .lpp-btn--ghost { color: rgba(62, 52, 40, 0.9); }
 .lpp-btn--ghost:hover:not(:disabled) { color: rgba(232, 221, 208, 0.85); background: rgba(255,255,255,0.04); }
 .lpp-btn--primary { background: rgba(var(--accent-rgb), 0.16); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 
@@ -338,6 +344,8 @@ onMounted(() => {
 }
 .lpp-chip-x:hover { color: rgba(232, 221, 208, 0.85); }
 .lpp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); margin: 0; }
+/* 浅底：暖墨 0.35 仅 1.09 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
+[data-bg="light"] .lpp-hint { color: rgba(62, 52, 40, 0.9); }
 
 .lpp-gaps { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.06); }
 .lpp-gap { display: flex; flex-direction: column; gap: var(--hf-s-xs); }

@@ -1779,17 +1779,17 @@ const skillSummary = computed(() => {
 
 .project-status.completed {
   background: rgba(var(--success-light-rgb), 0.12);
-  color: var(--success-light);
+  color: var(--w2-project-completed-fg, var(--success-light));
 }
 
 .project-status.paused {
   background: rgba(138, 154, 168, 0.12);
-  color: #8a9aa8;
+  color: var(--w2-project-paused-fg, #8a9aa8);
 }
 
 .project-status.planning {
   background: rgba(232, 192, 96, 0.12);
-  color: #e8c060;
+  color: var(--w2-project-planning-fg, #e8c060);
 }
 
 .project-name {
@@ -2457,4 +2457,10 @@ const skillSummary = computed(() => {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .project-status { --w2-project-status-fg: #3c6b34; }
+/* 浅底：三态亮色 2.09/2.53/1.58 ⇒ 压深保色相 5.69/6.75/5.62；深底 fallback 不动 */
+[data-bg="light"] .project-status.completed { --w2-project-completed-fg: #2d6b3a; }
+[data-bg="light"] .project-status.paused { --w2-project-paused-fg: #52525c; }
+[data-bg="light"] .project-status.planning { --w2-project-planning-fg: #7a5916; }
+/* 浅底：orn-diamond glyph op0.4 仅 1.89 ⇒ 0.85 抬到 4.82（need3） */
+[data-bg="light"] .orn-diamond { opacity: 0.85; }
 </style>

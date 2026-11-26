@@ -202,20 +202,20 @@ refresh()
 .cap-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .cap-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); }
 .cap-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.cap-metric span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); }
+.cap-metric span { font-size: var(--hf-f-micro); color: var(--w2-cap-metric-span-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4)); }
 
 /* W2 第七批：圈层/亲密度/角色构成的块标签原为 rgba(var(--accent-rgb),0.5)
    （b3 迁移漏网），收敛为 --accent-text（深底提亮 / 浅底加深）。 */
 .cap-block { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .cap-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: var(--accent-text); margin-bottom: var(--hf-s-xxs); }
 .cap-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.cap-row-label { width: 72px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap-row-label { width: 72px; font-size: var(--hf-f-xs); color: var(--w2-cap-row-label-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cap-row-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }
 .cap-row-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-3xl) var(--hf-ease-spring); }
 .cap-row-count { width: 26px; text-align: right; font-size: var(--hf-f-xs); color: var(--w2-cap-row-count-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65)); }
 
 .cap-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.cap-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
+.cap-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: var(--w2-cap-insights-li-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6)); }
 .cap-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.85); }
 
 
@@ -224,4 +224,8 @@ refresh()
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .cap-axis-label { --w2-cap-axis-label-fg: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .cap-row-count { --w2-cap-row-count-fg: rgba(62, 52, 40, 0.9); }
+/* 浅底：原 0.4/0.65 alpha 压白卡仅 2.21/4.11 ⇒ 0.9 抬到 8.82/8.66；深底 fallback 不动 */
+[data-bg="light"] .cap-metric span { --w2-cap-metric-span-fg: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .cap-row-label { --w2-cap-row-label-fg: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .cap-insights li { --w2-cap-insights-li-fg: rgba(62, 52, 40, 0.9); }
 </style>

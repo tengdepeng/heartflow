@@ -5,7 +5,7 @@
         <span class="iap-title">⚡ 影响力分析</span>
         <span class="iap-sub">谁在连接里举足轻重，一眼看清网络的脉搏</span>
       </div>
-      <span v-if="health" class="iap-tag" :style="{ color: healthColor(health.healthScore) }">健康度 {{ health.healthScore }}</span>
+      <span v-if="health" class="iap-tag" :style="{ '--iap-tag-src': healthColor(health.healthScore) }">健康度 {{ health.healthScore }}</span>
     </div>
 
     <!-- 空态 -->
@@ -245,7 +245,7 @@ const healthRing = computed(() => {
 .iap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .iap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .iap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
-.iap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); white-space: nowrap; }
+.iap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); white-space: nowrap; color: var(--w2-iap-tag-fg, var(--iap-tag-src)); }
 
 .iap-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
 .iap-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
@@ -306,6 +306,12 @@ const healthRing = computed(() => {
 [data-bg="light"] .iap-sub { color: var(--accent-text, #1a4fb0); }
 [data-bg="light"] .iap-block-label { color: var(--accent-text, #1a4fb0); }
 [data-bg="light"] .iap-rank-idx { color: var(--text-secondary); }
+/* 浅底：暖墨 0.4/0.45 压白卡仅 1.11/1.13 ⇒ 深墨 0.9 抬到 8.79；深底 base 不动 */
+[data-bg="light"] .iap-rank-meta,
+[data-bg="light"] .iap-health-item span,
+[data-bg="light"] .iap-health-ring span { color: rgba(62, 52, 40, 0.9); }
+/* 浅底：内联三态色 2.29 不达标；数字本身已表达健康度，色相非唯一载体 ⇒ 统一深墨 */
+[data-bg="light"] .iap-tag { --w2-iap-tag-fg: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .iap-rank-idx.top { color: #8a6200; }
 [data-bg="light"] .iap-rank-trend.is-rising { color: #3f5a35; }
 [data-bg="light"] .iap-rank-trend.is-declining { color: #8a3a2a; }

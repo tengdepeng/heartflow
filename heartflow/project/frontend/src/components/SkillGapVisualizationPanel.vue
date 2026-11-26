@@ -353,6 +353,8 @@ onMounted(refresh)
 .sgv-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
 .sgv-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
 .sgv-empty-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
+/* 浅底：暖墨 0.5 压白卡仅 1.13 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
+[data-bg="light"] .sgv-empty-text { color: rgba(62, 52, 40, 0.9); }
 
 .sgv-roles { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .sgv-role { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(255,255,255,0.08)); background: rgba(255,255,255,0.02); color: rgba(232,221,208,0.6); font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-lg) var(--hf-ease-base); font-family: inherit; }

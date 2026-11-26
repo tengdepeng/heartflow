@@ -210,6 +210,10 @@ function gapTitle(g: SkillGapDetail): string {
 }
 .trp-run:hover:not(:disabled) { background: rgba(138, 154, 122, 0.25); }
 .trp-run:disabled { opacity: 0.35; cursor: not-allowed; }
+/* 浅底：绿字 2.42/2.55 ⇒ 深墨 0.9 抬到 8.71/7.78；sub 的 op0.5→0.85(5.05)；深底 base 不动 */
+[data-bg="light"] .trp-title,
+[data-bg="light"] .trp-run { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .trp-sub { opacity: 0.85; }
 
 .trp-summary {
   font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(232, 228, 216, 0.75);
