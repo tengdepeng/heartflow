@@ -532,6 +532,7 @@
           触发阈值：命中 ≥
           <input
             class="threshold-input"
+            aria-label="覆盖率标记阈值（命中条数）"
             type="number"
             min="1"
             step="1"

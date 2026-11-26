@@ -10,7 +10,7 @@
       <span class="rhp-block-label">🎯 阅读习惯 · {{ habitSummary.total }}</span>
       <div class="rhp-form">
         <input v-model="habitForm.name" class="rhp-input" placeholder="习惯名称" />
-        <select v-model="habitForm.type" class="rhp-select">
+        <select v-model="habitForm.type" class="rhp-select" aria-label="阅读习惯类型">
           <option v-for="(meta, key) in HABIT_TYPE_META" :key="key" :value="key">{{ meta.icon }} {{ meta.label }}</option>
         </select>
         <button class="rhp-btn rhp-btn-primary" @click="createHabit">创建</button>

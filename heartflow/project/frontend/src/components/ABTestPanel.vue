@@ -35,7 +35,7 @@
       </div>
 
       <div class="abp-create">
-        <select v-model="templateId" class="abp-select">
+        <select v-model="templateId" class="abp-select" aria-label="实验模板">
           <option v-for="t in EXPERIMENT_TEMPLATES" :key="t.id" :value="t.id">{{ t.name }}</option>
         </select>
         <input v-model="newName" class="abp-input" placeholder="实验名称…" />
@@ -84,7 +84,7 @@
     <!-- 分析 -->
     <template v-else-if="tab === 'analysis'">
       <div class="abp-select-row">
-        <select v-model="selectedId" class="abp-select">
+        <select v-model="selectedId" class="abp-select" aria-label="选择要分析的实验">
           <option v-for="exp in experiments" :key="exp.id" :value="exp.id">{{ exp.name }}</option>
         </select>
         <button class="abp-btn" @click="handleAnalyze">显著性检验</button>

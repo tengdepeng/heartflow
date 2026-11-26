@@ -51,7 +51,7 @@
         <h4 class="syc-card-h">添加目标</h4>
         <div class="syc-row">
           <input v-model="newTarget.name" placeholder="名称" class="syc-input" />
-          <select v-model="newTarget.type" class="syc-input">
+          <select v-model="newTarget.type" class="syc-input" aria-label="新目标类型">
             <option value="remote">远端设备</option>
             <option value="local">本地</option>
             <option value="file">文件</option>
