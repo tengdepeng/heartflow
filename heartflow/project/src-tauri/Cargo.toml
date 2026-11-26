@@ -5,6 +5,10 @@ description = "Heartflow 心流工坊桌面端 Rust 后端 · 跨端配对接收
 edition = "2021"
 authors = ["Heartflow"]
 license = "MIT"
+# 主程序入口固定为 heartflow-core：src/bin/wire_vectors.rs 会被 cargo 自动识别为第二个
+# binary，若不限定 default-run，`cargo run`（tauri dev 内部调用）会因多 binary 报
+# "could not determine which binary to run" 而开箱失败。显式指定后 npx tauri dev 直接可用。
+default-run = "heartflow-core"
 
 [lib]
 name = "heartflow_core"
