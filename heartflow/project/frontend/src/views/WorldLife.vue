@@ -336,4 +336,26 @@ onUnmounted(() => {
      原居中布局在窄屏左端会压到 grip，改为左对齐并右移让位。 */
   .breadcrumb-row { justify-content: flex-start; padding-left: calc(120px + env(safe-area-inset-left, 0px)); }
 }
+
+/* W2 world-life 浅底清零：暖墨 rgba(232,221,208,α0.4~0.7) 压浅底 rgb(252,251,249)/rgb(225,223,234)
+   仅 1.01~1.19:1；浅底统一改深墨 rgba(62,52,40,0.9)（实测最低约 6.86:1）。
+   .wl-btn 基色 var(--accent,#d4a574) 在浅底过亮 ⇒ 深金 #7a5916；「⏭ 下一个」同时带 ghost 类，
+   其 α0.6 暖墨由 .wl-btn--ghost 声明，故单独覆写 ghost（本块在末尾，优先级高于 ghost 原声明）。
+   深底 base 全部不动（值守恒）。scope map 把这 25 条全误挂 EmptyState.vue（159 行小组件无这些 class），
+   真源在本文件：grep 类名唯一定义 + 模板原文 text 样本（昼夜/晴天/黎明/⏭ 下一个）三重确认。 */
+[data-bg="light"] .wl-now-label,
+[data-bg="light"] .wl-now-sub,
+[data-bg="light"] .wl-switch-label,
+[data-bg="light"] .wl-phase-label,
+[data-bg="light"] .wl-weather-label,
+[data-bg="light"] .wl-intensity-label,
+[data-bg="light"] .wl-intensity-value { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wl-btn { color: #7a5916; }
+[data-bg="light"] .wl-btn--ghost { color: rgba(62, 52, 40, 0.9); }
+/* 8 条 icon（☀️🌤️☁️🌧️⛈️❄️🌫️）在 gate 探针下另报：.wl-phase/.wl-weather 是 <button>
+   且无 color 声明 ⇒ 取 UA ButtonText（本机实测 rgb(255,255,255)）压浅底 1.04:1。
+   注入 `*{transition:none;animation:none}` 后仍是白 ⇒ 非过渡/动画中间态，是真失败。
+   浅底给按钮显式深墨，icon span 继承即达标；label 自有 color 不受影响。深底 base 不动。 */
+[data-bg="light"] .wl-phase,
+[data-bg="light"] .wl-weather { color: rgba(62, 52, 40, 0.9); }
 </style>
