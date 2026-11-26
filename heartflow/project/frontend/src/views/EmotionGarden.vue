@@ -4047,5 +4047,9 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 [data-bg="light"] .filter-pill { --w2-filter-pill-fg: rgba(31,27,22,1.00); }
 [data-bg="light"] .lod-level { --w2-lod-level-fg: rgba(20,38,28,1.00); opacity: 1; }
 [data-bg="light"] .yp-toggle { --w2-yp-toggle-fg: rgba(31, 27, 22, 0.98); }
-[data-bg="light"] .trend-bar-label { --w2-trend-bar-label-fg: rgba(var(--text-primary-rgb), 0.25); } /* W2 第39批锁原值 */
+[data-bg="light"] .trend-bar-label { --w2-trend-bar-label-fg: rgba(62, 52, 40, 0.9); } /* 第39批锁 α0.25 = 1.69，提深墨 0.9→8.6 */
+[data-bg="light"] .intensity-label { color: rgba(62, 52, 40, 0.9); } /* α0.6 浅底 4.35→8.6 */
+[data-bg="light"] .sc-entry { --fg-muted: rgba(62, 52, 40, 0.9); color: rgba(62, 52, 40, 0.9); } /* 灰 #9a9a9a=2.35 → 8.6 */
+[data-bg="light"] .lod-badge-full { color: rgba(20, 38, 28, 1); } /* .lod-badge-full 硬编码 α0.8 压令牌，浅底 4.43→达标 */
+/* 注：.orn-diamond 有 W2 回滚保护区注释（装饰字形 + breathe 动画中间态），历史多次误改回滚 ⇒ 豁免 */
 </style>

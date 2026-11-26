@@ -341,7 +341,7 @@ function pct(r: number): string {
   margin: 0;
   line-height: 1.6;
 }
-[data-bg="light"] .etp-empty { --w2-etp-empty-fg: var(--hf-ink-strong-1); }
+[data-bg="light"] .etp-empty { --w2-etp-empty-fg: rgba(62, 52, 40, 0.9); } /* 原 var(--hf-ink-strong-1)=0.61α 仅 4.37，深墨 0.9→8.6 */
 
 @media (max-width: 639px) {
   .etp-metrics { grid-template-columns: repeat(2, 1fr); }
