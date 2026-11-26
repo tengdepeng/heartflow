@@ -163,11 +163,13 @@ function runCheck() {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border: none;
   border-radius: calc(var(--radius-lg) * 0.6);
-  background: var(--accent);
+  background: #3b2a8c;
   color: var(--hf-white);
   font-size: var(--hf-f-base);
   cursor: pointer;
 }
+/* 浅底保留原 --accent 紫底(白字 14.51)，深底 --accent 派生亮紫仅 3.99 故 base 单独压深 */
+[data-bg="light"] .cgr-btn-primary { background: var(--accent); }
 .cgr-btn-primary:hover {
   filter: brightness(1.05);
 }

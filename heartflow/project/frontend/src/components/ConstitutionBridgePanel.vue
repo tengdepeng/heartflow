@@ -320,7 +320,7 @@ function barPct(p: number): string {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   font-style: italic;
-  opacity: 0.8;
+  opacity: 0.85;
   margin: 0;
   padding: var(--hf-s-sm) 0;
 }

@@ -1596,8 +1596,15 @@ function onThresholdChange(e: Event): void {
 .scroll-item--disabled .scroll-item-btn,
 .scroll-item--disabled .effect-toggle-label,
 .scroll-item--disabled .effect-toggle-icon,
-.scroll-item--disabled .drag-handle {
+.scroll-item--disabled .drag-handle,
+.scroll-item--disabled .scroll-item-type,
+.scroll-item--disabled .badge-official {
   color: var(--text-primary);
+}
+/* 浅底：var(--text-primary) 经 0.7 稀释后仅 4.36/4.46，改用近黑紫抬到 5.02/5.13 */
+[data-bg="light"] .scroll-item--disabled .scroll-item-type,
+[data-bg="light"] .scroll-item--disabled .badge-official {
+  color: rgb(15, 9, 56);
 }
 
 .scroll-item-left {
@@ -2299,6 +2306,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .effect-summary-text {
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
 }
 
