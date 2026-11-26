@@ -376,17 +376,33 @@ function buildDonutSvg(): string {
   const innerR = DONUT_INNER_R
   const outerR = DONUT_OUTER_R
 
-  // 全零总和：扇区全空（generateRingSectors 守卫 sum===0 返回 []），
-  // 此时不应继续渲染金色描边圆 + 中心 0 + 图例全 0%——既误导又无信息密度。
-  // 改为轻量空态：低透明度虚线描边 + 提示文案，图例隐藏。
-  if (total === 0) {
-    const subMsg = segs.length === 0 ? '无类别数据' : '总和为 0'
-    const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4,3" />`
-    const emptyCenter = `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="16" opacity="0.45" fill="currentColor">无有效数据</text>`
-    const emptySub = `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" opacity="0.35" fill="currentColor">${subMsg}</text>`
-    // dev-only 标记：开发态下显示「sample.json 兜底」提示，让空态与数据态区分开
-    const devTag = import.meta.env.DEV
-      ? `<text x="${cx}" y="${cy + 28}" text-anchor="middle" font-size="8" opacity="0.30" fill="currentColor">dev · sample.json fallback</text>`
+  // sum <= 0 时 generateRingSectors 返回 []，不应继续渲染误导性的 0 数值环影。
+  // 空态视觉策略：描边圆从 0.08→0.22 提升可见度，虚线 4,3→5,4 稍密；
+  // 文案位置对齐正常态（center y=cy-4, sub y=cy+18），保持视觉稳定。
+  // 语义精确化：区分四种空态原因，帮助用户定位问题。
+  if (total <= 0) {
+    let mainMsg = ''
+    let subMsg = ''
+    if (total < 0) {
+      mainMsg = '环影不适用'
+      subMsg = `总和 ${total.toFixed(1)} 为负`
+    } else if (segs.length === 0) {
+      mainMsg = '无有效数据'
+      subMsg = '无类别记录'
+    } else if (segs.every((s) => s.value === 0)) {
+      mainMsg = '无有效数据'
+      subMsg = '类别值全为 0'
+    } else {
+      // 正负值抵消（如 10 + -10 = 0），每个类别单独有值但代数和归零
+      mainMsg = '无有效数据'
+      subMsg = '正负抵消 · 总和为 0'
+    }
+    const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5,4" />`
+    const emptyCenter = `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="16" opacity="0.55" font-weight="500" fill="currentColor">${mainMsg}</text>`
+    const emptySub = `<text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" opacity="0.40" fill="currentColor">${subMsg}</text>`
+    // dev-only 标记：仅在 sample.json 兜底激活时提示
+    const devTag = import.meta.env.DEV && devFallbackItems.value.length > 0
+      ? `<text x="${cx}" y="${cy + 31}" text-anchor="middle" font-size="8" opacity="0.28" fill="currentColor">dev · sample.json</text>`
       : ''
     return `<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="环状图">${emptyOutline}${emptyCenter}${emptySub}${devTag}</svg>`
   }

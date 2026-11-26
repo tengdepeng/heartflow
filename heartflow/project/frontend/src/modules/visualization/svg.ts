@@ -363,7 +363,8 @@ export function generateRingSectors(
 ): { path: string; color: string; startAngle: number; endAngle: number }[] {
   // 先判零/非有限再赋值：旧写法 `|| 1` 在前，使下方 `if (total === 0)` 恒为假（死代码）。
   const sum = data.reduce((s, d) => s + d.value, 0)
-  if (!Number.isFinite(sum) || sum === 0) return []
+  // sum <= 0 包含三种无效场景：值全为 0（无份额）、正负抵消代数和为 0、总和为负（环影占比语义不适用）
+  if (!Number.isFinite(sum) || sum <= 0) return []
   const total = sum
 
   // gap 为相邻扇区之间的角度间隙（度）。旧式 `gap * (data.length / 360)` 令间隙随 n 反向收缩
