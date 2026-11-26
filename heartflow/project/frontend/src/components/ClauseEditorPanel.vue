@@ -384,7 +384,7 @@ function conflictSeverityLabel(s: string): string {
 
 .cep-subtitle {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 /* ---- 统计 ---- */
@@ -417,7 +417,7 @@ function conflictSeverityLabel(s: string): string {
   display: block;
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .cep-health.h-healthy { color: #8a9a7a; }
@@ -437,7 +437,7 @@ function conflictSeverityLabel(s: string): string {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border: none;
   background: transparent;
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: rgba(var(--text-primary-rgb), 0.6);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -578,7 +578,7 @@ function conflictSeverityLabel(s: string): string {
 
 .cep-chapter-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 /* ---- 条款卡片 ---- */
