@@ -139,4 +139,8 @@ function intensityColor(i: string) { return MOVEMENT_INTENSITY_META[i as keyof t
 .rap-advice { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); }
 .rap-advice-line { margin: 0; font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
 .rap-advice-next { color: rgba(var(--accent-rgb), 0.85); margin-top: var(--hf-s-xs); }
+
+/* W2 movement 残留 rap-tag：深底 base 不动，浅底暖金 #e3c08a → 深金 #7a5916
+   实测 bg rgb(225,223,234)：1.31 → 4.88（≥4.5） */
+[data-bg="light"] .rap-tag { color: #7a5916; }
 </style>
