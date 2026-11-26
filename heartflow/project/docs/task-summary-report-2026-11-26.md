@@ -24,7 +24,8 @@
 | | B4 89 路由同口径复测 + 报告勘误 | ✅ | `43e4a4c6`（实验基线 `9ae115a9`） |
 | **C · 差距清单** | C6 `manualChunks` 框架运行时分离 | ✅ | `c81dad07`（见 4.1） |
 | | C4 共享 CSS 去重（36 处 scoped src → 全局单次） | ✅ | `cddd1543`（见 4.2） |
-| | C9 首屏静态骨架 + 精选内联 CSS | ✅ | 本批（见 4.3） |
+| | C9 首屏静态骨架 + 精选内联 CSS | ✅ | `7a9c5e3f`（见 4.3） |
+| | C8 `PerfGovernor` 接线 + A/B 验证 | ✅ | 本批（见 4.5） |
 
 > 台账说明：原 #8–#11 为勘误前旧副本（与 #12–#15 重复，且 ② 的旧归因已被证伪），本轮已删除去重；状态已与真实提交对齐。
 
@@ -161,11 +162,31 @@ head 内联精选深底/字体/布局样式；Vue `app.mount()` 整体替换。�
 
 | 序 | 项 | 预期收益 | 风险 |
 |---|---|---|---|
-| 8 | 接线 `PerfGovernor` / `dprCap` | 3D 路由弱机保帧率 | 中（当前是死代码） |
 | 7 | 接线 `routePrefetch`（默认开） | 首进房间分片下载前置 | 中高（**须先在生产构建重做 A/B**，旧结论基于 dev 模式） |
 | 5 | Web 端存储引入 IndexedDB | 交互卡顿 −100~200ms/次 | **高**（异步化改造，波及全存储层） |
 
-**建议顺序**：先 8 → 7（先 A/B）→ 5（架构级，单独立项）。
+**建议顺序**：先 7（先 A/B）→ 5（架构级，单独立项）。第 8 项已于 2026-11-26 完成并 A/B 验证，见 4.5。
+
+### 4.5 第 8 项 `PerfGovernor` 接线 — ✅ 已实施（2026-11-26）
+
+**勘察勘误**：原报告「`dprCap` 无消费方」是误判——`git blame` 证明 HomeSpace/VisualizationStudio
+的静态 DPR 上限自初始提交 `4dc2157d` 就存在。真死代码只有 `PerfGovernor`。
+**接线点选择**：`useHomeRoomScene3D` 是事件驱动渲染（无 rAF），接调控器无 sample 时机；
+唯一具备持续 rAF 循环且同时有 DPR + 阴影双档可降的是 `useHomeReplicaProceduralScene`（HomeReplicaView）。
+
+**实现**：KV `perf:adaptive-governor`（默认 `true`、用户可关）门控；健康帧率下调控器恒返回
+`null`（强机零行为变化）；持续低帧时按 `[1, 0.8, 0.65]` 逐级降 DPR、`[512, 256]` 降阴影图。
+DPR 变化同步 `setPixelRatio` + `resize()`；阴影变化 dispose 旧 map 并置 `needsUpdate`。
+
+| A/B 实测（生产构建 / 4×CPU / DPR3 / 各 24 次采样 × 500ms） | KV=`false` | KV=`true`（默认） |
+|---|---:|---:|
+| `.hr-canvas.width` | 728 恒定 | **728 → 582 → 473**（倍率精确匹配 0.8/0.65） |
+| FPS 中位数 | 8 | **15** |
+| 运行时错误 | 0 | 0 |
+
+**验证**：`vue-tsc EXIT=0`；`perf-governor` + `useHomeReplicaProceduralScene` 单测 **9/9 通过**；
+A/B 原始 JSON `audit/_perf_governor_ab.json`。**边界**：关闭开关时尺寸恒定、零行为变化；
+SwiftShader 绝对值偏悲观；本项只改善 3D 弱机路由，不改善全路由稳态 FPS/TBT。
 
 ---
 

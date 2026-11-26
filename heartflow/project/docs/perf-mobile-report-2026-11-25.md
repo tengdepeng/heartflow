@@ -179,12 +179,12 @@ main.ts → App.vue
 
 数字精确吻合（19×56KB≈1064KB vs 实测 963KB）。⇒ 每次路由切换都要解析几十万字节的样式表并做样式重算。
 
-### 根因 6 · 自适应降级能力全是死代码
+### 根因 6 · 自适应降级能力（2026-11-26 更新：含勘误）
 
 | 能力 | 状态 |
 |---|---|
-| `PerfGovernor`（降 DPR/阴影） | **零消费方** —— 只有自身定义文件 |
-| `useAdaptiveQuality` | 已接 CanvasRoom，但 `dprCap` **无任何消费方** |
+| `PerfGovernor`（降 DPR/阴影） | ✅ **已接线**：`useHomeReplicaProceduralScene` 的 rAF 循环；KV `perf:adaptive-governor` 默认开可关；A/B 实测 canvas backing store **728→582→473**、FPS **8→15**（详见总报告 4.5） |
+| `useAdaptiveQuality.dprCap` | ⚠️ **原报告误判**：`git blame` 证明 HomeSpace/VisualizationStudio 的静态 DPR 上限自初始提交 `4dc2157d` 就存在，从未「无消费方」；本次未改 |
 | `routePrefetch`（空闲预取 12 个高频房间） | **默认关闭**（`perf:route-prefetch` 默认 false） |
 
 `routePrefetch.ts` 注释自述：「经 A/B 实测未能消除首进卡顿（首进卡顿源于 dev 编译产物 / 渲染管线，非懒加载分片本身）」。
@@ -224,7 +224,7 @@ main.ts → App.vue
 | **5** | **Web 端存储引入 IndexedDB**（异步、不阻塞主线程）+ 写去抖 + 保留缓存 | 根因 3 | 交互卡顿 **−100~200ms/次** |
 | **6** | **补 `build.rollupOptions.manualChunks`**（vendor:vue / vendor:three / vendor:pdf 分离） | 根因 4 | 长期缓存命中提升，避免整包失效 |
 | **7** | **接线 `routePrefetch`**（默认开），但**必须先在生产构建下重做 A/B** | 根因 6 | 首进房间分片下载前置 |
-| **8** | **接线 `PerfGovernor` / `dprCap`** | 根因 6 | 3D 路由弱机保帧率 |
+| **8** | ~~接线 `PerfGovernor` / `dprCap`~~ ✅ **已实施**（2026-11-26，见总报告 4.5；其中 `dprCap` 部分为原报告误判） | 根因 6 | 弱机 3D 路由：canvas backing store **728→582→473**、FPS **8→15**（KV 关闭时恒定 728） |
 | **9** | **首屏骨架 + 关键 CSS 内联**（entry CSS 275KB → 只内联首屏所需） | 根因 4 | LCP **−0.3~0.6s** |
 | **10** | ~~把 `getAdvisors` 类模块级存储读取统一改为惰性~~ **已撤销**：该归因经复测证伪（getter 命中缓存不 parse），无需改动 | 勘误 | 零行为变化 |
 
@@ -326,8 +326,9 @@ NODE_PATH="..." node audit/_perf_micro_bench.mjs
 - **首屏传输 −190KB / 堆 −2.4MB**：③ 的收益是确定性的、与路由无关。
 - **写放大**：单元测试证明 23 次写从 23 次整库落盘压到 1 次；此项收益要在真实数据
   积累后的交互中体现，冷启动空库探针看不到。
-- **稳态 FPS 14→13**：本轮未触及，仍是抖音对标 4× 差距的主因；后续应走
-  「PerfGovernor/dprCap 接线 + 共享 CSS 去重 + 3D 路由按需降级」，不在本轮承诺范围。
+- **稳态 FPS 14→13**：本轮（①②③）未触及。后续「共享 CSS 去重」「第 9 项首屏骨架」
+  「PerfGovernor 接线」已于 2026-11-26 陆续完成（见总报告 4.1~4.5），
+  3D 路由弱机 A/B 实测 FPS 8→15；全路由稳态 FPS 仍未系统改善。
 
 ### 7.6 复测命令
 
@@ -344,3 +345,20 @@ NODE_OPTIONS="--max-old-space-size=8192" npx vitest run src/engine/storage.test.
   src/engine/storage/__tests__ --no-file-parallelism
 ```
 原始结果：`audit/_perf_mobile_result.json`（基线）· `audit/_perf_mobile_result_opt2.json`（优化后）。
+
+---
+
+## 八、后续更新（2026-11-26）：第 8 项接线 A/B 实测
+
+- 接线点：`useHomeReplicaProceduralScene.ts` 的持续 rAF 循环（唯一有 DPR + 阴影双档可降的 3D 场景）。
+- 开关：`perf:adaptive-governor`（KV，默认 `true`，用户可设 `false` 关闭）；健康帧率下调控器恒返回 `null`，强机零行为变化。
+- 同口径 4×CPU + DPR3 生产构建 A/B（开关各 24 次采样 × 500ms）：
+
+| KV 开关 | `.hr-canvas.width` | FPS 中位数 | 错误 |
+|---|---|---|---:|
+| `false` | 728 恒定（零降级） | 8 | 0 |
+| `true`（默认） | **728 → 582 → 473**（DPR 1→0.8→0.65，精确匹配倍率） | **15** | 0 |
+
+- 验证：`vue-tsc EXIT=0`；`perf-governor.test.ts` + `useHomeReplicaProceduralScene.test.ts` **9/9 通过**。
+- 诚实边界：SwiftShader 软件渲染下绝对值偏悲观；本项只改善 3D 弱机路由，全路由稳态 FPS 与 TBT 未系统改善。
+- 原始 A/B 数据：`audit/_perf_governor_ab.json`（探针 `audit/_perf_governor_ab.mjs` 留盘不入库）。

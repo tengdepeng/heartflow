@@ -6,6 +6,8 @@
 
 import type { HomeReplicaManifest, HomeReplicaRoomAsset } from './useHomeReplica'
 import type * as THREE from 'three'
+import { PerfGovernor, type PerfSnapshot } from '../world-shell/perf-governor'
+import { storage } from '../../engine/storage'
 import { HOME_ROOMS } from './rooms'
 import {
   buildRoomShell,
@@ -167,6 +169,9 @@ async function addRoomMedia(
   }
 }
 
+/** 自适应画质护栏总开关（KV，默认开）：仅弱机持续低帧时降档，强机零行为变化 */
+const PERF_GOVERNOR_KV = 'perf:adaptive-governor'
+
 export interface ProceduralSceneOptions {
   dprCap?: number
   /** 初始聚焦的房间 ID */
@@ -194,7 +199,8 @@ export async function createProceduralHomeScene(
   const THREE = await import('three')
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.dprCap ?? 2))
+  const baselineDpr = Math.min(window.devicePixelRatio || 1, opts.dprCap ?? 2)
+  renderer.setPixelRatio(baselineDpr)
   renderer.shadowMap.enabled = true
 
   const scene = new THREE.Scene()
@@ -206,6 +212,20 @@ export async function createProceduralHomeScene(
   sun.position.set(20, 30, 20)
   sun.castShadow = true
   scene.add(sun)
+
+  // 自适应画质护栏：健康帧率恒返回 null（零变化）；持续低帧才逐级降 DPR / 阴影。
+  // 用户可通过 KV(perf:adaptive-governor=false) 关闭，回归固定画质。
+  const governor = storage.getKV<boolean>(PERF_GOVERNOR_KV, true)
+    ? new PerfGovernor(baselineDpr, {
+        dpr: [1, 0.8, 0.65],
+        shadow: [512, 256], // three DirectionalLightShadow 默认 512，256 为降级档
+        lowFps: 45,
+        highFps: 57,
+        evalWindowMs: 1500,
+      })
+    : null
+  let currentDpr = baselineDpr
+  let currentShadow = 512
 
   // 地面大平面
   const groundGeo = new THREE.PlaneGeometry(200, 200)
@@ -394,6 +414,22 @@ export async function createProceduralHomeScene(
     camera.updateProjectionMatrix()
   }
 
+  /** 应用护栏快照：DPR 同步 backing store；阴影图 dispose 后由 three 按新尺寸重建 */
+  function applyPerfSnapshot(snap: PerfSnapshot): void {
+    if (snap.dpr !== currentDpr) {
+      currentDpr = snap.dpr
+      renderer.setPixelRatio(currentDpr)
+      resize()
+    }
+    if (snap.shadowMapSize !== null && snap.shadowMapSize !== currentShadow) {
+      currentShadow = snap.shadowMapSize
+      sun.shadow.mapSize.set(currentShadow, currentShadow)
+      sun.shadow.map?.dispose()
+      sun.shadow.map = null
+      renderer.shadowMap.needsUpdate = true
+    }
+  }
+
   // 初始相机位置
   const initialRoom = opts.initialRoomId ?? roomIdsList[0]
   const { pos: initPos, lookAt: initLookAt } = getRoomCameraTarget(initialRoom)
@@ -510,6 +546,11 @@ export async function createProceduralHomeScene(
     const now = performance.now()
     const dt = now - lastTime
     lastTime = now
+
+    if (governor) {
+      const snap = governor.sample(now)
+      if (snap) applyPerfSnapshot(snap)
+    }
 
     // 相机动画
     if (animTarget && animStart && animLookTarget && animStartLook) {
