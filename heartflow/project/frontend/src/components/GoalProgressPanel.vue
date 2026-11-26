@@ -605,4 +605,11 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   font-size: var(--hf-f-xs);
   color: #7a879c;
 }
+/* W2 growth-garden 路由浅底对比度收编（深底 base 逐字节不变）。
+   .gp-panel 是硬编码深蓝玻璃渐变，浅底下合成 rgb(220~245) 浅底；
+   原 #aab6c9/#8a97ad/#7a879c 浅字仅 1.03~3.28 ⇒ 浅底翻深墨。 */
+[data-bg="light"] .gp-panel-sub,
+[data-bg="light"] .gp-hint,
+[data-bg="light"] .gp-tab,
+[data-bg="light"] .gp-tab--active { color: rgba(31, 27, 22, 0.9); }
 </style>

@@ -179,4 +179,12 @@ refresh()
   .gmp-hero { flex-direction: column; align-items: center; }
   .gmp-metrics { width: 100%; }
 }
+/* W2 growth-garden 路由浅底对比度收编（深底 base 逐字节不变）。
+   --hf-ink-warm-200-180-160-rgb 浅底已解析为深暖墨 (59,51,43)，
+   但原 α0.5/0.65 在浅白卡上仅 2.80~4.16 ⇒ 同相色只抬 α 到 0.9。
+   无类名 span/li 靠父选择器 .gmp-ring-inner span / .gmp-metric span / .gmp-insights li 定位。 */
+[data-bg="light"] .gmp-sub,
+[data-bg="light"] .gmp-ring-inner span,
+[data-bg="light"] .gmp-metric span,
+[data-bg="light"] .gmp-insights li { color: rgba(59, 51, 43, 0.9); }
 </style>

@@ -556,4 +556,12 @@ function removeWish(id: string) {
     min-width: 100%;
   }
 }
+/* W2 growth-garden 路由浅底对比度收编（深底 base 逐字节不变）。
+   --bg-card-rgb 两主题均硬编码 47,47,51：深底合成 rgb(27~30) 深卡配浅字达标；
+   浅底 rgba(47,47,51,.45) 压白底合成【中灰 rgb(150~156)】——此时浅字仅 ~2.3:1，
+   必须翻不透明深墨：α1.0 实测 5.7~6.1:1（α.45/.4 仅 2.0~2.15）。 */
+[data-bg="light"] .wlp-subtitle,
+[data-bg="light"] .wlp-stat-label,
+[data-bg="light"] .wlp-picker-hint,
+[data-bg="light"] .wlp-empty { color: rgba(31, 27, 22, 1); }
 </style>
