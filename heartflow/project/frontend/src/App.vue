@@ -1730,6 +1730,14 @@ watch(() => nav.currentRoomId.value, () => {
 
 <style>
 /* 全局样式已迁移至 assets/design-tokens.css 和 assets/animations.css */
+
+/* W2 浅底根因修复：body 基础文字色继承自 :root 的 --text-primary（深底暖墨），
+   而全站大量面板（body/guard/bag/time-corridor 等 200+ 处）不设 color、纯继承该暖墨，
+   浅底时 derived var 虽翻转 --text-primary，但 body 的 color 计算值仍停留暖墨白字。
+   全量 87 路由门控实测：浅底 WCAG 967→443（元素级净修 507 条）。唯一真回归是 rest
+   路由（其根 --text-primary 本就是浅绿墨、背景恒深渐变），已在 Rest.vue 根显式设 color 保护。
+   此处只加浅底覆写：深底零匹配、渲染逐字节不变；显式设 color 的元素不受继承影响。 */
+[data-bg="light"] body { color: var(--text-primary); }
 </style>
 
 <style scoped>

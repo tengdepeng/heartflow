@@ -781,6 +781,10 @@ const restTips: RestTip[] = [
   --card-hover-border: rgba(122, 184, 122, 0.2);
   --transition: 0.25s var(--hf-ease-base);
   background: v-bind(seasonBackground);
+  /* Root 自带的 --text-primary 是浅绿墨(#d8e8d8)：本路由背景恒为深渐变，文字应恒浅。
+     显式设 color 让子元素继承本 root 令牌，而非 App.vue 浅底 body 的近墨覆写
+     （否则 rpc-icon 等无 color 元素近墨压深卡 1.29）。深底同值，双主题一致。 */
+  color: var(--text-primary);
 }
 
 :deep(.room-layout) {
