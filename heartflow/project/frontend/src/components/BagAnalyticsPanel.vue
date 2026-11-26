@@ -2,7 +2,7 @@
   <section class="bap">
     <div class="bap-head">
       <span class="bap-title">🧭 技能分析</span>
-      <span v-if="health.healthScore > 0" class="bap-tag" :style="{ color: healthColor(health.healthScore) }">
+      <span v-if="health.healthScore > 0" class="bap-tag" :style="{ '--bap-tag-src': healthColor(health.healthScore) }">
         健康 {{ health.healthScore }} 分
       </span>
       <span v-else class="bap-tag">行囊尚空</span>
@@ -180,6 +180,7 @@ function snapGrowth() {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-md);
+  color: var(--w2-bap-tag-fg, var(--bap-tag-src, inherit));
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent-text);
 }
@@ -353,4 +354,7 @@ function snapGrowth() {
 [data-bg="light"] .bap-empty { --w2-bap-empty-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .bap-pred-label { color: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .bap-pred-val { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-tag { --w2-bap-tag-fg: #7a5916; } /* 内联金 rgb(208,160,90)=1.98 → 深金 5.35 保语义 */
+[data-bg="light"] .bap-ring-inner span,
+[data-bg="light"] .bap-metric span { color: rgba(62, 52, 40, 0.9); } /* α0.85 淡紫 2.6 → 深墨 8.6 */
 </style>

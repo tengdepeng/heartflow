@@ -1667,5 +1667,5 @@ select.bef-input {
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .be-level { color: #876514; }
+[data-bg="light"] .be-level { color: #7a5916; } /* #876514 实测 4.31~4.49 卡门槛，压深到 #7a5916=5.14~5.36 */
 </style>
