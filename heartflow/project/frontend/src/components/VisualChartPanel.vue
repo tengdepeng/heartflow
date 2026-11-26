@@ -92,9 +92,12 @@ const props = defineProps<{ items: SevenDimensionDataItem[] }>()
 // ---- 开发模式空态兜底：当真实数据源为空时，自动 fetch sample.json 让 VCP 可见 ----
 // 仅 import.meta.env.DEV 时启用，生产构建会被 tree-shake 掉
 const devFallbackItems = ref<SevenDimensionDataItem[]>([])
+const _devFetched = ref(false)
 async function tryDevFallback(): Promise<void> {
   if (!import.meta.env.DEV) return
-  if (props.items.length > 0) return
+  if (props.items.length > 0) return          // 有真实数据就不兜底
+  if (_devFetched.value) return                // 已 fetch 过就不重复请求
+  _devFetched.value = true
   try {
     const res = await fetch('/data/sample.json')
     if (res.ok) {
@@ -159,19 +162,27 @@ const SIZE = { width: 640, height: 320, padding: { top: 28, right: 26, bottom: 4
 // 网格线：暖金淡描（默认的 rgba(255,255,255,0.06) 在深色画布上几乎不可见）
 const GRID_COLOR = 'rgba(212, 165, 116, 0.18)'
 
-// ---- 硬编码常量收敛（环影/柱条几何参数） ----
+// ---- 硬编码常量收敛（环影/柱条/折线几何参数） ----
 /** 柱条宽度占槽位宽度的比例 */
 const BAR_WIDTH_RATIO = 0.62
+/** 柱条圆角半径（px） */
+const BAR_RADIUS = 2
 /** 环影内径（像素） */
 const DONUT_INNER_R = 58
 /** 环影外径（像素） */
 const DONUT_OUTER_R = 96
 /** 环影描边圆相对扇区的内外偏移（像素） */
 const DONUT_OUTLINE_OFFSET = 3
+/** 环影扇区描边（暖金同色系低透明度，替代硬深色 #171310 的突兀感） */
+const DONUT_SEG_STROKE = 'rgba(212, 165, 116, 0.25)'
 /** 环影中心整体纵向偏移（略低于几何中心，视觉更稳） */
 const DONUT_CENTER_Y_OFFSET = 10
 /** 环影扇区间隙角度（度） */
 const DONUT_GAP_DEG = 1.2
+/** 折线描边宽度 */
+const LINE_STROKE_WIDTH = 2.2
+/** 折线数据点半径（px） */
+const LINE_DOT_R = 3
 
 const pad = SIZE.padding
 const plotW = SIZE.width - pad.left - pad.right
@@ -297,9 +308,9 @@ function buildCartesianSvg(): string {
     const interpFn = getInterpolator(interp.value)
     const baseY = pad.top + plotH
     const path = interpFn(mapped)
-    body += `<path d="${path}" fill="none" stroke="${PALETTE[0]}" stroke-width="2.2" stroke-linecap="round" />`
+    body += `<path d="${path}" fill="none" stroke="${PALETTE[0]}" stroke-width="${LINE_STROKE_WIDTH}" stroke-linecap="round" />`
     body += `<path d="${generateAreaPath(mapped, baseY, interpFn)}" fill="${PALETTE[0]}" fill-opacity="0.10" />`
-    body += mapped.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="${PALETTE[0]}" />`).join('')
+    body += mapped.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${LINE_DOT_R}" fill="${PALETTE[0]}" />`).join('')
   } else {
     const n = pts.length || 1
     const barW = (plotW / n) * BAR_WIDTH_RATIO
@@ -325,7 +336,7 @@ function buildCartesianSvg(): string {
         // 单系列同色：与图例的单条目一致（彩虹色会暗示分类，而柱条只是同一字段的不同记录）
         // 圆角在远离零线端：正值柱（valY<zeroY）圆角在顶部（默认）、负值柱圆角在底部
         const roundedEnd: 'top' | 'bottom' = valY < zeroY ? 'top' : 'bottom'
-        return { x, y: barY, width: barW, height: h, color: PALETTE[0], radius: 2, roundedEnd }
+        return { x, y: barY, width: barW, height: h, color: PALETTE[0], radius: BAR_RADIUS, roundedEnd }
       })
       .filter((b): b is NonNullable<typeof b> => b !== null)
     body += generateBarRects(bars)
@@ -371,7 +382,7 @@ function buildDonutSvg(): string {
   }
 
   const sectors = generateRingSectors(segs.map((g) => ({ value: g.value, color: g.color })), cx, cy, innerR, outerR, DONUT_GAP_DEG)
-  const arcs = sectors.map((s) => `<path d="${s.path}" fill="${s.color}" stroke="#171310" stroke-width="2" />`).join('')
+  const arcs = sectors.map((s) => `<path d="${s.path}" fill="${s.color}" stroke="${DONUT_SEG_STROKE}" stroke-width="2" />`).join('')
   const outline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.25" stroke-width="1" />`
   // 中心总数字体大小随数值位数自适应，避免长数字挤爆环心
   const totalText = total >= 10 ? Math.round(total).toLocaleString('en-US') : total.toFixed(1)
