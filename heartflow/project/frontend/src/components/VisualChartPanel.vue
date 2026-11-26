@@ -304,12 +304,18 @@ function buildCartesianSvg(): string {
   )
   let body = ''
   let zeroLine = ''
+  let defs = ''
   if (chartType.value === 'line') {
     const interpFn = getInterpolator(interp.value)
     const baseY = pad.top + plotH
     const path = interpFn(mapped)
     body += `<path d="${path}" fill="none" stroke="${PALETTE[0]}" stroke-width="${LINE_STROKE_WIDTH}" stroke-linecap="round" />`
-    body += `<path d="${generateAreaPath(mapped, baseY, interpFn)}" fill="${PALETTE[0]}" fill-opacity="0.10" />`
+    // 折线下方面积：线性渐变（顶部 22% 暖金 → 底部透明），比纯色 fill-opacity=0.10 更有质感
+    defs = `<defs><linearGradient id="vcp-area-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${PALETTE[0]}" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="${PALETTE[0]}" stop-opacity="0.02" />
+    </linearGradient></defs>`
+    body += `<path d="${generateAreaPath(mapped, baseY, interpFn)}" fill="url(#vcp-area-grad)" />`
     body += mapped.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${LINE_DOT_R}" fill="${PALETTE[0]}" />`).join('')
   } else {
     const n = pts.length || 1
@@ -341,7 +347,7 @@ function buildCartesianSvg(): string {
       .filter((b): b is NonNullable<typeof b> => b !== null)
     body += generateBarRects(bars)
   }
-  return `${legendBlock()}<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="${chartType.value === 'line' ? '折线图' : '柱状图'}">${grid}${zeroLine}${ticks}${axis}${body}</svg>`
+  return `${legendBlock()}<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="${chartType.value === 'line' ? '折线图' : '柱状图'}">${defs}${grid}${zeroLine}${ticks}${axis}${body}</svg>`
 }
 
 // ---- 环影（按类别字段归组汇总） ----
@@ -378,7 +384,11 @@ function buildDonutSvg(): string {
     const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4,3" />`
     const emptyCenter = `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="16" opacity="0.45" fill="currentColor">无有效数据</text>`
     const emptySub = `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" opacity="0.35" fill="currentColor">${subMsg}</text>`
-    return `<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="环状图">${emptyOutline}${emptyCenter}${emptySub}</svg>`
+    // dev-only 标记：开发态下显示「sample.json 兜底」提示，让空态与数据态区分开
+    const devTag = import.meta.env.DEV
+      ? `<text x="${cx}" y="${cy + 28}" text-anchor="middle" font-size="8" opacity="0.30" fill="currentColor">dev · sample.json fallback</text>`
+      : ''
+    return `<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="环状图">${emptyOutline}${emptyCenter}${emptySub}${devTag}</svg>`
   }
 
   const sectors = generateRingSectors(segs.map((g) => ({ value: g.value, color: g.color })), cx, cy, innerR, outerR, DONUT_GAP_DEG)
@@ -398,7 +408,8 @@ function donutLegend(): string {
   // 环影此前图例只有类别名，读者无法从图上读出各段分量——补数值与占比
   const labels = segs.map((g) => {
     const pct = total > 0 ? Math.round((g.value / total) * 100) : 0
-    return `${g.key} ${Math.round(g.value)} · ${pct}%`
+    const val = Math.round(g.value).toLocaleString('en-US')
+    return `${g.key} ${val} · ${pct}%`
   })
   // 条目宽度随最长标签自适应，避免长类别名被 SVG viewBox 裁切
   const itemWidth = Math.max(140, 24 + Math.max(0, ...labels.map((l) => l.length)) * 7)
