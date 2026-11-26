@@ -110,6 +110,10 @@ async function openDoc(docId: string) {
 }
 
 async function renderCurrent() {
+  // 关键：currentName 由空变值时才通过 v-if 挂载 canvas/overlay，
+  // 响应式 DOM 更新是异步的；不等待就直接读 ref 会拿到 null 并静默 return，
+  // 导致「PDF 打开了却一片空白、overlay 尺寸 0×0 无法批注」。
+  await nextTick()
   const c = canvasEl.value
   const o = overlayEl.value
   const doc = currentDoc.value
@@ -228,6 +232,14 @@ function onPointerUp() {
 
 function selectAnno(id: string) {
   selectedId.value = id
+}
+
+// 批注元素自身的点击处理：便签模式下点「高亮」应放行冒泡到 overlay 以便在高亮上贴便签；
+// 点「便签」仍拦截（保留 textarea 编辑能力），其余模式一律拦截用于选中。
+function onAnnoPointerDown(e: PointerEvent, a: PdfAnnotation) {
+  if (tool.value === 'note' && a.kind === 'rect') return
+  e.stopPropagation()
+  selectAnno(a.id)
 }
 
 function removeAnno(id: string) {
@@ -358,7 +370,7 @@ nextTick(openFirstIfAny)
               class="pdf-anno"
               :class="[a.kind, { selected: selectedId === a.id }]"
               :style="annoStyle(a)"
-              @pointerdown.stop="selectAnno(a.id)"
+              @pointerdown="onAnnoPointerDown($event, a)"
             >
               <textarea
                 v-if="a.kind === 'note'"
