@@ -302,7 +302,9 @@ import { useStyleStore } from './stores/style'
 import { useConfigStore } from './stores/config'
 import { isImageIcon } from './utils/icon'
 import { useUnlockStore } from './stores/unlock'
-import UnlockGate from './components/safety/UnlockGate.vue'
+// 首屏体积优化：默认不渲染的条件组件改为异步，仅条件满足时才下载+实例化
+// （首屏不请求这些 chunk；v-if=false 时行为零变化）
+const UnlockGate = defineAsyncComponent(() => import('./components/safety/UnlockGate.vue'))
 import { useRoomNavigation } from './composables/useRoomNavigation'
 import { getAllRooms, type RoomNode, type RoomGroup, type RoomSlot, type RoomDomain } from './engine/room-graph'
 import NavTreeNode from './components/NavTreeNode.vue'
@@ -314,8 +316,8 @@ import { useAstrolabe } from './modules/astrolabe'
 import { useLayerSwitch } from './composables/useLayerSwitch'
 import { useGlobalFileDrop } from './composables/useGlobalFileDrop'
 import { safePush } from '@/utils/router-safe'
-import CommandPalette from './components/CommandPalette.vue'
-import RoomAppearancePopover from './components/RoomAppearancePopover.vue'
+const CommandPalette = defineAsyncComponent(() => import('./components/CommandPalette.vue'))
+const RoomAppearancePopover = defineAsyncComponent(() => import('./components/RoomAppearancePopover.vue'))
 import type { CommandItem } from './modules/command-palette/types'
 import { useAppearance } from './modules/customization/useAppearance'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
@@ -331,7 +333,7 @@ import { registerCorePluginRooms, syncPluginRooms } from './modules/plugin/room-
 import CanvasRoom from './modules/canvas/CanvasRoom.vue'
 import SurfaceStage from './modules/canvas/SurfaceStage.vue'
 import NoteLayer from './components/NoteLayer.vue'
-import SolarClockBar from './components/SolarClockBar.vue'
+const SolarClockBar = defineAsyncComponent(() => import('./components/SolarClockBar.vue'))
 import { useEffect } from './modules/constitution/use-effect'
 import MirrorSelf from './components/MirrorSelf.vue'
 import PhotoDiaryDock from './components/PhotoDiaryDock.vue'
@@ -343,7 +345,7 @@ import { clampSidebarFloat } from './modules/customization/floatReanchor'
 import BreathingLayer from './modules/breathing/BreathingLayer.vue'
 import AuraLayer from './modules/aura/AuraLayer.vue'
 import { useAura } from './modules/aura/auraLayer'
-import DesktopWidgetView from './views/DesktopWidgetView.vue'
+const DesktopWidgetView = defineAsyncComponent(() => import('./views/DesktopWidgetView.vue'))
 import { useDesktopWidget } from './modules/desktop-widget'
 import { startWidgetSnapshotSync } from './modules/desktop-widget/sync'
 import ToastContainer from './components/ToastContainer.vue'
