@@ -365,7 +365,10 @@ function donutSegments(): { key: string; value: number; color: string }[] {
     const v = it.values[field.value] ?? 0
     map.set(k, (map.get(k) ?? 0) + v)
   }
-  return [...map.entries()].map(([k, value], i) => ({ key: k, value, color: PALETTE[i % PALETTE.length] }))
+  // 值为 0 的汇总类别在环影上是 0° 空扇区，且占图例位置——过滤掉
+  return [...map.entries()]
+    .filter(([, value]) => value !== 0)
+    .map(([k, value], i) => ({ key: k, value, color: PALETTE[i % PALETTE.length] }))
 }
 
 function buildDonutSvg(): string {
@@ -412,7 +415,9 @@ function buildDonutSvg(): string {
   const outline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.25" stroke-width="1" />`
   // 中心总数字体大小随数值位数自适应，避免长数字挤爆环心
   const totalText = total >= 10 ? Math.round(total).toLocaleString('en-US') : total.toFixed(1)
-  const fontSize = totalText.length > 6 ? 18 : totalText.length > 4 ? 22 : 26
+  // 用实际数字位数而非 totalText.length——toLocaleString 加逗号让字符串长度偏倚（如 "12,345" 长度 7 实际 5 位）
+  const digitCount = String(Math.abs(Math.round(total))).length
+  const fontSize = digitCount > 6 ? 18 : digitCount > 4 ? 22 : 26
   const center = `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="${fontSize}" font-weight="600" fill="currentColor">${totalText}</text>`
   const centerSub = `<text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.55">${fieldLabel(field.value)}</text>`
   return `${legendBlock()}<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="环状图">${outline}${arcs}${center}${centerSub}</svg>`

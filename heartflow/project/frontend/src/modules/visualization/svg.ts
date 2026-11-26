@@ -362,18 +362,20 @@ export function generateRingSectors(
   gap = 0,
 ): { path: string; color: string; startAngle: number; endAngle: number }[] {
   // 先判零/非有限再赋值：旧写法 `|| 1` 在前，使下方 `if (total === 0)` 恒为假（死代码）。
-  const sum = data.reduce((s, d) => s + d.value, 0)
-  // sum <= 0 包含三种无效场景：值全为 0（无份额）、正负抵消代数和为 0、总和为负（环影占比语义不适用）
+  // 过滤掉值为 0 或非有限的项，让调用方不必预先清洗：0 值类别在环影上是 0° 空扇区，无视觉意义。
+  const cleaned = data.filter((d) => Number.isFinite(d.value) && d.value !== 0)
+  const sum = cleaned.reduce((s, d) => s + d.value, 0)
+  // sum <= 0 包含三种无效场景：全零过滤后 cleaned 为空、正负抵消代数和为 0、总和为负（环影占比语义不适用）
   if (!Number.isFinite(sum) || sum <= 0) return []
   const total = sum
 
   // gap 为相邻扇区之间的角度间隙（度）。旧式 `gap * (data.length / 360)` 令间隙随 n 反向收缩
   // （n=2 时 1.2° 仅余 0.0067°），扇区实际紧贴、间隔不可见；单个扇区无相邻扇区，不施加间隙，
   // 整圈交由 generateArcPath 的环分支渲染（而非退化成实心圆盘）。
-  const gapAngle = data.length > 1 ? gap : 0
+  const gapAngle = cleaned.length > 1 ? gap : 0
   let currentAngle = -90 // 从 12 点方向开始
 
-  return data.map(d => {
+  return cleaned.map(d => {
     const sliceAngle = (d.value / total) * 360
     // 间隙不得吞掉整个扇区（n 很大或 gap 过大时），下限归零
     const adjustedSlice = Math.max(0, sliceAngle - gapAngle)

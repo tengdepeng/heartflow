@@ -257,7 +257,7 @@ describe('VisualChartPanel（INCR-413：图表渲染 svg.ts 零消费引擎薄�
   })
 
   it('环影全零时显示轻量空态（暖金描边圆 + 精确原因文案 + 隐藏图例）', async () => {
-    // 所有段值都是 0
+    // 所有段值都是 0 → donutSegments 过滤后 segs=[] → 命中"无类别记录"分支
     const items = [
       makeItem({ id: 'a', values: { value: 0 }, categories: { type: 'a' } }),
       makeItem({ id: 'b', values: { value: 0 }, categories: { type: 'b' } }),
@@ -266,18 +266,17 @@ describe('VisualChartPanel（INCR-413：图表渲染 svg.ts 零消费引擎薄�
     const chips = wrapper.findAll('[data-testid="vcp-charttype"] .vcp-chip')
     await chips[2].trigger('click') // 环影
     const svg = wrapper.get('[data-testid="vcp-svg"]').html()
-    // 全零走空态分支：精确文案「类别值全为 0」（四个原因分支之一）
+    // 过滤掉 0 值后 segs=[]，命中"无类别记录"分支
     expect(svg).toContain('无有效数据')
-    expect(svg).toContain('类别值全为 0')
+    expect(svg).toContain('无类别记录')
     // 空态描边圆：暖金 0.22 透明度 + 1.2 线宽（视觉加强）
     expect(svg).toContain('stroke="#d4a574"')
     expect(svg).toContain('stroke-opacity="0.22"')
     expect(svg).toContain('stroke-dasharray="5,4"')
     // 不应有图例（空态 return 没拼 legendBlock()）
     expect(svg).not.toContain('vcp-legend')
-    // 不应有扇区路径（generateRingSectors sum<=0 返回 []）
+    // 只剩空态描边圆 1 条 path（donutSegments 过滤 + 引擎 cleaned 过滤 → 无扇区 path）
     const sectors = [...svg.matchAll(/<path d="M [\d.]+ [\d.]+ A/g)]
-    // 只剩空态描边圆 1 条 path
     expect(sectors.length).toBe(1)
   })
 
