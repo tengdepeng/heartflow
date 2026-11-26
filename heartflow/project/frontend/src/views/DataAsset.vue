@@ -431,4 +431,19 @@ onMounted(() => {
   .da-two-col { grid-template-columns: 1fr; }
   .da-health { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* W2 data-asset 浅底清零：20 条真源在本文件（scope map 误挂 RoomLayout.vue——本视图渲染在其 slot 内）。
+   按实测 bg 算 gamma ratio：暖墨低 α → 深墨 rgba(62,52,40,0.9)；灰蓝 #94a3b8/灰绿 #8a9a7a
+   → 深墨或同相深绿 #1f6b42；金 var(--warning) → 深金 #7a5916（实测 5.58:1）。深底 base 不动。
+   不碰既有 L336 `[data-bg="light"] .da-ov-label` 覆写。 */
+[data-bg="light"] .da-storage-meta,
+[data-bg="light"] .da-rec-desc,
+[data-bg="light"] .da-export-meta span { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .da-health--empty .da-health-state { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .da-health--healthy .da-health-state,
+[data-bg="light"] .da-ok-icon { color: #1f6b42; }
+[data-bg="light"] .da-ok { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .da-btn { color: #7a5916; }
+[data-bg="light"] .da-btn--ghost { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .da-rec--medium .da-rec-pri { color: #7a5916; }
 </style>
