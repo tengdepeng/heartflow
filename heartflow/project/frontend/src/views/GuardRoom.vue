@@ -45,7 +45,7 @@
         <span class="stat-label">访问次数</span>
       </div>
       <div class="stat-card">
-        <span class="stat-value" :style="{ color: securityLevel.color }">{{ securityScore }}</span>
+        <span class="stat-value" :style="{ '--w2-guard-stat-src': securityLevel.color }">{{ securityScore }}</span>
         <span class="stat-label">安全评分</span>
       </div>
       <div class="stat-card">
@@ -309,4 +309,11 @@ const securityLevel = computed(() => {
   font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
+
+/* W2 guard 路由：安全评分原为内联 color，浅底红字仅 3.63。
+   内联改传 --w2-guard-stat-src，base 取原值（深底零变化），浅底覆写压深。 */
+.stat-value {
+  color: var(--w2-guard-stat-fg, var(--w2-guard-stat-src, rgba(var(--text-primary-rgb), 0.85)));
+}
+[data-bg="light"] .stat-value { --w2-guard-stat-fg: #991515; }
 </style>
