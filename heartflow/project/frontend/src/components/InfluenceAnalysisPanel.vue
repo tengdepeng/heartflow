@@ -244,25 +244,25 @@ const healthRing = computed(() => {
 .iap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .iap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .iap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.iap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.iap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 .iap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); white-space: nowrap; color: var(--w2-iap-tag-fg, var(--iap-tag-src)); }
 
 .iap-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
 .iap-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
-.iap-empty-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
+.iap-empty-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.72); margin: 0; }
 
 .iap-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
-.iap-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
+.iap-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); }
 
 .iap-health { display: flex; align-items: center; gap: var(--hf-s-xl); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .iap-health-ring { width: 84px; height: 84px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
 .iap-health-ring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: rgba(18,14,11,0.9); }
 .iap-health-ring b { position: relative; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: #ecd6b5; }
-.iap-health-ring span { position: relative; font-size: var(--hf-f-micro); color: rgba(232,221,208,0.5); }
+.iap-health-ring span { position: relative; font-size: var(--hf-f-micro); color: rgba(232,221,208,0.72); }
 .iap-health-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); }
 .iap-health-item { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .iap-health-item b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
-.iap-health-item span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.iap-health-item span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.72); }
 
 .iap-rank { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .iap-rank-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all var(--hf-motion-lg) var(--hf-ease-base); }
@@ -280,21 +280,21 @@ const healthRing = computed(() => {
 .iap-rank-score { margin-left: auto; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #ecd6b5; font-variant-numeric: tabular-nums; }
 .iap-rank-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
 .iap-rank-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, rgba(138,154,122,0.5), #8a9a7a); }
-.iap-rank-meta { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
+.iap-rank-meta { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.72); }
 
 .iap-centrality { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--hf-s-sm); }
 .iap-cent-item { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); }
 .iap-cent-item b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
-.iap-cent-item span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); text-align: center; }
+.iap-cent-item span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.72); text-align: center; }
 
 .iap-prop { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); }
 .iap-prop-stat { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); }
 .iap-prop-stat b { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
-.iap-prop-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.iap-prop-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.72); }
 .iap-paths { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-xs); }
-.iap-paths-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
+.iap-paths-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.72); }
 .iap-path { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
-.iap-path-node em { color: rgba(var(--accent-rgb), 0.85); margin: 0 var(--hf-s-xxs); font-style: normal; }
+.iap-path-node em { color: rgba(var(--accent-text-rgb), 0.85); margin: 0 var(--hf-s-xxs); font-style: normal; }
 
 @media (max-width: 639px) {
   .iap { padding: var(--hf-s-md) var(--hf-s-md); }
