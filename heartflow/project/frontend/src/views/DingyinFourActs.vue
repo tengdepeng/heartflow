@@ -419,7 +419,7 @@ onMounted(() => {
 }
 .dingyin-act-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.7);
   margin: 0;
   line-height: 1.4;
   overflow: hidden;
@@ -573,4 +573,6 @@ onMounted(() => {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+/* W2 E•dingyin-act-summary –¨ ±0.45 ‹E• Ò ñ¨ */
+[data-bg="light"] .dingyin-act-summary { color: rgba(62, 52, 40, 0.9); }
 </style>

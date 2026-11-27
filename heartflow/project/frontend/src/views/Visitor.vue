@@ -304,7 +304,7 @@ onMounted(() => {
 .vs-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .vs-ov-card { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .vs-ov-value { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.vs-ov-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); }
+.vs-ov-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
 
 .vs-add { display: flex; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
 .vs-input { flex: 1; min-width: 120px; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
@@ -351,4 +351,6 @@ onMounted(() => {
   .vs-add { flex-direction: column; align-items: stretch; }
   .vs-num { max-width: none; }
 }
+/* W2 E•vs-ov-label –¨ ±0.45 ‹E• 1.13 Ò ñ¨ */
+[data-bg="light"] .vs-ov-label { color: rgba(62, 52, 40, 0.9); }
 </style>

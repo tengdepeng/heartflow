@@ -291,7 +291,7 @@ function removeWish(id: string) {
   display: block;
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .wlp-add-form {
