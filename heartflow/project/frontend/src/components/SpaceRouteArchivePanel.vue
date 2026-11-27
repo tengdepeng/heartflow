@@ -207,7 +207,7 @@ function resetAll(): void {
   letter-spacing: 2px;
   color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.85);
 }
-.spr-sub { display: block; font-size: var(--hf-f-xs); opacity: 0.5; margin-top: var(--hf-s-xs); }
+.spr-sub { display: block; font-size: var(--hf-f-xs); opacity: 0.6; margin-top: var(--hf-s-xs); }
 .spr-actions { display: flex; gap: var(--hf-s-xs); flex-shrink: 0; }
 .spr-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); cursor: pointer; font-size: var(--hf-f-xs);

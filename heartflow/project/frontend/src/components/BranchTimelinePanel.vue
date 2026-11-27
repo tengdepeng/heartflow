@@ -375,7 +375,7 @@ function fmtDate(iso: string) {
 .btl-compare-vs {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  opacity: 0.5;
+  opacity: 0.6;
   flex-shrink: 0;
 }
 
@@ -605,7 +605,7 @@ function fmtDate(iso: string) {
 
 .btl-evo-meta {
   font-size: var(--hf-f-micro);
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 /* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
