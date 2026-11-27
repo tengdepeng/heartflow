@@ -56,6 +56,40 @@ export const BRANCH_PALACE: Readonly<Record<string, number>> = {
   子: 1, 丑: 8, 寅: 8, 卯: 3, 辰: 4, 巳: 4,
   午: 9, 未: 2, 申: 2, 酉: 7, 戌: 6, 亥: 6,
 }
+/** 宫五行（关系量：门/星/干与宫的生克，以宫为「我」） */
+const PALACE_ELEMENT: Readonly<Record<number, string>> = {
+  1: '水', 2: '土', 3: '木', 4: '木', 5: '土', 6: '金', 7: '金', 8: '土', 9: '火',
+}
+/** 天干五行 */
+const STEM_ELEMENT: Readonly<Record<string, string>> = {
+  甲: '木', 乙: '木', 丙: '火', 丁: '火', 戊: '土', 己: '土', 庚: '金', 辛: '金', 壬: '水', 癸: '水',
+}
+/** 八门五行 */
+const GATE_ELEMENT: Readonly<Record<string, string>> = {
+  休门: '水', 生门: '土', 伤门: '木', 杜门: '木', 景门: '火', 死门: '土', 惊门: '金', 开门: '金',
+}
+/** 九星五行 */
+const STAR_ELEMENT: Readonly<Record<string, string>> = {
+  天蓬: '水', 天芮: '土', 天冲: '木', 天辅: '木', 天禽: '土',
+  天心: '金', 天柱: '金', 天任: '土', 天英: '火',
+}
+/** 五行相克（a 克 b） */
+const KE: Readonly<Record<string, string>> = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' }
+/** 天盘干入墓宫（五行墓库口径，三奇六仪同表） */
+const STEM_TOMB_PALACE: Readonly<Record<string, number>> = {
+  甲: 2, 乙: 2, 丙: 6, 丁: 6, 戊: 6, 己: 6, 庚: 8, 辛: 8, 壬: 4, 癸: 4,
+}
+/** 六仪击刑宫（三奇乙丙丁不在表内，恒不击刑） */
+const LIUYI_JIXING_PALACE: Readonly<Record<string, number>> = {
+  戊: 3, 己: 2, 庚: 8, 辛: 9, 壬: 4, 癸: 4,
+}
+/** 驿马：按日支三合取（与时旬无关） */
+const YIMA_BY_DAY_BRANCH: Readonly<Record<string, string>> = {
+  申: '寅', 子: '寅', 辰: '寅', 寅: '申', 午: '申', 戌: '申',
+  亥: '巳', 卯: '巳', 未: '巳', 巳: '亥', 酉: '亥', 丑: '亥',
+}
+const BRANCH_ORDER = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'] as const
+
 /** 六十甲子（取旬首地支用） */
 const JIAZI = [
   '甲子', '乙丑', '丙寅', '丁卯', '戊辰', '己巳', '庚午', '辛未', '壬申', '癸酉',
@@ -79,6 +113,30 @@ const JU_YIN: Record<string, readonly [number, number, number]> = {
   立冬: [7, 4, 1], 小雪: [8, 5, 2], 大雪: [9, 6, 3],
 }
 
+/** 盘面关系量：全部是客观结构事实，不是吉凶断语（吉凶留给调用方） */
+export interface QimenRelations {
+  /** 天盘干与地盘干生克，以天盘为「我」 */
+  heavenEarth: '比和' | '我生' | '生我' | '我克' | '克我' | null
+  /** 天地盘同干即伏吟于此宫（中宫恒排除） */
+  isFuyin: boolean
+  /** 星与所临宫的生克，以宫为「我」 */
+  starPalace: '比和' | '我生' | '生我' | '我克' | '克我' | null
+  /** 门与所临宫的生克，以宫为「我」 */
+  gatePalace: '比和' | '我生' | '生我' | '我克' | '克我' | null
+  /** 门迫：门克宫（以宫为「我」即「克我」） */
+  isGatePo: boolean
+  /** 门制：宫克门（以宫为「我」即「我克」） */
+  isGateZhi: boolean
+  /** 旬空：本宫地支落时旬空亡（中五宫无支恒非空） */
+  isXunkong: boolean
+  /** 驿马临宫（按日支取） */
+  isYima: boolean
+  /** 天盘干入墓于此宫 */
+  heavenStemTomb: boolean
+  /** 六仪击刑（三奇不论） */
+  isJixing: boolean
+}
+
 export interface QimenCell {
   n: number
   name: string
@@ -93,6 +151,18 @@ export interface QimenCell {
   star: string
   gate: string | null
   god: string | null
+  /** 盘面关系量（只呈现结构） */
+  relations: QimenRelations
+}
+
+/** 五行生克关系（self 为「我」）：比和/我生/生我/我克/克我 */
+function elementRelation(self: string, other: string): '比和' | '我生' | '生我' | '我克' | '克我' {
+  if (self === other) return '比和'
+  if (KE[self] === other) return '我克'
+  if (KE[other] === self) return '克我'
+  const SHENG: Readonly<Record<string, string>> = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' }
+  if (SHENG[self] === other) return '我生'
+  return '生我'
 }
 
 export interface QimenChart {
@@ -110,6 +180,10 @@ export interface QimenChart {
   /** 值符星 / 值使门 */
   zhiFu: string
   zhiShi: string
+  /** 时旬空亡二支（落宫见 cells[].relations.isXunkong；中五无支恒非空） */
+  xunkong: { branches: string[]; palaces: number[] }
+  /** 驿马（按日支取，同一日各时辰不变） */
+  yima: { branch: string; palace: number } | null
   cells: QimenCell[]
   notes: string[]
 }
@@ -185,21 +259,58 @@ export function qimenOf(date: Date = new Date()): QimenChart {
     : -(pathIndexOf(zhiFuPalace) - pathIndexOf(branchTarget))
   const godDir = yang ? 1 : -1
 
+  // 关系量所需：时旬空亡落宫（中五无支恒非空）、驿马落宫（按日支）
+  const xunStartBranch = (xunStart % 12)
+  const xunkongBranches = [
+    BRANCH_ORDER[(xunStartBranch + 10) % 12] ?? '戌',
+    BRANCH_ORDER[(xunStartBranch + 11) % 12] ?? '亥',
+  ]
+  const xunkongPalaces = xunkongBranches.map((b) => BRANCH_PALACE[b]).filter((p) => p !== 5)
+  const yimaBranch = YIMA_BY_DAY_BRANCH[day.ganzhi[1] ?? ''] ?? null
+  const yimaPalace = yimaBranch ? BRANCH_PALACE[yimaBranch] : null
+
   const cells: QimenCell[] = QIMEN_PALACES.map(({ n, name, direction, row, col }) => {
     const starSource = rotate(n, -offset)
     const gateSource = EIGHT_PATH[((pathIndexOf(n) - gateSteps) % 8 + 8) % 8] ?? 1
     const godIdx = ((pathIndexOf(n) - pathIndexOf(godTarget)) * godDir % 8 + 8) % 8
+    const earthStem = earth[n] ?? ''
+    const heavenStem = earth[starSource] ?? ''
+    const star = STAR_AT[starSource] ?? ''
+    const gate = n === 5 ? null : GATE_AT[gateSource] ?? null
+    const palaceEl = PALACE_ELEMENT[n] ?? '土'
+    const gatePalace = gate && GATE_ELEMENT[gate]
+      ? elementRelation(palaceEl, GATE_ELEMENT[gate]!)
+      : null
+    const starPalace = star && STAR_ELEMENT[star]
+      ? elementRelation(palaceEl, STAR_ELEMENT[star]!)
+      : null
     return {
       n,
       name,
       direction,
       row,
       col,
-      earthStem: earth[n] ?? '',
-      heavenStem: earth[starSource] ?? '',
-      star: STAR_AT[starSource] ?? '',
-      gate: n === 5 ? null : GATE_AT[gateSource] ?? null,
+      earthStem,
+      heavenStem,
+      star,
+      gate,
       god: n === 5 ? null : GOD_SEQ[godIdx] ?? null,
+      relations: {
+        heavenEarth: STEM_ELEMENT[heavenStem] && STEM_ELEMENT[earthStem]
+          ? elementRelation(STEM_ELEMENT[heavenStem]!, STEM_ELEMENT[earthStem]!)
+          : null,
+        // 中宫天盘干本就取自己地盘干（不参与转盘），恒不报伏吟
+        isFuyin: n !== 5 && !!heavenStem && heavenStem === earthStem,
+        starPalace,
+        gatePalace,
+        // 门迫=门克宫（以宫为「我」即「克我」）；门制=宫克门（「我克」）
+        isGatePo: gatePalace === '克我',
+        isGateZhi: gatePalace === '我克',
+        isXunkong: n !== 5 && xunkongPalaces.includes(n),
+        isYima: yimaPalace !== null && n === yimaPalace,
+        heavenStemTomb: !!heavenStem && STEM_TOMB_PALACE[heavenStem] === n,
+        isJixing: !!earthStem && LIUYI_JIXING_PALACE[earthStem] === n,
+      },
     }
   })
 
@@ -216,12 +327,15 @@ export function qimenOf(date: Date = new Date()): QimenChart {
     xunShou,
     zhiFu,
     zhiShi,
+    xunkong: { branches: xunkongBranches, palaces: xunkongPalaces },
+    yima: yimaBranch && yimaPalace !== null ? { branch: yimaBranch, palace: yimaPalace } : null,
     cells,
     notes: [
       '拆补法排盘：节气起始后第一个甲/己符头为上元，每五日一换元；不处理置闰与超接。',
-      '中宫天禽寄坤二宫参与旋转，中宫本身不列门与神。',
+      '中宫天禽寄坤二宫参与旋转，中宫本身不列门与神；中宫天盘干即地盘干，恒不报伏吟。',
       '九宫按洛书方位显示（上南下北、左东右西）；地支寄宫取未申坤、戌亥乾。',
-      '只呈现传统盘面结构与干支星门神的位置关系，不作吉凶判断与行动建议。',
+      '关系量口径：门迫=门克宫、门制=宫克门；天盘干入墓、地盘干六仪击刑；时旬空亡落宫、驿马按日支取。',
+      '关系量只呈现盘面客观生克与落宫事实，不作吉凶判断与行动建议。',
     ],
   }
 }

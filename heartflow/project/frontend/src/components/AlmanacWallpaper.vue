@@ -11,10 +11,9 @@ import { baziOf } from '../modules/almanac/bazi'
 import { detailOf } from '../modules/almanac/calendar'
 import { todayLunar } from '../modules/almanac/lunar'
 import { solarTermOf } from '../modules/almanac/solar-term'
-import { qimenOf } from '../modules/almanac/qimen'
+import { qimenOf, type QimenCell } from '../modules/almanac/qimen'
 import { liurenOf } from '../modules/almanac/liuren'
 import { liuyaoOf } from '../modules/almanac/liuyao'
-import { dayXunKong } from '../modules/almanac/shensha'
 import { useCalendarAccent } from '../modules/almanac/use-seasonal-accent'
 import { WEATHER_TEMP_KEY } from '../modules/almanac/weather-source'
 import { useWeather, type WeatherType } from '../modules/world-life/weather-system'
@@ -22,6 +21,35 @@ import { useWeather, type WeatherType } from '../modules/world-life/weather-syst
 const ON_KEY = 'hf:almanac:wallpaper-on'
 const on = ref(getKV<boolean>(ON_KEY, false))
 watch(on, (v) => setKV(ON_KEY, v))
+
+/** 信息密度档位（宪法第2条超级自定义：可切档、持久化、零强制；默认 standard = 现状零行为变化） */
+type WallDensity = 'compact' | 'standard' | 'detail'
+const DENSITY_KEY = 'hf:almanac:wallpaper-density'
+const DENSITY_LABEL: Record<WallDensity, string> = { compact: '精简', standard: '标准', detail: '密集' }
+const DENSITY_ORDER: WallDensity[] = ['compact', 'standard', 'detail']
+const storedDensity = getKV<WallDensity>(DENSITY_KEY, 'standard')
+const density = ref<WallDensity>(DENSITY_ORDER.includes(storedDensity) ? storedDensity : 'standard')
+watch(density, (v) => setKV(DENSITY_KEY, v))
+function cycleDensity() {
+  density.value = DENSITY_ORDER[(DENSITY_ORDER.indexOf(density.value) + 1) % DENSITY_ORDER.length] ?? 'standard'
+}
+/** 精简档隐藏术数三盘与扩展注脚；密集档额外显示伏神与奇门关系量 */
+const showDivination = computed(() => density.value !== 'compact')
+const showDetail = computed(() => density.value === 'detail')
+
+/** 奇门关系量角标（密集档，只取有事实的宫） */
+function relationTags(c: QimenCell): string[] {
+  const r = c.relations
+  const tags: string[] = []
+  if (r.isFuyin) tags.push('伏吟')
+  if (r.isGatePo) tags.push('门迫')
+  if (r.isGateZhi) tags.push('门制')
+  if (r.isXunkong) tags.push('空亡')
+  if (r.isYima) tags.push('驿马')
+  if (r.heavenStemTomb) tags.push('入墓')
+  if (r.isJixing) tags.push('击刑')
+  return tags
+}
 
 const now = useNow()
 const weather = useWeather()
@@ -42,8 +70,6 @@ const liuren = computed(() => liurenOf(now.value))
 const liuyao = computed(() => liuyaoOf(now.value))
 /** 传统老黄历要素：复用 detailOf 一次取全（宜忌/冲煞/值神/建除/纳音/宿/七曜），只呈现不判断 */
 const almanac = computed(() => detailOf(now.value))
-/** 旬空（旬首/空亡支） */
-const xunkong = computed(() => dayXunKong(now.value))
 /** 温度：手动/联网源写入 KV，节气推演源无温度则只显示天气名 */
 const temp = computed(() => getKV<number | null>(WEATHER_TEMP_KEY, null))
 const weatherText = computed(() => {
@@ -88,6 +114,7 @@ async function toggleFullscreen() {
           <input v-model="on" type="checkbox" data-test="wpaper-toggle" />
           <span>启用</span>
         </label>
+        <button v-if="on" type="button" class="wpp-btn" data-test="wpaper-density" @click="cycleDensity" :title="'信息密度：' + DENSITY_LABEL[density] + '（点击切换）'">密度·{{ DENSITY_LABEL[density] }}</button>
         <button v-if="on" type="button" class="wpp-btn" data-test="wpaper-full" @click="toggleFullscreen">全屏</button>
       </div>
     </header>
@@ -123,7 +150,7 @@ async function toggleFullscreen() {
       </div>
 
       <!-- 六爻装卦：六亲 / 纳甲 / 六神 / 世应，从上到下六爻 -->
-      <div class="wpp-liuyao" data-test="wpaper-liuyao">
+      <div v-if="showDivination" class="wpp-liuyao" data-test="wpaper-liuyao">
         <div class="wpp-sec-title">六爻 · {{ liuyao.benGua }} → {{ liuyao.bianGua }} <span class="wpp-sec-meta">{{ liuyao.palace }}宫·{{ liuyao.palaceType }} · 第{{ liuyao.movingAt }}爻动</span></div>
         <div class="wpp-yao-list">
           <div
@@ -138,10 +165,15 @@ async function toggleFullscreen() {
             <span v-else-if="y.response" class="wpp-yao-mark">应</span>
           </div>
         </div>
+        <div v-if="showDetail" class="wpp-fushen" data-test="wpaper-fushen">
+          <span v-if="liuyao.hiddenSpirits.length" class="wpp-fushen-label">伏神</span>
+          <span v-for="h in liuyao.hiddenSpirits" :key="h.sixQin" class="wpp-fushen-item" :title="`伏${h.position}爻·飞神${h.flyingGod}·${h.naJia}`">{{ h.sixQin }}<small>伏{{ h.position }}</small></span>
+          <span v-if="!liuyao.hiddenSpirits.length" class="wpp-fushen-none">六亲俱全·无伏神</span>
+        </div>
       </div>
 
       <!-- 大六壬天地盘：月将加时，十二天将围成圈，中心为课式 -->
-      <div class="wpp-liuren" data-test="wpaper-liuren">
+      <div v-if="showDivination" class="wpp-liuren" data-test="wpaper-liuren">
         <div class="wpp-sec-title">大六壬 · {{ liuren.monthGod }}将加{{ liuren.hourBranch }}时 <span class="wpp-sec-meta">{{ liuren.dayNight }}贵 · 旬空{{ liuren.emptyBranches.join('') }}</span></div>
         <div class="wpp-liuren-grid">
           <div
@@ -164,7 +196,7 @@ async function toggleFullscreen() {
         </div>
       </div>
 
-      <div class="wpp-qimen" data-test="wpaper-qimen">
+      <div v-if="showDivination" class="wpp-qimen" data-test="wpaper-qimen">
         <div class="wpp-qimen-title">奇门 · {{ qimen.mode }}{{ qimen.ju }}局·{{ qimen.yuan }} <span class="wpp-sec-meta">值符{{ qimen.zhiFu }} · 值使{{ qimen.zhiShi }}</span></div>
         <div class="wpp-grid">
           <div
@@ -179,12 +211,14 @@ async function toggleFullscreen() {
             </span>
             <span class="wpp-cell-stem">{{ c.heavenStem }}<small>{{ c.earthStem }}</small></span>
             <span class="wpp-cell-sub" :class="{ 'is-key': c.gate === qimen.zhiShi }">{{ c.star }}{{ c.gate ? ' · ' + c.gate : '' }}</span>
+            <span v-if="showDetail && relationTags(c).length" class="wpp-cell-rel" :title="relationTags(c).join(' · ')">{{ relationTags(c).join('/') }}</span>
           </div>
         </div>
         <div class="wpp-qimen-foot" data-test="wpaper-qimen-foot">
           <span>旬首 {{ qimen.xunShou }}</span>
-          <span>空亡 {{ xunkong.branches.join('') }}</span>
-          <span>驿马 {{ maXing }}</span>
+          <span>空亡 {{ qimen.xunkong.branches.join('') }}</span>
+          <span>驿马 {{ qimen.yima?.branch ?? maXing }}</span>
+          <span v-if="showDetail" class="wpp-rel-note" data-test="wpaper-relations">关系量只标客观宫位生克，不判吉凶</span>
         </div>
       </div>
 
@@ -260,6 +294,12 @@ async function toggleFullscreen() {
 .wpp-yao-sixqin { color: var(--wp-accent); }
 .wpp-yao-na { opacity: 0.9; }
 .wpp-yao-god { opacity: 0.6; }
+/* 伏神（密集档）：本卦六亲不全时自本宫纯卦取，一亲一伏 */
+.wpp-fushen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 6px; font-size: 9px; }
+.wpp-fushen-label { color: var(--wp-accent); font-weight: 600; }
+.wpp-fushen-item { opacity: 0.82; }
+.wpp-fushen-item small { font-size: 8px; opacity: 0.6; margin-left: 2px; }
+.wpp-fushen-none { opacity: 0.5; }
 .wpp-yao-mark { font-size: 9px; padding: 0 3px; border: 1px solid var(--wp-accent); border-radius: 3px; }
 .wpp-yao.is-moving { opacity: 1; background: rgba(var(--wp-accent-rgb), 0.10); }
 .wpp-yao.is-moving .wpp-yao-sym { color: var(--wp-accent); }
@@ -298,7 +338,10 @@ async function toggleFullscreen() {
 .wpp-cell-stem small { font-size: 11px; font-weight: 400; opacity: 0.6; margin-left: 3px; }
 .wpp-cell-sub { font-size: 9px; opacity: 0.72; text-align: center; }
 .wpp-cell-sub.is-key { font-weight: 700; opacity: 0.95; }
+/* 关系量角标（密集档）：门迫/门制/空亡/驿马/入墓/击刑/伏吟，只标客观事实 */
+.wpp-cell-rel { font-size: 8px; line-height: 1.15; text-align: center; color: var(--wp-accent); opacity: 0.85; }
 .wpp-qimen-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 7px; font-size: 9px; opacity: 0.7; }
+.wpp-rel-note { flex-basis: 100%; opacity: 0.55; font-size: 8px; }
 
 .wpp-almanac {
   position: relative; margin-top: 14px; padding: 10px 12px;

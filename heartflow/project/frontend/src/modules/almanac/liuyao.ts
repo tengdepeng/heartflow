@@ -130,6 +130,20 @@ export interface LiuyaoYao {
   response: boolean
 }
 
+/** 伏神：本卦六亲不全时，从本宫首卦（八纯卦）同名六亲处取，伏于本卦对应爻位之下 */
+export interface HiddenSpirit {
+  /** 伏于本卦第几爻之下（1..6） */
+  position: number
+  /** 伏神干支（本宫纯卦该爻纳甲） */
+  naJia: string
+  /** 伏神六亲 */
+  sixQin: string
+  /** 伏神五行 */
+  element: string
+  /** 飞神：本卦同爻位的六亲 */
+  flyingGod: string
+}
+
 export interface LiuyaoChart {
   date: Date
   upper: string
@@ -142,7 +156,39 @@ export interface LiuyaoChart {
   /** 卦型：本宫 / 一世…五世 / 游魂 / 归魂 */
   palaceType: string
   yao: LiuyaoYao[]
+  /** 伏神（一亲一伏；六亲俱全则空数组） */
+  hiddenSpirits: HiddenSpirit[]
   notes: string[]
+}
+
+/**
+ * 伏神：本卦六亲不全时，缺的那一路从本宫首卦（八纯卦）同名六亲处取，
+ * 伏于本卦对应爻位之下（飞神＝本卦同爻位六亲）。一亲一伏，不把本宫纯卦同亲多爻全挂上。
+ */
+export function findHiddenSpirits(
+  yao: readonly LiuyaoYao[],
+  palaceInfo: PalaceInfo,
+): HiddenSpirit[] {
+  const pureNa = NA_JIA[palaceInfo.palace]
+  if (!pureNa) return []
+  const present = new Set(yao.map((y) => y.sixQin))
+  const out: HiddenSpirit[] = []
+  const seen = new Set<string>()
+  pureNa.forEach((ganzhi, i) => {
+    const branch = ganzhi[1] ?? '子'
+    const element = BRANCH_ELEMENT[branch] ?? '土'
+    const sixQin = elementRelation(palaceInfo.element, element)
+    if (present.has(sixQin) || seen.has(sixQin)) return
+    seen.add(sixQin)
+    out.push({
+      position: i + 1,
+      naJia: ganzhi,
+      sixQin,
+      element,
+      flyingGod: yao[i]?.sixQin ?? '—',
+    })
+  })
+  return out
 }
 
 /** 时间起卦（梅花易数口径） */
@@ -205,9 +251,11 @@ export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
     upper, lower, benGua, bianGua, movingAt, yao,
     palace: palace.palace,
     palaceType: palace.type,
+    hiddenSpirits: findHiddenSpirits(yao, palace),
     notes: [
       '梅花易数时间起卦：年支序 + 农历月日 + 时支序，余八定卦、余六定动爻。',
       '纳甲：下三爻取用下卦、上三爻取用上卦；六亲以京房八宫卦宫五行为「我」；世应由八宫世卦推衍（本宫/一世~五世/游魂/归魂），与动爻无关。',
+      '伏神：本卦六亲不全时，缺的那一路自本宫八纯卦同名六亲取，一亲一伏；只标结构不判用神吉凶。',
       '只呈现卦象与爻位，不判吉凶、不作行动建议。',
     ],
   }
