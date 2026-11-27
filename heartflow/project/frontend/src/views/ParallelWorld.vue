@@ -698,7 +698,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
 .pw-branch-stat-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: var(--text-dim);
+  color: rgba(232, 213, 192, 0.6);
   margin-top: var(--hf-s-xxs);
   letter-spacing: 0.5px;
 }

@@ -1204,7 +1204,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .ov-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.38);
+  color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
@@ -1219,7 +1219,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .ov-note {
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(var(--text-primary-rgb), 0.28);
+  color: rgba(var(--text-primary-rgb), 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

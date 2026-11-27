@@ -290,7 +290,7 @@ onUnmounted(() => {
 .wl-progress { margin-bottom: var(--hf-s-md); }
 .wl-progress-track { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.06); overflow: hidden; margin-bottom: var(--hf-s-xs); }
 .wl-progress-track i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--accent2), var(--warning)); transition: width var(--hf-motion-xl) var(--hf-ease-base); }
-.wl-progress-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.wl-progress-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
 
 .wl-weathers { display: grid; grid-template-columns: repeat(8, 1fr); gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .wl-weather { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xxs); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); cursor: pointer; transition: all var(--hf-motion-md); }
@@ -300,7 +300,7 @@ onUnmounted(() => {
 .wl-weather-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
 
 .wl-intensity { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.wl-intensity-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
+.wl-intensity-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
 .wl-range { flex: 1; accent-color: var(--warning); }
 .wl-intensity-value { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -348,6 +348,7 @@ onUnmounted(() => {
 [data-bg="light"] .wl-switch-label,
 [data-bg="light"] .wl-phase-label,
 [data-bg="light"] .wl-weather-label,
+[data-bg="light"] .wl-progress-label,
 [data-bg="light"] .wl-intensity-label,
 [data-bg="light"] .wl-intensity-value { color: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .wl-btn { color: #7a5916; }

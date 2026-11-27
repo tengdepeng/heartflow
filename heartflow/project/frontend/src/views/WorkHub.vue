@@ -689,7 +689,7 @@ function removeBreak(id: string) {
 }
 .stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 /* ---- 选项卡 ---- */
@@ -963,4 +963,6 @@ section h3 {
 }
 
 /* ---- 空状态（已迁共享 EmptyState，原 .wh-empty/.wh-empty-icon/.wh-empty-title/.wh-empty-hint 死 CSS 删除） ---- */
+/* W2 E�stat-label -pa� rgb(156,155,154)� �0.6 � 2.97 � � */
+[data-bg="light"] .stat-label { color: rgba(31, 27, 22, 0.95); }
 </style>

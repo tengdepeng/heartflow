@@ -435,7 +435,7 @@ function saveConfig() {
 }
 .cm-overview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 1px;
 }
 
@@ -718,4 +718,6 @@ function saveConfig() {
   .cm-card-actions { flex-direction: column; }
   .cm-card-btn { width: 100%; }
 }
+/* W2 E•cm-overview-label ±0.6=4.36 4¿ Ò 0.75 */
+[data-bg="light"] .cm-overview-label { color: rgba(31, 27, 22, 0.75); }
 </style>
