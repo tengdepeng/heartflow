@@ -15,6 +15,12 @@ const router = createRouter({
   ],
 })
 
+// B2 · 加密索引命中：默认空（既有测试零影响），用例内按需注入
+const b2 = vi.hoisted(() => ({ hits: [] as any[] }))
+vi.mock('../../modules/encrypted-search/encrypted-search', () => ({
+  queryEncryptedHits: vi.fn(async () => b2.hits),
+}))
+
 // Mock useRoomNavigation
 vi.mock('../../composables/useRoomNavigation', () => ({
   useRoomNavigation: () => ({
@@ -26,6 +32,7 @@ vi.mock('../../composables/useRoomNavigation', () => ({
 describe('Astrolabe 星盘导航组件', () => {
   beforeEach(async () => {
     vi.clearAllMocks()
+    b2.hits = []
     router.push('/')
     await router.isReady()
   })
@@ -300,6 +307,31 @@ describe('Astrolabe 星盘导航组件', () => {
     await nextTick()
     const searchGlyph = document.body.querySelector('.search-result-icon.room-glyph')
     expect(searchGlyph).toBeTruthy()
+    wrapper.unmount()
+  })
+
+  it('B2 · 加密索引命中渲染为「记忆中的内容命中」，且不破坏房间结果', async () => {
+    b2.hits = [{
+      docKey: 'schema:notes', domain: 'notes', label: '笔记',
+      roomId: 'word-mirror', score: 2, snippet: '关于专注的晨间笔记',
+    }]
+    const wrapper = mount(Astrolabe, {
+      global: { plugins: [router] },
+      props: { visible: true },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const input = document.body.querySelector('.search-input') as HTMLInputElement
+    input.value = 'a'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+    await new Promise(resolve => setTimeout(resolve, 0)) // 等异步 watch 的命中回填
+    await nextTick()
+    expect(document.body.querySelector('.search-group-title')?.textContent).toContain('记忆中的内容命中')
+    expect(document.body.querySelector('.search-hit-snippet')?.textContent).toContain('晨间笔记')
+    // 原房间结果仍在
+    expect(document.body.querySelector('.search-result-icon.room-glyph')).toBeTruthy()
+    b2.hits = []
     wrapper.unmount()
   })
 })

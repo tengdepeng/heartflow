@@ -20,6 +20,7 @@ import { decideForProactive, emitOperationGate } from '../modules/operation-mode
 import { collectHallKnowledge } from '../modules/advisor/knowledge-scope'
 import { useAdvisorDailyLife } from '../modules/advisor/daily-life'
 import { buildAdvisorSituationContext } from '../modules/advisor/situation'
+import { collectEncryptedKnowledge } from '../modules/encrypted-search/encrypted-search'
 
 interface AdvisorMessage {
   id: string
@@ -967,10 +968,13 @@ export const useAdvisorStore = defineStore('advisor', () => {
     if (isAIEngineEnabled()) {
       // 情境感知 + 接通专属知识库：组装天色时段 / 幕僚当前活动 / 授权殿堂痕迹
       const life = useAdvisorDailyLife()
+      // B2 · 加密索引的相关痕迹（纯增量，失败/空一律回退到原知识上下文）
+      const encryptedKnowledge = await collectEncryptedKnowledge(text, advisor.knowledgeScope)
+      const baseKnowledge = collectHallKnowledge(advisor.knowledgeScope)
       const situation = buildAdvisorSituationContext({
         timeSlot: life.currentTimeSlot.value,
         activities: life.getCurrentActivities(advisorId),
-        knowledge: collectHallKnowledge(advisor.knowledgeScope),
+        knowledge: [baseKnowledge, encryptedKnowledge].filter(Boolean).join('\n'),
       })
       response = await aiEngine.getAdvisorReply(
         advisorId,
