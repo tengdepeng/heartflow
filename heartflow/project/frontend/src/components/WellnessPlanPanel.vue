@@ -161,5 +161,5 @@ function fmtTime(iso: string): string {
   border: 1px solid rgba(240, 192, 64, 0.2);
 }
 
-.wp-foot { margin: var(--hf-s-lg) 0 0; font-size: var(--hf-f-xs); opacity: 0.5; text-align: center; }
+.wp-foot { margin: var(--hf-s-lg) 0 0; font-size: var(--hf-f-xs); opacity: 0.6; text-align: center; }
 </style>

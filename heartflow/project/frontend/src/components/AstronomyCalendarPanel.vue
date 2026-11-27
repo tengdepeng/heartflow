@@ -197,7 +197,7 @@ function gotoToday() {
 }
 .acld-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .acld-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
-.acld-sub { font-size: var(--hf-f-xs); opacity: 0.5; }
+.acld-sub { font-size: var(--hf-f-xs); opacity: 0.6; }
 
 .acld-nav { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .acld-nav-btn {

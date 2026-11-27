@@ -160,7 +160,7 @@ function barHeight(count: number): string {
 }
 .srs-curve-x {
   font-size: var(--hf-f-micro);
-  opacity: 0.5;
+  opacity: 0.6;
 }
 .srs-queue {
   display: flex;

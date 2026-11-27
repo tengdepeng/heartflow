@@ -314,7 +314,7 @@ const recentRecords = computed(() =>
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 /* 恢复分环 */
@@ -414,7 +414,7 @@ const recentRecords = computed(() =>
   grid-column: 2 / 4;
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 /* 逐日柱 */

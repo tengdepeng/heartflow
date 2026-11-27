@@ -424,7 +424,7 @@ function submit() {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 /* 周期阶段分布 */

@@ -460,7 +460,7 @@ function syncReminders() {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 /* 通用块头 */
@@ -685,7 +685,7 @@ function syncReminders() {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 @media (max-width: 639px) {
