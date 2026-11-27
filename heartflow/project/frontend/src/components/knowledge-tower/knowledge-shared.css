@@ -1036,7 +1036,7 @@
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(var(--accent-rgb), 0.85);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -1099,13 +1099,13 @@
 .kt-lc-seg-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 
 .kt-lc-seg-range {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.65);
   white-space: nowrap;
 }
 
