@@ -5,7 +5,8 @@
 //   · 天地盘：月将加占时，顺时针布十二地支（地盘固定，天盘旋转）。
 //   · 月将：按「节气中气换将」近似，取当前节气名映射；不推算精确交接时刻。
 //   · 四课：干上神 / 干上上神 / 支上神 / 支上上神（以日干支查天盘）。
-//   · 三传：贼克法简化（下贼上优先，次取上克下），无克则用昴星简化。
+//   · 三传：九宗门（伏吟/返吟先行；贼克→八专→遥克→别责/昴星）；涉害按深浅归本家取传，
+//     平局依次见机（临孟）/察微（临仲）/复等（阳干上、阴支上）；伏吟刑冲细则仍标注简化。
 //   · 十二天将：贵人起例「甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，
 //     六辛逢马虎」，昼贵顺布、夜贵逆布（以占时辰判昼夜）。
 //   · 旬空复用 shensha.dayXunKong。
@@ -50,6 +51,91 @@ const TERM_MONTH_GOD: Record<string, string> = {
 const STEM_PALACE: Record<string, string> = {
   甲: '寅', 乙: '辰', 丙: '巳', 丁: '未', 戊: '巳',
   己: '未', 庚: '申', 辛: '戌', 壬: '亥', 癸: '丑',
+}
+
+/** 天干合（甲己、乙庚、丙辛、丁壬、戊癸）——别责阳日取合神寄宫 */
+const STEM_COMBINE: Record<string, string> = {
+  甲: '己', 己: '甲', 乙: '庚', 庚: '乙', 丙: '辛', 辛: '丙',
+  丁: '壬', 壬: '丁', 戊: '癸', 癸: '戊',
+}
+/** 涉害平局看候选所临地盘位（不是候选支自身）：寅申巳亥为孟、子午卯酉为仲 */
+const MENG_BRANCHES: readonly string[] = ['寅', '申', '巳', '亥']
+const ZHONG_BRANCHES: readonly string[] = ['子', '午', '卯', '酉']
+/** 驿马（日支三合局）：申子辰马在寅、寅午戌马在申、巳酉丑马在亥、亥卯未马在巳 */
+const YIMA_BY_BRANCH: Record<string, string> = {
+  申: '寅', 子: '寅', 辰: '寅', 寅: '申', 午: '申', 戌: '申',
+  巳: '亥', 酉: '亥', 丑: '亥', 亥: '巳', 卯: '巳', 未: '巳',
+}
+/** 支三合顺行下一支（别责阴日）：丑→巳、酉→丑、巳→酉、辰→申 */
+const TRIPLE_NEXT: Record<string, string> = {
+  申: '子', 子: '辰', 辰: '申', 寅: '午', 午: '戌', 戌: '寅',
+  巳: '酉', 酉: '丑', 丑: '巳', 亥: '卯', 卯: '未', 未: '亥',
+}
+
+export type ShehaiMode = 'received' | 'inflicted'
+export interface ShehaiScore { branch: string; depth: number }
+export interface ShehaiResult {
+  initial: string
+  method: '涉害' | '见机' | '察微' | '复等'
+  depths: ShehaiScore[]
+}
+
+/**
+ * 涉害深浅：自天盘支所乘地盘位顺行归本家，沿途数所涉地盘支。
+ * 下贼上（received）数地盘克上神之次，上克下（inflicted）数上神克地盘之次；
+ * 一律按受克计会让上克下的一组算出相反深浅（qilaidev 上游实证）。
+ */
+export function shehaiDepthOf(heavenBranch: string, heavenPlate: readonly string[], mode: ShehaiMode): number {
+  const riding = heavenPlate.indexOf(heavenBranch)
+  const home = idx(heavenBranch as Branch)
+  if (riding < 0 || home < 0) return 0
+  const selfEl = BRANCH_ELEMENT[heavenBranch] ?? '土'
+  let depth = 0
+  let cursor = riding
+  while (cursor !== home) {
+    const earthEl = BRANCH_ELEMENT[BRANCHES[cursor]!] ?? '土'
+    if (mode === 'received' ? overcomes(earthEl, selfEl) : overcomes(selfEl, earthEl)) depth += 1
+    cursor = (cursor + 1) % 12
+  }
+  return depth
+}
+
+/** 涉害裁决：深者取之；平局依次取临地盘孟（见机）/仲（察微）/阳干上阴支上（复等） */
+export function resolveShehaiOf(
+  candidates: string[],
+  heavenPlate: readonly string[],
+  isYang: boolean,
+  stemUpper: string,
+  branchUpper: string,
+  mode: ShehaiMode,
+): ShehaiResult {
+  const depths = candidates.map(branch => ({ branch, depth: shehaiDepthOf(branch, heavenPlate, mode) }))
+  const max = Math.max(...depths.map(s => s.depth))
+  const deepest = depths.filter(s => s.depth === max)
+  if (deepest.length === 1) return { initial: deepest[0]!.branch, method: '涉害', depths }
+  const earthUnder = (b: string): string => BRANCHES[heavenPlate.indexOf(b)] ?? b
+  const meng = deepest.filter(s => MENG_BRANCHES.includes(earthUnder(s.branch)))
+  if (meng.length === 1) return { initial: meng[0]!.branch, method: '见机', depths }
+  const zhong = deepest.filter(s => ZHONG_BRANCHES.includes(earthUnder(s.branch)))
+  if (zhong.length === 1) return { initial: zhong[0]!.branch, method: '察微', depths }
+  return { initial: isYang ? stemUpper : branchUpper, method: '复等', depths }
+}
+
+/** 别责：刚日取日干之合的寄宫上神，柔日取日支三合局顺行下一支 */
+export function biezeInitialOf(
+  dayStem: string, dayBranch: string, stemUpper: string, heavenPlate: readonly string[],
+): string {
+  if ('甲丙戊庚壬'.includes(dayStem)) {
+    const partner = STEM_COMBINE[dayStem]
+    const lodging = partner ? STEM_PALACE[partner] : undefined
+    return lodging ? heavenPlate[idx(lodging)] ?? stemUpper : stemUpper
+  }
+  return TRIPLE_NEXT[dayBranch] ?? stemUpper
+}
+
+/** 返吟无克（无亲）：取日支三合驿马，无表则回退支上神 */
+export function fanyinYimaOf(dayBranch: string, fallback: string): string {
+  return YIMA_BY_BRANCH[dayBranch] ?? fallback
 }
 
 /** 贵人起例：甲戊庚→丑未、乙己→子申、丙丁→亥酉、壬癸→卯巳、六辛→午寅 */
@@ -184,15 +270,21 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
   const samePolarity = (b: string): boolean => isYangBranch(b) === isYangStem
   const dedup = (xs: string[]): string[] => [...new Set(xs)]
 
+  /** 天盘数组：索引=地盘宫位（子→亥序），值=所乘天盘支；涉害深浅按此取「所临地盘位」 */
+  const heavenPlate = palaces.map(p => p.heaven)
+
   type PassPick = { god: string; method: string; partial: boolean }
-  /** 候选裁决：去重 → 比用（取与日干同阴阳者）→ 涉害（简化并标注 partial） */
-  const pickCandidate = (gods: string[], kind: string): PassPick | null => {
+  /** 候选裁决：去重 → 比用（取与日干同阴阳者）→ 俱比/俱不比按涉害深浅取舍 */
+  const pickCandidate = (gods: string[], kind: string, mode: ShehaiMode): PassPick | null => {
     const unique = dedup(gods)
     if (!unique.length) return null
     if (unique.length === 1) return { god: unique[0]!, method: kind, partial: false }
     const same = unique.filter(samePolarity)
     if (same.length === 1) return { god: same[0]!, method: `${kind}·比用知一`, partial: false }
-    return { god: same[0] ?? unique[0]!, method: `${kind}·涉害简化`, partial: true }
+    // 俱比只在比用命中的集合上涉害，俱不比才回退全体候选
+    const pool = same.length ? same : unique
+    const r = resolveShehaiOf(pool, heavenPlate, isYangStem, g1, g3, mode)
+    return { god: r.initial, method: `${kind}·${r.method}`, partial: false }
   }
 
   const dayEl = elementOf(dayStem)
@@ -205,14 +297,14 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
   // ① 贼克：下贼上（下克上）优先，无则上克下
   const lowerOver = courses.filter(c => overcomes(elementOf(c.lower), elementOf(c.god)))
   const upperOver = courses.filter(c => overcomes(elementOf(c.god), elementOf(c.lower)))
-  const zeiPick = pickCandidate(lowerOver.map(c => c.god), '贼克·下贼上')
-    ?? pickCandidate(upperOver.map(c => c.god), '贼克·上克下')
+  const zeiPick = pickCandidate(lowerOver.map(c => c.god), '贼克·下贼上', 'received')
+    ?? pickCandidate(upperOver.map(c => c.god), '贼克·上克下', 'inflicted')
 
   // ② 遥克：神克日为蒿矢，日克神为弹射。
   // ★ 开源 liuren.service.js 明定九宗门次第：贼克 → 八专 → 遥克 → 别责/昴星。
   //   八专「不取遥克」，必须排在遥克之前；旧实现把遥克并进 pick，八专日遇遥克会被抢先。
-  const remotePick = pickCandidate(courses.filter(c => overcomes(elementOf(c.god), dayEl)).map(c => c.god), '遥克·蒿矢')
-    ?? pickCandidate(courses.filter(c => overcomes(dayEl, elementOf(c.god))).map(c => c.god), '遥克·弹射')
+  const remotePick = pickCandidate(courses.filter(c => overcomes(elementOf(c.god), dayEl)).map(c => c.god), '遥克·蒿矢', 'received')
+    ?? pickCandidate(courses.filter(c => overcomes(dayEl, elementOf(c.god))).map(c => c.god), '遥克·弹射', 'inflicted')
 
   let first: string
   let middle: string
@@ -235,12 +327,12 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
     passMethod = '伏吟·无克取干上/支上（刑冲取传未完整实现）'
     passStatus = 'partial'
   } else if (isFanYin) {
-    // 反吟无克：井栏法未完整实现
-    first = g1
-    middle = godOn(first)
-    last = godOn(middle)
-    passMethod = '反吟·无克（井栏取传未完整实现）'
-    passStatus = 'partial'
+    // 返吟：有克已由上方贼克分支处理；无克为「无亲」，取驿马为初传、支上为中传、干上为末传
+    first = fanyinYimaOf(dayBranch, g3)
+    middle = g3
+    last = g1
+    passMethod = '返吟·无亲（驿马初传·中支上·末干上）'
+    passStatus = 'supported'
   } else if (isBaZhuan) {
     // 八专（开源 liuren.service.js 判据）：不取遥克，故排在遥克之前。
     //   阳日自干上神(g1)顺数三位、阴日自第四课上神(g4)逆数三位（含本位计一，步长 2）；
@@ -263,12 +355,12 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
     passMethod = remotePick.method
     passStatus = remotePick.partial ? 'partial' : 'supported'
   } else if (isBieZe) {
-    // 别责：仅三课；刚日干合寄宫上神、柔日支三合前一辰（三合细则简化）
-    first = isYangStem ? g1 : g3
+    // 别责：仅三课。刚日取日干之合的寄宫上神，柔日取日支三合局顺行下一支；中末皆取干上神
+    first = biezeInitialOf(dayStem, dayBranch, g1, heavenPlate)
     middle = g1
     last = g1
-    passMethod = '别责·三课（干合/三合取传未完整实现）'
-    passStatus = 'partial'
+    passMethod = '别责·三课（刚日合神寄宫/柔日支三合顺行）'
+    passStatus = 'supported'
   } else {
     // 昴星：四课俱全、无克无遥。阳仰阴俯（开源 liuren.service.js 判据）：
     //   阳日「虎视转蓬」——初传取地盘酉之上神，中传支上神、末传干上神；
