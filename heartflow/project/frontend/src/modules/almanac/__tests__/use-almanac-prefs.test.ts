@@ -33,7 +33,11 @@ describe('今日历面全局偏好（use-almanac-prefs）', () => {
 
   it('重载后从 KV 恢复：刷新页面仍保持关闭', async () => {
     const kv = await import('../../../engine/storage/kv')
+    const core = await import('../../../engine/storage/core')
     kv.setKV('hf:almanac:day-card', false)
+    // saveSchema 防抖落盘；vi.resetModules() 会清空 core 的 _schemaCache，
+    // 不先 flush 则重载后读到 localStorage 旧值（默认开启）。
+    await core.flushStorage()
     const m = await loadPrefs()
     expect(m.useAlmanacDayCardEnabled().value).toBe(false)
   })

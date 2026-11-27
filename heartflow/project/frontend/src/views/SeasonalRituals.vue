@@ -112,6 +112,14 @@
         :title="compact ? '切回单列布局' : '切回双栏分区布局'"
         @click="compact = !compact"
       >{{ compact ? '单列' : '双栏' }}</button>
+      <button
+        type="button"
+        class="sr-zone-mode"
+        data-test="sr-fold-all"
+        :aria-pressed="allExpanded ? 'true' : 'false'"
+        :title="allExpanded ? '收起历法全部面板' : '展开历法全部面板'"
+        @click="toggleAllFolds"
+      >{{ allExpanded ? '全部收起' : '全部展开' }}</button>
     </nav>
 
     <div class="sr-zone" id="sr-zone-today">
@@ -425,31 +433,68 @@
 
     <div class="sr-zone" id="sr-zone-almanac">
     <!-- 季节日志 -->
-    <JournalPanel />
+    <section class="sr-fold" :class="{ 'is-open': folds.journal }">
+      <button type="button" class="sr-fold-head" :aria-expanded="folds.journal ? 'true' : 'false'" data-test="fold-journal" @click="toggleFold('journal')">
+        <span class="sr-fold-icon">🗓</span><span class="sr-fold-title">季节日志</span><span class="sr-fold-chev" aria-hidden="true">▾</span>
+      </button>
+      <div v-show="folds.journal" class="sr-fold-body"><JournalPanel /></div>
+    </section>
 
     <!-- 黄历月历（本地静态推算：干支 / 农历 / 值神 / 建除 / 冲煞 / 神煞 / 彭祖 / 胎神 / 时辰宜忌，只呈现不评判） -->
-    <AlmanacCalendar />
+    <section class="sr-fold" :class="{ 'is-open': folds.calendar }">
+      <button type="button" class="sr-fold-head" :aria-expanded="folds.calendar ? 'true' : 'false'" data-test="fold-calendar" @click="toggleFold('calendar')">
+        <span class="sr-fold-icon">📜</span><span class="sr-fold-title">黄历月历</span><span class="sr-fold-chev" aria-hidden="true">▾</span>
+      </button>
+      <div v-show="folds.calendar" class="sr-fold-body"><AlmanacCalendar /></div>
+    </section>
 
     <!-- 文明根系（星盘 / 星官表 / 历朝年表 / 择吉 / 家谱 / 财喜罗盘；本地静态数据） -->
-    <CivilizationPanel />
+    <section class="sr-fold" :class="{ 'is-open': folds.civilization }">
+      <button type="button" class="sr-fold-head" :aria-expanded="folds.civilization ? 'true' : 'false'" data-test="fold-civilization" @click="toggleFold('civilization')">
+        <span class="sr-fold-icon">✦</span><span class="sr-fold-title">文明根系</span><span class="sr-fold-chev" aria-hidden="true">▾</span>
+      </button>
+      <div v-show="folds.civilization" class="sr-fold-body"><CivilizationPanel /></div>
+    </section>
 
     <!-- 年度俯瞰（seasonal/overview 引擎：月度分布热力/年度对比/温和洞察，INCR-196） -->
-    <SeasonalYearOverviewPanel
-      :rituals="srCtx.rituals.value"
-      :lifeRituals="prCtx.lifeRituals.value"
-      :privateRituals="prCtx.rituals.value"
-    />
+    <section class="sr-fold" :class="{ 'is-open': folds.overview }">
+      <button type="button" class="sr-fold-head" :aria-expanded="folds.overview ? 'true' : 'false'" data-test="fold-overview" @click="toggleFold('overview')">
+        <span class="sr-fold-icon">◫</span><span class="sr-fold-title">年度俯瞰</span><span class="sr-fold-chev" aria-hidden="true">▾</span>
+      </button>
+      <div v-show="folds.overview" class="sr-fold-body">
+        <SeasonalYearOverviewPanel
+          :rituals="srCtx.rituals.value"
+          :lifeRituals="prCtx.lifeRituals.value"
+          :privateRituals="prCtx.rituals.value"
+        />
+      </div>
+    </section>
 
     <!-- 岁时气象（INCR-253 补挂载孤儿组件：seasonal/seasonal-analytics 岁时节气健康三轴圆环） -->
-    <SeasonalHealthPanel
-      :rituals="srCtx.rituals.value"
-    />
+    <section class="sr-fold" :class="{ 'is-open': folds.health }">
+      <button type="button" class="sr-fold-head" :aria-expanded="folds.health ? 'true' : 'false'" data-test="fold-health" @click="toggleFold('health')">
+        <span class="sr-fold-icon">◎</span><span class="sr-fold-title">岁时气象</span><span class="sr-fold-chev" aria-hidden="true">▾</span>
+      </button>
+      <div v-show="folds.health" class="sr-fold-body">
+        <SeasonalHealthPanel :rituals="srCtx.rituals.value" />
+      </div>
+    </section>
 
     <!-- 黄历术语词典（第六波：接线 explain-data 孤儿，356 条有释义术语上盘） -->
-    <AlmanacGlossaryPanel />
+    <section class="sr-fold" :class="{ 'is-open': folds.glossary }">
+      <button type="button" class="sr-fold-head" :aria-expanded="folds.glossary ? 'true' : 'false'" data-test="fold-glossary" @click="toggleFold('glossary')">
+        <span class="sr-fold-icon">📖</span><span class="sr-fold-title">黄历术语</span><span class="sr-fold-chev" aria-hidden="true">▾</span>
+      </button>
+      <div v-show="folds.glossary" class="sr-fold-body"><AlmanacGlossaryPanel /></div>
+    </section>
 
     <!-- 节气知识（第七波：接线 solar-term-data 孤儿，24 节气精确科普上盘） -->
-    <SolarTermPanel />
+    <section class="sr-fold" :class="{ 'is-open': folds.solarTerm }">
+      <button type="button" class="sr-fold-head" :aria-expanded="folds.solarTerm ? 'true' : 'false'" data-test="fold-solarTerm" @click="toggleFold('solarTerm')">
+        <span class="sr-fold-icon">❋</span><span class="sr-fold-title">节气知识</span><span class="sr-fold-chev" aria-hidden="true">▾</span>
+      </button>
+      <div v-show="folds.solarTerm" class="sr-fold-body"><SolarTermPanel /></div>
+    </section>
 
     </div>
 
@@ -530,6 +575,33 @@ const moodAccentRgb = computed(() =>
 const COMPACT_KEY = 'hf:seasonal:compact-layout'
 const compact = ref(getKV<boolean>(COMPACT_KEY, true))
 watch(compact, (v) => setKV(COMPACT_KEY, v))
+
+// ---- 历法分区折叠（超级自定义 · 零强制）----
+// 历法分区堆 7 个大组件全展开时高达 4103px（全页 61%），是「一直下滑太多次」的主因。
+// 默认只展开月历，其余收起 ⇒ 首屏大幅缩短；用户可逐块或一键全展开，状态持久化。
+// 用 v-show 而非 v-if：折叠只隐藏 DOM，子组件内部开关/输入状态不丢。
+const FOLD_KEY = 'hf:seasonal:almanac-folds'
+type TFoldKey = 'journal' | 'calendar' | 'civilization' | 'overview' | 'health' | 'glossary' | 'solarTerm'
+const FOLD_KEYS: TFoldKey[] = ['journal', 'calendar', 'civilization', 'overview', 'health', 'glossary', 'solarTerm']
+const DEFAULT_FOLDS: Record<TFoldKey, boolean> = {
+  journal: false, calendar: true, civilization: false, overview: false,
+  health: false, glossary: false, solarTerm: false,
+}
+function readFolds(): Record<TFoldKey, boolean> {
+  const saved = getKV<Partial<Record<TFoldKey, boolean>>>(FOLD_KEY, {})
+  // 逐键合并默认值：老用户无该 KV / 新增块 ⇒ 回落默认，不整体覆盖。
+  const out = { ...DEFAULT_FOLDS }
+  for (const k of FOLD_KEYS) if (typeof saved?.[k] === 'boolean') out[k] = saved[k] as boolean
+  return out
+}
+const folds = ref<Record<TFoldKey, boolean>>(readFolds())
+watch(folds, (v) => setKV(FOLD_KEY, v), { deep: true })
+const allExpanded = computed(() => FOLD_KEYS.every((k) => folds.value[k]))
+function toggleFold(k: TFoldKey): void { folds.value[k] = !folds.value[k] }
+function toggleAllFolds(): void {
+  const next = !allExpanded.value
+  for (const k of FOLD_KEYS) folds.value[k] = next
+}
 const zones = [
   { id: 'today', label: '今日', icon: '◉' },
   { id: 'rites', label: '仪式', icon: '❋' },
@@ -745,6 +817,23 @@ const srStats = srCtx.stats
 .sr.compact #sr-zone-almanac > :nth-child(2),
 .sr.compact #sr-zone-almanac > :nth-child(3),
 .sr.compact #sr-zone-almanac > :nth-child(7) { grid-column: 1 / -1; }
+
+/* ===== 历法分区折叠卡片：默认只展开月历，其余收起，零强制可全部展开 ===== */
+.sr-fold { min-width: 0; border: 1px solid var(--card-border, var(--border-color)); border-radius: var(--hf-r-lg, 12px); background: var(--bg-surface); overflow: hidden; }
+.sr-fold-head {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 10px 14px; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--text-primary); text-align: left;
+}
+.sr-fold-head:hover { background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.06); }
+.sr-fold-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sr-fold-icon { font-size: 15px; line-height: 1; }
+.sr-fold-title { flex: 1; }
+.sr-fold-chev { font-size: 12px; color: var(--text-secondary); transition: transform var(--hf-motion-sm, 150ms) ease; }
+.sr-fold.is-open .sr-fold-chev { transform: rotate(180deg); }
+.sr-fold-body { padding: 0 12px 12px; }
+/* 折叠态：header 保留，body 由 v-show 隐藏；压低视觉权重但保持可点 */
+.sr-fold:not(.is-open) .sr-fold-head { color: var(--text-secondary); }
 
 .sr-zone-nav {
   position: sticky;
