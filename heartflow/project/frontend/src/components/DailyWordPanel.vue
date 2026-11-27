@@ -30,7 +30,7 @@
 
     <!-- 今日推荐 -->
     <div v-if="pack" class="dwp-pack">
-      <div class="dwp-pack-type" :style="{ color: typeColor(pack.type) }">
+      <div class="dwp-pack-type" :style="{ '--dwp-pack-src': typeColor(pack.type) }">
         {{ typeLabel(pack.type) }}
       </div>
 
@@ -204,7 +204,7 @@ onMounted(() => {
 .dwp-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .dwp-pack { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.06); }
-.dwp-pack-type { font-size: var(--hf-f-xs); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
+.dwp-pack-type { font-size: var(--hf-f-xs); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); color: var(--w2-dwp-pack-type-fg, var(--dwp-pack-src, inherit)); }
 
 .dwp-word-line { display: flex; align-items: baseline; gap: var(--hf-s-md); flex-wrap: wrap; }
 .dwp-word { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); letter-spacing: 4px; }
@@ -261,4 +261,14 @@ onMounted(() => {
   .dwp { padding: var(--hf-s-md) var(--hf-s-md); }
   .dwp-theme-cols { grid-template-columns: 1fr; }
 }
+/* W2 dictionary 路由浅底对比度收编（深底 base 逐字节不变）。
+   暖墨低 α 压浅白卡 → 深墨 0.9；dwp-history-dot 是 glyph need=3，
+   用 :not(.done) 只修真正失败的未点亮态，保住 .done 语义色不变。 */
+[data-bg="light"] .dwp-stat span,
+[data-bg="light"] .dwp-reason,
+[data-bg="light"] .dwp-history-label,
+[data-bg="light"] .dwp-history-date,
+[data-bg="light"] .dwp-history-type,
+[data-bg="light"] .dwp-history-dot:not(.done) { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .dwp-pack-type { color: #1a4fb0; }
 </style>

@@ -959,4 +959,8 @@ function runPredict() {
   line-height: 1.6;
   color: var(--text-high);
 }
+
+/* W2 all-selves 浅底清零：.pmp-badge span 的 var(--warning)=#f0c040 压浅金底 rgb(250,244,227) 仅 1.55:1
+   （3 条无类名 span「0 画像/0 报告/0 预测」，父选择器 .pmp-badge span 定位）⇒ 深金 #7a5916（5.85）。深底 base 不动。 */
+[data-bg="light"] .pmp-badge span { color: #7a5916; }
 </style>

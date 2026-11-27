@@ -258,4 +258,8 @@ function toggle(e: HanziEntry) {
 .hz-detail-char { font-size: var(--hf-f-4xl); color: #e8dcc8; }
 .hz-detail-py { font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.85); margin-left: var(--hf-s-sm); }
 .hz-detail-line { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-sm); line-height: 1.8; opacity: 0.8; }
+/* W2 dictionary 路由浅底对比度收编（深底 base 逐字节不变）。
+   hz-count 是 opacity 稀释型：α.95 文字 × 父 opacity.45 ⇒ opTotal.45 仅 2.65；
+   浅底给深墨 + opacity:.85，合成有效 α≈.77 实测 ~7:1。 */
+[data-bg="light"] .hz-count { color: rgba(31, 27, 22, 0.9); opacity: 0.85; }
 </style>

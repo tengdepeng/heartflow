@@ -223,4 +223,10 @@ const statusLabel = computed(() => {
   font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
+
+/* W2 visualization-studio 浅底对比度：三项均 opTotal 0.55 稀释型 → 浅底提 0.9，
+   深底 base 不动（与既有 .vzp-cell-label 覆写同范式）。 */
+[data-bg="light"] .vzp-sub,
+[data-bg="light"] .vzp-block-label,
+[data-bg="light"] .vzp-empty { opacity: 0.9; }
 </style>

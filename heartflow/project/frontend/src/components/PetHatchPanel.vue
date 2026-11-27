@@ -443,4 +443,13 @@ onUnmounted(() => {
   color: rgba(201, 162, 39, 0.85);
   text-align: center;
 }
+
+/* W2 home-space 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .ph-kicker,
+[data-bg="light"] .ph-house-lv,
+[data-bg="light"] .ph-progress-num,
+[data-bg="light"] .ph-egg-btn-time,
+[data-bg="light"] .ph-sec-title,
+[data-bg="light"] .ph-mat-num em,
+[data-bg="light"] .ph-reward-desc { color: rgba(62, 52, 40, 0.9); }
 </style>

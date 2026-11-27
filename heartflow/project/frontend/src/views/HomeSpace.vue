@@ -1303,4 +1303,15 @@ onUnmounted(() => disable3D())
     display: none;
   }
 }
+
+/* W2 home-space 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。
+   scope map 把 scene-tab-name / amb-sig-* / view-mode-toggle / mantra-icon 误挂 PetHatchPanel，
+   grep 唯一定义 + 模板 text（玄关 / 明亮·开启 / ▢ 2D 房间 / ⚜）实证真源在本文件。
+   .orn-diamond 本文件无 W2 回滚保护区注释（保护区仅在 EmotionGarden.vue），非豁免。 */
+[data-bg="light"] .orn-diamond { opacity: 0.85; }
+[data-bg="light"] .scene-tab-name { color: #7a5916; }
+[data-bg="light"] .view-mode-toggle { color: rgba(240, 235, 228, 0.95); }
+[data-bg="light"] .amb-sig-mood,
+[data-bg="light"] .amb-sig-hint { color: rgba(62, 52, 40, 1); opacity: 0.9; }
+[data-bg="light"] .mantra-icon { color: rgba(31, 27, 22, 1); opacity: 0.85; }
 </style>

@@ -829,4 +829,9 @@ onUnmounted(() => {
     font-size: var(--hf-f-xs);
   }
 }
+
+/* W2 home-space 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。
+   .orn-diamond 本文件无「W2 回滚保护区 / 动画中间态」注释（保护区只在 EmotionGarden.vue），非豁免。 */
+[data-bg="light"] .orn-diamond { opacity: 0.85; }
+[data-bg="light"] .time-display { color: #7a5916; }
 </style>

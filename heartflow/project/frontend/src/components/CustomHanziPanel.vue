@@ -167,4 +167,7 @@ onMounted(() => {
   .chp { padding: var(--hf-s-md) var(--hf-s-md); }
   .chp-add-row { flex-direction: column; }
 }
+/* W2 dictionary 路由浅底对比度收编（深底 base 逐字节不变）。
+   rgba(232,221,208,.45) 压浅白卡仅 1.12 → 深墨 0.9。 */
+[data-bg="light"] .chp-none { color: rgba(62, 52, 40, 0.9); }
 </style>

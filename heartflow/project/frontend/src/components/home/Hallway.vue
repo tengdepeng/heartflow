@@ -650,4 +650,15 @@ const emit = defineEmits<{
     font-size: var(--hf-f-xs);
   }
 }
+
+/* W2 home-space 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。
+   door-label/badge 实测底为 rgb(131/143) 中灰，浅金字翻近黑；orn-lamp 的
+   lamp-flicker 会把 opacity 拉到 0.3（深墨也仅 2.45），浅底须停动画并定 0.9。 */
+[data-bg="light"] .door-label,
+[data-bg="light"] .door-current-badge { color: #14100c; }
+[data-bg="light"] .orn-lamp {
+  color: rgba(31, 27, 22, 1);
+  animation: none;
+  opacity: 0.9;
+}
 </style>

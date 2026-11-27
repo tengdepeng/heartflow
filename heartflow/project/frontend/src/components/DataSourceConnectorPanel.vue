@@ -592,6 +592,16 @@ function clearErrors(): void {
   opacity: 0.45;
 }
 
+/* W2 visualization-studio 浅底对比度：稀释型提 opacity，深底 base 不动。
+   .dscp-muted 覆盖 .dscp-block-body 的 0.75 ⇒ 须用复合选择器提到 0.9。
+   金 var(--warning) 压中灰 rgb(201,192,168) 仅 1.06 → 深棕金 #5c3f10（5.33）。 */
+[data-bg="light"] .dscp-sub,
+[data-bg="light"] .dscp-empty,
+[data-bg="light"] .dscp-form-label,
+[data-bg="light"] .dscp-block-label,
+[data-bg="light"] .dscp-block-body.dscp-muted { opacity: 0.9; }
+[data-bg="light"] .dscp-btn--primary { color: #5c3f10; }
+
 .dscp-errors {
   list-style: none;
   margin: 0;

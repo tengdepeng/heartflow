@@ -1008,4 +1008,12 @@ section h3 {
   .asm-stats-row { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xs); }
   .asm-overview-num { font-size: var(--hf-f-4xl); }
 }
+
+/* W2 all-selves 浅底清零：11 条真源在本视图（scope map 误挂 IntentFeedbackPanel.vue——该文件只有 ifp-* 类）。
+   深靛 α0.35/0.3 压浅底 2.14/1.88 ⇒ 深紫 0.9（10.93）；asm-mirror-label opacity 0.45、
+   .asm-room-body p opacity 0.5 为稀释型（换色无效）⇒ 深墨 0.9 + opacity:1。深底 base 不动。 */
+[data-bg="light"] .asm-overview-label,
+[data-bg="light"] .asm-quote { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .asm-mirror-label,
+[data-bg="light"] .asm-room-body p { color: rgba(62, 52, 40, 0.9); opacity: 1; }
 </style>

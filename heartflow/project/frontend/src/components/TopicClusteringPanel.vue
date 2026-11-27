@@ -409,4 +409,12 @@ function changeRateText(rate: number): string {
   opacity: 0.6;
   padding: var(--hf-s-sm) 0;
 }
+
+/* W2 all-selves 浅底清零：灰绿 #8a9a7a 压中灰卡 rgb(196,194,190)/rgb(221,223,212) 仅 1.70/2.24:1。
+   实测 #1f6b42 在中灰卡仅 3.64、#1a5c37 4.49 均不够 ⇒ 同相更深 #14532d（5.12/6.76）。
+   stat-label/empty 是 opacity 0.6 稀释（3.94/4.35）⇒ 深墨 0.9 + opacity:1。深底 base 不动。 */
+[data-bg="light"] .tcl-badge,
+[data-bg="light"] .tcl-stat-value { color: #14532d; }
+[data-bg="light"] .tcl-stat-label,
+[data-bg="light"] .tcl-empty { color: rgba(62, 52, 40, 0.9); opacity: 1; }
 </style>

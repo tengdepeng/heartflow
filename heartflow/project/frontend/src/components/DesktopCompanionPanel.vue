@@ -341,4 +341,7 @@ onMounted(() => companion.tickDaily())
   border-color: rgba(200, 120, 120, 0.4);
   color: #d98c7a;
 }
+
+/* W2 home-space 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
+[data-bg="light"] .dcp-kicker { color: rgba(62, 52, 40, 0.9); }
 </style>
