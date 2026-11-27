@@ -2,7 +2,7 @@
 // 六爻 · 本地起卦引擎（只呈现卦象结构，不判吉凶）
 //
 // 口径：梅花易数时间起卦 —— 年支序 + 农历月日 + 时支序，取余定上下卦与动爻；
-//       纳甲/六亲/六神只做结构标注，世应依动爻简化（非京房八宫完整推法）。
+//       纳甲/六亲/世应依京房八宫口径（上下卦分纳甲、卦宫五行定六亲、世卦推衍定世应）；只呈现结构不判吉凶。
 // 数据来自本地 bazi/lunar/clock，零联网、零外部服务。
 // ============================================================
 
@@ -73,6 +73,50 @@ function elementRelation(self: string, other: string): string {
   return other === '金' ? '子孙' : other === '木' ? '官鬼' : other === '水' ? '妻财' : '父母'
 }
 
+/** 八宫归属（京房）：由六爻阴阳序列推衍宫位/宫五行/世应，非硬编码 64 卦表 */
+export interface PalaceInfo {
+  palace: string
+  element: string
+  /** 世爻位 1..6 */
+  shi: number
+  /** 应爻位 1..6 */
+  ying: number
+  /** 本宫 / 一世…五世 / 游魂 / 归魂 */
+  type: string
+}
+
+const GUA_ORDER = ['乾', '兑', '离', '震', '巽', '坎', '艮', '坤'] as const
+
+/** 京房八宫推衍：本宫 → 变初~五爻得一~五世 → 五世再变四爻得游魂 → 游魂下卦归本宫得归魂 */
+export function palaceOf(lines: readonly number[]): PalaceInfo {
+  const same = (a: readonly number[], b: readonly number[]): boolean => a.every((v, i) => v === b[i])
+  const flipFirst = (xs: readonly number[], upto: number): number[] => {
+    const t = [...xs]
+    for (let i = 0; i < upto; i++) t[i] = t[i] === 1 ? 0 : 1
+    return t
+  }
+  const yingOf = (shi: number): number => ((shi + 2) % 6) + 1
+
+  for (const palace of GUA_ORDER) {
+    const base = [...GUA_YAO[palace]!, ...GUA_YAO[palace]!]
+    const info = (shi: number, type: string): PalaceInfo => ({
+      palace, element: GUA_ELEMENT[palace]!, shi, ying: yingOf(shi), type,
+    })
+    if (same(base, lines)) return info(6, '本宫')
+    for (let n = 1; n <= 5; n++) {
+      if (same(flipFirst(base, n), lines)) return info(n, `${n}世`)
+    }
+    const five = flipFirst(base, 5)
+    const you = [...five]
+    you[3] = you[3] === 1 ? 0 : 1
+    if (same(you, lines)) return info(4, '游魂')
+    const gui = [...you]
+    for (let i = 0; i < 3; i++) gui[i] = base[i]!
+    if (same(gui, lines)) return info(3, '归魂')
+  }
+  return { palace: '乾', element: '金', shi: 6, ying: 3, type: '本宫' }
+}
+
 export interface LiuyaoYao {
   /** 1 = 初爻，6 = 上爻 */
   n: number
@@ -93,6 +137,10 @@ export interface LiuyaoChart {
   benGua: string
   bianGua: string
   movingAt: number
+  /** 京房八宫归属（如「乾」/「坎」） */
+  palace: string
+  /** 卦型：本宫 / 一世…五世 / 游魂 / 归魂 */
+  palaceType: string
   yao: LiuyaoYao[]
   notes: string[]
 }
@@ -116,8 +164,13 @@ export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
   const lowYao = GUA_YAO[lower] ?? GUA_YAO.乾!
   const upYao = GUA_YAO[upper] ?? GUA_YAO.坤!
   const lines = [...lowYao, ...upYao]
-  const na = NA_JIA[lower] ?? NA_JIA.乾!
-  const selfElement = GUA_ELEMENT[lower] ?? '金'
+  // 京房纳甲：初~三爻取「下卦」纳甲，四~上爻取「上卦」纳甲（旧实现六爻全用下卦，是错误）
+  const lowerNa = NA_JIA[lower] ?? NA_JIA.乾!
+  const upperNa = NA_JIA[upper] ?? NA_JIA.坤!
+  const na = [...lowerNa.slice(0, 3), ...upperNa.slice(3, 6)]
+  // 京房八宫：六亲以「卦宫五行」为我，世应由卦体推衍（与动爻无关）
+  const palace = palaceOf(lines)
+  const selfElement = palace.element
   const godStart = GOD_START[bazi.day.stem] ?? '青龙'
   const godStartIdx = Math.max(0, GOD_SEQ.indexOf(godStart as (typeof GOD_SEQ)[number]))
 
@@ -131,8 +184,8 @@ export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
       naJia: na[i] ?? '甲子',
       sixQin: elementRelation(selfElement, BRANCH_ELEMENT[branch] ?? '土'),
       sixGod: GOD_SEQ[(godStartIdx + i) % 6] ?? '青龙',
-      world: isMoving,
-      response: i + 1 === ((movingAt + 2) % 6) + 1,
+      world: i + 1 === palace.shi,
+      response: i + 1 === palace.ying,
     }
   })
 
@@ -150,9 +203,11 @@ export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
   return {
     date,
     upper, lower, benGua, bianGua, movingAt, yao,
+    palace: palace.palace,
+    palaceType: palace.type,
     notes: [
       '梅花易数时间起卦：年支序 + 农历月日 + 时支序，余八定卦、余六定动爻。',
-      '纳甲/六亲/六神只作传统结构标注（六亲以下卦五行为「我」）；世应以动爻简化表示，非京房八宫完整推法。',
+      '纳甲：下三爻取用下卦、上三爻取用上卦；六亲以京房八宫卦宫五行为「我」；世应由八宫世卦推衍（本宫/一世~五世/游魂/归魂），与动爻无关。',
       '只呈现卦象与爻位，不判吉凶、不作行动建议。',
     ],
   }

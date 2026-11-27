@@ -124,7 +124,7 @@ async function toggleFullscreen() {
 
       <!-- 六爻装卦：六亲 / 纳甲 / 六神 / 世应，从上到下六爻 -->
       <div class="wpp-liuyao" data-test="wpaper-liuyao">
-        <div class="wpp-sec-title">六爻 · {{ liuyao.benGua }} → {{ liuyao.bianGua }} <span class="wpp-sec-meta">第{{ liuyao.movingAt }}爻动</span></div>
+        <div class="wpp-sec-title">六爻 · {{ liuyao.benGua }} → {{ liuyao.bianGua }} <span class="wpp-sec-meta">{{ liuyao.palace }}宫·{{ liuyao.palaceType }} · 第{{ liuyao.movingAt }}爻动</span></div>
         <div class="wpp-yao-list">
           <div
             v-for="y in [...liuyao.yao].reverse()" :key="y.n"
@@ -156,7 +156,7 @@ async function toggleFullscreen() {
           <div class="wpp-liuren-core">
             <span class="wpp-core-label">三传</span>
             <span class="wpp-core-passes">{{ liuren.threePasses.join(' → ') }}</span>
-            <span class="wpp-core-method">{{ liuren.passMethod }}</span>
+            <span class="wpp-core-method">{{ liuren.passMethod }}<em v-if="liuren.passStatus === 'partial'" class="wpp-core-partial" title="该课体取传细则简化，三传仅供参考，非完整排盘">·细则简化</em></span>
           </div>
         </div>
         <div class="wpp-liuren-foot">
@@ -277,6 +277,7 @@ async function toggleFullscreen() {
 .wpp-core-label { font-size: 9px; opacity: 0.65; }
 .wpp-core-passes { font-size: 13px; font-weight: 600; letter-spacing: 2px; color: var(--wp-accent); }
 .wpp-core-method { font-size: 9px; opacity: 0.6; }
+.wpp-core-partial { font-style: normal; margin-left: 4px; padding: 0 3px; border: 1px solid rgba(var(--wp-accent-rgb), 0.45); border-radius: 3px; color: var(--wp-accent); opacity: 0.9; }
 .wpp-liuren-foot { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 6px; font-size: 9px; opacity: 0.62; }
 
 .wpp-qimen { position: relative; }

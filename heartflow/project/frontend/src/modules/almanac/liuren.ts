@@ -27,6 +27,12 @@ const BRANCH_ELEMENT: Record<string, string> = {
   午: '火', 未: '土', 申: '金', 酉: '金', 戌: '土', 亥: '水',
 }
 
+/** 天干五行（遥克判「神克日 / 日克神」用） */
+const STEM_ELEMENT: Record<string, string> = {
+  甲: '木', 乙: '木', 丙: '火', 丁: '火', 戊: '土',
+  己: '土', 庚: '金', 辛: '金', 壬: '水', 癸: '水',
+}
+
 /**
  * 节气 → 月将（中气换将，取近似）：
  * 雨水→亥、春分→戌、谷雨→酉、小满→申、夏至→未、大暑→午、
@@ -99,8 +105,10 @@ export interface LiurenChart {
   courses: LiurenCourse[]
   /** 三传（初/中/末，天盘支） */
   threePasses: string[]
-  /** 取传法口径 */
+  /** 取传法口径（九宗门分支） */
   passMethod: string
+  /** 取传完整度：supported=该课体取传规则已实现；partial=课体已识别但细则简化，三传仅供参考 */
+  passStatus: 'supported' | 'partial'
   /** 旬空 */
   emptyBranches: string[]
   /** 贵人落支 */
@@ -119,8 +127,11 @@ function heavenAt(earth: string, monthGod: string, hourBranch: string): string {
   return BRANCHES[(idx(earth) + offset + 12) % 12] ?? '子'
 }
 
-/** 由天盘支反查其地盘宫（四课取上神用） */
-function palaceOfHeaven(heaven: string, monthGod: string, hourBranch: string): string {
+/**
+ * 由天盘支反查其所临地盘宫。仅昴星柔日「天盘酉所临」等场景合法使用；
+ * 严禁用于四课/三传的「取上神」——那是 heavenAt 的逆运算，会绕回自身。
+ */
+function earthOfHeaven(heaven: string, monthGod: string, hourBranch: string): string {
   const offset = (idx(monthGod) - idx(hourBranch) + 12) % 12
   return BRANCHES[(idx(heaven) - offset + 12) % 12] ?? '子'
 }
@@ -151,11 +162,14 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
   const godOn = (branch: string): string => heavenAt(branch, monthGod, hourBranch)
 
   // 四课：干上 / 干上上 / 支上 / 支上上（日干寄宫取标准寄宫）
+  // ★ 二/四课是「上一课上神作为地盘宫位，再取其天盘上神」= godOn(上一课上神)。
+  //   绝不可写 godOn(palaceOfHeaven(上神))：palaceOfHeaven 是 heavenAt 的逆函数，
+  //   先反查再正查会绕回自身 ⇒ 二课恒等于一课、四课恒等于三课（开源对照实证）。
   const stemPalace = STEM_PALACE[dayStem] ?? dayBranch
   const g1 = godOn(stemPalace)
-  const g2 = godOn(palaceOfHeaven(g1, monthGod, hourBranch))
+  const g2 = godOn(g1)
   const g3 = godOn(dayBranch)
-  const g4 = godOn(palaceOfHeaven(g3, monthGod, hourBranch))
+  const g4 = godOn(g3)
   const courses: LiurenCourse[] = [
     { n: 1, god: g1, lower: dayStem, element: BRANCH_ELEMENT[g1] ?? '土' },
     { n: 2, god: g2, lower: g1, element: BRANCH_ELEMENT[g2] ?? '土' },
@@ -163,27 +177,91 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
     { n: 4, god: g4, lower: g3, element: BRANCH_ELEMENT[g4] ?? '土' },
   ]
 
-  // 三传：贼克法简化 —— 下贼上（下克上）优先，次上克下
-  const elementOfLower = (s: string): string => BRANCH_ELEMENT[s] ?? BRANCH_ELEMENT[stemPalace] ?? '土'
-  let first: string = g1
-  let passMethod = '无克用昴星简化'
-  outer: for (const c of courses) {
-    const lowerEl = elementOfLower(c.lower)
-    const upEl = BRANCH_ELEMENT[c.god] ?? '土'
-    // 下贼上：下五行克上五行
-    if (overcomes(lowerEl, upEl)) { first = c.god; passMethod = '贼克·下贼上'; break outer }
+  // ---- 三传：按《六壬大全》入手法分支（开源口径对照，只呈现结构不判吉凶）----
+  const elementOf = (s: string): string => BRANCH_ELEMENT[s] ?? STEM_ELEMENT[s] ?? '土'
+  const isYangStem = '甲丙戊庚壬'.includes(dayStem)
+  const isYangBranch = (b: string): boolean => idx(b) % 2 === 0
+  const samePolarity = (b: string): boolean => isYangBranch(b) === isYangStem
+  const dedup = (xs: string[]): string[] => [...new Set(xs)]
+
+  type PassPick = { god: string; method: string; partial: boolean }
+  /** 候选裁决：去重 → 比用（取与日干同阴阳者）→ 涉害（简化并标注 partial） */
+  const pickCandidate = (gods: string[], kind: string): PassPick | null => {
+    const unique = dedup(gods)
+    if (!unique.length) return null
+    if (unique.length === 1) return { god: unique[0]!, method: kind, partial: false }
+    const same = unique.filter(samePolarity)
+    if (same.length === 1) return { god: same[0]!, method: `${kind}·比用知一`, partial: false }
+    return { god: same[0] ?? unique[0]!, method: `${kind}·涉害简化`, partial: true }
   }
-  if (passMethod.startsWith('无克')) {
-    outer2: for (const c of courses) {
-      const lowerEl = elementOfLower(c.lower)
-      const upEl = BRANCH_ELEMENT[c.god] ?? '土'
-      if (overcomes(upEl, lowerEl)) { first = c.god; passMethod = '贼克·上克下'; break outer2 }
-    }
+
+  const dayEl = elementOf(dayStem)
+  // 课体识别（伏吟/反吟/八专/别责可重叠；有克优先于课体分支，不机械逐个碰运气）
+  const isFuYin = monthGod === hourBranch
+  const isFanYin = Math.abs(idx(monthGod) - idx(hourBranch)) === 6
+  const isBaZhuan = stemPalace === dayBranch
+  const isBieZe = dedup(courses.map(c => c.god)).length < 4
+
+  // ① 贼克：下贼上（下克上）优先，无则上克下
+  const lowerOver = courses.filter(c => overcomes(elementOf(c.lower), elementOf(c.god)))
+  const upperOver = courses.filter(c => overcomes(elementOf(c.god), elementOf(c.lower)))
+  let pick = pickCandidate(lowerOver.map(c => c.god), '贼克·下贼上')
+    ?? pickCandidate(upperOver.map(c => c.god), '贼克·上克下')
+  // ② 遥克：神克日为蒿矢，日克神为弹射
+  if (!pick) {
+    pick = pickCandidate(courses.filter(c => overcomes(elementOf(c.god), dayEl)).map(c => c.god), '遥克·蒿矢')
+      ?? pickCandidate(courses.filter(c => overcomes(dayEl, elementOf(c.god))).map(c => c.god), '遥克·弹射')
   }
-  // 中末传：初传是天盘支，将其当作地盘宫位查该宫上神即为中传，末传同理。
-  // 注意不可写 godOn(palaceOfHeaven(first)) —— 那是先反查再正查，会绕回自身导致三传全同支。
-  const middle = godOn(first)
-  const last = godOn(middle)
+
+  let first: string
+  let middle: string
+  let last: string
+  let passMethod: string
+  let passStatus: 'supported' | 'partial'
+
+  if (pick) {
+    // 常规：中传取初传（作地盘宫位）之上神，末传再取中传之上神
+    first = pick.god
+    middle = godOn(first)
+    last = godOn(middle)
+    passMethod = pick.method
+    passStatus = pick.partial ? 'partial' : 'supported'
+  } else if (isFuYin) {
+    // 伏吟无克：阳日取干上、阴日取支上；刑/冲细则未完整实现
+    first = isYangStem ? g1 : g3
+    middle = godOn(first)
+    last = godOn(middle)
+    passMethod = '伏吟·无克取干上/支上（刑冲取传未完整实现）'
+    passStatus = 'partial'
+  } else if (isFanYin) {
+    // 反吟无克：井栏法未完整实现
+    first = g1
+    middle = godOn(first)
+    last = godOn(middle)
+    passMethod = '反吟·无克（井栏取传未完整实现）'
+    passStatus = 'partial'
+  } else if (isBaZhuan) {
+    // 八专「独足」：中末并干上，三传可全同（合法课体，不为消除重复人为换传）
+    first = g1
+    middle = g1
+    last = g1
+    passMethod = '八专·独足（中末并干上）'
+    passStatus = 'partial'
+  } else if (isBieZe) {
+    // 别责：仅三课；刚日干合寄宫上神、柔日支三合前一辰（三合细则简化）
+    first = isYangStem ? g1 : g3
+    middle = g1
+    last = g1
+    passMethod = '别责·三课（干合/三合取传未完整实现）'
+    passStatus = 'partial'
+  } else {
+    // 昴星：四课俱全、无克无遥；刚日取酉上神，柔日取天盘酉所临地盘宫
+    first = isYangStem ? godOn('酉') : earthOfHeaven('酉', monthGod, hourBranch)
+    middle = g3
+    last = g1
+    passMethod = '昴星·四课全无克（刚取酉上神/柔取酉所临）'
+    passStatus = 'supported'
+  }
   const threePasses = [first, middle, last]
 
   const xunkong = dayXunKong(date)
@@ -198,11 +276,13 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
     courses,
     threePasses,
     passMethod,
+    passStatus,
     emptyBranches: xunkong.branches,
     nobleAt,
     notes: [
-      '天地盘：月将加占时顺时针布支；月将按节气中气近似换将，不推算精确交接时刻。',
-      '四课：日干寄宫取标准寄宫（甲寅乙辰丙巳丁未…）；三传用贼克法简化，无克用昴星简化。',
+      '天地盘：月将加占时顺时针布支；月将按中气换将（雨水亥、春分戌…），节令沿用上一中气之将，不推算精确交接时刻。',
+      '四课：一课干上、二课其上神、三课支上、四课其上神（日干寄宫取标准寄宫）。',
+      `三传：${passMethod}；${passStatus === 'partial' ? '该课体细则简化，三传仅供参考' : '按入手法取传'}。`,
       '十二天将依贵人起例，昼贵顺布、夜贵逆布。',
       '只呈现盘面结构与将神位置关系，不判吉凶、不作行动建议。',
     ],
