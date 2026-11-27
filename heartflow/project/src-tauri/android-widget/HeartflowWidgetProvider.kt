@@ -33,6 +33,9 @@ class HeartflowWidgetProvider : AppWidgetProvider() {
             val quoteAuthor = snap.optString("quoteAuthor").ifEmpty { "《易传》" }
             val seasonIcon = snap.optString("seasonIcon").ifEmpty { "🌸" }
             val seasonLabel = snap.optString("seasonLabel").ifEmpty { "春 · 生发" }
+            // 时段智能轮换开启时前端会写 periodLabel，优先显示时段标签（替代季节行）
+            val periodLabel = snap.optString("periodLabel")
+            val headerLabel = if (periodLabel.isNotEmpty()) periodLabel else "$seasonIcon $seasonLabel"
             val timerStatus = snap.optString("timerStatus").ifEmpty { "🔒 等待开始" }
 
             val anchors = StringBuilder()
@@ -44,7 +47,7 @@ class HeartflowWidgetProvider : AppWidgetProvider() {
                 }
             }
 
-            views.setTextViewText(R.id.widget_season, "$seasonIcon $seasonLabel")
+            views.setTextViewText(R.id.widget_season, headerLabel)
             views.setTextViewText(R.id.widget_quote, "「$quoteText」")
             views.setTextViewText(R.id.widget_quote_author, "—— $quoteAuthor")
             views.setTextViewText(
@@ -63,6 +66,7 @@ class HeartflowWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.widget_season, R.id.widget_quote, R.id.widget_anchors, R.id.widget_timer), intArrayOf(R.id.widget_quote_author))
             mgr.updateAppWidget(widgetId, views)
         }
     }

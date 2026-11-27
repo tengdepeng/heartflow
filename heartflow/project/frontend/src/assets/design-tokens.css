@@ -645,6 +645,18 @@
   0%, 100% { opacity: 0.88; }
   50% { opacity: 1; }
 }
+/* ---- 收纳空间进入动效（全局关键帧；scoped 会重命名跨组件失配）----
+   仅 transform/opacity ⇒ 不改布局尺寸，零重叠风险；周期带单位避免退回 0s 频闪。 */
+@keyframes ds-halo-spread {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: .55; }
+  100% { opacity: .18; transform: scale(1.25); }
+}
+@keyframes ds-item-rise {
+  0% { opacity: 0; transform: translateY(10px) scale(.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 /* 无障碍：尊重系统「减少动态效果」偏好 */
 @media (prefers-reduced-motion: reduce) {
   .ac-traditional.ac-gold .ac-cell-term,

@@ -58,6 +58,18 @@ class HeartflowAnchorsWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            // 交互按钮：勾选第一条未完成心锚，前端可见时执行 anchor_toggle_first
+            val click = Intent(WidgetActionStore.ACTION_CLICK).apply {
+                putExtra(WidgetActionStore.EXTRA_ACTION, "anchor_toggle_first")
+            }
+            val clickPi = PendingIntent.getBroadcast(
+                context, 10, click,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            views.setOnClickPendingIntent(R.id.anchor_done, clickPi)
+            if (count == 0) views.setViewVisibility(R.id.anchor_done, android.view.View.GONE)
+
+            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.anchors_list, R.id.anchor_done), intArrayOf(R.id.anchors_count))
             mgr.updateAppWidget(widgetId, views)
         }
     }

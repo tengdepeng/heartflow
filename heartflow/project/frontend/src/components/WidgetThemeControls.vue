@@ -67,6 +67,7 @@ import {
   resolveWidgetTheme,
 } from '../modules/touchpoints'
 import { useWidgetManager } from '../modules/touchpoints'
+import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
 
 const props = withDefaults(defineProps<{ instance: WidgetInstance; compact?: boolean }>(), {
   compact: false,
@@ -88,6 +89,8 @@ const BG_PRESETS = [
 
 function patch(p: WidgetTheme) {
   manager.setWidgetTheme(props.instance.id, p)
+  // 部件级配色是原生小组件三级级联的 L2 → 立即重推快照并广播刷新
+  pushWidgetSnapshotNow()
 }
 function setAccent(v: string) { patch({ accent: v }) }
 function setRadius(v: number) { patch({ radius: v }) }

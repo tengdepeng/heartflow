@@ -82,6 +82,24 @@ export const DEFAULT_WIDGET_THEME: Required<WidgetTheme> = {
   bg: '',
 }
 
+/** 成套主题包（对标 Color Widgets / Widgetsmith 一键套用）：一个名字 + 完整外观 */
+export interface WidgetThemePack {
+  id: string
+  name: string
+  theme: Required<WidgetTheme>
+  /** 内置预设包（不可删除）；用户自定义包为 false */
+  builtin?: boolean
+}
+
+/** 内置主题包（纯静态，零资源依赖） */
+export const BUILTIN_WIDGET_THEME_PACKS: WidgetThemePack[] = [
+  { id: 'default', name: '暖琥珀 · 玻璃', theme: { accent: '#d4a15a', radius: 12, alpha: 1, bg: '' }, builtin: true },
+  { id: 'azure', name: '天青 · 澄澈', theme: { accent: '#6b9fc4', radius: 18, alpha: 0.92, bg: '' }, builtin: true },
+  { id: 'jade', name: '玉绿 · 养目', theme: { accent: '#5ab8a0', radius: 16, alpha: 0.95, bg: '' }, builtin: true },
+  { id: 'ink', name: '深墨 · 沉静', theme: { accent: '#8a6cd8', radius: 8, alpha: 1, bg: '#181e30' }, builtin: true },
+  { id: 'rose', name: '霞绯 · 温柔', theme: { accent: '#c46a5a', radius: 20, alpha: 0.9, bg: '' }, builtin: true },
+]
+
 /** 把实例主题补成完整对象（缺失字段回退默认） */
 export function resolveWidgetTheme(theme?: WidgetTheme): Required<WidgetTheme> {
   return {
@@ -278,6 +296,16 @@ export const WIDGET_META: Record<WidgetType, WidgetMeta> = {
     icon: '🏁',
   },
 }
+
+/**
+ * 有 Android 原生系统桌面 widget 对应的前端类型（9 款原生卡中的 8 款；
+ * 「倒数日」只有原生卡、前端无对应类型）。用于在管理页标识「能上系统桌面」，
+ * 避免用户添加纯 Web 卡后在系统桌面找不到。
+ */
+export const NATIVE_WIDGET_TYPES: ReadonlySet<WidgetType> = new Set<WidgetType>([
+  'pomodoro', 'daily-anchor', 'emotion-check', 'quick-note',
+  'quote', 'quadrant', 'calendar', 'calendar-heatmap',
+])
 
 // ============================================================
 // 锁屏光痕
@@ -515,4 +543,5 @@ export const TOUCHPOINTS_STORAGE_KEYS = {
   widgets: 'hf:touchpoints:widgets',
   glow: 'hf:touchpoints:glow',
   floating: 'hf:touchpoints:floating',
+  themePacks: 'hf:touchpoints:theme-packs',
 } as const

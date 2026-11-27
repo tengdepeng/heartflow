@@ -1,0 +1,102 @@
+// 系统桌面小组件配色三级级联：L1 全局 → L2 部件 → L3 独立，脏数据 fail-soft
+import { describe, it, expect, beforeEach } from 'vitest'
+import { storage } from '../../../engine/storage'
+import {
+  NATIVE_WIDGET_THEME_KEY,
+  clearNativeWidgetPatch,
+  readNativeWidgetPatch,
+  resolveNativeWidgetTheme,
+  textOn,
+  writeNativeWidgetPatch,
+} from '../theme'
+
+const WIDGETS_KEY = 'hf:touchpoints:widgets'
+
+function seedWidgetTheme(theme: { accent?: string; bg?: string }): void {
+  storage.setKV(WIDGETS_KEY, JSON.stringify([{ id: 'w1', type: 'quote', theme }]))
+}
+
+describe('系统小组件配色三级级联', () => {
+  beforeEach(() => {
+    clearNativeWidgetPatch()
+    storage.setKV(WIDGETS_KEY, '[]')
+  })
+
+  it('无自定义时回退到默认深底配色', () => {
+    const t = resolveNativeWidgetTheme()
+    expect(t.bg).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(t.accent).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(t.text).toMatch(/^#[0-9a-f]{6}$/i)
+  })
+
+  it('L1 全局主题色读取 :root CSS 变量（风格包/环境编辑器来源）', () => {
+    const root = document.documentElement
+    const prevAccent = root.style.getPropertyValue('--accent')
+    const prevBg = root.style.getPropertyValue('--bg-primary')
+    try {
+      root.style.setProperty('--accent', '#3a6ea5')
+      root.style.setProperty('--bg-primary', '#f2ede4')
+      const t = resolveNativeWidgetTheme()
+      expect(t.accent).toBe('#3a6ea5')
+      expect(t.bg).toBe('#f2ede4')
+      expect(t.text).toBe('#1f1b16') // 浅底自动近墨
+    } finally {
+      root.style.setProperty('--accent', prevAccent)
+      root.style.setProperty('--bg-primary', prevBg)
+    }
+  })
+
+  it('L2 部件主题覆盖全局（accent + bg）', () => {
+    seedWidgetTheme({ accent: '#6b9fc4', bg: '#1d2b2e' })
+    const t = resolveNativeWidgetTheme()
+    expect(t.accent).toBe('#6b9fc4')
+    expect(t.bg).toBe('#1d2b2e')
+    expect(t.text).toBe('#e8e8ed') // 深底自动推导暖白
+  })
+
+  it('L3 独立配色覆盖 L2，且缺字段时沿用下一级', () => {
+    seedWidgetTheme({ accent: '#6b9fc4', bg: '#1d2b2e' })
+    writeNativeWidgetPatch({ accent: '#c46a5a' })
+    const t = resolveNativeWidgetTheme()
+    expect(t.accent).toBe('#c46a5a') // L3 胜出
+    expect(t.bg).toBe('#1d2b2e') // L3 未指定 → 沿用 L2
+  })
+
+  it('独立指定浅背景时正文自动翻近墨（对比度优先）', () => {
+    writeNativeWidgetPatch({ bg: '#f2ede4' })
+    const t = resolveNativeWidgetTheme()
+    expect(t.bg).toBe('#f2ede4')
+    expect(t.text).toBe('#1f1b16')
+  })
+
+  it('独立指定 text 时尊重用户选择，不再自动推导', () => {
+    writeNativeWidgetPatch({ bg: '#f2ede4', text: '#123456' })
+    expect(resolveNativeWidgetTheme().text).toBe('#123456')
+  })
+
+  it('脏存储 fail-soft：非法 hex / 非对象 / 数组都不污染结果', () => {
+    storage.setKV(NATIVE_WIDGET_THEME_KEY, { bg: 'javascript:alert(1)', accent: 123 })
+    expect(readNativeWidgetPatch()).toEqual({})
+    expect(resolveNativeWidgetTheme().accent).toMatch(/^#[0-9a-f]{6}$/i)
+
+    storage.setKV(NATIVE_WIDGET_THEME_KEY, ['oops'])
+    expect(readNativeWidgetPatch()).toEqual({})
+
+    storage.setKV(WIDGETS_KEY, '{bad json')
+    expect(resolveNativeWidgetTheme().bg).toMatch(/^#[0-9a-f]{6}$/i)
+  })
+
+  it('textOn 深/浅背景推导稳定', () => {
+    expect(textOn('#181e30')).toBe('#e8e8ed')
+    expect(textOn('#ffffff')).toBe('#1f1b16')
+    expect(textOn('')).toBe('#e8e8ed')
+  })
+
+  it('清除独立配色后回到 L2', () => {
+    seedWidgetTheme({ accent: '#5ab8a0' })
+    writeNativeWidgetPatch({ accent: '#c46a5a' })
+    expect(resolveNativeWidgetTheme().accent).toBe('#c46a5a')
+    clearNativeWidgetPatch()
+    expect(resolveNativeWidgetTheme().accent).toBe('#5ab8a0')
+  })
+})

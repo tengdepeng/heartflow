@@ -74,11 +74,23 @@ function receiverBlock(cls, info, label) {
   ].join('\n') + '\n'
 }
 
+/** 交互按钮广播接收器（收 ACTION_CLICK → 动作入队）。幂等注册，与其它 receiver 分开处理。 */
+const ACTION_RECEIVER = '.WidgetActionReceiver'
+function actionReceiverBlock() {
+  return [
+    '    <receiver android:name=".WidgetActionReceiver" android:exported="false">',
+    '      <intent-filter>',
+    '        <action android:name="com.heartflow.app.widget.ACTION_CLICK" />',
+    '      </intent-filter>',
+    '    </receiver>',
+  ].join('\n') + '\n'
+}
+
 function patchManifest(log) {
   const mf = path.join(DEST, 'AndroidManifest.xml')
   if (!fs.existsSync(mf)) {
     console.warn('[sync-android-widget] 未找到 AndroidManifest.xml，跳过 receiver 补丁（请先跑 tauri android 生成工程）')
-    return { added: 0, skipped: RECEIVERS.length }
+    return { added: 0, skipped: RECEIVERS.length + 1 }
   }
   let xml = fs.readFileSync(mf, 'utf8')
   let added = 0
@@ -93,8 +105,17 @@ function patchManifest(log) {
     added++
     log.push(`AndroidManifest.xml + receiver ${cls}`)
   }
+  // 交互接收器：exported=false（仅本应用广播可达，守住本地私有）
+  if (!xml.includes(ACTION_RECEIVER)) {
+    const anchor = xml.lastIndexOf('</application>')
+    if (anchor >= 0) {
+      xml = xml.slice(0, anchor) + actionReceiverBlock() + xml.slice(anchor)
+      added++
+      log.push('AndroidManifest.xml + receiver WidgetActionReceiver')
+    }
+  }
   if (added && !dry) fs.writeFileSync(mf, xml)
-  return { added, skipped: RECEIVERS.length - added }
+  return { added, skipped: RECEIVERS.length + 1 - added }
 }
 
 // ---- 枚举并执行 ----

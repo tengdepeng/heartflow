@@ -7,6 +7,8 @@
         <button v-if="isTauri" class="wb-btn" :class="{ 'wb-btn-active': pinned }"
           :title="pinned ? '取消固定系统桌面小组件' : '把小组件固定到系统桌面（置顶浮窗）'"
           @click="togglePin">{{ pinned ? '📌 已固定' : '📌 固定到桌面' }}</button>
+        <button class="wb-btn" @click="toggleAll(true)" title="显示所有小组件">全部显示</button>
+        <button class="wb-btn" @click="toggleAll(false)" title="隐藏所有小组件">全部隐藏</button>
         <button class="wb-btn" @click="resetLayout" title="重置默认布局">重置</button>
       </div>
     </header>
@@ -19,7 +21,33 @@
         @click="manager.addWidget(w, manager.suggestLayout())">
         <span class="wb-add-chip-icon">{{ WIDGET_META[w].icon }}</span>
         {{ WIDGET_META[w].label }}
+        <span v-if="isNativeType(w)" class="wb-native-dot" title="支持 Android 系统桌面原生小组件">📱</span>
       </button>
+    </div>
+
+    <!-- 主题包工具条：一键套用全部 / 存为自定义包（对标 Color Widgets） -->
+    <div class="wb-themepack">
+      <button class="wb-btn" @click="showThemePacks = !showThemePacks">
+        {{ showThemePacks ? '▾' : '▸' }} 主题包
+      </button>
+      <span class="wb-themepack-hint">一键套用全部小组件外观</span>
+      <div v-if="showThemePacks" class="wb-themepack-panel">
+        <div class="wb-themepack-row">
+          <button v-for="p in allThemePacks" :key="p.id"
+            class="wb-pack-chip" :title="`套用「${p.name}」到全部小组件`"
+            @click="applyPack(p)">
+            <span class="wb-pack-dot" :style="{ background: p.theme.accent }"></span>
+            {{ p.name }}
+          </button>
+        </div>
+        <div class="wb-themepack-row">
+          <input v-model="packName" class="wb-pack-input" maxlength="40" placeholder="给当前外观起个名字…" />
+          <button class="wb-btn" :disabled="!packName.trim()" @click="savePack">存为我的主题</button>
+          <button v-for="p in manager.customThemePacks.value" :key="p.id"
+            class="wb-icon-btn wb-icon-danger" :title="`删除「${p.name}」`" @click="manager.removeThemePack(p.id)">✕{{ p.name }}</button>
+        </div>
+        <p v-if="packHint" class="wb-themepack-hint">{{ packHint }}</p>
+      </div>
     </div>
 
     <!-- 画布 -->
@@ -35,6 +63,7 @@
         <header class="wb-item-head">
           <span class="wb-item-icon">{{ WIDGET_META[w.type].icon }}</span>
           <span class="wb-item-title">{{ WIDGET_META[w.type].label }}</span>
+          <span v-if="isNativeType(w.type)" class="wb-native-badge" title="有 Android 系统桌面原生小组件">📱 原生</span>
           <span class="wb-item-drag">⠿</span>
         </header>
 
@@ -65,8 +94,9 @@
 
 <script setup lang="ts">
 import { ref, computed, onUnmounted } from 'vue'
-import { useWidgetManager, WIDGET_META, widgetThemeVars } from '../modules/touchpoints'
-import type { WidgetType, WidgetSize, WidgetInstance } from '../modules/touchpoints'
+import { useWidgetManager, WIDGET_META, widgetThemeVars, BUILTIN_WIDGET_THEME_PACKS, NATIVE_WIDGET_TYPES } from '../modules/touchpoints'
+import type { WidgetType, WidgetSize, WidgetInstance, WidgetThemePack } from '../modules/touchpoints'
+import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
 import WidgetCard from './WidgetCard.vue'
 import WidgetThemeControls from './WidgetThemeControls.vue'
 import { useDesktopWidget } from '../modules/desktop-widget'
@@ -96,6 +126,28 @@ function bringTop(w: WidgetInstance) {
 }
 function setSize(w: WidgetInstance, size: WidgetSize) { manager.updateSize(w.id, size) }
 function resetLayout() { manager.resetToDefault() }
+function isNativeType(t: WidgetType) { return NATIVE_WIDGET_TYPES.has(t) }
+function toggleAll(enabled: boolean) { manager.setAllEnabled(enabled) }
+
+// ---- 主题包：一键套用全部 / 存为自定义包（纯本地） ----
+const showThemePacks = ref(false)
+const packName = ref('')
+const packHint = ref('')
+const allThemePacks = computed<WidgetThemePack[]>(() => [
+  ...BUILTIN_WIDGET_THEME_PACKS,
+  ...manager.customThemePacks.value,
+])
+function applyPack(p: WidgetThemePack) {
+  const n = manager.applyThemePackToAll(p.theme)
+  packHint.value = `已把「${p.name}」套用到 ${n} 个小组件`
+  // 应用内 Web 卡即时刷新；原生 widget 主题走三级级联（全局→部件→独立），部件级改色即时下发
+  pushWidgetSnapshotNow()
+}
+function savePack() {
+  const created = manager.saveCurrentAsThemePack(packName.value)
+  packHint.value = created ? `已存为「${created.name}」` : '请输入主题包名称'
+  if (created) packName.value = ''
+}
 
 /** 把实例主题展开为卡片外壳 CSS 变量（accent/radius/alpha/bg 同源生效） */
 function themeVars(w: WidgetInstance) { return widgetThemeVars(w.theme) }
@@ -155,8 +207,9 @@ onUnmounted(() => {
 .wb-empty { color: #7c86a0; font-size: var(--hf-f-sm); text-align: center; }
 
 .wb-item { position: absolute; width: 240px; min-height: 120px; background: var(--ww-bg, rgba(30, 38, 58, var(--ww-alpha, 0.92))); border: 1px solid rgba(150, 170, 210, 0.16); border-radius: var(--ww-radius, 12px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32); cursor: grab; transition: box-shadow var(--hf-motion-sm), border-color var(--hf-motion-sm); display: flex; flex-direction: column; touch-action: none; }
-.wb-item:hover { border-color: rgba(130, 160, 235, 0.45); }
-.wb-item.wb-selected { border-color: #6b86d8; box-shadow: 0 0 0 2px rgba(107, 134, 216, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4); }
+/* 卡片同列堆叠会互相覆盖：hover/选中的卡片置顶，保证其 footer 尺寸/显隐/移除按钮可点 */
+.wb-item:hover { border-color: rgba(130, 160, 235, 0.45); z-index: 3; }
+.wb-item.wb-selected { border-color: #6b86d8; box-shadow: 0 0 0 2px rgba(107, 134, 216, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4); z-index: 4; }
 .wb-size-large { width: min(300px, 78vw); min-height: 200px; }
 .wb-size-medium { width: 260px; min-height: 150px; }
 
@@ -194,4 +247,22 @@ onUnmounted(() => {
 [data-bg="light"] .wb-empty { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
 [data-bg="light"] .wb-add-chip { color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 [data-bg="light"] .wb-add-chip:hover { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
+
+/* ---- 原生 widget 标识 ---- */
+.wb-native-badge { margin-left: auto; margin-right: var(--hf-s-sm); font-size: var(--hf-f-micro); opacity: .7; white-space: nowrap; }
+.wb-native-dot { font-size: var(--hf-f-micro); }
+[data-bg="light"] .wb-native-badge { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+
+/* ---- 主题包工具条 ---- */
+.wb-themepack { margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); }
+.wb-themepack-hint { opacity: .6; margin-left: var(--hf-s-sm); }
+.wb-themepack-panel { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); background: var(--hf-overlay-white-3); border: 1px solid var(--hf-overlay-white-7); border-radius: var(--hf-r-md); }
+.wb-themepack-row { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-xs); }
+.wb-pack-chip { display: inline-flex; align-items: center; gap: 6px; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid var(--hf-overlay-white-7); background: var(--hf-overlay-white-3); color: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.wb-pack-chip:hover { border-color: var(--accent); }
+.wb-pack-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.wb-pack-input { flex: 1; min-width: 140px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid var(--hf-overlay-white-7); background: transparent; color: inherit; font-size: var(--hf-f-xs); }
+[data-bg="light"] .wb-themepack-hint { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); }
+[data-bg="light"] .wb-pack-chip,
+[data-bg="light"] .wb-pack-input { color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 </style>

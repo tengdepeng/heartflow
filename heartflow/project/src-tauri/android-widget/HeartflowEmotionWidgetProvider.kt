@@ -46,6 +46,18 @@ class HeartflowEmotionWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            // 交互按钮：快捷记一次好心情（arg=quick-good），前端可见时落到 happy-box
+            val click = Intent(WidgetActionStore.ACTION_CLICK).apply {
+                putExtra(WidgetActionStore.EXTRA_ACTION, "mood_quick")
+                putExtra(WidgetActionStore.EXTRA_ARG, "quick-good")
+            }
+            val clickPi = PendingIntent.getBroadcast(
+                context, 50, click,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            views.setOnClickPendingIntent(R.id.emotion_quick, clickPi)
+
+            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.emotion_count_label, R.id.emotion_last, R.id.emotion_quick), intArrayOf(R.id.emotion_count))
             mgr.updateAppWidget(widgetId, views)
         }
     }

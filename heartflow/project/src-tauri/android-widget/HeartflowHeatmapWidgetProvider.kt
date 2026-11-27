@@ -23,13 +23,15 @@ class HeartflowHeatmapWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        private const val ACCENT = 0xFFD4A15A.toInt()   // 品牌琥珀（与前端 --ww-accent 一致）
+        // ACCENT 改为运行时读取 widget_data.json.theme.accent（三级级联配色）
         private const val BASE = 0xFF252E3A.toInt()      // 无活跃淡底
         private const val WEEKS = 6
         private const val DAYS = 7
 
         fun updateWidget(context: Context, mgr: AppWidgetManager, widgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_heatmap)
+            val theme = WidgetTheme.from(context)
+            val accent = theme.accent
 
             val arr = WidgetSnapshot.read(context).optJSONArray("activityHeatmap")
             val counts = IntArray(WEEKS * DAYS)
@@ -50,12 +52,13 @@ class HeartflowHeatmapWidgetProvider : AppWidgetProvider() {
                     BASE
                 } else {
                     val intensity = 0.25f + (count.toFloat() / max) * 0.75f
-                    tint(ACCENT, intensity)
+                    tint(accent, intensity)
                 }
                 views.setInt(cellId, "setBackgroundColor", color)
             }
 
             views.setTextViewText(R.id.heat_title, "近 ${WEEKS} 周活跃")
+            views.setTextColor(R.id.heat_title, theme.text)
 
             val intent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -66,6 +69,7 @@ class HeartflowHeatmapWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            WidgetTheme.applyBackground(views, theme.bg)
             mgr.updateAppWidget(widgetId, views)
         }
 

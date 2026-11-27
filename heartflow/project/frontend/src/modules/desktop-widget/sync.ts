@@ -5,16 +5,21 @@
 //   pushWidgetSnapshotNow()    —— 卡片内操作（记心情/存便签/勾选心锚）后立即推
 // ============================================================
 
-import { computed, watch } from 'vue'
+import { computed, nextTick, watch } from 'vue'
 import { useTimerStore } from '../../stores'
+import { useStyleStore } from '../../stores/style'
+import { useConfigStore } from '../../stores/config'
+import { useAppearance } from '../customization/useAppearance'
 import { useWishAnchor } from '../../modules/wish-anchor'
 import { useHappyBox } from '../../modules/emotion/happy-box'
 import { storage } from '../../engine/storage'
 import { useDesktopWidget } from './index'
 import { composeWidgetSnapshot } from './snapshot'
+import { resolveNativeWidgetTheme } from './theme'
 import { useTaskManager, buildQuadrantBoard } from '../tasks'
 import { activityMarks, heatmapCells } from '../touchpoints/widget-calendar'
 import { invoke } from '@tauri-apps/api/core'
+import { startWidgetActionSync, type WidgetActionHandler } from './actions'
 
 /** 便签存储键（与 WidgetBox 原实现同键，迁移不改数据结构） */
 export const WIDGET_NOTE_KEY = 'hf:touchpoints:newnote'
@@ -52,6 +57,7 @@ export function pushWidgetSnapshotNow(throttled = false): void {
         status,
         clock: formatClock(elapsed),
         progress: Math.round(Math.min(100, (elapsed / planned) * 100)),
+        running: timer.isRunning,
       },
       emotion: { todayCount: happyBox.todayCount.value, lastMood: '' },
       note: readWidgetNote(),
@@ -60,6 +66,10 @@ export function pushWidgetSnapshotNow(throttled = false): void {
       // 日历热力图：6 周 × 7 天 = 42 日活跃度（专注分钟 + 速记条数），周序在前，
       // 与安卓 HeartflowHeatmapWidgetProvider 读 widget_data.json.activityHeatmap 一致。
       activityHeatmap: heatmapCells(6, activityMarks()).map(c => c.count),
+      // 原生小组件配色：全局 → 部件 → 独立 三级级联，随每次快照同步下发。
+      theme: resolveNativeWidgetTheme(),
+      // 时段智能轮换（超级自定义，默认关闭）：开启后一言卡按时段切换文案
+      periodSwap: useAppearance().widgetPeriodSwap.value,
     }),
   ).catch((e) => console.error('[sync] 异步操作失败：', e))
   // 写完快照立即触发 Android 原生 widget 即时刷新（桌面/web 端无对应命令，静默容错）
@@ -102,11 +112,58 @@ export function startWidgetSnapshotSync(): void {
       () => timer.isRunning,
       () => timer.elapsed,
       () => timer.session?.status,
+      () => useAppearance().widgetPeriodSwap.value,
+      // 时段轮换开启时，跨时段边界（按小时）需重取文案
+      () => (useAppearance().widgetPeriodSwap.value ? new Date().getHours() : 0),
     ],
     // 自动监听走节流（番茄钟每秒 tick 不必每秒广播刷新）
     () => pushWidgetSnapshotNow(true),
     { immediate: true },
   )
+
+  // L1 全局主题（风格包切换 / 环境编辑器改主色或底色）也要即时下发：
+  // 此前只有 L2 部件主题与 L3 独立配色会主动重推，改全局色后桌面小组件仍是旧色。
+  // 等 DOM 上 CSS 变量写完再解析，否则 resolveNativeWidgetTheme 读到旧值。
+  const styleStore = useStyleStore()
+  const configStore = useConfigStore()
+  watch(
+    [
+      () => styleStore.activeId,
+      // 环境编辑器把这几个字段动态写进 config，AppConfig 类型尚未登记 ⇒ 窄cast读取，不改共享类型
+      () => (configStore.config as unknown as { accentColor?: string }).accentColor,
+      () => (configStore.config as unknown as { background?: string }).background,
+    ],
+    async () => {
+      await nextTick()
+      pushWidgetSnapshotNow()
+    },
+  )
+
+  // ---- 原生小组件交互按钮：动作队列消费 ----
+  // 桌面按钮点击 → Kotlin 入队 → 这里在 App 可见时分派执行。
+  // 用 hash 路由跳转（无需 router 实例），store 操作直接调本函数已持有的实例。
+  const handlers: Record<string, WidgetActionHandler> = {
+    focus_toggle: () => {
+      if (timer.isRunning) timer.pause()
+      else timer.start()
+    },
+    mood_quick: (arg) => {
+      // quick-good：快捷记一条好心情；其余 arg 也归一为一条本地快乐，不联网
+      const label = arg === 'quick-good' ? '有一点小确幸 😊' : '此刻挺好的 😊'
+      happyBox.capture(label, ['小组件'])
+    },
+    anchor_toggle_first: () => {
+      const first = wishAnchor.views.value.find(v => !v.done)
+      if (first) wishAnchor.toggleDone(first.id)
+    },
+    open_notes: () => {
+      if (typeof window !== 'undefined') window.location.hash = '#/touchpoints'
+    },
+    open_tasks: () => {
+      if (typeof window !== 'undefined') window.location.hash = '#/discipline-workshop'
+    },
+  }
+  startWidgetActionSync(handlers)
 }
 
 /** Android 广播刷新最小间隔（ms）：番茄钟每秒 tick 不必每秒广播刷新全部 widget */

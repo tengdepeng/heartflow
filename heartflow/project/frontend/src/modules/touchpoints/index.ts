@@ -86,6 +86,8 @@ export {
   TOUCHPOINTS_STORAGE_KEYS,
   WIDGET_ACCENT_PRESETS,
   DEFAULT_WIDGET_THEME,
+  BUILTIN_WIDGET_THEME_PACKS,
+  NATIVE_WIDGET_TYPES,
   resolveWidgetTheme,
   widgetThemeVars,
 } from './types'
@@ -96,6 +98,7 @@ export type {
   WidgetInstance,
   WidgetMeta,
   WidgetTheme,
+  WidgetThemePack,
   GlowTheme,
   GlowThemeMeta,
   GlowConfig,

@@ -60,6 +60,12 @@ vi.mock('@/modules/emotion', () => ({
   EMOTION_OPTIONS: moodOptions,
 }))
 
+vi.mock('@/modules/desktop-widget/sync', () => ({
+  pushWidgetSnapshotNow: vi.fn(),
+  readWidgetNote: () => '',
+  WIDGET_NOTE_KEY: 'hf:touchpoints:newnote',
+}))
+
 async function prepare() {
   vi.resetModules()
   Object.keys(store).forEach((k) => delete store[k])
@@ -121,8 +127,37 @@ describe('WidgetBox · 桌面小组件', () => {
 
   it('重置布局恢复默认四件套', async () => {
     const w = await prepare()
-    await w.find('.wb-btn').trigger('click') // 重置
+    await w.find('[title="重置默认布局"]').trigger('click')
     // 默认布局：pomodoro / daily-anchor / emotion-check / quote
     expect(w.findAll('.wb-item').length).toBe(4)
+  })
+
+  it('批量隐藏/显示全部小组件', async () => {
+    const w = await prepare()
+    await w.find('[title="添加番茄钟"]').trigger('click')
+    await w.find('[title="添加逐日心锚"]').trigger('click')
+    expect(w.findAll('.wb-item').length).toBe(2)
+    await w.find('[title="隐藏所有小组件"]').trigger('click')
+    expect(w.findAll('.wb-item').length).toBe(0)
+    await w.find('[title="显示所有小组件"]').trigger('click')
+    expect(w.findAll('.wb-item').length).toBe(2)
+  })
+
+  it('原生 widget 卡带原生标识，纯 Web 卡不带', async () => {
+    const w = await prepare()
+    await w.find('[title="添加番茄钟"]').trigger('click') // pomodoro = 原生
+    await w.find('[title="添加电子水族箱"]').trigger('click') // aquarium = 纯 Web
+    // 画布中番茄钟（原生）有徽标，水族箱（纯 Web）无徽标
+    expect(w.findAll('.wb-native-badge').length).toBe(1)
+    // 添加栏的 8 个原生类型 chip 带 📱 点标，纯 Web 类型不带
+    const aquariumChip = w.findAll('.wb-add-chip').find(c => c.text().includes('电子水族箱'))
+    expect(aquariumChip?.find('.wb-native-dot').exists()).toBe(false)
+  })
+
+  it('主题包工具条渲染内置预设并可展开', async () => {
+    const w = await prepare()
+    expect(w.find('.wb-themepack').exists()).toBe(true)
+    await w.find('.wb-themepack > button').trigger('click')
+    expect(w.findAll('.wb-pack-chip').length).toBeGreaterThanOrEqual(5)
   })
 })

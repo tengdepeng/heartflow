@@ -4,7 +4,7 @@
 // 输出结构与 HeartflowWidgetProvider（Android）读取字段一一对应。
 // ============================================================
 
-import type { SystemWidgetAnchor, SystemWidgetSnapshot } from './index'
+import type { SystemWidgetAnchor, SystemWidgetSnapshot, SystemWidgetTheme } from './index'
 
 /** 每日一言库（按日期轮换，离线可用） */
 export const WIDGET_QUOTES = [
@@ -24,6 +24,44 @@ export const WIDGET_QUOTES = [
 function quoteOfDay(now = Date.now()): { text: string; author: string } {
   const day = Math.floor(now / 86400000)
   return WIDGET_QUOTES[day % WIDGET_QUOTES.length]
+}
+
+/**
+ * 时段智能轮换（对标 Widgetsmith 时段规则 / iOS 智能叠放）：
+ * 开启后晨间/日间/夜间各自取不同文案，让同一张一言卡随一天节奏变化。
+ * 纯函数、只依赖本地时钟，不联网。
+ */
+export const PERIOD_QUOTES = {
+  morning: { label: '🌅 晨间', text: '一日之计在于晨，先做最重要的那一件。', author: '心流 · 晨间' },
+  afternoon: { label: '☀️ 日间', text: '专注当下，心流自来。', author: '心流 · 日间' },
+  evening: { label: '🌇 傍晚', text: '收束今日，留一点时间给自己。', author: '心流 · 傍晚' },
+  night: { label: '🌙 夜间', text: '万物静观皆自得，好好休息。', author: '心流 · 夜间' },
+} as const
+
+export type DayPeriod = keyof typeof PERIOD_QUOTES
+
+/** 按本地小时判定时段（与 greeting-engine.detectPeriod 同口径） */
+export function periodOf(hour: number): DayPeriod {
+  if (hour >= 5 && hour < 12) return 'morning'
+  if (hour >= 12 && hour < 17) return 'afternoon'
+  if (hour >= 17 && hour < 21) return 'evening'
+  return 'night'
+}
+
+/**
+ * 解析一言卡最终文案：开关关闭 → 原按日期一言（零行为变化）；
+ * 开启 → 按时段文案 + periodLabel。
+ */
+export function resolveQuote(opts: {
+  periodSwap: boolean
+  now?: Date
+}): { text: string; author: string; periodLabel: string } {
+  if (!opts.periodSwap) {
+    const q = quoteOfDay((opts.now ?? new Date()).getTime())
+    return { text: q.text, author: q.author, periodLabel: '' }
+  }
+  const p = PERIOD_QUOTES[periodOf((opts.now ?? new Date()).getHours())]
+  return { text: p.text, author: p.author, periodLabel: p.label }
 }
 
 /** 气象心情（季节推断，按公历二分二至近似划分）
@@ -47,20 +85,25 @@ function seasonOf(now = new Date()): { label: string; icon: string; tip: string;
 /** 组合系统小组件快照（quote/season 内部取，心锚与专注状态由调用侧注入） */
 function build(input: {
   anchors: SystemWidgetAnchor[]
-  timer: { status: string; clock: string; progress: number }
+  timer: { status: string; clock: string; progress: number; running?: boolean }
   emotion?: { todayCount: number; lastMood: string }
   note?: string
   /** 四象限概览（调用侧由 modules/tasks 的 quadrant-board 引擎提供） */
   quadrant?: { label: string; active: number }[]
   /** 日历热力图活跃度（调用侧由 touchpoints/widget-calendar 计算，42 日计数） */
   activityHeatmap?: number[]
+  /** 原生小组件配色（调用侧走三级级联解析；缺省时 Kotlin 回落硬编码，兼容旧包体） */
+  theme?: SystemWidgetTheme
+  /** 时段智能轮换开关（默认 false；开启后一言卡按时段切换文案） */
+  periodSwap?: boolean
 }): SystemWidgetSnapshot {
-  const quote = quoteOfDay()
+  const quote = resolveQuote({ periodSwap: input.periodSwap ?? false })
   const season = seasonOf()
   const anchors = input.anchors.slice(0, 6)
   return {
     quoteText: quote.text,
     quoteAuthor: quote.author,
+    periodLabel: quote.periodLabel,
     seasonLabel: season.label,
     seasonIcon: season.icon,
     anchorTop: anchors.map(a => a.title).slice(0, 3),
@@ -70,6 +113,7 @@ function build(input: {
       status: input.timer.status,
       clock: input.timer.clock,
       progress: Math.max(0, Math.min(100, Math.round(input.timer.progress))),
+      running: input.timer.running ?? false,
     },
     emotion: input.emotion ?? { todayCount: 0, lastMood: '' },
     note: { text: (input.note ?? '').trim() },
@@ -79,8 +123,9 @@ function build(input: {
       cols: input.quadrant ?? [],
     },
     activityHeatmap: input.activityHeatmap ?? [],
+    theme: input.theme,
     updatedAt: Date.now(),
   }
 }
 
-export const composeWidgetSnapshot = { quoteOfDay, seasonOf, build }
+export const composeWidgetSnapshot = { quoteOfDay, seasonOf, build, resolveQuote, periodOf, PERIOD_QUOTES }

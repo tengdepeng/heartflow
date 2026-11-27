@@ -72,7 +72,9 @@ describe('composeWidgetSnapshot', () => {
     expect(snap.anchors).toHaveLength(6)
     expect(snap.anchors[0]).toEqual({ title: '甲', daysLeft: 3 })
     expect(snap.timerStatus).toBe('⏳ 专注进行中')
-    expect(snap.timer).toEqual({ status: '⏳ 专注进行中', clock: '12:34', progress: 100 })
+    expect(snap.timer).toEqual({ status: '⏳ 专注进行中', clock: '12:34', progress: 100, running: false })
+    // 时段轮换开关默认关闭 ⇒ periodLabel 为空（零行为变化）
+    expect(snap.periodLabel).toBe('')
     expect(snap.emotion).toEqual({ todayCount: 3, lastMood: '☀️ 平静' })
     expect(snap.note).toEqual({ text: '记下一个灵感' })
     expect(typeof snap.updatedAt).toBe('number')

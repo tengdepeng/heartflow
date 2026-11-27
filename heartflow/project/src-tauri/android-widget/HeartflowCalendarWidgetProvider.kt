@@ -24,17 +24,19 @@ class HeartflowCalendarWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        private const val COLOR_DAY = 0xFFC6D0E8.toInt()
+        // COLOR_DAY 改为从 widget_data.json.theme 读取（跟随用户配色）
         private const val COLOR_TODAY = 0xFFFFFFFF.toInt()
 
         fun updateWidget(context: Context, mgr: AppWidgetManager, widgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_calendar)
+            val theme = WidgetTheme.from(context)
 
             val cal = Calendar.getInstance()
             val year = cal.get(Calendar.YEAR)
             val month = cal.get(Calendar.MONTH)
             val today = cal.get(Calendar.DAY_OF_MONTH)
             views.setTextViewText(R.id.cal_title, "${year}年${month + 1}月")
+            views.setTextColor(R.id.cal_title, theme.text)
 
             cal.set(Calendar.DAY_OF_MONTH, 1)
             // 周日开头的起始偏移（Calendar.SUNDAY=1 → 偏移 0）
@@ -52,7 +54,7 @@ class HeartflowCalendarWidgetProvider : AppWidgetProvider() {
                         views.setTextColor(cellId, COLOR_TODAY)
                     } else {
                         views.setInt(cellId, "setBackgroundResource", 0)
-                        views.setTextColor(cellId, COLOR_DAY)
+                        views.setTextColor(cellId, theme.text)
                     }
                 } else {
                     views.setTextViewText(cellId, "")
@@ -69,6 +71,7 @@ class HeartflowCalendarWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            WidgetTheme.applyBackground(views, theme.bg)
             mgr.updateAppWidget(widgetId, views)
         }
     }

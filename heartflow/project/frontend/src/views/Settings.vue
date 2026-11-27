@@ -597,6 +597,24 @@
         </div>
       </div>
       <p class="field-desc seg-desc">专注结晶渲染形态：真实切面宝石 / 玻璃光球 / 极简线晶 / 极光棱镜。</p>
+
+      <div class="seg-row">
+        <span class="seg-label">收纳空间动效</span>
+        <div class="seg">
+          <button type="button" :class="['seg-btn', 'hf-press', { active: deskEnterAnim }]"
+            @click="setDeskEnterAnim(!deskEnterAnim)">{{ deskEnterAnim ? '开' : '关' }}</button>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">进入桌面收纳空间时的光晕与图标入场动效；默认关闭，系统「减少动态效果」开启时自动禁用。</p>
+
+      <div class="seg-row">
+        <span class="seg-label">小组件时段轮换</span>
+        <div class="seg">
+          <button type="button" :class="['seg-btn', 'hf-press', { active: widgetPeriodSwap }]"
+            @click="setWidgetPeriodSwap(!widgetPeriodSwap)">{{ widgetPeriodSwap ? '开' : '关' }}</button>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">桌面一言卡按时段切换内容（晨间 / 日间 / 傍晚 / 夜间）；默认关闭，保持按日期取一言。</p>
       </div>
 
       <div class="sub-group" :class="{ 'is-collapsed': !openSections.chrome }">
@@ -979,6 +997,36 @@
           <p class="sub-desc">在系统桌面添加的小组件，内容由这里统一编排并实时同步到安卓原生 widget 与 Tauri 置顶浮窗。</p>
           <button class="bg-btn" type="button" @click="goWidgets">打开小组件管理</button>
         </div>
+
+        <!-- 手机桌面小组件配色：三级覆盖 L1 全局主题 → L2 部件主题 → L3 此处独立 -->
+        <div class="native-widget-theme">
+          <p class="sub-desc">手机桌面小组件配色默认跟随全局主题；在「小组件管理」里改部件强调色会覆盖它；此处可再单独指定（最高优先级）。正文色按背景亮度自动推导，保证可读。</p>
+          <div class="seg-row">
+            <span class="seg-label">小组件背景</span>
+            <div class="seg" style="flex-wrap: wrap">
+              <button
+                v-for="b in nativeWidgetBgPresets"
+                :key="b.value"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: nativeWidgetPatch.bg === b.value }]"
+                @click="setNativeWidgetTheme({ bg: b.value })"
+              ><span class="native-swatch" :style="{ background: b.value }"></span>{{ b.label }}</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="seg-label">小组件强调</span>
+            <div class="seg" style="flex-wrap: wrap">
+              <button
+                v-for="a in nativeWidgetAccentPresets"
+                :key="a.id"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: nativeWidgetPatch.accent === a.value }]"
+                @click="setNativeWidgetTheme({ accent: a.value })"
+              ><span class="native-swatch" :style="{ background: a.value }"></span>{{ a.label }}</button>
+            </div>
+          </div>
+          <button class="bg-btn" type="button" @click="resetNativeWidgetTheme">重置为跟随主题</button>
+        </div>
       </div>
 
       <!-- 数据整理（data:cleanup · 仅宪法显式启用后出现入口） -->
@@ -1106,6 +1154,14 @@ import DesktopIconWizard from '../components/DesktopIconWizard.vue'
 import RoomHeader from '../components/RoomHeader.vue'
 import TtsSettingsPanel from '../components/TtsSettingsPanel.vue'
 import { useConfigStore } from '../stores/config'
+import { WIDGET_ACCENT_PRESETS } from '../modules/touchpoints'
+import {
+  readNativeWidgetPatch,
+  writeNativeWidgetPatch,
+  clearNativeWidgetPatch,
+  type NativeWidgetThemePatch,
+} from '../modules/desktop-widget/theme'
+import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
 import { useRoomTaxonomy } from '../modules/room-taxonomy'
 import type { GestureAction } from '../modules/gesture/contracts'
 import type { GestureType } from '../modules/gesture/types'
@@ -1241,6 +1297,28 @@ function onNavClick(key: string) {
 // 桌面小组件管理页入口（组件已从首页移出，仅在 /widgets 编辑，常驻展示在系统桌面）
 function goWidgets() {
   router.push('/widgets')
+}
+
+// 手机桌面小组件独立配色（L3）：改完立即重推快照 + 广播刷新原生 widget
+const nativeWidgetBgPresets = [
+  { label: '深墨', value: '#181e30' },
+  { label: '暖夜', value: '#2a2118' },
+  { label: '青灰', value: '#1d2b2e' },
+  { label: '象牙', value: '#f2ede4' },
+]
+const nativeWidgetAccentPresets = WIDGET_ACCENT_PRESETS
+const nativeWidgetPatch = ref<NativeWidgetThemePatch>(readNativeWidgetPatch())
+
+function setNativeWidgetTheme(patch: NativeWidgetThemePatch) {
+  writeNativeWidgetPatch({ ...nativeWidgetPatch.value, ...patch })
+  nativeWidgetPatch.value = readNativeWidgetPatch()
+  pushWidgetSnapshotNow()
+}
+
+function resetNativeWidgetTheme() {
+  clearNativeWidgetPatch()
+  nativeWidgetPatch.value = {}
+  pushWidgetSnapshotNow()
 }
 
 let io: IntersectionObserver | null = null
@@ -1660,6 +1738,8 @@ const {
   bgVideoRate,
   dialogueShape,
   crystalStyle,
+  deskEnterAnim,
+  widgetPeriodSwap,
   setCanvasAlpha,
   setAmbientGlowAlpha,
   setAmbientGrainAlpha,
@@ -1683,6 +1763,8 @@ const {
   setBgVideoRate,
   setDialogueShape,
   setCrystalStyle,
+  setDeskEnterAnim,
+  setWidgetPeriodSwap,
   positiveFeedbackEnabled,
   setPositiveFeedbackEnabled,
 } = useAppearance()
@@ -2251,6 +2333,23 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
+}
+
+/* ---- 手机桌面小组件独立配色 ---- */
+.native-widget-theme {
+  padding: 0 var(--hf-s-lg) var(--hf-s-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+}
+.native-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: var(--hf-s-xxs);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  vertical-align: -1px;
 }
 
 /* ---- 上下边栏透明度实时预览 ---- */

@@ -35,6 +35,8 @@ class HeartflowFocusWidgetProvider : AppWidgetProvider() {
             views.setTextViewText(R.id.focus_status, status)
             views.setTextViewText(R.id.focus_clock, clock)
             views.setProgressBar(R.id.focus_bar, 100, progress, false)
+            // 播放/暂停图标随状态切换：运行中显示 ⏸，否则 ▶
+            views.setTextViewText(R.id.focus_action, if (timer?.optString("running").toBoolean()) "⏸" else "▶")
 
             val intent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -45,6 +47,17 @@ class HeartflowFocusWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            // 交互按钮：发送广播入动作队列，前端可见时执行 focus_toggle（开始/暂停）
+            val click = Intent(WidgetActionStore.ACTION_CLICK).apply {
+                putExtra(WidgetActionStore.EXTRA_ACTION, "focus_toggle")
+            }
+            val clickPi = PendingIntent.getBroadcast(
+                context, 30, click,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            views.setOnClickPendingIntent(R.id.focus_action, clickPi)
+
+            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.focus_status), intArrayOf(R.id.focus_clock, R.id.focus_action))
             mgr.updateAppWidget(widgetId, views)
         }
     }

@@ -51,6 +51,7 @@ class HeartflowQuadrantWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.q1_label, R.id.q2_label, R.id.q3_label, R.id.q4_label, R.id.quadrant_total), intArrayOf(R.id.q1_count, R.id.q2_count, R.id.q3_count, R.id.q4_count))
             mgr.updateAppWidget(widgetId, views)
         }
     }

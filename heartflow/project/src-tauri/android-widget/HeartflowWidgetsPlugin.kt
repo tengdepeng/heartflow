@@ -143,4 +143,15 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         pendingRoom = null
         invoke.resolve(ret)
     }
+
+    /**
+     * 取走桌面小组件交互按钮积攒的动作队列（读即清）。
+     * 前端在 App 可见时轮询本命令，按 action 分派到对应 store（专注/情绪/心锚等），
+     * 不打断用户当前页面。App 未运行时动作留在队列，下次可见时兑现。
+     * 返回 JSArray：[{ action, arg, ts }]。
+     */
+    @Command
+    fun takeWidgetActions(invoke: Invoke) {
+        invoke.resolveObject(WidgetActionStore.takeAll(activity))
+    }
 }

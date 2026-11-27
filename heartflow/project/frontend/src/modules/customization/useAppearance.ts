@@ -210,6 +210,16 @@ const dialogueShapeCtrl = createSimple<string>('ui:dialogue-shape', 'bubble')
 // motif 图标形象(花草星月) / pixel 像素角色 / translucent 通透水晶(透明玻璃质)
 const crystalStyleCtrl = createSimple<string>('ui:crystal-style', 'translucent')
 
+// ---- 收纳空间进入动效（超级自定义 · 默认关闭，零行为变化）----
+// 开启后进入收纳空间时：主色光晕扩散 + 图标错落入场；尊重 prefers-reduced-motion。
+// 关闭时完全不注入动效类，行为与现状一致。
+const deskEnterAnimCtrl = createSimple<boolean>('ui:desk-enter-anim', false)
+
+// ---- 小组件时段智能轮换（默认关闭，零行为变化）----
+// 开启后：晨间一言 / 日间心锚 / 夜间回顾，按本地时段切换一言卡显示内容。
+// 关闭时 quoteText/quoteAuthor 保持原有「按日期取一言」，行为不变。
+const widgetPeriodSwapCtrl = createSimple<boolean>('ui:widget-period-swap', false)
+
 export function useAppearance() {
   return {
     // ---- 状态（Ref，模板自动解包） ----
@@ -250,6 +260,8 @@ export function useAppearance() {
     immersiveTimer: immersiveTimerCtrl.state,
     dialogueShape: dialogueShapeCtrl.state,
     crystalStyle: crystalStyleCtrl.state,
+    deskEnterAnim: deskEnterAnimCtrl.state,
+    widgetPeriodSwap: widgetPeriodSwapCtrl.state,
     // ---- 设置器（写入 CSS 变量 + 持久化） ----
     setCanvasAlpha: canvasAlphaCtrl.set,
     setAmbientGlowAlpha: ambientGlowAlphaCtrl.set,
@@ -288,6 +300,8 @@ export function useAppearance() {
     setImmersiveTimer: immersiveTimerCtrl.set,
     setDialogueShape: dialogueShapeCtrl.set,
     setCrystalStyle: crystalStyleCtrl.set,
+    setDeskEnterAnim: deskEnterAnimCtrl.set,
+    setWidgetPeriodSwap: widgetPeriodSwapCtrl.set,
   }
 }
 

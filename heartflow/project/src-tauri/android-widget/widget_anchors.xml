@@ -42,4 +42,20 @@
         android:maxLines="6"
         android:ellipsize="end"
         android:text="还没有心锚，回应用许一个吧。" />
+
+    <TextView
+        android:id="@+id/anchor_done"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:clickable="true"
+        android:background="@drawable/widget_bg"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="#7FA8D8"
+        android:text="✓ 完成第一条" />
 </LinearLayout>

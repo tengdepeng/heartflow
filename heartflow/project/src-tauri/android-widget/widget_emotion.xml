@@ -45,4 +45,20 @@
         android:maxLines="1"
         android:ellipsize="end"
         android:text="还没记，回应用点一下心情吧。" />
+
+    <TextView
+        android:id="@+id/emotion_quick"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:clickable="true"
+        android:background="@drawable/widget_bg"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="#F4A88C"
+        android:text="＋ 记一次好心情" />
 </LinearLayout>

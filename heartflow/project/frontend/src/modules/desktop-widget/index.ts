@@ -96,10 +96,22 @@ export interface SystemWidgetAnchor {
   daysLeft: number
 }
 
+/** 系统小组件配色（三级级联：全局主题色 → 部件强调色 → 小组件独立配色） */
+export interface SystemWidgetTheme {
+  /** 卡片背景色 #RRGGBB */
+  bg: string
+  /** 正文色 #RRGGBB（未独立指定时按背景亮度自动推导，保证可读） */
+  text: string
+  /** 强调色 #RRGGBB */
+  accent: string
+}
+
 /** 同步给 Android 系统小组件的快照结构（与各 HeartflowWidgetProvider 读取字段一一对应） */
 export interface SystemWidgetSnapshot {
   quoteText: string
   quoteAuthor: string
+  /** 时段智能轮换开启时显示的时段标签（如「🌅 晨间」），关闭时为空 */
+  periodLabel: string
   seasonLabel: string
   seasonIcon: string
   /** 心锚标题列表（兼容旧字段，一言卡用） */
@@ -108,8 +120,8 @@ export interface SystemWidgetSnapshot {
   anchors: SystemWidgetAnchor[]
   /** 番茄状态文案（兼容旧字段） */
   timerStatus: string
-  /** 番茄钟明细（专注卡用） */
-  timer: { status: string; clock: string; progress: number }
+  /** 番茄钟明细（专注卡用）；running 决定原生卡播放/暂停图标 */
+  timer: { status: string; clock: string; progress: number; running: boolean }
   /** 情绪速记（情绪卡用） */
   emotion: { todayCount: number; lastMood: string }
   /** 速记便签（便签卡用） */
@@ -118,6 +130,8 @@ export interface SystemWidgetSnapshot {
   quadrant: { total: number; cols: { label: string; active: number }[] }
   /** 日历热力图活跃度（42 日：6 周 × 7 天，周序在前；安卓热力图卡用，缺失时全 0） */
   activityHeatmap: number[]
+  /** 原生小组件配色（缺省时 Kotlin 回落到硬编码深底冷灰，保证旧包体兼容） */
+  theme?: SystemWidgetTheme
   updatedAt: number
 }
 

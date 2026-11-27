@@ -40,6 +40,17 @@ class HeartflowNoteWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            // 交互按钮：快速记便签 → 前端可见时跳到便签入口（open_notes）
+            val click = Intent(WidgetActionStore.ACTION_CLICK).apply {
+                putExtra(WidgetActionStore.EXTRA_ACTION, "open_notes")
+            }
+            val clickPi = PendingIntent.getBroadcast(
+                context, 60, click,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            views.setOnClickPendingIntent(R.id.note_quick, clickPi)
+
+            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.note_text, R.id.note_quick), intArrayOf())
             mgr.updateAppWidget(widgetId, views)
         }
     }

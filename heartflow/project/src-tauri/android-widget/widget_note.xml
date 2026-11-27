@@ -27,4 +27,20 @@
         android:maxLines="4"
         android:ellipsize="end"
         android:text="还没有便签，回应用记一条灵感吧。" />
+
+    <TextView
+        android:id="@+id/note_quick"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:clickable="true"
+        android:background="@drawable/widget_bg"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="#F4A88C"
+        android:text="＋ 快速记" />
 </LinearLayout>

@@ -60,6 +60,7 @@ class HeartflowCountdownWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
+            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.cd_title), intArrayOf(R.id.cd_days, R.id.cd_unit))
             mgr.updateAppWidget(widgetId, views)
         }
     }
