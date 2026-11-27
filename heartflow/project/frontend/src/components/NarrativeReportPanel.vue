@@ -280,7 +280,7 @@ onMounted(() => {
 
 .nrp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -383,7 +383,7 @@ onMounted(() => {
 .nrp-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 报告详情 ---- */
