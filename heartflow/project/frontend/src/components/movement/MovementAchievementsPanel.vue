@@ -233,7 +233,7 @@ function createPlan() {
 .map2-block-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.55);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.9);
 }
 .map2-active {
   display: flex;
@@ -406,7 +406,7 @@ function createPlan() {
 }
 .map2-ach-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.4);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.9);
 }
 .map2-ach-list {
   display: flex;
@@ -502,7 +502,7 @@ function createPlan() {
 }
 .map2-score-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.4);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.9);
 }
 .map2-insight-row {
   display: flex;
@@ -514,7 +514,7 @@ function createPlan() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.6);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.9);
 }
 .map2-suggest {
   display: flex;
