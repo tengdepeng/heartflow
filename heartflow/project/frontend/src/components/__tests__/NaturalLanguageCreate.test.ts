@@ -86,4 +86,40 @@ describe('NaturalLanguageCreate', () => {
     })
     expect(wrapper.find('.nl-create__title').exists()).toBe(false)
   })
+
+  it('T5-2 片段插入：常用片段追加到输入文本尾部且预览随之更新', async () => {
+    const { wrapper } = await setup()
+    await wrapper.find('input').setValue('记一下：')
+    await nextTick()
+
+    const snippetBtn = wrapper.findComponent({ name: 'SnippetInsertButton' })
+    expect(snippetBtn.exists()).toBe(true)
+    snippetBtn.vm.$emit('insert', '今天读到的一句话')
+    await nextTick()
+
+    expect((wrapper.find('input').element as HTMLInputElement).value).toBe('记一下：今天读到的一句话')
+    // 原预览/提交逻辑未破坏：插入后仍可提交
+    await wrapper.find('.nl-create__btn').trigger('click')
+    await nextTick()
+    expect(wrapper.text()).toContain('已创建')
+  })
+
+  it('T5-5 关联入口：带 id 的创建结果显示「关联」并可打开选择器；unsupported 不显示', async () => {
+    const { wrapper } = await setup()
+    // 笔记结果带 id ⇒ 关联按钮出现
+    await wrapper.find('input').setValue('记一下刚才的灵感')
+    await wrapper.find('.nl-create__btn').trigger('click')
+    await nextTick()
+    const linkBtn = wrapper.find('[data-test="nl-link-open"]')
+    expect(linkBtn.exists()).toBe(true)
+    await linkBtn.trigger('click')
+    await nextTick()
+    expect(wrapper.findComponent({ name: 'RecordLinkPicker' }).exists()).toBe(true)
+
+    // 再次创建 unsupported 结果 ⇒ linkFrom=null ⇒ 按钮消失
+    await wrapper.find('input').setValue('随便说点没有意义的话')
+    await wrapper.find('.nl-create__btn').trigger('click')
+    await nextTick()
+    expect(wrapper.find('[data-test="nl-link-open"]').exists()).toBe(false)
+  })
 })

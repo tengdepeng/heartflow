@@ -242,3 +242,24 @@ describe('AnchorJournalPanel · 手札档案接线', () => {
     expect(text).toContain('成长 ×2')
   })
 })
+
+// ============================================================
+// T5-5 · 手札列表关联入口（引用按钮 + 相关记录数 + 打开选择器）
+// ============================================================
+describe('AnchorJournalPanel 手札关联入口', () => {
+  it('每条手札显示「引用」按钮与相关记录数，点击打开共用选择器', async () => {
+    journals.value = [makeJournal({ id: 'j_link_1', title: '可关联手札' })]
+    const wrapper = mount(AnchorJournalPanel, { props: { anchors: [] } })
+    await nextTick()
+
+    const linkBtn = wrapper.find('[data-test="ajp-link-j_link_1"]')
+    expect(linkBtn.exists()).toBe(true)
+    const count = wrapper.find('[data-test="ajp-link-count-j_link_1"]')
+    expect(count.exists()).toBe(true)
+    expect(count.text()).toContain('相关记录')
+
+    await linkBtn.trigger('click')
+    await nextTick()
+    expect(wrapper.findComponent({ name: 'RecordLinkPicker' }).exists()).toBe(true)
+  })
+})

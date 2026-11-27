@@ -1358,3 +1358,27 @@ describe('PhotoDiaryPanel 键盘可达性与可访问名', () => {
     for (const f of fileInputs) expect(f.attributes('aria-label')).toBeTruthy()
   })
 })
+
+// ============================================================
+// T5-5 · 灯箱关联入口（按钮 + 相关记录计数 + 打开选择器）
+// ============================================================
+describe('PhotoDiaryPanel 灯箱关联入口', () => {
+  const A = 'data:image/png;base64,AAA_T55'
+
+  it('灯箱显示「关联」按钮与相关记录数，点击打开共用选择器', async () => {
+    const wrapper = await mountPanel({ 'hf:anchor:photo_diary': [entry({ images: [A] })] })
+    await wrapper.findAll('.pd-img')[0].trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.pd-viewer').exists()).toBe(true)
+
+    const linkBtn = wrapper.find('[data-test="pd-link-open"]')
+    expect(linkBtn.exists()).toBe(true)
+    const count = wrapper.find('[data-test="pd-link-count"]')
+    expect(count.exists()).toBe(true)
+    expect(count.text()).toContain('相关记录')
+
+    await linkBtn.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findComponent({ name: 'RecordLinkPicker' }).exists()).toBe(true)
+  })
+})
