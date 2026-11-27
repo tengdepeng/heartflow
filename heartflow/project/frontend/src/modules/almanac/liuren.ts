@@ -205,13 +205,14 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
   // ① 贼克：下贼上（下克上）优先，无则上克下
   const lowerOver = courses.filter(c => overcomes(elementOf(c.lower), elementOf(c.god)))
   const upperOver = courses.filter(c => overcomes(elementOf(c.god), elementOf(c.lower)))
-  let pick = pickCandidate(lowerOver.map(c => c.god), '贼克·下贼上')
+  const zeiPick = pickCandidate(lowerOver.map(c => c.god), '贼克·下贼上')
     ?? pickCandidate(upperOver.map(c => c.god), '贼克·上克下')
-  // ② 遥克：神克日为蒿矢，日克神为弹射
-  if (!pick) {
-    pick = pickCandidate(courses.filter(c => overcomes(elementOf(c.god), dayEl)).map(c => c.god), '遥克·蒿矢')
-      ?? pickCandidate(courses.filter(c => overcomes(dayEl, elementOf(c.god))).map(c => c.god), '遥克·弹射')
-  }
+
+  // ② 遥克：神克日为蒿矢，日克神为弹射。
+  // ★ 开源 liuren.service.js 明定九宗门次第：贼克 → 八专 → 遥克 → 别责/昴星。
+  //   八专「不取遥克」，必须排在遥克之前；旧实现把遥克并进 pick，八专日遇遥克会被抢先。
+  const remotePick = pickCandidate(courses.filter(c => overcomes(elementOf(c.god), dayEl)).map(c => c.god), '遥克·蒿矢')
+    ?? pickCandidate(courses.filter(c => overcomes(dayEl, elementOf(c.god))).map(c => c.god), '遥克·弹射')
 
   let first: string
   let middle: string
@@ -219,13 +220,13 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
   let passMethod: string
   let passStatus: 'supported' | 'partial'
 
-  if (pick) {
+  if (zeiPick) {
     // 常规：中传取初传（作地盘宫位）之上神，末传再取中传之上神
-    first = pick.god
+    first = zeiPick.god
     middle = godOn(first)
     last = godOn(middle)
-    passMethod = pick.method
-    passStatus = pick.partial ? 'partial' : 'supported'
+    passMethod = zeiPick.method
+    passStatus = zeiPick.partial ? 'partial' : 'supported'
   } else if (isFuYin) {
     // 伏吟无克：阳日取干上、阴日取支上；刑/冲细则未完整实现
     first = isYangStem ? g1 : g3
@@ -241,12 +242,26 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
     passMethod = '反吟·无克（井栏取传未完整实现）'
     passStatus = 'partial'
   } else if (isBaZhuan) {
-    // 八专「独足」：中末并干上，三传可全同（合法课体，不为消除重复人为换传）
-    first = g1
+    // 八专（开源 liuren.service.js 判据）：不取遥克，故排在遥克之前。
+    //   阳日自干上神(g1)顺数三位、阴日自第四课上神(g4)逆数三位（含本位计一，步长 2）；
+    //   中末传皆取干上神。初传旧实现固定取 g1（三传全同），仅为合法「独足」之一种，
+    //   此处按正统取传还原阴阳顺逆，不再人为令三传全同。
+    const base = isYangStem ? g1 : g4
+    const step = isYangStem ? 2 : -2
+    first = BRANCHES[((idx(base) + step) % 12 + 12) % 12] ?? g1
     middle = g1
     last = g1
-    passMethod = '八专·独足（中末并干上）'
-    passStatus = 'partial'
+    passMethod = isYangStem
+      ? '八专·阳日干上顺数三位（中末并干上）'
+      : '八专·阴日四课上逆数三位（中末并干上）'
+    passStatus = 'supported'
+  } else if (remotePick) {
+    // 遥克排在八专之后：神克日为蒿矢，日克神为弹射
+    first = remotePick.god
+    middle = godOn(first)
+    last = godOn(middle)
+    passMethod = remotePick.method
+    passStatus = remotePick.partial ? 'partial' : 'supported'
   } else if (isBieZe) {
     // 别责：仅三课；刚日干合寄宫上神、柔日支三合前一辰（三合细则简化）
     first = isYangStem ? g1 : g3
@@ -255,11 +270,16 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
     passMethod = '别责·三课（干合/三合取传未完整实现）'
     passStatus = 'partial'
   } else {
-    // 昴星：四课俱全、无克无遥；刚日取酉上神，柔日取天盘酉所临地盘宫
+    // 昴星：四课俱全、无克无遥。阳仰阴俯（开源 liuren.service.js 判据）：
+    //   阳日「虎视转蓬」——初传取地盘酉之上神，中传支上神、末传干上神；
+    //   阴日「冬蛇掩目」——初传取天盘酉所临地盘支，中传干上神、末传支上神。
+    //   ★ 阴日中末传与阳日相反，旧实现两种都取 middle=g3/last=g1，阴日中末颠倒。
     first = isYangStem ? godOn('酉') : earthOfHeaven('酉', monthGod, hourBranch)
-    middle = g3
-    last = g1
-    passMethod = '昴星·四课全无克（刚取酉上神/柔取酉所临）'
+    middle = isYangStem ? g3 : g1
+    last = isYangStem ? g1 : g3
+    passMethod = isYangStem
+      ? '昴星·阳日虎视（酉上神·中支上·末干上）'
+      : '昴星·阴日冬蛇掩目（酉所临·中干上·末支上）'
     passStatus = 'supported'
   }
   const threePasses = [first, middle, last]
