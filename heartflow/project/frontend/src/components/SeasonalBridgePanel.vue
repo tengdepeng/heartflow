@@ -91,7 +91,7 @@
     <div v-if="transition" class="sbp-card sbp-card--transition" data-test="sbp-transition">
       <span class="sbp-card-t">🌗 季节转换仪式</span>
       <p class="sbp-transition-line">
-        从 {{ transition.from }} 走向 {{ transition.to }} · {{ transition.timestamp }}
+        从 {{ seasonLabel(transition.from) }} 走向 {{ seasonLabel(transition.to) }} · {{ transitionDate(transition.timestamp) }}
       </p>
       <ul class="sbp-transition-list">
         <li v-for="(a, i) in transition.ritualActions" :key="i">{{ a }}</li>
@@ -143,6 +143,17 @@ const ritualStats = computed(() => bridge.ritualStats.value)
 const cocoon = computed(() => bridge.cocoonProgress.value)
 const mood = computed(() => bridge.moodAnalysis.value)
 const transition = computed(() => bridge.seasonTransition.value)
+/** 引擎的 Season 是英文 key（autumn/winter），界面统一显示中文 */
+function seasonLabel(s: string): string {
+  const labels: Record<string, string> = { spring: '春天', summer: '夏天', autumn: '秋天', winter: '冬天' }
+  return labels[s] ?? s
+}
+/** 引擎给的是 ISO UTC 字符串，直接渲染会暴露 `2026-11-27T08:36:22.214Z`；此处转本地可读日期 */
+function transitionDate(ts: string): string {
+  const d = new Date(ts)
+  if (Number.isNaN(d.getTime())) return ''
+  return `${d.getMonth() + 1}月${d.getDate()}日`
+}
 const recommendations = computed(() => bridge.recommendations.value)
 const review = computed(() => bridge.yearReview.value)
 

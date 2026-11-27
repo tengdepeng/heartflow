@@ -2,7 +2,7 @@
 /**
  * 黄历壁纸大屏（对标锁屏信息图 · 默认关闭 · 零行为变化）
  * 天气背景 + 大时间 + 公历农历 + 四柱 + 节气 + 九宫盘，一屏总览。
- * 配色复用日历独立色轴（用户调过的日历色），不触碰房间根变量。
+ * 配色默认跟随全局大主题（theme）；用户手动调过日历色时用日历独立色轴，不触碰房间根变量。
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { getKV, setKV } from '../engine/storage/kv'
@@ -157,7 +157,7 @@ async function toggleFullscreen() {
         <div class="wpp-disclaimer">传统说法与民俗口径，只作参照，不作吉凶判断与行动建议</div>
       </div>
     </div>
-    <p v-else class="wpp-off" data-test="wpaper-off">一屏总览：天气 · 时间 · 四柱 · 节气 · 九宫盘。配色跟随日历独立色。</p>
+    <p v-else class="wpp-off" data-test="wpaper-off">一屏总览：天气 · 时间 · 四柱 · 节气 · 九宫盘。配色默认跟随大主题，调过日历色则跟随日历。</p>
   </section>
 </template>
 
