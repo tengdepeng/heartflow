@@ -12,6 +12,18 @@ import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 import { useAstrolabe } from '../useAstrolabe'
 import Astrolabe from '../Astrolabe.vue'
 
+// B2 命中在 web 测试环境恒为空（无 Tauri）；用可控桩验证真机组件的接线与渲染。
+const b2Mock = vi.hoisted(() => ({
+  hits: [] as Array<{ docKey: string; domain: string; label: string; roomId: string | null; score: number; snippet: string }>,
+  calls: [] as string[],
+}))
+vi.mock('../../encrypted-search/encrypted-search', () => ({
+  queryEncryptedHits: async (q: string) => {
+    b2Mock.calls.push(q)
+    return b2Mock.hits
+  },
+}))
+
 type AstrolabeApi = ReturnType<typeof useAstrolabe>
 
 function freshRouter() {
@@ -213,6 +225,59 @@ describe('Astrolabe.vue 渲染', () => {
 
     wrapper.unmount()
     host.unmount()
+  })
+})
+
+describe('Astrolabe.vue · B2 加密索引命中（真机组件接线守卫）', () => {
+  it('输入查询渲染「记忆中的内容命中」分组；空命中静默隐藏，不制造假交互', async () => {
+    b2Mock.hits = [
+      { docKey: 'schema:anchors', domain: 'anchors', label: '心锚', roomId: 'anchor', score: 1, snippet: '呼吸锚点' },
+      { docKey: 'schema:notes', domain: 'notes', label: '笔记', roomId: null, score: 0.8, snippet: '' },
+    ]
+    b2Mock.calls.length = 0
+    const { api, host, router } = createAstrolabe()
+    const wrapper = mount(Astrolabe, {
+      global: { plugins: [router], provide: { astrolabe: api } },
+      props: { visible: true },
+    })
+    api.open('keyboard')
+    api.expandSearch()
+    await nextTick()
+    api.search.value.query = 'anchor'
+    await new Promise((r) => setTimeout(r, 0))
+    await nextTick()
+
+    expect(b2Mock.calls).toContain('anchor')
+    expect(document.body.querySelector('.search-group-title')?.textContent).toContain('记忆中的内容命中')
+    const hits = Array.from(document.body.querySelectorAll('.search-hit-item'))
+    expect(hits.length).toBe(2)
+    expect(hits[0].querySelector('.search-hit-label')?.textContent).toBe('心锚')
+    expect(hits[0].querySelector('.search-hit-snippet')?.textContent).toBe('呼吸锚点')
+    expect(hits[0].classList.contains('search-hit-jump')).toBe(true)
+    expect(hits[1].classList.contains('search-hit-jump')).toBe(false)
+    expect(hits[1].querySelector('.search-hit-snippet')?.textContent).toBe('（相关痕迹）')
+
+    // 空命中：分组消失，且没有房间结果时仍显示原「未找到匹配的房间」
+    b2Mock.hits = []
+    api.search.value.query = 'zzzz-no-room-no-hit'
+    await new Promise((r) => setTimeout(r, 300))
+    await nextTick()
+    expect(document.body.querySelector('.search-group-title')).toBeNull()
+    expect(document.body.querySelector('.search-no-results')).toBeTruthy()
+
+    // 关闭后命中清空
+    b2Mock.hits = [{ docKey: 'schema:anchors', domain: 'anchors', label: '心锚', roomId: 'anchor', score: 1, snippet: 'x' }]
+    api.search.value.query = 'anchor'
+    await new Promise((r) => setTimeout(r, 0))
+    await nextTick()
+    expect(document.body.querySelector('.search-hit-item')).toBeTruthy()
+    api.close()
+    await nextTick()
+    expect(document.body.querySelector('.search-hit-item')).toBeNull()
+
+    wrapper.unmount()
+    host.unmount()
+    b2Mock.hits = []
   })
 })
 

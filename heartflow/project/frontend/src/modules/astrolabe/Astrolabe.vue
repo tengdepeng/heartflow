@@ -194,7 +194,21 @@
                 <span class="search-result-name" v-html="astrolabe.highlightMatch(room.name)"></span>
                 <span class="search-result-badge">{{ room.group === 'main-path' ? '核心' : '分支' }}</span>
               </div>
-              <div v-if="astrolabe.searchResults.value.length === 0" class="search-no-results">
+              <!-- B2 · 加密索引内容命中（纯增量；不进键盘导航，不改原房间搜索） -->
+              <template v-if="encryptedHits.length > 0">
+                <div class="search-group-title">记忆中的内容命中</div>
+                <div
+                  v-for="hit in encryptedHits"
+                  :key="hit.docKey"
+                  class="search-result-item search-hit-item"
+                  :class="{ 'search-hit-jump': !!hit.roomId }"
+                  @click="onHitClick(hit)"
+                >
+                  <span class="search-hit-label">{{ hit.label }}</span>
+                  <span class="search-hit-snippet">{{ hit.snippet || '（相关痕迹）' }}</span>
+                </div>
+              </template>
+              <div v-if="astrolabe.searchResults.value.length === 0 && encryptedHits.length === 0" class="search-no-results">
                 <span class="search-no-icon">◇</span>
                 <span>未找到匹配的房间</span>
               </div>
@@ -235,10 +249,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, inject } from 'vue'
+import { ref, watch, inject, onUnmounted } from 'vue'
 import { useAstrolabe } from './useAstrolabe'
 import { useAstrolabeTheme } from './useAstrolabeTheme'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { queryEncryptedHits, type EncryptedHit } from '../encrypted-search/encrypted-search'
 import RoomGlyph from '../../components/RoomGlyph.vue'
 
 defineProps<{
@@ -256,6 +271,35 @@ const astrolabe = inject<ReturnType<typeof useAstrolabe>>('astrolabe') ?? useAst
 const { theme: astrolabeTheme } = useAstrolabeTheme()
 const searchInputRef = ref<HTMLInputElement | null>(null)
 
+// ---- B2 · 加密索引内容命中（纯增量，失败静默回退到原房间搜索）----
+// 查询走共享消费层 encrypted-search.ts；命令不可用 / 明文态 / 解密失败 / 无命中
+// 一律返回空数组，此时下方分组整块不渲染，原房间搜索与键盘导航逐字不变。
+const encryptedHits = ref<EncryptedHit[]>([])
+let hitSeq = 0
+
+watch(
+  () => astrolabe.search.value.query,
+  async (q) => {
+    const seq = ++hitSeq
+    const term = q.trim()
+    if (!term) {
+      encryptedHits.value = []
+      return
+    }
+    const hits = await queryEncryptedHits(term)
+    if (seq !== hitSeq) return // 过期响应丢弃（连续输入 / 关闭后到达）
+    encryptedHits.value = hits
+  },
+)
+
+/** 内容命中点击：有房间映射则跳转，否则仅保留结果（不制造假交互）。 */
+function onHitClick(hit: EncryptedHit) {
+  if (hit.roomId) astrolabe.goTo(hit.roomId)
+}
+
+// 卸载后不再写回状态，避免闭面板后异步结果造成悬挂更新
+onUnmounted(() => { hitSeq++ })
+
 // ---- 最近访问：默认收起，避免遮挡星盘符号（用户反馈「不管大小屏都会挡住图标」） ----
 // 罗盘环 / 节点 / 连线的整体缩放由 useAstrolabe 的 stageScale（统一居中正方形舞台）负责，连续自适应。
 // 默认收起（所有屏宽一致），展开为按需下拉 —— 与搜索结果同理，不默认压住节点区。
@@ -267,6 +311,8 @@ function toggleRecent() {
 // 监听内部关闭，通知父组件
 watch(() => astrolabe.visibility.value.visible, (visible) => {
   if (!visible) {
+    hitSeq++
+    encryptedHits.value = []
     emit('close')
   }
 })
@@ -735,6 +781,49 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-text-rgb), 0.85);
+}
+
+/* B2 · 记忆中的内容命中（纯文本渲染；深/浅底一致的可读通道） */
+.search-group-title {
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text, var(--accent));
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(var(--accent-rgb), 0.12);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+.search-hit-item {
+  align-items: flex-start;
+  gap: var(--hf-s-xs);
+  cursor: default;
+}
+
+.search-hit-jump {
+  cursor: pointer;
+}
+
+.search-hit-label {
+  font-size: var(--hf-f-sm);
+  color: var(--accent-text, var(--accent));
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: var(--hf-r-pill);
+  padding: 0 var(--hf-s-xs);
+  flex-shrink: 0;
+  line-height: 1.6;
+}
+
+.search-hit-snippet {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--hf-f-sm);
+  color: var(--text-primary, #e8e0d8);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .search-no-results {

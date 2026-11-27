@@ -54,23 +54,25 @@ export interface CommandResult<T = unknown> {
 
 // ---- 内部辅助 ----
 
+type TauriInvoke = <T>(cmd: string, args?: Record<string, unknown>) => Promise<T>
+
 /**
  * 获取 Tauri invoke 函数（懒加载 + 缓存）
- * 仅在 Tauri 环境下可用，否则返回 null
+ * 仅在 Tauri 环境下可用，否则返回 null。
+ *
+ * 必须缓存「进行中的 Promise」而不是解析后的函数：首次动态 import 尚未完成时，
+ * 若只缓存 initialized 标志，并发调用会读到仍为 null 的 _invoke 并直接判定
+ * 非 Tauri 环境，导致后续查询全部静默失败（星盘连续输入即触发此竞态）。
  */
-let _invoke: (<T>(cmd: string, args?: Record<string, unknown>) => Promise<T>) | null = null
-let _invokeInitialized = false
+let _invokePromise: Promise<TauriInvoke | null> | null = null
 
-async function getInvoke() {
-  if (_invokeInitialized) return _invoke
-  _invokeInitialized = true
-  try {
-    const mod = await import('@tauri-apps/api/core')
-    _invoke = mod.invoke
-  } catch {
-    _invoke = null
+function getInvoke(): Promise<TauriInvoke | null> {
+  if (!_invokePromise) {
+    _invokePromise = import('@tauri-apps/api/core')
+      .then((mod) => mod.invoke as TauriInvoke)
+      .catch(() => null)
   }
-  return _invoke
+  return _invokePromise
 }
 
 /**
