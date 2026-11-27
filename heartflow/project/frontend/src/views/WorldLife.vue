@@ -266,9 +266,9 @@ onUnmounted(() => {
 .wl-now-card { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .wl-now-icon { font-size: var(--hf-icon-lg); }
 .wl-now-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wl-now-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
+.wl-now-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
 .wl-now-value { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.wl-now-sub { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.wl-now-sub { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
 
 .wl-ctrl-row { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .wl-switch { display: flex; align-items: center; gap: var(--hf-s-sm); cursor: pointer; }

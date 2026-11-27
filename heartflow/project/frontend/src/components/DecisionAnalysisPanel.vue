@@ -292,7 +292,7 @@ onMounted(() => {
 }
 .da-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .da-input {
   width: 100%;

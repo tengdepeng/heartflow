@@ -209,7 +209,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .fc-easiness {
   font-size: var(--hf-f-xs);
