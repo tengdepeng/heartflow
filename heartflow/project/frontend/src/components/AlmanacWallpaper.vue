@@ -313,4 +313,38 @@ async function toggleFullscreen() {
 .wpp-fields { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 10px; opacity: 0.8; }
 .wpp-disclaimer { margin-top: 8px; font-size: 9px; opacity: 0.55; }
 @media (max-width: 560px) { .wpp-yiji { grid-template-columns: 1fr; } }
+
+/* 全屏投屏：竖屏锁屏图版式——内容收窄成海报列居中，氛围底铺满，字号随视口等比放大。
+   横屏 16:9 下中央保留约 1:2 竖版信息列，两侧由渐变背景自然延伸，避免内容挤在左上角。 */
+.wpp-screen:fullscreen {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; gap: 0;
+  padding: 4vh 4vw; border-radius: 0; overflow: auto;
+}
+.wpp-screen:fullscreen > *:not(.wpp-sky) {
+  width: min(100%, 560px); flex: 0 0 auto;
+}
+.wpp-screen:fullscreen .wpp-clock { font-size: clamp(80px, 14vh, 180px); }
+.wpp-screen:fullscreen .wpp-top { font-size: clamp(14px, 2.2vh, 24px); }
+.wpp-screen:fullscreen .wpp-cond { font-size: clamp(15px, 2.4vh, 26px); }
+.wpp-screen:fullscreen .wpp-wicon { font-size: clamp(20px, 3.4vh, 38px); }
+.wpp-screen:fullscreen .wpp-ganzhi { font-size: clamp(13px, 2vh, 22px); }
+.wpp-screen:fullscreen .wpp-pillars b, .wpp-screen:fullscreen .wpp-term b { font-size: clamp(15px, 2.4vh, 26px); }
+.wpp-screen:fullscreen .wpp-pillars small, .wpp-screen:fullscreen .wpp-term small { font-size: clamp(11px, 1.7vh, 18px); }
+.wpp-screen:fullscreen .wpp-sec-title { font-size: clamp(13px, 2vh, 22px); }
+.wpp-screen:fullscreen .wpp-sec-meta { font-size: clamp(11px, 1.7vh, 18px); }
+.wpp-screen:fullscreen .wpp-yao { font-size: clamp(12px, 1.9vh, 21px); grid-template-columns: 68px 56px 62px 1fr auto; }
+.wpp-screen:fullscreen .wpp-yao span { white-space: nowrap; }
+.wpp-screen:fullscreen .wpp-yao-mark { font-size: clamp(11px, 1.7vh, 18px); }
+.wpp-screen:fullscreen .wpp-palace-god, .wpp-screen:fullscreen .wpp-palace-earth,
+.wpp-screen:fullscreen .wpp-core-label, .wpp-screen:fullscreen .wpp-core-method,
+.wpp-screen:fullscreen .wpp-liuren-foot, .wpp-screen:fullscreen .wpp-cell-palace,
+.wpp-screen:fullscreen .wpp-cell-god, .wpp-screen:fullscreen .wpp-cell-sub,
+.wpp-screen:fullscreen .wpp-qimen-foot { font-size: clamp(11px, 1.6vh, 17px); }
+.wpp-screen:fullscreen .wpp-palace-heaven { font-size: clamp(20px, 3vh, 32px); }
+.wpp-screen:fullscreen .wpp-core-passes { font-size: clamp(17px, 2.6vh, 28px); }
+.wpp-screen:fullscreen .wpp-cell-stem { font-size: clamp(24px, 3.6vh, 40px); }
+.wpp-screen:fullscreen .wpp-yiji { font-size: clamp(13px, 2vh, 22px); }
+.wpp-screen:fullscreen .wpp-fields { font-size: clamp(11px, 1.7vh, 18px); }
+.wpp-screen:fullscreen .wpp-disclaimer { font-size: clamp(11px, 1.6vh, 17px); }
 </style>
