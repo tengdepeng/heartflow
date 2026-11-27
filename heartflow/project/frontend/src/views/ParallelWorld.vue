@@ -725,7 +725,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
 .pw-overview-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: var(--text-dim);
+  color: rgba(232, 213, 192, 0.6);
   margin-top: var(--hf-s-xs);
   letter-spacing: 1px;
 }
@@ -747,7 +747,7 @@ section {
 
 .pw-hint {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim);
+  color: rgba(232, 213, 192, 0.85);
   opacity: 0.78;
   margin: 0 0 var(--hf-s-md);
   line-height: 1.5;

@@ -266,11 +266,11 @@ function resetAll(): void {
 }
 .spr-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(138, 154, 122, 0.5); flex-shrink: 0; }
 .spr-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.9); }
-.spr-row-meta { font-size: var(--hf-f-xs); opacity: 0.45; flex-shrink: 0; }
+.spr-row-meta { font-size: var(--hf-f-xs); opacity: 0.6; flex-shrink: 0; }
 .spr-row-time { font-variant-numeric: tabular-nums; }
 .spr-row-val { font-size: var(--hf-f-xs); color: #8a9a7a; flex-shrink: 0; }
 .spr-slow { font-size: var(--hf-f-xs); color: #e0b060; flex-shrink: 0; }
-.spr-empty { font-size: var(--hf-f-xs); opacity: 0.45; margin: 0; }
+.spr-empty { font-size: var(--hf-f-xs); opacity: 0.6; margin: 0; }
 
 .spr-events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .spr-event { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
