@@ -386,7 +386,7 @@ function percentage(count: number, total: number): number {
 
 .ti-nav-desc {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 /* 窄屏：导航卡换行并弹性平分，避免四卡 min-width 把整行撑出视口（+63px） */
 @media (max-width: 639px) {
@@ -432,7 +432,7 @@ function percentage(count: number, total: number): number {
 
 .ti-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -521,7 +521,7 @@ function percentage(count: number, total: number): number {
 
 .ti-gov-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .gov-active .ti-gov-num { color: var(--success); }
