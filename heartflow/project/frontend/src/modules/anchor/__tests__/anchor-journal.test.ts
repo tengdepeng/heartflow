@@ -106,6 +106,52 @@ describe('useAnchorJournal', () => {
     expect(ids).toContain(j2.id)
   })
 
+  // ---- 房间手札（T1 · roomId / getByRoom / 空 anchorId）----
+
+  it('create 允许省略 anchorId（默认空串）并携带 roomId', () => {
+    const result = journal.create({
+      title: '客厅随手记',
+      content: '在客厅记的一条',
+      type: 'insight',
+      roomId: 'living-room',
+    })
+    expect(result.anchorId).toBe('')
+    expect(result.roomId).toBe('living-room')
+    expect(result.type).toBe('insight')
+  })
+
+  it('create 未传 roomId 时不落 roomId 字段（旧数据零迁移）', () => {
+    const result = journal.create({ title: '旧手札', content: '内容' })
+    expect(result.roomId).toBeUndefined()
+    expect('roomId' in result).toBe(false)
+  })
+
+  it('getByRoom 命中带 roomId 的手札，getAll 也含它', () => {
+    const result = journal.create({
+      title: '书房手札', content: '内容', roomId: 'study',
+    })
+    const byRoom = journal.getByRoom('study')
+    expect(byRoom).toHaveLength(1)
+    expect(byRoom[0].id).toBe(result.id)
+    expect(journal.getAll().map(j => j.id)).toContain(result.id)
+  })
+
+  it('getByRoom 不命中无 roomId 的旧条目', () => {
+    journal.create({ anchorId: 'a1', title: '锚点手札', content: '内容' })
+    expect(journal.getByRoom('study')).toHaveLength(0)
+  })
+
+  it('getByRoom 按 createdAt 倒序排列且只返回该房间', () => {
+    journal.create({ title: '旧', content: '旧', roomId: 'bedroom' })
+    journal.create({ title: '新', content: '新', roomId: 'bedroom' })
+    journal.create({ title: '别的房间', content: '内容', roomId: 'kitchen' })
+
+    const results = journal.getByRoom('bedroom')
+    expect(results).toHaveLength(2)
+    expect(results[0].createdAt >= results[1].createdAt).toBe(true)
+    expect(results.every(j => j.roomId === 'bedroom')).toBe(true)
+  })
+
   it('getAll 返回所有手札', () => {
     journal.create({ anchorId: 'a1', title: '1', content: '1' })
     journal.create({ anchorId: 'a2', title: '2', content: '2' })
