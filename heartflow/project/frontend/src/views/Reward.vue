@@ -1098,7 +1098,7 @@ function fmt(iso: string) {
 .rw-stat-value { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--rw-accent); }
 .rw-stat-value--pos { color: #80c080; }
 .rw-stat-value--neg { color: #c08080; }
-.rw-stat-label { display: block; font-size: var(--hf-f-xs); color: rgba(232,192,96,0.5); margin-top: var(--hf-s-xs); }
+.rw-stat-label { display: block; font-size: var(--hf-f-xs); color: rgba(232,192,96,0.7); margin-top: var(--hf-s-xs); }
 
 /* ---- Section label ---- */
 .rw-section-label {

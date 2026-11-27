@@ -171,7 +171,7 @@ function fmtDate(iso: string): string {
 .sanp-card-t {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(196, 138, 90, 0.7);
+  color: rgba(196, 138, 90, 0.95);
   letter-spacing: 1px;
 }
 .sanp-ov-grid {
