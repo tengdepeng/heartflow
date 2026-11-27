@@ -241,6 +241,10 @@ pickToday()
         仅显示前 30 条，缩小跨度可查看完整结果。
       </p>
       <p class="cv-note">以上为传统黄历口径的择日参考，各家说法不一，不构成任何判断或建议。</p>
+      <div class="cv-link">
+        <span>要看此刻的四盘结构？</span>
+        <button type="button" class="cv-btn" data-test="cv-goto-divination" @click="tab = 'divination'">大六壬 / 奇门 / 六爻 / 八卦 → 术数</button>
+      </div>
     </div>
 
     <!-- ============ 家谱 ============ -->
@@ -282,7 +286,7 @@ pickToday()
 
     <!-- ============ 术数（大六壬/奇门/六爻/八卦四盘并列，总开关默认关闭） ============ -->
     <div v-else class="cv-sec" data-test="cv-divination">
-      <DivinationSuitePanel />
+      <DivinationSuitePanel @goto-zeri="tab = 'zeri'" />
     </div>
   </section>
 </template>
@@ -355,6 +359,7 @@ pickToday()
 
 .cv-meta { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--cv-dim); }
 .cv-note { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); line-height: 1.7; color: rgba(var(--text-primary-rgb), var(--cv-note-a, 0.4)); }
+.cv-link { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-secondary); }
 
 .cv-list { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
 .cv-xg { padding: var(--hf-s-xs) 0; border-bottom: 1px solid var(--cv-line); }

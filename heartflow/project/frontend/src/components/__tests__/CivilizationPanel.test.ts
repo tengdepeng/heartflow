@@ -156,4 +156,13 @@ describe('CivilizationPanel 交互', () => {
     await w.find('.cv-btn--danger').trigger('click')
     expect(w.findAll('.cv-fm').length).toBe(0)
   })
+
+  it('择吉与术数互链：不增导航层级，两个 tab 可双向直达', async () => {
+    const w = mount(CivilizationPanel)
+    await w.find('[data-test="cv-tab-zeri"]').trigger('click')
+    await w.find('[data-test="cv-goto-divination"]').trigger('click')
+    expect(w.find('[data-test="cv-divination"]').exists()).toBe(true)
+    await w.find('[data-test="ds-goto-zeri"]').trigger('click')
+    expect(w.find('[data-test="cv-zeri"]').exists()).toBe(true)
+  })
 })
