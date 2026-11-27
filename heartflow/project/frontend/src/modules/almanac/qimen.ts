@@ -339,3 +339,19 @@ export function qimenOf(date: Date = new Date()): QimenChart {
     ],
   }
 }
+
+/**
+ * 关系量角标口径（面板/壁纸共享，避免两处顺序或取舍漂移）。
+ * 只标客观事实，顺序固定；门迫/门制互斥由引擎保证，此处再守一道。
+ */
+export function relationTagsOf(r: QimenRelations): string[] {
+  const tags: string[] = []
+  if (r.isFuyin) tags.push('伏吟')
+  if (r.isGatePo) tags.push('门迫')
+  else if (r.isGateZhi) tags.push('门制')
+  if (r.isXunkong) tags.push('空亡')
+  if (r.isYima) tags.push('驿马')
+  if (r.heavenStemTomb) tags.push('入墓')
+  if (r.isJixing) tags.push('击刑')
+  return tags
+}

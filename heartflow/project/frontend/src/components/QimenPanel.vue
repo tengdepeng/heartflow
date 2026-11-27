@@ -8,7 +8,7 @@
 import { computed, ref, watch } from 'vue'
 import { getKV, setKV } from '../engine/storage/kv'
 import { useNow } from '../utils/clock'
-import { qimenOf } from '../modules/almanac/qimen'
+import { qimenOf, relationTagsOf } from '../modules/almanac/qimen'
 
 const ENABLED_KEY = 'hf:almanac:qimen-on'
 const enabled = ref(getKV<boolean>(ENABLED_KEY, false))
@@ -61,6 +61,12 @@ const chart = computed(() => qimenOf(now.value))
           </div>
           <div class="qp-star">{{ c.star }}</div>
           <div class="qp-gate" :class="{ 'is-key': c.gate === chart.zhiShi }">{{ c.gate || '—' }}</div>
+          <div
+            v-show="relationTagsOf(c.relations).length"
+            class="qp-rel"
+            data-test="qp-rel"
+            :title="relationTagsOf(c.relations).join(' · ')"
+          >{{ relationTagsOf(c.relations).join('/') }}</div>
         </div>
       </div>
 
@@ -115,6 +121,10 @@ const chart = computed(() => qimenOf(now.value))
 .qp-earth { font-size: 13px; color: var(--text-secondary); }
 .qp-star { font-size: 11px; color: var(--text-primary); }
 .qp-gate { font-size: 11px; color: var(--text-secondary); }
+.qp-rel {
+  font-size: 10px; line-height: 1.25; color: var(--sr-accent-text, var(--accent-text));
+  border-top: 1px solid var(--card-border, var(--border-color)); padding-top: 2px;
+}
 .qp-notes { margin: 12px 0 0; padding-left: 16px; font-size: 10px; line-height: 1.6; color: var(--text-secondary); }
 @media (max-width: 560px) {
   .qp-cell { min-height: 78px; padding: 5px 6px; }

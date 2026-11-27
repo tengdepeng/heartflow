@@ -11,7 +11,7 @@ import { baziOf } from '../modules/almanac/bazi'
 import { detailOf } from '../modules/almanac/calendar'
 import { todayLunar } from '../modules/almanac/lunar'
 import { solarTermOf } from '../modules/almanac/solar-term'
-import { qimenOf, type QimenCell } from '../modules/almanac/qimen'
+import { qimenOf, relationTagsOf } from '../modules/almanac/qimen'
 import { liurenOf } from '../modules/almanac/liuren'
 import { liuyaoOf } from '../modules/almanac/liuyao'
 import { useCalendarAccent } from '../modules/almanac/use-seasonal-accent'
@@ -37,19 +37,6 @@ function cycleDensity() {
 const showDivination = computed(() => density.value !== 'compact')
 const showDetail = computed(() => density.value === 'detail')
 
-/** 奇门关系量角标（密集档，只取有事实的宫） */
-function relationTags(c: QimenCell): string[] {
-  const r = c.relations
-  const tags: string[] = []
-  if (r.isFuyin) tags.push('伏吟')
-  if (r.isGatePo) tags.push('门迫')
-  if (r.isGateZhi) tags.push('门制')
-  if (r.isXunkong) tags.push('空亡')
-  if (r.isYima) tags.push('驿马')
-  if (r.heavenStemTomb) tags.push('入墓')
-  if (r.isJixing) tags.push('击刑')
-  return tags
-}
 
 const now = useNow()
 const weather = useWeather()
@@ -211,7 +198,7 @@ async function toggleFullscreen() {
             </span>
             <span class="wpp-cell-stem">{{ c.heavenStem }}<small>{{ c.earthStem }}</small></span>
             <span class="wpp-cell-sub" :class="{ 'is-key': c.gate === qimen.zhiShi }">{{ c.star }}{{ c.gate ? ' · ' + c.gate : '' }}</span>
-            <span v-if="showDetail && relationTags(c).length" class="wpp-cell-rel" :title="relationTags(c).join(' · ')">{{ relationTags(c).join('/') }}</span>
+            <span v-if="showDetail && relationTagsOf(c.relations).length" class="wpp-cell-rel" :title="relationTagsOf(c.relations).join(' · ')">{{ relationTagsOf(c.relations).join('/') }}</span>
           </div>
         </div>
         <div class="wpp-qimen-foot" data-test="wpaper-qimen-foot">

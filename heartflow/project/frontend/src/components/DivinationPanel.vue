@@ -54,6 +54,7 @@ const baguas = computed(() => baguaCompare())
           <span>本卦 <b>{{ chart.benGua }}</b></span>
           <span>变卦 <b>{{ chart.bianGua }}</b></span>
           <span>动爻 <b>第 {{ chart.movingAt }} 爻</b></span>
+          <span data-test="dp-palace">卦宫 <b>{{ chart.palace }} · {{ chart.palaceType }}</b></span>
         </div>
         <div class="dp-yaos" data-test="dp-yaos">
           <div
@@ -70,6 +71,17 @@ const baguas = computed(() => baguaCompare())
             <span class="dp-yao-qin">{{ y.sixQin }}</span>
             <span class="dp-yao-god">{{ y.sixGod }}</span>
           </div>
+        </div>
+        <div class="dp-fushen" data-test="dp-fushen">
+          <span class="dp-fushen-label">伏神</span>
+          <template v-if="chart.hiddenSpirits.length">
+            <span
+              v-for="h in chart.hiddenSpirits" :key="h.sixQin"
+              class="dp-fushen-item" data-test="dp-fushen-item"
+              :title="`伏${h.position}爻·飞神${h.flyingGod}·${h.naJia}`"
+            >{{ h.sixQin }}<small>伏{{ h.position }}</small></span>
+          </template>
+          <span v-else class="dp-fushen-none">六亲俱全·无伏神</span>
         </div>
         <ul class="dp-notes"><li v-for="(n, i) in chart.notes" :key="i">{{ n }}</li></ul>
       </template>
@@ -155,6 +167,11 @@ const baguas = computed(() => baguaCompare())
 .dp-gua-name { font-size: 11px; color: var(--text-primary); }
 .dp-gua-dir { font-size: 10px; color: var(--text-secondary); }
 .dp-gua-alt { font-size: 9px; color: var(--text-secondary); opacity: 0.8; }
+.dp-fushen { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 10px; font-size: 11px; }
+.dp-fushen-label { color: var(--sr-accent-text, var(--accent-text)); font-weight: 600; }
+.dp-fushen-item { padding: 2px 6px; border: 1px solid var(--card-border, var(--border-color)); border-radius: var(--hf-r-pill, 999px); color: var(--text-primary); }
+.dp-fushen-item small { margin-left: 3px; font-size: 9px; color: var(--text-secondary); }
+.dp-fushen-none { color: var(--text-secondary); }
 .dp-notes { margin: 10px 0 0; padding-left: 16px; font-size: 10px; line-height: 1.6; color: var(--text-secondary); }
 @media (max-width: 560px) {
   .dp-yao { grid-template-columns: 16px 44px 24px 1fr 1fr; }
