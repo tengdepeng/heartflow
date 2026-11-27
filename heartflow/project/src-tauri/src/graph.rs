@@ -245,35 +245,8 @@ fn load_notes_from_store(conn: &Connection, domain_key: &str) -> Result<Vec<Note
         )
         .map_err(|e| format!("kv_store 读 {} 失败: {}", domain_key, e))?;
 
-    // 解析 JSON——可能是数组直接包含 notes，也可能是 schema 对象里有 notes 字段
-    let val: serde_json::Value = serde_json::from_str(&value).map_err(|e| e.to_string())?;
-    let arr: Vec<NoteLite> = if let Some(arr) = val.as_array() {
-        // 直接是数组（比如 backup 时存的 notes）
-        arr.iter()
-            .filter_map(|v| serde_json::from_value::<NoteLite>(v.clone()).ok())
-            .filter(|n| n.deleted_at.is_none())
-            .collect()
-    } else if let Some(obj) = val.as_object() {
-        // schema 对象里可能有 notes / anchors 数组
-        let mut all = Vec::new();
-        for key in ["notes", "anchors", "entries"] {
-            if let Some(arr) = obj.get(key).and_then(|v| v.as_array()) {
-                for v in arr {
-                    if let Ok(n) = serde_json::from_value::<NoteLite>(v.clone()) {
-                        if n.deleted_at.is_none() { all.push(n); }
-                    }
-                }
-            }
-        }
-        if all.is_empty() {
-            return Err(format!("域 {} 未找到 notes/anchors/entries 数组", domain_key));
-        }
-        all
-    } else {
-        return Err(format!("域 {} 值不是 JSON 对象或数组", domain_key));
-    };
-
-    Ok(arr)
+    // 解析 JSON——复用与加密路径相同的解析逻辑（数组直取 / schema 对象取 notes/anchors）
+    parse_notes_json(&value).map_err(|e| format!("域 {} 解析失败: {}", domain_key, e))
 }
 
 fn build_graph_from_notes(notes: &[NoteLite]) -> Graph {
@@ -416,7 +389,12 @@ pub fn cmd_compute_graph_metrics(app: AppHandle, domain: String) -> Result<Strin
     })?;
 
     let notes = load_notes_from_store(conn, &domain_key)?;
-    let g = build_graph_from_notes(&notes);
+    compute_metrics_json(&domain, &domain_key, &notes)
+}
+
+/// 图指标计算（从 notes 切片出发），明文路径与加密路径共用同一算法，杜绝漂移。
+fn compute_metrics_json(domain: &str, domain_key: &str, notes: &[NoteLite]) -> Result<String, String> {
+    let g = build_graph_from_notes(notes);
 
     let n = g.total_nodes();
     let e = g.total_edges();
@@ -454,6 +432,7 @@ pub fn cmd_compute_graph_metrics(app: AppHandle, domain: String) -> Result<Strin
     let result = serde_json::json!({
         "domain": domain,
         "domain_key": domain_key,
+        "encrypted": false,
         "total_nodes": n,
         "total_edges": e,
         "density": (density * 1000.0).round() / 1000.0,
@@ -466,6 +445,62 @@ pub fn cmd_compute_graph_metrics(app: AppHandle, domain: String) -> Result<Strin
     });
 
     serde_json::to_string(&result).map_err(|e| e.to_string())
+}
+
+// ============================================================
+// B2 · 加密态图指标（不落盘明文）
+// ------------------------------------------------------------
+// 加密态下 schema:notes 明文域不存在（已归入信封密文）。这里解密到内存，
+// 从 schema 的 notes/anchors 域解析出 NoteLite，复用同一 compute_metrics_json。
+// `passphrase`：Some 非空 → primary；None/空 → device 兜底（锁定态）。
+// ============================================================
+
+#[tauri::command]
+pub fn cmd_encrypted_graph_metrics(
+    app: AppHandle,
+    domain: String,
+    passphrase: Option<String>,
+) -> Result<String, String> {
+    reject_envelope_domain(&domain)?;
+    let schema = crate::encrypted_view::decrypted_schema_json(&app, passphrase.as_deref())?;
+    // 支持 domain 直接为 notes/anchors，或 schema:notes 形式
+    let bare = domain.strip_prefix("schema:").unwrap_or(&domain);
+    let raw = crate::encrypted_view::domain_value(&schema, bare)
+        .ok_or_else(|| format!("解密后的 schema 未找到域 {}", bare))?;
+
+    // 复用与明文路径相同的 JSON→NoteLite 解析逻辑（抽出为纯函数避免复制）
+    let notes = parse_notes_json(&raw)?;
+    compute_metrics_json(&domain, &format!("schema:{}", bare), &notes)
+}
+
+/// 把域 JSON 解析为 NoteLite 列表（数组直取 / schema 对象取 notes/anchors/entries）。
+/// 由 load_notes_from_store 与本命令共用。
+fn parse_notes_json(value: &str) -> Result<Vec<NoteLite>, String> {
+    let val: serde_json::Value = serde_json::from_str(value).map_err(|e| e.to_string())?;
+    let arr: Vec<NoteLite> = if let Some(arr) = val.as_array() {
+        arr.iter()
+            .filter_map(|v| serde_json::from_value::<NoteLite>(v.clone()).ok())
+            .filter(|n| n.deleted_at.is_none())
+            .collect()
+    } else if let Some(obj) = val.as_object() {
+        let mut all = Vec::new();
+        for key in ["notes", "anchors", "entries"] {
+            if let Some(arr) = obj.get(key).and_then(|v| v.as_array()) {
+                for v in arr {
+                    if let Ok(n) = serde_json::from_value::<NoteLite>(v.clone()) {
+                        if n.deleted_at.is_none() { all.push(n); }
+                    }
+                }
+            }
+        }
+        if all.is_empty() {
+            return Err(format!("域值未找到 notes/anchors/entries 数组"));
+        }
+        all
+    } else {
+        return Err("域值不是 JSON 对象或数组".to_string());
+    };
+    Ok(arr)
 }
 
 // ============================================================

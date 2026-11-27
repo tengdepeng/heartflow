@@ -12,7 +12,8 @@
 // ================================================================
 
 use heartflow_core::crypto::{
-    decrypt_with_passphrase, encrypt_with_passphrase_versioned, wire_vector_with_version,
+    decrypt_with_passphrase, derive_key_pbkdf2_with_iterations, encrypt_with_passphrase_versioned,
+    encrypt_with_raw_key, gen_salt_b64, wire_vector_with_version,
 };
 use serde::Serialize;
 use std::io::Write;
@@ -129,9 +130,40 @@ fn main() {
         }
     }
 
+    // B2：主存储双密文信封样本（Rust 造信封 → 前端 storage-encryption.ts 必须能解两条路径）。
+    // device salt 在此**独立写死为前端 device-secret.ts 的口径**，不引用 crypto.rs 私有常量，
+    // 这样任何一侧改 salt 都会让跨端验证失败（常量漂移被抓到，而非被共享掩盖）。
+    const DEVICE_SALT: &[u8; 16] = b"heartflow-device";
+    const DEVICE_ITER: u32 = 150_000;
+    let mut envelope_samples: Vec<serde_json::Value> = Vec::new();
+    for (name, pw, pt) in &cases {
+        let secret = format!("device-secret-{}", name);
+        let primary = encrypt_with_passphrase_versioned(pt, pw, 2).expect("primary 加密应成功");
+        let mut dev_key = derive_key_pbkdf2_with_iterations(
+            &secret,
+            &b64(DEVICE_SALT),
+            DEVICE_ITER,
+        ).expect("device 派生应成功");
+        let dev_key_b64 = b64(&dev_key);
+        zeroize::Zeroize::zeroize(&mut dev_key);
+        let device = encrypt_with_raw_key(&dev_key_b64, pt).expect("device 加密应成功");
+        envelope_samples.push(serde_json::json!({
+            "name": *name,
+            "passphrase": *pw,
+            "deviceSecret": secret,
+            "plaintext": *pt,
+            "envelope": {
+                "__hf_enc": 1,
+                "primary": { "v": primary.v, "salt": primary.salt, "iv": primary.iv, "data": primary.data },
+                "device": { "v": device.v, "salt": device.salt, "iv": device.iv, "data": device.data },
+            },
+        }));
+    }
+
     let out = serde_json::json!({
         "vectors": vectors,
         "payloadSamples": payload_samples,
+        "envelopeSamples": envelope_samples,
     });
     let mut stdout = std::io::stdout();
     stdout.write_all(serde_json::to_string_pretty(&out).unwrap().as_bytes()).unwrap();

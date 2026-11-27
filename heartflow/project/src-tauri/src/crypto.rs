@@ -331,6 +331,71 @@ pub fn cmd_decrypt_with_key(key_b64: String, payload_json: String) -> Result<Str
 }
 
 // ============================================================
+// 主存储信封解密（B2 · 方案 B 双密文）
+// ------------------------------------------------------------
+// 前端 storage-encryption.ts 的 StorageEnvelope：
+//   { __hf_enc: 1, primary: VaultCipherPayload, device: VaultCipherPayload }
+//   - primary：用户口令加密（PBKDF2 v1=150K / v2=600K 版本感知）
+//   - device ：设备密钥加密（PBKDF2(device_secret, DEVICE_SALT, 150K) 派生）
+//
+// 设计纪律（回应历史暂缓理由「第二套信封编排漂移」）：
+//   本模块**不另造加解密实现**，只做「解析信封 → 选密文 → 调现有原语」，
+//   与前端共用 crypto.rs::decrypt_with_passphrase / decrypt_with_raw_key，
+//   wire format 的版本/迭代/base64 口径单点真源，从根上杜绝双实现漂移。
+//
+// 密钥边界：本模块只接收调用方提供的 secret 字符串，函数内用完即 zeroize；
+//   不落盘、不进日志、不缓存。设备 secret 的读取仍归 lib.rs::cmd_get_device_secret
+//   （本机文件 + 权限收紧），此处不重复实现。
+// ============================================================
+
+/// 前端 device-secret.ts 的固定 salt：
+/// `new TextEncoder().encode('heartflow-device-').slice(0, 16)` = `heartflow-device`。
+/// 前端 PBKDF2 用它派生 AES-GCM raw key；Rust 必须逐字节一致，否则 device 密文解不开。
+const DEVICE_SALT_BYTES: &[u8; 16] = b"heartflow-device";
+
+/// 与前端 `StorageEnvelope` 完全同构的持久化信封结构。
+#[derive(Serialize, Deserialize, Clone)]
+pub struct StorageEnvelope {
+    pub __hf_enc: u8,
+    pub primary: VaultCipherPayload,
+    pub device: VaultCipherPayload,
+}
+
+/// 严格解析信封：__hf_enc 必须为 1，双密文 data 非空。
+/// 任何失败统一映射为 VAULT_DECRYPT_FAILED（与前端 VaultDecryptError 同错误面）。
+pub fn parse_envelope(raw: &str) -> Result<StorageEnvelope, String> {
+    let env: StorageEnvelope = serde_json::from_str(raw)
+        .map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
+    if env.__hf_enc != 1 || env.primary.data.is_empty() || env.device.data.is_empty() {
+        return Err("VAULT_DECRYPT_FAILED".to_string());
+    }
+    Ok(env)
+}
+
+/// 用用户口令解 primary 密文（主路径）——直接复用版本感知原语。
+pub fn decrypt_envelope_with_passphrase(raw: &str, passphrase: &str) -> Result<String, String> {
+    let env = parse_envelope(raw)?;
+    decrypt_with_passphrase(&env.primary, passphrase)
+}
+
+/// 用设备 secret 解 device 密文（兜底路径，锁定态可用）。
+/// 派生口径与前端 `getDeviceKey()` 完全同构：
+///   PBKDF2-SHA256(secret_bytes, DEVICE_SALT, 150K) → 32-byte AES-GCM raw key。
+/// device 载荷的 salt 字段由前端随机填充但不参与派生（key 已预派生），
+/// decrypt_with_raw_key 只读 iv/data，与此一致。
+pub fn decrypt_envelope_with_device_secret(raw: &str, device_secret: &str) -> Result<String, String> {
+    let env = parse_envelope(raw)?;
+    let mut key = derive_key_pbkdf2_with_iterations(
+        device_secret,
+        &STANDARD.encode(DEVICE_SALT_BYTES),
+        PBKDF2_ITERATIONS_V1,
+    ).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
+    let key_b64 = STANDARD.encode(key);
+    zeroize::Zeroize::zeroize(&mut key);
+    decrypt_with_raw_key(&key_b64, &env.device)
+}
+
+// ============================================================
 // 跨端兼容性单元测试（Rust 加密 → Rust 解密 往返 + payload 结构验证）
 // ============================================================
 
@@ -496,5 +561,67 @@ mod tests {
         let payload2: VaultCipherPayload = serde_json::from_value(parsed).unwrap();
         let pt = decrypt_with_passphrase(&payload2, "pw").unwrap();
         assert_eq!(pt, "测试 JSON 序列化");
+    }
+
+    // ---- B2 主存储信封双密文解密 ----
+
+    /// 按前端 encryptEnvelope 的口径造信封：primary 用口令、device 用派生 raw key。
+    fn make_envelope(plaintext: &str, pw: &str, secret: &str) -> StorageEnvelope {
+        let primary = encrypt_with_passphrase(plaintext, pw).unwrap();
+        let mut dev_key = derive_key_pbkdf2_with_iterations(
+            secret, &STANDARD.encode(DEVICE_SALT_BYTES), PBKDF2_ITERATIONS_V1,
+        ).unwrap();
+        let dev_key_b64 = STANDARD.encode(dev_key);
+        zeroize::Zeroize::zeroize(&mut dev_key);
+        let device = encrypt_with_raw_key(&dev_key_b64, plaintext).unwrap();
+        StorageEnvelope { __hf_enc: 1, primary, device }
+    }
+
+    #[test]
+    fn envelope_both_paths_decrypt_same_plaintext() {
+        let pt = "{\"version\":10,\"notes\":[{\"text\":\"心流工坊私密笔记 🔐\"}]}";
+        let env = make_envelope(pt, "主口令", "a1b2c3d4设备secret");
+        let raw = serde_json::to_string(&env).unwrap();
+        assert_eq!(decrypt_envelope_with_passphrase(&raw, "主口令").unwrap(), pt);
+        assert_eq!(decrypt_envelope_with_device_secret(&raw, "a1b2c3d4设备secret").unwrap(), pt);
+    }
+
+    #[test]
+    fn envelope_encrypted_never_contains_plaintext() {
+        let pt = "绝密明文-不该出现在信封";
+        let env = make_envelope(pt, "pw", "secret");
+        let raw = serde_json::to_string(&env).unwrap();
+        assert!(!raw.contains(pt), "信封不得含明文");
+    }
+
+    #[test]
+    fn envelope_wrong_credentials_unify_error() {
+        let env = make_envelope("secret", "正确口令", "正确secret");
+        let raw = serde_json::to_string(&env).unwrap();
+        assert_eq!(
+            decrypt_envelope_with_passphrase(&raw, "错误口令").unwrap_err(),
+            "VAULT_DECRYPT_FAILED"
+        );
+        assert_eq!(
+            decrypt_envelope_with_device_secret(&raw, "错误secret").unwrap_err(),
+            "VAULT_DECRYPT_FAILED"
+        );
+    }
+
+    #[test]
+    fn envelope_malformed_rejects_without_panic() {
+        let cases = [
+            "{}",                       // 缺字段
+            "not json",                 // 非法 JSON
+            r#"{"__hf_enc":2,"primary":{},"device":{}}"#, // 未知版本标记
+            "",                          // 空串
+        ];
+        for raw in cases {
+            assert_eq!(
+                decrypt_envelope_with_passphrase(raw, "pw").unwrap_err(),
+                "VAULT_DECRYPT_FAILED",
+                "畸形输入必须统一错误面: {}", raw
+            );
+        }
     }
 }

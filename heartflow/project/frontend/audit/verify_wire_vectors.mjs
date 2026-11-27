@@ -16,7 +16,13 @@
 //      里的 Rust 侧密钥必须能解出 Web Crypto 的密文（等价于 Rust 解密该密文）
 //   D4 真实载荷：Rust 侧随机 salt/IV 的完整 payload ⇒ Web Crypto 必须解开
 //   D5 前端 vault-cipher.ts 的实际实现（而非复刻）必须能解开 Rust 的 payload
+//   D6 (B2) Rust 造主存储双密文信封 → 前端 storage-encryption.ts 真实实现必须能解
+//      primary（口令）与 device（设备密钥）两条路径
 //
+// 前置（探针文件在 audit/ 下被 gitignore，需本地生成，两条命令在项目 frontend/ 目录执行）：
+//   ./node_modules/.bin/esbuild src/modules/safety/vault-cipher.ts --bundle --format=esm --platform=node --outfile=audit/vault_cipher_probe.mjs
+//   ./node_modules/.bin/esbuild src/modules/safety/storage-encryption.ts --bundle --format=esm --platform=node --outfile=audit/storage_envelope_probe.mjs
+// 向量来源：cd ../src-tauri && cargo run --offline --bin wire_vectors > ../frontend/audit/wire_vectors.json
 // 用法：node verify_wire_vectors.mjs <wire_vectors.json>
 // ================================================================
 
@@ -184,6 +190,43 @@ async function main() {
       check(`D5 ${s.name}: 前端实现解出同一明文`, text === s.plaintext, `len=${text.length}`)
     } catch (e) {
       check(`D5 ${s.name}: 前端实现解出同一明文`, false, `${e.name}: ${e.message}`)
+    }
+  }
+
+  console.log(`\n=== D6 B2 主存储双密文信封：Rust 造信封 → 前端真实实现解两条路径`)
+  // 用前端真实 storage-encryption.ts（esbuild 打包的产物），不是复刻。
+  const envMod = await import('./storage_envelope_probe.mjs')
+  // device salt 独立声明为前端 device-secret.ts 口径：
+  //   new TextEncoder().encode('heartflow-device-').slice(0, 16) = 'heartflow-device'
+  // 不引用生产常量，任一侧改口径都会让 D6 失败（漂移被抓到）。
+  const DEVICE_SALT = enc.encode('heartflow-device').slice(0, 16)
+  const DEVICE_ITER = 150_000
+  async function deriveDeviceKey(secret) {
+    const base = await subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey'])
+    return subtle.deriveKey(
+      { name: 'PBKDF2', salt: DEVICE_SALT, iterations: DEVICE_ITER, hash: 'SHA-256' },
+      base,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt'],
+    )
+  }
+  for (const s of data.envelopeSamples ?? []) {
+    const env = s.envelope
+    // 结构校验：必须与 isEncryptedPayload 一致
+    check(`D6 ${s.name}: 信封结构合法`, envMod.isEncryptedPayload(env), `__hf_enc=${env.__hf_enc}`)
+    try {
+      const primaryPt = await envMod.decryptWithPassphrase(env.primary, s.passphrase)
+      check(`D6 ${s.name}: primary 口令路径解出同一明文`, primaryPt === s.plaintext, `len=${primaryPt.length}`)
+    } catch (e) {
+      check(`D6 ${s.name}: primary 口令路径解出同一明文`, false, `${e.name}: ${e.message}`)
+    }
+    try {
+      const devKey = await deriveDeviceKey(s.deviceSecret)
+      const devicePt = await envMod.decryptWithDeviceKey(env.device, devKey)
+      check(`D6 ${s.name}: device 设备密钥路径解出同一明文`, devicePt === s.plaintext, `len=${devicePt.length}`)
+    } catch (e) {
+      check(`D6 ${s.name}: device 设备密钥路径解出同一明文`, false, `${e.name}: ${e.message}`)
     }
   }
 

@@ -344,6 +344,83 @@ pub fn cmd_index_stats(app: AppHandle) -> Result<String, String> {
 }
 
 // ============================================================
+// B2 · 加密态内存搜索（不落盘明文）
+// ------------------------------------------------------------
+// 加密态下 kv_store 只有信封密文，明文倒排索引已被 B1 迁移清除。
+// 这里在内存里解密 schema → 逐域 tokenize → 对查询做交集匹配，
+// 结果只作为 JSON 返回，**绝不写入 inverted_index 表**（避免明文泄露）。
+// ============================================================
+
+/// 加密态内存搜索：从解密出的 schema 逐域建临时倒排，返回命中文档。
+/// `passphrase`：Some 非空 → 解 primary；None/空 → device 兜底（锁定态）。
+#[tauri::command]
+pub fn cmd_encrypted_index_search(
+    app: AppHandle,
+    query: String,
+    passphrase: Option<String>,
+    limit: Option<i64>,
+) -> Result<String, String> {
+    if query.trim().is_empty() {
+        return Ok("[]".to_string())
+    }
+    let schema = crate::encrypted_view::decrypted_schema_json(&app, passphrase.as_deref())?;
+
+    // 查询词 → token 集（复用同一 CJK bigram 分词器）
+    let mut uniq: Vec<String> = Vec::new();
+    for (t, _) in tokenize(&query) {
+        if !uniq.contains(&t) { uniq.push(t); }
+    }
+    if uniq.is_empty() { return Ok("[]".to_string()) }
+    let limit = limit.unwrap_or(50).min(500);
+
+    // 逐域 tokenize → 命中 term 数即为 score；保留首 200 字符作 snippet
+    let mut results: Vec<serde_json::Value> = Vec::new();
+    for domain in crate::encrypted_view::DOMAIN_KEYS {
+        let raw = match crate::encrypted_view::domain_value(&schema, domain) {
+            Some(v) => v,
+            None => continue,
+        };
+        let text = extract_searchable_text(&raw);
+        let doc_tokens: Vec<String> = tokenize(&text).into_iter().map(|(t, _)| t).collect();
+        let score = uniq.iter().filter(|q| doc_tokens.contains(q)).count();
+        if score > 0 {
+            let snippet: String = text.chars().take(200).collect();
+            results.push(serde_json::json!({
+                "doc_key": format!("schema:{}", domain),
+                "score": score,
+                "snippet": snippet,
+            }));
+        }
+    }
+
+    results.sort_by(|a, b| {
+        let sa = a["score"].as_i64().unwrap_or(0);
+        let sb = b["score"].as_i64().unwrap_or(0);
+        sb.cmp(&sa)
+    });
+    results.truncate(limit as usize);
+    serde_json::to_string(&results).map_err(|e| e.to_string())
+}
+
+/// 加密态索引可用性探测：能否读到信封并解密（不返回明文，仅返回域计数）。
+#[tauri::command]
+pub fn cmd_encrypted_index_stats(
+    app: AppHandle,
+    passphrase: Option<String>,
+) -> Result<String, String> {
+    let schema = crate::encrypted_view::decrypted_schema_json(&app, passphrase.as_deref())?;
+    let available = crate::encrypted_view::DOMAIN_KEYS
+        .iter()
+        .filter(|d| crate::encrypted_view::domain_value(&schema, d).is_some())
+        .count();
+    Ok(serde_json::json!({
+        "encrypted": true,
+        "availableDomains": available,
+        "totalDomains": crate::encrypted_view::DOMAIN_KEYS.len(),
+    }).to_string())
+}
+
+// ============================================================
 // 辅助：尝试把 JSON 字符串里的 title/content/text/name 字段提取出来
 // 失败则直接 tokenize 原始字符串
 // ============================================================

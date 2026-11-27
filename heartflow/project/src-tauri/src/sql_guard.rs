@@ -377,6 +377,24 @@ pub fn gate_read_only(sql: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// B2 · 封死通用 SQL 读信封密文（文本层 fail-closed）。
+///
+/// `cmd_sqlite_query` 接受任意 SELECT，若不加门控可用
+/// `SELECT value FROM kv_store WHERE key='__hf_storage_envelope'` 拖走密文做离线爆破。
+/// 前端读信封走专用 `cmd_sqlite_get_kv`（业务必需），不经本门控，故不影响合法解密。
+///
+/// 检测对大小写/空白/注释不敏感（strip_noise 去噪后按小写匹配键字面量）。
+/// 结果层另有脱敏兜底（见 storage::query_on_conn），防 char() 拼接等绕过。
+pub fn gate_no_envelope_read(sql: &str) -> Result<(), String> {
+    // 注意：这里查**原文**而非 strip_noise 结果——键名出现在字符串字面量里
+    // （WHERE key='__hf_storage_envelope'），strip_noise 会把它清成空格。
+    // 注释中的键名也保守拒绝（宁可误拒，不放行密文读取）。
+    if sql.to_ascii_lowercase().contains("__hf_storage_envelope") {
+        return Err("只读查询安全门控：禁止通过通用 SQL 读取加密信封密文（请用专用存储接口）".into());
+    }
+    Ok(())
+}
+
 /// 写路径门控：校验每条语句都是允许的写操作，且不含危险子句
 pub fn gate_write(stmt: &str) -> Result<(), String> {
     let statements = split_statements(stmt);
@@ -415,6 +433,31 @@ pub fn gate_write(stmt: &str) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // ---- B2 信封密文读封锁 ----
+    #[test]
+    fn envelope_read_guard_rejects_all_forms() {
+        for q in [
+            "SELECT value FROM kv_store WHERE key='__hf_storage_envelope'",
+            "select * from kv_store where key = '__hf_storage_envelope'",
+            "SELECT value FROM kv_store WHERE key LIKE '%__hf_storage_envelope%'",
+            "SELECT 1 /* __hf_storage_envelope */", // 注释里的键名也挡（保守）
+        ] {
+            assert!(gate_no_envelope_read(q).is_err(), "信封读取应被拒：{q}");
+        }
+    }
+
+    #[test]
+    fn envelope_read_guard_allows_normal_queries() {
+        for q in [
+            "SELECT 1",
+            "select * from kv_store",
+            "SELECT key, value FROM kv_store WHERE key='schema:notes'",
+            "PRAGMA table_info(kv_store)",
+        ] {
+            assert!(gate_no_envelope_read(q).is_ok(), "正常查询应放行：{q}");
+        }
+    }
 
     // ---- 只读门控 ----
     #[test]

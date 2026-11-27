@@ -165,6 +165,8 @@ pub fn cmd_sqlite_query(app: AppHandle, query: String) -> Result<String, String>
     //    （"SELECT 1; DROP TABLE kv_store" 会通过门控并真的执行 DROP）。
     //    新实现按顶层分号切分后逐语句判定首关键字，无法判定一律拒绝。
     crate::sql_guard::gate_read_only(&query)?;
+    // B2：封死通用 SQL 读信封密文（文本层）。前端读信封走专用 cmd_sqlite_get_kv。
+    crate::sql_guard::gate_no_envelope_read(&query)?;
     let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     query_on_conn(conn, &query)
 }
@@ -225,7 +227,14 @@ pub fn query_on_conn(conn: &Connection, query: &str) -> Result<String, String> {
                     }
                     rusqlite::types::ValueRef::Text(bytes) => {
                         let s = std::str::from_utf8(bytes).unwrap_or("").to_string();
-                        serde_json::Value::String(s)
+                        // B2 纵深防御：`SELECT * FROM kv_store` 会连信封密文一起返回。
+                        // 文本层门控只挡显式键名，char() 拼接/别名可绕过；这里按内容
+                        // 识别信封 JSON（__hf_enc 标记）并脱敏，密文不出 Rust 进程。
+                        if looks_like_envelope_json(&s) {
+                            serde_json::Value::String("<REDACTED:encrypted envelope>".to_string())
+                        } else {
+                            serde_json::Value::String(s)
+                        }
                     }
                     rusqlite::types::ValueRef::Blob(bytes) => {
                         serde_json::Value::String(format!("<BLOB {} bytes>", bytes.len()))
@@ -238,6 +247,12 @@ pub fn query_on_conn(conn: &Connection, query: &str) -> Result<String, String> {
         .map_err(|e| e.to_string())?;
     let collected: Vec<serde_json::Value> = rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
     serde_json::to_string(&collected).map_err(|e| e.to_string())
+}
+
+/// 识别字符串是否为加密信封 JSON（含 `__hf_enc` 标记 + primary/device 双密文字段）。
+/// 用于通用 SQL 查询结果的密文脱敏；只做内容启发式，不解析全文（避免大 JSON 开销）。
+fn looks_like_envelope_json(s: &str) -> bool {
+    s.contains("\"__hf_enc\"") && s.contains("\"primary\"") && s.contains("\"device\"")
 }
 
 /// 执行 SQL 语句（INSERT/UPDATE/DELETE/DDL），返回影响行数（字符串）
@@ -1259,5 +1274,29 @@ mod storage_envelope_tests {
         let v: serde_json::Value = serde_json::from_str(&out).unwrap();
         assert_eq!(v["status"], "empty");
         assert!(get(&conn, STORAGE_ENVELOPE_KEY).is_none(), "空库不得写入空信封");
+    }
+
+    #[test]
+    fn envelope_value_redacted_in_generic_sql_results() {
+        let conn = mem_db();
+        let ciphertext = r#"{"__hf_enc":1,"primary":{"v":2,"salt":"s","iv":"i","data":"SECRET_CIPHER"},"device":{"v":1,"salt":"s","iv":"i","data":"DEV_CIPHER"}}"#;
+        put(&conn, STORAGE_ENVELOPE_KEY, ciphertext);
+        put(&conn, "schema:notes", "普通明文笔记");
+
+        // 走与 cmd_sqlite_query 相同的执行体 query_on_conn（文本层门控仅挡显式键名）
+        let out = query_on_conn(&conn, "SELECT key, value FROM kv_store ORDER BY key").unwrap();
+        assert!(!out.contains("SECRET_CIPHER"), "密文不得出现在通用 SQL 结果：{out}");
+        assert!(!out.contains("DEV_CIPHER"), "device 密文也不得出现");
+        assert!(out.contains("REDACTED"), "应有脱敏标记");
+        assert!(out.contains("普通明文笔记"), "普通明文域不受影响");
+    }
+
+    #[test]
+    fn looks_like_envelope_json_is_precise() {
+        assert!(looks_like_envelope_json(r#"{"__hf_enc":1,"primary":{},"device":{}}"#));
+        assert!(!looks_like_envelope_json(r#"{"schema:notes":[],"version":10}"#));
+        assert!(!looks_like_envelope_json("普通笔记文本"));
+        // 只提到一个标记不算（避免误伤业务文本）
+        assert!(!looks_like_envelope_json(r#"{"__hf_enc":1,"note":"x"}"#));
     }
 }

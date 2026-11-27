@@ -502,6 +502,41 @@ export async function indexStats(): Promise<CommandResult<Record<string, any>>> 
 }
 
 // ============================================================
+// B2：加密态内存搜索（锁定态可解 device 兜底密文，不落盘明文）
+// ============================================================
+
+/**
+ * 加密态搜索。passphrase 省略/空 → Rust 用本机 device_secret 解兜底密文（锁定态可用）；
+ * 已解锁时传入口令 → 走 primary。结果来自解密后的内存视图，不写回索引表。
+ */
+export async function encryptedIndexSearch(
+  query: string,
+  passphrase?: string,
+  limit?: number,
+): Promise<CommandResult<any[]>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_encrypted_index_search', { query, passphrase: passphrase ?? null, limit })
+    return { success: true, data: JSON.parse(raw) as any[] }
+  } catch (e) {
+    return { success: false, error: e instanceof Error ? e.message : String(e) }
+  }
+}
+
+/** 加密态索引可用性探测（只返回域计数，不返回明文）。 */
+export async function encryptedIndexStats(passphrase?: string): Promise<CommandResult<Record<string, any>>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_encrypted_index_stats', { passphrase: passphrase ?? null })
+    return { success: true, data: JSON.parse(raw) as Record<string, any> }
+  } catch (e) {
+    return { success: false, error: e instanceof Error ? e.message : String(e) }
+  }
+}
+
+// ============================================================
 // INCR-600：Rust 侧图算法引擎（Union-Find + 介数中心性 + 聚类系数）
 // ============================================================
 
@@ -516,6 +551,21 @@ export async function computeGraphMetrics(domain: string): Promise<CommandResult
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e)
     return { success: false, error: message }
+  }
+}
+
+/** 加密态图指标：解密到内存后复用同一图算法，passphrase 省略 → device 兜底。 */
+export async function encryptedGraphMetrics(
+  domain: string,
+  passphrase?: string,
+): Promise<CommandResult<Record<string, any>>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_encrypted_graph_metrics', { domain, passphrase: passphrase ?? null })
+    return { success: true, data: JSON.parse(raw) as Record<string, any> }
+  } catch (e) {
+    return { success: false, error: e instanceof Error ? e.message : String(e) }
   }
 }
 

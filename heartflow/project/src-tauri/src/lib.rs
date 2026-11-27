@@ -20,6 +20,7 @@ use tauri_plugin_autostart::MacosLauncher;
 mod backup;
 mod batch;
 pub mod crypto;
+mod encrypted_view;
 mod fetcher;
 mod feed_parser;
 mod feeds;
@@ -169,8 +170,10 @@ fn is_pairing_server_running() -> bool {
     touchpoints::is_running()
 }
 
-#[tauri::command]
-fn cmd_get_device_secret(app: tauri::AppHandle) -> Result<String, String> {
+/// 设备绑定兜底密钥源的单一真源读取（含首次生成 + 权限收紧）。
+/// 供 `cmd_get_device_secret` 与 B2 锁定态解密（index/graph）共用，
+/// 避免两处各写一遍路径/生成/收紧逻辑造成漂移。
+pub(crate) fn load_device_secret(app: &tauri::AppHandle) -> Result<String, String> {
     // 设备绑定兜底密钥源：生成本机持久化随机 secret，存 app config 目录独立文件。
     // 明文语义 = 本机可读（仅防存储文件被拷走 / 落入同步盘），与「本地私有」一致。
     // 加固：无论新建还是读取既有文件，均收紧为「仅当前用户可读写」，
@@ -193,6 +196,11 @@ fn cmd_get_device_secret(app: tauri::AppHandle) -> Result<String, String> {
     fs::write(&path, &secret).map_err(|e| e.to_string())?;
     harden_secret_file(&path);
     Ok(secret)
+}
+
+#[tauri::command]
+fn cmd_get_device_secret(app: tauri::AppHandle) -> Result<String, String> {
+    load_device_secret(&app)
 }
 
 /// 收紧 secret 文件权限为「仅当前用户可读写」。
@@ -799,10 +807,15 @@ pub fn run() {
             index::cmd_index_rebuild,
             index::cmd_index_search,
             index::cmd_index_stats,
+            // B2：加密态内存搜索（实时解密到内存，不落盘明文）
+            index::cmd_encrypted_index_search,
+            index::cmd_encrypted_index_stats,
             // ============================================================
             // INCR-600：Rust 侧图算法引擎（纯手写 Union-Find + 邻接表，零新 crate）
             // ============================================================
             graph::cmd_compute_graph_metrics,
+            // B2：加密态图指标（实时解密到内存，不落盘明文）
+            graph::cmd_encrypted_graph_metrics,
             // ============================================================
             // INCR-601：加密引擎（PBKDF2-SHA256 + AES-GCM-256，与前端 vault-cipher wire format 对齐）
             // ============================================================
