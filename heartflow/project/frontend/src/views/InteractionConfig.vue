@@ -527,7 +527,7 @@ function saveRule() {
 }
 
 .overview-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); color: var(--accent); line-height: 1.2; }
-.overview-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.35); letter-spacing: 1px; }
+.overview-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); letter-spacing: 1px; }
 
 /* ---- 顶栏 ---- */
 .ic-header {
