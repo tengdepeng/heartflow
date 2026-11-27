@@ -530,7 +530,7 @@ function navTo(path: string) {
 
 .tcv-stat-label {
   font-size: var(--hf-f-micro);
-  color: var(--w2-tcv-stat-label-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-tcv-stat-label-fg, rgba(var(--accent-text-rgb), 0.85));
   letter-spacing: 1px;
 }
 
@@ -550,7 +550,7 @@ function navTo(path: string) {
 
 .tcv-focus-head {
   font-size: var(--hf-f-sm);
-  color: var(--w2-tcv-focus-head-fg, rgba(var(--accent-text-rgb), 0.6));
+  color: var(--w2-tcv-focus-head-fg, rgba(var(--accent-text-rgb), 0.85));
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-sm);
 }
@@ -659,7 +659,7 @@ function navTo(path: string) {
 
 .tcv-capsule-count {
   font-size: var(--hf-f-xs);
-  color: var(--w2-tcv-capsule-count-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-tcv-capsule-count-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 
 .tcv-capsule-go {
@@ -669,7 +669,7 @@ function navTo(path: string) {
   
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: var(--w2-tcv-capsule-go-fg, rgba(var(--accent-text-rgb), 0.55));
+  color: var(--w2-tcv-capsule-go-fg, rgba(var(--accent-text-rgb), 0.85));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
