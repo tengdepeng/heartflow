@@ -224,6 +224,9 @@ function deepenForLight(hex: string): { hex: string; rgb: string } {
   return { hex: `#${to2(R)}${to2(G)}${to2(B)}`, rgb: `${R}, ${G}, ${B}` }
 }
 
+/** 自定义风格包持久化键：内置包走 STYLE_PACKS，用户创建/导入的放 KV，刷新后由 init 恢复 */
+const CUSTOM_PACKS_KEY = 'hf:style:custom-packs'
+
 export const useStyleStore = defineStore('style', () => {
   const packs = ref<StylePack[]>([...STYLE_PACKS])
   const activeId = ref<string>(STYLE_PACKS[0].id)
@@ -344,10 +347,29 @@ export const useStyleStore = defineStore('style', () => {
   }
 
   function init() {
+    // 先恢复用户自定义包（宪法第2条 超级自定义：自建/导入的包必须持久化、刷新后仍在）。
+    // 内置包 id 优先：自定义包若与内置同 id 则跳过，避免覆盖内置主题。
+    const custom = storage.getKV<StylePack[]>(CUSTOM_PACKS_KEY, [])
+    if (Array.isArray(custom) && custom.length) {
+      const builtinIds = new Set(STYLE_PACKS.map(p => p.id))
+      const seen = new Set(packs.value.map(p => p.id))
+      for (const p of custom) {
+        if (!p || typeof p.id !== 'string' || !p.theme?.colors) continue
+        if (builtinIds.has(p.id) || seen.has(p.id)) continue
+        packs.value.push(p)
+        seen.add(p.id)
+      }
+    }
     const saved = storage.getActiveStylePack()
     if (saved && packs.value.some(p => p.id === saved)) activeId.value = saved
     applyPack(activePack.value)
     applyEnvironmentConfig(storage.getConfig())
+  }
+
+  /** 把当前自定义包列表写回 KV（内置包不写，只存用户创建/导入的） */
+  function persistCustomPacks() {
+    const builtinIds = new Set(STYLE_PACKS.map(p => p.id))
+    storage.setKV(CUSTOM_PACKS_KEY, packs.value.filter(p => !builtinIds.has(p.id)))
   }
 
   function activate(id: string) {
@@ -382,6 +404,7 @@ export const useStyleStore = defineStore('style', () => {
     } else {
       packs.value.push(pack)
     }
+    persistCustomPacks()
     activate(pack.id)
   }
 
@@ -394,6 +417,7 @@ export const useStyleStore = defineStore('style', () => {
     } else {
       packs.value.push(pack)
     }
+    persistCustomPacks()
     activate(pack.id)
   }
 

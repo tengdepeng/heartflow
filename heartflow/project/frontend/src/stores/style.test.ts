@@ -170,4 +170,36 @@ describe('style store', () => {
     store.applyEnvironmentConfig({ background: 'default', accentColor: '#7c6cf0' })
     expect((document as any).documentElement.style.getPropertyValue('--accent')).toBe('#7c6cf0')
   })
+
+  it('自定义风格包创建后持久化，重载仍可恢复并激活（宪法第2条 超级自定义）', async () => {
+    const { flushStorage } = await import('../engine/storage/core')
+    const { invalidateCache } = await import('../engine/storage/core')
+    const store = useStyleStore()
+    store.createFromBaseColor('我的琥珀主题', '#ff6600', 'dark')
+    const createdId = store.activeId
+    expect(createdId).toMatch(/^custom-/)
+    await flushStorage()
+    invalidateCache()
+    // 模拟重载：清空 pinia + 新建 store 实例，重新 init
+    setActivePinia(createPinia())
+    const reloaded = useStyleStore()
+    reloaded.init()
+    expect(reloaded.packs.some(p => p.id === createdId)).toBe(true)
+    expect(reloaded.activeId).toBe(createdId)
+    expect(reloaded.activePack.name).toBe('我的琥珀主题')
+  })
+
+  it('重复创建同名自定义包后重载只恢复一份（不留重复）', async () => {
+    const { flushStorage, invalidateCache } = await import('../engine/storage/core')
+    const store = useStyleStore()
+    store.createFromBaseColor('重复主题', '#ff6600', 'dark')
+    store.createFromBaseColor('重复主题', '#ff6600', 'dark')
+    await flushStorage()
+    invalidateCache()
+    setActivePinia(createPinia())
+    const reloaded = useStyleStore()
+    reloaded.init()
+    const matches = reloaded.packs.filter(p => p.name === '重复主题')
+    expect(matches.length).toBe(1)
+  })
 })
