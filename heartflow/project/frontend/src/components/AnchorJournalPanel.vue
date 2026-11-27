@@ -87,7 +87,11 @@
                 {{ JOURNAL_TYPE_LABELS[j.type] }} · {{ anchorText(j.anchorId) }} · {{ dateLabel(j.createdAt) }}{{ j.mood ? ' · ' + j.mood : '' }}
               </span>
             </div>
-            <button class="ajp-btn ajp-btn--danger hf-touch-target" @click="removeJournal(j)">删除</button>
+            <span class="ajp-item-actions">
+              <span class="ajp-item-link-count" :data-test="'ajp-link-count-' + j.id">相关记录 {{ linkCount(j.id) }}</span>
+              <button class="ajp-btn ajp-btn--link hf-touch-target" :data-test="'ajp-link-' + j.id" @click="openLink(j)">🔗 引用</button>
+              <button class="ajp-btn ajp-btn--danger hf-touch-target" @click="removeJournal(j)">删除</button>
+            </span>
           </div>
           <p class="ajp-item-content">{{ j.content }}</p>
         </div>
@@ -131,6 +135,9 @@
       </div>
       <EmptyState v-else icon="📓" title="今年暂无锚点数据" hint="添加锚点后，这里会汇总年度尺度。" />
     </div>
+
+    <!-- T5-5 关联选择：用户显式点击「引用」才出现 -->
+    <RecordLinkPicker v-if="linkFrom" :from="linkFrom" @linked="onLinked" @close="linkJournalId = null" />
   </section>
 </template>
 
@@ -145,7 +152,9 @@ import {
 import type { JournalType } from '../modules/anchor/anchor-journal'
 import type { Anchor } from '../modules/anchor/types'
 import { getLocalDateKey } from '../utils/time'
+import { linksOf, type IRecordRef } from '../modules/anchor/record-links'
 import JournalContextPanel from './JournalContextPanel.vue'
+import RecordLinkPicker from './RecordLinkPicker.vue'
 
 const props = defineProps<{ anchors: Anchor[] }>()
 
@@ -185,6 +194,24 @@ const form = ref<{ anchorId: string; title: string; content: string; type: Journ
 })
 
 const journalList = computed(() => getAll())
+
+// ---- T5-5 手札关联（显式按钮，非自动呈现）----
+const linkJournalId = ref<string | null>(null)
+const linkVersion = ref(0)
+const linkFrom = computed<IRecordRef | null>(
+  () => (linkJournalId.value ? { kind: 'journal', id: linkJournalId.value } : null),
+)
+function linkCount(id: string): number {
+  linkVersion.value
+  return linksOf({ kind: 'journal', id }).length
+}
+function openLink(j: { id: string }): void {
+  linkJournalId.value = j.id
+}
+function onLinked(): void {
+  linkVersion.value += 1
+  linkJournalId.value = null
+}
 
 const stats = computed(() => {
   const all = getAll()
@@ -495,6 +522,24 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-item-head .ajp-btn {
   margin-left: auto;
+}
+.ajp-item-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  margin-left: auto;
+}
+.ajp-item-actions .ajp-btn {
+  margin-left: 0;
+}
+.ajp-item-link-count {
+  font-size: var(--hf-f-xs);
+  color: var(--warning);
+  white-space: nowrap;
+}
+.ajp-btn--link {
+  border-color: rgba(140, 170, 255, 0.45);
+  color: #aebfff;
 }
 .ajp-item-content {
   margin: 0;

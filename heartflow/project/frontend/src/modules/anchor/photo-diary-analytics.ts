@@ -18,7 +18,7 @@
 //  - 按月分组（groupEntriesByMonth，从 PhotoDiaryPanel.vue 上移，T05 统一替换）
 // ============================================================
 
-import type { PhotoEntry } from './photo-diary'
+import type { PhotoEntry, PhotoAlbum } from './photo-diary'
 import { getLocalDateKey, getLocalMonthKey, getMonthDays } from '../../utils/time'
 
 /** 连续记录统计 */
@@ -227,6 +227,27 @@ export function heatmapMonthLabels(weeks: PhotoHeatmapWeek[]): PhotoHeatmapMonth
     }
   })
   return out
+}
+
+/**
+ * T5-4 收藏册排序（非破坏性，返回新数组）。
+ * - enabled=false：原顺序逐字节不变（直接浅拷贝，不排序不过滤）——呈现类开关默认关的零行为变化承诺。
+ * - enabled=true：先过滤 hidden，再「置顶优先 → order 升序 → createdAt 兜底」排序。
+ *   order 非法/缺省按 MAX_SAFE_INTEGER 处理（排末尾）。
+ */
+export function sortAlbums(albums: readonly PhotoAlbum[], enabled: boolean): PhotoAlbum[] {
+  const list = [...albums]
+  if (!enabled) return list
+  const orderOf = (a: PhotoAlbum): number =>
+    typeof a.order === 'number' && Number.isFinite(a.order) ? a.order : Number.MAX_SAFE_INTEGER
+  return list
+    .filter(a => a.hidden !== true)
+    .sort((a, b) => {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1
+      const byOrder = orderOf(a) - orderOf(b)
+      if (byOrder !== 0) return byOrder
+      return (a.createdAt || '').localeCompare(b.createdAt || '')
+    })
 }
 
 /** 那年今日：往年同月同日、且至少有 1 张照片的条目（按年数升序） */

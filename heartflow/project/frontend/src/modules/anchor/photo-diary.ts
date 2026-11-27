@@ -43,6 +43,7 @@ import { getLocalDateKey } from '../../utils/time'
 import { flipEdit, isEditEmpty, normalizeEdit, rotateEdit, setFilter } from './photo-edit'
 import { collectPhotoTags, filterPhotoEntries, utf8Len } from './photo-diary-analytics'
 import type { IPhotoFilter, IPhotoDuplicateGroup } from './photo-diary-analytics'
+import { photoRecordId, pruneRecordLinks } from './record-links'
 
 export const PHOTO_DIARY_KEY = 'hf:anchor:photo_diary'
 export const PHOTO_ALBUMS_KEY = 'hf:anchor:photo_albums'
@@ -59,6 +60,12 @@ export interface PhotoAlbum {
   coverDate?: string | null
   /** 自定义封面的图序（指向该 date 下 images 的下标） */
   coverIndex?: number | null
+  /** T5-4 置顶（仅相册元数据，不影响 PhotoEntry 六数组） */
+  pinned?: boolean
+  /** T5-4 自定义次序（越小越前；缺省排末尾，由 sortAlbums 兜底） */
+  order?: number
+  /** T5-4 隐藏（只影响呈现，不删数据） */
+  hidden?: boolean
 }
 
 /** 回收站（软删除）存储键 */
@@ -208,10 +215,27 @@ const albums = ref<PhotoAlbum[]>([])
 
 const trash = ref<PhotoTrashItem[]>([])
 
+/**
+ * T5-4 相册元数据 fail-soft 归一（零迁移）：
+ * 旧相册没有 pinned/order/hidden ⇒ pinned/hidden 归 false、order 归 MAX_SAFE_INTEGER（排末尾）。
+ * 非法值同样归默认；其余字段原样保留，不改写存储。
+ */
+function normalizeAlbum(raw: unknown): PhotoAlbum | null {
+  if (!raw || typeof raw !== 'object') return null
+  const a = raw as PhotoAlbum
+  if (typeof a.id !== 'string') return null
+  return {
+    ...a,
+    pinned: a.pinned === true,
+    hidden: a.hidden === true,
+    order: typeof a.order === 'number' && Number.isFinite(a.order) ? a.order : Number.MAX_SAFE_INTEGER,
+  }
+}
+
 function loadAlbums() {
   const raw = storage.getKV<unknown>(PHOTO_ALBUMS_KEY, [])
   albums.value = Array.isArray(raw)
-    ? raw.filter((a): a is PhotoAlbum => !!a && typeof a === 'object' && typeof (a as { id?: unknown }).id === 'string')
+    ? raw.map(normalizeAlbum).filter((a): a is PhotoAlbum => a !== null)
     : []
 }
 function saveAlbums() {
@@ -429,6 +453,20 @@ function load() {
 
 function save() {
   storage.setKV(PHOTO_DIARY_KEY, entries.value)
+}
+
+/**
+ * T5-5：照片删除后同步清理失效的跨记录引用。
+ * 存活集由**当前内存态**构造（与 save 同进程一致），不重新读 KV：
+ * 存储防抖只影响物理落盘，不影响内存可见性。
+ * 稳定 id 用 photoRecordId(date, image)，抗下标漂移。
+ */
+function prunePhotoLinks(list: PhotoEntry[]): void {
+  const photoIds = new Set<string>()
+  for (const e of list) {
+    for (const img of e.images) photoIds.add(photoRecordId(e.date, img))
+  }
+  pruneRecordLinks({ photoIds })
 }
 
 /** 当前是否使用 localStorage 后端（Tauri 桌面走文件后端，无 5MB 限制） */
@@ -789,6 +827,49 @@ export function usePhotoDiary() {
     return true
   }
 
+  /** T5-4 置顶 / 取消置顶（仅改相册元数据，六数组不受影响） */
+  function setAlbumPinned(albumId: string, pinned: boolean): boolean {
+    const a = albums.value.find(x => x.id === albumId)
+    if (!a) return false
+    a.pinned = !!pinned
+    albums.value = [...albums.value]
+    saveAlbums()
+    return true
+  }
+
+  /** T5-4 隐藏 / 取消隐藏（只影响呈现，不删数据、不清归属） */
+  function setAlbumHidden(albumId: string, hidden: boolean): boolean {
+    const a = albums.value.find(x => x.id === albumId)
+    if (!a) return false
+    a.hidden = !!hidden
+    albums.value = [...albums.value]
+    saveAlbums()
+    return true
+  }
+
+  /**
+   * T5-4 上移 / 下移：按当前 order 得出序列，与相邻项交换后重新编号 0..n-1。
+   * order 缺省（MAX_SAFE_INTEGER）按 createdAt 兜底排序；越界（已在首/尾）返回 false。
+   */
+  function moveAlbum(albumId: string, dir: 'up' | 'down'): boolean {
+    if (!albums.value.some(x => x.id === albumId)) return false
+    const orderOf = (a: PhotoAlbum) =>
+      typeof a.order === 'number' && Number.isFinite(a.order) ? a.order : Number.MAX_SAFE_INTEGER
+    const list = [...albums.value].sort((a, b) =>
+      orderOf(a) - orderOf(b) || (a.createdAt || '').localeCompare(b.createdAt || ''),
+    )
+    const idx = list.findIndex(x => x.id === albumId)
+    const target = dir === 'up' ? idx - 1 : idx + 1
+    if (target < 0 || target >= list.length) return false
+    const moved = list[idx]
+    list[idx] = list[target]
+    list[target] = moved
+    list.forEach((a, i) => { a.order = i })
+    albums.value = [...albums.value]
+    saveAlbums()
+    return true
+  }
+
   // ---- 标签（按图粒度）----
   /**
    * 规范化一批标签：去空白 / 去重 / 单标签 ≤PHOTO_TAG_MAX_LEN 字 / 总量 ≤PHOTO_TAG_MAX_COUNT 个。
@@ -1113,6 +1194,7 @@ export function usePhotoDiary() {
     clearDanglingCovers(date, new Set([index]))
     save()
     saveTrash()
+    prunePhotoLinks(entries.value)
     return true
   }
 
@@ -1233,6 +1315,7 @@ export function usePhotoDiary() {
     clearDanglingCovers(e.date, new Set(e.images.map((_, i) => i)))
     save()
     saveTrash()
+    prunePhotoLinks(entries.value)
     return true
   }
 
@@ -1428,6 +1511,9 @@ export function usePhotoDiary() {
     removeAlbum,
     setEntryAlbum,
     setAlbumCover,
+    setAlbumPinned,
+    setAlbumHidden,
+    moveAlbum,
     toggleFavorite,
     setImageTags,
     toggleImageTag,

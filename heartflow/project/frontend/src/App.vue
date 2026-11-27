@@ -258,7 +258,7 @@
          内容为通用插槽 —— 留空时走中性占位说明，接业务时替换默认插槽即可。
          层级消费令牌：遮罩 --z-drawer-backdrop、面板 --z-floating；
          与幕僚珠的流星径向菜单并存互不干扰（二者不会同时占用同一手势区域）。 -->
-    <GlobalDropDrawer label="快捷面板" />
+    <GlobalDropDrawer label="快捷面板"><DrawerScratchPanel /></GlobalDropDrawer>
 
     <!-- 星盘导航 -->
     <Astrolabe :visible="astrolabe.isOpen.value" @close="astrolabe.close()" />
@@ -339,6 +339,7 @@ import MirrorSelf from './components/MirrorSelf.vue'
 import PhotoDiaryDock from './components/PhotoDiaryDock.vue'
 import RoomLockGate from './components/RoomLockGate.vue'
 import GlobalDropDrawer from './components/GlobalDropDrawer.vue'
+import DrawerScratchPanel from './components/DrawerScratchPanel.vue'
 import FloatingNavBar from './components/FloatingNavBar.vue'
 // ① 窗口缩放重锚：侧栏自由浮动位置钳回视口（接回 floatReanchor 规划好的重锚逻辑）
 import { clampSidebarFloat } from './modules/customization/floatReanchor'

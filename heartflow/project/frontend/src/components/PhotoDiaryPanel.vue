@@ -117,7 +117,7 @@
         <select v-model="photoFilter.albumId" class="pd-input pd-caption" data-test="pd-filter-album" aria-label="按相册筛选">
           <option :value="undefined">全部相册</option>
           <option :value="null">未分类</option>
-          <option v-for="a in albums" :key="a.id" :value="a.id">{{ a.name }}</option>
+          <option v-for="a in visibleAlbums" :key="a.id" :value="a.id">{{ a.name }}</option>
         </select>
         <label class="pd-filter-fav">
           <input v-model="photoFilter.favoriteOnly" type="checkbox" data-test="pd-filter-fav" />
@@ -175,7 +175,7 @@
           <button class="pd-btn pd-mini pd-danger" data-test="pd-batch-del" @click="batchDelete">批量删除</button>
           <select v-model="selAlbumId" class="pd-input pd-caption" data-test="pd-batch-album-select">
             <option value="">（不归入相册）</option>
-            <option v-for="a in albums" :key="a.id" :value="a.id">{{ a.name }}</option>
+            <option v-for="a in visibleAlbums" :key="a.id" :value="a.id">{{ a.name }}</option>
           </select>
           <button class="pd-btn pd-mini" data-test="pd-batch-album" @click="batchAssignAlbum">按天归入相册</button>
           <input
@@ -544,9 +544,48 @@
               <span class="pd-album-name">{{ a.name }}</span>
               <span class="pd-album-count">{{ a.count }} 张</span>
             </div>
+            <!-- T5-4 自定义排序操作：仅开关开时出现；stop 防冒泡到卡片「打开相册」 -->
+            <div v-if="albumOrderEnabled" class="pd-album-order" data-test="pd-album-order" @click.stop>
+              <button
+                class="pd-btn pd-mini"
+                :class="{ 'is-on': a.pinned }"
+                :data-test="'pd-album-pin-' + a.id"
+                @click.stop="toggleAlbumPin(a.id, !!a.pinned)"
+              >{{ a.pinned ? '取消置顶' : '置顶' }}</button>
+              <button
+                class="pd-btn pd-mini"
+                :data-test="'pd-album-up-' + a.id"
+                :disabled="visibleAlbums.findIndex(x => x.id === a.id) <= 0"
+                @click.stop="diary.moveAlbum(a.id, 'up')"
+                aria-label="上移相册"
+              >↑</button>
+              <button
+                class="pd-btn pd-mini"
+                :data-test="'pd-album-down-' + a.id"
+                :disabled="visibleAlbums.findIndex(x => x.id === a.id) >= visibleAlbums.length - 1"
+                @click.stop="diary.moveAlbum(a.id, 'down')"
+                aria-label="下移相册"
+              >↓</button>
+              <button
+                class="pd-btn pd-mini pd-danger"
+                :data-test="'pd-album-hide-' + a.id"
+                @click.stop="diary.setAlbumHidden(a.id, true)"
+              >隐藏</button>
+            </div>
           </div>
         </div>
-        <p v-else class="pd-hint">还没有相册。新建一个，把照片归入收藏吧。</p>
+        <!-- 已隐藏相册只给「取消隐藏」入口：避免隐藏后无法恢复（隐藏本身不删数据） -->
+        <div v-if="albumOrderEnabled && hiddenAlbums.length" class="pd-album-hidden" data-test="pd-album-hidden">
+          <span class="pd-hint">已隐藏相册（{{ hiddenAlbums.length }}）</span>
+          <button
+            v-for="a in hiddenAlbums"
+            :key="a.id"
+            class="pd-btn pd-mini"
+            :data-test="'pd-album-unhide-' + a.id"
+            @click="diary.setAlbumHidden(a.id, false)"
+          >显示「{{ a.name }}」</button>
+        </div>
+        <p v-if="!albumList.length && !hiddenAlbums.length" class="pd-hint">还没有相册。新建一个，把照片归入收藏吧。</p>
       </template>
     </div>
     <p v-else class="pd-hint">还没有照片日记。选几张图片记录今天吧。</p>
@@ -600,6 +639,8 @@
           </button>
           <button class="pd-btn pd-danger" @click="removeCurrent">删除此图</button>
           <button class="pd-btn pd-journal" data-test="pd-send-journal" @click.stop="sendToJournal(viewer.date, viewer.index)">📔 收入手札</button>
+          <button class="pd-btn pd-link" data-test="pd-link-open" @click.stop="openLinkPicker">🔗 关联</button>
+          <span class="pd-viewer-link-count" data-test="pd-link-count">相关记录 {{ viewerLinkCount }}</span>
           <button v-if="viewMode === 'album' && selectedAlbumId && !isCurrentCover" class="pd-btn pd-cover" data-test="pd-set-cover" @click.stop="setCurrentAsCover">⭐ 设为封面</button>
           <button v-if="viewMode === 'album' && selectedAlbumId && isCurrentCover" class="pd-btn pd-cover-clear" data-test="pd-clear-cover" @click.stop="clearAlbumCover">取消封面</button>
           <button class="pd-btn" @click="closeViewer">关闭</button>
@@ -664,6 +705,10 @@
           :favorite="viewerFavorite"
           @close="viewerDetailOpen = false"
         />
+        <!-- T5-5 关联选择：用户显式点击才出现；@click.stop 防冒泡关闭灯箱 -->
+        <div v-if="linkPickerOpen && viewerLinkRef" class="pd-link-picker-wrap" @click.stop>
+          <RecordLinkPicker :from="viewerLinkRef" @linked="onLinked" @close="linkPickerOpen = false" />
+        </div>
       </div>
     </Teleport>
 
@@ -703,6 +748,7 @@ import {
   buildSlideshowPlaylist,
   photoDiaryUsage,
   parseDataUrlMeta,
+  sortAlbums,
   type PhotoDayCell,
   type IPhotoFilter,
   type IPhotoSlide,
@@ -712,6 +758,7 @@ import {
 } from '../modules/anchor/photo-diary-analytics'
 import { fileToDownscaledDataUrl } from '../utils/image'
 import { usePhotoMap, type PhotoMapPin } from '../modules/anchor/photo-map'
+import { useAlbumCustomOrder } from '../modules/anchor/anchor-feature-flags'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
 import PhotoEditToolbar from './PhotoEditToolbar.vue'
@@ -733,6 +780,9 @@ import {
   type IExportEntry,
 } from '../modules/anchor/photo-diary-export'
 import type { IPhotoImageEdit, IPhotoStorageDetail, TPhotoEditOp } from '../modules/anchor/photo-diary'
+import { buildPhotoImageKey } from '../modules/anchor/photo-diary-ref'
+import { photoRecordId, linksOf, type IRecordRef } from '../modules/anchor/record-links'
+import RecordLinkPicker from './RecordLinkPicker.vue'
 
 const props = defineProps<{
   /** 逐日心锚中「有心锚」的日期（YYYY-MM-DD），用于日期强绑定与快速跳转 */
@@ -764,6 +814,9 @@ const audioChunks = ref<BlobPart[]>([])
 const viewer = reactive({ open: false, date: '', index: 0 })
 /** T06-4 查看器内详情抽屉开关 */
 const viewerDetailOpen = ref(false)
+/** T5-5 关联选择弹层 + 手动刷新计数（KV 非响应式，加版本 ref 触发重算） */
+const linkPickerOpen = ref(false)
+const linkVersion = ref(0)
 const drag = reactive({ date: '', from: -1, over: -1 })
 
 // ---- 编辑工具条（T03）：与 viewer 共用当前照片；编辑参数由本面板写回 store ----
@@ -856,6 +909,15 @@ const selectedAlbumId = ref<string | null>(null)
 const newAlbumName = ref('')
 const renameAlbumName = ref('')
 const albums = diary.albums
+/** T5-4 收藏册自定义排序开关：关 ⇒ 原顺序逐字节不变；开 ⇒ 置顶/排序/隐藏生效 */
+const albumOrderEnabled = useAlbumCustomOrder().enabled
+/**
+ * 相册的「可见集合」单一真相源：卡片列表、筛选下拉、归入下拉共用同一序列。
+ * 关时 sortAlbums 直接返回原顺序拷贝（零行为变化），隐藏项照常出现。
+ */
+const visibleAlbums = computed(() => sortAlbums(albums.value, albumOrderEnabled.value))
+/** 已隐藏相册：仅在开关开且有隐藏项时给出「取消隐藏」入口，避免隐藏后无法恢复 */
+const hiddenAlbums = computed(() => (albumOrderEnabled.value ? albums.value.filter(a => a.hidden === true) : []))
 
 // ---- 回收站（软删除）----
 const trash = diary.trash
@@ -1105,8 +1167,9 @@ const visibleGroups = computed(() =>
 )
 
 // 相册卡片列表（封面优先取自定义封面，否则首张缩略图 + 数量）
+// T5-4：走 visibleAlbums（开关开时已排序、已过滤隐藏），与两处下拉同一序列
 const albumList = computed(() =>
-  albums.value.map(a => {
+  visibleAlbums.value.map(a => {
     const ents = sortedEntries.value.filter(e => e.albumId === a.id)
     const count = ents.reduce((s, e) => s + e.images.length, 0)
     let cover = ''
@@ -1143,6 +1206,10 @@ const currentAlbumName = computed(() => albums.value.find(a => a.id === selected
 function openAlbum(id: string) {
   selectedAlbumId.value = id
   renameAlbumName.value = currentAlbumName.value
+}
+/** T5-4 置顶开关：按钮已传当前状态，这里取反后写回（仅相册元数据） */
+function toggleAlbumPin(id: string, current: boolean) {
+  diary.setAlbumPinned(id, !current)
 }
 function createAlbum() {
   const a = diary.addAlbum(newAlbumName.value)
@@ -1201,6 +1268,25 @@ const recentAnchorDates = computed(() =>
 )
 
 const viewerEntry = computed(() => (viewer.open ? diary.getByDate(viewer.date) : undefined))
+
+// ---- T5-5 照片关联（显式按钮，非自动呈现）----
+const viewerLinkRef = computed<IRecordRef | null>(() => {
+  const e = viewerEntry.value
+  const img = e?.images[viewer.index]
+  if (!e || !img) return null
+  return { kind: 'photo', id: photoRecordId(e.date, buildPhotoImageKey(img)) }
+})
+const viewerLinkCount = computed(() => {
+  linkVersion.value
+  return viewerLinkRef.value ? linksOf(viewerLinkRef.value).length : 0
+})
+function openLinkPicker() {
+  if (viewerLinkRef.value) linkPickerOpen.value = true
+}
+function onLinked() {
+  linkVersion.value += 1
+  linkPickerOpen.value = false
+}
 
 // A1 按图收藏：查看器当前这张的收藏态（diary.toggleFavorite 切换后 entries 响应式刷新）
 const viewerFavorite = computed(() => viewerEntry.value?.favorites?.[viewer.index] === true)
@@ -1348,6 +1434,7 @@ function openViewer(d: string, i: number) {
 function closeViewer() {
   viewer.open = false
   viewerDetailOpen.value = false
+  linkPickerOpen.value = false
   resetViewerZoom()
 }
 
@@ -2027,6 +2114,20 @@ async function onImport(e: Event) {
   font-size: var(--hf-f-sm);
 }
 .pd-viewer-idx { color: #7a879c; }
+/* T5-5 关联：显式按钮 + 关联数（轻量提示，不改变默认呈现） */
+.pd-link {
+  border-color: rgba(140, 190, 255, 0.45);
+  color: #9fc4e8;
+}
+.pd-viewer-link-count {
+  font-size: var(--hf-f-xs);
+  color: #8fc4ff;
+  white-space: nowrap;
+}
+.pd-link-picker-wrap {
+  max-width: min(92vw, calc(var(--hf-s-2xl) * 16));
+  width: 100%;
+}
 .pd-viewer-cap-row { width: min(92vw, 720px); }
 .pd-viewer-cap-input { width: 100%; box-sizing: border-box; }
 
@@ -2183,6 +2284,23 @@ async function onImport(e: Event) {
   font-size: var(--hf-f-xs);
   color: #7a879c;
   margin-left: var(--hf-s-xs);
+}
+/* T5-4 自定义排序操作条：紧凑一行，.stop 防止误触发卡片打开 */
+.pd-album-order {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  flex-wrap: wrap;
+  padding: 0 var(--hf-s-sm) var(--hf-s-sm);
+}
+.pd-album-order .pd-btn { padding: var(--hf-s-xxs) var(--hf-s-xs); font-size: var(--hf-f-micro); }
+.pd-album-order .pd-btn.is-on { color: var(--accent); border-color: var(--accent); }
+.pd-album-hidden {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+  margin-top: var(--hf-s-sm);
 }
 .pd-album-head {
   display: flex;

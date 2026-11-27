@@ -119,6 +119,8 @@
             @navigate="handleNavigate"
           />
         </Transition>
+        <!-- 房间日记三形式共享入口（T1-T3）：覆盖 11 房，书房自动隐藏笔记页签 -->
+        <RoomDiaryEntry :room-id="currentSceneId" />
       </div>
       <button class="view-mode-toggle" :class="{ active: viewMode === '3d' }" @click="toggleViewMode">
         {{ viewMode === '3d' ? '◈ 3D 房间' : '▢ 2D 房间' }}
@@ -272,6 +274,7 @@ import HomeBridgePanel from '../components/HomeBridgePanel.vue'
 import DesktopCompanionPanel from '../components/DesktopCompanionPanel.vue'
 import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
 import PetHatchPanel from '../components/PetHatchPanel.vue'
+import RoomDiaryEntry from '../components/home/RoomDiaryEntry.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const router = useRouter()

@@ -7,6 +7,7 @@ import { ref } from 'vue'
 import { storage } from '../../engine/storage'
 import type { Anchor } from './types'
 import { getLocalMonthKey, normalizeRangeBound } from '../../utils/time'
+import { pruneRecordLinks } from './record-links'
 
 // ---- 手札类型 ----
 
@@ -14,6 +15,8 @@ export interface AnchorJournal {
   id: string
   /** 关联锚点 ID */
   anchorId: string
+  /** 房间内记手札的归属房间 ID（可选；房间手札不强绑锚点） */
+  roomId?: string
   /** 手札标题 */
   title: string
   /** 手札内容 */
@@ -117,6 +120,13 @@ export function useAnchorJournal() {
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
 
+  /** 获取指定房间归属的手札（createdAt 倒序） */
+  function getByRoom(roomId: string): AnchorJournal[] {
+    return journals.value
+      .filter(j => j.roomId === roomId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  }
+
   /** 获取所有手札 */
   function getAll(): AnchorJournal[] {
     return [...journals.value].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -139,19 +149,20 @@ export function useAnchorJournal() {
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
 
-  /** 创建手札 */
+  /** 创建手札（anchorId 可选，缺省 ''；房间手札传 roomId） */
   function create(params: {
-    anchorId: string
+    anchorId?: string
     title: string
     content: string
     type?: JournalType
     mood?: string
     linkedAnchorIds?: string[]
+    roomId?: string
   }): AnchorJournal {
     const now = new Date().toISOString()
     const journal: AnchorJournal = {
       id: `journal_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-      anchorId: params.anchorId,
+      anchorId: params.anchorId ?? '',
       title: params.title.trim(),
       content: params.content.trim(),
       type: params.type || 'diary',
@@ -160,6 +171,8 @@ export function useAnchorJournal() {
       createdAt: now,
       updatedAt: now,
     }
+    // roomId 有值才写入：undefined 不落字段（旧数据零迁移）
+    if (params.roomId !== undefined) journal.roomId = params.roomId
     journals.value.push(journal)
     saveJournals(journals.value)
     return journal
@@ -180,6 +193,8 @@ export function useAnchorJournal() {
     if (idx === -1) return false
     journals.value.splice(idx, 1)
     saveJournals(journals.value)
+    // T5-5：存活集取当前内存态，同步清理失效引用（不重新读 KV，避开防抖时序）
+    pruneRecordLinks({ journalIds: new Set(journals.value.map(j => j.id)) })
     return true
   }
 
@@ -356,6 +371,7 @@ export function useAnchorJournal() {
     journals,
     load,
     getByAnchor,
+    getByRoom,
     getAll,
     getByType,
     getByDateRange,

@@ -64,3 +64,34 @@ export function journalTemplateById(id: string | undefined): JournalTemplate | u
 export function journalTemplateName(id: string | undefined): string {
   return journalTemplateById(id)?.name ?? ''
 }
+
+// ---- 每日写作提示（确定性轮换 · R8：hash 算法一次定稿，不得改动）----
+
+/**
+ * 本地日期键 → 稳定非负整数（字符码累加）。
+ * 禁 Math.random：同一 dateKey 恒定、跨天按字符差异轮换。
+ * 仅作用于 getLocalDateKey() 产出的 'YYYY-MM-DD'，不含 UTC slice。
+ */
+function hashDateKey(dateKey: string): number {
+  let hash = 0
+  for (let i = 0; i < dateKey.length; i++) {
+    hash = (hash + dateKey.charCodeAt(i)) % 1000003
+  }
+  return hash
+}
+
+/** 当日提示对应的模板 id（hash(本地日期键) % 模板数） */
+export function dailyPromptKey(dateKey: string): JournalTemplateId {
+  const idx = hashDateKey(dateKey) % JOURNAL_TEMPLATES.length
+  return JOURNAL_TEMPLATES[idx].id
+}
+
+/** 当日提示模板本体（含 hint / scaffold） */
+export function dailyPromptFor(dateKey: string): JournalTemplate {
+  return JOURNAL_TEMPLATES[hashDateKey(dateKey) % JOURNAL_TEMPLATES.length]
+}
+
+/** 当日提示脚手架文本（= dailyPromptFor(dateKey).scaffold） */
+export function dailyPromptScaffold(dateKey: string): string {
+  return dailyPromptFor(dateKey).scaffold
+}

@@ -48,6 +48,7 @@
       <button class="nl-create__btn" type="button" :disabled="!canSubmit" @click="submit">
         创建
       </button>
+      <SnippetInsertButton compact @insert="onSnippetInsert" />
     </div>
 
     <!-- 意图覆盖（方案 6：可手动切换落库类型） -->
@@ -95,9 +96,24 @@
         >
           前往 ›
         </button>
+        <button
+          v-if="feedback.linkFrom"
+          class="nl-create__link"
+          type="button"
+          data-test="nl-link-open"
+          @click="linkOpen = true"
+        >🔗 关联</button>
         <button class="nl-create__clear" type="button" @click="clear">清除</button>
       </div>
     </transition>
+
+    <!-- T5-5 关联选择：用户显式点击才出现 -->
+    <RecordLinkPicker
+      v-if="linkOpen && feedback?.linkFrom"
+      :from="feedback.linkFrom"
+      @linked="onLinked"
+      @close="linkOpen = false"
+    />
   </div>
 </template>
 
@@ -115,6 +131,9 @@ import {
   type StructuredIntent,
 } from '../modules/mirror/nl-create'
 import { useVoiceInput, VOICE_GATE_MESSAGE } from '../modules/mirror/voice-input'
+import type { IRecordRef } from '../modules/anchor/record-links'
+import SnippetInsertButton from './SnippetInsertButton.vue'
+import RecordLinkPicker from './RecordLinkPicker.vue'
 
 const props = withDefaults(defineProps<{
   compact?: boolean
@@ -137,6 +156,8 @@ const inputRef = ref<HTMLInputElement | null>(null)
 const lastResult = ref<NLCreateResult | null>(null)
 const lastStructured = ref<StructuredIntent | null>(null)
 const overrideKind = ref<Exclude<NLKind, 'unsupported'> | undefined>(undefined)
+/** T5-5 关联选择弹层开关（用户显式点击反馈区「关联」才出现） */
+const linkOpen = ref(false)
 
 const placeholder = '例如：每天坚持跑步 / 制定计划：季度复盘 / 记一下灵感'
 const canSubmit = computed(() => text.value.trim().length > 0)
@@ -209,6 +230,18 @@ function toggleOverride(kind: Exclude<NLKind, 'unsupported'>) {
   overrideKind.value = overrideKind.value === kind ? undefined : kind
 }
 
+/**
+ * T5-5 映射取舍：note / plan / habit 三类带 id 的结果都可发起关联。
+ * 本批只做跨类型直接引用，plan / habit 的 id 统一归到 kind='note'
+ * （它们不是 study 笔记，故只作为关联的 from，不进候选列表）。
+ */
+function linkRefOf(r: NLCreateResult): IRecordRef | null {
+  if (r.kind === 'note' || r.kind === 'plan' || r.kind === 'habit') {
+    if (typeof r.id === 'string' && r.id) return { kind: 'note', id: r.id }
+  }
+  return null
+}
+
 const feedback = computed(() => {
   const r = lastResult.value
   if (!r) return null
@@ -219,6 +252,7 @@ const feedback = computed(() => {
       text: `暂不支持该指令（${r.intent}）。试试：每天跑步 / 制定计划：… / 记一下灵感`,
       persona: '',
       route: '',
+      linkFrom: null,
     }
   }
 
@@ -228,6 +262,7 @@ const feedback = computed(() => {
       text: '已为你准备专注，去计时器开始吧。',
       persona: personaReply('focus', props.personality),
       route: ROUTE_MAP.focus,
+      linkFrom: null,
     }
   }
 
@@ -240,6 +275,7 @@ const feedback = computed(() => {
     text: `已创建${label}${title ? '：' + title : ''}`,
     persona,
     route,
+    linkFrom: linkRefOf(r),
   }
 })
 
@@ -265,11 +301,22 @@ function go(route: string) {
   if (route) router.push(route)
 }
 
+function onLinked() {
+  linkOpen.value = false
+}
+
 function clear() {
   lastResult.value = null
   lastStructured.value = null
   text.value = ''
   overrideKind.value = undefined
+  linkOpen.value = false
+  inputRef.value?.focus()
+}
+
+/** 常用片段插入：追加到输入文本尾部（T5-2，零破坏原提交/预览逻辑） */
+function onSnippetInsert(content: string): void {
+  text.value += content
   inputRef.value?.focus()
 }
 </script>
@@ -545,6 +592,17 @@ function clear() {
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: #aebfff;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+}
+
+.nl-create__link {
+  flex: 0 0 auto;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(140, 170, 255, 0.45);
+  border-radius: var(--hf-r-sm);
+  background: transparent;
+  color: #9fc4e8;
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
