@@ -136,7 +136,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(196, 138, 90, 0.6);
+  color: rgba(196, 138, 90, 0.9);
   letter-spacing: 1px;
 }
 .sanp-empty {
@@ -195,7 +195,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-ov-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.72);
 }
 .sanp-ov-cell b {
   font-size: var(--hf-f-lg);
@@ -224,7 +224,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-rit-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.72);
 }
 .sanp-rit-cell b {
   font-size: var(--hf-f-base);
