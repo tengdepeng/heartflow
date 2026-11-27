@@ -703,7 +703,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
 .cog-overview-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: var(--cog-text-muted);
+  color: var(--w2-cog-overview-label-fg, var(--cog-text-secondary));
   margin-top: var(--hf-s-xs);
 }
 section {
@@ -1240,6 +1240,7 @@ section h3 {
   --cog-text: #1f1b16;
   --cog-text-secondary: rgba(31, 27, 22, 0.62);
   --cog-text-muted: rgba(62, 52, 40, 0.9); /* W2 cognition：0.45 实测 2.8 → 深墨 0.9 = 8.6 */
+  --w2-cog-overview-label-fg: rgba(62, 52, 40, 0.9); /* 深底 overview-label 换 secondary 令牌后，浅底锁回原深墨值 */
 }
 [data-bg="light"] .crc-icon,
 [data-bg="light"] .crc-level { color: #6b4710; } /* 内联 st.color 金 rgb(240,192,64) 浅底 1.5 → 深金保语义 */
