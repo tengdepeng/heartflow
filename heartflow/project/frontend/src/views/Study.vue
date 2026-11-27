@@ -960,7 +960,7 @@ function toggleArchive(note: Note) {
 
 .overview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
