@@ -157,8 +157,8 @@ function difficultyLabel(d: string) {
 .wpp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .wpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .wpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e3c08a; white-space: nowrap; }
-.wpp-block-label { display: block; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
-.wpp-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); margin: 0 0 var(--hf-s-md); line-height: 1.7; }
+.wpp-block-label { display: block; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
+.wpp-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); margin: 0 0 var(--hf-s-md); line-height: 1.7; }
 
 .wpp-today { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.06); margin-bottom: var(--hf-s-md); }
 .wpp-today-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; }
@@ -175,7 +175,7 @@ function difficultyLabel(d: string) {
 .wpp-plan-icon { font-size: var(--hf-icon-sm); flex-shrink: 0; }
 .wpp-plan-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .wpp-plan-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.wpp-plan-desc { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); line-height: 1.5; }
+.wpp-plan-desc { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); line-height: 1.5; }
 .wpp-plan-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.16); color: #e3c08a; white-space: nowrap; flex-shrink: 0; }
 .wpp-plan-meta { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45); margin-bottom: var(--hf-s-sm); }
 .wpp-plan-actions { display: flex; gap: var(--hf-s-xs); }

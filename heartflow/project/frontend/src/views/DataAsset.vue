@@ -339,7 +339,7 @@ onMounted(() => {
 .da-panel { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); }
 .da-storage { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .da-storage-size { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.da-storage-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.da-storage-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
 .da-trend { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .da-trend-badge { align-self: flex-start; font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-sm); background: rgba(148,163,184,0.12); color: #94a3b8; }
 .da-trend--growing { background: rgba(138,154,122,0.15); color: #8a9a7a; }
@@ -381,7 +381,7 @@ onMounted(() => {
 .da-rec--low .da-rec-pri { background: rgba(148,163,184,0.12); color: #94a3b8; }
 .da-rec-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .da-rec-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.da-rec-desc { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; line-height: 1.5; }
+.da-rec-desc { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); margin: 0; line-height: 1.5; }
 
 /* H13 备份文件磁盘占用 */
 .bi-file-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
