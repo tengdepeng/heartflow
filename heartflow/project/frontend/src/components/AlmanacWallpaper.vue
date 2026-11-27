@@ -12,6 +12,8 @@ import { detailOf } from '../modules/almanac/calendar'
 import { todayLunar } from '../modules/almanac/lunar'
 import { solarTermOf } from '../modules/almanac/solar-term'
 import { qimenOf } from '../modules/almanac/qimen'
+import { liurenOf } from '../modules/almanac/liuren'
+import { liuyaoOf } from '../modules/almanac/liuyao'
 import { dayXunKong } from '../modules/almanac/shensha'
 import { useCalendarAccent } from '../modules/almanac/use-seasonal-accent'
 import { WEATHER_TEMP_KEY } from '../modules/almanac/weather-source'
@@ -35,6 +37,9 @@ const bazi = computed(() => baziOf(now.value))
 const lunar = computed(() => todayLunar())
 const term = computed(() => solarTermOf(now.value))
 const qimen = computed(() => qimenOf(now.value))
+/** 大六壬天地盘 + 六爻装卦：与奇门并存，只呈现结构不判断 */
+const liuren = computed(() => liurenOf(now.value))
+const liuyao = computed(() => liuyaoOf(now.value))
 /** 传统老黄历要素：复用 detailOf 一次取全（宜忌/冲煞/值神/建除/纳音/宿/七曜），只呈现不判断 */
 const almanac = computed(() => detailOf(now.value))
 /** 旬空（旬首/空亡支） */
@@ -117,6 +122,48 @@ async function toggleFullscreen() {
         </div>
       </div>
 
+      <!-- 六爻装卦：六亲 / 纳甲 / 六神 / 世应，从上到下六爻 -->
+      <div class="wpp-liuyao" data-test="wpaper-liuyao">
+        <div class="wpp-sec-title">六爻 · {{ liuyao.benGua }} → {{ liuyao.bianGua }} <span class="wpp-sec-meta">第{{ liuyao.movingAt }}爻动</span></div>
+        <div class="wpp-yao-list">
+          <div
+            v-for="y in [...liuyao.yao].reverse()" :key="y.n"
+            class="wpp-yao" :class="{ 'is-moving': y.moving, 'is-world': y.world, 'is-response': y.response }"
+          >
+            <span class="wpp-yao-sym">{{ y.yang ? '▬▬▬' : '▬ ▬' }}</span>
+            <span class="wpp-yao-sixqin">{{ y.sixQin }}</span>
+            <span class="wpp-yao-na">{{ y.naJia }}</span>
+            <span class="wpp-yao-god">{{ y.sixGod }}</span>
+            <span v-if="y.world" class="wpp-yao-mark">世</span>
+            <span v-else-if="y.response" class="wpp-yao-mark">应</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 大六壬天地盘：月将加时，十二天将围成圈，中心为课式 -->
+      <div class="wpp-liuren" data-test="wpaper-liuren">
+        <div class="wpp-sec-title">大六壬 · {{ liuren.monthGod }}将加{{ liuren.hourBranch }}时 <span class="wpp-sec-meta">{{ liuren.dayNight }}贵 · 旬空{{ liuren.emptyBranches.join('') }}</span></div>
+        <div class="wpp-liuren-grid">
+          <div
+            v-for="p in liuren.palaces" :key="p.earth"
+            class="wpp-palace" :class="{ 'is-noble': p.general === '贵人' }"
+            :title="`${p.earth}宫 · 天盘${p.heaven} · ${p.general}`"
+          >
+            <span class="wpp-palace-god">{{ p.general }}</span>
+            <span class="wpp-palace-heaven">{{ p.heaven }}</span>
+            <span class="wpp-palace-earth">{{ p.earth }}</span>
+          </div>
+          <div class="wpp-liuren-core">
+            <span class="wpp-core-label">三传</span>
+            <span class="wpp-core-passes">{{ liuren.threePasses.join(' → ') }}</span>
+            <span class="wpp-core-method">{{ liuren.passMethod }}</span>
+          </div>
+        </div>
+        <div class="wpp-liuren-foot">
+          <span v-for="c in liuren.courses" :key="c.n">{{ c.n }}课 {{ c.lower }}上{{ c.god }}</span>
+        </div>
+      </div>
+
       <div class="wpp-qimen" data-test="wpaper-qimen">
         <div class="wpp-qimen-title">{{ qimen.mode }}{{ qimen.ju }}局·{{ qimen.yuan }} · 值符{{ qimen.zhiFu }} · 值使{{ qimen.zhiShi }}</div>
         <div class="wpp-grid">
@@ -152,7 +199,9 @@ async function toggleFullscreen() {
           <span>{{ almanac.building }}日</span>
           <span>纳音 {{ almanac.nayin }}</span>
           <span>{{ almanac.mansion }}</span>
-          <span>{{ almanac.luminary }}曜</span>
+          <span>{{ almanac.luminary }}曜{{ almanac.luminaryPlanet ? '·' + almanac.luminaryPlanet : '' }}</span>
+          <span>八卦 {{ liuyao.upper }}上{{ liuyao.lower }}下</span>
+          <span>六壬 {{ liuren.passMethod }}</span>
         </div>
         <div class="wpp-disclaimer">传统说法与民俗口径，只作参照，不作吉凶判断与行动建议</div>
       </div>
@@ -201,6 +250,35 @@ async function toggleFullscreen() {
 .wpp-pillars > div, .wpp-term { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .wpp-pillars small, .wpp-term small { font-size: 9px; opacity: 0.6; }
 .wpp-pillars b, .wpp-term b { font-size: 13px; font-weight: 500; }
+/* 六爻装卦：竖排六行，动爻高亮 */
+.wpp-liuyao { position: relative; margin: 16px 0; }
+.wpp-sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 600; color: var(--wp-accent); margin-bottom: 7px; }
+.wpp-sec-meta { font-size: 9px; font-weight: 400; opacity: 0.65; }
+.wpp-yao-list { display: grid; gap: 2px; }
+.wpp-yao { display: grid; grid-template-columns: 48px 40px 44px 1fr auto; align-items: center; gap: 6px; padding: 2px 0; font-size: 10px; opacity: 0.82; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.wpp-yao-sym { letter-spacing: -1px; opacity: 0.7; }
+.wpp-yao-sixqin { color: var(--wp-accent); }
+.wpp-yao-na { opacity: 0.9; }
+.wpp-yao-god { opacity: 0.6; }
+.wpp-yao-mark { font-size: 9px; padding: 0 3px; border: 1px solid var(--wp-accent); border-radius: 3px; }
+.wpp-yao.is-moving { opacity: 1; background: rgba(var(--wp-accent-rgb), 0.10); }
+.wpp-yao.is-moving .wpp-yao-sym { color: var(--wp-accent); }
+.wpp-yao.is-world .wpp-yao-mark { background: var(--wp-accent); color: #10131c; }
+
+/* 大六壬天地盘：4×4 网格，中宫为三传核心 */
+.wpp-liuren { position: relative; margin: 16px 0; }
+.wpp-liuren-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.wpp-palace { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 46px; padding: 3px; border: 1px solid rgba(var(--wp-accent-rgb), 0.2); border-radius: 6px; background: rgba(255,255,255,0.03); }
+.wpp-palace.is-noble { border-color: var(--wp-accent); background: rgba(var(--wp-accent-rgb), 0.14); }
+.wpp-palace-god { font-size: 9px; opacity: 0.7; }
+.wpp-palace-heaven { font-size: 15px; font-weight: 600; color: var(--wp-accent); line-height: 1.05; }
+.wpp-palace-earth { font-size: 8px; opacity: 0.5; }
+.wpp-liuren-core { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 8px; border: 1px solid rgba(var(--wp-accent-rgb), 0.32); border-radius: 6px; background: rgba(var(--wp-accent-rgb), 0.10); }
+.wpp-core-label { font-size: 9px; opacity: 0.65; }
+.wpp-core-passes { font-size: 13px; font-weight: 600; letter-spacing: 2px; color: var(--wp-accent); }
+.wpp-core-method { font-size: 9px; opacity: 0.6; }
+.wpp-liuren-foot { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 6px; font-size: 9px; opacity: 0.62; }
+
 .wpp-qimen { position: relative; }
 .wpp-qimen-title { font-size: 11px; opacity: 0.75; margin-bottom: 8px; }
 .wpp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-width: 560px; }
