@@ -461,8 +461,32 @@ fn extract_searchable_text(raw: &str) -> String {
             if !parts.is_empty() {
                 return parts.join(" ");
             }
+        } else if let Some(arr) = val.as_array() {
+            // 顶层数组（schema 域值常见形态，如 notes/anchors/entries）：
+            // 逐元素提取可读文本字段，避免 snippet 直接吐原始 JSON 串。
+            // 对象分支行为完全不变（零行为变化），这里只新增数组分支。
+            let mut parts: Vec<String> = Vec::new();
+            for item in arr {
+                if let Some(obj) = item.as_object() {
+                    for key in ["title", "content", "text", "name", "note", "thought", "body", "summary", "description", "journal"] {
+                        if let Some(s) = obj.get(key).and_then(|v| v.as_str()) {
+                            if !s.is_empty() { parts.push(s.to_string()); }
+                        }
+                    }
+                    if let Some(tags) = obj.get("tags").and_then(|v| v.as_array()) {
+                        for t in tags {
+                            if let Some(s) = t.as_str() { parts.push(s.to_string()); }
+                        }
+                    }
+                } else if let Some(s) = item.as_str() {
+                    if !s.is_empty() { parts.push(s.to_string()); }
+                }
+            }
+            if !parts.is_empty() {
+                return parts.join(" ");
+            }
         }
-        // 非对象（数组/纯值）或提取不到字段：退回原始字符串
+        // 提取不到字段：退回原始字符串
     }
     // 普通 JSON 字符串或解析失败
     if raw.chars().count() <= 5000 { raw.to_string() } else { raw.chars().take(5000).collect() }
@@ -536,6 +560,26 @@ mod tests {
         assert!(text.contains("第一条"));
         assert!(text.contains("正念"));
         assert!(text.contains("专注"));
+    }
+
+    #[test]
+    fn extract_text_from_top_level_array() {
+        // B2 产品检验发现：schema 域值多为顶层数组，旧实现退回原始 JSON，
+        // 导致 UI snippet 显示 {"id":...} 而非可读文本。此测试锁定修复。
+        let raw = r#"[{"id":"n1","title":"晨间呼吸练习","content":"四拍吸气六拍呼气，配合星盘锚点","tags":["专注"]},{"id":"n2","title":"星盘搜索复盘","content":"加密、解锁、命中、跳转"}]"#;
+        let text = extract_searchable_text(raw);
+        assert!(text.contains("晨间呼吸练习"), "应提取 title：{}", text);
+        assert!(text.contains("四拍吸气六拍呼气"), "应提取 content：{}", text);
+        assert!(text.contains("专注"), "应提取 tags：{}", text);
+        assert!(text.contains("星盘搜索复盘"), "应提取第二元素：{}", text);
+        assert!(!text.contains("\"id\""), "不应残留 JSON 噪声字段：{}", text);
+    }
+
+    #[test]
+    fn extract_text_top_level_array_of_strings() {
+        let raw = r#"["正念呼吸","专注十分钟"]"#;
+        let text = extract_searchable_text(raw);
+        assert_eq!(text, "正念呼吸 专注十分钟");
     }
 
     #[test]
