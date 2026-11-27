@@ -269,7 +269,7 @@ function onReset() {
 
 .lps-fields { display: flex; flex-wrap: wrap; gap: var(--hf-s-lg); margin-top: var(--hf-s-md); }
 .lps-field { flex: 1; min-width: 150px; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.lps-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.lps-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 .lps-range { width: 100%; accent-color: var(--accent); }
 
 .lps-reset {

@@ -238,7 +238,7 @@ function onReset() {
 .vmq-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .vmq-field-range { flex: 1; min-width: 160px; }
 
-.vmq-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.vmq-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 
 .vmq-seg {
   display: inline-flex;

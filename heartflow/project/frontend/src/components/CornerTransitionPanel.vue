@@ -183,7 +183,7 @@ function onReset(): void {
 .ctp-controls { display: flex; flex-wrap: wrap; gap: var(--hf-s-lg); margin-top: var(--hf-s-md); }
 .ctp-field { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .ctp-field-row { flex-direction: row; align-items: center; justify-content: space-between; }
-.ctp-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.ctp-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 .ctp-range { width: 100%; accent-color: var(--accent); }
 .ctp-select {
   padding: var(--hf-s-xs) var(--hf-s-sm);

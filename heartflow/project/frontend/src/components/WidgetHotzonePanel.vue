@@ -217,7 +217,7 @@ function onCanvasUp() {
 }
 
 .whz-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.whz-field-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.whz-field-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 
 .whz-label-input,
 .whz-action-input {
