@@ -129,7 +129,7 @@ function linkSuggestion(targetId: string) {
 }
 .ksp-sub {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 .ksp-empty {
   display: flex;
