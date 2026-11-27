@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import StarChart from './StarChart.vue'
+import DivinationSuitePanel from './DivinationSuitePanel.vue'
 /**
  * 文明根系 · 对照面板（星官表 / 历朝年表 / 择吉 / 家谱 / 财喜罗盘）
  *
@@ -20,7 +21,7 @@ import {
 import { fortuneCompass, itemOutlook, ZERI_ITEMS } from '../modules/almanac/fortune'
 import { ZERI_CATEGORY_LABEL, zeriItemOf, type ZeriCategory } from '../modules/almanac/zeri-catalog'
 
-type Tab = 'xingguan' | 'history' | 'zeri' | 'family'
+type Tab = 'xingguan' | 'history' | 'zeri' | 'family' | 'divination'
 
 const tab = ref<Tab>('xingguan')
 
@@ -120,7 +121,7 @@ pickToday()
   <section class="cv-root" data-enter data-test="civilization-panel">
     <nav class="cv-tabs" role="tablist" aria-label="文明根系分区">
       <button
-        v-for="t in ([['xingguan', '星官'], ['history', '历朝'], ['zeri', '择吉'], ['family', '家谱']] as const)"
+        v-for="t in ([['xingguan', '星官'], ['history', '历朝'], ['zeri', '择吉'], ['family', '家谱'], ['divination', '术数']] as const)"
         :key="t[0]"
         class="cv-tab"
         :class="{ 'is-on': tab === t[0] }"
@@ -243,7 +244,7 @@ pickToday()
     </div>
 
     <!-- ============ 家谱 ============ -->
-    <div v-else class="cv-sec" data-test="cv-family">
+    <div v-else-if="tab === 'family'" class="cv-sec" data-test="cv-family">
       <p class="cv-meta">{{ stats.total }} 位成员 · {{ stats.generations }} 世（数据仅存本机）</p>
 
       <div class="cv-row">
@@ -277,6 +278,11 @@ pickToday()
         <p v-else class="cv-note">尚未登记亲属关系。</p>
         <button class="cv-btn cv-btn--danger" @click="removeSelected">删除该成员</button>
       </div>
+    </div>
+
+    <!-- ============ 术数（大六壬/奇门/六爻/八卦四盘并列，总开关默认关闭） ============ -->
+    <div v-else class="cv-sec" data-test="cv-divination">
+      <DivinationSuitePanel />
     </div>
   </section>
 </template>

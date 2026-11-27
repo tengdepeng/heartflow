@@ -18,10 +18,23 @@ async function freshStorage() {
 describe('CivilizationPanel 渲染', () => {
   beforeEach(freshStorage)
 
-  it('默认展示星官分区与四个 tab', () => {
+  it('默认展示星官分区与五个 tab（星官/历朝/择吉/家谱/术数）', () => {
     const w = mount(CivilizationPanel)
-    expect(w.findAll('.cv-tab')).toHaveLength(4)
+    expect(w.findAll('.cv-tab')).toHaveLength(5)
     expect(w.find('[data-test="cv-xingguan"]').exists()).toBe(true)
+    expect(w.find('[data-test="cv-tab-divination"]').exists()).toBe(true)
+  })
+
+  it('术数 tab：切入后聚合面板渲染，四术二级 tab 齐全且默认关闭', async () => {
+    const w = mount(CivilizationPanel)
+    await w.find('[data-test="cv-tab-divination"]').trigger('click')
+    expect(w.find('[data-test="cv-divination"]').exists()).toBe(true)
+    expect(w.find('[data-test="divination-suite"]').exists()).toBe(true)
+    expect(w.findAll('[data-test^="dsuite-tab-"]').length).toBe(0) // 总开关默认关
+    await w.find('[data-test="dsuite-toggle"]').setValue(true)
+    await w.vm.$nextTick()
+    expect(w.findAll('[data-test^="dsuite-tab-"]').length).toBe(4)
+    expect(w.find('[data-test="dsuite-liuren"]').exists()).toBe(true)
   })
 
   it('星官列表非空（权威算例：库楼属角宿）', () => {
