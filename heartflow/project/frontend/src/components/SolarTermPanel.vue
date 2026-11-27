@@ -6,6 +6,10 @@
         <input v-model="enabled" type="checkbox" data-test="stp-toggle" />
         {{ enabled ? '收起' : '展开' }}
       </label>
+      <label class="stp-toggle">
+        <input v-model="brief" type="checkbox" data-test="stp-brief" />
+        {{ brief ? '全部 24 条' : '只看当前' }}
+      </label>
     </header>
 
     <div v-if="enabled" class="stp-body">
@@ -32,6 +36,10 @@
           {{ c.label }}<span class="stp-chip-num">{{ c.count }}</span>
         </button>
       </div>
+
+      <p v-if="brief && !query.trim() && active === 'all'" class="stp-brief-hint">
+        精简视图：只显示当前与下一节气，勾选「全部 24 条」可查看完整知识。
+      </p>
 
       <ul v-if="shown.length" class="stp-list">
         <li v-for="t in shown" :key="t.name" class="stp-item">
@@ -80,11 +88,18 @@ import {
   searchTerms,
   type TSeason,
 } from '../modules/almanac/solar-term-knowledge'
+import { solarTermOf } from '../modules/almanac/solar-term'
 
 const KEY = 'hf:almanac:term-on'
 
 const enabled = ref(getKV<boolean>(KEY, true))
 watch(enabled, (v) => setKV(KEY, v))
+
+// 排版精简：24 条各约 102px（列表共约 2627px），默认只显示当前 + 下一节气，
+// 需要完整知识勾选「全部 24 条」；搜索或季节筛选时自动按条件显示不受精简限制。
+const BRIEF_KEY = 'hf:almanac:term-brief'
+const brief = ref(getKV<boolean>(BRIEF_KEY, true))
+watch(brief, (v) => setKV(BRIEF_KEY, v))
 
 const total = computed(() => SOLAR_TERMS_BY_ORDER.length)
 const counts = computed(() => seasonCounts())
@@ -106,7 +121,16 @@ const opened = ref<string | null>(null)
 
 const shown = computed(() => {
   if (query.value.trim()) return searchTerms(query.value)
-  return termsBySeason(active.value)
+  const all = termsBySeason(active.value)
+  if (!brief.value || active.value !== 'all') return all
+  // 精简视图：当前节气 + 下一个（跨年回环），共 2 条。
+  const nowName = solarTermOf(new Date())?.name
+  const idx = SOLAR_TERMS_BY_ORDER.findIndex((t) => t.name === nowName)
+  if (idx < 0) return all.slice(0, 2)
+  return [
+    SOLAR_TERMS_BY_ORDER[idx]!,
+    SOLAR_TERMS_BY_ORDER[(idx + 1) % SOLAR_TERMS_BY_ORDER.length]!,
+  ]
 })
 
 function fmt(d: { month: number; day: number }): string {
@@ -129,9 +153,16 @@ function toggle(name: string): void {
 
 .stp-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--hf-s-sm);
+}
+
+.stp-brief-hint {
+  margin: var(--hf-s-sm) 0 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
 }
 
 .stp-head h3 {

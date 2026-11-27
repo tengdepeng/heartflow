@@ -1,0 +1,164 @@
+// ============================================================
+// 六爻 · 本地起卦引擎（只呈现卦象结构，不判吉凶）
+//
+// 口径：梅花易数时间起卦 —— 年支序 + 农历月日 + 时支序，取余定上下卦与动爻；
+//       纳甲/六亲/六神只做结构标注，世应依动爻简化（非京房八宫完整推法）。
+// 数据来自本地 bazi/lunar/clock，零联网、零外部服务。
+// ============================================================
+
+import { baziOf } from './bazi'
+import { toLunarDate } from './lunar'
+
+/** 先天八卦数 → 卦名 */
+const GUA_BY_NUM: Record<number, string> = {
+  1: '乾', 2: '兑', 3: '离', 4: '震', 5: '巽', 6: '坎', 7: '艮', 8: '坤',
+}
+/** 八卦三爻（下→上）：1 阳、0 阴 */
+const GUA_YAO: Record<string, readonly [number, number, number]> = {
+  乾: [1, 1, 1], 兑: [1, 1, 0], 离: [1, 0, 1], 震: [1, 0, 0],
+  巽: [0, 1, 1], 坎: [0, 1, 0], 艮: [0, 0, 1], 坤: [0, 0, 0],
+}
+/** 八卦五行（定六亲的「我」） */
+const GUA_ELEMENT: Record<string, string> = {
+  乾: '金', 兑: '金', 离: '火', 震: '木', 巽: '木', 坎: '水', 艮: '土', 坤: '土',
+}
+/** 纳甲六爻（初→上）：天干 + 地支 */
+const NA_JIA: Record<string, readonly string[]> = {
+  乾: ['甲子', '甲寅', '甲辰', '甲午', '甲申', '甲戌'],
+  坤: ['乙未', '乙巳', '乙卯', '乙丑', '乙亥', '乙酉'],
+  震: ['庚子', '庚寅', '庚辰', '庚午', '庚申', '庚戌'],
+  巽: ['辛丑', '辛卯', '辛巳', '辛未', '辛酉', '辛亥'],
+  坎: ['戊寅', '戊辰', '戊午', '戊申', '戊戌', '戊子'],
+  离: ['己卯', '己丑', '己亥', '己酉', '己未', '己巳'],
+  艮: ['丙辰', '丙午', '丙申', '丙戌', '丙子', '丙寅'],
+  兑: ['丁巳', '丁卯', '丁丑', '丁亥', '丁酉', '丁未'],
+}
+/** 地支五行 */
+const BRANCH_ELEMENT: Record<string, string> = {
+  子: '水', 丑: '土', 寅: '木', 卯: '木', 辰: '土', 巳: '火',
+  午: '火', 未: '土', 申: '金', 酉: '金', 戌: '土', 亥: '水',
+}
+/** 六神起排（依日干） */
+const GOD_START: Record<string, string> = {
+  甲: '青龙', 乙: '青龙', 丙: '朱雀', 丁: '朱雀', 戊: '勾陈',
+  己: '腾蛇', 庚: '白虎', 辛: '白虎', 壬: '玄武', 癸: '玄武',
+}
+const GOD_SEQ = ['青龙', '朱雀', '勾陈', '腾蛇', '白虎', '玄武'] as const
+/** 六十四卦名（上卦索引 * 8 + 下卦索引，索引按先天数 1..8） */
+const GUA64: Record<string, string> = {
+  '1-1': '乾为天', '1-2': '天泽履', '1-3': '天火同人', '1-4': '天雷无妄',
+  '1-5': '天风姤', '1-6': '天水讼', '1-7': '天山遁', '1-8': '天地否',
+  '2-1': '泽天夬', '2-2': '兑为泽', '2-3': '泽火革', '2-4': '泽雷随',
+  '2-5': '泽风大过', '2-6': '泽水困', '2-7': '泽山咸', '2-8': '泽地萃',
+  '3-1': '火天大有', '3-2': '火泽睽', '3-3': '离为火', '3-4': '火雷噬嗑',
+  '3-5': '火风鼎', '3-6': '火水未济', '3-7': '火山旅', '3-8': '火地晋',
+  '4-1': '雷天大壮', '4-2': '雷泽归妹', '4-3': '雷火丰', '4-4': '震为雷',
+  '4-5': '雷风恒', '4-6': '雷水解', '4-7': '雷山小过', '4-8': '雷地豫',
+  '5-1': '风天小畜', '5-2': '风泽中孚', '5-3': '风火家人', '5-4': '风雷益',
+  '5-5': '巽为风', '5-6': '风水涣', '5-7': '风山渐', '5-8': '风地观',
+  '6-1': '水天需', '6-2': '水泽节', '6-3': '水火既济', '6-4': '水雷屯',
+  '6-5': '水风井', '6-6': '坎为水', '6-7': '水山蹇', '6-8': '水地比',
+  '7-1': '山天大畜', '7-2': '山泽损', '7-3': '山火贲', '7-4': '山雷颐',
+  '7-5': '山风蛊', '7-6': '山水蒙', '7-7': '艮为山', '7-8': '山地剥',
+  '8-1': '地天泰', '8-2': '地泽临', '8-3': '地火明夷', '8-4': '地雷复',
+  '8-5': '地风升', '8-6': '地水师', '8-7': '地山谦', '8-8': '坤为地',
+}
+
+function elementRelation(self: string, other: string): string {
+  if (self === other) return '兄弟'
+  if (self === '金') return other === '水' ? '子孙' : other === '火' ? '官鬼' : other === '木' ? '妻财' : '父母'
+  if (self === '木') return other === '火' ? '子孙' : other === '金' ? '官鬼' : other === '土' ? '妻财' : '父母'
+  if (self === '水') return other === '木' ? '子孙' : other === '土' ? '官鬼' : other === '火' ? '妻财' : '父母'
+  if (self === '火') return other === '土' ? '子孙' : other === '水' ? '官鬼' : other === '金' ? '妻财' : '父母'
+  return other === '金' ? '子孙' : other === '木' ? '官鬼' : other === '水' ? '妻财' : '父母'
+}
+
+export interface LiuyaoYao {
+  /** 1 = 初爻，6 = 上爻 */
+  n: number
+  /** 阳爻 '—' / 阴爻 '- -' */
+  yang: boolean
+  moving: boolean
+  naJia: string
+  sixQin: string
+  sixGod: string
+  world: boolean
+  response: boolean
+}
+
+export interface LiuyaoChart {
+  date: Date
+  upper: string
+  lower: string
+  benGua: string
+  bianGua: string
+  movingAt: number
+  yao: LiuyaoYao[]
+  notes: string[]
+}
+
+/** 时间起卦（梅花易数口径） */
+export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
+  const bazi = baziOf(date)
+  const lunar = toLunarDate(date)
+  const yearBranch = bazi.year.branch
+  const yearNum = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'].indexOf(yearBranch) + 1
+  const monthNum = lunar?.month ?? (date.getMonth() + 1)
+  const dayNum = lunar?.day ?? date.getDate()
+  const hourNum = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'].indexOf(bazi.hour.branch) + 1
+
+  const upperNum = ((yearNum + monthNum + dayNum - 1) % 8) + 1
+  const lowerNum = ((yearNum + monthNum + dayNum + hourNum - 1) % 8) + 1
+  const movingAt = ((yearNum + monthNum + dayNum + hourNum - 1) % 6) + 1
+  const upper = GUA_BY_NUM[upperNum] ?? '乾'
+  const lower = GUA_BY_NUM[lowerNum] ?? '坤'
+
+  const lowYao = GUA_YAO[lower] ?? GUA_YAO.乾!
+  const upYao = GUA_YAO[upper] ?? GUA_YAO.坤!
+  const lines = [...lowYao, ...upYao]
+  const na = NA_JIA[lower] ?? NA_JIA.乾!
+  const selfElement = GUA_ELEMENT[lower] ?? '金'
+  const godStart = GOD_START[bazi.day.stem] ?? '青龙'
+  const godStartIdx = Math.max(0, GOD_SEQ.indexOf(godStart as (typeof GOD_SEQ)[number]))
+
+  const yao: LiuyaoYao[] = lines.map((v, i) => {
+    const branch = (na[i] ?? '甲子')[1] ?? '子'
+    const isMoving = i + 1 === movingAt
+    return {
+      n: i + 1,
+      yang: v === 1,
+      moving: isMoving,
+      naJia: na[i] ?? '甲子',
+      sixQin: elementRelation(selfElement, BRANCH_ELEMENT[branch] ?? '土'),
+      sixGod: GOD_SEQ[(godStartIdx + i) % 6] ?? '青龙',
+      world: isMoving,
+      response: i + 1 === ((movingAt + 2) % 6) + 1,
+    }
+  })
+
+  // 变卦：动爻翻转后重新定上下卦
+  const changed = [...lines]
+  changed[movingAt - 1] = changed[movingAt - 1] === 1 ? 0 : 1
+  const findGua = (trip: number[]): string =>
+    Object.entries(GUA_YAO).find(([, v]) => v[0] === trip[0] && v[1] === trip[1] && v[2] === trip[2])?.[0] ?? '乾'
+  const bianLower = findGua(changed.slice(0, 3))
+  const bianUpper = findGua(changed.slice(3, 6))
+  const key = (a: string, b: string) => `${GUA_BY_NUM_TO_NUM[a]}-${GUA_BY_NUM_TO_NUM[b]}`
+  const benGua = GUA64[key(upper, lower)] ?? `${upper}${lower}`
+  const bianGua = GUA64[key(bianUpper, bianLower)] ?? `${bianUpper}${bianLower}`
+
+  return {
+    date,
+    upper, lower, benGua, bianGua, movingAt, yao,
+    notes: [
+      '梅花易数时间起卦：年支序 + 农历月日 + 时支序，余八定卦、余六定动爻。',
+      '纳甲/六亲/六神只作传统结构标注（六亲以下卦五行为「我」）；世应以动爻简化表示，非京房八宫完整推法。',
+      '只呈现卦象与爻位，不判吉凶、不作行动建议。',
+    ],
+  }
+}
+
+/** 卦名 → 先天数（反查） */
+const GUA_BY_NUM_TO_NUM: Record<string, number> = Object.fromEntries(
+  Object.entries(GUA_BY_NUM).map(([n, name]) => [name, Number(n)]),
+)

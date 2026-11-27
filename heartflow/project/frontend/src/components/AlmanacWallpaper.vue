@@ -1,0 +1,237 @@
+<script setup lang="ts">
+/**
+ * 黄历壁纸大屏（对标锁屏信息图 · 默认关闭 · 零行为变化）
+ * 天气背景 + 大时间 + 公历农历 + 四柱 + 节气 + 九宫盘，一屏总览。
+ * 配色复用日历独立色轴（用户调过的日历色），不触碰房间根变量。
+ */
+import { computed, onMounted, ref, watch } from 'vue'
+import { getKV, setKV } from '../engine/storage/kv'
+import { useNow } from '../utils/clock'
+import { baziOf } from '../modules/almanac/bazi'
+import { detailOf } from '../modules/almanac/calendar'
+import { todayLunar } from '../modules/almanac/lunar'
+import { solarTermOf } from '../modules/almanac/solar-term'
+import { qimenOf } from '../modules/almanac/qimen'
+import { dayXunKong } from '../modules/almanac/shensha'
+import { useCalendarAccent } from '../modules/almanac/use-seasonal-accent'
+import { WEATHER_TEMP_KEY } from '../modules/almanac/weather-source'
+import { useWeather, type WeatherType } from '../modules/world-life/weather-system'
+
+const ON_KEY = 'hf:almanac:wallpaper-on'
+const on = ref(getKV<boolean>(ON_KEY, false))
+watch(on, (v) => setKV(ON_KEY, v))
+
+const now = useNow()
+const weather = useWeather()
+onMounted(() => weather.load())
+
+const accent = useCalendarAccent(now)
+const style = computed(() => ({
+  '--wp-accent': accent.hex.value,
+  '--wp-accent-rgb': accent.rgb.value,
+  ...weather.cssOverlay.value,
+}))
+const bazi = computed(() => baziOf(now.value))
+const lunar = computed(() => todayLunar())
+const term = computed(() => solarTermOf(now.value))
+const qimen = computed(() => qimenOf(now.value))
+/** 传统老黄历要素：复用 detailOf 一次取全（宜忌/冲煞/值神/建除/纳音/宿/七曜），只呈现不判断 */
+const almanac = computed(() => detailOf(now.value))
+/** 旬空（旬首/空亡支） */
+const xunkong = computed(() => dayXunKong(now.value))
+/** 温度：手动/联网源写入 KV，节气推演源无温度则只显示天气名 */
+const temp = computed(() => getKV<number | null>(WEATHER_TEMP_KEY, null))
+const weatherText = computed(() => {
+  const t = temp.value
+  return t === null ? weather.weather.value.label : `${weather.weather.value.label} ${Math.round(t)}°C`
+})
+/** 驿马（按日支三合）：申子辰马在寅、寅午戌马在申、巳酉丑马在亥、亥卯未马在巳 */
+const MA_XING: Readonly<Record<string, string>> = {
+  申: '寅', 子: '寅', 辰: '寅', 寅: '申', 午: '申', 戌: '申',
+  巳: '亥', 酉: '亥', 丑: '亥', 亥: '巳', 卯: '巳', 未: '巳',
+}
+const maXing = computed(() => MA_XING[bazi.value.day.ganzhi[1] ?? ''] ?? '—')
+/** 宜忌过多时各取前 4 项，壁纸保紧凑；完整版在岁时阁黄历面板 */
+const yiText = computed(() => almanac.value.yi.slice(0, 4).join(' · ') || '—')
+const jiText = computed(() => almanac.value.ji.slice(0, 4).join(' · ') || '—')
+const clockText = computed(() => {
+  const d = now.value
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+})
+const dateText = computed(() => {
+  const d = now.value
+  const week = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()] ?? '日'
+  return `${d.getMonth() + 1}月${d.getDate()}日 周${week}`
+})
+const ganzhiText = computed(() => `${bazi.value.year.ganzhi}年 ${bazi.value.month.ganzhi}月 ${bazi.value.day.ganzhi}日`)
+const weatherClass = computed(() => `wp-bg--${weather.currentWeather.value as WeatherType}`)
+
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await document.querySelector('[data-test="wallpaper-screen"]')?.requestFullscreen()
+  } catch { /* 桌面 WebView 可能不支持，静默 */ }
+}
+</script>
+
+<template>
+  <section class="wallpaper-wrap" data-test="wallpaper-panel">
+    <header class="wpp-head">
+      <h3 class="wpp-title">黄历壁纸</h3>
+      <div class="wpp-actions">
+        <label class="wpp-toggle">
+          <input v-model="on" type="checkbox" data-test="wpaper-toggle" />
+          <span>启用</span>
+        </label>
+        <button v-if="on" type="button" class="wpp-btn" data-test="wpaper-full" @click="toggleFullscreen">全屏</button>
+      </div>
+    </header>
+
+    <div v-if="on" class="wpp-screen" :class="weatherClass" :style="style" data-test="wallpaper-screen">
+      <div class="wpp-sky" aria-hidden="true">
+        <span v-for="i in 18" :key="i" class="wpp-drop" :style="{ left: (i * 37 % 100) + '%', animationDelay: (i % 6) + 's' }"></span>
+      </div>
+
+      <header class="wpp-top">
+        <span class="wpp-date">{{ dateText }}</span>
+        <span class="wpp-lunar">{{ lunar ? `农历 ${lunar.monthName}${lunar.dayName}` : '' }}</span>
+      </header>
+
+      <div class="wpp-clock" data-test="wpaper-clock">{{ clockText }}</div>
+
+      <div class="wpp-cond" data-test="wpaper-weather">
+        <span class="wpp-wicon">{{ weather.weather.value.icon }}</span>
+        <span>{{ weatherText }}</span>
+      </div>
+
+      <div class="wpp-ganzhi">{{ ganzhiText }}</div>
+
+      <div class="wpp-mid">
+        <div class="wpp-pillars" data-test="wpaper-pillars">
+          <div v-for="p in ([['年', bazi.year.ganzhi], ['月', bazi.month.ganzhi], ['日', bazi.day.ganzhi], ['时', bazi.hour.ganzhi]] as Array<[string, string]>)" :key="p[0]" class="wpp-pillar">
+            <small>{{ p[0] }}</small><b>{{ p[1] }}</b>
+          </div>
+        </div>
+        <div class="wpp-term" data-test="wpaper-term">
+          <small>节气</small><b>{{ term?.name ?? '—' }}</b>
+        </div>
+      </div>
+
+      <div class="wpp-qimen" data-test="wpaper-qimen">
+        <div class="wpp-qimen-title">{{ qimen.mode }}{{ qimen.ju }}局·{{ qimen.yuan }} · 值符{{ qimen.zhiFu }} · 值使{{ qimen.zhiShi }}</div>
+        <div class="wpp-grid">
+          <div
+            v-for="c in qimen.cells" :key="c.n" class="wpp-cell"
+            :class="{ mid: c.n === 5, 'is-zhifu': c.god === '值符', 'is-zhishi': c.gate === qimen.zhiShi }"
+            :style="{ gridRow: c.row, gridColumn: c.col }"
+            :data-test="'wpaper-cell-' + c.n" :data-palace="c.name"
+          >
+            <span class="wpp-cell-top">
+              <span class="wpp-cell-palace">{{ c.name }}</span>
+              <span class="wpp-cell-god">{{ c.god || '中' }}</span>
+            </span>
+            <span class="wpp-cell-stem">{{ c.heavenStem }}<small>{{ c.earthStem }}</small></span>
+            <span class="wpp-cell-sub" :class="{ 'is-key': c.gate === qimen.zhiShi }">{{ c.star }}{{ c.gate ? ' · ' + c.gate : '' }}</span>
+          </div>
+        </div>
+        <div class="wpp-qimen-foot" data-test="wpaper-qimen-foot">
+          <span>旬首 {{ qimen.xunShou }}</span>
+          <span>空亡 {{ xunkong.branches.join('') }}</span>
+          <span>驿马 {{ maXing }}</span>
+        </div>
+      </div>
+
+      <div class="wpp-almanac" data-test="wpaper-almanac">
+        <div class="wpp-yiji">
+          <span class="wpp-yi"><b>宜</b>{{ yiText }}</span>
+          <span class="wpp-ji"><b>忌</b>{{ jiText }}</span>
+        </div>
+        <div class="wpp-fields">
+          <span>{{ almanac.chong }}{{ almanac.sha }}</span>
+          <span>{{ almanac.god }}·{{ almanac.track }}</span>
+          <span>{{ almanac.building }}日</span>
+          <span>纳音 {{ almanac.nayin }}</span>
+          <span>{{ almanac.mansion }}</span>
+          <span>{{ almanac.luminary }}曜</span>
+        </div>
+        <div class="wpp-disclaimer">传统说法与民俗口径，只作参照，不作吉凶判断与行动建议</div>
+      </div>
+    </div>
+    <p v-else class="wpp-off" data-test="wpaper-off">一屏总览：天气 · 时间 · 四柱 · 节气 · 九宫盘。配色跟随日历独立色。</p>
+  </section>
+</template>
+
+<style scoped>
+.wallpaper-wrap { padding: var(--hf-s-lg); border: 1px solid var(--card-border, var(--border-color)); border-radius: var(--hf-r-lg); background: var(--bg-surface); color: var(--text-primary); }
+.wpp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.wpp-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--sr-accent-text, var(--text-primary)); }
+.wpp-actions { display: flex; align-items: center; gap: 10px; }
+.wpp-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
+.wpp-toggle input { accent-color: var(--sr-accent, var(--accent)); }
+.wpp-btn { padding: 3px 12px; font-size: 11px; cursor: pointer; border: 1px solid var(--border-color); border-radius: var(--hf-r-pill, 999px); background: transparent; color: var(--text-secondary); }
+.wpp-off { margin: 10px 0 0; font-size: 11px; color: var(--text-secondary); }
+
+.wpp-screen {
+  position: relative; overflow: hidden; margin-top: 12px; padding: 22px;
+  min-height: 560px; border-radius: 18px; color: #f2ede6;
+  background: radial-gradient(ellipse at 20% 0%, rgba(var(--wp-accent-rgb), 0.28) 0%, transparent 55%),
+              linear-gradient(165deg, #232a38 0%, #151a26 55%, #10131c 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.wpp-screen.wp-bg--rain, .wpp-screen.wp-bg--thunderstorm {
+  background: radial-gradient(ellipse at 20% 0%, rgba(var(--wp-accent-rgb), 0.22) 0%, transparent 55%),
+              linear-gradient(165deg, #1b2836 0%, #121a26 55%, #0d1119 100%);
+}
+.wpp-screen.wp-bg--clear {
+  background: radial-gradient(ellipse at 20% 0%, rgba(var(--wp-accent-rgb), 0.34) 0%, transparent 55%),
+              linear-gradient(165deg, #2a2d3a 0%, #191b26 55%, #11131b 100%);
+}
+.wpp-sky { position: absolute; inset: 0; pointer-events: none; }
+.wpp-drop { position: absolute; top: -12%; width: 1px; height: 46px; background: linear-gradient(to bottom, transparent, rgba(210, 225, 245, 0.28)); animation: wpaper-fall 11s linear infinite; }
+@keyframes wpaper-fall { 0% { transform: translateY(-10%); opacity: 0; } 20% { opacity: 0.7; } 100% { transform: translateY(2400%); opacity: 0; } }
+.wpp-screen.wp-bg--clear .wpp-drop, .wpp-screen.wp-bg--partly-cloudy .wpp-drop { display: none; }
+
+.wpp-top { position: relative; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; opacity: 0.86; }
+.wpp-clock { position: relative; margin: 18px 0 6px; font-size: clamp(52px, 12vw, 104px); font-weight: 300; line-height: 0.95; letter-spacing: -3px; }
+.wpp-cond { position: relative; display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: 0.9; }
+.wpp-wicon { font-size: 18px; }
+.wpp-ganzhi { position: relative; margin-top: 6px; font-size: 11px; opacity: 0.7; letter-spacing: 1px; }
+.wpp-mid { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 22px 0 16px; }
+.wpp-pillars, .wpp-term { display: flex; gap: 10px; flex-wrap: wrap; }
+.wpp-pillars > div, .wpp-term { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.wpp-pillars small, .wpp-term small { font-size: 9px; opacity: 0.6; }
+.wpp-pillars b, .wpp-term b { font-size: 13px; font-weight: 500; }
+.wpp-qimen { position: relative; }
+.wpp-qimen-title { font-size: 11px; opacity: 0.75; margin-bottom: 8px; }
+.wpp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-width: 560px; }
+.wpp-cell {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  min-height: 68px; padding: 5px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(var(--wp-accent-rgb), 0.18);
+}
+.wpp-cell.mid { background: rgba(var(--wp-accent-rgb), 0.12); }
+.wpp-cell.is-zhifu { border-color: var(--wp-accent); background: rgba(var(--wp-accent-rgb), 0.16); }
+.wpp-cell.is-zhishi { border-style: dashed; border-color: var(--wp-accent); }
+.wpp-cell-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; width: 100%; }
+.wpp-cell-palace { font-size: 9px; font-weight: 600; color: var(--wp-accent); }
+.wpp-cell-god { font-size: 9px; opacity: 0.65; }
+.wpp-cell-stem { font-size: 18px; font-weight: 600; color: var(--wp-accent); line-height: 1.1; }
+.wpp-cell-stem small { font-size: 11px; font-weight: 400; opacity: 0.6; margin-left: 3px; }
+.wpp-cell-sub { font-size: 8px; opacity: 0.66; text-align: center; }
+.wpp-cell-sub.is-key { font-weight: 700; opacity: 0.95; }
+.wpp-qimen-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 7px; font-size: 9px; opacity: 0.7; }
+
+.wpp-almanac {
+  position: relative; margin-top: 14px; padding: 10px 12px;
+  border: 1px solid rgba(var(--wp-accent-rgb), 0.22); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.wpp-yiji { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; line-height: 1.5; }
+.wpp-yiji > span { display: block; min-width: 0; }
+.wpp-yiji b { display: inline-block; margin-right: 5px; padding: 0 4px; border-radius: 4px; font-size: 10px; }
+.wpp-yi b { background: rgba(var(--wp-accent-rgb), 0.28); }
+.wpp-ji b { background: rgba(255, 255, 255, 0.14); }
+.wpp-fields { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 10px; opacity: 0.8; }
+.wpp-disclaimer { margin-top: 8px; font-size: 9px; opacity: 0.55; }
+@media (max-width: 560px) { .wpp-yiji { grid-template-columns: 1fr; } }
+</style>

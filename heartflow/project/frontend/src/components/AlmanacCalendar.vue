@@ -40,8 +40,9 @@ import { festivalsOf, nextFestivals, daysUntil } from '../modules/almanac/festiv
 import { seasonalThemeOf } from '../modules/almanac/seasonal-theme'
 // 强调色轴单一真源：中式氛围开关与调色板不再由本组件自行读写 KV（此前读/写分离，
 // 与岁时阁各持一份 ⇒ 切包要刷新）。改由 composable 统一持久化与跨标签页同步。
-import { useSeasonalAccent } from '../modules/almanac/use-seasonal-accent'
-import type { TSeasonalPalette } from '../modules/almanac/use-seasonal-accent'
+import { useSeasonalAccent, useCalendarAccent } from '../modules/almanac/use-seasonal-accent'
+import type { TCalendarPalette } from '../modules/almanac/use-seasonal-accent'
+import { useNow } from '../utils/clock'
 import { getKV, setKV } from '../engine/storage/kv'
 
 const props = withDefaults(
@@ -53,9 +54,10 @@ const props = withDefaults(
   { initialYear: 0, initialMonth: 0 },
 )
 
-const now = new Date()
-const year = ref(props.initialYear || now.getFullYear())
-const month = ref(props.initialMonth || now.getMonth() + 1)
+/** 全局共享时钟：跨午夜/跨节气自动刷新（此前组件内 new Date() 只在 setup 取一次） */
+const now = useNow()
+const year = ref(props.initialYear || now.value.getFullYear())
+const month = ref(props.initialMonth || now.value.getMonth() + 1)
 
 const selected = ref<string>('')
 const weekStartsMonday = ref(true)
@@ -106,37 +108,51 @@ const showMansion = ref(getKV<boolean>('hf:almanac:mansion', true))
 watch(showMansion, (v) => setKV('hf:almanac:mansion', v))
 
 /**
+ * 排版精简：日详情里的「神煞 / 四柱 / 方位罗盘 / 时辰宜忌」四块合计约 1400px，
+ * 默认收起只留摘要 + 七曜干支 + 宜忌 + 胎神；需要完整信息勾选「完整详情」即可，
+ * 开关持久化，原有四个独立开关仍在（完整详情打开后各自生效）。
+ */
+const FULL_DETAIL_KEY = 'hf:almanac:detail-full'
+const fullDetail = ref(getKV<boolean>(FULL_DETAIL_KEY, false))
+watch(fullDetail, (v) => setKV(FULL_DETAIL_KEY, v))
+
+/**
  * 超级自定义：中式氛围（暗底墨韵 · 朱砂点睛 · 描金辅）。
  * 默认开启 —— 用户已确认该视觉方向；关闭则回退到中性原样式（零强制）。
  * 仅经 .ac-traditional 门控消费 --hf-c-* 令牌，不写死任何外观。
  */
+/** 中式氛围总开关仍是房间级（保持零行为变化）；调色板改为日历专属，互不串色 */
+const { tradOn: showTraditional, setTraditional } = useSeasonalAccent()
 const {
-  tradOn: showTraditional,
-  palette: traditionalPalette,
-  accentHex,
-  accentRgb,
-  setTraditional,
-  setPalette,
-} = useSeasonalAccent()
+  palette: calendarPalette,
+  effectivePalette: calendarEffectivePalette,
+  hex: calendarHex,
+  rgb: calendarRgb,
+  setPalette: setCalendarPalette,
+} = useCalendarAccent(now)
 /** 中式氛围开关：受控写法，经 setter 落盘（v-model 直改 ref 会绕过持久化） */
 const onTraditionalChange = (e: Event) => setTraditional((e.target as HTMLInputElement).checked)
-/** 包4 · 随令变：当前节气主题（纯函数，节气缺失时按月份兜底，恒有值） */
-const seasonal = computed(() => seasonalThemeOf(new Date()))
-const tradPalettes: Array<{ id: TSeasonalPalette; name: string; swatch: string }> = [
+/** 包4 · 随令变：当前节气主题（随共享时钟刷新，跨午夜/跨节气自动更新） */
+const seasonal = computed(() => seasonalThemeOf(now.value))
+const tradPalettes: Array<{ id: TCalendarPalette; name: string; swatch: string }> = [
+  // 跟随大主题（默认）：色卡用全局强调色，切风格包即时联动
+  { id: 'theme', name: '跟随大主题', swatch: 'var(--accent)' },
   { id: 'vermilion', name: '朱砂墨韵', swatch: '#c5402e' },
   { id: 'jade', name: '青绿山水', swatch: '#6e9c8e' },
   { id: 'gold', name: '金碧辉煌', swatch: '#b07a3c' },
   { id: 'moon', name: '月白清风', swatch: '#5c84a0' },
   // 随节气：色卡与名称随当前节气实时变化（如「霜降·秋」）
   { id: 'season', name: '', swatch: '' },
+  // 跟随房间：清空日历专属键 ⇒ 回到与房间同色（可撤销前面的独立选择）
+  { id: 'inherit', name: '跟随房间', swatch: '' },
 ]
 /**
- * 主色由单一真源注入：固定包与「随节气」走同一条路径（composable 已按真实节气解析），
- * 内联样式优先级高于 .ac-pal-* 类 ⇒ 无需再靠预设类区分，色值只有一处来源。
+ * 主色只绑到日历根元素自己的 --ac-trad-*：内联样式优先级高于 .ac-pal-* 类，
+ * 且作用域天然限于日历子树 —— 日历换色不再改房间根 accentVars。
  */
 const tradStyle = computed(() =>
   showTraditional.value
-    ? { '--ac-trad-accent': accentHex.value, '--ac-trad-accent-rgb': accentRgb.value }
+    ? { '--ac-trad-accent': calendarHex.value, '--ac-trad-accent-rgb': calendarRgb.value }
     : {}
 )
 /** 「随节气」项的展示名与色卡（随节气实时变） */
@@ -183,8 +199,7 @@ const selectedFestivals = computed(() => (showFestival.value ? festivalsOf(selec
 /** 近期节日（从今天起最近 3 个，含距今天数）——随「节日」开关显隐 */
 const upcoming = computed(() => {
   if (!showFestival.value) return []
-  const now = new Date()
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0)
+  const today = new Date(now.value.getFullYear(), now.value.getMonth(), now.value.getDate(), 12, 0, 0)
   return nextFestivals(today, 3).map((f) => {
     const d = daysUntil(f.dateKey, today)
     return { ...f, days: d, daysText: d === 0 ? '今天' : d === 1 ? '明天' : `${d} 天后` }
@@ -222,7 +237,7 @@ function koujueGroupOf(branch: string): string {
 }
 
 function todayKey(): string {
-  const d = new Date()
+  const d = now.value
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
@@ -237,7 +252,7 @@ function next() {
   month.value = t.month
 }
 function backToToday() {
-  const d = new Date()
+  const d = now.value
   year.value = d.getFullYear()
   month.value = d.getMonth() + 1
   selected.value = ''
@@ -283,7 +298,7 @@ watch([year, month], () => {
     class="almanac-cal"
     data-enter
     data-test="almanac-cal"
-    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, 'ac-seal': showTraditional && showSeal, 'ac-gold': showTraditional && showGoldType, ['ac-pal-' + traditionalPalette]: showTraditional && traditionalPalette !== 'season' }"
+    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, 'ac-seal': showTraditional && showSeal, 'ac-gold': showTraditional && showGoldType, ['ac-pal-' + calendarEffectivePalette]: showTraditional && calendarEffectivePalette !== 'season' }"
     :style="tradStyle"
   >
     <!-- 顶部：年月切换 + 显示开关 -->
@@ -339,6 +354,7 @@ watch([year, month], () => {
       <label class="ac-opt"><input v-model="showShensha" type="checkbox" data-test="ac-opt-shensha" />神煞</label>
       <label class="ac-opt"><input v-model="showBazi" type="checkbox" data-test="ac-opt-bazi" />四柱</label>
       <label class="ac-opt"><input v-model="showFestival" type="checkbox" data-test="ac-opt-festival" />节日</label>
+      <label class="ac-opt"><input v-model="fullDetail" type="checkbox" data-test="ac-opt-detail-full" />完整详情</label>
       <label class="ac-opt"><input :checked="showTraditional" @change="onTraditionalChange" type="checkbox" data-test="ac-opt-traditional" />中式氛围</label>
       <div v-if="showTraditional" class="ac-palette" role="group" aria-label="中式配色" data-test="ac-palette-group">
         <button
@@ -346,12 +362,12 @@ watch([year, month], () => {
           :key="p.id"
           type="button"
           class="ac-palette-chip"
-          :class="{ 'is-active': traditionalPalette === p.id }"
+          :class="{ 'is-active': calendarPalette === p.id }"
           :data-test="'ac-palette-' + p.id"
           :title="p.id === 'season' ? seasonChip.name : p.name"
-          @click="setPalette(p.id)"
+          @click="setCalendarPalette(p.id)"
         >
-          <span class="ac-palette-dot" :style="{ background: p.id === 'season' ? seasonChip.swatch : p.swatch }"></span>
+          <span class="ac-palette-dot" :style="{ background: p.id === 'season' ? seasonChip.swatch : (p.id === 'inherit' ? calendarHex : p.swatch) }"></span>
           <span class="ac-palette-name">{{ p.id === 'season' ? seasonChip.name : p.name }}</span>
         </button>
       </div>
@@ -504,7 +520,7 @@ watch([year, month], () => {
         </div>
 
         <!-- 神煞三层：日柱吉神 / 月令吉神 / 年方（只呈现，不评判） -->
-        <div v-if="showShensha" class="ac-d-shensha" data-test="ac-shensha">
+        <div v-if="showShensha && fullDetail" class="ac-d-shensha" data-test="ac-shensha">
           <p class="ac-d-shensha-title">神煞</p>
 
           <div class="ac-d-ss-group">
@@ -534,9 +550,9 @@ watch([year, month], () => {
           </div>
         </div>
 
-        <BaziPanel v-if="showBazi" :date="selectedDate" data-test="ac-bazi" />
+        <BaziPanel v-if="showBazi && fullDetail" :date="selectedDate" data-test="ac-bazi" />
 
-        <DirectionCompass v-if="showCompass" :date="selectedDate" data-test="ac-compass" />
+        <DirectionCompass v-if="showCompass && fullDetail" :date="selectedDate" data-test="ac-compass" />
 
         <div v-if="showYiJi" class="ac-d-yiji" data-test="ac-yiji">
           <div class="ac-yiji-col">
@@ -553,7 +569,7 @@ watch([year, month], () => {
           <b>胎神</b>{{ selectedDetail.taishen }}
         </p>
 
-        <ShichenYiJiPanel :date="selectedDate" />
+        <ShichenYiJiPanel v-if="fullDetail" :date="selectedDate" />
 
         <details v-if="selectedDetail.explain.building || selectedDetail.explain.mansion" class="ac-d-more">
           <summary class="ac-d-more-sum">展开传统释义</summary>

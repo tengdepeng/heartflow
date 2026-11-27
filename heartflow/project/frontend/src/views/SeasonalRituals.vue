@@ -2,7 +2,7 @@
   <!-- room-seasonal：房间级强调色轴作用域根。accentVars 只注 --sr-*-deep/light 数据属性，
        真正的取值交给 assets/seasonal-room.css 的 [data-bg="light"] 选择器（内联不得压过样式表） -->
   <div
-    :class="entranceClass"
+    :class="[entranceClass, { compact }]"
     ref="entranceRef"
     class="view-entrance sr room-seasonal"
     :style="accentVars"
@@ -85,13 +85,36 @@
       <!-- 中式水墨意境层（深化 第五波 · 节气意境背景） -->
       <SeasonMoodBackdrop
         v-if="showTraditional && showSeasonMood"
-        :accent-rgb="mood.accentRgb"
+        :accent-rgb="moodAccentRgb"
         :motif="mood.motif"
       />
     </div>
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
     <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" data-enter>
 
+    <!-- 分区导航：吸顶常驻，一键直达；可随时切回单列旧版 -->
+    <nav class="sr-zone-nav" aria-label="岁时阁分区导航" data-test="sr-zone-nav">
+      <button
+        v-for="z in zones"
+        :key="z.id"
+        type="button"
+        class="sr-zone-chip"
+        :class="{ active: activeZone === z.id }"
+        :data-test="'sr-zone-' + z.id"
+        :aria-current="activeZone === z.id ? 'true' : undefined"
+        @click="gotoZone(z.id)"
+      >{{ z.icon }} {{ z.label }}</button>
+      <button
+        type="button"
+        class="sr-zone-mode"
+        data-test="sr-zone-mode"
+        :aria-pressed="compact ? 'true' : 'false'"
+        :title="compact ? '切回单列布局' : '切回双栏分区布局'"
+        @click="compact = !compact"
+      >{{ compact ? '单列' : '双栏' }}</button>
+    </nav>
+
+    <div class="sr-zone" id="sr-zone-today">
     <!-- 今日历面速览：把「七曜 / 二十八宿」作为每日联动卡挂到岁时阁顶部，
          复用 useLuminary()（跨房 composable），证明黄历核心字段可作为共享时序数据被其他房间消费。
          详情面板的「值宿双体系对照」仍保留，此处只放速览。 -->
@@ -178,6 +201,9 @@
       <DiaryAutoMeta />
     </section>
 
+    </div>
+
+    <div class="sr-zone" id="sr-zone-rites">
     <!-- 四季仪式 -->
     <section data-enter class="sr-rituals-section">
       <h2 class="sr-h2">🌿 四季仪式</h2>
@@ -395,6 +421,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div class="sr-zone" id="sr-zone-almanac">
     <!-- 季节日志 -->
     <JournalPanel />
 
@@ -421,12 +450,28 @@
 
     <!-- 节气知识（第七波：接线 solar-term-data 孤儿，24 节气精确科普上盘） -->
     <SolarTermPanel />
+
+    </div>
+
+    <div class="sr-zone" id="sr-zone-tools">
+    <!-- 奇门九宫盘（本地拆补法排盘；组件内开关默认关闭，开启才渲染盘面） -->
+    <QimenPanel />
+
+    <!-- 六爻 / 八卦（本地时间起卦 + 方位对照；双开关默认关闭） -->
+    <DivinationPanel />
+
+    <!-- 天气三源（手动 / 节气推演 / 联网；面板与联网源均默认关闭） -->
+    <WeatherPanel />
+
+    <!-- 黄历壁纸大屏（天气 + 时间 + 四柱 + 节气 + 九宫盘；默认关闭） -->
+    <AlmanacWallpaper />
+    </div>
     </RoomLayout>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useSeasonalRituals, usePrivateRituals, useSolarTerms } from '../modules/seasonal'
 import { SOLAR_TERMS, SEASON_META, getTermCustoms, getFestivalInfo } from '../modules/seasonal'
@@ -443,7 +488,7 @@ import SeasonalBridgePanel from '../components/SeasonalBridgePanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
-import { getKV } from '../engine/storage/kv'
+import { getKV, setKV } from '../engine/storage/kv'
 import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
 // 强调色轴单一真源（房间级 --sr-* 族）：中式氛围开关与调色板不再由本视图自行读 KV，
 // 消除「本视图读一份 + AlmanacCalendar 读一份」的双重事实源与「切包要刷新」问题。
@@ -451,6 +496,10 @@ import { useSeasonalAccent } from '../modules/almanac/use-seasonal-accent'
 import AlmanacGlossaryPanel from '../components/AlmanacGlossaryPanel.vue'
 import SolarTermPanel from '../components/SolarTermPanel.vue'
 import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
+import QimenPanel from '../components/QimenPanel.vue'
+import DivinationPanel from '../components/DivinationPanel.vue'
+import WeatherPanel from '../components/WeatherPanel.vue'
+import AlmanacWallpaper from '../components/AlmanacWallpaper.vue'
 
 // ---- 模块化 composables ----
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -466,6 +515,35 @@ const showSeasonMood = ref(getKV<boolean>('hf:almanac:trad-mood', true))
 
 // 随令意境：调色板选中「随节气」→ 主色跟随真实节气；固定调色板 → 跟随该色；母题恒按真实季节
 const mood = computed(() => seasonalMoodOf(new Date(), tradPalette.value))
+/**
+ * 意境背景主色通道：theme（跟随大主题，默认）时用全局 --accent-rgb 变量引用，
+ * 让水墨晕染随风格包实时联动；其余包沿用 mood 计算的该包 RGB（母题仍按真实季节）。
+ * 注意 SeasonMoodBackdrop 用 RGB 通道串注入 SVG stop-color，var(--accent-rgb) 在此处
+ * 作为 CSS 变量引用会被浏览器解析为全局通道值。
+ */
+const moodAccentRgb = computed(() =>
+  tradPalette.value === 'theme' ? 'var(--accent-rgb)' : mood.value.accentRgb,
+)
+
+// ---- 房间排版：双栏分区 + 吸顶导航（默认开，可一键回退单列） ----
+// 分区容器在单列模式下用 display:contents，DOM 保留但盒子消失 ⇒ 与旧版布局等价。
+const COMPACT_KEY = 'hf:seasonal:compact-layout'
+const compact = ref(getKV<boolean>(COMPACT_KEY, true))
+watch(compact, (v) => setKV(COMPACT_KEY, v))
+const zones = [
+  { id: 'today', label: '今日', icon: '◉' },
+  { id: 'rites', label: '仪式', icon: '❋' },
+  { id: 'almanac', label: '历法', icon: '☷' },
+  { id: 'tools', label: '术数工具', icon: '◇' },
+] as const
+const activeZone = ref<string>('today')
+function gotoZone(id: string): void {
+  activeZone.value = id
+  const zone = document.getElementById('sr-zone-' + id)
+  // 单列模式下分区容器是 display:contents（无盒子），退到首个子元素滚动。
+  const target = zone && getComputedStyle(zone).display === 'contents' ? zone.firstElementChild : zone
+  target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 // kv 走 schema 单键存储，同标签页 setKV 不触发 storage 事件；跨标签页可同步。
 // 注：trad-on / trad-palette 的跨标签页同步已由 use-seasonal-accent 模块级监听接管，
@@ -651,6 +729,65 @@ const srStats = srCtx.stats
   color: var(--text-primary);
   overflow-y: auto;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* ===== 分区排版：单列（旧版）为默认盒子，双栏模式下分区容器退化为 display:contents ===== */
+.sr-zone { display: contents; }
+.sr.compact { max-width: min(1120px, 100%); }
+.sr.compact .sr-zone {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hf-s-lg);
+  align-items: start;
+}
+.sr.compact .sr-zone > * { min-width: 0; }
+/* 整月历 / 文明根系 / 节气知识是宽表，跨双列避免挤压 */
+.sr.compact #sr-zone-almanac > :nth-child(2),
+.sr.compact #sr-zone-almanac > :nth-child(3),
+.sr.compact #sr-zone-almanac > :nth-child(7) { grid-column: 1 / -1; }
+
+.sr-zone-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--hf-z-raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.14);
+  border-radius: var(--hf-r-md);
+  background: var(--card-bg);
+}
+.sr-zone-chip,
+.sr-zone-mode {
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid transparent;
+  border-radius: var(--hf-r-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--hf-f-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.sr-zone-chip:hover,
+.sr-zone-mode:hover { background: rgba(var(--sr-accent-rgb), 0.08); color: var(--text-primary); }
+.sr-zone-chip.active {
+  background: rgba(var(--sr-accent-rgb), 0.16);
+  border-color: rgba(var(--sr-accent-rgb), 0.26);
+  color: var(--sr-accent-text);
+}
+.sr-zone-mode {
+  margin-left: auto;
+  border-color: rgba(var(--sr-accent-rgb), 0.18);
+}
+.sr-zone-chip:focus-visible,
+.sr-zone-mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 1180px) {
+  .sr.compact { max-width: 600px; }
+  .sr.compact .sr-zone { display: contents; }
 }
 
 /* 氛围背景层 */
