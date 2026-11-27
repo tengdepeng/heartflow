@@ -125,11 +125,11 @@ onMounted(() => {
 .awp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .awp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .awp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.awp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.awp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 .awp-count { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); white-space: nowrap; }
 
 .awp-add { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); }
-.awp-add-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
+.awp-add-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); }
 .awp-add-row { display: flex; gap: var(--hf-s-sm); align-items: center; }
 .awp-select { flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
 .awp-select:focus { border-color: rgba(var(--accent-rgb), 0.85); }
