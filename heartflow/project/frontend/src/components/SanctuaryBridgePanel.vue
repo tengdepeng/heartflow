@@ -169,7 +169,7 @@ function priLabel(p: string): string {
 .snb-sub {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
-  opacity: 0.55;
+  opacity: 0.75;
 }
 .snb-badge {
   display: flex;
@@ -196,7 +196,7 @@ function priLabel(p: string): string {
   font-size: var(--hf-f-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.55;
+  opacity: 0.75;
   margin-bottom: var(--hf-s-sm);
 }
 .snb-grid {
@@ -253,7 +253,7 @@ function priLabel(p: string): string {
 .snb-rec-pri.pri--low { background: rgba(138, 154, 122, 0.18); color: #8a9a7a; }
 .snb-rec-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
 .snb-rec-desc { font-size: var(--hf-f-xs); opacity: 0.7; line-height: 1.5; }
-.snb-rec-action { font-size: var(--hf-f-micro); opacity: 0.55; }
+.snb-rec-action { font-size: var(--hf-f-micro); opacity: 0.75; }
 .snb-history-item {
   display: flex;
   align-items: center;
@@ -266,7 +266,7 @@ function priLabel(p: string): string {
 }
 .snb-history-reason { font-size: var(--hf-f-xs); }
 .snb-history-meta { font-size: var(--hf-f-micro); opacity: 0.55; flex-shrink: 0; }
-.snb-empty { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.55; line-height: 1.6; }
+.snb-empty { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.75; line-height: 1.6; }
 
 /* W2 sanctuary 浅底对比度：这几项 opTotal 0.55/0.7 是稀释型，光换色无效 → 提 opacity。
    实测 opacity:0.8 仍仅 4.46 < 4.5，故取 0.9（≥5.69）；深底 base 不动。 */

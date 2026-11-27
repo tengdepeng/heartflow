@@ -117,7 +117,7 @@ const dominantLabel = computed(() =>
   border-left: 3px solid;
 }
 .sp-quad.empty {
-  opacity: 0.45;
+  opacity: 0.7;
 }
 .sp-quad-icon {
   font-size: var(--hf-icon-sm);
@@ -161,4 +161,7 @@ const dominantLabel = computed(() =>
   padding-left: var(--hf-s-sm);
   border-left: 2px solid rgba(224, 122, 95, 0.4);
 }
+/* W2 map E•.sp-quad.empty op0.7 Ñ}Wûñ[Í³ Ò ñ¨Åz¶a	 */
+[data-bg="light"] .sp-quad.empty .sp-quad-name,
+[data-bg="light"] .sp-quad.empty .sp-quad-count { color: rgba(31, 36, 71, 1); }
 </style>
