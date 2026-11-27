@@ -377,7 +377,7 @@ function conflictSeverityLabel(s: string): string {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-md);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--w2-cep-title-fg, var(--accent-text));
   font-family: var(--font-heading-zh);
   letter-spacing: 1px;
 }
@@ -409,7 +409,7 @@ function conflictSeverityLabel(s: string): string {
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--w2-cep-stat-num-fg, var(--accent-text));
   font-variant-numeric: tabular-nums;
 }
 
@@ -446,11 +446,11 @@ function conflictSeverityLabel(s: string): string {
 }
 
 .cep-tab:hover {
-  color: var(--accent);
+  color: var(--w2-cep-tab-hover-fg, var(--accent-text));
 }
 
 .cep-tab.active {
-  color: var(--accent);
+  color: var(--w2-cep-tab-active-fg, var(--accent-text));
   border-bottom-color: var(--accent);
 }
 
@@ -513,12 +513,12 @@ function conflictSeverityLabel(s: string): string {
 
 .cep-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.35);
-  color: var(--accent);
+  color: var(--w2-cep-btn-hover-fg, var(--accent-text));
 }
 
 .cep-btn-primary {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--w2-cep-btn-primary-fg, var(--accent-text));
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
@@ -614,7 +614,7 @@ function conflictSeverityLabel(s: string): string {
 .cep-clause-number {
   font-size: var(--hf-f-sm);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--w2-cep-clause-number-fg, var(--accent-text));
   font-family: var(--font-heading-zh);
 }
 
@@ -632,7 +632,7 @@ function conflictSeverityLabel(s: string): string {
 .cep-clause-status.st-proposed { background: rgba(212, 180, 100, 0.14); color: #d4b464; }
 
 .cep-clause-severity.sv-constitutional { background: rgba(212, 180, 100, 0.12); color: #d4b464; }
-.cep-clause-severity.sv-statutory { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
+.cep-clause-severity.sv-statutory { background: rgba(var(--accent-rgb), 0.1); color: var(--w2-cep-sev-statutory-fg, var(--accent-text)); }
 .cep-clause-severity.sv-regulatory { background: rgba(138, 154, 122, 0.12); color: #8a9a7a; }
 .cep-clause-severity.sv-guideline { background: rgba(180, 180, 190, 0.1); color: #9a9aa6; }
 
