@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { getKV, setKV } from '../../engine/storage/kv'
+import { liuyaoOf } from '../../modules/almanac/liuyao'
 import DivinationSuitePanel from '../DivinationSuitePanel.vue'
 
 /**
@@ -149,5 +150,47 @@ describe('DivinationSuitePanel · 与择吉互链', () => {
     await w.vm.$nextTick()
     await w.find('[data-test="ds-goto-zeri"]').trigger('click')
     expect(w.emitted('goto-zeri')).toHaveLength(1)
+  })
+})
+
+/** 六爻旬空/冲合接线：标准档见旬空，密集档补卦级与爻级冲合 */
+describe('DivinationSuitePanel · 六爻旬空与冲合', () => {
+  const DENSITY_KEY = 'hf:almanac:culture-divination-density'
+
+  beforeEach(() => {
+    setKV(KEY, true)
+    setKV(DENSITY_KEY, 'standard')
+  })
+  afterEach(() => {
+    setKV(KEY, false)
+    setKV(DENSITY_KEY, 'standard')
+  })
+
+  it('标准档：显示日旬空并逐爻标记，未展开冲合明细', async () => {
+    const w = mount(DivinationSuitePanel)
+    await w.vm.$nextTick()
+    await w.find('[data-test="dsuite-tab-liuyao"]').trigger('click')
+    const chart = liuyaoOf(new Date())
+    const xk = w.find('[data-test="ds-xunkong"]')
+    expect(xk.exists()).toBe(true)
+    expect(xk.text()).toContain(chart.xunkong.xun)
+    for (const b of chart.xunkong.branches) expect(xk.text()).toContain(b)
+    expect(w.findAll('.ds-yao.is-xunkong').length).toBe(chart.yao.filter((y) => y.xunkong).length)
+    expect(w.find('[data-test="ds-liuyao-relations"]').exists()).toBe(false)
+  })
+
+  it('密集档：补卦级冲合与爻级冲合，仍只呈现结构', async () => {
+    setKV(DENSITY_KEY, 'detail')
+    const w = mount(DivinationSuitePanel)
+    await w.vm.$nextTick()
+    await w.find('[data-test="dsuite-tab-liuyao"]').trigger('click')
+    const chart = liuyaoOf(new Date())
+    const rel = w.find('[data-test="ds-liuyao-relations"]')
+    expect(rel.exists()).toBe(true)
+    expect(rel.text()).toContain(chart.hexagramType.isSixClash ? '六冲' : chart.hexagramType.isSixCombine ? '六合' : '常')
+    expect(rel.text()).not.toMatch(/吉|凶|宜|忌/)
+    for (const r of chart.pairRelations) {
+      expect(rel.text()).toContain(`${r.kind === 'clash' ? '冲' : '合'}${r.positions[0]}-${r.positions[1]}`)
+    }
   })
 })

@@ -52,4 +52,22 @@ describe('DivinationPanel · 六爻伏神接线', () => {
     const text = w.find('[data-test="dp-fushen"]').text()
     expect(text).not.toMatch(/吉|凶|宜|忌/)
   })
+
+  it('启用后显示日旬空与卦级/爻级冲合，逐项与引擎一致', async () => {
+    setKV(LIUYAO_KEY, true)
+    const w = mount(DivinationPanel)
+    await w.vm.$nextTick()
+    await new Promise((r) => setTimeout(r, 0))
+    const chart = liuyaoOf(new Date())
+    const xk = w.find('[data-test="dp-xunkong"]')
+    expect(xk.exists()).toBe(true)
+    expect(xk.text()).toContain(chart.xunkong.xun)
+    for (const b of chart.xunkong.branches) expect(xk.text()).toContain(b)
+
+    const ht = w.find('[data-test="dp-hex-type"]')
+    expect(ht.exists()).toBe(true)
+    expect(ht.text()).toContain(chart.hexagramType.isSixClash ? '六冲' : chart.hexagramType.isSixCombine ? '六合' : '常')
+    expect(w.findAll('.dp-yao.is-xunkong').length).toBe(chart.yao.filter((y) => y.xunkong).length)
+    expect(ht.text()).not.toMatch(/吉|凶|宜|忌/)
+  })
 })

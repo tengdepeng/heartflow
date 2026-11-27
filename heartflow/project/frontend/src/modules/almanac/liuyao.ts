@@ -8,6 +8,7 @@
 
 import { baziOf } from './bazi'
 import { toLunarDate } from './lunar'
+import { dayXunKong } from './shensha'
 
 /** 先天八卦数 → 卦名 */
 const GUA_BY_NUM: Record<number, string> = {
@@ -61,8 +62,26 @@ const GUA64: Record<string, string> = {
   '7-1': '山天大畜', '7-2': '山泽损', '7-3': '山火贲', '7-4': '山雷颐',
   '7-5': '山风蛊', '7-6': '山水蒙', '7-7': '艮为山', '7-8': '山地剥',
   '8-1': '地天泰', '8-2': '地泽临', '8-3': '地火明夷', '8-4': '地雷复',
-  '8-5': '地风升', '8-6': '地水师', '8-7': '地山谦', '8-8': '坤为地',
+  '8-5': '地风升', '8-6': '地水师',   '8-7': '地山谦', '8-8': '坤为地',
 }
+
+/** 六冲十卦 = 八纯卦 + 天雷无妄 + 雷天大壮（各家名单一致） */
+export const SIX_CLASH_HEXAGRAMS: ReadonlySet<string> = new Set([
+  '乾为天', '坎为水', '艮为山', '震为雷', '巽为风', '离为火', '坤为地', '兑为泽',
+  '天雷无妄', '雷天大壮',
+])
+/** 六合八卦（上游 liuyao.service.js:240-249） */
+export const SIX_COMBINE_HEXAGRAMS: ReadonlySet<string> = new Set([
+  '天地否', '地天泰', '泽水困', '水泽节', '雷地豫', '地雷复', '火山旅', '山火贲',
+])
+/** 地支六冲：隔六位相冲 */
+const BRANCH_CLASHES: readonly (readonly [string, string])[] = [
+  ['子', '午'], ['丑', '未'], ['寅', '申'], ['卯', '酉'], ['辰', '戌'], ['巳', '亥'],
+]
+/** 地支六合：子丑、寅亥、卯戌、辰酉、巳申、午未 */
+const BRANCH_COMBINES: readonly (readonly [string, string])[] = [
+  ['子', '丑'], ['寅', '亥'], ['卯', '戌'], ['辰', '酉'], ['巳', '申'], ['午', '未'],
+]
 
 function elementRelation(self: string, other: string): string {
   if (self === other) return '兄弟'
@@ -128,6 +147,8 @@ export interface LiuyaoYao {
   sixGod: string
   world: boolean
   response: boolean
+  /** 该爻纳甲地支是否落起卦日的旬空 */
+  xunkong: boolean
 }
 
 /** 伏神：本卦六亲不全时，从本宫首卦（八纯卦）同名六亲处取，伏于本卦对应爻位之下 */
@@ -158,7 +179,55 @@ export interface LiuyaoChart {
   yao: LiuyaoYao[]
   /** 伏神（一亲一伏；六亲俱全则空数组） */
   hiddenSpirits: HiddenSpirit[]
+  /** 起卦日的旬空（两支） */
+  xunkong: { branches: string[]; xun: string }
+  /** 卦级冲合属性，之卦同判 */
+  hexagramType: HexagramType
+  /** 爻支之间的冲合（静爻同样成立），按爻位升序 */
+  pairRelations: BranchPairRelation[]
   notes: string[]
+}
+
+/** 卦级冲合：本卦与之卦各自判，六冲变六合与六合变六冲是两种不同结构 */
+export interface HexagramType {
+  isSixClash: boolean
+  isSixCombine: boolean
+  changed: { isSixClash: boolean; isSixCombine: boolean } | null
+}
+
+/** 爻级冲合：与动静无关，只按纳甲地支配对 */
+export interface BranchPairRelation {
+  kind: 'clash' | 'combine'
+  positions: [number, number]
+}
+
+/** 卦级冲合（名单法，之卦同判） */
+export function hexagramTypeOf(ben: string, changed: string | null): HexagramType {
+  return {
+    isSixClash: SIX_CLASH_HEXAGRAMS.has(ben),
+    isSixCombine: SIX_COMBINE_HEXAGRAMS.has(ben),
+    changed: changed == null ? null : {
+      isSixClash: SIX_CLASH_HEXAGRAMS.has(changed),
+      isSixCombine: SIX_COMBINE_HEXAGRAMS.has(changed),
+    },
+  }
+}
+
+/** 爻支六冲六合：同对不重复，六冲优先（子午冲与子丑合不会同时命中） */
+export function branchPairRelationsOf(
+  yao: readonly { n: number; branch: string }[],
+): BranchPairRelation[] {
+  const out: BranchPairRelation[] = []
+  for (const y of yao) {
+    for (const other of yao) {
+      if (other.n <= y.n) continue
+      const hitClash = BRANCH_CLASHES.some(([a, b]) => (a === y.branch && b === other.branch) || (b === y.branch && a === other.branch))
+      const hitCombine = BRANCH_COMBINES.some(([a, b]) => (a === y.branch && b === other.branch) || (b === y.branch && a === other.branch))
+      if (hitClash) out.push({ kind: 'clash', positions: [y.n, other.n] })
+      else if (hitCombine) out.push({ kind: 'combine', positions: [y.n, other.n] })
+    }
+  }
+  return out
 }
 
 /**
@@ -219,6 +288,7 @@ export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
   const selfElement = palace.element
   const godStart = GOD_START[bazi.day.stem] ?? '青龙'
   const godStartIdx = Math.max(0, GOD_SEQ.indexOf(godStart as (typeof GOD_SEQ)[number]))
+  const xk = dayXunKong(date)
 
   const yao: LiuyaoYao[] = lines.map((v, i) => {
     const branch = (na[i] ?? '甲子')[1] ?? '子'
@@ -232,6 +302,7 @@ export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
       sixGod: GOD_SEQ[(godStartIdx + i) % 6] ?? '青龙',
       world: i + 1 === palace.shi,
       response: i + 1 === palace.ying,
+      xunkong: xk.branches.includes(branch),
     }
   })
 
@@ -252,10 +323,14 @@ export function liuyaoOf(date: Date = new Date()): LiuyaoChart {
     palace: palace.palace,
     palaceType: palace.type,
     hiddenSpirits: findHiddenSpirits(yao, palace),
+    xunkong: xk,
+    hexagramType: hexagramTypeOf(benGua, bianGua),
+    pairRelations: branchPairRelationsOf(yao.map((y) => ({ n: y.n, branch: y.naJia[1] ?? '子' }))),
     notes: [
       '梅花易数时间起卦：年支序 + 农历月日 + 时支序，余八定卦、余六定动爻。',
       '纳甲：下三爻取用下卦、上三爻取用上卦；六亲以京房八宫卦宫五行为「我」；世应由八宫世卦推衍（本宫/一世~五世/游魂/归魂），与动爻无关。',
       '伏神：本卦六亲不全时，缺的那一路自本宫八纯卦同名六亲取，一亲一伏；只标结构不判用神吉凶。',
+      '旬空按起卦日旬；六冲/六合按卦名单列并同判之卦，爻支冲合静爻同样成立；只标结构不判吉凶。',
       '只呈现卦象与爻位，不判吉凶、不作行动建议。',
     ],
   }

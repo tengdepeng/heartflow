@@ -52,6 +52,8 @@ const liuyao = computed(() => liuyaoOf(now.value))
 const baguas = computed(() => baguaCompare())
 /** 八卦五行/先天数：baguaCompare 只给方位对照，detail 档从此表补足 */
 const baguaMeta = new Map(baguaOf('先天').map((b) => [b.name, b]))
+const hexTypeLabel = (t: { isSixClash: boolean; isSixCombine: boolean }): string =>
+  t.isSixClash ? '六冲' : t.isSixCombine ? '六合' : '常'
 </script>
 
 <template>
@@ -150,18 +152,27 @@ const baguaMeta = new Map(baguaOf('先天').map((b) => [b.name, b]))
             <span>变卦 {{ liuyao.bianGua }}</span>
             <span>卦宫 {{ liuyao.palace }}·{{ liuyao.palaceType }}</span>
             <span>动爻 {{ liuyao.movingAt }}</span>
+            <span data-test="ds-xunkong">旬空 {{ liuyao.xunkong.xun }} {{ liuyao.xunkong.branches.join('') }}</span>
           </div>
           <div v-if="showDetail" class="ds-meta" data-test="ds-liuyao-detail">
             <span>上卦 {{ liuyao.upper }}</span>
             <span>下卦 {{ liuyao.lower }}</span>
           </div>
+          <div v-if="showDetail" class="ds-meta" data-test="ds-liuyao-relations">
+            <span>卦型 {{ hexTypeLabel(liuyao.hexagramType) }}</span>
+            <span v-if="liuyao.hexagramType.changed">之卦 {{ hexTypeLabel(liuyao.hexagramType.changed) }}</span>
+            <span v-for="r in liuyao.pairRelations" :key="r.kind + r.positions.join('-')">
+              {{ r.kind === 'clash' ? '冲' : '合' }}{{ r.positions[0] }}-{{ r.positions[1] }}
+            </span>
+          </div>
           <div class="ds-yaos">
             <div
               v-for="y in [...liuyao.yao].reverse()" :key="y.n" class="ds-yao"
-              :class="{ moving: y.moving, rich: showDetail }" data-test="ds-yao"
+              :class="{ moving: y.moving, rich: showDetail, 'is-xunkong': y.xunkong }" data-test="ds-yao"
+              :title="y.xunkong ? '旬空' : undefined"
             >
               <span>{{ y.n }}</span><span>{{ y.yang ? '━━━' : '━ ━' }}</span>
-              <span>{{ y.moving ? '动' : '' }}{{ y.world ? '世' : y.response ? '应' : '' }}</span>
+              <span>{{ y.moving ? '动' : '' }}{{ y.world ? '世' : y.response ? '应' : '' }}{{ y.xunkong ? '空' : '' }}</span>
               <template v-if="showMeta">
                 <span>{{ y.naJia }}</span><span>{{ y.sixQin }}</span><span>{{ y.sixGod }}</span>
               </template>
@@ -264,6 +275,7 @@ const baguaMeta = new Map(baguaOf('先天').map((b) => [b.name, b]))
   border: 1px solid var(--cv-line, var(--border-color)); border-radius: var(--hf-r-sm, 6px);
 }
 .ds-yao.moving { background: rgba(var(--accent-rgb), 0.1); }
+.ds-yao.is-xunkong { opacity: 0.6; }
 .ds-fushen { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--hf-f-xs, 11px); color: var(--text-secondary); }
 .ds-fushen b { color: var(--sr-accent-text); }
 .ds-bagua-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }

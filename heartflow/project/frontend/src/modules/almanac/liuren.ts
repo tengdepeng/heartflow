@@ -6,7 +6,8 @@
 //   · 月将：按「节气中气换将」近似，取当前节气名映射；不推算精确交接时刻。
 //   · 四课：干上神 / 干上上神 / 支上神 / 支上上神（以日干支查天盘）。
 //   · 三传：九宗门（伏吟/返吟先行；贼克→八专→遥克→别责/昴星）；涉害按深浅归本家取传，
-//     平局依次见机（临孟）/察微（临仲）/复等（阳干上、阴支上）；伏吟刑冲细则仍标注简化。
+//     平局依次见机（临孟）/察微（临仲）/复等（阳干上、阴支上）；
+//     伏吟中末传递取其刑，初传自刑颠倒日辰、中传自刑取冲。
 //   · 十二天将：贵人起例「甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，
 //     六辛逢马虎」，昼贵顺布、夜贵逆布（以占时辰判昼夜）。
 //   · 旬空复用 shensha.dayXunKong。
@@ -71,6 +72,14 @@ const TRIPLE_NEXT: Record<string, string> = {
   申: '子', 子: '辰', 辰: '申', 寅: '午', 午: '戌', 戌: '寅',
   巳: '酉', 酉: '丑', 丑: '巳', 亥: '卯', 卯: '未', 未: '亥',
 }
+/** 地支相刑单步目标：子卯互刑、寅巳申、丑未戌、辰午酉亥自刑 */
+const BRANCH_PUNISH_TARGET: Record<string, string> = {
+  子: '卯', 卯: '子',
+  寅: '巳', 巳: '申', 申: '寅',
+  丑: '未', 未: '戌', 戌: '丑',
+  辰: '辰', 午: '午', 酉: '酉', 亥: '亥',
+}
+const SELF_PUNISH_BRANCHES: readonly string[] = ['辰', '午', '酉', '亥']
 
 export type ShehaiMode = 'received' | 'inflicted'
 export interface ShehaiScore { branch: string; depth: number }
@@ -136,6 +145,32 @@ export function biezeInitialOf(
 /** 返吟无克（无亲）：取日支三合驿马，无表则回退支上神 */
 export function fanyinYimaOf(dayBranch: string, fallback: string): string {
   return YIMA_BY_BRANCH[dayBranch] ?? fallback
+}
+
+export interface FuyinPasses {
+  middle: string
+  last: string
+  method: string
+}
+
+/**
+ * 伏吟无克取传（上游 liuren.service.js resolveFuyin 口径）：
+ * 中传取初传之刑；初传自刑则「颠倒日辰」——来自干上改取支上神，反之改取干上神；
+ * 末传取中传之刑，中传自刑则取其冲。
+ */
+export function fuyinPassesOf(initial: string, stemUpper: string, branchUpper: string): FuyinPasses {
+  let middle = BRANCH_PUNISH_TARGET[initial] ?? initial
+  let method = '伏吟·中末传递取其刑'
+  if (SELF_PUNISH_BRANCHES.includes(initial)) {
+    middle = initial === stemUpper ? branchUpper : stemUpper
+    method = '伏吟·自刑颠倒日辰'
+  }
+  let last = BRANCH_PUNISH_TARGET[middle] ?? middle
+  if (SELF_PUNISH_BRANCHES.includes(middle)) {
+    last = BRANCHES[(idx(middle) + 6) % 12] ?? middle
+    method += '·中传自刑取冲'
+  }
+  return { middle, last, method }
 }
 
 /** 贵人起例：甲戊庚→丑未、乙己→子申、丙丁→亥酉、壬癸→卯巳、六辛→午寅 */
@@ -320,12 +355,14 @@ export function liurenOf(date: Date = new Date()): LiurenChart {
     passMethod = zeiPick.method
     passStatus = zeiPick.partial ? 'partial' : 'supported'
   } else if (isFuYin) {
-    // 伏吟无克：阳日取干上、阴日取支上；刑/冲细则未完整实现
+    // 伏吟无克：阳日取干上（自任）、阴日取支上（自信）；中末传递取其刑，
+    // 初传自刑颠倒日辰、中传自刑取冲（上游 resolveFuyin 口径）。
     first = isYangStem ? g1 : g3
-    middle = godOn(first)
-    last = godOn(middle)
-    passMethod = '伏吟·无克取干上/支上（刑冲取传未完整实现）'
-    passStatus = 'partial'
+    const passes = fuyinPassesOf(first, g1, g3)
+    middle = passes.middle
+    last = passes.last
+    passMethod = `${passes.method}·${isYangStem ? '自任' : '自信'}`
+    passStatus = 'supported'
   } else if (isFanYin) {
     // 返吟：有克已由上方贼克分支处理；无克为「无亲」，取驿马为初传、支上为中传、干上为末传
     first = fanyinYimaOf(dayBranch, g3)

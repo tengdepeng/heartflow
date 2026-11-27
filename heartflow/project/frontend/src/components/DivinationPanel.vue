@@ -21,6 +21,8 @@ watch(baguaOn, (v) => setKV(BAGUA_KEY, v))
 const now = useNow()
 const chart = computed(() => liuyaoOf(now.value))
 const baguas = computed(() => baguaCompare())
+const hexTypeLabel = (t: { isSixClash: boolean; isSixCombine: boolean }): string =>
+  t.isSixClash ? '六冲' : t.isSixCombine ? '六合' : '常'
 </script>
 
 <template>
@@ -55,18 +57,25 @@ const baguas = computed(() => baguaCompare())
           <span>变卦 <b>{{ chart.bianGua }}</b></span>
           <span>动爻 <b>第 {{ chart.movingAt }} 爻</b></span>
           <span data-test="dp-palace">卦宫 <b>{{ chart.palace }} · {{ chart.palaceType }}</b></span>
+          <span data-test="dp-xunkong">旬空 <b>{{ chart.xunkong.xun }} {{ chart.xunkong.branches.join('') }}</b></span>
+        </div>
+        <div class="dp-hex-type" data-test="dp-hex-type">
+          <span>卦型 <b>{{ hexTypeLabel(chart.hexagramType) }}</b></span>
+          <span v-if="chart.hexagramType.changed">之卦 <b>{{ hexTypeLabel(chart.hexagramType.changed) }}</b></span>
+          <span>爻冲 {{ chart.pairRelations.filter((r) => r.kind === 'clash').length }} · 爻合 {{ chart.pairRelations.filter((r) => r.kind === 'combine').length }}</span>
         </div>
         <div class="dp-yaos" data-test="dp-yaos">
           <div
             v-for="y in [...chart.yao].reverse()"
             :key="y.n"
             class="dp-yao"
-            :class="{ 'is-moving': y.moving, 'is-world': y.world }"
+            :class="{ 'is-moving': y.moving, 'is-world': y.world, 'is-xunkong': y.xunkong }"
             :data-test="'dp-yao-' + y.n"
+            :title="y.xunkong ? '旬空' : undefined"
           >
             <span class="dp-yao-n">{{ y.n }}</span>
             <span class="dp-yao-line">{{ y.yang ? '━━━' : '━ ━' }}</span>
-            <span class="dp-yao-tag">{{ y.moving ? '动' : '' }}{{ y.world ? '世' : y.response ? '应' : '' }}</span>
+            <span class="dp-yao-tag">{{ y.moving ? '动' : '' }}{{ y.world ? '世' : y.response ? '应' : '' }}{{ y.xunkong ? '空' : '' }}</span>
             <span class="dp-yao-na">{{ y.naJia }}</span>
             <span class="dp-yao-qin">{{ y.sixQin }}</span>
             <span class="dp-yao-god">{{ y.sixGod }}</span>
@@ -145,6 +154,8 @@ const baguas = computed(() => baguaCompare())
 .dp-off { margin: 10px 0 0; }
 .dp-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; font-size: 11px; color: var(--text-secondary); }
 .dp-meta b { color: var(--sr-accent-text, var(--accent-text)); }
+.dp-hex-type { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 10px; color: var(--text-secondary); }
+.dp-hex-type b { color: var(--sr-accent-text, var(--accent-text)); }
 .dp-yaos { display: flex; flex-direction: column; gap: 3px; }
 .dp-yao {
   display: grid; grid-template-columns: 18px 52px 30px 1fr 1fr 1fr;
@@ -153,6 +164,7 @@ const baguas = computed(() => baguaCompare())
   border-radius: var(--hf-r-md, 8px); font-size: 11px;
 }
 .dp-yao.is-moving { background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1); }
+.dp-yao.is-xunkong { opacity: 0.6; }
 .dp-yao-n { color: var(--text-secondary); }
 .dp-yao-line { font-size: 13px; letter-spacing: 1px; color: var(--text-primary); }
 .dp-yao-tag { font-size: 10px; color: var(--sr-accent-text, var(--accent-text)); }
