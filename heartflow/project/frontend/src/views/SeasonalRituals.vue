@@ -1157,7 +1157,7 @@ const srStats = srCtx.stats
 
 .sr-term-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); /* W2: 0.45 deep 3.65 -> 0.6; light override below unchanged */
   margin-top: var(--hf-s-xs);
 }
 

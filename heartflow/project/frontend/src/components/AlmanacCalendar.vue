@@ -1056,7 +1056,7 @@ watch([year, month], () => {
   margin: 0;
   font-size: 10px;
   line-height: 1.7;
-  color: rgba(var(--ac-ink-rgb), 0.4);
+  color: rgba(var(--ac-ink-rgb), 0.6); /* W2: 0.4 deep 3.13 -> 0.6; light override below unchanged */
 }
 
 @media (max-width: 719px) {

@@ -365,7 +365,7 @@ function removeWish(id: string) {
 .wlp-picker-hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: rgba(var(--text-primary-rgb), 0.6); /* W2: 0.4 deep 3.2 -> 0.6; light override below unchanged */
 }
 
 .wlp-habit-option {
@@ -529,7 +529,7 @@ function removeWish(id: string) {
 .wlp-empty {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-sm);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: rgba(var(--text-primary-rgb), 0.6); /* W2: 0.4 deep 3.2 -> 0.6; light override below unchanged */
 }
 
 .wlp-insights {
