@@ -144,13 +144,13 @@ refresh()
   gap: var(--hf-s-xxs);
 }
 .gmp-ring-inner b { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-light); line-height: 1; }
-.gmp-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5); }
+.gmp-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.75); }
 
 .gmp-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xs); flex: 1; }
 .gmp-metric { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); }
 .gmp-metric b { font-size: var(--hf-f-md); font-weight: var(--hf-fw-light); color: #e8cdae; }
 .gmp-metric b i { font-style: normal; font-size: var(--hf-f-micro); opacity: 0.5; }
-.gmp-metric span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5); }
+.gmp-metric span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.75); }
 
 /* ---- 领域分布 ---- */
 .gmp-domains { margin-bottom: var(--hf-s-md); }
@@ -173,7 +173,7 @@ refresh()
 
 /* ---- 洞察 ---- */
 .gmp-insights { margin: 0; padding-left: var(--hf-s-lg); }
-.gmp-insights li { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.65); line-height: 1.7; margin-bottom: var(--hf-s-xxs); }
+.gmp-insights li { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.7); line-height: 1.7; margin-bottom: var(--hf-s-xxs); }
 
 @media (max-width: 480px) {
   .gmp-hero { flex-direction: column; align-items: center; }

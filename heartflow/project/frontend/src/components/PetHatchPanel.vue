@@ -400,7 +400,7 @@ onUnmounted(() => {
 .ph-mat-num em {
   font-style: normal;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--text-primary-rgb), 0.42);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .ph-reward {
