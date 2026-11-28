@@ -1037,7 +1037,7 @@ const srStats = srCtx.stats
 
 .sr-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--sr-accent-rgb), 0.5);
+  color: var(--sr-accent-text);
   letter-spacing: 1px;
 }
 

@@ -365,7 +365,7 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 .tpl-info { flex: 1; min-width: 0; }
 .aw-template-name { font-size: var(--hf-f-sm); display: block; }
 .aw-template-desc { font-size: var(--hf-f-xs); opacity: 0.55; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tpl-apply { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.2); color: var(--accent); opacity: 0.7; }
+.tpl-apply { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.2); color: var(--accent-text); opacity: 1; }
 
 /* ===== Actors ===== */
 .actor-row { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
@@ -460,4 +460,7 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
   .overview-cards { grid-template-columns: repeat(2, 1fr); }
   .aw-template-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--hf-s-sm); }
 }
+
+/* W2 deep tpl-apply: accent-text solid + opacity:1; light theme keeps accent+0.7 (zero change) */
+[data-bg='light'] .tpl-apply { color: var(--accent); opacity: 0.7; }
 </style>
