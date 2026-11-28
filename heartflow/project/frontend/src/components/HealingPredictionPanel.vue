@@ -155,7 +155,7 @@ function dirLabel(d: string) {
 .hpp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .hpp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .hpp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.hpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.hpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 .hpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e0b88a; white-space: nowrap; }
 
 .hpp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-2xl) 0 var(--hf-s-xl); }

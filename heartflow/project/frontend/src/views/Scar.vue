@@ -1086,7 +1086,7 @@ function strikeAnvil() {
 .sc-severity-label { font-size: var(--hf-f-xs); color: rgba(196, 138, 106, 0.55); margin-right: var(--hf-s-xs); }
 .sc-severity-btn {
   width: 28px; height: 28px; border-radius: var(--hf-r-xs); border: 1px solid rgba(196,138,106,0.1);
-  background: transparent; color: rgba(196,138,106,0.3); font-size: var(--hf-f-xs); cursor: pointer;
+  background: transparent; color: rgba(196,138,106,0.85); font-size: var(--hf-f-xs); cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .sc-severity-btn.active {
@@ -1446,4 +1446,7 @@ function strikeAnvil() {
 /* W2: sc-stat-label clay alpha 0.62 fails on both themes (deep 3.19/light 1.73).
    Deep alpha raised to 0.85; light keeps deep-ink 0.9 (zero regression on other classes). */
 [data-bg='light'] .sc-stat-label { color: rgba(62, 52, 40, 0.9); }
+
+/* W2: sc-severity-btn base clay alpha 0.3 failed both themes (1.62/1.29); base to 0.85, light deep-ink 0.9. Active uses --sc-accent, untouched. */
+[data-bg="light"] .sc-severity-btn:not(.active) { color: rgba(62, 52, 40, 0.9); }
 </style>

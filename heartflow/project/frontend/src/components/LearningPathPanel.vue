@@ -265,7 +265,7 @@ onMounted(() => {
 [data-bg="light"] .lpp-metric span { color: rgba(62, 52, 40, 0.9); }
 
 .lpp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
-.lpp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
+.lpp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); }
 
 .lpp-form { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .lpp-form-row { display: flex; gap: var(--hf-s-sm); }
