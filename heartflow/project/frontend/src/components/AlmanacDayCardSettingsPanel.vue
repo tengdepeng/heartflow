@@ -94,7 +94,7 @@ function onToggle(e: Event) {
 }
 .almanac-day-toggle__hint {
   font-size: 11.5px;
-  color: var(--hf-text-tertiary, #7c7c7c);
+  color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 on deep -> #898989; light override below */
 }
 .almanac-day-toggle input {
   width: 18px;
@@ -107,7 +107,7 @@ function onToggle(e: Event) {
   margin: 12px 0 0;
   font-size: 11.5px;
   line-height: 1.6;
-  color: var(--hf-text-tertiary, #7c7c7c);
+  color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 -> #898989; light override below */
 }
 [data-bg="light"] .almanac-day-badge { color: rgba(62, 52, 40, 0.9); } /* 浅蓝徽章 1.36→7.11 */
 [data-bg="light"] .almanac-day-toggle__hint,
