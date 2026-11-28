@@ -44,7 +44,9 @@ const styleBindings = computed(() => {
     return {
       '--br-glow-opacity': '0',
       '--br-glow-color': 'transparent',
-      '--br-cycle-ms': '0ms',
+      // 隐藏态虽 opacity=0，周期不能为 0ms：0s+infinite 会让浏览器每帧重启动画空转 CPU。
+      // 给正常周期即可（视觉零变化），规避伪频闪与无谓重绘。
+      '--br-cycle-ms': '8000ms',
       '--br-glow-calm': '0',
       '--br-glow-peak': '0',
       '--br-scale-calm': '1',
