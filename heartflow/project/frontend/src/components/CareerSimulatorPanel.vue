@@ -263,7 +263,7 @@ const scoreRing = computed(() => {
 
 .csp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
 .csp-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
-.csp-empty p { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
+.csp-empty p { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); margin: 0; }
 /* 浅底：暖墨 0.5 压白卡仅 1.13 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
 [data-bg="light"] .csp-empty p { color: rgba(62, 52, 40, 0.9); }
 

@@ -202,7 +202,7 @@ refresh()
 .cap-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .cap-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); }
 .cap-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.cap-metric span { font-size: var(--hf-f-micro); color: var(--w2-cap-metric-span-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4)); }
+.cap-metric span { font-size: var(--hf-f-micro); color: var(--w2-cap-metric-span-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65)); }
 
 /* W2 第七批：圈层/亲密度/角色构成的块标签原为 rgba(var(--accent-rgb),0.5)
    （b3 迁移漏网），收敛为 --accent-text（深底提亮 / 浅底加深）。 */

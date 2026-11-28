@@ -260,7 +260,7 @@ onMounted(() => {
 .lpp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .lpp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .lpp-metric b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
-.lpp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
+.lpp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
 /* 浅底：暖墨 0.4 压白卡仅 1.11 ⇒ 深墨 0.9 抬到 8.79；深底 base 不动 */
 [data-bg="light"] .lpp-metric span { color: rgba(62, 52, 40, 0.9); }
 
