@@ -125,7 +125,7 @@ refresh()
 .aap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .aap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .aap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.aap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.aap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); }
 .aap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #b9b0e8; white-space: nowrap; }
 
 .aap-main { display: flex; align-items: center; gap: var(--hf-s-xl); margin-bottom: var(--hf-s-lg); }
@@ -173,6 +173,6 @@ refresh()
 .aap-insights li::before { content: 'Â· '; color: rgba(var(--accent-rgb), 0.85); }
 
 /* W2: aap-type-count failed both themes (deep 4.2/light 2.99).
-   Deep alpha 0.5’0.6; light override deep-cool ink 0.9. */
+   Deep alpha 0.5ï¿½0.6; light override deep-cool ink 0.9. */
 [data-bg='light'] .aap-type-count { color: rgba(46, 38, 64, 0.9); }
 </style>
