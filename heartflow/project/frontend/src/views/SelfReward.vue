@@ -330,7 +330,7 @@ onMounted(() => { evaluate() })
 .sr-breadcrumb { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.78rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); margin-bottom: 1.2rem; }
 .bc-link { color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); text-decoration: none; transition: color var(--hf-motion-md); }
 .bc-link:hover { color: var(--accent, #d4a574); }
-.bc-sep { opacity: 0.5; }
+.bc-sep { opacity: 0.9; }
 .bc-current { color: var(--text-primary, #e8e0d8); }
 
 
