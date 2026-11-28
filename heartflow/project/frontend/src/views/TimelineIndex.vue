@@ -548,7 +548,7 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-cache-row span:last-child {
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 快捷查询 ---- */

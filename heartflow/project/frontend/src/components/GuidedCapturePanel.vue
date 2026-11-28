@@ -399,7 +399,7 @@ onUnmounted(stopCamera)
 }
 
 .gcap-tips { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.gcap-tips li { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.38); line-height: 1.5; }
+.gcap-tips li { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.6); line-height: 1.5; }
 
 .gcap-actions { display: flex; justify-content: center; margin-top: var(--hf-s-md); }
 .gcap-btn {
@@ -485,4 +485,5 @@ onUnmounted(stopCamera)
 [data-bg="light"] .gcap-sub { color: rgba(31, 27, 22, 0.72); }
 [data-bg="light"] .gcap-scene { color: rgba(31, 27, 22, 0.72); border-color: rgba(31, 27, 22, 0.14); }
 [data-bg="light"] .gcap-scene:hover { color: rgba(31, 27, 22, 0.85); }
+[data-bg="light"] .gcap-tips li { color: rgba(31, 27, 22, 0.7); }
 </style>

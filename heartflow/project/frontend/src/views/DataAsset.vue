@@ -365,7 +365,7 @@ onMounted(() => {
 .da-issue-detail { color: rgba(232, 221, 208, 0.55); }
 
 .da-export { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; }
-.da-export-meta { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
+.da-export-meta { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
 .da-export-ctrl { display: flex; gap: var(--hf-s-sm); }
 .da-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); } /* W2: accent 3.94 on deep -> accent-text; light override #7a5916 below */
 .da-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }

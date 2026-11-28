@@ -529,7 +529,7 @@ function fmtTime(iso: string): string {
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: rgba(var(--text-primary-rgb), 0.62);
 }
 
 .clp-clean-check {
