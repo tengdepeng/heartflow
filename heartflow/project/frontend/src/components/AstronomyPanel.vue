@@ -90,7 +90,7 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 .astro-moon-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 .astro-block { margin-top: var(--hf-s-md); }
-.astro-block-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
+.astro-block-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent 3.53 -> accent-text; light override below */
 .astro-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .astro-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md);

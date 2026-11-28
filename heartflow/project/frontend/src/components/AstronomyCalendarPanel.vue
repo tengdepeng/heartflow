@@ -196,7 +196,7 @@ function gotoToday() {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .acld-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
-.acld-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
+.acld-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent 3.53 -> accent-text; light flip stays deep-indigo */
 .acld-sub { font-size: var(--hf-f-xs); opacity: 0.6; }
 
 .acld-nav { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
@@ -246,7 +246,7 @@ function gotoToday() {
 .acld-day-shower-soft { opacity: 0.5; }
 
 .acld-showers { margin-top: var(--hf-s-md); }
-.acld-showers-title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
+.acld-showers-title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent 3.53 -> accent-text; light flip stays deep-indigo */
 .acld-showers-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .acld-showers-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm);
