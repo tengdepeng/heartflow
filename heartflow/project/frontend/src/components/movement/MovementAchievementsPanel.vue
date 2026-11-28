@@ -220,7 +220,7 @@ function createPlan() {
 }
 .map2-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.45);
+  color: var(--w2-map2-sub-fg, rgba(var(--accent-text-rgb, 212, 165, 116), 0.85));
 }
 .map2-block {
   display: flex;

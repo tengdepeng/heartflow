@@ -432,7 +432,7 @@ onBeforeUnmount(() => {
 }
 .globe3d-empty-text {
   font-size: var(--hf-f-xs);
-  color: rgba(100, 180, 255, 0.3);
+  color: var(--w2-globe3d-empty-fg, rgba(232, 224, 216, 0.85));
   text-align: center;
   max-width: 240px;
 }
@@ -468,4 +468,6 @@ onBeforeUnmount(() => {
   from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
   to { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
+/* W2: base blue alpha 0.3 fails on deep and light; light uses deep ink via component variable. */
+[data-bg="light"] .globe3d-empty-text { --w2-globe3d-empty-fg: rgba(62, 52, 40, 0.9); }
 </style>

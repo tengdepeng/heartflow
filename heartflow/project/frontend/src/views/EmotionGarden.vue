@@ -2328,7 +2328,8 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border: none;
   border-radius: var(--hf-r-md);
-  color: var(--hf-white);
+  /* W2 deep: inline flower bg is a light pastel in both themes; white fg fails (2.17), use dark ink. */
+  color: rgba(31, 27, 22, 0.95);
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
   font-family: inherit;

@@ -291,7 +291,7 @@ function onSelectType(t: MeditationType) {
 }
 .mt-duration-label {
   font-size: var(--hf-f-xs);
-  color: var(--w2-mt-duration-label-fg, var(--hf-ink-strong-1));
+  color: var(--w2-mt-duration-label-fg, rgba(255, 255, 255, 0.85));
 }
 .mt-dur-btn {
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -369,7 +369,7 @@ function onSelectType(t: MeditationType) {
 }
 .mt-state-label {
   font-size: var(--hf-f-micro);
-  color: var(--w2-mt-state-label-fg, var(--hf-ink-strong-1));
+  color: var(--w2-mt-state-label-fg, rgba(255, 255, 255, 0.85));
   letter-spacing: 0.1em;
 }
 

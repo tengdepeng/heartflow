@@ -283,7 +283,8 @@ function onRemove(opt: WheelOption) {
   padding: var(--hf-s-sm) var(--hf-s-3xl);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(212, 163, 90, 0.55);
-  background: linear-gradient(160deg, rgba(212, 163, 90, 0.9), rgba(176, 126, 60, 0.9));
+  /* W2 deep: gradient was alpha 0.9 so probe fell through to page bg; opaque keeps real gold contrast. */
+  background: linear-gradient(160deg, rgb(212, 163, 90), rgb(176, 126, 60));
   color: #2a1d10;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);

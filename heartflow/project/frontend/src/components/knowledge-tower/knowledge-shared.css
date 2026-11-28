@@ -1044,7 +1044,7 @@
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-rgb), 0.38);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .kt-lc-card {

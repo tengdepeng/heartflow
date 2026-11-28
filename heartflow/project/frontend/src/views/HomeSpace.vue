@@ -724,7 +724,7 @@ onUnmounted(() => disable3D())
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--accent-text, #d4a574);
-  opacity: 0.4;
+  opacity: 0.85;
 }
 
 .home-title {
@@ -1094,7 +1094,8 @@ onUnmounted(() => disable3D())
 
 .mantra-icon {
   font-size: var(--hf-icon-micro);
-  opacity: 0.3;
+  /* W2 deep: glyph inherited warm white with alpha 0.3 -> 2.28; raise to 0.85 (light override unchanged). */
+  opacity: 0.85;
   flex-shrink: 0;
 }
 

@@ -509,7 +509,8 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   word-break: break-all;
 }
 .ai-dot {
-  opacity: 0.4;
+  /* W2 deep: parent .ai-card-meta already 0.6; self 0.4 -> 0.24 total, raise self to full. */
+  opacity: 1;
 }
 
 .ai-gated {

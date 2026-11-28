@@ -113,6 +113,8 @@ function onPresetChange(e: Event) {
 
 <style scoped>
 .ss-panel {
+  /* W2 deep: accent #7c6cf0 yields only 4.06 with pure white; local darker purple -> 6.7+ while light keeps --accent. */
+  --w2-ss-primary-bg: #5a4ac8;
   margin: var(--hf-s-xl) auto 0;
   max-width: 720px;
   padding: var(--hf-s-lg) var(--hf-s-xl);
@@ -187,9 +189,9 @@ function onPresetChange(e: Event) {
   cursor: not-allowed;
 }
 .ss-btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
+  background: var(--w2-ss-primary-bg);
+  border-color: var(--w2-ss-primary-bg);
+  color: #fff;
   font-weight: var(--hf-fw-semibold);
 }
 .ss-btn-primary:hover {
@@ -237,5 +239,6 @@ function onPresetChange(e: Event) {
 }
 
 /* W2 guard 路由浅底对比度收编：浅底主按钮实为深靛底，文字须翻浅；深底 base 不动。 */
+[data-bg="light"] .ss-panel { --w2-ss-primary-bg: var(--accent); }
 [data-bg="light"] .ss-btn-primary { color: rgba(255, 255, 255, 0.95); }
 </style>

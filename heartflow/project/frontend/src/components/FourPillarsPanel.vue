@@ -181,6 +181,8 @@ function resetBirth() {
 .sm-pillar-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
+  /* W2 deep: inline p.color purple #8e44ad only 3.17; override via local var, light keeps deep ink. */
+  color: var(--w2-sm-pillar-label-fg, rgba(232, 224, 216, 0.9)) !important;
 }
 
 .sm-pillar-keyword {
@@ -211,4 +213,5 @@ function resetBirth() {
    浅底翻卡底浅面 + 文字提 α 0.92；深底值守恒。 */
 [data-bg="light"] .sm-panel { background: rgba(255, 255, 255, 0.85); border-color: rgba(43, 38, 32, 0.14); }
 [data-bg="light"] .sm-panel-sub { color: rgba(43, 38, 32, 0.92); }
+[data-bg="light"] .sm-pillar-label { --w2-sm-pillar-label-fg: rgba(62, 52, 40, 0.9); }
 </style>

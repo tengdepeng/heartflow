@@ -445,7 +445,8 @@ function clearErrors(): void {
 .dscp-empty {
   margin: var(--hf-s-xs) 0;
   font-size: var(--hf-f-xs);
-  opacity: 0.5;
+  /* W2 deep: inherited warm white at 0.5 -> 4.34; 0.6 lifts above 4.5 (light override stays 0.9). */
+  opacity: 0.6;
   text-align: center;
   padding: var(--hf-s-sm) 0;
 }

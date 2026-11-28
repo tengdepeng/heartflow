@@ -1915,3 +1915,7 @@
 /* W2 A4：稀有度徽章色由组件内联传 CSS 变量；深底用原色，浅底翻语义深墨色。 */
 .mat-rarity { color: var(--w2-mat-fg, var(--mat-color, #9ca3af)); }
 [data-bg="light"] .mat-rarity { color: var(--w2-mat-fg-light, var(--w2-mat-fg, #4b5563)); }
+
+/* W2 deep: ornament glyph base alpha 0.4 fails on both themes. Scoped under .craft root to avoid other routes. */
+.craft .orn-diamond { color: var(--w2-craft-orn-fg, var(--craft-accent, #b8a080)); opacity: 0.9; }
+[data-bg="light"] .craft .orn-diamond { --w2-craft-orn-fg: rgba(62, 52, 40, 0.9); opacity: 1; }

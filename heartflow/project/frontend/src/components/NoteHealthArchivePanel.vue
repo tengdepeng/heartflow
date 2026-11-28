@@ -261,7 +261,7 @@ function pct(v: number): string {
 .nhap-empty-desc {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #8a8170;
+  color: rgba(62, 52, 40, 0.9);
   line-height: 1.7;
 }
 
@@ -282,7 +282,7 @@ function pct(v: number): string {
 .nhap-badge-fair { background: var(--warning); color: #4a4234; }
 .nhap-badge-poor { background: #e08a4a; color: #fff; }
 .nhap-badge-critical { background: #c46a5a; color: #fff; }
-.nhap-badge-neutral { background: #e6ddca; color: #6b6353; }
+.nhap-badge-neutral { background: #e6ddca; color: #4a4234; }
 .nhap-head-title {
   font-weight: var(--hf-fw-bold);
   color: #4a4234;

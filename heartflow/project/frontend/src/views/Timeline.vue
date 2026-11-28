@@ -529,7 +529,8 @@ onUnmounted(stopReplay)
 .river-filter-btn.active {
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
   border-color: var(--accent, #d4a574);
-  color: var(--accent-text, #d4a574);
+  /* W2 deep: accent-text 157,145,244 on active purple bg only 4.41; brighten lavender, light keeps accent-text. */
+  color: var(--w2-river-active-fg, rgba(200, 192, 255, 0.95));
 }
 
 .replay-btn {
@@ -842,6 +843,7 @@ onUnmounted(stopReplay)
   opacity: var(--w2-river-empty-icon-op, 1);
 }
 [data-bg="light"] .river-empty .empty-icon { --w2-river-empty-icon-op: 0.4; }
+[data-bg="light"] .river-filter-btn.active { --w2-river-active-fg: var(--accent-text, #d4a574); }
 
 .river-empty p {
   font-size: var(--hf-f-base);
