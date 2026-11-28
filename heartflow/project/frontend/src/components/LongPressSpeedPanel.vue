@@ -183,9 +183,9 @@ function onReset() {
 }
 
 .lps-head { margin-bottom: var(--hf-s-md); }
-.lps-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.85); }
+.lps-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.85 on deep -> accent-text-rgb; light unchanged */
 .lps-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
-.lps-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.lps-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb -> accent-text-rgb */
 
 .lps-target {
   position: relative;
@@ -205,7 +205,7 @@ function onReset() {
 
 .lps-target.holding { background: rgba(var(--accent-rgb), 0.14); }
 
-.lps-target-text { font-size: var(--hf-f-sm); color: rgba(var(--accent-rgb), 0.85); }
+.lps-target-text { font-size: var(--hf-f-sm); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb -> accent-text-rgb */
 
 .lps-ripple {
   position: absolute;

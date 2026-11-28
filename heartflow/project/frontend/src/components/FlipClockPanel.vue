@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
   margin-bottom: var(--hf-s-md);
 }
 
-.fcl-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.85); }
+.fcl-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.85 on deep -> accent-text-rgb; light unchanged */
 .fcl-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 
 .fcl-meridiem {
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
   to { transform: rotateX(90deg); opacity: 0; }
 }
 
-.fcl-date { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); letter-spacing: 0.04em; }
+.fcl-date { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); letter-spacing: 0.04em; } /* W2: accent-rgb -> accent-text-rgb */
 
 .fcl-controls {
   display: flex;
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
 .fcl-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .fcl-field-checks { flex-direction: row; gap: var(--hf-s-lg); }
 
-.fcl-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.fcl-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb -> accent-text-rgb */
 
 .fcl-seg { display: inline-flex; gap: var(--hf-s-xxs); padding: var(--hf-s-xxs); border-radius: var(--hf-r-sm); background: var(--hf-overlay-black-7); }
 
