@@ -420,7 +420,8 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 }
 .ln-btn:hover { transform: translateY(-1px); }
 .ln-btn:active { transform: translateY(0); }
-.ln-primary { background: var(--accent, #d4a574); color: #1c1712; font-weight: var(--hf-fw-semibold); }
+.ln-primary { background: var(--accent, #d4a574); color: #0c0a08; font-weight: var(--hf-fw-semibold); } /* W2: deep ink on accent 4.46->4.95 */
+[data-bg="light"] .ln-primary { color: #fff; } /* W2: light accent flips deep-indigo, ink 1.23->14.51 */
 .ln-ghost { background: var(--hf-overlay-white-3); color: var(--text-primary, #e8e0d8); border-color: var(--hf-overlay-white-7); }
 .ln-go { background: rgba(var(--accent-rgb), 0.16); color: var(--accent, #d4a574); border-color: rgba(var(--accent-rgb), 0.3); }
 .ln-danger { color: #e07a6a; }
