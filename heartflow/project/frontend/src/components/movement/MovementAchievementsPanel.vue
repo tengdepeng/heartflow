@@ -521,7 +521,7 @@ function createPlan() {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.75);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.9); /* W2: 0.75 accent-text 4.11 on deep -> 0.9 */
 }
 .map2-suggest-icon {
   font-size: var(--hf-icon-micro);
