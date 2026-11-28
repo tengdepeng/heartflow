@@ -201,7 +201,7 @@ onUnmounted(() => {
 .ph-house-lv {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: rgba(var(--text-primary-rgb), 0.6); /* W2: 0.5 deep 4.28 -> 0.6; light override unchanged */
 }
 
 .ph-hatch,
@@ -289,7 +289,7 @@ onUnmounted(() => {
 }
 .ph-progress-num {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: rgba(var(--text-primary-rgb), 0.6); /* W2: 0.5 deep 4.28 -> 0.6; light override unchanged */
   min-width: 30px;
   text-align: right;
 }
@@ -430,7 +430,7 @@ onUnmounted(() => {
 }
 .ph-reward-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: rgba(var(--text-primary-rgb), 0.6); /* W2: 0.5 deep 4.11 -> 0.6; light override unchanged */
 }
 .ph-reward-done {
   font-size: var(--hf-f-xs);
