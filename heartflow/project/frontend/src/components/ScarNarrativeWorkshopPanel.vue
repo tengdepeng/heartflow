@@ -190,7 +190,7 @@ function onCreateRitual() {
 .snw-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .snw-tabs { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .snw-tab { background: transparent; border: 1px solid var(--hf-border); color: var(--hf-text-muted); border-radius: var(--hf-r-pill); padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer; }
-.snw-tab--active { background: var(--hf-primary); color: var(--hf-white); border-color: var(--hf-primary); }
+.snw-tab--active { background: var(--hf-primary); color: #0c0a08; border-color: var(--hf-primary); }
 .snw-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .snw-stat { flex: 1; background: var(--hf-bg); border: 1px solid var(--hf-border); border-radius: var(--hf-radius); padding: var(--hf-s-sm); text-align: center; }
 .snw-stat-n { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--hf-primary); }
@@ -199,7 +199,7 @@ function onCreateRitual() {
 .snw-row--end { justify-content: flex-end; }
 .snw-input { background: var(--hf-surface); border: 1px solid var(--hf-border); border-radius: var(--hf-r-xs); padding: var(--hf-s-xs) var(--hf-s-sm); color: var(--hf-text); font-size: var(--hf-f-sm); flex: 1; min-width: 0; }
 .snw-btn { background: var(--hf-surface); border: 1px solid var(--hf-border); color: var(--hf-text); border-radius: var(--hf-r-xs); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer; }
-.snw-btn--primary { background: var(--hf-primary); color: var(--hf-white); border-color: var(--hf-primary); }
+.snw-btn--primary { background: var(--hf-primary); color: #0c0a08; border-color: var(--hf-primary); }
 .snw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .snw-rituals { list-style: decimal inside; }
 .snw-item { display: flex; justify-content: space-between; align-items: center; gap: var(--hf-s-sm); background: var(--hf-bg); border: 1px solid var(--hf-border); border-radius: var(--hf-r-xs); padding: var(--hf-s-sm); flex-wrap: wrap; }
@@ -211,4 +211,7 @@ function onCreateRitual() {
 .snw-heat { flex-basis: 100%; height: 4px; background: var(--hf-border); border-radius: var(--hf-r-pill); overflow: hidden; }
 .snw-heat-fill { height: 100%; background: #e06c75; }
 .snw-empty { font-size: var(--hf-f-xs); color: var(--hf-text-muted); text-align: center; padding: var(--hf-s-md); }
+[data-bg="light"] .snw-tab--active,
+[data-bg="light"] .snw-btn--primary { color: #fff; }
+[data-bg="light"] .snw-tab { --hf-text-muted: rgba(31, 27, 22, 0.72); }
 </style>
