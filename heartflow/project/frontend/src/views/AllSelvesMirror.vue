@@ -452,7 +452,7 @@ onMounted(() => { loadTalks() })
 
 .asm-overview-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.9);
   letter-spacing: 1px;
   white-space: nowrap;
 }

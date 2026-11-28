@@ -100,7 +100,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   background: var(--hf-overlay-black-6);
 }
 .drm-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
-.drm-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
+.drm-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-text-rgb), 0.85); }
 
 .drm-block { margin-bottom: var(--hf-s-sm); }
 .drm-block-title {
