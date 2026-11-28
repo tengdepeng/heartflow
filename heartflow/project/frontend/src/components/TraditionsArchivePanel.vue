@@ -198,9 +198,10 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-196-160-96-rgb), 0.55);
+  color: rgba(var(--hf-ink-warm-196-160-96-rgb), 0.85); /* W2: 0.55 deep 3.11 -> 0.85 5.8 */
   letter-spacing: 1px;
 }
+[data-bg="light"] .trp-sub { color: #5a431e; } /* W2: light deep-gold 0.85 3.71 -> solid deep gold 6.7 */
 .trp-card {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
