@@ -172,7 +172,7 @@ onMounted(() => worklog.load())
 }
 .wrh-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .wrh-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #e8b64c; letter-spacing: 1px; }
-.wrh-sub { font-size: var(--hf-f-xs); color: rgba(232, 182, 76, 0.5); }
+.wrh-sub { font-size: var(--hf-f-xs); color: rgba(232, 182, 76, 0.75); } /* W2: 0.5 deep 3.29 -> 0.75; light override below */
 [data-bg="light"] .wrh-sub { color: rgba(62, 52, 40, 0.9); } /* 金 α0.5 浅底 1.34→8.66 */
 [data-bg="light"] .wrh-empty p { color: rgba(62, 52, 40, 0.9); } /* 金 α0.35 浅底 1.22→8.66 */
 
