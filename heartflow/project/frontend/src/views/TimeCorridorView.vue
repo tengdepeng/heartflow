@@ -733,7 +733,7 @@ function navTo(path: string) {
 
 .tcv-capsule-empty {
   font-size: var(--hf-f-xs);
-  color: var(--w2-tcv-capsule-empty-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-tcv-capsule-empty-fg, rgba(var(--accent-text-rgb), 0.85)); /* W2: deep fallback 0.35 1.9 -> 0.85; light var override unchanged */
   margin: 0 0 var(--hf-s-sm);
 }
 

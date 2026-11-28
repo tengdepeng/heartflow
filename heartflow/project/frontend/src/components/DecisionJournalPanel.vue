@@ -248,7 +248,7 @@ function onRemove(id: string): void {
 
 .djl-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85); /* W2: deep 0.35 1.9 -> 0.85; light override below unchanged */
   letter-spacing: 1px;
 }
 [data-bg="light"] .djl-sub { color: rgba(32, 20, 123, 0.9); } /* accent α0.35 → 0.9，2.14→8.66 */

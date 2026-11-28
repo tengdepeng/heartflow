@@ -1207,9 +1207,10 @@ onMounted(() => {
 
 .ce-carriers-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85); /* W2: deep 0.35 1.84 -> 0.85; light override added below */
   font-weight: var(--hf-fw-regular);
 }
+[data-bg="light"] .ce-carriers-count { color: rgba(32, 20, 123, 0.9); } /* W2: light 0.35 2.13 -> 0.9 */
 
 
 .ce-carriers-grid {

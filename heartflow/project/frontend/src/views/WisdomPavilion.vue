@@ -721,9 +721,10 @@ section h3 {
 }
 .hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85); /* W2: deep 0.35 1.84 -> 0.85; light override added below */
   margin-bottom: var(--hf-s-sm);
 }
+[data-bg="light"] .hint { color: rgba(32, 20, 123, 0.9); } /* W2: light 0.35 2.13 -> 0.9 */
 
 /* ========== 定音锤 ========== */
 .wp-hammer-acts {
@@ -833,8 +834,9 @@ section h3 {
 .record-count {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85); /* W2: deep 0.35 -> 0.85; light override added below */
 }
+[data-bg="light"] .record-count { color: rgba(32, 20, 123, 0.9); } /* W2: light 0.35 2.13 -> 0.9 */
 .wp-record-card {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);

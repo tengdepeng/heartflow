@@ -959,7 +959,7 @@ section h3 {
   text-align: center;
   font-size: var(--hf-f-sm);
   font-style: italic;
-  color: rgba(var(--accent-text-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.85); /* W2: deep 0.3 1.65 -> 0.85; light override below unchanged */
   margin-top: var(--hf-s-2xl);
 }
 

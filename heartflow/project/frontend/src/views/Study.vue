@@ -1314,7 +1314,7 @@ function toggleArchive(note: Note) {
   
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: var(--w2-tag-cloud-hide-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-tag-cloud-hide-fg, rgba(var(--accent-text-rgb), 0.85)); /* W2: deep fallback 0.35 1.9 -> 0.85; light var override unchanged */
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
