@@ -213,7 +213,7 @@ function addRecord(): void {
 .bc-month-total { margin-left: auto; font-size: var(--hf-f-xs); color: #8a9a7a; }
 
 .bc-weekbar { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--hf-s-xs); margin-bottom: var(--hf-s-xs); }
-.bc-wk { text-align: center; font-size: var(--hf-f-xs); color: #6b7563; }
+.bc-wk { text-align: center; font-size: var(--hf-f-xs); color: #8f9b84; }
 /* W2 reward A 类：卡片两主题皆深（浅底实测 bg rgb(32,36,31)），灰绿字须提亮，深底 base 不动。3.26 → 8.65 */
 [data-bg="light"] .bc-wk { color: rgba(190, 205, 180, 0.95); }
 

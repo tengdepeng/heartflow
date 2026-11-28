@@ -510,7 +510,7 @@ function remove(id: string) {
 }
 .stat-note {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.9);
 }
 
 /* ===== 类型分组 ===== */

@@ -627,7 +627,7 @@ function conflictSeverityLabel(s: string): string {
 }
 
 .cep-clause-status.st-draft { background: rgba(180, 180, 190, 0.12); color: #9a9aa6; }
-.cep-clause-status.st-enacted { background: rgba(138, 154, 122, 0.14); color: #8a9a7a; }
+.cep-clause-status.st-enacted { background: rgba(138, 154, 122, 0.14); color: #9bab89; }
 .cep-clause-status.st-repealed { background: rgba(200, 120, 100, 0.14); color: #c87864; }
 .cep-clause-status.st-proposed { background: rgba(212, 180, 100, 0.14); color: #d4b464; }
 
