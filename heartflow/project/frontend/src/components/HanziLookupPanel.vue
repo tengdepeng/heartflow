@@ -201,7 +201,7 @@ function toggle(e: HanziEntry) {
 .hz-panel { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .hz-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
 .hz-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
-.hz-count { font-size: var(--hf-f-xs); opacity: 0.45; }
+.hz-count { font-size: var(--hf-f-xs); opacity: 0.85; }
 
 .hz-modes { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
 .hz-mode {

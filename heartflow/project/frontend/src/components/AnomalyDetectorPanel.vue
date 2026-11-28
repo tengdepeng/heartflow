@@ -366,7 +366,7 @@ onMounted(() => {
 }
 .adp-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.85);
 }
 .adp-list {
   list-style: none;

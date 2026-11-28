@@ -272,7 +272,7 @@ onMounted(() => {
 .dfa-summary-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.55);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.85);
 }
 .dfa-summary-value {
   font-size: var(--hf-f-md);
@@ -563,7 +563,7 @@ onMounted(() => {
 }
 .dfa-iron-law-text {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.52);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.85);
   letter-spacing: 2px;
   margin: 0;
   text-align: center;

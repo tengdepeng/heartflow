@@ -1024,7 +1024,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--mw-accent-text, #b8a080);
-  opacity: 0.4;
+  opacity: 0.85;
 }
 
 /* ---- Section ---- */

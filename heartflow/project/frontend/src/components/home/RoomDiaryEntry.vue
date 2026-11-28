@@ -220,12 +220,16 @@ function onSaveJournal(): void {
 
 .rd-title {
   font-weight: var(--hf-fw-semibold);
+  color: var(--w2-rd-fg, rgb(16, 14, 12));
 }
 
 .rd-count {
   font-size: var(--hf-f-xs);
-  opacity: 0.7;
+  opacity: 1;
+  color: var(--w2-rd-fg, rgb(16, 14, 12));
 }
+[data-bg="light"] .rd-title,
+[data-bg="light"] .rd-count { --w2-rd-fg: rgb(31, 27, 22); }
 
 .rd-caret {
   margin-left: auto;

@@ -902,7 +902,7 @@ onMounted(() => {
 
 .ce-field-hint {
   font-size: var(--hf-f-xs);
-  opacity: 0.5;
+  opacity: 1;
 }
 
 .ce-field-input {

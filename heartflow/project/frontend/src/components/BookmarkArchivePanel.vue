@@ -147,7 +147,7 @@ refresh()
 }
 .bap-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
 .bap-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high); letter-spacing: 1px; }
-.bap-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
+.bap-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text); }
 .bap-suggest {
   padding: var(--hf-s-md); border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);

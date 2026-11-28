@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
 }
 .anp-privacy {
   font-size: 11px;
-  opacity: 0.45;
+  opacity: 0.85;
 }
 
 .anp-hint {

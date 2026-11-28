@@ -320,7 +320,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-deck-count {
   font-size: var(--hf-f-micro);
-  opacity: 0.6;
+  opacity: 1;
 }
 .fc-manage-list {
   display: flex;

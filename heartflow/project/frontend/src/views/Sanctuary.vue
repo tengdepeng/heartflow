@@ -1663,7 +1663,7 @@ onUnmounted(() => {
 
 .visit-record-duration {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-160-130-100-rgb), 0.45);
+  color: rgba(200, 180, 160, 0.9);
   flex: 1;
   text-align: right;
 }

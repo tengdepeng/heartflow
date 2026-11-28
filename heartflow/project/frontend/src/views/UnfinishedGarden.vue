@@ -531,7 +531,7 @@ function confirmCleanup() {
   color: var(--amber-text);
 }
 .stat-card.accent .stat-num { color: var(--amber-accent-text); }
-.stat-unit { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.5; margin-left: var(--hf-s-xxs); }
+.stat-unit { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 1; margin-left: var(--hf-s-xxs); }
 .stat-label { font-size: var(--hf-f-micro); color: var(--amber-text-secondary); white-space: nowrap; }
 
 /* ========== 通用 section ========== */
@@ -761,9 +761,10 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
 .cleanup-btn {
   border-color: rgba(255, 120, 90, 0.2) !important;
   background: rgba(255, 120, 90, 0.04) !important;
-  color: rgba(255, 120, 90, 0.6) !important;
+  color: rgba(255, 120, 90, 0.9) !important;
   font-size: var(--hf-f-xs) !important;
 }
+[data-bg="light"] .cleanup-btn { color: rgba(62, 52, 40, 0.9) !important; }
 .cleanup-btn:hover { background: rgba(255, 120, 90, 0.1) !important; color: #ff785a !important; }
 
 /* ========== 空状态 ========== */
@@ -905,4 +906,5 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
    压 --amber-card-bg（运行时 deriveVars 覆盖为深卡 rgb97）仅 2.73。深卡两主题都深 ⇒
    浅底文字改暖白；深底 base 不动（值守恒）。 */
 [data-bg="light"] .stat-card.accent .stat-label { color: rgba(255, 246, 230, 0.92); }
+[data-bg="light"] .stat-card.accent .stat-unit { color: rgba(255, 246, 230, 0.92); }
 </style>

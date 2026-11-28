@@ -877,12 +877,12 @@ function strikeAnvil() {
 .sc-anvil-svg {
   position: relative;
   width: 100%; height: 100%;
-  color: var(--sc-accent); opacity: 0.6;
+  color: var(--sc-accent); opacity: 0.9;
   cursor: pointer;
   transition: transform var(--hf-motion-sm) var(--hf-ease-base), opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 .sc-anvil-svg:hover {
-  opacity: 0.9;
+  opacity: 1;
   transform: scale(1.05);
 }
 .sc-anvil-svg:active {
@@ -949,10 +949,11 @@ function strikeAnvil() {
 /* ---- Anvil hint ---- */
 .sc-anvil-hint {
   position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
-  font-size: var(--hf-f-micro); color: rgba(196, 138, 106, 0.55);
+  font-size: var(--hf-f-micro); color: rgba(200, 180, 160, 0.9);
   white-space: nowrap; letter-spacing: 1px;
   transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
+[data-bg="light"] .sc-anvil-hint { color: rgba(62, 52, 40, 0.9); }
 .sc-hint--hidden { opacity: 0; }
 
 /* ---- Floating ember particles ---- */

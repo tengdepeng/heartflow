@@ -239,8 +239,8 @@ function gotoToday() {
 .acld-day.today { border-color: rgba(var(--accent-rgb), 0.85); box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.3); }
 .acld-day.peak { border-color: rgba(212, 175, 116, 0.6); background: rgba(212, 175, 116, 0.08); }
 .acld-day.window { border-color: rgba(212, 175, 116, 0.25); }
-.acld-day-num { font-size: var(--hf-f-micro); opacity: 0.65; line-height: 1; }
-.acld-day-mark { font-style: normal; color: rgba(var(--accent-rgb), 0.9); margin-left: var(--hf-s-xxs); }
+.acld-day-num { font-size: var(--hf-f-micro); opacity: 1; line-height: 1; }
+.acld-day-mark { font-style: normal; color: rgba(var(--accent-text-rgb), 0.95); margin-left: var(--hf-s-xxs); }
 .acld-day-icon { font-size: var(--hf-icon-sm); line-height: 1; margin-top: var(--hf-s-xxs); }
 .acld-day-shower { position: absolute; top: 2px; right: 3px; font-size: var(--hf-f-xs); line-height: 1; }
 .acld-day-shower-soft { opacity: 0.5; }

@@ -256,7 +256,7 @@ function removeWish(id: string) {
 .wlp-subtitle {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .wlp-stats {
