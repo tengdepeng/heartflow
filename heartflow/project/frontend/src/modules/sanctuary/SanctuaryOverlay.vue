@@ -284,7 +284,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--text-primary-rgb), 0.15);
+  color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 2px;
 }
 

@@ -277,7 +277,7 @@ function rowPct(count: number): string {
 .hgp-arch-n { font-size: var(--hf-f-xs); color: var(--text-dim); width: 18px; text-align: right; }
 .hgp-insights { margin: var(--hf-s-sm) 0 0; padding-left: var(--hf-s-lg); }
 .hgp-insights li { font-size: var(--hf-f-xs); color: var(--text-dim); line-height: 1.7; margin-bottom: var(--hf-s-xxs); }
-.hgp-empty { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.15); padding: var(--hf-s-md) 0; text-align: center; }
+.hgp-empty { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.6); padding: var(--hf-s-md) 0; text-align: center; }
 
 @media (max-width: 480px) {
   .hgp-metrics { grid-template-columns: repeat(2, 1fr); }
