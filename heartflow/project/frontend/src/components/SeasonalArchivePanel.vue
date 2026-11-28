@@ -130,7 +130,7 @@ function formatDate(iso: string | null): string {
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 .sap-empty-icon {
   font-size: var(--hf-icon-lg);

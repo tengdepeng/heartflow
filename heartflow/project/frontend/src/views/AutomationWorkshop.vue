@@ -436,7 +436,7 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 .timer-unit { white-space: nowrap; font-size: var(--hf-f-xs); }
 
 /* ===== Rules ===== */
-.rules p { font-size: var(--hf-f-xs); opacity: 0.4; padding: var(--hf-s-xxs) 0; }
+.rules p { font-size: var(--hf-f-xs); opacity: 0.62; padding: var(--hf-s-xxs) 0; }
 
 
 /* === Entrance Animation === */

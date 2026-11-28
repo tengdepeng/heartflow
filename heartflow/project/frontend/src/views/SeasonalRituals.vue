@@ -1668,7 +1668,7 @@ section {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   background: var(--card-bg);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
