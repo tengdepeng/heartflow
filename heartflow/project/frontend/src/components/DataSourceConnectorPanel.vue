@@ -589,7 +589,7 @@ function clearErrors(): void {
 }
 
 .dscp-muted {
-  opacity: 0.45;
+  opacity: 0.65;
 }
 
 /* W2 visualization-studio 浅底对比度：稀释型提 opacity，深底 base 不动。

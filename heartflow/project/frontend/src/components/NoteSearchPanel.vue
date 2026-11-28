@@ -103,7 +103,7 @@ function contentHtml(r: SearchResult): string {
 .nsearch-panel { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .nsearch-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
 .nsearch-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
-.nsearch-stats { font-size: var(--hf-f-xs); opacity: 0.45; }
+.nsearch-stats { font-size: var(--hf-f-xs); opacity: 0.65; }
 [data-bg="light"] .nsearch-stats { opacity: 0.8; } /* 0.45 稀释 2.82→8.72 */
 
 .nsearch-inputbox { position: relative; }

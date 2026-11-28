@@ -674,7 +674,7 @@ onMounted(() => { loadTalks() })
 
 .asm-mirror-label {
   font-size: var(--hf-f-xs);
-  opacity: 0.45;
+  opacity: 0.65;
   z-index: var(--hf-z-raised);
 }
 
