@@ -834,4 +834,7 @@ onUnmounted(() => {
    .orn-diamond 本文件无「W2 回滚保护区 / 动画中间态」注释（保护区只在 EmotionGarden.vue），非豁免。 */
 [data-bg="light"] .orn-diamond { opacity: 0.85; }
 [data-bg="light"] .time-display { color: #7a5916; }
+/* 按钮内 span 未声明 color，浅底取 UA ButtonText 白字 ⇒ 显式深墨。 */
+[data-bg="light"] .mood-icon,
+[data-bg="light"] .nav-icon { color: rgba(31, 27, 22, 1); }
 </style>
