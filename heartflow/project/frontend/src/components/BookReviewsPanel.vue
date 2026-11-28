@@ -305,8 +305,8 @@ onMounted(() => {
 .brv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .brv-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .brv-title { font-size: var(--hf-f-base); color: var(--w2-brv-title-fg, rgba(255, 246, 230, 0.92)); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
-.brv-sub { font-size: var(--hf-f-xs); color: var(--w2-brv-sub-fg, rgba(138, 122, 106, 0.6)); letter-spacing: 0.5px; }
-.brv-count { font-size: var(--hf-f-xs); color: var(--w2-brv-count-fg, rgba(138, 122, 106, 0.7)); white-space: nowrap; padding-top: var(--hf-s-xxs); }
+.brv-sub { font-size: var(--hf-f-xs); color: var(--w2-brv-sub-fg, rgba(200, 180, 160, 0.9)); letter-spacing: 0.5px; }
+.brv-count { font-size: var(--hf-f-xs); color: var(--w2-brv-count-fg, rgba(200, 180, 160, 0.9)); white-space: nowrap; padding-top: var(--hf-s-xxs); }
 
 .brv-tabs { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .brv-tab {
@@ -350,7 +350,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   border: none; background: transparent; color: var(--w2-brv-toggle-fg, rgba(138, 122, 106, 0.7)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xxs) var(--hf-s-xs); 
+   border: none; background: transparent; color: var(--w2-brv-toggle-fg, rgba(200, 180, 160, 0.9)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xxs) var(--hf-s-xs); 
   min-height: var(--hf-ctrl-mini);
 }
 .brv-toggle:hover { color: #b8a088; }

@@ -212,7 +212,7 @@ onMounted(() => {
 .brp-head { margin-bottom: var(--hf-s-md); }
 .brp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .brp-title { font-size: var(--hf-f-base); color: var(--w2-brp-title-fg, rgba(255, 246, 230, 0.92)); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
-.brp-sub { font-size: var(--hf-f-xs); color: var(--w2-brp-sub-fg, rgba(138, 122, 106, 0.6)); letter-spacing: 0.5px; }
+.brp-sub { font-size: var(--hf-f-xs); color: var(--w2-brp-sub-fg, rgba(200, 180, 160, 0.9)); letter-spacing: 0.5px; }
 
 .brp-tabs { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .brp-tab {
