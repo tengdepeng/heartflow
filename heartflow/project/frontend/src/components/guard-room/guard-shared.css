@@ -470,7 +470,7 @@
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text); /* W2: accent 4.11 on deep -> accent-text; light deep-indigo unchanged */
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

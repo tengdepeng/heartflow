@@ -153,7 +153,7 @@ function resetEnvironment() {
 .ee-density-icon { font-size: var(--hf-icon-md); }
 .ee-density-label { font-size: var(--hf-f-xs); color: var(--text-medium); }
 .ee-actions { display: flex; gap: var(--hf-s-sm); padding-top: var(--hf-s-sm); }
-.ee-btn { padding: var(--hf-s-sm) var(--hf-s-xl); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all var(--hf-motion-md); }
+.ee-btn { padding: var(--hf-s-sm) var(--hf-s-xl); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent-text); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all var(--hf-motion-md); } /* W2: accent 4.44 on deep -> accent-text; light unchanged */
 .ee-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 .ee-btn.primary { background: rgba(var(--accent-rgb), 0.12); }
 </style>

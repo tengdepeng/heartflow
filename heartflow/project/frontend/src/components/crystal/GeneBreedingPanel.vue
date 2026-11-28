@@ -208,7 +208,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
-.cgb-create { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
+.cgb-create { background: rgba(var(--accent-rgb), 0.14); color: var(--accent-text); } /* W2: accent 3.74 on deep -> accent-text; light deep-indigo unchanged */
 .cgb-create:hover { background: rgba(var(--accent-rgb), 0.22); }
 .cgb-breed { background: transparent; color: rgba(var(--accent-rgb), 0.85); }
 .cgb-breed:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.1); }

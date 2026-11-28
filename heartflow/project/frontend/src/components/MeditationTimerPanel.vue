@@ -393,7 +393,7 @@ function onSelectType(t: MeditationType) {
 .mt-btn-primary {
   background: linear-gradient(180deg, rgba(var(--accent-rgb, 200, 180, 140), 0.2), rgba(var(--accent-rgb, 200, 180, 140), 0.12));
   border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.3);
-  color: var(--accent, #c8b48c);
+  color: var(--accent-text, #c8b48c); /* W2: accent 4.02 on deep -> accent-text; light override below unchanged */
 }
 .mt-btn-primary:hover {
   background: linear-gradient(180deg, rgba(var(--accent-rgb, 200, 180, 140), 0.28), rgba(var(--accent-rgb, 200, 180, 140), 0.16));

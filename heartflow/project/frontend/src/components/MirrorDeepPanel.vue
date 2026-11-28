@@ -332,7 +332,7 @@ function intentLabel(i: TaskIntent): string {
 .mdp-tab.is-active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text); /* W2: accent 4.36 on deep -> accent-text; light active keeps accent via deriveVars */
 }
 .mdp-body { display: flex; flex-direction: column; gap: var(--hf-s-md); }
 .mdp-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }

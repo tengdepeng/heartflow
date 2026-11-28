@@ -145,7 +145,7 @@ onMounted(() => { tick.value++ })
 .rlp-milestone-label { font-size: var(--hf-f-xs); color: var(--text-secondary); margin-right: var(--hf-s-xs); }
 .rlp-milestone { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--text-secondary); }
 .rlp-milestone.reached { background: rgba(138,154,122,0.14); border-color: rgba(138,154,122,0.45); color: #8a9a7a; }
-.rlp-milestone.next { background: rgba(232,192,96,0.16); border-color: rgba(232,192,96,0.5); color: var(--accent, #d4a574); }
+.rlp-milestone.next { background: rgba(232,192,96,0.16); border-color: rgba(232,192,96,0.5); color: var(--accent-text, #d4a574); } /* W2: accent 3.7 on deep -> accent-text; light unchanged */
 
 .rlp-months { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rlp-month { display: flex; align-items: center; gap: var(--hf-s-sm); }

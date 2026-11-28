@@ -159,7 +159,7 @@ onMounted(() => { refreshTick.value++ })
 .aap-threshold { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid var(--hf-overlay-white-8); background: var(--bg-panel, #1a1612)); color: var(--text-high); font-size: var(--hf-f-sm); }
 .aap-run-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); cursor: pointer;
-  background: rgba(var(--accent-rgb), 0.15); border: 1px solid rgba(var(--accent-rgb), 0.4); color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.15); border: 1px solid rgba(var(--accent-rgb), 0.4); color: var(--accent-text); /* W2: accent 3.69 on deep -> accent-text; light unchanged */
   font-size: var(--hf-f-sm); transition: background var(--hf-motion-sm);
 }
 .aap-run-btn:hover { background: rgba(var(--accent-rgb), 0.28); }

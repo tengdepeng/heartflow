@@ -544,7 +544,7 @@ function saveRule() {
 /* ---- 按钮 ---- */
 .ic-btn-primary {
   padding: var(--hf-s-sm) var(--hf-s-lg); border: none; border-radius: var(--hf-r-sm);
-  background: rgba(var(--accent-rgb), 0.15); color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.15); color: var(--accent-text); /* W2: accent 4.29 on deep -> accent-text; light unchanged */
   font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer;
   transition: all var(--hf-motion-md);
 }

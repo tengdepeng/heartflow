@@ -338,7 +338,7 @@ onBeforeUnmount(() => {
 }
 .anp-btn--primary {
   background: rgba(212, 165, 116, 0.18);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574); /* W2: accent 3.71 on deep -> accent-text; light unchanged */
   border-color: rgba(212, 165, 116, 0.35);
 }
 .anp-btn--ghost {
