@@ -236,7 +236,7 @@ function pct(v: number): string {
 }
 .hpp-sub {
   font-size: var(--hf-f-xs);
-  color: #8a8170;
+  color: #6e6656; /* W2: hardcoded light-card component, #8a8170 3.5 both themes -> deeper brown 5.17 */
 }
 .hpp-health-score {
   display: flex;

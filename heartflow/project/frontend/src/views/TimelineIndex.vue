@@ -525,7 +525,7 @@ function percentage(count: number, total: number): number {
 }
 
 .gov-active .ti-gov-num { color: var(--success); }
-.gov-archived .ti-gov-num { color: var(--accent); }
+.gov-archived .ti-gov-num { color: var(--accent-text); } /* W2: accent 4.4 on deep -> accent-text; light stays deep-indigo */
 .gov-released .ti-gov-num { color: var(--warning); }
 .gov-deleted .ti-gov-num { color: rgba(var(--accent-text-rgb), 0.9); }
 
