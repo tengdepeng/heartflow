@@ -133,7 +133,7 @@ function exportCsv(): void {
 .msp-top-it { font-size: var(--hf-f-sm); color: #b7c0a8; }
 .msp-top-it b { float: right; color: #d9decf; }
 
-.msp-empty { font-size: var(--hf-f-xs); color: #6b7563; }
+.msp-empty { font-size: var(--hf-f-xs); color: rgba(190, 205, 180, 0.95); } /* W2: #6b7563 3.26 on deep green card -> light-green */
 /* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动 */
 [data-bg="light"] .msp-empty { color: rgba(190, 205, 180, 0.95); }
 

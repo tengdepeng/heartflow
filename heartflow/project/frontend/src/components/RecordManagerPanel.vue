@@ -263,7 +263,7 @@ function dateLabel(iso: string): string {
 }
 .rmp-archive-btn:hover { border-color: #8a9a7a; color: #d9decf; }
 
-.rmp-empty { font-size: var(--hf-f-xs); color: #6b7563; text-align: center; padding: var(--hf-s-md) 0; }
+.rmp-empty { font-size: var(--hf-f-xs); color: rgba(190, 205, 180, 0.95); text-align: center; padding: var(--hf-s-md) 0; } /* W2: #6b7563 3.26 on deep green card -> same light-green as light override */
 /* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动。注意同文件 .rmp-sub 是 B 类浅底方向 */
 [data-bg="light"] .rmp-empty { color: rgba(190, 205, 180, 0.95); }
 

@@ -313,7 +313,7 @@ const view = ref('compare')
 }
 .rv-tab.on { background: #8a9a7a; color: #161a15; border-color: #8a9a7a; font-weight: var(--hf-fw-semibold); }
 
-.rv-section-hint { font-size: var(--hf-f-xs); color: #6b7563; margin: 0 0 var(--hf-s-sm); }
+.rv-section-hint { font-size: var(--hf-f-xs); color: rgba(190, 205, 180, 0.95); margin: 0 0 var(--hf-s-sm); } /* W2: #6b7563 3.26 on deep green card -> light-green */
 
 .rv-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 @media (max-width: 639px) { .rv-metrics { grid-template-columns: 1fr; } }
@@ -326,7 +326,7 @@ const view = ref('compare')
 .rv-delta.up b { color: #8a9a7a; }
 .rv-delta.down b { color: #c46a5a; }
 .rv-delta.flat b { color: #b7c0a8; }
-.rv-compare-sub { font-size: var(--hf-f-xs); color: #6b7563; }
+.rv-compare-sub { font-size: var(--hf-f-xs); color: rgba(190, 205, 180, 0.95); } /* W2: #6b7563 3.26 on deep green card -> light-green */
 /* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动 */
 [data-bg="light"] .rv-section-hint,
 [data-bg="light"] .rv-compare-sub { color: rgba(190, 205, 180, 0.95); }
