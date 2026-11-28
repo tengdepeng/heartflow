@@ -61,7 +61,7 @@
         >
           <span class="type-icon">{{ group.icon }}</span>
           <span class="type-label">{{ group.label }}</span>
-          <span class="type-count" :style="{ background: group.color + '22', '--tg-type-color': group.color }">{{ group.count }}</span>
+          <span class="type-count" :style="{ background: group.color + '22', '--tg-type-color': group.textColor || group.color }">{{ group.count }}</span>
         </div>
       </div>
     </section>
@@ -266,9 +266,10 @@ const cocoonCards = computed(() => cocoons.value.map(c => ({
 
 /* ========== 变化类型配置 ========== */
 
-const typeOptions: { type: TransformType; label: string; icon: string; color: string }[] = [
+const typeOptions: { type: TransformType; label: string; icon: string; color: string; textColor?: string }[] = [
   { type: 'body', label: '身体', icon: '💪', color: '#5ab8a0' },
-  { type: 'mind', label: '心智', icon: '🧠', color: '#a07c8c' },
+  // W2 deep: textColor is a fg-only channel; color stays for chart/background use.
+  { type: 'mind', label: '心智', icon: '🧠', color: '#a07c8c', textColor: 'rgba(200, 180, 160, 0.9)' },
   { type: 'emotion', label: '情感', icon: '💖', color: '#d98c7a' },
   { type: 'social', label: '社交', icon: '🤝', color: '#f0c040' },
   { type: 'career', label: '事业', icon: '🚀', color: '#6b9fc4' },
