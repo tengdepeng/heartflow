@@ -201,7 +201,7 @@ onMounted(() => {
 .dwp-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .dwp-stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .dwp-stat b { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.dwp-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
+.dwp-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
 
 .dwp-pack { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.06); }
 .dwp-pack-type { font-size: var(--hf-f-xs); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); color: var(--w2-dwp-pack-type-fg, var(--dwp-pack-src, inherit)); }
@@ -210,7 +210,7 @@ onMounted(() => {
 .dwp-word { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); letter-spacing: 4px; }
 .dwp-def { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.7); }
 .dwp-example { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.55); margin: var(--hf-s-sm) 0; line-height: 1.6; }
-.dwp-etym { display: flex; gap: var(--hf-s-sm); align-items: baseline; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin-bottom: var(--hf-s-sm); }
+.dwp-etym { display: flex; gap: var(--hf-s-sm); align-items: baseline; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.75); margin-bottom: var(--hf-s-sm); }
 .dwp-etym-label { color: rgba(var(--accent-text-rgb), 0.85); flex-shrink: 0; } /* W2: accent-rgb -> accent-text-rgb */
 .dwp-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .dwp-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-text-rgb), 0.85); }

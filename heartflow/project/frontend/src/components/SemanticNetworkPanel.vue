@@ -221,7 +221,7 @@ function save() {
 
 .snp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-2xl) 0; text-align: center; }
 .snp-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
-.snp-empty p { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); margin: 0; }
+.snp-empty p { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); margin: 0; }
 
 .snp-graph-wrap { padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--hf-overlay-white-1); border: 1px solid var(--hf-overlay-white-3); margin-bottom: var(--hf-s-sm); }
 .snp-graph { width: 100%; height: auto; display: block; }
