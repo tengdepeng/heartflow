@@ -127,7 +127,7 @@ function doReload() {
 .panel-btn.primary {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text);
 }
 .panel-btn.primary:hover { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.3); }
 .panel-btn:disabled { opacity: 0.5; cursor: not-allowed; }
