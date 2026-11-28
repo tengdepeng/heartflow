@@ -249,10 +249,10 @@ onMounted(() => {
 .dwp-btn:hover { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }
 
 .dwp-history { margin-top: var(--hf-s-md); }
-.dwp-history-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(232, 221, 208, 0.4); }
+.dwp-history-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(232, 221, 208, 0.6); }
 .dwp-history-list { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-xs); }
 .dwp-history-item { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-surface); font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.5); }
-.dwp-history-date { color: rgba(232, 221, 208, 0.4); }
+.dwp-history-date { color: rgba(232, 221, 208, 0.6); }
 .dwp-history-type { color: rgba(232, 221, 208, 0.6); }
 .dwp-history-dot { color: rgba(232, 221, 208, 0.3); }
 .dwp-history-dot.done { color: #8a9a7a; }
