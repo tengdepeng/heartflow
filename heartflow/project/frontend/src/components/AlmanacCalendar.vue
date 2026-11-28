@@ -1268,4 +1268,6 @@ watch([year, month], () => {
 [data-bg='light'] .ac-d-more-sum {
   color: var(--sr-gold, var(--accent, #d4a574));
 }
+/* W2 design: ac-today-hint 走双主题文字通道；0,2,0 后定义压过 .ac-traditional 覆写，--ac-dim 令牌不动 */
+.almanac-cal .ac-today-hint { color: rgba(var(--text-primary-rgb), 0.72); }
 </style>
