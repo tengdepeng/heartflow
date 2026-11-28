@@ -1273,7 +1273,7 @@ function navigateToRoom(key: string) {
 
 /* ===== 跨房间联动 (Cross-Room Linkage) ===== */
 .wl-cross-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised); }
-.wl-cross-section h3 { font-size: var(--hf-f-base); font-weight: var(--hf-fw-regular); margin-bottom: var(--hf-s-md); color: rgba(var(--accent-rgb), 0.85); letter-spacing: 1px; }
+.wl-cross-section h3 { font-size: var(--hf-f-base); font-weight: var(--hf-fw-regular); margin-bottom: var(--hf-s-md); color: rgba(var(--accent-text-rgb), 0.85); letter-spacing: 1px; } /* W2: accent-rgb 3.85 -> accent-text-rgb; only this h3 target */
 .wl-cross-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm);
 }

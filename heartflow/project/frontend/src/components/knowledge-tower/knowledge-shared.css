@@ -171,7 +171,7 @@
 }
 .kt-mh-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.85);
+  color: rgba(var(--accent-text-rgb), 0.85); /* W2: accent-rgb 3.85 -> accent-text-rgb; light unchanged */
   line-height: 1.4;
 }
 .kt-mh-arrow {

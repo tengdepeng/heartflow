@@ -213,7 +213,7 @@ onMounted(() => {
 .cgb-breed { background: transparent; color: rgba(var(--accent-rgb), 0.85); }
 .cgb-breed:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.1); }
 .cgb-breed:disabled { opacity: 0.4; cursor: not-allowed; }
-.cgb-reset { background: transparent; color: rgba(var(--accent-rgb), 0.85); }
+.cgb-reset { background: transparent; color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.53 -> accent-text-rgb; light unchanged */
 .cgb-reset:hover { background: rgba(var(--accent-rgb), 0.08); }
 
 .cgb-genes { display: flex; flex-direction: column; gap: var(--hf-s-sm); }

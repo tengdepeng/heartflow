@@ -108,7 +108,7 @@ function intensityColor(i: string) { return MOVEMENT_INTENSITY_META[i as keyof t
 .rap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .rap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .rap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.rap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.rap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.53 -> accent-text-rgb; light unchanged */
 .rap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e3c08a; white-space: nowrap; }
 
 .rap-scores { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }

@@ -100,7 +100,7 @@ function spanColor(j: Journey): string {
 .jap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .jap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .jap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.jap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.jap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.53 -> accent-text-rgb; light unchanged */
 .jap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); white-space: nowrap; }
 
 .jap-config { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.5); margin: 0 var(--hf-s-xs) var(--hf-s-xs); }
