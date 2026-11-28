@@ -96,6 +96,11 @@
           :title="p.name" @click="styleStore.activate(p.id)" />
         <span class="style-name">{{ styleStore.activePack?.name }}</span>
       </div>
+      <!-- 房间主题分区：传统房间默认暖琥珀。宪法第二条：可关、持久化 -->
+      <label class="palette-partition-toggle" title="开启后，岁时阁等传统房间默认使用暖琥珀配色；关闭则全站跟随全局主题">
+        <input type="checkbox" :checked="palettePartitionOn" @change="roomPalette.setPartition(($event.target as HTMLInputElement).checked)" />
+        <span>传统房间配色</span>
+      </label>
 
       <!-- 空间面包屑导航 -->
       <div class="spatial-breadcrumb" v-if="currentRoom && currentRoomId !== 'home'">
@@ -323,6 +328,7 @@ import { useAppearance } from './modules/customization/useAppearance'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
 import { showToast } from './modules/toast'
 import { useRoomStyle } from './modules/customization/useRoomStyle'
+import { useRoomPalette } from './modules/customization/useRoomPalette'
 import { initDesignTokens, roomTokenVars } from './composables/useDesignTokens'
 import { applyRoomShellAppearance } from './modules/customization/useRoomShellAppearance'
 import { prefetchRooms } from './modules/perf/routePrefetch'
@@ -1329,6 +1335,11 @@ onUnmounted(() => {
 // 覆盖仅作用于内容容器 .main-content（不污染侧栏/壳层），随路由切换自动应用。
 const roomStyle = useRoomStyle()
 const roomStyleVars = computed(() => roomStyle.roomStyleVars(currentRoomId.value))
+// 房间主题分区：传统房间（岁时阁等）默认走暖琥珀包，两套并存。
+// 优先级：用户手动房间覆盖 > 分区默认 > 全局 :root（合并顺序即优先级，后者覆盖前者）。
+const roomPalette = useRoomPalette()
+const palettePartitionOn = roomPalette.enabled
+const paletteVars = computed(() => roomPalette.paletteVars(currentRoomId.value))
 // 设计令牌 · 分组/房间层：合并后的有效刻度注入内容容器（仅当前房间生效，
 // 不污染侧栏/壳层；全局层已由 initDesignTokens 写入 :root）。
 const designTokenVars = computed(() => roomTokenVars(currentRoomId.value))
@@ -1336,6 +1347,7 @@ const designTokenVars = computed(() => roomTokenVars(currentRoomId.value))
 // （animations.css 的 .page-fade-* / .light-gate-* 读取该变量）。
 const pageTransitionDuration = computed(() => `${configStore.config.transitionDuration}ms`)
 const mainStyleVars = computed<Record<string, string>>(() => ({
+  ...paletteVars.value,
   ...roomStyleVars.value,
   ...designTokenVars.value,
   '--hf-page-td': pageTransitionDuration.value,
@@ -2125,6 +2137,27 @@ watch(() => nav.currentRoomId.value, () => {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
+}
+
+/* 房间主题分区开关（宪法第二条：可关、持久化） */
+.palette-partition-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  padding: 0 var(--hf-s-xl) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.palette-partition-toggle input {
+  accent-color: var(--accent);
+  width: 13px;
+  height: 13px;
+  cursor: pointer;
+}
+.palette-partition-toggle:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ---- 空间面包屑 ---- */

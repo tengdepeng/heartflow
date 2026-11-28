@@ -12,7 +12,7 @@ import type { StylePackShareFormat } from '../modules/style'
 
 // ---- 内置风格包 ----
 
-const STYLE_PACKS: StylePack[] = [
+export const STYLE_PACKS: StylePack[] = [
   {
     id: 'default-gravity', name: '心流科技风', version: '1.0.0',
     theme: { mode: 'dark', colors: { accent: '#7c6cf0', bgPrimary: '#0a0a0f', bgSecondary: '#141218', textPrimary: '#e8e8ed', textSecondary: '#8e8e93', border: 'rgba(255,255,255,0.06)' } },
@@ -96,7 +96,7 @@ function accentTextRgb(hex: string): string {
  * muted 0.44→0.58、faint 0.34→0.52、medium 0.53→0.64。仅改深底派生值，
  * 浅底由 LIGHT_FLIP 同色系接管（不在此处），浅底值守恒零影响。
  */
-function deriveVars(colors: StylePack['theme']['colors']): Record<string, string> {
+export function deriveVars(colors: StylePack['theme']['colors']): Record<string, string> {
   const [pr, pg, pb] = hexToRgb(colors.accent)
   const [tr, tg, tb] = hexToRgb(colors.textPrimary)
   const [cr, cg, cb] = lighten(colors.bgPrimary, 0.15)
