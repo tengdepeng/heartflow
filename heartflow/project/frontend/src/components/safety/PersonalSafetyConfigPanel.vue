@@ -112,7 +112,7 @@ function doReload() {
 }
 .setting-label { flex: 1; }
 .setting-value { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.45); }
-.backup-time { color: var(--accent, #d4a574); }
+.backup-time { color: var(--accent-text); }
 
 .enc-hint {
   margin: 0;

@@ -213,7 +213,7 @@ onMounted(() => {
 .dwp-etym { display: flex; gap: var(--hf-s-sm); align-items: baseline; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin-bottom: var(--hf-s-sm); }
 .dwp-etym-label { color: rgba(var(--accent-rgb), 0.85); flex-shrink: 0; }
 .dwp-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
-.dwp-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); }
+.dwp-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-text-rgb), 0.85); }
 .dwp-fun { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; line-height: 1.6; }
 
 .dwp-review-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
