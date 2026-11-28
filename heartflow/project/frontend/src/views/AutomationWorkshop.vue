@@ -247,7 +247,7 @@ function fmt(iso:string){const d=new Date(iso);return`${d.getMonth()+1}/${d.getD
 <style scoped>
 /* ===== Warm Amber Theme ===== */
 .aw {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   position: relative;
   background: transparent;

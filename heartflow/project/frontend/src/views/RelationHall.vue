@@ -2257,7 +2257,7 @@ function savePerson() {
 
 .ft-svg {
   width: 100%;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   height: auto;
 }
 

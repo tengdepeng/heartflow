@@ -399,7 +399,7 @@ function importDict(e: Event) {
 <style scoped>
 /* ============ 深夜食堂 · 暖琥珀主题 ============ */
 .dictionary {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   position: relative;
   z-index: var(--hf-z-base);

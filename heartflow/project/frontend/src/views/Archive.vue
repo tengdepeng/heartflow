@@ -202,7 +202,7 @@ async function handleImportFileChange(event: Event) {
 
 <style scoped>
 .archive {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   position: relative;

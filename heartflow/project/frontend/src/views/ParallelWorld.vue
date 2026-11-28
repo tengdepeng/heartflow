@@ -607,7 +607,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
   --bg-hover: rgba(var(--accent-rgb), 0.06);
 
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   overflow-y: auto;

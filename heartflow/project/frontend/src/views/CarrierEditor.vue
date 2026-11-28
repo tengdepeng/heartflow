@@ -518,7 +518,7 @@ onMounted(() => {
 /* ---- 容器 ---- */
 .ce {
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   background: transparent;

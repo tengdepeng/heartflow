@@ -681,7 +681,7 @@ onMounted(() => {
    ============================================================ */
 
 .tp {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 80px;

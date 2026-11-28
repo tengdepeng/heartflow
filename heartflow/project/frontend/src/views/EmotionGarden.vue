@@ -1950,7 +1950,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 .garden-desc {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   text-align: center;
   font-size: var(--hf-f-sm);
   line-height: 1.8;

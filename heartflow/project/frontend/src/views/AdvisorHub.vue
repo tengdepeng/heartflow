@@ -667,7 +667,7 @@ function onStickyPin(id: string) {
 
 /* ---- Root container ---- */
 .ah {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   padding: var(--hf-s-4xl) var(--hf-s-3xl) 80px;
   min-height: 100%;

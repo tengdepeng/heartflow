@@ -788,7 +788,7 @@ function navigateToRoom(key: string) {
 <style scoped>
 /* ===== 容器 ===== */
 .wl {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   position: relative;

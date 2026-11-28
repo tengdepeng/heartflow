@@ -167,7 +167,7 @@ function removeScene() {
 <style scoped>
 .se {
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   padding: 0;
   min-height: 100%;

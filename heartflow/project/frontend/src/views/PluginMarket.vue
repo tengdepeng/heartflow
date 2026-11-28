@@ -711,7 +711,7 @@ function tierLabel(t: PluginTier): string {
 
 /* ---- Root Container ---- */
 .pm {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   position: relative;
   background: transparent;

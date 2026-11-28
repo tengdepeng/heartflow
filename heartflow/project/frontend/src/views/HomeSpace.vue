@@ -1078,7 +1078,7 @@ onUnmounted(() => disable3D())
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
   transition: all var(--hf-motion-2xl) var(--hf-ease-base);
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   backdrop-filter: blur(8px);
   user-select: none;
 }

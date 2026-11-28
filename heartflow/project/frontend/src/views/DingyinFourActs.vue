@@ -196,7 +196,7 @@ onMounted(() => {
 
 /* ---- Root container ---- */
 .dfa {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   padding: 0 0 80px;
   min-height: 100%;

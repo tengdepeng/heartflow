@@ -278,7 +278,7 @@ onMounted(() => { movement.load() })
 <style scoped>
 .mv {
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   background: transparent;
   overflow: hidden;

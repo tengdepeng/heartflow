@@ -220,7 +220,7 @@ function handleImport(event: Event) {
 /* === Base Container === */
 .sm {
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   background: transparent;
   color: var(--text-primary);

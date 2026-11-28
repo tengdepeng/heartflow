@@ -379,7 +379,7 @@ function importAll(e: Event) {
 
 /* ---- 全局容器 + 环境光晕 ---- */
 .gw {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   position: relative;
   z-index: var(--hf-z-raised);

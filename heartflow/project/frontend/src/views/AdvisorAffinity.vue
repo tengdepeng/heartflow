@@ -333,7 +333,7 @@ function progressStyle(affinity: number): Record<string, string> {
 
 /* ---- Page container ---- */
 .af {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   padding: var(--hf-s-4xl) var(--hf-s-3xl) 80px;
   min-height: 100%;

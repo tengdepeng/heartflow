@@ -731,7 +731,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 /* ---- 环境光晕 ---- */
 .rh {
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   overflow-y: auto;

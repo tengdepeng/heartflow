@@ -450,7 +450,7 @@ onMounted(() => {
 <style scoped>
 /* ========== 全局容器 ========== */
 .wp {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   background: transparent;

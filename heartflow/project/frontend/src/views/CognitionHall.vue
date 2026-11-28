@@ -579,7 +579,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
   --cog-bg-card: var(--card-bg);
   --cog-border-card: rgba(var(--accent-rgb), 0.08);
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   background: transparent;

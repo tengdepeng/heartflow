@@ -481,7 +481,7 @@ function handleImport(event: Event) {
 
 .tm {
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   color: var(--text-primary);
   background: transparent;

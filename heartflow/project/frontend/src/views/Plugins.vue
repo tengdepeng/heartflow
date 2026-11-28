@@ -260,7 +260,7 @@ function uninstall(id: string) {
 <style scoped>
 /* ===== Global ===== */
 .pl {
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   padding: var(--hf-s-5xl) var(--hf-s-2xl) 80px;
   position: relative;

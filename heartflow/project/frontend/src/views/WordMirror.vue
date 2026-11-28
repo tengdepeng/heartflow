@@ -755,7 +755,7 @@ function analyzeWriting() {
 /* ============== 根容器 ============== */
 .wm {
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   overflow: hidden;

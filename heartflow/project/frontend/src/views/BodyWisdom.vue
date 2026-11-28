@@ -463,7 +463,7 @@ function formatTime(iso:string):string {
   --card-bg: var(--card-bg);
   --card-border: rgba(var(--accent-rgb), 0.08);
   position: relative;
-  max-width: 600px;
+  max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   min-height: 100%;
   background: transparent;
