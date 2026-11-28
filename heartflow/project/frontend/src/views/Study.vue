@@ -1304,7 +1304,7 @@ function toggleArchive(note: Note) {
 .tag-cloud-title {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: var(--w2-tag-cloud-title-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-tag-cloud-title-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 
 .tag-cloud-hide {
@@ -1726,7 +1726,7 @@ function toggleArchive(note: Note) {
 .climate-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--w2-climate-empty-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-climate-empty-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 .climate-list {
   list-style: none;
