@@ -254,7 +254,7 @@ function snapGrowth() {
 }
 
 .bap-ring-inner b { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--accent); }
-.bap-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
+.bap-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--accent-text-rgb), 0.85); }
 
 .bap-health-metrics {
   flex: 1;
@@ -274,7 +274,7 @@ function snapGrowth() {
 }
 
 .bap-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--accent); }
-.bap-metric span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
+.bap-metric span { font-size: var(--hf-f-micro); color: rgba(var(--accent-text-rgb), 0.85); }
 
 /* 雷达 */
 .bap-radar {
