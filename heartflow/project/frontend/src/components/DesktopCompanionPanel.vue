@@ -144,7 +144,7 @@ onMounted(() => companion.tickDaily())
 .dcp-kicker {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(var(--text-primary-rgb), 0.42);
+  color: rgba(var(--text-primary-rgb), 0.6); /* W2: 0.42 deep 3.4 -> 0.6; light override unchanged */
 }
 .dcp-title {
   margin: 0;
