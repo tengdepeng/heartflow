@@ -704,7 +704,7 @@ function handleImport(event: Event) {
 
 .tm-import-hint {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--text-primary-rgb), 0.50);
+  color: rgba(var(--text-primary-rgb), 0.6);
   margin: 0 0 var(--hf-s-md);
 }
 
@@ -798,4 +798,5 @@ function handleImport(event: Event) {
   .tm-template-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--hf-s-sm); }
   .tm-template-card { padding: var(--hf-s-md); }
 }
+[data-bg="light"] .tm-import-hint { color: rgba(var(--text-primary-rgb), 0.7); }
 </style>
