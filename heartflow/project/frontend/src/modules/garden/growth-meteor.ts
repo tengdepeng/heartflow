@@ -159,12 +159,14 @@ export interface GrowthMomentum {
   score: number
   label: string
   color: string
+  /** 无数据初始态语义键：文字前景改走 --text-medium 双主题令牌，color 仅用于图表 */
+  tone?: 'neutral'
 }
 
 export function growthMomentum(targets: Goal[], seeds: SeedLike[], habits: HabitLike[]): GrowthMomentum {
   const total = targets.length
   if (total === 0 && seeds.length === 0 && habits.length === 0) {
-    return { score: 0, label: '刚开垦', color: '#6b7280' }
+    return { score: 0, label: '刚开垦', color: '#6b7280', tone: 'neutral' }
   }
 
   // 开花率 40%

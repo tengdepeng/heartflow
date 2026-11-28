@@ -10,9 +10,9 @@
       <span class="ta-block-label">探索势能</span>
       <div class="ta-momentum">
         <div class="ta-score-ring" :style="ringStyle">
-          <span class="ta-score-num" :style="{ color: momentum.color }">{{ momentum.score }}</span>
+          <span class="ta-score-num" :style="{ color: momentum.tone === 'neutral' ? 'var(--text-medium)' : momentum.color }">{{ momentum.score }}</span>
         </div>
-        <span class="ta-score-label" :style="{ color: momentum.color }">{{ momentum.label }}</span>
+        <span class="ta-score-label" :style="{ color: momentum.tone === 'neutral' ? 'var(--text-medium)' : momentum.color }">{{ momentum.label }}</span>
       </div>
     </div>
 

@@ -123,11 +123,13 @@ export interface ExploreMomentum {
   score: number
   label: string
   color: string
+  /** 无数据初始态语义键：文字前景改走 --text-medium 双主题令牌，color 仅用于图表 */
+  tone?: 'neutral'
 }
 
 export function exploreMomentum(places: Place[]): ExploreMomentum {
   if (places.length === 0) {
-    return { score: 0, label: '步履未发', color: '#6b7280' }
+    return { score: 0, label: '步履未发', color: '#6b7280', tone: 'neutral' }
   }
 
   const ov = travelOverview(places)

@@ -23,7 +23,7 @@
           <span class="sm-balance-val">{{ balance.score }}</span>
         </div>
         <div class="sm-balance-info">
-          <span class="sm-balance-label" :style="{ color: balance.color }">{{ balance.label }}</span>
+          <span class="sm-balance-label" :style="{ color: balance.tone === 'neutral' ? 'var(--text-medium)' : balance.color }">{{ balance.label }}</span>
           <p v-for="(s, i) in balance.suggestions" :key="i" class="sm-balance-suggest">{{ s }}</p>
         </div>
       </div>

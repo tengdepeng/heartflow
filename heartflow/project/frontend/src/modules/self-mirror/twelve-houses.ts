@@ -78,6 +78,8 @@ export interface BalanceScore {
   score: number
   label: string
   color: string
+  /** 无数据初始态语义键：文字前景改走 --text-medium 双主题令牌，color 仅用于图表 */
+  tone?: 'neutral'
   suggestions: string[]
 }
 
@@ -87,7 +89,7 @@ export interface BalanceScore {
 export function assessBalance(houses: House[]): BalanceScore {
   const rated = houses.filter(h => h.rating > 0)
   if (rated.length < 3) {
-    return { score: 0, label: '未评估', color: '#6b7280', suggestions: ['至少评估 3 个维度才能计算平衡度'] }
+    return { score: 0, label: '未评估', color: '#6b7280', tone: 'neutral', suggestions: ['至少评估 3 个维度才能计算平衡度'] }
   }
 
   const ratings = rated.map(h => h.rating)
