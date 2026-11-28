@@ -382,10 +382,11 @@ async function handleImportFileChange(event: Event) {
 
 .import-hint {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary);
+  color: var(--w2-import-hint-fg, rgba(232, 224, 216, 0.9));
   margin-top: var(--hf-s-sm);
-  opacity: 0.7;
+  opacity: 1;
 }
+[data-bg="light"] .import-hint { --w2-import-hint-fg: rgba(31, 27, 22, 0.85); }
 
 .file-name {
   font-size: var(--hf-f-xs);

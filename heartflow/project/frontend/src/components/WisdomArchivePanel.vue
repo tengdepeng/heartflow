@@ -180,21 +180,24 @@ function formatDate(iso: string | null): string {
 }
 .wap-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-168-160-104-rgb), 0.55);
+  color: var(--w2-wap-sub-fg, rgba(232, 224, 216, 0.85));
   letter-spacing: 1px;
 }
+[data-bg="light"] .wap-sub { --w2-wap-sub-fg: rgba(62, 52, 40, 0.9); }
 .wap-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.3);
+  color: var(--w2-wap-empty-fg, rgba(232, 224, 216, 0.85));
 }
+[data-bg="light"] .wap-empty { --w2-wap-empty-fg: rgba(59, 54, 43, 0.9); }
 .wap-empty-icon {
   font-size: var(--hf-icon-lg);
-  opacity: 0.5;
+  opacity: 1;
 }
+[data-bg="light"] .wap-empty-icon { opacity: 1; }
 .wap-empty p {
   font-size: var(--hf-f-xs);
   line-height: 1.7;

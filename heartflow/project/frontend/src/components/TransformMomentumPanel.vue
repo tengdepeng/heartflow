@@ -146,7 +146,7 @@ function levelLabel(level: string): string {
 .tmp-sub {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-tmp-sub-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 
 .tmp-empty {

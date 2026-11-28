@@ -504,8 +504,9 @@ function saveRule() {
 .header-kicker {
   position: relative; z-index: var(--hf-z-raised);
   text-align: center; font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3); letter-spacing: 4px; margin-top: var(--hf-s-sm);
+  color: var(--w2-ic-kicker-fg, rgba(var(--accent-text-rgb), 0.85)); letter-spacing: 4px; margin-top: var(--hf-s-sm);
 }
+[data-bg="light"] .header-kicker { --w2-ic-kicker-fg: rgba(32, 20, 123, 0.9); }
 
 .ic-title {
   position: relative; z-index: var(--hf-z-raised);

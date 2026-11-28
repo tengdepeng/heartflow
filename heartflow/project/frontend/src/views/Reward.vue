@@ -1149,7 +1149,7 @@ function fmt(iso: string) {
 .rw-input::placeholder { color: rgba(232,192,96,0.2); }
 .rw-input--num { width: 80px; flex: none; text-align: center; }
 .rw-input--date { flex: none; width: 150px; color-scheme: dark; }
-.rw-date-hint { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.5); white-space: nowrap; }
+.rw-date-hint { font-size: var(--hf-f-xs); color: var(--w2-rw-date-hint-fg, rgba(232, 224, 216, 0.9)); white-space: nowrap; }
 .rw-select { appearance: none; cursor: pointer; }
 .rw-select option { background: #0a0906; color: rgba(var(--text-primary-rgb), 0.85); }
 

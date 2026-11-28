@@ -254,7 +254,7 @@ onMounted(() => {
 .dwp-history-item { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-surface); font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.5); }
 .dwp-history-date { color: rgba(232, 221, 208, 0.6); }
 .dwp-history-type { color: rgba(232, 221, 208, 0.6); }
-.dwp-history-dot { color: rgba(232, 221, 208, 0.3); }
+.dwp-history-dot { color: var(--w2-dwp-history-dot-fg, rgba(232, 224, 216, 0.85)); }
 .dwp-history-dot.done { color: #8a9a7a; }
 
 @media (max-width: 639px) {

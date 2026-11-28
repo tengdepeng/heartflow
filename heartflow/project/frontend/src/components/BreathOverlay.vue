@@ -155,14 +155,14 @@ defineExpose({
   position: absolute;
   bottom: -28px;
   font-size: 0.7rem;
-  color: var(--w2-breath-phase-label-fg, var(--text-muted, rgba(var(--hf-ink-white-rgb), 0.45)));
+  color: var(--w2-breath-phase-label-fg, rgba(232, 224, 216, 0.85));
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: var(--hf-fw-medium);
   white-space: nowrap;
 }
 .breath-phase-label.idle-label {
-  opacity: 0.5;
+  opacity: 1;
 }
 /* idle 状态：整体更淡 */
 .breath-overlay.idle .breath-svg {

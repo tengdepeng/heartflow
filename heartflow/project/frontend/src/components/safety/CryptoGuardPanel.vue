@@ -301,7 +301,7 @@ function fmtTime(iso: string) {
 }
 .cgp-revoke-btn {
   border-color: rgba(231, 76, 60, 0.3);
-  color: #e74c3c;
+  color: var(--w2-cgp-revoke-fg, rgba(255, 120, 90, 0.95));
 }
 .cgp-test {
   display: flex;

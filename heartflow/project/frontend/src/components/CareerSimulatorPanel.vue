@@ -257,7 +257,7 @@ const scoreRing = computed(() => {
 .csp-scn-name { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 /* W2 第46批：alpha 0.5 ⇒ 深底 4.12（差 0.38）；提到 0.65（实测 6.03）。浅底已有覆写 ⇒ 零变化。 */
 .csp-scn-desc { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.65); line-height: 1.5; }
-.csp-scn-type { font-size: var(--hf-f-micro); color: var(--scn-color, #8a9a7a); font-style: normal; }
+.csp-scn-type { font-size: var(--hf-f-micro); color: var(--w2-csp-scn-type-fg, rgba(232, 224, 216, 0.9)); font-style: normal; }
 
 .csp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); margin: var(--hf-s-sm) 0 0; }
 

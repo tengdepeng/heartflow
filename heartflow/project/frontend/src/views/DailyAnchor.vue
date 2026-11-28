@@ -1096,14 +1096,14 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--accent-text, #d4a574);
-  opacity: 0.45;
+  opacity: 0.85;
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.2);
   animation: diamondPulse 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes diamondPulse {
-  0%, 100% { opacity: 0.45; text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.2); }
-  50% { opacity: 0.7; text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.35); }
+  0%, 100% { opacity: 0.85; text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.2); }
+  50% { opacity: 1; text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.35); }
 }
 
 .anchor-room-header :deep(.rh-kicker) {
@@ -1292,7 +1292,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .pool-hint {
   font-size: var(--hf-f-xs);
-  color: var(--w2-pool-hint-fg, rgba(var(--accent-text-rgb), 0.18));
+  color: var(--w2-pool-hint-fg, rgba(var(--accent-text-rgb), 0.85));
   font-style: italic;
   text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.04);
 }

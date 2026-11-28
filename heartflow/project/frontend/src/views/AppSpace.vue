@@ -655,7 +655,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 }
 
 .as-attn-card--off {
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .as-attn-off-desc {
