@@ -776,7 +776,7 @@ section h3 {
 
 .asm-room-body p {
   font-size: var(--hf-f-xs);
-  opacity: 0.5;
+  opacity: 0.85;
   margin: var(--hf-s-xxs) 0 0;
   color: var(--text-medium);
 }
