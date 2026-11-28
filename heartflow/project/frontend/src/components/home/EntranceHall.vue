@@ -417,7 +417,7 @@ onUnmounted(() => {
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--accent-text);
-  opacity: 0.4;
+  opacity: 0.85;
 }
 
 .entrance-title {

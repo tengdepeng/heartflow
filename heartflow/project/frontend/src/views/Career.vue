@@ -1281,7 +1281,7 @@ const skillSummary = computed(() => {
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--career-accent, #8a9a7a);
-  opacity: 0.4;
+  opacity: 0.85;
 }
 
 .career-room-header :deep(.rh-title) {
