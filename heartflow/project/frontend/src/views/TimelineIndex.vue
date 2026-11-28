@@ -527,7 +527,7 @@ function percentage(count: number, total: number): number {
 .gov-active .ti-gov-num { color: var(--success); }
 .gov-archived .ti-gov-num { color: var(--accent); }
 .gov-released .ti-gov-num { color: var(--warning); }
-.gov-deleted .ti-gov-num { color: rgba(var(--accent-rgb), 0.3); }
+.gov-deleted .ti-gov-num { color: rgba(var(--accent-text-rgb), 0.9); }
 
 /* ---- 缓存信息 ---- */
 .ti-cache-info {

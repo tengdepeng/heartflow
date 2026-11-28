@@ -156,7 +156,7 @@ refresh()
 .aap-type-label { width: 64px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.65); }
 .aap-type-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }
 .aap-type-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-3xl) var(--hf-ease-spring); background: linear-gradient(90deg, hsl(218 48% 58%), hsl(252 48% 55%)); }
-.aap-type-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.5); }
+.aap-type-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.6); }
 
 .aap-pairs { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .aap-pair { display: flex; align-items: center; gap: var(--hf-s-sm); }
@@ -171,4 +171,8 @@ refresh()
 .aap-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .aap-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.6); }
 .aap-insights li::before { content: 'Â· '; color: rgba(var(--accent-rgb), 0.85); }
+
+/* W2: aap-type-count failed both themes (deep 4.2/light 2.99).
+   Deep alpha 0.5’0.6; light override deep-cool ink 0.9. */
+[data-bg='light'] .aap-type-count { color: rgba(46, 38, 64, 0.9); }
 </style>
