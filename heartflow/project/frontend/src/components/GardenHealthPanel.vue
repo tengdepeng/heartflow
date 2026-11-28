@@ -165,7 +165,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
 }
 .ghp-metric-label {
   font-size: var(--hf-f-xs);
-  color: var(--card-bg);
+  color: rgba(255, 255, 255, 0.8);
 }
 .ghp-metric-sub {
   font-size: var(--hf-f-xs);

@@ -1001,7 +1001,7 @@ function strikeAnvil() {
   border: 1px solid rgba(196,138,106,0.08);
 }
 .sc-stat-value { display: block; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--sc-accent); }
-.sc-stat-label { display: block; font-size: var(--hf-f-xs); color: rgba(196,138,106,0.62); margin-top: var(--hf-s-xs); }
+.sc-stat-label { display: block; font-size: var(--hf-f-xs); color: rgba(196,138,106,0.85); margin-top: var(--hf-s-xs); }
 
 /* ---- Section label ---- */
 .sc-section-label {
@@ -1442,4 +1442,8 @@ function strikeAnvil() {
   .sc-severity-filter { justify-content: center; flex-wrap: wrap; }
   .sc-anvil-wrap { width: 120px; height: 60px; }
 }
+
+/* W2: sc-stat-label clay alpha 0.62 fails on both themes (deep 3.19/light 1.73).
+   Deep alpha raised to 0.85; light keeps deep-ink 0.9 (zero regression on other classes). */
+[data-bg='light'] .sc-stat-label { color: rgba(62, 52, 40, 0.9); }
 </style>
