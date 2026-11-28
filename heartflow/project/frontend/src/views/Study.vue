@@ -1360,7 +1360,7 @@ function toggleArchive(note: Note) {
 
 .tag-cloud-empty {
   font-size: var(--hf-f-xs);
-  color: var(--w2-tag-cloud-empty-fg, rgba(var(--accent-text-rgb), 0.3));
+  color: var(--w2-tag-cloud-empty-fg, rgba(var(--accent-text-rgb), 0.85)); /* W2: deep fallback 0.3 1.71 -> 0.85; light var override unchanged */
   margin: 0;
 }
 

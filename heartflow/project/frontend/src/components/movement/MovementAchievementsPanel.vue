@@ -563,7 +563,7 @@ function createPlan() {
 }
 .map2-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.3);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.85); /* W2: deep 0.3 1.72 -> 0.85; light override below unchanged */
 }
 
 /* W2 movement 浅底对比度：深底 base 原样不动，浅底低 α 淡金 → 深紫 rgba(32,20,123,0.9) */

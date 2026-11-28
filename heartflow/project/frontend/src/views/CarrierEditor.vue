@@ -654,10 +654,11 @@ onMounted(() => {
   left: 50%;
   transform: translateX(-50%);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.85); /* W2: deep 0.3 1.65 -> 0.85; light override added below */
   letter-spacing: 1px;
   white-space: nowrap;
 }
+[data-bg="light"] .ce-preview-label { color: rgba(32, 20, 123, 0.9); } /* W2: light 0.3 1.88 -> 0.9 */
 
 .ce-preview-shape-label {
   font-size: var(--hf-f-xs);
