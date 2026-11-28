@@ -5,7 +5,7 @@
 // 与 check-page-data.mjs 互补：通用探针靠「新增按钮关键词」找入口，
 // 会把 toggle / 预设 / 生词本 / 加密保险库 / 记录归档等页面误记 SKIP。
 // 本脚本对这类页面逐页走真实写入链路，验证「写入 → 落盘 → 刷新后仍在」。
-// 13 个稳定用例。home-replica（示例清单）因 WebGL 场景挂载时序在共享 browser 下
+// 16 个稳定用例。home-replica（示例清单）因 WebGL 场景挂载时序在共享 browser 下
 // 写入结果不稳定，未纳入门禁（其闭环已由 audit/_remaining_probe5.mjs 单独实证）。
 //
 // 前置：npm run dev -- --port 1001（另一终端）
@@ -156,14 +156,15 @@ def('world-life', async (page, errs) => {
 })
 def('plugins', async (page, errs) => {
   await page.goto(ORIGIN + '/#/plugins', { waitUntil: 'load' }); await page.waitForTimeout(1400)
-  const btn = page.locator('button.pl-btn-toggle').first()
-  if (!(await btn.count())) return report('plugins', false, '无插件可切换', errs)
-  const before = await raw(page), was = await btn.innerText()
+  // CORE_PLUGINS 全为 official ⇒ 第三方启用按钮恒不渲染；真实写入入口是官方卡片的权限开关 perm-switch
+  const btn = page.locator('button.perm-switch').first()
+  if (!(await btn.count())) return report('plugins', false, '无权限开关可切换', errs)
+  const before = await raw(page), was = await btn.getAttribute('aria-checked')
   await btn.click(); await page.waitForTimeout(900)
-  const after = await raw(page), now = await btn.innerText()
+  const after = await raw(page), now = await btn.getAttribute('aria-checked')
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1400)
-  const reload = await page.locator('button.pl-btn-toggle').first().innerText()
-  return report('plugins', before !== after && now !== was && reload === now, `was=${was} now=${now} reload=${reload} changed=${before !== after}`, errs)
+  const reload = await page.locator('button.perm-switch').first().getAttribute('aria-checked')
+  return report('plugins', before !== after && now !== was && reload === now, `aria ${was}→${now} reload=${reload} changed=${before !== after}`, errs)
 })
 def('settings', async (page, errs) => {
   await page.goto(ORIGIN + '/#/settings', { waitUntil: 'load' }); await page.waitForTimeout(1600)
@@ -242,6 +243,76 @@ def('output', async (page, errs, t) => {
   await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1500)
   const status2 = await statusOf(), d2 = await domHit(page, t)
   return report('output', d1 && status === 'archived' && status2 === 'archived', `d1=${d1} archived=${archived} status=${status} status2=${status2} d2=${d2}`, errs)
+})
+
+// ---- 注入型：数据流出日志 / 镜我对话 / 关联图谱（只读聚合） ----
+def('data-outflow', async (page, errs, t) => {
+  await page.goto(ORIGIN + '/#/data-outflow', { waitUntil: 'load' }); await page.waitForTimeout(1200)
+  const token = t + 'DO', now = new Date().toISOString()
+  await page.evaluate(({ token, now }) => {
+    const r = localStorage.getItem('heartflow:storage')
+    const s = r ? JSON.parse(r) : { version: 10, kvStore: {} }
+    s.kvStore = s.kvStore || {}
+    s.kvStore['hf:guard_outflow_logs'] = [{
+      id: 'qa_do_' + Date.now(), at: now, channel: 'export',
+      channelLabel: '本地文件', target: '本地导出', summary: token,
+    }]
+    localStorage.setItem('heartflow:storage', JSON.stringify(s))
+  }, { token, now })
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1200)
+  const d1 = await page.locator('.dov-summary').filter({ hasText: token }).count()
+  const kvBefore = await kvVal(page, 'hf:guard_outflow_logs')
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1200)
+  const d2 = await page.locator('.dov-summary').filter({ hasText: token }).count()
+  const clearBtn = page.locator('button.dov-clear')
+  if (await clearBtn.isEnabled()) { await clearBtn.click(); await page.waitForTimeout(900) }
+  const kvAfter = await kvVal(page, 'hf:guard_outflow_logs')
+  const cleared = await page.locator('.dov-summary').filter({ hasText: token }).count() === 0
+  return report('data-outflow', d1 > 0 && d2 > 0 && Array.isArray(kvBefore) && kvBefore.length > 0 && Array.isArray(kvAfter) && kvAfter.length === 0 && cleared,
+    `d1=${d1} d2=${d2} kvBefore=${kvBefore?.length} kvAfter=${kvAfter?.length} cleared=${cleared}`, errs)
+})
+
+def('mirror-self', async (page, errs, t) => {
+  await page.goto(ORIGIN + '/#/mirror-self', { waitUntil: 'load' }); await page.waitForTimeout(1500)
+  const token = t + 'MS', now = Date.now()
+  await page.evaluate(({ token, now }) => {
+    const r = localStorage.getItem('heartflow:storage')
+    const s = r ? JSON.parse(r) : { version: 10, kvStore: {} }
+    s.kvStore = s.kvStore || {}
+    s.kvStore['hf:mirror_sessions'] = [{
+      id: 'qa_ms_' + now, title: token,
+      entries: [{ id: 'qa_e_' + now, role: 'user', text: token, timestamp: now }],
+      createdAt: new Date(now).toISOString(), lastActiveAt: new Date(now).toISOString(),
+      tags: [], primaryIntents: ['reflect'], archived: false, summary: token,
+    }]
+    localStorage.setItem('heartflow:storage', JSON.stringify(s))
+  }, { token, now })
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1500)
+  const d1 = await page.locator('.msr-reflect-text').filter({ hasText: token }).count()
+  const kv = await kvVal(page, 'hf:mirror_sessions')
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1500)
+  const d2 = await page.locator('.msr-reflect-text').filter({ hasText: token }).count()
+  return report('mirror-self', d1 > 0 && d2 > 0 && Array.isArray(kv) && kv.length > 0,
+    `d1=${d1} d2=${d2} kv=${kv?.length}`, errs)
+})
+
+def('association-graph', async (page, errs, t) => {
+  await page.goto(ORIGIN + '/#/association-graph', { waitUntil: 'load' }); await page.waitForTimeout(1500)
+  const before = await page.locator('.ag-node-label').allTextContents().catch(() => [])
+  await page.evaluate((token) => {
+    const r = localStorage.getItem('heartflow:storage')
+    const s = r ? JSON.parse(r) : { version: 10, kvStore: {} }
+    s.notes = s.notes || []
+    const id = 'qa_ag_' + Date.now()
+    s.notes.push({ id, title: token, content: '探针验证聚合渲染', tags: ['hfqa'], createdAt: Date.now(), updatedAt: Date.now() })
+    localStorage.setItem('heartflow:storage', JSON.stringify(s))
+  }, t)
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1500)
+  const after = await page.locator('.ag-node-label').allTextContents().catch(() => [])
+  // 图谱 label 会截断（如 'HFQAxxxx…'），用前缀匹配
+  const hit = after.filter((x) => x && x.includes('HFQA')).length
+  return report('association-graph', hit > 0 && after.length > before.length,
+    `nodes ${before.length}→${after.length} hit=${hit}`, errs)
 })
 
 // ---- 执行 ----
