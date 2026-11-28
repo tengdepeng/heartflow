@@ -119,7 +119,7 @@ refresh()
 }
 .gmp-head { margin-bottom: var(--hf-s-md); }
 .gmp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); display: block; }
-.gmp-sub { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5); }
+.gmp-sub { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.85); }
 
 /* ---- 势能圆环 + 指标 ---- */
 .gmp-hero { display: flex; align-items: center; gap: var(--hf-s-lg); margin-bottom: var(--hf-s-md); }

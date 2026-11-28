@@ -237,7 +237,7 @@ onMounted(() => {
   border: 1px solid rgba(200, 180, 160, 0.12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.85);
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -326,7 +326,7 @@ onMounted(() => {
 }
 .dfa-knock-time {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.85);
   letter-spacing: 0.5px;
 }
 
@@ -575,4 +575,6 @@ onMounted(() => {
 }
 /* W2 E•dingyin-act-summary –¨ ±0.45 ‹E• Ò ñ¨ */
 [data-bg="light"] .dingyin-act-summary { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .dingyin-back-btn,
+[data-bg="light"] .dfa-knock-time { color: rgba(59, 51, 43, 0.9); }
 </style>
