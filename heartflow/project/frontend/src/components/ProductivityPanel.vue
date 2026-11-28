@@ -198,7 +198,7 @@ onMounted(() => worklog.load())
 .pp-empty {
   text-align: center;
   padding: var(--hf-s-3xl) var(--hf-s-lg);
-  color: rgba(232, 182, 76, 0.35);
+  color: rgba(232, 182, 76, 0.75);
 }
 .pp-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
 .pp-empty p { font-size: var(--hf-f-xs); }

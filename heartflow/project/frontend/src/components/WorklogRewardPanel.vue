@@ -171,7 +171,7 @@ watch(() => reward.records.value, () => {
 .wrp-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .wrp-stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(232, 192, 96, 0.05); }
 .wrp-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #e8c060; font-variant-numeric: tabular-nums; }
-.wrp-stat span { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.4); }
+.wrp-stat span { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.6); }
 
 .wrp-block-label { font-size: var(--hf-f-micro); color: var(--w2-wrp-block-label-fg, rgba(255, 246, 224, 0.75)); letter-spacing: 1px; }
 

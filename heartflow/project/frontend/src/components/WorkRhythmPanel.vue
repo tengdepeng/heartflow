@@ -176,7 +176,7 @@ onMounted(() => worklog.load())
 [data-bg="light"] .wrh-sub { color: rgba(62, 52, 40, 0.9); } /* 金 α0.5 浅底 1.34→8.66 */
 [data-bg="light"] .wrh-empty p { color: rgba(62, 52, 40, 0.9); } /* 金 α0.35 浅底 1.22→8.66 */
 
-.wrh-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(232, 182, 76, 0.35); }
+.wrh-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(232, 182, 76, 0.75); }
 .wrh-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
 .wrh-empty p { font-size: var(--hf-f-xs); }
 
