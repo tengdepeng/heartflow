@@ -249,7 +249,7 @@ onMounted(() => {
 }
 .brp-btn:hover:not(:disabled) { background: rgba(138, 122, 106, 0.18); border-color: rgba(138, 122, 106, 0.45); }
 .brp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.brp-hint { font-size: var(--hf-f-micro); color: var(--w2-brp-hint-fg, rgba(255, 246, 230, 0.4)); }
+.brp-hint { font-size: var(--hf-f-micro); color: var(--w2-brp-hint-fg, rgba(255, 246, 230, 0.85)); }
 .brp-empty { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-xs); color: var(--w2-brp-empty-fg, rgba(255, 246, 230, 0.6)); text-align: center; padding: var(--hf-s-lg) 0; } /* W2: deep fallback 0.45 4.29 -> 0.6; light var override unchanged */
 .brp-block-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.45); letter-spacing: 1px; }
 

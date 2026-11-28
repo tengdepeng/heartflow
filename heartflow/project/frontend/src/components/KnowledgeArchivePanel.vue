@@ -116,7 +116,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-azure-122-138-184-rgb), 0.55);
+  color: rgba(var(--hf-ink-azure-122-138-184-rgb), 1);
   letter-spacing: 1px;
 }
 .kap-empty {

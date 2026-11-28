@@ -441,8 +441,8 @@ watch(() => timer.isCompleted, (done) => {
   font-size: var(--hf-f-xs);
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--text-secondary);
-  opacity: 0.3;
+  color: var(--w2-home-focus-kicker-fg, rgba(232, 224, 216, 0.9));
+  opacity: 1;
   margin: 0;
 }
 
@@ -523,7 +523,7 @@ watch(() => timer.isCompleted, (done) => {
 .focus-orb :deep(.bead-time) {
   font-size: var(--hf-f-7xl);
   /* 暖琥珀玻璃上的深褐（原冷蓝 #26324a），跟随主题 */
-  color: #2a1c08;
+  color: var(--w2-home-bead-time-fg, rgba(255, 246, 230, 0.95));
   opacity: 1;
   text-shadow: 0 1px 3px rgba(255, 240, 210, 0.6), 0 0 16px rgba(var(--accent-rgb), 0.3);
 }
@@ -726,4 +726,8 @@ watch(() => timer.isCompleted, (done) => {
 
   .moonlight-hills { height: 30vh; min-height: 160px; opacity: 0.8; }
 }
+
+/* W2 group-A: deep base uses bright ink; light mode keeps its measured dark values. */
+[data-bg="light"] .focus-kicker { --w2-home-focus-kicker-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .focus-orb { --w2-home-bead-time-fg: #2a1c08; }
 </style>

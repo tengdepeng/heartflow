@@ -159,7 +159,7 @@ refresh()
 
 .cvp-empty { padding: var(--hf-s-sm) 0 var(--hf-s-xs); }
 .cvp-empty-title { font-size: var(--hf-f-sm); color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.7); margin: 0 0 var(--hf-s-xs); }
-.cvp-empty-desc { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.45); margin: 0; }
+.cvp-empty-desc { font-size: var(--hf-f-xs); line-height: 1.7; color: var(--w2-cvp-empty-desc-fg, rgba(var(--hf-ink-cool-226-220-240-rgb), 0.85)); margin: 0; }
 
 .cvp-status { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .cvp-status-cell {
@@ -194,4 +194,7 @@ refresh()
 .cvp-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .cvp-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-cool-226-220-240-rgb), 0.6); }
 .cvp-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.85); }
+
+/* W2 group-A: light-mode empty desc must stay dark ink (measured light base rgb(252,251,249)). */
+[data-bg="light"] .cvp-empty-desc { --w2-cvp-empty-desc-fg: rgba(31, 27, 22, 0.9); }
 </style>

@@ -162,5 +162,8 @@ onMounted(() => { tick.value++ })
 .rlp-recent-title { font-size: var(--hf-f-sm); color: var(--text-high); }
 .rlp-recent-note { font-size: var(--hf-f-xs); color: var(--text-secondary); font-style: italic; }
 .rlp-recent-meta { flex-shrink: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); }
-.rlp-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); opacity: 0.8; }
+.rlp-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); opacity: var(--w2-rlp-empty-op, 1); }
+
+/* W2 group-A: deep base drops the 0.8 opacity dilution; keep measured light value. */
+[data-bg="light"] .rlp-empty { --w2-rlp-empty-op: 0.8; }
 </style>

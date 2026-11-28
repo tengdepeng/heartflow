@@ -143,7 +143,7 @@ function collectAll(): void {
 .cdp-card { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--hf-overlay-white-11); border: 1px solid rgba(138, 154, 122, 0.25); }
 .cdp-input-row { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .cdp-input { flex: 1; min-width: 200px; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(138, 154, 122, 0.35); background: var(--hf-white); font-size: 0.84rem; color: var(--text, #2b2b35); }
-.cdp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(138, 154, 122, 0.4); border-radius: var(--hf-r-sm); background: rgba(138, 154, 122, 0.14); color: var(--text, #2b2b35); font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+.cdp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(138, 154, 122, 0.4); border-radius: var(--hf-r-sm); background: rgba(138, 154, 122, 0.14); color: var(--w2-cdp-btn-fg, #14141c); font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
 .cdp-btn--primary { background: #8a9a7a; color: var(--hf-white); }
 .cdp-btn:disabled { opacity: 0.4; cursor: default; }
 
@@ -181,4 +181,5 @@ function collectAll(): void {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .cdp-badge { --w2-cdp-badge-fg: #5a6647; }
+[data-bg="light"] .cdp-btn { --w2-cdp-btn-fg: #2b2b35; } /* keep measured light value; deep base darkens for sage card */
 </style>

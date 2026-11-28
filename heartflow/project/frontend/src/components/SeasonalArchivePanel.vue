@@ -121,7 +121,7 @@ function formatDate(iso: string | null): string {
 }
 .sap-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 .sap-empty {

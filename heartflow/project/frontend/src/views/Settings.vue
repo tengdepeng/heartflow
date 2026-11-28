@@ -2681,9 +2681,9 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 .bg-meta {
   font-size: var(--hf-f-xs);
-  color: var(--w2-bg-meta-fg, var(--text-muted, rgba(var(--text-primary-rgb), 0.44)));
+  color: var(--w2-bg-meta-fg, rgba(232, 232, 237, 0.85));
   margin: 0;
-  opacity: 0.7;
+  opacity: var(--w2-bg-meta-op, 1);
 }
 
 .bg-success {
@@ -3034,7 +3034,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .bg-meta { --w2-bg-meta-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .bg-meta { --w2-bg-meta-fg: rgba(31, 27, 22, 0.9); --w2-bg-meta-op: 0.7; }
 
 
 /* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。

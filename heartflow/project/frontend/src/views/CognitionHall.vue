@@ -1168,9 +1168,9 @@ section h3 {
   font-family: inherit;
   text-align: left;
 }
-.crc-icon { font-size: var(--hf-icon-micro); color: var(--crc-src, inherit); }
+.crc-icon { font-size: var(--hf-icon-micro); color: var(--w2-crc-icon-fg, rgba(232, 224, 216, 0.9)); }
 .crc-label { flex: 1; font-size: var(--hf-f-sm); color: var(--cog-text); font-weight: var(--hf-fw-medium); }
-.crc-level { font-size: var(--hf-f-xs); opacity: 0.85; color: var(--crc-src, inherit); }
+.crc-level { font-size: var(--hf-f-xs); opacity: 0.85; color: var(--w2-crc-level-fg, rgba(232, 224, 216, 0.9)); }
 .crc-caret { font-size: var(--hf-f-xs); opacity: 0.8; color: var(--cog-text-muted); } /* W2: 0.4 deep glyph 1.74->3.48 (need 3); light override 0.9 unchanged */
 .crc-steps { list-style: none; margin: 0; padding: var(--hf-s-xs) var(--hf-s-md) var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .crc-step { display: flex; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); line-height: 1.6; color: var(--cog-text-secondary); }

@@ -362,9 +362,9 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 }
 
 .header-section { text-align: center; }
-.header-ornament { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-sm); opacity: 0.7; }
+.header-ornament { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-sm); opacity: 1; }
 .orn-line { width: 46px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent, #d4a574), transparent); }
-.orn-diamond { color: var(--accent, #d4a574); font-size: var(--hf-f-xs); }
+.orn-diamond { color: var(--accent-text, #d4a574); font-size: var(--hf-f-xs); }
 .header-kicker { display: block; margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); letter-spacing: 3px; opacity: 0.5; }
 .header-title { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-4xl); font-weight: var(--hf-fw-semibold); letter-spacing: 2px; }
 .header-sub { margin: var(--hf-s-sm) auto 0; max-width: 560px; font-size: var(--hf-f-sm); line-height: 1.7; opacity: 0.55; }
