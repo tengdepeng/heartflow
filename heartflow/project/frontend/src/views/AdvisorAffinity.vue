@@ -279,17 +279,11 @@ function tierBadgeStyle(index: number): Record<string, string> {
     'rgba(200,160,80,0.35)',  // 知己
     'rgba(220,180,60,0.4)',   // 羁绊
   ]
-  const textColors = [
-    'rgba(255,255,255,0.4)',
-    'rgba(255,255,255,0.5)',
-    'rgba(255,255,255,0.6)',
-    'rgba(200,180,255,0.8)',
-    'rgba(255,220,120,0.9)',
-    'rgba(255,200,80,1)',
-  ]
+  // W2: foreground decoupled to theme-aware CSS vars (deep/light flip in .af root)
+  const idx = index >= 0 && index < colors.length ? index : 0
   return {
-    background: colors[index] ?? colors[0],
-    color: textColors[index] ?? textColors[0],
+    background: colors[idx],
+    color: `var(--af-tier-fg-${idx})`,
   }
 }
 
@@ -318,6 +312,24 @@ function progressStyle(affinity: number): Record<string, string> {
 /* ================================
    Warm Amber Theme — AdvisorAffinity
    ================================ */
+
+/* W2: tier foreground tokens - deep default, light override below */
+.af {
+  --af-tier-fg-0: rgba(255,255,255,0.9);
+  --af-tier-fg-1: rgba(255,255,255,0.9);
+  --af-tier-fg-2: rgba(220,205,255,0.9);
+  --af-tier-fg-3: rgba(220,205,255,0.9);
+  --af-tier-fg-4: rgba(255,220,140,0.9);
+  --af-tier-fg-5: rgba(255,210,120,0.9);
+}
+[data-bg="light"] .af {
+  --af-tier-fg-0: rgba(31,27,22,0.85);
+  --af-tier-fg-1: rgba(31,27,22,0.85);
+  --af-tier-fg-2: rgba(46,38,64,0.85);
+  --af-tier-fg-3: rgba(46,38,64,0.85);
+  --af-tier-fg-4: rgba(100,66,10,0.9);
+  --af-tier-fg-5: rgba(100,66,10,0.9);
+}
 
 /* ---- Page container ---- */
 .af {
@@ -594,9 +606,10 @@ function progressStyle(affinity: number): Record<string, string> {
   transform: translateY(-2px);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
-.af-dist-seg.af-dist-empty { opacity: 0.4; }
+/* W2: no opacity dilution - empty seg distinguished by count label absence + tier bg */
+.af-dist-seg.af-dist-empty { opacity: 1; }
 .af-dist-n { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); }
-.af-dist-label { font-size: var(--hf-f-micro); letter-spacing: 1px; opacity: 0.85; }
+.af-dist-label { font-size: var(--hf-f-micro); letter-spacing: 1px; opacity: 1; }
 
 /* ---- INCR-443：每卡旅程元数据 ---- */
 .af-card-meta-row {
