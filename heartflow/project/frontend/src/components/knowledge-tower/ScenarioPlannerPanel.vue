@@ -376,7 +376,7 @@ onMounted(() => {
 }
 .scp-stat span {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 .scp-stat--hot b {
   color: var(--warning);
@@ -408,7 +408,7 @@ onMounted(() => {
 .scp-empty p {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 .scp-create {
   display: flex;

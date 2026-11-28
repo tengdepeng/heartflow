@@ -145,7 +145,7 @@ function linkSuggestion(targetId: string) {
 .ksp-empty p {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 .ksp-pick {
   display: flex;

@@ -125,7 +125,7 @@ const empty = computed(() => props.nodes.length === 0)
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.3);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.6);
 }
 .kap-empty-icon {
   font-size: var(--hf-icon-lg);
