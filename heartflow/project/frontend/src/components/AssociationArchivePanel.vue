@@ -173,6 +173,6 @@ refresh()
 .aap-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.85); }
 
 /* W2: aap-type-count failed both themes (deep 4.2/light 2.99).
-   Deep alpha 0.5�0.6; light override deep-cool ink 0.9. */
+   Deep alpha 0.5→0.6; light override deep-cool ink 0.9. */
 [data-bg='light'] .aap-type-count { color: rgba(46, 38, 64, 0.9); }
 </style>
