@@ -270,5 +270,16 @@ onMounted(() => {
 [data-bg="light"] .dwp-history-date,
 [data-bg="light"] .dwp-history-type,
 [data-bg="light"] .dwp-history-dot:not(.done) { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .dwp-pack-type { color: #1a4fb0; }
+/* dwp-pack-type 原为内联 :style color，改传 --dwp-pack-src；深底 fallback 取 typeColor 原值。 */
+[data-bg="light"] .dwp-pack-type { --w2-dwp-pack-type-fg: #1a4fb0; }
+[data-bg="light"] .dwp-theme-desc,
+[data-bg="light"] .dwp-theme-col-label,
+[data-bg="light"] .dwp-writing-prompt,
+[data-bg="light"] .dwp-def,
+[data-bg="light"] .dwp-example,
+[data-bg="light"] .dwp-fun,
+[data-bg="light"] .dwp-personal-def,
+[data-bg="light"] .dwp-personal-reason,
+[data-bg="light"] .dwp-empty p,
+[data-bg="light"] .dwp-history-item { color: rgba(62, 52, 40, 0.9); }
 </style>
