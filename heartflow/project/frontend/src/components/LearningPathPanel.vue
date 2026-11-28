@@ -254,7 +254,7 @@ onMounted(() => {
 .lpp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .lpp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .lpp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.lpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.lpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.53 on deep -> accent-text-rgb; light unchanged */
 .lpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); white-space: nowrap; }
 
 .lpp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
@@ -343,7 +343,7 @@ onMounted(() => {
   line-height: 1;
 }
 .lpp-chip-x:hover { color: rgba(232, 221, 208, 0.85); }
-.lpp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); margin: 0; }
+.lpp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); margin: 0; } /* W2: 0.35 deep 2.72 -> 0.6; light override 0.9 unchanged */
 /* 浅底：暖墨 0.35 仅 1.09 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
 [data-bg="light"] .lpp-hint { color: rgba(62, 52, 40, 0.9); }
 

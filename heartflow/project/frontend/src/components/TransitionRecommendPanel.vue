@@ -193,7 +193,7 @@ function gapTitle(g: SkillGapDetail): string {
 }
 .trp-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .trp-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(138, 154, 122, 0.85); }
-.trp-sub { font-size: var(--hf-f-xs); opacity: 0.5; }
+.trp-sub { font-size: var(--hf-f-xs); opacity: 0.6; } /* W2: 0.5 deep 4.35 -> 0.6; light override 0.85 unchanged */
 
 .trp-console { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .trp-role {
