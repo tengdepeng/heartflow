@@ -181,7 +181,7 @@ function onRemove(id: string): void {
 .iv-stat b { font-size: var(--hf-f-md); color: #e8c060; }
 .iv-stat.iv-pos b { color: #8aca70; }
 .iv-stat.iv-neg b { color: #c46a5a; }
-.iv-tally { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #6b7563; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
+.iv-tally { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #8a9a7a; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
 .iv-win { color: #8aca70; }
 .iv-loss { color: #e88a76; }
 /* W2 reward A 类：深底卡文字提亮，深底 base 不动。

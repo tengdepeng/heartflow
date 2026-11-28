@@ -343,7 +343,8 @@ onMounted(() => { evaluate() })
 .sr-stat-label { font-size: 0.72rem; color: var(--text-bright); letter-spacing: 0.08em; }
 
 .sr-new-entry { margin-bottom: 2rem; }
-.sr-toggle-btn { display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; padding: 0.6rem 1.4rem; background: rgba(232,192,96,0.08); border: 1px solid rgba(232,192,96,0.25); border-radius: var(--hf-r-pill); color: var(--accent, #d4a574); font-size: 0.88rem; cursor: pointer; transition: all var(--hf-motion-md); }
+.sr-toggle-btn { display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; padding: 0.6rem 1.4rem; background: rgba(232,192,96,0.08); border: 1px solid rgba(232,192,96,0.25); border-radius: var(--hf-r-pill); color: #b4aafa; font-size: 0.88rem; cursor: pointer; transition: all var(--hf-motion-md); }
+[data-bg="light"] .sr-toggle-btn { color: #8a6d2f; } /* W2: keep light-surface accent contrast */
 .sr-toggle-btn:hover { background: rgba(232,192,96,0.15); border-color: rgba(232,192,96,0.45); }
 .sr-toggle-icon { font-size: 1.1rem; line-height: 1; }
 

@@ -87,7 +87,7 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
   margin: 6px 0 0;
   font-size: 12.5px;
   line-height: 1.6;
-  color: var(--hf-text-secondary, #a8a8a8);
+  color: var(--hf-text-secondary, #d0d0d0);
 }
 [data-bg="light"] .almanac-display-desc,
 [data-bg="light"] .almanac-display-desc strong { color: rgba(62, 52, 40, 0.9); } /* 浅灰 2.07/灰 3.64→7.96 */
@@ -125,6 +125,7 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
   line-height: 1.6;
   color: var(--hf-text-tertiary, #7c7c7c);
 }
+.almanac-display-hint strong { color: #d0d0d0; } /* W2: deep 4.32 -> 10.78; light override below wins */
 [data-bg="light"] .almanac-display-hint,
 [data-bg="light"] .almanac-display-hint strong { color: rgba(62, 52, 40, 0.9); } /* 灰 3.64→7.96（含 strong 内嵌） */
 /* W2 第46批：.almanac-display-toggle__hint 浅底改用深灰 rgb(90,90,90)（实测 6.00）；

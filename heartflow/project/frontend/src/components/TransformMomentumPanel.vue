@@ -160,7 +160,7 @@ function levelLabel(level: string): string {
 }
 .tmp-empty p {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.35);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.6);
 }
 
 .tmp-card {

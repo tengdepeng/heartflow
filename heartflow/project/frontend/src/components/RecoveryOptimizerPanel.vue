@@ -168,7 +168,7 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
 .rop-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .rop-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #e8b64c; letter-spacing: 1px; }
 .rop-sub { font-size: var(--hf-f-xs); color: rgba(232, 182, 76, 0.75); } /* W2: 0.5 deep 3.29 -> 0.75; light override below */
-.rop-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(232, 182, 76, 0.35); }
+.rop-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(232, 182, 76, 0.75); }
 .rop-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
 .rop-empty p { font-size: var(--hf-f-xs); }
 
