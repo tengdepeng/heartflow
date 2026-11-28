@@ -193,7 +193,7 @@ onMounted(() => {
 .dwp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .dwp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .dwp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.dwp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.dwp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.53 on deep -> accent-text-rgb; light unchanged */
 .dwp-refresh { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); color: var(--accent, #d4a574); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .dwp-refresh:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }
 .dwp-refresh:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -211,7 +211,7 @@ onMounted(() => {
 .dwp-def { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.7); }
 .dwp-example { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.55); margin: var(--hf-s-sm) 0; line-height: 1.6; }
 .dwp-etym { display: flex; gap: var(--hf-s-sm); align-items: baseline; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin-bottom: var(--hf-s-sm); }
-.dwp-etym-label { color: rgba(var(--accent-rgb), 0.85); flex-shrink: 0; }
+.dwp-etym-label { color: rgba(var(--accent-text-rgb), 0.85); flex-shrink: 0; } /* W2: accent-rgb -> accent-text-rgb */
 .dwp-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .dwp-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-text-rgb), 0.85); }
 .dwp-fun { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; line-height: 1.6; }

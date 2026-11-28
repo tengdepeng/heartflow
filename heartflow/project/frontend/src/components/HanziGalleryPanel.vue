@@ -212,7 +212,7 @@ function rowPct(count: number): string {
   background: transparent; color: var(--text-dim); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit;
   transition: all var(--hf-motion-md);
 }
-.hgp-tab.active { background: rgba(var(--accent-rgb), 0.12); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.2); }
+.hgp-tab.active { background: rgba(var(--accent-rgb), 0.12); color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.2); } /* W2: accent 3.68 on deep -> accent-text; light override unchanged */
 
 .hgp-body { margin-bottom: var(--hf-s-xs); }
 .hgp-input {

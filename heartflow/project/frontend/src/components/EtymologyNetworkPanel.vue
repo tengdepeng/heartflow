@@ -148,8 +148,8 @@ onMounted(() => {
 .enp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .enp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .enp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.enp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
-.enp-size { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); white-space: nowrap; }
+.enp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb 3.53 on deep -> accent-text-rgb; light unchanged */
+.enp-size { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-text-rgb), 0.85); white-space: nowrap; } /* W2: accent-rgb -> accent-text-rgb */
 
 .enp-search { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .enp-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-sm); font-family: inherit; outline: none; transition: border-color var(--hf-motion-md); }
@@ -174,7 +174,7 @@ onMounted(() => {
 .enp-origin { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.7); line-height: 1.7; margin: 0 0 var(--hf-s-md); }
 
 .enp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); padding-top: var(--hf-s-md); border-top: 1px dashed rgba(var(--accent-rgb), 0.14); }
-.enp-block-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
+.enp-block-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); } /* W2: accent-rgb -> accent-text-rgb */
 .enp-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .enp-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); }
 .enp-cognates { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
