@@ -375,11 +375,11 @@ function resetWidgets() {
 }
 .gwp-btn--danger {
   border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  color: #e88a76;
 }
 .gwp-btn--danger:hover {
   border-color: #c46a5a;
-  color: #c46a5a;
+  color: #e88a76;
 }
 .gwp-stats {
   display: grid;
@@ -505,4 +505,6 @@ function resetWidgets() {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
+[data-bg="light"] .gwp-btn--danger { color: #8f3524; }
+[data-bg="light"] .gwp-btn--primary { color: #6b4a08; }
 </style>

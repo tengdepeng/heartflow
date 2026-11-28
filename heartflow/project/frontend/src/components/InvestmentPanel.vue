@@ -183,7 +183,7 @@ function onRemove(id: string): void {
 .iv-stat.iv-neg b { color: #c46a5a; }
 .iv-tally { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #6b7563; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
 .iv-win { color: #8aca70; }
-.iv-loss { color: #c46a5a; }
+.iv-loss { color: #e88a76; }
 /* W2 reward A 类：深底卡文字提亮，深底 base 不动。
    .iv-tally 是「共 0 笔」无类名 span 的 color 来源；红字 #c46a5a → #e88a76（4.17 → 6.25） */
 [data-bg="light"] .iv-tally,

@@ -142,7 +142,7 @@ function barH(v: number): string {
 .na-dash-mini-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .na-dash-mini-val { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-sm); }
 .na-dash--asset { color: #8a9a7a; }
-.na-dash--liab { color: #c46a5a; }
+.na-dash--liab { color: #e88a76; }
 .na-dash-alert { display: flex; gap: var(--hf-s-xs); margin-left: auto; }
 .na-alert-tag { font-size: var(--hf-f-xs); color: var(--warning); border: 1px solid #7a6a2a; border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); }
 
@@ -151,7 +151,7 @@ function barH(v: number): string {
 .na-col { min-width: 0; }
 .na-col-title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: #b7c0a8; }
 .na-col-title--asset { color: #8a9a7a; }
-.na-col-title--liab { color: #c46a5a; }
+.na-col-title--liab { color: #e88a76; }
 /* W2 reward A 类：深底卡红字 #c46a5a 提亮（4.17 → 6.25），深底 base 不动 */
 [data-bg="light"] .na-dash--liab,
 [data-bg="light"] .na-col-title--liab { color: #e88a76; }

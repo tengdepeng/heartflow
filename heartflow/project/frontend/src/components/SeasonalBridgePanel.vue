@@ -366,7 +366,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
 }
 .sbp-rec-pri--high {
   background: rgba(196, 106, 90, 0.25);
-  color: var(--w2-sbp-rec-pri-fg, #c46a5a);
+  color: var(--w2-sbp-rec-pri-fg, #e88a76);
 }
 .sbp-rec-pri--medium {
   background: rgba(240, 192, 64, 0.2);

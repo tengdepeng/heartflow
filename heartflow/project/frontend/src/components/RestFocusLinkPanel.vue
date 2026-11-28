@@ -175,7 +175,7 @@ onMounted(() => {
 
 .rfl-badge-low {
   background: rgba(196, 106, 90, 0.22);
-  color: var(--w2-rfl-badge-fg, #c46a5a);
+  color: var(--w2-rfl-badge-fg, #e88a76);
 }
 
 .rfl-block {
