@@ -340,7 +340,7 @@ onMounted(() => {
 }
 .adp-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.6);
 }
 .adp-dist {
   display: flex;
