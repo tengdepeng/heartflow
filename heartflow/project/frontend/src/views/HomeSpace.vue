@@ -533,17 +533,20 @@ onUnmounted(() => disable3D())
 
 .amb-sig-name {
   font-weight: var(--hf-fw-semibold);
+  color: #e8ddcf; /* W2: inherit #6b5d49 was 3.09 on deep; warm ink 14.75. light overrides below. */
 }
 
 .amb-sig-mood {
-  opacity: 0.7;
+  opacity: 0.6;
   font-size: var(--hf-f-xs);
+  color: #e8ddcf; /* W2: 0.6 warm ink on deep 5.69; light override keeps deep-ink 0.9. */
 }
 
 .amb-sig-hint {
   margin-left: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  opacity: 0.45;
+  opacity: 0.55;
+  color: #e8ddcf; /* W2: 0.55 warm ink on deep ~4.9; light override keeps deep-ink 0.9. */
 }
 
 .amb-sig-off {
@@ -1311,6 +1314,7 @@ onUnmounted(() => disable3D())
 [data-bg="light"] .orn-diamond { opacity: 0.85; }
 [data-bg="light"] .scene-tab-name { color: #7a5916; }
 [data-bg="light"] .view-mode-toggle { color: rgba(240, 235, 228, 0.95); }
+[data-bg="light"] .amb-sig-name { color: #6b5d49; } /* W2: keep original light tone (5.76) */
 [data-bg="light"] .amb-sig-mood,
 [data-bg="light"] .amb-sig-hint { color: rgba(62, 52, 40, 1); opacity: 0.9; }
 [data-bg="light"] .mantra-icon { color: rgba(31, 27, 22, 1); opacity: 0.85; }
