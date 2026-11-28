@@ -1051,7 +1051,7 @@ const srStats = srCtx.stats
 
 .sr-stat-note {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 
 /* 岁时环 */
@@ -1218,13 +1218,17 @@ const srStats = srCtx.stats
   font-size: var(--hf-icon-sm);
 }
 
+.sr-season-tab-label {
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
+}
+
 .sr-season-tab-count {
   margin-left: auto;
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--sr-accent-rgb), 0.06);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 
 .sr-season-tab.active .sr-season-tab-count {
@@ -1777,7 +1781,7 @@ section {
   text-align: right;
   font-size: var(--hf-f-xs);
   font-weight: 500;
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   flex-shrink: 0;
 }
 

@@ -192,7 +192,7 @@ onMounted(() => {
 .enp-lang-name { width: 52px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); flex-shrink: 0; }
 .enp-lang-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
 .enp-lang-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #8a9a7a, var(--accent-blue)); }
-.enp-lang-count { width: 30px; text-align: right; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); font-variant-numeric: tabular-nums; }
+.enp-lang-count { width: 30px; text-align: right; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 639px) {
   .enp { padding: var(--hf-s-md) var(--hf-s-md); }
