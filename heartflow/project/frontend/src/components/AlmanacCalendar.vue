@@ -362,7 +362,7 @@ watch([year, month], () => {
           :key="p.id"
           type="button"
           class="ac-palette-chip"
-          :class="{ 'is-active': calendarPalette === p.id }"
+          :class="{ 'is-active': calendarPalette === p.id, 'ac-palette-inherit': p.id === 'inherit' }"
           :data-test="'ac-palette-' + p.id"
           :title="p.id === 'season' ? seasonChip.name : p.name"
           @click="setCalendarPalette(p.id)"
@@ -413,12 +413,12 @@ watch([year, month], () => {
             @click="pick(c.dateKey)"
           >
             <span class="ac-cell-day">{{ c.day }}</span>
-            <span v-if="showLunar" class="ac-cell-lunar">{{ c.lunarDayLabel }}</span>
-            <span v-if="showGanZhi" class="ac-cell-gz">{{ c.ganzhi }}</span>
-            <span v-if="showMansion" class="ac-cell-mansion" :title="`值宿 ${c.mansionDual.formula}`">{{ c.mansionDual.formula }}</span>
-            <span v-if="showTerm && c.isTermDay" class="ac-cell-term" :title="`交节 · ${c.term?.rangeText}`">{{ c.term?.name }}</span>
+            <span v-if="c.inMonth && showLunar" class="ac-cell-lunar">{{ c.lunarDayLabel }}</span>
+            <span v-if="c.inMonth && showGanZhi" class="ac-cell-gz">{{ c.ganzhi }}</span>
+            <span v-if="c.inMonth && showMansion" class="ac-cell-mansion" :title="`值宿 ${c.mansionDual.formula}`">{{ c.mansionDual.formula }}</span>
+            <span v-if="c.inMonth && showTerm && c.isTermDay" class="ac-cell-term" :title="`交节 · ${c.term?.rangeText}`">{{ c.term?.name }}</span>
             <span
-              v-if="showFestival && c.festivals.length"
+              v-if="c.inMonth && showFestival && c.festivals.length"
               class="ac-cell-festival"
               :class="{ 'is-major': c.festivals[0].major }"
               :title="c.festivals.map((f) => `${f.name}（${f.kind === 'lunar' ? '农历' : '公历'}${f.lunarLabel ? ' · ' + f.lunarLabel : ''}）`).join('  ')"
@@ -807,7 +807,7 @@ watch([year, month], () => {
   transition: background-color 0.18s var(--hf-ease-base), border-color 0.18s var(--hf-ease-base);
 }
 .ac-cell:hover { background: rgba(var(--ac-paper-rgb), 0.06); border-color: var(--ac-line); }
-.ac-cell.is-out { opacity: 0.32; }
+.ac-cell.is-out { opacity: 0.7; } /* W2: date-only cells stay legible; original 0.32 diluted text to 2.57:1 */
 .ac-cell.is-today { border-color: rgba(var(--ac-gold-rgb), 0.5); }
 .ac-cell.is-selected { background: rgba(var(--ac-gold-rgb), 0.14); border-color: var(--ac-gold); }
 /* 日期格内文本：格宽仅约 40px，令牌化把 10px 压到 8px 后「初一/廿九」会折行，
@@ -974,10 +974,10 @@ watch([year, month], () => {
 
 .ac-cell-day { font-size: var(--hf-f-base); font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .ac-cell-lunar { font-size: 10px; color: var(--ac-dim); line-height: 1.2; white-space: nowrap; }
-.ac-cell-gz { font-size: 10px; color: rgba(var(--ac-ink-rgb), 0.45); line-height: 1.2; white-space: nowrap; }
+.ac-cell-gz { font-size: 10px; color: rgba(var(--ac-ink-rgb), 0.65); line-height: 1.2; white-space: nowrap; }
 /* 值宿（二十八宿值日）：月格速览行，9px 小字与干支同列；点击前即可见，完整双体系在详情。
    窄屏（<719px）干支已隐，此处随同为第 3 行，不影响底部节日角标预留位（12px）⇒ 零重叠。 */
-.ac-cell-mansion { font-size: 9px; color: rgba(var(--ac-ink-rgb), 0.4); line-height: 1.2; white-space: nowrap; }
+.ac-cell-mansion { font-size: 9px; color: rgba(var(--ac-ink-rgb), 0.65); line-height: 1.2; white-space: nowrap; }
 /* 黄道标记：仅一枚淡点，不写吉凶字样。
    淡点显隐另受弹性条款 almanac:neutral 门控（默认关闭→保留淡点，与改造前一致零变化；
    用户在宪法面板开启→隐去淡点，只呈现不评判）。 */
@@ -1075,7 +1075,7 @@ watch([year, month], () => {
 .ac-traditional .ac-cell-term { color: var(--ac-trad-gold); }
 .ac-traditional .ac-cell-festival { color: rgba(var(--hf-c-rice-rgb), 0.6); }
 .ac-traditional .ac-cell-festival.is-major { color: var(--ac-trad-accent); }
-.ac-traditional .ac-cell-gz { color: rgba(var(--hf-c-indigo-rgb), 0.85); }
+.ac-traditional .ac-cell-gz { color: rgb(130, 180, 210); } /* W2 deep: 2.77/3.30 -> 7.22/5.85; month-white indigo kept */
 .ac-traditional .ac-d-shensha-title,
 .ac-traditional .ac-d-fes-name.is-major,
 .ac-traditional .ac-d-dual-title { color: var(--ac-trad-accent); }
@@ -1227,6 +1227,10 @@ watch([year, month], () => {
   color: var(--ac-trad-accent);
   box-shadow: 0 0 0 1px var(--ac-trad-accent);
 }
+/* W2: inherit-room chip uses global accent 124,108,240 = 4.25 on deep -> 150,138,250 = 5.94 */
+.ac-palette-chip.ac-palette-inherit.is-active { color: rgb(150, 138, 250); }
+[data-bg='light'] .ac-palette-chip.ac-palette-inherit.is-active { color: var(--ac-trad-accent); }
+
 .ac-palette-dot {
   width: 12px;
   height: 12px;
@@ -1264,7 +1268,7 @@ watch([year, month], () => {
 }
 
 /* 节气/更多：金在浅底需压深，改显式取 --sr-gold（浅底 #886a4a） */
-[data-bg='light'] .ac-cell-term,
+[data-bg='light'] .ac-cell-term { color: rgb(110, 84, 54); } /* W2: 3.78-4.10 -> 5.33+ */
 [data-bg='light'] .ac-d-more-sum {
   color: var(--sr-gold, var(--accent, #d4a574));
 }
