@@ -14,12 +14,23 @@ const ROUTES = (process.env.PROBE_ROUTES || 'body-wisdom:/body-wisdom')
 
 const PROBE = () => {
   const de = document.documentElement
-  const navBar = document.querySelector('.nav-bar')
-  if (navBar) {
-    navBar.style.setProperty('transition', 'none', 'important')
-    navBar.style.setProperty('opacity', '1', 'important')
-    void navBar.offsetHeight
+  const forceShown = (el) => {
+    if (!el) return
+    el.style.setProperty('transition', 'none', 'important')
+    el.style.setProperty('opacity', '1', 'important')
+    void el.offsetHeight
   }
+  // .nav-bar：沉浸态被 .app-shell.chrome-hidden 强制 opacity:0（v3 起已处理）
+  forceShown(document.querySelector('.nav-bar'))
+  // bar-* 盲区根因：浮动底栏两层自动稀释，v3~v5 探针均漏掉
+  //   ① .app-shell.chrome-hidden .floating-nav { opacity: 0 }（沉浸自动隐藏）
+  //   ② .floating-nav__drag.bar-idle .bar-cluster { opacity: 0.45 }（空闲收缩）
+  // 只显形 .nav-bar 时，bar-* 测到的是淡出中间态（opTotal 0.05~0.73），
+  // 实测 72 条 bar-* 的 wcagFail 全落在此区间——非颜色缺陷。
+  // 两层都强制显形后 opTotal 回到 1，测的才是设计态颜色对比度。
+  // 用内联 important + 先掐 transition 再置 opacity + reflow，沿用 .nav-bar 范式；
+  // 不注入全局 transition:none（实测会取消进行中的过渡令 opacity 落回 0，更糟）。
+  document.querySelectorAll('.floating-nav, .floating-nav .bar-cluster').forEach(forceShown)
   const parse = (s) => {
     const m = String(s || '').match(/rgba?\(([^)]+)\)/)
     if (!m) return null
