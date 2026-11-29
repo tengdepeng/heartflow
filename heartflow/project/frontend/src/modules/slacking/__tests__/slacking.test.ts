@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
 import {
   clampHour,
   isWorkHours,
@@ -11,10 +10,13 @@ import {
   useSlackingWage,
 } from '../slacking'
 
-beforeEach(() => {
+beforeEach(async () => {
+  const prior = await import('../../../engine/storage/core')
+  await prior.flushStorage()
   const m = createMockStorage()
   ;(globalThis as any).localStorage = m
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
   useSlackingWage()._reset()
 })
 
@@ -117,10 +119,12 @@ describe('useSlackingWage 单例 + 派生', () => {
 })
 
 describe('useSlackingWage 持久化', () => {
-  it('设置写入 hf:slacking', () => {
+  it('设置写入 hf:slacking', async () => {
     const s = useSlackingWage()
     s._reset()
     s.setHourlyRate(88)
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
     const kv = JSON.parse(raw).kvStore
     expect(kv['hf:slacking'].config.hourlyRate).toBe(88)

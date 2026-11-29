@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 const KEY_META_KEY = 'hf:safety:key_meta'
 
@@ -10,6 +12,7 @@ function waitFor(ms = 250) {
 }
 
 async function mountPanel() {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -19,7 +22,9 @@ async function mountPanel() {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../CryptoGuardPanel.vue')
   const wrapper = mount(mod.default)
   // 等待 onMounted 中的异步 initialize()（内部会生成系统默认 AES 密钥）
@@ -41,6 +46,7 @@ describe('CryptoGuardPanel 加密守护', () => {
     await waitFor()
 
     expect(wrapper.text()).toContain('我的密钥')
+    await flushHF()
     const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
     const data = JSON.parse(raw)
     const keys = data.kvStore[KEY_META_KEY] ?? []

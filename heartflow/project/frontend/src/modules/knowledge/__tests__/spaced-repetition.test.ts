@@ -3,9 +3,10 @@ import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 
 describe('经略阁 SM-2 间隔重复引擎', () => {
   beforeEach(async () => {
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     ;(globalThis as any).localStorage = createMockStorage()
-    const { invalidateCache } = await import('../../../engine/storage/core')
-    invalidateCache()
+    core.invalidateCache()
   })
 
   it('sm2Schedule：首次成功间隔 1 天', async () => {

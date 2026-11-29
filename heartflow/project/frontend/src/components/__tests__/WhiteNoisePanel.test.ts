@@ -4,9 +4,12 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 async function mountPanel(seed: Record<string, any> = {}) {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -16,14 +19,17 @@ async function mountPanel(seed: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../WhiteNoisePanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function kvStore() {
+async function kvStore() {
+  await flushHF()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -61,6 +67,6 @@ describe('WhiteNoisePanel 白噪音', () => {
     await wrapper.find('.wn-row input[type="range"]').setValue('0.4')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('40%')
-    expect(kvStore()['hf:white_noise_volume']).toBe(0.4)
+    expect((await kvStore())['hf:white_noise_volume']).toBe(0.4)
   })
 })

@@ -4,8 +4,10 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
 import type { Goal } from '../../modules/goal'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 function goal(overrides: Partial<Goal> = {}): Goal {
   return {
@@ -25,6 +27,7 @@ function goal(overrides: Partial<Goal> = {}): Goal {
 }
 
 async function mountPanel(goals: any[] = [], kvStore: Record<string, any> = {}) {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -34,7 +37,9 @@ async function mountPanel(goals: any[] = [], kvStore: Record<string, any> = {}) 
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../GoalProgressPanel.vue')
   const wrapper = mount(mod.default, { props: { goals } })
   await wrapper.vm.$nextTick()
@@ -94,6 +99,7 @@ describe('GoalProgressPanel 进度统计', () => {
     await wrapper.find('.gp-select').setValue('g_snap')
     await wrapper.find('.gp-btn-primary').trigger('click')
     expect(wrapper.text()).toContain('50%')
+    await flushHF()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:goal_progress_snapshots'].length).toBe(1)
     expect(saved.kvStore['hf:goal_progress_snapshots'][0].goalId).toBe('g_snap')

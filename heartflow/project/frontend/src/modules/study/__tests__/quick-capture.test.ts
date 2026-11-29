@@ -3,9 +3,10 @@ import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 
 describe('study 快速记录（P0-2）', () => {
   beforeEach(async () => {
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     ;(globalThis as any).localStorage = createMockStorage()
-    const { invalidateCache } = await import('../../../engine/storage/core')
-    invalidateCache()
+    core.invalidateCache()
   })
 
   it('extractTags 抽取并去重 #标签', async () => {

@@ -4,9 +4,12 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 async function mountPanel(kvStore: Record<string, any> = {}) {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -16,7 +19,9 @@ async function mountPanel(kvStore: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../TcmPanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
@@ -83,6 +88,7 @@ describe('TcmPanel 经络穴位典籍', () => {
     await wrapper.find('.tcp-fav').trigger('click')
     expect(wrapper.find('.tcp-fav').text()).toContain('已收藏')
     expect(wrapper.text()).toContain('我的收藏（1）')
+    await flushHF()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:tcm_favorites']).toContain('li4')
   })

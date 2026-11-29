@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 const MOOD_KEY = 'hf:home:entrance:todayMood'
 
@@ -18,11 +20,14 @@ function baseStorage(overrides: Record<string, any> = {}) {
 }
 
 async function mountHall(storageObj: any) {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify(storageObj))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../EntranceHall.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
@@ -79,6 +84,7 @@ describe('EntranceHall 玄关·今日口径', () => {
     const btn = wrapper.find('.mood-btn')
     await btn.trigger('click')
     await wrapper.vm.$nextTick()
+    await flushHF()
     const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
     const stored = JSON.parse(raw)
     // 修复后写入本地键 '2026-03-15'；缺陷后写入 UTC 切片 '2026-03-14'

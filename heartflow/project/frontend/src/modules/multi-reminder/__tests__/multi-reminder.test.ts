@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
 import {
   isValidTime,
   parseTime,
@@ -17,10 +16,13 @@ import {
 } from '../multi-reminder'
 import type { ReminderSlot } from '../multi-reminder'
 
-beforeEach(() => {
+beforeEach(async () => {
+  const prior = await import('../../../engine/storage/core')
+  await prior.flushStorage()
   const m = createMockStorage()
   ;(globalThis as any).localStorage = m
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
   useMultiReminder()._reset()
 })
 
@@ -113,9 +115,11 @@ describe('useMultiReminder CRUD + 持久化', () => {
     expect(mr.slots.value.find((s) => s.id === first.id)).toBeUndefined()
   })
 
-  it('新增写入 hf:multi_reminder', () => {
+  it('新增写入 hf:multi_reminder', async () => {
     const mr = useMultiReminder()
     mr.addSlot({ label: '自定义', time: '11:11' })
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
     const kv = JSON.parse(raw).kvStore
     expect(Array.isArray(kv['hf:multi_reminder'].slots)).toBe(true)

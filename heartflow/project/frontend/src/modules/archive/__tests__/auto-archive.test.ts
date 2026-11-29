@@ -55,9 +55,12 @@ describe('selectInactive（纯函数）', () => {
 })
 
 describe('runAutoArchive 宪法门控', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     ;(isTargetActive as unknown as ReturnType<typeof vi.fn>).mockReturnValue(false)
     localStorage.clear()
+    core.invalidateCache()
     const p = useLightPavilion()
     p.meditations.value = []
     p.releases.value = []

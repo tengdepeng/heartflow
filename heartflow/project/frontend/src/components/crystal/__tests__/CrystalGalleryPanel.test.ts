@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 function crystal(overrides: Record<string, any> = {}) {
   return {
@@ -18,6 +20,7 @@ function crystal(overrides: Record<string, any> = {}) {
 }
 
 async function mountPanel(crystals: any[] = []) {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -27,14 +30,17 @@ async function mountPanel(crystals: any[] = []) {
     crystals,
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../CrystalGalleryPanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedCrystals(): any[] {
+async function storedCrystals(): Promise<any[]> {
+  await flushHF()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).crystals ?? []
 }
@@ -79,7 +85,7 @@ describe('CrystalGalleryPanel 结晶画廊', () => {
     const delBtn = wrapper.find('.cry-btn.danger')
     await delBtn.trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedCrystals().length).toBe(0)
+    expect((await storedCrystals()).length).toBe(0)
     expect(wrapper.text()).toContain('尚无结晶')
   })
 

@@ -5,13 +5,16 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 const TEMPLATES_KEY = 'hf:mirror_templates'
 const FEEDBACK_KEY = 'hf:mirror_intent_feedback'
 const LEARNING_KEY = 'hf:mirror_learning_model'
 
 async function mountPanel(kv: Record<string, any> = {}) {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -21,7 +24,9 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../DialogueTemplatesPanel.vue')
   const wrapper = mount(mod.default)
   return wrapper
@@ -86,6 +91,7 @@ describe('DialogueTemplatesPanel 对话模板（真实 storage 集成）', () =>
     await wrapper.find('.dtp-tpl-head').trigger('click')
     await wrapper.find('.dtp-use').trigger('click')
     expect(wrapper.find('.dtp-detail').exists()).toBe(false)
+    await flushHF()
     const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
     const data = JSON.parse(raw)
     expect(data.kvStore[TEMPLATES_KEY][0].usageCount).toBe(1)

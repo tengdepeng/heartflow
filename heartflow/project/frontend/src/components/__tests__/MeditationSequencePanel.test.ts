@@ -16,8 +16,10 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
 import { MEDITATION_SEQUENCES } from '../../modules/light'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushHF: () => Promise<void> = async () => {}
 
 const PRACTICE_KEY = 'hf:light:practice'
 const CLARITY_KEY = 'hf:light:clarity'
@@ -27,6 +29,7 @@ const MEDITATIONS_KEY = 'hf:light:meditations'
  * @param kv 预置 kvStore（用于制造「用户曾把序列清空」的真实持久化路径）
  */
 async function mountPanel(kv: Record<string, unknown> = {}) {
+  await flushHF()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem(
@@ -34,7 +37,9 @@ async function mountPanel(kv: Record<string, unknown> = {}) {
     JSON.stringify({ version: 10, kvStore: kv, sessions: [], crystals: [] }),
   )
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushHF = core.flushStorage
   const mod = await import('../MeditationSequencePanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
@@ -42,7 +47,8 @@ async function mountPanel(kv: Record<string, unknown> = {}) {
 }
 
 /** 读回真实落盘数据（证明引擎副作用真的发生了，而非仅改内存） */
-function readKv(storageMock: Record<string, any>, key: string) {
+async function readKv(storageMock: Record<string, any>, key: string) {
+  await flushHF()
   const raw = storageMock.getItem('heartflow:storage')
   return raw ? JSON.parse(raw).kvStore?.[key] : undefined
 }
@@ -112,8 +118,8 @@ describe('MeditationSequencePanel · 冥想序列预设（INCR-457）', () => {
     // （INCR-457 时这条用例点一下按钮就断言落盘；那个契约已被本增量有意替换。）
     expect(wrapper.find('.msql-player').exists(), '未进入播放态').toBe(true)
     // 关键反向断言：进入播放但没播完 ⇒ 三个 key 一个都不该落盘
-    expect(readKv(storageMock, PRACTICE_KEY), '未播完却落盘了序列').toBeUndefined()
-    expect(readKv(storageMock, MEDITATIONS_KEY), '未播完却落了冥想记录').toBeUndefined()
+    expect(await readKv(storageMock, PRACTICE_KEY), '未播完却落盘了序列').toBeUndefined()
+    expect(await readKv(storageMock, MEDITATIONS_KEY), '未播完却落了冥想记录').toBeUndefined()
 
     // 走完 N 步：逐步点「下一步」直到最后一步的「完成」
     for (let guard = 0; guard < 20; guard++) {
@@ -127,19 +133,19 @@ describe('MeditationSequencePanel · 冥想序列预设（INCR-457）', () => {
     //    （pavilion 不写这个 key，故它的变化只能来自 useSequence → saveSequences）
     //    先断言 key 存在再 parse：若 useSequence 未被调用则该 key缺失，
     //    直接 JSON.parse(undefined) 会抛 SyntaxError 而掩盖真正的失败原因。
-    const rawSequences = readKv(storageMock, PRACTICE_KEY)
+    const rawSequences = await readKv(storageMock, PRACTICE_KEY)
     expect(rawSequences, 'useSequence 未被调用：hf:light:practice 未落盘').toBeTruthy()
     const saved = (JSON.parse(rawSequences) as any[]).find((s) => s.id === target.id)
     expect(saved.useCount).toBe(1)
 
     // ② 引擎把 record.duration 计入澄明追踪（useSequence 专属副作用）
-    const rawClarity = readKv(storageMock, CLARITY_KEY)
+    const rawClarity = await readKv(storageMock, CLARITY_KEY)
     expect(rawClarity, 'useSequence 未被调用：hf:light:clarity 未落盘').toBeTruthy()
     const clarity = JSON.parse(rawClarity)
     expect(clarity.totalMinutes).toBe(target.totalDuration)
 
     // ③ 面板经 pavilion 落的真实冥想记录（总时长 = 序列各步之和）
-    const meditations = JSON.parse(readKv(storageMock, MEDITATIONS_KEY))
+    const meditations = JSON.parse(await readKv(storageMock, MEDITATIONS_KEY))
     expect(meditations.length).toBe(1)
     expect(meditations[0].duration).toBe(target.totalDuration)
     expect(meditations[0].insight).toBe(`冥想序列：${target.name}`)

@@ -2,7 +2,7 @@
 // 时光胶囊模块 · 测试
 // ============================================================
 
-import { describe, expect, it, beforeEach } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 
 function futureDate(days: number): string {
@@ -13,9 +13,12 @@ function futureDate(days: number): string {
 
 describe('capsule 模块', () => {
   beforeEach(async () => {
+    const prior = await import('../../../engine/storage/core')
+    await prior.flushStorage()
+    vi.resetModules()
     ;(globalThis as any).localStorage = createMockStorage()
-    const { invalidateCache } = await import('../../../engine/storage/core')
-    invalidateCache()
+    const core = await import('../../../engine/storage/core')
+    core.invalidateCache()
   })
 
   async function fresh() {
