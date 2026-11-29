@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 async function mountPanel(seed: Record<string, any> = {}) {
   vi.resetModules()
@@ -16,14 +18,17 @@ async function mountPanel(seed: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../SunSchedulePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function kvStore() {
+async function kvStore() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -41,7 +46,7 @@ describe('SunSchedulePanel 日出日落自动启停', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('自动已开')
     expect(wrapper.text()).toContain('关闭自动启停')
-    expect(kvStore()['hf:guard:sun_schedule'].autoEnabled).toBe(true)
+    expect((await kvStore())['hf:guard:sun_schedule'].autoEnabled).toBe(true)
   })
 
   it('设置位置后展示日出日落', async () => {
@@ -54,7 +59,7 @@ describe('SunSchedulePanel 日出日落自动启停', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('日出')
     expect(wrapper.text()).toContain('日落')
-    const s = kvStore()['hf:guard:sun_schedule']
+    const s = (await kvStore())['hf:guard:sun_schedule']
     expect(s.lat).toBe(31.23)
     expect(s.lng).toBe(121.47)
   })
@@ -69,7 +74,7 @@ describe('SunSchedulePanel 日出日落自动启停', () => {
     await end.setValue('06:30')
     await end.trigger('change')
     await wrapper.vm.$nextTick()
-    expect(kvStore()['hf:guard:sun_schedule'].customNightStart).toBe('20:00')
-    expect(kvStore()['hf:guard:sun_schedule'].customNightEnd).toBe('06:30')
+    expect((await kvStore())['hf:guard:sun_schedule'].customNightStart).toBe('20:00')
+    expect((await kvStore())['hf:guard:sun_schedule'].customNightEnd).toBe('06:30')
   })
 })

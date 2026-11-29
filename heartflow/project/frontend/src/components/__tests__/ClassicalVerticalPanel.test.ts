@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 async function mountPanel(kvStore: Record<string, any> = {}) {
   vi.resetModules()
@@ -16,8 +18,10 @@ async function mountPanel(kvStore: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../ClassicalVerticalPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -36,6 +40,7 @@ describe('ClassicalVerticalPanel 古籍竖排', () => {
     await wrapper.find('.cv-textarea').setValue('南山经之首曰鹊山。其首曰招摇之山。')
     await wrapper.find('.cv-btn-primary').trigger('click')
     expect(wrapper.text()).toContain('山海经·卷三')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:reading:classical_books'].length).toBe(1)
     expect(saved.kvStore['hf:reading:classical_books'][0].title).toBe('山海经·卷三')
@@ -78,6 +83,7 @@ describe('ClassicalVerticalPanel 古籍竖排', () => {
     await wrapper.find('.cv-ann-content-input').setValue('既学而又时时习之，则所学者熟。')
     await wrapper.find('.cv-ann-add .cv-btn').trigger('click')
     expect(wrapper.text()).toContain('朱熹')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:reading:classical_books'][0].annotations.length).toBe(1)
   })
@@ -97,6 +103,7 @@ describe('ClassicalVerticalPanel 古籍竖排', () => {
     })
     await wrapper.find('.cv-book-del').trigger('click')
     expect(wrapper.text()).toContain('还没有古籍')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:reading:classical_books'].length).toBe(0)
   })

@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 import type { Note } from '../../types'
 
 const sampleNote = (overrides: Partial<Note> = {}): Note => ({
@@ -30,8 +32,10 @@ async function mountPanel(
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../VersionHistoryPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default, { props: { notes } })
   await wrapper.vm.$nextTick()
   return wrapper
@@ -114,6 +118,7 @@ describe('VersionHistoryPanel 版本历史', () => {
     const markBtn = wrapper.findAll('.vhp-version-actions .vhp-btn').find(b => b.text().includes('标记里程碑'))
     await markBtn!.trigger('click')
     expect(wrapper.find('.vhp-badge').exists()).toBe(true)
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:note_versions'][0].isMilestone).toBe(true)
   })
@@ -128,6 +133,7 @@ describe('VersionHistoryPanel 版本历史', () => {
     await saveBtn!.trigger('click')
     expect(wrapper.findAll('.vhp-version').length).toBe(2)
     expect(wrapper.text()).toContain('发布版')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:note_versions'].length).toBe(2)
   })
@@ -175,6 +181,7 @@ describe('VersionHistoryPanel 版本历史', () => {
     const input = wrapper.find('.vhp-config-row input[type="number"]')
     await input.setValue('30')
     await input.trigger('change')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:note_version_config'].maxVersionsPerNote).toBe(30)
   })
@@ -186,6 +193,7 @@ describe('VersionHistoryPanel 版本历史', () => {
     await wrapper.find('.vhp-config-toggle').trigger('click')
     const resetBtn = wrapper.findAll('.vhp-config-body .vhp-btn').find(b => b.text().includes('恢复默认设置'))
     await resetBtn!.trigger('click')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:note_version_config'].maxVersionsPerNote).toBe(50)
   })

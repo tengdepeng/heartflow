@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const BRANCHES_KEY = 'hf:parallel-world:branches'
 const CHECKPOINTS_KEY = 'hf:parallel-world:checkpoints'
@@ -17,14 +19,17 @@ async function mountPanel() {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../BranchManagementPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await flushPromises()
   return wrapper
 }
 
-function storedKey(key: string): any {
+async function storedKey(key: string): Promise<any> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   const data = JSON.parse(raw)
   return data.kvStore[key]
@@ -49,7 +54,7 @@ describe('BranchManagementPanel 时间分支管理', () => {
 
     expect(wrapper.findAll('.bmp-branch').length).toBe(2)
     expect(wrapper.text()).toContain('副业线')
-    const branches = storedKey(BRANCHES_KEY)
+    const branches = (await storedKey(BRANCHES_KEY))
     expect(branches.length).toBe(2)
     expect(branches[1].name).toBe('副业线')
   })
@@ -64,7 +69,7 @@ describe('BranchManagementPanel 时间分支管理', () => {
     await wrapper.find('.bmp-switch-btn').trigger('click')
     await flushPromises()
 
-    const branches = storedKey(BRANCHES_KEY)
+    const branches = (await storedKey(BRANCHES_KEY))
     const active = branches.filter((b: any) => b.isActive)
     expect(active.length).toBe(1)
     expect(active[0].name).toBe('副业线')
@@ -90,9 +95,9 @@ describe('BranchManagementPanel 时间分支管理', () => {
 
     expect(wrapper.findAll('.bmp-cp').length).toBe(1)
     expect(wrapper.text()).toContain('接单')
-    const checkpoints = storedKey(CHECKPOINTS_KEY)
+    const checkpoints = (await storedKey(CHECKPOINTS_KEY))
     expect(checkpoints.length).toBe(1)
-    expect(checkpoints[0].branchId).toBe(storedKey(BRANCHES_KEY)[1].id)
+    expect(checkpoints[0].branchId).toBe((await storedKey(BRANCHES_KEY))[1].id)
     expect(checkpoints[0].tags).toEqual(['工作', '副业'])
   })
 
@@ -108,7 +113,7 @@ describe('BranchManagementPanel 时间分支管理', () => {
     await flushPromises()
 
     expect(wrapper.findAll('.bmp-cp').length).toBe(0)
-    expect(storedKey(CHECKPOINTS_KEY).length).toBe(0)
+    expect((await storedKey(CHECKPOINTS_KEY)).length).toBe(0)
   })
 
   it('拍摄世界快照并持久化', async () => {
@@ -120,7 +125,7 @@ describe('BranchManagementPanel 时间分支管理', () => {
 
     expect(wrapper.findAll('.bmp-snap').length).toBe(1)
     expect(wrapper.text()).toContain('2026 年 3 月')
-    const snapshots = storedKey(SNAPSHOTS_KEY)
+    const snapshots = (await storedKey(SNAPSHOTS_KEY))
     expect(snapshots.length).toBe(1)
     expect(snapshots[0].metadata.label).toBe('2026 年 3 月')
   })

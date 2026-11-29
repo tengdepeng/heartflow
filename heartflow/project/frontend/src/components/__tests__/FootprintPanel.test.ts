@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const RECORDS_KEY = 'hf:footprint_records'
 
@@ -26,14 +28,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../FootprintPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -65,7 +70,7 @@ describe('FootprintPanel 足迹志', () => {
     await wrapper.find('button.fp-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('鼓浪屿')
-    const records = storedKV()[RECORDS_KEY]
+    const records = (await storedKV())[RECORDS_KEY]
     expect(records.length).toBe(1)
     expect(records[0].name).toBe('鼓浪屿')
     expect(records[0].region).toBe('厦门')
@@ -104,7 +109,7 @@ describe('FootprintPanel 足迹志', () => {
     })
     await wrapper.find('button.fp-del').trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedKV()[RECORDS_KEY].length).toBe(0)
+    expect((await storedKV())[RECORDS_KEY].length).toBe(0)
     expect(wrapper.text()).toContain('暂无足迹记录')
   })
 })

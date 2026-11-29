@@ -5,7 +5,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 import { DEFAULT_CATEGORIES } from '../../../modules/bag/defaults'
 
 const RULES_KEY = 'bag:organize:rules'
@@ -25,14 +27,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../BagOrganizePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -58,7 +63,7 @@ describe('BagOrganizePanel 背包整理', () => {
     await wrapper.find('.bop-rule-toggle').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.bop-rule').classes()).toContain('off')
-    const rules = storedKV()[RULES_KEY]
+    const rules = (await storedKV())[RULES_KEY]
     expect(rules[0].enabled).toBe(false)
   })
 
@@ -69,7 +74,7 @@ describe('BagOrganizePanel 背包整理', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('整理记录 · 1')
     expect(wrapper.text()).toContain('按熟练度排序')
-    const results = storedKV()[RESULTS_KEY]
+    const results = (await storedKV())[RESULTS_KEY]
     expect(results.length).toBe(1)
     expect(results[0].ruleName).toBe('按熟练度排序')
   })
@@ -80,7 +85,7 @@ describe('BagOrganizePanel 背包整理', () => {
     await wrapper.vm.$nextTick()
     // 默认 4 条启用规则
     expect(wrapper.text()).toContain('整理记录 · 4')
-    const results = storedKV()[RESULTS_KEY]
+    const results = (await storedKV())[RESULTS_KEY]
     expect(results.length).toBe(4)
   })
 
@@ -91,7 +96,7 @@ describe('BagOrganizePanel 背包整理', () => {
     await wrapper.find('.bop-add-row .bop-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('我的清理规则')
-    const rules = storedKV()[RULES_KEY]
+    const rules = (await storedKV())[RULES_KEY]
     expect(rules.length).toBe(5)
     expect(rules[4].action).toBe('cleanup')
   })
@@ -100,7 +105,7 @@ describe('BagOrganizePanel 背包整理', () => {
     const wrapper = await mountPanel({})
     await wrapper.find('.bop-sort-row .bop-select').setValue('name-asc')
     await wrapper.vm.$nextTick()
-    const sortConfig = storedKV()[SORT_KEY]
+    const sortConfig = (await storedKV())[SORT_KEY]
     expect(sortConfig.strategy).toBe('name-asc')
   })
 
@@ -108,7 +113,7 @@ describe('BagOrganizePanel 背包整理', () => {
     const wrapper = await mountPanel({})
     await wrapper.find('.bop-sort-row .bop-btn').trigger('click')
     await wrapper.vm.$nextTick()
-    const sortConfig = storedKV()[SORT_KEY]
+    const sortConfig = (await storedKV())[SORT_KEY]
     expect(sortConfig.reverse).toBe(true)
     expect(wrapper.text()).toContain('正序')
   })
@@ -148,7 +153,8 @@ describe('BagOrganizePanel 背包整理', () => {
     }
     storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore, sessions: [], crystals: [] }))
     ;(globalThis as any).localStorage = storageMock
-    invalidateCache()
+    const core = await import('../../../engine/storage/core')
+    core.invalidateCache()
     const { useBagOrganize } = await import('../../../modules/bag/organize')
     const org = useBagOrganize()
     expect(org.batchOps.value.length).toBe(1)

@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const CONFIG_KEY = 'hf:eye_shield_config'
 
@@ -15,14 +17,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../EyeShieldPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -48,7 +53,7 @@ describe('EyeShieldPanel 护眼盾', () => {
     const checkbox = wrapper.find('input[type="checkbox"]')
     await checkbox.setValue(false)
     await wrapper.vm.$nextTick()
-    const cfg = storedKV()[CONFIG_KEY]
+    const cfg = (await storedKV())[CONFIG_KEY]
     expect(cfg.enabled).toBe(false)
     expect(wrapper.text()).toContain('已停用')
   })
@@ -58,7 +63,7 @@ describe('EyeShieldPanel 护眼盾', () => {
     const slider = wrapper.find('input[type="range"]')
     await slider.setValue('70')
     await wrapper.vm.$nextTick()
-    const cfg = storedKV()[CONFIG_KEY]
+    const cfg = (await storedKV())[CONFIG_KEY]
     expect(cfg.warmth).toBe(70)
   })
 
@@ -67,7 +72,7 @@ describe('EyeShieldPanel 护眼盾', () => {
     const checkboxes = wrapper.findAll('input[type="checkbox"]')
     await checkboxes[2].setValue(true)
     await wrapper.vm.$nextTick()
-    const cfg = storedKV()[CONFIG_KEY]
+    const cfg = (await storedKV())[CONFIG_KEY]
     expect(cfg.grayscale).toBe(true)
     expect(wrapper.text()).toContain('灰度')
   })
@@ -76,7 +81,7 @@ describe('EyeShieldPanel 护眼盾', () => {
     const wrapper = await mountPanel({})
     await wrapper.find('select').setValue('30')
     await wrapper.vm.$nextTick()
-    const cfg = storedKV()[CONFIG_KEY]
+    const cfg = (await storedKV())[CONFIG_KEY]
     expect(cfg.eyeBreakMinutes).toBe(30)
   })
 })

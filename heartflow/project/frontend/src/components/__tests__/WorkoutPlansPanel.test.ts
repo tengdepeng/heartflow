@@ -1,23 +1,28 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 async function mountPanel() {
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: {} }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../WorkoutPlansPanel.vue')
+  flushPanelStorage = core.flushStorage
   return mount(mod.default)
 }
 
 describe('WorkoutPlansPanel 运动计划', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.resetModules()
     ;(globalThis as any).localStorage = createMockStorage()
-    invalidateCache()
+    const core = await import('../../engine/storage/core')
+    core.invalidateCache()
   })
 
   it('渲染标题与计划列表', async () => {
@@ -45,6 +50,7 @@ describe('WorkoutPlansPanel 运动计划', () => {
     await activateBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('进行中')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const plans = saved.kvStore['hf:movement:plans']
     expect(plans.filter((p: any) => p.active).length).toBe(1)
@@ -57,6 +63,7 @@ describe('WorkoutPlansPanel 运动计划', () => {
     await wrapper.find('form.wpp-form').trigger('submit')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('我的计划')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const plans = saved.kvStore['hf:movement:plans']
     expect(plans.some((p: any) => p.name === '我的计划')).toBe(true)

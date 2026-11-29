@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 async function mountPanel(seed: Record<string, any> = {}) {
   vi.resetModules()
@@ -16,14 +18,17 @@ async function mountPanel(seed: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../EyeCarePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function kvStore() {
+async function kvStore() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -45,7 +50,7 @@ describe('EyeCarePanel 护眼模式', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已开启')
     expect(wrapper.text()).toContain('关闭护眼')
-    expect(kvStore()['hf:eye_care']).toMatchObject({ enabled: true, blueLight: 45, grayscale: 0, brightness: 25 })
+    expect((await kvStore())['hf:eye_care']).toMatchObject({ enabled: true, blueLight: 45, grayscale: 0, brightness: 25 })
   })
 
   it('开关切换', async () => {
@@ -65,7 +70,7 @@ describe('EyeCarePanel 护眼模式', () => {
     await wrapper.findAll('button.ec-btn').find(b => b.text() === '重置')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已关闭')
-    expect(kvStore()['hf:eye_care']).toMatchObject({ enabled: false, blueLight: 0, grayscale: 0, brightness: 0 })
+    expect((await kvStore())['hf:eye_care']).toMatchObject({ enabled: false, blueLight: 0, grayscale: 0, brightness: 0 })
   })
 
   it('滑杆微调持久化', async () => {
@@ -74,7 +79,7 @@ describe('EyeCarePanel 护眼模式', () => {
     await blueLightRange.setValue('60')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('60')
-    expect(kvStore()['hf:eye_care'].blueLight).toBe(60)
+    expect((await kvStore())['hf:eye_care'].blueLight).toBe(60)
   })
 
   it('定时启停块渲染并勾选持久化（第10类借鉴点④）', async () => {
@@ -90,6 +95,6 @@ describe('EyeCarePanel 护眼模式', () => {
     // 勾选启用 → 持久化到 hf:eye_care_schedule
     await checkbox.setValue(true)
     await wrapper.vm.$nextTick()
-    expect(kvStore()['hf:eye_care_schedule']).toMatchObject({ enabled: true })
+    expect((await kvStore())['hf:eye_care_schedule']).toMatchObject({ enabled: true })
   })
 })

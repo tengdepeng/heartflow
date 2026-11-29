@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const ITEMS_KEY = 'hf:mastery_items'
 
@@ -27,14 +29,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../MasteryPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -68,7 +73,7 @@ describe('MasteryPanel 掌握度', () => {
     await wrapper.find('button.my-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('傅里叶变换')
-    const items = storedKV()[ITEMS_KEY]
+    const items = (await storedKV())[ITEMS_KEY]
     expect(items.length).toBe(1)
     expect(items[0].topic).toBe('傅里叶变换')
     expect(items[0].confidence).toBe(0)
@@ -81,7 +86,7 @@ describe('MasteryPanel 掌握度', () => {
     await wrapper.find('input.my-score').setValue('90')
     await wrapper.find('button.my-btn-sm').trigger('click')
     await wrapper.vm.$nextTick()
-    const items = storedKV()[ITEMS_KEY]
+    const items = (await storedKV())[ITEMS_KEY]
     expect(items[0].attempts).toBe(1)
     expect(items[0].lastScore).toBe(90)
     expect(items[0].confidence).toBeGreaterThan(0)
@@ -94,7 +99,7 @@ describe('MasteryPanel 掌握度', () => {
     })
     await wrapper.find('button.my-del').trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedKV()[ITEMS_KEY].length).toBe(0)
+    expect((await storedKV())[ITEMS_KEY].length).toBe(0)
     expect(wrapper.text()).toContain('暂无知识点')
   })
 })

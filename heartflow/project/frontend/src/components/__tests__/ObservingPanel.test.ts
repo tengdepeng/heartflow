@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const HISTORY_KEY = 'hf:observing_history'
 const CONFIG_KEY = 'hf:observing_config'
@@ -16,14 +18,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../ObservingPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -58,7 +63,7 @@ describe('ObservingPanel 观星指数', () => {
     })
     await wrapper.find('button.ob-btn-danger').trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedKV()[HISTORY_KEY].length).toBe(0)
+    expect((await storedKV())[HISTORY_KEY].length).toBe(0)
     expect(wrapper.text()).toContain('暂无历史记录')
   })
 
@@ -67,7 +72,7 @@ describe('ObservingPanel 观星指数', () => {
     const checkbox = wrapper.find('input[type="checkbox"]')
     await checkbox.setValue(false)
     await wrapper.vm.$nextTick()
-    const cfg = storedKV()[CONFIG_KEY]
+    const cfg = (await storedKV())[CONFIG_KEY]
     expect(cfg.boostOnEvents).toBe(false)
   })
 
@@ -76,7 +81,7 @@ describe('ObservingPanel 观星指数', () => {
     const slider = wrapper.find('input[type="range"]')
     await slider.setValue('3')
     await wrapper.vm.$nextTick()
-    const cfg = storedKV()[CONFIG_KEY]
+    const cfg = (await storedKV())[CONFIG_KEY]
     expect(cfg.lightPollution).toBe(3)
   })
 })

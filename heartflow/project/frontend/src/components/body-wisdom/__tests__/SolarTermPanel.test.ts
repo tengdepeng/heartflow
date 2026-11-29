@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const CHECKINS_KEY = 'hf:body-wisdom:solar-term-checkins'
 
@@ -26,14 +28,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../SolarTermPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -62,7 +67,7 @@ describe('SolarTermPanel 节气养生', () => {
     await wrapper.find('.stp-checkin-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已打卡')
-    const checkins = storedKV()[CHECKINS_KEY]
+    const checkins = (await storedKV())[CHECKINS_KEY]
     expect(checkins.length).toBe(1)
     expect(checkins[0].term).toBe('处暑')
   })

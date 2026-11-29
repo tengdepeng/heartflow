@@ -8,7 +8,9 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const MARKET_KEY = 'hf:viz_component_market'
 
@@ -23,15 +25,18 @@ async function mountView(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const { default: ComponentMarket } = await import('../ComponentMarket.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(ComponentMarket, { attachTo: document.body })
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
 /** 读回落盘的组件市场状态 */
-function storedMarket(): Record<string, any> {
+async function storedMarket(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = JSON.parse(localStorage.getItem('heartflow:storage') || '{}')
   return raw?.kvStore?.[MARKET_KEY] ?? {}
 }
@@ -179,10 +184,10 @@ describe('ComponentMarket 组件市场视图', () => {
     const cards = wrapper.findAll('.cm-card')
     await cards[2].findAll('.cm-card-btn')[0].trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedMarket()['ring-chart'].enabled).toBe(true)
+    expect((await storedMarket())['ring-chart'].enabled).toBe(true)
 
     // 模拟刷新：沿用同一份 kvStore 重新挂载
-    const saved = storedMarket()
+    const saved = (await storedMarket())
     const wrapper2 = await mountView({ [MARKET_KEY]: saved })
     expect(wrapper2.findAll('.cm-overview-card')[1].text()).toContain('4')
     expect(wrapper2.findAll('.cm-card')[2].findAll('.cm-card-btn')[0].text()).toBe('已启用')
@@ -241,8 +246,8 @@ describe('ComponentMarket 组件市场视图', () => {
     doneBtn.click()
     await wrapper.vm.$nextTick()
 
-    expect(storedMarket()['line-chart'].size).toBe('large')
-    expect(storedMarket()['line-chart'].showLegend).toBe(false)
+    expect((await storedMarket())['line-chart'].size).toBe('large')
+    expect((await storedMarket())['line-chart'].showLegend).toBe(false)
     // 卡片上的尺寸标签同步更新
     expect(wrapper.findAll('.cm-card')[0].text()).toContain('large')
   })
@@ -286,6 +291,6 @@ describe('ComponentMarket 组件市场视图', () => {
     // 完成
     ;(document.querySelector('.cm-modal-btn--primary') as HTMLElement).click()
     await wrapper.vm.$nextTick()
-    expect(storedMarket()['line-chart'].showLegend).toBe(false)
+    expect((await storedMarket())['line-chart'].showLegend).toBe(false)
   })
 })

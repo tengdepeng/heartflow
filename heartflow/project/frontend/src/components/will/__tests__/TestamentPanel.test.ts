@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const TESTAMENTS_KEY = 'hf:testaments'
 
@@ -39,14 +41,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../TestamentPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -79,7 +84,7 @@ describe('TestamentPanel 殿堂遗嘱', () => {
     const createBtn = wrapper.findAll('.will-btn').find(b => b.text() === '立嘱')
     await createBtn!.trigger('click')
     await wrapper.vm.$nextTick()
-    const records = storedKV()[TESTAMENTS_KEY]
+    const records = (await storedKV())[TESTAMENTS_KEY]
     expect(records.length).toBe(1)
     expect(records[0].name).toBe('传家之嘱')
     expect(wrapper.text()).toContain('传家之嘱')
@@ -112,7 +117,7 @@ describe('TestamentPanel 殿堂遗嘱', () => {
     await addBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('第一条')
-    const records = storedKV()[TESTAMENTS_KEY]
+    const records = (await storedKV())[TESTAMENTS_KEY]
     expect(records[0].clauses.length).toBe(1)
   })
 
@@ -130,7 +135,7 @@ describe('TestamentPanel 殿堂遗嘱', () => {
     await addBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('小红')
-    const records = storedKV()[TESTAMENTS_KEY]
+    const records = (await storedKV())[TESTAMENTS_KEY]
     expect(records[0].beneficiaries.length).toBe(1)
   })
 
@@ -143,7 +148,7 @@ describe('TestamentPanel 殿堂遗嘱', () => {
     const sealBtn = wrapper.findAll('.will-btn').find(b => b.text() === '封印')
     await sealBtn!.trigger('click')
     await wrapper.vm.$nextTick()
-    const records = storedKV()[TESTAMENTS_KEY]
+    const records = (await storedKV())[TESTAMENTS_KEY]
     expect(records[0].status).toBe('sealed')
     expect(wrapper.text()).toContain('已封印')
   })

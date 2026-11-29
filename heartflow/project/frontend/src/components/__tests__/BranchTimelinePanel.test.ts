@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const BRANCHES_KEY = 'hf:parallel-world:branches'
 const CHECKPOINTS_KEY = 'hf:parallel-world:checkpoints'
@@ -46,14 +48,17 @@ async function mountPanel(branches: Record<string, any>[] = [], checkpoints: Rec
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../BranchTimelinePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await flushPromises()
   return wrapper
 }
 
-function storedKey(key: string): any {
+async function storedKey(key: string): Promise<any> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   const data = JSON.parse(raw)
   return data.kvStore[key]
@@ -114,8 +119,8 @@ describe('BranchTimelinePanel 分支时间线', () => {
     await selects[1].setValue('bB')
     await wrapper.find('.btl-compare-btn').trigger('click')
 
-    expect(storedKey(COMPARISONS_KEY).length).toBe(1)
-    expect(storedKey(COMPARISONS_KEY)[0].branchA.id).toBe('bA')
+    expect((await storedKey(COMPARISONS_KEY)).length).toBe(1)
+    expect((await storedKey(COMPARISONS_KEY))[0].branchA.id).toBe('bA')
   })
 
   it('检测合并建议', async () => {

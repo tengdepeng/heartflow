@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 async function mountPanel(kvStore: Record<string, any> = {}) {
   vi.resetModules()
@@ -16,8 +18,10 @@ async function mountPanel(kvStore: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../TapesPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -39,6 +43,7 @@ describe('TapesPanel 通话磁带', () => {
     await wrapper.find('.tp-btn-primary').trigger('click')
     expect(wrapper.text()).toContain('和老友的通话')
     expect(wrapper.text()).toContain('老友')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:study_tapes'].length).toBe(1)
     expect(saved.kvStore['hf:study_tapes'][0].title).toBe('和老友的通话')

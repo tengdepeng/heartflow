@@ -5,7 +5,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 function crystal(overrides: Record<string, any> = {}) {
   return {
@@ -31,8 +33,10 @@ async function mountView(crystals: any[] = []) {
     crystals,
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../Crystal.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -92,8 +96,10 @@ describe('集成：星盘档案', () => {
       crystals,
     }))
     ;(globalThis as any).localStorage = storageMock
-    invalidateCache()
+    const core = await import('../../engine/storage/core')
+    core.invalidateCache()
     const mod = await import('../Crystal.vue')
+    flushPanelStorage = core.flushStorage
     const wrapper = mount(mod.default)
     await wrapper.vm.$nextTick()
     return { wrapper, storageMock }
@@ -105,7 +111,8 @@ describe('集成：星盘档案', () => {
     return el
   }
 
-  function readKv(storageMock: any): Record<string, any> {
+  async function readKv(storageMock: any): Promise<Record<string, any>> {
+    await flushPanelStorage()
     return JSON.parse(storageMock.getItem('heartflow:storage')).kvStore
   }
 
@@ -131,7 +138,7 @@ describe('集成：星盘档案', () => {
     expect(el.text()).toContain('专注之星 #1')
     expect(el.text()).toContain('3 颗星')
     expect(el.text()).toContain('已激活')
-    const saved = JSON.parse(readKv(storageMock)[CONST] as string)
+    const saved = JSON.parse((await readKv(storageMock))[CONST] as string)
     expect(saved.length).toBe(1)
     expect(saved[0].starIds.length).toBe(3)
   })
@@ -167,7 +174,7 @@ describe('集成：星盘档案', () => {
     await wrapper.vm.$nextTick()
     expect(el.find('.cga-badge').classes()).toContain('off')
     expect(el.find('.cga-badge').text()).toContain('已停用')
-    const saved = JSON.parse(readKv(storageMock)[CONST] as string)
+    const saved = JSON.parse((await readKv(storageMock))[CONST] as string)
     expect(saved[0].active).toBe(false)
   })
 
@@ -183,7 +190,7 @@ describe('集成：星盘档案', () => {
     await el.find('.cga-del').trigger('click')
     await wrapper.vm.$nextTick()
     expect(el.findAll('.cga-row').length).toBe(1)
-    const saved = JSON.parse(readKv(storageMock)[CONST] as string)
+    const saved = JSON.parse((await readKv(storageMock))[CONST] as string)
     expect(saved.length).toBe(1)
     expect(el.text()).not.toContain('专注之星 #1')
   })
@@ -222,14 +229,17 @@ describe('集成：基因育种工坊', () => {
       crystals: [],
     }))
     ;(globalThis as any).localStorage = storageMock
-    invalidateCache()
+    const core = await import('../../engine/storage/core')
+    core.invalidateCache()
     const mod = await import('../Crystal.vue')
+    flushPanelStorage = core.flushStorage
     const wrapper = mount(mod.default)
     await wrapper.vm.$nextTick()
     return { wrapper, storageMock }
   }
 
-  function readKv(storageMock: any): Record<string, any> {
+  async function readKv(storageMock: any): Promise<Record<string, any>> {
+    await flushPanelStorage()
     return JSON.parse(storageMock.getItem('heartflow:storage')).kvStore
   }
 
@@ -251,7 +261,7 @@ describe('集成：基因育种工坊', () => {
     expect(wrapper.findAll('[data-testid^="cgb-select-"]').length).toBe(2)
     expect(wrapper.text()).toContain('第 1 代')
     // 育种档案以原始数组落库（GeneBreedingPanel 直存数组，非 JSON 字符串）
-    const saved = readKv(storageMock)[BREED]
+    const saved = (await readKv(storageMock))[BREED]
     expect(saved.length).toBe(2)
     expect(saved[1].seed.generation).toBe(1)
   })

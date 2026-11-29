@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const BRANCHES_KEY = 'hf:parallel-world:branches'
 const CHECKPOINTS_KEY = 'hf:parallel-world:checkpoints'
@@ -46,14 +48,17 @@ async function mountPanel(branches: Record<string, any>[] = [], checkpoints: Rec
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../BranchReplayPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await flushPromises()
   return wrapper
 }
 
-function storedKey(key: string): any[] {
+async function storedKey(key: string): Promise<any[]> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   const data = JSON.parse(raw)
   return data.kvStore[key] ?? []
@@ -92,9 +97,9 @@ describe('BranchReplayPanel 分支回放', () => {
     await createReplay(wrapper, '工作线演化')
 
     expect(wrapper.text()).toContain('工作线演化')
-    expect(storedKey(REPLAYS_KEY).length).toBe(1)
-    expect(storedKey(REPLAYS_KEY)[0].totalEvents).toBe(4)
-    expect(storedKey(REPLAYS_KEY)[0].events[0].type).toBe('branch-created')
+    expect((await storedKey(REPLAYS_KEY)).length).toBe(1)
+    expect((await storedKey(REPLAYS_KEY))[0].totalEvents).toBe(4)
+    expect((await storedKey(REPLAYS_KEY))[0].events[0].type).toBe('branch-created')
   })
 
   it('创建后自动选中，展示当前事件与进度', async () => {
@@ -128,7 +133,7 @@ describe('BranchReplayPanel 分支回放', () => {
     await checkboxes[0].setValue(true)
     await createReplay(wrapper)
 
-    const saved = storedKey(REPLAYS_KEY)
+    const saved = (await storedKey(REPLAYS_KEY))
     expect(saved[0].scope.branchIds).toEqual(['bA'])
     expect(saved[0].totalEvents).toBe(2)
   })
@@ -199,8 +204,8 @@ describe('BranchReplayPanel 分支回放', () => {
 
     expect(wrapper.findAll('.brp-marker').length).toBe(1)
     expect(wrapper.text()).toContain('关键抉择')
-    expect(storedKey(REPLAYS_KEY)[0].markers.length).toBe(1)
-    expect(storedKey(REPLAYS_KEY)[0].markers[0].eventIndex).toBe(1)
+    expect((await storedKey(REPLAYS_KEY))[0].markers.length).toBe(1)
+    expect((await storedKey(REPLAYS_KEY))[0].markers[0].eventIndex).toBe(1)
 
     // 跳回开头再点击标记，回到标记事件
     await wrapper.find('.brp-nav-start').trigger('click')
@@ -220,6 +225,6 @@ describe('BranchReplayPanel 分支回放', () => {
     await wrapper.find('.brp-item-del').trigger('click')
     expect(wrapper.findAll('.brp-item').length).toBe(0)
     expect(wrapper.text()).toContain('还没有回放会话')
-    expect(storedKey(REPLAYS_KEY).length).toBe(0)
+    expect((await storedKey(REPLAYS_KEY)).length).toBe(0)
   })
 })

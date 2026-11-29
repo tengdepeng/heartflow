@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const WISHES_KEY = 'hf:wish_anchor_list'
 
@@ -32,14 +34,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../WishAnchorPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -84,7 +89,7 @@ describe('WishAnchorPanel 心愿锚', () => {
     await wrapper.find('button.wa-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('学会游泳')
-    const records = storedKV()[WISHES_KEY]
+    const records = (await storedKV())[WISHES_KEY]
     expect(records.length).toBe(1)
     expect(records[0].title).toBe('学会游泳')
     expect(records[0].done).toBe(false)
@@ -96,7 +101,7 @@ describe('WishAnchorPanel 心愿锚', () => {
     })
     await wrapper.find('button.wa-toggle').trigger('click')
     await wrapper.vm.$nextTick()
-    const records = storedKV()[WISHES_KEY]
+    const records = (await storedKV())[WISHES_KEY]
     expect(records[0].done).toBe(true)
     expect(wrapper.text()).toContain('已达成')
   })
@@ -107,7 +112,7 @@ describe('WishAnchorPanel 心愿锚', () => {
     })
     await wrapper.find('button.wa-del').trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedKV()[WISHES_KEY].length).toBe(0)
+    expect((await storedKV())[WISHES_KEY].length).toBe(0)
     expect(wrapper.text()).toContain('尚无心愿')
   })
 })

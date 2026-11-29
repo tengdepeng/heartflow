@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const HISTORY_KEY = 'hf:goal_progress_history'
 const MILESTONES_KEY = 'hf:goal_milestones'
@@ -36,14 +38,17 @@ async function mountPanel(kv: Record<string, any> = {}, goals: any[] = []) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../GoalVisualizationPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default, { props: { goals } })
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -85,7 +90,7 @@ describe('GoalVisualizationPanel 目标可视化', () => {
     await wrapper.vm.$nextTick()
     await wrapper.find('button.gv-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = (await readKv())
     expect(kv[HISTORY_KEY].snapshots).toHaveLength(1)
     expect(kv[HISTORY_KEY].snapshots[0].overallProgress).toBe(0)
   })
@@ -99,7 +104,7 @@ describe('GoalVisualizationPanel 目标可视化', () => {
     await wrapper.vm.$nextTick()
     await wrapper.find('button.gv-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = (await readKv())
     expect(kv[MILESTONES_KEY].length).toBeGreaterThan(0)
     expect(wrapper.text()).toContain('开始旅程')
   })

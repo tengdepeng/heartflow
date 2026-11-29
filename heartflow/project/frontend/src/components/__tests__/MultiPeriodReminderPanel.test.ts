@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 async function mountPanel(kv: Record<string, any> = {}) {
   vi.resetModules()
@@ -11,14 +13,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     JSON.stringify({ version: 10, kvStore: kv, sessions: [], crystals: [] }),
   )
   ;(globalThis as any).localStorage = m
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../MultiPeriodReminderPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -47,7 +52,7 @@ describe('MultiPeriodReminderPanel 多时段提醒', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('下午茶')
     expect(wrapper.findAll('.mpr-item').length).toBe(6)
-    expect(storedKV()['hf:multi_reminder'].slots.some((s: any) => s.label === '下午茶')).toBe(true)
+    expect((await storedKV())['hf:multi_reminder'].slots.some((s: any) => s.label === '下午茶')).toBe(true)
     wrapper.unmount()
   })
 

@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 const CARDS_KEY = 'hf:recite_cards'
 
@@ -32,14 +34,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../RecitePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushPanelStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -70,7 +75,7 @@ describe('RecitePanel 渐进背诵', () => {
     await wrapper.find('button.rc-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('岳阳楼记')
-    const cards = storedKV()[CARDS_KEY]
+    const cards = (await storedKV())[CARDS_KEY]
     expect(cards.length).toBe(1)
     expect(cards[0].title).toBe('岳阳楼记')
     expect(cards[0].stepIndex).toBe(0)
@@ -88,7 +93,7 @@ describe('RecitePanel 渐进背诵', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('准确率 100%')
     expect(wrapper.text()).toContain('通过')
-    const cards = storedKV()[CARDS_KEY]
+    const cards = (await storedKV())[CARDS_KEY]
     expect(cards[0].attempts).toBe(1)
     expect(cards[0].stepIndex).toBe(1)
   })
@@ -99,7 +104,7 @@ describe('RecitePanel 渐进背诵', () => {
     })
     await wrapper.find('button.rc-del').trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedKV()[CARDS_KEY].length).toBe(0)
+    expect((await storedKV())[CARDS_KEY].length).toBe(0)
     expect(wrapper.text()).toContain('暂无背诵卡')
   })
 })

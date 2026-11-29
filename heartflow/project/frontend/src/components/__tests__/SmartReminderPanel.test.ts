@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 import type { Anchor } from '../../modules/anchor/types'
 
 function anchor(overrides: Partial<Anchor> = {}): Anchor {
@@ -31,8 +33,10 @@ async function mountPanel(anchors: Anchor[] = [], kvStore: Record<string, any> =
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../SmartReminderPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default, { props: { anchors } })
   await wrapper.vm.$nextTick()
   return wrapper
@@ -57,6 +61,7 @@ describe('SmartReminderPanel 智能提醒', () => {
     const firstToggle = wrapper.find('.sr-toggle')
     const before = firstToggle.text()
     await firstToggle.trigger('click')
+    await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const rules = saved.kvStore['hf:anchor:reminder_rules']
     expect(rules[0].enabled).toBe(before === '开' ? false : true)

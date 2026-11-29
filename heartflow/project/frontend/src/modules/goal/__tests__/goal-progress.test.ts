@@ -17,14 +17,16 @@ function createMockStorage() {
 }
 
 async function fresh() {
+  // 先冲刷上一用例挂起的防抖写入，避免旧 schema 在新 localStorage 上回放。
+  const core = await import('../../../engine/storage/core')
+  await core.flushStorage()
   const storage = createMockStorage()
   ;(globalThis as any).localStorage = storage
-  const { invalidateCache } = await import('../../../engine/storage/core')
-  invalidateCache()
+  core.invalidateCache()
   const mod = await import('../goal-progress')
   const api = mod.useMilestoneTimeline()
   api.loadTimelines()
-  return { api, storage, mod }
+  return { api, storage, mod, flush: core.flushStorage }
 }
 
 describe('useMilestoneTimeline 里程碑时间线', () => {
@@ -33,11 +35,12 @@ describe('useMilestoneTimeline 里程碑时间线', () => {
   })
 
   it('createTimeline 创建时间线并持久化', async () => {
-    const { api, storage } = await fresh()
+    const { api, storage, flush } = await fresh()
     api.createTimeline('g1', '完成书稿之路')
     expect(api.timelines.value).toHaveLength(1)
     expect(api.timelines.value[0].goalId).toBe('g1')
     expect(api.timelines.value[0].milestones).toEqual([])
+    await flush()
     const saved = JSON.parse(storage.dump()['heartflow:storage'])
     expect(saved.kvStore[PROGRESS_STORAGE_KEYS.MILESTONES]).toHaveLength(1)
     expect(saved.kvStore[PROGRESS_STORAGE_KEYS.MILESTONES][0].title).toBe('完成书稿之路')
