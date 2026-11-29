@@ -4,9 +4,10 @@
 // 判别力：必须验证**真实交互**（切月 / 点选 / 开关），而不是只断言「渲染成功」——
 //        后者在组件什么都没发生时也会绿。
 // ============================================================
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import AlmanacCalendar from '../AlmanacCalendar.vue'
+import { setKV } from '../../engine/storage/kv'
 import type { EffectTarget } from '../../engine/constitution-effects'
 
 /**
@@ -57,6 +58,24 @@ function surfaceText(w: { element: Element }): string {
   clone.querySelectorAll('.ac-d-more').forEach((el) => el.remove())
   return clone.textContent ?? ''
 }
+
+/** 排版精简引入的「完整详情」门控：默认收起四块补充层，勾选后才展开。 */
+const FULL_DETAIL_KEY = 'hf:almanac:detail-full'
+
+describe('完整详情门控', () => {
+  afterEach(() => setKV(FULL_DETAIL_KEY, false))
+
+  it('默认收起时辰/神煞/罗盘/四柱，勾选完整详情后全部展开', async () => {
+    setKV(FULL_DETAIL_KEY, false)
+    const w = mountCal()
+    const blocks = ['[data-test="shichen-panel"]', '[data-test="ac-shensha"]', '[data-test="ac-compass"]', '[data-test="ac-bazi"]']
+    for (const sel of blocks) expect(w.find(sel).exists()).toBe(false)
+
+    await w.find('[data-test="ac-opt-detail-full"]').setValue(true)
+    await w.vm.$nextTick()
+    for (const sel of blocks) expect(w.find(sel).exists()).toBe(true)
+  })
+})
 
 describe('AlmanacCalendar 渲染', () => {
   it('渲染 42 个日期格与 7 个表头', () => {
@@ -247,6 +266,10 @@ describe('AlmanacCalendar 超级自定义开关', () => {
 // 判别力：断言它们**真的出现在详情面板 DOM 里**，不是只断言组件能挂载。
 // ============================================================
 describe('详情面板补充层接线', () => {
+  // 这些区块自 df8b6f56 起受「完整详情」门控，默认收起；按产品现状在用例边界打开。
+  beforeEach(() => setKV(FULL_DETAIL_KEY, true))
+  afterEach(() => setKV(FULL_DETAIL_KEY, false))
+
   it('时辰宜忌面板已挂进详情，渲染 12 个时辰', async () => {
     const w = await mountCal()
     const panel = w.find('[data-test="shichen-panel"]')
@@ -495,6 +518,9 @@ describe('七曜与值宿异说', () => {
 //        甲辰年三煞南、岁破戌西北、五黄正西、二黑东南），并验开关真实生效。
 // ============================================================
 describe('方位罗盘与神煞', () => {
+  beforeEach(() => setKV(FULL_DETAIL_KEY, true))
+  afterEach(() => setKV(FULL_DETAIL_KEY, false))
+
   it('罗盘已挂载并渲染喜/财/福、煞方、冲方与年方图例', () => {
     const w = mountCal()
     const c = w.find('[data-test="ac-compass"]')
@@ -572,6 +598,9 @@ describe('方位罗盘与神煞', () => {
 //        并验开关真实生效 + 守宪法（不出现身强/喜用神等评判）。
 // ============================================================
 describe('四柱排盘', () => {
+  beforeEach(() => setKV(FULL_DETAIL_KEY, true))
+  afterEach(() => setKV(FULL_DETAIL_KEY, false))
+
   it('详情面板挂载四柱区块并渲染四柱标签', () => {
     const w = mountCal()
     const b = w.find('[data-test="ac-bazi"]')

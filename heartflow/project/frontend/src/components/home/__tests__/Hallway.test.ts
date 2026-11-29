@@ -6,7 +6,7 @@ vi.mock('../../../engine/storage', () => ({
   storage: {
     getNotes: () => [],
     getSessions: () => [],
-    getKV: () => undefined,
+    getKV: (_key: string, def: any) => def,
     setKV: () => {},
   },
 }))
