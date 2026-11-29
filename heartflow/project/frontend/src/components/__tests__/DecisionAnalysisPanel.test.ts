@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const STRATEGIES_KEY = 'hf:knowledge:strategies'
 const NODES_KEY = 'hf:knowledge_nodes'
 
@@ -56,13 +59,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../DecisionAnalysisPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -90,7 +97,7 @@ describe('DecisionAnalysisPanel 决策分析', () => {
     await wrapper.find('button.da-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('副业探索')
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[STRATEGIES_KEY]).toHaveLength(1)
     expect(kv[STRATEGIES_KEY][0].name).toBe('副业探索')
   })

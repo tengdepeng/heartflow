@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const CONFIGS_KEY = 'hf:space_configs'
 const HISTORY_KEY = 'hf:customization:history'
 const BATCH_OPS_KEY = 'hf:customization:batch-ops'
@@ -47,13 +50,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../PreviewEnginePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -80,7 +87,7 @@ describe('PreviewEnginePanel 预览引擎', () => {
     })
     await wrapper.findAll('button.pe-btn-primary').find(b => b.text() === '创建')!.trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = await readKv()
     const ops = JSON.parse(kv[BATCH_OPS_KEY])
     expect(ops).toHaveLength(1)
     expect(ops[0].type).toBe('update')

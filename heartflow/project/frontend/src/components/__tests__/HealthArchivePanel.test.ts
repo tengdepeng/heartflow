@@ -2,13 +2,19 @@ import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 import '../../modules/body-wisdom'
 
-function mockStorage() {
+async function mockStorage() {
   const s = createMockStorage()
   s.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: {}, sessions: [], crystals: [] }))
   ;(globalThis as any).localStorage = s
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushPanelStorage = core.flushStorage
   return s
 }
 
@@ -19,7 +25,7 @@ interface P {
 
 async function mountPanel(overrides: P = {}) {
   vi.resetModules()
-  const storageMock = mockStorage()
+  const storageMock = await mockStorage()
   const mod = await import('../HealthArchivePanel.vue')
   const wrapper = mount(mod.default, {
     props: {
@@ -33,7 +39,7 @@ async function mountPanel(overrides: P = {}) {
 
 describe('HealthArchivePanel 健康档案面板 · 适配与生成', () => {
   it('记录某时辰经络感受后应可生成档案（数据背书）', async () => {
-    const storageMock = mockStorage()
+    const storageMock = await mockStorage()
     invalidateCache()
     const { useHealthAnalysis } = await import('../../modules/body-wisdom/health-analysis')
     const h = useHealthAnalysis()
@@ -48,6 +54,8 @@ describe('HealthArchivePanel 健康档案面板 · 适配与生成', () => {
     )
     expect(report.overallScore).toBeGreaterThan(0)
     expect(report.meridianDetails.some(d => d.meridian === 'heart')).toBe(true)
+    await flushPanelStorage()
+
     const kv = JSON.parse((storageMock.getItem('heartflow:storage') as string)).kvStore
     expect(JSON.parse(kv['hf:body-wisdom:health-analysis']).length).toBeGreaterThan(0)
   })
@@ -72,6 +80,8 @@ describe('HealthArchivePanel 健康档案面板 · 适配与生成', () => {
     expect((btn as any).attributes('disabled')).toBeUndefined()
     await (btn as any).trigger('click')
     await wrapper.vm.$nextTick()
+    await flushPanelStorage()
+
     const kv = JSON.parse((storageMock.getItem('heartflow:storage') as string)).kvStore
     expect(JSON.parse(kv['hf:body-wisdom:health-analysis'])).toHaveLength(1)
   })

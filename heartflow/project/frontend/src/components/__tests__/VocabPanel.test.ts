@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const BOOKS_KEY = 'hf:vocab_books'
 
 function word(overrides: Record<string, any> = {}) {
@@ -45,13 +48,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../VocabPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -80,7 +87,7 @@ describe('VocabPanel 词书背单词', () => {
     await wrapper.find('button.vb-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('考研词汇')
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[BOOKS_KEY]).toHaveLength(1)
     expect(kv[BOOKS_KEY][0].name).toBe('考研词汇')
   })

@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const TREES_KEY = 'hf:roots:visual-trees'
 
 function root(overrides: Record<string, any> = {}) {
@@ -38,13 +41,17 @@ async function mountPanel(kv: Record<string, any> = {}, roots: any[] = []) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../VisualTreePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default, { props: { roots } })
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -64,7 +71,7 @@ describe('VisualTreePanel 根脉可视化', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('根脉之庭')
     expect(wrapper.text()).toContain('节点')
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[TREES_KEY]).toHaveLength(1)
     expect(kv[TREES_KEY][0].totalNodes).toBeGreaterThan(0)
   })
@@ -76,7 +83,7 @@ describe('VisualTreePanel 根脉可视化', () => {
     await wrapper.vm.$nextTick()
     await wrapper.find('button.vt-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[TREES_KEY][0].layoutType).toBe('radial')
   })
 
@@ -97,7 +104,7 @@ describe('VisualTreePanel 根脉可视化', () => {
     await wrapper.vm.$nextTick()
     await wrapper.find('button.vt-btn-danger').trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[TREES_KEY]).toHaveLength(0)
   })
 })

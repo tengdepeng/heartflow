@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const ALERTS_KEY = 'hf:safety_alerts'
 const SENSOR_STATUS_KEY = 'hf:sensor_status'
 
@@ -20,13 +23,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../SensorIntegrationPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -59,7 +66,7 @@ describe('SensorIntegrationPanel 传感器感知', () => {
     expect(wrapper.text()).toContain('心率异常')
     expect(wrapper.text()).toContain('安全警报 · 1')
 
-    const kv = readKv()
+    const kv = await readKv()
     const alerts = kv[ALERTS_KEY]
     expect(alerts).toHaveLength(1)
     expect(alerts[0].type).toBe('irregular_heartbeat')
@@ -101,7 +108,7 @@ describe('SensorIntegrationPanel 传感器感知', () => {
     expect(wrapper.text()).toContain('安全警报 · 0')
     expect(wrapper.text()).toContain('暂无待处理警报')
 
-    const kv = readKv()
+    const kv = await readKv()
     const alerts = kv[ALERTS_KEY]
     expect(alerts[0].resolved).toBe(true)
     expect(alerts[0].actionTaken).toContain('用户确认已处理')

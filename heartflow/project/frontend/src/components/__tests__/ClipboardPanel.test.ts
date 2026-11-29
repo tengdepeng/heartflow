@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 async function mountPanel(kvStore: Record<string, any> = {}) {
   vi.resetModules()
   const storageMock = createMockStorage()
@@ -17,7 +20,10 @@ async function mountPanel(kvStore: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../ClipboardPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -38,6 +44,8 @@ describe('ClipboardPanel 快贴剪贴板', () => {
     await wrapper.find('.clp-btn-primary').trigger('click')
     expect(wrapper.text()).toContain('你好，心流')
     expect(wrapper.findAll('.clp-item').length).toBe(1)
+    await flushPanelStorage()
+
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:output:clipboard']).toHaveLength(1)
     expect(saved.kvStore['hf:output:clipboard'][0].text).toBe('你好，心流')
@@ -84,6 +92,8 @@ describe('ClipboardPanel 快贴剪贴板', () => {
     await wrapper.findAll('.clp-item-actions .clp-mini')[2].trigger('click')
     expect(wrapper.findAll('.clp-snip').length).toBe(1)
     expect(wrapper.text()).toContain('常用模板句')
+    await flushPanelStorage()
+
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:output:snippets']).toHaveLength(1)
   })
@@ -118,6 +128,8 @@ describe('ClipboardPanel 快贴剪贴板', () => {
     await numInputs[0].setValue(30)
     await numInputs[1].setValue(60)
     await wrapper.findAll('.clp-clean-row .clp-btn')[0].trigger('click')
+    await flushPanelStorage()
+
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:output:clip_policy'].maxItems).toBe(30)
     expect(saved.kvStore['hf:output:clip_policy'].maxDays).toBe(60)

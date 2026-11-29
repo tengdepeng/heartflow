@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const BOOKMARKS_KEY = 'hf:bookmarks_v2'
 
 const SAMPLE_HTML = `<!DOCTYPE html>
@@ -31,7 +34,10 @@ async function mountPanel(kv: Record<string, any> = {}, config?: Record<string, 
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../ClipPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -52,7 +58,8 @@ async function confirmIfShown(wrapper: any) {
   }
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -95,7 +102,7 @@ describe('ClipPanel 网页剪藏', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('已存入书签架')
-    const kv = readKv()
+    const kv = await readKv()
     const bookmarks = kv[BOOKMARKS_KEY]
     expect(bookmarks).toHaveLength(1)
     expect(bookmarks[0].url).toBe('https://example.com/article')
@@ -128,7 +135,7 @@ describe('ClipPanel 网页剪藏', () => {
     await wrapper.findAll('button.cl-btn').find(b => b.text() === '存入书签架')!.trigger('click')
     await wrapper.vm.$nextTick()
 
-    const kv = readKv()
+    const kv = await readKv()
     const bookmarks = kv[BOOKMARKS_KEY]
     expect(bookmarks).toHaveLength(1)
     expect(bookmarks[0].url).toBe('https://blocked.example.com')

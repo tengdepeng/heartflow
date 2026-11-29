@@ -4,10 +4,12 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
 
 const BACKUPS_KEY = 'hf:safety_backups'
 const REPORTS_KEY = 'hf:safety_reports'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则刷的是上一轮 core 实例。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 
 function backupMeta(overrides: Record<string, any> = {}) {
   return {
@@ -50,8 +52,10 @@ async function mountPanel(kv: Record<string, any> = {}, passphrase = 'test-pass'
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../BackupRecoveryPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default, { props: { passphrase } })
   await wrapper.vm.$nextTick()
   return wrapper
@@ -90,6 +94,7 @@ describe('BackupRecoveryPanel 备份恢复', () => {
 
     expect(wrapper.text()).toContain('定稿备份')
 
+    await flushPanelStorage()
     const kv = readKv()
     const backups = kv[BACKUPS_KEY]
     expect(backups).toHaveLength(1)
@@ -98,7 +103,7 @@ describe('BackupRecoveryPanel 备份恢复', () => {
     // 密文载荷落库（vault-cipher 形态，非明文）
     const backupKey = `hf:backup_${backups[0].id}`
     expect(kv[backupKey]).toBeDefined()
-    expect(kv[backupKey].v).toBe(1)
+    expect(kv[backupKey].v).toBe(2)
     expect(kv[backupKey].data).toEqual(expect.any(String))
   })
 
@@ -120,6 +125,7 @@ describe('BackupRecoveryPanel 备份恢复', () => {
 
     // getSafetyScore 基于默认配置返回总分；报告生成后展示评分
     expect(wrapper.text()).toContain('安全报告')
+    await flushPanelStorage()
     const kv = readKv()
     const reports = kv[REPORTS_KEY]
     expect(reports).toHaveLength(1)

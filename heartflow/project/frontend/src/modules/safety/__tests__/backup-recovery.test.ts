@@ -26,7 +26,7 @@ describe('useBackupRecovery 加密落库与恢复', () => {
     const payload = storage.getKV<any>(backupKey, null)
     // 落库的是密文载荷（vault-cipher 形态），不是 {metadata,data} 明文
     expect(payload).not.toBeNull()
-    expect(payload.v).toBe(1)
+    expect(payload.v).toBe(2)
     expect(payload.data).toEqual(expect.any(String)) // base64 密文
     expect(payload.metadata).toBeUndefined() // 明文 metadata 不应直接暴露
 

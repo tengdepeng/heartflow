@@ -4,13 +4,15 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+import { flushStorage, invalidateCache } from '../../engine/storage/core'
 
 const GOALS_KEY = 'hf:reward:finance-goals'
 const INV_KEY = 'hf:reward:investments'
 const HEALTH_KEY = 'hf:reward:health-scores'
 
-function readKv() {
+async function readKv() {
+  // 存储层防抖落盘：断言原始持久化内容前先强制冲刷挂起写入。
+  await flushStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -59,7 +61,7 @@ describe('FinanceGoalsPanel 财务目标', () => {
 
     expect(wrapper.text()).toContain('应急基金')
     expect(wrapper.text()).toContain('¥0 / ¥10,000')
-    const goals = readKv()[GOALS_KEY]
+    const goals = (await readKv())[GOALS_KEY]
     expect(goals).toHaveLength(1)
     expect(goals[0].name).toBe('应急基金')
     expect(goals[0].targetAmount).toBe(10000)
@@ -79,7 +81,7 @@ describe('FinanceGoalsPanel 财务目标', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('✅ 已完成')
-    const goals = readKv()[GOALS_KEY]
+    const goals = (await readKv())[GOALS_KEY]
     expect(goals[0].achieved).toBe(true)
     expect(goals[0].currentAmount).toBe(100)
   })
@@ -95,7 +97,7 @@ describe('FinanceGoalsPanel 财务目标', () => {
     expect(wrapper.text()).toContain('沪深300指数')
     expect(wrapper.text()).toContain('10%')
     expect(wrapper.text()).toContain('¥5,500')
-    const invs = readKv()[INV_KEY]
+    const invs = (await readKv())[INV_KEY]
     expect(invs).toHaveLength(1)
     expect(invs[0].returnRate).toBe(10)
   })
@@ -112,7 +114,7 @@ describe('FinanceGoalsPanel 财务目标', () => {
     await buttonByText(wrapper, '更新').trigger('click')
     await wrapper.vm.$nextTick()
 
-    const invs = readKv()[INV_KEY]
+    const invs = (await readKv())[INV_KEY]
     expect(invs[0].currentValue).toBe(1200)
     expect(invs[0].returnRate).toBe(20)
   })
@@ -128,7 +130,7 @@ describe('FinanceGoalsPanel 财务目标', () => {
 
     expect(wrapper.text()).toContain('健康评分')
     expect(wrapper.text()).toContain('良好')
-    const scores = readKv()[HEALTH_KEY]
+    const scores = (await readKv())[HEALTH_KEY]
     expect(scores).toHaveLength(1)
     expect(scores[0].grade).toBe('good')
   })

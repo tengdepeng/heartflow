@@ -7,12 +7,16 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const HABITS_KEY = 'hf:reading:habits'
 const INSIGHTS_KEY = 'hf:reading:habit_insights'
 const BOOKS_KEY = 'hf:reading:books'
 const SESSIONS_KEY = 'hf:reading:sessions'
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -27,7 +31,10 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../ReadingHabitsPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -87,7 +94,7 @@ describe('ReadingHabitsPanel 阅读习惯', () => {
 
     expect(wrapper.text()).toContain('睡前阅读')
     expect(wrapper.text()).toContain('🔥0天')
-    const habits = readKv()[HABITS_KEY]
+    const habits = (await readKv())[HABITS_KEY]
     expect(habits).toHaveLength(1)
     expect(habits[0].name).toBe('睡前阅读')
     expect(habits[0].type).toBe('daily_reading')
@@ -100,7 +107,7 @@ describe('ReadingHabitsPanel 阅读习惯', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('80%')
-    const habits = readKv()[HABITS_KEY]
+    const habits = (await readKv())[HABITS_KEY]
     expect(habits[0].strength).toBe(0.8)
   })
 
@@ -111,7 +118,7 @@ describe('ReadingHabitsPanel 阅读习惯', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('还没有阅读习惯')
-    expect(readKv()[HABITS_KEY]).toHaveLength(0)
+    expect((await readKv())[HABITS_KEY]).toHaveLength(0)
   })
 
   it('分析阅读模式展示时段与一致性', async () => {
@@ -140,7 +147,7 @@ describe('ReadingHabitsPanel 阅读习惯', () => {
     expect(wrapper.text()).toContain('已完成 3 本书')
     expect(wrapper.text()).toContain('阅读偏好倾向')
     expect(wrapper.text()).toContain('阅读连续性需要加强')
-    const insights = readKv()[INSIGHTS_KEY]
+    const insights = (await readKv())[INSIGHTS_KEY]
     expect(insights.length).toBeGreaterThanOrEqual(4)
     expect(insights.some((i: any) => i.type === 'achievement')).toBe(true)
   })

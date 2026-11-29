@@ -7,6 +7,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const REVIEWS_KEY = 'hf:word_mirror:review_sessions'
 
 function word(overrides: Record<string, any> = {}) {
@@ -35,13 +38,17 @@ async function mountPanel(kv: Record<string, any> = {}, words: any[] = []) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../ReviewSessionPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default, { props: { words } })
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -71,7 +78,7 @@ describe('ReviewSessionPanel 间隔复习会话', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('答对 1')
     // 会话已持久化
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[REVIEWS_KEY]).toHaveLength(1)
     expect(kv[REVIEWS_KEY][0].correctCount).toBe(1)
   })

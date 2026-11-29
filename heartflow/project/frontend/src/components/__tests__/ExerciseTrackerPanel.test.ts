@@ -2,6 +2,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
+
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
 import type { ExerciseRecord } from '../../modules/body/exercise-tracker'
 import { getLocalDateKey } from '../../utils/time'
 
@@ -31,7 +34,10 @@ async function mountPanel(records: ExerciseRecord[] = []) {
   storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: kv, sessions: [], crystals: [] }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../ExerciseTrackerPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -62,7 +68,10 @@ describe('ExerciseTrackerPanel 身体数据接入面板', () => {
     storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: kv, sessions: [], crystals: [] }))
     ;(globalThis as any).localStorage = storageMock
     invalidateCache()
+    const core = await import('../../engine/storage/core')
+    core.invalidateCache()
     const mod = await import('../ExerciseTrackerPanel.vue')
+    flushPanelStorage = core.flushStorage
     const wrapper = mount(mod.default)
     await wrapper.vm.$nextTick()
 
@@ -70,6 +79,8 @@ describe('ExerciseTrackerPanel 身体数据接入面板', () => {
     await wrapper.find('input.ex-min').setValue(30)
     await wrapper.find('button.ex-submit').trigger('click')
     await wrapper.vm.$nextTick()
+
+    await flushPanelStorage()
 
     const persisted = JSON.parse(JSON.parse(storageMock.getItem('heartflow:storage') as string).kvStore['hf:body:exercise:records'])
     expect(persisted.length).toBe(1)
@@ -104,7 +115,10 @@ describe('ExerciseTrackerPanel 训练负荷与心率区间（INCR-588）', () =>
     storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: kv, sessions: [], crystals: [] }))
     ;(globalThis as any).localStorage = storageMock
     invalidateCache()
+    const core = await import('../../engine/storage/core')
+    core.invalidateCache()
     const mod = await import('../ExerciseTrackerPanel.vue')
+    flushPanelStorage = core.flushStorage
     const wrapper = mount(mod.default)
     await wrapper.vm.$nextTick()
 
@@ -119,6 +133,8 @@ describe('ExerciseTrackerPanel 训练负荷与心率区间（INCR-588）', () =>
     await wrapper.find('button.ex-submit').trigger('click')
     await wrapper.vm.$nextTick()
 
+    await flushPanelStorage()
+
     const persisted = JSON.parse(
       JSON.parse(storageMock.getItem('heartflow:storage') as string).kvStore['hf:body:exercise:records'],
     )
@@ -129,6 +145,8 @@ describe('ExerciseTrackerPanel 训练负荷与心率区间（INCR-588）', () =>
     await wrapper.find('input.ex-name').setValue('散步')
     await wrapper.find('button.ex-submit').trigger('click')
     await wrapper.vm.$nextTick()
+    await flushPanelStorage()
+
     const after = JSON.parse(
       JSON.parse(storageMock.getItem('heartflow:storage') as string).kvStore['hf:body:exercise:records'],
     )

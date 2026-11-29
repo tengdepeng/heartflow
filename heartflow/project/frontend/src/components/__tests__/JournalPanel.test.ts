@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const JOURNAL_KEY = 'hf:seasonal_journals'
 
 function entry(overrides: Record<string, any> = {}) {
@@ -38,13 +41,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../JournalPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -73,7 +80,7 @@ describe('JournalPanel 季节日志', () => {
     await wrapper.find('button.jn-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('夏日记录')
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[JOURNAL_KEY]).toHaveLength(1)
     expect(kv[JOURNAL_KEY][0].title).toBe('夏日记录')
   })

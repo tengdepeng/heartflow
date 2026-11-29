@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const SNAPSHOTS_KEY = 'hf:output_snapshots'
 const RECORDS_KEY = 'hf:output_records'
 
@@ -44,13 +47,17 @@ async function mountPanel(kv: Record<string, any> = {}, records: any[] = []) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../OutputSnapshotsPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default, { props: { records } })
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -76,7 +83,7 @@ describe('OutputSnapshotsPanel 版本快照', () => {
     await wrapper.find('button.os-btn-primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('上线前')
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[SNAPSHOTS_KEY]).toHaveLength(1)
     expect(kv[SNAPSHOTS_KEY][0].label).toBe('上线前')
     expect(kv[SNAPSHOTS_KEY][0].recordCount).toBe(1)
@@ -99,7 +106,7 @@ describe('OutputSnapshotsPanel 版本快照', () => {
     ;(globalThis as any).confirm = () => true
     await wrapper.find('button.os-btn-sm').trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = await readKv()
     expect(kv[RECORDS_KEY]).toHaveLength(1)
     expect(kv[RECORDS_KEY][0].content).toBe('快照里的内容')
     expect(wrapper.emitted('restored')).toBeTruthy()

@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 async function mountPanel(kvStore: Record<string, any> = {}) {
   vi.resetModules()
   const storageMock = createMockStorage()
@@ -17,7 +20,10 @@ async function mountPanel(kvStore: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../PoetryCardPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -38,6 +44,8 @@ describe('PoetryCardPanel 诗词卡片', () => {
     await wrapper.find('.pcp-fav').trigger('click')
     expect(wrapper.text()).toContain('♥ 已收藏')
     expect(wrapper.findAll('.pcp-fav-list .pcp-result').length).toBe(1)
+    await flushPanelStorage()
+
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:poetry_favorites']).toHaveLength(1)
     await wrapper.find('.pcp-fav').trigger('click')

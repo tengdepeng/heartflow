@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const THEMES_KEY = 'hf:customization:themes'
 const SNAPSHOTS_KEY = 'hf:customization:snapshots'
 
@@ -55,13 +58,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../CustomizationAdvancedPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -87,7 +94,7 @@ describe('CustomizationAdvancedPanel 高级定制', () => {
     await wrapper.find('input.ca-input').setValue('苔绿')
     await wrapper.findAll('button.ca-btn-primary').find(b => b.text() === '创建')!.trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = await readKv()
     const themes = JSON.parse(kv[THEMES_KEY])
     expect(themes).toHaveLength(1)
     expect(themes[0].name).toBe('苔绿')
@@ -101,7 +108,7 @@ describe('CustomizationAdvancedPanel 高级定制', () => {
     await wrapper.findAll('input.ca-input')[1].setValue('定稿快照')
     await wrapper.findAll('button.ca-btn-primary').find(b => b.text() === '存档')!.trigger('click')
     await wrapper.vm.$nextTick()
-    const kv = readKv()
+    const kv = await readKv()
     const snaps = JSON.parse(kv[SNAPSHOTS_KEY])
     expect(snaps).toHaveLength(1)
     expect(snaps[0].name).toBe('定稿快照')

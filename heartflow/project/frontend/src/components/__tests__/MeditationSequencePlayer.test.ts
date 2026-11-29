@@ -23,6 +23,9 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const PRACTICE_KEY = 'hf:light:practice'
 const CLARITY_KEY = 'hf:light:clarity'
 const MEDITATIONS_KEY = 'hf:light:meditations'
@@ -46,7 +49,10 @@ async function mountPanel(kv: Record<string, unknown> = {}) {
   )
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../MeditationSequencePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   // 预设序列从**动态 import 的同一模块实例**取，避免 vi.resetModules 造成两批对象
@@ -55,7 +61,8 @@ async function mountPanel(kv: Record<string, unknown> = {}) {
 }
 
 /** 读回真实落盘数据 */
-function readKv(storageMock: Record<string, any>, key: string) {
+async function readKv(storageMock: Record<string, any>, key: string) {
+  await flushPanelStorage()
   const raw = storageMock.getItem('heartflow:storage')
   return raw ? JSON.parse(raw).kvStore?.[key] : undefined
 }
@@ -199,9 +206,9 @@ describe('MeditationSequencePlayer · 播放与记录解耦（播完才记）', 
     // 核心反向断言：三个 key 一个都不该出现。
     // pavilion 未调 recordMeditation ⇒ MEDITATIONS_KEY 不该有；
     // useSequence 未调 ⇒ PRACTICE_KEY / CLARITY_KEY 不该有。
-    expect(readKv(storageMock, PRACTICE_KEY), '未播完却落盘了序列（useSequence 被提前调用）').toBeUndefined()
-    expect(readKv(storageMock, CLARITY_KEY), '未播完却累加了澄明时长').toBeUndefined()
-    expect(readKv(storageMock, MEDITATIONS_KEY), '未播完却落了一条冥想记录').toBeUndefined()
+    expect((await readKv(storageMock, PRACTICE_KEY)), '未播完却落盘了序列（useSequence 被提前调用）').toBeUndefined()
+    expect((await readKv(storageMock, CLARITY_KEY)), '未播完却累加了澄明时长').toBeUndefined()
+    expect((await readKv(storageMock, MEDITATIONS_KEY)), '未播完却落了一条冥想记录').toBeUndefined()
   })
 
   it('⑤ 变体：只走完前两步（还差最后一步）依然不落盘', async () => {
@@ -217,8 +224,8 @@ describe('MeditationSequencePlayer · 播放与记录解耦（播完才记）', 
     expect(wrapper.text()).toContain('第 3 / 3 步')
 
     // 还差最后一步 ⇒ 什么都没落
-    expect(readKv(storageMock, PRACTICE_KEY), '还差最后一步就落盘了').toBeUndefined()
-    expect(readKv(storageMock, MEDITATIONS_KEY), '还差最后一步就落了冥想记录').toBeUndefined()
+    expect((await readKv(storageMock, PRACTICE_KEY)), '还差最后一步就落盘了').toBeUndefined()
+    expect((await readKv(storageMock, MEDITATIONS_KEY)), '还差最后一步就落了冥想记录').toBeUndefined()
   })
 
   it('⑤ 变体：中途退出（exit 事件）不落盘，且回到列表', async () => {
@@ -236,9 +243,9 @@ describe('MeditationSequencePlayer · 播放与记录解耦（播完才记）', 
     // 使用次数没变（仍是 0）
     expect(wrapper.text()).toContain('已用 0 次')
     // 三个 key 全部未落盘
-    expect(readKv(storageMock, PRACTICE_KEY), '中途退出却落盘了序列').toBeUndefined()
-    expect(readKv(storageMock, CLARITY_KEY), '中途退出却累加了澄明时长').toBeUndefined()
-    expect(readKv(storageMock, MEDITATIONS_KEY), '中途退出却落了冥想记录').toBeUndefined()
+    expect((await readKv(storageMock, PRACTICE_KEY)), '中途退出却落盘了序列').toBeUndefined()
+    expect((await readKv(storageMock, CLARITY_KEY)), '中途退出却累加了澄明时长').toBeUndefined()
+    expect((await readKv(storageMock, MEDITATIONS_KEY)), '中途退出却落了冥想记录').toBeUndefined()
   })
 })
 
@@ -261,18 +268,18 @@ describe('MeditationSequencePlayer · 播完落盘（真实 useSequence）', () 
     // ① useSequence 独占副作用：序列写回 + useCount 0→1
     //    （pavilion 只写 meditations/releases，从不写 practice/clarity，
     //     故这两个 key 的出现只能来自 useSequence）
-    const rawSequences = readKv(storageMock, PRACTICE_KEY)
+    const rawSequences = (await readKv(storageMock, PRACTICE_KEY))
     expect(rawSequences, 'useSequence 未被调用：hf:light:practice 未落盘').toBeTruthy()
     const saved = (JSON.parse(rawSequences) as any[]).find((s) => s.id === seq.id)
     expect(saved.useCount).toBe(1)
 
     // ② useSequence 专属副作用：record.duration 计入澄明追踪（3+5+3=11）
-    const rawClarity = readKv(storageMock, CLARITY_KEY)
+    const rawClarity = (await readKv(storageMock, CLARITY_KEY))
     expect(rawClarity, 'useSequence 未被调用：hf:light:clarity 未落盘').toBeTruthy()
     expect(JSON.parse(rawClarity).totalMinutes).toBe(11)
 
     // ③ pavilion 侧：落了一条真实冥想记录，时长 11 分钟、类型取首步
-    const meditations = JSON.parse(readKv(storageMock, MEDITATIONS_KEY))
+    const meditations = JSON.parse((await readKv(storageMock, MEDITATIONS_KEY)))
     expect(meditations.length).toBe(1)
     expect(meditations[0].duration).toBe(11)
     expect(meditations[0].type).toBe(seq.steps[0].type)
@@ -292,7 +299,7 @@ describe('MeditationSequencePlayer · 播完落盘（真实 useSequence）', () 
     await playToEnd(wrapper)
     await flushPromises()
 
-    const rawSequences = readKv(storageMock, PRACTICE_KEY)
+    const rawSequences = (await readKv(storageMock, PRACTICE_KEY))
     expect(rawSequences, 'useSequence 未被调用').toBeTruthy()
     const saved = (JSON.parse(rawSequences) as any[]).find((s) => s.id === seq.id)
     expect(saved.useCount, '一次播放被记了多次').toBe(1)
@@ -308,12 +315,12 @@ describe('MeditationSequencePlayer · 播完落盘（真实 useSequence）', () 
       await flushPromises()
     }
 
-    const rawSequences = readKv(storageMock, PRACTICE_KEY)
+    const rawSequences = (await readKv(storageMock, PRACTICE_KEY))
     expect(rawSequences, 'useSequence 未被调用').toBeTruthy()
     const saved = (JSON.parse(rawSequences) as any[]).find((s) => s.id === seq.id)
     expect(saved.useCount).toBe(2)
     // 澄明时长也累加了两轮：11 × 2 = 22
-    expect(JSON.parse(readKv(storageMock, CLARITY_KEY)).totalMinutes).toBe(22)
+    expect(JSON.parse((await readKv(storageMock, CLARITY_KEY))).totalMinutes).toBe(22)
   })
 
   it('⑦ 播放中途不落盘，但播完的那一次落盘时长 = 各步之和而非引擎 totalDuration 字段', async () => {
@@ -334,10 +341,10 @@ describe('MeditationSequencePlayer · 播完落盘（真实 useSequence）', () 
     await playToEnd(wrapper)
     await flushPromises()
 
-    const meditations = JSON.parse(readKv(storageMock, MEDITATIONS_KEY))
+    const meditations = JSON.parse((await readKv(storageMock, MEDITATIONS_KEY)))
     expect(meditations[0].duration, '落盘时长用了被写坏的 totalDuration').toBe(5)
     // 引擎侧澄明时长同样按 5 计
-    expect(JSON.parse(readKv(storageMock, CLARITY_KEY)).totalMinutes).toBe(5)
+    expect(JSON.parse((await readKv(storageMock, CLARITY_KEY))).totalMinutes).toBe(5)
   })
 
   it('⑧ 引擎预设常量不被写穿（INCR-458 回归：面板播放不得污染模块级预设）', async () => {
@@ -382,11 +389,11 @@ describe('MeditationSequencePlayer · 空步骤序列', () => {
     await wrapper.vm.$nextTick()
     // 没有播放器；且序列未被写回（useCount 仍 0，序列数组仍是原来那一条）
     expect(wrapper.find('.msql-player').exists()).toBe(false)
-    const saved = JSON.parse(readKv(storageMock, PRACTICE_KEY))
+    const saved = JSON.parse((await readKv(storageMock, PRACTICE_KEY)))
     expect(saved.length).toBe(1)
     expect(saved[0].useCount).toBe(0)
     // 空序列不产生任何冥想记录 / 澄明时长
-    expect(readKv(storageMock, MEDITATIONS_KEY), '空序列不该落冥想记录').toBeUndefined()
-    expect(readKv(storageMock, CLARITY_KEY), '空序列不该累加澄明时长').toBeUndefined()
+    expect((await readKv(storageMock, MEDITATIONS_KEY)), '空序列不该落冥想记录').toBeUndefined()
+    expect((await readKv(storageMock, CLARITY_KEY)), '空序列不该累加澄明时长').toBeUndefined()
   })
 })

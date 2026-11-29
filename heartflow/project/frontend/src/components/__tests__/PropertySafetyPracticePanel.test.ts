@@ -7,6 +7,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 const CHECKIN_KEY = 'hf:safety_checkin'
 const CONFIG_KEY = 'hf:safety_config'
 
@@ -17,7 +20,8 @@ const DEFAULT_PROPERTY_SECURITY = {
   safetyCheckinEnabled: true,
 }
 
-function readKv() {
+async function readKv() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -32,7 +36,10 @@ async function mountPanel(kv: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../safety/PropertySafetyPracticePanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
@@ -97,7 +104,7 @@ describe('PropertySafetyPracticePanel 财产安全实践', () => {
     expect(wrapper.find('[data-testid="psp-checkin-streak"]').text()).toBe('1')
     expect(wrapper.text()).toContain('手动')
     expect(wrapper.text()).toContain('安全')
-    const checkins = readKv()[CHECKIN_KEY]
+    const checkins = (await readKv())[CHECKIN_KEY]
     expect(checkins).toHaveLength(1)
     expect(checkins[0].type).toBe('manual')
     expect(checkins[0].safe).toBe(true)
@@ -110,7 +117,7 @@ describe('PropertySafetyPracticePanel 财产安全实践', () => {
 
     expect(wrapper.find('[data-testid="psp-checkin-total"]').text()).toBe('1')
     expect(wrapper.text()).toContain('紧急')
-    const checkins = readKv()[CHECKIN_KEY]
+    const checkins = (await readKv())[CHECKIN_KEY]
     expect(checkins[0].type).toBe('emergency')
     expect(checkins[0].safe).toBe(false)
   })

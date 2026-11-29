@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** vi.resetModules() 后必须取同一模块图里的 flush，否则读原始 KV 会拿到防抖前旧值。 */
+let flushPanelStorage: () => Promise<void> = async () => {}
+
 async function mountPanel(seed: Record<string, any> = {}) {
   vi.resetModules()
   const storageMock = createMockStorage()
@@ -17,13 +20,17 @@ async function mountPanel(seed: Record<string, any> = {}) {
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../HappyBoxPanel.vue')
+  flushPanelStorage = core.flushStorage
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function kvStore() {
+async function kvStore() {
+  await flushPanelStorage()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -45,8 +52,8 @@ describe('HappyBoxPanel 快乐盒子', () => {
     expect(wrapper.text()).toContain('1 件')
     expect(wrapper.text()).toContain('喝到一杯很棒的咖啡')
     expect(wrapper.text()).toContain('今日已收集 1 条')
-    expect(kvStore()['hf:happy_box']).toHaveLength(1)
-    expect(kvStore()['hf:happy_box'][0].tags).toContain('小确幸')
+    expect((await kvStore())['hf:happy_box']).toHaveLength(1)
+    expect((await kvStore())['hf:happy_box'][0].tags).toContain('小确幸')
   })
 
   it('随机回顾已收集的快乐', async () => {
@@ -69,7 +76,7 @@ describe('HappyBoxPanel 快乐盒子', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('0 件')
     expect(wrapper.text()).toContain('盒子还空着')
-    expect(kvStore()['hf:happy_box']).toHaveLength(0)
+    expect((await kvStore())['hf:happy_box']).toHaveLength(0)
   })
 
   it('标签可键盘激活（role=button + Enter/Space 切换）', async () => {
