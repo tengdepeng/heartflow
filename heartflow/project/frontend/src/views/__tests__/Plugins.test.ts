@@ -28,8 +28,10 @@ const mockOfficialPlugins = ref([
 ])
 
 vi.mock('../../stores/plugin', () => ({
+  // Thin adapter reads store().plugins as a plain array; the resonance bridge
+  // goes through storeToRefs and needs a Ref. Keep both shapes coherent.
   usePluginStore: () => ({
-    plugins: mockPlugins,
+    plugins: mockPlugins.value,
     initialized: ref(true),
     enabledPlugins: ref([]),
     disabledPlugins: ref([]),
@@ -52,7 +54,16 @@ vi.mock('../../modules/plugin/types', () => ({
 
 // ---- 模拟 pinia ----
 vi.mock('pinia', () => ({
-  storeToRefs: (store: any) => store,
+  storeToRefs: (store: any) => ({
+    ...store,
+    plugins: mockPlugins,
+    officialPlugins: mockOfficialPlugins,
+    initialized: ref(true),
+    enabledPlugins: ref([]),
+    disabledPlugins: ref([]),
+    communityPlugins: ref([]),
+    experimentalPlugins: ref([]),
+  }),
   defineStore: () => () => ({}),
   setActivePinia: () => {},
   createPinia: () => ({}),

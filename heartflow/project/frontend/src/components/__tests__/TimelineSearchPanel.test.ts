@@ -42,7 +42,11 @@ vi.mock('../../modules/timeline/timeline-bridge', () => ({
 
 let mockStorage: Record<string, any>
 
-function readKvRaw(key: string): string | null {
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushSearchPanel: () => Promise<void> = async () => {}
+
+async function readKvRaw(key: string): Promise<string | null> {
+  await flushSearchPanel()
   const raw = mockStorage.getItem(STORAGE_KEY)
   if (!raw) return null
   const v = JSON.parse(raw)?.kvStore?.[key]
@@ -70,10 +74,14 @@ async function getWrapper() {
 
 describe('TimelineSearchPanel 时光检索', () => {
   beforeEach(async () => {
+    const prior = await import('../../engine/storage/core')
+    await prior.flushStorage()
+    vi.resetModules()
     mockStorage = createMockStorage()
     ;(globalThis as any).localStorage = mockStorage
-    const { invalidateCache } = await import('../../engine/storage/core')
-    invalidateCache()
+    const core = await import('../../engine/storage/core')
+    core.invalidateCache()
+    flushSearchPanel = core.flushStorage
     hoisted.state.hits = []
     hoisted.state.lastOptions = null
     hoisted.state.calls = 0
@@ -123,7 +131,7 @@ describe('TimelineSearchPanel 时光检索', () => {
 
     // 历史渲染 + 落盘
     expect(wrapper.findAll('[data-test="tls-history-item"]').length).toBe(1)
-    const raw = readKvRaw(HISTORY_KEY)
+    const raw = await readKvRaw(HISTORY_KEY)
     expect(raw, '搜索后 hf:timeline:search_history 应落盘').toBeTruthy()
     const parsed = JSON.parse(raw as string)
     expect(parsed.length).toBe(1)
@@ -136,7 +144,7 @@ describe('TimelineSearchPanel 时光检索', () => {
     await wrapper.find('[data-test="tls-input"]').setValue('   ')
     await wrapper.find('[data-test="tls-run"]').trigger('click')
     expect(hoisted.state.calls).toBe(0)
-    expect(readKvRaw(HISTORY_KEY)).toBeNull()
+    expect(await readKvRaw(HISTORY_KEY)).toBeNull()
   })
 
   it('无命中时应显示空态而不是空白', async () => {
@@ -170,7 +178,7 @@ describe('TimelineSearchPanel 时光检索', () => {
     expect(hoisted.state.lastOptions.query).toBe('心锚')
     // 相同 query 再次检索 = 去重更新，历史仍只有 1 条
     expect(wrapper.findAll('[data-test="tls-history-item"]').length).toBe(1)
-    const parsed = JSON.parse(readKvRaw(HISTORY_KEY) as string)
+    const parsed = JSON.parse(await readKvRaw(HISTORY_KEY) as string)
     expect(parsed.length).toBe(1)
   })
 
@@ -185,7 +193,7 @@ describe('TimelineSearchPanel 时光检索', () => {
 
     await wrapper.find('[data-test="tls-history-remove"]').trigger('click')
     expect(wrapper.findAll('[data-test="tls-history-item"]').length).toBe(1)
-    expect(JSON.parse(readKvRaw(HISTORY_KEY) as string).length).toBe(1)
+    expect(JSON.parse(await readKvRaw(HISTORY_KEY) as string).length).toBe(1)
   })
 
   it('清空历史后应回到空态', async () => {
@@ -198,7 +206,7 @@ describe('TimelineSearchPanel 时光检索', () => {
     await wrapper.find('[data-test="tls-history-clear"]').trigger('click')
     expect(wrapper.findAll('[data-test="tls-history-item"]').length).toBe(0)
     expect(wrapper.find('[data-test="tls-history-empty"]').exists()).toBe(true)
-    expect(JSON.parse(readKvRaw(HISTORY_KEY) as string).length).toBe(0)
+    expect(JSON.parse(await readKvRaw(HISTORY_KEY) as string).length).toBe(0)
   })
 
   // ==========================================================
@@ -216,7 +224,7 @@ describe('TimelineSearchPanel 时光检索', () => {
     expect(items.length).toBe(1)
     expect(items[0].text()).toContain('本周结晶')
 
-    const raw = readKvRaw(SAVED_KEY)
+    const raw = await readKvRaw(SAVED_KEY)
     expect(raw, '保存后 hf:timeline:saved_searches 应落盘').toBeTruthy()
     const parsed = JSON.parse(raw as string)
     expect(parsed.length).toBe(1)
@@ -229,7 +237,7 @@ describe('TimelineSearchPanel 时光检索', () => {
     const wrapper = await getWrapper()
     await wrapper.find('[data-test="tls-input"]').setValue('心锚')
     await wrapper.find('[data-test="tls-save"]').trigger('click')
-    const parsed = JSON.parse(readKvRaw(SAVED_KEY) as string)
+    const parsed = JSON.parse(await readKvRaw(SAVED_KEY) as string)
     expect(parsed.length).toBe(1)
     expect(parsed[0].name).toBe('心锚')
   })
@@ -256,7 +264,7 @@ describe('TimelineSearchPanel 时光检索', () => {
     expect(hoisted.state.lastOptions.query).toBe('结晶')
     expect(wrapper.findAll('[data-test="tls-hit"]').length).toBe(3)
 
-    const parsed = JSON.parse(readKvRaw(SAVED_KEY) as string)
+    const parsed = JSON.parse(await readKvRaw(SAVED_KEY) as string)
     expect(parsed.length).toBe(1)
     expect(parsed[0].lastHitCount).toBe(3)
   })
@@ -269,12 +277,12 @@ describe('TimelineSearchPanel 时光检索', () => {
     await wrapper.find('[data-test="tls-input"]').setValue('心锚')
     await wrapper.find('[data-test="tls-save"]').trigger('click')
     // 保存本身不写历史，只有真正检索才写
-    expect(readKvRaw(HISTORY_KEY), '保存动作本身不应写搜索历史').toBeNull()
+    expect(await readKvRaw(HISTORY_KEY), '保存动作本身不应写搜索历史').toBeNull()
 
     hoisted.state.hits = [makeHit('note', 'n1', Date.UTC(2026, 9, 4))]
     await wrapper.find('[data-test="tls-saved-item"] .tls-item-main').trigger('click')
 
-    const raw = readKvRaw(HISTORY_KEY)
+    const raw = await readKvRaw(HISTORY_KEY)
     expect(raw, '点保存的搜索后 hf:timeline:search_history 应落盘').toBeTruthy()
     const parsed = JSON.parse(raw as string)
     expect(parsed.length).toBe(1)
@@ -294,7 +302,7 @@ describe('TimelineSearchPanel 时光检索', () => {
     await wrapper.find('[data-test="tls-saved-remove"]').trigger('click')
     expect(wrapper.findAll('[data-test="tls-saved-item"]').length).toBe(0)
     expect(wrapper.find('[data-test="tls-saved-empty"]').exists()).toBe(true)
-    expect(JSON.parse(readKvRaw(SAVED_KEY) as string).length).toBe(0)
+    expect(JSON.parse(await readKvRaw(SAVED_KEY) as string).length).toBe(0)
   })
 
   // ==========================================================

@@ -4,7 +4,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushPanelDiary: () => Promise<void> = async () => {}
 
 function entry(overrides: Record<string, any> = {}) {
   return {
@@ -18,6 +20,7 @@ function entry(overrides: Record<string, any> = {}) {
 }
 
 async function mountPanel(kvStore: Record<string, any> = {}, props: Record<string, any> = {}) {
+  await flushPanelDiary()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -27,7 +30,9 @@ async function mountPanel(kvStore: Record<string, any> = {}, props: Record<strin
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushPanelDiary = core.flushStorage
   const mod = await import('../PhotoDiaryPanel.vue')
   // Teleport 桩掉：全屏浮层内容改在原地渲染，便于断言
   const wrapper = mount(mod.default, { props, global: { stubs: { Teleport: true } } })
@@ -35,7 +40,8 @@ async function mountPanel(kvStore: Record<string, any> = {}, props: Record<strin
   return wrapper
 }
 
-function savedEntry() {
+async function savedEntry() {
+  await flushPanelDiary()
   const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
   return saved.kvStore['hf:anchor:photo_diary'][0]
 }
@@ -67,6 +73,7 @@ describe('PhotoDiaryPanel 照片日记', () => {
       ],
     })
     await wrapper.find('.pd-img-remove').trigger('click')
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:anchor:photo_diary'][0].images.length).toBe(1)
   })
@@ -91,6 +98,7 @@ describe('PhotoDiaryPanel T03 编辑', () => {
     expect(rotateBtn.exists()).toBe(true)
     await rotateBtn.trigger('click')
     // 编辑参数落库
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const e = saved.kvStore['hf:anchor:photo_diary'][0]
     expect(e.edits[0]).toEqual({ rotateTurns: 1, flipped: false, filter: 'none' })
@@ -106,6 +114,7 @@ describe('PhotoDiaryPanel T03 编辑', () => {
     await wrapper.find('[data-test="pd-edit-open"]').trigger('click')
     await wrapper.find('[data-test="pd-edit-rotate"]').trigger('click')
     await wrapper.find('[data-test="pd-edit-reset"]').trigger('click')
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const e = saved.kvStore['hf:anchor:photo_diary'][0]
     expect(e.edits[0]).toBeNull()
@@ -131,7 +140,7 @@ describe('PhotoDiaryPanel P1', () => {
     await wraps[2].trigger('dragover')
     await wraps[2].trigger('drop')
 
-    expect(savedEntry().images).toEqual([B, C, A])
+    expect((await savedEntry()).images).toEqual([B, C, A])
     // 顺序徽标随之重排
     expect(wrapper.findAll('.pd-img-order').map(n => n.text())).toEqual(['1', '2', '3'])
   })
@@ -159,7 +168,7 @@ describe('PhotoDiaryPanel P1', () => {
     const input = wrapper.find('.pd-viewer-cap-input')
     await input.setValue('第二张的说明')
     await input.trigger('change')
-    expect(savedEntry().captions).toEqual(['', '第二张的说明'])
+    expect((await savedEntry()).captions).toEqual(['', '第二张的说明'])
   })
 
   it('全屏内可前移排序与删除当前图', async () => {
@@ -169,11 +178,11 @@ describe('PhotoDiaryPanel P1', () => {
     await wrapper.findAll('.pd-img')[1].trigger('click')
     const shiftBack = wrapper.findAll('.pd-viewer-bar .pd-btn').find(b => b.text() === '前移')!
     await shiftBack.trigger('click')
-    expect(savedEntry().images).toEqual([B, A, C])
+    expect((await savedEntry()).images).toEqual([B, A, C])
 
     const del = wrapper.findAll('.pd-viewer-bar .pd-btn').find(b => b.text() === '删除此图')!
     await del.trigger('click')
-    expect(savedEntry().images).toEqual([A, C])
+    expect((await savedEntry()).images).toEqual([A, C])
   })
 
   it('日期绑定：展示该日心锚数并提供心锚日期快速跳转', async () => {
@@ -225,7 +234,8 @@ describe('PhotoDiaryPanel 照片进手札', () => {
 //  - 整日删除 → usePhotoDiary().removeEntry
 // ============================================================
 describe('PhotoDiaryPanel 孤儿 API 挂 UI', () => {
-  function savedEntries() {
+  async function savedEntries() {
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     return saved.kvStore['hf:anchor:photo_diary']
   }
@@ -239,7 +249,7 @@ describe('PhotoDiaryPanel 孤儿 API 挂 UI', () => {
     expect(input.exists()).toBe(true)
     await input.setValue('改后的整日说明')
     await wrapper.find('[data-test="pd-cap-save"]').trigger('click')
-    expect(savedEntries()[0].caption).toBe('改后的整日说明')
+    expect((await savedEntries())[0].caption).toBe('改后的整日说明')
     // 编辑态退出
     expect(wrapper.find('[data-test="pd-cap-input"]').exists()).toBe(false)
   })
@@ -251,7 +261,7 @@ describe('PhotoDiaryPanel 孤儿 API 挂 UI', () => {
     await wrapper.find('[data-test="pd-edit-cap"]').trigger('click')
     await wrapper.find('[data-test="pd-cap-input"]').setValue('临时改')
     await wrapper.find('[data-test="pd-cap-cancel"]').trigger('click')
-    expect(savedEntries()[0].caption).toBe('原说明')
+    expect((await savedEntries())[0].caption).toBe('原说明')
   })
 
   it('删除整日条目（removeEntry）', async () => {
@@ -261,12 +271,12 @@ describe('PhotoDiaryPanel 孤儿 API 挂 UI', () => {
         entry({ id: 'day_b', date: '2026-08-19', images: ['data:image/png;base64,BBBB'] }),
       ],
     })
-    expect(savedEntries().length).toBe(2)
+    expect((await savedEntries()).length).toBe(2)
     // 渲染顺序为倒序（最新在前）→ 第一条即 2026-08-20
     const delBtns = wrapper.findAll('[data-test="pd-del-day"]')
     expect(delBtns.length).toBe(2)
     await delBtns[0].trigger('click')
-    const left = savedEntries()
+    const left = await savedEntries()
     expect(left.length).toBe(1)
     expect(left[0].id).toBe('day_b')
   })
@@ -355,6 +365,7 @@ describe('PhotoDiaryPanel 相册（长廊 + 收藏册）', () => {
     expect(card.find('.pd-album-name').text()).toBe('旅行')
 
     // 读取随机相册 id
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const albumId = saved.kvStore['hf:anchor:photo_albums'][0].id
 
@@ -381,6 +392,7 @@ describe('PhotoDiaryPanel 相册（长廊 + 收藏册）', () => {
     await wrapper.find('[data-test="pd-mode-album"]').trigger('click')
     await wrapper.find('[data-test="pd-new-album-input"]').setValue('旅行')
     await wrapper.find('[data-test="pd-new-album"]').trigger('click')
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const albumId = saved.kvStore['hf:anchor:photo_albums'][0].id
 
@@ -410,6 +422,7 @@ describe('PhotoDiaryPanel 相册（长廊 + 收藏册）', () => {
     await wrapper.vm.$nextTick()
 
     // 封面写入相册（date + index）
+    await flushPanelDiary()
     const saved2 = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     const album = saved2.kvStore['hf:anchor:photo_albums'][0]
     expect(album.coverDate).toBe('2026-08-20')
@@ -662,6 +675,7 @@ describe('PhotoDiaryPanel 长廊批量操作', () => {
     expect(wrapper.find('[data-test="pd-sel-toolbar"]').exists()).toBe(true)
     await wrapper.find('[data-test="pd-batch-del"]').trigger('click')
     ;(window as any).confirm = prevConfirm
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     // 一天两图全删 → 整条移出，回收站两条
     expect(saved.kvStore['hf:anchor:photo_diary'].length).toBe(0)
@@ -677,6 +691,7 @@ describe('PhotoDiaryPanel 长廊批量操作', () => {
     await items[1].trigger('click')
     await wrapper.find('[data-test="pd-batch-caption-input"]').setValue('同游')
     await wrapper.find('[data-test="pd-batch-caption"]').trigger('click')
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:anchor:photo_diary'][0].captions).toEqual(['同游', '同游'])
   })
@@ -689,6 +704,7 @@ describe('PhotoDiaryPanel 长廊批量操作', () => {
     await wrapper.findAll('[data-test="pd-corridor-item"]')[0].trigger('click')
     await wrapper.find('[data-test="pd-batch-album-select"]').setValue('al_1')
     await wrapper.find('[data-test="pd-batch-album"]').trigger('click')
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:anchor:photo_diary'][0].albumId).toBe('al_1')
   })
@@ -724,6 +740,7 @@ describe('PhotoDiaryPanel 最爱 / 收藏', () => {
     expect(favBtn.text()).toContain('☆ 收藏')
     await favBtn.trigger('click')
     expect(wrapper.find('[data-test="pd-fav-toggle"]').text()).toContain('★ 已收藏')
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     // A1 按图：收藏的是当前这张（index 0），另一张不受影响
     expect(saved.kvStore['hf:anchor:photo_diary'][0].favorites).toEqual([true, false])
@@ -737,7 +754,7 @@ describe('PhotoDiaryPanel 最爱 / 收藏', () => {
 // T05：每日一瞬 / 标签 / 筛选 / 仪式感 / 幻灯片入口
 // ============================================================
 describe('PhotoDiaryPanel T05 视图与筛选', () => {
-  const seed = () => ({
+  const seed = async () => ({
     'hf:anchor:photo_diary': [
       entry({
         date: '2026-08-20',
@@ -751,20 +768,20 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
   })
 
   it('「每日一瞬」视图渲染横条', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-mode-daily"]').trigger('click')
     expect(wrapper.find('[data-test="pd-daily"]').exists()).toBe(true)
   })
 
   it('「标签」视图按标签分组渲染', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-mode-tags"]').trigger('click')
     expect(wrapper.find('[data-test="pd-tags"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="pd-tag-旅行"]').exists()).toBe(true)
   })
 
   it('标签视图点标签 → 跳到长廊并只显示命中', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-mode-tags"]').trigger('click')
     await wrapper.find('[data-test="pd-tag-旅行"]').trigger('click')
     // 跳到长廊（筛选生效）。语义：filterPhotoEntries「任一图命中即保留该天」
@@ -775,7 +792,7 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
   })
 
   it('筛选栏关键词命中说明', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-mode-corridor"]').trigger('click')
     await wrapper.find('[data-test="pd-filter-keyword"]').setValue('晨光')
     const items = wrapper.findAll('[data-test="pd-corridor-item"]')
@@ -783,7 +800,7 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
   })
 
   it('清除筛选恢复全量', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-mode-corridor"]').trigger('click')
     await wrapper.find('[data-test="pd-filter-keyword"]').setValue('晨光')
     expect(wrapper.findAll('[data-test="pd-corridor-item"]').length).toBe(1)
@@ -792,7 +809,7 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
   })
 
   it('筛选栏只出现在长廊/按月/收藏册，不出现在日历/地图', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-mode-calendar"]').trigger('click')
     expect(wrapper.find('[data-test="pd-filter"]').exists()).toBe(false)
     await wrapper.find('[data-test="pd-mode-corridor"]').trigger('click')
@@ -800,13 +817,13 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
   })
 
   it('仪式感卡片渲染（四态之一）', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     expect(wrapper.find('[data-test="pd-ritual-card"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="pd-ritual-card"]').text().length).toBeGreaterThan(0)
   })
 
   it('放映按钮打开幻灯片覆盖层', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-slideshow-open"]').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('[data-test="pd-slideshow"]').exists()).toBe(true)
@@ -818,7 +835,7 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
   })
 
   it('幻灯片关闭后覆盖层消失', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-slideshow-open"]').trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.find('[data-test="pd-slideshow-close"]').trigger('click')
@@ -827,13 +844,14 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
   })
 
   it('查看器内加标签 → 落库', async () => {
-    const wrapper = await mountPanel(seed())
+    const wrapper = await mountPanel(await seed())
     await wrapper.find('[data-test="pd-mode-corridor"]').trigger('click')
     await wrapper.findAll('[data-test="pd-corridor-item"]')[0].trigger('click')
     const input = wrapper.find('[data-test="pd-viewer-tag-input"]')
     expect(input.exists()).toBe(true)
     await input.setValue('日落')
     await wrapper.find('[data-test="pd-viewer-tag-add"]').trigger('click')
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:anchor:photo_diary'][0].tags[0]).toContain('日落')
   })
@@ -855,11 +873,14 @@ describe('PhotoDiaryPanel T05 跨房间留影意图', () => {
    * mountPanel() 内部会 vi.resetModules() ⇒ 会让桥变成另一个实例，测不到真实路径。
    */
   async function mountWithPresetIntent(date: string) {
-    vi.resetModules()
+    await flushPanelDiary()
+  vi.resetModules()
     const storageMock = createMockStorage()
-    storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: seed(), sessions: [], crystals: [] }))
+    storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: await seed(), sessions: [], crystals: [] }))
     ;(globalThis as any).localStorage = storageMock
-    invalidateCache()
+    const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushPanelDiary = core.flushStorage
     const bridge = await import('../../modules/anchor/photo-diary-bridge')
     bridge.requestPhotoCapture(date)
     const mod = await import('../PhotoDiaryPanel.vue')
@@ -1049,17 +1070,23 @@ describe('PhotoDiaryPanel T06-2 重复照片清理', () => {
   const IMG_B = 'data:image/png;base64,BBBB'
   const IMG_C = 'data:image/png;base64,CCCC'
   // 08-20 有 A 的两个副本（index 0 / 2）；08-19 全独一张
-  const dupesSeed = () => ({
+  const dupesSeed = async () => ({
     'hf:anchor:photo_diary': [
       entry({ date: '2026-08-20', images: [IMG_A, IMG_B, IMG_A] }),
       entry({ date: '2026-08-19', images: [IMG_C] }),
     ],
   })
-  const savedEntries = () => JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore['hf:anchor:photo_diary']
-  const savedTrash = () => JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore['hf:anchor:photo_trash']
+  const savedEntries = async () => {
+    await flushPanelDiary()
+    return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore['hf:anchor:photo_diary']
+  }
+  const savedTrash = async () => {
+    await flushPanelDiary()
+    return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore['hf:anchor:photo_trash']
+  }
 
   it('pd-mode-dupes 切换到查重视图，渲染组卡片与汇总徽章', async () => {
-    const wrapper = await mountPanel(dupesSeed())
+    const wrapper = await mountPanel(await dupesSeed())
     await wrapper.find('[data-test="pd-mode-dupes"]').trigger('click')
     expect(wrapper.find('[data-test="pd-dupes"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="pd-dupes-group-0"]').exists()).toBe(true)
@@ -1072,17 +1099,17 @@ describe('PhotoDiaryPanel T06-2 重复照片清理', () => {
   })
 
   it('点击缩略图切换 keep ⇒ 「清理此组」后库中留下的是新 keep', async () => {
-    const wrapper = await mountPanel(dupesSeed())
+    const wrapper = await mountPanel(await dupesSeed())
     await wrapper.find('[data-test="pd-mode-dupes"]').trigger('click')
     // 组内渲染序：[keep(08-20#0), dupe(08-20#2)] ⇒ 点第二张把 keep 换成原 index 2
     await wrapper.find('[data-test="pd-dupes-thumb-0-1"]').trigger('click')
     await wrapper.find('[data-test="pd-dupes-clean-0"]').trigger('click')
 
-    const d820 = savedEntries().find((e: any) => e.date === '2026-08-20')
+    const d820 = (await savedEntries()).find((e: any) => e.date === '2026-08-20')
     // 删的是旧 keep（原 index 0）⇒ 剩 [B, A]（若删错成 index 2 则会剩 [A, B]）
     expect(d820.images).toEqual([IMG_B, IMG_A])
-    expect(savedTrash().length).toBe(1)
-    expect(savedTrash()[0].images).toEqual([IMG_A])
+    expect((await savedTrash()).length).toBe(1)
+    expect((await savedTrash())[0].images).toEqual([IMG_A])
   })
 
   it('「一键清理全部」⇒ entries 减少、回收站计数增加', async () => {
@@ -1097,10 +1124,10 @@ describe('PhotoDiaryPanel T06-2 重复照片清理', () => {
 
     await wrapper.find('[data-test="pd-dupes-purge-all"]').trigger('click')
 
-    const entries = savedEntries()
+    const entries = await savedEntries()
     expect(entries.find((e: any) => e.date === '2026-08-20').images).toEqual([IMG_A, IMG_B])
     expect(entries.find((e: any) => e.date === '2026-08-19').images).toEqual([IMG_C])
-    expect(savedTrash().length).toBe(2)
+    expect((await savedTrash()).length).toBe(2)
     // 回收站按钮徽章计数同步 +2
     expect(wrapper.text()).toContain('(2)')
   })
@@ -1124,12 +1151,12 @@ describe('PhotoDiaryPanel T06-2 重复照片清理', () => {
 describe('PhotoDiaryPanel T06-3 存储用量', () => {
   const IMG_A = 'data:image/png;base64,' + 'A'.repeat(200)
   const IMG_B = 'data:image/png;base64,' + 'B'.repeat(200)
-  const storageSeed = () => ({
+  const storageSeed = async () => ({
     'hf:anchor:photo_diary': [entry({ date: '2026-08-20', images: [IMG_A, IMG_B] })],
   })
 
   it('pd-mode-storage 切到存储视图：进度条 / 分项条 / 预算区渲染，fill 带宽高样式', async () => {
-    const wrapper = await mountPanel(storageSeed())
+    const wrapper = await mountPanel(await storageSeed())
     await wrapper.find('[data-test="pd-mode-storage"]').trigger('click')
     expect(wrapper.find('[data-test="pd-storage"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="pd-storage-bar"]').exists()).toBe(true)
@@ -1142,7 +1169,7 @@ describe('PhotoDiaryPanel T06-3 存储用量', () => {
   })
 
   it('预算改极小 + 保存 ⇒ pct 封顶 100%，分档显示「已超预算」且落库', async () => {
-    const wrapper = await mountPanel(storageSeed())
+    const wrapper = await mountPanel(await storageSeed())
     await wrapper.find('[data-test="pd-mode-storage"]').trigger('click')
     expect(wrapper.find('[data-test="pd-storage-pct"]').text()).toBe('0%')
 
@@ -1160,7 +1187,7 @@ describe('PhotoDiaryPanel T06-3 存储用量', () => {
   })
 
   it('pd-storage-backup 点击 ⇒ 走导出 zip 链路（触发下载）', async () => {
-    const wrapper = await mountPanel(storageSeed())
+    const wrapper = await mountPanel(await storageSeed())
     await wrapper.find('[data-test="pd-mode-storage"]').trigger('click')
     // happy-dom 无 createObjectURL → 桩掉，避免 downloadBlob 抛错
     const origCreate = (URL as any).createObjectURL
@@ -1207,6 +1234,7 @@ describe('PhotoDiaryPanel T06-3 存储用量', () => {
     expect(window.confirm).toHaveBeenCalled()
     window.confirm = origConfirm
 
+    await flushPanelDiary()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore['hf:anchor:photo_trash']).toEqual([])
     // 徽章归零（v-if="trashCount" 的 span 消失）

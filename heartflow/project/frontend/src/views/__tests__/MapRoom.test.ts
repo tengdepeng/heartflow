@@ -6,9 +6,10 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import { invalidateCache } from '../../engine/storage/core'
 
-function readSchema(): Record<string, any> {
+async function readSchema(): Promise<Record<string, any>> {
+  const core = await import('../../engine/storage/core')
+  await core.flushStorage()
   return JSON.parse(localStorage.getItem('heartflow:storage') || '{}')
 }
 
@@ -18,9 +19,11 @@ async function getWrapper() {
 }
 
 describe('MapRoom 本地坐标星图', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    const core = await import('../../engine/storage/core')
+    await core.flushStorage()
     localStorage.clear()
-    invalidateCache()
+    core.invalidateCache()
   })
 
   it('记录已知城市地点时自动离线定位（落经纬度）', async () => {
@@ -34,7 +37,7 @@ describe('MapRoom 本地坐标星图', () => {
     // 列表出现一条记录
     expect(wrapper.findAll('.place-card').length).toBe(1)
     // 持久化中点位已带经纬度
-    const stored = readSchema().kvStore?.['hf:map_places_v2']
+    const stored = (await readSchema()).kvStore?.['hf:map_places_v2']
     expect(stored).toBeTruthy()
     expect(stored[0].lng).toBeCloseTo(116.41, 1)
     expect(stored[0].lat).toBeCloseTo(39.9, 1)
@@ -110,7 +113,7 @@ describe('MapRoom 本地坐标星图', () => {
   })
 
   it('注入足迹记录后渲染旅程统计与清单', async () => {
-    const schema = readSchema()
+    const schema = await readSchema()
     schema.kvStore = schema.kvStore || {}
     schema.kvStore['hf:footprint_records'] = [
       { id: 'fp1', name: '故宫', region: '北京', date: '2026-01-05', type: 'sight' },
@@ -118,7 +121,7 @@ describe('MapRoom 本地坐标星图', () => {
       { id: 'fp3', name: '西湖', region: '杭州', date: '2026-01-07', type: 'sight' },
     ]
     localStorage.setItem('heartflow:storage', JSON.stringify(schema))
-    invalidateCache()
+    await import('../../engine/storage/core').then(c => c.invalidateCache())
 
     const wrapper = await getWrapper()
     await flushPromises()
@@ -151,14 +154,14 @@ describe('MapRoom 本地坐标星图', () => {
   })
 
   it('注入已定位地点后空态消失，未定位地点不参与', async () => {
-    const schema = readSchema()
+    const schema = await readSchema()
     schema.kvStore = schema.kvStore || {}
     schema.kvStore['hf:map_places_v2'] = [
       { id: 'pl1', name: '外滩', city: '上海', type: 'city', note: '', visitCount: 3, at: '2026-01-06T00:00:00.000Z', lng: 121.47, lat: 31.23 },
       { id: 'pl2', name: '梦游之地', city: '', type: 'nature', note: '', visitCount: 1, at: '2026-01-07T00:00:00.000Z' },
     ]
     localStorage.setItem('heartflow:storage', JSON.stringify(schema))
-    invalidateCache()
+    await import('../../engine/storage/core').then(c => c.invalidateCache())
 
     const wrapper = await getWrapper()
     await flushPromises()
