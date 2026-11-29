@@ -88,9 +88,10 @@ describe('集成：同步中心面板', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks()
+    const core = await import('../../engine/storage/core')
+    await core.flushStorage()
     ;(globalThis as any).localStorage = createMockStorage()
-    const { invalidateCache } = await import('../../engine/storage/core')
-    invalidateCache()
+    core.invalidateCache()
     storage = (await import('../../engine/storage/index')).storage
   })
 
@@ -173,9 +174,10 @@ describe('集成：语言设置面板', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks()
+    const core = await import('../../engine/storage/core')
+    await core.flushStorage()
     ;(globalThis as any).localStorage = createMockStorage()
-    const { invalidateCache } = await import('../../engine/storage/core')
-    invalidateCache()
+    core.invalidateCache()
     storage = (await import('../../engine/storage/index')).storage
     // 重置 i18n 模块级 currentLocale，防跨用例残留
     setLocale('zh-CN')

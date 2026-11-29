@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushWill: () => Promise<void> = async () => {}
 
 const WILLS_KEY = 'hf:wills'
 
@@ -39,14 +41,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushWill = core.flushStorage
   const mod = await import('../WillHeritagePanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushWill()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -104,7 +109,7 @@ describe('WillHeritagePanel 遗志谱系', () => {
     const delBtn = wrapper.findAll('.will-btn.danger').find(b => b.text() === '删除')
     await delBtn!.trigger('click')
     await wrapper.vm.$nextTick()
-    const records = storedKV()[WILLS_KEY]
+    const records = (await storedKV())[WILLS_KEY]
     expect(records.length).toBe(0)
     expect(wrapper.text()).toContain('暂无遗志记录')
   })
@@ -116,6 +121,6 @@ describe('WillHeritagePanel 遗志谱系', () => {
     const clearBtn = wrapper.findAll('.will-btn.danger').find(b => b.text() === '清空全部遗志')
     await clearBtn!.trigger('click')
     await wrapper.vm.$nextTick()
-    expect(storedKV()[WILLS_KEY]).toEqual([])
+    expect((await storedKV())[WILLS_KEY]).toEqual([])
   })
 })

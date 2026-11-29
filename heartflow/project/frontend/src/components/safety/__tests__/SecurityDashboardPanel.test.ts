@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushSec: () => Promise<void> = async () => {}
 
 const INCIDENTS_KEY = 'hf:safety:incidents'
 
@@ -30,14 +32,17 @@ async function mountPanel(incidents: Record<string, any>[] = []) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushSec = core.flushStorage
   const mod = await import('../SecurityDashboardPanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedIncidents(): any[] {
+async function storedIncidents(): Promise<any[]> {
+  await flushSec()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   const data = JSON.parse(raw)
   return data.kvStore[INCIDENTS_KEY] ?? []
@@ -68,7 +73,7 @@ describe('SecurityDashboardPanel 安全态势', () => {
     await wrapper.find('.sdp-create-btn').trigger('click')
 
     expect(wrapper.text()).toContain('检测到异常登录')
-    const incidents = storedIncidents()
+    const incidents = await storedIncidents()
     expect(incidents.length).toBe(1)
     expect(incidents[0].description).toBe('检测到异常登录')
     expect(incidents[0].source).toBe('手动录入')
@@ -80,7 +85,7 @@ describe('SecurityDashboardPanel 安全态势', () => {
     ])
     await wrapper.find('.sdp-resolve-btn').trigger('click')
     expect(wrapper.text()).toContain('已解决')
-    const incidents = storedIncidents()
+    const incidents = await storedIncidents()
     expect(incidents[0].resolved).toBe(true)
   })
 
@@ -92,7 +97,7 @@ describe('SecurityDashboardPanel 安全态势', () => {
     await wrapper.find('.sdp-clear-btn').trigger('click')
     expect(wrapper.text()).not.toContain('已解决事件')
     expect(wrapper.text()).toContain('未解决事件')
-    const incidents = storedIncidents()
+    const incidents = await storedIncidents()
     expect(incidents.length).toBe(1)
     expect(incidents[0].id).toBe('inc2')
   })

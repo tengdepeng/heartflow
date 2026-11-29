@@ -20,6 +20,8 @@ function cp(id: string, branchId: string, over: Record<string, unknown> = {}) {
 }
 
 async function mountPanel(over: Record<string, unknown> = {}) {
+  // Panel keeps module-level rules/resolution history: reset for isolation.
+  vi.resetModules()
   localStorage.clear()
   const { default: AutoConflictPanel } = await import('../AutoConflictPanel.vue')
   const wrapper = mount(AutoConflictPanel, {

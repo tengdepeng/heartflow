@@ -9,7 +9,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
 
 // 确定性即时加密桩：将明文与口令一并编码进 data，解密时校验口令。
 vi.mock('../../modules/safety/vault-cipher', () => {
@@ -56,6 +55,8 @@ function readSchema(): Record<string, any> {
 
 async function settle() {
   await flushPromises()
+  const core = await import('../../engine/storage/core')
+  await core.flushStorage()
 }
 
 async function getWrapper() {
@@ -64,9 +65,11 @@ async function getWrapper() {
 }
 
 describe('Vault 口令锁', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    const core = await import('../../engine/storage/core')
+    await core.flushStorage()
     for (const k of Object.keys(store)) delete store[k]
-    invalidateCache()
+    core.invalidateCache()
   })
 
   it('未初始化时显示创建口令界面', async () => {

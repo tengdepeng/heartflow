@@ -7,6 +7,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushPub: () => Promise<void> = async () => {}
+
 const RECORDS_KEY = 'hf:output_records'
 const PIPELINES_KEY = 'hf:output:pipelines'
 
@@ -31,7 +34,8 @@ const RECORD_B = {
   format: 'text',
 }
 
-function readKv() {
+async function readKv(): Promise<any> {
+  await flushPub()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -45,7 +49,9 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushPub = core.flushStorage
   const mod = await import('../PublishPipelinePanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
@@ -100,7 +106,7 @@ describe('PublishPipelinePanel 发布流水线', () => {
     expect(wrapper.find('[data-testid="ppl-total"]').text()).toBe('1')
 
     // 持久化：流水线记录已落库
-    const pipelines = readKv()[PIPELINES_KEY]
+    const pipelines = (await readKv())[PIPELINES_KEY]
     expect(pipelines['rec_b'].stage).toBe('published')
     expect(pipelines['rec_b'].stageHistory).toHaveLength(4)
   })
@@ -148,7 +154,7 @@ describe('PublishPipelinePanel 发布流水线', () => {
     await wrapper.vm.$nextTick()
 
     // 创建第二个版本（内容已变化）
-    const kv = readKv()
+    const kv = await readKv()
     kv[RECORDS_KEY] = [{ ...RECORD_A, content: '第一篇笔记内容更新后' }]
     ;(globalThis as any).localStorage.setItem('heartflow:storage', JSON.stringify({
       version: 10,

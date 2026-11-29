@@ -6,7 +6,6 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { ref } from 'vue'
-import { invalidateCache } from '../../engine/storage/core'
 
 // ============================================================
 // 测试数据工厂
@@ -280,12 +279,14 @@ describe('ConstitutionEditor 宪法编辑器视图', () => {
 // 宿主宪法编辑器视图提供条款增删改 · 修订工作流 · 冲突检测的立法厅视角。
 // ============================================================
 describe('ClauseEditorPanel 立法厅集成', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    const core = await import('../../engine/storage/core')
+    await core.flushStorage()
     vi.clearAllMocks()
     mockConstitution.mutableRules.value = createMockMutableRules(50)
     // 真实 storage 走 localStorage，清空并失效缓存保证隔离
     localStorage.clear()
-    invalidateCache()
+    core.invalidateCache()
   })
 
   // ------------------------------------------------------------------

@@ -1,8 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
 import { CURATED_SPOTS } from '../../modules/sky'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushStar: () => Promise<void> = async () => {}
 
 async function mountPanel(kv: Record<string, any> = {}) {
   vi.resetModules()
@@ -14,14 +16,17 @@ async function mountPanel(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = m
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushStar = core.flushStorage
   const mod = await import('../StargazingSpotsPanel.vue')
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
 }
 
-function storedKV(): Record<string, any> {
+async function storedKV(): Promise<Record<string, any>> {
+  await flushStar()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return JSON.parse(raw).kvStore ?? {}
 }
@@ -58,7 +63,7 @@ describe('StargazingSpotsPanel 观星地点库', () => {
     await wrapper.find('.sgs-pick').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.sgs-current').exists()).toBe(true)
-    expect(storedKV()['hf:stargazing_spot']).toBeTruthy()
+    expect((await storedKV())['hf:stargazing_spot']).toBeTruthy()
   })
 
   it('清除观测地', async () => {
@@ -67,6 +72,6 @@ describe('StargazingSpotsPanel 观星地点库', () => {
     await wrapper.find('.sgs-clear').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.sgs-current').exists()).toBe(false)
-    expect(storedKV()['hf:stargazing_spot']).toBeNull()
+    expect((await storedKV())['hf:stargazing_spot']).toBeNull()
   })
 })

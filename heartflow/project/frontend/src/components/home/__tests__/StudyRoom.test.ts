@@ -27,7 +27,10 @@ const testNotes: Note[] = [
 ]
 
 vi.mock('../../../engine/storage', () => ({
+  trackStorage: () => {},
   storage: {
+    getKV: (_key: string, def: any) => def,
+    setKV: () => {},
     getNotes: () => testNotes,
     getCrystals: (): TimeCrystal[] => [],
   },

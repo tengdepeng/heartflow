@@ -5,13 +5,16 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../engine/storage/core'
 import type { Move } from '../../modules/movement/movement-log'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushMove: () => Promise<void> = async () => {}
 
 const ANALYTICS_KEY = 'hf:movement:analytics'
 const FITNESS_KEY = 'hf:movement:fitness'
 
-function readKv() {
+async function readKv(): Promise<any> {
+  await flushMove()
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
@@ -25,7 +28,9 @@ async function mountPanel(kv: Record<string, any> = {}, moves: Move[] = []) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../engine/storage/core')
+  core.invalidateCache()
+  flushMove = core.flushStorage
   const mod = await import('../MovementAnalyticsPanel.vue')
   const wrapper = mount(mod.default, { props: { moves } })
   await wrapper.vm.$nextTick()
@@ -64,7 +69,7 @@ describe('MovementAnalyticsPanel 运动分析', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('跑步 30 分钟')
-    const raw = readKv()[ANALYTICS_KEY]
+    const raw = (await readKv())[ANALYTICS_KEY]
     expect(typeof raw).toBe('string')
     const analytics = JSON.parse(raw)
     expect(analytics.totalSessions).toBe(2)
@@ -80,7 +85,7 @@ describe('MovementAnalyticsPanel 运动分析', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('综合体能')
-    const raw = readKv()[FITNESS_KEY]
+    const raw = (await readKv())[FITNESS_KEY]
     expect(typeof raw).toBe('string')
     const fitness = JSON.parse(raw)
     expect(fitness.overall).toBeGreaterThan(0)

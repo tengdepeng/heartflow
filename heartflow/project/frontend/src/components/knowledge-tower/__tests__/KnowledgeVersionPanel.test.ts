@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushKV: () => Promise<void> = async () => {}
 
 const NODES_KEY = 'hf:knowledge_nodes'
 const VERSIONS_KEY = 'hf:knowledge:versions'
@@ -48,13 +50,16 @@ async function mountPanel(nodes: Record<string, any>[] = [], versions: Record<st
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushKV = core.flushStorage
   const mod = await import('../KnowledgeVersionPanel.vue')
   const wrapper = mount(mod.default)
   return wrapper
 }
 
-function storedVersions(): any[] {
+async function storedVersions(): Promise<any[]> {
+  await flushKV()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   const data = JSON.parse(raw)
   return data.kvStore[VERSIONS_KEY] ?? []
@@ -79,7 +84,7 @@ describe('KnowledgeVersionPanel 版本留档', () => {
     await wrapper.find('.kvp-btn').trigger('click')
     expect(wrapper.text()).toContain('已捕获 v1')
 
-    const versions = storedVersions()
+    const versions = await storedVersions()
     expect(versions.length).toBe(1)
     expect(versions[0].version).toBe(1)
     expect(versions[0].nodeId).toBe('n1')
@@ -122,7 +127,7 @@ describe('KnowledgeVersionPanel 版本留档', () => {
     expect(wrapper.text()).toContain('已回滚到 v2')
 
     // 回滚会生成一条 major_update 记录
-    const versions = storedVersions()
+    const versions = await storedVersions()
     const rollback = versions.find(v => v.changeType === 'major_update')
     expect(rollback).toBeTruthy()
     expect(rollback.changeDescription).toContain('回滚到版本 2')
