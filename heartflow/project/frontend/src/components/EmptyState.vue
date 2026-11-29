@@ -32,9 +32,15 @@ function onCta() {
 
 <template>
   <div class="hf-empty" :class="{ 'hf-empty--flat': !glow }" data-enter>
-    <div v-if="icon" class="hf-empty__icon-wrap">
-      <span class="hf-empty__icon">{{ icon }}</span>
-      <span v-if="glow" class="hf-empty__glow" aria-hidden="true" />
+    <!-- 视觉锚点：双环轨道 + 图标。icon 插槽允许插画替换，未传则回落字符串 icon（向后兼容 180 处调用） -->
+    <div v-if="icon || $slots.icon" class="hf-empty__visual">
+      <span class="hf-empty__orbit" aria-hidden="true" />
+      <div class="hf-empty__icon-wrap">
+        <slot name="icon">
+          <span v-if="icon" class="hf-empty__icon">{{ icon }}</span>
+        </slot>
+        <span v-if="glow" class="hf-empty__glow" aria-hidden="true" />
+      </div>
     </div>
     <p v-if="title" class="hf-empty__title">{{ title }}</p>
     <p v-if="hint" class="hf-empty__hint">{{ hint }}</p>
@@ -57,18 +63,50 @@ function onCta() {
   align-items: center;
   justify-content: center;
   text-align: center;
+  position: relative;
   /* 留白条款（--hf-empty-space=1）激活时加大纵向留白，呼应「克制」宪法 */
   padding: calc(var(--spacing-xl) * (1 + var(--hf-empty-space, 0) * 0.6)) var(--spacing-md);
-  border: 1px dashed var(--border-light);
+  /* 虚线框升级为柔和实线 + 极淡强调色晕：空态是「邀请」而非「缺失占位」 */
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  background: var(--bg-surface);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--accent-glow) 0%, transparent 70%),
+    var(--bg-surface);
+}
+/* 视觉锚点容器：双环轨道围绕图标，给空态一个明确的视线落点 */
+.hf-empty__visual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+}
+.hf-empty__orbit {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-dim);
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hf-empty__orbit::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px dashed var(--border-light);
+}
+/* 纯说明型空态（glow=false）：去轨道微光，只留线框，尊重沉默条款调用者 */
+.hf-empty--flat .hf-empty__orbit {
+  background: none;
 }
 .hf-empty__icon-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--spacing-md);
+  width: 64px;
+  height: 64px;
 }
 .hf-empty__icon {
   font-size: var(--hf-f-6xl);
@@ -85,7 +123,10 @@ function onCta() {
   pointer-events: none;
 }
 .hf-empty__title {
-  font-size: var(--hf-f-base);
+  /* 主标题升一档字号 + 字重，成为空态真正的视线锚点（原 14px/常规，与 hint 层级过近） */
+  font-size: var(--hf-f-md);
+  font-weight: 500;
+  letter-spacing: 0.3px;
   /* 主文案上提一档（α0.55 → α0.7），与下方引导语拉开清晰层级 */
   color: var(--w2-hf-empty-title-fg, var(--text-bright));
   margin: 0 0 var(--spacing-xs);
@@ -104,8 +145,10 @@ function onCta() {
   padding: var(--spacing-sm) var(--spacing-lg);
   border: 1px solid var(--accent-dim);
   border-radius: var(--radius-md);
+  /* CTA 从极淡 glow 升级为略实底，让主行动在空态里有明确落点 */
   background: var(--accent-glow);
-  color: var(--text-primary);
+  color: var(--accent-text, var(--text-primary));
+  font-weight: 500;
   font-size: var(--hf-f-base);
   cursor: pointer;
   transition:
