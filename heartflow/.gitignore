@@ -185,3 +185,6 @@ vitest-full.json
 /project/frontend/dump-entry.mjs
 /project/frontend/scripts/qa-probes/
 /project/frontend/scripts/shots-walkthrough/qa-narrow-*.png
+
+# 真机控件树快照（hf_device.py 运行时生成，含时间戳，留盘不入库）
+/project/frontend/scripts/android/_hf_device_snapshot.json

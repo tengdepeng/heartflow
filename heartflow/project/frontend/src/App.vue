@@ -7,7 +7,7 @@
         'rail-expand': sidebarCollapseMode === 'rail-expand',
         'rail-text': sidebarCollapseMode === 'rail-text',
         'rail-three': sidebarCollapseMode === 'three-state',
-        'chrome-hidden': chromeHidden, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass'
+        'chrome-hidden': chromeHidden, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass', 'tile-lite': tileLiteEnabled
       }" :style="shellStyle">
     <!-- 全局自定义背景层：垫在画布之下，跨路由持久化 -->
     <!-- effectiveBackground 已注入单房间覆盖的背景场景（否则跟随全局） -->
@@ -30,6 +30,10 @@
          render-mode="ambient"：全局仅作世界壳氛围背景，不渲染 crystal-count 与空态、
          不拦截点击（否则 full 态的「N 颗结晶 / 尚未收集到任何结晶」会透到每个内容页造成杂乱）。 -->
     <CanvasRoom :intensity="canvasIntensity" render-mode="ambient" />
+
+    <!-- 瓦片减负实底：仅开关打开时渲染；盖在画布之上、内容之下，
+         给关掉 backdrop-filter 的玻璃面提供可调不透明背景（KV ui:tile-lite-bg-alpha） -->
+    <div v-if="tileLiteEnabled" class="tile-lite-veil" aria-hidden="true"></div>
 
     <!-- 中层交互面容器：整屏三态（屏风/3D正厅/2D宅院俯瞰），非屏风态整屏接管屏幕 -->
     <SurfaceStage />
@@ -540,6 +544,7 @@ const {
   sidebarCollapsed,
   setSidebarCollapsed,
   sidebarCollapseMode,
+  tileLiteEnabled,
 } = useAppearance()
 
 // 导航布局模式：floating（悬浮双浮岛）/ docked（桌面端上下固定栏），由 navMode 直接驱动模板

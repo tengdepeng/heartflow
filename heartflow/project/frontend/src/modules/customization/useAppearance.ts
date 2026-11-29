@@ -100,6 +100,13 @@ const appBgAlphaCtrl = createAlphaControl('ui:app-bg-alpha', '--app-bg-alpha', 1
 // 0 = 近乎全透（仅余描边与上缘反射）；100 = 最实（仍为半透玻璃，不回到实底磨砂）。
 const glassClearAlphaCtrl = createAlphaControl('ui:glass-clear-alpha', '--glass-clear-alpha', 45)
 
+// ---- 瓦片减负（实验性 · 单独开关，默认关闭零行为变化）----
+// 背景实底透明度：开启后以 --bg-primary-rgb 为基色铺一层实底，值越高越不透明，
+// 用于在关掉 backdrop-filter 合成层后仍保住面板文字对比度。0–100%，默认 85%。
+// 开关本身不写 CSS 变量，由 App.vue 消费为 .tile-lite 类（见 assets/tile-lite.css）。
+const tileLiteCtrl = createSimple<boolean>('ui:tile-lite', false)
+const tileLiteBgAlphaCtrl = createAlphaControl('ui:tile-lite-bg-alpha', '--tile-lite-bg-alpha', 85)
+
 // ---- 界面自动隐藏（侧边栏 + 悬浮按钮）开关：默认开启（沉浸式默认隐藏） ----
 const autoHideChromeState = ref<boolean>(storage.getKV<boolean>('ui:auto-hide-chrome', true))
 function setAutoHideChrome(value: boolean): void {
@@ -229,6 +236,8 @@ export function useAppearance() {
     ambientDustAlpha: ambientDustAlphaCtrl.state,
     appBgAlpha: appBgAlphaCtrl.state,
     glassClearAlpha: glassClearAlphaCtrl.state,
+    tileLiteEnabled: tileLiteCtrl.state,
+    tileLiteBgAlpha: tileLiteBgAlphaCtrl.state,
     autoHideChrome: autoHideChromeState,
     autoHideDelay: autoHideDelayCtrl.state,
     immersiveHint: immersiveHintCtrl.state,
@@ -269,6 +278,8 @@ export function useAppearance() {
     setAmbientDustAlpha: ambientDustAlphaCtrl.set,
     setAppBgAlpha: appBgAlphaCtrl.set,
     setGlassClearAlpha: glassClearAlphaCtrl.set,
+    setTileLite: tileLiteCtrl.set,
+    setTileLiteBgAlpha: tileLiteBgAlphaCtrl.set,
     setAutoHideChrome,
     setAutoHideDelay: autoHideDelayCtrl.set,
     setImmersiveHint: immersiveHintCtrl.set,
@@ -314,5 +325,6 @@ export function initAppearance(): void {
   ambientDustAlphaCtrl.set(ambientDustAlphaCtrl.state.value)
   appBgAlphaCtrl.set(appBgAlphaCtrl.state.value)
   glassClearAlphaCtrl.set(glassClearAlphaCtrl.state.value)
+  tileLiteBgAlphaCtrl.set(tileLiteBgAlphaCtrl.state.value)
   animateSpeedPresetCtrl.set(animateSpeedPresetCtrl.state.value)
 }

@@ -1,0 +1,72 @@
+/* ============================================================
+   瓦片减负 · 实验性单独开关（ui:tile-lite，默认关闭）
+   ------------------------------------------------------------
+   目标：切断 Chromium 合成器 tile 内存超限
+   （cc/tiles/tile_manager.cc:998 "tile memory limits exceeded"）
+   做法：去掉 backdrop-filter 合成层 + 停掉装饰性无限动画，
+        并在画布之上、内容之下铺可调实底，保住玻璃面的文字对比度。
+
+   纪律：
+   - 所有规则只作用于 .app-shell.tile-lite，开关关闭时本文件零影响（零行为变化）。
+   - 不写 animation-duration:0s（历史上造成过频闪）。
+   - 透明度来自 useAppearance 的 ui:tile-lite-bg-alpha（0–100，默认 85）。
+   ============================================================ */
+
+/* 开关关闭时连节点都不渲染，避免多一层全屏合成面 */
+.tile-lite-veil {
+  display: none;
+}
+
+.app-shell.tile-lite {
+  --tile-lite-bg: rgba(var(--bg-primary-rgb, 13, 11, 9), var(--tile-lite-bg-alpha, 0.85));
+}
+
+.app-shell.tile-lite .tile-lite-veil {
+  display: block;
+  position: fixed;
+  inset: 0;
+  /* 与画布同为 base 层，DOM 顺序在后 ⇒ 盖住画布；ambient/内容层在其上 */
+  z-index: var(--hf-z-base);
+  pointer-events: none;
+  background: var(--tile-lite-bg);
+}
+
+/* 264 处毛玻璃是 tile 预算的主要占用者，低负模式下统一摘掉 */
+.app-shell.tile-lite *,
+.app-shell.tile-lite *::before,
+.app-shell.tile-lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  /* 无限动画是静置时 tile 预算的主要占用者：低负模式下最多跑一轮，
+     transition（点击/切换反馈）不受影响，不用 0s（历史上造成过频闪）。 */
+  animation-iteration-count: 1 !important;
+  /* 大面积 blur 与 will-change 都会额外锁定合成瓦片；低负模式统一让出预算。 */
+  filter: none !important;
+  will-change: auto !important;
+}
+
+/* 去掉毛玻璃后，常驻玻璃面改由实底托住，避免文字被背景吞没 */
+.app-shell.tile-lite .nav-bar,
+.app-shell.tile-lite .floating-nav,
+.app-shell.tile-lite .bar-cluster,
+.app-shell.tile-lite .base-modal,
+.app-shell.tile-lite .sidebar-overlay,
+.app-shell.tile-lite .pending-actions-tray {
+  background: var(--tile-lite-bg) !important;
+}
+
+/* 装饰性无限动画停掉；计时/进度/toast 等功能动画不在此列 */
+.app-shell.tile-lite .ambient-glow,
+.app-shell.tile-lite .ambient-grain,
+.app-shell.tile-lite .ambient-dust,
+.app-shell.tile-lite .app-base-bg,
+.app-shell.tile-lite .canvas-room {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* 全屏颗粒/浮尘层是纯装饰且面积最大，低负模式下不绘制 */
+.app-shell.tile-lite .ambient-grain,
+.app-shell.tile-lite .ambient-dust {
+  display: none;
+}

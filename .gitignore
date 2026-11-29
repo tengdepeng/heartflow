@@ -41,6 +41,8 @@ node_modules/
 dist/
 target/
 .hf-dist*
+# 沙箱 A/B 基线构建快照（perf 探针留盘对比用，非真源；避免污染 status 与全仓 lint）
+heartflow/project/frontend/dist_prev_tile*/
 
 # WorkBuddy agent workspace (memory, skills, artifacts) — not project source
 .workbuddy/

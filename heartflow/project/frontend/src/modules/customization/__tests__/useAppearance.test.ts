@@ -49,6 +49,9 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(a.sidebarGlass.value).toBe(100)
     // 琉璃通透度主控默认 45
     expect(a.glassClearAlpha.value).toBe(45)
+    // 瓦片减负为实验性单独开关：默认关闭（零行为变化），背景不透明度默认 85%
+    expect(a.tileLiteEnabled.value).toBe(false)
+    expect(a.tileLiteBgAlpha.value).toBe(85)
     expect(a.navMode.value).toBe('floating')
     expect(a.dialogueShape.value).toBe('bubble')
     expect(a.crystalStyle.value).toBe('translucent')
@@ -62,6 +65,19 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(mockSetKV).toHaveBeenCalledWith('ui:glass-clear-alpha', 72)
     a.setGlassClearAlpha(200)
     expect(a.glassClearAlpha.value).toBe(100)
+  })
+
+  it('瓦片减负开关持久化、背景不透明度写 CSS 变量并钳制', async () => {
+    const a = await loadApi()
+    a.setTileLite(true)
+    expect(a.tileLiteEnabled.value).toBe(true)
+    expect(mockSetKV).toHaveBeenCalledWith('ui:tile-lite', true)
+    a.setTileLiteBgAlpha(92)
+    expect(a.tileLiteBgAlpha.value).toBe(92)
+    expect(document.documentElement.style.getPropertyValue('--tile-lite-bg-alpha').trim()).toBe('0.92')
+    expect(mockSetKV).toHaveBeenCalledWith('ui:tile-lite-bg-alpha', 92)
+    a.setTileLiteBgAlpha(150)
+    expect(a.tileLiteBgAlpha.value).toBe(100)
   })
 
   it('alpha 强度 set 写入 CSS 变量（0-100 钳制）并持久化', async () => {

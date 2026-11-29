@@ -12,6 +12,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist',
+      'dist_prev_tile*',
       'node_modules',
       'src-tauri',
       'scripts/benchmark',

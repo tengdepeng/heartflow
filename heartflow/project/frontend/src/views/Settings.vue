@@ -617,6 +617,56 @@
       <p class="field-desc seg-desc">桌面一言卡按时段切换内容（晨间 / 日间 / 傍晚 / 夜间）；默认关闭，保持按日期取一言。</p>
       </div>
 
+      <!-- 瓦片减负（实验性 · 单独开关，默认关闭；用于 A/B 分析移动端瓦片内存超限） -->
+      <div class="sub-group" :class="{ 'is-collapsed': !openSections.tile }">
+        <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('tile')" @keydown.enter="toggleSection('tile')" @keydown.space.prevent="toggleSection('tile')">
+          <span class="sub-group__chevron">{{ openSections.tile ? '▾' : '▸' }}</span>
+          <div class="sub-group__heading">
+            <h3 class="sub-title">瓦片减负（实验）</h3>
+            <p class="sub-desc">针对移动端 WebView 合成器瓦片内存超限导致的内容不绘制：关闭毛玻璃合成层，并铺一层可调不透明度实底。</p>
+          </div>
+        </div>
+
+        <div
+          class="toggle-row"
+          role="switch"
+          :aria-checked="tileLiteEnabled"
+          tabindex="0"
+          @click="toggleTileLite"
+          @keydown.enter="toggleTileLite"
+          @keydown.space.prevent="toggleTileLite"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">启用瓦片减负</span>
+            <span class="toggle-desc">默认关闭；开启后摘掉全部 backdrop-filter 合成层，停掉装饰性无限动画</span>
+          </div>
+          <span class="switch" :class="{ on: tileLiteEnabled }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
+
+        <div class="slider-group" v-if="tileLiteEnabled" style="margin-top: var(--hf-s-md)">
+          <label class="slider-label">
+            <span>背景不透明度</span>
+            <span class="slider-value">{{ tileLiteBgAlpha }}%</span>
+          </label>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            class="slider-input"
+            :value="tileLiteBgAlpha"
+            @input="onAlpha(setTileLiteBgAlpha, $event)"
+           aria-label="背景不透明度"/>
+          <div class="slider-hints">
+            <span>透</span>
+            <span>实</span>
+          </div>
+        </div>
+        <p class="field-desc seg-desc">仅开关开启时生效，数值越高越不透明（默认 85%），用于在去除毛玻璃后保住面板文字对比度。关闭开关即恢复原样并持久化。</p>
+      </div>
+
       <div class="sub-group" :class="{ 'is-collapsed': !openSections.chrome }">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('chrome')" @keydown.enter="toggleSection('chrome')" @keydown.space.prevent="toggleSection('chrome')">
           <span class="sub-group__chevron">{{ openSections.chrome ? '▾' : '▸' }}</span>
@@ -1115,6 +1165,7 @@ export const SETTINGS_NAV_ITEMS = [
   { key: 'gesture', label: '手势映射' },
   { key: 'anim', label: '界面动画' },
   { key: 'visual', label: '视觉强度' },
+  { key: 'tile', label: '瓦片减负' },
   { key: 'chrome', label: '界面显隐' },
   { key: 'sidebar', label: '侧边栏' },
   { key: 'edgebar', label: '上下边栏' },
@@ -1227,6 +1278,7 @@ const openSections = reactive<Record<string, boolean>>({
   gesture: false,
   anim: false,
   visual: false,
+  tile: false,
   chrome: false,
   sidebar: false,
   edgebar: false,
@@ -1718,6 +1770,8 @@ const {
   ambientDustAlpha,
   appBgAlpha,
   glassClearAlpha,
+  tileLiteEnabled,
+  tileLiteBgAlpha,
   autoHideChrome,
   autoHideDelay,
   immersiveHint,
@@ -1746,6 +1800,8 @@ const {
   setAmbientDustAlpha,
   setAppBgAlpha,
   setGlassClearAlpha,
+  setTileLite,
+  setTileLiteBgAlpha,
   setAutoHideChrome,
   setAutoHideDelay,
   setSidebarWidth,
@@ -1831,6 +1887,10 @@ const sidebarDensityOptions = [
 // 侧栏背景实底 / 毛玻璃切换
 function toggleSidebarBgMode() {
   setSidebarBgMode(sidebarBgMode.value === 'glass' ? 'solid' : 'glass')
+}
+
+function toggleTileLite() {
+  setTileLite(!tileLiteEnabled.value)
 }
 
 // 侧栏收起形态可选项（超级自定义 · 侧边栏子组）
