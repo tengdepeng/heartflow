@@ -100,7 +100,10 @@ onUnmounted(() => {
 })
 
 function reload(): void {
-  cfg.value = getAIEngineConfig()
+  // getAIEngineConfig() returns the cached config object in place. Assigning
+  // that same reference to a ref is a no-op for reactivity, so the providers
+  // list stayed stale after save/delete. Snapshot the top level to force it.
+  cfg.value = { ...getAIEngineConfig() }
 }
 
 function openAdd(): void {

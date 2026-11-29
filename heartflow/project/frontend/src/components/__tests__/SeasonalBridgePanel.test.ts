@@ -5,7 +5,7 @@
 // 注：journalEntries 为桥接内存态（无存储背书），
 // 情绪/年度回顾/季节转换区块以空态守卫断言覆盖。
 // ============================================================
-import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 
 // ---- 模拟存储 ----
@@ -64,8 +64,16 @@ async function mountPanel() {
 
 describe('SeasonalBridgePanel 岁时桥（INCR-374）', () => {
   beforeEach(() => {
+    // 固定到远离季节边界的常规日期：10/15 距秋季阈值 11/30 约 46 天，
+    // 远超 14 天转换窗口，避免真实日期临近边界时 transition 区块意外渲染。
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 9, 15, 12, 0, 0))
     vi.clearAllMocks()
     Object.keys(mockStore).forEach(k => delete mockStore[k])
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   it('空态：仅显示季节概览与时节建议，仪式/光茧/情绪/回顾区块不渲染', async () => {
