@@ -47,16 +47,23 @@ describe('plugin 模块', () => {
 
   it('toggle 切换插件启用状态', async () => {
     const p = await fresh()
-    const first = p.getAll()[0]
-    const original = first.enabled
-    p.toggle(first.manifest.meta.id)
-    expect(p.get(first.manifest.meta.id)!.enabled).toBe(!original)
+    // 2026-11-29 统一后核心保护全局生效（core-* 不可禁用），故用非核心插件验证 toggle
+    const target = p.getAll().find(rt => !rt.manifest.meta.id.startsWith('core-'))!
+    const original = target.enabled
+    p.toggle(target.manifest.meta.id)
+    expect(p.get(target.manifest.meta.id)!.enabled).toBe(!original)
+  }, 30000)
+
+  it('核心插件不可禁用（全局保护）', async () => {
+    const p = await fresh()
+    p.toggle('core-timer')
+    expect(p.get('core-timer')!.enabled).toBe(true)
   }, 30000)
 
   it('update 更新插件配置', async () => {
     const p = await fresh()
-    const first = p.getAll()[0]
-    p.update(first.manifest.meta.id, { enabled: false })
-    expect(p.get(first.manifest.meta.id)!.enabled).toBe(false)
+    const target = p.getAll().find(rt => !rt.manifest.meta.id.startsWith('core-'))!
+    p.update(target.manifest.meta.id, { enabled: false })
+    expect(p.get(target.manifest.meta.id)!.enabled).toBe(false)
   }, 30000)
 })

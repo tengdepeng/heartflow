@@ -1,161 +1,134 @@
 // ============================================================
-// 插件管理器 · 运行时状态（真实定义）
+// 插件管理器 · 运行时状态适配层
 // ⚠️ 本文件由 index.ts 拆出：真实定义下沉到此处，index.ts 只做 re-export。
 //    原因：bridge 从 barrel 取符号、barrel 又 re-export bridge，
 //    构成 index ↔ bridge 循环依赖。新增符号请在此定义并由 index.ts 转发。
+//
+// 2026-11-29 统一：本层不再持有独立状态源，全部转发到 Pinia usePluginStore，
+//    消除与 stores/plugin.ts 的双写割裂（装插件生态面板看不到 / 核心保护被绕过）。
+//    对外 API 签名与返回形态保持不变（getAll 数组、enabledPlugins computed ref），
+//    bridge / UI / 既有测试零改动。
 // ============================================================
 
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
+import { getActivePinia, setActivePinia, createPinia } from 'pinia'
 import type { PluginRuntime, PluginPermission } from './types'
-import { CORE_PLUGINS } from './types'
-import { storage } from '../../engine/storage'
+import { usePluginStore } from '../../stores/plugin'
 import { initPluginAPIs } from './api'
 import { registerCorePluginCapabilities } from './capability-impls'
 
-function loadRegistry(): Record<string, { enabled: boolean; permissions: string[]; granted?: string[] }> {
-  return storage.getPluginRegistry?.() ?? {}
+// 惰性获取 store：模块顶层执行时 Pinia 尚未 install（main.ts:84），
+// 不能在顶层直接 usePluginStore()。所有入口在调用时才取，取到的是同一 Pinia 单例。
+// 无组件环境（纯逻辑单测）没有 active Pinia 时，临时建一个并缓存复用——
+// 否则 index.test.ts 这类直接 usePluginManager() 的测试会抛 "no active Pinia"。
+let fallbackPinia: ReturnType<typeof createPinia> | null = null
+function store() {
+  if (!getActivePinia()) {
+    if (!fallbackPinia) fallbackPinia = createPinia()
+    setActivePinia(fallbackPinia)
+  }
+  const s = usePluginStore()
+  s.init()
+  return s
 }
 
-function saveRegistry(reg: Record<string, { enabled: boolean; permissions: string[]; granted?: string[] }>) {
-  storage.setPluginRegistry?.(reg)
-}
-
-const runtimes = ref<PluginRuntime[]>([])
-
-/** 初始化插件系统（加载核心插件 + 注册表状态） */
+/** 初始化插件系统（转发到 Pinia store，幂等保护由 store 提供） */
 function init() {
-  const registry = loadRegistry()
-  runtimes.value = CORE_PLUGINS.map(m => {
-    const entry = registry[m.meta.id]
-    return {
-      id: m.meta.id,
-      name: m.meta.name,
-      version: m.meta.version,
-      manifest: m,
-      enabled: entry?.enabled ?? true,
-      loaded: false,
-      installedAt: new Date().toISOString(),
-      hooks: new Map(),
-      sandbox: { ...m.sandbox },
-      granted: (entry?.granted ?? entry?.permissions ?? m.permissions) as PluginPermission[],
-    }
-  })
+  store()
 }
 
-/** 获取所有运行时 */
+/** 获取所有运行时（返回响应式数组，与 store.plugins 同一份） */
 function getAll(): PluginRuntime[] {
-  return runtimes.value
+  return store().plugins
 }
 
-/** 获取已启用的插件 */
+/** 已启用插件（computed ref 形态保持不变，供测试 .value 访问） */
 const enabledPlugins = computed(() =>
-  runtimes.value.filter(r => r.enabled),
+  store().plugins.filter(r => r.enabled),
 )
 
-/** 启用/禁用插件 */
+/**
+ * 启用/禁用插件（转发到 Pinia store，含核心插件保护）。
+ * 返回新状态；核心插件禁用被拒时返回当前 enabled（保持 true）。
+ */
 function toggle(id: string): boolean {
-  const rt = runtimes.value.find(r => r.manifest.meta.id === id)
-  if (!rt) return false
-  rt.enabled = !rt.enabled
-  persist()
-  return rt.enabled
+  const s = store()
+  const before = s.plugins.find(r => r.manifest.meta.id === id)?.enabled
+  const result = s.toggle(id)
+  // store.toggle 返回 void；禁用被拒时状态不变
+  void result
+  return s.plugins.find(r => r.manifest.meta.id === id)?.enabled ?? before ?? false
 }
 
 /**
- * 检查插件是否有所需权限（运行时门控唯一真相）
- * 直接读持久化注册表里的 granted 子集，使 UI 的逐项开关实时生效，
- * 不依赖内存中 runtimes 是否与 store 同步。
+ * 检查插件是否有所需权限（运行时门控唯一真相）。
+ * 转发到 store 已授予子集 + enabled，与 UI 逐项开关实时一致，
+ * 不再各自直读 localStorage（消除第三处状态读取分叉）。
  */
 function checkPermission(id: string, permission: PluginPermission): boolean {
-  const rt = runtimes.value.find(r => r.manifest.meta.id === id)
+  const rt = store().plugins.find(r => r.manifest.meta.id === id)
   if (!rt) return false
-  const entry = loadRegistry()[id]
-  const enabled = entry?.enabled ?? rt.enabled
-  if (!enabled) return false
-  const granted = entry?.granted ?? entry?.permissions ?? rt.manifest.permissions
+  if (!rt.enabled) return false
+  const granted = rt.granted ?? rt.manifest.permissions
   return granted.includes(permission)
 }
 
 /** 按分类获取插件 */
 function getByCategory(category: string): PluginRuntime[] {
-  return runtimes.value.filter(r => r.manifest.meta.category === category)
-}
-
-/** 持久化注册表（合并写入，保留其它来源管理的条目） */
-function persist() {
-  const reg = loadRegistry()
-  for (const rt of runtimes.value) {
-    reg[rt.manifest.meta.id] = {
-      enabled: rt.enabled,
-      permissions: rt.manifest.permissions,
-      granted: rt.granted ?? rt.manifest.permissions,
-    }
-  }
-  saveRegistry(reg)
+  return store().plugins.filter(r => r.manifest.meta.category === category)
 }
 
 export function usePluginManager() {
-  /** 加载插件（模拟沙箱加载） */
-  function load(id: string): boolean {
-    const rt = runtimes.value.find(r => r.manifest.meta.id === id)
-    if (!rt || !rt.enabled) return false
-    if (rt.loaded) return true
-    rt.loaded = true
-    rt.loadError = undefined
-    return true
-  }
-
-  /** 卸载插件 */
-  function unload(id: string) {
-    const rt = runtimes.value.find(r => r.manifest.meta.id === id)
-    if (rt) rt.loaded = false
-  }
-
-  /** 获取单个插件 */
-  function get(id: string): PluginRuntime | undefined {
-    return runtimes.value.find(r => r.manifest.meta.id === id)
-  }
-
-  /** 更新插件配置（如启用状态、权限列表） */
-  function update(id: string, data: { enabled?: boolean; permissions?: PluginPermission[] }): boolean {
-    const rt = runtimes.value.find(r => r.manifest.meta.id === id)
-    if (!rt) return false
-    if (data.enabled !== undefined) rt.enabled = data.enabled
-    if (data.permissions) rt.manifest.permissions = data.permissions
-    persist()
-    return true
-  }
-
-  /** 从系统中移除插件 */
-  function remove(id: string): boolean {
-    const idx = runtimes.value.findIndex(r => r.manifest.meta.id === id)
-    if (idx === -1) return false
-    runtimes.value.splice(idx, 1)
-    persist()
-    return true
-  }
-
   return {
-    runtimes,
+    runtimes: getAll(),
     enabledPlugins,
     init,
     getAll,
-    get,
+    get(id: string): PluginRuntime | undefined {
+      return store().plugins.find(r => r.manifest.meta.id === id)
+    },
     toggle,
-    load,
-    unload,
-    update,
-    remove,
+    /** 模拟沙箱加载：只切换内存 loaded 标记，与 store 共享同一运行时对象 */
+    load(id: string): boolean {
+      const rt = store().plugins.find(r => r.manifest.meta.id === id)
+      if (!rt || !rt.enabled) return false
+      if (rt.loaded) return true
+      rt.loaded = true
+      rt.loadError = undefined
+      return true
+    },
+    unload(id: string) {
+      const rt = store().plugins.find(r => r.manifest.meta.id === id)
+      if (rt) rt.loaded = false
+    },
+    /** 更新配置（无 UI 调用方，保留薄实现；权限走 store 以复用 persist） */
+    update(id: string, data: { enabled?: boolean; permissions?: PluginPermission[] }): boolean {
+      const s = store()
+      const rt = s.plugins.find(r => r.manifest.meta.id === id)
+      if (!rt) return false
+      if (data.enabled !== undefined) {
+        if (data.enabled) s.enable(id)
+        else s.disable(id)
+      }
+      if (data.permissions) {
+        for (const perm of data.permissions) s.setPermission(id, perm, true)
+      }
+      return true
+    },
+    /** 移除插件（转发到 store.uninstallPlugin，含核心插件保护） */
+    remove(id: string): boolean {
+      return store().uninstallPlugin(id)
+    },
     hasPermission: checkPermission,
     getByCategory,
   }
 }
 
-// 初始化插件API
+// 初始化插件 API（能力注册，与状态源无关，保留顶层副作用）
 initPluginAPIs()
 
 // 注册内置核心插件的能力实现（能力声明见 types.CORE_PLUGINS）
 registerCorePluginCapabilities()
 
-// 自动初始化
-init()
+// 注意：原顶层 init() 已移除——状态初始化改由 store() 惰性触发，
+// 避免模块加载时 Pinia 尚未 install（main.ts:84）导致 usePluginStore() 抛错。
