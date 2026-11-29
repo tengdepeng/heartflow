@@ -1386,13 +1386,15 @@ describe('QA-H · T06-3 存储用量守恒', () => {
     d.load()
     // 走正常写入入口（save ⇒ setKV 全量序列化落盘）
     d.addImages(D, ['data:image/jpeg;base64,EXTRA'], undefined, ['data:image/jpeg;base64,EXT'])
+    // Must flush before snapshotting disk-backed detail; otherwise diaryChars
+    // reflects the pre-write schema while totalChars reads the new in-memory entries.
+    await flushW1()
 
     const u = photoDiaryUsage(d.entries.value)
     const detail = d.photoStorageDetail()
     expect(detail.backend).toBe('localStorage')
     // KV 实测（落盘值重新 stringify）与纯函数口径（内存 entries stringify）必须相等
     expect(detail.diaryChars).toBe(u.totalChars)
-    await flushW1()
     expect(detail.totalChars).toBe((globalThis as any).localStorage.getItem('heartflow:storage').length)
   })
 

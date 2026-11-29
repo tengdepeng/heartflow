@@ -359,6 +359,15 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
       // 第1条纯文本扫描互补——本文件进白名单仅豁免「createElement('link')」字面量，
       // 真正的 fail-closed 由该回归测试保证。
       'modules/guard/useRemoteFonts.ts',
+      // 实时天气（可选联网源）：默认 source='manual'（纯本地节气推演），只有用户在
+      // WeatherPanel 显式开启 liveOn 才会调 fetchLiveWeather；请求目标固定为公开气象
+      // 接口，只带经纬度、不上传任何本地数据，超时/异常 fail-soft 返回 null。
+      // 属「默认关 + 用户主动开」型出网，守第1条本地私有。
+      'modules/almanac/weather-source.ts',
+      // 视觉图表 DEV 兜底：tryDevFallback 有 import.meta.env.DEV 硬前置，生产构建恒不执行；
+      // 请求目标为同源本地 /data/sample.json，非外联；有真实 items 或已取过即 return。
+      // 纯文本 fetch( 扫描看不穿这两个前置条件，属误伤。
+      'components/VisualChartPanel.vue',
     ]
 
     const violations: string[] = []

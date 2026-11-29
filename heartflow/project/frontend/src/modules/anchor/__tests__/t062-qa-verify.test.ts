@@ -570,7 +570,9 @@ describe('QA-V8 · UI 层 PhotoDiaryPanel 查重视图', () => {
     const storageMock = createMockStorage()
     storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore, sessions: [], crystals: [] }))
     ;(globalThis as any).localStorage = storageMock
-    await import('../../../engine/storage/core').then(c => c.invalidateCache())
+    const core = await import('../../../engine/storage/core')
+    core.invalidateCache()
+    flushT062 = core.flushStorage
     const mod = await import('../../../components/PhotoDiaryPanel.vue')
     const wrapper = mount(mod.default, { global: { stubs: { Teleport: true } } })
     await wrapper.vm.$nextTick()
