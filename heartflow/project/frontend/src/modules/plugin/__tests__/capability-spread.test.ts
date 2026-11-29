@@ -24,9 +24,18 @@ const CONST_DECL = ['read:history', 'write:data', 'export:data']
 const TIMER_DECL = ['read:current', 'write:data']
 
 async function freshEnv(): Promise<void> {
+  // 先 flush 上一个用例挂起的防抖写入，避免其在新 localStorage 上回放污染
+  const core = await import('../../../engine/storage/core')
+  await core.flushStorage()
   ;(globalThis as any).localStorage = createMockStorage()
-  const { invalidateCache } = await import('../../../engine/storage/core')
-  invalidateCache()
+  core.invalidateCache()
+  // 显式清空业务数据：setCrystals/setConstitution 走同一 schema 缓存，
+  // 确保「空结晶架 / 未生成宪法」用例不依赖用例执行顺序
+  const { setCrystals } = await import('../../../engine/storage/crystal')
+  setCrystals([])
+  const schema = core.loadSchema()
+  schema.constitution = null
+  core.saveSchema(schema)
 }
 
 async function setRegistry(reg: Registry): Promise<void> {
