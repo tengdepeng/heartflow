@@ -242,6 +242,9 @@ export async function createProceduralHomeScene(
   const disposables: Array<{ dispose(): void }> = [groundGeo, groundMat]
   let disposed = false
   let currentRoomId: string | null = null
+  // 按需渲染脏标记：静止场景停止 renderer.render，仅在状态变化时重绘一帧。
+  // 声明于此（早于初始化期的 resize() 调用）以避开 TDZ；初值 true 保证首帧必渲染。
+  let dirty = true
 
   // 构建所有房间
   // 若 manifest 列出的房间 id 全部属于内置家（HOME_ROOMS），视为「完整家」：
@@ -403,6 +406,7 @@ export async function createProceduralHomeScene(
     animLookTarget = lookAt.clone()
     animStartLook = curLookAt
     animProgress = 0
+    dirty = true
   }
 
   function resize(): void {
@@ -412,6 +416,7 @@ export async function createProceduralHomeScene(
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    dirty = true
   }
 
   /** 应用护栏快照：DPR 同步 backing store；阴影图 dispose 后由 three 按新尺寸重建 */
@@ -428,6 +433,8 @@ export async function createProceduralHomeScene(
       sun.shadow.map = null
       renderer.shadowMap.needsUpdate = true
     }
+    // DPR 变更走 resize() 已置脏；阴影变更不触发 resize，这里统一兜底保证重绘一帧。
+    dirty = true
   }
 
   // 初始相机位置
@@ -458,8 +465,8 @@ export async function createProceduralHomeScene(
     import('three/examples/jsm/controls/PointerLockControls.js').then((mod: any) => {
       const { PointerLockControls } = mod
       plControls = new PointerLockControls(camera, canvas)
-      plControls.addEventListener('lock', () => { walkMode = true })
-      plControls.addEventListener('unlock', () => { walkMode = false })
+      plControls.addEventListener('lock', () => { walkMode = true; dirty = true })
+      plControls.addEventListener('unlock', () => { walkMode = false; dirty = true })
     }).catch((e: unknown) => {
       console.warn('[home-replica] PointerLockControls 加载失败：', e)
     })
@@ -519,11 +526,13 @@ export async function createProceduralHomeScene(
     camera.position.set(p[0], WALK_HEIGHT, p[2])
     camera.lookAt(p[0], WALK_HEIGHT, p[2] - 1)
     walkMode = true
+    dirty = true
     try { plControls?.lock() } catch { /* headless / 非用户手势下忽略 */ }
   }
 
   function exitWalkMode(): void {
     walkMode = false
+    dirty = true
     plControls?.unlock()
     const id = currentRoomId ?? getAllRoomIds()[0]
     focusRoom(id)
@@ -535,6 +544,11 @@ export async function createProceduralHomeScene(
 
   function isWalkMode(): boolean {
     return walkMode
+  }
+
+  // 标签页从隐藏恢复（含 Tauri 窗口重新聚焦）后，WebGL 画布可能需要重绘一帧
+  function onVisibility(): void {
+    if (document.visibilityState === 'visible') dirty = true
   }
 
   // 渲染循环
@@ -552,8 +566,9 @@ export async function createProceduralHomeScene(
       if (snap) applyPerfSnapshot(snap)
     }
 
-    // 相机动画
+    // 相机动画：过渡期间（含结束那一帧）每帧都需渲染到目标位
     if (animTarget && animStart && animLookTarget && animStartLook) {
+      dirty = true
       animProgress += dt / animDuration
       if (animProgress >= 1) {
         camera.position.copy(animTarget)
@@ -574,13 +589,21 @@ export async function createProceduralHomeScene(
       }
     }
 
-    if (walkMode) updateWalk(dt)
+    if (walkMode) {
+      updateWalk(dt)
+      dirty = true
+    }
 
-    renderer.render(scene, camera)
+    // 按需渲染：场景静止时只保留 rAF 循环供 governor 采样，不再空耗 GPU/主线程。
+    if (dirty) {
+      renderer.render(scene, camera)
+      dirty = false
+    }
   }
 
   animate()
   window.addEventListener('resize', resize)
+  document.addEventListener('visibilitychange', onVisibility)
 
   return {
     dispose(): void {
@@ -588,6 +611,7 @@ export async function createProceduralHomeScene(
       disposed = true
       cancelAnimationFrame(animFrameId)
       window.removeEventListener('resize', resize)
+      document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('keydown', onWalkKeyDown)
       window.removeEventListener('keyup', onWalkKeyUp)
       disposables.forEach(d => d.dispose())
