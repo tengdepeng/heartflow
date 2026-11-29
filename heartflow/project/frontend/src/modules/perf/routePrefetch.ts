@@ -27,7 +27,7 @@ interface PrefetchRoom {
   loader: RoomLoader
 }
 
-// 12 个高频房间（landing / 核心日常流）。如需调整清单，直接改此数组。
+// 16 个房间（12 高频 landing/核心日常流 + 4 重房间）。如需调整清单，直接改此数组。
 const DEFAULT_PREFETCH_ROOMS: PrefetchRoom[] = [
   { name: 'home', loader: () => import('../../views/Home.vue') },
   { name: 'home-space', loader: () => import('../../views/HomeSpace.vue') },
@@ -41,6 +41,10 @@ const DEFAULT_PREFETCH_ROOMS: PrefetchRoom[] = [
   { name: 'settings', loader: () => import('../../views/Settings.vue') },
   { name: 'star-map', loader: () => import('../../views/StarMapView.vue') },
   { name: 'data-outflow', loader: () => import('../../views/DataOutflowView.vue') },
+  { name: 'seasonal', loader: () => import('../../views/SeasonalRituals.vue') },
+  { name: 'constitution', loader: () => import('../../views/Constitution.vue') },
+  { name: 'anchor', loader: () => import('../../views/DailyAnchor.vue') },
+  { name: 'map', loader: () => import('../../views/MapRoom.vue') },
 ]
 
 const PREFETCH_KV_KEY = 'perf:route-prefetch'
