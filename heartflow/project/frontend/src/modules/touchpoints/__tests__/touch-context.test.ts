@@ -3,7 +3,18 @@
 // 覆盖：buildSnapshot / generateSuggestions / 守卫整合 / 规则触发
 // ============================================================
 
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+
+// Pin the system clock to a fixed weekday: checkTouchGuard reads the real
+// system date for the constitutional digital Sabbath, so running on a Sunday
+// blocks every guard regardless of the explicit `now` passed by each case.
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date(2026, 9, 20, 12, 0))
+})
+afterEach(() => {
+  vi.useRealTimers()
+})
 import {
   buildSnapshot,
   generateSuggestions,

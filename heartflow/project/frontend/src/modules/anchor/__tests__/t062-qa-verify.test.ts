@@ -25,17 +25,22 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushT062: () => Promise<void> = async () => {}
 
 const PD_KEY = 'hf:anchor:photo_diary'
 const TRASH_KEY = 'hf:anchor:photo_trash'
 
-function setup(kvStore: Record<string, any> = {}) {
+async function setup(kvStore: Record<string, any> = {}) {
+  await flushT062()
   vi.resetModules()
   const mock = createMockStorage()
   mock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore, sessions: [], crystals: [] }))
   ;(globalThis as any).localStorage = mock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushT062 = core.flushStorage
   return mock
 }
 
@@ -161,7 +166,7 @@ describe('QA-V1 · 同日降序删除不移位', () => {
       { fp: 'A' }, // #3 dupe
       { fp: 'C' }, // #4 独一张
     ])
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -189,7 +194,7 @@ describe('QA-V1 · 同日降序删除不移位', () => {
 
   it('V1b 同日 [A,B,A,C]（A 只重复于 2）purge ⇒ 库剩 [A,B,C]', async () => {
     const day = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'B' }, { fp: 'A' }, { fp: 'C' }])
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -237,7 +242,7 @@ describe('QA-V2 · 守恒对抗（3 天混合全元数据）', () => {
     ], 0)
 
     const reg = new Map<string, CopyMeta>([...d1.reg, ...d2.reg, ...d3.reg])
-    setup({ [PD_KEY]: [d1.entry, d2.entry, d3.entry] })
+    await setup({ [PD_KEY]: [d1.entry, d2.entry, d3.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -348,7 +353,7 @@ describe('QA-V2 · 守恒对抗（3 天混合全元数据）', () => {
 describe('QA-V3 · keep 可传', () => {
   it('V3 把 keep 设为 dupes 中的另一张 ⇒ 库内留新 keep，原 keep 进回收站', async () => {
     const day = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'A' }]) // copy0 / copy1，thumb 可区分
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const d = usePhotoDiary()
     d.load()
@@ -381,7 +386,7 @@ describe('QA-V3 · keep 可传', () => {
 describe('QA-V4 · keep 坐标防御', () => {
   it('V4 dupes 里混入与 keep 同 (date,index) 的 hit ⇒ 不得删 keep', async () => {
     const day = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'A' }])
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const d = usePhotoDiary()
     d.load()
@@ -411,7 +416,7 @@ describe('QA-V4 · keep 坐标防御', () => {
 describe('QA-V5 · 空转', () => {
   it('V5 purgeDuplicates([]) ⇒ 返回 0 且 entries/trash 无任何变化', async () => {
     const day = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'B' }])
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const d = usePhotoDiary()
     d.load()
@@ -431,7 +436,7 @@ describe('QA-V5 · 空转', () => {
 describe('QA-V6 · dailyPick 语义与还原闭环', () => {
   it('V6a 单图路径：被删张正是当天 pick ⇒ 回收站 item dailyPick=0，还原后 pick 指回被还原张', async () => {
     const day = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'B' }, { fp: 'A' }, { fp: 'C' }], 2)
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -460,7 +465,7 @@ describe('QA-V6 · dailyPick 语义与还原闭环', () => {
     const keepDay = buildDay('2026-05-01', [{ fp: 'A', fav: true }])
     const wipeDay = buildDay('2026-05-02', [{ fp: 'A' }, { fp: 'A', fav: true }], 1) // pick = copy1
     // ⚠️ keep = 扫描首张 ⇒ 把 05-01 放前面
-    setup({ [PD_KEY]: [keepDay.entry, wipeDay.entry] })
+    await setup({ [PD_KEY]: [keepDay.entry, wipeDay.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -517,7 +522,7 @@ describe('QA-V6 · dailyPick 语义与还原闭环', () => {
 describe('QA-V7 · dailyPick 位移', () => {
   it('V7 删 pick 之前的副本 ⇒ 剩余 entry 的 dailyPick 左移且仍指同一张', async () => {
     const day = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'B' }, { fp: 'A' }, { fp: 'C' }], 3) // pick = C
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -564,7 +569,7 @@ describe('QA-V8 · UI 层 PhotoDiaryPanel 查重视图', () => {
     const storageMock = createMockStorage()
     storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore, sessions: [], crystals: [] }))
     ;(globalThis as any).localStorage = storageMock
-    invalidateCache()
+    await import('../../../engine/storage/core').then(c => c.invalidateCache())
     const mod = await import('../../../components/PhotoDiaryPanel.vue')
     const wrapper = mount(mod.default, { global: { stubs: { Teleport: true } } })
     await wrapper.vm.$nextTick()
@@ -678,7 +683,7 @@ describe('QA-V8e · PhotoDuplicatesView 独立挂载', () => {
     const storageMock = createMockStorage()
     storageMock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: {}, sessions: [], crystals: [] }))
     ;(globalThis as any).localStorage = storageMock
-    invalidateCache()
+    await import('../../../engine/storage/core').then(c => c.invalidateCache())
     const mod = await import('../../../components/PhotoDuplicatesView.vue')
     const A = 'data:image/png;base64,AAAA'
     const B = 'data:image/png;base64,BBBB'
@@ -727,7 +732,7 @@ describe('QA-V9 · 多组同日混合降序', () => {
       { fp: 'A' }, // #3 dupe of A
       { fp: 'A' }, // #4 dupe of A
     ])
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -750,7 +755,7 @@ describe('QA-V9 · 多组同日混合降序', () => {
   it('V9b 组间序 = keep 首现扫描序；dupes 跨天 (date 升序, index 升序)', async () => {
     const d1 = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'B' }])
     const d2 = buildDay('2026-05-02', [{ fp: 'B' }, { fp: 'A' }])
-    setup({ [PD_KEY]: [d1.entry, d2.entry] })
+    await setup({ [PD_KEY]: [d1.entry, d2.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -786,7 +791,7 @@ describe('QA-V9 · 多组同日混合降序', () => {
 describe('QA-V10 · 脏输入下的保守行为', () => {
   it('V10 dupes 含越界 index ⇒ 该 date 降序首项即失败 ⇒ break 不删后续（不移位错删）', async () => {
     const day = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'B' }, { fp: 'A' }]) // 3 张，index 0..2
-    setup({ [PD_KEY]: [day.entry] })
+    await setup({ [PD_KEY]: [day.entry] })
     const { usePhotoDiary } = await loadDiary()
     const d = usePhotoDiary()
     d.load()
@@ -859,7 +864,7 @@ describe('QA-V12 · 持久化与软删入口证据', () => {
     // 05-01: [A, A, B]；05-02: [B, B] ⇒ A 组删 1 张（05-01#1），B 组删 2 张（05-02#0/#1）⇒ 共 3 张
     const d1 = buildDay('2026-05-01', [{ fp: 'A' }, { fp: 'A' }, { fp: 'B' }])
     const d2 = buildDay('2026-05-02', [{ fp: 'B' }, { fp: 'B' }])
-    setup({ [PD_KEY]: [d1.entry, d2.entry] })
+    await setup({ [PD_KEY]: [d1.entry, d2.entry] })
     const { usePhotoDiary } = await loadDiary()
     const { findDuplicatePhotos } = await loadAnalytics()
     const d = usePhotoDiary()

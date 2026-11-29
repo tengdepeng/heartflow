@@ -150,8 +150,13 @@ function createMockAuditEntries(count: number): AuditLogEntry[] {
 describe('P16-15 审计时间线 (audit-timeline)', () => {
   const mockEntries = createMockAuditEntries(50)
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    // Flush pending debounced writes into the OLD mock before clearing it,
+    // otherwise the previous case's schema replays onto the clean storage.
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     localStorageMock.clear()
+    core.invalidateCache()
   })
 
   describe('toTimelineEvents', () => {
@@ -340,8 +345,11 @@ describe('P16-15 审计时间线 (audit-timeline)', () => {
 // ============================================================
 
 describe('P16-15 Web Crypto 加密 (crypto-guard)', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     localStorageMock.clear()
+    core.invalidateCache()
     vi.clearAllMocks()
   })
 
@@ -527,8 +535,13 @@ describe('P16-15 Web Crypto 加密 (crypto-guard)', () => {
 // ============================================================
 
 describe('P16-15 实时异常检测 (anomaly-detector)', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    // Flush pending debounced writes into the OLD mock before clearing it,
+    // otherwise the previous case's schema replays onto the clean storage.
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     localStorageMock.clear()
+    core.invalidateCache()
   })
 
   describe('recordDataPoint', () => {

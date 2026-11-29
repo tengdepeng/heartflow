@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import {
   TOUCH_CHANNEL_META,
   DEFAULT_SILENT_HOURS,
@@ -9,6 +9,17 @@ import {
   loadAllChannelCaps,
 } from '../touch-channels'
 import type { TouchChannel, SilentHours, SilentExemption } from '../touch-channels'
+
+// Pin the system clock to a fixed weekday: checkTouchGuard reads the real
+// system date for the constitutional digital Sabbath, so running on a Sunday
+// blocks every guard regardless of the explicit `now` passed by each case.
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date(2026, 9, 20, 12, 0))
+})
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 // ============ INCR-670 · 静默时段 ============
 

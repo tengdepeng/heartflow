@@ -12,7 +12,6 @@ import {
   overrideToResolution,
   type MorphOverrideEntry,
 } from '../morphology-overrides'
-import { invalidateCache } from '../../engine/storage/core'
 import type { GreekVerbAnalysis } from '../morphology-greek'
 import type { SanskritVerbAnalysis } from '../morphology-sanskrit'
 
@@ -29,9 +28,12 @@ const greekDraft = {
   gender: 'm',
 }
 
-beforeEach(() => {
+beforeEach(async () => {
+  // Flush pending debounced writes into the old storage before clearing it.
+  const core = await import('../../engine/storage/core')
+  await core.flushStorage()
   localStorage.clear()
-  invalidateCache()
+  core.invalidateCache()
 })
 
 describe('规则录入覆盖层', () => {

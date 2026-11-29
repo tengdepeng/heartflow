@@ -32,15 +32,22 @@ let mockStorage: Record<string, any>
  * 重置模块会让「组件用的实例」与「测试断言的实例」变成两批，测试就空转了。
  */
 async function freshStore() {
+  // Flush pending debounced writes before swapping storage: otherwise the
+  // previous case's schema replays onto the fresh localStorage.
+  // No vi.resetModules() here: this file asserts the store module itself,
+  // so keep the module-level singleton semantics intact.
+  const core = await import('../../../engine/storage/core')
+  await core.flushStorage()
   mockStorage = createMockStorage()
   ;(globalThis as any).localStorage = mockStorage
-  const { invalidateCache } = await import('../../../engine/storage/core')
-  invalidateCache()
+  core.invalidateCache()
   return await import('../timeline-search-store')
 }
 
 /** 从"磁盘"上把某个 KV 键的原始字符串读出来 */
-function readKvRaw(key: string): string | null {
+async function readKvRaw(key: string): Promise<string | null> {
+  const core = await import('../../../engine/storage/core')
+  await core.flushStorage()
   const raw = mockStorage.getItem(STORAGE_KEY)
   if (!raw) return null
   const schema = JSON.parse(raw)
@@ -65,7 +72,7 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
 
     store.searchHistoryManager.addEntry({ query: '结晶', options: { query: '结晶' }, hitCount: 3 })
 
-    const raw = readKvRaw(HISTORY_KEY)
+    const raw = await readKvRaw(HISTORY_KEY)
     expect(raw, 'addEntry 后 hf:timeline:search_history 应落盘').toBeTruthy()
     const parsed = JSON.parse(raw as string)
     expect(parsed.length).toBe(1)
@@ -79,7 +86,7 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
 
     store.savedSearchManager.add({ name: '本周结晶', query: '结晶', options: { query: '结晶', fuzzy: true } })
 
-    const raw = readKvRaw(SAVED_KEY)
+    const raw = await readKvRaw(SAVED_KEY)
     expect(raw, 'add 后 hf:timeline:saved_searches 应落盘').toBeTruthy()
     const parsed = JSON.parse(raw as string)
     expect(parsed.length).toBe(1)
@@ -92,8 +99,8 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
     store.searchHistoryManager.addEntry({ query: '甲', options: { query: '甲' }, hitCount: 1 })
     store.savedSearchManager.add({ name: '乙', query: '乙', options: { query: '乙' } })
 
-    const history = JSON.parse(readKvRaw(HISTORY_KEY) as string)
-    const saved = JSON.parse(readKvRaw(SAVED_KEY) as string)
+    const history = JSON.parse(await readKvRaw(HISTORY_KEY) as string)
+    const saved = JSON.parse(await readKvRaw(SAVED_KEY) as string)
     expect(history.length).toBe(1)
     expect(saved.length).toBe(1)
     expect(history[0].query).toBe('甲')
@@ -127,7 +134,7 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
     expect(all.some(e => e.query === 'q-0')).toBe(false)
 
     // 落盘的同样被裁剪，而不是"内存裁了磁盘没裁"
-    const raw = readKvRaw(HISTORY_KEY)
+    const raw = await readKvRaw(HISTORY_KEY)
     expect(raw, '历史应已落盘').toBeTruthy()
     expect(JSON.parse(raw as string).length).toBe(50)
   })
@@ -217,7 +224,7 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
     expect(after.length).toBe(1)
     expect(after[0].query).toBe('留着')
 
-    const raw = readKvRaw(HISTORY_KEY)
+    const raw = await readKvRaw(HISTORY_KEY)
     expect(raw, 'remove 后应重新落盘').toBeTruthy()
     const parsed = JSON.parse(raw as string)
     expect(parsed.length).toBe(1)
@@ -232,7 +239,7 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
     store.searchHistoryManager.clear()
 
     expect(store.searchHistoryManager.load().length).toBe(0)
-    const raw = readKvRaw(HISTORY_KEY)
+    const raw = await readKvRaw(HISTORY_KEY)
     expect(raw, 'clear 后应落盘空数组而不是删键').toBeTruthy()
     expect(JSON.parse(raw as string).length).toBe(0)
   })
@@ -269,7 +276,7 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
     expect(updated, 'update 应返回被更新的条目').toBeTruthy()
     expect(updated!.lastHitCount).toBe(12)
 
-    const raw = readKvRaw(SAVED_KEY)
+    const raw = await readKvRaw(SAVED_KEY)
     expect(raw, 'update 后应落盘').toBeTruthy()
     expect(JSON.parse(raw as string)[0].lastHitCount).toBe(12)
   })
@@ -286,7 +293,7 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
     store.savedSearchManager.remove(target!.id)
 
     expect(store.savedSearchManager.getAll().length).toBe(1)
-    const raw = readKvRaw(SAVED_KEY)
+    const raw = await readKvRaw(SAVED_KEY)
     expect(raw, 'remove 后应重新落盘').toBeTruthy()
     expect(JSON.parse(raw as string).length).toBe(1)
   })
@@ -294,11 +301,11 @@ describe('时间线搜索历史 / 保存的搜索 落盘', () => {
   it('update 不存在的 id 应返回 null 且不污染存储', async () => {
     const store = await freshStore()
     store.savedSearchManager.add({ name: '甲', query: '甲', options: { query: '甲' } })
-    const before = readKvRaw(SAVED_KEY)
+    const before = await readKvRaw(SAVED_KEY)
     expect(before, '起始应有落盘数据').toBeTruthy()
 
     const res = store.savedSearchManager.update('saved-nonexistent', { lastHitCount: 99 })
     expect(res).toBeNull()
-    expect(readKvRaw(SAVED_KEY)).toBe(before)
+    expect(await readKvRaw(SAVED_KEY)).toBe(before)
   })
 })

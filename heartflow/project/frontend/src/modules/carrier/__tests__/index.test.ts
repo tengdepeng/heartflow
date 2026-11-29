@@ -1,7 +1,7 @@
 // ============================================================
 // carrier 模块入口测试
 // ============================================================
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 function createMockStorage() {
   let store: Record<string, string> = {}
@@ -14,9 +14,14 @@ function createMockStorage() {
 }
 
 async function fresh() {
+  // Flush pending debounced writes from the previous case before swapping storage.
+  // useCarrier holds module-level refs, so reset the module graph for isolation.
+  const prior = await import('../../../engine/storage/core')
+  await prior.flushStorage()
+  vi.resetModules()
   ;(globalThis as any).localStorage = createMockStorage()
-  const { invalidateCache } = await import('../../../engine/storage/core')
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
   const mod = await import('../index')
   const api = mod.useCarrier()
   api.load()

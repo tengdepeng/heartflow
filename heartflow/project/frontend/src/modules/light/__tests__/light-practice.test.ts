@@ -43,7 +43,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { toRaw } from 'vue'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushPracticeStorage: () => Promise<void> = async () => {}
 
 const PRACTICE_KEY = 'hf:light:practice'
 const CLARITY_KEY = 'hf:light:clarity'
@@ -54,6 +55,7 @@ const POINTS_KEY = 'hf:light:points'
  * @param kv 预置 kvStore（用于制造「用户已有落盘数据」与「数据损坏」两条真实分支）
  */
 async function loadEngine(kv: Record<string, unknown> = {}) {
+  await flushPracticeStorage()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem(
@@ -61,7 +63,9 @@ async function loadEngine(kv: Record<string, unknown> = {}) {
     JSON.stringify({ version: 10, kvStore: kv, sessions: [], crystals: [] }),
   )
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushPracticeStorage = core.flushStorage
   // 预设常量与引擎取自同一次import，保证引用/写入是同一批对象
   return await import('../light-practice')
 }
@@ -81,7 +85,8 @@ function makeRecord(overrides: Partial<Record<string, unknown>> = {}) {
 }
 
 /** 读回真实落盘数据（证明引擎副作用真的发生了，而非仅改内存） */
-function readKv(storageMock: Record<string, any>, key: string) {
+async function readKv(storageMock: Record<string, any>, key: string) {
+  await flushPracticeStorage()
   const raw = storageMock.getItem('heartflow:storage')
   return raw ? JSON.parse(raw).kvStore?.[key] : undefined
 }
@@ -272,7 +277,7 @@ describe('light-practice · useSequence 副作用', () => {
     expect(practice.sequences.value.find(s => s.id === presetId)!.useCount).toBe(1)
 
     // 真实落盘（键此前不存在，故其出现只能来自 useSequence → saveSequences）
-    const rawSequences = readKv((globalThis as any).localStorage, PRACTICE_KEY)
+    const rawSequences = await readKv((globalThis as any).localStorage, PRACTICE_KEY)
     expect(rawSequences, 'useSequence 未被调用：hf:light:practice 未落盘').toBeTruthy()
     const saved = (JSON.parse(rawSequences) as any[]).find(s => s.id === presetId)
     expect(saved.useCount).toBe(1)
@@ -289,7 +294,7 @@ describe('light-practice · useSequence 副作用', () => {
     practice.useSequence(MEDITATION_SEQUENCES[0].id, makeRecord({ duration: 12 }))
 
     expect(practice.clarityTracker.value.totalMinutes).toBe(12)
-    const rawClarity = readKv((globalThis as any).localStorage, CLARITY_KEY)
+    const rawClarity = await readKv((globalThis as any).localStorage, CLARITY_KEY)
     expect(rawClarity, 'useSequence 未被调用：hf:light:clarity 未落盘').toBeTruthy()
     expect(JSON.parse(rawClarity).totalMinutes).toBe(12)
   })
@@ -313,13 +318,13 @@ describe('light-practice · useSequence 副作用', () => {
 
     expect(practice.useSequence('seq-does-not-exist', makeRecord())).toBe(false)
     // 未落盘 practice key，且澄明时长未被计入
-    expect(readKv((globalThis as any).localStorage, PRACTICE_KEY)).toBeUndefined()
+    expect(await readKv((globalThis as any).localStorage, PRACTICE_KEY)).toBeUndefined()
     expect(practice.clarityTracker.value.totalMinutes).toBe(0)
   })
 
   it('④ 光点列表初始为空（loadLightPoints 走 JSON.parse 分支，未被本次改动影响）', async () => {
     const { useLightPractice } = await loadEngine()
     expect(useLightPractice().lightPoints.value).toEqual([])
-    expect(readKv((globalThis as any).localStorage, POINTS_KEY)).toBeUndefined()
+    expect(await readKv((globalThis as any).localStorage, POINTS_KEY)).toBeUndefined()
   })
 })

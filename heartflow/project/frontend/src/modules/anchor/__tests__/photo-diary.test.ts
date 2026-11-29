@@ -3,14 +3,18 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushDiaryStorage: () => Promise<void> = async () => {}
 
-function setup(kvStore: Record<string, any> = {}) {
+async function setup(kvStore: Record<string, any> = {}) {
+  await flushDiaryStorage()
   vi.resetModules()
   const mock = createMockStorage()
   mock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore, sessions: [], crystals: [] }))
   ;(globalThis as any).localStorage = mock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushDiaryStorage = core.flushStorage
   return mock
 }
 
@@ -27,7 +31,7 @@ beforeEach(() => {
 
 describe('photo-diary 数据层', () => {
   it('新增图片时缩略图与展示图同序保存', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_DIARY_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -35,12 +39,13 @@ describe('photo-diary 数据层', () => {
     expect(e).not.toBeNull()
     expect(e!.images.length).toBe(2)
     expect(e!.thumbs!.length).toBe(2)
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_DIARY_KEY][0].thumbs.length).toBe(2)
   })
 
   it('删除图片时缩略图同步删除', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -52,7 +57,7 @@ describe('photo-diary 数据层', () => {
   })
 
   it('同一日期追加图片会合并', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -63,7 +68,7 @@ describe('photo-diary 数据层', () => {
   })
 
   it('导出后可导入且按 id 去重', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -71,7 +76,7 @@ describe('photo-diary 数据层', () => {
     const json = d.exportJson()
 
     // 新环境导入
-    setup()
+    await setup()
     const m2 = await loadModule()
     const d2 = m2.usePhotoDiary()
     d2.load()
@@ -86,7 +91,7 @@ describe('photo-diary 数据层', () => {
 
   it('容量不足时明确报错而非静默丢数据', async () => {
     // 主库已有 ~4.3MB 其它数据 → 超过软上限
-    setup({ pad: 'x'.repeat(4_300_000) })
+    await setup({ pad: 'x'.repeat(4_300_000) })
     const { usePhotoDiary, photoDiaryError } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -96,7 +101,7 @@ describe('photo-diary 数据层', () => {
   })
 
   it('导入非法 JSON 返回错误', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -115,7 +120,7 @@ describe('photo-diary P1', () => {
   }
 
   it('单日超过 9 张被截断，并给出非阻断提示', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, photoDiaryNotice, photoDiaryError, PHOTO_MAX_PER_ENTRY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -130,7 +135,7 @@ describe('photo-diary P1', () => {
   })
 
   it('单日已满 9 张时再添加直接报错且不写入', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, photoDiaryError } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -144,7 +149,7 @@ describe('photo-diary P1', () => {
   })
 
   it('跨日追加时按当日剩余额度截断', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, photoDiaryNotice } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -156,7 +161,7 @@ describe('photo-diary P1', () => {
   })
 
   it('moveImage 同步搬移 images / thumbs / captions', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -181,7 +186,7 @@ describe('photo-diary P1', () => {
   })
 
   it('setImageCaption 按下标写入并持久化', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_DIARY_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -190,12 +195,13 @@ describe('photo-diary P1', () => {
     expect(d.setImageCaption('2026-09-26', 5, '越界')).toBe(false)
     const e = d.getByDate('2026-09-26')!
     expect(e.captions).toEqual(['', '海边的云'])
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_DIARY_KEY][0].captions).toEqual(['', '海边的云'])
   })
 
   it('load 归一化老数据：补齐 thumbs / captions、截断超 9 张', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         // 老数据：无 thumbs / captions，且多于 9 张
         { id: 'legacy', date: '2026-01-02', images: imgs(11, 'L'), createdAt: '2026-01-02T00:00:00.000Z' },
@@ -213,7 +219,7 @@ describe('photo-diary P1', () => {
   })
 
   it('removeImage 同步移除说明，删空则整条消失', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -226,7 +232,7 @@ describe('photo-diary P1', () => {
   })
 
   it('importJson 归一化条目并跳过同日冲突', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -248,7 +254,7 @@ describe('photo-diary P1', () => {
   })
 
   it('setEntryCaption 支持设置与清空', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -266,7 +272,7 @@ describe('photo-diary P1', () => {
 // ============================================================
 describe('photo-diary 收藏册（相册）', () => {
   it('新建相册并持久化', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_ALBUMS_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -274,12 +280,13 @@ describe('photo-diary 收藏册（相册）', () => {
     expect(a).not.toBeNull()
     expect(a!.name).toBe('旅行')
     expect(d.albums.value.length).toBe(1)
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_ALBUMS_KEY][0].name).toBe('旅行')
   })
 
   it('空名不建相册', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -288,7 +295,7 @@ describe('photo-diary 收藏册（相册）', () => {
   })
 
   it('改名与删除', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -301,7 +308,7 @@ describe('photo-diary 收藏册（相册）', () => {
   })
 
   it('把某日照片归入相册，并随删除相册解除归属（避免孤儿）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_DIARY_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -309,6 +316,7 @@ describe('photo-diary 收藏册（相册）', () => {
     const a = d.addAlbum('旅行')!
     expect(d.setEntryAlbum('2026-09-26', a.id)).toBe(true)
     expect(d.getByDate('2026-09-26')!.albumId).toBe(a.id)
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_DIARY_KEY][0].albumId).toBe(a.id)
     // 取消归类
@@ -321,7 +329,7 @@ describe('photo-diary 收藏册（相册）', () => {
   })
 
   it('load 兼容无 albumId 老数据与独立相册存储', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [{ id: 'legacy', date: '2026-01-02', images: ['data:image/jpeg;base64,L1'], createdAt: '2026-01-02T00:00:00.000Z' }],
       'hf:anchor:photo_albums': [{ id: 'al_x', name: '旧相册', createdAt: '2026-01-01T00:00:00.000Z' }],
     })
@@ -334,7 +342,7 @@ describe('photo-diary 收藏册（相册）', () => {
   })
 
   it('setAlbumCover 设置与清除封面并持久化', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_ALBUMS_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -344,6 +352,7 @@ describe('photo-diary 收藏册（相册）', () => {
     expect(d.setAlbumCover(a.id, '2026-09-26', 1)).toBe(true)
     expect(d.getAlbum(a.id)!.coverDate).toBe('2026-09-26')
     expect(d.getAlbum(a.id)!.coverIndex).toBe(1)
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_ALBUMS_KEY][0].coverDate).toBe('2026-09-26')
     expect(saved.kvStore[PHOTO_ALBUMS_KEY][0].coverIndex).toBe(1)
@@ -354,7 +363,7 @@ describe('photo-diary 收藏册（相册）', () => {
   })
 
   it('setAlbumCover 对不存在的相册返回 false', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -362,7 +371,7 @@ describe('photo-diary 收藏册（相册）', () => {
   })
 
   it('setAlbumCover 自动首图回退：清除后仍可用首张', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -381,7 +390,7 @@ describe('photo-diary 收藏册（相册）', () => {
 // ============================================================
 describe('photo-diary 语音（G-C）', () => {
   it('为已有日期写入语音并记录', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -391,7 +400,7 @@ describe('photo-diary 语音（G-C）', () => {
   })
 
   it('无条目时写入纯语音日记条目', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -402,7 +411,7 @@ describe('photo-diary 语音（G-C）', () => {
   })
 
   it('空 dataURL 不写入且返回 false', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -410,7 +419,7 @@ describe('photo-diary 语音（G-C）', () => {
   })
 
   it('移除语音', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -421,13 +430,13 @@ describe('photo-diary 语音（G-C）', () => {
   })
 
   it('导出 JSON 含语音、导入后保留', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
     d.addAudio('2026-09-26', 'data:audio/webm;base64,VEXP')
     const json = d.exportJson()
-    setup()
+    await setup()
     const m2 = await loadModule()
     const d2 = m2.usePhotoDiary()
     d2.load()
@@ -442,7 +451,7 @@ describe('photo-diary 语音（G-C）', () => {
 // ============================================================
 describe('photo-diary 回收站（软删除）', () => {
   it('删除单图移入回收站并从原条目移除，恢复后插回原位置', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_TRASH_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -461,12 +470,13 @@ describe('photo-diary 回收站（软删除）', () => {
     expect(e.images.length).toBe(3)
     expect(e.images[1]).toBe(IMG)
     expect(d.trash.value.length).toBe(0)
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_TRASH_KEY].length).toBe(0)
   })
 
   it('删除整条日记移入回收站（originalIndex 为空），恢复后重建', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_TRASH_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -482,12 +492,13 @@ describe('photo-diary 回收站（软删除）', () => {
     expect(e.images.length).toBe(2)
     expect(e.caption).toBe('整条')
     expect(d.trash.value.length).toBe(0)
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_TRASH_KEY].length).toBe(0)
   })
 
   it('删空仅剩的最后一张时按整条回收，保留说明/语音', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -502,7 +513,7 @@ describe('photo-diary 回收站（软删除）', () => {
   })
 
   it('永久删除回收站单条与清空回收站', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_TRASH_KEY } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -517,16 +528,18 @@ describe('photo-diary 回收站（软删除）', () => {
     expect(d.trash.value.length).toBe(1)
     d.emptyTrash()
     expect(d.trash.value.length).toBe(0)
+    await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_TRASH_KEY].length).toBe(0)
   })
 
   it('超过保留期的回收站条目在 load 时自动清理', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_TRASH_KEY, PHOTO_TRASH_RETENTION_DAYS } = await loadModule()
     // 预置一条早已过期的回收站条目
     const oldDate = new Date(Date.now() - (PHOTO_TRASH_RETENTION_DAYS + 5) * 86_400_000).toISOString()
     const stale = [{ id: 'tr_old', date: '2026-01-01', images: [IMG], thumbs: [THUMB], captions: [''], deletedAt: oldDate }]
+    await flushDiaryStorage()
     const m = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     m.kvStore[PHOTO_TRASH_KEY] = stale
     ;(globalThis as any).localStorage.setItem('heartflow:storage', JSON.stringify(m))
@@ -536,7 +549,7 @@ describe('photo-diary 回收站（软删除）', () => {
   })
 
   it('删除自定义封面所指图片时清除悬空封面', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -549,7 +562,7 @@ describe('photo-diary 回收站（软删除）', () => {
   })
 
   it('删除自定义封面之前的图片时封面 index 同步前移（不指向后一张）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -582,7 +595,7 @@ describe('photo-diary 回收站（软删除）', () => {
 // ============================================================
 describe('photo-diary 收藏（最爱）', () => {
   it('按图切换收藏并持久化；各图独立；越界返回 null', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -603,7 +616,7 @@ describe('photo-diary 收藏（最爱）', () => {
   })
 
   it('A1 迁移：旧数据按天 favorite ⇒ load 时展开为按图 favorites 并一次性回写', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         {
           id: 'legacy',
@@ -622,11 +635,12 @@ describe('photo-diary 收藏（最爱）', () => {
     expect(d.getByDate('2026-01-02')!.favorites).toEqual([true, true])
     // 迁移已回写盘：旧字段消失，favorites 落盘（下次 load 不再触发迁移）
     // ⚠️ 持久化走 mock storage 的 heartflow:storage KV（与其它持久化断言同口径）
+    await flushDiaryStorage()
     const raw = JSON.parse(localStorage.getItem('heartflow:storage') || '{}').kvStore['hf:anchor:photo_diary']
     expect(raw[0].favorites).toEqual([true, true])
     expect(raw[0].favorite).toBeUndefined()
     // 无收藏的旧数据不受影响：不产生 favorites 字段
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         { id: 'legacy2', date: '2026-01-03', images: ['A'], createdAt: '2026-01-03T00:00:00.000Z' },
       ],
@@ -638,14 +652,14 @@ describe('photo-diary 收藏（最爱）', () => {
   })
 
   it('收藏标记随导出/导入保留', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
     d.addImages('2026-09-26', [IMG], undefined, [THUMB])
     d.toggleFavorite('2026-09-26', 0)
     const json = d.exportJson()
-    setup()
+    await setup()
 
     const m2 = await loadModule()
     const d2 = m2.usePhotoDiary()
@@ -661,7 +675,7 @@ describe('photo-diary 收藏（最爱）', () => {
 // ============================================================
 describe('photo-diary P2 · 按图字段归一化', () => {
   it('老数据无 tags / edits 时补齐为等长的空数组 / null', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         { id: 'legacy', date: '2026-01-02', images: ['A', 'B', 'C'], createdAt: '2026-01-02T00:00:00.000Z' },
       ],
@@ -677,7 +691,7 @@ describe('photo-diary P2 · 按图字段归一化', () => {
   })
 
   it('tags 缺失位补 []，edits 缺失位补 null（非字符串元素丢弃）', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         {
           id: 'x', date: '2026-01-02',
@@ -699,7 +713,7 @@ describe('photo-diary P2 · 按图字段归一化', () => {
   })
 
   it('edits 归一：rotateTurns mod 4、非法 filter 归 none、空态存 null', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         {
           id: 'x', date: '2026-01-02',
@@ -726,7 +740,7 @@ describe('photo-diary P2 · 按图字段归一化', () => {
   })
 
   it('dailyPick 越界 / 非法 → 降级为未选（读取时派生 index 0）', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         { id: 'a', date: '2026-01-02', images: ['A', 'B'], dailyPick: 5, createdAt: '2026-01-02T00:00:00.000Z' },
         { id: 'b', date: '2026-01-03', images: ['A', 'B'], dailyPick: -1, createdAt: '2026-01-03T00:00:00.000Z' },
@@ -747,7 +761,7 @@ describe('photo-diary P2 · 按图字段归一化', () => {
   })
 
   it('追加图片时 tags / edits 同步补位（新图空标签 / 无编辑态）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -765,7 +779,7 @@ describe('photo-diary P2 · 按图字段归一化', () => {
 
   // ---- QA BUG-2：畸形 images 造成五数组「等长但错位」 ----
   it('QA BUG-2：images 含畸形位时，兄弟数组按同一套下标取位（不错位）', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         {
           id: 'x', date: '2026-01-02',
@@ -797,7 +811,7 @@ describe('photo-diary P2 · 按图字段归一化', () => {
   })
 
   it('QA BUG-2：指向被丢弃那张的 dailyPick 降级为 null', async () => {
-    setup({
+    await setup({
       'hf:anchor:photo_diary': [
         {
           id: 'x', date: '2026-01-02',
@@ -828,7 +842,7 @@ describe('photo-diary P2 · 按图字段归一化', () => {
 // ============================================================
 describe('photo-diary P2 · 全路径同步', () => {
   it('moveImage 同步搬移 tags / edits / dailyPick', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -852,7 +866,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('removeImage 同步移除 tags / edits，并降级 dailyPick', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -873,7 +887,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('removeImage 删掉选中图之前的图时 dailyPick 序号前移', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -884,7 +898,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('trashImage 显式切片：删中间那张时回收站带走的是「那一张」的元数据', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -910,7 +924,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('软删单图 ↔ 还原：tags / edits 全部回来', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -931,7 +945,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('软删整天 ↔ 还原：favorites / tags / edits / dailyPick 全部回来', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -962,7 +976,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('修既有缺陷：删除整天最爱条目 → 还原后最爱标记不再消失', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -980,7 +994,7 @@ describe('photo-diary P2 · 全路径同步', () => {
 
   // ---- QA BUG-1：单图还原分支必须对称搬移 favorites / dailyPick ----
   it('QA BUG-1：单图还原分支也搬回 favorites（两分支对称）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1003,7 +1017,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('QA BUG-1：单图还原时回收站带来的 dailyPick 也能回到当天', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1020,7 +1034,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('删除当天最后一张图（整条回收）时 favorites 也被带走并还原', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1034,7 +1048,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('整天还原到「当日已有新图」的条目：dailyPick 索引按追加量偏移', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1055,7 +1069,7 @@ describe('photo-diary P2 · 全路径同步', () => {
   })
 
   it('导出 / 导入往返：tags / edits / dailyPick 全部保留', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1065,7 +1079,7 @@ describe('photo-diary P2 · 全路径同步', () => {
     d.setDailyPick('2026-09-26', 1)
     const json = d.exportJson()
 
-    setup()
+    await setup()
     const m2 = await loadModule()
     const d2 = m2.usePhotoDiary()
     d2.load()
@@ -1082,7 +1096,7 @@ describe('photo-diary P2 · 全路径同步', () => {
 // ============================================================
 describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   it('setImageTags 去空白 / 去重 / 截断超长标签 / 限量 8 个', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, PHOTO_TAG_MAX_LEN, PHOTO_TAG_MAX_COUNT } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1105,7 +1119,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 
   it('toggleImageTag 增删标签；条目/索引不存在返回 null', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1121,7 +1135,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 
   it('allTags 统计全库标签，按 count 降序', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1137,7 +1151,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 
   it('applyImageEdit 支持 rotate / flip / filter / reset；未知 op 与越界返回 false', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1159,7 +1173,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 
   it('applyImageEdit 未知滤镜 id 归一到 none', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1169,7 +1183,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 
   it('refreshThumb 回写重烘后的缩略图', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1181,7 +1195,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 
   it('setDailyPick 选定 / 取消；越界返回 false', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1196,7 +1210,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
 
   // ---- QA BUG-4：importJson 导入两条同 date 条目 ⇒ 永久孤儿 ----
   it('QA BUG-4：importJson 拒绝同批次内重复 date 的条目（不产生孤儿）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1216,7 +1230,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
 
   // ---- QA BUG-5：回收站还原遇上限 ⇒ 不得静默丢图（部分还原 / 拒绝二选一，本实现选部分还原） ----
   it('QA BUG-5：还原后超单日上限 ⇒ 部分还原（能放下的先放），放不下的留回收站（不丢图）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary, photoDiaryNotice } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1245,7 +1259,7 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 
   it('QA BUG-5：超限时拒绝还原后，腾出位置再还原即可成功', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1284,7 +1298,7 @@ describe('photo-diary T06-2 purgeDuplicates', () => {
   const trashCount = (d: any) => d.trash.value.reduce((s: number, t: any) => s + t.images.length, 0)
 
   it('同日 [A, B, A, C]：清理后库剩 [A, B, C]（副本 index 2 被清，顺序保持）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const { findDuplicatePhotos } = await import('../photo-diary-analytics')
     const d = usePhotoDiary()
@@ -1298,13 +1312,14 @@ describe('photo-diary T06-2 purgeDuplicates', () => {
     expect(d.purgeDuplicates(groups)).toBe(1)
     expect(d.getByDate('2026-09-26')!.images).toEqual([A, B, C])
     // 持久化同步（mock storage KV 口径）
+    await flushDiaryStorage()
     const saved = JSON.parse(localStorage.getItem('heartflow:storage') || '{}')
     expect(saved.kvStore['hf:anchor:photo_diary'][0].images).toEqual([A, B, C])
     expect(saved.kvStore['hf:anchor:photo_trash'].length).toBe(1)
   })
 
   it('同日 [A, B, A, A, C]：两个副本必须降序删除，不移位不错删', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const { findDuplicatePhotos } = await import('../photo-diary-analytics')
     const d = usePhotoDiary()
@@ -1319,7 +1334,7 @@ describe('photo-diary T06-2 purgeDuplicates', () => {
   })
 
   it('守恒：purge 前库总张数 == purge 后（库 + 回收站各 item images 长度总和）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const { findDuplicatePhotos } = await import('../photo-diary-analytics')
     const d = usePhotoDiary()
@@ -1346,7 +1361,7 @@ describe('photo-diary T06-2 purgeDuplicates', () => {
   })
 
   it('favorites 对称：被删重复张 favorites=true ⇒ 回收站 item favorites=[true]', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const { findDuplicatePhotos } = await import('../photo-diary-analytics')
     const d = usePhotoDiary()
@@ -1361,7 +1376,7 @@ describe('photo-diary T06-2 purgeDuplicates', () => {
   })
 
   it('keep 可传：手工构造 group 把 keep 换成另一张 ⇒ 删的是原 keep 那张', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1390,7 +1405,7 @@ describe('photo-diary T06-2 purgeDuplicates', () => {
   })
 
   it('purgeDuplicates([]) ⇒ 返回 0 且无任何副作用', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1402,7 +1417,7 @@ describe('photo-diary T06-2 purgeDuplicates', () => {
   })
 
   it('某天全是重复图全删 ⇒ entry 消失、trash item 携带当天 caption/albumId（整条回收路径）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const { findDuplicatePhotos } = await import('../photo-diary-analytics')
     const d = usePhotoDiary()
@@ -1464,7 +1479,7 @@ describe('photo-diary T06-3 photoStorageDetail', () => {
   ]
 
   it('LS 后端：diaryChars/trashChars 取 kvStore 实测，totalChars = 整串长度', async () => {
-    setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
+    await setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1473,19 +1488,21 @@ describe('photo-diary T06-3 photoStorageDetail', () => {
     expect(detail.backend).toBe('localStorage')
     expect(detail.diaryChars).toBe(JSON.stringify(diarySeed).length)
     expect(detail.trashChars).toBe(JSON.stringify(trashSeed).length)
+    await flushDiaryStorage()
     expect(detail.totalChars).toBe(localStorage.getItem('heartflow:storage')!.length)
     // 整串一定大于两键之和（还含 version / sessions / crystals 等外壳）
     expect(detail.totalChars).toBeGreaterThan(detail.diaryChars + detail.trashChars)
   })
 
   it('非 LS 后端（无 heartflow:storage）⇒ backend=file，回退内存串行化，totalChars=0', async () => {
-    setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
+    await setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
     // 移除整库键 ⇒ lsBackendActive() 为 false（模拟 Tauri 文件后端）
     ;(globalThis as any).localStorage.removeItem('heartflow:storage')
-    invalidateCache()
+    const reloadCore = await import('../../../engine/storage/core')
+    reloadCore.invalidateCache()
 
     const detail = d.photoStorageDetail()
     expect(detail.backend).toBe('file')
@@ -1495,7 +1512,7 @@ describe('photo-diary T06-3 photoStorageDetail', () => {
   })
 
   it('LS 后端但整库被加密信封包裹（无 kvStore）⇒ totalChars=0，UI 显「—」', async () => {
-    setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
+    await setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()

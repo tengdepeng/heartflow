@@ -21,7 +21,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { toRaw } from 'vue'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushEngineStorage: () => Promise<void> = async () => {}
 
 const RULES_KEY = 'hf:touchpoints:notification_rules'
 const NOTIF_KEY = 'hf:touchpoints:notifications'
@@ -32,6 +33,7 @@ const PREFS_KEY = 'hf:touchpoints:notification_prefs'
  * @param kv 预置 kvStore（用于制造「用户已有落盘数据」与「数据损坏」两条真实分支）
  */
 async function loadEngine(kv: Record<string, unknown> = {}) {
+  await flushEngineStorage()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem(
@@ -39,13 +41,16 @@ async function loadEngine(kv: Record<string, unknown> = {}) {
     JSON.stringify({ version: 10, kvStore: kv, sessions: [], crystals: [] }),
   )
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushEngineStorage = core.flushStorage
   // 预设常量与引擎取自同一次 import，保证引用/写入是同一批对象
   return await import('../notification-engine')
 }
 
 /** 读回真实落盘数据（证明引擎副作用真的发生了，而非仅改内存） */
-function readKv(key: string) {
+async function readKv(key: string) {
+  await flushEngineStorage()
   const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
   return raw ? JSON.parse(raw).kvStore?.[key] : undefined
 }
@@ -115,18 +120,20 @@ describe('notification-engine · 预设常量不被写穿（INCR-459）', () => 
     const first = useNotificationEngine()
     expect(first.toggleRule('rule-daily-greeting')).toBe(true)
     // 此刻规则已落盘（用户视角：他确实开过）
-    expect(readKv(RULES_KEY), 'toggleRule 未落盘 notification_rules').toBeTruthy()
+    expect(await readKv(RULES_KEY), 'toggleRule 未落盘 notification_rules').toBeTruthy()
 
     // 用户反悔，把落盘数据清空（等同于「清空数据后重进」）
+    await flushEngineStorage()
     ;(globalThis as any).localStorage.setItem(
       'heartflow:storage',
       JSON.stringify({ version: 10, kvStore: {}, sessions: [], crystals: [] }),
     )
-    invalidateCache()
+    const clearedCore = await import('../../../engine/storage/core')
+    clearedCore.invalidateCache()
 
     // 重新挂载引擎 → 走兜底分支
     const second = useNotificationEngine()
-    expect(readKv(RULES_KEY), '清空后不应再有 notification_rules').toBeUndefined()
+    expect(await readKv(RULES_KEY), '清空后不应再有 notification_rules').toBeUndefined()
     expect(second.rules.value.length).toBe(5)
     // 幽灵启用的本质：预设带着上一次会话遗留的 true 回来了
     expect(
@@ -322,13 +329,13 @@ describe('notification-engine · 规则写路径正常行为', () => {
     const engine = useNotificationEngine()
 
     // 落盘键此前不存在，故其出现只能来自 toggleRule → saveRules
-    expect(readKv(RULES_KEY), 'toggleRule 前不应已有 notification_rules').toBeUndefined()
+    expect(await readKv(RULES_KEY), 'toggleRule 前不应已有 notification_rules').toBeUndefined()
 
     expect(engine.toggleRule('rule-daily-greeting')).toBe(true)
     expect(engine.rules.value[0].enabled).toBe(true)
 
     // 真实落盘内容
-    const raw = readKv(RULES_KEY)
+    const raw = await readKv(RULES_KEY)
     expect(raw, 'toggleRule 未落盘 hf:touchpoints:notification_rules').toBeTruthy()
     const saved = JSON.parse(raw)
     expect(saved.length).toBe(5)
@@ -351,7 +358,7 @@ describe('notification-engine · 规则写路径正常行为', () => {
     expect(engine.updateRule('rule-does-not-exist', { enabled: true })).toBe(false)
     expect(engine.toggleRule('rule-does-not-exist')).toBe(false)
     // 未落盘 rules 键
-    expect(readKv(RULES_KEY)).toBeUndefined()
+    expect(await readKv(RULES_KEY)).toBeUndefined()
     // 实例内 5 条预设仍全是关闭态
     for (const r of engine.rules.value) {
       expect(r.enabled, `${r.id} 不该被不存在的 id 影响`).toBe(false)
@@ -364,7 +371,7 @@ describe('notification-engine · 规则写路径正常行为', () => {
 
     expect(engine.updateRule('rule-weekly-review', { cooldownMinutes: 42 })).toBe(true)
 
-    const raw = readKv(RULES_KEY)
+    const raw = await readKv(RULES_KEY)
     expect(raw, 'updateRule 未落盘 hf:touchpoints:notification_rules').toBeTruthy()
     const saved = JSON.parse(raw)
     expect(saved.length).toBe(5)
@@ -379,10 +386,10 @@ describe('notification-engine · 规则写路径正常行为', () => {
 
     // loadNotifications：无kv → 走 JSON.parse('[]') 分支 → 空数组
     expect(engine.notifications.value).toEqual([])
-    expect(readKv(NOTIF_KEY)).toBeUndefined()
+    expect(await readKv(NOTIF_KEY)).toBeUndefined()
     // loadPreferences：无 kv → 浅拷贝兜底（本次刻意不改，读路径无写操作）
     expect(engine.preferences.value.enabled).toBe(false)
     expect(engine.preferences.value.quietStart).toBe('22:00')
-    expect(readKv(PREFS_KEY)).toBeUndefined()
+    expect(await readKv(PREFS_KEY)).toBeUndefined()
   })
 })

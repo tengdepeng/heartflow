@@ -4,12 +4,14 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { createMockStorage } from '../../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../../engine/storage/core'
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushMarketStorage: () => Promise<void> = async () => {}
 
 const MARKET_KEY = 'hf:viz_component_market'
 
 /** 重置模块 + 假 storage，返回新加载的组合式模块 */
 async function freshModule(kv: Record<string, any> = {}) {
+  await flushMarketStorage()
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -19,13 +21,16 @@ async function freshModule(kv: Record<string, any> = {}) {
     crystals: [],
   }))
   ;(globalThis as any).localStorage = storageMock
-  invalidateCache()
+  const core = await import('../../../../engine/storage/core')
+  core.invalidateCache()
+  flushMarketStorage = core.flushStorage
   const mod = await import('../useComponentMarket')
   const engine = await import('../index')
   return { ...mod, engine }
 }
 
-function storedMarket(): Record<string, any> {
+async function storedMarket(): Promise<Record<string, any>> {
+  await flushMarketStorage()
   const raw = JSON.parse(localStorage.getItem('heartflow:storage') || '{}')
   return raw?.kvStore?.[MARKET_KEY] ?? {}
 }
@@ -91,10 +96,10 @@ describe('useComponentMarket 组件市场组合式', () => {
     const m = useComponentMarket()
     m.toggle('ring-chart')
     m.toggle('line-chart') // 停用内置启用的组件
-    expect(storedMarket()['ring-chart'].enabled).toBe(true)
-    expect(storedMarket()['line-chart'].enabled).toBe(false)
+    expect((await storedMarket())['ring-chart'].enabled).toBe(true)
+    expect((await storedMarket())['line-chart'].enabled).toBe(false)
 
-    const saved = storedMarket()
+    const saved = await storedMarket()
     const { useComponentMarket: useReloaded } = await freshModule({ [MARKET_KEY]: saved })
     const m2 = useReloaded()
     expect(m2.installedCount.value).toBe(3) // 内置 3：停 line(-1) 启 ring(+1) → 仍为 3
@@ -109,8 +114,8 @@ describe('useComponentMarket 组件市场组合式', () => {
     const updated = m.update('line-chart', { size: 'large', showLegend: false, animated: false })
     expect(updated?.size).toBe('large')
     expect(m.find('line-chart')?.showLegend).toBe(false)
-    expect(storedMarket()['line-chart'].size).toBe('large')
-    expect(storedMarket()['line-chart'].enabled).toBe(true) // enabled 未被 update 通道改写
+    expect((await storedMarket())['line-chart'].size).toBe('large')
+    expect((await storedMarket())['line-chart'].enabled).toBe(true) // enabled 未被 update 通道改写
   })
 
   it('已裁剪 flag：注册表被清空后能自愈重新播种', async () => {

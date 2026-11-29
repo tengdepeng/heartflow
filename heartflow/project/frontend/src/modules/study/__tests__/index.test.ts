@@ -2,15 +2,19 @@
 // 思绪书房模块 · 测试
 // ============================================================
 
-import { describe, expect, it, beforeEach } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 import type { Note } from '../types'
 
 describe('study 模块', () => {
   beforeEach(async () => {
+    // useStudy holds module-level refs: flush, then reset the module graph.
+    const prior = await import('../../../engine/storage/core')
+    await prior.flushStorage()
+    vi.resetModules()
     ;(globalThis as any).localStorage = createMockStorage()
-    const { invalidateCache } = await import('../../../engine/storage/core')
-    invalidateCache()
+    const freshCore = await import('../../../engine/storage/core')
+    freshCore.invalidateCache()
   })
 
   async function fresh() {

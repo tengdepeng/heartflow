@@ -3,7 +3,11 @@ import { setActivePinia, createPinia } from 'pinia'
 import { useTagsStore } from './tags'
 
 describe('tags store', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    // Flush pending debounced writes before replacing localStorage, then drop
+    // the module-level schema cache so the new store reads the clean disk.
+    const core = await import('../engine/storage/core')
+    await core.flushStorage()
     setActivePinia(createPinia())
     const store = new Map<string, string>()
     vi.stubGlobal('localStorage', {
@@ -16,6 +20,7 @@ describe('tags store', () => {
       value: { matchMedia: () => ({ matches: false }) },
       writable: true, configurable: true,
     })
+    core.invalidateCache()
   })
 
   it('初始状态标签列表为空', () => {

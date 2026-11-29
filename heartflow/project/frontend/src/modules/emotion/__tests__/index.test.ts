@@ -1,7 +1,7 @@
 // ============================================================
 // emotion 模块入口测试
 // ============================================================
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { INTENSITY_LEVELS, DEFAULT_INTENSITY, normalizeIntensity } from '../types'
 
 function createMockStorage() {
@@ -15,9 +15,14 @@ function createMockStorage() {
 }
 
 async function fresh() {
+  // Flush pending debounced writes before swapping storage, then reset the
+  // module graph: useEmotionGarden holds module-level refs that leak across cases.
+  const prior = await import('../../../engine/storage/core')
+  await prior.flushStorage()
+  vi.resetModules()
   ;(globalThis as any).localStorage = createMockStorage()
-  const { invalidateCache } = await import('../../../engine/storage/core')
-  invalidateCache()
+  const freshCore = await import('../../../engine/storage/core')
+  freshCore.invalidateCache()
   const mod = await import('../index')
   const api = mod.useEmotionGarden()
   api.load()

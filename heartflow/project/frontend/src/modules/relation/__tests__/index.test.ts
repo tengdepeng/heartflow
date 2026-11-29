@@ -2,14 +2,19 @@
 // 羁绊之厅模块 · 测试
 // ============================================================
 
-import { describe, expect, it, beforeEach } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 
 describe('relation 模块', () => {
   beforeEach(async () => {
+    // Flush pending debounced writes before replacing localStorage.
+    // useRelation holds module-level state, so reset the module graph too.
+    const prior = await import('../../../engine/storage/core')
+    await prior.flushStorage()
+    vi.resetModules()
     ;(globalThis as any).localStorage = createMockStorage()
-    const { invalidateCache } = await import('../../../engine/storage/core')
-    invalidateCache()
+    const core = await import('../../../engine/storage/core')
+    core.invalidateCache()
   })
 
   async function fresh() {

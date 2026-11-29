@@ -24,24 +24,28 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
 
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushQA: () => Promise<void> = async () => {}
 const PD_KEY = 'hf:anchor:photo_diary'
 const TRASH_KEY = 'hf:anchor:photo_trash'
 const ALBUMS_KEY = 'hf:anchor:photo_albums'
 const BUDGET_KEY = 'hf:anchor:photo_budget'
 
-function seedLS(kvStore: Record<string, any> = {}) {
+async function seedLS(kvStore: Record<string, any> = {}) {
+  await flushQA()
+  vi.resetModules()
   const mock = createMockStorage()
   mock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore, sessions: [], crystals: [] }))
   ;(globalThis as any).localStorage = mock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushQA = core.flushStorage
   return mock
 }
 
-function setup(kvStore: Record<string, any> = {}) {
-  vi.resetModules()
-  return seedLS(kvStore)
+async function setup(kvStore: Record<string, any> = {}) {
+  return await seedLS(kvStore)
 }
 
 async function loadDiary() {
@@ -218,13 +222,13 @@ describe('QA-A · photoDiaryUsage 分项口径', () => {
 // ============================================================
 describe('QA-B · photoStorageDetail 实测快照', () => {
   it('B1 LS 后端：三字段精确值（kvStore 两键各自 stringify 取长，total=整串长）', async () => {
-    setup()
-    const mock = seedLS()
+    await setup()
+    const mock = await seedLS()
     const c = [qaCopy('A'), qaCopy('B')]
     const entry = qaEntry('2026-06-01', c)
     const trashItem = qaTrashItem('2026-06-01', c[0], 0)
     mock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore: { [PD_KEY]: [entry], [TRASH_KEY]: [trashItem] }, sessions: [], crystals: [] }))
-    invalidateCache()
+    await import('../../../engine/storage/core').then(c => c.invalidateCache())
 
     const { usePhotoDiary } = await loadDiary()
     const d = usePhotoDiary()
@@ -249,7 +253,7 @@ describe('QA-B · photoStorageDetail 实测快照', () => {
     const mock = createMockStorage()
     mock.setItem('heartflow:storage', '{ 这不是 JSON ]]]')
     ;(globalThis as any).localStorage = mock
-    invalidateCache()
+    await import('../../../engine/storage/core').then(c => c.invalidateCache())
 
     const { usePhotoDiary } = await loadDiary()
     const d = usePhotoDiary()
@@ -271,9 +275,9 @@ describe('QA-B · photoStorageDetail 实测快照', () => {
   })
 
   it('B3 kvStore 缺 photo_diary / photo_trash 键 ⇒ 回退内存序列化长度', async () => {
-    setup()
-    const mock = seedLS({ [PD_KEY]: [] }) // 只有日记键，没有回收站键
-    invalidateCache()
+    await setup()
+    const mock = await seedLS({ [PD_KEY]: [] }) // 只有日记键，没有回收站键
+    await import('../../../engine/storage/core').then(c => c.invalidateCache())
     const raw = mock.getItem('heartflow:storage')
     expect(JSON.parse(raw).kvStore[TRASH_KEY]).toBeUndefined()
 
@@ -291,7 +295,7 @@ describe('QA-B · photoStorageDetail 实测快照', () => {
     vi.resetModules()
     const mock = createMockStorage()
     ;(globalThis as any).localStorage = mock
-    invalidateCache()
+    await import('../../../engine/storage/core').then(c => c.invalidateCache())
 
     const { usePhotoDiary } = await loadDiary()
     const d = usePhotoDiary()
@@ -318,8 +322,8 @@ describe('QA-B · photoStorageDetail 实测快照', () => {
 // ============================================================
 describe('QA-C · 纯函数口径与实测口径一致', () => {
   it('C1 save 后 photoStorageDetail().diaryChars === photoDiaryUsage(entries).totalChars', async () => {
-    setup()
-    const mock = seedLS()
+    await setup()
+    const mock = await seedLS()
     const { usePhotoDiary } = await loadDiary()
     const { photoDiaryUsage } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -345,8 +349,8 @@ describe('QA-C · 纯函数口径与实测口径一致', () => {
   })
 
   it('C2 空库：photoStorageDetail 与 photoDiaryUsage 同为 0 口径', async () => {
-    setup()
-    seedLS({ [PD_KEY]: [], [TRASH_KEY]: [] })
+    await setup()
+    await seedLS({ [PD_KEY]: [], [TRASH_KEY]: [] })
     const { usePhotoDiary } = await loadDiary()
     const { photoDiaryUsage } = await loadAnalytics()
     const d = usePhotoDiary()
@@ -468,7 +472,7 @@ describe('QA-F · parseDataUrlMeta 格式/体积', () => {
 describe('QA-G · PhotoStorageView 独立挂载', () => {
   async function mountStorage(usage: any, detail: any, trashCount: number, budgetMB?: number) {
     vi.resetModules()
-    const mock = seedLS()
+    const mock = await seedLS()
     if (budgetMB !== undefined) mock.setItem(BUDGET_KEY, String(budgetMB))
     const mod = await import('../../../components/PhotoStorageView.vue')
     const wrapper = mount(mod.default, { props: { usage, detail, trashCount } })
@@ -574,7 +578,7 @@ describe('QA-G · PhotoStorageView 独立挂载', () => {
 describe('QA-H · PhotoDiaryPanel 存储视图接线', () => {
   async function mountPanel(kvStore: Record<string, any> = {}, budgetMB?: number) {
     vi.resetModules()
-    const mock = seedLS(kvStore)
+    const mock = await seedLS(kvStore)
     if (budgetMB !== undefined) mock.setItem(BUDGET_KEY, String(budgetMB))
     const mod = await import('../../../components/PhotoDiaryPanel.vue')
     const wrapper = mount(mod.default, { global: { stubs: { Teleport: true } } })
@@ -700,7 +704,7 @@ describe('QA-H · PhotoDiaryPanel 存储视图接线', () => {
 describe('QA-I · PhotoDiaryPanel 照片详情抽屉', () => {
   async function mountPanel(kvStore: Record<string, any> = {}) {
     vi.resetModules()
-    seedLS(kvStore)
+    await seedLS(kvStore)
     const mod = await import('../../../components/PhotoDiaryPanel.vue')
     const wrapper = mount(mod.default, { global: { stubs: { Teleport: true } } })
     await wrapper.vm.$nextTick()
@@ -810,7 +814,7 @@ describe('QA-I · PhotoDiaryPanel 照片详情抽屉', () => {
 describe('QA-J · PhotoDetailPanel 独立挂载', () => {
   async function mountDetail(props: Record<string, any>) {
     vi.resetModules()
-    seedLS()
+    await seedLS()
     const mod = await import('../../../components/PhotoDetailPanel.vue')
     const wrapper = mount(mod.default, { props: props as any })
     await wrapper.vm.$nextTick()
@@ -925,7 +929,7 @@ describe('QA-J · PhotoDetailPanel 独立挂载', () => {
 describe('QA-K · ROUND 2 验收（预算下限口径 / 单位统一 / 锚定硬拦截点）', () => {
   async function mountStorage(budgetMB?: number) {
     vi.resetModules()
-    const mock = seedLS()
+    const mock = await seedLS()
     if (budgetMB !== undefined) mock.setItem(BUDGET_KEY, String(budgetMB))
     const { photoDiaryUsage } = await loadAnalytics()
     const usage = photoDiaryUsage([qaEntry('2026-06-01', [qaCopy('A')])] as any)

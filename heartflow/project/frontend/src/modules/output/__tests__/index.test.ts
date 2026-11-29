@@ -20,12 +20,17 @@ function createMockStorage() {
 
 let mockLocalStorage: ReturnType<typeof createMockStorage>
 
-beforeEach(() => {
+beforeEach(async () => {
   mockLocalStorage = createMockStorage()
   vi.stubGlobal('localStorage', mockLocalStorage)
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
 })
 
-afterEach(() => {
+afterEach(async () => {
+  // Flush pending debounced writes while the mock localStorage is still active.
+  const core = await import('../../../engine/storage/core')
+  await core.flushStorage()
   vi.unstubAllGlobals()
 })
 
@@ -440,10 +445,12 @@ describe('事件订阅', () => {
 // 持久化测试
 // ============================================================
 describe('持久化', () => {
-  it('记录在 create 后持久化到 localStorage', () => {
+  it('记录在 create 后持久化到 localStorage', async () => {
     const manager = useOutputManager()
     manager.create({ type: 'note', content: '持久化测试', roomSource: 'study' })
 
+    const core = await import('../../../engine/storage/core')
+    await core.flushStorage()
     // 验证 localStorage 中有数据
     const saved = mockLocalStorage.setItem.mock.calls.find(
       call => call[0] === 'heartflow:storage',

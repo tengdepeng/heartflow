@@ -20,7 +20,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
-import { invalidateCache } from '../../../engine/storage/core'
 import type { PhotoEntry, PhotoTrashItem } from '../photo-diary'
 import {
   buildPhotoSlides,
@@ -59,15 +58,20 @@ import {
   filterToCssFilter,
 } from '../photo-edit'
 
+/** After vi.resetModules() a static import points at the old core instance. */
+let flushW1: () => Promise<void> = async () => {}
 // ------------------------------------------------------------
 // 测试脚手架
 // ------------------------------------------------------------
-function setup(kvStore: Record<string, any> = {}) {
+async function setup(kvStore: Record<string, any> = {}) {
+  await flushW1()
   vi.resetModules()
   const mock = createMockStorage()
   mock.setItem('heartflow:storage', JSON.stringify({ version: 10, kvStore, sessions: [], crystals: [] }))
   ;(globalThis as any).localStorage = mock
-  invalidateCache()
+  const core = await import('../../../engine/storage/core')
+  core.invalidateCache()
+  flushW1 = core.flushStorage
   return mock
 }
 
@@ -141,7 +145,7 @@ beforeEach(() => {
 // ============================================================
 describe('QA-A · favorites 软删守恒', () => {
   it('A1 trashEntry → restore：favorites 回来', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -156,7 +160,7 @@ describe('QA-A · favorites 软删守恒', () => {
   })
 
   it('A2 trashImage 删最后一张（整条回收）→ restore：favorites 回来', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -170,7 +174,7 @@ describe('QA-A · favorites 软删守恒', () => {
   })
 
   it('A3 trashImage 删中间一张（非整条）→ restore：该张收藏态不丢', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -184,7 +188,7 @@ describe('QA-A · favorites 软删守恒', () => {
   })
 
   it('A4 对抗顺序：先删一张（非整条）→ 再删掉当天最后一张（整条回收）→ 还原「第一张」', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -205,7 +209,7 @@ describe('QA-A · favorites 软删守恒', () => {
   })
 
   it('A4b 对抗顺序：先删一张（非整条）→ 再 trashEntry 整天 → 还原「那一张」', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -224,7 +228,7 @@ describe('QA-A · favorites 软删守恒', () => {
   })
 
   it('A5 trashEntry → 当天新增图 → restore：favorites 合并不丢', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -238,7 +242,7 @@ describe('QA-A · favorites 软删守恒', () => {
   })
 
   it('A6 回收站条目本身必须携带 favorites（数据层守恒，不依赖 restore 正确性）', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -251,7 +255,7 @@ describe('QA-A · favorites 软删守恒', () => {
   })
 
   it('A7 trashEntry → 当天新增图 → restore：dailyPick 也必须对称搬移', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -270,7 +274,7 @@ describe('QA-A · favorites 软删守恒', () => {
 // ============================================================
 describe('QA-B · trashImage 显式切片', () => {
   it('B1 删中间那张：回收站带走的是「那一张」的 tags/edits，不是 index-0 的', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -291,7 +295,7 @@ describe('QA-B · trashImage 显式切片', () => {
   })
 
   it('B2 删最后一张：回收站带走 index-2 的元数据', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -303,7 +307,7 @@ describe('QA-B · trashImage 显式切片', () => {
   })
 
   it('B3 删第一张：回收站带走 index-0 的元数据（回归：显式切片没把 0 号搞混）', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -315,7 +319,7 @@ describe('QA-B · trashImage 显式切片', () => {
   })
 
   it('B4 软删↔还原往返：tags / edits 完全回来且逐项对应', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 4)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 4)] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -344,7 +348,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   }
 
   it('C1 moveImage 重排：五数组同步搬移且逐项对应', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 5)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 5)] })
     const { d } = await withEntry()
     d.moveImage(D, 0, 3)
     const e = d.getByDate(D)!
@@ -355,7 +359,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C2 addImages 追加：新图补位 tags=[] / edits=null 且等长', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 2)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 2)] })
     const { d } = await withEntry()
     d.addImages(D, ['data:image/jpeg;base64,NEW'], undefined, ['data:image/jpeg;base64,NEWTH'])
     const e = d.getByDate(D)!
@@ -369,7 +373,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C3 trashImage 中间那张：剩余条目五数组等长且逐项对应', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 4)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 4)] })
     const { d } = await withEntry()
     d.trashImage(D, 1)
     const e = d.getByDate(D)!
@@ -378,7 +382,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C4 trashEntry：回收站条目五数组等长且逐项对应', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 4)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 4)] })
     const { d } = await withEntry()
     d.trashEntry(d.getByDate(D)!.id)
     const t = d.trash.value[0]
@@ -389,7 +393,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C5 restoreTrashItem 单图：五数组等长且逐项对应', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 4)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 4)] })
     const { d } = await withEntry()
     d.trashImage(D, 1)
     d.restoreTrashItem(d.trash.value[0].id)
@@ -397,7 +401,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C6 restoreTrashItem 整天（当天无其它条目）：五数组等长', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 4)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 4)] })
     const { d } = await withEntry()
     d.trashEntry(d.getByDate(D)!.id)
     d.restoreTrashItem(d.trash.value[0].id)
@@ -405,7 +409,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C7 importJson 字段不齐：五数组仍等长', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -427,7 +431,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C8 importJson 畸形 images（含空串 / 非字符串）：五数组仍须「逐项对应」', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -465,7 +469,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C8b load 老数据里的畸形 images：五数组仍须「逐项对应」', async () => {
-    setup({
+    await setup({
       [PD_KEY]: [
         {
           id: 'bad',
@@ -487,7 +491,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C9 importJson 超 9 张：截断到 9 且五数组等长', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -521,7 +525,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C10 对抗序列：连删 3 张 → 逐个还原，每步不变量成立', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 6)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 6)] })
     const { d } = await withEntry()
     d.trashImage(D, 0)
     assertFiveArrays(d.getByDate(D)!, '连删第 1 张后')
@@ -541,7 +545,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C11 还原两次同一回收站条目：第二次必须失败且状态不变（不得重复插图）', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { d } = await withEntry()
     d.trashImage(D, 1)
     const id = d.trash.value[0].id
@@ -553,7 +557,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C12 还原到「当天已有新图」的条目：五数组等长 + 新图元数据不被污染', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { d } = await withEntry()
     d.trashEntry(d.getByDate(D)!.id)
     d.addImages(D, ['data:image/jpeg;base64,NEW'], undefined, ['data:image/jpeg;base64,NEWTH'])
@@ -569,7 +573,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C13 load 老数据（无 tags/edits 字段）：五数组等长', async () => {
-    setup({ [PD_KEY]: [{ id: 'old', date: D, images: ['A', 'B'], thumbs: ['tA'], captions: ['cA'] }] })
+    await setup({ [PD_KEY]: [{ id: 'old', date: D, images: ['A', 'B'], thumbs: ['tA'], captions: ['cA'] }] })
     const { d } = await withEntry()
     const e = d.getByDate(D)!
     expect(e.images.length).toBe(2)
@@ -580,7 +584,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C14 importJson 含两条「同一天」的条目：不得让同一 date 出现两条 entry', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -602,7 +606,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
     //   (a) 部分还原 + 剩余留在回收站  ⇒ 库中张数 + 回收站剩余张数 == 原始张数
     //   (b) 完全拒绝还原（return false）⇒ 库中张数不变，回收站条目原样保留
     // 禁止：静默截断后把回收站条目也删掉（既不在库、也不在回收站 = 永久丢失）
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { d } = await withEntry()
     d.trashEntry(d.getByDate(D)!.id)
     const existing = markedEntry(D, 8)
@@ -646,7 +650,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C16 还原单图到「当天已有 9 张（满额）」的条目：不得破不变量', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { d } = await withEntry()
     d.trashImage(D, 1)
     const full = markedEntry('2026-03-20', 9)
@@ -659,7 +663,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C17 回收站条目本身被截断/超长：还原后五数组仍须等长', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { d } = await withEntry()
     d.trashEntry(d.getByDate(D)!.id)
     const t = d.trash.value[0]
@@ -677,7 +681,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
   })
 
   it('C18 畸形回收站条目（thumbs 短于 images）走「单图还原」：不得破不变量', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3)] })
     const { d } = await withEntry()
     d.trashImage(D, 1)
     const t = d.trash.value[0]
@@ -696,7 +700,7 @@ describe('QA-C · 五数组同步硬不变量', () => {
 // ============================================================
 describe('QA-D · dailyPick 语义', () => {
   it('D1 越界 dailyPick（load 老数据）→ 归一为未选', async () => {
-    setup({ [PD_KEY]: [{ id: 'o', date: D, images: ['A', 'B'], dailyPick: 99 }] })
+    await setup({ [PD_KEY]: [{ id: 'o', date: D, images: ['A', 'B'], dailyPick: 99 }] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -704,7 +708,7 @@ describe('QA-D · dailyPick 语义', () => {
   })
 
   it('D2 非法 dailyPick（字符串 / 小数）→ 未选', async () => {
-    setup({
+    await setup({
       [PD_KEY]: [
         { id: 'o', date: D, images: ['A', 'B'], dailyPick: '1' },
         { id: 'o2', date: '2026-03-16', images: ['A', 'B'], dailyPick: 1.5 },
@@ -718,7 +722,7 @@ describe('QA-D · dailyPick 语义', () => {
   })
 
   it('D3 setDailyPick 越界 / 非法返回 false', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -733,7 +737,7 @@ describe('QA-D · dailyPick 语义', () => {
   })
 
   it('D4 删掉 dailyPick 指向的那张 → 降级为未选（不再指向别的图）', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -742,7 +746,7 @@ describe('QA-D · dailyPick 语义', () => {
   })
 
   it('D5 删掉 dailyPick 之前的图 → dailyPick 序号前移', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 2 })] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 2 })] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -751,7 +755,7 @@ describe('QA-D · dailyPick 语义', () => {
   })
 
   it('D6 moveImage 后 dailyPick 跟随被移动的那张图', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 4, { dailyPick: 0 })] })
+    await setup({ [PD_KEY]: [markedEntry(D, 4, { dailyPick: 0 })] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -761,7 +765,7 @@ describe('QA-D · dailyPick 语义', () => {
   })
 
   it('D7 整天还原到「当天已有新图」的条目：dailyPick 索引按追加量偏移（restoredPick）', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -820,7 +824,7 @@ describe('QA-D · dailyPick 语义', () => {
   })
 
   it('D10 单图软删↔还原：dailyPick 必须仍指向同一张图（往返守恒）', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -838,7 +842,7 @@ describe('QA-D · dailyPick 语义', () => {
   it('D11 删掉「被选中的那张」再还原：dailyPick 的信息是否还能回来？', async () => {
     // 对抗序列：选中 IMG#1 → 软删 IMG#1（设计允许此时置 null）
     // → 还原 ⇒ 回收站条目是否携带了足够信息把 dailyPick 恢复回来？
-    setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3, { dailyPick: 1 })] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -945,7 +949,7 @@ describe('QA-E · 纯函数边界', () => {
 
   it('E8 collectPhotoTags：重复标签（同一张图内）不得让计数虚高', async () => {
     // 真实可达路径：importJson 导入带重复标签的备份（alignTags 按设计不做去重）
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -963,7 +967,7 @@ describe('QA-E · 纯函数边界', () => {
   })
 
   it('E9 buildTagGroups：同一张图在同一标签组内只出现一次', async () => {
-    setup()
+    await setup()
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1246,7 +1250,7 @@ describe('QA-G · T06-2 重复照片清理守恒', () => {
   }
 
   it('G1 多天多张（跨天/同日重复）⇒ purgeDuplicates(findDuplicatePhotos(entries)) 张数守恒 + 六数组等长', async () => {
-    setup({
+    await setup({
       [PD_KEY]: [
         dupEntry('2026-03-10', [0, 1, 0]), // 同日重复：IMG#0 ×2
         dupEntry('2026-03-11', [1, 2]),    // 跨天重复：IMG#1（与 03-10）
@@ -1314,7 +1318,7 @@ describe('QA-G · T06-2 重复照片清理守恒', () => {
   })
 
   it('G2 同日三副本降序删除对抗：purge 后原顺序一张不错杀', async () => {
-    setup({ [PD_KEY]: [dupEntry(D, [5, 5, 5, 6])] }) // IMG#5 ×3 + IMG#6
+    await setup({ [PD_KEY]: [dupEntry(D, [5, 5, 5, 6])] }) // IMG#5 ×3 + IMG#6
     const { usePhotoDiary } = await loadModule()
     const { findDuplicatePhotos } = await import('../photo-diary-analytics')
     const d = usePhotoDiary()
@@ -1336,7 +1340,7 @@ describe('QA-G · T06-2 重复照片清理守恒', () => {
   })
 
   it('G3 防御：dupes 里混入 keep 坐标时不删保留张（防误操作保留错张）', async () => {
-    setup({ [PD_KEY]: [dupEntry(D, [7, 7])] })
+    await setup({ [PD_KEY]: [dupEntry(D, [7, 7])] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
@@ -1376,7 +1380,7 @@ describe('QA-H · T06-3 存储用量守恒', () => {
   })
 
   it('H2 实测一致：save 后 photoStorageDetail().diaryChars === photoDiaryUsage(entries).totalChars', async () => {
-    setup({ [PD_KEY]: [markedEntry(D, 3), markedEntry('2026-03-16', 2)] })
+    await setup({ [PD_KEY]: [markedEntry(D, 3), markedEntry('2026-03-16', 2)] })
     const { usePhotoDiary } = await loadModule()
     const d = usePhotoDiary()
     d.load()
