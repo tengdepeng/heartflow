@@ -1392,6 +1392,7 @@ describe('QA-H · T06-3 存储用量守恒', () => {
     expect(detail.backend).toBe('localStorage')
     // KV 实测（落盘值重新 stringify）与纯函数口径（内存 entries stringify）必须相等
     expect(detail.diaryChars).toBe(u.totalChars)
+    await flushW1()
     expect(detail.totalChars).toBe((globalThis as any).localStorage.getItem('heartflow:storage').length)
   })
 

@@ -341,6 +341,7 @@ describe('QA-V2 · 守恒对抗（3 天混合全元数据）', () => {
     expect(libCount(d) + trashCount(d)).toBe(before)
 
     // ---- 持久化落地 ----
+    await flushT062()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PD_KEY].length).toBe(3)
     expect(saved.kvStore[TRASH_KEY].length).toBe(6)
@@ -576,8 +577,14 @@ describe('QA-V8 · UI 层 PhotoDiaryPanel 查重视图', () => {
     return wrapper
   }
 
-  const savedEntries = () => JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore[PD_KEY]
-  const savedTrash = () => JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore[TRASH_KEY] ?? []
+  const savedEntries = async () => {
+    await flushT062()
+    return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore[PD_KEY]
+  }
+  const savedTrash = async () => {
+    await flushT062()
+    return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore[TRASH_KEY] ?? []
+  }
 
   it('V8a 切 pd-mode-dupes ⇒ 组卡片/汇总徽章/保留与待清理标记渲染', async () => {
     const wrapper = await mountPanel(dupesSeed())
@@ -614,11 +621,11 @@ describe('QA-V8 · UI 层 PhotoDiaryPanel 查重视图', () => {
     await wrapper.find('[data-test="pd-dupes-clean-0"]').trigger('click')
     await wrapper.vm.$nextTick()
 
-    const d710 = savedEntries().find((e: any) => e.date === '2026-07-10')
+    const d710 = (await savedEntries()).find((e: any) => e.date === '2026-07-10')
     expect(d710.images, '删旧 keep（index 0）⇒ [B, A, C]（若删错成 index 2 则剩 [A, B, C]）').toEqual([IMG_B, IMG_A, IMG_C])
-    expect(savedTrash().length, '回收站 +1').toBe(1)
-    expect(savedTrash()[0].images).toEqual([IMG_A])
-    expect(savedTrash()[0].originalIndex, '单图回收路径').toBe(0)
+    expect((await savedTrash()).length, '回收站 +1').toBe(1)
+    expect((await savedTrash())[0].images).toEqual([IMG_A])
+    expect((await savedTrash())[0].originalIndex, '单图回收路径').toBe(0)
     // 面板回收站徽章计数同步
     expect(wrapper.text()).toContain('(1)')
     // 剩余 C 组（跨天）仍在 ⇒ 汇总变为 1 组 1 张（watch 重算生效）
@@ -642,11 +649,11 @@ describe('QA-V8 · UI 层 PhotoDiaryPanel 查重视图', () => {
     await wrapper.find('[data-test="pd-dupes-purge-all"]').trigger('click')
     await wrapper.vm.$nextTick()
 
-    const entries = savedEntries()
+    const entries = await savedEntries()
     expect(entries.find((e: any) => e.date === '2026-07-10').images).toEqual([IMG_A, IMG_B, IMG_C])
     // 07-11 = [C, C, D]：两个 C 都是副本（C 的 keep 在 07-10#3）⇒ 全删，只剩 D
     expect(entries.find((e: any) => e.date === '2026-07-11').images).toEqual([IMG_D])
-    expect(savedTrash().length).toBe(3)
+    expect((await savedTrash()).length).toBe(3)
     expect(wrapper.text()).toContain('(3)')
   })
 
@@ -874,6 +881,7 @@ describe('QA-V12 · 持久化与软删入口证据', () => {
     expect(groups.map((g: any) => g.image)).toEqual([FP('A'), FP('B')])
     expect(d.purgeDuplicates(groups), 'A 副本 1 张 + B 副本 2 张').toBe(3)
 
+    await flushT062()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PD_KEY].length, '05-02 删空整天 ⇒ 只剩 05-01').toBe(1)
     expect(saved.kvStore[TRASH_KEY].length).toBe(3)

@@ -175,7 +175,10 @@ describe('QA-A · photoDiaryUsage 分项口径', () => {
   it('A2 空库特化：photoDiaryUsage([]) ⇒ 全 0（不是 "[]".length=2）', async () => {
     const { photoDiaryUsage } = await loadAnalytics()
     const u = photoDiaryUsage([])
-    expect(u).toEqual({ imagesChars: 0, thumbsChars: 0, metaChars: 0, totalChars: 0 })
+    expect(u).toEqual({
+      imagesChars: 0, thumbsChars: 0, metaChars: 0, totalChars: 0,
+      imagesBytes: 0, thumbsBytes: 0, metaBytes: 0, totalBytes: 0,
+    })
     // 反证：若按 '[]' 计会是 2
     expect(u.totalChars).not.toBe('[]'.length)
   })
@@ -238,6 +241,7 @@ describe('QA-B · photoStorageDetail 实测快照', () => {
 
     const det = d.photoStorageDetail()
     // QA 独立复算
+    await flushQA()
     const raw = mock.getItem('heartflow:storage')
     const store = JSON.parse(raw).kvStore
     expect(det.backend).toBe('localStorage')
@@ -278,6 +282,7 @@ describe('QA-B · photoStorageDetail 实测快照', () => {
     await setup()
     const mock = await seedLS({ [PD_KEY]: [] }) // 只有日记键，没有回收站键
     await import('../../../engine/storage/core').then(c => c.invalidateCache())
+    await flushQA()
     const raw = mock.getItem('heartflow:storage')
     expect(JSON.parse(raw).kvStore[TRASH_KEY]).toBeUndefined()
 
@@ -307,6 +312,7 @@ describe('QA-B · photoStorageDetail 实测快照', () => {
     // ⚠️ 删键必须在 addImages **之后**：save() 会重新创建 heartflow:storage
     //    （先删会被写回 ⇒ lsBackendActive 又变 true，QA 自测踩坑留证）
     mock.removeItem('heartflow:storage')
+    await flushQA()
     expect(mock.getItem('heartflow:storage')).toBeNull()
 
     const det = d.photoStorageDetail()
@@ -344,6 +350,7 @@ describe('QA-C · 纯函数口径与实测口径一致', () => {
     expect(det.diaryChars).toBe(u.totalChars)
     expect(det.trashChars).toBe(JSON.stringify(d.trash.value).length)
     // 实测串能被反解，且反解后的日记与内存 entries 深相等（不是近似）
+    await flushQA()
     const store = JSON.parse(mock.getItem('heartflow:storage')).kvStore
     expect(store[PD_KEY]).toEqual(JSON.parse(JSON.stringify(d.entries.value)))
   })
@@ -662,6 +669,7 @@ describe('QA-H · PhotoDiaryPanel 存储视图接线', () => {
     await w.vm.$nextTick()
     await w.vm.$nextTick()
 
+    await flushQA()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[TRASH_KEY]).toEqual([])
     expect(w.find('[data-test="pd-trash-open"]').text()).not.toContain('(1)')
@@ -679,6 +687,7 @@ describe('QA-H · PhotoDiaryPanel 存储视图接线', () => {
     await w.vm.$nextTick()
     await w.find('[data-test="pd-storage-empty-trash"]').trigger('click')
     await w.vm.$nextTick()
+    await flushQA()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[TRASH_KEY].length).toBe(1)
     ;(window as any).confirm = origConfirm
