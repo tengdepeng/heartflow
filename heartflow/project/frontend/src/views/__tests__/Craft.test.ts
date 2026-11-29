@@ -126,6 +126,8 @@ vi.mock('../../composables/useRoomNavigation', () => ({
 
 // 4. Mock getRoom
 vi.mock('../../engine/room-graph', () => ({
+  // loadAllRoomConfigs 消费全量列表；本测试只需 getRoom，返回空列表
+  getAllRooms: () => [],
   getRoom: vi.fn(() => ({
     id: 'craft',
     name: '匠庐',

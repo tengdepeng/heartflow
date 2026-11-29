@@ -56,6 +56,8 @@ vi.mock('pinia', () => ({
   defineStore: () => () => ({}),
   setActivePinia: () => {},
   createPinia: () => ({}),
+  // plugin-store 薄适配层惰性取 store 时会调用，缺此导出会整组级联失败。
+  getActivePinia: () => ({}),
 }))
 
 async function getWrapper() {

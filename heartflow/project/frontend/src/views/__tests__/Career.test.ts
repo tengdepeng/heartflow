@@ -22,6 +22,9 @@ vi.mock('../../engine/storage', () => ({
 // 模拟 room-graph
 // ============================================================
 vi.mock('../../engine/room-graph', () => ({
+  // loadAllRoomConfigs 经 room-manager 消费全量列表；本测试只关心 getRoom 的业脉节点，
+  // 返回空列表即可（后续如用到其它导出再按最小语义补，避免级联缺导出）。
+  getAllRooms: () => [],
   getRoom: (id: string) => {
     if (id === 'career') {
       return {
