@@ -60,9 +60,14 @@ function makeManifest(pluginId: string, room: { id: string; path: string }): Plu
   }
 }
 
-beforeEach(() => {
+beforeEach(async () => {
   setActivePinia(createPinia())
+  // 先 flush 上个用例挂起的防抖写入，再重置 localStorage 与 schema 缓存：
+  // 否则新 Pinia 的 init() 会从残留缓存读到上个用例安装的插件，污染 enabledPlugins。
+  const core = await import('../../../engine/storage/core')
+  await core.flushStorage()
   mockLocalStorage()
+  core.invalidateCache()
   Object.defineProperty(globalThis, 'window', {
     value: { matchMedia: () => ({ matches: false }) },
     writable: true, configurable: true,
@@ -73,9 +78,11 @@ beforeEach(() => {
   usePluginStore().disable('demo-room')
 })
 
-afterEach(() => {
+afterEach(async () => {
   __resetRegistrar()
   for (const r of getExtraRooms()) unregisterRoom(r.id)
+  const core = await import('../../../engine/storage/core')
+  await core.flushStorage()
 })
 
 // ============================================================

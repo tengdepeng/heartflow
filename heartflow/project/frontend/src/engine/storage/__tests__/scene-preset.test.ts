@@ -4,6 +4,7 @@
 
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import type { BackgroundMediaConfig } from '../../../types'
+import { invalidateCache } from '../core'
 
 function makeBg(overrides: Partial<BackgroundMediaConfig> = {}): BackgroundMediaConfig {
   return {
@@ -28,9 +29,13 @@ describe('scene-preset storage', () => {
       removeItem: vi.fn((k: string) => { delete mockStore[k] }),
       clear: vi.fn(() => { mockStore = {} }),
     }
+    invalidateCache()
   })
 
-  afterEach(() => {
+  afterEach(async () => {
+    // 用例结束即 flush 挂起的防抖写入，避免其跨用例在新 localStorage 上回放污染
+    const core = await import('../core')
+    await core.flushStorage()
     vi.restoreAllMocks()
   })
 

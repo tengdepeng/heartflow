@@ -16,15 +16,20 @@ function createMockStorage() {
 let mockLocalStorage: ReturnType<typeof createMockStorage>
 
 async function freshModule() {
+  const core = await import('../core')
   mockLocalStorage = createMockStorage()
   ;(globalThis as any).localStorage = mockLocalStorage
-  const { invalidateCache } = await import('../core')
-  invalidateCache()
+  core.invalidateCache()
   const { getLedger, addLedgerRecord, removeLedgerRecord } = await import('../ledger')
   return { getLedger, addLedgerRecord, removeLedgerRecord }
 }
 
-afterEach(() => { delete (globalThis as any).localStorage })
+afterEach(async () => {
+  // 用例结束即 flush 挂起的防抖写入，避免其跨用例在新 localStorage 上回放污染
+  const core = await import('../core')
+  await core.flushStorage()
+  delete (globalThis as any).localStorage
+})
 
 describe('storage/ledger', () => {
   it('getLedger 首次返回空数组', async () => {
