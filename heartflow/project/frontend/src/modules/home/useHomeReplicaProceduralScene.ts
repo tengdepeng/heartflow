@@ -551,6 +551,12 @@ export async function createProceduralHomeScene(
     if (document.visibilityState === 'visible') dirty = true
   }
 
+  // WebGL 上下文重建后 drawing buffer 可能被清空：按需渲染下必须主动置脏重绘一帧。
+  // （浏览器合成器可能缓存旧帧而不显白屏，但 Tauri WebView 行为不保证，需防御。）
+  function onContextRestored(): void {
+    dirty = true
+  }
+
   // 渲染循环
   let lastTime = performance.now()
   let animFrameId = 0
@@ -604,6 +610,7 @@ export async function createProceduralHomeScene(
   animate()
   window.addEventListener('resize', resize)
   document.addEventListener('visibilitychange', onVisibility)
+  canvas.addEventListener('webglcontextrestored', onContextRestored)
 
   return {
     dispose(): void {
@@ -612,6 +619,7 @@ export async function createProceduralHomeScene(
       cancelAnimationFrame(animFrameId)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', onVisibility)
+      canvas.removeEventListener('webglcontextrestored', onContextRestored)
       window.removeEventListener('keydown', onWalkKeyDown)
       window.removeEventListener('keyup', onWalkKeyUp)
       disposables.forEach(d => d.dispose())
