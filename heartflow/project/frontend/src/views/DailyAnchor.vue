@@ -498,6 +498,7 @@ import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor
 import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
 import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
 import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journal'
+import { groupAnchorsByDate, parseDateText, formatGroupTitle } from '../modules/anchor/daily-anchor-date'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -708,16 +709,6 @@ const yearStats = computed(() => {
 const lightThreadDoneAnchors = computed(() => scopedAnchors.value.filter(a => a.done))
 const pending = computed(() => scopedAnchors.value.filter(a => !a.done))
 const done = computed(() => scopedAnchors.value.filter(a => a.done))
-type AnchorGroup = { date: string; items: Anchor[] }
-function groupAnchorsByDate(items: Anchor[]): AnchorGroup[] {
-  const groups = new Map<string, Anchor[]>()
-  items.forEach((item) => {
-    const group = groups.get(item.targetDate)
-    if (group) group.push(item)
-    else groups.set(item.targetDate, [item])
-  })
-  return Array.from(groups.entries()).map(([date, items]) => ({ date, items }))
-}
 const groupedPending = computed(() => groupAnchorsByDate(pending.value))
 const groupedDone = computed(() => groupAnchorsByDate(done.value))
 
@@ -730,37 +721,6 @@ function captureToPool() {
 function anchorAll(priority: Anchor['priority']) { anchor.placeAllFromPool(priority) }
 function placePoolItem(id: string, priority: Anchor['priority']) { anchor.placeFromPool(id, priority) }
 function priorityLabel(priority: Anchor['priority']) { return PRIORITY_LABELS[priority] }
-function parseDateText(dateText: string): Date | null {
-  const [year, month, day] = dateText.split('-').map(Number)
-  if (!year || !month || !day) return null
-  return new Date(year, month - 1, day)
-}
-function startOfDay(date: Date): Date { return new Date(date.getFullYear(), date.getMonth(), date.getDate()) }
-function diffDays(from: Date, to: Date): number {
-  const diff = to.getTime() - from.getTime()
-  return Math.round(diff / 86400000)
-}
-function isSameWeek(date: Date, base: Date): boolean {
-  const baseStart = startOfDay(base)
-  baseStart.setDate(baseStart.getDate() - baseStart.getDay())
-  const nextWeekStart = new Date(baseStart)
-  nextWeekStart.setDate(baseStart.getDate() + 7)
-  return date >= baseStart && date < nextWeekStart
-}
-function formatGroupTitle(dateText: string): string {
-  const date = parseDateText(dateText)
-  if (!date) return dateText
-  const today = startOfDay(new Date())
-  const target = startOfDay(date)
-  const dayOffset = diffDays(today, target)
-  const w = ['日', '一', '二', '三', '四', '五', '六']
-  if (dayOffset === 0) return '今天'
-  if (dayOffset === 1) return '明天'
-  if (isSameWeek(target, today)) return `本周${w[target.getDay()]}`
-  if (target.getFullYear() === today.getFullYear()) return `${target.getMonth() + 1}月${target.getDate()}日·周${w[target.getDay()]}`
-  return `${target.getFullYear()}年${target.getMonth() + 1}月${target.getDate()}日·周${w[target.getDay()]}`
-}
-
 const now = useNow()
 const todayLabel = computed(() => { const d = now.value; const w = ['日', '一', '二', '三', '四', '五', '六']; return `${d.getMonth() + 1}月${d.getDate()}日·星期${w[d.getDay()]}` })
 const pendingCount = computed(() => pending.value.length)
