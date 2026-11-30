@@ -47,6 +47,22 @@ def apk_refs(apk: Path) -> list:
     return refs_from(html)
 
 
+def stale_backups() -> list:
+    """assets_bak_* dirs left by --fix; tauri bundles them verbatim into the APK."""
+    if not GEN_ASSETS.is_dir():
+        return []
+    return sorted(p.name for p in GEN_ASSETS.iterdir()
+                  if p.is_dir() and p.name.startswith("assets_bak_"))
+
+
+def apk_backup_dirs(apk: Path) -> list:
+    with zipfile.ZipFile(apk) as z:
+        names = z.namelist()
+    prefix = "assets/assets_bak_"
+    return sorted({n[len("assets/"):].split("/")[0]
+                   for n in names if n.startswith(prefix)})
+
+
 def fail(msg: str) -> None:
     print(f"FAIL: {msg}")
     sys.exit(1)
@@ -55,7 +71,7 @@ def fail(msg: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apk", help="APK path to verify in addition to dist/gen assets")
-    ap.add_argument("--fix", action="store_true", help="sync dist -> gen/android assets")
+    ap.add_argument("--fix", action="store_true", help="sync dist -> gen/android assets and purge stale backups")
     args = ap.parse_args()
 
     if not (DIST / "index.html").is_file():
@@ -65,24 +81,33 @@ def main() -> None:
     if not dist_refs:
         fail("no index-*.js/css refs found in dist/index.html")
 
+    baks = stale_backups()
+
     if args.fix:
         if "gen/android/app/src/main/assets" not in GEN_ASSETS.as_posix():
             fail("refusing --fix outside gen/android assets")
         if not GEN_ASSETS.is_dir():
             fail(f"gen assets dir missing: {GEN_ASSETS}")
 
-        bak = GEN_ASSETS / "assets_bak_pre_fix"
-        if bak.exists():
-            shutil.rmtree(bak)
+        # Purge ALL stale backups first; keeping any copy inside GEN_ASSETS
+        # silently inflates the APK (observed 2026-12-01: 665 MB).
+        for name in baks:
+            shutil.rmtree(GEN_ASSETS / name)
         if (GEN_ASSETS / "assets").exists():
-            (GEN_ASSETS / "assets").rename(bak)
+            shutil.rmtree(GEN_ASSETS / "assets")
         shutil.copytree(DIST / "assets", GEN_ASSETS / "assets")
         shutil.copy2(DIST / "index.html", GEN_ASSETS / "index.html")
         gen_refs = refs_from(read_text(GEN_ASSETS / "index.html"))
         if gen_refs != dist_refs:
             fail("post-fix hash mismatch")
-        print(f"OK: synced dist -> gen assets ({len(dist_refs)} refs), backup at {bak}")
+        left = stale_backups()
+        if left:
+            fail(f"post-fix backup dirs still present: {left}")
+        print(f"OK: synced dist -> gen assets ({len(dist_refs)} refs), purged {len(baks)} stale backup dir(s)")
         return
+
+    if baks:
+        fail(f"stale backup dirs in gen/android assets (bundled into APK): {baks}\n  fix: python scripts/android/check-apk-assets.py --fix")
 
     gen_html = GEN_ASSETS / "index.html"
     if not gen_html.is_file():
@@ -99,6 +124,9 @@ def main() -> None:
         apk = Path(args.apk)
         if not apk.is_file():
             fail(f"APK not found: {apk}")
+        apk_baks = apk_backup_dirs(apk)
+        if apk_baks:
+            fail(f"APK contains stale backup dirs: {apk_baks}\n  rebuild after --fix")
         refs = apk_refs(apk)
         if refs != dist_refs:
             fail(f"APK assets STALE\n  dist refs: {dist_refs}\n  apk  refs: {refs}\n  rebuild after --fix")
