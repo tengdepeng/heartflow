@@ -491,7 +491,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useNow } from '../utils/clock'
 import { useAnchor, useAnchorReview, useAnchorBatch, REVIEW_PERIOD_META, BATCH_OPERATION_LABELS, BATCH_OPERATION_ICONS } from '../modules/anchor'
 import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor'
@@ -502,18 +502,18 @@ import { groupAnchorsByDate, formatGroupTitle } from '../modules/anchor/daily-an
 import { useDailyAnchorVisuals } from '../modules/anchor/use-daily-anchor-visuals'
 import { useDailyAnchorRelated } from '../modules/anchor/use-daily-anchor-related'
 import { useDailyAnchorOverview } from '../modules/anchor/use-daily-anchor-overview'
+import { useDailyAnchorResonance } from '../modules/anchor/use-daily-anchor-resonance'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useRoomResonance, ROOM_LABELS, aggregateClimate } from '../modules/room-resonance'
-import type { RoomKey } from '../modules/room-resonance'
+import { useRoomResonance } from '../modules/room-resonance'
 import { useCelebration } from '../modules/anchor/celebration'
 import { useAnchorClustering } from '../modules/anchor/anchor-cluster'
 import WishAnchorPanel from '../components/WishAnchorPanel.vue'
 import PhotoDiaryPanel from '../components/PhotoDiaryPanel.vue'
-import { usePhotoDiary, todayKey } from '../modules/anchor/photo-diary'
+import { usePhotoDiary } from '../modules/anchor/photo-diary'
 import SmartReminderPanel from '../components/SmartReminderPanel.vue'
 import CalendarExportPanel from '../components/CalendarExportPanel.vue'
 import AnchorTimeScalePanel from '../components/AnchorTimeScalePanel.vue'
@@ -547,42 +547,16 @@ const {
   anchorRelatedOpen,
 } = useDailyAnchorRelated(anchor, clustering)
 
-// ---- 跨房间共鸣联动：逐日心锚发射「焦点」信号（含照片日记）----
-const { emitRoomSignal: emitAnchorResonance, crossRoomFeed, summarizeClimate, getSignals } = useRoomResonance()
+// ---- 跨房间共鸣联动（→ composable，逻辑零变化） ----
+const resonance = useRoomResonance()
 const diary = usePhotoDiary()
-diary.load()
-
-// ---- 跨房间共鸣接收（双向联动收口）：过滤本房回声，只呈现其他房间的光痕 ----
-const externalFeed = computed(() => crossRoomFeed.value.filter((s) => s.room !== 'daily-anchor'))
-const externalClimate = computed(() => aggregateClimate(getSignals().filter((s) => s.room !== 'daily-anchor')))
-function roomLabel(r: RoomKey): string { return ROOM_LABELS[r] ?? r }
-
-const photoTotalCount = computed(() => diary.entries.value.reduce((s, e) => s + e.images.length, 0))
-const todayPhotoCount = computed(() => {
-  const t = todayKey()
-  return diary.entries.value.filter((e) => e.date === t).reduce((s, e) => s + e.images.length, 0)
-})
-
-function emitAnchorResonanceSignal() {
-  const list = anchor.todayAnchors.value
-  const pending = list.filter((a) => !a.done).length
-  // 照片日记融入信号：今日有照片显今日张数，否则有历史则显总数（让其他房间感知照片活动）
-  const photoPart = todayPhotoCount.value > 0
-    ? ` · 今日 ${todayPhotoCount.value} 张照片`
-    : photoTotalCount.value > 0
-      ? ` · 共 ${photoTotalCount.value} 张照片`
-      : ''
-  emitAnchorResonance({
-    room: 'daily-anchor',
-    kind: 'focus',
-    label: (pending > 0 ? `待完成 ${pending} 项心锚` : '今日心锚已清空') + photoPart,
-    detail: list.length ? `今日共 ${list.length} 项` : (photoTotalCount.value ? `共 ${photoTotalCount.value} 张照片` : undefined),
-    ts: Date.now(),
-    strength: Math.min(1, pending / 5),
-  })
-}
-// 心锚增减或照片增删均刷新本房共鸣信号（照片在子面板内改，模块级 entries 单例同步）
-watch([() => anchor.todayAnchors.value.length, photoTotalCount], emitAnchorResonanceSignal)
+const {
+  emitAnchorResonanceSignal,
+  externalFeed,
+  externalClimate,
+  roomLabel,
+  summarizeClimate,
+} = useDailyAnchorResonance(anchor, resonance, diary)
 
 // ---- 照片日记的日期强绑定：把「有心锚的日期」下传给面板 ----
 const anchorDatesWithItems = computed<string[]>(() =>
