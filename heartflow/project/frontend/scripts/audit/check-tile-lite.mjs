@@ -24,13 +24,16 @@ check('透明度可自定义且持久化（默认 85%）',
   /createAlphaControl\('ui:tile-lite-bg-alpha',\s*'--tile-lite-bg-alpha',\s*85\)/.test(appearance))
 check('透明度在 initAppearance 幂等重放', /tileLiteBgAlphaCtrl\.set\(tileLiteBgAlphaCtrl\.state\.value\)/.test(appearance))
 check('CSS 作用域受控（未改全局 :root）',
-  css.includes('.app-shell.tile-lite *') && css.includes('.tile-lite-veil') && !css.includes(':root'))
+  css.includes('.app-shell.tile-lite *') && !css.includes(':root'))
+check('减负模式隐藏装饰画布而非铺全屏黑幕（防整屏发黑）',
+  /\.app-shell\.tile-lite \.canvas-room\s*\{[^}]*display:\s*none/.test(css)
+    && !/\.tile-lite-veil\s*\{[^}]*display:\s*block/.test(css))
 check('CSS 摘除 backdrop-filter / blur / 无限动画 / will-change',
   ['backdrop-filter: none', 'filter: none', 'animation-iteration-count: 1', 'will-change: auto']
     .every((token) => css.includes(token)))
 check('CSS 已注入全局样式入口', main.includes("import './assets/tile-lite.css'"))
-check('壳层消费开关并渲染实底节点',
-  /'tile-lite':\s*tileLiteEnabled/.test(app) && app.includes('class="tile-lite-veil"'))
+check('壳层消费开关且不渲染全屏遮罩节点',
+  /'tile-lite':\s*tileLiteEnabled/.test(app) && !app.includes('class="tile-lite-veil"'))
 check('设置页有独立开关与透明度滑块',
   settings.includes('启用瓦片减负') && settings.includes('背景不透明度') && settings.includes(':aria-checked="tileLiteEnabled"'))
 

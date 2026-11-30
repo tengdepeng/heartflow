@@ -26,14 +26,14 @@
       <span class="sabbath-label">数字安息日 · 今日不扰</span>
     </div>
 
+    <!-- 瓦片减负：开关打开时由 tile-lite.css 隐藏纯装饰画布层（canvas-room），
+         玻璃面实底由 CSS 单独提供，app-shell 自身底色兜底。
+         不再使用全屏 veil 遮罩——它曾以 z-index:0 盖住内容层导致整屏发黑。 -->
+
     <!-- 引力场画布背景层（跨路由持久化 — 全强度常驻）。
          render-mode="ambient"：全局仅作世界壳氛围背景，不渲染 crystal-count 与空态、
          不拦截点击（否则 full 态的「N 颗结晶 / 尚未收集到任何结晶」会透到每个内容页造成杂乱）。 -->
     <CanvasRoom :intensity="canvasIntensity" render-mode="ambient" />
-
-    <!-- 瓦片减负实底：仅开关打开时渲染；盖在画布之上、内容之下，
-         给关掉 backdrop-filter 的玻璃面提供可调不透明背景（KV ui:tile-lite-bg-alpha） -->
-    <div v-if="tileLiteEnabled" class="tile-lite-veil" aria-hidden="true"></div>
 
     <!-- 中层交互面容器：整屏三态（屏风/3D正厅/2D宅院俯瞰），非屏风态整屏接管屏幕 -->
     <SurfaceStage />

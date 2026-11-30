@@ -3,32 +3,26 @@
    ------------------------------------------------------------
    目标：切断 Chromium 合成器 tile 内存超限
    （cc/tiles/tile_manager.cc:998 "tile memory limits exceeded"）
-   做法：去掉 backdrop-filter 合成层 + 停掉装饰性无限动画，
-        并在画布之上、内容之下铺可调实底，保住玻璃面的文字对比度。
+   做法：去掉 backdrop-filter 合成层 + 停掉装饰性无限动画 + 隐藏装饰画布，
+        玻璃面改用自身实底，保住文字对比度。
 
    纪律：
    - 所有规则只作用于 .app-shell.tile-lite，开关关闭时本文件零影响（零行为变化）。
    - 不写 animation-duration:0s（历史上造成过频闪）。
    - 透明度来自 useAppearance 的 ui:tile-lite-bg-alpha（0–100，默认 85）。
+   - ★ 禁止全屏 veil 遮罩：z-index 与内容层同档会盖住整个 UI（曾致整屏发黑看不到）。
    ============================================================ */
-
-/* 开关关闭时连节点都不渲染，避免多一层全屏合成面 */
-.tile-lite-veil {
-  display: none;
-}
 
 .app-shell.tile-lite {
   --tile-lite-bg: rgba(var(--bg-primary-rgb, 13, 11, 9), var(--tile-lite-bg-alpha, 0.85));
+  /* 画布隐藏后由 shell 自身实底兜底，避免露出白色/透明 */
+  background: var(--tile-lite-bg);
 }
 
-.app-shell.tile-lite .tile-lite-veil {
-  display: block;
-  position: fixed;
-  inset: 0;
-  /* 与画布同为 base 层，DOM 顺序在后 ⇒ 盖住画布；ambient/内容层在其上 */
-  z-index: var(--hf-z-base);
-  pointer-events: none;
-  background: var(--tile-lite-bg);
+/* 全屏 WebGL 画布是最大的合成层占用者，减负模式下直接不绘制；
+   它只是 ambient 氛围背景，隐藏不影响任何交互内容。 */
+.app-shell.tile-lite .canvas-room {
+  display: none !important;
 }
 
 /* 264 处毛玻璃是 tile 预算的主要占用者，低负模式下统一摘掉 */
@@ -59,8 +53,7 @@
 .app-shell.tile-lite .ambient-glow,
 .app-shell.tile-lite .ambient-grain,
 .app-shell.tile-lite .ambient-dust,
-.app-shell.tile-lite .app-base-bg,
-.app-shell.tile-lite .canvas-room {
+.app-shell.tile-lite .app-base-bg {
   animation: none !important;
   will-change: auto !important;
 }

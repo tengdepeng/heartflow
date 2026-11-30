@@ -623,7 +623,7 @@
           <span class="sub-group__chevron">{{ openSections.tile ? '▾' : '▸' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">瓦片减负（实验）</h3>
-            <p class="sub-desc">针对移动端 WebView 合成器瓦片内存超限导致的内容不绘制：关闭毛玻璃合成层，并铺一层可调不透明度实底。</p>
+            <p class="sub-desc">针对移动端 WebView 合成器瓦片内存超限导致的内容不绘制：关闭毛玻璃合成层、停掉装饰画布与无限动画，玻璃面改用实底承托。</p>
           </div>
         </div>
 
