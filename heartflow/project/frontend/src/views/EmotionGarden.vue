@@ -870,8 +870,6 @@ import {
   suggestCoping,
   collectDayFactors,
   collectDayFactorsFromModules,
-  buildYearPixels,
-  pixelMonthLabels,
   // INCR-552：情绪粒度 / 心情格
   EMOTION_FINE_WORDS,
   DEFAULT_AXIS,
@@ -899,6 +897,8 @@ import {
 } from '../modules/emotion/use-emotion-stats'
 import { useEmotionCalendar } from '../modules/emotion/use-emotion-calendar'
 import { useEmotionFirstAidSelfCheck } from '../modules/emotion/use-emotion-first-aid-self-check'
+import { useEmotionYearPixels } from '../modules/emotion/use-emotion-year-pixels'
+import { useEmotionDisplay } from '../modules/emotion/use-emotion-display'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -1018,23 +1018,13 @@ const factorResult = computed(() => collectDayFactors(dayFactors.value, garden.r
 const factorImpacts = computed(() => factorResult.value.impacts.filter(i => i.presentDays > 0))
 const hasFactorData = computed(() => factorImpacts.value.length > 0)
 
-// INCR-559：年度像素视图（53×7 网格 + 连续天数）
-const showYearPixels = ref(false)
-const yearPixels = computed(() => buildYearPixels(garden.records.value, new Date().getFullYear()))
-const yearPixelMonthLabels = computed(() => pixelMonthLabels(yearPixels.value.weeks))
-// INCR-559：年度像素导出（Markdown 概览，复制到剪贴板）
-const yearPixelsExportText = computed(() => {
-  const s = yearPixels.value.stats
-  const lines = [`=== 情绪年度像素 ${new Date().getFullYear()} ===`, `记录天数：${s.totalDays}`, `连续记录：${s.streak} 天`, '']
-  for (const opt of EMOTION_OPTIONS) {
-    const c = s.byType[opt.type] || 0
-    if (c) lines.push(`${opt.icon} ${opt.label}：${c} 天`)
-  }
-  return lines.join('\n')
-})
-function copyYearPixels() {
-  navigator.clipboard?.writeText(yearPixelsExportText.value).catch(() => {})
-}
+// INCR-559：年度像素视图（逻辑抽至 modules/emotion/use-emotion-year-pixels.ts）
+const {
+  showYearPixels,
+  yearPixels,
+  yearPixelMonthLabels,
+  copyYearPixels,
+} = useEmotionYearPixels(() => garden.records.value)
 
 // 情绪趋势深度分析入参：garden.records 为模块级 ref，模板需解包后传入
 const allEmotionRecords = computed(() => garden.records.value)
@@ -1260,17 +1250,13 @@ function deleteRecord(id: string) {
 }
 
 // ============================================================
-// 6. 情绪分类筛选
+// 6. 情绪分类筛选（逻辑抽至 modules/emotion/use-emotion-display.ts）
 // ============================================================
-const filterType = ref<EmotionType | 'all'>('all')
-
-// 视图模式：网格花海 / 花房布局
-const viewMode = ref<'grid' | 'layout'>('grid')
-
-const displayRecords = computed(() => {
-  if (filterType.value === 'all') return garden.records.value
-  return garden.records.value.filter(r => r.type === filterType.value)
-})
+const {
+  filterType,
+  viewMode,
+  displayRecords,
+} = useEmotionDisplay(() => garden.records.value)
 
 // ============================================================
 // 6a. 花房空间布局数据
