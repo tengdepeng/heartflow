@@ -491,11 +491,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useNow } from '../utils/clock'
 import { useAnchor, useAnchorReview, useAnchorBatch, BATCH_OPERATION_LABELS, BATCH_OPERATION_ICONS } from '../modules/anchor'
-import type { Anchor, BatchOperationType } from '../modules/anchor'
-import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
+import type { BatchOperationType } from '../modules/anchor'
+import { PRIORITY_COLORS } from '../modules/anchor/types'
 import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
 import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journal'
 import { formatGroupTitle } from '../modules/anchor/daily-anchor-date'
@@ -504,6 +504,7 @@ import { useDailyAnchorRelated } from '../modules/anchor/use-daily-anchor-relate
 import { useDailyAnchorOverview } from '../modules/anchor/use-daily-anchor-overview'
 import { useDailyAnchorScope } from '../modules/anchor/use-daily-anchor-scope'
 import { useDailyAnchorFeedback } from '../modules/anchor/use-daily-anchor-feedback'
+import { useDailyAnchorPool } from '../modules/anchor/use-daily-anchor-pool'
 import { useDailyAnchorResonance } from '../modules/anchor/use-daily-anchor-resonance'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
@@ -565,7 +566,6 @@ const {
 } = useDailyAnchorResonance(anchor, resonance, diary)
 
 
-const newText = ref('')
 type Scale = 'day' | 'week' | 'month' | 'year'
 const scale = ref<Scale>('day')
 const scales: { key: Scale; label: string }[] = [{ key: 'day', label: '日' }, { key: 'week', label: '周' }, { key: 'month', label: '月' }, { key: 'year', label: '年' }]
@@ -619,17 +619,18 @@ const {
   groupedDone,
 } = useDailyAnchorScope(anchor, scale)
 
-const poolItems = computed(() => anchor.poolAnchors.value)
-function captureToPool() {
-  if (!newText.value.trim()) return
-  anchor.addToPool(newText.value)
-  newText.value = ''
-}
-function anchorAll(priority: Anchor['priority']) { anchor.placeAllFromPool(priority) }
-function placePoolItem(id: string, priority: Anchor['priority']) { anchor.placeFromPool(id, priority) }
-function priorityLabel(priority: Anchor['priority']) { return PRIORITY_LABELS[priority] }
+// ---- 锚点池输入 / 投放 / 优先级标签（→ composable，逻辑零变化） ----
+const {
+  newText,
+  poolItems,
+  captureToPool,
+  anchorAll,
+  placePoolItem,
+  priorityLabel,
+  quickPresets,
+} = useDailyAnchorPool(anchor)
+
 const now = useNow()
-const quickPresets = ['给妈妈打电话', '整理今天的第一件事', '出门前带上水杯', '把一件暂放的事放回池子']
 
 // ---- 顶部概览 / 尺度标签 / 完成时刻（→ composable，逻辑零变化） ----
 const {
