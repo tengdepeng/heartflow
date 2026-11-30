@@ -8,11 +8,16 @@
 //
 // ⚠️ 非自证：fixture 是 APK 原始 CSV，与模块数据互不引用——一致即真交叉验证。
 // ============================================================
-import { describe, it, expect } from 'vitest'
+import { beforeAll, describe, it, expect, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { starDescOf, starDescKey, STAR_DESC_COUNT } from '../xingguan-star-desc'
+import {
+  starDescOf,
+  starDescKey,
+  STAR_DESC_COUNT,
+  ensureAllDescLoaded,
+} from '../xingguan-star-desc'
 import { parseXingguanStars } from '../xingguan-stars'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -38,6 +43,11 @@ for (const line of readFileSync(join(FIX, 'apk-Data_XxStar.csv'), 'utf8').split(
 const STARS = parseXingguanStars()
 
 describe('逐星释义 × APK 原文', () => {
+  // 全量逐字校验必须先加载全部分片；断言强度与分片前完全一致。
+  beforeAll(async () => {
+    await ensureAllDescLoaded()
+  })
+
   it('fixture 载入正常（两份 APK 原文均有数据）', () => {
     expect(apkDesc.size).toBeGreaterThan(3000)
     expect(apkKey.size).toBeGreaterThan(3000)
@@ -75,5 +85,38 @@ describe('逐星释义 × APK 原文', () => {
   it('未知键返回空串（不影响无释义的星）', () => {
     expect(starDescOf('不存在的星|9999')).toBe('')
     expect(starDescKey('角宿一', 1)).toBe('角宿一|1')
+  })
+})
+
+describe('按宿分片懒加载', () => {
+  it('冷启动只加载选中宿：未加载宿不可见，加载后可见，全量加载后全覆盖', async () => {
+    // 用全新模块实例，避开上一组 describe 的 beforeAll 已全量加载。
+    vi.resetModules()
+    const mod = await import('../xingguan-star-desc')
+    expect(mod.DESC_SHARD_COUNT).toBe(32)
+    expect(mod.STAR_DESC_COUNT).toBe(STARS.length)
+    expect(mod.isDescLoaded('角宿')).toBe(false)
+    expect(mod.starDescOf(starDescKey('角宿一', 1))).toBe('')
+
+    await mod.ensureDescLoaded('角宿')
+    expect(mod.isDescLoaded('角宿')).toBe(true)
+    expect(mod.starDescOf(starDescKey('角宿一', 1))).toContain('角宿一属于二十八宿')
+
+    const other = STARS.find((s) => s.mansion !== '角宿')!
+    expect(mod.starDescOf(starDescKey(other.name, other.xg))).toBe('')
+    await mod.ensureAllDescLoaded()
+    expect(mod.starDescOf(starDescKey(other.name, other.xg))).not.toBe('')
+  })
+
+  it('同一宿并发加载幂等（共享同一 Promise，不重复解析）', async () => {
+    vi.resetModules()
+    const mod = await import('../xingguan-star-desc')
+    await Promise.all([
+      mod.ensureDescLoaded('角宿'),
+      mod.ensureDescLoaded('角宿'),
+      mod.ensureDescLoaded('角宿'),
+    ])
+    expect(mod.isDescLoaded('角宿')).toBe(true)
+    expect(mod.starDescOf(starDescKey('角宿一', 1))).toContain('角宿一属于二十八宿')
   })
 })

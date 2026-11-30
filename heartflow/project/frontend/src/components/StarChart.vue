@@ -74,21 +74,13 @@ const showStarLines = ref(true)
 /**
  * 逐星释义（弹性条款 · 默认关闭，零行为变化）：
  * 开启后点击逐星，详情面板追加该星的中文释义（来自 APK Data_XxStarDescription，
- * 3151 颗全覆盖）。释义表约 870KB，**动态 import 懒加载**，关闭时不进入主包。
+ * 3151 颗全覆盖）。释义正文按 32 宿分片，动态 import 懒加载：开关关闭时不进主包，
+ * 开启后仅加载当前选中星所属宿（约 3–90 KB），不再一次解析 865 KB 全文。
  */
 const showStarDesc = ref(false)
 type StarDescModule = typeof import('../modules/civilization/xingguan-star-desc')
 const descModule = ref<StarDescModule | null>(null)
 const descLoading = ref(false)
-watch(showStarDesc, async (on) => {
-  if (!on || descModule.value) return
-  descLoading.value = true
-  try {
-    descModule.value = await import('../modules/civilization/xingguan-star-desc')
-  } finally {
-    descLoading.value = false
-  }
-})
 
 /**
  * 逐星「西文视角」（弹性条款 · 默认关闭，零行为变化）：
@@ -459,6 +451,39 @@ const selectedStarKey = computed<string | null>(() => {
   if (!s || typeof src?.xg !== 'number') return null
   return `${s.name}|${src.xg}`
 })
+
+/** 当前选中星所属宿（星官模式无 mansion ⇒ null） */
+const selectedMansion = computed<string | null>(() => {
+  const s = selectedDetail.value?.source as Partial<XingguanStar> | undefined
+  return typeof s?.mansion === 'string' ? s.mansion : null
+})
+
+/**
+ * 释义分片按需加载：开关开启 / 切换宿时只取当前宿。
+ * 同一宿重复切换不重复解析；并发竞态以最后一次为准，避免旧的 finally 提前清掉 loading。
+ */
+let descLoadSeq = 0
+watch(
+  [showStarDesc, selectedMansion],
+  async ([on, mansion]) => {
+    if (!on) return
+    const seq = ++descLoadSeq
+    descLoading.value = true
+    try {
+      let mod = descModule.value
+      if (!mod) {
+        mod = await import('../modules/civilization/xingguan-star-desc')
+        descModule.value = mod
+      }
+      if (mansion && !mod.isDescLoaded(mansion)) {
+        await mod.ensureDescLoaded(mansion)
+      }
+    } finally {
+      if (seq === descLoadSeq) descLoading.value = false
+    }
+  },
+  { immediate: true },
+)
 
 /** 按字面 '\n'（反斜杠 n）切段——APK 正文的换行是字面两字符，不是真换行 */
 function splitSegs(raw: string): string[] {
