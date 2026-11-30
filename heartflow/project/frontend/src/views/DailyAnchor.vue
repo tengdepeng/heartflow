@@ -498,10 +498,11 @@ import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor
 import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
 import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
 import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journal'
-import { groupAnchorsByDate, formatGroupTitle } from '../modules/anchor/daily-anchor-date'
+import { formatGroupTitle } from '../modules/anchor/daily-anchor-date'
 import { useDailyAnchorVisuals } from '../modules/anchor/use-daily-anchor-visuals'
 import { useDailyAnchorRelated } from '../modules/anchor/use-daily-anchor-related'
 import { useDailyAnchorOverview } from '../modules/anchor/use-daily-anchor-overview'
+import { useDailyAnchorScope } from '../modules/anchor/use-daily-anchor-scope'
 import { useDailyAnchorResonance } from '../modules/anchor/use-daily-anchor-resonance'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
@@ -614,38 +615,16 @@ const {
   () => scopedAnchors.value,
 )
 
-function sortAnchorsForDisplay(items: Anchor[]): Anchor[] {
-  return [...items].sort((a, b) => {
-    if (a.targetDate !== b.targetDate) return a.targetDate.localeCompare(b.targetDate)
-    return b.createdAt.localeCompare(a.createdAt)
-  })
-}
-
-// ---- 年尺度视图 ----
-const scopedAnchors = computed(() => {
-  if (scale.value === 'year') {
-    const currentYear = String(new Date().getFullYear())
-    // Fallback: filter anchors by current year
-    const all = anchor.anchors ? anchor.anchors.value : []
-    return sortAnchorsForDisplay(all.filter(a => {
-      if ((a.stage ?? 'active') !== 'active' || !a.targetDate) return false
-      return a.targetDate.startsWith(currentYear)
-    }))
-  }
-  return (anchor.getAnchorsByScale as (s: string) => Anchor[])(scale.value)
-})
-
-const yearStats = computed(() => {
-  const total = scopedAnchors.value.length
-  const done = scopedAnchors.value.filter(a => a.done).length
-  const rate = total > 0 ? `${Math.round((done / total) * 100)}%` : '--'
-  return { total, done, rate }
-})
-const lightThreadDoneAnchors = computed(() => scopedAnchors.value.filter(a => a.done))
-const pending = computed(() => scopedAnchors.value.filter(a => !a.done))
-const done = computed(() => scopedAnchors.value.filter(a => a.done))
-const groupedPending = computed(() => groupAnchorsByDate(pending.value))
-const groupedDone = computed(() => groupAnchorsByDate(done.value))
+// ---- 范围锚点 / 年度统计 / 分组（→ composable，逻辑零变化） ----
+const {
+  scopedAnchors,
+  yearStats,
+  lightThreadDoneAnchors,
+  pending,
+  done,
+  groupedPending,
+  groupedDone,
+} = useDailyAnchorScope(anchor, scale)
 
 const poolItems = computed(() => anchor.poolAnchors.value)
 function captureToPool() {
