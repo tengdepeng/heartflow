@@ -493,8 +493,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useNow } from '../utils/clock'
-import { useAnchor, useAnchorReview, useAnchorBatch, REVIEW_PERIOD_META, BATCH_OPERATION_LABELS, BATCH_OPERATION_ICONS } from '../modules/anchor'
-import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor'
+import { useAnchor, useAnchorReview, useAnchorBatch, BATCH_OPERATION_LABELS, BATCH_OPERATION_ICONS } from '../modules/anchor'
+import type { Anchor, BatchOperationType } from '../modules/anchor'
 import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
 import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
 import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journal'
@@ -503,6 +503,7 @@ import { useDailyAnchorVisuals } from '../modules/anchor/use-daily-anchor-visual
 import { useDailyAnchorRelated } from '../modules/anchor/use-daily-anchor-related'
 import { useDailyAnchorOverview } from '../modules/anchor/use-daily-anchor-overview'
 import { useDailyAnchorScope } from '../modules/anchor/use-daily-anchor-scope'
+import { useDailyAnchorFeedback } from '../modules/anchor/use-daily-anchor-feedback'
 import { useDailyAnchorResonance } from '../modules/anchor/use-daily-anchor-resonance'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
@@ -531,14 +532,18 @@ const anchorReview = useAnchorReview()
 const anchorBatch = useAnchorBatch()
 const celebration = useCelebration()
 const clustering = useAnchorClustering()
+
+// ---- 完成庆祝 / 照片日期绑定 / 回顾面板（→ composable，逻辑零变化） ----
+const {
+  onMarkDone,
+  anchorDatesWithItems,
+  showReview,
+  reviewPeriod,
+  reviewData,
+  reviewPeriods,
+} = useDailyAnchorFeedback(anchor, celebration, anchorReview)
 onMounted(() => { anchor.load(); anchor.driftPending(); emitAnchorResonanceSignal() })
 
-// ---- 完成庆祝（蓝图 P18-4）：用户主动完成锚点时触发本地粒子/光晕，纯反馈不诱导 ----
-function onMarkDone(id: string) {
-  const a = (anchor.anchors ? anchor.anchors.value : []).find(x => x.id === id)
-  anchor.markDone(id)
-  if (a) celebration.triggerCelebration(a, anchor.allAnchors.value)
-}
 
 // ---- 关联心锚聚类（→ composable，逻辑零变化） ----
 const {
@@ -559,24 +564,12 @@ const {
   summarizeClimate,
 } = useDailyAnchorResonance(anchor, resonance, diary)
 
-// ---- 照片日记的日期强绑定：把「有心锚的日期」下传给面板 ----
-const anchorDatesWithItems = computed<string[]>(() =>
-  [...new Set(anchor.allAnchors.value.map(a => a.targetDate).filter(Boolean))],
-)
 
 const newText = ref('')
 type Scale = 'day' | 'week' | 'month' | 'year'
 const scale = ref<Scale>('day')
 const scales: { key: Scale; label: string }[] = [{ key: 'day', label: '日' }, { key: 'week', label: '周' }, { key: 'month', label: '月' }, { key: 'year', label: '年' }]
 
-// ---- 回顾面板 ----
-const showReview = ref(false)
-const reviewPeriod = ref<ReviewPeriod>('weekly')
-const reviewData = computed(() => {
-  const allAnchors = anchor.anchors ? anchor.anchors.value : []
-  return anchorReview.generateReview(allAnchors, reviewPeriod.value)
-})
-const reviewPeriods = Object.values(REVIEW_PERIOD_META)
 
 // ---- 深度可视化（标签趋势 + 热力图 → composable，逻辑零变化） ----
 const {
