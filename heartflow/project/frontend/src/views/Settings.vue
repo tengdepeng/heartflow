@@ -1181,6 +1181,7 @@ import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useAppearance } from '../modules/customization/useAppearance'
 import { useBackgroundPreviewAudio, useBackgroundVideoSync, useVideoRateGuard } from '../modules/background'
+import { useSettingsBackground, DEFAULT_GRADIENT, readFileAsDataUrl } from '../modules/settings/use-settings-background'
 import { useRoomStyle } from '../modules/customization/useRoomStyle'
 import { getAllRooms } from '../engine/room-graph'
 import GradientEditor from '../components/GradientEditor.vue'
@@ -1442,168 +1443,35 @@ function setOperationMode(mode: 'silent' | 'confirm' | 'suggest') {
   configBridge.updateOperationMode(mode)
 }
 
-// ---- 背景设置 ----
-const imageInputRef = ref<HTMLInputElement | null>(null)
-const videoInputRef = ref<HTMLInputElement | null>(null)
-const backgroundError = ref('')
-const backgroundBusy = ref(false)
-const backgroundAppliedMessage = ref('')
-
+// ---- 背景设置（逻辑见 modules/settings/use-settings-background.ts）----
+const {
+  imageInputRef,
+  videoInputRef,
+  backgroundError,
+  backgroundBusy,
+  backgroundAppliedMessage,
+  currentBackground,
+  presetScenes,
+  backgroundSummary,
+  backgroundTypeLabel,
+  backgroundMeta,
+  backgroundHasSound,
+  toggleBackgroundSound,
+  selectPresetScene,
+  pickImageBackground,
+  pickVideoBackground,
+  resetBackgroundMedia,
+  currentGradient,
+  onGradientEdit,
+  setGradientBackground,
+  onBackgroundFileChange,
+} = useSettingsBackground(() => configRef, {
+  updateBackgroundMedia: (bg) => configBridge.updateBackgroundMedia?.(bg),
+  setPresetScene: (scene) => configBridge.setPresetScene?.(scene),
+  resetBackgroundMedia: () => configBridge.resetBackgroundMedia?.(),
+})
+// 房间图片背景复用同一上传上限（与原背景块同口径）
 const IMAGE_MAX_BYTES = configRef.display.uploadImageMaxBytes
-const VIDEO_MAX_BYTES = configRef.display.uploadVideoMaxBytes
-
-const currentBackground = computed(() => configRef.background)
-
-const presetSceneLabels: Record<string, string> = {
-  'forest-dawn': '晨曦森林',
-  'coast-starlight': '星空海岸',
-  'autumn-courtyard': '秋日庭院',
-  'rainy-window': '雨窗',
-  'mountain-cloud': '山间云海',
-  'snowy-night': '雪夜',
-}
-
-const presetScenes = computed(() => [
-  { value: 'forest-dawn' as const, label: '晨曦森林', color: '#2a6b2a' },
-  { value: 'coast-starlight' as const, label: '星空海岸', color: '#4a3a8a' },
-  { value: 'autumn-courtyard' as const, label: '秋日庭院', color: '#8a5a20' },
-  { value: 'rainy-window' as const, label: '雨窗', color: '#4a5a7a' },
-  { value: 'mountain-cloud' as const, label: '山间云海', color: '#5a6a8a' },
-  { value: 'snowy-night' as const, label: '雪夜', color: '#3a4a7a' },
-])
-
-const backgroundSummary = computed(() => {
-  const background = configRef.background
-  if (background.type === 'default') {
-    return '当前正在使用默认背景。'
-  }
-  if (background.type === 'preset' && background.presetScene && background.presetScene !== 'none') {
-    const scene = presetSceneLabels[background.presetScene] ?? background.presetScene
-    return `当前使用：预设场景 · ${scene}`
-  }
-  const typeLabel = background.type === 'video' ? '视频背景' : '图片背景'
-  return `当前使用：${typeLabel} · ${background.fileName ?? '未命名文件'}`
-})
-
-const backgroundTypeLabel = computed(() => {
-  switch (currentBackground.value.type) {
-    case 'image': return '图片'
-    case 'video': return '视频'
-    case 'preset': return '场景'
-    case 'gradient': return '渐变'
-    default: return '默认'
-  }
-})
-
-const backgroundMeta = computed(() => {
-  if (backgroundBusy.value) return '正在处理文件并写入本地配置，请稍候。'
-  if (currentBackground.value.type === 'default') return '建议优先使用低体积图片或短视频，以获得更稳定的背景表现。'
-  const updatedAt = currentBackground.value.updatedAt
-  if (!updatedAt) return '已导入自定义背景。'
-  return `最近导入：${new Date(updatedAt).toLocaleString()}`
-})
-
-// 视频背景是否保留原声（muted 为 false 时播放声音）
-const backgroundHasSound = computed(() => currentBackground.value.muted === false)
-
-function toggleBackgroundSound() {
-  const bg = currentBackground.value
-  if (bg.type !== 'video') return
-  // 当前有原声（muted===false）→ 用户想静音；当前静音 → 想开原声
-  const willMute = bg.muted === false
-  configBridge.updateBackgroundMedia({
-    ...bg,
-    muted: willMute,
-  })
-  backgroundAppliedMessage.value = willMute ? '视频已设为静音播放。' : '视频已开启原声。'
-  window.setTimeout(() => { backgroundAppliedMessage.value = '' }, 1600)
-}
-
-function selectPresetScene(scene: typeof presetScenes.value[number]['value']) {
-  configBridge.setPresetScene(scene)
-  backgroundAppliedMessage.value = `已切换至「${presetSceneLabels[scene] ?? scene}」`
-  window.setTimeout(() => { backgroundAppliedMessage.value = '' }, 1600)
-}
-
-function pickImageBackground() { imageInputRef.value?.click() }
-function pickVideoBackground() { videoInputRef.value?.click() }
-
-function resetBackgroundMedia() {
-  configBridge.resetBackgroundMedia()
-  backgroundError.value = ''
-  backgroundAppliedMessage.value = '已经回到默认背景。'
-  window.setTimeout(() => { backgroundAppliedMessage.value = '' }, 1500)
-}
-
-
-// 全局渐变背景：宪法第二条超级自定义 · 纯本地、无外部资源
-const DEFAULT_GRADIENT: GradientConfig = { angle: 160, stops: [{ color: '#1a1208', at: 0 }, { color: '#0a0a0f', at: 100 }] }
-
-const currentGradient = computed<GradientConfig>(
-  () => currentBackground.value.gradient ?? DEFAULT_GRADIENT,
-)
-
-function onGradientEdit(g: GradientConfig) {
-  configBridge.updateBackgroundMedia({ ...currentBackground.value, type: 'gradient', gradient: g })
-}
-
-function setGradientBackground() {
-  configBridge.updateBackgroundMedia({ ...currentBackground.value, type: 'gradient', gradient: currentGradient.value })
-  backgroundAppliedMessage.value = '已切换至渐变背景。'
-  window.setTimeout(() => { backgroundAppliedMessage.value = '' }, 1600)
-}
-
-async function onBackgroundFileChange(event: Event, kind: 'image' | 'video') {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  input.value = ''
-  if (!file) return
-  backgroundError.value = ''
-  const isValidType = kind === 'image' ? file.type.startsWith('image/') : file.type.startsWith('video/')
-  if (!isValidType) {
-    backgroundError.value = kind === 'image' ? '这里只接收图片文件。' : '这里只接收视频文件。'
-    return
-  }
-  const maxBytes = kind === 'image' ? IMAGE_MAX_BYTES : VIDEO_MAX_BYTES
-  if (file.size > maxBytes) {
-    backgroundError.value = kind === 'image' ? '图片超过 2MB，可以换一张更轻一些的。' : '视频超过 4MB，可以换一个更短或更轻的。'
-    return
-  }
-  backgroundBusy.value = true
-  try {
-    const dataUrl = await readFileAsDataUrl(file)
-    configBridge.updateBackgroundMedia({
-      type: kind,
-      presetScene: 'none',
-      dataUrl,
-      mimeType: file.type,
-      fileName: file.name,
-      updatedAt: new Date().toISOString(),
-      muted: true,
-    })
-    backgroundAppliedMessage.value = kind === 'image' ? '新的图片背景已经落下。' : '新的视频背景已经落下。'
-    window.setTimeout(() => { backgroundAppliedMessage.value = '' }, 1600)
-  } catch {
-    backgroundError.value = '导入没有完成，可以换个文件再试。'
-  } finally {
-    backgroundBusy.value = false
-  }
-}
-
-function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        resolve(reader.result)
-        return
-      }
-      reject(new Error('FileReader 读取结果不是字符串'))
-    }
-    reader.onerror = () => reject(reader.error)
-    reader.readAsDataURL(file)
-  })
-}
 
 
 // ---- 房间背景（宪法第二条超级自定义 · 每房间可单独设背景 / 跟随全局 / 多房间选同一项即天然分组） ----

@@ -4,7 +4,7 @@ import type { EmotionRecord } from '../types'
 import { useEmotionLod } from '../use-emotion-lod'
 
 const recs = (n: number): EmotionRecord[] =>
-  Array.from({ length: n }, (unused, i) => ({
+  Array.from(Array(n).keys(), i => ({
     id: `r${i}`,
     type: 'calm',
     note: '',
