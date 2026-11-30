@@ -11,6 +11,7 @@
 // ============================================================
 
 import { SOLAR_TERMS_EXACT, type SolarTermExact } from './solar-term-data'
+import { solarTermMomentBeijing } from './solar-term-astronomy'
 import { getLocalDateKey } from '../../utils/time'
 
 export type { SolarTermExact }
@@ -150,4 +151,36 @@ export function termSummaryOf(date: Date): {
     term: solarTermOf(date),
     dateKey: getLocalDateKey(date),
   }
+}
+
+/** 节气交节的精确时刻（完整 VSOP87D 推算） */
+export interface SolarTermMoment {
+  /** 北京时间文本 `YYYY-MM-DD HH:mm`（本地呈现，不参与计算） */
+  text: string
+  /** 北京时数值 Date：读 getUTC* 即为北京时钟面值 */
+  beijing: Date
+}
+
+const pad2 = (n: number): string => String(n).padStart(2, '0')
+
+/**
+ * 某节气相对参考日期最近一次的**精确交节时刻**（北京时）。
+ *
+ * 跨年安全：按月份环上最短有符号距离选年——
+ * 例如 12 月查「小寒」落在次年 1 月，1 月查「冬至」落在上年 12 月。
+ * 超出天文算法 1900–2100 边界时返回 null（fail-soft）。
+ */
+export function solarTermMomentOf(term: SolarTermExact, referenceDate: Date): SolarTermMoment | null {
+  const refMonth = referenceDate.getMonth() + 1
+  const refTotal = referenceDate.getFullYear() * 12 + refMonth
+  let dir = term.rangeStart.month - refMonth
+  if (dir > 6) dir -= 12
+  if (dir < -6) dir += 12
+  const year = Math.floor((refTotal + dir - 1) / 12)
+
+  const beijing = solarTermMomentBeijing(year, term.solarLongitude)
+  if (!beijing) return null
+  const text = `${beijing.getUTCFullYear()}-${pad2(beijing.getUTCMonth() + 1)}-${pad2(beijing.getUTCDate())} `
+    + `${pad2(beijing.getUTCHours())}:${pad2(beijing.getUTCMinutes())}`
+  return { text, beijing }
 }

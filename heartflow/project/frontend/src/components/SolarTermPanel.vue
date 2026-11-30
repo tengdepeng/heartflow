@@ -50,6 +50,9 @@
           </div>
           <div class="stp-meta">
             <span>交节 {{ fmt(t.rangeStart) }}–{{ fmt(t.rangeEnd) }}</span>
+            <span v-if="momentOf(t)" class="stp-moment" data-test="stp-moment">
+              交节时刻 {{ momentOf(t) }} · 北京时
+            </span>
             <span>黄经 {{ t.solarLongitude }}°</span>
             <span>赤经 {{ t.ra }}° · 赤纬 {{ t.dec }}°</span>
           </div>
@@ -88,7 +91,8 @@ import {
   searchTerms,
   type TSeason,
 } from '../modules/almanac/solar-term-knowledge'
-import { solarTermOf } from '../modules/almanac/solar-term'
+import { solarTermOf, solarTermMomentOf } from '../modules/almanac/solar-term'
+import type { SolarTermExact } from '../modules/almanac/solar-term-data'
 
 const KEY = 'hf:almanac:term-on'
 
@@ -135,6 +139,17 @@ const shown = computed(() => {
 
 function fmt(d: { month: number; day: number }): string {
   return `${d.month}月${d.day}日`
+}
+
+// 精确交节时刻（完整 VSOP87D）：按年份缓存，避免每次重渲染重算 1080 项级数。
+// 只缓存呈现文本，不把复杂对象类型带进 SFC 的类型展开（vue-tsc 内存敏感）。
+const momentCache = new Map<string, string>()
+function momentOf(t: SolarTermExact): string {
+  const key = `${t.name}|${new Date().getFullYear()}`
+  if (!momentCache.has(key)) {
+    momentCache.set(key, solarTermMomentOf(t, new Date())?.text ?? '')
+  }
+  return momentCache.get(key) ?? ''
 }
 
 function toggle(name: string): void {
@@ -292,6 +307,11 @@ function toggle(name: string): void {
   margin-top: var(--hf-s-xxs);
   font-size: 0.6875rem;
   color: var(--text-muted);
+}
+
+/* 精确到分的交节时刻：用已过对比度门的次要文字通道，勿另造低 α 值 */
+.stp-moment {
+  color: var(--text-secondary);
 }
 
 .stp-desc {

@@ -14,6 +14,7 @@ import {
   solarTermsOfYear,
   validateTermLongitudeChain,
   termRangeOf,
+  solarTermMomentOf,
 } from '../solar-term'
 
 function ymd(y: number, m: number, d: number): Date {
@@ -162,5 +163,32 @@ describe('按月/按年查询', () => {
     for (let i = 1; i < list.length; i++) {
       expect(list[i].solarLongitude).toBeGreaterThan(list[i - 1].solarLongitude)
     }
+  })
+})
+
+describe('精确交节时刻（完整 VSOP87D）', () => {
+  const byName = (n: string): (typeof SOLAR_TERMS_EXACT)[number] =>
+    SOLAR_TERMS_EXACT.find((t) => t.name === n)!
+
+  it('春分 2024 交节时刻 = 3月20日 11:06（北京时，紫金山发布值）', () => {
+    const m = solarTermMomentOf(byName('春分'), ymd(2024, 3, 20))
+    expect(m).not.toBeNull()
+    expect(m!.text).toBe('2024-03-20 11:06')
+    // 北京时数值 Date：getUTC* 读出的就是钟面值
+    expect(m!.beijing.getUTCHours()).toBe(11)
+  })
+
+  it('跨年：12 月查小寒落在次年 1 月，1 月查冬至落在上年 12 月', () => {
+    expect(solarTermMomentOf(byName('小寒'), ymd(2024, 12, 20))!.text).toMatch(/^2025-01-/)
+    expect(solarTermMomentOf(byName('冬至'), ymd(2024, 1, 10))!.text).toMatch(/^2023-12-/)
+  })
+
+  it('同月节气取当年，不越界', () => {
+    expect(solarTermMomentOf(byName('夏至'), ymd(2024, 6, 1))!.text).toMatch(/^2024-06-/)
+  })
+
+  it('超出 1900–2100 边界 fail-soft 返回 null', () => {
+    expect(solarTermMomentOf(byName('春分'), ymd(1899, 3, 20))).toBeNull()
+    expect(solarTermMomentOf(byName('春分'), ymd(2101, 3, 20))).toBeNull()
   })
 })
