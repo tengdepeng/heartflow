@@ -535,6 +535,20 @@ describe('方位罗盘与神煞', () => {
     expect(txt).toContain('岁破')
     expect(txt).toContain('五黄')
     expect(txt).toContain('二黑')
+    expect(txt).toContain('阳贵')
+    expect(txt).toContain('阴贵')
+  })
+
+  it('阳贵/阴贵菱形标记已渲染，异说随 title 标注（宪法只呈现不评判）', () => {
+    const w = mountCal()
+    const c = w.find('[data-test="ac-compass"]')
+    expect(c.findAll('polygon.dc-guiren--yang')).toHaveLength(1)
+    expect(c.findAll('polygon.dc-guiren--yin')).toHaveLength(1)
+    const title = c.find('g.dc-guiren title').text()
+    expect(title).toContain('异说')
+    expect(title).toContain('协纪辨方书')
+    // 详情面板也有阳贵/阴贵行
+    expect(w.find('[data-test="ac-guiren"]').exists()).toBe(true)
   })
 
   it('神煞区块含日柱吉神 / 月令吉神 / 年方三层', () => {
@@ -553,6 +567,8 @@ describe('方位罗盘与神煞', () => {
     expect(txt).toContain('岁破')
     expect(txt).toContain('五黄')
     expect(txt).toContain('二黑')
+    expect(txt).toContain('福星贵人')
+    expect(txt).toContain('劫煞')
   })
 
   it('选中 2024-02-10（甲辰日·甲辰年·寅月）后神煞值正确', async () => {

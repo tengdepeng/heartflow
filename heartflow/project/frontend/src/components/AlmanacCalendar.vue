@@ -467,6 +467,14 @@ watch([year, month], () => {
           <div class="ac-d-row">
             <dt>福神</dt><dd>{{ selectedDetail.shensha.fushen.dir }}（{{ selectedDetail.shensha.fushen.bagua }}）</dd>
           </div>
+          <!-- 阳贵/阴贵：按天乙贵人两支的八卦方位呈现，异说随 tooltip 如实标注（宪法：只呈现不评判） -->
+          <div class="ac-d-row" data-test="ac-guiren">
+            <dt>阳贵 / 阴贵</dt>
+            <dd :title="selectedDetail.shensha.guiren.note">
+              {{ selectedDetail.shensha.guiren.yang.dir }}阳（{{ selectedDetail.shensha.guiren.yangBranch }}）
+              · {{ selectedDetail.shensha.guiren.yin.dir }}阴（{{ selectedDetail.shensha.guiren.yinBranch }}）
+            </dd>
+          </div>
           <div class="ac-d-row"><dt>二十八宿</dt><dd>{{ selectedDetail.mansion }}</dd></div>
 
           <!-- 值宿双体系对照：如实呈现两派说法，不掩盖分歧（宪法第 3 条） -->
@@ -528,6 +536,7 @@ watch([year, month], () => {
             <div class="ac-d-ss-tags">
               <span class="ac-d-ss-tag">天乙贵人　{{ selectedDetail.shensha.tianyi.join('、') }}</span>
               <span class="ac-d-ss-tag">文昌贵人　{{ selectedDetail.shensha.wenchang }}</span>
+              <span class="ac-d-ss-tag">福星贵人　{{ selectedDetail.shensha.fuxing.join('、') }}</span>
             </div>
           </div>
 
@@ -546,6 +555,7 @@ watch([year, month], () => {
               <span class="ac-d-ss-tag">岁破　{{ selectedDetail.shensha.suipo.branch }}（{{ selectedDetail.shensha.suipo.dir }}）</span>
               <span class="ac-d-ss-tag">五黄　{{ selectedDetail.shensha.wuhuang }}</span>
               <span class="ac-d-ss-tag">二黑　{{ selectedDetail.shensha.erhei }}</span>
+              <span class="ac-d-ss-tag">劫煞　{{ selectedDetail.shensha.jiesha }}</span>
             </div>
           </div>
         </div>

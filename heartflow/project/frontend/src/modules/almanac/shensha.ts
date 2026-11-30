@@ -214,6 +214,71 @@ export function dayTianYi(date: Date): string[] {
   return TIANYI[dayGanZhiIndex(date) % 10] ?? []
 }
 
+/**
+ * 阳贵 / 阴贵方位（天乙贵人两支的方位化呈现）。
+ *
+ * 口径：两支沿用 `TIANYI`（天乙贵人口诀），按**口诀顺序**首支为阳贵、次支为阴贵
+ *      （甲戊庚→丑阳未阴、乙己→子阳申阴、丙丁→亥阳酉阴、壬癸→卯阳巳阴、辛→午阳寅阴）。
+ *      地支经 `BRANCH_TO_BAGUA` 转后天八卦方位，供罗盘呈现。
+ *
+ * ⚠️ 异说（宪法：只呈现不评判，故如实标注不强行选边）：
+ *    「哪支为阳、哪支为阴」诸家不一。《协纪辨方书》阳贵顺行、阴贵逆行，
+ *    部分天干的正次与口诀顺序相反（如乙己阳申阴子、丙丁阳酉阴亥）。
+ *    另有一派按冬夏/昼夜分阴阳贵（冬至后阳贵、夏至后阴贵）。
+ *    此处仅按口诀顺序给出一个可复现的呈现口径，并标注异说存在，不作吉凶判断。
+ */
+export function dayGuiRenFang(date: Date): {
+  yangBranch: string
+  yinBranch: string
+  yang: DirectionTarget
+  yin: DirectionTarget
+  note: string
+} {
+  const branches = TIANYI[dayGanZhiIndex(date) % 10] ?? ['', '']
+  const yangBranch = branches[0] ?? ''
+  const yinBranch = branches[1] ?? ''
+  return {
+    yangBranch,
+    yinBranch,
+    yang: targetOf(BRANCH_TO_BAGUA[yangBranch] ?? ''),
+    yin: targetOf(BRANCH_TO_BAGUA[yinBranch] ?? ''),
+    note: '阳贵/阴贵正次有异说：本表按口诀首支为阳、次支为阴；《协纪辨方书》阳贵顺行、阴贵逆行，部分天干正次相反，另有冬夏/昼夜分法。仅作传统说法呈现。',
+  }
+}
+
+/**
+ * 福星贵人：日干 → 所临地支（口诀：甲丙见寅子、乙癸见卯丑、戊申、己未、丁亥、庚午、辛巳、壬辰）。
+ * 多源交叉一致（子平神煞通行表）。只呈现「当日日干对应的地支」，不判断是否命带、不论吉凶。
+ */
+const FUXING: Record<number, string[]> = {
+  0: ['寅', '子'], 2: ['寅', '子'], // 甲丙
+  1: ['卯', '丑'], 9: ['卯', '丑'], // 乙癸
+  4: ['申'], // 戊
+  5: ['未'], // 己
+  3: ['亥'], // 丁
+  6: ['午'], // 庚
+  7: ['巳'], // 辛
+  8: ['辰'], // 壬
+}
+export function dayFuXingGuiRen(date: Date): string[] {
+  return FUXING[dayGanZhiIndex(date) % 10] ?? []
+}
+
+/**
+ * 劫煞：年支三合局的绝地（口诀：申子辰见巳、亥卯未申、寅午戌亥、巳酉丑寅）。
+ * 与 `yearSanSha`（三煞）同族按年支取；此处只呈现年支对应的劫煞地支，
+ * 不判断四柱是否命带、不论吉凶（宪法：只呈现不评判）。
+ */
+const JIESHA: Record<number, string> = {
+  8: '巳', 0: '巳', 4: '巳',  // 申子辰 → 巳
+  11: '申', 3: '申', 7: '申', // 亥卯未 → 申
+  2: '亥', 6: '亥', 10: '亥', // 寅午戌 → 亥
+  5: '寅', 9: '寅', 1: '寅',  // 巳酉丑 → 寅
+}
+export function yearJieSha(date: Date): string {
+  return JIESHA[yearBranchIndex(date.getFullYear())] ?? ''
+}
+
 /** 文昌贵人：日干 → 所临地支（口诀：甲乙巳午、丙戊申、丁己酉、庚亥、辛子、壬寅、癸卯） */
 const WENCHANG: Record<number, string> = {
   0: '巳', 1: '午', 2: '申', 3: '酉', 4: '申', 5: '酉',
@@ -397,8 +462,12 @@ export interface DayShensha {
   caishen: DirectionTarget & { alt?: string }
   /** 天乙贵人（按日干 → 所临地支） */
   tianyi: string[]
+  /** 阳贵/阴贵方位（口诀两支 + 八卦方位 + 异说标注） */
+  guiren: ReturnType<typeof dayGuiRenFang>
   /** 文昌贵人（按日干 → 所临地支） */
   wenchang: string
+  /** 福星贵人（按日干 → 所临地支） */
+  fuxing: string[]
   /** 天德贵人（按月支 → 干或支） */
   tiande: string
   /** 月德贵人（按月支 → 天干） */
@@ -413,6 +482,8 @@ export interface DayShensha {
   wuhuang: string
   /** 年二黑（病符）方位 */
   erhei: string
+  /** 劫煞（年支三合局绝地 → 地支） */
+  jiesha: string
 }
 
 /** 今日全部可推算神煞 */
@@ -426,7 +497,9 @@ export function dayShensha(date: Date): DayShensha {
     fushen: dayFuShen(date),
     caishen: dayCaiShen(date),
     tianyi: dayTianYi(date),
+    guiren: dayGuiRenFang(date),
     wenchang: dayWenChang(date),
+    fuxing: dayFuXingGuiRen(date),
     tiande: monthTianDe(date),
     yuede: monthYueDe(date),
     sansha: yearSanSha(date),
@@ -434,5 +507,6 @@ export function dayShensha(date: Date): DayShensha {
     suipo: yearSuiPo(date),
     wuhuang: yearWuHuang(date),
     erhei: yearErHei(date),
+    jiesha: yearJieSha(date),
   }
 }

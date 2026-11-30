@@ -21,6 +21,7 @@ import {
   yearDirectionMarks,
   yearWuHuang,
   yearErHei,
+  dayGuiRenFang,
   type DirectionTarget,
 } from '../modules/almanac/shensha'
 import { dayGanZhi, daySha, dayChong, EARTHLY_BRANCHES } from '../modules/almanac/index'
@@ -71,6 +72,27 @@ const dayBranch = computed(() => dayChong(props.date).branch)
 const xi = computed<DirectionTarget>(() => dayXiShen(props.date))
 const fu = computed<DirectionTarget>(() => dayFuShen(props.date))
 const cai = computed<DirectionTarget & { alt?: string }>(() => dayCaiShen(props.date))
+const guiren = computed(() => dayGuiRenFang(props.date))
+
+/** 阳贵/阴贵细点标记：内带半径 54（煞标签 44 / 喜财福标签 64 之间），
+ *  小菱形 r=3.5 不叠字；同角度时（两支落同一八卦方位时）径向错开避免叠形。 */
+const R_GUIREN = 54
+const guirenMarks = computed(() => {
+  const defs = [
+    { key: 'yang', label: '阳贵', t: guiren.value.yang, branch: guiren.value.yangBranch },
+    { key: 'yin', label: '阴贵', t: guiren.value.yin, branch: guiren.value.yinBranch },
+  ]
+  const counts = new Map<number, number>()
+  defs.forEach((d) => counts.set(d.t.angle, (counts.get(d.t.angle) ?? 0) + 1))
+  const seen = new Map<number, number>()
+  return defs.map((d) => {
+    const total = counts.get(d.t.angle) ?? 1
+    const i = seen.get(d.t.angle) ?? 0
+    seen.set(d.t.angle, i + 1)
+    const r = total > 1 ? (i === 0 ? R_GUIREN - 6 : R_GUIREN + 6) : R_GUIREN
+    return { ...d, p: polar(d.t.angle, r), note: guiren.value.note }
+  })
+})
 
 /** 煞方角（cardinal → 八卦 → 角） */
 const shaAngle = computed<number>(() => {
@@ -239,6 +261,13 @@ function diamondPoints(p: { x: number; y: number }): string {
         <text :x="a.label.x" :y="a.label.y + 4" :class="['dc-arrow-label', 'dc-arrow-label--' + a.key]">{{ a.glyph }}</text>
       </g>
 
+      <!-- 阳贵 / 阴贵细点：内带 r54，与喜财福标签(r64)/煞标签(r44)径向分离，不叠字。
+           正次异说随 title 标注，罗盘只呈现方位不评判吉凶（宪法）。 -->
+      <g v-for="g in guirenMarks" :key="'gr' + g.key" class="dc-guiren">
+        <title>{{ g.label }} · {{ g.t.dir }}（{{ g.branch }}）— {{ g.note }}</title>
+        <polygon :points="diamondPoints(g.p)" :class="'dc-guiren--' + g.key" />
+      </g>
+
       <!-- 年方层：三煞 / 岁破 / 五黄 / 二黑（按年支与年紫白）——形状在文字层之下，
            同角度时「煞 / 冲」文字（带光晕）永远盖在形状上方，不被小图形侵蚀 -->
       <g v-for="m in yearMarks" :key="m.key">
@@ -283,6 +312,10 @@ function diamondPoints(p: { x: number; y: number }): string {
       <li><span class="dc-dot dc-dot--xi" />喜神 · {{ xi.dir }}（{{ xi.bagua }}）</li>
       <li><span class="dc-dot dc-dot--cai" />财神 · {{ cai.dir }}（{{ cai.bagua }}）<span v-if="cai.alt" class="dc-alt">异说 {{ cai.alt }}</span></li>
       <li><span class="dc-dot dc-dot--fu" />福神 · {{ fu.dir }}（{{ fu.bagua }}）</li>
+      <li class="dc-legend-guiren" :title="guiren.note">
+        <span class="dc-dot dc-dot--guiren-yang" />阳贵 · {{ guiren.yang.dir }}（{{ guiren.yangBranch }}）
+        <span class="dc-dot dc-dot--guiren-yin" />阴贵 · {{ guiren.yin.dir }}（{{ guiren.yinBranch }}）
+      </li>
       <li><span class="dc-line dc-line-sha" />煞方 · {{ shaDir }}</li>
       <li><span class="dc-ring-sm" />冲方 · 冲{{ dayBranch }}</li>
       <li v-for="m in yearMarks" :key="'y' + m.key" class="dc-legend-year">
@@ -367,9 +400,15 @@ function diamondPoints(p: { x: number; y: number }): string {
 .dc-arrow-label--xi { fill: var(--accent); }
 .dc-arrow-label--cai { fill: #6fb6a6; }
 .dc-arrow-label--fu { fill: #a98bd0; }
+/* 阳贵/阴贵：细描菱形（阳实阴空），与喜财福实心圆点视觉分层 */
+.dc-guiren--yang { fill: var(--accent); opacity: 0.9; }
+.dc-guiren--yin { fill: none; stroke: var(--accent); stroke-width: 1.3; opacity: 0.9; }
 .dc-dot--xi { background: var(--accent); }
 .dc-dot--cai { background: #6fb6a6; }
 .dc-dot--fu { background: #a98bd0; }
+.dc-dot--guiren-yang { background: var(--accent); width: 7px; height: 7px; transform: rotate(45deg); }
+.dc-dot--guiren-yin { background: transparent; border: 1.3px solid var(--accent); width: 7px; height: 7px; transform: rotate(45deg); }
+.dc-legend-guiren { color: rgba(var(--text-primary-rgb), 0.62); }
 .dc-dot--sansha { background: #d85a30; }
 .dc-dot--suipo { background: #e05c5c; }
 .dc-dot--wuhuang { background: #ef9f27; }

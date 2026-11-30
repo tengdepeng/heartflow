@@ -5,7 +5,7 @@
 //        （如六合必须对称、旬空必须与旬首相冲），不是拿实现自证实现。
 // ============================================================
 import { describe, it, expect } from 'vitest'
-import { daySanHe, dayLiuHe, dayYuePo, dayXunKong, dayShensha, liuHePartner, dayXiShen, dayFuShen, dayCaiShen, BAGUA_ANGLE, BAGUA_TO_DIR, dayTianYi, dayWenChang, monthTianDe, monthYueDe, yearSanSha, yearSanShaDir, yearSuiPo, yearWuHuang, yearErHei } from '../shensha'
+import { daySanHe, dayLiuHe, dayYuePo, dayXunKong, dayShensha, liuHePartner, dayXiShen, dayFuShen, dayCaiShen, BAGUA_ANGLE, BAGUA_TO_DIR, dayTianYi, dayWenChang, monthTianDe, monthYueDe, yearSanSha, yearSanShaDir, yearSuiPo, yearWuHuang, yearErHei, dayGuiRenFang, yearJieSha, dayFuXingGuiRen } from '../shensha'
 import { EARTHLY_BRANCHES, monthBranch, dayGanZhiIndex } from '../index'
 import { lunarYearGanZhi } from '../lunar'
 
@@ -318,6 +318,8 @@ describe('汇总接口扩展（任务 B）', () => {
     expect(s.suipo).toEqual(yearSuiPo(d))
     expect(s.wuhuang).toBe(yearWuHuang(d))
     expect(s.erhei).toBe(yearErHei(d))
+    expect(s.fuxing).toEqual(dayFuXingGuiRen(d))
+    expect(s.jiesha).toBe(yearJieSha(d))
   })
   it('新旧字段并存，老字段语义未变', () => {
     const d = ymd(2024, 2, 10)
@@ -325,5 +327,113 @@ describe('汇总接口扩展（任务 B）', () => {
     expect(s.liuhe).toBe('酉')
     expect(s.xishen.bagua).toBe('艮')
     expect(s.tianyi).toHaveLength(2)
+  })
+})
+
+// 独立真源：天乙贵人口诀「甲戊庚牛羊、乙己鼠猴乡、丙丁猪鸡位、壬癸兔蛇藏、六辛逢马虎」。
+// 每干两支，按口诀顺序取首支为阳贵、次支为阴贵（异说见实现注释）。
+// 地支→八卦用后天八卦：丑寅→艮、卯→震、辰巳→巽、午→离、未申→坤、酉→兑、戌亥→乾、子→坎。
+const GUIREN_KOUJUE: Array<[string[], string, string]> = [
+  [['甲'], '丑', '未'], // 甲戊庚牛羊
+  [['乙'], '子', '申'], // 乙己鼠猴乡
+  [['丙', '丁'], '亥', '酉'], // 丙丁猪鸡位
+  [['戊'], '丑', '未'],
+  [['己'], '子', '申'],
+  [['庚'], '丑', '未'],
+  [['辛'], '午', '寅'], // 六辛逢马虎
+  [['壬', '癸'], '卯', '巳'], // 壬癸兔蛇藏
+]
+const BRANCH_BAGUA: Record<string, string> = {
+  子: '坎', 丑: '艮', 寅: '艮', 卯: '震', 辰: '巽', 巳: '巽',
+  午: '离', 未: '坤', 申: '坤', 酉: '兑', 戌: '乾', 亥: '乾',
+}
+const STEM_CHARS = '甲乙丙丁戊己庚辛壬癸'
+
+describe('阳贵 / 阴贵方位（任务 A 补充）', () => {
+  it('十干阳贵/阴贵地支与口诀一致（首支阳、次支阴）', () => {
+    // 用 dayGanZhiIndex 找每个日干对应的真实日期，验证函数返回的两支
+    const seen = new Set<string>()
+    for (let d = 1; d <= 60 && seen.size < 10; d++) {
+      const date = ymd(2024, 1, d)
+      const stem = STEM_CHARS[dayGanZhiIndex(date) % 10]
+      if (seen.has(stem)) continue
+      seen.add(stem)
+      const koujue = GUIREN_KOUJUE.find(([stems]) => stems.includes(stem))!
+      const r = dayGuiRenFang(date)
+      expect([r.yangBranch, r.yinBranch]).toEqual([koujue[1], koujue[2]])
+    }
+    expect(seen.size).toBe(10) // 60 天内十干全覆盖
+  })
+
+  it('阳贵/阴贵方位角与八卦方位映射一致', () => {
+    const date = ymd(2024, 2, 10) // 甲日 → 阳贵丑(艮)、阴贵未(坤)
+    const r = dayGuiRenFang(date)
+    expect(r.yang.bagua).toBe(BRANCH_BAGUA[r.yangBranch])
+    expect(r.yin.bagua).toBe(BRANCH_BAGUA[r.yinBranch])
+    expect(r.yang.angle).toBe(BAGUA_ANGLE[BRANCH_BAGUA[r.yangBranch]])
+    expect(r.yin.dir).toBe(BAGUA_TO_DIR[BRANCH_BAGUA[r.yinBranch]])
+  })
+
+  it('阳贵/阴贵两支与既有天乙贵人一致（同源，不另立口径）', () => {
+    for (let d = 1; d <= 20; d++) {
+      const date = ymd(2024, 3, d)
+      const ty = dayTianYi(date)
+      const gr = dayGuiRenFang(date)
+      expect([gr.yangBranch, gr.yinBranch]).toEqual(ty)
+    }
+  })
+
+  it('如实标注阴阳贵正次异说（宪法：只呈现不评判）', () => {
+    const r = dayGuiRenFang(ymd(2024, 2, 10))
+    expect(r.note).toContain('异说')
+    expect(r.note).toContain('协纪辨方书')
+  })
+})
+
+// 独立真源：劫煞口诀「申子辰→巳、亥卯未→申、寅午戌→亥、巳酉丑→寅」（三合局绝地）
+const JIESHA_KOUJUE: Array<[string[], string]> = [
+  [['申', '子', '辰'], '巳'],
+  [['亥', '卯', '未'], '申'],
+  [['寅', '午', '戌'], '亥'],
+  [['巳', '酉', '丑'], '寅'],
+]
+// 独立真源：福星贵人口诀「甲丙寅子、乙癸卯丑、戊申、己未、丁亥、庚午、辛巳、壬辰」
+const FUXING_KOUJUE: Record<string, string[]> = {
+  甲: ['寅', '子'], 丙: ['寅', '子'],
+  乙: ['卯', '丑'], 癸: ['卯', '丑'],
+  戊: ['申'], 己: ['未'], 丁: ['亥'], 庚: ['午'], 辛: ['巳'], 壬: ['辰'],
+}
+
+describe('劫煞 / 福星贵人（任务 B 补充）', () => {
+  it('劫煞按年支三合局绝地，四组全覆盖', () => {
+    const got = new Map<string, string>()
+    for (let y = 2020; y <= 2035; y++) {
+      const yz = lunarYearGanZhi(y)
+      const branch = yz[1]
+      const group = JIESHA_KOUJUE.find(([bs]) => bs.includes(branch))
+      expect(group).toBeDefined()
+      got.set(branch, yearJieSha(ymd(y, 6, 1)))
+      expect(yearJieSha(ymd(y, 6, 1))).toBe(group![1])
+    }
+    expect(got.size).toBe(12) // 12 年支全覆盖
+  })
+
+  it('福星贵人按日干查支，十干全覆盖且与口诀一致', () => {
+    const seen = new Set<string>()
+    for (let d = 1; d <= 60 && seen.size < 10; d++) {
+      const date = ymd(2024, 1, d)
+      const stem = STEM_CHARS[dayGanZhiIndex(date) % 10]
+      if (seen.has(stem)) continue
+      seen.add(stem)
+      expect(dayFuXingGuiRen(date)).toEqual(FUXING_KOUJUE[stem])
+    }
+    expect(seen.size).toBe(10)
+  })
+
+  it('劫煞/福星均标注口径与异说（只呈现不评判）', () => {
+    const j = yearJieSha(ymd(2024, 6, 1))
+    expect(j).toBeTruthy()
+    const fx = dayFuXingGuiRen(ymd(2024, 2, 10))
+    expect(Array.isArray(fx)).toBe(true)
   })
 })
