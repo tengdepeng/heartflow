@@ -758,6 +758,31 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   .bar-canvas-controls { display: none; }
   .bar-room { max-width: 96px; }
   .bar-room-name { font-size: var(--hf-f-xs); }
+
+  /* ---- docked 布局优化：两岛作为一个整体居中贴底 ----
+     旧行为：左岛贴左下、右岛贴右下，房间页左岛按钮多（手柄/≡/房间/星盘/侧边入口）
+     就向右挤到中线、心流页又缩回 3 键，各房间宽度/间距不一，观感像错位。
+     新行为：docked 态用 drag 容器把两岛并排整体居中，两岛间距恒定，
+     随房间按钮数自适应整体宽度，始终对称。floating 态保持原样不受影响。
+     ★ 放 1023 而非 639：手机横屏视口宽 914（>639），必须覆盖，否则不生效。 */
+  .floating-nav__drag:not(.is-floating) {
+    position: fixed;
+    left: 50%;
+    bottom: calc(clamp(14px, 2.4vh, 22px) + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: var(--hf-s-sm);
+    max-width: calc(100vw - 16px);
+  }
+  .floating-nav__drag:not(.is-floating) .bar-cluster {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    max-width: none;
+  }
 }
 
 /* 窄屏（手机 <640）：统一 44px 触屏命中区 + safe-area 贴角，两浮岛贴边角避免相撞 */
