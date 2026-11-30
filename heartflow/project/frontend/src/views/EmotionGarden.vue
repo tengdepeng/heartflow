@@ -895,6 +895,11 @@ import {
   sparkPoints,
   baselineTrendLabel,
 } from '../modules/emotion/use-emotion-dynamics'
+import {
+  useEmotionStats,
+  barHeight,
+  segmentHeight,
+} from '../modules/emotion/use-emotion-stats'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -1179,39 +1184,20 @@ onMounted(() => {
 })
 
 // ============================================================
-// 1. 情绪统计概览
+// 1. 情绪统计概览 + 近 7 天趋势（逻辑抽至 modules/emotion/use-emotion-stats.ts）
 // ============================================================
-const todayEmotions = computed(() => {
-  const now = new Date()
-  const y = now.getFullYear()
-  const m = now.getMonth() + 1
-  const d = now.getDate()
-  return garden.records.value.filter(r => {
-    const rd = new Date(r.createdAt)
-    return rd.getFullYear() === y && rd.getMonth() + 1 === m && rd.getDate() === d
-  })
-})
-
-const weekEmotions = computed(() => garden.recent(7))
-
-const mostFrequentType = computed<EmotionType | null>(() => {
-  const counts = garden.counts.value
-  let max = 0
-  let maxType: EmotionType | null = null
-  for (const key of Object.keys(counts)) {
-    const type = key as EmotionType
-    if (counts[type] > max) {
-      max = counts[type]
-      maxType = type
-    }
-  }
-  return maxType
-})
-
-const mostFrequentLabel = computed(() => {
-  if (!mostFrequentType.value) return '—'
-  return EMOTION_FLOWERS[mostFrequentType.value].label
-})
+const {
+  todayEmotions,
+  weekEmotions,
+  mostFrequentLabel,
+  weekAvg,
+  emotionTypes,
+  last7Days,
+} = useEmotionStats(
+  () => garden.records.value,
+  () => garden.counts.value,
+  d => garden.recent(d),
+)
 
 // 跨房间共鸣联动：情绪花房发射 mood 信号（守本地私有，零外发）
 function gardenMoodLabel(): string {
@@ -1239,66 +1225,8 @@ function emitGardenSignal() {
 // 种下 / 删除花朵后，花房气候随之变化，重新发射信号
 watch(() => garden.records.value.length, emitGardenSignal)
 
-const weekAvg = computed(() => {
-  const total = weekEmotions.value.length
-  return total > 0 ? (total / 7).toFixed(1) : '0'
-})
-
 // ============================================================
-// 2. 情绪趋势图（近 7 天）
-// ============================================================
-const emotionTypes: EmotionType[] = ['happy', 'calm', 'sad', 'anxious', 'angry']
-
-const last7Days = computed(() => {
-  const days: {
-    date: string
-    label: string
-    dayName: string
-    total: number
-    typeCounts: Record<string, number>
-  }[] = []
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date()
-    d.setDate(d.getDate() - i)
-    const y = d.getFullYear()
-    const m = d.getMonth() + 1
-    const day = d.getDate()
-    const dateStr = `${y}-${m}-${day}`
-    const dayRecords = garden.records.value.filter(r => {
-      const rd = new Date(r.createdAt)
-      return rd.getFullYear() === y && rd.getMonth() + 1 === m && rd.getDate() === day
-    })
-    const typeCounts: Record<string, number> = {}
-    for (const r of dayRecords) {
-      typeCounts[r.type] = (typeCounts[r.type] || 0) + 1
-    }
-    days.push({
-      date: dateStr,
-      label: `${m}/${day}`,
-      dayName: ['日', '一', '二', '三', '四', '五', '六'][d.getDay()],
-      total: dayRecords.length,
-      typeCounts,
-    })
-  }
-  return days
-})
-
-const MAX_BAR_PX = 120
-const PX_PER_UNIT = 20
-
-function barHeight(total: number): string {
-  const h = Math.min(total * PX_PER_UNIT, MAX_BAR_PX)
-  return h > 0 ? `${Math.max(h, 4)}px` : '2px'
-}
-
-function segmentHeight(total: number, count: number): string {
-  if (total === 0) return '0px'
-  const pct = (count / total) * 100
-  return `${pct}%`
-}
-
-// ============================================================
-// 3. 情绪日历
+// 2/3. 情绪趋势图（近 7 天）+ 日历（逻辑见 use-emotion-stats.ts / 视图内）
 // ============================================================
 const weekDays = ['日', '一', '二', '三', '四', '五', '六']
 const currentYear = ref(new Date().getFullYear())
