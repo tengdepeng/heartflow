@@ -147,4 +147,22 @@ describe('MaterialWorkshop 材质工坊', () => {
     const breadcrumbLinks = wrapper.findAll('.breadcrumb-link')
     expect(breadcrumbLinks.length).toBeGreaterThan(0)
   })
+
+  it('面包屑可回到家与匠庐', async () => {
+    const wrapper = await getWrapper()
+    const breadcrumbLinks = wrapper.findAll('.breadcrumb-link')
+    await breadcrumbLinks[0].trigger('click')
+    await breadcrumbLinks[1].trigger('click')
+    expect(mockEnterRoom).toHaveBeenNthCalledWith(1, 'home-space')
+    expect(mockEnterRoom).toHaveBeenNthCalledWith(2, 'craft')
+  })
+
+  it('显示导入/导出区与两个入口', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.text()).toContain('导入 / 导出')
+    expect(wrapper.text()).toContain('导出当前包')
+    expect(wrapper.text()).toContain('导入风格包')
+    const exportBtn = wrapper.findAll('button').find(b => b.text().includes('导出当前包'))
+    expect(exportBtn).toBeTruthy()
+  })
 })

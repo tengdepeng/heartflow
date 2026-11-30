@@ -52,8 +52,8 @@ describe('TemplateMarket 模板市场', () => {
 
   it('渲染标题', async () => {
     const wrapper = await getWrapper()
-    expect(wrapper.text()).toContain('模板市场')
-    expect(wrapper.text()).toContain('发现和导入模板')
+    expect(wrapper.text()).toContain('本地模板目录')
+    expect(wrapper.text()).toContain('本地模板 · 导入与复用')
   })
 
   it('显示概览卡片', async () => {

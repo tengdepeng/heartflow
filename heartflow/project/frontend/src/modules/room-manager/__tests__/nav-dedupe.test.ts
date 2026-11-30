@@ -23,7 +23,7 @@ const DEDUPED: Record<string, string> = {
   'time-corridor': '时间线枢纽（时间可视化视角）',
   'timeline-index': '时间线枢纽（索引视角）',
   'visualization-studio': '时间线枢纽 / 星盘',
-  'home-replica': '家（骨架占位）',
+  'home-replica': '家（1:1 复刻）',
   'star-map': '经略阁（3D 视图）',
   'automation': '自动化工坊 · 工作流编排（与自律工坊互不相干）',
   'transform-gallery': '成长庭院',

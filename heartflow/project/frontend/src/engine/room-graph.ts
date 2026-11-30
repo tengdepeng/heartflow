@@ -1119,7 +1119,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     id: 'home-replica', path: '/home-replica', name: '家 · 1:1 复刻', icon: '🏠',
     color: '#b89a6a', group: 'world',
     domain: 'outward',
-    description: '家 · 1:1 3D 复刻（骨架占位）· 待设计稿后呈现',
+    description: '家 · 1:1 3D 复刻：WebGL 场景 / manifest 导入导出 / 第一人称漫游 / 11 房间骨架 + 5 个真实模型',
     adjacentTo: ['home-space', 'star-map'],
     isMainPath: false, mainPathOrder: -1, branchFrom: 'home-space',
   },

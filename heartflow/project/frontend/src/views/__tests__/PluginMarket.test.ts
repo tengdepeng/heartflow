@@ -133,7 +133,7 @@ describe('PluginMarket 插件市场', () => {
 
   it('渲染标题', async () => {
     const wrapper = await getWrapper()
-    expect(wrapper.text()).toContain('插件市场')
+    expect(wrapper.text()).toContain('本地插件目录')
     expect(wrapper.text()).toContain('扩展你的殿堂功能')
   })
 
@@ -256,7 +256,7 @@ describe('PluginMarket 插件市场', () => {
     const input = wrapper.find('.pm-search')
     await input.setValue('不存在的插件')
     expect(wrapper.findAll('.pm-community-card').length).toBe(0)
-    expect(wrapper.text()).toContain('没有匹配的市场插件')
+    expect(wrapper.text()).toContain('没有匹配的本地插件')
   })
 
   it('渲染更新管理区块（无市场插件已安装时显示最新提示）', async () => {

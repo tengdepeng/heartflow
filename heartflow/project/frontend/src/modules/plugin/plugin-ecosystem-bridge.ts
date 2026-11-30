@@ -374,7 +374,7 @@ export function usePluginEcosystemBridge() {
   /** 市场健康度 */
   const marketplaceHealth = computed(() => {
     const overview = marketplaceOverview.value
-    if (!overview) return { status: 'inactive' as const, message: '市场数据不可用' }
+    if (!overview) return { status: 'inactive' as const, message: '本地目录数据不可用' }
 
     const updateRatio = overview.totalPlugins > 0
       ? overview.availableUpdates / overview.totalPlugins
@@ -386,7 +386,7 @@ export function usePluginEcosystemBridge() {
         : ('healthy' as const),
       message: updateRatio > 0.3
         ? `有 ${overview.availableUpdates} 个可用更新，建议检查`
-        : '市场状态正常',
+        : '本地目录状态正常',
       availableUpdates: overview.availableUpdates,
       pendingUpdateCount: marketplace.pendingUpdateCount.value,
     }

@@ -32,7 +32,7 @@ describe('外链房 /external', () => {
     const labels = tabs.map((t) => t.text().trim())
     expect(labels[0]).toContain('AI 模型与接口')
     expect(labels[1]).toContain('技能')
-    expect(labels[2]).toContain('云同步')
+    expect(labels[2]).toContain('同步盘（本地快照）')
     expect(labels[3]).toContain('写作提示词')
     expect(labels[4]).toContain('榜单通道')
   })

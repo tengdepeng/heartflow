@@ -2,8 +2,8 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance cm">
     <!-- 统一房间壳层 -->
     <RoomLayout
-      title="组件市场"
-      kicker="可视化组件 · 发现与配置"
+      title="本地组件目录"
+      kicker="可视化组件 · 本地配置"
       data-enter
     >
       <template #meta>
@@ -718,6 +718,6 @@ function saveConfig() {
   .cm-card-actions { flex-direction: column; }
   .cm-card-btn { width: 100%; }
 }
-/* W2 E�cm-overview-label �0.6=4.36 4� � 0.75 */
+/* W2: cm-overview-label alpha 0.6 -> 0.75 for contrast */
 [data-bg="light"] .cm-overview-label { color: rgba(31, 27, 22, 0.75); }
 </style>

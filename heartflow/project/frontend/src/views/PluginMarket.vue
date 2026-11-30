@@ -2,7 +2,7 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance pm">
     <!-- 统一房间壳层 -->
     <RoomLayout
-      title="插件市场"
+      title="本地插件目录"
       kicker="扩展你的殿堂功能"
       data-enter
     >
@@ -212,8 +212,8 @@
           v-model="searchQuery"
           type="search"
           class="pm-search"
-          placeholder="搜索市场插件…"
-          aria-label="搜索市场插件"
+          placeholder="搜索本地插件…"
+          aria-label="搜索本地插件"
         />
         <div class="pm-category-chips" role="group" aria-label="按分类筛选">
           <button
@@ -237,7 +237,7 @@
         </div>
       </div>
 
-      <EmptyState v-if="availablePlugins.length === 0" icon="🔍" title="没有匹配的市场插件" hint="试试更换关键词或切换分类" :glow="false" cta-label="" />
+      <EmptyState v-if="availablePlugins.length === 0" icon="🔍" title="没有匹配的本地插件" hint="试试更换关键词或切换分类" :glow="false" cta-label="" />
       <div v-else class="pm-plugin-grid hf-room-grid--wide">
         <div
           v-for="plugin in availablePlugins"

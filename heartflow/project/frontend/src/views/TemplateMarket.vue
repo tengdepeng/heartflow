@@ -2,8 +2,8 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance tm">
     <!-- 统一房间壳层 -->
     <RoomLayout
-      title="模板市场"
-      kicker="发现和导入模板"
+      title="本地模板目录"
+      kicker="本地模板 · 导入与复用"
       data-enter
     >
       <template #meta>

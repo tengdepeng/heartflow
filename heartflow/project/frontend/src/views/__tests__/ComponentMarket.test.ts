@@ -61,7 +61,7 @@ describe('ComponentMarket 组件市场视图', () => {
 
   it('渲染标题和描述', async () => {
     const wrapper = await mountView()
-    expect(wrapper.text()).toContain('组件市场')
+    expect(wrapper.text()).toContain('本地组件目录')
     expect(wrapper.text()).toContain('可视化组件')
   })
 

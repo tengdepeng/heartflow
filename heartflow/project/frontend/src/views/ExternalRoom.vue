@@ -37,7 +37,7 @@ function select(id: SectionId): void {
 const SECTIONS: ReadonlyArray<{ id: SectionId; label: string; ready: boolean }> = [
   { id: 'ai', label: 'AI 模型与接口', ready: true },
   { id: 'skill', label: '技能 Skill', ready: true },
-  { id: 'sync', label: '云同步', ready: true },
+  { id: 'sync', label: '同步盘（本地快照）', ready: true },
   { id: 'prompt', label: '写作提示词', ready: true },
   { id: 'rank', label: '榜单通道', ready: true },
 ]
