@@ -341,6 +341,7 @@ import { applyBrandIconToWindow } from './modules/customization/applyWindowIcon'
 import { useRuntimeState } from './resonance/bridges/runtime'
 import { useAppBreathSim } from './composables/useAppBreathSim'
 import { useAppRouteProgress } from './composables/useAppRouteProgress'
+import { useAppSidebarDrag } from './composables/useAppSidebarDrag'
 import { usePlugin } from './resonance/bridges/plugin'
 import { registerCorePluginRooms, syncPluginRooms } from './modules/plugin/room-registrar'
 import CanvasRoom from './modules/canvas/CanvasRoom.vue'
@@ -646,294 +647,27 @@ const shellStyle = computed<Record<string, string>>(() => {
 //  - 显示后全局无操作超时 → sidebarAutoHidden=true → 吸附最近边框滑出并完全隐藏
 //  - 对侧栏操作（pointerdown / 全局活动）→ pokeSidebar() 唤醒 → 在原位置出现
 const navBarEl = ref<HTMLElement | null>(null)
-const sidebarDragging = ref(false)
-const dragPos = ref<{ x: number; y: number } | null>(null)
-let dragStart: { sx: number; sy: number; ox: number; oy: number } | null = null
-
-/** 浮动定位：
- *  - 拖动中：内联 left/top 跟随指针（禁过渡）
- *  - 常态（有自由位置）：内联 left/top 停在任意位置
- *  - 从未拖动/已吸附（pos 为 null）：交 CSS float-edge-* 类定位（严丝合缝贴边）
- *  - 隐藏态（用户 ≡ 收起 或 无操作超时）：就近滑出 + 完全淡出 */
-const navBarFloatStyle = computed((): Record<string, string> => {
-  if (sidebarDragging.value && dragPos.value) {
-    return {
-      left: `${dragPos.value.x}px`,
-      top: `${dragPos.value.y}px`,
-      right: 'auto',
-      bottom: 'auto',
-      transition: 'none',
-    }
-  }
-  // 平板/移动端：侧栏由 CSS 媒体查询实现为覆盖抽屉；内联 transform 必须留空，
-  // 否则桌面浮动居中/隐藏位移会覆盖掉抽屉的 translateX(0/-110%)。
-  if (isMobileOrTablet.value) {
-    const hidden = sidebarCollapsed.value || appearance.value === 'hidden'
-    return {
-      opacity: hidden ? '0' : '1',
-      pointerEvents: hidden ? 'none' : 'auto',
-      transition: 'transform calc(var(--hf-motion-xl) + calc(var(--hf-motion-xs) - 50ms)) ease, opacity calc(var(--hf-motion-xl) + calc(var(--hf-motion-xs) - 50ms)) ease',
-    }
-  }
-  // 常态定位（先算好，隐藏时在其上叠加滑出，不重设 left/top 以免破坏吸附居中）
-  let normal: Record<string, string>
-  if (sidebarFloatPos.value) {
-    // 有自由坐标：内联 left/top 停任意位置。
-    // 关键：覆盖 float-edge-left/right 类的 top:50%+translateY(-50%) 居中，
-    // 以及 float-edge-top/bottom 的 left:50%+translateX(-50%) 居中，
-    // 否则单边吸附时用户拖动的自由轴会被 CSS 强制拉回居中（「归位中间」的根源）。
-    normal = {
-      left: `${sidebarFloatPos.value.x}px`,
-      top: `${sidebarFloatPos.value.y}px`,
-      right: 'auto',
-      bottom: 'auto',
-      transform: 'none',
-    }
-  } else {
-    // pos 为 null（吸附态或从未拖动）：交给 CSS float-edge-* 类定位（严丝合缝贴边）
-    normal = {}
-  }
-  const edge = sidebarFloatEdge.value || 'left'
-  // 各吸附边的「滑出」位移（与 CSS .nav-bar.float-edge-*.collapsed 合并居中偏移一致），
-  // 以及「显示」位移（与 CSS .nav-bar.float-edge-* 居中偏移一致）。
-  // 用查表而非运行时拼字符串，确保与 CSS 完全对齐、不出错。
-  const slideOut: Record<string, string> = {
-    left: 'translate(-110%, -50%)',
-    right: 'translate(110%, -50%)',
-    top: 'translate(-50%, -110%)',
-    bottom: 'translate(-50%, 110%)',
-    tl: 'translate(-110%, -110%)',
-    tr: 'translate(110%, -110%)',
-    bl: 'translate(-110%, 110%)',
-    br: 'translate(110%, 110%)',
-    free: 'translateX(-110%)',
-  }
-  const showAt: Record<string, string> = {
-    left: 'translateY(-50%)',
-    right: 'translateY(-50%)',
-    top: 'translateX(-50%)',
-    bottom: 'translateX(-50%)',
-    tl: 'none',
-    tr: 'none',
-    bl: 'none',
-    br: 'none',
-    free: 'none',
-  }
-  // 隐藏态（用户主动收起 sidebarCollapsed 或 无操作超时 appearance==='hidden'）：就近滑出 + 完全淡出。
-  // 内联收起 transform 必须覆盖 CSS .nav-bar.float-edge-*.collapsed 类（内联优先级高于类），
-  // 否则用户点 ≡ 收起侧栏时显示态内联 transform 会盖掉收起位移，侧栏收不起来。
-  if (sidebarCollapsed.value || appearance.value === 'hidden') {
-    return {
-      ...normal,
-      transform: slideOut[edge] ?? 'translateX(-110%)',
-      opacity: '0',
-      pointerEvents: 'none',
-      transition: 'transform var(--hf-motion-2xl) ease, opacity var(--hf-motion-2xl) ease',
-    }
-  }
-  // 显示态【必须】携带与 CSS float-edge-* 一致的居中 transform + opacity/pe/transition 内联值。
-  // 否则「隐藏内联 → 显示回退 CSS 类」会因内联 transform 被移除而触发过渡冻结
-  // （transition 卡在 0% 不前进），表现为点 ≡ 后侧栏逻辑已展开却仍停在屏外/透明，
-  // 房间链接落在屏外 → 点击不跳转。两条内联 transform 互切，过渡稳定可靠。
-  return {
-    ...normal,
-    // 关键：有自由坐标时 normal.top 已是精确像素值，必须用 normal.transform（'none'）；
-    // 若叠加 showAt[edge] 的 translateY(-50%)（left/right 居中值），侧栏会整体上移半个身位，
-    // 拖放贴边后只剩上半截可见（真机实测 rect.y=-256 / 高544）。
-    // 仅当无坐标（pos=null、完全交 CSS float-edge-* 定位）时才需要 showAt 与 CSS 居中值对齐，
-    // 保障「隐藏内联 → 显示」两态均有内联 transform、不触发过渡冻结。
-    transform: sidebarFloatPos.value ? (normal.transform ?? 'none') : (showAt[edge] ?? 'none'),
-    opacity: '1',
-    pointerEvents: 'auto',
-    transition: 'transform var(--hf-motion-2xl) ease, opacity var(--hf-motion-2xl) ease',
-  }
+// 悬浮侧栏拖动 + 松手吸附 + 定位样式（原内联实现 → composable，逻辑零变化）
+// isCompact / appearance 在下方断点块才定义，故以 getter 注入惰性求值，避免 TDZ。
+const {
+  sidebarDragging,
+  navBarFloatStyle,
+  onNavBarPointerDown,
+  sidebarEdgeActive,
+  setSidebarEdge,
+  setSidebarFree,
+  resetSidebarPos,
+} = useAppSidebarDrag(navBarEl, {
+  isCollapsed: () => sidebarCollapsed.value,
+  isCompact: () => isMobileOrTablet.value,
+  appearance: () => appearance.value,
+  floatEdge: () => sidebarFloatEdge.value,
+  floatPos: () => sidebarFloatPos.value,
+  setFloatEdge: setSidebarFloatEdge,
+  setFloatPos: setSidebarFloatPos,
+  pokeSidebar,
 })
 
-let pendingDragTimer: number | null = null
-let pendingDragStart: { x: number; y: number } | null = null
-
-function onNavBarPointerDown(e: PointerEvent): void {
-  if (sidebarCollapsed.value) return // 用户主动收起态不拖
-  const t = e.target as HTMLElement
-  // 房间列表（.nav-scroll）整体可抓来拖动侧栏；仅链接/按钮/输入/抽屉关闭钮不触发拖动
-  // （房间项自身的「长按重排」由 NavTreeNode 接管，重排进行中 onDragMove 会放弃侧栏拖动）
-  // 文字容器（品牌标题 .brand-text、分组头标签 .nav-group-head）有自己的点击语义
-  // （跳房 / 展开分组），不可作为侧栏拖柄，否则「点文字就拖整条侧栏」；
-  // 仅品牌图标（.brand-emblem）、列表空白区可拖。
-  if (t.closest('a, button, input, textarea, .nav-drawer-close, .brand-text, .nav-group-head')) return
-  // 桌面鼠标：按下即拖（与桌面一致）；触摸：长按 350ms 才进拖动，
-  // 先滑动=滚动房间列表，按住再拖=移动侧栏，避免手势冲突抢占列表触摸滑动。
-  if (e.pointerType === 'touch') {
-    pendingDragStart = { x: e.clientX, y: e.clientY }
-    const onEarlyMove = (me: PointerEvent) => {
-      if (pendingDragStart && Math.hypot(me.clientX - pendingDragStart.x, me.clientY - pendingDragStart.y) > 10) {
-        cleanupPendingDrag()
-      }
-    }
-    const onEarlyUp = () => cleanupPendingDrag()
-    pendingDragTimer = window.setTimeout(() => {
-      window.removeEventListener('pointermove', onEarlyMove)
-      window.removeEventListener('pointerup', onEarlyUp)
-      pendingDragTimer = null
-      pendingDragStart = null
-      beginSidebarDrag(e)
-    }, 350)
-    window.addEventListener('pointermove', onEarlyMove)
-    window.addEventListener('pointerup', onEarlyUp, { once: true })
-    return
-  }
-  beginSidebarDrag(e)
-}
-
-// ---- 侧边栏显式位置按键（贴左 / 贴右 / 自由 / 复位）----
-// 盘活已存在但无 UI 入口的 setSidebarFloatEdge：拖拽松手会自动写该状态，
-// 但用户此前只能靠拖，无一键切换。按钮为原生 <button>，已被 onNavBarPointerDown
-// 守卫排除，不会误触发侧栏拖动。
-function sidebarEdgeActive(edge: string): boolean {
-  return sidebarFloatEdge.value === edge
-}
-function setSidebarEdge(edge: string): void {
-  setSidebarFloatEdge(edge)
-  setSidebarFloatPos(null)
-}
-function setSidebarFree(): void {
-  // 进入自由态：把当前屏幕位置固化为自由坐标，侧栏停在原地、随后可拖到任意处
-  const el = navBarEl.value
-  if (el) {
-    const r = el.getBoundingClientRect()
-    setSidebarFloatPos({ x: Math.round(r.left), y: Math.round(r.top) })
-  }
-  setSidebarFloatEdge('free')
-}
-function resetSidebarPos(): void {
-  // 复位：回到默认左侧吸附、清除自由坐标
-  setSidebarFloatEdge('left')
-  setSidebarFloatPos(null)
-}
-
-function cleanupPendingDrag(): void {
-  if (pendingDragTimer !== null) {
-    clearTimeout(pendingDragTimer)
-    pendingDragTimer = null
-  }
-  pendingDragStart = null
-}
-
-function beginSidebarDrag(e: PointerEvent): void {
-  // 对侧栏操作（点按/拖拽）→ pokeSidebar 唤醒无操作隐藏，侧栏立即在
-  // 「原位置」（sidebarFloatPos 拖动位置）出现、不回边框隐藏，随后可拖。
-  pokeSidebar()
-  const el = navBarEl.value
-  if (!el) return
-  const rect = el.getBoundingClientRect()
-  dragStart = { sx: e.clientX, sy: e.clientY, ox: rect.left, oy: rect.top }
-  dragPos.value = { x: rect.left, y: rect.top }
-  sidebarDragging.value = true
-  try { el.setPointerCapture(e.pointerId) } catch { /* noop */ }
-  window.addEventListener('pointermove', onDragMove)
-  window.addEventListener('pointerup', onDragEnd)
-  e.preventDefault()
-}
-
-function onDragMove(e: PointerEvent): void {
-  // 房间重排进行中：放弃侧栏拖动，避免「既移侧栏又重排」的手势冲突
-  if (navReorder.active) {
-    cancelSidebarDrag()
-    return
-  }
-  if (!dragStart || !navBarEl.value) return
-  const rect = navBarEl.value.getBoundingClientRect()
-  let nx = dragStart.ox + (e.clientX - dragStart.sx)
-  let ny = dragStart.oy + (e.clientY - dragStart.sy)
-  // 钳制：横向保证侧栏至少有一个 keep 区域留在视口内；
-  // 纵向允许侧栏向上溢出（top 可为负，避免比视口高的侧栏底部永远误触吸附），
-  // 但不允许向下溢出超过 keep（保证底部可抓取）。
-  // 配合「≤24px 才吸附」的判定：自由放置中部时顶/底都不进阈值 → 停任意位置，不再退化贴边。
-  const keep = 48
-  nx = Math.max(-(rect.width - keep), Math.min(nx, window.innerWidth - keep))
-  ny = Math.max(-(rect.height - keep), Math.min(ny, window.innerHeight - keep))
-  dragPos.value = { x: nx, y: ny }
-}
-
-function cancelSidebarDrag(): void {
-  window.removeEventListener('pointermove', onDragMove)
-  window.removeEventListener('pointerup', onDragEnd)
-  sidebarDragging.value = false
-  dragStart = null
-  dragPos.value = null
-}
-
-function onDragEnd(): void {
-  window.removeEventListener('pointermove', onDragMove)
-  window.removeEventListener('pointerup', onDragEnd)
-  const el = navBarEl.value
-  const pos = dragPos.value // 指针跟手的真实坐标（不受 CSS 类污染）
-  sidebarDragging.value = false
-  dragStart = null
-  dragPos.value = null
-  if (!el || !pos) return
-  const rect = el.getBoundingClientRect()
-  const vw = window.innerWidth
-  const vh = window.innerHeight
-  // 关键：吸附判定基于「拖动末帧跟手坐标 pos」而非 getBoundingClientRect()——
-  // 后者在松手瞬间仍挂着旧 float-edge-* 类（如 left:0/top:50%），会读出被 CSS 拉偏的位置，
-  // 导致「一松手自动回缩左上角」。pos 是纯指针位置，干净可靠。
-  const left = pos.x
-  const top = pos.y
-  const right = left + rect.width
-  const bottom = top + rect.height
-  // 四边各自到视口对应边的真实距离（基于指针跟手坐标 pos，不受 CSS 类污染）
-  const distLeft = left
-  const distRight = vw - right
-  const distTop = top
-  const distBottom = vh - bottom
-  // 窄屏（手机/平板）：保持覆盖抽屉模型。松手吸附到最近水平边（左/右）并清除自由浮动坐标，
-  // 使抽屉收起（translateX(-110%)）仍可正常隐藏，避免拖动后变浮动面板卡死无法收起。
-  if (isMobileOrTablet.value) {
-    setSidebarFloatEdge(distLeft <= distRight ? 'left' : 'right')
-    setSidebarFloatPos(null)
-    return
-  }
-  // 吸附阈值：窗体任意边距视口该边 ≤ 24px 即判定为「贴该边」。
-  // 但当侧栏在该方向尺寸 ≥ 视口尺寸时，该方向无法自由放置（必然溢出），
-  // 此时不吸附该方向，避免「侧栏太高 → 底部永远进阈值 → 拖到中部也强制贴边」的退化。
-  // 这样矮视口下垂直方向自由拖、仅水平吸附；宽视口下四角/单边均正常工作。
-  const SNAP = 24
-  const vTooShort = rect.height >= vh - SNAP * 2 // 垂直空间不足以自由放置
-  const hTooShort = rect.width >= vw - SNAP * 2 // 水平空间不足以自由放置
-  const snapL = !hTooShort && distLeft <= SNAP
-  const snapR = !hTooShort && distRight <= SNAP
-  const snapT = !vTooShort && distTop <= SNAP
-  const snapB = !vTooShort && distBottom <= SNAP
-  const hEdge = snapL ? 'left' : snapR ? 'right' : '' // 水平贴边（左/右）
-  const vEdge = snapT ? 'top' : snapB ? 'bottom' : ''   // 垂直贴边（上/下）
-  const edge =
-    hEdge && vEdge ? `${vEdge.charAt(0)}${hEdge.charAt(0)}` : // 角落：tl / tr / bl / br（垂直边首字母+水平边首字母）
-    hEdge ? hEdge :                                            // 仅水平贴边：left / right（y 自由）
-    vEdge ? vEdge :                                            // 仅垂直贴边：top / bottom（x 自由）
-    'free'                                                     // 都不贴：自由放置任意位置
-  setSidebarFloatEdge(edge)
-  // 落档决策 + 坐标存储：
-  //  - 四角（hEdge && vEdge）：交 CSS float-edge-tl/tr/bl/br 严丝合缝贴角，清坐标。
-  //  - 仅单边（左/右/顶/底）：保留用户拖动的「自由轴」坐标（贴左时 y 自由、贴顶时 x 自由），
-  //    只把吸附轴钉到视口边（left=0 / right=0 / top=0 / bottom=0），绝不用 CSS 居中覆盖用户位置。
-  //  - 都不贴（free）：存完整坐标，任意位置停。
-  if (hEdge && vEdge) {
-    // 四角：完全交 CSS 定位
-    setSidebarFloatPos(null)
-  } else if (hEdge) {
-    // 仅贴左/右：y 保留用户拖动位置（自由），x 钉到边
-    const x = hEdge === 'left' ? 0 : vw - rect.width
-    setSidebarFloatPos({ x: Math.round(x), y: Math.round(top) })
-  } else if (vEdge) {
-    // 仅贴顶/底：x 保留用户拖动位置（自由），y 钉到边
-    const y = vEdge === 'top' ? 0 : vh - rect.height
-    setSidebarFloatPos({ x: Math.round(left), y: Math.round(y) })
-  } else {
-    // free：完整坐标任意停
-    setSidebarFloatPos({ x: Math.round(left), y: Math.round(top) })
-  }
-}
 const breathingRef = ref<InstanceType<typeof BreathingLayer> | null>(null)
 // 路由顶部加载条实例（接线孤儿 RouteProgress：组件已完工但此前从未挂载）
 const routeProgressRef = ref<InstanceType<typeof RouteProgress> | null>(null)
