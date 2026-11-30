@@ -501,6 +501,7 @@ import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journa
 import { groupAnchorsByDate, formatGroupTitle } from '../modules/anchor/daily-anchor-date'
 import { useDailyAnchorVisuals } from '../modules/anchor/use-daily-anchor-visuals'
 import { useDailyAnchorRelated } from '../modules/anchor/use-daily-anchor-related'
+import { useDailyAnchorOverview } from '../modules/anchor/use-daily-anchor-overview'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -682,35 +683,20 @@ function anchorAll(priority: Anchor['priority']) { anchor.placeAllFromPool(prior
 function placePoolItem(id: string, priority: Anchor['priority']) { anchor.placeFromPool(id, priority) }
 function priorityLabel(priority: Anchor['priority']) { return PRIORITY_LABELS[priority] }
 const now = useNow()
-const todayLabel = computed(() => { const d = now.value; const w = ['日', '一', '二', '三', '四', '五', '六']; return `${d.getMonth() + 1}月${d.getDate()}日·星期${w[d.getDay()]}` })
-const pendingCount = computed(() => pending.value.length)
-const currentStreak = computed(() => {
-  const all = anchor.anchors ? anchor.anchors.value : []
-  return anchorReview.getStreakStats(all).currentStreak
-})
 const quickPresets = ['给妈妈打电话', '整理今天的第一件事', '出门前带上水杯', '把一件暂放的事放回池子']
-const scalePeriodLabel = computed(() => scale.value === 'day' ? '今天' : scale.value === 'week' ? '本周' : scale.value === 'month' ? '本月' : '今年')
-const scaleSectionLabel = computed(() => scale.value === 'day' ? '停留中的锚点' : `${scalePeriodLabel.value}停留中的锚点`)
-const scaleDoneLabel = computed(() => scale.value === 'day' ? '已安放' : `${scalePeriodLabel.value}已安放`)
-const overviewCards = computed(() => [
-  {
-    label: '池中念头',
-    value: `${poolItems.value.length} 项`,
-    note: poolItems.value[0]?.text ?? '先倒进池子，再决定要不要安放到今天',
-  },
-  {
-    label: `${scalePeriodLabel.value}待锚`,
-    value: `${pending.value.length} 项`,
-    note: pending.value[0]?.text ?? '现在还很空，可以慢慢放下',
-  },
-  {
-    label: `${scalePeriodLabel.value}已锚定`,
-    value: `${done.value.length} 项`,
-    note: done.value[0]?.text ?? '安放后会沉进今天的时间线',
-  },
-])
-function doneTime(iso?: string): string { if (!iso) return ''; const d = new Date(iso); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` }
-function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso); return time ? `${time} 完成` : '已完成' }
+
+// ---- 顶部概览 / 尺度标签 / 完成时刻（→ composable，逻辑零变化） ----
+const {
+  todayLabel,
+  pendingCount,
+  currentStreak,
+  scalePeriodLabel,
+  scaleSectionLabel,
+  scaleDoneLabel,
+  overviewCards,
+  doneTime,
+  groupedDoneTimeLabel,
+} = useDailyAnchorOverview(anchor, anchorReview, scale, now, poolItems, pending, done)
 </script>
 
 <style scoped>
