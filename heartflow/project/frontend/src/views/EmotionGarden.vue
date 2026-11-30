@@ -868,8 +868,6 @@ import {
   detectThinkingTraps,
   reframePrompts,
   suggestCoping,
-  buildFirstAid,
-  isLowMood,
   collectDayFactors,
   collectDayFactorsFromModules,
   buildYearPixels,
@@ -884,11 +882,10 @@ import {
   BODY_SENSATION_PRESETS,
   emotionBodyMatrix,
   CORE_TYPES,
-  // INCR-557：温和状态自评（非诊断，必挂安全岛）
+  // INCR-557：温和状态自评题目（非诊断，必挂安全岛）
   SELF_CHECK_ITEMS,
-  scoreSelfCheck,
 } from '../modules/emotion'
-import type { FirstAid, ThinkingTrap, SelfCheckResult } from '../modules/emotion'
+import type { ThinkingTrap } from '../modules/emotion'
 import { useGreenhouseEnvironment } from '../modules/emotion/use-greenhouse-environment'
 import {
   useEmotionDynamics,
@@ -901,6 +898,7 @@ import {
   segmentHeight,
 } from '../modules/emotion/use-emotion-stats'
 import { useEmotionCalendar } from '../modules/emotion/use-emotion-calendar'
+import { useEmotionFirstAidSelfCheck } from '../modules/emotion/use-emotion-first-aid-self-check'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -994,37 +992,19 @@ const thinkingReframes = ref<string[]>([])
 // INCR-555：舒缓策略卡（按当前所选情绪 + 强度）
 const copingSuggestions = computed(() => suggestCoping(selectedType.value, selectedIntensity.value))
 
-// INCR-556：低情绪急救包（复用安全岛光路语义，不弹窗不推送）
-const firstAidDeps = {
-  happyBoxItems: ['一段想重温的旧照片', '一首让自己放松的歌', '一句写给自己的话'],
-  soundscapes: [
-    { id: 'rain', name: '雨声' },
-    { id: 'wave', name: '海浪' },
-    { id: 'white', name: '白噪音' },
-  ],
-  sanctuaryRoute: 'sanctuary',
-  sanctuaryLabel: '安全岛',
-}
-const firstAid = computed<FirstAid | null>(() =>
-  isLowMood(selectedType.value, selectedIntensity.value) ? buildFirstAid(selectedType.value, firstAidDeps) : null,
+// INCR-556/557：低情绪急救包 + 温和自评（逻辑抽至 modules/emotion/use-emotion-first-aid-self-check.ts）
+const {
+  firstAid,
+  selfCheckOpen,
+  selfCheckAnswers,
+  selfCheckResult,
+  openSelfCheck,
+  submitSelfCheck,
+  resetSelfCheck,
+} = useEmotionFirstAidSelfCheck(
+  () => selectedType.value,
+  () => selectedIntensity.value,
 )
-
-// INCR-557：温和状态自评（非诊断，必挂安全岛入口）
-const selfCheckOpen = ref(false)
-const selfCheckAnswers = ref<Record<string, number>>({})
-const selfCheckResult = ref<SelfCheckResult | null>(null)
-function openSelfCheck() {
-  selfCheckAnswers.value = {}
-  selfCheckResult.value = null
-  selfCheckOpen.value = true
-}
-function submitSelfCheck() {
-  selfCheckResult.value = scoreSelfCheck(selfCheckAnswers.value)
-}
-function resetSelfCheck() {
-  selfCheckAnswers.value = {}
-  selfCheckResult.value = null
-}
 
 // INCR-551：活动↔情绪关联（基于全部记录只读聚合）
 const activityStats = computed(() => activityMoodStats(garden.records.value))
