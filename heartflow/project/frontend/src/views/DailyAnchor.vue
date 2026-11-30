@@ -497,6 +497,7 @@ import { useAnchor, useAnchorReview, useAnchorBatch, REVIEW_PERIOD_META, BATCH_O
 import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor'
 import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
 import { useAnchorJournals } from '../modules/anchor/anchor-journals'
+import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -648,90 +649,17 @@ function heatStyle(count: number): Record<string, string> {
   return { background: bg, color }
 }
 
-// ---- 批量管理 ----
-const batchMode = ref(false)
-const batchTagInput = ref('')
-const batchCategoryInput = ref('')
-const batchConfirmDelete = ref(false)
-const batchResult = ref<{ success: boolean; successCount: number; failureCount: number; errors: string[] } | null>(null)
-
-const selectedCount = computed(() => anchorBatch.getSelectionCount())
-
-function toggleBatchMode() {
-  batchMode.value = !batchMode.value
-  if (!batchMode.value) {
-    anchorBatch.clearSelection()
-    batchResult.value = null
-    batchConfirmDelete.value = false
-  }
-}
-
-function executeBatch(op: BatchOperationType) {
-  batchResult.value = null
-  batchConfirmDelete.value = false
-  const ids = [...anchorBatch.selection.value.selectedIds]
-  if (ids.length === 0) return
-
-  const allAnchors = anchor.anchors ? anchor.anchors.value : []
-  let result: ReturnType<typeof anchorBatch.batchComplete> | undefined
-
-  switch (op) {
-    case 'complete':
-      result = anchorBatch.batchComplete(allAnchors, ids, (id) => { anchor.markDone(id); return true })
-      break
-    case 'postpone':
-      result = anchorBatch.batchPostpone(allAnchors, ids, (id) => anchor.postponeToTomorrow(id))
-      break
-    case 'setPriority':
-      result = anchorBatch.batchSetPriority(allAnchors, ids, 'must', (id, pri) => anchor.setPriority(id, pri))
-      break
-    case 'addTag':
-      if (batchTagInput.value.trim()) {
-        result = anchorBatch.batchAddTag(allAnchors, ids, batchTagInput.value.trim(), (id, tag) => anchor.addTag(id, tag))
-        batchTagInput.value = ''
-      }
-      break
-    case 'removeTag':
-      if (batchTagInput.value.trim()) {
-        result = anchorBatch.batchRemoveTag(allAnchors, ids, batchTagInput.value.trim(), (id, tag) => anchor.removeTag(id, tag))
-        batchTagInput.value = ''
-      }
-      break
-    case 'setCategory':
-      if (batchCategoryInput.value.trim()) {
-        result = anchorBatch.batchSetCategory(allAnchors, ids, batchCategoryInput.value.trim(), (id, updates) => anchor.update(id, updates))
-        batchCategoryInput.value = ''
-      }
-      break
-    case 'moveToPool':
-      result = anchorBatch.batchMoveToPool(allAnchors, ids, (id) => anchor.returnToPool(id))
-      break
-    case 'placeFromPool':
-      result = anchorBatch.batchPlaceFromPool(allAnchors, ids, 'can', (id, pri) => anchor.placeFromPool(id, pri))
-      break
-    case 'delete':
-      if (!batchConfirmDelete.value) {
-        batchConfirmDelete.value = true
-        return
-      }
-      result = anchorBatch.batchDelete(allAnchors, ids, (id) => anchor.remove(id), 'confirmed')
-      batchConfirmDelete.value = false
-      break
-    case 'duplicate':
-      result = anchorBatch.batchDuplicate(allAnchors, ids, (text, pri, extra) => anchor.addRaw(text, pri, extra))
-      break
-  }
-
-  if (result) {
-    batchResult.value = {
-      success: result.success,
-      successCount: result.successCount,
-      failureCount: result.failureCount,
-      errors: result.errors,
-    }
-    anchorBatch.clearSelection()
-  }
-}
+// ---- 批量管理（原内联状态机 → composable，逻辑零变化） ----
+const {
+  batchMode,
+  batchTagInput,
+  batchCategoryInput,
+  batchConfirmDelete,
+  batchResult,
+  selectedCount,
+  toggleBatchMode,
+  executeBatch,
+} = useDailyAnchorBatch(anchor, anchorBatch)
 
 // ---- 手札日记（Journal） ----
 const journalStore = useAnchorJournals()
