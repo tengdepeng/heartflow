@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "node --max-old-space-size=6144 node_modules/vue-tsc/bin/vue-tsc.js --noEmit",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -29,7 +30,7 @@
     "check:perf-flash": "node scripts/audit/check-perf-flash.mjs",
     "check:tile-lite": "node scripts/audit/check-tile-lite.mjs",
     "check:apk-assets": "python scripts/android/check-apk-assets.py",
-    "guard": "vue-tsc --noEmit && eslint . --quiet && node scripts/gates/check-circular-deps.mjs && node scripts/gates/check-room-wiring.mjs && node scripts/gates/check-no-bare-utcdates.mjs && node scripts/gates/check-constitution-targets.mjs && node scripts/gates/check-doc-sql-executable.mjs && node audit/model_check.mjs && vitest run --no-file-parallelism && vite build --outDir node_modules/.hf-guard-dist",
+    "guard": "npm run typecheck && eslint . --quiet && node scripts/gates/check-circular-deps.mjs && node scripts/gates/check-room-wiring.mjs && node scripts/gates/check-no-bare-utcdates.mjs && node scripts/gates/check-constitution-targets.mjs && node scripts/gates/check-doc-sql-executable.mjs && node audit/model_check.mjs && vitest run --no-file-parallelism && vite build --outDir node_modules/.hf-guard-dist",
     "tauri": "cd ../ && tauri",
     "tauri:dev": "node ../scripts/tauri-dev.mjs",
     "tauri:build": "cd ../ && tauri build"
