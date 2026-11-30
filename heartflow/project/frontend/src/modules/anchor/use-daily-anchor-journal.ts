@@ -1,0 +1,95 @@
+import { ref, computed } from 'vue'
+import type { useAnchor } from './index'
+import type { Anchor } from './types'
+import { useAnchorJournals } from './anchor-journals'
+
+type TAnchorApi = ReturnType<typeof useAnchor>
+type TJournalStore = ReturnType<typeof useAnchorJournals>
+
+/**
+ * 每日锚点页「手札日记」交互状态机。从 DailyAnchor.vue 逐字迁移，零行为变化。
+ * anchor 为模块级单例由视图注入；relatedAnchorId / scopedAnchors 传 getter，
+ * 避开视图后置声明带来的 TDZ，并保留原 computed 的惰性求值语义。
+ */
+export function useDailyAnchorJournal(
+  anchor: TAnchorApi,
+  relatedAnchorId: () => string | null,
+  scopedAnchors: () => Anchor[],
+  journalStore: TJournalStore = useAnchorJournals(),
+) {
+  const journals = journalStore.items
+  journalStore.load()
+  const selectedJournalAnchorId = ref<string | null>(null)
+  const journalDraft = ref('')
+  const journalSavedHint = ref('')
+
+  const activeJournalAnchorText = computed(() => {
+    if (!selectedJournalAnchorId.value) return ''
+    const a = scopedAnchors().find(an => an.id === selectedJournalAnchorId.value)
+    return a ? a.text : ''
+  })
+
+  const relatedAnchorText = computed(() => {
+    if (!relatedAnchorId()) return ''
+    const a = anchor.allAnchors.value.find(an => an.id === relatedAnchorId())
+    return a ? a.text : ''
+  })
+
+  function toggleJournal(anchorId: string) {
+    if (selectedJournalAnchorId.value === anchorId) {
+      selectedJournalAnchorId.value = null
+      return
+    }
+    selectedJournalAnchorId.value = anchorId
+    const existing = journals.value.find(j => j.anchorId === anchorId)
+    journalDraft.value = existing ? existing.content : ''
+    journalSavedHint.value = ''
+  }
+
+  function saveJournal() {
+    if (!selectedJournalAnchorId.value) return
+    const idx = journals.value.findIndex(j => j.anchorId === selectedJournalAnchorId.value)
+    if (idx >= 0) {
+      journals.value[idx]!.content = journalDraft.value
+      journals.value[idx]!.updatedAt = new Date().toISOString()
+    } else {
+      journals.value.push({
+        anchorId: selectedJournalAnchorId.value,
+        content: journalDraft.value,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+    }
+    journalStore.save()
+    journalSavedHint.value = '已保存'
+    setTimeout(() => { journalSavedHint.value = '' }, 2000)
+  }
+
+  // 照片日记 → 手札回流：写入该日锚点手札，附照片引用
+  function onSendPhotoToJournal(payload: { date: string; index: number }) {
+    const { date, index } = payload
+    const anchorId = anchor.allAnchors.value.find(a => a.targetDate === date)?.id
+    if (!anchorId) return // 该日尚无锚点，不强行写入
+    const now = new Date().toISOString()
+    journals.value.push({
+      anchorId,
+      content: `📷 照片手札 · ${date} · 第 ${index + 1} 张`,
+      photoRef: [{ date, index }],
+      createdAt: now,
+      updatedAt: now,
+    })
+    journalStore.save()
+  }
+
+  return {
+    journals,
+    selectedJournalAnchorId,
+    journalDraft,
+    journalSavedHint,
+    activeJournalAnchorText,
+    relatedAnchorText,
+    toggleJournal,
+    saveJournal,
+    onSendPhotoToJournal,
+  }
+}

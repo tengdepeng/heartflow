@@ -496,8 +496,8 @@ import { useNow } from '../utils/clock'
 import { useAnchor, useAnchorReview, useAnchorBatch, REVIEW_PERIOD_META, BATCH_OPERATION_LABELS, BATCH_OPERATION_ICONS } from '../modules/anchor'
 import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor'
 import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
-import { useAnchorJournals } from '../modules/anchor/anchor-journals'
 import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
+import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journal'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -661,73 +661,22 @@ const {
   executeBatch,
 } = useDailyAnchorBatch(anchor, anchorBatch)
 
-// ---- 手札日记（Journal） ----
-const journalStore = useAnchorJournals()
-const journals = journalStore.items
-journalStore.load()
-const selectedJournalAnchorId = ref<string | null>(null)
-const journalDraft = ref('')
-const journalSavedHint = ref('')
-
-// activeJournal computed removed - unused
-
-const activeJournalAnchorText = computed(() => {
-  if (!selectedJournalAnchorId.value) return ''
-  const a = scopedAnchors.value.find(an => an.id === selectedJournalAnchorId.value)
-  return a ? a.text : ''
-})
-
-const relatedAnchorText = computed(() => {
-  if (!relatedAnchorId.value) return ''
-  const a = anchor.allAnchors.value.find(an => an.id === relatedAnchorId.value)
-  return a ? a.text : ''
-})
-
-function toggleJournal(anchorId: string) {
-  if (selectedJournalAnchorId.value === anchorId) {
-    selectedJournalAnchorId.value = null
-    return
-  }
-  selectedJournalAnchorId.value = anchorId
-  const existing = journals.value.find(j => j.anchorId === anchorId)
-  journalDraft.value = existing ? existing.content : ''
-  journalSavedHint.value = ''
-}
-
-function saveJournal() {
-  if (!selectedJournalAnchorId.value) return
-  const idx = journals.value.findIndex(j => j.anchorId === selectedJournalAnchorId.value)
-  if (idx >= 0) {
-    journals.value[idx].content = journalDraft.value
-    journals.value[idx].updatedAt = new Date().toISOString()
-  } else {
-    journals.value.push({
-      anchorId: selectedJournalAnchorId.value,
-      content: journalDraft.value,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    })
-  }
-  journalStore.save()
-  journalSavedHint.value = '已保存'
-  setTimeout(() => { journalSavedHint.value = '' }, 2000)
-}
-
-// ---- 照片进手札：把某日某张照片写入该日锚点的手札（照片日记 → 手札回流） ----
-function onSendPhotoToJournal(payload: { date: string; index: number }) {
-  const { date, index } = payload
-  const anchorId = anchor.allAnchors.value.find(a => a.targetDate === date)?.id
-  if (!anchorId) return // 该日尚无锚点，不强行写入
-  const now = new Date().toISOString()
-  journals.value.push({
-    anchorId,
-    content: `📷 照片手札 · ${date} · 第 ${index + 1} 张`,
-    photoRef: [{ date, index }],
-    createdAt: now,
-    updatedAt: now,
-  })
-  journalStore.save()
-}
+// ---- 手札日记（Journal → composable，逻辑零变化） ----
+const {
+  journals,
+  selectedJournalAnchorId,
+  journalDraft,
+  journalSavedHint,
+  activeJournalAnchorText,
+  relatedAnchorText,
+  toggleJournal,
+  saveJournal,
+  onSendPhotoToJournal,
+} = useDailyAnchorJournal(
+  anchor,
+  () => relatedAnchorId.value,
+  () => scopedAnchors.value,
+)
 
 function sortAnchorsForDisplay(items: Anchor[]): Anchor[] {
   return [...items].sort((a, b) => {
