@@ -888,17 +888,13 @@ import {
   SELF_CHECK_ITEMS,
   scoreSelfCheck,
 } from '../modules/emotion'
-// INCR-560：呈现式情绪动力学（规格情绪池 #9/#23/#30/#31/#32/#33，呈现式不评判）
-import {
-  valenceBaseline,
-  stressAccumulation,
-  emotionInertia,
-  emotionResourceShare,
-  emotionSwitching,
-  emotionFatigue,
-} from '../modules/emotion'
 import type { FirstAid, ThinkingTrap, SelfCheckResult } from '../modules/emotion'
 import { useGreenhouseEnvironment } from '../modules/emotion/use-greenhouse-environment'
+import {
+  useEmotionDynamics,
+  sparkPoints,
+  baselineTrendLabel,
+} from '../modules/emotion/use-emotion-dynamics'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -973,26 +969,16 @@ function coreLabel(t: EmotionType): string {
   return EMOTION_FLOWERS[t].label
 }
 
-// INCR-560：呈现式情绪动力学（规格情绪池，中性呈现，不评分不评判）
-const baseline = computed(() => valenceBaseline(garden.records.value))
-const stress = computed(() => stressAccumulation(garden.records.value))
-const inertia = computed(() => emotionInertia(garden.records.value))
-const resourceShare = computed(() => emotionResourceShare(garden.records.value))
-const switching = computed(() => emotionSwitching(garden.records.value))
-const fatigue = computed(() => emotionFatigue(garden.records.value))
-const hasDynamicsData = computed(() => garden.records.value.length >= 2)
-function baselineTrendLabel(t: 'rising' | 'falling' | 'flat'): string {
-  return t === 'rising' ? '整体走高' : t === 'falling' ? '整体走低' : '大致平稳'
-}
-// 迷你折线点串（压力/疲劳累积曲线呈现用）
-function sparkPoints(values: number[], width = 120, height = 28): string {
-  if (values.length < 2) return ''
-  const max = Math.max(...values, 1)
-  const step = width / (values.length - 1)
-  return values
-    .map((v, i) => `${(i * step).toFixed(1)},${(height - (v / max) * height).toFixed(1)}`)
-    .join(' ')
-}
+// INCR-560：呈现式情绪动力学（逻辑抽至 modules/emotion/use-emotion-dynamics.ts）
+const {
+  baseline,
+  stress,
+  inertia,
+  resourceShare,
+  switching,
+  fatigue,
+  hasDynamicsData,
+} = useEmotionDynamics(() => garden.records.value)
 
 // INCR-554：思维陷阱温和提示（保存备注后检测，仅提供换视角，不评判）
 const showThinkingTraps = ref(false)
