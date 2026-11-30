@@ -1210,13 +1210,14 @@ import {
   readNativeWidgetPatch,
   writeNativeWidgetPatch,
   clearNativeWidgetPatch,
-  type NativeWidgetThemePatch,
 } from '../modules/desktop-widget/theme'
 import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
+import { exportConfig, importConfig } from '../composables/useDataBackup'
 import { useRoomTaxonomy } from '../modules/room-taxonomy'
 import type { GestureAction } from '../modules/gesture/contracts'
 import type { GestureType } from '../modules/gesture/types'
-import { exportConfig, importConfig } from '../composables/useDataBackup'
+import { useSettingsConfigBackup } from '../modules/settings/use-settings-config-backup'
+import { useSettingsWidgetTheme } from '../modules/settings/use-settings-widget-theme'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const router = useRouter()
@@ -1278,53 +1279,29 @@ const {
   goWidgets,
 } = useSettingsNavigation(SETTINGS_NAV_ITEMS, router)
 
-// ---- H17 配置备份/恢复 ----
-const cfgLoading = ref<'export' | 'import' | null>(null)
-const cfgMsg = ref('')
-const cfgMsgType = ref<'ok' | 'err'>('ok')
-async function cfgExport() {
-  cfgLoading.value = 'export'; cfgMsg.value = ''
-  try {
-    const path = await exportConfig()
-    if (path) { cfgMsg.value = `已导出 → ${path.split(/[/\\]/).pop()}`; cfgMsgType.value = 'ok' }
-    else { cfgMsg.value = '未选择保存路径'; cfgMsgType.value = 'err' }
-  } catch (e: any) { cfgMsg.value = `导出失败: ${e?.message || e}`; cfgMsgType.value = 'err' }
-  finally { cfgLoading.value = null }
-}
-async function cfgImport() {
-  cfgLoading.value = 'import'; cfgMsg.value = ''
-  try {
-    const res = await importConfig()
-    if (res) { cfgMsg.value = `已导入 ${res.fileName}（刷新页面后配置生效）`; cfgMsgType.value = 'ok' }
-    else { cfgMsg.value = '未选择文件'; cfgMsgType.value = 'err' }
-  } catch (e: any) { cfgMsg.value = `导入失败: ${e?.message || e}`; cfgMsgType.value = 'err' }
-  finally { cfgLoading.value = null }
-}
+// ---- H17 配置备份/恢复（逻辑见 modules/settings/use-settings-config-backup.ts）----
+const {
+  cfgLoading,
+  cfgMsg,
+  cfgMsgType,
+  cfgExport,
+  cfgImport,
+} = useSettingsConfigBackup({ exportConfig, importConfig })
 
-// ---- 设置分组导航锚点 + 搜索过滤（② 自适应：两栏导航 + 顶部过滤）----
-// navItems 顺序须与模板中 sub-group 出现顺序一致，保证滚动高亮与点击跳转索引对齐。
-// 分组真源见上方 <script> 块的 SETTINGS_NAV_ITEMS（供测试 import）
 // 手机桌面小组件独立配色（L3）：改完立即重推快照 + 广播刷新原生 widget
-const nativeWidgetBgPresets = [
-  { label: '深墨', value: '#181e30' },
-  { label: '暖夜', value: '#2a2118' },
-  { label: '青灰', value: '#1d2b2e' },
-  { label: '象牙', value: '#f2ede4' },
-]
-const nativeWidgetAccentPresets = WIDGET_ACCENT_PRESETS
-const nativeWidgetPatch = ref<NativeWidgetThemePatch>(readNativeWidgetPatch())
-
-function setNativeWidgetTheme(patch: NativeWidgetThemePatch) {
-  writeNativeWidgetPatch({ ...nativeWidgetPatch.value, ...patch })
-  nativeWidgetPatch.value = readNativeWidgetPatch()
-  pushWidgetSnapshotNow()
-}
-
-function resetNativeWidgetTheme() {
-  clearNativeWidgetPatch()
-  nativeWidgetPatch.value = {}
-  pushWidgetSnapshotNow()
-}
+const {
+  nativeWidgetBgPresets,
+  nativeWidgetAccentPresets,
+  nativeWidgetPatch,
+  setNativeWidgetTheme,
+  resetNativeWidgetTheme,
+} = useSettingsWidgetTheme({
+  accentPresets: WIDGET_ACCENT_PRESETS,
+  readPatch: readNativeWidgetPatch,
+  writePatch: writeNativeWidgetPatch,
+  clearPatch: clearNativeWidgetPatch,
+  pushSnapshot: pushWidgetSnapshotNow,
+})
 
 let io: IntersectionObserver | null = null
 
