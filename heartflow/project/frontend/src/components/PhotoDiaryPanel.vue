@@ -733,6 +733,7 @@ import {
   type PhotoEntry,
   type PhotoTrashItem,
 } from '../modules/anchor/photo-diary'
+import { usePhotoDiaryBatch } from '../modules/anchor/use-photo-diary-batch'
 import {
   computePhotoStreak,
   buildPhotoMonthGrid,
@@ -965,89 +966,21 @@ watch(
   },
 )
 
-// ---- 批量操作（多选；长廊视图）----
-const multiSelect = ref(false)
-const selectedKeys = ref<Set<string>>(new Set())
-const selCaptionText = ref('')
-const selAlbumId = ref('')
-function selKey(date: string, image: string): string {
-  return `${date}::${image}`
-}
-function isSelected(date: string, image: string): boolean {
-  return selectedKeys.value.has(selKey(date, image))
-}
-function toggleSelect(date: string, image: string) {
-  const next = new Set(selectedKeys.value)
-  const k = selKey(date, image)
-  if (next.has(k)) next.delete(k)
-  else next.add(k)
-  selectedKeys.value = next
-}
-function clearSelection() {
-  selectedKeys.value = new Set()
-}
-function toggleMultiSelect() {
-  multiSelect.value = !multiSelect.value
-  if (!multiSelect.value) clearSelection()
-}
-function selectAllCorridor() {
-  selectedKeys.value = new Set(corridorPhotos.value.map(p => selKey(p.date, p.image)))
-}
-const selectedCount = computed(() => selectedKeys.value.size)
-/** 选中的照片引用（date + 稳定身份 image） */
-function selectedRefs(): { date: string; image: string }[] {
-  return [...selectedKeys.value].map(k => {
-    const i = k.indexOf('::')
-    return { date: k.slice(0, i), image: k.slice(i + 2) }
-  })
-}
-/** 按日期把选中的 image 归组 */
-function selectedByDate(): Map<string, Set<string>> {
-  const m = new Map<string, Set<string>>()
-  for (const r of selectedRefs()) {
-    if (!m.has(r.date)) m.set(r.date, new Set())
-    m.get(r.date)!.add(r.image)
-  }
-  return m
-}
-function batchDelete() {
-  const refs = selectedRefs()
-  if (!refs.length) return
-  if (typeof window !== 'undefined' && !window.confirm(`将 ${refs.length} 张照片移入回收站，确定？`)) return
-  for (const [date, imgSet] of selectedByDate()) {
-    const e = diary.getByDate(date)
-    if (!e) continue
-    // 索引从大到小删除，避免前面删图导致后面索引漂移
-    const idxs = e.images
-      .map((im, i) => (imgSet.has(im) ? i : -1))
-      .filter(i => i >= 0)
-      .sort((a, b) => b - a)
-    for (const i of idxs) diary.trashImage(date, i)
-  }
-  clearSelection()
-}
-function batchAssignAlbum() {
-  const refs = selectedRefs()
-  if (!refs.length) return
-  // 相册归属按天（PhotoEntry 级），选中任一即把当天整组归入
-  for (const date of new Set(refs.map(r => r.date))) {
-    diary.setEntryAlbum(date, selAlbumId.value || null)
-  }
-  clearSelection()
-}
-function batchCaption() {
-  const text = selCaptionText.value.trim()
-  if (!text) return
-  for (const [date, imgSet] of selectedByDate()) {
-    const e = diary.getByDate(date)
-    if (!e) continue
-    e.images.forEach((im, i) => {
-      if (imgSet.has(im)) diary.setImageCaption(date, i, text)
-    })
-  }
-  clearSelection()
-  selCaptionText.value = ''
-}
+// ---- 批量操作（多选；长廊视图 → composable，逻辑零变化） ----
+const {
+  multiSelect,
+  selCaptionText,
+  selAlbumId,
+  isSelected,
+  toggleSelect,
+  clearSelection,
+  toggleMultiSelect,
+  selectAllCorridor,
+  selectedCount,
+  batchDelete,
+  batchAssignAlbum,
+  batchCaption,
+} = usePhotoDiaryBatch(diary, () => corridorPhotos.value)
 
 // ---- 地图视图状态（照片按拍摄日期匹配地图室地点，落到本地正射地球）----
 const photoMap = usePhotoMap()
