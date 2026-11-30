@@ -3,6 +3,7 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { getRoom } from '../../engine/room-graph'
 
 // ---- 模拟路由 ----
 const mockPush = vi.fn()
@@ -198,6 +199,33 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     expect(wrapper.text()).toContain('好感')
   })
 
+  // ---- 与幕僚对话入口（/advisors/chat/:id） ----
+  it('渲染"与幕僚对话"按钮，无幕僚时禁用', async () => {
+    const wrapper = await getWrapper()
+    const chatBtn = wrapper.find('.ah-btn-chat')
+    expect(chatBtn.exists()).toBe(true)
+    expect(chatBtn.text()).toContain('对话')
+    expect((chatBtn.element as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('有幕僚时"与幕僚对话"可用，点击按 name/params 进入第一位幕僚对话页', async () => {
+    mockAdvisors.push(sampleProfile({ id: 'adv_chat_1', name: '墨染' }))
+    const wrapper = await getWrapper()
+    const chatBtn = wrapper.find('.ah-btn-chat')
+    expect((chatBtn.element as HTMLButtonElement).disabled).toBe(false)
+    await chatBtn.trigger('click')
+    expect(mockPush).toHaveBeenCalledWith({ name: 'advisor-chat', params: { id: 'adv_chat_1' } })
+  })
+
+  it('点击幕僚卡片选中后再对话，进入该幕僚的对话页', async () => {
+    mockAdvisors.push(sampleProfile({ id: 'adv_chat_1', name: '墨染' }))
+    mockAdvisors.push(sampleProfile({ id: 'adv_chat_2', name: '青鸟' }))
+    const wrapper = await getWrapper()
+    await wrapper.findAll('.ah-advisor-card')[1].trigger('click')
+    await wrapper.find('.ah-btn-chat').trigger('click')
+    expect(mockPush).toHaveBeenCalledWith({ name: 'advisor-chat', params: { id: 'adv_chat_2' } })
+  })
+
   it('空状态显示"幕僚大厅等待第一位居民"', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('幕僚大厅等待第一位居民')
@@ -383,6 +411,18 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     const affinityBtn = wrapper.find('.ah-btn-affinity')
     await affinityBtn.trigger('click')
     expect(mockPush).toHaveBeenCalledWith('/advisors/affinity')
+  })
+
+  it('好感入口走房间图 advisor-affinity（保留既有实现，不重复造入口）', async () => {
+    mockAdvisors.push(sampleProfile())
+    const wrapper = await getWrapper()
+    const btn = wrapper.find('.ah-btn-affinity')
+    expect(btn.exists()).toBe(true)
+    expect(btn.text()).toContain('好感')
+    const room = getRoom('advisor-affinity')
+    expect(room).toBeTruthy()
+    await btn.trigger('click')
+    expect(mockPush).toHaveBeenCalledWith(room!.path)
   })
 
   // ---- 一次性迁移旧表单层 hf:advisors ----

@@ -91,6 +91,15 @@
     </div>
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
     <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" data-enter>
+    <!-- 定音四幕入口：四幕页此前只有路由无入口，挂到房间头 actions 使其可点可达 -->
+    <template #actions>
+      <button
+        type="button"
+        class="sr-dingyin-entry"
+        data-test="dingyin-four-acts-entry"
+        @click="goDingyinFourActs"
+      >定音四幕</button>
+    </template>
 
     <!-- 分区导航：吸顶常驻，一键直达；可随时切回单列旧版 -->
     <nav class="sr-zone-nav" aria-label="岁时阁分区导航" data-test="sr-zone-nav">
@@ -517,6 +526,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useRouter } from 'vue-router'
 import { getLocalDateKey } from '../utils/time'
 import { useSeasonalRituals, usePrivateRituals, useSolarTerms } from '../modules/seasonal'
 import { SOLAR_TERMS, SEASON_META, getTermCustoms, getFestivalInfo } from '../modules/seasonal'
@@ -548,6 +558,7 @@ import AlmanacWallpaper from '../components/AlmanacWallpaper.vue'
 
 // ---- 模块化 composables ----
 const { entranceRef, entranceClass } = useViewEntrance()
+const router = useRouter()
 const srCtx = useSeasonalRituals()
 const prCtx = usePrivateRituals()
 const termCtx = useSolarTerms()
@@ -615,6 +626,10 @@ function gotoZone(id: string): void {
   // 单列模式下分区容器是 display:contents（无盒子），退到首个子元素滚动。
   const target = zone && getComputedStyle(zone).display === 'contents' ? zone.firstElementChild : zone
   target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function goDingyinFourActs(): void {
+  router.push('/dingyin-four-acts')
 }
 
 // kv 走 schema 单键存储，同标签页 setKV 不触发 storage 事件；跨标签页可同步。
@@ -1592,7 +1607,10 @@ section {
   border-color: rgba(var(--sr-accent-rgb), 0.25);
 }
 
-.sr-btn {
+/* 定音四幕入口与普通按钮共用同一组主题令牌声明（不新增色值/渐变/阴影），
+   单独类名避免与表单 `.sr-btn` 撞选择器而改变既有测试/行为。 */
+.sr-btn,
+.sr-dingyin-entry {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--sr-accent-rgb), 0.3);
@@ -1605,12 +1623,14 @@ section {
   transition: all 0.2s;
 }
 
-.sr-btn:hover:not(:disabled) {
+.sr-btn:hover:not(:disabled),
+.sr-dingyin-entry:hover {
   background: rgba(var(--sr-accent-rgb), 0.18);
   border-color: rgba(var(--sr-accent-rgb), 0.45);
 }
 
-.sr-btn:disabled {
+.sr-btn:disabled,
+.sr-dingyin-entry:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }

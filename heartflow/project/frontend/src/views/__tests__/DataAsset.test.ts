@@ -9,8 +9,10 @@ import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
 // 模拟 useRoomNavigation 避免路由依赖
+const mockNavigateToRoom = vi.hoisted(() => vi.fn())
 vi.mock('../../composables/useRoomNavigation', () => ({
   useRoomNavigation: () => ({ enterRoom: vi.fn() }),
+  navigateToRoom: mockNavigateToRoom,
 }))
 
 // 近 3 天的时间戳，保证落入增长趋势「近 7 天」窗口
@@ -54,6 +56,14 @@ async function mountView(data: Partial<{
 }
 
 describe('DataAsset 数据资产视图', () => {
+  it('P3 互链：→ 数据档案馆走 navigateToRoom，且有明确定位文案', async () => {
+    mockNavigateToRoom.mockClear()
+    const wrapper = await mountView()
+    expect(wrapper.find('[data-test="positioning"]').text()).toContain('资产视图与导出协议')
+    await wrapper.find('[data-test="link-archive"]').trigger('click')
+    expect(mockNavigateToRoom).toHaveBeenCalledWith('archive')
+  })
+
   it('空态：标题/副题/概览/存储/增长/健康/完整性/导出/建议', async () => {
     const wrapper = await mountView()
     const text = wrapper.text()

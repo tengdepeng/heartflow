@@ -11,6 +11,14 @@
       subtitle="你的安全与隐私控制中心"
       data-enter
     >
+      <!-- 数据流出日志（隐藏房间父房内链） -->
+      <template #actions>
+        <button type="button" class="guard-btn" @click="navigateToRoom('data-outflow')">数据流出日志</button>
+        <button type="button" class="guard-btn" data-test="link-vault" @click="navigateToRoom('vault')">→ 保险库</button>
+      </template>
+      <template #meta>
+        <p class="guard-positioning" data-test="positioning">守护室 = 安全 / 隐私总控中心；保险库 = 加密私密存储。</p>
+      </template>
 
     <!-- 标签导航 -->
     <nav data-enter class="guard-tabs">
@@ -166,6 +174,7 @@ import PsychologicalSafetyPanel from '../components/safety/PsychologicalSafetyPa
 import SecurityIncidentPanel from '../components/SecurityIncidentPanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 

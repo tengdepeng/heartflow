@@ -490,7 +490,9 @@ const commandItems = computed<CommandItem[]>(() => {
     .getRoutes()
     .filter((r) => {
       const t = (r.meta as any)?.title as string | undefined
-      return t && !roomPaths.has(r.path)
+      // 动态路由（含 :id 等参数）不能当字面路径 push，排除出 page 命令；
+      // 房间项单独走 room 命令，不受此过滤影响。
+      return t && !roomPaths.has(r.path) && !r.path.includes(':')
     })
     .map((r) => {
       const t = (r.meta as any)?.title as string

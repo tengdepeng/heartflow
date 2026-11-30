@@ -16,6 +16,14 @@ vi.mock('../../engine/storage', () => ({
   },
 }))
 
+// ---- vue-router 最小 mock：视图新增「定音四幕」入口用 useRouter 跳转 ----
+// 测试环境未装真实 router（happy-dom），仅补 useRouter/useRoute，不影响其它断言。
+const mockPush = vi.fn()
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push: mockPush }),
+  useRoute: () => ({ path: '/' }),
+}))
+
 // ---- 辅助函数 ----
 async function createWrapper() {
   const { default: SeasonalRituals } = await import('../SeasonalRituals.vue')
@@ -71,6 +79,16 @@ describe('SeasonalRituals 岁时阁视图', () => {
     // 季节统计卡片
     expect(wrapper.find('.sr-season-stats-section').exists()).toBe(true)
     expect(wrapper.text()).toContain('季节完成统计')
+  })
+
+  // ------- 定音四幕入口 -------
+  it('渲染「定音四幕」入口按钮，点击跳转到 /dingyin-four-acts', async () => {
+    const wrapper = await createWrapper()
+    const btn = wrapper.find('[data-test="dingyin-four-acts-entry"]')
+    expect(btn.exists()).toBe(true)
+    expect(btn.text()).toContain('定音四幕')
+    await btn.trigger('click')
+    expect(mockPush).toHaveBeenCalledWith('/dingyin-four-acts')
   })
 
   // ------- 显示季节标签 -------

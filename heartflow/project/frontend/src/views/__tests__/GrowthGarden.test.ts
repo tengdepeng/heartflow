@@ -61,6 +61,13 @@ describe('GrowthGarden 成长庭院', () => {
     expect(wrapper.text()).toContain('成长庭院')
   })
 
+  it('提供「蜕变回廊」父房内链按钮', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.findAll('button').find(b => b.text() === '蜕变回廊')
+    expect(btn).toBeTruthy()
+    expect(btn!.attributes('type')).toBe('button')
+  })
+
   it('统计概览显示四个维度（目标/已开花/生长中/休眠）', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('目标')

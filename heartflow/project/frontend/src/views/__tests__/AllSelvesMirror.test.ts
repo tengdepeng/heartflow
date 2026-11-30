@@ -82,6 +82,12 @@ describe('AllSelvesMirror 万镜之厅视图', () => {
   })
 
   // ------- 渲染底部引用 -------
+  it('P3 互链：提供 → 字镜阁入口与三房定位文案', async () => {
+    const wrapper = await createWrapper()
+    expect(wrapper.find('[data-test="link-word-mirror"]').text()).toContain('字镜阁')
+    expect(wrapper.find('[data-test="positioning"]').text()).toContain('多面归档')
+  })
+
   it('渲染底部引用语', async () => {
     const wrapper = await createWrapper()
     expect(wrapper.text()).toContain('我看到了。我接受了。这些全都是我。')

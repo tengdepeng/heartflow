@@ -48,6 +48,13 @@ describe('WorkHub 工作中心', () => {
     expect(wrapper.text()).toContain('把工作痕迹也放回自己这里')
   })
 
+  it('提供「自动化工坊」父房内链按钮', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.findAll('button').find(b => b.text() === '自动化工坊')
+    expect(btn).toBeTruthy()
+    expect(btn!.attributes('type')).toBe('button')
+  })
+
   it('显示概览卡片', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('工痕')

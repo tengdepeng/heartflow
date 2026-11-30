@@ -35,7 +35,11 @@
       align="center"
       data-enter
     >
+      <template #actions>
+        <button type="button" class="vt-btn" data-test="link-guard" @click="navigateToRoom('guard')">→ 守护室</button>
+      </template>
       <template #meta>
+        <p class="vt-positioning" data-test="positioning">保险库 = 加密私密存储；守护室 = 安全 / 隐私总控中心。</p>
         <div class="vt-lock-row"><button class="vt-btn vt-lock-btn--ghost" type="button" @click="lockVault">🔒 锁定保险库</button></div>
         <div class="vt-overview">
           <div class="vt-ov-card">
@@ -175,6 +179,7 @@ import VaultPasswordPanel from '../components/VaultPasswordPanel.vue'
 import VaultCredentialPanel from '../components/VaultCredentialPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 import { getLocalMonthKey } from '../utils/time'
 
 const { entranceRef, entranceClass } = useViewEntrance()

@@ -95,6 +95,13 @@ describe('Plugins 插件管理器', () => {
     expect(wrapper.text()).toContain('管理你的插件')
   })
 
+  it('提供「插件市场」父房内链按钮', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.findAll('button').find(b => b.text() === '插件市场')
+    expect(btn).toBeTruthy()
+    expect(btn!.attributes('type')).toBe('button')
+  })
+
   it('显示概览卡片', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('已安装')

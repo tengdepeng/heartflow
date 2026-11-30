@@ -217,6 +217,13 @@ describe('BodyGreenhouse 视图', () => {
     expect(wrapper.text()).toContain('身体温室')
   })
 
+  it('提供「藏象阁」父房内链按钮', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.findAll('button').find(b => b.text() === '藏象阁')
+    expect(btn).toBeTruthy()
+    expect(btn!.attributes('type')).toBe('button')
+  })
+
   it('渲染统计概览', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('总记录数')

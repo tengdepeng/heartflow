@@ -143,6 +143,12 @@ describe('Archive 数据档案馆视图', () => {
     for (const k of Object.keys(mockStore)) delete mockStore[k]
   })
 
+  it('P3 互链：提供 → 数据资产入口与明确定位文案', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('[data-test="link-data-asset"]').text()).toContain('数据资产')
+    expect(wrapper.find('[data-test="positioning"]').text()).toContain('导入导出 / 备份恢复')
+  })
+
   it('渲染标题和描述', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('数据档案馆')

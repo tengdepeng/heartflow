@@ -32,6 +32,12 @@
       kicker="你在这座殿堂里留下的每一粒数据，都是资产"
       data-enter
     >
+      <template #actions>
+        <button type="button" data-test="link-archive" @click="navigateToRoom('archive')">→ 数据档案馆</button>
+      </template>
+      <template #meta>
+        <p class="da-positioning" data-test="positioning">数据资产 = 资产视图与导出协议；数据档案馆 = 导入导出 / 备份恢复。</p>
+      </template>
       <template #breadcrumb>
         <div class="breadcrumb-row">
           <button class="breadcrumb-link" @click="nav.enterRoom('home-space')">
@@ -244,7 +250,7 @@ import RoomGlyph from '../components/RoomGlyph.vue'
 import { ref, computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useRoomNavigation } from '../composables/useRoomNavigation'
+import { useRoomNavigation, navigateToRoom } from '../composables/useRoomNavigation'
 import { useBackupInspector } from '../composables/useBackupInspector'
 import { useDataAssetBridge } from '../modules/data-asset'
 import { getRoom } from '../engine/room-graph'

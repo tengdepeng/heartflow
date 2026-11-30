@@ -48,6 +48,12 @@ describe('WordMirror 字镜阁', () => {
     expect(wrapper.text()).toContain('字里行间，映照自我')
   })
 
+  it('P3 互链：提供 → 众生象入口与三房定位文案', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('[data-test="link-all-selves"]').text()).toContain('众生象')
+    expect(wrapper.find('[data-test="positioning"]').text()).toContain('文字表达反思')
+  })
+
   it('显示文字分析区域', async () => {
     const wrapper = await getWrapper()
     const textarea = wrapper.find('.wm-input')

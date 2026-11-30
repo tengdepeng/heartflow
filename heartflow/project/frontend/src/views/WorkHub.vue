@@ -7,6 +7,10 @@
       align="center"
       data-enter
     >
+      <!-- 自动化工坊（隐藏房间父房内链） -->
+      <template #actions>
+        <button type="button" class="wh-room-link" @click="navigateToRoom('automation')">自动化工坊</button>
+      </template>
 
     <!-- 概览卡片 -->
     <div class="overview-cards">
@@ -337,6 +341,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 import { useWorkHub } from '../modules/workhub'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -690,6 +695,24 @@ function removeBreak(id: string) {
 .stat-label {
   font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.6);
+}
+
+/* ---- 房间内链按钮（隐藏房间入口） ---- */
+.wh-room-link {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: transparent;
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--hf-motion-md);
+}
+.wh-room-link:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-rgb), 0.35);
 }
 
 /* ---- 选项卡 ---- */

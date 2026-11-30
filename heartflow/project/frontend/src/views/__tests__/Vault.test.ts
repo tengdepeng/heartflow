@@ -78,6 +78,18 @@ describe('Vault 口令锁', () => {
     expect(wrapper.find('.vt-lock-input').exists()).toBe(true)
   })
 
+  it('P3 互链：解锁后提供 → 守护室入口与明确定位文案', async () => {
+    const wrapper = await getWrapper()
+    const inputs = wrapper.findAll('.vt-lock-input')
+    await inputs[0].setValue('secret123')
+    await inputs[1].setValue('secret123')
+    await wrapper.find('.vt-lock-btn').trigger('click')
+    await settle()
+
+    expect(wrapper.find('[data-test="link-guard"]').text()).toContain('守护室')
+    expect(wrapper.find('[data-test="positioning"]').text()).toContain('加密私密存储')
+  })
+
   it('设置口令后进入已解锁状态并可记录资产', async () => {
     const wrapper = await getWrapper()
     const inputs = wrapper.findAll('.vt-lock-input')

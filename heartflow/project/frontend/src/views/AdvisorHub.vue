@@ -124,6 +124,7 @@
       <div data-enter class="ah-action-row">
         <button class="ah-btn-new" @click="openCreate" :disabled="userAdvisors.length >= maxAdvisors">+ 创建幕僚</button>
         <button class="ah-btn-affinity" @click="navigateToRoom('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
+        <button class="ah-btn-affinity ah-btn-chat" @click="chatWithSelectedAdvisor" :disabled="!advisors.length">💬 与幕僚对话</button>
       </div>
 
       <!-- 镜我对白会话（归档） -->
@@ -382,6 +383,14 @@ const maxAdvisors = 5
 const isPreset = (id: string) => id.startsWith('preset-')
 const userAdvisors = computed(() => advisors.value.filter(a => !isPreset(a.id)))
 
+// ---- 与幕僚对话：卡片点击选中幕僚；未显式选中时回退到第一位幕僚 ----
+const chatAdvisorId = ref('')
+function chatWithSelectedAdvisor() {
+  const id = chatAdvisorId.value || advisors.value[0]?.id
+  if (!id) return
+  $router.push({ name: 'advisor-chat', params: { id } })
+}
+
 // ---- 一次性迁移：旧表单层 hf:advisors → 真实档案层（保留用户已创建的幕僚） ----
 const LEGACY_ADVISORS_KEY = 'hf:advisors'
 interface LegacyAdvisor {
@@ -539,6 +548,7 @@ function presetName(presetId: string): string {
 function editAdvisor(a: AdvisorProfile) {
   editing.value = true
   editingId.value = a.id
+  chatAdvisorId.value = a.id
   form.name = a.name
   form.role = a.role
   form.personality = a.personality

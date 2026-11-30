@@ -7,7 +7,11 @@
       subtitle="这里存放着你在这个世界留下的所有痕迹"
       data-enter
     >
+      <template #actions>
+        <button type="button" data-test="link-data-asset" @click="navigateToRoom('data-asset')">→ 数据资产</button>
+      </template>
       <template #meta>
+        <p class="archive-positioning" data-test="positioning">数据档案馆 = 导入导出 / 备份恢复；数据资产 = 资产视图与导出协议。</p>
         <div class="header-overview">
           <div v-for="card in overviewCards" :key="card.label" class="overview-card">
             <span class="overview-count">{{ card.count }}</span>
@@ -103,6 +107,7 @@ import DialogueSessionList from '../components/DialogueSessionList.vue'
 import AutoArchivePanel from '../components/AutoArchivePanel.vue'
 import NoteHealthArchivePanel from '../components/NoteHealthArchivePanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const dataPort = useDataPort()

@@ -120,6 +120,20 @@ describe('GuardRoom 视图', () => {
     expect(wrapper.text()).toContain('守护室')
   }, 45000)
 
+  it('提供「数据流出日志」父房内链按钮', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.findAll('button').find(b => b.text() === '数据流出日志')
+    expect(btn).toBeTruthy()
+    expect(btn!.attributes('type')).toBe('button')
+  })
+
+  it('P3 互链：保留数据流出日志入口，另有 → 保险库互链与定位文案', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.findAll('button').some((b) => b.text() === '数据流出日志')).toBe(true)
+    expect(wrapper.find('[data-test="link-vault"]').text()).toContain('保险库')
+    expect(wrapper.find('[data-test="positioning"]').text()).toContain('安全 / 隐私总控中心')
+  })
+
   it('显示联系人数量', async () => {
     mockStore['hf:contacts'] = [
       { id: 'c1', name: '张三', phone: '13800000000', priority: 'primary' },

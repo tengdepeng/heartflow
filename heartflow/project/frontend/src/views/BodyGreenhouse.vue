@@ -6,6 +6,10 @@
       kicker="身体也是需要被照顾的温室"
       data-enter
     >
+      <!-- 藏象阁（隐藏房间父房内链） -->
+      <template #actions>
+        <button type="button" class="bh-btn" @click="navigateToRoom('body-wisdom')">藏象阁</button>
+      </template>
       <template #meta>
     <!-- 统计概览行 -->
     <section data-enter class="overview-section">

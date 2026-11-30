@@ -6,6 +6,12 @@
       kicker="字里行间，映照自我"
       data-enter
     >
+      <template #actions>
+        <button type="button" data-test="link-all-selves" @click="navigateToRoom('all-selves')">→ 众生象</button>
+      </template>
+      <template #meta>
+        <p class="wm-positioning" data-test="positioning">字镜阁 = 文字表达反思；众生象 = 多面归档；镜我 = 年度对话 / 见证。</p>
+      </template>
 
     <!-- Tab 导航 -->
     <div data-enter class="wm-tabs">
@@ -410,6 +416,7 @@ import EmptyState from '../components/EmptyState.vue'
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { storage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 import { useWordAssociation } from '../modules/word-mirror/word-association'
 import { useWritingEnhance } from '../modules/word-mirror/writing-enhance'
 import { usePersonalVocabulary } from '../modules/word-mirror/personal-vocabulary'

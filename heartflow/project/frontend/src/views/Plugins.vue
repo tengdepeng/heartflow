@@ -6,6 +6,10 @@
       align="center"
       data-enter
     >
+      <!-- 插件市场（隐藏房间父房内链） -->
+      <template #actions>
+        <button type="button" class="pl-btn-toggle" @click="navigateToRoom('plugin-market')">插件市场</button>
+      </template>
 
     <!-- Overview Cards -->
     <div data-enter class="pl-overview">
@@ -190,6 +194,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import PluginEcosystemPanel from '../components/PluginEcosystemPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const pluginBridge = usePlugin()
