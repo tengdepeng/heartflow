@@ -1175,7 +1175,7 @@ export const SETTINGS_NAV_ITEMS = [
 </script>
 
 <script setup lang="ts">
-import { ref, computed, reactive, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -1184,6 +1184,7 @@ import { useBackgroundPreviewAudio, useBackgroundVideoSync, useVideoRateGuard } 
 import { useSettingsBackground } from '../modules/settings/use-settings-background'
 import { useSettingsRoomBackground } from '../modules/settings/use-settings-room-background'
 import { useSettingsTaxonomy } from '../modules/settings/use-settings-taxonomy'
+import { useSettingsNavigation } from '../modules/settings/use-settings-navigation'
 import { useRoomStyle } from '../modules/customization/useRoomStyle'
 import { getAllRooms } from '../engine/room-graph'
 import GradientEditor from '../components/GradientEditor.vue'
@@ -1265,33 +1266,17 @@ onUnmounted(() => {
   io = null
 })
 
-// ---- 子分组折叠（可收缩展开，减少滚动查找） ----
-// 默认仅展开首个分组：原默认展开 7 个分区，功能增多后初始即超长单页、需大量滚屏。
-// 改为「一眼扫到全部分组标题 → 按需展开」，其余分组由左栏 TOC 点击（onNavClick）展开并平滑定位。
-const openSections = reactive<Record<string, boolean>>({
-  bg: true,
-  roombg: false,
-  aura: false,
-  font: false,
-  operation: false,
-  gesture: false,
-  anim: false,
-  visual: false,
-  tile: false,
-  chrome: false,
-  sidebar: false,
-  edgebar: false,
-  astrolabe: false,
-  taxonomy: false,
-  rooms: false,
-  appicon: false,
-  widget: false,
-  cfgbackup: false,
-  feedback: false,
-})
-function toggleSection(key: string) {
-  openSections[key] = !openSections[key]
-}
+// ---- 子分组折叠 + 导航过滤（逻辑见 modules/settings/use-settings-navigation.ts）----
+const {
+  openSections,
+  toggleSection,
+  navItems,
+  sectionFilter,
+  sectionClass,
+  activeKey,
+  onNavClick,
+  goWidgets,
+} = useSettingsNavigation(SETTINGS_NAV_ITEMS, router)
 
 // ---- H17 配置备份/恢复 ----
 const cfgLoading = ref<'export' | 'import' | null>(null)
@@ -1319,37 +1304,6 @@ async function cfgImport() {
 // ---- 设置分组导航锚点 + 搜索过滤（② 自适应：两栏导航 + 顶部过滤）----
 // navItems 顺序须与模板中 sub-group 出现顺序一致，保证滚动高亮与点击跳转索引对齐。
 // 分组真源见上方 <script> 块的 SETTINGS_NAV_ITEMS（供测试 import）
-const NAV_ITEMS = SETTINGS_NAV_ITEMS
-const navItems = NAV_ITEMS
-
-const sectionFilter = ref('')
-const filterActive = computed(() => sectionFilter.value.trim().length > 0)
-function matchSection(key: string): boolean {
-  const kw = sectionFilter.value.trim()
-  if (!kw) return true
-  const item = NAV_ITEMS.find((n) => n.key === key)
-  return item ? item.label.includes(kw) : false
-}
-// 折叠态 + 搜索过滤态合并：搜索时只显示匹配分组且自动展开，非匹配隐藏
-function sectionClass(key: string) {
-  const hidden = filterActive.value && !matchSection(key)
-  const collapsed = filterActive.value ? hidden : !openSections[key]
-  return { 'is-collapsed': collapsed, 'is-hidden': hidden }
-}
-
-const activeKey = ref<string>('bg')
-function onNavClick(key: string) {
-  openSections[key] = true
-  activeKey.value = key
-  const el = document.querySelector(`[data-section="${key}"]`)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-// 桌面小组件管理页入口（组件已从首页移出，仅在 /widgets 编辑，常驻展示在系统桌面）
-function goWidgets() {
-  router.push('/widgets')
-}
-
 // 手机桌面小组件独立配色（L3）：改完立即重推快照 + 广播刷新原生 widget
 const nativeWidgetBgPresets = [
   { label: '深墨', value: '#181e30' },
