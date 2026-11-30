@@ -42,7 +42,7 @@ for l in ts[_s:_e].split("\n"):
     if not l.strip():
         continue
     p = l.split("|")
-    stars.append((p[0], p[1]))
+    stars.append((p[0], p[1], p[2]))
 
 # ---------- 2) (name,xg) -> key_xx / key_hyg ----------
 key_xx_of, key_hyg_of = {}, {}
@@ -75,73 +75,123 @@ def esc(s: str) -> str:
     return s
 
 
-# ---------- 4) 逐星西文表 ----------
-rows, n_desc, n_myth, pipe_hit = [], 0, 0, 0
-for name, xg in stars:
-    k = key_hyg_of.get((name, xg), "")
-    d = hyg_desc.get(k, "") if k else ""
-    m = hyg_myth.get(k, "") if k else ""
-    if d:
-        n_desc += 1
-    if m:
-        n_myth += 1
-    if "|" in d or "|" in m:
-        pipe_hit += 1
-    rows.append(f"{name}|{xg}|{esc(d)}|{esc(m)}")
+# ---------- 4) 逐星西文表（按宿分片） ----------
+from collections import OrderedDict
 
-body = "\n".join(rows)
+groups = OrderedDict()
+for name, xg, mansion in stars:
+    groups.setdefault(mansion, []).append((name, xg))
+
+HYG_DIR = os.path.join(CIV, "xingguan-star-hyg")
+os.makedirs(HYG_DIR, exist_ok=True)
+n_desc = n_myth = pipe_hit = 0
+loaders, mansion_list = [], []
+total_bytes = 0
+for idx, (mansion, items) in enumerate(groups.items()):
+    rows = []
+    for name, xg in items:
+        k = key_hyg_of.get((name, xg), "")
+        d = hyg_desc.get(k, "") if k else ""
+        m = hyg_myth.get(k, "") if k else ""
+        if d:
+            n_desc += 1
+        if m:
+            n_myth += 1
+        if "|" in d or "|" in m:
+            pipe_hit += 1
+        rows.append(f"{name}|{xg}|{esc(d)}|{esc(m)}")
+    body = "\n".join(rows)
+    total_bytes += len(body.encode("utf-8"))
+    shard = f'''// 自动生成 · {mansion}（{len(items)} 颗）· 勿手改
+// 重新生成：.apk-probe/build_star_more.py
+export const HYG_SHARD = `{body}
+`
+'''
+    with open(os.path.join(HYG_DIR, f"shard-{idx}.ts"), "w", encoding="utf-8") as f:
+        f.write(shard)
+    loaders.append(f"  '{mansion}': () => import('./xingguan-star-hyg/shard-{idx}'),")
+    mansion_list.append(f"  '{mansion}',")
 src_hyg = f'''// ============================================================
-// 二十八宿逐星 · 西方天文视角（自动生成 · 本地静态 · 零联网）
+// 二十八宿逐星 · 西方天文视角（自动生成 · 本地静态 · 零联网 · 按宿分片）
 //
 // 来源：APK assets/Data_HygStarDescription.csv（key_hyg → 西文描述，589 条）
 //       APK assets/Data_HygStarMyth.csv（key_hyg → 西文传说，16 条）
-//       经 assets/Data_XxStar.csv 的 (星名, 星官ID) → key_hyg 关联到已落地逐星。
+//       经 assets/Data_XxStar.csv 的 (星名, 星官ID, 宿名) → key_hyg 关联到已落地逐星。
 //
 // ⚠️ 自动生成文件，勿手改；重新生成：.apk-probe/build_star_more.py
-// ⚠️ 体积较大（约 {len(body.encode('utf-8')) // 1024} KB UTF-8），请**动态 import** 懒加载，勿静态引入主包。
+// ⚠️ 主模块只含 {len(groups)} 个静态分片加载器 + 轻量索引；西文正文（约 {total_bytes // 1024} KB）
+//    在 ./xingguan-star-hyg/shard-N.ts，由 ensureHygLoaded(mansion) 按需动态 import。
 //
 // 行格式："星名|星官ID|西文描述|西文传说"（后两列可为空串）。
 // 覆盖：{n_desc} / {len(stars)} 颗星有西文描述，{n_myth} 颗有西文传说。
 // ⚠️ 仅作天文知识呈现（现代星座体系的科普转述），不作任何评判（宪法：只呈现不评判）。
 // ============================================================
 
-/** 逐星西文原始表：每行 "星名|星官ID|西文描述|西文传说" */
-export const XINGGUAN_STAR_HYG_RAW = `{body}
-`
+/** 分片加载器：静态映射，保证打包器为每个宿生成独立 chunk */
+const SHARD_LOADERS: Record<string, () => Promise<{{ HYG_SHARD: string }}>> = {{
+{chr(10).join(loaders)}
+}}
 
-/**
- * 西文索引：键 "星名|星官ID" → [描述, 传说]。
- * ⚠️ 描述/传说内不得出现 `|`（生成时已替换为全角 `｜`），故按 `|` 切分安全。
- */
-const HYG_INDEX: Map<string, [string, string]> = new Map(
-  XINGGUAN_STAR_HYG_RAW.split('\\n')
-    .filter(Boolean)
-    .map((l) => {{
-      const p = l.split('|')
-      return [p[0] + '|' + p[1], [p[2] ?? '', p[3] ?? '']] as [string, [string, string]]
-    }}),
-)
+/** 全部宿 / 垣 / 星区名（稳定顺序） */
+export const HYG_MANSIONS: readonly string[] = [
+{chr(10).join(mansion_list)}
+]
 
-/** 取某颗星的西文描述（无则空串） */
+/** 分片数 */
+export const HYG_SHARD_COUNT = {len(groups)}
+/** 有西文描述的星数（生成时常量，与加载状态无关） */
+export const STAR_HYG_DESC_COUNT = {n_desc}
+/** 有西文传说的星数 */
+export const STAR_HYG_MYTH_COUNT = {n_myth}
+
+/** 西文索引：键「星名|星官ID」→ [描述, 传说] */
+const HYG_INDEX: Map<string, [string, string]> = new Map()
+const LOADED = new Set<string>()
+const INFLIGHT = new Map<string, Promise<void>>()
+
+/** 某宿分片是否已加载（同步） */
+export function isHygLoaded(mansion: string): boolean {{
+  return LOADED.has(mansion)
+}}
+
+/** 按需加载某宿西文视角（幂等；同宿并发共享 Promise） */
+export async function ensureHygLoaded(mansion: string): Promise<void> {{
+  if (LOADED.has(mansion)) return
+  const pending = INFLIGHT.get(mansion)
+  if (pending) return pending
+  const loader = SHARD_LOADERS[mansion]
+  if (!loader) return
+  const task = loader().then(({{ HYG_SHARD: shard }}) => {{
+    for (const line of shard.split('\\n')) {{
+      if (!line) continue
+      const p = line.split('|')
+      HYG_INDEX.set(p[0] + '|' + p[1], [p[2] ?? '', p[3] ?? ''])
+    }}
+    LOADED.add(mansion)
+  }}).finally(() => INFLIGHT.delete(mansion))
+  INFLIGHT.set(mansion, task)
+  await task
+}}
+
+/** 一次性加载全部分片（离线索引 / 测试用） */
+export async function ensureAllHygLoaded(): Promise<void> {{
+  await Promise.all(HYG_MANSIONS.map((m) => ensureHygLoaded(m)))
+}}
+
+/** 取某颗星的西文描述；所属宿未加载时返回空串 */
 export function hygDescOf(key: string): string {{
   return HYG_INDEX.get(key)?.[0] ?? ''
 }}
 
-/** 取某颗星的西文传说（无则空串） */
+/** 取某颗星的西文传说；所属宿未加载时返回空串 */
 export function hygMythOf(key: string): string {{
   return HYG_INDEX.get(key)?.[1] ?? ''
 }}
-
-/** 有西文描述的星数（用于自检与展示） */
-export const STAR_HYG_DESC_COUNT = [...HYG_INDEX.values()].filter((v) => v[0]).length
-
-/** 有西文传说的星数 */
-export const STAR_HYG_MYTH_COUNT = [...HYG_INDEX.values()].filter((v) => v[1]).length
 '''
 
 # ---------- 5) 传说小表（逐星 10 + 星官 15） ----------
 mrows, m_miss = [], 0
-for name, xg in stars:
+for name, xg, _mansion in stars:
     k = key_xx_of.get((name, xg), "")
     t = xx_myth.get(k, "") if k else ""
     if not t:

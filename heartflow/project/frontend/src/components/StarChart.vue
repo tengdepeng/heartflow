@@ -86,21 +86,12 @@ const descLoading = ref(false)
  * 逐星「西文视角」（弹性条款 · 默认关闭，零行为变化）：
  * 开启后详情面板追加该星的西方天文描述 / 西文传说（来自 APK
  * Data_HygStarDescription 589 条 + Data_HygStarMyth 16 条，覆盖 601 / 3151 颗星）。
- * 该表约 288KB，同样**动态 import 懒加载**。
+ * 正文按 32 宿分片，同样**动态 import 懒加载**：仅加载当前选中星所属宿。
  */
 const showHygDesc = ref(false)
 type StarHygModule = typeof import('../modules/civilization/xingguan-star-hyg')
 const hygModule = ref<StarHygModule | null>(null)
 const hygLoading = ref(false)
-watch(showHygDesc, async (on) => {
-  if (!on || hygModule.value) return
-  hygLoading.value = true
-  try {
-    hygModule.value = await import('../modules/civilization/xingguan-star-hyg')
-  } finally {
-    hygLoading.value = false
-  }
-})
 
 /**
  * 西方星座连线（弹性条款 · 默认关闭，零行为变化）：
@@ -480,6 +471,30 @@ watch(
       }
     } finally {
       if (seq === descLoadSeq) descLoading.value = false
+    }
+  },
+  { immediate: true },
+)
+
+/** 西文视角分片按需加载（与释义同口径，独立竞态序号） */
+let hygLoadSeq = 0
+watch(
+  [showHygDesc, selectedMansion],
+  async ([on, mansion]) => {
+    if (!on) return
+    const seq = ++hygLoadSeq
+    hygLoading.value = true
+    try {
+      let mod = hygModule.value
+      if (!mod) {
+        mod = await import('../modules/civilization/xingguan-star-hyg')
+        hygModule.value = mod
+      }
+      if (mansion && !mod.isHygLoaded(mansion)) {
+        await mod.ensureHygLoaded(mansion)
+      }
+    } finally {
+      if (seq === hygLoadSeq) hygLoading.value = false
     }
   },
   { immediate: true },

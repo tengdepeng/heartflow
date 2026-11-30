@@ -11,7 +11,7 @@
 //
 // ⚠️ 非自证：fixture 是 APK 原始 CSV，与模块数据互不引用。
 // ============================================================
-import { describe, it, expect } from 'vitest'
+import { beforeAll, describe, it, expect, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -20,6 +20,7 @@ import {
   hygMythOf,
   STAR_HYG_DESC_COUNT,
   STAR_HYG_MYTH_COUNT,
+  ensureAllHygLoaded,
 } from '../xingguan-star-hyg'
 import { starMythOf, xingguanMythOf, STAR_MYTH_COUNT, XINGGUAN_MYTH_COUNT } from '../xingguan-myth'
 import { parseXingguanStars } from '../xingguan-stars'
@@ -74,6 +75,11 @@ for (const line of read('apk-Data_Xingguan.csv').slice(1)) {
 const STARS = parseXingguanStars()
 
 describe('逐星西文视角 × APK 原文', () => {
+  // 全量逐字校验必须先加载全部分片；断言强度与分片前完全一致。
+  beforeAll(async () => {
+    await ensureAllHygLoaded()
+  })
+
   it('fixture 载入正常', () => {
     expect(apkHygDesc.size).toBeGreaterThan(500)
     expect(apkHygMyth.size).toBeGreaterThan(10)
@@ -176,5 +182,28 @@ describe('传说 × APK 原文', () => {
   it('未知键返回空串', () => {
     expect(starMythOf('不存在的星|9999')).toBe('')
     expect(xingguanMythOf('不存在的星官')).toBe('')
+  })
+})
+
+describe('西文视角按宿分片懒加载', () => {
+  it('冷启动未加载时为空，按宿加载后可见，全量加载后全覆盖', async () => {
+    // 用全新模块实例，避开上一组 describe 的 beforeAll 已全量加载。
+    vi.resetModules()
+    const mod = await import('../xingguan-star-hyg')
+    expect(mod.HYG_SHARD_COUNT).toBe(32)
+    expect(mod.STAR_HYG_DESC_COUNT).toBe(601)
+    expect(mod.STAR_HYG_MYTH_COUNT).toBe(16)
+
+    const target = STARS.find((s) => hygDescOf(`${s.name}|${s.xg}`))!
+    const key = `${target.name}|${target.xg}`
+    expect(mod.isHygLoaded(target.mansion)).toBe(false)
+    expect(mod.hygDescOf(key)).toBe('')
+
+    await mod.ensureHygLoaded(target.mansion)
+    expect(mod.hygDescOf(key)).toBe(hygDescOf(key))
+    const other = STARS.find((s) => s.mansion !== target.mansion && hygDescOf(`${s.name}|${s.xg}`))!
+    expect(mod.hygDescOf(`${other.name}|${other.xg}`)).toBe('')
+    await mod.ensureAllHygLoaded()
+    expect(mod.hygMythOf('角宿一|1')).not.toBe('')
   })
 })
