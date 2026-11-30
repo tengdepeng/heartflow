@@ -500,6 +500,7 @@ import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
 import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journal'
 import { groupAnchorsByDate, formatGroupTitle } from '../modules/anchor/daily-anchor-date'
 import { useDailyAnchorVisuals } from '../modules/anchor/use-daily-anchor-visuals'
+import { useDailyAnchorRelated } from '../modules/anchor/use-daily-anchor-related'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -537,30 +538,13 @@ function onMarkDone(id: string) {
   if (a) celebration.triggerCelebration(a, anchor.allAnchors.value)
 }
 
-// ---- 关联心锚聚类（P18-4）：点击卡片主区→展示同标签/同分类/时间接近的关联簇 ----
-const relatedAnchorId = ref<string | null>(null)
-const relatedAnchors = computed<{ anchor: Anchor; reason: string }[]>(() => {
-  if (!relatedAnchorId.value) return []
-  const all = anchor.allAnchors.value
-  const base = all.find(a => a.id === relatedAnchorId.value)
-  if (!base) return []
-  return clustering
-    .getRelatedAnchors(base.id, all)
-    .slice(0, 6)
-    .map(a => ({
-      anchor: a,
-      reason:
-        (base.category && a.category === base.category ? '同分类 ' : '') +
-        (base.tags && a.tags && a.tags.some(t => base.tags!.includes(t)) ? '同标签 ' : '') +
-        (a.priority === base.priority ? '同优先级' : '') || '时间接近',
-    }))
-})
-function toggleRelated(id: string) {
-  relatedAnchorId.value = relatedAnchorId.value === id ? null : id
-}
-function anchorRelatedOpen(id: string): boolean {
-  return relatedAnchorId.value === id
-}
+// ---- 关联心锚聚类（→ composable，逻辑零变化） ----
+const {
+  relatedAnchorId,
+  relatedAnchors,
+  toggleRelated,
+  anchorRelatedOpen,
+} = useDailyAnchorRelated(anchor, clustering)
 
 // ---- 跨房间共鸣联动：逐日心锚发射「焦点」信号（含照片日记）----
 const { emitRoomSignal: emitAnchorResonance, crossRoomFeed, summarizeClimate, getSignals } = useRoomResonance()
