@@ -34,6 +34,8 @@ check('全屏透传容器 .floating-nav 不刷实底（防使用中整屏压暗�
 check('CSS 摘除 backdrop-filter / blur / 无限动画 / will-change',
   ['backdrop-filter: none', 'filter: none', 'animation-iteration-count: 1', 'will-change: auto']
     .every((token) => css.includes(token)))
+check('减负模式隐藏玉珠涟漪（防动画砍成 1 轮后大圆常驻）',
+  /\.app-shell\.tile-lite \.bead-ripple\s*\{[^}]*display:\s*none/.test(css))
 check('CSS 已注入全局样式入口', main.includes("import './assets/tile-lite.css'"))
 check('壳层消费开关且不渲染全屏遮罩节点',
   /'tile-lite':\s*tileLiteEnabled/.test(app) && !app.includes('class="tile-lite-veil"'))

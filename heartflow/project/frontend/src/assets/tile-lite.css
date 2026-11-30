@@ -64,6 +64,13 @@
   will-change: auto !important;
 }
 
+/* 玉珠涟漪靠 infinite 循环在 100% 帧淡出（opacity:0）。上文统一把动画砍成
+   1 轮后，3 层涟漪跑完停在终帧 opacity:1，变成 3 个 342px 实心细线大圆常驻。
+   减负模式下这类纯装饰涟漪直接不绘制，既去掉大圆又省合成层。 */
+.app-shell.tile-lite .bead-ripple {
+  display: none !important;
+}
+
 /* 全屏颗粒/浮尘层是纯装饰且面积最大，低负模式下不绘制 */
 .app-shell.tile-lite .ambient-grain,
 .app-shell.tile-lite .ambient-dust {
