@@ -51,6 +51,16 @@ describe('每日写作提示 · 确定性轮换', () => {
     expect(changed).toBeGreaterThan(0)
   })
 
+  it('「自由书写」模板刻意无脚手架：套用保持空白，不是缺失数据', () => {
+    const free = JOURNAL_TEMPLATES.find(t => t.id === 'free')
+    expect(free).toBeDefined()
+    expect(free!.scaffold).toBe('')
+    // 其余模板必须有脚手架，否则「套用」真的什么也填不进去
+    for (const t of JOURNAL_TEMPLATES) {
+      if (t.id !== 'free') expect(t.scaffold.length, `${t.name} scaffold 不应为空`).toBeGreaterThan(0)
+    }
+  })
+
   it('禁 Math.random：对同输入，mock Math.random 不影响结果', () => {
     const key = '2026-11-27'
     const expected = dailyPromptKey(key)

@@ -7,6 +7,8 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { useRoomDiaryDailyPrompt } from '../../../modules/anchor/anchor-feature-flags'
+import { dailyPromptFor } from '../../../modules/anchor/anchor-journal-templates'
+import { getLocalDateKey } from '../../../utils/time'
 
 // ---- hoisted mocks（vi.mock 工厂内可用）----
 const { mockPush, mockRequestPhotoCapture, mockCreate, mockGetByRoom, mockRoomNotesToday } = vi.hoisted(() => ({
@@ -174,7 +176,7 @@ describe('RoomDiaryEntry · 房间日记三形式入口', () => {
     expect(wrapper.find('[data-test="rd-daily-prompt"]').exists()).toBe(false)
   })
 
-  it('T5-3 开关开：渲染每日提示且「套用」填入脚手架', async () => {
+  it('T5-3 开关开：渲染每日提示且「套用」填入当日模板脚手架', async () => {
     useRoomDiaryDailyPrompt().setEnabled(true)
     const wrapper = await mountEntry('living-room')
     await wrapper.find('[data-test="pd-room-diary-open"]').trigger('click')
@@ -188,8 +190,9 @@ describe('RoomDiaryEntry · 房间日记三形式入口', () => {
     await wrapper.find('[data-test="rd-daily-prompt-apply"]').trigger('click')
     await nextTick()
     const content = (wrapper.find('[data-test="rd-journal-content"]').element as HTMLTextAreaElement).value
-    // 套用后正文非空（脚手架来自当天模板）
-    expect(content.length).toBeGreaterThan(0)
+    // 与当日模板一致：5 个模板里「自由书写」刻意 scaffold:''，
+    // 该日「套用」是 no-op（保持空白），断言「非空」会随日期假失败。
+    expect(content).toBe(dailyPromptFor(getLocalDateKey()).scaffold)
   })
 
   it('今日计数 = 今日笔记 + 今日房间手札', async () => {
