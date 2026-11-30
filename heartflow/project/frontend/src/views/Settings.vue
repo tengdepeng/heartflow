@@ -1181,11 +1181,11 @@ import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useAppearance } from '../modules/customization/useAppearance'
 import { useBackgroundPreviewAudio, useBackgroundVideoSync, useVideoRateGuard } from '../modules/background'
-import { useSettingsBackground, DEFAULT_GRADIENT, readFileAsDataUrl } from '../modules/settings/use-settings-background'
+import { useSettingsBackground } from '../modules/settings/use-settings-background'
+import { useSettingsRoomBackground } from '../modules/settings/use-settings-room-background'
 import { useRoomStyle } from '../modules/customization/useRoomStyle'
 import { getAllRooms } from '../engine/room-graph'
 import GradientEditor from '../components/GradientEditor.vue'
-import type { GradientConfig, PresetScene } from '../types'
 import { useAstrolabeTheme, ASTROLABE_SCHEMES, ASTROLABE_SEARCH_STYLES } from '../modules/astrolabe/useAstrolabeTheme'
 import GestureConfigEditor from '../components/GestureConfigEditor.vue'
 import DataCleanupPanel from '../components/DataCleanupPanel.vue'
@@ -1474,146 +1474,29 @@ const {
 const IMAGE_MAX_BYTES = configRef.display.uploadImageMaxBytes
 
 
-// ---- 房间背景（宪法第二条超级自定义 · 每房间可单独设背景 / 跟随全局 / 多房间选同一项即天然分组） ----
+// ---- 房间背景（逻辑见 modules/settings/use-settings-room-background.ts）----
 const roomStyle = useRoomStyle()
-// 仅隐藏「设置页房间自定义列表」的房间；与 engine/room-graph.ts 的 DEDUPED_ROOM_IDS 两套装
-// （后者管侧栏导航可见性）。两者分工独立，新增需双处隐藏的房间时两处都要改。
-const EXCLUDED_ROOM_IDS = ['home', 'home-space', 'settings']
-const roomList = computed(() => getAllRooms().filter((r) => !EXCLUDED_ROOM_IDS.includes(r.id)))
-const selectedRoomId = ref<string>(roomList.value[0]?.id ?? '')
-watch(roomList, () => {
-  if (!roomList.value.some((r) => r.id === selectedRoomId.value)) {
-    selectedRoomId.value = roomList.value[0]?.id ?? ''
-  }
-})
-
-const roomBgModeOptions = [
-  { value: 'global', label: '跟随全局' },
-  { value: 'preset', label: '场景' },
-  { value: 'gradient', label: '渐变' },
-  { value: 'image', label: '图片' },
-] as const
-
-const roomCurrentBg = computed(() => roomStyle.roomBackground(selectedRoomId.value))
-const roomBgMode = computed<typeof roomBgModeOptions[number]['value']>(() => {
-  const bg = roomCurrentBg.value
-  if (!bg) return 'global'
-  if (bg.type === 'preset') return 'preset'
-  if (bg.type === 'gradient') return 'gradient'
-  if (bg.type === 'image' || bg.type === 'video') return 'image'
-  return 'global'
-})
-
-const roomGradient = computed<GradientConfig>(
-  () => (roomBgMode.value === 'gradient' && roomCurrentBg.value?.gradient ? roomCurrentBg.value.gradient : DEFAULT_GRADIENT),
-)
-
-const roomBgMessage = ref('')
-const roomBgError = ref('')
-const roomBgBusy = ref(false)
-let roomBgMessageTimer: number | undefined
-function scheduleRoomBgMessageClear() {
-  if (roomBgMessageTimer) window.clearTimeout(roomBgMessageTimer)
-  roomBgMessageTimer = window.setTimeout(() => { roomBgMessage.value = '' }, 1600)
-}
-
-function setRoomBgMode(mode: typeof roomBgModeOptions[number]['value']) {
-  const id = selectedRoomId.value
-  roomBgError.value = ''
-  if (mode === 'global') {
-    roomStyle.clearRoomBackground(id)
-    roomBgMessage.value = '该房间已设为跟随全局背景。'
-  } else if (mode === 'preset') {
-    roomStyle.setRoomBackground(id, {
-      type: 'preset',
-      presetScene: 'forest-dawn',
-      dataUrl: null,
-      mimeType: null,
-      fileName: null,
-      updatedAt: null,
-    })
-    roomBgMessage.value = '已为该房间指定场景背景。'
-  } else if (mode === 'gradient') {
-    roomStyle.setRoomBackground(id, {
-      type: 'gradient',
-      presetScene: 'none',
-      dataUrl: null,
-      mimeType: null,
-      fileName: null,
-      updatedAt: null,
-      gradient: { angle: 160, stops: [{ color: '#1a1208', at: 0 }, { color: '#0a0a0f', at: 100 }] },
-    })
-    roomBgMessage.value = '已为该房间指定渐变背景。'
-  } else if (mode === 'image') {
-    pickRoomImage()
-    return
-  }
-  scheduleRoomBgMessageClear()
-}
-
-function setRoomPreset(scene: PresetScene) {
-  roomStyle.setRoomBackground(selectedRoomId.value, {
-    type: 'preset',
-    presetScene: scene,
-    dataUrl: null,
-    mimeType: null,
-    fileName: null,
-    updatedAt: null,
-  })
-  roomBgMessage.value = '已为该房间指定场景背景。'
-  scheduleRoomBgMessageClear()
-}
-
-function onRoomGradientEdit(g: GradientConfig) {
-  roomStyle.setRoomBackground(selectedRoomId.value, {
-    type: 'gradient',
-    presetScene: 'none',
-    dataUrl: null,
-    mimeType: null,
-    fileName: null,
-    updatedAt: null,
-    gradient: g,
-  })
-}
-
-const roomImageInputRef = ref<HTMLInputElement | null>(null)
-function pickRoomImage() {
-  roomImageInputRef.value?.click()
-}
-async function onRoomImageChange(event: Event) {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  input.value = ''
-  if (!file) return
-  roomBgError.value = ''
-  if (!file.type.startsWith('image/')) {
-    roomBgError.value = '这里只接收图片文件。'
-    return
-  }
-  if (file.size > IMAGE_MAX_BYTES) {
-    roomBgError.value = '图片超过 2MB，可以换一张更轻一些的。'
-    return
-  }
-  roomBgBusy.value = true
-  try {
-    const dataUrl = await readFileAsDataUrl(file)
-    roomStyle.setRoomBackground(selectedRoomId.value, {
-      type: 'image',
-      presetScene: 'none',
-      dataUrl,
-      mimeType: file.type,
-      fileName: file.name,
-      updatedAt: new Date().toISOString(),
-      muted: true,
-    })
-    roomBgMessage.value = '该房间的图片背景已经落下。'
-    scheduleRoomBgMessageClear()
-  } catch {
-    roomBgError.value = '导入没有完成，可以换个文件再试。'
-  } finally {
-    roomBgBusy.value = false
-  }
-}
+const {
+  roomList,
+  selectedRoomId,
+  roomBgModeOptions,
+  roomCurrentBg,
+  roomBgMode,
+  roomGradient,
+  roomBgMessage,
+  roomBgError,
+  roomBgBusy,
+  setRoomBgMode,
+  setRoomPreset,
+  onRoomGradientEdit,
+  roomImageInputRef,
+  pickRoomImage,
+  onRoomImageChange,
+} = useSettingsRoomBackground(() => getAllRooms(), {
+  roomBackground: id => roomStyle.roomBackground(id),
+  setRoomBackground: (id, cfg) => roomStyle.setRoomBackground(id, cfg),
+  clearRoomBackground: id => roomStyle.clearRoomBackground(id),
+}, IMAGE_MAX_BYTES)
 
 // ---- 手势映射 ----
 function updateGestureBinding(gesture: GestureType, action: GestureAction) {
