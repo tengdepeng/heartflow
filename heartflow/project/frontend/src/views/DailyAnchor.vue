@@ -498,7 +498,8 @@ import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor
 import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
 import { useDailyAnchorBatch } from '../modules/anchor/use-daily-anchor-batch'
 import { useDailyAnchorJournal } from '../modules/anchor/use-daily-anchor-journal'
-import { groupAnchorsByDate, parseDateText, formatGroupTitle } from '../modules/anchor/daily-anchor-date'
+import { groupAnchorsByDate, formatGroupTitle } from '../modules/anchor/daily-anchor-date'
+import { useDailyAnchorVisuals } from '../modules/anchor/use-daily-anchor-visuals'
 import AnchorLightThread from '../components/AnchorLightThread.vue'
 import AnchorCelebration from '../components/AnchorCelebration.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -617,38 +618,13 @@ const reviewData = computed(() => {
 })
 const reviewPeriods = Object.values(REVIEW_PERIOD_META)
 
-// ---- 深度可视化收口：标签趋势（近7天）+ 时间热力图 ----
-// 两者均消费模块已计算但未可视化的数据，纯前端、零外网。
-const tagTrend = computed(() => anchor.getTagTrend().slice(0, 8))
-const tagTrendMax = computed(() => Math.max(1, ...tagTrend.value.map(t => t.count)))
-
-const heatCells = computed<{ key: string; label: string; count: number }[]>(() => {
-  const dist = anchor.scaleDistribution.value
-  const wd = ['日', '一', '二', '三', '四', '五', '六']
-  if (scale.value === 'year') {
-    const names = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
-    return dist.monthlyInYear.map(m => ({ key: `m${m.month}`, label: names[m.month], count: m.count }))
-  }
-  if (scale.value === 'month') {
-    return dist.weeklyInMonth.map(w => ({ key: `w${w.week}`, label: `第${w.week}周`, count: w.count }))
-  }
-  // day / week → 本周每日
-  return dist.dailyInWeek.map(d => {
-    const dt = parseDateText(d.date)
-    const label = dt ? `周${wd[dt.getDay()]}` : d.date.slice(5)
-    return { key: d.date, label, count: d.count }
-  })
-})
-const heatMax = computed(() => Math.max(1, ...heatCells.value.map(c => c.count)))
-function heatIntensity(count: number): number {
-  return Math.min(1, count / heatMax.value)
-}
-function heatStyle(count: number): Record<string, string> {
-  const i = heatIntensity(count)
-  const bg = count === 0 ? 'rgba(var(--accent-rgb), 0.05)' : `rgba(var(--accent-rgb), ${(0.14 + i * 0.58).toFixed(3)})`
-  const color = i > 0.55 ? '#ffffff' : 'var(--text-secondary)'
-  return { background: bg, color }
-}
+// ---- 深度可视化（标签趋势 + 热力图 → composable，逻辑零变化） ----
+const {
+  tagTrend,
+  tagTrendMax,
+  heatCells,
+  heatStyle,
+} = useDailyAnchorVisuals(anchor, scale)
 
 // ---- 批量管理（原内联状态机 → composable，逻辑零变化） ----
 const {
