@@ -39,14 +39,20 @@
   will-change: auto !important;
 }
 
-/* 去掉毛玻璃后，常驻玻璃面改由实底托住，避免文字被背景吞没 */
+/* 去掉毛玻璃后，常驻玻璃面改由实底托住，避免文字被背景吞没。
+   ★ .floating-nav 是 position:fixed;inset:0 的全屏透传容器，绝不能刷实底：
+     待机时 opacity:0 看不出来，用户一交互 chrome-hidden 移除、容器 opacity:1，
+     85% 暗底会盖满整屏（使用中突然变黑的根因）。实底只给真正的浮岛 .bar-cluster。 */
 .app-shell.tile-lite .nav-bar,
-.app-shell.tile-lite .floating-nav,
 .app-shell.tile-lite .bar-cluster,
 .app-shell.tile-lite .base-modal,
 .app-shell.tile-lite .sidebar-overlay,
 .app-shell.tile-lite .pending-actions-tray {
   background: var(--tile-lite-bg) !important;
+}
+
+.app-shell.tile-lite .floating-nav {
+  background: transparent !important;
 }
 
 /* 装饰性无限动画停掉；计时/进度/toast 等功能动画不在此列 */

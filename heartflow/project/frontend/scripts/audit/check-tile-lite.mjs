@@ -28,6 +28,9 @@ check('CSS 作用域受控（未改全局 :root）',
 check('减负模式隐藏装饰画布而非铺全屏黑幕（防整屏发黑）',
   /\.app-shell\.tile-lite \.canvas-room\s*\{[^}]*display:\s*none/.test(css)
     && !/\.tile-lite-veil\s*\{[^}]*display:\s*block/.test(css))
+check('全屏透传容器 .floating-nav 不刷实底（防使用中整屏压暗）',
+  /\.app-shell\.tile-lite \.floating-nav\s*\{[^}]*background:\s*transparent\s*!important/.test(css)
+    && !/\.app-shell\.tile-lite \.floating-nav\s*,\s*[\s\S]*?background:\s*var\(--tile-lite-bg\)/.test(css))
 check('CSS 摘除 backdrop-filter / blur / 无限动画 / will-change',
   ['backdrop-filter: none', 'filter: none', 'animation-iteration-count: 1', 'will-change: auto']
     .every((token) => css.includes(token)))
