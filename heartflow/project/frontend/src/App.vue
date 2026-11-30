@@ -7,7 +7,8 @@
         'rail-expand': sidebarCollapseMode === 'rail-expand',
         'rail-text': sidebarCollapseMode === 'rail-text',
         'rail-three': sidebarCollapseMode === 'three-state',
-        'chrome-hidden': chromeHidden, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass', 'tile-lite': tileLiteEnabled
+        'chrome-hidden': chromeHidden, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass',
+        'tile-lite': tileLiteMode !== 'off', 'tile-lite-deep': tileLiteMode === 'performance'
       }" :style="shellStyle">
     <!-- 全局自定义背景层：垫在画布之下，跨路由持久化 -->
     <!-- effectiveBackground 已注入单房间覆盖的背景场景（否则跟随全局） -->
@@ -544,7 +545,7 @@ const {
   sidebarCollapsed,
   setSidebarCollapsed,
   sidebarCollapseMode,
-  tileLiteEnabled,
+  tileLiteMode,
 } = useAppearance()
 
 // 导航布局模式：floating（悬浮双浮岛）/ docked（桌面端上下固定栏），由 navMode 直接驱动模板

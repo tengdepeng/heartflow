@@ -24,11 +24,16 @@ vi.mock('@/engine/storage', () => ({
   },
 }))
 
-async function loadApi() {
+async function loadApiWith(seed: Record<string, any> = {}) {
   vi.resetModules()
   Object.keys(store).forEach((k) => delete store[k])
+  Object.assign(store, seed)
   const mod = await import('../useAppearance')
   return mod.useAppearance()
+}
+
+async function loadApi() {
+  return loadApiWith()
 }
 
 describe('useAppearance · 视觉强度与界面设置', () => {
@@ -49,8 +54,8 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(a.sidebarGlass.value).toBe(100)
     // 琉璃通透度主控默认 45
     expect(a.glassClearAlpha.value).toBe(45)
-    // 瓦片减负为实验性单独开关：默认关闭（零行为变化），背景不透明度默认 85%
-    expect(a.tileLiteEnabled.value).toBe(false)
+    // 瓦片减负三档预设：默认 off（零行为变化），背景不透明度默认 85%
+    expect(a.tileLiteMode.value).toBe('off')
     expect(a.tileLiteBgAlpha.value).toBe(85)
     expect(a.navMode.value).toBe('floating')
     expect(a.dialogueShape.value).toBe('bubble')
@@ -67,17 +72,31 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(a.glassClearAlpha.value).toBe(100)
   })
 
-  it('瓦片减负开关持久化、背景不透明度写 CSS 变量并钳制', async () => {
+  it('瓦片减负三档持久化、背景不透明度写 CSS 变量并钳制', async () => {
     const a = await loadApi()
-    a.setTileLite(true)
-    expect(a.tileLiteEnabled.value).toBe(true)
-    expect(mockSetKV).toHaveBeenCalledWith('ui:tile-lite', true)
+    a.setTileLiteMode('balanced')
+    expect(a.tileLiteMode.value).toBe('balanced')
+    expect(mockSetKV).toHaveBeenCalledWith('ui:tile-lite-mode', 'balanced')
+    a.setTileLiteMode('performance')
+    expect(a.tileLiteMode.value).toBe('performance')
     a.setTileLiteBgAlpha(92)
     expect(a.tileLiteBgAlpha.value).toBe(92)
     expect(document.documentElement.style.getPropertyValue('--tile-lite-bg-alpha').trim()).toBe('0.92')
     expect(mockSetKV).toHaveBeenCalledWith('ui:tile-lite-bg-alpha', 92)
     a.setTileLiteBgAlpha(150)
     expect(a.tileLiteBgAlpha.value).toBe(100)
+  })
+
+  it('瓦片减负非法档位 fail-soft 回落 off（零行为变化）', async () => {
+    const a = await loadApiWith({ 'ui:tile-lite-mode': 'bogus' })
+    expect(a.tileLiteMode.value).toBe('off')
+  })
+
+  it('瓦片减负旧布尔键迁移：旧开→performance，旧关→off', async () => {
+    const wasOn = await loadApiWith({ 'ui:tile-lite': true, 'ui:tile-lite-sidebar-glass': true })
+    expect(wasOn.tileLiteMode.value).toBe('performance')
+    const wasOff = await loadApiWith({ 'ui:tile-lite': false })
+    expect(wasOff.tileLiteMode.value).toBe('off')
   })
 
   it('alpha 强度 set 写入 CSS 变量（0-100 钳制）并持久化', async () => {

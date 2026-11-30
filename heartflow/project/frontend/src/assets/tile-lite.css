@@ -1,61 +1,37 @@
 /* ============================================================
-   瓦片减负 · 实验性单独开关（ui:tile-lite，默认关闭）
+   瓦片减负 · 实验性三档预设（ui:tile-lite-mode，默认 off）
    ------------------------------------------------------------
    目标：切断 Chromium 合成器 tile 内存超限
    （cc/tiles/tile_manager.cc:998 "tile memory limits exceeded"）
-   做法：去掉 backdrop-filter 合成层 + 停掉装饰性无限动画 + 隐藏装饰画布，
-        玻璃面改用自身实底，保住文字对比度。
+
+   三档语义（见 useAppearance.ts 的 TileLiteMode）：
+   - off           : 全档不命中，本文件零影响（零行为变化）
+   - balanced 分层 : 只停装饰层（画布/装饰动画/涟漪/浮尘），保留信息层毛玻璃
+                     与侧栏玻璃 —— 质感基本保留，解决主要 tile 负担
+   - performance 全量: 在 balanced 上再摘全部 backdrop-filter + 玻璃面实底兜底
 
    纪律：
-   - 所有规则只作用于 .app-shell.tile-lite，开关关闭时本文件零影响（零行为变化）。
+   - 所有规则只作用于 .app-shell.tile-lite / .tile-lite-deep，off 时零影响。
    - 不写 animation-duration:0s（历史上造成过频闪）。
    - 透明度来自 useAppearance 的 ui:tile-lite-bg-alpha（0–100，默认 85）。
    - ★ 禁止全屏 veil 遮罩：z-index 与内容层同档会盖住整个 UI（曾致整屏发黑看不到）。
+   - ★ .floating-nav 是 fixed/inset:0 全屏透传容器，绝不能刷实底（曾致使用中整屏压暗）。
    ============================================================ */
 
 .app-shell.tile-lite {
   --tile-lite-bg: rgba(var(--bg-primary-rgb, 13, 11, 9), var(--tile-lite-bg-alpha, 0.85));
-  /* 画布隐藏后由 shell 自身实底兜底，避免露出白色/透明 */
-  background: var(--tile-lite-bg);
 }
 
-/* 全屏 WebGL 画布是最大的合成层占用者，减负模式下直接不绘制；
-   它只是 ambient 氛围背景，隐藏不影响任何交互内容。 */
+/* ---- 公共装饰层降级（balanced + performance 都执行）----
+   全屏 WebGL 画布是最大的合成层占用者，它只是 ambient 氛围背景，
+   隐藏不影响任何交互内容。 */
 .app-shell.tile-lite .canvas-room {
   display: none !important;
 }
 
-/* 264 处毛玻璃是 tile 预算的主要占用者，低负模式下统一摘掉 */
-.app-shell.tile-lite *,
-.app-shell.tile-lite *::before,
-.app-shell.tile-lite *::after {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  /* 无限动画是静置时 tile 预算的主要占用者：低负模式下最多跑一轮，
-     transition（点击/切换反馈）不受影响，不用 0s（历史上造成过频闪）。 */
-  animation-iteration-count: 1 !important;
-  /* 大面积 blur 与 will-change 都会额外锁定合成瓦片；低负模式统一让出预算。 */
-  filter: none !important;
-  will-change: auto !important;
-}
-
-/* 去掉毛玻璃后，常驻玻璃面改由实底托住，避免文字被背景吞没。
-   ★ .floating-nav 是 position:fixed;inset:0 的全屏透传容器，绝不能刷实底：
-     待机时 opacity:0 看不出来，用户一交互 chrome-hidden 移除、容器 opacity:1，
-     85% 暗底会盖满整屏（使用中突然变黑的根因）。实底只给真正的浮岛 .bar-cluster。 */
-.app-shell.tile-lite .nav-bar,
-.app-shell.tile-lite .bar-cluster,
-.app-shell.tile-lite .base-modal,
-.app-shell.tile-lite .sidebar-overlay,
-.app-shell.tile-lite .pending-actions-tray {
-  background: var(--tile-lite-bg) !important;
-}
-
-.app-shell.tile-lite .floating-nav {
-  background: transparent !important;
-}
-
-/* 装饰性无限动画停掉；计时/进度/toast 等功能动画不在此列 */
+/* 装饰性无限动画直接停掉；计时/进度/toast 等功能动画不在此列。
+   用 animation:none 而非 iteration-count:1 —— 后者会让「靠 100% 帧淡出」
+   的动画停在可见终帧（涟漪大圆常驻即此坑，涟漪另见下方 display:none）。 */
 .app-shell.tile-lite .ambient-glow,
 .app-shell.tile-lite .ambient-grain,
 .app-shell.tile-lite .ambient-dust,
@@ -64,15 +40,45 @@
   will-change: auto !important;
 }
 
-/* 玉珠涟漪靠 infinite 循环在 100% 帧淡出（opacity:0）。上文统一把动画砍成
-   1 轮后，3 层涟漪跑完停在终帧 opacity:1，变成 3 个 342px 实心细线大圆常驻。
-   减负模式下这类纯装饰涟漪直接不绘制，既去掉大圆又省合成层。 */
+/* 玉珠涟漪靠 infinite 循环在 100% 帧淡出；纯装饰，不绘制既去大圆又省合成层 */
 .app-shell.tile-lite .bead-ripple {
   display: none !important;
 }
 
-/* 全屏颗粒/浮尘层是纯装饰且面积最大，低负模式下不绘制 */
+/* 全屏颗粒/浮尘层是纯装饰且面积最大，不绘制 */
 .app-shell.tile-lite .ambient-grain,
 .app-shell.tile-lite .ambient-dust {
   display: none;
+}
+
+/* ---- 全量降级（仅 performance 档）----
+   264 处毛玻璃是 tile 预算主要占用者，全量档统一摘掉。
+   balanced 档不命中本块，信息层毛玻璃与侧栏分层渐变玻璃得以保留。 */
+.app-shell.tile-lite-deep *,
+.app-shell.tile-lite-deep *::before,
+.app-shell.tile-lite-deep *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  /* 无限动画最多跑一轮；transition（点击/切换反馈）不受影响，不用 0s。 */
+  animation-iteration-count: 1 !important;
+  /* 大面积 blur 与 will-change 都会额外锁定合成瓦片，统一让出预算。 */
+  filter: none !important;
+  will-change: auto !important;
+}
+
+/* 去掉毛玻璃后，常驻玻璃面改由实底托住，避免文字被背景吞没。
+   ★ .floating-nav 是 position:fixed;inset:0 的全屏透传容器，绝不能刷实底：
+     待机时 opacity:0 看不出来，用户一交互 chrome-hidden 移除、容器 opacity:1，
+     85% 暗底会盖满整屏（使用中突然变黑的根因）。实底只给真正的浮岛 .bar-cluster。 */
+.app-shell.tile-lite-deep .bar-cluster,
+.app-shell.tile-lite-deep .base-modal,
+.app-shell.tile-lite-deep .sidebar-overlay,
+.app-shell.tile-lite-deep .pending-actions-tray {
+  background: var(--tile-lite-bg) !important;
+}
+
+/* 侧栏玻璃是分层渐变（无 backdrop-filter，滑动卡顿根因已移除），
+   不占瓦片预算，全量档也保留通透观感 —— 旧的独立开关已并入档位语义。 */
+.app-shell.tile-lite-deep .floating-nav {
+  background: transparent !important;
 }

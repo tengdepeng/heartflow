@@ -627,25 +627,22 @@
           </div>
         </div>
 
-        <div
-          class="toggle-row"
-          role="switch"
-          :aria-checked="tileLiteEnabled"
-          tabindex="0"
-          @click="toggleTileLite"
-          @keydown.enter="toggleTileLite"
-          @keydown.space.prevent="toggleTileLite"
-        >
-          <div class="toggle-info">
-            <span class="toggle-label">启用瓦片减负</span>
-            <span class="toggle-desc">默认关闭；开启后摘掉全部 backdrop-filter 合成层，停掉装饰性无限动画</span>
+        <div class="seg-row">
+          <span class="seg-label">减负档位</span>
+          <div class="seg">
+            <button
+              v-for="opt in tileLiteModeOptions"
+              :key="opt.value"
+              type="button"
+              :class="['seg-btn', 'hf-press', { active: tileLiteMode === opt.value }]"
+              :aria-pressed="tileLiteMode === opt.value"
+              @click="setTileLiteMode(opt.value)"
+            >{{ opt.label }}</button>
           </div>
-          <span class="switch" :class="{ on: tileLiteEnabled }" aria-hidden="true">
-            <span class="switch-knob"></span>
-          </span>
         </div>
+        <p class="field-desc seg-desc">默认「关闭」零行为变化。「分层」只停装饰画布/动画、保留玻璃质感；「全量」再摘毛玻璃合成层、实底托文字（低端 WebView 瓦片超限时用）。档位持久化、随时可切回。</p>
 
-        <div class="slider-group" v-if="tileLiteEnabled" style="margin-top: var(--hf-s-md)">
+        <div class="slider-group" v-if="tileLiteMode === 'performance'" style="margin-top: var(--hf-s-md)">
           <label class="slider-label">
             <span>背景不透明度</span>
             <span class="slider-value">{{ tileLiteBgAlpha }}%</span>
@@ -664,7 +661,7 @@
             <span>实</span>
           </div>
         </div>
-        <p class="field-desc seg-desc">仅开关开启时生效，数值越高越不透明（默认 85%），用于在去除毛玻璃后保住面板文字对比度。关闭开关即恢复原样并持久化。</p>
+        <p v-if="tileLiteMode === 'performance'" class="field-desc seg-desc">数值越高越不透明（默认 85%），用于在去除毛玻璃后保住面板文字对比度。侧栏玻璃为分层渐变、不占瓦片预算，两档均保留通透观感。</p>
       </div>
 
       <div class="sub-group" :class="{ 'is-collapsed': !openSections.chrome }">
@@ -1770,7 +1767,7 @@ const {
   ambientDustAlpha,
   appBgAlpha,
   glassClearAlpha,
-  tileLiteEnabled,
+  tileLiteMode,
   tileLiteBgAlpha,
   autoHideChrome,
   autoHideDelay,
@@ -1800,7 +1797,7 @@ const {
   setAmbientDustAlpha,
   setAppBgAlpha,
   setGlassClearAlpha,
-  setTileLite,
+  setTileLiteMode,
   setTileLiteBgAlpha,
   setAutoHideChrome,
   setAutoHideDelay,
@@ -1889,9 +1886,11 @@ function toggleSidebarBgMode() {
   setSidebarBgMode(sidebarBgMode.value === 'glass' ? 'solid' : 'glass')
 }
 
-function toggleTileLite() {
-  setTileLite(!tileLiteEnabled.value)
-}
+const tileLiteModeOptions: { value: 'off' | 'balanced' | 'performance'; label: string }[] = [
+  { value: 'off', label: '关闭' },
+  { value: 'balanced', label: '分层' },
+  { value: 'performance', label: '全量' },
+]
 
 // 侧栏收起形态可选项（超级自定义 · 侧边栏子组）
 const sidebarCollapseModeOptions = [

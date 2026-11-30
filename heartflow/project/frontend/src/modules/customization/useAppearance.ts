@@ -100,11 +100,38 @@ const appBgAlphaCtrl = createAlphaControl('ui:app-bg-alpha', '--app-bg-alpha', 1
 // 0 = 近乎全透（仅余描边与上缘反射）；100 = 最实（仍为半透玻璃，不回到实底磨砂）。
 const glassClearAlphaCtrl = createAlphaControl('ui:glass-clear-alpha', '--glass-clear-alpha', 45)
 
-// ---- 瓦片减负（实验性 · 单独开关，默认关闭零行为变化）----
-// 背景实底透明度：开启后以 --bg-primary-rgb 为基色铺一层实底，值越高越不透明，
+// ---- 瓦片减负（实验性 · 三档预设，默认 off 零行为变化）----
+// 背景实底透明度：性能档下以 --bg-primary-rgb 为基色铺一层实底，值越高越不透明，
 // 用于在关掉 backdrop-filter 合成层后仍保住面板文字对比度。0–100%，默认 85%。
-// 开关本身不写 CSS 变量，由 App.vue 消费为 .tile-lite 类（见 assets/tile-lite.css）。
-const tileLiteCtrl = createSimple<boolean>('ui:tile-lite', false)
+// 档位本身不写 CSS 变量，由 App.vue 消费为 .tile-lite / .tile-lite-deep 类（见 assets/tile-lite.css）。
+// off   = 不降级（默认，零行为变化）
+// balanced = 分层降级：只停装饰层（画布/装饰动画/涟漪/浮尘），保留信息层毛玻璃与侧栏玻璃
+// performance = 全量降级：在 balanced 上再摘全部 backdrop-filter + 实底托文字
+// 侧栏玻璃是分层渐变（无 backdrop-filter，滑动卡顿根因已移除），两档均可安全保留，
+// 故旧的独立「侧栏保留玻璃」开关已并入档位语义，不再单列。
+type TileLiteMode = 'off' | 'balanced' | 'performance'
+const TILE_LITE_MODES: TileLiteMode[] = ['off', 'balanced', 'performance']
+function createTileLiteMode(): SimpleControl<TileLiteMode> {
+  const raw = storage.getKV<TileLiteMode | null>('ui:tile-lite-mode', null)
+  let mode: TileLiteMode = raw !== null && TILE_LITE_MODES.includes(raw) ? raw : 'off'
+  // 旧布尔键一次性迁移：旧开→performance（保留全量降级语义），旧关→off；迁移后写回新键。
+  if (raw === null) {
+    const legacy = storage.getKV<boolean | null>('ui:tile-lite', null)
+    if (legacy === true) mode = 'performance'
+    if (legacy !== null) storage.setKV('ui:tile-lite-mode', mode)
+  } else if (raw !== mode) {
+    // 非法档位 fail-soft 归一化写回，杜绝后续读到脏值
+    storage.setKV('ui:tile-lite-mode', mode)
+  }
+  const state = ref<TileLiteMode>(mode) as Ref<TileLiteMode>
+  const set = (value: TileLiteMode): void => {
+    const next = TILE_LITE_MODES.includes(value) ? value : 'off'
+    state.value = next
+    storage.setKV('ui:tile-lite-mode', next)
+  }
+  return { state, set }
+}
+const tileLiteModeCtrl = createTileLiteMode()
 const tileLiteBgAlphaCtrl = createAlphaControl('ui:tile-lite-bg-alpha', '--tile-lite-bg-alpha', 85)
 
 // ---- 界面自动隐藏（侧边栏 + 悬浮按钮）开关：默认开启（沉浸式默认隐藏） ----
@@ -236,7 +263,7 @@ export function useAppearance() {
     ambientDustAlpha: ambientDustAlphaCtrl.state,
     appBgAlpha: appBgAlphaCtrl.state,
     glassClearAlpha: glassClearAlphaCtrl.state,
-    tileLiteEnabled: tileLiteCtrl.state,
+    tileLiteMode: tileLiteModeCtrl.state,
     tileLiteBgAlpha: tileLiteBgAlphaCtrl.state,
     autoHideChrome: autoHideChromeState,
     autoHideDelay: autoHideDelayCtrl.state,
@@ -278,7 +305,7 @@ export function useAppearance() {
     setAmbientDustAlpha: ambientDustAlphaCtrl.set,
     setAppBgAlpha: appBgAlphaCtrl.set,
     setGlassClearAlpha: glassClearAlphaCtrl.set,
-    setTileLite: tileLiteCtrl.set,
+    setTileLiteMode: tileLiteModeCtrl.set,
     setTileLiteBgAlpha: tileLiteBgAlphaCtrl.set,
     setAutoHideChrome,
     setAutoHideDelay: autoHideDelayCtrl.set,
