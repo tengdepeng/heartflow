@@ -899,6 +899,8 @@ import { useEmotionCalendar } from '../modules/emotion/use-emotion-calendar'
 import { useEmotionFirstAidSelfCheck } from '../modules/emotion/use-emotion-first-aid-self-check'
 import { useEmotionYearPixels } from '../modules/emotion/use-emotion-year-pixels'
 import { useEmotionDisplay } from '../modules/emotion/use-emotion-display'
+import { useEmotionZoneLayout, zoneFlowerTitle } from '../modules/emotion/use-emotion-zone-layout'
+import { useEmotionLod } from '../modules/emotion/use-emotion-lod'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -1259,96 +1261,10 @@ const {
 } = useEmotionDisplay(() => garden.records.value)
 
 // ============================================================
-// 6a. 花房空间布局数据
+// 6a/7. 花房空间布局 + LOD 降级（逻辑抽至 modules/emotion/use-emotion-zone-layout.ts / use-emotion-lod.ts）
 // ============================================================
-// 情绪类型 → 空间区域映射
-const FLOWER_ZONES: Record<string, 'sun' | 'meadow' | 'shade'> = {
-  happy: 'sun',
-  excited: 'sun',
-  calm: 'meadow',
-  sad: 'meadow',
-  anxious: 'shade',
-  angry: 'shade',
-}
-
-interface ZoneFlower {
-  id: string
-  type: EmotionType
-  note: string
-  x: number
-  y: number
-  delay: number
-  /** 情绪强度 1-5（INCR-550，可选） */
-  intensity?: number
-}
-
-interface ZoneData {
-  sun: { count: number; flowers: ZoneFlower[] }
-  meadow: { count: number; flowers: ZoneFlower[] }
-  shade: { count: number; flowers: ZoneFlower[] }
-}
-
-const zoneData = computed<ZoneData>(() => {
-  const sun: ZoneFlower[] = []
-  const meadow: ZoneFlower[] = []
-  const shade: ZoneFlower[] = []
-
-  const records = garden.records.value
-
-  // 按区域分配花朵
-  for (const r of records) {
-    const zone = FLOWER_ZONES[r.type] || 'meadow'
-    // 在该区域内随机位置（使用 id 哈希确保稳定）
-    const hash = r.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
-    const x = 5 + ((hash * 13) % 90)
-    const y = 5 + ((hash * 7) % 80)
-    const delay = (hash % 20) * 0.3
-    const flower: ZoneFlower = { id: r.id, type: r.type, note: r.note || '', x, y, delay, intensity: r.intensity }
-    if (zone === 'sun') sun.push(flower)
-    else if (zone === 'shade') shade.push(flower)
-    else meadow.push(flower)
-  }
-
-  return {
-    sun: { count: sun.length, flowers: sun },
-    meadow: { count: meadow.length, flowers: meadow },
-    shade: { count: shade.length, flowers: shade },
-  }
-})
-
-// INCR-550：布局视图花朵悬浮文案（含强度档位）
-function zoneFlowerTitle(f: ZoneFlower): string {
-  const parts = [EMOTION_FLOWERS[f.type].label]
-  if (f.intensity !== undefined) {
-    const label = INTENSITY_LEVELS.find(l => l.value === normalizeIntensity(f.intensity))?.label || ''
-    if (label) parts.push(`强度${label}`)
-  }
-  if (f.note) parts.push(f.note)
-  return parts.join(' · ')
-}
-
-// ============================================================
-// 7. LOD 降级系统
-// ============================================================
-const LOD_THRESHOLDS = [
-  { level: 'full', max: 50, label: '完整', desc: '花瓣级渲染' },
-  { level: 'simplified', max: 100, label: '简化', desc: '圆形替代' },
-  { level: 'dot', max: 200, label: '光点', desc: '点状显示' },
-  { level: 'blur', max: Infinity, label: '模糊', desc: '模糊块' },
-] as const
-
-const currentLOD = computed(() => {
-  const count = garden.records.value.length
-  if (count <= 50) return 'full'
-  if (count <= 100) return 'simplified'
-  if (count <= 200) return 'dot'
-  return 'blur'
-})
-
-const lodInfo = computed(() => {
-  const level = currentLOD.value
-  return LOD_THRESHOLDS.find(t => t.level === level)!
-})
+const { zoneData } = useEmotionZoneLayout(() => garden.records.value)
+const { currentLOD, lodInfo } = useEmotionLod(() => garden.records.value)
 
 // ============================================================
 // 8. 温室环境参数（逻辑抽至 modules/emotion/use-greenhouse-environment.ts）
