@@ -1,0 +1,119 @@
+%% Heartflow 剩余项架构 · 类图（提取自 docs/剩余项架构设计-2026-11-30.md）
+classDiagram
+    class AdvisorProfile {
+        +string id
+        +string name
+        +AdvisorRole role
+        +AdvisorPersonality personality
+        +number affinity
+        +number totalInteractions
+        +WitnessEntry[] witnessLog
+        +AdvisorAffinityMilestone[] affinityMilestones
+        +MonthlyNote monthlyNote$
+    }
+    class MonthlyNote {
+        +string month
+        +string text
+        +string updatedAt
+    }
+    class WitnessEntry {
+        +string at
+        +string eventType
+        +string advisorId?
+    }
+    class KnowledgeNode {
+        +string id
+        +string title
+        +string desc
+        +KnowledgeCategory cat
+        +string[] tags
+        +string createdAt
+        +string updatedAt
+    }
+    class KNode {
+        +string id
+        +string title
+        +string desc
+        +string cat
+        +string[] links
+    }
+    class KnowledgeRelation {
+        +string id
+        +string sourceId
+        +string targetId
+        +RelationType type
+    }
+    class useAdvisorStore {
+        +ref advisors
+        +ref affinityMap
+        +ref interactionCountMap
+        +recordInteraction(advisorId, trigger) boolean
+        +witness(advisorId, eventType) void
+        +saveAffinity() void
+        +onAffinityMilestone(advisorId) void
+        +getBaseIncrement(trigger) number
+        +updateAdvisorProfile(id, updates) boolean
+    }
+    class useAdvisor {
+        <<bridge>>
+        +recordInteraction(advisorId, trigger) boolean
+        +witness(advisorId, eventType) void
+        +updateAdvisorProfile(id, updates) boolean
+    }
+    class knowledge_source {
+        <<facade·唯一节点写路径>>
+        +getKnowledgeNodes() KnowledgeNode[]
+        +getRelations() KnowledgeRelation[]
+        +loadNodes() void
+        +toKnowledgeNode(k) KnowledgeNode
+        +upsertNode(node) KNode
+        +updateNodeFields(id, patch) KNode
+        +deleteNodeAndRelations(id) boolean
+    }
+    class useKnowledgeTower {
+        <<单例 ref·真源 hf:knowledge>>
+        +ref nodes
+        +load() void
+        +saveNodes() void
+    }
+    class relation_crud {
+        <<关系写路径 hf:knowledge_relations>>
+        +getRelations() KnowledgeRelation[]
+        +createRelation(r) KnowledgeRelation
+        +deleteRelation(id) boolean
+        +deleteRelationsByNode(nodeId) number
+        +updateNode() deprecated
+    }
+    class AdvisorAffinityView {
+        <<view>>
+        +onRecordInteraction(id)
+        +onRitual(id)
+        +onSaveNote(id)
+    }
+    class StarMapView {
+        <<view>>
+        +onSelect(id)
+        +onSaveEdit()
+        +onDelete()
+    }
+    class StarMap3D {
+        <<component·只读 props>>
+        +KnowledgeNode[] nodes
+        +KnowledgeRelation[] relations
+        +selectNode(nodeId)
+    }
+
+    AdvisorProfile "1" *-- "0..*" WitnessEntry
+    AdvisorProfile "1" *-- "0..*" AdvisorAffinityMilestone
+    AdvisorProfile "1" o-- "0..1" MonthlyNote
+    useAdvisor --> useAdvisorStore : bind 透传
+    AdvisorAffinityView --> useAdvisor : 读写好感/备注/见证
+    knowledge_source --> useKnowledgeTower : 读单例 ref + saveNodes
+    knowledge_source --> relation_crud : 关系 CRUD + 级联删除
+    knowledge_source ..> KnowledgeNode : 适配产出
+    useKnowledgeTower "1" o-- "0..*" KNode
+    StarMapView --> knowledge_source : 唯一写入门面
+    StarMapView --> useKnowledgeTower : 读响应式单例
+    StarMapView --> StarMap3D : props(nodes, relations)
+    StarMap3D "1" o-- "0..*" KnowledgeNode
+    StarMap3D "1" o-- "0..*" KnowledgeRelation

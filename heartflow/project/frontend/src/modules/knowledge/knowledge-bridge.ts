@@ -9,16 +9,20 @@
 
 import { ref, computed } from 'vue'
 import {
-  createNode,
-  updateNode,
-  deleteNode,
   getRelations,
   createRelation,
   deleteRelation,
   getNodeRelations,
 } from './relation'
+import {
+  toKnowledgeNode,
+  upsertNode,
+  updateNodeFields,
+  deleteNodeAndRelations,
+} from './knowledge-source'
 import { storage } from '../../engine/storage'
 import { KNOWLEDGE_NODES_KEY } from './knowledge-tower'
+import type { KNode } from './knowledge-tower'
 import {
   suggestConnections,
   generateQuestions,
@@ -490,33 +494,47 @@ export function useKnowledgeBridge() {
     cat: KnowledgeCategory,
     tags: string[] = [],
   ): KnowledgeNode {
-    const node: KnowledgeNode = {
+    // 节点写入全局唯一路径：knowledge-source → hf:knowledge（真源），不再写孤儿库。
+    const now = new Date().toISOString()
+    const kNode: KNode = {
       id: `node_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
       title,
       desc,
       cat,
-      tags,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      links: tags,
     }
-    return createNode(node)
+    const created = upsertNode(kNode)
+    return { ...toKnowledgeNode(created), tags: [...tags], createdAt: now, updatedAt: now }
   }
 
   /**
-   * 编辑知识节点
+   * 编辑知识节点（重定向真源；tags 映射为 KNode.links）
    */
   function editNode(
     id: string,
     data: Partial<Omit<KnowledgeNode, 'id' | 'createdAt'>>,
   ): KnowledgeNode | null {
-    return updateNode(id, data)
+    const patch: Partial<Pick<KNode, 'title' | 'desc' | 'cat' | 'links'>> = {}
+    if (data.title !== undefined) patch.title = data.title
+    if (data.desc !== undefined) patch.desc = data.desc
+    if (data.cat !== undefined) patch.cat = data.cat
+    if (data.tags !== undefined) patch.links = data.tags
+
+    const updated = updateNodeFields(id, patch)
+    if (!updated) return null
+    return {
+      ...toKnowledgeNode(updated),
+      tags: data.tags ? [...data.tags] : [],
+      createdAt: '',
+      updatedAt: data.updatedAt ?? new Date().toISOString(),
+    }
   }
 
   /**
-   * 删除知识节点
+   * 删除知识节点（重定向真源，级联清理关系）
    */
   function removeNode(id: string): boolean {
-    return deleteNode(id)
+    return deleteNodeAndRelations(id)
   }
 
   /**

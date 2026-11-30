@@ -111,6 +111,9 @@
 
     <!-- 内容层（位于背景之上，承载入场动画 data-enter） -->
     <RoomLayout title="经略阁" kicker="知识的高塔，由你亲手搭建" data-enter>
+      <template #actions>
+        <button type="button" class="kt-star-map-entry" @click="navigateToRoom('star-map')">→ 知识星图</button>
+      </template>
       <template #meta>
         <!-- AI管家浮动按钮 -->
         <button
@@ -412,6 +415,7 @@ import { useRouter } from 'vue-router'
 import { useKnowledgeTowerUi, KT_UI_KEY } from '../modules/knowledge/useKnowledgeTowerUi'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 
 import ImportSourceModal from '../components/ImportSourceModal.vue'
 import RelationEditor from '../components/RelationEditor.vue'
@@ -595,4 +599,19 @@ const lifeCycle = lifeCyclePerception()
   opacity: 0.5;
 }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
+/* ---- 顶部直达知识星图入口（父房引导，两 C 档仍默认隐藏） ---- */
+.kt-star-map-entry {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+}
+.kt-star-map-entry:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
 </style>

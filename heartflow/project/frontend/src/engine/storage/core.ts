@@ -552,6 +552,7 @@ export const DEFAULT_ADVISOR_CONFIG: AppConfig['advisor'] = {
   messageStorageLimit: 50,
   affinityMax: 100,
   affinityIncrements: {
+    interact: 1,
     focus_complete: 2,
     focus_milestone: 3,
     emotion_logged: 1.5,

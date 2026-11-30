@@ -38,6 +38,13 @@ describe('KnowledgeTower 经略阁视图', () => {
     expect(wrapper.text()).toContain('知识的高塔，由你亲手搭建')
   })
 
+  it('顶部有直达知识星图入口（父房引导，不改默认可见性）', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.findAll('button').find((b) => b.text() === '→ 知识星图')
+    expect(btn).toBeTruthy()
+    expect(wrapper.find('.kt-star-map-entry').exists()).toBe(true)
+  })
+
   it('默认显示列表模式', async () => {
     const wrapper = await getWrapper()
     // 默认模式为 'list'，应显示列表模式的内容

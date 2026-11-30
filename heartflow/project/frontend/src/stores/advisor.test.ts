@@ -3,6 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { useAdvisorStore } from './advisor'
 import { storage } from '../engine/storage'
 import { getLocalDateKey } from '../utils/time'
+import type { AdvisorProfile } from '../types'
 
 describe('advisor sanctuary behavior', () => {
   beforeEach(() => {
@@ -827,5 +828,104 @@ describe('advisor say() 宪法第4条·只给原材料检测', () => {
     advisor.say('今天你完成了一篇笔记。', 'focus_complete')
     const msg = advisor.messages[advisor.messages.length - 1]
     expect(msg.constitutionFlags).toBeUndefined()
+  })
+})
+
+describe('advisor recordInteraction（安静登记互动）', () => {
+  function makeProfile(id: string, overrides: Partial<AdvisorProfile> = {}): AdvisorProfile {
+    return {
+      id,
+      name: id,
+      role: 'scholar',
+      personality: 'steady',
+      state: 'awake',
+      affinity: 10,
+      level: 1,
+      totalInteractions: 2,
+      createdAt: new Date().toISOString(),
+      lastActiveAt: null,
+      unlocked: true,
+      ...overrides,
+    }
+  }
+
+  beforeEach(() => {
+    const memoryStorage = new Map<string, string>()
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: {
+        getItem: (key: string) => memoryStorage.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          memoryStorage.set(key, value)
+        },
+        removeItem: (key: string) => {
+          memoryStorage.delete(key)
+        },
+      },
+      configurable: true,
+    })
+
+    setActivePinia(createPinia())
+    storage.clear()
+    storage.setConfig({
+      ...storage.getConfig(),
+      advisorEnabled: true,
+      advisor: {
+        ...storage.getConfig().advisor,
+        affinityMax: 100,
+        affinityIncrements: {
+          ...storage.getConfig().advisor.affinityIncrements,
+          interact: 1,
+          focus_complete: 2,
+        },
+      },
+    })
+    storage.setAdvisors([makeProfile('manual-1')])
+  })
+
+  it('按配置折算后取整回写并落库（interact: 1 × 默认 modifier 0.5 → +1）', () => {
+    const store = useAdvisorStore()
+    const msgCount = store.messages.length
+
+    expect(store.recordInteraction('manual-1')).toBe(true)
+    expect(store.affinityMap.get('manual-1')).toBe(11)
+    expect(store.interactionCountMap.get('manual-1')).toBe(3)
+
+    const persisted = storage.getAdvisors().find(a => a.id === 'manual-1')!
+    expect(persisted.affinity).toBe(11)
+    expect(persisted.totalInteractions).toBe(3)
+    expect(persisted.witnessLog?.some(w => w.eventType === 'interact')).toBe(true)
+    // 安静登记：不发言、不弹气泡
+    expect(store.messages).toHaveLength(msgCount)
+    expect(store.currentBubble).toBeNull()
+  })
+
+  it('按 affinityMax 封顶，且复用既有 trigger 的性格折算系数', () => {
+    const store = useAdvisorStore()
+    storage.setAdvisors([makeProfile('manual-1', { affinity: 99, personality: 'steady' })])
+    store.refreshAdvisors()
+    // store 的 affinityMap 在 store 创建时由 initAffinity 灌入；此处显式同步到 99
+    store.affinityMap.set('manual-1', 99)
+    // focus_complete: base 2 × steady modifier 1.0 = 2，封顶 100
+    expect(store.recordInteraction('manual-1', 'focus_complete')).toBe(true)
+    expect(store.affinityMap.get('manual-1')).toBe(100)
+    expect(storage.getAdvisors().find(a => a.id === 'manual-1')!.affinity).toBe(100)
+  })
+
+  it('幕僚不存在或已退休时返回 false，且不产生任何写入', () => {
+    const store = useAdvisorStore()
+    storage.setAdvisors([
+      makeProfile('manual-1'),
+      makeProfile('retired-1', { retired: true, retiredAt: new Date().toISOString() }),
+    ])
+    store.refreshAdvisors()
+    const before = storage.getAdvisors().find(a => a.id === 'manual-1')!
+
+    expect(store.recordInteraction('missing')).toBe(false)
+    expect(store.recordInteraction('retired-1')).toBe(false)
+
+    const after = storage.getAdvisors().find(a => a.id === 'manual-1')!
+    expect(after.affinity).toBe(before.affinity)
+    expect(after.totalInteractions).toBe(before.totalInteractions)
+    expect(after.witnessLog).toBeUndefined()
   })
 })

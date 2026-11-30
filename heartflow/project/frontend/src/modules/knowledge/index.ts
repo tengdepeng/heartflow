@@ -23,7 +23,19 @@ export {
   createRelation,
   deleteRelation,
   getNodeRelations,
+  deleteRelationsByNode,
 } from './relation'
+
+// ---- 知识节点唯一真源门面（星图 / 经略阁共用）----
+export {
+  toKnowledgeNode,
+  getKnowledgeNodes,
+  getRelations as getSourceRelations,
+  loadNodes,
+  upsertNode,
+  updateNodeFields,
+  deleteNodeAndRelations,
+} from './knowledge-source'
 
 // ---- AI 知识管家 ----
 export {

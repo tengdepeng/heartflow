@@ -372,6 +372,12 @@ export interface AdvisorProfile {
   witnessLog?: WitnessEntry[]
   /** 好感度里程碑（层级达成时刻，由 onAffinityMilestone 落库；仅记录新层级跨越，非全量历史） */
   affinityMilestones?: AdvisorAffinityMilestone[]
+  /**
+   * 本月备注（当月一条，month 取 YYYY-MM）。
+   * fail-soft：缺省 undefined，读取按空串处理；旧月数据保留但不显示。
+   * 与 witnessLog 严格分离：自由文本只写此处，不进见证（WitnessEntry 禁存正文）。
+   */
+  monthlyNote?: { month: string; text: string; updatedAt: string }
   /** 对话上下文（最近 5 轮） */
   conversationContext?: {
     /** 最近一条幕僚消息 */

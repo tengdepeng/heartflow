@@ -5,6 +5,7 @@
     <RoomLayout
       title="好感度"
       kicker="与幕僚的羁绊"
+      subtitle="好感值由互动自然产生，本页记录互动与备注，不直接改数值"
       :ornament="true"
       data-enter
     >
@@ -27,6 +28,7 @@
             <div class="af-stat-label">总好感度</div>
           </div>
         </div>
+        <p class="af-readonly-note" data-test="affinity-readonly-note">好感值由互动自然产生，本页记录互动与备注，不直接改数值</p>
       </template>
 
       <!-- INCR-443：好感度层级分布 -->
@@ -87,6 +89,25 @@
             </div>
           </div>
 
+          <!-- 轻量写闭环：只记互动 / 仪式 / 备注，均不提供 affinity 数值输入 -->
+          <div class="af-write-row" :data-test="`affinity-write-${a.id}`">
+            <button type="button" class="af-write-btn" data-test="record-interaction" @click="onRecordInteraction(a.id)">记录一次互动</button>
+            <button type="button" class="af-write-btn" data-test="ritual" @click="onRitual(a.id)">仪式动作</button>
+          </div>
+          <div class="af-note-block">
+            <label class="af-note-label" :for="`af-note-${a.id}`">本月备注（{{ currentMonth }}）</label>
+            <input
+              :id="`af-note-${a.id}`"
+              v-model="noteDrafts[a.id]"
+              class="af-note-input"
+              data-test="note-input"
+              type="text"
+              placeholder="只记本月，不写入见证"
+            />
+            <button type="button" class="af-write-btn" data-test="save-note" @click="onSaveNote(a.id)">保存备注</button>
+            <p v-if="noteFor(a)" class="af-note-current" data-test="monthly-note">{{ noteFor(a)!.text }}</p>
+          </div>
+
           <div v-if="tierInfo(a.id).index >= 5" class="af-card-bonded">
             羁绊 · 心意相通
           </div>
@@ -133,10 +154,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { ADVISOR_ROLES, ADVISOR_PERSONALITIES, AFFINITY_TIERS } from '../types'
 import type { AdvisorProfile } from '../types'
+import { getLocalDateKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -145,7 +167,53 @@ import { navigateToRoom } from '../composables/useRoomNavigation'
 const { entranceRef, entranceClass } = useViewEntrance()
 const advisor = useAdvisor()
 
-const advisors = computed(() => advisor.advisors)
+// 写操作后重算派生统计：真实 store 的 refreshAdvisors 会换掉 advisors ref，
+// 这里再显式递增本地版本号，确保薄 mock / storage 引用未变时也能即时回显。
+const writeRevision = ref(0)
+const advisors = computed(() => {
+  void writeRevision.value
+  // 返回新数组身份：写后即使 storage 里是同一份对象引用，也能驱动模板重渲染
+  return [...(advisor.advisors ?? [])]
+})
+
+// ---- 轻量写闭环：备注只存当月，旧月数据保留但不显示 ----
+interface NoteValue { month: string; text: string; updatedAt: string }
+const currentMonth = getLocalDateKey().slice(0, 7)
+const noteDrafts = reactive<Record<string, string>>({})
+const savedNotes = reactive<Record<string, NoteValue>>({})
+
+function noteFor(a: AdvisorProfile): NoteValue | null {
+  const local = savedNotes[a.id]
+  if (local?.month === currentMonth) return local
+  const persisted = a.monthlyNote
+  return persisted?.month === currentMonth ? persisted : null
+}
+
+function afterWrite(): void {
+  advisor.refreshAdvisors?.()
+  writeRevision.value++
+}
+
+/** 安静登记一次互动：走 store 既有折算公式，本页不直接改 affinity 数值。 */
+function onRecordInteraction(id: string): void {
+  advisor.recordInteraction?.(id, 'interact')
+  afterWrite()
+}
+
+/** 仪式动作：只写 witnessLog（eventType='ritual'），不改好感和交互次数。 */
+function onRitual(id: string): void {
+  advisor.witness?.(id, 'ritual')
+  afterWrite()
+}
+
+/** 保存本月备注：复用 store 持久化，不进 witnessLog。 */
+function onSaveNote(id: string): void {
+  const text = noteDrafts[id] ?? ''
+  const note: NoteValue = { month: currentMonth, text, updatedAt: new Date().toISOString() }
+  advisor.updateAdvisorProfile?.(id, { monthlyNote: note })
+  savedNotes[id] = note
+  afterWrite()
+}
 
 // ---- INCR-443：好感度层级分布（复用 tierInfo） ----
 const tierDistribution = computed(() => {
@@ -718,6 +786,68 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-tl-who { font-size:var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary); flex-shrink: 0; }
 .af-tl-tier { font-size: var(--hf-f-sm); color: var(--accent); flex-shrink: 0; }
 .af-tl-time { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); margin-left: auto; flex-shrink: 0; }
+
+/* ---- 只读边界文案 + 轻量写闭环（均不输入 affinity 数值） ---- */
+.af-readonly-note {
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-text-rgb), 0.85);
+  letter-spacing: 0.5px;
+}
+
+.af-write-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-sm);
+}
+
+.af-write-btn {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
+}
+.af-write-btn:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.af-note-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-s-sm);
+}
+.af-note-label {
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-text-rgb), 0.85);
+}
+.af-note-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
+  background: rgba(var(--accent-rgb), 0.04);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+}
+.af-note-current {
+  flex-basis: 100%;
+  margin: 0;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.05);
+  font-size: var(--hf-f-xs);
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
 
 /* === Entrance Animation === */
 @keyframes fade-slide-up {

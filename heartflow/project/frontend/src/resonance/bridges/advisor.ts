@@ -29,6 +29,7 @@ export function useAdvisor() {
     // 好感度系统
     getAffinityTier: store.getAffinityTier?.bind(store),
     saveAffinity: store.saveAffinity?.bind(store),
+    recordInteraction: store.recordInteraction?.bind(store),
     onAffinityMilestone: store.onAffinityMilestone?.bind(store),
 
     // 定音锤

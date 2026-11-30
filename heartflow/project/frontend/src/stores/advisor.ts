@@ -283,6 +283,46 @@ export const useAdvisorStore = defineStore('advisor', () => {
     storage.setAdvisors(advisors)
   }
 
+  /**
+   * 安静登记一次互动：复用 say() 的折算公式，但不发言、不弹气泡、不走门控/限频。
+   * 备注与仪式之外，好感值只由此类互动自然累积（好感页无直接改数值控件）。
+   * @param advisorId 幕僚 ID
+   * @param trigger 事件类型（默认 'interact'）
+   * @returns 是否成功登记（幕僚不存在或已退休时返回 false）
+   */
+  function recordInteraction(advisorId: string, trigger = 'interact'): boolean {
+    // 1. 存在 / 退休守卫
+    const advisor = storage.getAdvisors().find(a => a.id === advisorId)
+    if (!advisor || advisor.retired) return false
+
+    // 2. 见证（eventType=trigger；只写中性三元组，不写自由文本）
+    witness(advisorId, trigger)
+
+    // 3-5. 既有唯一折算口径：base × personality modifier
+    const personality = ADVISOR_PERSONALITIES.find(p => p.key === advisor.personality)
+    const modifier = personality?.affinityModifiers?.[trigger] ?? 0.5
+    const base = getBaseIncrement(trigger)
+    const increment = base * modifier
+
+    // 6. 先取整回写 ref：saveAffinity() 内部也会 Math.round，
+    //    若只回写小数增量（如 0.25）会被抹成 0，导致好感不增长。
+    const affinityMax = storage.getConfig().advisor.affinityMax ?? 100
+    const next = Math.round(Math.min(affinityMax, (affinityMap.value.get(advisorId) ?? 0) + increment))
+    affinityMap.value.set(advisorId, next)
+
+    // 7. 交互次数 +1
+    interactionCountMap.value.set(advisorId, (interactionCountMap.value.get(advisorId) ?? 0) + 1)
+
+    // 8. 里程碑检查（升级时内部会落库）
+    onAffinityMilestone(advisorId)
+
+    // 9. 无论是否升级都显式落库 affinity / totalInteractions
+    saveAffinity()
+
+    // 10. 登记成功
+    return true
+  }
+
   /** 好感度达到新等级时触发特殊回应 */
   function onAffinityMilestone(advisorId: string) {
     const advisors = storage.getAdvisors()
@@ -1672,6 +1712,7 @@ export const useAdvisorStore = defineStore('advisor', () => {
     resumeFromSanctuary,
     getAffinityTier,
     saveAffinity,
+    recordInteraction,
     onAffinityMilestone,
     getDingyinHammer,
     triggerDingyinHammer,
