@@ -126,7 +126,7 @@ export function deriveVars(colors: StylePack['theme']['colors']): Record<string,
     '--text-medium-rgb': `${tr}, ${tg}, ${tb}`,
     '--text-dim': `rgba(${tr},${tg},${tb},0.60)`,
     '--text-bright': `rgba(${tr},${tg},${tb},0.7)`,
-    '--text-faint': `rgba(${tr},${tg},${tb},0.52)`,
+    '--text-faint': `rgba(${tr},${tg},${tb},0.58)`,
     '--text-low': `rgba(${tr},${tg},${tb},0.60)`,
     '--text-muted': `rgba(${tr},${tg},${tb},0.58)`,
 
