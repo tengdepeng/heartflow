@@ -1175,12 +1175,11 @@ export const SETTINGS_NAV_ITEMS = [
 </script>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useAppearance } from '../modules/customization/useAppearance'
-import { useBackgroundPreviewAudio, useBackgroundVideoSync, useVideoRateGuard } from '../modules/background'
 import { useSettingsBackground } from '../modules/settings/use-settings-background'
 import { useSettingsRoomBackground } from '../modules/settings/use-settings-room-background'
 import { useSettingsTaxonomy } from '../modules/settings/use-settings-taxonomy'
@@ -1219,6 +1218,7 @@ import type { GestureType } from '../modules/gesture/types'
 import { useSettingsConfigBackup } from '../modules/settings/use-settings-config-backup'
 import { useSettingsWidgetTheme } from '../modules/settings/use-settings-widget-theme'
 import { useSettingsAppearanceControls, onAlpha } from '../modules/settings/use-settings-appearance-controls'
+import { useSettingsVideoPreview } from '../modules/settings/use-settings-video-preview'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const router = useRouter()
@@ -1231,42 +1231,6 @@ const appBrandIcon = computed(() => configStore.config.appBrandIcon ?? null)
 function onAppBrandIconChange(v: string | null) {
   configStore.updateAppBrandIcon(v)
 }
-
-// ---- 背景音频互斥路由：进入殿堂设置时，全局背景让出声音，改由预览出声 ----
-const { previewOwnsAudio, setPreviewOwnsAudio } = useBackgroundPreviewAudio()
-// ---- 预览与全局背景视频实时同步（同帧进度 + 播放速度） ----
-const { previewFollowsGlobal, setPreviewFollows, setPreviewActive, bindPreview, unbindPreview } = useBackgroundVideoSync()
-const previewVideoRef = ref<HTMLVideoElement | null>(null)
-onMounted(() => {
-  setPreviewOwnsAudio(true)
-  bindPreview(() => previewVideoRef.value)
-  // 设置页在前台时，若预览独立播放则暂停全局背景视频（藏在背后无需解码），消除双路软解卡顿
-  setPreviewActive(true)
-  // 入口即应用已持久化的播放速度到预览（全局视频由 HomeBackgroundMedia 同步）
-  applyPreviewRate()
-  // 设置分组导航锚点滚动高亮：进入视口的分组同步点亮左栏
-  if (typeof IntersectionObserver !== 'undefined') {
-    io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            const k = (e.target as HTMLElement).dataset.section
-            if (k) activeKey.value = k
-          }
-        }
-      },
-      { rootMargin: '-15% 0px -75% 0px', threshold: 0 },
-    )
-    document.querySelectorAll('[data-section]').forEach((n) => io!.observe(n))
-  }
-})
-onUnmounted(() => {
-  setPreviewOwnsAudio(false)
-  setPreviewActive(false)
-  unbindPreview()
-  io?.disconnect()
-  io = null
-})
 
 // ---- 子分组折叠 + 导航过滤（逻辑见 modules/settings/use-settings-navigation.ts）----
 const {
@@ -1455,6 +1419,36 @@ const {
   setPositiveFeedbackEnabled,
 } = appearance
 
+// 背景音频互斥 + 视频预览同步（逻辑见 modules/settings/use-settings-video-preview.ts）
+const {
+  previewVideoRef,
+  previewOwnsAudio,
+  previewFollowsGlobal,
+  togglePreviewFollowsGlobal,
+} = useSettingsVideoPreview(bgVideoRate)
+
+onMounted(() => {
+  // 设置分组导航锚点滚动高亮：进入视口的分组同步点亮左栏
+  if (typeof IntersectionObserver !== 'undefined') {
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const k = (e.target as HTMLElement).dataset.section
+            if (k) activeKey.value = k
+          }
+        }
+      },
+      { rootMargin: '-15% 0px -75% 0px', threshold: 0 },
+    )
+    document.querySelectorAll('[data-section]').forEach((n) => io!.observe(n))
+  }
+})
+onUnmounted(() => {
+  io?.disconnect()
+  io = null
+})
+
 // 外观选项与控制处理器（逻辑见 modules/settings/use-settings-appearance-controls.ts）
 const {
   dialogueShapeOptions,
@@ -1477,28 +1471,6 @@ const {
   onBgVideoRate,
   toggleSidebarDefaultCollapsed,
 } = useSettingsAppearanceControls(appearance)
-
-// 背景视频播放速度实时应用到设置页预览。
-// 此前仅 HomeBackgroundMedia 内的全局视频消费 bgVideoRate，设置页预览 <video> 无绑定，
-// 且独立播放时全局被暂停，导致拖动速度滑块毫无可见效果（「控不住」）。
-// 此处补全预览这一路：滑块变化立即生效；预览元素挂载时也写入当前速率。
-// 健壮性：部分浏览器在缓冲停顿 / seek / loop 续播后会把 playbackRate 静默复位为 1，
-// 于是「拖到多少只坚持一会又恢复正常」。故在 play/playing/canplay/loadeddata/seeked
-// 时再次强制写入，确保速度始终等于滑块设定值。
-function applyPreviewRate() {
-  const v = previewVideoRef.value
-  if (v && v.playbackRate !== bgVideoRate.value) {
-    try { v.playbackRate = bgVideoRate.value } catch { /* 个别环境不支持 playbackRate 写入，忽略 */ }
-  }
-}
-watch(bgVideoRate, applyPreviewRate)
-// 预览视频挂上倍速守卫（对抗 loop 续播/缓冲后浏览器静默复位 playbackRate，已抽为共享 composable）
-useVideoRateGuard(previewVideoRef, bgVideoRate)
-
-// 预览与全局背景视频实时同步开关
-function togglePreviewFollowsGlobal() {
-  setPreviewFollows(!previewFollowsGlobal.value)
-}
 
 // ---- 星图主题换肤器（宪法第2条「超级自定义」：用户自选背景星图 × 搜索栏造型，本地保存） ----
 // 与 Astrolabe.vue 共享同一模块级单例，设置页写入、星图实时读取。
