@@ -898,6 +898,7 @@ import {
   emotionFatigue,
 } from '../modules/emotion'
 import type { FirstAid, ThinkingTrap, SelfCheckResult } from '../modules/emotion'
+import { useGreenhouseEnvironment } from '../modules/emotion/use-greenhouse-environment'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -1509,52 +1510,15 @@ const lodInfo = computed(() => {
 })
 
 // ============================================================
-// 8. 温室环境参数
+// 8. 温室环境参数（逻辑抽至 modules/emotion/use-greenhouse-environment.ts）
 // ============================================================
-const ENV_OPTIMAL = {
-  temperature: { min: 20, max: 26, ideal: 23 },
-  humidity: { min: 50, max: 75, ideal: 60 },
-  light: { min: 40, max: 85, ideal: 65 },
-} as const
-
-const greenhouseParams = ref({
-  temperature: 22,
-  humidity: 60,
-  light: 70,
-})
-
-function scoreParam(value: number, optimal: { min: number; max: number; ideal: number }): number {
-  if (value >= optimal.min && value <= optimal.max) {
-    return 100
-  }
-  const distBelow = Math.abs(value - optimal.min)
-  const distAbove = Math.abs(value - optimal.max)
-  const dist = Math.min(distBelow, distAbove)
-  return Math.max(0, 100 - dist * 5)
-}
-
-const envScore = computed(() => {
-  const tScore = scoreParam(greenhouseParams.value.temperature, ENV_OPTIMAL.temperature)
-  const hScore = scoreParam(greenhouseParams.value.humidity, ENV_OPTIMAL.humidity)
-  const lScore = scoreParam(greenhouseParams.value.light, ENV_OPTIMAL.light)
-  return Math.round((tScore + hScore + lScore) / 3)
-})
-
-const ambientMoodByEnv = computed(() => {
-  if (envScore.value >= 70) return 'bright'
-  if (envScore.value >= 30) return 'normal'
-  return 'dim'
-})
-
-function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number) {
-  const limits: Record<string, { min: number; max: number }> = {
-    temperature: { min: 18, max: 30 },
-    humidity: { min: 30, max: 90 },
-    light: { min: 0, max: 100 },
-  }
-  const { min, max } = limits[param]
-  greenhouseParams.value[param] = Math.max(min, Math.min(max, greenhouseParams.value[param] + delta))
-}
+// 解构出的 ref/computed 仍是响应式对象，template 顶层自动解包，行为零变化。
+const {
+  greenhouseParams,
+  envScore,
+  ambientMoodByEnv,
+  adjustParam,
+} = useGreenhouseEnvironment()
 </script>
 
 <style scoped src="./EmotionGarden.css"></style>
