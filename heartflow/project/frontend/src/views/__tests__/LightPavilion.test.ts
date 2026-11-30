@@ -17,6 +17,12 @@ const mockGetKV = vi.fn((key: string, defaultValue: any) => {
 const mockSetKV = vi.fn((key: string, value: any) => {
   kvStore[key] = value
 })
+const mockNavigateToRoom = vi.hoisted(() => vi.fn())
+
+vi.mock('../../composables/useRoomNavigation', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../composables/useRoomNavigation')>()
+  return { ...actual, navigateToRoom: mockNavigateToRoom }
+})
 
 vi.mock('../../engine/storage', () => ({
   trackStorage: () => {},
@@ -51,6 +57,24 @@ async function getWrapper() {
     },
   })
 }
+
+describe('LightPavilion 跨房入口', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    savedGoals = []
+    Object.keys(kvStore).forEach(k => delete kvStore[k])
+  })
+
+  it('页头提供直达成长庭院的入口按钮', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.find('.lp-room-link')
+    expect(btn.exists()).toBe(true)
+    expect(btn.text()).toContain('成长庭院')
+    expect(btn.attributes('type')).toBe('button')
+    await btn.trigger('click')
+    expect(mockNavigateToRoom).toHaveBeenCalledWith('growth-garden')
+  })
+})
 
 describe('LightPavilion 旧梦潭', () => {
   beforeEach(() => {

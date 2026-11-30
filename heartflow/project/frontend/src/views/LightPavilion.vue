@@ -62,6 +62,9 @@
       kicker="把目标放回时间线，让它们慢慢生长"
       data-enter
     >
+      <template #actions>
+        <button type="button" class="lp-btn lp-room-link" @click="navigateToRoom('growth-garden')">成长庭院</button>
+      </template>
       <template #meta>
       <!-- 统计概览卡片 -->
       <section class="stats-overview">
@@ -534,6 +537,7 @@ import BodySyncPanel from '../components/BodySyncPanel.vue'
 import SleepStoryPanel from '../components/SleepStoryPanel.vue'
 import InsightPanel from '../components/InsightPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
 import {
   forgettingCurve, memorySalience, repeatedDayCompression, narrativeEntropy,
