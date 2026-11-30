@@ -339,6 +339,8 @@ import { applyRoomShellAppearance } from './modules/customization/useRoomShellAp
 import { prefetchRooms } from './modules/perf/routePrefetch'
 import { applyBrandIconToWindow } from './modules/customization/applyWindowIcon'
 import { useRuntimeState } from './resonance/bridges/runtime'
+import { useAppBreathSim } from './composables/useAppBreathSim'
+import { useAppRouteProgress } from './composables/useAppRouteProgress'
 import { usePlugin } from './resonance/bridges/plugin'
 import { registerCorePluginRooms, syncPluginRooms } from './modules/plugin/room-registrar'
 import CanvasRoom from './modules/canvas/CanvasRoom.vue'
@@ -936,52 +938,10 @@ const breathingRef = ref<InstanceType<typeof BreathingLayer> | null>(null)
 // 路由顶部加载条实例（接线孤儿 RouteProgress：组件已完工但此前从未挂载）
 const routeProgressRef = ref<InstanceType<typeof RouteProgress> | null>(null)
 
-const sanctuaryBreathProgress = ref(0)
-// 对接呼吸层真实节律：安全岛激活时全局呼吸层被暂停，此处复用同一引擎暴露的
-// --br-cycle-ms（已含 ui:breathing-speed 软效果缩放）驱动余弦平滑呼吸相位。
-// 仅在安全岛激活时运行 RAF，避免常驻重渲染（性能守卫同原模拟）。
-interface BreathingExposed {
-  br: { phase: { value: { styleVars: Record<string, string> } } }
-}
-let breathRaf: number | null = null
-let breathStart = 0
-
-function breathCycleMs(): number {
-  const engine = breathingRef.value as unknown as BreathingExposed | null
-  const raw = engine?.br.phase.value.styleVars['--br-cycle-ms']
-  const ms = raw ? parseInt(raw, 10) : 0
-  return ms > 0 ? ms : 8000
-}
-
-function breathFrame(now: number) {
-  if (!breathStart) breathStart = now
-  const cycle = breathCycleMs()
-  const t = (now - breathStart) % cycle
-  // 0→1→0 平滑呼吸（与呼吸层 ease-in-out 关键帧同构：calm→peak→calm）
-  sanctuaryBreathProgress.value = 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / cycle)
-  breathRaf = requestAnimationFrame(breathFrame)
-}
-
-function startBreathSim() {
-  if (breathRaf != null) return
-  breathStart = 0
-  breathRaf = requestAnimationFrame(breathFrame)
-}
-
-function stopBreathSim() {
-  if (breathRaf != null) {
-    cancelAnimationFrame(breathRaf)
-    breathRaf = null
-  }
-  breathStart = 0
-  sanctuaryBreathProgress.value = 0
-}
-
+// 对接呼吸层真实节律：复用全局呼吸层的 --br-cycle-ms 驱动余弦相位，
+// 仅安全岛激活时跑 RAF（原内联模拟已抽为 composable，逻辑零变化）
 const { isSanctuaryActive } = useRuntimeState()
-watch(isSanctuaryActive, (active) => {
-  if (active) startBreathSim()
-  else stopBreathSim()
-})
+const { sanctuaryBreathProgress, startBreathSim, stopBreathSim, disposeBreathSim } = useAppBreathSim(breathingRef, isSanctuaryActive)
 // P2 感知层订阅取消句柄
 let perceptionUnsub: (() => void) | null = null
 // INCR-604：Rust 侧窗口焦点变化事件订阅取消句柄
@@ -1076,47 +1036,8 @@ function onAfterRouteEnter() {
   })
 }
 
-// ---- 路由加载状态（骨架屏） ----
-const currentSkeletonVariant = ref<'home' | 'card-list' | 'list' | 'detail' | 'stats' | 'default'>('default')
-
-/** 路由路径到骨架屏变体的映射 */
-const SKELETON_VARIANT_MAP: Record<string, string> = {
-  '/': 'home',
-  '/home-space': 'card-list',
-  '/timeline': 'list',
-  '/anchor': 'card-list',
-  '/garden': 'card-list',
-  '/sanctuary': 'stats',
-  '/guard': 'stats',
-  '/knowledge': 'card-list',
-  '/workhub': 'card-list',
-  '/worklog': 'card-list',
-  '/study': 'card-list',
-  '/dream-nook': 'card-list',
-  '/growth-garden': 'card-list',
-  '/constitution': 'detail',
-  '/material-workshop': 'card-list',
-  '/advisors': 'card-list',
-  '/bag': 'list',
-  '/craft': 'card-list',
-  '/reward': 'card-list',
-  '/self-reward': 'card-list',
-  '/career': 'list',
-  '/rest': 'stats',
-}
-
-// 通过 router.beforeEach 跟踪路由加载，设置骨架屏变体
-$router.beforeEach((to) => {
-  currentSkeletonVariant.value = (SKELETON_VARIANT_MAP[to.path] as any) || 'default'
-  // 路由切换启动顶部加载条（RouteProgress 已在模板挂载，可选链防初始未绑定）
-  routeProgressRef.value?.start()
-  return true
-})
-
-// 路由落地后收束顶部加载条（与 router/index.ts 既有 afterEach 触觉反馈互不冲突）
-$router.afterEach(() => {
-  routeProgressRef.value?.finish()
-})
+// ---- 路由加载状态（骨架屏变体 + 顶部进度条同步） ----
+const { currentSkeletonVariant } = useAppRouteProgress($router, routeProgressRef)
 
 // ---- 响应式状态 ----
 // 注意：sidebarCollapsed 现由 useAppearance 持久化（ui:sidebar-collapsed），
@@ -1322,10 +1243,7 @@ onUnmounted(() => {
   const scU = navScrollRef.value
   if (scU) scU.removeEventListener('scroll', onNavScroll)
   window.removeEventListener('resize', measureNav)
-  if (breathRaf != null) {
-    cancelAnimationFrame(breathRaf)
-    breathRaf = null
-  }
+  disposeBreathSim()
   if (perceptionUnsub) {
     perceptionUnsub()
     perceptionUnsub = null
