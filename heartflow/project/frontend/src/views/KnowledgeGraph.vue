@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useKnowledgeBridge } from '../modules/knowledge/knowledge-bridge'
 import type { GraphNode, GraphEdge } from '../modules/knowledge/graph-visualization'
 import EmptyState from '../components/EmptyState.vue'
@@ -8,6 +9,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 // 经略阁关系图谱：消费 knowledge-bridge（及其底层的 graph-visualization 成熟引擎）
 // 接上此前悬空的 useKnowledgeBridge(knowledge 侧) 孤儿链路。
 const bridge = useKnowledgeBridge()
+const router = useRouter()
 
 const base = bridge.graphData
 const layout = ref<{ nodes: GraphNode[]; edges: GraphEdge[] } | null>(null)
@@ -16,6 +18,26 @@ const nodeMap = computed(() => new Map(display.value.nodes.map((n) => [n.id, n])
 
 const selectedId = ref<string | null>(null)
 const hoveredId = ref<string | null>(null)
+
+// 分类中文标签（本地映射，不新增依赖）
+const CAT_LABELS: Record<string, string> = {
+  concept: '概念',
+  rule: '规律',
+  frame: '框架',
+  insight: '洞见',
+  pitfall: '陷阱',
+  metaphor: '隐喻',
+}
+function catLabel(cat: string): string {
+  return CAT_LABELS[cat] ?? cat
+}
+
+// 图节点 → 真源知识节点（GraphNode.knowledgeId 指向 KnowledgeNode.id）
+const selectedGraphNode = computed(() => display.value.nodes.find((n) => n.id === selectedId.value) ?? null)
+const selectedNode = computed(() =>
+  bridge.getNodes().find((n) => n.id === (selectedGraphNode.value?.knowledgeId ?? selectedId.value)),
+)
+const neighborCount = computed(() => (selectedId.value ? neighborsOf(selectedId.value).size : 0))
 
 function relayout() {
   const res = bridge.applyLayout()
@@ -122,6 +144,20 @@ const viewBox = computed(() => {
         <text class="kg-label" :y="n.radius + 13" text-anchor="middle">{{ n.label }}</text>
       </g>
       </svg>
+
+      <aside v-if="selectedNode" class="kg-detail">
+        <h2 class="kg-detail-title">{{ selectedNode.title }}</h2>
+        <p class="kg-detail-cat">{{ catLabel(selectedNode.cat) }}</p>
+        <div v-if="selectedNode.tags.length" class="kg-detail-tags">
+          <span v-for="t in selectedNode.tags" :key="t" class="kg-detail-tag">{{ t }}</span>
+        </div>
+        <p class="kg-detail-desc">{{ selectedNode.desc || '（暂无描述）' }}</p>
+        <p class="kg-detail-neighbors">邻居节点 {{ neighborCount }}</p>
+        <div class="kg-detail-actions">
+          <button type="button" class="kg-btn" @click="router.push('/knowledge')">在经略阁编辑</button>
+          <button type="button" class="kg-btn" @click="router.push('/star-map')">查看知识星图</button>
+        </div>
+      </aside>
     </RoomLayout>
   </div>
 </template>
@@ -185,5 +221,52 @@ const viewBox = computed(() => {
   stroke: rgba(var(--hf-black-rgb), 0.45);
   stroke-width: 2.5px;
   pointer-events: none;
+}
+/* ---- 节点详情卡（选中图节点后显示在 SVG 下方） ---- */
+.kg-detail {
+  flex: 0 0 auto;
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
+}
+.kg-detail-title {
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-md);
+  font-weight: var(--hf-fw-semibold);
+}
+.kg-detail-cat {
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  opacity: 0.6;
+}
+.kg-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
+}
+.kg-detail-tag {
+  padding: 2px var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  background: var(--hf-overlay-white-4);
+  font-size: var(--hf-f-xs);
+}
+.kg-detail-desc {
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
+  line-height: 1.6;
+  opacity: 0.82;
+}
+.kg-detail-neighbors {
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  opacity: 0.6;
+}
+.kg-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-sm);
 }
 </style>

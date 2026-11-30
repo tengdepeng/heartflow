@@ -75,6 +75,7 @@
         <input v-model.number="form.lat" type="number" step="0.01" placeholder="纬度" class="mr-input mr-coord" />
         <button @click="addPlace" class="mr-btn" :disabled="!form.name">+</button>
       </div>
+      <textarea v-model="form.note" placeholder="备注（选填）" class="mr-input mr-note" rows="2"></textarea>
       <datalist id="cityList">
         <option v-for="c in cityNames" :key="c" :value="c" />
       </datalist>
@@ -93,18 +94,37 @@
         <input v-model="searchQ" placeholder="搜索地点…" class="mr-input" />
       </div>
       <div class="place-list" v-if="filteredPlaces.length">
-        <div v-for="p in filteredPlaces" :key="p.id" class="place-card hf-press hf-lift" :class="{ expanded: p._expanded, focused: p.id === focusedId }" role="button" tabindex="0" :aria-expanded="!!p._expanded" :aria-label="'展开或收起地点 ' + p.name" @click="p._expanded = !p._expanded" @keydown.enter.prevent="p._expanded = !p._expanded" @keydown.space.prevent="p._expanded = !p._expanded">
+        <article v-for="p in filteredPlaces" :key="p.id" class="place-card hf-press hf-lift" :class="{ expanded: p._expanded, focused: p.id === focusedId }">
           <div class="place-card-header">
-            <span class="place-icon">{{ typeIcon(p.type) }}</span>
-            <div class="place-info">
-              <span class="place-name">{{ p.name }}</span>
-              <span class="place-city">{{ p.city }}{{ p.visitCount > 1 ? ` · ${p.visitCount}次` : '' }}{{ isLocated(p) ? ' · 📍' : '' }}</span>
-            </div>
+            <button type="button" class="place-toggle" :aria-expanded="!!p._expanded" :aria-label="'展开或收起地点 ' + p.name" @click.stop="p._expanded = !p._expanded">
+              <span class="place-icon">{{ typeIcon(p.type) }}</span>
+              <div class="place-info">
+                <span class="place-name">{{ p.name }}</span>
+                <span class="place-city">{{ p.city }}{{ p.visitCount > 1 ? ` · ${p.visitCount}次` : '' }}{{ isLocated(p) ? ' · 📍' : '' }}</span>
+              </div>
+            </button>
             <span class="place-date">{{ fmt(p.at) }}</span>
+            <button v-if="p._expanded && editingId !== p.id" class="mr-btn mr-edit" @click.stop="startEdit(p)">编辑</button>
             <button class="mr-del" @click.stop="removePlace(p.id)">×</button>
           </div>
-          <div v-if="p._expanded && p.note" class="place-detail"><p>{{ p.note }}</p></div>
-        </div>
+          <div v-if="p._expanded && editingId !== p.id && p.note" class="place-detail"><p>{{ p.note }}</p></div>
+          <div v-if="p._expanded && editingId === p.id" class="edit-form" @click.stop>
+            <input v-model="editForm.name" placeholder="编辑名称" class="mr-input" />
+            <input v-model="editForm.city" placeholder="编辑城市" class="mr-input" list="cityList" />
+            <select v-model="editForm.type" class="mr-select">
+              <option value="city">🏙 城市</option><option value="nature">🏔 自然</option>
+              <option value="coast">🏖 海岸</option><option value="cultural">🏛 人文</option>
+              <option value="abroad">✈ 境外</option>
+            </select>
+            <textarea v-model="editForm.note" placeholder="编辑备注" class="mr-input mr-note" rows="2"></textarea>
+            <input v-model.number="editForm.lng" type="number" step="0.01" placeholder="编辑经度" class="mr-input mr-coord" />
+            <input v-model.number="editForm.lat" type="number" step="0.01" placeholder="编辑纬度" class="mr-input mr-coord" />
+            <div class="edit-actions">
+              <button class="mr-btn" @click="saveEdit(p.id)">保存</button>
+              <button class="mr-btn" @click="cancelEdit">取消</button>
+            </div>
+          </div>
+        </article>
       </div>
       <EmptyState v-else title="还没有记录地点" :glow="false" cta-label="" />
     </section>
@@ -160,12 +180,23 @@
       <h3 class="section-title">3D 地球 · 环球立体标记</h3>
       <Globe3D :places="globePlaces" />
     </section>
+
+    <!-- 相关房间 -->
+    <section data-enter class="mr-section mr-related">
+      <h3 class="section-title">相关房间</h3>
+      <div class="related-row">
+        <button class="mr-btn" @click="goRoom('/timeline')">时间线枢纽</button>
+        <button class="mr-btn" @click="goRoom('/capsule')">时光胶囊</button>
+        <button class="mr-btn" @click="goRoom('/star-map')">知识星图</button>
+      </div>
+    </section>
     </RoomLayout>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRouter } from 'vue-router'
 import { useViewEntrance } from '../composables/useViewEntrance'
 // R5: AR 悬浮标注球 —— 地图室激活时显示透明 80x80 小球窗悬浮
 import { showARBubble, hideARBubble } from '../composables/useARBubble'
@@ -183,6 +214,8 @@ import Globe3D from '../components/Globe3D.vue'
 import EmptyState from '../components/EmptyState.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+const router = useRouter()
+function goRoom(path: string) { router.push(path) }
 const { places, lifeNodes, load, save, loadNodes, saveNodes } = useMap()
 const { records } = useFootprint()
 
@@ -208,6 +241,8 @@ const cityNames = Object.keys(CITY_COORDS)
 
 interface MapForm { name: string; city: string; type: string; note: string; lng: number | null; lat: number | null }
 const form = reactive<MapForm>({ name: '', city: '', type: 'city', note: '', lng: null, lat: null })
+const editForm = reactive<MapForm>({ name: '', city: '', type: 'city', note: '', lng: null, lat: null })
+const editingId = ref('')
 const nodeForm = reactive({ year: '', text: '', detail: '' })
 const typeFilter = ref('')
 const searchQ = ref('')
@@ -310,6 +345,38 @@ function addPlace() {
 }
 
 function removePlace(id: string) { places.value = places.value.filter(p => p.id !== id); save() }
+
+function startEdit(p: Place) {
+  editingId.value = p.id
+  editForm.name = p.name
+  editForm.city = p.city
+  editForm.type = p.type
+  editForm.note = p.note || ''
+  editForm.lng = p.lng ?? null
+  editForm.lat = p.lat ?? null
+}
+
+function cancelEdit() { editingId.value = '' }
+
+function saveEdit(id: string) {
+  const p = places.value.find(x => x.id === id)
+  if (!p || !editForm.name.trim()) return
+  const city = editForm.city.trim()
+  const known = CITY_COORDS[city]
+  const lng = toNum(editForm.lng) ?? known?.lng
+  const lat = toNum(editForm.lat) ?? known?.lat
+  // 原地修改，保留 id / visitCount / at / _expanded
+  p.name = editForm.name.trim()
+  p.city = city
+  p.type = editForm.type
+  p.note = editForm.note.trim()
+  if (isFiniteCoord(lng)) p.lng = lng
+  else delete p.lng
+  if (isFiniteCoord(lat)) p.lat = lat
+  else delete p.lat
+  editingId.value = ''
+  save()
+}
 
 function focusPlace(id: string) {
   focusedId.value = id
@@ -514,6 +581,14 @@ onBeforeUnmount(() => {
   transition: border-color var(--hf-motion-md);
 }
 .mr-input.mr-coord { flex: 0 0 72px; min-width: 72px; }
+.mr-note {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 56px;
+  resize: vertical;
+  line-height: 1.5;
+}
 .mr-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
 }
@@ -586,6 +661,23 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: var(--hf-s-sm);
 }
+.place-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.place-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .place-icon {
   font-size: var(--hf-icon-sm);
 }
@@ -618,6 +710,29 @@ onBeforeUnmount(() => {
   margin: 0;
 }
 
+/* ---- 编辑态 ---- */
+.mr-edit {
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  white-space: nowrap;
+}
+.edit-form {
+  margin-top: var(--hf-s-xs);
+  padding-top: var(--hf-s-xs);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+}
+.edit-form .mr-input { flex: 1 1 120px; }
+.edit-form .mr-select { flex: 1 1 100px; }
+.edit-form .mr-note { flex: 1 1 100%; }
+.edit-actions {
+  width: 100%;
+  display: flex;
+  gap: var(--hf-s-xs);
+}
+
 /* ---- 删除按钮 ---- */
 .mr-del {
   width: 20px;
@@ -641,6 +756,13 @@ onBeforeUnmount(() => {
 .mr-del:hover {
   color: #e06b6b;
   opacity: 1 !important;
+}
+
+/* ---- 相关房间 ---- */
+.related-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
 }
 
 /* ---- 人生节点 ---- */

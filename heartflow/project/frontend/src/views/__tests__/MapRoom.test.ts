@@ -3,9 +3,13 @@
 // 不依赖任何外部地图瓦片 / SDK。
 // 全程通过 DOM 交互与持久化落盘断言，不触及组件内部状态。
 // ============================================================
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
+
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push: vi.fn() }),
+}))
 
 async function readSchema(): Promise<Record<string, any>> {
   const core = await import('../../engine/storage/core')
@@ -169,5 +173,56 @@ describe('MapRoom 本地坐标星图', () => {
     expect(wrapper.text()).not.toContain('添加带经纬度的地点后，3D 地球将自动标记')
     expect(wrapper.find('.globe3d-container').exists()).toBe(true)
     expect(wrapper.find('.globe3d-container canvas').exists()).toBe(true)
+  })
+
+  // ============================================================
+  // 备注输入 / 地点编辑 / 相关房间
+  // ============================================================
+  it('记录地点表单提供备注输入框', async () => {
+    const wrapper = await getWrapper()
+    await flushPromises()
+    expect(wrapper.find('textarea[placeholder="备注（选填）"]').exists()).toBe(true)
+  })
+
+  it('页面底部提供三个相关房间按钮', async () => {
+    const wrapper = await getWrapper()
+    await flushPromises()
+    const related = wrapper.find('.mr-related')
+    expect(related.exists()).toBe(true)
+    expect(related.findAll('button.mr-btn').map(b => b.text())).toEqual([
+      '时间线枢纽', '时光胶囊', '知识星图',
+    ])
+  })
+
+  it('编辑地点保存备注并持久化，保留 id/到访次数/创建时间', async () => {
+    const wrapper = await getWrapper()
+    await wrapper.find('input[placeholder="地点名称"]').setValue('故宫')
+    await wrapper.find('input[placeholder="城市（可联想）"]').setValue('北京')
+    await wrapper.find('textarea[placeholder="备注（选填）"]').setValue('初访')
+    await nextTick()
+    await wrapper.find('.add-row button.mr-btn').trigger('click')
+    await flushPromises()
+
+    const before = (await readSchema()).kvStore['hf:map_places_v2'][0]
+    expect(before.note).toBe('初访')
+
+    // 展开卡片 → 编辑 → 修改名称与备注 → 保存
+    await wrapper.find('.place-card .place-toggle').trigger('click')
+    await flushPromises()
+    await wrapper.find('.place-card button.mr-edit').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.edit-form').exists()).toBe(true)
+
+    await wrapper.find('.edit-form input[placeholder="编辑名称"]').setValue('故宫博物院')
+    await wrapper.find('.edit-form textarea[placeholder="编辑备注"]').setValue('重游，雨天')
+    await wrapper.find('.edit-form button.mr-btn').trigger('click')
+    await flushPromises()
+
+    const after = (await readSchema()).kvStore['hf:map_places_v2'][0]
+    expect(after.id).toBe(before.id)
+    expect(after.at).toBe(before.at)
+    expect(after.visitCount).toBe(before.visitCount)
+    expect(after.name).toBe('故宫博物院')
+    expect(after.note).toBe('重游，雨天')
   })
 })

@@ -154,6 +154,7 @@
               </ul>
               <EmptyState v-if="!incidentLinks.length" icon="🔗" title="暂无关联" hint="（孤立节点）" :glow="false" cta-label="" />
             </div>
+            <button v-if="sourcePath" class="ag-back-btn ag-detail-source-btn" @click="void $router.push(sourcePath)">打开来源房间</button>
           </aside>
         </transition>
       </div>
@@ -449,6 +450,13 @@ const DOMAIN_LABELS: Record<DomainKey, string> = {
   relation: '关系', goal: '目标', emotion: '情绪', ledger: '账本',
   carrier: '载体', advisor: '幕僚',
 }
+// 各领域记录对应的源房间路由（选中节点后可从详情卡跳回原始记录所在房间）
+const DOMAIN_ROUTE: Record<DomainKey, string> = {
+  session: '/worklog', crystal: '/crystal', note: '/study', anchor: '/anchor',
+  relation: '/relations', goal: '/goals', emotion: '/garden', ledger: '/reward',
+  carrier: '/carrier-editor', advisor: '/advisors',
+}
+const sourcePath = computed(() => (selected.value ? DOMAIN_ROUTE[selected.value.domain] : ''))
 function domainColor(d: string): string {
   return (DOMAIN_COLORS as Record<string, string>)[d] ?? '#999'
 }
@@ -763,6 +771,11 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-back-btn:hover {
   background: rgba(var(--accent-rgb), 0.06);
+}
+.ag-detail-source-btn {
+  display: block;
+  width: 100%;
+  margin-top: var(--hf-s-md);
 }
 .ag-detail-fade-enter-active,
 .ag-detail-fade-leave-active {

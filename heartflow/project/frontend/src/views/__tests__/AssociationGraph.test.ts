@@ -103,6 +103,8 @@ describe('AssociationGraph 共鸣图谱（C1-EXT）', () => {
     // 真实记录详情区出现：笔记 n1 的标题字段
     expect(detail.text()).toContain('记录详情')
     expect(detail.text()).toContain('关于成长的笔记')
+    // 选中后可跳回源房间：详情卡提供「打开来源房间」按钮
+    expect(detail.find('.ag-detail-source-btn').text()).toContain('打开来源房间')
   })
 
   it('时间窗筛选：选择近 7 天隐藏更早记录（概览节点数下降）', async () => {
