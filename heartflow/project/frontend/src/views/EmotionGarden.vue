@@ -900,6 +900,7 @@ import {
   barHeight,
   segmentHeight,
 } from '../modules/emotion/use-emotion-stats'
+import { useEmotionCalendar } from '../modules/emotion/use-emotion-calendar'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -1226,56 +1227,16 @@ function emitGardenSignal() {
 watch(() => garden.records.value.length, emitGardenSignal)
 
 // ============================================================
-// 2/3. 情绪趋势图（近 7 天）+ 日历（逻辑见 use-emotion-stats.ts / 视图内）
+// 3. 情绪日历（逻辑抽至 modules/emotion/use-emotion-calendar.ts）
 // ============================================================
-const weekDays = ['日', '一', '二', '三', '四', '五', '六']
-const currentYear = ref(new Date().getFullYear())
-const currentMonth = ref(new Date().getMonth() + 1)
-
-function prevMonth() {
-  if (currentMonth.value === 1) {
-    currentMonth.value = 12
-    currentYear.value--
-  } else {
-    currentMonth.value--
-  }
-}
-
-function nextMonth() {
-  if (currentMonth.value === 12) {
-    currentMonth.value = 1
-    currentYear.value++
-  } else {
-    currentMonth.value++
-  }
-}
-
-const calendarDays = computed(() => {
-  const year = currentYear.value
-  const month = currentMonth.value
-  const firstDayOfWeek = new Date(year, month - 1, 1).getDay()
-  const daysInMonth = new Date(year, month, 0).getDate()
-  const today = new Date()
-  const todayY = today.getFullYear()
-  const todayM = today.getMonth() + 1
-  const todayD = today.getDate()
-
-  const days: { day: number; empty: boolean; hasRecord: boolean; isToday: boolean }[] = []
-
-  for (let i = 0; i < firstDayOfWeek; i++) {
-    days.push({ day: 0, empty: true, hasRecord: false, isToday: false })
-  }
-
-  for (let d = 1; d <= daysInMonth; d++) {
-    const hasRecord = garden.records.value.some(r => {
-      const rd = new Date(r.createdAt)
-      return rd.getFullYear() === year && rd.getMonth() + 1 === month && rd.getDate() === d
-    })
-    const isToday = year === todayY && month === todayM && d === todayD
-    days.push({ day: d, empty: false, hasRecord, isToday })
-  }
-  return days
-})
+const {
+  weekDays,
+  currentYear,
+  currentMonth,
+  prevMonth,
+  nextMonth,
+  calendarDays,
+} = useEmotionCalendar(() => garden.records.value)
 
 // ============================================================
 // 4. 情绪导出
