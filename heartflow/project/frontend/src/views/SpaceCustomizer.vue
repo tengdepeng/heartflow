@@ -309,7 +309,7 @@
                 @click="toggleScene(sc.key)"
                 @keydown.enter.prevent="toggleScene(sc.key)"
                 @keydown.space.prevent="toggleScene(sc.key)"
-              >{{ sc.icon }} {{ sc.label }}</span>
+              >{{ decodeNumericEntities(sc.icon) }} {{ sc.label }}</span>
             </div>
           </div>
         </div>
@@ -468,6 +468,12 @@ function refresh() {
 // ============================================================
 // 预设图标映射
 // ============================================================
+// Numeric HTML entities stored in JS strings are escaped by {{ }} interpolation
+// and render literally (e.g. "&#10084;"). Decode to real code points first.
+function decodeNumericEntities(s: string): string {
+  return s.replace(/&#(\d+);/g, (_m, d: string) => String.fromCodePoint(Number(d)))
+}
+
 function presetIcon(icon: string): string {
   const map: Record<string, string> = {
     Building2: '&#127963;',
@@ -479,7 +485,7 @@ function presetIcon(icon: string): string {
     Compass: '&#129517;',
     Heart: '&#10084;',
   }
-  return map[icon] ?? '&#9672;'
+  return decodeNumericEntities(map[icon] ?? '&#9672;')
 }
 
 // ============================================================
@@ -696,6 +702,12 @@ function sceneLabel(v: string): string {
 .sc-section-header .sc-section-title { margin: 0; }
 .sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .sc-preset-grid { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
+/* Narrow screens: global [role="button"] min-width:36px !important collapses
+   cards to 40px; force a 2-column grid and reset that min-width here. */
+@media (max-width: 639px) {
+  .sc .sc-preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc .sc-preset-grid .sc-preset-card { min-width: 0 !important; }
+}
 .sc-preset-card { flex: 1; min-width: 140px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-lg) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); cursor: pointer; transition: all var(--hf-motion-md); }
 .sc-preset-card:hover { background: rgba(var(--bg-card-hover-rgb), 0.6); }
 .sc-preset-card.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }

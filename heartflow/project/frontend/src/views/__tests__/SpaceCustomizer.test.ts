@@ -393,3 +393,24 @@ describe('集成：装修档案', () => {
     expect(el.text()).toContain('创建了首个配置')
   })
 })
+
+// ============================================================
+// 回归：390px 窄屏 preset 图标实体字面量裸显（大数字重叠 + &#10084;）
+// JS 里的 HTML 实体字符串走 {{ }} 文本插值会被转义成字面量，
+// 必须解码为真实 Unicode 字符后再渲染。
+// ============================================================
+describe('SpaceCustomizer 图标实体解码', () => {
+  beforeEach(() => {
+    mockStore['hf:space_configs'] = []
+    mockStore['hf:active_space_config'] = null
+  })
+
+  it('预置卡图标渲染为真实字符而非 HTML 实体字面量', async () => {
+    const wrapper = await getWrapper()
+    const icons = wrapper.findAll('.sc-preset-icon').map((e) => e.text())
+    expect(icons.length).toBe(8)
+    expect(icons.some((t) => t.includes('&#'))).toBe(false)
+    expect(icons[0]).toBe(String.fromCodePoint(0x1F3DB))
+    expect(icons[7]).toBe(String.fromCodePoint(0x2764))
+  })
+})
