@@ -71,8 +71,22 @@ wheel 对照同样 0 → 505
 ### 2.4 全路由巡检基线
 
 - 87 路由，JS 错误 0、探针异常 0（`audit/_mobile_audit_probe3.json`）
-- 滚到底部可达性：77 个可滚路由，仅 `/wisdom` 1 个边缘元素在 y910（视口最底、被页面裁切，非底栏遮挡）
+- 滚到底部可达性：77 个可滚路由，**0 处真实底栏遮挡**。初报 `/wisdom` 1 个"边缘裁切"经几何复核为探针假象（见 §2.5）
 - 结论：上次 `design-tokens.css` 的 `.main-content` max-height 扣底栏修复确实生效
+
+### 2.5 已排除的探针假象：`/wisdom` 底部词"被裁切"
+
+初版 bottomtap 探针只按 `getBoundingClientRect` 判断可见性，未计祖先 `overflow` 裁剪，把命令面板搜索结果项误报为页面末端被裁切元素。复核实测（`audit/_wisdom_clip_verify2.json`）：
+
+| 观测 | 实测值 |
+|------|--------|
+| 元素坐标 | y929–945，**在视口 914 之外** |
+| 所在容器 `.pcp-results` | y319–539，`overflow-y:auto`，scrollTop=0 / scrollHeight=956 / clientHeight=220 |
+| 容器内实际可见高度 | `clippedVisiblePx = 0`（完全被裁剪） |
+| 该点 `elementFromPoint` | `null` |
+| 主内容最后元素 | `.view-entrance.wp` bottom=698，正常收在底栏上方 |
+
+**结论**：非产品问题，无需修复。教训：可见性判定必须逐层检查祖先 `overflow` 裁剪，不能只看元素几何坐标是否落在视口内。
 
 ---
 
@@ -123,8 +137,8 @@ wheel 对照同样 0 → 505
 **本次提交**：`024af432 fix(mobile): 修复伤痕阁锻打砧板被房间标题栏遮挡无法点击`（未 push）
 
 **未解决 / 边界**：
-1. 真机 APK 落后当前代码 30+ 提交（构建于 12-01 00:20），adb 设备当前未连接。本次手机端结论基于 Chrome 移动端仿真（411×914@2x + 真实 touch 事件），非 Tauri WebView 真机。若需真机复验，请先连接设备并重建 APK。
+1. **APK 已重建就绪**（12-01 23:39，`app-universal-debug.apk`，938,899,587 B；内含 Scar 修复，APK 内 `assets/index.html` 哈希 `index-G1nDGp-1.js` / `index-CDYc44pW.css` 与最新 `frontend/dist` 一致），但 adb 设备当前未连接（23:32 探测 `List of devices attached` 为空），**真机复验尚未执行**。本次手机端结论基于 Chrome 移动端仿真（411×914@2x + 真实 touch 事件），非 Tauri WebView 真机。
 2. 性能 A/B 绝对值（FPS/首进房间）沿用历史报告数据，本次未重跑生产 bundle 全量探针——因为代码已多次重构、跨轮绝对数字不可比（见 12-01 性能波动归因）。KV 接线与单测本次已实证。
-3. `/wisdom` 底部"念奴娇·赤壁怀古"在视口最底 y910 被裁切，属边缘视觉问题，非交互阻断，未改。
+3. ~~`/wisdom` 底部"念奴娇·赤壁怀古"被裁切~~ → **已排除（探针假象）**：元素在视口外 y929、被 `overflow:auto` 容器完全裁剪（`clippedVisiblePx=0`）、命中为 `null`；主内容最后元素正常收在 y698。详见 §2.5。
 
-**建议下一步**：连接真机 → 重建最新 APK → 用本报告探针脚本（`audit/_mobile_*`）做 Tauri WebView 真机复验。
+**建议下一步**：连接真机 → `adb install -r src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk` → 用本报告探针脚本（`audit/_mobile_*`）做 Tauri WebView 真机复验。**APK 已重建，无需再构建**。
