@@ -735,6 +735,7 @@ import {
 } from '../modules/anchor/photo-diary'
 import { usePhotoDiaryBatch } from '../modules/anchor/use-photo-diary-batch'
 import { usePhotoDiaryViewerGesture } from '../modules/anchor/use-photo-diary-viewer-gesture'
+import { usePhotoDiaryRecording } from '../modules/anchor/use-photo-diary-recording'
 import {
   computePhotoStreak,
   buildPhotoMonthGrid,
@@ -807,11 +808,20 @@ const pendingFiles = ref<File[]>([])
 const uploading = ref(false)
 const localError = ref<string | null>(null)
 
-const recording = ref(false)
-const recSeconds = ref(0)
-const recTimer = ref<number | null>(null)
-const mediaRecorder = ref<any>(null)
-const audioChunks = ref<BlobPart[]>([])
+// ---- 录音（本地 MediaRecorder，dataURL 存本地，不上云；对标 Day One 语音日记）----
+const {
+  recording,
+  audioSupported,
+  recLabel,
+  stopRecTimer,
+  startRecording,
+  stopRecording,
+  removeAudioDay,
+} = usePhotoDiaryRecording({
+  diary,
+  getDate: () => date.value,
+  setError: (msg) => { localError.value = msg },
+})
 
 const viewer = reactive({ open: false, date: '', index: 0 })
 /** T06-4 查看器内详情抽屉开关 */
@@ -876,14 +886,6 @@ function setDailyPickAt(d: string, i: number) {
 const photoCount = computed(() => diary.entries.value.reduce((s, e) => s + e.images.length, 0))
 const voiceCount = computed(() => diary.entries.value.filter(e => e.audio).length)
 const remaining = computed(() => PHOTO_MAX_PER_ENTRY - (diary.getByDate(date.value)?.images.length ?? 0))
-
-const audioSupported = computed(
-  () => typeof window !== 'undefined' && typeof (window as any).MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia,
-)
-const recLabel = computed(() => {
-  const s = recSeconds.value
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
-})
 
 const sortedEntries = computed(() => [...diary.entries.value].sort((a, b) => b.date.localeCompare(a.date)))
 
@@ -1276,69 +1278,9 @@ async function confirmUpload() {
   if (fileInput.value) fileInput.value.value = ''
 }
 
-// ---- 录音（本地 MediaRecorder，dataURL 存本地，不上云；对标 Day One 语音日记）----
-function blobToDataUrl(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader()
-    r.onload = () => resolve(r.result as string)
-    r.onerror = () => reject(new Error('读取录音失败'))
-    r.readAsDataURL(blob)
-  })
-}
-function startRecTimer(): void {
-  stopRecTimer()
-  recTimer.value = window.setInterval(() => { recSeconds.value += 1 }, 1000)
-}
-function stopRecTimer(): void {
-  if (recTimer.value !== null) {
-    clearInterval(recTimer.value)
-    recTimer.value = null
-  }
-}
 // 卸载兜底：录音进行中离开组件时，计时器本会一直跑到页面关闭。
 // 录音函数自身在 stopRecTimer 之外（用户主动停止）已覆盖，此处只补组件级清理。
 onUnmounted(stopRecTimer)
-async function startRecording(): Promise<void> {
-  if (!audioSupported.value) {
-    localError.value = '当前环境不支持录音（需在 HTTPS 或桌面端）。'
-    return
-  }
-  try {
-    const stream = await navigator.mediaDevices!.getUserMedia({ audio: true })
-    const MR = (window as any).MediaRecorder
-    const mime = MR.isTypeSupported?.('audio/webm') ? 'audio/webm' : (MR.isTypeSupported?.('audio/mp4') ? 'audio/mp4' : '')
-    const rec: any = new MR(mime ? { mimeType: mime } : undefined)
-    audioChunks.value = []
-    rec.ondataavailable = (e: any) => { if (e.data && e.data.size > 0) audioChunks.value.push(e.data) }
-    rec.onstop = async () => {
-      const blob = new Blob(audioChunks.value as BlobPart[], { type: mime || 'audio/webm' })
-      try {
-        const url = await blobToDataUrl(blob)
-        diary.addAudio(date.value, url)
-      } catch {
-        localError.value = '录音保存失败'
-      }
-      stopRecTimer()
-      recording.value = false
-      mediaRecorder.value = null
-      stream.getTracks().forEach(t => t.stop())
-    }
-    rec.start()
-    mediaRecorder.value = rec
-    recording.value = true
-    recSeconds.value = 0
-    startRecTimer()
-  } catch (err: any) {
-    recording.value = false
-    localError.value = err?.name === 'NotAllowedError' ? '麦克风权限被拒绝，无法录音。' : '无法启动录音。'
-  }
-}
-function stopRecording(): void {
-  mediaRecorder.value?.stop()
-}
-function removeAudioDay(d: string): void {
-  diary.removeAudio(d)
-}
 
 // ---- 拖拽排序（桌面）；移动端可用全屏浮层的「前移 / 后移」 ----
 function onDragStart(d: string, i: number) {
