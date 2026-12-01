@@ -281,7 +281,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useRuntimeState } from '../resonance/bridges/runtime'
 import { useSanctuary } from '../modules/sanctuary'
-import { useDesktopSilentOverlay } from '../modules/sanctuary'
+import { useSanctuaryOverlayControls } from '../modules/sanctuary/use-sanctuary-overlay-controls'
 import SanctuaryArchivePanel from '../components/SanctuaryArchivePanel.vue'
 import SanctuaryBridgePanel from '../components/SanctuaryBridgePanel.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -296,74 +296,15 @@ const runtime = useRuntimeState()
 // 安全岛便签与访问记录：持久化已下沉至 useSanctuary()
 const { notes, logs, loadNotes, addNote, clearNotes: clearAllNotes, loadLogs, createLog, updateLog, removeLog } = useSanctuary()
 
-// 桌面静默覆盖：宪法 fail-closed 门控（sanctuary:enable ∧ 桌面端）+ 用户显式偏好
+// 桌面静默覆盖 UI 控制簇（useSanctuaryOverlayControls 内仍调用 useDesktopSilentOverlay 单一实例）
 const {
-  userWantsOverlay,
-  lockModeWantsOverlay,
-  isAllowed,
-  isActive,
-  lastError,
-  sessionLocked,
-  overlayForm,
-  overlayForms,
-  showBeacon,
-  showHint,
-  glowIntensity,
-  toggle: toggleDesktopOverlay,
-  enableLockMode,
-  disableLockMode,
-  setForm,
-  setContent,
-} = useDesktopSilentOverlay()
-
-const overlayToggleDesc = computed(() => {
-  if (!isAllowed.value) return '安全岛开启且为桌面端时可用'
-  return userWantsOverlay.value ? '已开启 · 桌面常驻静默暖光' : '开启后桌面常驻一盏静默暖光'
-})
-
-async function onToggleDesktopOverlay() {
-  await toggleDesktopOverlay()
-}
-
-// 仅锁屏时显示：锁屏模式开关（与常驻模式共用 shouldBeOpen 收敛点）
-const lockModeDesc = computed(() => {
-  if (!isAllowed.value) return '安全岛开启且为桌面端时可用'
-  if (!lockModeWantsOverlay.value) return '开启后仅在系统锁屏时浮现静默暖光'
-  return sessionLocked.value ? '已生效 · 锁屏中已浮现静默暖光' : '已开启 · 锁屏时自动浮现'
-})
-
-async function onToggleLockMode() {
-  if (lockModeWantsOverlay.value) await disableLockMode()
-  else await enableLockMode()
-}
-
-// 覆盖形态（B2-EXT-1）：仅切换视觉，不触碰宪法/平台门控；窗口开启时重建以应用新形态
-async function onSelectForm(id: 'silent' | 'breath' | 'timeline') {
-  if (!isAllowed.value) return
-  await setForm(id)
-}
-
-// 覆盖内容（B2-EXT-2）：仅切换视觉（报点/落款/辉光强度），不触碰宪法/平台门控
-async function onToggleBeacon() {
-  if (!isAllowed.value) return
-  await setContent({ showBeacon: !showBeacon.value })
-}
-
-async function onToggleHint() {
-  if (!isAllowed.value) return
-  await setContent({ showHint: !showHint.value })
-}
-
-// 强度滑杆：拖动中仅本地预览（不重建窗口），松开时一次性重建以让原生覆盖层采纳
-function onIntensityInput(e: Event) {
-  const v = parseFloat((e.target as HTMLInputElement).value)
-  void setContent({ glowIntensity: v }, false)
-}
-
-async function onIntensityChange(e: Event) {
-  const v = parseFloat((e.target as HTMLInputElement).value)
-  await setContent({ glowIntensity: v }, true)
-}
+  isAllowed, isActive, lastError,
+  lockModeWantsOverlay, overlayForm, overlayForms,
+  showBeacon, showHint, glowIntensity,
+  overlayToggleDesc, lockModeDesc,
+  onToggleDesktopOverlay, onToggleLockMode, onSelectForm,
+  onToggleBeacon, onToggleHint, onIntensityInput, onIntensityChange,
+} = useSanctuaryOverlayControls()
 
 // ============================================================
 // 呼吸练习统计（在 startHold 前声明）
