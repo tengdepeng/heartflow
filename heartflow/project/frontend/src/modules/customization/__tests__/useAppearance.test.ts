@@ -7,6 +7,7 @@
 // ============================================================
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { PresetCardLayout } from '../useAppearance'
 
 const { mockGetKV, mockSetKV, store } = vi.hoisted(() => {
   const store: Record<string, any> = {}
@@ -206,5 +207,34 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     const restored = await loadApiWith({ 'ui:wide-content-width': 980 })
     expect(restored.wideContentWidth.value).toBe(980)
     expect(document.documentElement.style.getPropertyValue('--hf-content-width-wide').trim()).toBe('980px')
+  })
+
+  // ---- 预置卡桌面版式：六版全做、可关回现状、默认两列横向 ----
+  it('预置卡版式默认两列横向并写入 :root dataset', async () => {
+    const a = await loadApi()
+    expect(a.presetCardLayout.value).toBe('two-horizontal')
+    expect(document.documentElement.dataset.presetLayout).toBe('two-horizontal')
+  })
+
+  it('预置卡版式六版均可切换、持久化并即时重放 dataset', async () => {
+    const a = await loadApi()
+    for (const v of ['flex', 'two-vertical', 'two-horizontal', 'three', 'four', 'auto'] as PresetCardLayout[]) {
+      a.setPresetCardLayout(v)
+      expect(a.presetCardLayout.value).toBe(v)
+      expect(document.documentElement.dataset.presetLayout).toBe(v)
+      expect(mockSetKV).toHaveBeenCalledWith('ui:preset-card-layout', v)
+    }
+  })
+
+  it('预置卡版式非法值 fail-soft 回落默认（零行为变化）', async () => {
+    const a = await loadApiWith({ 'ui:preset-card-layout': 'bogus' })
+    expect(a.presetCardLayout.value).toBe('two-horizontal')
+    expect(document.documentElement.dataset.presetLayout).toBe('two-horizontal')
+  })
+
+  it('预置卡版式从 KV 恢复（重载后首屏即生效）', async () => {
+    const restored = await loadApiWith({ 'ui:preset-card-layout': 'four' })
+    expect(restored.presetCardLayout.value).toBe('four')
+    expect(document.documentElement.dataset.presetLayout).toBe('four')
   })
 })

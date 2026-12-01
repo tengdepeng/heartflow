@@ -141,6 +141,41 @@ const glassMulWhiteCtrl = createAlphaControl('ui:glass-mul-white', '--glass-mul-
 // 用户可调 600-1200px，写 :root inline 覆盖令牌定义并持久化，刷新后双保险重放。
 const wideContentWidthCtrl = createCssNumberControl('ui:wide-content-width', '--hf-content-width-wide', 860, 'px', 600, 1200)
 
+// ---- 预置模板卡桌面版式（超级自定义 · 六版全做、可关回现状）----
+// 仅 >=1024px 生效；窄屏固定两列纵向（390px 破版修复后的形态），不受此设置影响。
+// flex = 原始自然排布（关闭态，零行为变化），其余五版由 :root 的
+// dataset.presetLayout 驱动 SpaceCustomizer 的 scoped CSS 规则。
+export type PresetCardLayout = 'flex' | 'two-vertical' | 'two-horizontal' | 'three' | 'four' | 'auto'
+export const PRESET_CARD_LAYOUT_OPTIONS: { value: PresetCardLayout; label: string }[] = [
+  { value: 'flex', label: '自然排布' },
+  { value: 'two-vertical', label: '两列纵向' },
+  { value: 'two-horizontal', label: '两列横向' },
+  { value: 'three', label: '三列' },
+  { value: 'four', label: '四列紧凑' },
+  { value: 'auto', label: '自适应列' },
+]
+const PRESET_CARD_LAYOUTS = PRESET_CARD_LAYOUT_OPTIONS.map((o) => o.value)
+
+function createPresetCardLayoutCtrl() {
+  const raw = storage.getKV<PresetCardLayout | null>('ui:preset-card-layout', null)
+  const initial: PresetCardLayout = raw !== null && PRESET_CARD_LAYOUTS.includes(raw) ? raw : 'two-horizontal'
+  const state = ref<PresetCardLayout>(initial) as Ref<PresetCardLayout>
+  const apply = (v: PresetCardLayout): void => {
+    if (typeof document !== 'undefined') document.documentElement.dataset.presetLayout = v
+  }
+  const set = (value: PresetCardLayout): void => {
+    const next = PRESET_CARD_LAYOUTS.includes(value) ? value : 'two-horizontal'
+    state.value = next
+    apply(next)
+    storage.setKV('ui:preset-card-layout', next)
+  }
+  apply(initial)
+  // 非法档位 fail-soft 归一化写回，杜绝后续读到脏值
+  if (raw !== null && raw !== initial) storage.setKV('ui:preset-card-layout', initial)
+  return { state, set }
+}
+const presetCardLayoutCtrl = createPresetCardLayoutCtrl()
+
 // ---- 瓦片减负（实验性 · 三档预设，默认 off 零行为变化）----
 // 背景实底透明度：性能档下以 --bg-primary-rgb 为基色铺一层实底，值越高越不透明，
 // 用于在关掉 backdrop-filter 合成层后仍保住面板文字对比度。0–100%，默认 85%。
@@ -310,6 +345,7 @@ export function useAppearance() {
     glassMulChip: glassMulChipCtrl.state,
     glassMulWhite: glassMulWhiteCtrl.state,
     wideContentWidth: wideContentWidthCtrl.state,
+    presetCardLayout: presetCardLayoutCtrl.state,
     tileLiteMode: tileLiteModeCtrl.state,
     tileLiteBgAlpha: tileLiteBgAlphaCtrl.state,
     autoHideChrome: autoHideChromeState,
@@ -358,6 +394,7 @@ export function useAppearance() {
     setGlassMulChip: glassMulChipCtrl.set,
     setGlassMulWhite: glassMulWhiteCtrl.set,
     setWideContentWidth: wideContentWidthCtrl.set,
+    setPresetCardLayout: presetCardLayoutCtrl.set,
     setTileLiteMode: tileLiteModeCtrl.set,
     setTileLiteBgAlpha: tileLiteBgAlphaCtrl.set,
     setAutoHideChrome,
@@ -411,6 +448,8 @@ export function initAppearance(): void {
   glassMulChipCtrl.set(glassMulChipCtrl.state.value)
   glassMulWhiteCtrl.set(glassMulWhiteCtrl.state.value)
   wideContentWidthCtrl.set(wideContentWidthCtrl.state.value)
+  // 版式只重放 dataset，不重复写 KV（模块加载已 apply 一次）
+  if (typeof document !== 'undefined') document.documentElement.dataset.presetLayout = presetCardLayoutCtrl.state.value
   tileLiteBgAlphaCtrl.set(tileLiteBgAlphaCtrl.state.value)
   animateSpeedPresetCtrl.set(animateSpeedPresetCtrl.state.value)
 }

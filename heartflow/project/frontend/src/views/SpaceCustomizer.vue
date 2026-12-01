@@ -23,8 +23,18 @@
 
     <!-- 预置模板选择 -->
     <section data-enter class="sc-section">
-      <h3 class="sc-section-title">预置模板</h3>
-      <p class="sc-section-desc">选择一个模板快速开始，之后可以自定义调整</p>
+      <div class="sc-section-header">
+        <h3 class="sc-section-title">预置模板</h3>
+        <select
+          class="sc-layout-select"
+          :value="presetCardLayout"
+          @change="setPresetCardLayout(($event.target as HTMLSelectElement).value as PresetCardLayout)"
+          aria-label="预置卡桌面版式"
+        >
+          <option v-for="opt in PRESET_CARD_LAYOUT_OPTIONS" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
+        </select>
+      </div>
+      <p class="sc-section-desc">选择一个模板快速开始，之后可以自定义调整；桌面版式可在上方切换。</p>
       <div class="sc-preset-grid">
         <div
           v-for="preset in SPACE_PRESETS"
@@ -388,6 +398,7 @@ import PreviewEnginePanel from '../components/PreviewEnginePanel.vue'
 import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useWallpaperRotator } from '../composables/useWallpaperRotator'
+import { useAppearance, PRESET_CARD_LAYOUT_OPTIONS, type PresetCardLayout } from '../modules/customization/useAppearance'
 
 // H14 壁纸轮换
 const {
@@ -445,6 +456,7 @@ const ALL_SCENES = [
 // ============================================================
 // 响应式状态
 // ============================================================
+const { presetCardLayout, setPresetCardLayout } = useAppearance()
 const spaceConfigs = ref(getSpaceConfigs())
 const activeConfig = ref(getActiveConfig())
 const editingConfigId = ref<string | null>(null)
@@ -656,6 +668,38 @@ function sceneLabel(v: string): string {
 /* Desktop content width customization: narrow screens keep original 680px, wide screens follow user setting */
 @media (min-width: 1024px) {
   .sc { max-width: var(--hf-content-width-wide, 860px); }
+  /* Preset card layout: six user-selectable variants. 'flex' (default-off form)
+     has no rule here and falls back to the natural wrap above. */
+  :root[data-preset-layout="two-vertical"] .sc-preset-grid,
+  :root[data-preset-layout="two-horizontal"] .sc-preset-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-preset-layout="three"] .sc-preset-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-preset-layout="four"] .sc-preset-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  :root[data-preset-layout="auto"] .sc-preset-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  :root[data-preset-layout="two-vertical"] .sc-preset-card,
+  :root[data-preset-layout="two-horizontal"] .sc-preset-card,
+  :root[data-preset-layout="three"] .sc-preset-card,
+  :root[data-preset-layout="four"] .sc-preset-card,
+  :root[data-preset-layout="auto"] .sc-preset-card { min-width: 0; }
+  /* Two-column horizontal: icon left, name/description stacked on the right */
+  :root[data-preset-layout="two-horizontal"] .sc-preset-card {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    grid-template-areas: "icon name" "icon desc";
+    align-items: center;
+    column-gap: 16px;
+    text-align: left;
+  }
+  :root[data-preset-layout="two-horizontal"] .sc-preset-icon { grid-area: icon; font-size: 34px; }
+  :root[data-preset-layout="two-horizontal"] .sc-preset-name { grid-area: name; text-align: left; }
+  :root[data-preset-layout="two-horizontal"] .sc-preset-desc { grid-area: desc; text-align: left; }
 }
 .header-ornament { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .orn-line { display: block; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent); }
@@ -700,6 +744,9 @@ function sceneLabel(v: string): string {
 .sc-section-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-md); }
 .sc-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; gap: var(--hf-s-sm); }
 .sc-section-header .sc-section-title { margin: 0; }
+.sc-layout-select { background: var(--card-bg); color: var(--text-medium); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); font-size: var(--hf-f-xs); cursor: pointer; }
+/* Narrow screens keep the fixed two-column vertical layout: no switcher there. */
+@media (max-width: 639px) { .sc-layout-select { display: none; } }
 .sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .sc-preset-grid { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 /* Narrow screens: global [role="button"] min-width:36px !important collapses

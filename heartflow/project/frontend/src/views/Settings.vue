@@ -592,6 +592,20 @@
       </div>
       <p class="field-desc seg-desc">仅桌面端（≥1024px）生效，窄屏保持各房原宽；拖动即时预览并本地保存，可随时调回。</p>
 
+      <div class="seg-row">
+        <span class="seg-label">预置卡版式</span>
+        <div class="seg">
+          <button
+            v-for="opt in PRESET_CARD_LAYOUT_OPTIONS"
+            :key="opt.value"
+            type="button"
+            :class="['seg-btn', 'hf-press', { active: presetCardLayout === opt.value }]"
+            @click="setPresetCardLayout(opt.value)"
+          >{{ opt.label }}</button>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">空间自定义预置模板卡：六版全部可用，仅桌面端（≥1024px）生效，窄屏固定两列纵向。选「自然排布」回到原样。</p>
+
       <div class="slider-group">
         <label class="slider-label">
           <span>粒子画布强度</span>
@@ -1305,7 +1319,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useAppearance } from '../modules/customization/useAppearance'
+import { useAppearance, PRESET_CARD_LAYOUT_OPTIONS } from '../modules/customization/useAppearance'
 import { useSettingsBackground } from '../modules/settings/use-settings-background'
 import { useSettingsRoomBackground } from '../modules/settings/use-settings-room-background'
 import { useSettingsTaxonomy } from '../modules/settings/use-settings-taxonomy'
@@ -1508,6 +1522,7 @@ const {
   glassMulChip,
   glassMulWhite,
   wideContentWidth,
+  presetCardLayout,
   tileLiteMode,
   tileLiteBgAlpha,
   autoHideChrome,
@@ -1542,6 +1557,7 @@ const {
   setGlassMulChip,
   setGlassMulWhite,
   setWideContentWidth,
+  setPresetCardLayout,
   setTileLiteMode,
   setTileLiteBgAlpha,
   setSidebarWidth,
