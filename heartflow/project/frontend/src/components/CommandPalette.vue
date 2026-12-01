@@ -6,6 +6,7 @@
 // ============================================================
 import { ref, computed, watch, nextTick } from 'vue'
 import type { CommandItem, CommandKind } from '../modules/command-palette/types'
+import { globalSearch, invalidateIndex } from '../engine/search'
 import RoomGlyph from './RoomGlyph.vue'
 
 const props = defineProps<{
@@ -27,6 +28,7 @@ const KIND_LABEL: Record<CommandKind, string> = {
   room: '房间',
   page: '页面',
   action: '动作',
+  search: '全局',
 }
 
 function esc(s: string): string {
@@ -58,12 +60,30 @@ const results = computed<CommandItem[]>(() => {
     const pages = props.items.filter((i) => i.kind === 'page').slice(0, 8)
     return [...actions, ...rooms, ...pages]
   }
-  return props.items
+  // 1) 本地匹配（房间/页面/动作的 label + keywords 前缀匹配）
+  const localMatches = props.items
     .map((i) => ({ i, s: score(i, q) }))
     .filter((x) => x.s >= 0)
     .sort((a, b) => b.s - a.s)
-    .slice(0, 50)
+    .slice(0, 30)
     .map((x) => x.i)
+
+  // 2) 全局搜索（跨 10 类数据源倒排索引）
+  const seenIds = new Set(localMatches.map((i) => i.id))
+  const searchHits = globalSearch(q, { limit: 20 })
+  const searchItems: CommandItem[] = searchHits
+    .filter((h) => !seenIds.has('search:' + h.id))
+    .map((h) => ({
+      id: 'search:' + h.id,
+      kind: 'search',
+      label: h.title,
+      keywords: h.source + ' ' + h.tags.join(' '),
+      hint: h.source + (h.snippet ? ' · ' + h.snippet.slice(0, 50) : ''),
+      run: () => {}, // 实际跳转由 App.vue 根据 routeName 处理
+      routeName: h.navigateTo?.name,
+    }))
+
+  return [...localMatches, ...searchItems].slice(0, 50)
 })
 
 watch(results, () => {
@@ -76,6 +96,7 @@ watch(
     if (v) {
       query.value = ''
       selectedIndex.value = 0
+      invalidateIndex() // 每次打开面板时刷新索引（storage 可能已变更）
       nextTick(() => inputEl.value?.focus())
     }
   },
@@ -151,7 +172,7 @@ function onSelect(item: CommandItem) {
               v-model="query"
               class="cp-input"
               type="text"
-              placeholder="搜索房间、页面或动作…"
+              placeholder="搜索房间、页面、动作或输入内容（跨思绪/情绪/心锚…）…"
               role="combobox"
               aria-expanded="true"
               :aria-activedescendant="

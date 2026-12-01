@@ -518,6 +518,11 @@ const commandItems = computed<CommandItem[]>(() => {
 
 function onCommandSelect(item: CommandItem) {
   cmdOpen.value = false
+  // 全局搜索结果：优先按 routeName 路由跳转，没有则回退 run()
+  if (item.routeName) {
+    safePush(router, { name: item.routeName, params: item.routeParams })
+    return
+  }
   item.run()
 }
 
