@@ -374,271 +374,128 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onUnmounted } from 'vue'
 import {
   useTimeBlock,
   useClepsydra,
   formatSeconds,
-  aggregateFocusVsPlan,
   WORK_CATEGORY_META,
   minutesToLabel,
-  labelToMinutes,
-  freeGaps,
-  weekDaysOf,
-  weekCoverage,
-  detectOverlapIds,
-  resolveFreeStart,
-  maxDurationInGap,
-  parseTaskInput,
-  collectUnfinishedBlocks,
-  replanSummary,
-  nextDateKey,
   type WorkCategory,
-  type TimeBlock,
-  type PlanActualReport,
-  type PlanActualCategoryRow,
-  type FocusVsPlanRow,
-  type ReplanItem,
 } from '../modules/clepsydra'
-
-const DAY_START = 7 * 60
-const DAY_END = 23 * 60
-const PX_PER_MIN = 0.7
-const WINDOW_MIN = DAY_END - DAY_START
+import { DAY_START, PX_PER_MIN, WINDOW_MIN } from '../modules/clepsydra/tbp-window'
+import { useTbpView } from '../modules/clepsydra/use-tbp-view'
+import { useTbpDay } from '../modules/clepsydra/use-tbp-day'
+import { useTbpDrag } from '../modules/clepsydra/use-tbp-drag'
+import { useTbpFocus } from '../modules/clepsydra/use-tbp-focus'
+import { useTbpReport } from '../modules/clepsydra/use-tbp-report'
+import { useTbpReplan } from '../modules/clepsydra/use-tbp-replan'
+import { useTbpTasks } from '../modules/clepsydra/use-tbp-tasks'
+import { useTbpTemplates } from '../modules/clepsydra/use-tbp-templates'
+import { useTbpTimeline } from '../modules/clepsydra/use-tbp-timeline'
 
 const tb = useTimeBlock()
-const activeDate = ref(tb.todayKey())
+const clepsydra = useClepsydra()
 
-// ---- 视图模式（日 / 周） ----
-const viewMode = ref<'day' | 'week'>('day')
-const SNAP_MIN = 5
-const WEEKDAY_LABELS = ['一', '二', '三', '四', '五', '六', '日']
+const {
+  activeDate,
+  viewMode,
+  weekDays,
+  weekCoveragePct,
+  weekScheduledMin,
+  weekRangeLabel,
+  shiftWeek,
+  goThisWeek,
+  selectDay,
+  weekdayLabel,
+  isToday,
+  dayBlocksInWeek,
+  dateLabel,
+  shiftDate,
+  goToday,
+} = useTbpView(tb)
 
-function snap(v: number): number {
-  return Math.max(0, Math.round(v / SNAP_MIN) * SNAP_MIN)
-}
+const {
+  dayTasks,
+  dayBlocks,
+  unscheduled,
+  scheduledMin,
+  coverage,
+  overlapIds,
+  overlapCount,
+} = useTbpDay(tb, activeDate, WINDOW_MIN)
 
-const weekDays = computed(() => weekDaysOf(new Date(activeDate.value + 'T00:00:00')))
-const weekCoveragePct = computed(() => Math.round(weekCoverage(tb.blocks.value, weekDays.value) * 100))
-const weekScheduledMin = computed(() =>
-  weekDays.value.reduce(
-    (s, day) => s + tb.blocks.value.filter(b => b.date === day).reduce((x, b) => x + b.durationMin, 0),
-    0,
-  ),
-)
-const weekRangeLabel = computed(() => {
-  const days = weekDays.value
-  if (!days.length) return ''
-  return `${days[0].slice(5)} – ${days[6].slice(5)}`
-})
+const {
+  runningBlockId,
+  anyRunning,
+  isBlockRunning,
+  toggleFocus,
+  focusElapsedSec,
+  focusBlockTitle,
+  endFocusSession,
+} = useTbpFocus(tb, clepsydra)
 
-function shiftWeek(delta: number): void {
-  const d = new Date(activeDate.value + 'T00:00:00')
-  d.setDate(d.getDate() + delta * 7)
-  activeDate.value = tb.localDateKey(d)
-}
-function goThisWeek(): void {
-  activeDate.value = tb.todayKey()
-}
-function selectDay(dateKey: string): void {
-  activeDate.value = dateKey
-}
-function weekdayLabel(dateKey: string): string {
-  const d = new Date(dateKey + 'T00:00:00')
-  return WEEKDAY_LABELS[(d.getDay() + 6) % 7]
-}
-function isToday(dateKey: string): boolean {
-  return dateKey === tb.todayKey()
-}
-function dayBlocksInWeek(dateKey: string): TimeBlock[] {
-  return tb.blocks.value
-    .filter(b => b.date === dateKey)
-    .sort((a, b) => a.startMin - b.startMin)
-}
+const {
+  planActual,
+  blockFocus,
+  focusDeltaClass,
+  focusBarPct,
+  signed,
+  signedDelta,
+  deltaClass,
+  deltaRowClass,
+} = useTbpReport(tb, clepsydra, { viewMode, weekDays, activeDate })
 
-// ---- 拖拽：移动 / 拉伸（指针事件统一鼠标 + 触摸） ----
-interface DragState {
-  id: string
-  mode: 'move' | 'resize' | 'create'
-  pointerId: number
-  startY: number
-  startX: number
-  origStartMin: number
-  origDuration: number
-  origDate: string
-  gridRect?: DOMRect
-  colWidth?: number
-}
-const drag = ref<DragState | null>(null)
-const dragPreview = ref<{ id: string; startMin: number; durationMin: number; date: string } | null>(null)
-const weekGridEl = ref<HTMLElement | null>(null)
-const timelineEl = ref<HTMLElement | null>(null)
+const {
+  replanItems,
+  replanInfo,
+  replanMsg,
+  replanTomorrow,
+  replanDrop,
+  replanToPool,
+} = useTbpReplan(tb, activeDate)
 
-function onBlockPointerDown(e: PointerEvent, b: TimeBlock): void {
-  if (e.button !== 0) return
-  e.preventDefault()
-  e.stopPropagation()
-  const rect = viewMode.value === 'week' && weekGridEl.value ? weekGridEl.value.getBoundingClientRect() : undefined
-  drag.value = {
-    id: b.id,
-    mode: 'move',
-    pointerId: e.pointerId,
-    startY: e.clientY,
-    startX: e.clientX,
-    origStartMin: b.startMin,
-    origDuration: b.durationMin,
-    origDate: b.date,
-    gridRect: rect,
-    colWidth: rect ? rect.width / 7 : undefined,
-  }
-  window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', onPointerUp)
-}
-function onResizePointerDown(e: PointerEvent, b: TimeBlock): void {
-  if (e.button !== 0) return
-  e.preventDefault()
-  e.stopPropagation()
-  drag.value = {
-    id: b.id,
-    mode: 'resize',
-    pointerId: e.pointerId,
-    startY: e.clientY,
-    startX: e.clientX,
-    origStartMin: b.startMin,
-    origDuration: b.durationMin,
-    origDate: b.date,
-  }
-  window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', onPointerUp)
-}
-function onPointerMove(e: PointerEvent): void {
-  const d = drag.value
-  if (!d) return
-  const dy = e.clientY - d.startY
-  if (d.mode === 'create') {
-    const curMin = d.origStartMin + dy / PX_PER_MIN
-    const s = snap(Math.min(d.origStartMin, curMin))
-    const dur = snap(Math.max(SNAP_MIN, Math.abs(curMin - d.origStartMin)))
-    // 智能避让：新建块也躲开当日已有块（落在最近空隙）
-    const resolved = resolveFreeStart(tb.blocks.value, d.origDate, s, dur, {
-      windowStartMin: DAY_START,
-      windowEndMin: DAY_END,
-    })
-    dragPreview.value = { id: 'new', startMin: resolved, durationMin: dur, date: d.origDate }
-    return
-  }
-  if (d.mode === 'move') {
-    const newStart = snap(d.origStartMin + dy / PX_PER_MIN)
-    let newDate = d.origDate
-    if (d.gridRect && d.colWidth) {
-      const idx = Math.max(0, Math.min(6, Math.floor((e.clientX - d.gridRect.left) / d.colWidth)))
-      newDate = weekDays.value[idx] ?? d.origDate
-    }
-    // 智能避让：移动时躲开目标日其他块（排除自身），落点取最近空隙
-    const resolved = resolveFreeStart(tb.blocks.value, newDate, newStart, d.origDuration, {
-      excludeId: d.id,
-      windowStartMin: DAY_START,
-      windowEndMin: DAY_END,
-    })
-    dragPreview.value = { id: d.id, startMin: resolved, durationMin: d.origDuration, date: newDate }
-  } else {
-    const newDur = snap(d.origDuration + dy / PX_PER_MIN)
-    // 智能避让：拉伸时 clamp 到当前空隙可容纳的最大时长，避免挤压他块
-    const maxDur = maxDurationInGap(tb.blocks.value, d.origDate, d.id, d.origStartMin, {
-      windowStartMin: DAY_START,
-      windowEndMin: DAY_END,
-    })
-    const clamped = Math.max(SNAP_MIN, Math.min(newDur, maxDur))
-    dragPreview.value = { id: d.id, startMin: d.origStartMin, durationMin: clamped, date: d.origDate }
-  }
-}
-function onPointerUp(): void {
-  const d = drag.value
-  const p = dragPreview.value
-  window.removeEventListener('pointermove', onPointerMove)
-  window.removeEventListener('pointerup', onPointerUp)
-  if (d && p) {
-    if (d.mode === 'create') {
-      if (p.durationMin >= SNAP_MIN) {
-        tb.addBlock({
-          date: p.date,
-          startMin: p.startMin,
-          durationMin: p.durationMin,
-          category: mbCategory.value,
-          title: '新块',
-        })
-      }
-    } else if (d.mode === 'move') {
-      tb.setBlockPlacement(d.id, p.date, p.startMin)
-    } else {
-      tb.resizeBlock(d.id, p.durationMin)
-    }
-  }
-  drag.value = null
-  dragPreview.value = null
-}
+const {
+  newTitle,
+  newCategory,
+  newEst,
+  addTask,
+  lastScheduled,
+  runAutoSchedule,
+  lastResolvedMsg,
+  runResolveConflicts,
+  mbError,
+  mbStart,
+  mbDur,
+  mbCategory,
+  mbTitle,
+  placeTask,
+  addManualBlock,
+} = useTbpTasks(tb, { activeDate, viewMode, weekDays, dayTasks, dayBlocks })
 
-/**
- * 时间轴空白处拖拽框选新建时间块（仅日模式）。
- * 起点按指针 Y 换算成距零点分钟，拖动方向任意：向上/向下都生成从起点到当前点的区间。
- */
-function onTimelinePointerDown(e: PointerEvent): void {
-  if (viewMode.value !== 'day') return
-  if (e.button !== 0) return
-  e.preventDefault()
-  const el = timelineEl.value
-  if (!el) return
-  const rect = el.getBoundingClientRect()
-  const startMin = snap((e.clientY - rect.top) / PX_PER_MIN + DAY_START)
-  drag.value = {
-    id: 'new',
-    mode: 'create',
-    pointerId: e.pointerId,
-    startY: e.clientY,
-    startX: e.clientX,
-    origStartMin: startMin,
-    origDuration: 0,
-    origDate: activeDate.value,
-    gridRect: rect,
-    colWidth: undefined,
-  }
-  dragPreview.value = { id: 'new', startMin, durationMin: 0, date: activeDate.value }
-  window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', onPointerUp)
-}
+const {
+  dragPreview,
+  weekGridEl,
+  timelineEl,
+  onBlockPointerDown,
+  onResizePointerDown,
+  onTimelinePointerDown,
+  onWeekGridPointerDown,
+} = useTbpDrag(tb, { viewMode, activeDate, weekDays, mbCategory })
 
-/**
- * 周网格空白处拖拽框选新建时间块（仅周模式，INCR-422）。
- * 按指针 X 落列确定目标日、Y 换算起始分钟；复用 create 拖拽分支（resolveFreeStart 避让）。
- * 块自身的 onPointerdown 已 stopPropagation，不会冒泡触发此处。
- */
-function onWeekGridPointerDown(e: PointerEvent): void {
-  if (viewMode.value !== 'week') return
-  if (e.button !== 0) return
-  e.preventDefault()
-  const el = weekGridEl.value
-  if (!el) return
-  const rect = el.getBoundingClientRect()
-  const colWidth = rect.width / 7
-  const idx = Math.max(0, Math.min(6, Math.floor((e.clientX - rect.left) / colWidth)))
-  const date = weekDays.value[idx] ?? activeDate.value
-  const startMin = snap((e.clientY - rect.top) / PX_PER_MIN + DAY_START)
-  drag.value = {
-    id: 'new',
-    mode: 'create',
-    pointerId: e.pointerId,
-    startY: e.clientY,
-    startX: e.clientX,
-    origStartMin: startMin,
-    origDuration: 0,
-    origDate: date,
-    gridRect: undefined,
-    colWidth: undefined,
-  }
-  dragPreview.value = { id: 'new', startMin, durationMin: 0, date }
-  window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', onPointerUp)
-}
+const {
+  tplName,
+  lastTemplateMsg,
+  canSaveTemplate,
+  saveCurrentAsTemplate,
+  applyTpl,
+} = useTbpTemplates(tb, activeDate)
+
+const {
+  timelineHeight,
+  gridHours,
+  blockStyle,
+  blockTimeLabel,
+} = useTbpTimeline(anyRunning, runningBlockId)
 
 const categoryOptions = (Object.keys(WORK_CATEGORY_META) as WorkCategory[]).map(k => ({
   key: k,
@@ -646,323 +503,6 @@ const categoryOptions = (Object.keys(WORK_CATEGORY_META) as WorkCategory[]).map(
   icon: WORK_CATEGORY_META[k].icon,
   color: WORK_CATEGORY_META[k].color,
 }))
-
-const dayTasks = computed(() => tb.tasksForDate(activeDate.value))
-const dayBlocks = computed(() => tb.blocksForDate(activeDate.value))
-const unscheduled = computed(() => tb.unscheduledTasksForDate(activeDate.value))
-const scheduledMin = computed(() => dayBlocks.value.reduce((s, b) => s + b.durationMin, 0))
-const coverage = computed(() => Math.min(1, scheduledMin.value / WINDOW_MIN))
-
-// ---- 重叠冲突检测（跨天不重叠，全量检测即可服务日 / 周两种视图）----
-const overlapIds = computed(() => detectOverlapIds(tb.blocks.value))
-const overlapCount = computed(() => overlapIds.value.size)
-
-// ---- 专注会话绑定（INCR-423）：块 ↔ 更漏专注会话 ----
-const runningBlockId = computed(() => tb.runningBlockId.value)
-const anyRunning = computed(() => runningBlockId.value !== null)
-function isBlockRunning(b: TimeBlock): boolean {
-  return runningBlockId.value === b.id
-}
-function toggleFocus(b: TimeBlock): void {
-  if (isBlockRunning(b)) tb.stopFocusOnBlock(b.id)
-  else tb.startFocusOnBlock(b.id)
-}
-
-// ---- 专注期间屏护（INCR-424）：规划区弱化 + 实时计时横幅 ----
-const clepsydra = useClepsydra()
-// 实时秒数：仅在专注态时由定时器刷新 nowTs，避免常驻轮询；
-// 读 running.startedAt 计算已用时长，不写任何 state，不会触发读写递归。
-const nowTs = ref(Date.now())
-let focusTick: ReturnType<typeof setInterval> | null = null
-function stopFocusTick(): void {
-  if (focusTick !== null) {
-    clearInterval(focusTick)
-    focusTick = null
-  }
-}
-function startFocusTick(): void {
-  stopFocusTick()
-  nowTs.value = Date.now()
-  focusTick = setInterval(() => { nowTs.value = Date.now() }, 1000)
-}
-watch(anyRunning, (v) => { if (v) startFocusTick(); else stopFocusTick() })
-onUnmounted(stopFocusTick)
-
-const focusElapsedSec = computed(() => {
-  const r = clepsydra.running.value
-  if (!r) return 0
-  return Math.max(0, Math.round((nowTs.value - new Date(r.startedAt).getTime()) / 1000))
-})
-const focusBlock = computed(() => {
-  const id = runningBlockId.value
-  if (!id) return null
-  return tb.blocks.value.find(b => b.id === id) ?? null
-})
-// 优先取绑定时间块标题，退化为更漏会话备注
-const focusBlockTitle = computed(() => focusBlock.value?.title ?? clepsydra.running.value?.note ?? '')
-
-/** 结束当前专注会话（横幅「结束」按钮） */
-function endFocusSession(): void {
-  const id = runningBlockId.value
-  if (id) tb.stopFocusOnBlock(id)
-}
-
-// ---- 计划 vs 实际复盘报表（INCR-419，聚合日 / 周）----
-const planActual = computed<PlanActualReport>(() =>
-  viewMode.value === 'week' ? tb.planActualForWeek(weekDays.value) : tb.planActualForDate(activeDate.value),
-)
-
-// ---- 未完成回查 Replan（INCR-530）----
-// 日终/晨间把当前视图日「未完成且已过期」的块列出来，三选一：重排（挪到今天后续时刻/
-// 顺延到明天）/ 删除 / 移入待办池（块移除 + 其关联待办顺延到明天）。纯判定走 replan 纯函数，
-// 落库复用既有原语（moveBlock/setBlockPlacement/removeBlock/updateTask）。
-const replanItems = computed<ReplanItem[]>(() => {
-  // 回查以「当日已过完」为口径（END_OF_DAY_MIN 默认）：把当天没做完的都列出来
-  return collectUnfinishedBlocks(tb.blocks.value, activeDate.value)
-})
-const replanInfo = computed(() => replanSummary(tb.blocks.value, activeDate.value))
-const replanMsg = ref('')
-/** 重排：挪到明日同一时刻（跨天） */
-function replanTomorrow(item: ReplanItem) {
-  tb.setBlockPlacement(item.block.id, nextDateKey(activeDate.value), item.block.startMin)
-  replanMsg.value = `已顺延「${item.block.title}」到明日`
-  setTimeout(() => (replanMsg.value = ''), 2200)
-}
-/** 删除：直接丢弃该块（removeBlock 级联清理联动记录） */
-function replanDrop(item: ReplanItem) {
-  tb.removeBlock(item.block.id)
-  replanMsg.value = `已删除「${item.block.title}」`
-  setTimeout(() => (replanMsg.value = ''), 2200)
-}
-/** 移入待办池：移除块 + 其关联待办顺延到明日（未排程候选） */
-function replanToPool(item: ReplanItem) {
-  const title = item.block.title
-  if (item.hasTask && item.taskId) {
-    tb.updateTask(item.taskId, { date: nextDateKey(activeDate.value) })
-  }
-  tb.removeBlock(item.block.id)
-  replanMsg.value = `「${title}」已移入待办池`
-  setTimeout(() => (replanMsg.value = ''), 2200)
-}
-
-// ---- 块侧专注实况（INCR-426）：复用 INCR-425 聚合，按 blockId 索引，在每个时间块上显示「实际专注/计划 + 偏差色」 ----
-// 纯展示：不写存储、不发提醒，与光仪 INCR-425 同源数据。inScope 传 () => true 纳入全部日期的块，
-// 由 blockId 索引取各自对照，避免漏显周视图中跨日块。
-const focusByBlock = computed(() => {
-  const rep = aggregateFocusVsPlan(tb.blocks.value, clepsydra.records.value, () => true)
-  const m = new Map<string, FocusVsPlanRow>()
-  for (const r of rep.rows) m.set(r.blockId, r)
-  return m
-})
-function blockFocus(b: { id: string }): FocusVsPlanRow | null {
-  return focusByBlock.value.get(b.id) ?? null
-}
-function focusDeltaClass(row: FocusVsPlanRow | null): string {
-  if (!row) return ''
-  if (row.deltaMin > 0) return 'tbp-block-focus--over'
-  if (row.deltaMin < 0) return 'tbp-block-focus--under'
-  return 'tbp-block-focus--even'
-}
-function focusBarPct(row: FocusVsPlanRow | null): number {
-  if (!row || row.plannedMin <= 0) return 0
-  return Math.min(100, Math.round((row.actualMin / row.plannedMin) * 100))
-}
-function signed(min: number): string {
-  if (min > 0) return `+${min}′`
-  if (min < 0) return `${min}′`
-  return `0′`
-}
-const signedDelta = computed(() => signed(planActual.value.deltaMin))
-function deltaClass(): string {
-  const d = planActual.value.deltaMin
-  if (d > 0) return 'tbp-report-val--over'
-  if (d < 0) return 'tbp-report-val--under'
-  return 'tbp-report-val--even'
-}
-function deltaRowClass(row: PlanActualCategoryRow): string {
-  if (row.deltaMin > 0) return 'tbp-report-cat-delta--over'
-  if (row.deltaMin < 0) return 'tbp-report-cat-delta--under'
-  return 'tbp-report-cat-delta--even'
-}
-
-const dateLabel = computed(() => {
-  const d = new Date(activeDate.value + 'T00:00:00')
-  const today = tb.todayKey()
-  const wd = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()]
-  return `${activeDate.value} 周${wd}${activeDate.value === today ? ' · 今天' : ''}`
-})
-
-function shiftDate(delta: number): void {
-  const d = new Date(activeDate.value + 'T00:00:00')
-  d.setDate(d.getDate() + delta)
-  activeDate.value = tb.localDateKey(d)
-}
-function goToday(): void {
-  activeDate.value = tb.todayKey()
-}
-
-// ---- 新增待办 ----
-const newTitle = ref('')
-const newCategory = ref<WorkCategory>('project')
-const newEst = ref(30)
-
-function addTask(): void {
-  const raw = newTitle.value.trim()
-  if (!raw) return
-  // INCR-533：自然语言解析（日期/时长/优先级/起始时间），未命中则回退手动输入
-  const [y, m, d] = activeDate.value.split('-').map(Number)
-  const parsed = parseTaskInput(raw, { baseDate: new Date(y, m - 1, d), defaultMinutes: newEst.value })
-  const t = tb.addTask({
-    title: parsed.title,
-    category: newCategory.value,
-    estimatedMinutes: parsed.estimatedMinutes,
-    date: parsed.date,
-    priority: parsed.priority,
-  })
-  // 解析到具体起始时间 → 在该日顺带排一个时间块（贴近 TickTick NLP 排程）
-  if (parsed.startTime != null) {
-    const start = resolveFreeStart(tb.blocks.value, parsed.date, parsed.startTime, parsed.estimatedMinutes)
-    tb.addBlock({
-      date: parsed.date,
-      startMin: start,
-      durationMin: parsed.estimatedMinutes,
-      category: newCategory.value,
-      title: parsed.title,
-      taskId: t.id,
-    })
-  }
-  // 解析出的日期若不是当前视图日，切到该日让用户看到录入结果
-  if (parsed.date !== activeDate.value) activeDate.value = parsed.date
-  newTitle.value = ''
-}
-
-// ---- 自动排程 ----
-const lastScheduled = ref<number | null>(null)
-function runAutoSchedule(): void {
-  const n = tb.autoScheduleForDate(activeDate.value)
-  lastScheduled.value = n
-}
-
-// ---- 一键消除冲突（紧凑重排，INCR-421） ----
-const lastResolvedMsg = ref('')
-function runResolveConflicts(): void {
-  const opts = { dayStartMin: DAY_START, dayEndMin: DAY_END }
-  let total = 0
-  if (viewMode.value === 'day') {
-    total = tb.resolveConflictsForDate(activeDate.value, opts)
-  } else {
-    for (const day of weekDays.value) {
-      total += tb.resolveConflictsForDate(day, opts)
-    }
-  }
-  lastResolvedMsg.value = total > 0 ? `已紧凑重排 ${total} 个时间块，冲突已消解` : '当前没有可消解的时间块冲突'
-}
-
-// ---- 把单个待办排入下一空档 ----
-const mbError = ref('')
-function placeTask(taskId: string): void {
-  const task = dayTasks.value.find(t => t.id === taskId)
-  if (!task) return
-  const occupied = dayBlocks.value.map(b => ({ startMin: b.startMin, endMin: b.startMin + b.durationMin }))
-  occupied.push({ startMin: 12 * 60, endMin: 13 * 60 }) // 午休永久占用
-  const gaps = freeGaps(occupied, DAY_START, DAY_END)
-  const need = task.estimatedMinutes
-  const slot = gaps.find(g => g.endMin - g.startMin >= need)
-  if (!slot) {
-    mbError.value = '当日已无足够空隙放下该任务'
-    return
-  }
-  mbError.value = ''
-  tb.addBlock({
-    date: activeDate.value,
-    startMin: slot.startMin,
-    durationMin: need,
-    category: task.category,
-    title: task.title,
-    taskId: task.id,
-  })
-}
-
-// ---- 手动建块 ----
-const mbStart = ref('09:00')
-const mbDur = ref(60)
-const mbCategory = ref<WorkCategory>('project')
-const mbTitle = ref('')
-
-function addManualBlock(): void {
-  const s = labelToMinutes(mbStart.value)
-  if (s === null) {
-    mbError.value = '时间格式应为 HH:MM'
-    return
-  }
-  if (mbDur.value < 5) {
-    mbError.value = '时长至少 5 分钟'
-    return
-  }
-  if (!mbTitle.value.trim()) {
-    mbError.value = '请填写标题'
-    return
-  }
-  mbError.value = ''
-  tb.addBlock({
-    date: activeDate.value,
-    startMin: s,
-    durationMin: mbDur.value,
-    category: mbCategory.value,
-    title: mbTitle.value.trim(),
-  })
-  mbTitle.value = ''
-}
-
-// ---- 时间块模板：复用每日规划 ----
-const tplName = ref('')
-const lastTemplateMsg = ref('')
-const canSaveTemplate = computed(() => {
-  const d = activeDate.value
-  return tplName.value.trim().length > 0 && (tb.tasksForDate(d).length > 0 || tb.blocksForDate(d).length > 0)
-})
-function saveCurrentAsTemplate(): void {
-  const n = tb.saveTemplateFromDate(tplName.value.trim(), activeDate.value)
-  if (n < 0) {
-    lastTemplateMsg.value = '当前日无内容可存为模板'
-    return
-  }
-  lastTemplateMsg.value = `已存为「${tplName.value.trim()}」模板`
-  tplName.value = ''
-}
-function applyTpl(id: string): void {
-  const r = tb.applyTemplate(id, activeDate.value)
-  lastTemplateMsg.value = `已套用：${r.tasks} 任务 + ${r.blocks} 块`
-}
-
-// ---- 时间轴渲染 ----
-const timelineHeight = Math.round(WINDOW_MIN * PX_PER_MIN)
-
-const gridHours = computed(() => {
-  const arr: { min: number; label: string }[] = []
-  for (let m = DAY_START; m <= DAY_END; m += 120) {
-    arr.push({ min: m, label: minutesToLabel(m) })
-  }
-  return arr
-})
-
-function blockStyle(b: { id?: string; startMin: number; durationMin: number; done?: boolean }) {
-  const top = Math.max(0, (b.startMin - DAY_START) * PX_PER_MIN)
-  const height = Math.max(22, b.durationMin * PX_PER_MIN)
-  let opacity = b.done ? 0.55 : 1
-  // 专注态：除当前专注块外，时间轴其余块一并降透明度凸显当下。
-  // 必须走内联（CSS 规则会被块上内联 opacity 覆盖而失效），故在此派生。
-  if (anyRunning.value && b.id !== runningBlockId.value && b.id !== 'new') opacity = 0.4
-  return {
-    top: `${top}px`,
-    height: `${height}px`,
-    opacity,
-  }
-}
-
-function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
-  return `${minutesToLabel(b.startMin)}–${minutesToLabel(b.startMin + b.durationMin)}`
-}
 </script>
 
 <style scoped>
