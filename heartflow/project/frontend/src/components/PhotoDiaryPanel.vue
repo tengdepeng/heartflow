@@ -729,9 +729,7 @@ import {
   PHOTO_FULL_DIM,
   PHOTO_MAX_PER_ENTRY,
   PHOTO_THUMB_DIM,
-  PHOTO_TRASH_RETENTION_DAYS,
   type PhotoEntry,
-  type PhotoTrashItem,
 } from '../modules/anchor/photo-diary'
 import { usePhotoDiaryBatch } from '../modules/anchor/use-photo-diary-batch'
 import { usePhotoDiaryViewerGesture } from '../modules/anchor/use-photo-diary-viewer-gesture'
@@ -739,6 +737,7 @@ import { usePhotoDiaryRecording } from '../modules/anchor/use-photo-diary-record
 import { usePhotoDiaryTransfer } from '../modules/anchor/use-photo-diary-transfer'
 import { usePhotoDiaryAlbums } from '../modules/anchor/use-photo-diary-albums'
 import { usePhotoDiaryCalendar } from '../modules/anchor/use-photo-diary-calendar'
+import { usePhotoDiaryStorage } from '../modules/anchor/use-photo-diary-storage'
 import {
   isPhotoFilterEmpty,
   filterPhotoEntries,
@@ -747,12 +746,9 @@ import {
   buildDailyMoments,
   dailyRitualCue,
   buildSlideshowPlaylist,
-  photoDiaryUsage,
   parseDataUrlMeta,
   type IPhotoFilter,
   type IPhotoSlide,
-  type IPhotoDuplicateGroup,
-  type IPhotoUsageBreakdown,
   type TPhotoSlideSource,
 } from '../modules/anchor/photo-diary-analytics'
 import { fileToDownscaledDataUrl } from '../utils/image'
@@ -770,7 +766,7 @@ import PhotoDetailPanel from './PhotoDetailPanel.vue'
 import { rebakeThumb } from '../modules/anchor/photo-diary-edit'
 import { photoCaptureIntent, consumePhotoCaptureIntent } from '../modules/anchor/photo-diary-bridge'
 import { normalizeEdit } from '../modules/anchor/photo-edit'
-import type { IPhotoImageEdit, IPhotoStorageDetail, TPhotoEditOp } from '../modules/anchor/photo-diary'
+import type { IPhotoImageEdit, TPhotoEditOp } from '../modules/anchor/photo-diary'
 import { buildPhotoImageKey } from '../modules/anchor/photo-diary-ref'
 import { photoRecordId, linksOf, type IRecordRef } from '../modules/anchor/record-links'
 import RecordLinkPicker from './RecordLinkPicker.vue'
@@ -921,51 +917,19 @@ const {
   getFilteredEntries: () => filteredEntriesList.value,
 })
 
-// ---- 回收站（软删除）----
-const trash = diary.trash
-const trashList = computed<PhotoTrashItem[]>(() => trash.value)
-const trashCount = computed(() => trash.value.length)
-const retentionDays = PHOTO_TRASH_RETENTION_DAYS
-function restoreTrash(id: string) {
-  diary.restoreTrashItem(id)
-}
-function purgeTrash(id: string) {
-  diary.purgeTrashItem(id)
-}
-function emptyTrashAll() {
-  if (typeof window !== 'undefined' && !window.confirm('清空回收站将永久删除其中的照片，确定？')) return
-  diary.emptyTrash()
-}
-
-// ---- T06-2 重复照片清理：保留每组 keep，其余批量软删进回收站 ----
-function onPurgeDuplicates(groups: IPhotoDuplicateGroup[]) {
-  diary.purgeDuplicates(groups)
-}
-
-// ---- T06-3 存储用量管理：用量分项（纯函数）+ 实测快照（store action）----
-const photoUsage = computed<IPhotoUsageBreakdown>(() => photoDiaryUsage(diary.entries.value))
-const storageDetail = ref<IPhotoStorageDetail>(diary.photoStorageDetail())
-function refreshStorageDetail() {
-  storageDetail.value = diary.photoStorageDetail()
-}
-// 进入 storage 模式 / entries 变化（在 storage 模式下）时自动刷新实测值。
-// ⚠️ trash 一并监听：清空回收站只改 trash 不改 entries，不监听则「回收站占用」
-//    在用户点完清理后仍是旧值（本视图自己引导的操作，不能不刷新）。
-watch(viewMode, (m) => {
-  if (m === 'storage') refreshStorageDetail()
-})
-watch(
-  () => diary.entries.value,
-  () => {
-    if (viewMode.value === 'storage') refreshStorageDetail()
-  },
-)
-watch(
-  () => diary.trash.value,
-  () => {
-    if (viewMode.value === 'storage') refreshStorageDetail()
-  },
-)
+// ---- 回收站 / 查重清理 / 存储用量（composable；viewMode 后置无关，以 getter 注入）----
+const {
+  trashList,
+  trashCount,
+  retentionDays,
+  restoreTrash,
+  purgeTrash,
+  emptyTrashAll,
+  onPurgeDuplicates,
+  photoUsage,
+  storageDetail,
+  refreshStorageDetail,
+} = usePhotoDiaryStorage({ diary, getViewMode: () => viewMode.value })
 
 // ---- 批量操作（多选；长廊视图 → composable，逻辑零变化） ----
 const {
