@@ -131,6 +131,9 @@ describe('RelationHall 视图', () => {
     const nodes = wrapper.findAll('.net-node-group')
     expect(nodes).toHaveLength(2)
     expect(nodes[0].text()).toContain('张三')
+    // 亲密度弧的 transform 必须绑定真实坐标（此前字面量 p.x/p.y 产生 SVG 解析错误）
+    const arc = nodes[0].find('circle[stroke-dasharray]')
+    expect(arc.attributes('transform')).toBe('rotate(-90, 200, 60)')
   })
 
   it('删除人员', async () => {

@@ -241,7 +241,7 @@
           <circle :cx="p.x" :cy="p.y" r="14" fill="none" :stroke="p.color" :stroke-opacity="0.5" stroke-width="1.5"
             :stroke-dasharray="p.closeness * 88 + ' ' + (1 - p.closeness) * 88"
             :stroke-dashoffset="-22"
-            transform="rotate(-90, p.x, p.y)"
+            :transform="`rotate(-90, ${p.x}, ${p.y})`"
           />
           <!-- 姓名标签 -->
           <text :x="p.x" :y="p.y + 28" text-anchor="middle" class="net-node-label" :fill="p.color">{{ p.name }}</text>
@@ -646,59 +646,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRelation } from '../modules/relation'
 import { useMemorialSeats } from '../modules/relation/memorial-seats'
 import { RELATION_LABELS } from '../modules/relation/types'
-import type { Person, PersonProfile } from '../modules/relation/types'
-import {
-  PROFILE_FIELDS,
-  normalizeProfile,
-  profileLines,
-} from '../modules/relation/relation-profile'
-import type { ProfileLine } from '../modules/relation/relation-profile'
-import {
-  CIRCLE_PRESETS,
-  UNCIRCLED_KEY,
-  buildCircleBoard,
-  filterByCircle,
-  normalizeCircles,
-} from '../modules/relation/relation-circles'
-import { promptsFor } from '../modules/relation/relation-prompts'
-import type { PromptLine } from '../modules/relation/relation-prompts'
+import type { Person } from '../modules/relation/types'
+import { PROFILE_FIELDS } from '../modules/relation/relation-profile'
+import { CIRCLE_PRESETS } from '../modules/relation/relation-circles'
 import {
   QUICK_LOG_KINDS,
-  emptyQuickLogDraft,
-  normalizeQuickLogDraft,
-  quickLogValid,
   quickLogKindLabel,
   quickLogKindIcon,
-  recentLogPersons,
-  recentLogEntries,
 } from '../modules/relation/relation-quick-log'
 import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
-import {
-  DUP_LEVEL_META,
-  findDuplicates,
-  suggestKeeper,
-  mergePersons,
-} from '../modules/relation/relation-dedupe'
-import type { DuplicateCandidate } from '../modules/relation/relation-dedupe'
-import {
-  CADENCE_PRESETS,
-  computeCadenceStatus,
-  buildCadenceBoard,
-  summarizeCadence,
-  cadenceStateLabel,
-} from '../modules/relation/relation-cadence'
-import type { CadenceStatus } from '../modules/relation/relation-cadence'
-import {
-  REACHOUT_REASON_META,
-  buildReachOutList,
-  summarizeReachOut,
-  reachOutReasonLabel,
-} from '../modules/relation/relation-reachout'
-import type { ReachOutBoard, ReachOutReason } from '../modules/relation/relation-reachout'
+import { DUP_LEVEL_META } from '../modules/relation/relation-dedupe'
+import { CADENCE_PRESETS, cadenceStateLabel } from '../modules/relation/relation-cadence'
+import { REACHOUT_REASON_META, reachOutReasonLabel } from '../modules/relation/relation-reachout'
+import { useRelationHallFilters } from '../modules/relation/use-relation-hall-filters'
+import { useRelationHallCadence } from '../modules/relation/use-relation-hall-cadence'
+import { useRelationHallQuickLog } from '../modules/relation/use-relation-hall-quick-log'
+import { useRelationHallDedupe } from '../modules/relation/use-relation-hall-dedupe'
+import { useRelationHallReachOut } from '../modules/relation/use-relation-hall-reachout'
+import { useRelationHallNetwork } from '../modules/relation/use-relation-hall-network'
+import { useRelationHallMemorial } from '../modules/relation/use-relation-hall-memorial'
+import { useRelationHallProfileForm } from '../modules/relation/use-relation-hall-profile-form'
 import BondArchivePanel from '../components/BondArchivePanel.vue'
 import AnniversaryHealthPanel from '../components/AnniversaryHealthPanel.vue'
 import RelationInsightPanel from '../components/RelationInsightPanel.vue'
@@ -706,9 +677,6 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 
-// ============================================================
-// Tab 切换
-// ============================================================
 const { entranceRef, entranceClass } = useViewEntrance()
 type RelationTab = 'network' | 'family' | 'memorial'
 
@@ -720,9 +688,7 @@ const RELATION_TABS: { key: RelationTab; icon: string; label: string }[] = [
 
 const activeRelationTab = ref<RelationTab>('network')
 
-// ============================================================
-// 关系数据
-// ============================================================
+// 关系数据 + 四个模块的本地载入
 const rel = useRelation()
 const memorial = useMemorialSeats()
 const journal = useInteractionJournal()
@@ -734,422 +700,106 @@ onMounted(() => {
   anniversaries.loadAnniversaries()
 })
 
-const searchQuery = ref('')
-const activeRelationFilter = ref('all')
-/** 圈子筛选（INCR-545）：'all' = 全部；UNCIRCLED_KEY = 未归圈；其余为圈子名 */
-const activeCircleFilter = ref<string>('all')
-const sortOrder = ref('closeness-desc')
+// 搜索 / 关系 / 圈子 / 排序
+const {
+  searchQuery,
+  activeRelationFilter,
+  activeCircleFilter,
+  sortOrder,
+  relationFilterOptions,
+  circleBoard,
+  circleFilterOptions,
+  filteredPersons,
+} = useRelationHallFilters(rel.persons)
 
-const relationFilterOptions = [
-  { value: 'all', label: '全部' },
-  { value: 'family', label: '家人' },
-  { value: 'lover', label: '伴侣' },
-  { value: 'friend', label: '朋友' },
-  { value: 'colleague', label: '同事' },
-  { value: 'mentor', label: '导师' },
-  { value: 'other', label: '其他' },
-]
+// 联系节奏 + 人物卡片
+const {
+  cadenceSummary,
+  personCards,
+  promptOpenId,
+  togglePrompt,
+} = useRelationHallCadence(rel.persons, journal.interactions, anniversaries.anniversaries, filteredPersons)
 
-// ============================================================
-// 圈子（INCR-545）
-// ============================================================
-const circleBoard = computed(() => buildCircleBoard(rel.persons.value))
-
-/** 圈子筛选选项：全部 + 各圈子（含人数）+ 未归圈（有人时才出） */
-const circleFilterOptions = computed(() => {
-  const opts: { value: string; label: string; count: number }[] = [
-    { value: 'all', label: '全部', count: rel.persons.value.length },
-  ]
-  for (const g of circleBoard.value.groups) {
-    opts.push({ value: g.name, label: g.name, count: g.count })
-  }
-  if (circleBoard.value.uncircled > 0) {
-    opts.push({ value: UNCIRCLED_KEY, label: '未归圈', count: circleBoard.value.uncircled })
-  }
-  return opts
+// 低摩擦互动速记
+const {
+  showQuickLog,
+  quickDraft,
+  quickShowAll,
+  quickSaved,
+  quickCandidates,
+  quickHasMore,
+  quickRecent,
+  quickCanSave,
+  openQuickLog,
+  closeQuickLog,
+  pickQuickPerson,
+  pickQuickKind,
+  saveQuickLog,
+} = useRelationHallQuickLog(rel.persons, journal.interactions, {
+  record: (personId, kind, mood, summary) => {
+    journal.recordInteraction(personId, kind, mood, summary)
+  },
+  syncLastContact: (personId) => {
+    rel.update(personId, { lastContact: new Date().toISOString() })
+  },
 })
 
-const filteredPersons = computed(() => {
-  let list = [...rel.persons.value]
-  // 搜索过滤
-  if (searchQuery.value) {
-    const q = searchQuery.value.toLowerCase()
-    list = list.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      (p.notes || '').toLowerCase().includes(q) ||
-      (p.tags || []).some(t => t.toLowerCase().includes(q))
-    )
-  }
-  // 关系筛选
-  if (activeRelationFilter.value !== 'all') {
-    list = list.filter(p => p.relation === activeRelationFilter.value)
-  }
-  // 圈子筛选
-  list = filterByCircle(list, activeCircleFilter.value)
-  // 排序
-  if (sortOrder.value === 'closeness-desc') {
-    list.sort((a, b) => (b.closeness || 0) - (a.closeness || 0))
-  } else if (sortOrder.value === 'closeness-asc') {
-    list.sort((a, b) => (a.closeness || 0) - (b.closeness || 0))
-  }
-  return list
+// 重复联系人检测 / 合并
+const {
+  duplicateCandidates,
+  mergeTarget,
+  mergePlan,
+  confirmMerge,
+  doMerge,
+} = useRelationHallDedupe(rel.persons, {
+  reassignJournal: (fromId, toId) => { journal.reassignPersonId(fromId, toId) },
+  reassignAnniversaries: (fromId, toId) => { anniversaries.reassignPersonId(fromId, toId) },
+  replace: (person) => { rel.replace(person) },
+  remove: (id) => { rel.remove(id) },
 })
 
-// ============================================================
-// 联系节奏（INCR-540）
-// ============================================================
-/** 各人联系节奏状态（含未设节奏者，state='none'） */
-const cadenceByPerson = computed<Map<string, CadenceStatus>>(() => {
-  const map = new Map<string, CadenceStatus>()
-  for (const p of rel.persons.value) {
-    map.set(p.id, computeCadenceStatus(p, journal.interactions.value))
-  }
-  return map
+// 网络图径向布局 + 家脉树
+const {
+  hoveredPerson,
+  networkLayout,
+  familyMembers,
+  svgWidth,
+  memberX,
+} = useRelationHallNetwork(rel.persons)
+
+// 留座
+const {
+  MEMORIAL_REASONS,
+  memorialSeats,
+  newMemorial,
+  addMemorial,
+} = useRelationHallMemorial(memorial)
+
+// 羁绊档案编辑弹窗
+const {
+  showModal,
+  editing,
+  form,
+  newCircle,
+  toggleCircle,
+  addCircle,
+  removeCircle,
+  openCreate,
+  editPerson,
+  savePerson,
+} = useRelationHallProfileForm({
+  persons: rel.persons,
+  create: (name, relation) => { rel.create(name, relation) },
+  update: (id, data) => { rel.update(id, data) },
 })
 
-/** 节奏汇总：仅统计设了节奏的人 */
-const cadenceSummary = computed(() =>
-  summarizeCadence(buildCadenceBoard(rel.persons.value, journal.interactions.value)),
+// 今日触达（点击后打开该人档案）
+const { reachOutBoard, reachOutChips, focusReachOut } = useRelationHallReachOut(
+  rel.persons,
+  journal.interactions,
+  anniversaries.anniversaries,
+  (person: Person) => { editPerson(person) },
 )
-
-/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null）+ 档案摘要行 + 圈子 + 会话建议 */
-interface PersonCardVM {
-  person: Person
-  cadence: CadenceStatus | null
-  profile: ProfileLine[]
-  circles: string[]
-  openers: PromptLine[]
-  topics: PromptLine[]
-  followUp: PromptLine | null
-}
-
-const personCards = computed<PersonCardVM[]>(() =>
-  filteredPersons.value.map((person) => {
-    const status = cadenceByPerson.value.get(person.id)
-    const prompts = promptsFor(person, {
-      interactions: journal.interactions.value,
-      anniversaries: anniversaries.anniversaries.value,
-    })
-    return {
-      person,
-      cadence: status && status.state !== 'none' ? status : null,
-      profile: profileLines(person.profile).slice(0, 3),
-      circles: normalizeCircles(person.circles),
-      openers: prompts.openers,
-      topics: prompts.topics,
-      followUp: prompts.followUp,
-    }
-  }),
-)
-
-/** 「聊点什么」展开的卡片 id（同一时刻只展开一张） */
-const promptOpenId = ref<string | null>(null)
-function togglePrompt(id: string) {
-  promptOpenId.value = promptOpenId.value === id ? null : id
-}
-
-// ============================================================
-// 低摩擦互动速记（INCR-548）
-// 「选人 + 类型 + 一句话」三步；本地记录，不联网、不预设情绪。
-// ============================================================
-const showQuickLog = ref(false)
-const quickDraft = reactive(emptyQuickLogDraft())
-const quickShowAll = ref(false)
-/** 刚保存成功的提示（再次操作即清除） */
-const quickSaved = ref(false)
-
-/** 速记候选：最近互动过的在前，其余按亲密度；默认 8 个，可展开全部 */
-const quickCandidates = computed(() =>
-  recentLogPersons(rel.persons.value, journal.interactions.value, quickShowAll.value ? rel.persons.value.length : 8),
-)
-
-/** 候选是否被截断（用于「展开全部」按钮） */
-const quickHasMore = computed(() => rel.persons.value.length > 8 && !quickShowAll.value)
-
-/** 最近记录回显（最多 5 条，带人物名与相对日） */
-const quickRecent = computed(() =>
-  recentLogEntries(journal.interactions.value, rel.persons.value, new Date(), 5),
-)
-
-const quickCanSave = computed(() => quickLogValid(quickDraft))
-
-function openQuickLog() {
-  Object.assign(quickDraft, emptyQuickLogDraft())
-  quickShowAll.value = false
-  quickSaved.value = false
-  showQuickLog.value = true
-}
-
-function closeQuickLog() {
-  showQuickLog.value = false
-}
-
-function pickQuickPerson(id: string) {
-  quickDraft.personId = quickDraft.personId === id ? null : id
-  quickSaved.value = false
-}
-
-function pickQuickKind(kind: (typeof QUICK_LOG_KINDS)[number]) {
-  quickDraft.kind = kind
-  quickSaved.value = false
-}
-
-function saveQuickLog() {
-  const norm = normalizeQuickLogDraft(quickDraft)
-  if (!norm) return
-  journal.recordInteraction(norm.personId, norm.kind, 'neutral', norm.summary)
-  // 同步 lastContact，保持概览「最近联系」与节奏/触达口径一致
-  rel.update(norm.personId, { lastContact: new Date().toISOString() })
-  Object.assign(quickDraft, emptyQuickLogDraft())
-  quickShowAll.value = false
-  quickSaved.value = true
-}
-
-// ============================================================
-// 重复联系人检测 / 合并（INCR-549）
-// 检测同名 / 姓名相近 / 联系方式相同；须用户确认后才合并。
-// ============================================================
-/** 可能的重复候选（按相似度降序） */
-const duplicateCandidates = computed<DuplicateCandidate[]>(() =>
-  findDuplicates(rel.persons.value),
-)
-
-/** 待确认合并的候选 */
-const mergeTarget = ref<DuplicateCandidate | null>(null)
-
-/** 合并计划：保留方 / 并入方（资料更丰富者保留） */
-const mergePlan = computed(() => {
-  if (!mergeTarget.value) return null
-  const a = rel.persons.value.find((p) => p.id === mergeTarget.value!.aId)
-  const b = rel.persons.value.find((p) => p.id === mergeTarget.value!.bId)
-  if (!a || !b) return null
-  return suggestKeeper(a, b)
-})
-
-function confirmMerge(c: DuplicateCandidate) {
-  mergeTarget.value = c
-}
-
-function doMerge() {
-  const plan = mergePlan.value
-  if (!plan) {
-    mergeTarget.value = null
-    return
-  }
-  const { keep, drop } = plan
-  journal.reassignPersonId(drop.id, keep.id)
-  anniversaries.reassignPersonId(drop.id, keep.id)
-  rel.replace(mergePersons(keep, drop))
-  rel.remove(drop.id)
-  mergeTarget.value = null
-}
-
-// ============================================================
-// 今日触达（INCR-541）
-// ============================================================
-/** 「今日该联系谁」只读清单：节奏逾期/到点 + 纪念日临近 + 长期疏远 */
-const reachOutBoard = computed<ReachOutBoard>(() =>
-  summarizeReachOut(
-    buildReachOutList(
-      rel.persons.value,
-      journal.interactions.value,
-      anniversaries.anniversaries.value,
-    ),
-  ),
-)
-
-/** 各来源命中人数（仅显示命中的来源） */
-const reachOutChips = computed(() =>
-  (Object.keys(REACHOUT_REASON_META) as ReachOutReason[])
-    .filter((r) => reachOutBoard.value.byReason[r] > 0)
-    .map((r) => ({
-      reason: r,
-      label: REACHOUT_REASON_META[r].label,
-      color: REACHOUT_REASON_META[r].color,
-      count: reachOutBoard.value.byReason[r],
-    })),
-)
-
-/** 点击触达项 → 打开该人编辑弹窗 */
-function focusReachOut(personId: string) {
-  const person = rel.persons.value.find((p) => p.id === personId)
-  if (person) editPerson(person)
-}
-
-// ============================================================
-// 网络图径向布局
-// ============================================================
-const hoveredPerson = ref<any>(null)
-
-interface NetworkNode {
-  id: string
-  person: any
-  x: number
-  y: number
-  name: string
-  color: string
-  closeness: number
-  relLabel: string
-}
-
-const networkLayout = computed<NetworkNode[]>(() => {
-  const persons = rel.persons.value
-  if (!persons.length) return []
-  const count = persons.length
-  const cx = 200
-  const cy = 200
-  const radius = 140
-  return persons.map((p, i) => {
-    const angle = (i / count) * Math.PI * 2 - Math.PI / 2
-    return {
-      id: p.id,
-      person: p,
-      x: Number((cx + Math.cos(angle) * radius).toFixed(1)),
-      y: Number((cy + Math.sin(angle) * radius).toFixed(1)),
-      name: p.name,
-      color: p.color || '#d4a574',
-      closeness: p.closeness || 0.5,
-      relLabel: RELATION_LABELS[p.relation] || '未知',
-    }
-  })
-})
-
-// ============================================================
-// 家脉树
-// ============================================================
-const familyMembers = computed(() => {
-  return rel.persons.value.filter(p => p.relation === 'family')
-})
-
-const svgWidth = 600
-
-function memberX(index: number): number {
-  const count = familyMembers.value.length
-  if (count === 0) return svgWidth / 2
-  const spacing = Math.min(80, (svgWidth - 80) / Math.max(count - 1, 1))
-  const totalWidth = (count - 1) * spacing
-  const startX = (svgWidth - totalWidth) / 2
-  return startX + index * spacing
-}
-
-// ============================================================
-// 留座 · 纪念座位
-// ============================================================
-interface MemorialSeat {
-  id: string
-  name: string
-  relation: string
-  reason: 'passed' | 'lost' | 'far'
-  message: string
-  createdAt: number
-}
-
-const MEMORIAL_REASONS: { value: MemorialSeat['reason']; label: string }[] = [
-  { value: 'passed', label: '已故' },
-  { value: 'lost', label: '失联' },
-  { value: 'far', label: '远行' },
-]
-
-const memorialSeats = memorial.seats
-
-const newMemorial = reactive<Omit<MemorialSeat, 'id' | 'createdAt'>>({
-  name: '',
-  relation: '',
-  reason: 'passed',
-  message: '',
-})
-
-function addMemorial() {
-  if (!newMemorial.name.trim()) return
-  const seat: MemorialSeat = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    name: newMemorial.name.trim(),
-    relation: newMemorial.relation.trim(),
-    reason: newMemorial.reason,
-    message: newMemorial.message.trim(),
-    createdAt: Date.now(),
-  }
-  memorial.add(seat)
-  // 重置表单
-  newMemorial.name = ''
-  newMemorial.relation = ''
-  newMemorial.reason = 'passed'
-  newMemorial.message = ''
-}
-
-const showModal = ref(false)
-const editing = ref(false)
-const editingId = ref<string | null>(null)
-
-/** 空白档案（表单用；保存时经 normalizeProfile 丢弃空值） */
-function emptyProfile(): PersonProfile {
-  return { title: '', company: '', location: '', birthday: '', metVia: '', contact: '', social: '' }
-}
-
-const form = reactive({
-  name: '',
-  relation: 'friend' as Person['relation'],
-  notes: '',
-  closeness: 0.3,
-  contactCadenceDays: 0,
-  profile: emptyProfile(),
-  circles: [] as string[],
-})
-
-/** 圈子编辑：自定义输入缓冲 */
-const newCircle = ref('')
-
-function toggleCircle(name: string) {
-  const idx = form.circles.indexOf(name)
-  if (idx >= 0) form.circles.splice(idx, 1)
-  else form.circles.push(name)
-}
-
-function addCircle() {
-  const name = newCircle.value.trim()
-  if (!name) return
-  if (!form.circles.includes(name)) form.circles.push(name)
-  newCircle.value = ''
-}
-
-function removeCircle(name: string) {
-  const idx = form.circles.indexOf(name)
-  if (idx >= 0) form.circles.splice(idx, 1)
-}
-
-function openCreate() {
-  editing.value = false; editingId.value = null
-  form.name = ''; form.relation = 'friend'; form.notes = ''; form.closeness = 0.3; form.contactCadenceDays = 0
-  form.profile = emptyProfile()
-  form.circles = []
-  newCircle.value = ''
-  showModal.value = true
-}
-
-function editPerson(p: Person) {
-  editing.value = true; editingId.value = p.id
-  form.name = p.name; form.relation = p.relation; form.notes = p.notes; form.closeness = p.closeness
-  form.contactCadenceDays = p.contactCadenceDays ?? 0
-  form.profile = { ...emptyProfile(), ...(p.profile ?? {}) }
-  form.circles = normalizeCircles(p.circles)
-  newCircle.value = ''
-  showModal.value = true
-}
-
-function savePerson() {
-  if (!form.name.trim()) return
-  const cadence = form.contactCadenceDays > 0 ? form.contactCadenceDays : undefined
-  const profile = normalizeProfile(form.profile)
-  const circles = normalizeCircles(form.circles)
-  if (editing.value && editingId.value) {
-    rel.update(editingId.value, { name: form.name, relation: form.relation, notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile, circles })
-  } else {
-    rel.create(form.name, form.relation)
-    const p = rel.persons.value[rel.persons.value.length - 1]
-    if (p) rel.update(p.id, { notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile, circles })
-  }
-  showModal.value = false
-}
 </script>
 
 <style scoped>
