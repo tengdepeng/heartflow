@@ -5,6 +5,7 @@ node_modules/
 
 # build output
 dist/
+dist_*/
 dist-ssr/
 dist-perf/
 dist-fix/
