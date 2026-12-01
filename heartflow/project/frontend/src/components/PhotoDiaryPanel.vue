@@ -718,8 +718,7 @@
 </template>
 
 <script setup lang="ts">
-import { getLocalDateKey } from '../utils/time'
-import { computed, reactive, ref, watch, onUnmounted } from 'vue'
+import { computed, reactive, ref, onUnmounted } from 'vue'
 import {
   usePhotoDiary,
   todayKey,
@@ -727,7 +726,6 @@ import {
   photoDiaryNotice,
   PHOTO_FULL_DIM,
   PHOTO_MAX_PER_ENTRY,
-  type PhotoEntry,
 } from '../modules/anchor/photo-diary'
 import { usePhotoDiaryBatch } from '../modules/anchor/use-photo-diary-batch'
 import { usePhotoDiaryViewerGesture } from '../modules/anchor/use-photo-diary-viewer-gesture'
@@ -739,19 +737,14 @@ import { usePhotoDiaryStorage } from '../modules/anchor/use-photo-diary-storage'
 import { usePhotoDiaryUpload } from '../modules/anchor/use-photo-diary-upload'
 import { usePhotoDiaryMap } from '../modules/anchor/use-photo-diary-map'
 import { usePhotoDiaryDrag } from '../modules/anchor/use-photo-diary-drag'
-import {
-  isPhotoFilterEmpty,
-  filterPhotoEntries,
-  collectPhotoTags,
-  buildTagGroups,
-  buildDailyMoments,
-  dailyRitualCue,
-  buildSlideshowPlaylist,
-  parseDataUrlMeta,
-  type IPhotoFilter,
-  type IPhotoSlide,
-  type TPhotoSlideSource,
-} from '../modules/anchor/photo-diary-analytics'
+import { usePhotoDiaryEditor } from '../modules/anchor/use-photo-diary-editor'
+import { usePhotoDiaryFilter } from '../modules/anchor/use-photo-diary-filter'
+import { usePhotoDiaryHighlights } from '../modules/anchor/use-photo-diary-highlights'
+import { usePhotoDiaryViewerDetail } from '../modules/anchor/use-photo-diary-viewer-detail'
+import { usePhotoDiaryViewerOps } from '../modules/anchor/use-photo-diary-viewer-ops'
+import { usePhotoDiaryEntryCaption } from '../modules/anchor/use-photo-diary-entry-caption'
+import { usePhotoDiaryCaptureIntent } from '../modules/anchor/use-photo-diary-capture-intent'
+import { usePhotoDiaryLists } from '../modules/anchor/use-photo-diary-lists'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
 import PhotoEditToolbar from './PhotoEditToolbar.vue'
@@ -762,12 +755,6 @@ import PhotoStatsView from './PhotoStatsView.vue'
 import PhotoDuplicatesView from './PhotoDuplicatesView.vue'
 import PhotoStorageView from './PhotoStorageView.vue'
 import PhotoDetailPanel from './PhotoDetailPanel.vue'
-import { rebakeThumb } from '../modules/anchor/photo-diary-edit'
-import { photoCaptureIntent, consumePhotoCaptureIntent } from '../modules/anchor/photo-diary-bridge'
-import { normalizeEdit } from '../modules/anchor/photo-edit'
-import type { IPhotoImageEdit, TPhotoEditOp } from '../modules/anchor/photo-diary'
-import { buildPhotoImageKey } from '../modules/anchor/photo-diary-ref'
-import { photoRecordId, linksOf, type IRecordRef } from '../modules/anchor/record-links'
 import RecordLinkPicker from './RecordLinkPicker.vue'
 
 const props = defineProps<{
@@ -834,70 +821,37 @@ const {
 })
 
 const viewer = reactive({ open: false, date: '', index: 0 })
-/** T06-4 查看器内详情抽屉开关 */
-const viewerDetailOpen = ref(false)
-/** T5-5 关联选择弹层 + 手动刷新计数（KV 非响应式，加版本 ref 触发重算） */
-const linkPickerOpen = ref(false)
-const linkVersion = ref(0)
 // ---- 按月视图拖拽排序（composable；移动端用全屏浮层的「前移 / 后移」）----
 const { drag, onDragStart, onDragOver, onDrop, onDragEnd } = usePhotoDiaryDrag(diary)
 
-// ---- 编辑工具条（T03）：与 viewer 共用当前照片；编辑参数由本面板写回 store ----
-const editor = reactive({ open: false, date: '', index: 0 })
-const editorEdit = computed<IPhotoImageEdit>(() => {
-  const e = diary.getByDate(editor.date)
-  return normalizeEdit(e?.edits[editor.index])
-})
-const editorImage = computed(() => diary.getByDate(editor.date)?.images[editor.index] ?? '')
-function openEditor(d: string, i: number) {
-  editor.date = d
-  editor.index = i
-  editor.open = true
-}
-function onEdit(payload: { date: string; index: number; op: TPhotoEditOp; filter?: string }) {
-  const ok = diary.applyImageEdit(payload.date, payload.index, payload.op, payload.filter)
-  if (!ok) return
-  const e = diary.getByDate(payload.date)
-  if (!e) return
-  // 参数已落库（可逆）；缩略图重烘是 fire-and-forget（A9：只烘这一张），
-  // 用 void 满足 no-floating-promises。
-  const edit = normalizeEdit(e.edits[payload.index])
-  const img = e.images[payload.index]
-  void rebakeThumb(img, edit).then(t => {
-    if (t && t !== img) diary.refreshThumb(payload.date, payload.index, t)
-  })
-}
+// ---- 编辑工具条（T03；composable）----
+const { editor, editorEdit, editorImage, openEditor, onEdit } = usePhotoDiaryEditor(diary)
 
 const errorMsg = computed(() => localError.value || photoDiaryError.value)
 const noticeMsg = computed(() => photoDiaryNotice.value)
 
-// ---- T05 标签编辑（查看器内按图打标签；复用 store setImageTags / toggleImageTag）----
-const tagDraft = ref('')
-const viewerTags = computed<string[]>(() => diary.getByDate(viewer.date)?.tags[viewer.index] ?? [])
-function addTagToViewer() {
-  const t = tagDraft.value.trim()
-  if (!t) return
-  diary.setImageTags(viewer.date, viewer.index, [...viewerTags.value, t])
-  tagDraft.value = ''
-}
-function removeTagFromViewer(tag: string) {
-  diary.setImageTags(viewer.date, viewer.index, viewerTags.value.filter(t => t !== tag))
-}
-/** 标签视图里点某标签：只筛选该标签 */
-function filterByTag(tag: string) {
-  photoFilter.tags = photoFilter.tags?.[0] === tag ? undefined : [tag]
-  viewMode.value = 'corridor'
-}
+// ---- 查看器详情 / 关联 / 标签编辑 / 每日一瞬（composable；viewer 共享 reactive 传引用，
+//      viewerEntry 后置声明，以 getter 延迟求值避 TDZ）----
+const {
+  viewerDetailOpen, linkPickerOpen,
+  viewerLinkRef, viewerLinkCount, openLinkPicker, onLinked,
+  viewerFavorite, viewerImageMeta, viewerAlbumName,
+  tagDraft, viewerTags, addTagToViewer, removeTagFromViewer, setDailyPickAt,
+} = usePhotoDiaryViewerDetail({
+  diary, viewer,
+  getViewerEntry: () => viewerEntry.value,
+})
 
-// ---- T05 每日一瞬：把某一天的一张设为「今日一瞬」----
-function setDailyPickAt(d: string, i: number) {
-  diary.setDailyPick(d, i)
-}
-
-const photoCount = computed(() => diary.entries.value.reduce((s, e) => s + e.images.length, 0))
-const voiceCount = computed(() => diary.entries.value.filter(e => e.audio).length)
-
-const sortedEntries = computed(() => [...diary.entries.value].sort((a, b) => b.date.localeCompare(a.date)))
+// ---- 派生列表（统计 / 排序 / 长廊 / 收藏 / 锚点；composable，filteredEntriesList 后置以 getter 注入）----
+const {
+  photoCount, voiceCount, sortedEntries, corridorPhotos, favoritePhotos,
+  anchorsOnDate, recentAnchorDates,
+} = usePhotoDiaryLists({
+  diary,
+  getFilteredEntries: () => filteredEntriesList.value,
+  anchorDates: () => props.anchorDates,
+  getDate: () => date.value,
+})
 
 // ---- 相册（收藏册）视图状态 ----
 const viewMode = ref<'corridor' | 'month' | 'calendar' | 'map' | 'album' | 'trash' | 'favorites' | 'tags' | 'daily' | 'stats' | 'dupes' | 'storage'>('month')
@@ -962,100 +916,34 @@ const {
 // ---- 地图视图状态（composable；照片按拍摄日期匹配地图室地点，落到本地正射地球）----
 const { mapPins, mapStats, selectedPinId, selectedPin, onSelectPin } = usePhotoDiaryMap()
 
-// ---- T05 筛选栏（按需求只作用于长廊 / 按月 / 收藏册；地图 / 日历保持全量，A7）----
-const photoFilter = reactive<IPhotoFilter>({ keyword: '', favoriteOnly: false })
-const filterActive = computed(() => !isPhotoFilterEmpty(photoFilter))
-function resetFilter() {
-  photoFilter.keyword = ''
-  photoFilter.dateFrom = undefined
-  photoFilter.dateTo = undefined
-  photoFilter.albumId = undefined
-  photoFilter.tags = undefined
-  photoFilter.favoriteOnly = false
-}
-/** 是否处于「筛选可生效」的视图 */
-const filterableView = computed(
-  () => viewMode.value === 'corridor' || viewMode.value === 'month' || viewMode.value === 'album',
-)
-/** 当前视图的候选条目（相册视图先按相册收窄） */
-const filterBaseEntries = computed(() =>
-  viewMode.value === 'album' && selectedAlbumId.value
-    ? sortedEntries.value.filter(e => e.albumId === selectedAlbumId.value)
-    : sortedEntries.value,
-)
-/** 筛选后的条目（筛选仅在可生效视图生效；其它视图原样返回） */
-const filteredEntriesList = computed(() =>
-  filterableView.value && filterActive.value
-    ? filterPhotoEntries(filterBaseEntries.value, photoFilter)
-    : filterBaseEntries.value,
-)
-
-// ---- T05 每日相册 / 仪式感 / 幻灯片 ----
-const todayKeyStr = computed(() => getLocalDateKey())
-const dailyMoments = computed(() => buildDailyMoments(diary.entries.value, todayKeyStr.value))
-const ritualCue = computed(() => dailyRitualCue(diary.entries.value, todayKeyStr.value))
-const tagGroups = computed(() => buildTagGroups(diary.entries.value))
-const allTagCounts = computed(() => collectPhotoTags(diary.entries.value))
-
-/** 幻灯片来源：跟随当前视图；筛选生效时优先播筛选结果（A5：不跨视图拼接） */
-const slideshowSource = computed<TPhotoSlideSource>(() => {
-  if (filterActive.value && filterableView.value) return 'filter'
-  if (viewMode.value === 'favorites') return 'favorites'
-  if (viewMode.value === 'daily') return 'daily'
-  if (viewMode.value === 'album' && selectedAlbumId.value) return `album:${selectedAlbumId.value}`
-  return 'corridor'
-})
-const slideshowSlides = computed<IPhotoSlide[]>(() =>
-  buildSlideshowPlaylist(diary.entries.value, slideshowSource.value, photoFilter),
-)
-const slideshowOpen = ref(false)
-function openSlideshow() {
-  if (!slideshowSlides.value.length) {
-    localError.value = '当前视图没有可放映的照片。'
-    return
-  }
-  localError.value = null
-  slideshowOpen.value = true
-}
-
-/**
- * 跨房间「完成并留影」意图：被其它房间请求时，跳到当天录入区。
- * ⚠️ 必须 `immediate: true`：Dock 的流程是「先 requestPhotoCapture() 再 router.push 跳 /anchor」，
- *    面板是在跳转**之后**才挂载的 ⇒ 若不加 immediate，watch 建立时意图已存在，回调永不触发。
- * ⚠️ 必须**取出即清除**：否则同一次请求会在面板重复挂载（切房再回）时被反复响应。
- */
-watch(
-  () => photoCaptureIntent.value,
-  (v) => {
-    if (!v) return
-    consumePhotoCaptureIntent()
-    viewMode.value = 'month'
-    date.value = v.date
-  },
-  { immediate: true },
-)
-
-// 长廊：全部照片扁平画廊（相册长廊），点击开灯箱
-const corridorPhotos = computed(() => {
-  const out: { date: string; index: number; thumb: string; image: string; caption: string }[] = []
-  for (const e of filteredEntriesList.value) {
-    for (let i = 0; i < e.images.length; i++) {
-      out.push({ date: e.date, index: i, thumb: e.thumbs[i] || e.images[i], image: e.images[i], caption: e.captions[i] || '' })
-    }
-  }
-  return out
+// ---- T05 筛选栏（composable；只作用于长廊 / 按月 / 收藏册，地图 / 日历全量 A7）----
+const {
+  photoFilter, filterActive, resetFilter, filterableView, filteredEntriesList, filterByTag,
+} = usePhotoDiaryFilter({
+  getViewMode: () => viewMode.value,
+  getSelectedAlbumId: () => selectedAlbumId.value,
+  getSortedEntries: () => sortedEntries.value,
+  setViewMode: (m) => { viewMode.value = m },
 })
 
-// 最爱：收藏照片的智能相册（A1 按图粒度：favorites?.[i] === true，逐张展开）
-const favoritePhotos = computed(() => {
-  const out: { date: string; index: number; thumb: string; image: string }[] = []
-  for (const e of sortedEntries.value) {
-    for (let i = 0; i < e.images.length; i++) {
-      if (e.favorites?.[i] !== true) continue
-      out.push({ date: e.date, index: i, thumb: e.thumbs[i] || e.images[i], image: e.images[i] })
-    }
-  }
-  return out
+// ---- T05 每日相册 / 仪式感 / 幻灯片（composable）----
+const {
+  todayKeyStr, dailyMoments, ritualCue, tagGroups, allTagCounts,
+  slideshowSlides, slideshowOpen, openSlideshow,
+} = usePhotoDiaryHighlights({
+  diary,
+  getFilterActive: () => filterActive.value,
+  getFilterableView: () => filterableView.value,
+  getViewMode: () => viewMode.value,
+  getSelectedAlbumId: () => selectedAlbumId.value,
+  photoFilter,
+  setError: (msg) => { localError.value = msg },
+})
+
+// ---- 跨房间「完成并留影」意图（composable；立即消费 + 取出即清）----
+usePhotoDiaryCaptureIntent({
+  setViewMode: (m) => { viewMode.value = m },
+  setDate: (d) => { date.value = d },
 })
 
 // ---- 日历视图：连续记录 / 月历 / 近一年热力 / 那年今日（composable；openViewer 后置声明以箭头函数延迟绑定）----
@@ -1071,62 +959,23 @@ const {
   onDayClick,
 } = usePhotoDiaryCalendar({ diary, openViewer: (d, i) => openViewer(d, i) })
 
-const anchorDateSet = computed(() => new Set(props.anchorDates ?? []))
-const anchorsOnDate = computed(() => (anchorDateSet.value.has(date.value) ? '有' : 0))
-const recentAnchorDates = computed(() =>
-  [...new Set(props.anchorDates ?? [])].sort((a, b) => b.localeCompare(a)).slice(0, 4),
-)
-
 const viewerEntry = computed(() => (viewer.open ? diary.getByDate(viewer.date) : undefined))
-
-// ---- T5-5 照片关联（显式按钮，非自动呈现）----
-const viewerLinkRef = computed<IRecordRef | null>(() => {
-  const e = viewerEntry.value
-  const img = e?.images[viewer.index]
-  if (!e || !img) return null
-  return { kind: 'photo', id: photoRecordId(e.date, buildPhotoImageKey(img)) }
-})
-const viewerLinkCount = computed(() => {
-  linkVersion.value
-  return viewerLinkRef.value ? linksOf(viewerLinkRef.value).length : 0
-})
-function openLinkPicker() {
-  if (viewerLinkRef.value) linkPickerOpen.value = true
-}
-function onLinked() {
-  linkVersion.value += 1
-  linkPickerOpen.value = false
-}
-
-// A1 按图收藏：查看器当前这张的收藏态（diary.toggleFavorite 切换后 entries 响应式刷新）
-const viewerFavorite = computed(() => viewerEntry.value?.favorites?.[viewer.index] === true)
-
-// T06-4 照片详情：当前图的格式/体积（dataURL 静态解析）+ 所属相册名
-// ⚠️ 勿与上面的 currentAlbumName（当前选中相册）混淆：这里是「这张图所属的相册」
-const viewerImageMeta = computed(() => parseDataUrlMeta(viewerEntry.value?.images[viewer.index] ?? ''))
-const viewerAlbumName = computed(() => {
-  const e = viewerEntry.value
-  if (!e || !e.albumId) return null
-  return diary.albums.value.find(a => a.id === e.albumId)?.name ?? null
-})
 
 // 卸载兜底：录音进行中离开组件时，计时器本会一直跑到页面关闭。
 // 录音函数自身在 stopRecTimer 之外（用户主动停止）已覆盖，此处只补组件级清理。
 onUnmounted(stopRecTimer)
 
-// ---- 全屏查看 ----
-function openViewer(d: string, i: number) {
-  viewer.date = d
-  viewer.index = i
-  viewer.open = true
-  resetViewerZoom()
-}
-function closeViewer() {
-  viewer.open = false
-  viewerDetailOpen.value = false
-  linkPickerOpen.value = false
-  resetViewerZoom()
-}
+// ---- 查看器开合 / 切图 / 单图操作（composable；resetViewerZoom 由后置 gesture 提供，getter 延迟）----
+const {
+  openViewer, closeViewer, sendToJournal, step, shift,
+  removeCurrent, toggleViewerFavorite, onViewerCaption, removeImage,
+} = usePhotoDiaryViewerOps({
+  diary, viewer,
+  getViewerEntry: () => viewerEntry.value,
+  viewerDetailOpen, linkPickerOpen,
+  getResetViewerZoom: () => resetViewerZoom,
+  emit: (payload) => emit('send-to-journal', payload),
+})
 
 // ---- T06-1 查看器缩放 + 滑动手势（对标苹果照片 / Google Photos）----
 // 规格：双击 1x↔2.5x（原点=双击点）；滚轮缩放（原点=光标，1–4x 钳制）；
@@ -1151,60 +1000,10 @@ const {
   step: (delta) => step(delta),
 })
 
-/** 把当前查看的照片收入手札（不直接写锚点，交由宿主按时写入） */
-function sendToJournal(d: string, i: number) {
-  emit('send-to-journal', { date: d, index: i })
-}
-function step(delta: number) {
-  const total = viewerEntry.value?.images.length ?? 0
-  if (total < 2) return
-  viewer.index = (viewer.index + delta + total) % total
-  resetViewerZoom()
-}
-function shift(delta: number) {
-  const to = viewer.index + delta
-  if (diary.moveImage(viewer.date, viewer.index, to)) viewer.index = to
-}
-function removeCurrent() {
-  const total = viewerEntry.value?.images.length ?? 0
-  diary.trashImage(viewer.date, viewer.index)
-  const left = total - 1
-  if (left <= 0) closeViewer()
-  else viewer.index = Math.min(viewer.index, left - 1)
-}
-function toggleViewerFavorite() {
-  diary.toggleFavorite(viewer.date, viewer.index)
-}
-function onViewerCaption(e: Event) {
-  const input = e.target as HTMLInputElement
-  diary.setImageCaption(viewer.date, viewer.index, input.value)
-}
-
-function removeImage(d: string, index: number) {
-  diary.trashImage(d, index)
-}
-
-// ---- 整条（按日）日记说明：编辑孤儿 API setEntryCaption ----
-const editingCaptionId = ref<string | null>(null)
-const editCaptionText = ref('')
-function startEditCaption(entry: PhotoEntry) {
-  editingCaptionId.value = entry.id
-  editCaptionText.value = entry.caption ?? ''
-}
-function saveCaption(entry: PhotoEntry) {
-  diary.setEntryCaption(entry.date, editCaptionText.value)
-  editingCaptionId.value = null
-  editCaptionText.value = ''
-}
-function cancelEditCaption() {
-  editingCaptionId.value = null
-  editCaptionText.value = ''
-}
-
-// ---- 整日删除：孤儿 API removeEntry ----
-function removeDay(entry: PhotoEntry) {
-  diary.trashEntry(entry.id)
-}
+// ---- 整条说明 / 整日删除（composable）----
+const {
+  editingCaptionId, editCaptionText, startEditCaption, saveCaption, cancelEditCaption, removeDay,
+} = usePhotoDiaryEntryCaption(diary)
 
 </script>
 
