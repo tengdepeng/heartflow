@@ -591,20 +591,18 @@
 
 <script setup lang="ts">
 import RoomGlyph from '../components/RoomGlyph.vue'
-import { computed, ref, reactive } from 'vue'
-import { getRoom, getAllRooms } from '../engine/room-graph'
+
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { useStyle } from '../resonance/bridges/style'
 import { useConfig } from '../resonance/bridges/config'
-import { getAllMetaphors, getMetaphor } from '../modules/visualization/metaphors'
-import { importStylePack } from '../modules/style'
-import type { MetaphorType } from '../modules/visualization/types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRoomStyle } from '../modules/customization/useRoomStyle'
+import { useMwRoomStyle } from '../modules/customization/use-mw-room-style'
+import { useMwPalette, PALETTE_KEY_LABELS } from '../modules/customization/use-mw-palette'
+import { useMwPack } from '../modules/customization/use-mw-pack'
 import MaterialLibraryPanel from '../components/MaterialLibraryPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
-import type { PresetScene } from '../types'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const nav = useRoomNavigation()
@@ -613,177 +611,20 @@ const { packs, activeId } = style
 const configBridge = useConfig()
 const { config: configRef } = configBridge
 
-// ---- 房间数据 ----
-const roomData = computed(() => getRoom('material-workshop'))
-
-// ---- 单房间风格覆盖（全局为主 + 单房间可覆盖） ----
-const roomStyle = useRoomStyle()
-// 列出全部「房间」（排除引力中心 home，它属于壳层而非房间）
-const allRooms = computed(() => getAllRooms().filter((r) => r.group !== 'gravity'))
-
-const presetSceneOptions: { value: PresetScene; label: string }[] = [
-  { value: 'none', label: '无（跟随全局）' },
-  { value: 'forest-dawn', label: '晨曦森林' },
-  { value: 'coast-starlight', label: '星空海岸' },
-  { value: 'autumn-courtyard', label: '秋日庭院' },
-  { value: 'rainy-window', label: '雨窗' },
-  { value: 'mountain-cloud', label: '山间云海' },
-  { value: 'snowy-night', label: '雪夜' },
-]
-
-function toggleRoomOverride(roomId: string) {
-  if (roomStyle.isRoomOverridden(roomId)) {
-    roomStyle.clearRoomOverride(roomId)
-  } else {
-    roomStyle.setRoomOverride(roomId, {})
-  }
-}
-
-function updateRoomColor(roomId: string, key: 'accent' | 'bgPrimary', value: string) {
-  if (!value) return
-  if (key === 'accent') {
-    roomStyle.setRoomOverride(roomId, { accent: value })
-  } else {
-    roomStyle.setRoomOverride(roomId, { bgPrimary: value })
-  }
-}
-
-function updateRoomScene(roomId: string, value: string) {
-  roomStyle.setRoomOverride(roomId, { presetScene: value as PresetScene })
-}
-
-// ---- 隐喻数据 ----
-const metaphors = getAllMetaphors()
-
-const activeMetaphorType = computed<MetaphorType>(() => {
-  return (configRef.visualization.activeMetaphor as MetaphorType) || 'light'
-})
-
-const currentMetaphor = computed(() => getMetaphor(activeMetaphorType.value))
-
-// ---- 调色板键名中文映射 ----
-const PALETTE_KEY_LABELS: Record<string, string> = {
-  primary: '主色',
-  secondary: '辅色',
-  accent: '强调色',
-  muted: '柔和色',
-  bg: '背景色',
-  surface: '表面色',
-  border: '边框色',
-  positive: '正向色',
-  negative: '负向色',
-  neutral: '中性色',
-}
-
-interface PaletteEntry {
-  key: string
-  value: string
-}
-
-const paletteEntries = computed<PaletteEntry[]>(() => {
-  if (!currentMetaphor.value) return []
-  const palette = currentMetaphor.value.palette
-  return Object.entries(palette)
-    .filter(([key]) => key !== 'gradient')
-    .map(([key, value]) => ({
-      key,
-      value: typeof value === 'string' ? value : '',
-    }))
-})
-
-// 跟踪调色板编辑状态
-const paletteDraft = ref<Record<string, string>>({})
-const hasPaletteChanges = computed(() => Object.keys(paletteDraft.value).length > 0)
-
-function handlePaletteChange(key: string, value: string) {
-  if (!value) return
-  paletteDraft.value[key] = value
-}
-
-function handleResetPalette() {
-  paletteDraft.value = {}
-}
-
-function handleApplyPalette() {
-  if (!hasPaletteChanges.value) return
-  // 将调色板变更写入 config visualization customPalette
-  const currentCustom = configRef.visualization.customPalette
-  const customPalette: Record<string, string> = currentCustom ? JSON.parse(currentCustom) : {}
-
-  for (const [key, val] of Object.entries(paletteDraft.value)) {
-    customPalette[key] = val
-  }
-
-  configBridge.updateVisualization({
-    customPalette: JSON.stringify(customPalette),
-  })
-  paletteDraft.value = {}
-}
-
-// ---- 创建风格包 ----
-const createForm = reactive({
-  name: '',
-  color: '#b8a080',
-  mode: 'dark' as 'dark' | 'light',
-})
-
-function handleCreatePack() {
-  const name = createForm.name.trim()
-  const color = createForm.color
-  if (!name || !color) return
-  style.createFromBaseColor(name, color, createForm.mode)
-  createForm.name = ''
-  createForm.color = '#b8a080'
-  createForm.mode = 'dark'
-}
-
-// ---- 激活风格包 ----
-function handleActivatePack(id: string) {
-  style.activate(id)
-}
-
-// ---- 导入导出 ----
-const fileInputRef = ref<HTMLInputElement | null>(null)
-const importMessage = ref('')
-const importMessageType = ref<'success' | 'error'>('success')
-
-function handleExportPack() {
-  style.exportPack(activeId)
-}
-
-function handleImportPack(event: Event) {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-
-  const reader = new FileReader()
-  reader.onload = (e) => {
-    const text = e.target?.result as string
-    const share = importStylePack(text)
-    if (share) {
-      style.importPack(share)
-      importMessage.value = `风格包「${share.name}」已导入并激活`
-      importMessageType.value = 'success'
-    } else {
-      importMessage.value = '导入失败：无效的风格包文件'
-      importMessageType.value = 'error'
-    }
-    // 重置 input 以便重复导入同一文件
-    if (fileInputRef.value) {
-      fileInputRef.value.value = ''
-    }
-  }
-  reader.readAsText(file)
-}
-
-// ---- 选择隐喻 ----
-function handleSelectMetaphor(type: MetaphorType) {
-  configBridge.updateVisualization({
-    activeMetaphor: type,
-  })
-  // 切换隐喻时重置自定义调色板
-  paletteDraft.value = {}
-}
+// ---- view logic clusters (modules/customization/use-mw-*.ts) ----
+const {
+  roomStyle, roomData, allRooms, presetSceneOptions,
+  toggleRoomOverride, updateRoomColor, updateRoomScene,
+} = useMwRoomStyle(useRoomStyle())
+const {
+  metaphors, activeMetaphorType, currentMetaphor,
+  paletteEntries, hasPaletteChanges,
+  handlePaletteChange, handleResetPalette, handleApplyPalette, handleSelectMetaphor,
+} = useMwPalette(configRef, configBridge)
+const {
+  createForm, handleCreatePack, handleActivatePack,
+  fileInputRef, importMessage, importMessageType, handleExportPack, handleImportPack,
+} = useMwPack(style, activeId)
 </script>
 
 <style scoped>
