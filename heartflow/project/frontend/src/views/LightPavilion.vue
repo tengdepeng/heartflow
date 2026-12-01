@@ -512,14 +512,11 @@
 <script setup lang="ts">
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { onMounted } from 'vue'
 import { storage, trackStorage } from '../engine/storage'
 import { useGoal } from '../modules/goal'
-import { DOMAIN_LABELS, DOMAIN_COLORS, STATUS_LABELS } from '../modules/goal/types'
-import type { GoalTier, GoalStatus, Goal } from '../modules/goal/types'
-import type { SpecialPlan } from '../modules/goal/types'
+import { DOMAIN_COLORS, STATUS_LABELS } from '../modules/goal/types'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useLightPavilionData } from '../modules/light/pavilion-data'
 import GoalGrowthArchivePanel from '../components/GoalGrowthArchivePanel.vue'
 import SpecialPlanArchivePanel from '../components/SpecialPlanArchivePanel.vue'
@@ -536,405 +533,114 @@ import LightGardenPanel from '../components/LightGardenPanel.vue'
 import BodySyncPanel from '../components/BodySyncPanel.vue'
 import SleepStoryPanel from '../components/SleepStoryPanel.vue'
 import InsightPanel from '../components/InsightPanel.vue'
-import { useRoomResonance } from '../modules/room-resonance'
+import { useLightPavilion } from '../modules/light'
 import { navigateToRoom } from '../composables/useRoomNavigation'
-import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
-import {
-  forgettingCurve, memorySalience, repeatedDayCompression, narrativeEntropy,
-  narrativeContinuity, reminiscenceGaussian, recallCost, narrativeUtility,
-  type MemoryEvent,
-} from '../modules/light/memory-rhythm'
+import { useLightPavilionGoals } from '../modules/light/use-light-pavilion-goals'
+import { useLightPavilionDeleteConfirm } from '../modules/light/use-light-pavilion-delete-confirm'
+import { useLightPavilionWealth } from '../modules/light/use-light-pavilion-wealth'
+import { useLightPavilionCreateModal } from '../modules/light/use-light-pavilion-create-modal'
+import { useLightPavilionOldDreams } from '../modules/light/use-light-pavilion-old-dreams'
+import { useLightPavilionSpecialPlans } from '../modules/light/use-light-pavilion-special-plans'
+import { useLightPavilionMemoryRhythm } from '../modules/light/use-light-pavilion-memory-rhythm'
+import { useLightPavilionResonance } from '../modules/light/use-light-pavilion-resonance'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const goal = useGoal(); onMounted(() => goal.load())
 const light = useLightPavilionData(); light.load()
 
-// ---- 跨房间共鸣联动：留光阁发射「意图」信号 ----
-const { emitRoomSignal: emitLightResonance } = useRoomResonance()
-function emitLightResonanceSignal() {
-  emitLightResonance({
-    room: 'light-pavilion',
-    kind: 'light',
-    label: light.wealthTarget.value > 0 ? `财富目标 ¥${light.wealthTarget.value}` : '尚未设定财富目标',
-    detail: light.specialPlans.value.length ? `专项规划 ${light.specialPlans.value.length} 项` : undefined,
-    ts: Date.now(),
-  })
-}
-watch([() => light.wealthTarget.value, () => light.specialPlans.value.length], emitLightResonanceSignal, { immediate: true })
+// 跨房间共鸣联动：留光阁发射「意图」信号（immediate 首帧同步）
+useLightPavilionResonance(light)
 
-type Domain = Goal['domain']
+// 目标概览 / 搜索筛选 / 关联配对
+const {
+  domains,
+  domainColor,
+  domainLabel,
+  statsTotal,
+  statsInProgress,
+  statsCompleted,
+  statsMilestone,
+  searchQuery,
+  statusFilter,
+  domainFilter,
+  statusFilterOptions,
+  filteredTargets,
+  targetProgress,
+  goalPairs,
+  starX,
+  starY,
+  careerSteps,
+  tierLabel,
+  statusIcon,
+} = useLightPavilionGoals(goal)
 
-const domains = Object.entries(DOMAIN_LABELS).map(([key, label]) => ({ key: key as Domain, label }))
+// 删除确认（Esc = 取消删除）
+const { confirmTarget, requestDelete, doDelete, cancelDelete } = useLightPavilionDeleteConfirm(goal)
 
-function domainColor(d: string) { return (DOMAIN_COLORS as Record<string, string>)[d] || '#555' }
-function domainLabel(d: string) { return (DOMAIN_LABELS as Record<string, string>)[d] || d }
-
-// ================================================================
-// 统计概览 - 计算总目标数、进行中、已完成、里程碑数量
-// ================================================================
-const statsTotal = computed(() => goal.targets.value.length)
-const statsInProgress = computed(() => goal.targets.value.filter(t => t.status !== 'bloom' && t.status !== 'dormant').length)
-const statsCompleted = computed(() => goal.targets.value.filter(t => t.status === 'bloom').length)
-const statsMilestone = computed(() => goal.plans.value.filter(p => p.status === 'bloom').length)
-
-// ================================================================
-// 搜索与筛选 - 按标题搜索、按状态筛选、按领域筛选
-// ================================================================
-const searchQuery = ref('')
-const statusFilter = ref('all')
-const domainFilter = ref('')
-
-const statusFilterOptions = [
-  { key: 'all', label: '全部' },
-  { key: 'active', label: '进行中' },
-  { key: 'bloom', label: '已完成' },
-  { key: 'dormant', label: '休眠' },
-]
-
-/** 根据搜索词、状态筛选、领域筛选过滤目标列表 */
-const filteredTargets = computed(() => {
-  return goal.targets.value.filter(t => {
-    // 搜索过滤：按标题匹配
-    if (searchQuery.value && !t.title.includes(searchQuery.value)) return false
-    // 状态过滤
-    if (statusFilter.value === 'active' && (t.status === 'bloom' || t.status === 'dormant')) return false
-    if (statusFilter.value === 'bloom' && t.status !== 'bloom') return false
-    if (statusFilter.value === 'dormant' && t.status !== 'dormant') return false
-    // 领域过滤
-    if (domainFilter.value && t.domain !== domainFilter.value) return false
-    return true
-  })
+// 财富规划：readLedger 内保留 trackStorage 依赖建边
+const {
+  wealthGoal,
+  wealthTarget,
+  wealthCurrent,
+  wealthPct,
+  saveWealthGoal,
+} = useLightPavilionWealth(light, () => {
+  trackStorage()
+  return storage.getKV<any[]>('hf:ledger', [])
 })
 
-// ================================================================
-// 目标完成度可视化 - 计算每个目标下已完成子计划占比
-// ================================================================
-function targetProgress(targetId: string): number {
-  const children = goal.childrenOf(targetId)
-  if (!children.length) return 0
-  const done = children.filter(p => p.status === 'bloom').length
-  return Math.round((done / children.length) * 100)
-}
+// 目标创建弹窗（Esc = 放弃未填标题）
+const { showModal, createTier, form, openCreate, saveGoal } = useLightPavilionCreateModal(goal)
 
-// ================================================================
-// 删除确认 - 防止误删
-// ================================================================
-const confirmTarget = ref<Goal | null>(null)
+// 旧梦潭
+const { oldDreams, reviveGoal, formatDate } = useLightPavilionOldDreams(goal)
 
-function requestDelete(t: Goal) {
-  confirmTarget.value = t
-}
+// 专项规划（Esc 关闭创建弹窗）
+const {
+  specialPlans,
+  getGoalTitle,
+  toggleMilestone,
+  addMilestone,
+  deleteSpecialPlan,
+  specialPlanProgress,
+  showSpecialPlanModal,
+  specialPlanForm,
+  newMilestoneLabel,
+  openSpecialPlanModal,
+  saveSpecialPlan,
+  toggleGoalSelection,
+  expandedPlanId,
+  toggleExpandPlan,
+} = useLightPavilionSpecialPlans(light, goal)
 
-function doDelete() {
-  if (confirmTarget.value) {
-    goal.remove(confirmTarget.value.id)
-    confirmTarget.value = null
-  }
-}
-
-function cancelDelete() {
-  confirmTarget.value = null
-}
-
-// Esc 关闭契约：删除确认（Esc = 取消删除，绝不触发破坏性操作）
-useEscapeDismiss(() => !!confirmTarget.value, cancelDelete)
-
-// ================================================================
-// 目标关联（相关目标配对）
-// ================================================================
-const goalPairs = computed(() => {
-  const ts = goal.targets.value
-  const pairs: { a: Goal; b: Goal }[] = []
-  for (let i = 0; i < ts.length; i++)
-    for (let j = i + 1; j < ts.length; j++)
-      if (ts[i].domain === ts[j].domain) pairs.push({ a: ts[i], b: ts[j] })
-  return pairs.slice(0, 5)
-})
-
-// ================================================================
-// 穹顶星光（愿景）
-// ================================================================
-function starX(id: string) { return (id.split('').reduce((a, c) => a + c.charCodeAt(0), 0) % 80) + 10 }
-function starY(id: string) { return (id.split('').reduce((a, c) => a + c.charCodeAt(0), 0) % 60) + 5 }
-
-// ================================================================
-// 职业发展
-// ================================================================
-const careerSteps = computed(() => goal.targets.value.filter(t => t.domain === 'work'))
-
-// ================================================================
-// 财富规划
-// ================================================================
-const wealthGoal = ref(0)
-const wealthTarget = light.wealthTarget
-const wealthCurrent = computed(() => {
-  try {
-    // trackStorage：建立存储依赖边，否则记账变化后这里的净值不会刷新。
-    trackStorage()
-    const l = storage.getKV<any[]>('hf:ledger', [])
-    const inc = l.filter((r: any) => r.type === 'income').reduce((a: number, r: any) => a + (r.amount || 0), 0)
-    const exp = l.filter((r: any) => r.type === 'expense').reduce((a: number, r: any) => a + (r.amount || 0), 0)
-    return inc - exp
-  } catch { return 0 }
-})
-const wealthPct = computed(() => wealthTarget.value > 0 ? Math.min(Math.round((wealthCurrent.value / wealthTarget.value) * 100), 100) : 0)
-function saveWealthGoal() {
-  if (wealthGoal.value > 0) {
-    light.saveWealthTarget(wealthGoal.value)
-    wealthGoal.value = 0
-  }
-}
-
-// ================================================================
-// 创建弹窗
-// ================================================================
-const showModal = ref(false)
-const createTier = ref<GoalTier>('target')
-const form = reactive({ title: '', domain: 'growth' as Domain })
-function openCreate(tier: GoalTier) { createTier.value = tier; form.title = ''; form.domain = 'growth'; showModal.value = true }
-function saveGoal() { if (!form.title.trim()) return; goal.create(form.title, createTier.value, form.domain); showModal.value = false }
-function tierLabel(t: GoalTier) { return t === 'vision' ? '愿景' : t === 'target' ? '目标' : '计划' }
-
-// Esc 关闭契约：目标创建弹窗（Esc = 放弃未填的标题）
-useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
-function statusIcon(s: GoalStatus) { const m: Record<string, string> = { seed: '🌱', sprout: '🌿', growing: '🌳', bloom: '🌸', dormant: '💤' }; return m[s] || '🌱' }
-
-// ================================================================
-// 旧梦潭 - 已完成的目标
-// ================================================================
-
-/** 所有已完成的目标（status === bloom 或带有 completedAt） */
-const oldDreams = computed(() =>
-  goal.targets.value.filter(t => t.status === 'bloom' || t.completedAt)
-)
-
-/** 将已完成目标恢复为生长中状态 */
-function reviveGoal(id: string) {
-  const g = goal.goals.value.find(g => g.id === id)
-  if (!g) return
-  g.status = 'growing'
-  g.completedAt = undefined
-  goal.update(id, { status: 'growing' })
-}
-
-/** 格式化日期，例如 "2026-06-15T00:00:00Z" → "6月15日" */
-function formatDate(iso: string): string {
-  const d = new Date(iso)
-  return `${d.getMonth() + 1}月${d.getDate()}日`
-}
-
-// ================================================================
-// 专项规划区 · 跨目标专项规划
-// ================================================================
-
-const specialPlans = light.specialPlans
-
-/** 通用目标 ID → 标题查表 */
-function getGoalTitle(goalId: string): string {
-  const g = goal.goals.value.find(g => g.id === goalId)
-  return g?.title || goalId
-}
-
-/** 创建专项规划 */
-function createSpecialPlan(title: string, description: string, relatedGoalIds: string[]) {
-  const now = new Date().toISOString()
-  const plan: SpecialPlan = {
-    id: `sp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    title,
-    description,
-    relatedGoalIds,
-    milestones: [],
-    createdAt: now,
-    updatedAt: now,
-  }
-  specialPlans.value.push(plan)
-  light.saveSpecialPlans(specialPlans.value)
-}
-
-/** 切换里程碑完成状态 */
-function toggleMilestone(planId: string, index: number) {
-  const plan = specialPlans.value.find(p => p.id === planId)
-  if (!plan || !plan.milestones[index]) return
-  plan.milestones[index].done = !plan.milestones[index].done
-  plan.updatedAt = new Date().toISOString()
-  light.saveSpecialPlans(specialPlans.value)
-}
-
-/** 添加里程碑 */
-function addMilestone(planId: string, label: string) {
-  const plan = specialPlans.value.find(p => p.id === planId)
-  if (!plan || !label.trim()) return
-  plan.milestones.push({ label: label.trim(), done: false })
-  plan.updatedAt = new Date().toISOString()
-  light.saveSpecialPlans(specialPlans.value)
-}
-
-/** 删除专项规划 */
-function deleteSpecialPlan(planId: string) {
-  specialPlans.value = specialPlans.value.filter(p => p.id !== planId)
-  light.saveSpecialPlans(specialPlans.value)
-}
-
-/** 专项规划完成度百分比 */
-function specialPlanProgress(plan: SpecialPlan): number {
-  if (!plan.milestones.length) return 0
-  const done = plan.milestones.filter(m => m.done).length
-  return Math.round((done / plan.milestones.length) * 100)
-}
-
-/** 专项规划创建弹窗 */
-const showSpecialPlanModal = ref(false)
-const specialPlanForm = reactive({ title: '', description: '', selectedGoalIds: [] as string[] })
-const newMilestoneLabel = ref('')
-
-// Esc 关闭契约：专项规划创建弹窗
-useEscapeDismiss(() => showSpecialPlanModal.value, () => { showSpecialPlanModal.value = false })
-
-function openSpecialPlanModal() {
-  specialPlanForm.title = ''
-  specialPlanForm.description = ''
-  specialPlanForm.selectedGoalIds = []
-  showSpecialPlanModal.value = true
-}
-
-function saveSpecialPlan() {
-  if (!specialPlanForm.title.trim()) return
-  createSpecialPlan(specialPlanForm.title.trim(), specialPlanForm.description.trim(), specialPlanForm.selectedGoalIds)
-  showSpecialPlanModal.value = false
-}
-
-function toggleGoalSelection(goalId: string) {
-  const idx = specialPlanForm.selectedGoalIds.indexOf(goalId)
-  if (idx >= 0) specialPlanForm.selectedGoalIds.splice(idx, 1)
-  else specialPlanForm.selectedGoalIds.push(goalId)
-}
-
-/** 专项规划展开编辑 */
-const expandedPlanId = ref<string | null>(null)
-
-function toggleExpandPlan(planId: string) {
-  expandedPlanId.value = expandedPlanId.value === planId ? null : planId
-}
-
-// ================================================================
-// 记忆节律·呈现（INCR-561/#93/#94/#95/#102 + INCR-565/#96/#97/#98/#99 + #100/#101 科普卡：市面借鉴反哺 · 规格记忆认知群）
-// 数据源 = 留光阁自有记忆事件流：意图/专项 + 冥想/释怀（用户拍板含修习）
-// 宪法约束：只呈现不评判（不评分重要性、不推送）
-// ================================================================
+// 记忆节律·呈现（只呈现不评判）
 const lp = useLightPavilion()
-
-/** 归一化记忆事件流（意图流 + 冥想/释怀），喂入呈现式引擎 */
-const memoryEvents = computed<MemoryEvent[]>(() => {
-  const out: MemoryEvent[] = []
-  for (const g of goal.goals.value) {
-    out.push({
-      id: g.id, at: g.createdAt, kind: 'intention',
-      domain: g.domain, tier: g.tier, status: g.status,
-      anchorCount: g.anchorCount, anchorDone: g.anchorDone,
-      createdAt: g.createdAt,
-    })
-  }
-  for (const sp of light.specialPlans.value) {
-    out.push({ id: sp.id, at: sp.createdAt, kind: 'special', createdAt: sp.createdAt })
-  }
-  for (const m of lp.meditations.value) {
-    out.push({ id: m.id, at: m.timestamp, kind: 'meditation' })
-  }
-  for (const r of lp.releases.value) {
-    out.push({ id: r.id, at: `${r.date}T12:00:00`, kind: 'release' })
-  }
-  return out
-})
-
-const hasMemoryData = computed(() => memoryEvents.value.length >= 2)
-const forgetting = computed(() => forgettingCurve(memoryEvents.value))
-const salience = computed(() => memorySalience(memoryEvents.value).slice(0, 6))
-const compression = computed(() => repeatedDayCompression(memoryEvents.value))
-const entropy = computed(() => narrativeEntropy(memoryEvents.value))
-
-// ---- INCR-565：#96/#97/#98/#99 呈现式引擎接线（沿用默认 now=Date.now()，与上方一致）----
-const continuity = computed(() => narrativeContinuity(memoryEvents.value))
-const gaussian = computed(() => reminiscenceGaussian(memoryEvents.value))
-const recall = computed(() => recallCost(memoryEvents.value))
-const util = computed(() => narrativeUtility(memoryEvents.value))
-
-// 模板格式化派生（避免在模板里调用 Math）
-const continuitySpanDays = computed(() => Math.round(continuity.value.spanDays))
-const gaussianPeakDays = computed(() => Math.round(gaussian.value.peakAgeDays))
-const gaussianAvgPct = computed(() => Math.round(gaussian.value.avgWeight * 100))
-const recallAvgPct = computed(() => Math.round(recall.value.avgCost * 100))
-const uNarPct = computed(() => Math.round(util.value.uNar * 100))
-/** #98：检索成本最高的前 3 个印记（预格式化百分比） */
-const recallHardest = computed(() =>
-  [...recall.value.entries]
-    .sort((a, b) => b.cost - a.cost)
-    .slice(0, 3)
-    .map((e) => ({ id: e.id, costPct: Math.round(e.cost * 100) })),
-)
-/** #99：U_nar 四分量（预格式化百分比，供熵条复用） */
-const utilComp = computed(() => {
-  const c = util.value.components
-  return [
-    { label: '铺开度', pct: Math.round(c.entropy * 100) },
-    { label: '显著性', pct: Math.round(c.salience * 100) },
-    { label: '连续性', pct: Math.round(c.continuity * 100) },
-    { label: '丰富度', pct: Math.round(c.richness * 100) },
-  ]
-})
-/** #97 高斯隆起 SVG 路径（weight 0..1 → y 反向，复用遗忘曲线坐标） */
-const gaussianPath = computed(() => {
-  const w = 240, h = 64, pad = 4
-  const pts = gaussian.value.curve
-  if (pts.length < 2) return ''
-  return pts.map((p, i) => {
-    const x = pad + (i / (pts.length - 1)) * (w - pad * 2)
-    const y = pad + (1 - p.weight) * (h - pad * 2)
-    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`
-  }).join(' ')
-})
-
-/** 模板用格式化值（避免在模板里调用 Math） */
-const forgettingAvgPct = computed(() => Math.round(forgetting.value.avgRetention * 100))
-const forgettingFadedPct = computed(() => Math.round(forgetting.value.fadedShare * 100))
-const forgettingHalf = computed(() => Math.round(forgetting.value.halfLifeDays))
-const compressionRatioPct = computed(() => Math.round(compression.value.compressionRatio * 100))
-const entropyBitsStr = computed(() => entropy.value.entropyBits.toFixed(2))
-const entropyNormPct = computed(() => Math.round(entropy.value.normalized * 100))
-
-/** 遗忘曲线 SVG 路径（retention 0..1 → y 反向） */
-const forgettingPath = computed(() => {
-  const w = 240, h = 64, pad = 4
-  const pts = forgetting.value.curve
-  if (pts.length < 2) return ''
-  return pts.map((p, i) => {
-    const x = pad + (i / (pts.length - 1)) * (w - pad * 2)
-    const y = pad + (1 - p.retention) * (h - pad * 2)
-    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`
-  }).join(' ')
-})
-
-/** 事件标签（意图/专项取标题，修习取类型） */
-function eventLabel(id: string): string {
-  const g = goal.goals.value.find((x) => x.id === id)
-  if (g) return g.title
-  const sp = light.specialPlans.value.find((x) => x.id === id)
-  if (sp) return sp.title
-  const m = lp.meditations.value.find((x) => x.id === id)
-  if (m) return MEDITATION_TYPE_META[m.type].label
-  const r = lp.releases.value.find((x) => x.id === id)
-  if (r) return `释怀 · ${r.date}`
-  return id
-}
-
-/** 熵分布桶标签（领域用中文标签，修习/未归用原词） */
-function bucketLabel(key: string): string {
-  return (DOMAIN_LABELS as Record<string, string>)[key] || key
-}
-
-/** 占比转整数百分比（避免在模板里调用 Math） */
-function pct(n: number): number {
-  return Math.round(n * 100)
-}
+const {
+  hasMemoryData,
+  salience,
+  compression,
+  entropy,
+  continuity,
+  recall,
+  continuitySpanDays,
+  gaussianPeakDays,
+  gaussianAvgPct,
+  recallAvgPct,
+  uNarPct,
+  recallHardest,
+  utilComp,
+  gaussianPath,
+  forgettingAvgPct,
+  forgettingFadedPct,
+  forgettingHalf,
+  compressionRatioPct,
+  entropyBitsStr,
+  entropyNormPct,
+  forgettingPath,
+  eventLabel,
+  bucketLabel,
+  pct,
+} = useLightPavilionMemoryRhythm(goal, light, lp)
 </script>
 
 <style scoped>
