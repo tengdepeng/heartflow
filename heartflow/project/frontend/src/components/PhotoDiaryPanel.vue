@@ -738,12 +738,8 @@ import { usePhotoDiaryViewerGesture } from '../modules/anchor/use-photo-diary-vi
 import { usePhotoDiaryRecording } from '../modules/anchor/use-photo-diary-recording'
 import { usePhotoDiaryTransfer } from '../modules/anchor/use-photo-diary-transfer'
 import { usePhotoDiaryAlbums } from '../modules/anchor/use-photo-diary-albums'
+import { usePhotoDiaryCalendar } from '../modules/anchor/use-photo-diary-calendar'
 import {
-  computePhotoStreak,
-  buildPhotoMonthGrid,
-  buildPhotoHeatmap,
-  heatmapMonthLabels,
-  findPhotosOnThisDay,
   isPhotoFilterEmpty,
   filterPhotoEntries,
   collectPhotoTags,
@@ -753,7 +749,6 @@ import {
   buildSlideshowPlaylist,
   photoDiaryUsage,
   parseDataUrlMeta,
-  type PhotoDayCell,
   type IPhotoFilter,
   type IPhotoSlide,
   type IPhotoDuplicateGroup,
@@ -1098,32 +1093,18 @@ const favoritePhotos = computed(() => {
   return out
 })
 
-// ---- 日历视图：连续记录 / 月历 / 近一年热力 / 那年今日 ----
-const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六']
-const calYear = ref(Number(todayKey().slice(0, 4)))
-const calMonth = ref(Number(todayKey().slice(5, 7)) - 1)
-
-const streak = computed(() => computePhotoStreak(diary.entries.value, todayKey()))
-const monthGrid = computed(() =>
-  buildPhotoMonthGrid(diary.entries.value, calYear.value, calMonth.value, todayKey()),
-)
-const heatmapWeeks = computed(() => buildPhotoHeatmap(diary.entries.value, todayKey()))
-const heatmapLabels = computed(() => heatmapMonthLabels(heatmapWeeks.value))
-const onThisDay = computed(() => findPhotosOnThisDay(diary.entries.value, todayKey()))
-
-function shiftMonth(delta: number) {
-  const d = new Date(calYear.value, calMonth.value + delta, 1)
-  calYear.value = d.getFullYear()
-  calMonth.value = d.getMonth()
-}
-function gotoThisMonth() {
-  const t = todayKey()
-  calYear.value = Number(t.slice(0, 4))
-  calMonth.value = Number(t.slice(5, 7)) - 1
-}
-function onDayClick(cell: PhotoDayCell) {
-  if (cell.count > 0) openViewer(cell.date, 0)
-}
+// ---- 日历视图：连续记录 / 月历 / 近一年热力 / 那年今日（composable；openViewer 后置声明以箭头函数延迟绑定）----
+const {
+  WEEKDAYS,
+  streak,
+  monthGrid,
+  heatmapWeeks,
+  heatmapLabels,
+  onThisDay,
+  shiftMonth,
+  gotoThisMonth,
+  onDayClick,
+} = usePhotoDiaryCalendar({ diary, openViewer: (d, i) => openViewer(d, i) })
 
 const anchorDateSet = computed(() => new Set(props.anchorDates ?? []))
 const anchorsOnDate = computed(() => (anchorDateSet.value.has(date.value) ? '有' : 0))
