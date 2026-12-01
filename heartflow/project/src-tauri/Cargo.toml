@@ -54,7 +54,7 @@ tauri-plugin-deep-link = "2.6.2"
 # 书架式文章收藏抓取层（T03）：HTTP 客户端 + HTML 解析底座。
 # TLS 走 rustls（纯 Rust，Android 交叉编译不依赖 openssl）；crypto provider 选 ring，
 # 不用 aws-lc-rs（需要 cmake，离线环境不可用）。
-reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "charset", "http2"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "charset", "http2", "blocking"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 # HTML 解析（正文抽取 / 去广告 / 转 Markdown 的底座），纯 Rust 依赖树
 dom_query = "0.28"

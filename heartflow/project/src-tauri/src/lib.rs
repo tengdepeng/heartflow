@@ -19,6 +19,7 @@ use tauri_plugin_autostart::MacosLauncher;
 
 mod backup;
 mod batch;
+mod calendar;
 pub mod crypto;
 mod encrypted_view;
 mod fetcher;
@@ -889,6 +890,14 @@ pub fn run() {
             feeds::cmd_feed_refresh,
             feeds::cmd_feed_list_entries,
             feeds::cmd_feed_mark_read,
+            // ============================================================
+            // #2 多日历同步：3 条命令（cmd_calendar_fetch / fetch_all / upsert_event）
+            // 支持 ical（HTTP 拉 .ics URL + 纯手写 VEVENT 解析）+ caldav（REPORT + 内嵌 .ics）
+            // OAuth 类源返回明确错误（Rust 侧暂未实现），前端自动降级本地 fallback
+            // ============================================================
+            calendar::cmd_calendar_fetch,
+            calendar::cmd_calendar_fetch_all,
+            calendar::cmd_calendar_upsert_event,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
