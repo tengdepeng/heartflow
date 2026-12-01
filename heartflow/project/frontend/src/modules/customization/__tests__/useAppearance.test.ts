@@ -209,6 +209,31 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(document.documentElement.style.getPropertyValue('--hf-content-width-wide').trim()).toBe('980px')
   })
 
+  // ---- 底部浮动栏避让：统一令牌，可调 ----
+  it('底部避让默认 80px 并写入 --hf-bottom-safe', async () => {
+    const a = await loadApi()
+    expect(a.bottomSafeSpace.value).toBe(80)
+    expect(document.documentElement.style.getPropertyValue('--hf-bottom-safe').trim()).toBe('80px')
+  })
+
+  it('底部避让 set 写入 --hf-bottom-safe（40-160 钳制、带 px）并持久化', async () => {
+    const a = await loadApi()
+    a.setBottomSafeSpace(120)
+    expect(a.bottomSafeSpace.value).toBe(120)
+    expect(document.documentElement.style.getPropertyValue('--hf-bottom-safe').trim()).toBe('120px')
+    expect(mockSetKV).toHaveBeenCalledWith('ui:bottom-safe-space', 120)
+    a.setBottomSafeSpace(10)
+    expect(a.bottomSafeSpace.value).toBe(40)
+    a.setBottomSafeSpace(300)
+    expect(a.bottomSafeSpace.value).toBe(160)
+  })
+
+  it('底部避让从 KV 恢复（重载后首屏即生效）', async () => {
+    const restored = await loadApiWith({ 'ui:bottom-safe-space': 104 })
+    expect(restored.bottomSafeSpace.value).toBe(104)
+    expect(document.documentElement.style.getPropertyValue('--hf-bottom-safe').trim()).toBe('104px')
+  })
+
   // ---- 预置卡桌面版式：六版全做、可关回现状、默认两列横向 ----
   it('预置卡版式默认两列横向并写入 :root dataset', async () => {
     const a = await loadApi()

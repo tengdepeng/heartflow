@@ -815,7 +815,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   position: relative;
   max-width: 860px;
   margin: 0 auto;
-  padding: 0 0 100px;
+  padding: 0 0 var(--hf-bottom-safe, 100px);
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -1721,7 +1721,7 @@ function handleSelectMetaphor(type: MetaphorType) {
    ============================================================= */
 @media (max-width: 860px) {
   .material-workshop {
-    padding: 0 0 100px;
+    padding: 0 0 var(--hf-bottom-safe, 100px);
     gap: var(--hf-s-3xl);
   }
 
@@ -1752,7 +1752,7 @@ function handleSelectMetaphor(type: MetaphorType) {
    ============================================================= */
 @media (max-width: 639px) {
   .material-workshop {
-    padding: 0 0 90px;
+    padding: 0 0 var(--hf-bottom-safe, 90px);
     gap: var(--hf-s-2xl);
   }
 

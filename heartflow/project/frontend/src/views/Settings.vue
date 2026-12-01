@@ -592,6 +592,27 @@
       </div>
       <p class="field-desc seg-desc">仅桌面端（≥1024px）生效，窄屏保持各房原宽；拖动即时预览并本地保存，可随时调回。</p>
 
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>底部避让留白</span>
+          <span class="slider-value">{{ bottomSafeSpace }}px</span>
+        </label>
+        <input
+          type="range"
+          min="40"
+          max="160"
+          step="4"
+          class="slider-input"
+          :value="bottomSafeSpace"
+          @input="onAlpha(setBottomSafeSpace, $event)"
+         aria-label="底部避让留白"/>
+        <div class="slider-hints">
+          <span>紧凑 40px</span>
+          <span>宽松 160px</span>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">全房间底部浮动栏避让统一值，拖动即时预览并本地保存。</p>
+
       <div class="seg-row">
         <span class="seg-label">预置卡版式</span>
         <div class="seg">
@@ -1522,6 +1543,7 @@ const {
   glassMulChip,
   glassMulWhite,
   wideContentWidth,
+  bottomSafeSpace,
   presetCardLayout,
   tileLiteMode,
   tileLiteBgAlpha,
@@ -1557,6 +1579,7 @@ const {
   setGlassMulChip,
   setGlassMulWhite,
   setWideContentWidth,
+  setBottomSafeSpace,
   setPresetCardLayout,
   setTileLiteMode,
   setTileLiteBgAlpha,

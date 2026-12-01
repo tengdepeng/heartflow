@@ -1063,7 +1063,7 @@ function onThresholdChange(e: Event): void {
   max-width: 840px;
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
-  padding: 0 0 80px;
+  padding: 0 0 var(--hf-bottom-safe, 80px);
   position: relative;
   min-height: 100%;
 }
@@ -2187,7 +2187,7 @@ function onThresholdChange(e: Event): void {
 /* 860px: 平板过渡 — 紧凑重排 */
 @media (max-width: 860px) {
   .constitution-page {
-    padding: 0 0 72px;
+    padding: 0 0 var(--hf-bottom-safe, 72px);
   }
 
   .scroll-title {

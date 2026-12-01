@@ -735,7 +735,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   max-width: 520px;
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
-  padding: 0 0 80px;
+  padding: 0 0 var(--hf-bottom-safe, 80px);
   min-height: 100%;
   overflow-y: auto;
   background: transparent;

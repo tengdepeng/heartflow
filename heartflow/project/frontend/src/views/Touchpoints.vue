@@ -684,7 +684,7 @@ onMounted(() => {
   max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
-  padding: 0 0 80px;
+  padding: 0 0 var(--hf-bottom-safe, 80px);
   /* 移动端用 dvh 替代 vh：避免底部内容被浏览器工具栏遮挡（守布局契约：禁 HARD 100vh） */
   min-height: 100%;
   min-height: 100dvh;
@@ -1211,7 +1211,7 @@ onMounted(() => {
 /* 860px: 平板过渡 — 紧凑重排 */
 @media (max-width: 860px) {
   .tp {
-    padding: 0 0 72px;
+    padding: 0 0 var(--hf-bottom-safe, 72px);
   }
 
   .tp-phone-frame {

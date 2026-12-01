@@ -673,7 +673,7 @@ const {
   max-width: 1040px;
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
-  padding: 0 0 80px;
+  padding: 0 0 var(--hf-bottom-safe, 80px);
   min-height: 100%;
   /* 桌面木质纹理模拟 — 微妙的暖褐色底 */
   background:
@@ -2510,7 +2510,7 @@ const {
    响应式
    ============================================================ */
 @media (max-width: 860px) {
-  .anchor-page { padding: 0 0 72px; }
+  .anchor-page { padding: 0 0 var(--hf-bottom-safe, 72px); }
   .anchor-overview { grid-template-columns: 1fr; }
   .anchor-room-header :deep(.rh-title) { font-size: var(--hf-f-2xl); letter-spacing: 4px; }
 }
@@ -2537,7 +2537,7 @@ const {
 }
 
 @media (max-width: 480px) {
-  .anchor-page { padding: 0 0 72px; }
+  .anchor-page { padding: 0 0 var(--hf-bottom-safe, 72px); }
   .anchor-room-header :deep(.rh-title) { font-size: var(--hf-f-xl); letter-spacing: 3px; }
   .anchor-room-header :deep(.rh-kicker) { font-size: var(--hf-f-micro); letter-spacing: 2px; }
 

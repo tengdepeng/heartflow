@@ -198,7 +198,7 @@ onMounted(() => {
 .dfa {
   max-width: var(--hf-content-width, 600px);
   margin: 0 auto;
-  padding: 0 0 80px;
+  padding: 0 0 var(--hf-bottom-safe, 80px);
   min-height: 100%;
   background: transparent;
   position: relative;

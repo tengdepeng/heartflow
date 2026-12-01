@@ -632,7 +632,7 @@ function removeBreak(id: string) {
 .wh {
   max-width: 520px;
   margin: 0 auto;
-  padding: 0 0 80px;
+  padding: 0 0 var(--hf-bottom-safe, 80px);
   min-height: 100%;
   background: transparent;
   color: var(--text-high);

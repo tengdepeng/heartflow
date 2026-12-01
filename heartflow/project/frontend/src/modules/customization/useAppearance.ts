@@ -141,6 +141,11 @@ const glassMulWhiteCtrl = createAlphaControl('ui:glass-mul-white', '--glass-mul-
 // 用户可调 600-1200px，写 :root inline 覆盖令牌定义并持久化，刷新后双保险重放。
 const wideContentWidthCtrl = createCssNumberControl('ui:wide-content-width', '--hf-content-width-wide', 860, 'px', 600, 1200)
 
+// ---- 底部浮动栏避让（超级自定义 · 全局统一）----
+// 22 处 padding-bottom 曾散落 72/80/90/100px 四种值，6 房内部还自相矛盾。
+// 统一消费 --hf-bottom-safe（默认 80px = 原最多房间用的值），用户可调 40-160px。
+const bottomSafeSpaceCtrl = createCssNumberControl('ui:bottom-safe-space', '--hf-bottom-safe', 80, 'px', 40, 160)
+
 // ---- 预置模板卡桌面版式（超级自定义 · 六版全做、可关回现状）----
 // 仅 >=1024px 生效；窄屏固定两列纵向（390px 破版修复后的形态），不受此设置影响。
 // flex = 原始自然排布（关闭态，零行为变化），其余五版由 :root 的
@@ -345,6 +350,7 @@ export function useAppearance() {
     glassMulChip: glassMulChipCtrl.state,
     glassMulWhite: glassMulWhiteCtrl.state,
     wideContentWidth: wideContentWidthCtrl.state,
+    bottomSafeSpace: bottomSafeSpaceCtrl.state,
     presetCardLayout: presetCardLayoutCtrl.state,
     tileLiteMode: tileLiteModeCtrl.state,
     tileLiteBgAlpha: tileLiteBgAlphaCtrl.state,
@@ -394,6 +400,7 @@ export function useAppearance() {
     setGlassMulChip: glassMulChipCtrl.set,
     setGlassMulWhite: glassMulWhiteCtrl.set,
     setWideContentWidth: wideContentWidthCtrl.set,
+    setBottomSafeSpace: bottomSafeSpaceCtrl.set,
     setPresetCardLayout: presetCardLayoutCtrl.set,
     setTileLiteMode: tileLiteModeCtrl.set,
     setTileLiteBgAlpha: tileLiteBgAlphaCtrl.set,
@@ -448,6 +455,7 @@ export function initAppearance(): void {
   glassMulChipCtrl.set(glassMulChipCtrl.state.value)
   glassMulWhiteCtrl.set(glassMulWhiteCtrl.state.value)
   wideContentWidthCtrl.set(wideContentWidthCtrl.state.value)
+  bottomSafeSpaceCtrl.set(bottomSafeSpaceCtrl.state.value)
   // 版式只重放 dataset，不重复写 KV（模块加载已 apply 一次）
   if (typeof document !== 'undefined') document.documentElement.dataset.presetLayout = presetCardLayoutCtrl.state.value
   tileLiteBgAlphaCtrl.set(tileLiteBgAlphaCtrl.state.value)
