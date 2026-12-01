@@ -726,6 +726,11 @@ function tierLabel(t: PluginTier): string {
   --pm-cool: #aeb9d4;
 }
 
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .pm { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .pm :deep(.room-layout) {
   position: relative;
   z-index: var(--hf-z-raised);

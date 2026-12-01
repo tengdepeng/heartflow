@@ -573,6 +573,27 @@
 
       <div class="slider-group">
         <label class="slider-label">
+          <span>桌面内容宽度</span>
+          <span class="slider-value">{{ wideContentWidth }}px</span>
+        </label>
+        <input
+          type="range"
+          min="600"
+          max="1200"
+          step="20"
+          class="slider-input"
+          :value="wideContentWidth"
+          @input="onAlpha(setWideContentWidth, $event)"
+         aria-label="桌面内容宽度"/>
+        <div class="slider-hints">
+          <span>紧凑 600px</span>
+          <span>宽敞 1200px</span>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">仅桌面端（≥1024px）生效，窄屏保持各房原宽；拖动即时预览并本地保存，可随时调回。</p>
+
+      <div class="slider-group">
+        <label class="slider-label">
           <span>粒子画布强度</span>
           <span class="slider-value">{{ canvasAlpha }}%</span>
         </label>
@@ -1486,6 +1507,7 @@ const {
   glassMulSurface,
   glassMulChip,
   glassMulWhite,
+  wideContentWidth,
   tileLiteMode,
   tileLiteBgAlpha,
   autoHideChrome,
@@ -1519,6 +1541,7 @@ const {
   setGlassMulSurface,
   setGlassMulChip,
   setGlassMulWhite,
+  setWideContentWidth,
   setTileLiteMode,
   setTileLiteBgAlpha,
   setSidebarWidth,

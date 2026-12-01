@@ -646,6 +646,11 @@ function sceneLabel(v: string): string {
   overflow-y: auto;
   background: transparent;
 }
+
+/* Desktop content width customization: narrow screens keep original 680px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .sc { max-width: var(--hf-content-width-wide, 860px); }
+}
 .header-ornament { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .orn-line { display: block; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent); }
 .orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }

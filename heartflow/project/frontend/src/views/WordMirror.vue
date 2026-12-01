@@ -769,6 +769,11 @@ function analyzeWriting() {
   background: transparent;
   color: var(--text-primary);
 }
+
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .wm { max-width: var(--hf-content-width-wide, 860px); }
+}
   .wm :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 
 /* 环境辉光 */

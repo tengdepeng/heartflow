@@ -228,6 +228,11 @@ function handleImport(event: Event) {
   min-height: 100%;
 }
 
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .sm { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .sm :deep(.room-layout) {
   position: relative;
   z-index: var(--hf-z-raised);

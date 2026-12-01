@@ -174,6 +174,11 @@ function removeScene() {
   overflow-y: auto;
   background: transparent;
 }
+
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .se { max-width: var(--hf-content-width-wide, 860px); }
+}
 .se-section { margin-bottom: var(--hf-s-2xl); }
 .se-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); }
 .se-section-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); margin: 0; }

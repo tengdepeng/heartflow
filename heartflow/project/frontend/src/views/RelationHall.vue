@@ -1163,6 +1163,11 @@ function savePerson() {
   min-height: 100%;
 }
 
+/* Desktop content width customization: narrow screens keep original 640px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .relation-hall { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .rh-ambient {
   position: fixed;
   inset: 0;

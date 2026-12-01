@@ -139,6 +139,11 @@ function resetEnvironment() {
   overflow-y: auto;
   background: transparent;
 }
+
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .ee { max-width: var(--hf-content-width-wide, 860px); }
+}
 .ee-form { display: flex; flex-direction: column; gap: var(--hf-s-xl); }
 .ee-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .ee-label { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-bright); }

@@ -244,6 +244,11 @@ function goBack() {
   position: relative;
   overflow: hidden;
 }
+
+/* Desktop content width customization: narrow screens keep original 640px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .achat { max-width: var(--hf-content-width-wide, 860px); }
+}
 .achat::before {
   content: '';
   position: absolute;

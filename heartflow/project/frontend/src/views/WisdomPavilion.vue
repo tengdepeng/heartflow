@@ -457,6 +457,11 @@ onMounted(() => {
   position: relative;
   overflow-y: auto;
 }
+
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .wp { max-width: var(--hf-content-width-wide, 860px); }
+}
   .wp :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .wp::before {
   content: '';

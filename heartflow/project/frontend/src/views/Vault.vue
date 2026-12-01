@@ -366,6 +366,11 @@ onMounted(() => {
   color: var(--text-high);
 }
 
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .vt { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* 解锁态包 RoomLayout：根 32px + section 20px 已是水平内边距，body 让位防三重叠加；
    头部 36px 间距平移到 body 顶部，保持与 bespoke 头部一致的视觉落差 */
 .vt :deep(.room-layout__body) {

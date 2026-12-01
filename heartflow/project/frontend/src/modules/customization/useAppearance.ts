@@ -136,6 +136,11 @@ const glassMulSurfaceCtrl = createAlphaControl('ui:glass-mul-surface', '--glass-
 const glassMulChipCtrl = createAlphaControl('ui:glass-mul-chip', '--glass-mul-chip', 68)
 const glassMulWhiteCtrl = createAlphaControl('ui:glass-mul-white', '--glass-mul-white', 30)
 
+// ---- 桌面内容宽度（超级自定义 · 宪法第二条）----
+// 全部窄栏房在 >=1024px 统一消费 --hf-content-width-wide。默认 860px = 当前试点值；
+// 用户可调 600-1200px，写 :root inline 覆盖令牌定义并持久化，刷新后双保险重放。
+const wideContentWidthCtrl = createCssNumberControl('ui:wide-content-width', '--hf-content-width-wide', 860, 'px', 600, 1200)
+
 // ---- 瓦片减负（实验性 · 三档预设，默认 off 零行为变化）----
 // 背景实底透明度：性能档下以 --bg-primary-rgb 为基色铺一层实底，值越高越不透明，
 // 用于在关掉 backdrop-filter 合成层后仍保住面板文字对比度。0–100%，默认 85%。
@@ -304,6 +309,7 @@ export function useAppearance() {
     glassMulSurface: glassMulSurfaceCtrl.state,
     glassMulChip: glassMulChipCtrl.state,
     glassMulWhite: glassMulWhiteCtrl.state,
+    wideContentWidth: wideContentWidthCtrl.state,
     tileLiteMode: tileLiteModeCtrl.state,
     tileLiteBgAlpha: tileLiteBgAlphaCtrl.state,
     autoHideChrome: autoHideChromeState,
@@ -351,6 +357,7 @@ export function useAppearance() {
     setGlassMulSurface: glassMulSurfaceCtrl.set,
     setGlassMulChip: glassMulChipCtrl.set,
     setGlassMulWhite: glassMulWhiteCtrl.set,
+    setWideContentWidth: wideContentWidthCtrl.set,
     setTileLiteMode: tileLiteModeCtrl.set,
     setTileLiteBgAlpha: tileLiteBgAlphaCtrl.set,
     setAutoHideChrome,
@@ -403,6 +410,7 @@ export function initAppearance(): void {
   glassMulSurfaceCtrl.set(glassMulSurfaceCtrl.state.value)
   glassMulChipCtrl.set(glassMulChipCtrl.state.value)
   glassMulWhiteCtrl.set(glassMulWhiteCtrl.state.value)
+  wideContentWidthCtrl.set(wideContentWidthCtrl.state.value)
   tileLiteBgAlphaCtrl.set(tileLiteBgAlphaCtrl.state.value)
   animateSpeedPresetCtrl.set(animateSpeedPresetCtrl.state.value)
 }

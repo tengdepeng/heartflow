@@ -205,6 +205,11 @@ onMounted(() => {
   overflow: hidden;
 }
 
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .dfa { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* ---- Atmosphere background ---- */
 .dfa-atmos {
   position: absolute;

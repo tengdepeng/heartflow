@@ -181,4 +181,30 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(document.documentElement.style.getPropertyValue('--glass-blur').trim()).toBe('8px')
     expect(document.documentElement.style.getPropertyValue('--glass-saturate').trim()).toBe('190%')
   })
+
+  it('桌面内容宽度默认 860px（与试点令牌一致，写 CSS 变量）', async () => {
+    const a = await loadApi()
+    expect(a.wideContentWidth.value).toBe(860)
+    expect(document.documentElement.style.getPropertyValue('--hf-content-width-wide').trim()).toBe('860px')
+  })
+
+  it('桌面内容宽度 set 写入 --hf-content-width-wide（600-1200 钳制、带 px）并持久化', async () => {
+    const a = await loadApi()
+    a.setWideContentWidth(1040)
+    expect(a.wideContentWidth.value).toBe(1040)
+    expect(document.documentElement.style.getPropertyValue('--hf-content-width-wide').trim()).toBe('1040px')
+    expect(mockSetKV).toHaveBeenCalledWith('ui:wide-content-width', 1040)
+    a.setWideContentWidth(100)
+    expect(a.wideContentWidth.value).toBe(600)
+    expect(document.documentElement.style.getPropertyValue('--hf-content-width-wide').trim()).toBe('600px')
+    a.setWideContentWidth(2000)
+    expect(a.wideContentWidth.value).toBe(1200)
+    expect(document.documentElement.style.getPropertyValue('--hf-content-width-wide').trim()).toBe('1200px')
+  })
+
+  it('桌面内容宽度从 KV 恢复（重载后首屏即生效）', async () => {
+    const restored = await loadApiWith({ 'ui:wide-content-width': 980 })
+    expect(restored.wideContentWidth.value).toBe(980)
+    expect(document.documentElement.style.getPropertyValue('--hf-content-width-wide').trim()).toBe('980px')
+  })
 })

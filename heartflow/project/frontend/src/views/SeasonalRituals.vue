@@ -818,6 +818,11 @@ const srStats = srCtx.stats
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
 
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .sr { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* ===== 分区排版：单列（旧版）为默认盒子，双栏模式下分区容器退化为 display:contents ===== */
 .sr-zone { display: contents; }
 .sr.compact { max-width: min(1120px, 100%); }

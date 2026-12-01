@@ -692,6 +692,11 @@ onMounted(() => {
   position: relative;
 }
 
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .tp { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* ---- 环境光晕 ---- */
 .tp::before {
   content: '';

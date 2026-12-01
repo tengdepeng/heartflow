@@ -184,6 +184,11 @@ function handleClear() {
   position: relative;
   overflow: hidden;
 }
+
+/* Desktop content width customization: narrow screens keep original 640px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .awl { max-width: var(--hf-content-width-wide, 860px); }
+}
 .awl::before {
   content: '';
   position: absolute;

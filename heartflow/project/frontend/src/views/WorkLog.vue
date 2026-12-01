@@ -795,6 +795,11 @@ function navigateToRoom(key: string) {
   background: transparent;
   overflow-y: auto;
 }
+
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .wl { max-width: var(--hf-content-width-wide, 860px); }
+}
   .wl :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .wl::before {
   content: '';

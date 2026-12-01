@@ -21,9 +21,9 @@
    调大前须真机截图对比，勿一刀切。 */
 :root {
   --hf-content-width: 600px;
-  /* 桌面宽屏试点：三端分析最窄十房（body/roots/unfinished/dream-nook +
-     goals/reading/play/map/math-hall/workhub）根容器在 >=1024px 用此宽度。
-     默认 860px 与既有谱系一致；窄屏各房仍用自身原值，零行为变化。可全局覆盖。 */
+  /* 桌面内容宽度（超级自定义）：全部窄栏房根容器在 >=1024px 统一消费此令牌。
+     默认 860px 与既有试点一致；窄屏各房仍用自身原值，零行为变化。
+     用户经设置页「视觉强度 → 桌面内容宽度」调整，值以 inline style 写 :root 覆盖本定义。 */
   --hf-content-width-wide: 860px;
 }
 

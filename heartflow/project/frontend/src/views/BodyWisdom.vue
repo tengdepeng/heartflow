@@ -469,6 +469,11 @@ function formatTime(iso:string):string {
   background: transparent;
   overflow: hidden;
 }
+
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .bw { max-width: var(--hf-content-width-wide, 860px); }
+}
   .bw :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .bw::before {
   content: '';

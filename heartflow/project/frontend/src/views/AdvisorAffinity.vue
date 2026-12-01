@@ -390,6 +390,11 @@ function progressStyle(affinity: number): Record<string, string> {
   --af-tier-fg-4: rgba(255,220,140,0.9);
   --af-tier-fg-5: rgba(255,210,120,0.9);
 }
+
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .af { max-width: var(--hf-content-width-wide, 860px); }
+}
 [data-bg="light"] .af {
   --af-tier-fg-0: rgba(31,27,22,0.85);
   --af-tier-fg-1: rgba(31,27,22,0.85);

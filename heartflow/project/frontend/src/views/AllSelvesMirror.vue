@@ -369,6 +369,11 @@ onMounted(() => { loadTalks() })
   background: transparent;
 }
 
+/* Desktop content width customization: narrow screens keep original 600px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .asm { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .asm::before,
 .asm::after {
   content: '';

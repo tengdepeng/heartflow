@@ -1022,6 +1022,11 @@ function fmt(iso: string) {
   position: relative; overflow: hidden;
 }
 
+/* Desktop content width customization: narrow screens keep original 640px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .rw { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* ---- Ambient ---- */
 .rw-ambient {
   position: absolute; inset: 0; pointer-events: none; z-index: var(--hf-z-base); overflow: hidden;

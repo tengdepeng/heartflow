@@ -840,6 +840,11 @@ function strikeAnvil() {
   background: transparent;
   position: relative; overflow: hidden;
 }
+
+/* Desktop content width customization: narrow screens keep original 640px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .sc { max-width: var(--hf-content-width-wide, 860px); }
+}
   .sc :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 
 /* ---- Ambient ---- */
