@@ -736,6 +736,7 @@ import {
 import { usePhotoDiaryBatch } from '../modules/anchor/use-photo-diary-batch'
 import { usePhotoDiaryViewerGesture } from '../modules/anchor/use-photo-diary-viewer-gesture'
 import { usePhotoDiaryRecording } from '../modules/anchor/use-photo-diary-recording'
+import { usePhotoDiaryTransfer } from '../modules/anchor/use-photo-diary-transfer'
 import {
   computePhotoStreak,
   buildPhotoMonthGrid,
@@ -775,13 +776,6 @@ import PhotoDetailPanel from './PhotoDetailPanel.vue'
 import { rebakeThumb } from '../modules/anchor/photo-diary-edit'
 import { photoCaptureIntent, consumePhotoCaptureIntent } from '../modules/anchor/photo-diary-bridge'
 import { normalizeEdit } from '../modules/anchor/photo-edit'
-import {
-  buildAlbumZip,
-  buildPrintHtml,
-  openPrintWindow,
-  downloadBlob,
-  type IExportEntry,
-} from '../modules/anchor/photo-diary-export'
 import type { IPhotoImageEdit, IPhotoStorageDetail, TPhotoEditOp } from '../modules/anchor/photo-diary'
 import { buildPhotoImageKey } from '../modules/anchor/photo-diary-ref'
 import { photoRecordId, linksOf, type IRecordRef } from '../modules/anchor/record-links'
@@ -807,6 +801,20 @@ const importInput = ref<HTMLInputElement | null>(null)
 const pendingFiles = ref<File[]>([])
 const uploading = ref(false)
 const localError = ref<string | null>(null)
+
+// ---- 备份导入 / 多格式导出（全部本地完成，不触云）----
+const {
+  exportBackup,
+  pickImport,
+  onExportZip,
+  onExportPdf,
+  onExportSingle,
+  onImport,
+} = usePhotoDiaryTransfer({
+  diary,
+  importInput,
+  setError: (msg) => { localError.value = msg },
+})
 
 // ---- 录音（本地 MediaRecorder，dataURL 存本地，不上云；对标 Day One 语音日记）----
 const {
@@ -1392,93 +1400,6 @@ function removeDay(entry: PhotoEntry) {
   diary.trashEntry(entry.id)
 }
 
-function exportBackup() {
-  const json = diary.exportJson()
-  const blob = new Blob([json], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `photo-diary-backup-${todayKey()}.json`
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
-function pickImport() {
-  importInput.value?.click()
-}
-
-// ---- T04 导出（zip + 打印 PDF）：全部本地完成，不触云（§8.1-5）----
-/** 把数据层条目映射为导出层结构化条目（本面板负责桥接，导出模块不感知数据层） */
-function gatherEntries(albumId?: string | null): IExportEntry[] {
-  const list = albumId ? diary.entries.value.filter(e => e.albumId === albumId) : diary.entries.value
-  return list.map(e => ({
-    date: e.date,
-    images: e.images,
-    captions: e.captions,
-    tags: e.tags,
-    edits: e.edits,
-    favorites: e.favorites,
-    caption: e.caption,
-  }))
-}
-
-/** 导出整组（或某相册）为 zip 并下载 */
-async function onExportZip(albumId?: string | null) {
-  try {
-    const blob = await buildAlbumZip(gatherEntries(albumId))
-    const tag = albumId ? 'album' : 'full'
-    downloadBlob(blob, `heartflow-photos-${getLocalDateKey()}-${tag}.zip`)
-  } catch {
-    localError.value = '导出 zip 失败，请稍后重试。'
-  }
-}
-
-/** 生成自包含打印 HTML 并唤起打印窗口；被拦截则降级提示 */
-async function onExportPdf(albumId?: string | null) {
-  const html = buildPrintHtml(gatherEntries(albumId))
-  const ok = openPrintWindow(html)
-  if (!ok) localError.value = '打印窗口被浏览器拦截，请允许弹出窗口后重试。'
-}
-
-/** 查看器「导出此张」：只导出当前这一张 */
-async function onExportSingle(date: string, index: number) {
-  const e = diary.getByDate(date)
-  if (!e || !e.images[index]) return
-  try {
-    const single: IExportEntry[] = [
-      {
-        date: e.date,
-        images: [e.images[index]],
-        captions: [e.captions[index] ?? ''],
-        tags: [e.tags[index] ?? []],
-        edits: [e.edits[index] ?? null],
-        favorites: [e.favorites?.[index] === true],
-        caption: e.caption,
-      },
-    ]
-    const blob = await buildAlbumZip(single)
-    downloadBlob(blob, `heartflow-photo-${e.date}-${String(index + 1).padStart(2, '0')}.zip`)
-  } catch {
-    localError.value = '导出此张失败，请稍后重试。'
-  }
-}
-
-async function onImport(e: Event) {
-  const input = e.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-  localError.value = null
-  clearPhotoDiaryMessages()
-  try {
-    const text = await file.text()
-    const r = diary.importJson(text)
-    if (r.error) localError.value = r.error
-    else if (r.added === 0) localError.value = '没有新的条目可导入'
-  } catch {
-    localError.value = '备份文件读取失败'
-  }
-  input.value = ''
-}
 </script>
 
 <style scoped>
