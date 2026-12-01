@@ -376,12 +376,11 @@ import { useStudy, tagFrequencies, pickRandom, computeStudyStreak } from '../mod
 import { useDropImport } from '../modules/study/useDropImport'
 // R2: 桌面角标连续学习天数（对标多邻国 READ_APP_BADGE）
 import { refreshStreakBadge } from '../composables/useTrayBadge'
-import { getLocalDateKey } from '../utils/time'
 import { useNoteLinks } from '../modules/study/note-links'
 import { getSpineColor, formatNoteDate } from '../modules/study/types'
 import { storage } from '../engine/storage'
-import { restoreFromBackup } from '../composables/useDataBackup'
-import type { ImportDomains } from '../engine/data-port'
+import { useStudySerendipity } from '../modules/study/use-study-serendipity'
+import { useStudyImport } from '../modules/study/use-study-import'
 import NoteEditor from '../components/NoteEditor.vue'
 import QuickCapture from '../components/QuickCapture.vue'
 import MindMapPanel from '../components/MindMapPanel.vue'
@@ -614,34 +613,7 @@ const filteredNotes = computed(() => {
 })
 const archivedCount = computed(() => study.notes.value.filter(n => n.archived && !n.deletedAt).length)
 
-// H18: 域选择批量导入 — 从备份文件导入指定数据域（默认全选）
-const importDomains = ref<Record<string, boolean>>({
-  sessions: true, crystals: true, notes: true, emotions: true,
-  anchors: true, goals: true, relations: true, ledger: true,
-  carriers: true, constitution: true,
-})
-const importOpen = ref(false)
-const importResult = ref<string>('')
-const toggleAllDomains = (v: boolean) => { Object.keys(importDomains.value).forEach(k => importDomains.value[k] = v) }
-const runImport = async () => {
-  const domains: ImportDomains = {}
-  for (const [k, v] of Object.entries(importDomains.value)) {
-    if (!v) domains[k as keyof ImportDomains] = false
-  }
-  try {
-    const result = await restoreFromBackup(Object.keys(domains).length > 0 ? domains : undefined)
-    if (result) {
-      const e = result.counts
-      const parts = Object.entries(e).filter(([, v]) => v > 0).map(([k, v]) => `${k}=${v}`)
-      importResult.value = `✅ 导入成功：${result.fileName} (${parts.join(', ') || '0条'})`
-    } else {
-      importResult.value = '用户取消'
-    }
-  } catch (err: any) {
-    importResult.value = `❌ 导入失败：${err.message || err}`
-  }
-  importOpen.value = false
-}
+const { importDomains, importOpen, importResult, toggleAllDomains, runImport } = useStudyImport()
 
 // ---- 标签云数据源：当前书架可见笔记（受"已归档"开关影响，但不按标签过滤） ----
 const cloudNotes = computed(() =>
@@ -716,67 +688,7 @@ const recallBacklinks = computed(() => recallNote.value ? getBacklinks(recallNot
 const recallOutgoing = computed(() => recallNote.value ? getOutgoingLinks(recallNote.value.id) : [])
 
 // ---- 每日随机回顾：flomo 式 3 条历史笔记偶遇（日期种子，每天同一组） ----
-function dailySeed(dateStr: string): number {
-  let hash = 0
-  for (let i = 0; i < dateStr.length; i++) {
-    hash = ((hash << 5) - hash + dateStr.charCodeAt(i)) | 0
-  }
-  return Math.abs(hash)
-}
-
-function seededRandom(seed: number): () => number {
-  let s = seed
-  return () => {
-    s = (s * 1103515245 + 12345) & 0x7fffffff
-    return s / 0x7fffffff
-  }
-}
-
-function pickDailySerendipity(notes: Note[], count: number = 3): Note[] {
-  if (notes.length === 0) return []
-  // ⚠️ 「今天」按本地日历日：createdAt 是 UTC ISO 串，两侧都不可切前 10 位取 UTC 日。
-  const today = getLocalDateKey()
-  const seed = dailySeed(today)
-  const rng = seededRandom(seed)
-  const pool = [...notes].filter(n => {
-    const d = getLocalDateKey(new Date(n.createdAt))
-    return d !== today // 排除今天的笔记
-  })
-  if (pool.length === 0) return []
-  // Fisher-Yates shuffle with seeded RNG
-  const result = [...pool]
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1))
-    ;[result[i], result[j]] = [result[j], result[i]]
-  }
-  return result.slice(0, Math.min(count, result.length))
-}
-
-// 手动刷新：使用随机种子（非日期种子），让用户可换一批
-const serendipityRefreshCounter = ref(0)
-function refreshSerendipity() {
-  serendipityRefreshCounter.value++
-}
-
-const dailySerendipity = computed(() => {
-  if (serendipityRefreshCounter.value > 0) {
-    const seed = dailySeed(`refresh-${serendipityRefreshCounter.value}`)
-    const today = getLocalDateKey()
-    const pool = [...study.notes.value].filter(n => {
-      const d = getLocalDateKey(new Date(n.createdAt))
-      return d !== today
-    })
-    if (pool.length === 0) return []
-    const rng = seededRandom(seed)
-    const result = [...pool]
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1))
-      ;[result[i], result[j]] = [result[j], result[i]]
-    }
-    return result.slice(0, Math.min(3, result.length))
-  }
-  return pickDailySerendipity(study.notes.value)
-})
+const { dailySerendipity, refreshSerendipity } = useStudySerendipity(study.notes)
 
 function openRecallTarget() {
   if (recallNote.value) openEdit(recallNote.value)
