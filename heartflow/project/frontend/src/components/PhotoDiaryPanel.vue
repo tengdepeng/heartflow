@@ -738,6 +738,7 @@ import { usePhotoDiaryCalendar } from '../modules/anchor/use-photo-diary-calenda
 import { usePhotoDiaryStorage } from '../modules/anchor/use-photo-diary-storage'
 import { usePhotoDiaryUpload } from '../modules/anchor/use-photo-diary-upload'
 import { usePhotoDiaryMap } from '../modules/anchor/use-photo-diary-map'
+import { usePhotoDiaryDrag } from '../modules/anchor/use-photo-diary-drag'
 import {
   isPhotoFilterEmpty,
   filterPhotoEntries,
@@ -838,7 +839,8 @@ const viewerDetailOpen = ref(false)
 /** T5-5 关联选择弹层 + 手动刷新计数（KV 非响应式，加版本 ref 触发重算） */
 const linkPickerOpen = ref(false)
 const linkVersion = ref(0)
-const drag = reactive({ date: '', from: -1, over: -1 })
+// ---- 按月视图拖拽排序（composable；移动端用全屏浮层的「前移 / 后移」）----
+const { drag, onDragStart, onDragOver, onDrop, onDragEnd } = usePhotoDiaryDrag(diary)
 
 // ---- 编辑工具条（T03）：与 viewer 共用当前照片；编辑参数由本面板写回 store ----
 const editor = reactive({ open: false, date: '', index: 0 })
@@ -1111,24 +1113,6 @@ const viewerAlbumName = computed(() => {
 // 卸载兜底：录音进行中离开组件时，计时器本会一直跑到页面关闭。
 // 录音函数自身在 stopRecTimer 之外（用户主动停止）已覆盖，此处只补组件级清理。
 onUnmounted(stopRecTimer)
-
-// ---- 拖拽排序（桌面）；移动端可用全屏浮层的「前移 / 后移」 ----
-function onDragStart(d: string, i: number) {
-  drag.date = d
-  drag.from = i
-}
-function onDragOver(d: string, i: number) {
-  if (drag.date === d) drag.over = i
-}
-function onDrop(d: string, i: number) {
-  if (drag.date === d && drag.from >= 0 && drag.from !== i) diary.moveImage(d, drag.from, i)
-  onDragEnd()
-}
-function onDragEnd() {
-  drag.date = ''
-  drag.from = -1
-  drag.over = -1
-}
 
 // ---- 全屏查看 ----
 function openViewer(d: string, i: number) {
