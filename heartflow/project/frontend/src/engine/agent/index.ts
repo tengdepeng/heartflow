@@ -168,14 +168,18 @@ function registerDefaultTools(tools: Map<string, AgentToolSpec>): void {
 
 // ---- Agent 类 ----
 
+export type AgentProfile = 'general' | 'review' | 'scholar'
+
 export class Agent {
   private tools = new Map<string, AgentToolSpec>()
   private maxSteps: number
   private auditEnabled: boolean
+  private profile: AgentProfile
 
-  constructor(opts?: { maxSteps?: number; registerDefault?: boolean; auditEnabled?: boolean }) {
+  constructor(opts?: { maxSteps?: number; registerDefault?: boolean; auditEnabled?: boolean; profile?: AgentProfile }) {
     this.maxSteps = opts?.maxSteps ?? DEFAULT_MAX_STEPS
     this.auditEnabled = opts?.auditEnabled ?? true
+    this.profile = opts?.profile ?? 'general'
     if (opts?.registerDefault !== false) registerDefaultTools(this.tools)
   }
 
@@ -325,7 +329,12 @@ export class Agent {
       })
       .join('\n')
 
-    return `你是心流工坊的本地智能助手。你有以下工具可用:
+    // 角色前缀 —— 根据 profile 定制
+    const rolePrefix = this.getProfileRole()
+
+    return `${rolePrefix}
+
+你有以下工具可用:
 ${toolDocs}
 
 ## 调用格式
@@ -341,6 +350,30 @@ ${toolDocs}
 6. **不要编造**——如果工具结果里没有答案，就如实告诉用户"我没找到相关信息"。
 
 现在开始，先等用户输入。`
+  }
+
+  /** 根据 profile 返回角色定义 */
+  private getProfileRole(): string {
+    switch (this.profile) {
+      case 'review':
+        return `你是心流工坊的**洞察力引擎**。你的职责是用工具链收集用户数据后，给出结构化、可执行的深度洞察。
+
+## 输出纪律（重要）
+- **陈列而非叙事**：只摆数据和事实，不做因果推断（宪法第4条）
+- **多维度交叉**：同时关注专注、笔记、情绪、锚点、图谱 5 个维度
+- **不说"你应该"/"你需要"**：只说"数据显示 X，可能的观察 Y"
+- 如果用户问题模糊（如"帮我看看"），主动用多个工具拉取全局快照再综合回答`
+      case 'scholar':
+        return `你是心流工坊的**学术伙伴**。你擅长在知识图谱和笔记条目中检索关联、发现隐含链接、梳理概念脉络。
+
+## 输出纪律
+- 优先用 search / backlinks / outgoing / graph_stats 工具
+- 引用条目时标注来源（title + source）
+- 发现孤立节点时主动提醒（graph_stats 可查）`
+      case 'general':
+      default:
+        return '你是心流工坊的本地智能助手。'
+    }
   }
 }
 
@@ -448,7 +481,17 @@ function extractFinalText(raw: string): string {
 }
 
 // ============================================================
-// 便捷单例
+// 便捷单例 + Profile 工厂
 // ============================================================
 
 export const agent = new Agent()
+
+/** 洞察力引擎（review profile）—— 给 issueCommand('review') 调令用 */
+export function createReviewAgent(opts?: { maxSteps?: number }): Agent {
+  return new Agent({ profile: 'review', maxSteps: opts?.maxSteps ?? 6 })
+}
+
+/** 学术伙伴（scholar profile）—— 给图谱/笔记深度检索用 */
+export function createScholarAgent(opts?: { maxSteps?: number }): Agent {
+  return new Agent({ profile: 'scholar', maxSteps: opts?.maxSteps ?? 5 })
+}

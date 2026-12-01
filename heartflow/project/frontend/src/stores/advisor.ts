@@ -21,6 +21,7 @@ import { collectHallKnowledge } from '../modules/advisor/knowledge-scope'
 import { useAdvisorDailyLife } from '../modules/advisor/daily-life'
 import { buildAdvisorSituationContext } from '../modules/advisor/situation'
 import { collectEncryptedKnowledge } from '../modules/encrypted-search/encrypted-search'
+import { createReviewAgent } from '../engine/agent'
 
 interface AdvisorMessage {
   id: string
@@ -864,35 +865,79 @@ export const useAdvisorStore = defineStore('advisor', () => {
     commandTasks.value.push(task)
     persistCommandTasks()
 
-    // 任务生命周期：运行 → 收尾（仅本地计时，真实执行由蓝图未来本地 AI 接管）
-    setTimeout(() => {
+    // 任务生命周期：运行 → 收尾
+    // review 类调令 → 真正调 agent ReAct 回路；其他类型保持本地计时闭环
+    const REVIEW_TIMEOUT_MS = 30_000
+    if (intent.taskType === 'review' && isAIEngineEnabled()) {
+      // 先标记为"用工具收集中"
       const t = commandTasks.value.find((x) => x.id === task.id)
-      if (!t || t.status === 'done') return
-      let summary: string
-      switch (intent.taskType) {
-        case 'review': summary = buildReviewSummary(); break
-        case 'navigate': summary = `已为你打开${intent.targetName ?? '目标空间'}。`; break
-        case 'finance':
-          // 财务/记账：项目里真实存在的是 /reward「劳酬」（记账 v2），
-          // 此前词表没接上，用户问「我要记账」会被当成没有这个功能。
-          summary = `已为你打开${intent.targetName ?? '劳酬'}：记账、预算、支出流水都在里面。`
-          break
-        case 'focus': summary = `已为你开启专注（${storage.getConfig().timer.defaultDuration} 分钟），愿心流自来。`; break
-        case 'note': summary = '已打开笔记编辑器，写下即沉淀。'; break
-        case 'emotion': summary = '已为你打开情绪花房，慢慢说。'; break
-        case 'anchor': summary = '已为你打开锚点庭院，立个今日目标。'; break
-        default:
-          // 功能搜索兜底：宁可给候选/清单，也不回一句「没有这个功能」
-          summary = buildGeneralSummary(advisorName, intent.suggestions, intent.featureHint)
-          break
+      if (t) {
+        t.progressDesc = `${advisorName} 正在用工具收集数据…`
+        persistCommandTasks()
       }
-      t.status = 'done'
-      t.doneLight = true
-      t.finishedAt = new Date().toISOString()
-      t.resultSummary = summary
-      t.progressDesc = `${advisorName} 已完成。`
-      persistCommandTasks()
-    }, 1600)
+
+      // agent 执行 + 超时保护
+      const runWithTimeout = async (): Promise<{ reply: string; timedOut: boolean }> => {
+        const agentPromise = createReviewAgent({ maxSteps: 6 }).run(cmd)
+        const timeoutPromise = new Promise<{ reply: string; timedOut: boolean }>((resolve) =>
+          setTimeout(() => resolve({ reply: '', timedOut: true }), REVIEW_TIMEOUT_MS),
+        )
+        try {
+          const result = await Promise.race([
+            agentPromise.then((r) => ({ reply: r.reply, timedOut: false })),
+            timeoutPromise,
+          ])
+          return result
+        } catch {
+          return { reply: '', timedOut: true }
+        }
+      }
+
+      void runWithTimeout().then(({ reply, timedOut }) => {
+        const t2 = commandTasks.value.find((x) => x.id === task.id)
+        if (!t2 || t2.status === 'done') return
+        let summary: string
+        if (timedOut || !reply || reply.includes('未启用') || reply.includes('AI 服务不可用')) {
+          // agent 不可用 / 超时 → 降级手写统计
+          summary = buildReviewSummary() + '（本地 AI 未就绪，暂以基础统计呈现）'
+        } else {
+          summary = reply
+        }
+        t2.status = 'done'
+        t2.doneLight = true
+        t2.finishedAt = new Date().toISOString()
+        t2.resultSummary = summary
+        t2.progressDesc = `${advisorName} 已完成。`
+        persistCommandTasks()
+      })
+    } else {
+      // 非 review 类 / AI 未启用 → 保持原有本地计时闭环
+      setTimeout(() => {
+        const t = commandTasks.value.find((x) => x.id === task.id)
+        if (!t || t.status === 'done') return
+        let summary: string
+        switch (intent.taskType) {
+          case 'review': summary = buildReviewSummary(); break
+          case 'navigate': summary = `已为你打开${intent.targetName ?? '目标空间'}。`; break
+          case 'finance':
+            summary = `已为你打开${intent.targetName ?? '劳酬'}：记账、预算、支出流水都在里面。`
+            break
+          case 'focus': summary = `已为你开启专注（${storage.getConfig().timer.defaultDuration} 分钟），愿心流自来。`; break
+          case 'note': summary = '已打开笔记编辑器，写下即沉淀。'; break
+          case 'emotion': summary = '已为你打开情绪花房，慢慢说。'; break
+          case 'anchor': summary = '已为你打开锚点庭院，立个今日目标。'; break
+          default:
+            summary = buildGeneralSummary(advisorName, intent.suggestions, intent.featureHint)
+            break
+        }
+        t.status = 'done'
+        t.doneLight = true
+        t.finishedAt = new Date().toISOString()
+        t.resultSummary = summary
+        t.progressDesc = `${advisorName} 已完成。`
+        persistCommandTasks()
+      }, 1600)
+    }
 
     return task
   }
@@ -1110,7 +1155,9 @@ export const useAdvisorStore = defineStore('advisor', () => {
     advisor.lastActiveAt = new Date().toISOString()
 
     const current = affinityMap.value.get(advisorId) ?? 0
-    affinityMap.value.set(advisorId, Math.min(100, current + 0.5))
+    // 与 recordInteraction / say 统一口径：上限读配置 affinityMax（默认仍 100）
+    const affinityMax = storage.getConfig().advisor.affinityMax ?? 100
+    affinityMap.value.set(advisorId, Math.min(affinityMax, current + 0.5))
     const count = interactionCountMap.value.get(advisorId) ?? 0
     interactionCountMap.value.set(advisorId, count + 1)
     saveAffinity()
@@ -1524,7 +1571,9 @@ export const useAdvisorStore = defineStore('advisor', () => {
         const increment = baseIncrement * modifier
 
         const current = affinityMap.value.get(advisorId) ?? 0
-        const newVal = Math.min(100, current + increment)
+        // 与 recordInteraction 统一口径：上限读配置 affinityMax（默认仍 100，零默认行为变化）
+        const affinityMax = advisorCfg.affinityMax ?? 100
+        const newVal = Math.min(affinityMax, current + increment)
         affinityMap.value.set(advisorId, newVal)
 
         const count = interactionCountMap.value.get(advisorId) ?? 0
