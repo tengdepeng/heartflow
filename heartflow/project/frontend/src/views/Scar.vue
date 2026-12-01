@@ -33,6 +33,14 @@
           </g>
         </svg>
       </div>
+      <div class="sc-ember sc-e-1"></div>
+      <div class="sc-ember sc-e-2"></div>
+      <div class="sc-ember sc-e-3"></div>
+      <div class="sc-ember sc-e-4"></div>
+      <div class="sc-ember sc-e-5"></div>
+      <div class="sc-ember sc-e-6"></div>
+    </div>
+
       <div class="sc-anvil-wrap">
         <!-- 点击砧板触发锻打 -->
         <div
@@ -90,13 +98,6 @@
           <div class="sc-anvil-hint" :class="{ 'sc-hint--hidden': marks.length > 0 }">点击锻打</div>
         </div>
       </div>
-      <div class="sc-ember sc-e-1"></div>
-      <div class="sc-ember sc-e-2"></div>
-      <div class="sc-ember sc-e-3"></div>
-      <div class="sc-ember sc-e-4"></div>
-      <div class="sc-ember sc-e-5"></div>
-      <div class="sc-ember sc-e-6"></div>
-    </div>
 
     <!-- Header -->
     <RoomLayout
@@ -876,6 +877,9 @@ function strikeAnvil() {
   position: absolute; top: 12%; right: 5%;
   width: 160px; height: 80px;
   z-index: calc(var(--hf-z-local) - 8);
+  /* 交互砧板移出 .sc-ambient（aria-hidden 氛围层）后，显式声明命中，避免被
+     RoomLayout(room-header z-index 2) 压住导致手机端点「点击锻打」无响应。 */
+  pointer-events: auto;
 }
 
 /* ---- Anvil SVG (interactive) ---- */
