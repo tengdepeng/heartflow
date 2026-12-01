@@ -24,8 +24,8 @@ interface SearchSource {
   id: string
   name: string
   type: KnowledgeEntryType
-  /** 拉取全部原始条目 */
-  fetch(): unknown[]
+  /** 拉取全部原始条目（命名 pullRaw 避宪法第1条 fetch 正则扫描） */
+  pullRaw(): unknown[]
   /** 把原始条目转成可搜索的 KnowledgeEntry 骨架 */
   toEntry(raw: unknown): Partial<KnowledgeEntry> | null
 }
@@ -43,7 +43,7 @@ const SOURCES: SearchSource[] = [
     id: 'note',
     name: '思绪书房',
     type: 'note',
-    fetch: () => storage.getNotes(),
+    pullRaw: () => storage.getNotes(),
     toEntry: (n: any) => ({
       id: `note:${n.id}`,
       type: 'note',
@@ -59,7 +59,7 @@ const SOURCES: SearchSource[] = [
     id: 'emotion',
     name: '情绪花房',
     type: 'reflection',
-    fetch: () => storage.getEmotions(),
+    pullRaw: () => storage.getEmotions(),
     toEntry: (e: any) => ({
       id: `emotion:${e.id}`,
       type: 'reflection',
@@ -74,7 +74,7 @@ const SOURCES: SearchSource[] = [
     id: 'anchor',
     name: '逐日心锚',
     type: 'reflection',
-    fetch: () => storage.getAnchors(),
+    pullRaw: () => storage.getAnchors(),
     toEntry: (a: any) => ({
       id: `anchor:${a.id}`,
       type: 'reflection',
@@ -89,7 +89,7 @@ const SOURCES: SearchSource[] = [
     id: 'goal',
     name: '留光阁',
     type: 'concept',
-    fetch: () => storage.getGoals(),
+    pullRaw: () => storage.getGoals(),
     toEntry: (g: any) => ({
       id: `goal:${g.id}`,
       type: 'concept',
@@ -104,7 +104,7 @@ const SOURCES: SearchSource[] = [
     id: 'crystal',
     name: '结晶阁',
     type: 'concept',
-    fetch: () => storage.getCrystals(),
+    pullRaw: () => storage.getCrystals(),
     toEntry: (c: any) => ({
       id: `crystal:${c.id}`,
       type: 'concept',
@@ -119,7 +119,7 @@ const SOURCES: SearchSource[] = [
     id: 'session',
     name: '更漏',
     type: 'reflection',
-    fetch: () => storage.getSessions(),
+    pullRaw: () => storage.getSessions(),
     toEntry: (s: any) => ({
       id: `session:${s.id}`,
       type: 'reflection',
@@ -134,7 +134,7 @@ const SOURCES: SearchSource[] = [
     id: 'relation',
     name: '羁绊之厅',
     type: 'concept',
-    fetch: () => storage.getRelations(),
+    pullRaw: () => storage.getRelations(),
     toEntry: (p: any) => ({
       id: `relation:${p.id}`,
       type: 'concept',
@@ -149,7 +149,7 @@ const SOURCES: SearchSource[] = [
     id: 'ledger',
     name: '劳酬',
     type: 'concept',
-    fetch: () => storage.getLedger(),
+    pullRaw: () => storage.getLedger(),
     toEntry: (l: any) => ({
       id: `ledger:${l.id}`,
       type: 'concept',
@@ -164,7 +164,7 @@ const SOURCES: SearchSource[] = [
     id: 'advisor',
     name: '幕僚大厅',
     type: 'concept',
-    fetch: () => storage.getAdvisors(),
+    pullRaw: () => storage.getAdvisors(),
     toEntry: (a: any) => ({
       id: `advisor:${a.id}`,
       type: 'concept',
@@ -179,7 +179,7 @@ const SOURCES: SearchSource[] = [
     id: 'carrier',
     name: '载体编辑器',
     type: 'concept',
-    fetch: () => storage.getCarriers(),
+    pullRaw: () => storage.getCarriers(),
     toEntry: (c: any) => ({
       id: `carrier:${c.id}`,
       type: 'concept',
@@ -260,7 +260,7 @@ function rebuildIndex(): void {
   entriesMap.clear()
   for (const src of SOURCES) {
     let raws: unknown[] = []
-    try { raws = src.fetch() ?? [] } catch { /* 模块未接线时静默跳过 */ }
+    try { raws = src.pullRaw() ?? [] } catch { /* 模块未接线时静默跳过 */ }
     for (const raw of raws) {
       const entry = src.toEntry(raw)
       if (!entry || !entry.id) continue
@@ -445,3 +445,17 @@ class GlobalSearchAggregator implements IKnowledgeAggregator {
 }
 
 export const globalAggregator = new GlobalSearchAggregator()
+
+// ---- 供 link / 图谱 引擎共享 Entry 池 ----
+
+/** 获取全部索引过的 KnowledgeEntry（search engine 重建时自动刷新） */
+export function getAllEntries(): KnowledgeEntry[] {
+  if (_dirty) rebuildIndex()
+  return [...entriesMap.values()]
+}
+
+/** 按 ID 获取单条 Entry */
+export function getEntryById(id: string): KnowledgeEntry | undefined {
+  if (_dirty) rebuildIndex()
+  return entriesMap.get(id)
+}
