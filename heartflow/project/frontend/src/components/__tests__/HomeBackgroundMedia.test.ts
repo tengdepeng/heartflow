@@ -6,6 +6,12 @@ import { mount } from '@vue/test-utils'
 import HomeBackgroundMedia from '../HomeBackgroundMedia.vue'
 import { useBackgroundPreviewAudio } from '../../modules/background'
 import type { BackgroundMediaConfig } from '../../types'
+import { flushPromises } from '@vue/test-utils'
+
+const { resolveSrc } = vi.hoisted(() => ({
+  resolveSrc: vi.fn(async (ref: string) => ref.startsWith('idb:') ? 'blob:mock-bg' : ref),
+}))
+vi.mock('../../modules/settings/media-blob-store', () => ({ IDB_PREFIX: 'idb:', resolveMediaSrc: (ref: string) => resolveSrc(ref) }))
 
 const basePreset: BackgroundMediaConfig = {
   type: 'preset',
@@ -115,6 +121,19 @@ describe('HomeBackgroundMedia', () => {
     expect(img.exists()).toBe(true)
     expect(img.attributes('src')).toBe(baseImage.dataUrl)
     expect(img.attributes('alt')).toContain('test.png')
+  })
+
+  it('idb: 引用异步解析为 objectURL 后才渲染 src（旧 dataUrl 直通）', async () => {
+    const idbBg: BackgroundMediaConfig = { ...baseImage, dataUrl: 'idb:m_42' }
+    const wrapper = mount(HomeBackgroundMedia, { props: { background: idbBg } })
+    await flushPromises()
+    expect(resolveSrc).toHaveBeenCalledWith('idb:m_42')
+    expect(wrapper.find('img').attributes('src')).toBe('blob:mock-bg')
+    resolveSrc.mockClear()
+    // 旧 dataUrl 也走同一个解析（直通），src 保持原值
+    const wrapper2 = mount(HomeBackgroundMedia, { props: { background: baseImage } })
+    await flushPromises()
+    expect(wrapper2.find('img').attributes('src')).toBe(baseImage.dataUrl)
   })
 
   it('image 类型渲染 veil 遮罩层', () => {

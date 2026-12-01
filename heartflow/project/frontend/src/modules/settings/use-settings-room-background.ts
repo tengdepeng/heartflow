@@ -7,7 +7,8 @@
 import { computed, ref, watch } from 'vue'
 import type { RoomNode } from '../../engine/room-graph'
 import type { BackgroundMediaConfig, GradientConfig, PresetScene } from '../../types'
-import { DEFAULT_GRADIENT, readFileAsDataUrl } from './use-settings-background'
+import { DEFAULT_GRADIENT } from './use-settings-background'
+import { putMediaBlob } from './media-blob-store'
 
 export interface IRoomStyleBridge {
   roomBackground: (roomId: string) => BackgroundMediaConfig | null
@@ -29,7 +30,7 @@ const ROOM_BG_MODE_OPTIONS = [
 export function useSettingsRoomBackground(
   rooms: () => RoomNode[],
   roomStyle: IRoomStyleBridge,
-  imageMaxBytes: number,
+  _imageMaxBytes: number, // 保留参数位兼容调用点；大小上限已移除，媒体落 IndexedDB
 ) {
   const roomList = computed(() => rooms().filter((r) => !EXCLUDED_ROOM_IDS.includes(r.id)))
   const selectedRoomId = ref<string>(roomList.value[0]?.id ?? '')
@@ -137,13 +138,10 @@ export function useSettingsRoomBackground(
       roomBgError.value = '这里只接收图片文件。'
       return
     }
-    if (file.size > imageMaxBytes) {
-      roomBgError.value = '图片超过 2MB，可以换一张更轻一些的。'
-      return
-    }
     roomBgBusy.value = true
     try {
-      const dataUrl = await readFileAsDataUrl(file)
+      // 大文件不再转 dataUrl 塞进 localStorage：本体存 IndexedDB，config 只留轻量引用。
+      const dataUrl = await putMediaBlob(file)
       roomStyle.setRoomBackground(selectedRoomId.value, {
         type: 'image',
         presetScene: 'none',

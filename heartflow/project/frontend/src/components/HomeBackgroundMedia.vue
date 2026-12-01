@@ -140,6 +140,7 @@ import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import type { BackgroundMediaConfig } from '../types'
 import { useBackgroundPreviewAudio, useBackgroundVideoSync, useVideoRateGuard } from '../modules/background'
 import { useAppearance } from '../modules/customization/useAppearance'
+import { IDB_PREFIX, resolveMediaSrc } from '../modules/settings/media-blob-store'
 
 const props = defineProps<{
   background: BackgroundMediaConfig
@@ -182,12 +183,21 @@ const gradientStyle = computed(() => {
 // 媒体插槽：一旦出现过图片/视频就保留其 DOM，避免切换房间（video ↔ preset/default）
 // 反复销毁重建 <video> 造成重新播放、甚至多路音频叠加；仅用 v-show 隐藏/恢复。
 const mediaSlot = ref<{ type: 'image' | 'video'; dataUrl: string } | null>(null)
+let resolveSeq = 0
 watch(
   () => [props.background.type, props.background.dataUrl] as const,
-  ([type, dataUrl]) => {
-    if ((type === 'image' || type === 'video') && dataUrl) {
+  async ([type, dataUrl]) => {
+    if ((type !== 'image' && type !== 'video') || !dataUrl) return
+    // 旧 dataUrl / blob 链接同步直通（零行为变化：首帧即有画面）；
+    // 大文件的 idb: 引用才异步还原为 objectURL。seq 防快速切换时旧结果覆盖新背景。
+    if (!dataUrl.startsWith(IDB_PREFIX)) {
       mediaSlot.value = { type, dataUrl }
+      return
     }
+    const seq = ++resolveSeq
+    const src = await resolveMediaSrc(dataUrl)
+    if (seq !== resolveSeq || !src) return
+    mediaSlot.value = { type, dataUrl: src }
   },
   { immediate: true },
 )

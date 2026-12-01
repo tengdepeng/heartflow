@@ -3,6 +3,9 @@ import { nextTick, reactive } from 'vue'
 import type { AppConfig } from '../../../types'
 import { useSettingsBackground } from '../use-settings-background'
 
+const { putMedia } = vi.hoisted(() => ({ putMedia: vi.fn(async (f: File) => `idb:m_${f.name}`) }))
+vi.mock('../media-blob-store', () => ({ putMediaBlob: (file: File) => putMedia(file) }))
+
 function makeConfig(background: Partial<AppConfig['background']> = {}): AppConfig {
   return {
     display: { uploadImageMaxBytes: 2 * 1024 * 1024, uploadVideoMaxBytes: 4 * 1024 * 1024 },
@@ -129,7 +132,7 @@ describe('useSettingsBackground · 预设/渐变/文件', () => {
     expect(bridge.updateBackgroundMedia).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'gradient' }))
   })
 
-  it('文件类型/体积校验拒绝且不写 bridge', async () => {
+  it('文件类型校验拒绝；大文件不再被体积上限拦下，落 IDB 写 idb: 引用', async () => {
     const bridge = makeBridge()
     const u = useSettingsBackground(() => makeConfig(), bridge)
     const input = { files: [{ type: 'text/plain', size: 10 }], value: 'x' } as unknown as HTMLInputElement
@@ -137,9 +140,15 @@ describe('useSettingsBackground · 预设/渐变/文件', () => {
     expect(u.backgroundError.value).toBe('这里只接收图片文件。')
     expect(bridge.updateBackgroundMedia).not.toHaveBeenCalled()
 
-    const big = { files: [{ type: 'image/png', size: 3 * 1024 * 1024 }], value: 'x' } as unknown as HTMLInputElement
+    putMedia.mockClear()
+    // 3MB 超过旧 2MB 上限：现在应照常落 IDB，不再报错
+    const big = { files: [{ type: 'image/png', size: 3 * 1024 * 1024, name: 'big.png' }], value: 'x' } as unknown as HTMLInputElement
     await u.onBackgroundFileChange({ target: big } as unknown as Event, 'image')
-    expect(u.backgroundError.value).toContain('超过 2MB')
+    expect(u.backgroundError.value).toBe('')
+    expect(putMedia).toHaveBeenCalledOnce()
+    expect(bridge.updateBackgroundMedia).toHaveBeenCalledWith(expect.objectContaining({
+      type: 'image', dataUrl: 'idb:m_big.png', fileName: 'big.png',
+    }))
   })
 
   it('无文件直接返回', async () => {

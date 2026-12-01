@@ -4,6 +4,9 @@ import type { RoomNode } from '../../../engine/room-graph'
 import type { BackgroundMediaConfig } from '../../../types'
 import { useSettingsRoomBackground } from '../use-settings-room-background'
 
+const { putMedia } = vi.hoisted(() => ({ putMedia: vi.fn(async (f: File) => `idb:m_${f.name}`) }))
+vi.mock('../media-blob-store', () => ({ putMediaBlob: (file: File) => putMedia(file) }))
+
 const room = (id: string): RoomNode => ({ id, name: id, icon: '·', path: `/${id}` }) as RoomNode
 
 function makeRooms(...ids: string[]) {
@@ -104,15 +107,21 @@ describe('useSettingsRoomBackground · 模式切换动作', () => {
     expect(click).toHaveBeenCalled()
   })
 
-  it('图片类型/体积校验拒绝且不写配置', async () => {
+  it('图片类型校验拒绝；大文件不再被体积上限拦下，落 IDB 写 idb: 引用', async () => {
     const rooms = makeRooms('calendar')
     const style = makeStyle()
     const u = useSettingsRoomBackground(() => rooms.value, style, MAX)
     await u.onRoomImageChange({ target: { files: [{ type: 'text/plain', size: 1 }], value: 'x' } } as unknown as Event)
     expect(u.roomBgError.value).toBe('这里只接收图片文件。')
     expect(style.setRoomBackground).not.toHaveBeenCalled()
-    await u.onRoomImageChange({ target: { files: [{ type: 'image/png', size: MAX + 1 }], value: 'x' } } as unknown as Event)
-    expect(u.roomBgError.value).toContain('超过 2MB')
+
+    putMedia.mockClear()
+    await u.onRoomImageChange({ target: { files: [{ type: 'image/png', size: MAX + 1, name: 'big.png' }], value: 'x' } } as unknown as Event)
+    expect(u.roomBgError.value).toBe('')
+    expect(putMedia).toHaveBeenCalledOnce()
+    expect(style.setRoomBackground).toHaveBeenCalledWith('calendar', expect.objectContaining({
+      type: 'image', dataUrl: 'idb:m_big.png', fileName: 'big.png',
+    }))
   })
 
   it('无文件直接返回', async () => {

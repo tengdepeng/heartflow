@@ -6,6 +6,7 @@
 
 import { computed, ref } from 'vue'
 import type { AppConfig, GradientConfig, PresetScene } from '../../types'
+import { putMediaBlob } from './media-blob-store'
 
 export interface IBackgroundBridge {
   updateBackgroundMedia: (bg: AppConfig['background']) => void
@@ -31,9 +32,8 @@ export function useSettingsBackground(config: () => AppConfig, bridge: IBackgrou
   const backgroundBusy = ref(false)
   const backgroundAppliedMessage = ref('')
 
-  const imageMaxBytes = config().display.uploadImageMaxBytes
-  const videoMaxBytes = config().display.uploadVideoMaxBytes
-
+  // 大小上限已移除：媒体本体落 IndexedDB，不再受 localStorage 5MB 配额约束。
+  // config.display.upload*MaxBytes 保留为旧配置字段，仅供其它模块读取，此处不再校验。
   const currentBackground = computed(() => config().background)
 
   const presetSceneLabels = PRESET_SCENE_LABELS
@@ -130,14 +130,10 @@ export function useSettingsBackground(config: () => AppConfig, bridge: IBackgrou
       backgroundError.value = kind === 'image' ? '这里只接收图片文件。' : '这里只接收视频文件。'
       return
     }
-    const maxBytes = kind === 'image' ? imageMaxBytes : videoMaxBytes
-    if (file.size > maxBytes) {
-      backgroundError.value = kind === 'image' ? '图片超过 2MB，可以换一张更轻一些的。' : '视频超过 4MB，可以换一个更短或更轻的。'
-      return
-    }
     backgroundBusy.value = true
     try {
-      const dataUrl = await readFileAsDataUrl(file)
+      // 大文件不再转 dataUrl 塞进 localStorage：本体存 IndexedDB，config 只留轻量引用。
+      const dataUrl = await putMediaBlob(file)
       bridge.updateBackgroundMedia({
         type: kind,
         presetScene: 'none',
