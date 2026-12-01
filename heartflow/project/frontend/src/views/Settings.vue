@@ -1178,6 +1178,9 @@
         </div>
       </div>
 
+      <!-- 性能调试（超级自定义 · 默认关闭：关闭时零 DOM、零采样） -->
+      <PerfDebugPanel />
+
       <!-- 数据整理（data:cleanup · 仅宪法显式启用后出现入口） -->
       <DataCleanupPanel />
 
@@ -1291,6 +1294,7 @@ import { getAllRooms } from '../engine/room-graph'
 import GradientEditor from '../components/GradientEditor.vue'
 import { useAstrolabeTheme, ASTROLABE_SCHEMES, ASTROLABE_SEARCH_STYLES } from '../modules/astrolabe/useAstrolabeTheme'
 import GestureConfigEditor from '../components/GestureConfigEditor.vue'
+import PerfDebugPanel from '../components/PerfDebugPanel.vue'
 import DataCleanupPanel from '../components/DataCleanupPanel.vue'
 import AlmanacDayCardSettingsPanel from '../components/AlmanacDayCardSettingsPanel.vue'
 import AlmanacDisplaySettingsPanel from '../components/AlmanacDisplaySettingsPanel.vue'
