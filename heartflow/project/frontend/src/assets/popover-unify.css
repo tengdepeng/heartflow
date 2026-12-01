@@ -25,7 +25,9 @@
   --glass-pad: 20px;     /* 面板主内边距 */
   --glass-pad-sm: 14px;  /* 内部区块内边距 */
 
-  /* ---- 模糊（统一 20px + 轻微饱和，平衡性能与质感） ---- */
+  /* ---- 模糊（统一 20px + 轻微饱和，平衡性能与质感） ----
+     useAppearance 的 ui:glass-blur / ui:glass-saturate 以 :root inline 覆盖这两项
+     （带 px / % 单位）；此处为模块未加载时的兜底值，与默认值严格一致。 */
   --glass-blur: 20px;
   --glass-saturate: 140%;
 
@@ -54,10 +56,12 @@
      ============================================================ */
   --glass-clear-alpha: 0.45;
 
-  /* 三种基底 alpha（命名对应三种用途，随通透度线性收放） */
-  --glass-clear-a-surface: calc(0.60 * var(--glass-clear-alpha)); /* 大面板：镜我对话框 / 状态面板 */
-  --glass-clear-a-chip: calc(0.68 * var(--glass-clear-alpha));    /* 小件：流星标签胶囊 */
-  --glass-clear-a-white: calc(0.30 * var(--glass-clear-alpha));   /* 浮岛：白雾底（液态玻璃） */
+  /* 三种基底 alpha（命名对应三种用途，随通透度线性收放）
+     面倍率由 useAppearance 的 ui:glass-mul-* 写入 :root（0–1 小数）；
+     fallback 严格 = 原硬编码值，未设置/老配置零行为变化。 */
+  --glass-clear-a-surface: calc(var(--glass-mul-surface, 0.6) * var(--glass-clear-alpha)); /* 大面板：镜我对话框 / 状态面板 */
+  --glass-clear-a-chip: calc(var(--glass-mul-chip, 0.68) * var(--glass-clear-alpha));    /* 小件：流星标签胶囊 */
+  --glass-clear-a-white: calc(var(--glass-mul-white, 0.3) * var(--glass-clear-alpha));   /* 浮岛：白雾底（液态玻璃） */
 
   /* 三层玻璃肌理 alpha（与通透度同源，避免各面各写） */
   --glass-clear-a-sheen: calc(0.34 * var(--glass-clear-alpha));   /* 上缘环境反射（sheen） */

@@ -469,6 +469,108 @@
       </div>
       <p class="field-desc seg-desc">统管镜我对话框、状态面板、流星标签、侧边栏与悬浮浮岛的玻璃透明度（与幕僚球同源材质）；各面旧滑块降级为其叠加倍率。</p>
 
+      <!-- 玻璃材质细项（超级自定义 · 默认 = 现状硬编码，零行为变化） -->
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>玻璃模糊</span>
+          <span class="slider-value">{{ glassBlur }}px</span>
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="40"
+          step="1"
+          class="slider-input"
+          :value="glassBlur"
+          @input="onAlpha(setGlassBlur, $event)"
+         aria-label="玻璃模糊"/>
+        <div class="slider-hints">
+          <span>清晰</span>
+          <span>朦胧</span>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>玻璃饱和度</span>
+          <span class="slider-value">{{ glassSaturate }}%</span>
+        </label>
+        <input
+          type="range"
+          min="100"
+          max="200"
+          step="5"
+          class="slider-input"
+          :value="glassSaturate"
+          @input="onAlpha(setGlassSaturate, $event)"
+         aria-label="玻璃饱和度"/>
+        <div class="slider-hints">
+          <span>素净</span>
+          <span>浓艳</span>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>大面板通透倍率</span>
+          <span class="slider-value">{{ glassMulSurface }}%</span>
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          class="slider-input"
+          :value="glassMulSurface"
+          @input="onAlpha(setGlassMulSurface, $event)"
+         aria-label="大面板通透倍率"/>
+        <div class="slider-hints">
+          <span>更透</span>
+          <span>更实</span>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>小件通透倍率</span>
+          <span class="slider-value">{{ glassMulChip }}%</span>
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          class="slider-input"
+          :value="glassMulChip"
+          @input="onAlpha(setGlassMulChip, $event)"
+         aria-label="小件通透倍率"/>
+        <div class="slider-hints">
+          <span>更透</span>
+          <span>更实</span>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>浮岛通透倍率</span>
+          <span class="slider-value">{{ glassMulWhite }}%</span>
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          class="slider-input"
+          :value="glassMulWhite"
+          @input="onAlpha(setGlassMulWhite, $event)"
+         aria-label="浮岛通透倍率"/>
+        <div class="slider-hints">
+          <span>更透</span>
+          <span>更实</span>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">模糊/饱和度作用于全部玻璃面；三项倍率分别微调大面板、流星小件与悬浮浮岛，叠加在「琉璃通透度」主控之上。</p>
+
       <div class="slider-group">
         <label class="slider-label">
           <span>粒子画布强度</span>
@@ -1375,6 +1477,11 @@ const {
   ambientDustAlpha,
   appBgAlpha,
   glassClearAlpha,
+  glassBlur,
+  glassSaturate,
+  glassMulSurface,
+  glassMulChip,
+  glassMulWhite,
   tileLiteMode,
   tileLiteBgAlpha,
   autoHideChrome,
@@ -1403,6 +1510,11 @@ const {
   setAmbientDustAlpha,
   setAppBgAlpha,
   setGlassClearAlpha,
+  setGlassBlur,
+  setGlassSaturate,
+  setGlassMulSurface,
+  setGlassMulChip,
+  setGlassMulWhite,
   setTileLiteMode,
   setTileLiteBgAlpha,
   setSidebarWidth,

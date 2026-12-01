@@ -41,6 +41,31 @@ function createAlphaControl(
   return { state, set }
 }
 
+// ---- 带单位的 CSS 数值控制（玻璃模糊 px / 饱和度 %）----
+// 与 createAlphaControl 的区别：值本身就是带单位的物理量（非 0–100 比例），
+// 写入 :root 时必须补单位 —— 无单位的 blur()/saturate() 是无效 CSS（回退 initial），
+// 这正是「CSS 自定义属性当时间值必须带单位」事故的同型坑。
+function createCssNumberControl(
+  storageKey: string,
+  cssVar: string,
+  def: number,
+  unit: string,
+  min: number,
+  max: number,
+): AlphaControl {
+  const state = ref<number>(storage.getKV<number>(storageKey, def))
+  const set = (value: number): void => {
+    const clamped = Math.min(max, Math.max(min, Math.round(value)))
+    state.value = clamped
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.setProperty(cssVar, `${clamped}${unit}`)
+    }
+    storage.setKV(storageKey, clamped)
+  }
+  set(state.value)
+  return { state, set }
+}
+
 // ---- 通用简单设置（无 CSS 变量副作用，由消费方自行映射） ----
 // 用于侧边栏宽度 / 通透度 / 背景模式 / 默认折叠 / 密度 / 空闲时长等：
 // 仅持久化到本地 KV + 模块级单例，具体 CSS 变量由 App.vue 的 shellStyle 派生注入。
@@ -99,6 +124,17 @@ const appBgAlphaCtrl = createAlphaControl('ui:app-bg-alpha', '--app-bg-alpha', 1
 // 写入 :root 的 --glass-clear-alpha（0–1，默认 0.45），各面基底 alpha = 基底系数 × 此值 × 该面叠加倍率。
 // 0 = 近乎全透（仅余描边与上缘反射）；100 = 最实（仍为半透玻璃，不回到实底磨砂）。
 const glassClearAlphaCtrl = createAlphaControl('ui:glass-clear-alpha', '--glass-clear-alpha', 45)
+
+// ---- 玻璃材质细项（超级自定义 · 默认值严格 = 现状硬编码，零行为变化）----
+// blur 20px / saturate 140% 原写死在 popover-unify.css；三项面倍率原为 calc 里的
+// 0.60 / 0.68 / 0.30 常量。提为 KV 设置后，CSS 改用 var(--glass-*, 原值) 消费，
+// 未设置时仍走原值 ⇒ 老配置零行为变化。
+const glassBlurCtrl = createCssNumberControl('ui:glass-blur', '--glass-blur', 20, 'px', 0, 40)
+const glassSaturateCtrl = createCssNumberControl('ui:glass-saturate', '--glass-saturate', 140, '%', 100, 200)
+// 面倍率存 0–100 整数，经 alpha 语义写 CSS 0–1 小数（如 60 → 0.6）。
+const glassMulSurfaceCtrl = createAlphaControl('ui:glass-mul-surface', '--glass-mul-surface', 60)
+const glassMulChipCtrl = createAlphaControl('ui:glass-mul-chip', '--glass-mul-chip', 68)
+const glassMulWhiteCtrl = createAlphaControl('ui:glass-mul-white', '--glass-mul-white', 30)
 
 // ---- 瓦片减负（实验性 · 三档预设，默认 off 零行为变化）----
 // 背景实底透明度：性能档下以 --bg-primary-rgb 为基色铺一层实底，值越高越不透明，
@@ -263,6 +299,11 @@ export function useAppearance() {
     ambientDustAlpha: ambientDustAlphaCtrl.state,
     appBgAlpha: appBgAlphaCtrl.state,
     glassClearAlpha: glassClearAlphaCtrl.state,
+    glassBlur: glassBlurCtrl.state,
+    glassSaturate: glassSaturateCtrl.state,
+    glassMulSurface: glassMulSurfaceCtrl.state,
+    glassMulChip: glassMulChipCtrl.state,
+    glassMulWhite: glassMulWhiteCtrl.state,
     tileLiteMode: tileLiteModeCtrl.state,
     tileLiteBgAlpha: tileLiteBgAlphaCtrl.state,
     autoHideChrome: autoHideChromeState,
@@ -305,6 +346,11 @@ export function useAppearance() {
     setAmbientDustAlpha: ambientDustAlphaCtrl.set,
     setAppBgAlpha: appBgAlphaCtrl.set,
     setGlassClearAlpha: glassClearAlphaCtrl.set,
+    setGlassBlur: glassBlurCtrl.set,
+    setGlassSaturate: glassSaturateCtrl.set,
+    setGlassMulSurface: glassMulSurfaceCtrl.set,
+    setGlassMulChip: glassMulChipCtrl.set,
+    setGlassMulWhite: glassMulWhiteCtrl.set,
     setTileLiteMode: tileLiteModeCtrl.set,
     setTileLiteBgAlpha: tileLiteBgAlphaCtrl.set,
     setAutoHideChrome,
@@ -352,6 +398,11 @@ export function initAppearance(): void {
   ambientDustAlphaCtrl.set(ambientDustAlphaCtrl.state.value)
   appBgAlphaCtrl.set(appBgAlphaCtrl.state.value)
   glassClearAlphaCtrl.set(glassClearAlphaCtrl.state.value)
+  glassBlurCtrl.set(glassBlurCtrl.state.value)
+  glassSaturateCtrl.set(glassSaturateCtrl.state.value)
+  glassMulSurfaceCtrl.set(glassMulSurfaceCtrl.state.value)
+  glassMulChipCtrl.set(glassMulChipCtrl.state.value)
+  glassMulWhiteCtrl.set(glassMulWhiteCtrl.state.value)
   tileLiteBgAlphaCtrl.set(tileLiteBgAlphaCtrl.state.value)
   animateSpeedPresetCtrl.set(animateSpeedPresetCtrl.state.value)
 }
