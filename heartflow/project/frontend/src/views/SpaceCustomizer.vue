@@ -694,7 +694,7 @@ function sceneLabel(v: string): string {
     grid-template-columns: 48px 1fr;
     grid-template-areas: "icon name" "icon desc";
     align-items: center;
-    column-gap: 16px;
+    column-gap: var(--hf-s-lg, 16px);
     text-align: left;
   }
   :root[data-preset-layout="two-horizontal"] .sc-preset-icon { grid-area: icon; font-size: 34px; }

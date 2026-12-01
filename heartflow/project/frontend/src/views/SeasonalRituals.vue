@@ -841,17 +841,17 @@ const srStats = srCtx.stats
 /* ===== 历法分区折叠卡片：默认只展开月历，其余收起，零强制可全部展开 ===== */
 .sr-fold { min-width: 0; border: 1px solid var(--card-border, var(--border-color)); border-radius: var(--hf-r-lg, 12px); background: var(--bg-surface); overflow: hidden; }
 .sr-fold-head {
-  display: flex; align-items: center; gap: 8px; width: 100%;
+  display: flex; align-items: center; gap: var(--hf-s-sm, 8px); width: 100%;
   padding: 10px 14px; border: 0; background: transparent; cursor: pointer;
-  font: inherit; font-size: 13px; font-weight: 600; color: var(--text-primary); text-align: left;
+  font: inherit; font-size: var(--hf-f-sm, 13px); font-weight: 600; color: var(--text-primary); text-align: left;
 }
 .sr-fold-head:hover { background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.06); }
 .sr-fold-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sr-fold-icon { font-size: 15px; line-height: 1; }
 .sr-fold-title { flex: 1; }
-.sr-fold-chev { font-size: 12px; color: var(--text-secondary); transition: transform var(--hf-motion-sm, 150ms) ease; }
+.sr-fold-chev { font-size: var(--hf-f-xs, 12px); color: var(--text-secondary); transition: transform var(--hf-motion-sm, 150ms) ease; }
 .sr-fold.is-open .sr-fold-chev { transform: rotate(180deg); }
-.sr-fold-body { padding: 0 12px 12px; }
+.sr-fold-body { padding: 0 var(--hf-s-md, 12px) var(--hf-s-md, 12px); }
 /* 折叠态：header 保留，body 由 v-show 隐藏；压低视觉权重但保持可点 */
 .sr-fold:not(.is-open) .sr-fold-head { color: var(--text-secondary); }
 
