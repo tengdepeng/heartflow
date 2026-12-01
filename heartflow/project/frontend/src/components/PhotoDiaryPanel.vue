@@ -737,6 +737,7 @@ import { usePhotoDiaryAlbums } from '../modules/anchor/use-photo-diary-albums'
 import { usePhotoDiaryCalendar } from '../modules/anchor/use-photo-diary-calendar'
 import { usePhotoDiaryStorage } from '../modules/anchor/use-photo-diary-storage'
 import { usePhotoDiaryUpload } from '../modules/anchor/use-photo-diary-upload'
+import { usePhotoDiaryMap } from '../modules/anchor/use-photo-diary-map'
 import {
   isPhotoFilterEmpty,
   filterPhotoEntries,
@@ -750,7 +751,6 @@ import {
   type IPhotoSlide,
   type TPhotoSlideSource,
 } from '../modules/anchor/photo-diary-analytics'
-import { usePhotoMap, type PhotoMapPin } from '../modules/anchor/photo-map'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
 import PhotoEditToolbar from './PhotoEditToolbar.vue'
@@ -957,19 +957,8 @@ const {
   batchCaption,
 } = usePhotoDiaryBatch(diary, () => corridorPhotos.value)
 
-// ---- 地图视图状态（照片按拍摄日期匹配地图室地点，落到本地正射地球）----
-const photoMap = usePhotoMap()
-photoMap.refresh()
-const mapPins = photoMap.pins
-const mapStats = photoMap.stats
-const selectedPinId = ref<string | null>(null)
-const selectedPin = computed<PhotoMapPin | null>(
-  () => mapPins.value.find(p => p.placeId === selectedPinId.value) ?? null,
-)
-
-function onSelectPin(placeId: string): void {
-  selectedPinId.value = selectedPinId.value === placeId ? null : placeId
-}
+// ---- 地图视图状态（composable；照片按拍摄日期匹配地图室地点，落到本地正射地球）----
+const { mapPins, mapStats, selectedPinId, selectedPin, onSelectPin } = usePhotoDiaryMap()
 
 // ---- T05 筛选栏（按需求只作用于长廊 / 按月 / 收藏册；地图 / 日历保持全量，A7）----
 const photoFilter = reactive<IPhotoFilter>({ keyword: '', favoriteOnly: false })
