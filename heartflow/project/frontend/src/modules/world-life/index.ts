@@ -11,6 +11,10 @@ export type { DayPhase, DayPhaseInfo } from './day-night-cycle'
 export { useWeather, WEATHER_TYPES } from './weather-system'
 export type { WeatherType, WeatherInfo } from './weather-system'
 
+// ---- 节气气候参考（本地历法推演，默认开可关，采纳须用户主动）----
+export { useSeasonalWeatherHint, SEASONAL_HINT_ON_KEY } from './use-seasonal-weather-hint'
+export type { SeasonalWeatherHint } from './use-seasonal-weather-hint'
+
 // ---- 世界传承 ----
 export { useWorldLegacy } from './world-legacy'
 export type { WorldGeneration, WorldLegacy } from './world-legacy'

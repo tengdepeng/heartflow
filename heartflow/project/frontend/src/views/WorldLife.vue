@@ -136,6 +136,24 @@
         />
         <span class="wl-intensity-value">{{ Math.round(weather.weatherIntensity.value * 100) }}%</span>
       </div>
+      <!-- 节气气候参考：本地历法推演（非实时观测）。默认开可关；采纳须用户主动，绝不自动覆盖手动天气 -->
+      <div class="wl-ctrl-row">
+        <label class="wl-switch">
+          <input type="checkbox" :checked="hint.enabled.value" @change="toggleSeasonalHint" />
+          <span class="wl-switch-track"></span>
+          <span class="wl-switch-label">节气气候参考（本地推演）</span>
+        </label>
+      </div>
+      <div v-if="hint.enabled.value" class="wl-seasonal">
+        <div class="wl-seasonal-info">
+          <span class="wl-seasonal-icon">🗓</span>
+          <div class="wl-seasonal-body">
+            <span class="wl-seasonal-value">{{ seasonalSuggestion.label }}</span>
+            <span class="wl-seasonal-note">本地历法推演 · 非实时观测 · 采纳后才生效</span>
+          </div>
+        </div>
+        <button class="wl-btn" @click="adoptSeasonal">采纳此天气</button>
+      </div>
     </section>
 
     <!-- 世界传承 -->
@@ -198,7 +216,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useDayNightCycle, useWeather, useWorldLegacy } from '../modules/world-life'
+import { useDayNightCycle, useWeather, useWorldLegacy, useSeasonalWeatherHint } from '../modules/world-life'
 import type { DayPhase } from '../modules/world-life'
 import type { WeatherType } from '../modules/world-life'
 import { getRoom } from '../engine/room-graph'
@@ -210,8 +228,19 @@ const roomData = computed(() => getRoom('world-life'))
 const day = useDayNightCycle()
 const weather = useWeather()
 const legacy = useWorldLegacy()
+const hint = useSeasonalWeatherHint()
 
 const narrative = computed(() => legacy.generateLegacyNarrative())
+/** 节气建议随当前日期计算（只读，非实时观测） */
+const seasonalSuggestion = computed(() => hint.suggestionOf())
+
+function toggleSeasonalHint() {
+  hint.setEnabled(!hint.enabled.value)
+}
+function adoptSeasonal() {
+  const t = hint.adopt()
+  if (t) setWeather(t)
+}
 
 function toggleDayNight() {
   if (day.enabled.value) day.disable()
@@ -244,6 +273,7 @@ onMounted(() => {
   day.load()
   weather.load()
   legacy.load()
+  hint.load()
   if (day.enabled.value) day.start()
 })
 onUnmounted(() => {
@@ -304,6 +334,13 @@ onUnmounted(() => {
 .wl-range { flex: 1; accent-color: var(--warning); }
 .wl-intensity-value { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
 
+.wl-seasonal { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); flex-wrap: wrap; margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.06); border: 1px dashed rgba(var(--accent-rgb), 0.25); }
+.wl-seasonal-info { display: flex; align-items: center; gap: var(--hf-s-sm); }
+.wl-seasonal-icon { font-size: var(--hf-icon-sm); }
+.wl-seasonal-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.wl-seasonal-value { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.wl-seasonal-note { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
+
 .wl-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .wl-btn:hover { background: rgba(var(--accent-rgb), 0.18); }
 .wl-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: rgba(232, 221, 208, 0.6); }
@@ -350,7 +387,9 @@ onUnmounted(() => {
 [data-bg="light"] .wl-weather-label,
 [data-bg="light"] .wl-progress-label,
 [data-bg="light"] .wl-intensity-label,
-[data-bg="light"] .wl-intensity-value { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wl-intensity-value,
+[data-bg="light"] .wl-seasonal-note { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wl-seasonal-value { color: rgba(62, 52, 40, 0.92); }
 [data-bg="light"] .wl-btn { color: #7a5916; }
 [data-bg="light"] .wl-btn--ghost { color: rgba(62, 52, 40, 0.9); }
 /* 8 条 icon（☀️🌤️☁️🌧️⛈️❄️🌫️）在 gate 探针下另报：.wl-phase/.wl-weather 是 <button>

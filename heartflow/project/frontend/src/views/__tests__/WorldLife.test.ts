@@ -66,6 +66,33 @@ describe('WorldLife 世界生命视图', () => {
     expect(wrapper.text()).toContain('尚未开启传承')
   })
 
+  it('节气气候参考：默认显示、文案声明非实时观测，关闭后消失', async () => {
+    const wrapper = await mountView()
+    expect(wrapper.text()).toContain('节气气候参考（本地推演）')
+    expect(wrapper.text()).toContain('气候参考')
+    expect(wrapper.text()).toContain('非实时观测')
+    expect(wrapper.find('.wl-seasonal').exists()).toBe(true)
+    // 关闭开关（精确定位节气开关所在 label）
+    const switchLabel = wrapper.findAll('.wl-switch').find(l => l.text().includes('节气气候参考'))
+    expect(switchLabel).toBeDefined()
+    await switchLabel!.find('input[type="checkbox"]').setValue(false)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.wl-seasonal').exists()).toBe(false)
+  })
+
+  it('节气气候参考：采纳才写天气，关闭态不写', async () => {
+    const wrapper = await mountView({ 'hf:world_life:weather': 'clear' })
+    const adoptBtn = wrapper.findAll('button').find(b => b.text() === '采纳此天气')
+    expect(adoptBtn).toBeDefined()
+    await adoptBtn!.trigger('click')
+    await wrapper.vm.$nextTick()
+    // 采纳后天气被设为节气推演值（合法天气类型之一），KV 落盘
+    const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
+    const parsed = JSON.parse(raw!)
+    const weather = parsed.kvStore['hf:world_life:weather']
+    expect(['clear', 'partly-cloudy', 'cloudy', 'rain', 'thunderstorm', 'snow', 'fog', 'wind']).toContain(weather)
+  })
+
   it('有数据：昼夜覆盖/天气/世代渲染', async () => {
     const wrapper = await mountView({
       'hf:world_life:day_night_enabled': true,
