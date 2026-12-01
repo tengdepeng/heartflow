@@ -141,4 +141,42 @@ wheel 对照同样 0 → 505
 2. 性能 A/B 绝对值（FPS/首进房间）沿用历史报告数据，本次未重跑生产 bundle 全量探针——因为代码已多次重构、跨轮绝对数字不可比（见 12-01 性能波动归因）。KV 接线与单测本次已实证。
 3. ~~`/wisdom` 底部"念奴娇·赤壁怀古"被裁切~~ → **已排除（探针假象）**：元素在视口外 y929、被 `overflow:auto` 容器完全裁剪（`clippedVisiblePx=0`）、命中为 `null`；主内容最后元素正常收在 y698。详见 §2.5。
 
-**建议下一步**：连接真机 → `adb install -r src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk` → 用本报告探针脚本（`audit/_mobile_*`）做 Tauri WebView 真机复验。**APK 已重建，无需再构建**。
+**建议下一步**：见 §6 真机复验进展。
+
+---
+
+## 六、真机复验进展（12-02 00:05–00:20）
+
+### 6.1 设备接入与首轮结果
+
+设备 `506fecffdevice`（Xiaomi 23117RK66C / Android 16 / 1440×3200 / dpr 3.5）接入，CDP socket `webview_devtools_remote_*` 可用。用 `audit/_device_verify.mjs`（连真机 WebView CDP + `Input.dispatchTouchEvent`）复验 5 项：
+
+| 检查 | 结果 | 实测 |
+|------|------|------|
+| 加载 | PASS | `#app` 就绪、无 boot 骨架残留、`.main-content` ch794/sh1095 |
+| 触摸滚动 | **PASS** | CDP touch swipe scrollTop **0→301**（range 301），真机 WebView 滚动**正常** |
+| Scar 砧板命中 | **FAIL** | `pointer-events:none`、父链含 `sc-ambient`、命中被 `room-header` 吃掉 |
+| Scar 砧板点击 | **FAIL** | 印记 0→0、无火花 |
+| 底栏遮挡 | PASS | barTop=831、inBar=0、unreachable=0 |
+
+### 6.2 根因：真机加载的是旧前端（烘进 .so 的 dist）
+
+首轮 FAIL 不是修复无效，而是**真机根本没跑到修复后的代码**。证据链：
+
+- 真机 WebView 实际加载 `index-jy4bjuYw.js` / `index-XSn1GZg7.css` / `Scar-7exRIekJ.css`（11-30 旧哈希）
+- 已安装 APK 的 MD5 与本地新包**完全一致**（F3FC83DE…），排除安装版本问题
+- `pm clear` 应用数据 + 清 WebView 缓存后**仍是旧哈希**，排除数据目录/HTTP 缓存
+- **实锤**：`grep -a` 在 `libheartflow_core.so` 里查到旧哈希 `jy4bjuYw`×2 / `XSn1GZg7`×1 / `Scar-7exRIekJ`×1，**完全没有新哈希**
+
+**结论**：Tauri 通过 asset protocol 从 `.so` 内烘入的 `frontendDist` 读前端（`build.rs` → `tauri_build::build()`）。第一次重建只换了 APK 的 `assets/` 目录（哈希对新），但跳过了全部 rustBuild task，`.so` 仍是 11-30 旧版——**lightweight gradle 打包对前端改动无效**。
+
+> ⚠️ Evergreen：改前端后真机验证，**必须重编 `.so`**（删 `target/aarch64-linux-android/debug/libheartflow_core.so` + 完整 `tauri android build --debug`），仅 `cp dist → gen/android/assets` + gradle 打包会让真机继续跑旧代码。验证方法：`grep -a -o "<新JS哈希>" libheartflow_core.so` 必须命中。
+
+### 6.3 修复与当前状态
+
+- 备份旧 `.so` 为 `libheartflow_core.so.preverify`（45MB，strip 过的旧包）
+- 删 target `.so` → 完整 `tauri android build --debug --target aarch64`（`-c` 跳过 beforeBuildCommand，因已有新 dist），3m24s，EXIT=0
+- 新 `.so`（287MB）与 APK（366MB / 12-02 00:12）`grep -a` 均命中新哈希 `G1nDGp-1`×2 / `DYMLiPPx`×1，旧哈希清零 ✓
+- **卡点**：`adb install -r` 返回 `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user`——设备处于 MIUI 锁屏（`mCurrentFocus=null`、Keyguard 激活），USB 安装确认弹窗无法出现。**需用户解锁屏幕并点"允许安装"后重装**。
+
+**待补**：解锁 → 重装新 APK → 重跑 `audit/_device_verify.mjs`，预期 Scar 命中/点击两项由 FAIL 转 PASS。
