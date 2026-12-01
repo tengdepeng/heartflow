@@ -742,6 +742,11 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   color: var(--text-high);
 }
 
+/* 桌面宽屏试点：窄屏保持 520px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .play { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* 氛围背景层 */
 .pg-ambient {
   position: fixed;

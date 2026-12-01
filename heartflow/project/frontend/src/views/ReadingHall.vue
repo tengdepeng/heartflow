@@ -738,6 +738,11 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   background: transparent;
 }
 
+/* 桌面宽屏试点：窄屏保持 600px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .rh { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .rh::before,
 .rh::after {
   content: '';

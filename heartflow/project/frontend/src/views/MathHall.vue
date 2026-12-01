@@ -419,6 +419,11 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-3xl);
 }
 
+/* 桌面宽屏试点：窄屏保持 560px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .math-hall { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .mh-title-row {
   display: flex;
   align-items: baseline;

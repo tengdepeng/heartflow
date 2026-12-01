@@ -638,6 +638,11 @@ function removeBreak(id: string) {
   color: var(--text-high);
 }
 
+/* 桌面宽屏试点：窄屏保持 520px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .wh { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* ---- 概览卡片 ---- */
 .overview-cards {
   display: flex;

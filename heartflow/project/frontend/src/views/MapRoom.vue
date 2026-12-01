@@ -429,6 +429,11 @@ onBeforeUnmount(() => {
   position: relative;
   z-index: var(--hf-z-raised);
 }
+
+/* 桌面宽屏试点：窄屏保持 560px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .mr { max-width: var(--hf-content-width-wide, 860px); }
+}
 .mr-ambient {
   position: fixed;
   inset: 0;
