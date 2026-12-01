@@ -48,6 +48,7 @@
       <!-- 未命中 -->
       <div v-if="form && combinedResolutions.length === 0" class="mc-empty">
         未命中词库。若输入为罗马化转写（如 IAST 梵语、拉丁字母），请在上方「语言提示」中显式指定语言。
+        <button type="button" class="mc-pending-save" @click="saveCurrentAsPending">存为待考语料</button>
       </div>
 
       <!-- 解析结果 -->
@@ -153,6 +154,27 @@
               </span>
             </div>
             <div class="mc-vocab-time">{{ formatSavedAt(entry.savedAt) }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 待考语料：未命中输入的本地沉淀，可回看 / 转规则 / 删除 -->
+      <div v-if="pending.length" class="mc-pending">
+        <div class="mc-vocab-head">
+          <span class="mc-vocab-title">待考语料</span>
+          <span class="mc-vocab-count">{{ pending.length }}</span>
+        </div>
+        <div class="mc-pending-hint">未命中的输入已存本地；补齐引用形与词根后可转为自定义规则。</div>
+        <div v-for="e in pending" :key="e.id" class="mc-pending-item">
+          <div class="mc-pending-form">{{ e.form }}</div>
+          <div class="mc-pending-meta">
+            <span class="mc-lang">{{ e.hint ? langLabel(e.hint) : '未指定语言' }}</span>
+            <span v-if="e.resolved" class="mc-pending-tag">已转规则</span>
+            <span class="mc-vocab-time">{{ formatSavedAt(e.savedAt) }}</span>
+          </div>
+          <div class="mc-pending-actions">
+            <button type="button" class="mc-vocab-mini" @click="pendingToRule(e)">转规则</button>
+            <button type="button" class="mc-vocab-del" @click="removePendingById(e.id)">删除</button>
           </div>
         </div>
       </div>
@@ -300,6 +322,13 @@ import {
   removeVocabEntry,
   type MorphVocabEntry,
 } from '../modules/morphology-vocab'
+import {
+  getPending,
+  addPending,
+  removePending,
+  markPendingResolved,
+  type MorphPendingEntry,
+} from '../modules/morphology-pending'
 import {
   getOverrides,
   addOverride,
@@ -474,6 +503,35 @@ function removeOverrideById(id: string) {
   removeOverride(id)
   overrides.value = getOverrides()
   overrideVersion.value++
+}
+
+// ---- 待考语料（未命中输入沉淀）：回看 / 转规则预填 / 删除 ----
+const pending = ref<MorphPendingEntry[]>(getPending())
+
+function refreshPending() {
+  pending.value = getPending()
+}
+
+function saveCurrentAsPending() {
+  if (!form.value) return
+  addPending(form.value, hint.value || undefined)
+  refreshPending()
+}
+
+/** 转规则：把待考输入预填进规则草稿，用户补齐 citation/lemma 后走现有 submitOverride */
+function pendingToRule(entry: MorphPendingEntry) {
+  draft.value.form = entry.form
+  draft.value.language = (entry.hint === 'sanskrit' ? 'sanskrit' : 'greek') as MorphOverrideLanguage
+  resetDraftEnums()
+  markPendingResolved(entry.id)
+  refreshPending()
+  // 滚动到规则录入区，提示用户补齐引用形/词根
+  document.querySelector('.mc-rules')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
+function removePendingById(id: string) {
+  removePending(id)
+  refreshPending()
 }
 
 // ---- 复习联动（DEFER：与三维 FSRS·磨耳朵联动）：生词本 → 经略阁 SM-2 ----
@@ -925,5 +983,65 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
+}
+
+/* 待考语料（未命中输入沉淀） */
+.mc-pending-save {
+  display: inline-block;
+  margin-top: var(--hf-s-sm);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--accent-text, #d4a574);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.mc-pending-save:hover { background: rgba(var(--accent-rgb), 0.15); }
+
+.mc-pending {
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
+  border-radius: var(--radius-lg, 16px);
+  padding: var(--hf-s-lg);
+  box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
+}
+.mc-pending-hint {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  line-height: 1.6;
+  margin-bottom: var(--hf-s-md);
+}
+.mc-pending-item {
+  border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
+  border-radius: var(--radius-md, 10px);
+  padding: var(--hf-s-md);
+  margin-bottom: var(--hf-s-xs);
+}
+.mc-pending-form {
+  font-size: var(--hf-f-lg);
+  font-weight: var(--hf-fw-semibold);
+  color: var(--text-bright, var(--text-primary));
+  word-break: break-all;
+}
+.mc-pending-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  flex-wrap: wrap;
+  margin-top: var(--hf-s-xs);
+}
+.mc-pending-tag {
+  font-size: var(--hf-f-micro);
+  color: var(--accent-text, #d4a574);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: var(--hf-r-pill);
+  padding: 0 var(--hf-s-sm);
+}
+.mc-pending-actions {
+  display: flex;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 </style>

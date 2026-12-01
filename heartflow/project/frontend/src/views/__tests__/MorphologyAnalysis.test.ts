@@ -84,6 +84,40 @@ describe('MorphologyAnalysis 视图', () => {
     expect(text).toContain('未命中词库')
   })
 
+  it('待考语料：未命中输入存为待考，转规则预填 form，删除后清空', async () => {
+    const wrapper = await mountView()
+    await typeForm(wrapper, 'zzzznewword')
+    // 未命中分支出现「存为待考语料」按钮
+    const saveBtn = wrapper.find('.mc-pending-save')
+    expect(saveBtn.exists()).toBe(true)
+    await saveBtn.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    const pendingText = wrapper.find('.mc-pending').text()
+    expect(pendingText).toContain('待考语料')
+    expect(pendingText).toContain('zzzznewword')
+    // 转规则：预填 draft.form（规则录入输入）
+    const toRule = wrapper.find('.mc-pending .mc-vocab-mini')
+    expect(toRule.text()).toBe('转规则')
+    await toRule.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    const formInput = wrapper.findAll('input').find(i => i.attributes('aria-label') === '自定义变形体')
+    expect((formInput!.element as HTMLInputElement).value).toBe('zzzznewword')
+    // 删除待考项 → 面板消失
+    const delPending = wrapper.find('.mc-pending .mc-vocab-del')
+    await delPending.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.mc-pending').exists()).toBe(false)
+  })
+
+  it('待考语料：命中输入不显示存为待考按钮', async () => {
+    const wrapper = await mountView()
+    await typeForm(wrapper, 'esti')
+    expect(wrapper.find('.mc-pending-save').exists()).toBe(false)
+  })
+
   it('生词本（Phase B）：解析后点击「加入生词本」，分段出现该条；删除后清空', async () => {
     const wrapper = await mountView()
     await typeForm(wrapper, 'esti')
