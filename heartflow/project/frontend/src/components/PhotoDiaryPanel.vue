@@ -725,10 +725,8 @@ import {
   todayKey,
   photoDiaryError,
   photoDiaryNotice,
-  clearPhotoDiaryMessages,
   PHOTO_FULL_DIM,
   PHOTO_MAX_PER_ENTRY,
-  PHOTO_THUMB_DIM,
   type PhotoEntry,
 } from '../modules/anchor/photo-diary'
 import { usePhotoDiaryBatch } from '../modules/anchor/use-photo-diary-batch'
@@ -738,6 +736,7 @@ import { usePhotoDiaryTransfer } from '../modules/anchor/use-photo-diary-transfe
 import { usePhotoDiaryAlbums } from '../modules/anchor/use-photo-diary-albums'
 import { usePhotoDiaryCalendar } from '../modules/anchor/use-photo-diary-calendar'
 import { usePhotoDiaryStorage } from '../modules/anchor/use-photo-diary-storage'
+import { usePhotoDiaryUpload } from '../modules/anchor/use-photo-diary-upload'
 import {
   isPhotoFilterEmpty,
   filterPhotoEntries,
@@ -751,7 +750,6 @@ import {
   type IPhotoSlide,
   type TPhotoSlideSource,
 } from '../modules/anchor/photo-diary-analytics'
-import { fileToDownscaledDataUrl } from '../utils/image'
 import { usePhotoMap, type PhotoMapPin } from '../modules/anchor/photo-map'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
@@ -786,11 +784,24 @@ diary.load()
 
 const date = ref(todayKey())
 const caption = ref('')
-const fileInput = ref<HTMLInputElement | null>(null)
 const importInput = ref<HTMLInputElement | null>(null)
-const pendingFiles = ref<File[]>([])
-const uploading = ref(false)
 const localError = ref<string | null>(null)
+
+// ---- 上传簇（选文件 → 本地压缩 → 落盘，composable）----
+const {
+  fileInput,
+  pendingFiles,
+  uploading,
+  remaining,
+  onFiles,
+  confirmUpload,
+} = usePhotoDiaryUpload({
+  diary,
+  getDate: () => date.value,
+  getCaption: () => caption.value,
+  clearCaption: () => { caption.value = '' },
+  setError: (msg) => { localError.value = msg },
+})
 
 // ---- 备份导入 / 多格式导出（全部本地完成，不触云）----
 const {
@@ -883,7 +894,6 @@ function setDailyPickAt(d: string, i: number) {
 
 const photoCount = computed(() => diary.entries.value.reduce((s, e) => s + e.images.length, 0))
 const voiceCount = computed(() => diary.entries.value.filter(e => e.audio).length)
-const remaining = computed(() => PHOTO_MAX_PER_ENTRY - (diary.getByDate(date.value)?.images.length ?? 0))
 
 const sortedEntries = computed(() => [...diary.entries.value].sort((a, b) => b.date.localeCompare(a.date)))
 
@@ -1108,48 +1118,6 @@ const viewerAlbumName = computed(() => {
   if (!e || !e.albumId) return null
   return diary.albums.value.find(a => a.id === e.albumId)?.name ?? null
 })
-
-function onFiles(e: Event) {
-  const input = e.target as HTMLInputElement
-  if (input.files) pendingFiles.value = Array.from(input.files)
-  localError.value = null
-  clearPhotoDiaryMessages()
-}
-
-async function confirmUpload() {
-  if (pendingFiles.value.length === 0) return
-  uploading.value = true
-  localError.value = null
-  clearPhotoDiaryMessages()
-
-  // 先按剩余额度裁掉多余的，避免白做 canvas 压缩
-  const room = Math.max(0, remaining.value)
-  const picked = pendingFiles.value.slice(0, room)
-  if (picked.length < pendingFiles.value.length) {
-    localError.value = `单日上限 ${PHOTO_MAX_PER_ENTRY} 张，本日还可放 ${room} 张，多余已忽略`
-  }
-
-  const fulls: string[] = []
-  const thumbs: string[] = []
-  let skipped = 0
-  for (const f of picked) {
-    try {
-      // 展示图 + 缩略图，均本地 canvas 完成
-      fulls.push(await fileToDownscaledDataUrl(f, PHOTO_FULL_DIM, 0.82))
-      thumbs.push(await fileToDownscaledDataUrl(f, PHOTO_THUMB_DIM, 0.72))
-    } catch {
-      skipped++
-    }
-  }
-  if (fulls.length > 0) {
-    diary.addImages(date.value, fulls, caption.value.trim() || undefined, thumbs)
-  }
-  if (skipped > 0) localError.value = `${skipped} 张图片无法读取，已跳过`
-  pendingFiles.value = []
-  caption.value = ''
-  uploading.value = false
-  if (fileInput.value) fileInput.value.value = ''
-}
 
 // 卸载兜底：录音进行中离开组件时，计时器本会一直跑到页面关闭。
 // 录音函数自身在 stopRecTimer 之外（用户主动停止）已覆盖，此处只补组件级清理。
