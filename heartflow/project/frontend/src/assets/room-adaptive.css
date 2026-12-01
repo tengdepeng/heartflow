@@ -21,6 +21,9 @@
    调大前须真机截图对比，勿一刀切。 */
 :root {
   --hf-content-width: 600px;
+  /* 桌面宽屏试点：最窄四房（body/roots/unfinished/dream-nook）根容器在 >=1024px 用此宽度。
+     默认 860px 与既有谱系一致；窄屏各房仍用自身原值，零行为变化。可全局覆盖。 */
+  --hf-content-width-wide: 860px;
 }
 
 /* ---- 1. 自适应卡片网格：随窗口宽度自动增减列数 ----

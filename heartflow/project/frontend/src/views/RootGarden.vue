@@ -481,6 +481,11 @@ const decayReport = computed(() => {
   background: transparent;
   position: relative;
 }
+
+/* 桌面宽屏试点：窄屏保持 520px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .root { max-width: var(--hf-content-width-wide, 860px); }
+}
   .root :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .root::before,
 .root::after {

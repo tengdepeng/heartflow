@@ -280,6 +280,11 @@ function importDreams(e: Event) {
   color: var(--text-high);
 }
 
+/* 桌面宽屏试点：窄屏保持 520px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .dn { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* 环境光晕 */
 .dn::before,
 .dn::after {

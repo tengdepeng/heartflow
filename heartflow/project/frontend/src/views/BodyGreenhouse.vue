@@ -1000,6 +1000,11 @@ const recentLogs = computed(() =>
   color: var(--amber-text);
 }
 
+/* 桌面宽屏试点：窄屏保持 500px 原值，仅宽屏放宽 */
+@media (min-width: 1024px) {
+  .greenhouse { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .greenhouse :deep(.room-layout) {
   position: relative;
   z-index: var(--hf-z-raised);
