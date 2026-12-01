@@ -424,19 +424,29 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { storage } from '../engine/storage'
 import { useHealth } from '../resonance/bridges/health'
 import { useEmotion } from '../resonance/bridges/emotion'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META, sleepSamplesFromLogs } from '../modules/body'
-import type { MedicationItemInput, MedicationDoseInput, SideEffectInput, BodyFactorEntry, BodySelfRating, FastingPresetKey } from '../modules/body'
+import { useHealthDashboard, useBodyGreenhouse } from '../modules/body'
 import { getAllSessions } from '../modules/timer'
 import { EMOTION_VALENCE } from '../modules/emotion'
-import { getLocalDateKey } from '../utils/time'
 import { useNotificationEngine } from '../modules/touchpoints/notification-engine'
+import { useBgGuide } from '../modules/body/use-bg-guide'
+import { useBgDashboard } from '../modules/body/use-bg-dashboard'
+import { useBgRecovery } from '../modules/body/use-bg-recovery'
+import { useBgFactors } from '../modules/body/use-bg-factors'
+import { useBgPerception } from '../modules/body/use-bg-perception'
+import { useBgEntryForms } from '../modules/body/use-bg-entry-forms'
+import { useBgSleepVisual } from '../modules/body/use-bg-sleep-visual'
+import { useBgExerciseVisual } from '../modules/body/use-bg-exercise-visual'
+import { useBgMealVisual } from '../modules/body/use-bg-meal-visual'
+import { useBgCycleVisual } from '../modules/body/use-bg-cycle-visual'
+import { useBgEffects } from '../modules/body/use-bg-effects'
+import { useBgRecentLogs } from '../modules/body/use-bg-recent-logs'
 import BodyRingsPanel from '../components/BodyRingsPanel.vue'
 import NutritionPanel from '../components/NutritionPanel.vue'
 import MealNutritionPanel from '../components/MealNutritionPanel.vue'
@@ -459,521 +469,78 @@ import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 
-// ---- F7 呼吸跟随引导：纯 CSS 动画，可关闭，尊重减弱动效 ----
-const breathGuideVisible = ref(storage.getKV<boolean>('hf:greenhouse_guide', true))
-watch(breathGuideVisible, (v) => storage.setKV('hf:greenhouse_guide', v))
+const { breathGuideVisible } = useBgGuide(storage)
 
-// ---- 健康仪表盘模块集成 ----
 const healthDashboard = useHealthDashboard()
-
-const dashboardSummary = computed(() => {
-  const d = healthDashboard.dashboard.value
-  return {
-    overallScore: d.overallScore,
-    achievementRate: d.achievementRate,
-    greenhouseHealth: d.greenhouseHealth,
-    streak: d.streak,
-    activeGoals: d.activeGoals.length,
-  }
-})
+const {
+  dashboardSummary,
+  showBodyEmotionLink,
+  goEmotionGarden: _goEmotionGarden,
+} = useBgDashboard(healthDashboard)
+function goEmotionGarden() { _goEmotionGarden(navigateToRoom) }
 
 const health = useHealth()
-const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl, medicationItems, medicationDoses, sideEffectLogs, restingHrRecords, fastingSessions } = health
-// 用药 / 补剂（INCR-591）：面板以空数组兜底，避免旧数据/桩环境缺字段时渲染异常
-const medItems = computed(() => medicationItems?.value ?? [])
-const medDoses = computed(() => medicationDoses?.value ?? [])
-const medSideEffects = computed(() => sideEffectLogs?.value ?? [])
+const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl } = health
+const cycleRecord = computed(() => health.cycleData.value)
+const { medItems, medDoses, medSideEffects } = {
+  medItems: computed(() => health.medicationItems?.value ?? []),
+  medDoses: computed(() => health.medicationDoses?.value ?? []),
+  medSideEffects: computed(() => health.sideEffectLogs?.value ?? []),
+}
+const {
+  sleepSamples, restingRecords, onLogRestingHr, onRemoveRestingHr,
+  fastingList, onStartFasting, onEndFasting, onUpdateFastingReflection, onRemoveFastingSession,
+} = useBgRecovery(health, {
+  bodyLogs: logs,
+  restingHrRecords: health.restingHrRecords,
+  fastingSessions: health.fastingSessions,
+})
 
-// ---- 恢复分（INCR-587）：睡眠样本由身体日志映射，静息心率来自本机打卡 ----
-const sleepSamples = computed(() => sleepSamplesFromLogs(logs?.value ?? []))
-const restingRecords = computed(() => restingHrRecords?.value ?? [])
-function onLogRestingHr(payload: { bpm: number; hrv?: number }) {
-  health.logRestingHr?.(payload)
-}
-function onRemoveRestingHr(id: string) {
-  health.removeRestingHr?.(id)
-}
-
-// ---- 禁食追踪（INCR-589）：窗口预设 + 计时 + Journal，计时中不弹窗不推送 ----
-const fastingList = computed(() => fastingSessions?.value ?? [])
-function onStartFasting(payload: { presetKey: FastingPresetKey; plannedHours: number }) {
-  health.startFasting?.(payload)
-}
-function onEndFasting(payload: { id: string; reflection?: string }) {
-  health.endFasting?.(payload.id, payload.reflection)
-}
-function onUpdateFastingReflection(payload: { id: string; reflection: string }) {
-  health.updateFastingReflection?.(payload.id, payload.reflection)
-}
-function onRemoveFastingSession(id: string) {
-  health.removeFastingSession?.(id)
-}
-
-// ---- 补水追踪（INCR-590：复用 greenhouse 的 water 指标链路） ----
 const greenhouse = useBodyGreenhouse()
 const bodyMetrics = greenhouse.metrics
-
-// ---- 跨域因素关联（INCR-595）：只读桥接 body / emotion / timer，按本地日键聚合 ----
-// 情绪经共振桥 useEmotion 取数（避免 body → emotion 形成循环依赖），专注经 timer 模块只读。
 const emotionBridge = useEmotion()
-
-function clampSelfScore(v: number): number {
-  return Math.max(0, Math.min(100, Number.isFinite(v) ? v : 0))
-}
-
-/** 各因素按记录时间的原始条目（睡眠/运动/饮水/专注/情绪），交由纯函数引擎按日聚合 */
-const factorEntries = computed<BodyFactorEntry[]>(() => {
-  const out: BodyFactorEntry[] = []
-  // 睡眠 / 运动：身体日志
-  for (const l of logs?.value ?? []) {
-    if (l.type === 'sleep') {
-      const hours = Number(l.value?.hours)
-      if (Number.isFinite(hours) && hours > 0) out.push({ factor: 'sleep', at: l.at, amount: Math.round(hours * 60) })
-    } else if (l.type === 'exercise') {
-      const min = Number(l.value?.minutes)
-      if (Number.isFinite(min) && min > 0) out.push({ factor: 'exercise', at: l.at, amount: min })
-    }
-  }
-  // 饮水：water 指标
-  for (const m of bodyMetrics?.value ?? []) {
-    if (m.type === 'water') {
-      const ml = Number(m.value)
-      if (Number.isFinite(ml) && ml > 0) out.push({ factor: 'water', at: m.timestamp, amount: ml })
-    }
-  }
-  // 专注：计时器已完成会话
-  for (const s of getAllSessions()) {
-    if (s.status !== 'completed' || !s.completedAt) continue
-    const min = Math.round((s.elapsed || 0) / 60000)
-    if (min > 0) out.push({ factor: 'focus', at: s.completedAt, amount: min })
-  }
-  // 情绪：情绪花房记录（价态）
-  for (const r of emotionBridge.records?.value ?? []) {
-    out.push({ factor: 'emotion', at: r.createdAt, amount: EMOTION_VALENCE[r.type] ?? 0 })
-  }
-  return out
-})
-
-/** 当日身体自评 0-100：由当天「精力」(1-5→×20) 与「心情」(0-10→×10) 指标归一化后取均值 */
-const bodyRatings = computed<BodySelfRating[]>(() => {
-  const byDay = new Map<string, number[]>()
-  for (const m of bodyMetrics?.value ?? []) {
-    let score: number | null = null
-    if (m.type === 'energy') score = clampSelfScore(m.value * 20)
-    else if (m.type === 'mood') score = clampSelfScore(m.value * 10)
-    if (score === null || !m.date) continue
-    const arr = byDay.get(m.date) ?? []
-    arr.push(score)
-    byDay.set(m.date, arr)
-  }
-  const out: BodySelfRating[] = []
-  for (const [date, arr] of byDay) {
-    out.push({ date, score: Math.round((arr.reduce((s, x) => s + x, 0) / arr.length) * 10) / 10 })
-  }
-  return out
-})
-
-// 蓝图13:1106 身体温室↔情绪花房 互指：身体疲惫（温室健康<60% 或连续记录中断）时，
-// 以非侵入的温和卡片引向情绪花房，不评判、不催促。
-const showBodyEmotionLink = computed(
-  () => dashboardSummary.value.greenhouseHealth < 60 || dashboardSummary.value.streak === 0,
+const { factorEntries, bodyRatings } = useBgFactors(
+  logs, bodyMetrics, emotionBridge, () => getAllSessions(), EMOTION_VALENCE,
 )
-function goEmotionGarden() { navigateToRoom('garden') }
 
-// ---- P2 感知层：环境感知健康洞察 ----
 const perceptionStore = usePerceptionStore()
 const perceptionEnv = computed(() => perceptionStore.environment)
+const { healthTrendHint, timeOfDayHint, hasPerceptionContext } = useBgPerception(perceptionEnv)
 
-/** 感知层健康趋势摘要（脱敏） */
-const healthTrendHint = computed(() => {
-  const hs = perceptionEnv.value.healthSummary
-  if (!hs || !hs.lastSynced) return null
-  const parts: string[] = []
-  if (hs.stepsTrend === 'more') parts.push('今日步数多于昨日')
-  else if (hs.stepsTrend === 'less') parts.push('今日步数少于昨日')
-  if (hs.sleepTrend === 'longer') parts.push('睡眠时间比昨日长')
-  else if (hs.sleepTrend === 'shorter') parts.push('睡眠时间比昨日短')
-  if (hs.heartRateTrend === 'lower') parts.push('心率趋于平稳')
-  else if (hs.heartRateTrend === 'higher') parts.push('心率略有升高')
-  if (parts.length === 0) return null
-  return parts.join('；')
-})
-
-/** 感知层时段上下文 */
-const timeOfDayHint = computed(() => {
-  const tod = perceptionEnv.value.timeOfDay
-  switch (tod) {
-    case 'morning': return '晨间是身体苏醒的黄金时间，一杯温水 + 轻柔拉伸'
-    case 'afternoon': return '午后血糖波动，短暂散步有助于恢复精力'
-    case 'evening': return '晚间运动应安排在睡前2小时以上'
-    case 'night': return '深夜了，身体需要安静下来准备入睡'
-    default: return null
-  }
-})
-
-/** 是否有感知数据可展示 */
-const hasPerceptionContext = computed(() =>
-  healthTrendHint.value !== null || perceptionEnv.value.ambientLight !== null
-)
-function addLog(type: string, value: Record<string, any>) { health.addBodyLog(type as any, value) }
-
-const sleepForm = ref({ hours: 7 })
-// 可选分期录入（INCR-586）：留空则仅记录时长，保持存量行为不变
-const sleepStageOpen = ref(false)
-const sleepStageForm = ref({ light: 0, deep: 0, rem: 0, awake: 0, bedtime: '', wakeTime: '' })
-const stageMinutes = computed(() =>
-  (sleepStageForm.value.light || 0) + (sleepStageForm.value.deep || 0) +
-  (sleepStageForm.value.rem || 0) + (sleepStageForm.value.awake || 0),
-)
-const exerciseForm = ref({ minutes: 30, type: '' })
-const mealForm = ref({ note: '' })
-// 补水快速记录（INCR-590）：默认 250ml，另提供 200/300/500 一键档
-const waterForm = ref({ ml: 250 })
-const WATER_QUICK = [200, 300, 500] as const
-const showDetail = ref('')
-const cycleShowForm = ref(false)
-// ⚠️ 周期起始日按本地日历日（date input 的值即用户所在时区的日期）
-const cycleForm = ref({ start: getLocalDateKey(), duration: 5 })
-
-function logSleep() {
-  const hours = sleepForm.value.hours
-  if (!(hours > 0)) return
-  const f = sleepStageForm.value
-  const stages = { light: f.light || 0, deep: f.deep || 0, rem: f.rem || 0, awake: f.awake || 0 }
-  const total = stages.light + stages.deep + stages.rem + stages.awake
-  const payload: { hours: number; stages?: typeof stages; bedtime?: string; wakeTime?: string } = { hours }
-  if (total > 0) payload.stages = stages
-  if (f.bedtime) payload.bedtime = f.bedtime
-  if (f.wakeTime) payload.wakeTime = f.wakeTime
-  if (health.addSleepLog) health.addSleepLog(payload)
-  else addLog('sleep', payload)
-  sleepForm.value.hours = 7
-  sleepStageForm.value = { light: 0, deep: 0, rem: 0, awake: 0, bedtime: '', wakeTime: '' }
-}
-
-function onSetSleepGoal(minutes: number) { health.setSleepGoal?.(minutes) }
-function logExercise() {
-  if (exerciseForm.value.minutes > 0) { addLog('exercise', { minutes: exerciseForm.value.minutes, type: exerciseForm.value.type || '运动' }); exerciseForm.value.minutes = 30; exerciseForm.value.type = '' }
-}
-function logMeal() {
-  if (mealForm.value.note.trim()) { addLog('meal', { note: mealForm.value.note }); mealForm.value.note = '' }
-}
-function logWater() {
-  const ml = Number(waterForm.value.ml)
-  if (ml > 0) greenhouse.addMetric('water', Math.round(ml))
-}
-function quickWater(ml: number) {
-  greenhouse.addMetric('water', ml)
-}
-function onSetWaterGoal(ml: number) { health.setWaterGoal?.(ml) }
-
-// ---- 症状记录（INCR-592）：多选症状共用同一严重度，逐条落库 ----
-function onAddSymptoms(payload: { names: string[]; severity: number }) {
-  const names = Array.isArray(payload?.names) ? payload.names : []
-  for (const name of names) {
-    const n = typeof name === 'string' ? name.trim() : ''
-    if (!n) continue
-    if (health.addSymptomLog) health.addSymptomLog({ name: n, severity: payload.severity })
-    else addLog('symptom', { name: n, severity: payload.severity })
-  }
-}
-
-// ---- 用药 / 补剂（INCR-591）：条目 / 服药 / 副作用分离，提醒经殿堂触角 ----
 const notificationEngine = useNotificationEngine()
+const f = useBgEntryForms(health, greenhouse, notificationEngine)
+const {
+  sleepForm, sleepStageOpen, sleepStageForm, stageMinutes,
+  exerciseForm, mealForm, waterForm, WATER_QUICK, cycleShowForm, cycleForm,
+  logSleep, onSetSleepGoal, logExercise, logMeal, logWater, quickWater, onSetWaterGoal,
+  onAddSymptoms, onAddMedicationItem, onRemoveMedicationItem, onToggleMedicationItem,
+  onLogDose, onAddSideEffect, onSyncMedicationReminders, logCycle,
+} = f
+const showDetail = ref('')
 
-function onAddMedicationItem(payload: MedicationItemInput) {
-  health.addMedicationItem?.(payload)
-}
-function onRemoveMedicationItem(id: string) {
-  health.removeMedicationItem?.(id)
-}
-function onToggleMedicationItem(id: string) {
-  health.toggleMedicationItem?.(id)
-}
-function onLogDose(payload: { itemId: string; slot: string; skipped: boolean }) {
-  if (!payload?.itemId) return
-  const input: MedicationDoseInput = {
-    itemId: payload.itemId,
-    slot: payload.slot || undefined,
-    skipped: !!payload.skipped,
-  }
-  health.logMedicationDose?.(input)
-}
-function onAddSideEffect(payload: { names: string[]; severity: number; itemId?: string }) {
-  const names = Array.isArray(payload?.names) ? payload.names : []
-  for (const name of names) {
-    const n = typeof name === 'string' ? name.trim() : ''
-    if (!n) continue
-    const input: SideEffectInput = { name: n, severity: payload.severity, itemId: payload.itemId }
-    health.addSideEffectLog?.(input)
-  }
-}
-
-/** 用药提醒经殿堂触角（不弹窗）：尊重静默时段，逐条落入通知列表 */
-function onSyncMedicationReminders(slots: { itemId: string; name: string; slot: string }[]) {
-  if (!Array.isArray(slots) || slots.length === 0) return
-  if (notificationEngine.isInQuietHours()) return
-  for (const s of slots) {
-    notificationEngine.send('reminder', '用药提醒', `${s.name}${s.slot ? ' · ' + s.slot : ''} 到记录时间了`, {
-      icon: '💊',
-      channel: 'widget',
-      roomId: 'body-greenhouse',
-      metadata: { itemId: s.itemId, slot: s.slot },
-    })
-  }
-}
-
-const cycleRecord = computed(() => health.cycleData.value)
-function logCycle() {
-  const v = cycleForm.value; if (!v.start) return
-  health.logCycle(v.start, v.duration || 5)
-  cycleShowForm.value = false
-}
-
-const searchQuery = ref('')
-const filterType = ref('')
-
-// ---- 统计概览 ----
 const totalRecords = computed(() => logs.value.length)
 const thisWeekExercise = health.thisWeekExerciseMinutes
 
-// ---- 睡眠 ----
-const sleepAvg = computed(() => {
-  const v = sleepAvgNum.value; return v > 0 ? v.toFixed(1) : '--'
-})
-
-/** 睡眠柱状图：近7天，每天取平均值 */
-const sleepChartData = computed(() => {
-  const sleepLogs = logs.value.filter(l => l.type === 'sleep')
-  if (!sleepLogs.length) return []
-  const days: { label: string; dayLabel: string; hours: number; count: number }[] = []
-  const now = new Date()
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(now); d.setDate(now.getDate() - i)
-    // ⚠️ 分桶键按本地日历日；sleepLogs.at 是 UTC ISO 串，两侧都不可切前 10 位取 UTC 日。
-    const dateStr = getLocalDateKey(d)
-    const dayLogs = sleepLogs.filter(l => l.at && getLocalDateKey(new Date(l.at)) === dateStr)
-    const total = dayLogs.reduce((a, l) => a + (l.value.hours || 0), 0)
-    const avg = dayLogs.length > 0 ? total / dayLogs.length : 0
-    const dayLabels = ['日', '一', '二', '三', '四', '五', '六']
-    days.push({
-      label: dateStr,
-      dayLabel: dayLabels[d.getDay()],
-      hours: avg,
-      count: dayLogs.length,
-    })
-  }
-  return days
-})
-
-const sleepPlantIcon = computed(() => {
-  const a = sleepAvgNum.value; if (a <= 0) return '🌱'
-  if (a >= 7.5) return '🌳'; if (a >= 6) return '🌿'; return '🍂'
-})
-const sleepPlantStyle = computed(() => {
-  const a = sleepAvgNum.value
-  return { opacity: a <= 0 ? 0.75 : 0.75 + Math.min(a / 10, 0.25), filter: a > 0 && a < 5 ? 'saturate(0.5)' : 'none' }
-})
-
-// ---- 运动 ----
-const recentExercise = computed(() => logs.value.filter(l => l.type === 'exercise').slice(0, 30))
-const exerciseWeek = computed(() => recentExercise.value.reduce((a, l) => a + (l.value.minutes || 0), 0))
-
-/** 近4周运动趋势：按 ISO 周分组 */
-const exerciseChartData = computed(() => {
-  const exLogs = logs.value.filter(l => l.type === 'exercise')
-  if (!exLogs.length) return []
-  function getWeekNumber(d: Date): number {
-    const temp = new Date(d.valueOf())
-    const dayNum = (d.getDay() + 6) % 7
-    temp.setDate(temp.getDate() - dayNum + 3)
-    const firstThursday = temp.valueOf()
-    temp.setMonth(0, 1)
-    if (temp.getDay() !== 4) { temp.setMonth(0, 1 + ((4 - temp.getDay()) + 7) % 7) }
-    return 1 + Math.ceil((firstThursday - temp.valueOf()) / 604800000)
-  }
-  const now = new Date()
-  const currentWeek = getWeekNumber(now)
-  const currentYear = now.getFullYear()
-  const weeks: { weekKey: string; weekLabel: string; minutes: number }[] = []
-  for (let i = 3; i >= 0; i--) {
-    const targetWeek = currentWeek - i
-    const weekKey = `${currentYear}-W${String(targetWeek).padStart(2, '0')}`
-    const weekLogs = exLogs.filter(l => {
-      const d = new Date(l.at)
-      return getWeekNumber(d) === targetWeek && d.getFullYear() === currentYear
-    })
-    const total = weekLogs.reduce((a, l) => a + (l.value.minutes || 0), 0)
-    weeks.push({ weekKey, weekLabel: `W${targetWeek}`, minutes: total })
-  }
-  return weeks
-})
-
-const exercisePlantIcon = computed(() => {
-  const w = exerciseWeek.value
-  if (w >= 150) return '🌿'; if (w >= 60) return '🌱'; return '🪴'
-})
-const exercisePlantStyle = computed(() => ({ opacity: 0.75 + Math.min(exerciseWeek.value / 300, 0.25) }))
-
-// ---- 饮食 ----
-const mealLogs = computed(() => logs.value.filter(l => l.type === 'meal'))
-const mealCount = computed(() => mealLogs.value.length)
-
-/** 饮食类型分类 */
-function classifyMeal(note: string): 'healthy' | 'normal' | 'indulgent' {
-  const h = ['沙拉', '蔬菜', '水果', '鸡胸肉', '鱼', '全麦', '燕麦', '坚果', '牛油果', '藜麦', '羽衣甘蓝', '蛋白', '轻食', '水煮', '蒸', '清炒']
-  const ind = ['炸鸡', '汉堡', '披萨', '奶茶', '蛋糕', '烧烤', '火锅', '油炸', '薯条', '可乐', '冰淇淋', '巧克力', '辣条', '泡面', '外卖']
-  const lower = note.toLowerCase()
-  for (const kw of ind) { if (lower.includes(kw)) return 'indulgent' }
-  for (const kw of h) { if (lower.includes(kw)) return 'healthy' }
-  return 'normal'
-}
-
-const mealHealthyCount = computed(() => mealLogs.value.filter(l => classifyMeal(l.value.note || '') === 'healthy').length)
-const mealNormalCount = computed(() => mealLogs.value.filter(l => classifyMeal(l.value.note || '') === 'normal').length)
-const mealIndulgentCount = computed(() => mealLogs.value.filter(l => classifyMeal(l.value.note || '') === 'indulgent').length)
-
-const recentMeals = computed(() =>
-  mealLogs.value.slice(0, 5).map(l => ({ note: l.value.note || '', classify: classifyMeal(l.value.note || '') }))
+const { sleepAvg, sleepChartData, sleepPlantIcon, sleepPlantStyle } = useBgSleepVisual(logs, sleepAvgNum)
+const { exerciseWeek, exerciseChartData, exercisePlantIcon, exercisePlantStyle } = useBgExerciseVisual(logs)
+const {
+  mealLogs, mealCount, mealHealthyCount, mealNormalCount, mealIndulgentCount,
+  recentMeals, mealInsightText, mealPlantIcon, mealPlantStyle,
+} = useBgMealVisual(logs)
+const {
+  cyclePrediction, cycleFertile, cyclePhaseInfo, cycleDeviationText, cycleDisclaimer,
+  scoreClass, cyclePlantIcon, cyclePhase, cyclePlantStyle,
+  sortedCycleHistory, cycleIntervals, cycleEffect,
+} = useBgCycleVisual(cycleRecord)
+const { sleepEffect, exerciseEffect, mealEffect, connectionText } = useBgEffects(
+  sleepAvgNum, exerciseWeek, mealHealthyCount, mealCount,
 )
 
-const mealInsightText = computed(() => {
-  const h = mealHealthyCount.value; const ind = mealIndulgentCount.value; const total = mealCount.value
-  if (total === 0) return ''
-  const hPct = Math.round((h / total) * 100)
-  const indPct = Math.round((ind / total) * 100)
-  if (hPct >= 60) return '饮食结构以健康食材为主，继续保持'
-  if (indPct >= 50) return '放纵饮食占比较高，可以尝试加入更多蔬果'
-  if (hPct >= 30) return '饮食搭配比较均衡'
-  return '可以多记录一些健康饮食选择'
-})
-
-const mealPlantIcon = computed(() => {
-  const c = mealCount.value
-  if (c > 20) return '🌻'; if (c > 5) return '🌱'; return '🪴'
-})
-const mealPlantStyle = computed(() => ({ opacity: 0.75 + Math.min(mealCount.value / 40, 0.25) }))
-
-// ---- 周期 ----
-// 周期预测（INCR-593）：以本地日历日推算，纯函数引擎，非医疗口径
-const cycleStats = computed(() => learnCycleLength(cycleRecord.value.history))
-const cyclePrediction = computed(() => predictNextPeriod(cycleRecord.value.history, getLocalDateKey()))
-const cycleFertile = computed(() => cyclePrediction.value ? fertileWindow(cyclePrediction.value.predictedStart) : null)
-const cyclePhaseInfo = computed(() => cyclePhaseAt(getLocalDateKey(), cycleRecord.value.history, cycleStats.value))
-const cycleDeviationText = computed(() => cycleDeviation(cycleStats.value))
-const cycleDisclaimer = CYCLE_DISCLAIMER
-function scoreClass(s: number) {
-  return s >= 80 ? 'score-good' : s >= 60 ? 'score-info' : s >= 40 ? 'score-ok' : 'score-poor'
-}
-const lastCycleDuration = computed(() => {
-  const h = cycleRecord.value.history
-  if (!h.length) return cycleRecord.value.lastDuration || 5
-  const sorted = [...h].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
-  return sorted[sorted.length - 1].duration || 5
-})
-
-const cyclePlantIcon = computed(() => {
-  const info = cyclePhaseInfo.value
-  if (!info.hasData || info.phase === 'unknown') return '🌸'
-  if (info.phase === 'menstrual') return '🌺'
-  if (info.phase === 'ovulation') return '🌷'
-  return '🌸'
-})
-const cyclePhase = computed(() => {
-  const info = cyclePhaseInfo.value
-  if (!info.hasData || info.phase === 'unknown') return '待记录'
-  if (info.phase === 'menstrual') return `第${info.dayInCycle}/${lastCycleDuration.value}天`
-  return info.label
-})
-const cyclePlantStyle = computed(() => {
-  if (!cycleRecord.value.lastStart) return { opacity: 0.75 }
-  return { opacity: 0.75 }
-})
-
-const sortedCycleHistory = computed(() => {
-  return [...cycleRecord.value.history].sort((a, b) => new Date(b.start).getTime() - new Date(a.start).getTime())
-})
-
-const cycleIntervals = computed(() => {
-  const h = sortedCycleHistory.value
-  const intervals: number[] = []
-  for (let i = 0; i < h.length - 1; i++) {
-    const curr = new Date(h[i].start).getTime()
-    const next = new Date(h[i + 1].start).getTime()
-    const diff = Math.round((curr - next) / 86400000)
-    intervals.push(diff)
-  }
-  return intervals
-})
-
-const cycleEffect = computed(() => {
-  const s = cycleStats.value
-  if (s && s.sampleCount >= 2 && s.isRegular) return { text: '🌸 周期规律', color: '#34d399' }
-  return null
-})
-
-// ---- 植物关联分析 ----
-const sleepEffect = computed(() => {
-  const a = sleepAvgNum.value
-  if (a <= 0) return null
-  if (a < 5) return { text: '🍂 睡眠不足', color: '#c05050' }
-  if (a < 6.5) return { text: '🌿 需要更多休息', color: '#f0c040' }
-  return { text: '🌳 状态良好', color: '#34d399' }
-})
-const exerciseEffect = computed(() => {
-  const w = exerciseWeek.value
-  if (w < 30) return { text: '🪴 运动偏少', color: '#f0c040' }
-  if (w >= 150) return { text: '🌿 活力充沛', color: '#34d399' }
-  return null
-})
-const mealEffect = computed(() => {
-  const h = mealHealthyCount.value; const total = mealCount.value
-  if (total === 0) return null
-  const pct = Math.round((h / total) * 100)
-  if (pct >= 60) return { text: '🥗 饮食健康', color: '#34d399' }
-  if (pct <= 20 && total > 3) return { text: '🍕 偏重口味', color: '#f0c040' }
-  return null
-})
-
-const connectionText = computed(() => {
-  const parts: string[] = []
-  const s = sleepAvgNum.value; const e = exerciseWeek.value
-  const mHealthy = mealHealthyCount.value; const mTotal = mealCount.value
-  if (!isNaN(s) && s < 6 && e < 30) parts.push('睡眠不足可能影响了运动意愿')
-  if (!isNaN(s) && s < 5 && mTotal < 5) parts.push('睡眠和饮食都需要关注')
-  if (!isNaN(s) && s >= 7 && e >= 100) parts.push('睡眠充足，运动活跃——身体在良性循环')
-  if (!isNaN(s) && s >= 7 && mHealthy > 0 && mHealthy >= mTotal * 0.5) parts.push('良好睡眠 + 健康饮食，身体状态正在改善')
-  if (e >= 100 && mTotal > 0 && mHealthy >= mTotal * 0.4) parts.push('运动配合健康饮食，效果最佳')
-  if (!isNaN(s) && s >= 7 && e >= 150) parts.push('运动量达标且睡眠充足——这是理想的身体节奏')
-  if (e >= 60 && !isNaN(s) && s >= 6.5) parts.push('运动后睡眠质量有所提升，身心在正向循环')
-  if (mTotal > 0 && mHealthy >= mTotal * 0.6 && !isNaN(s) && s >= 7) parts.push('饮食和睡眠都很好，身体能量管理优秀')
-  return parts[0] || ''
-})
-
-// ---- 近期记录 ----
-const recentLogs = computed(() =>
-  logs.value
-    .filter(l => {
-      if (filterType.value && l.type !== filterType.value) return false
-      if (searchQuery.value) {
-        const q = searchQuery.value.toLowerCase()
-        if (l.type === 'sleep' && !String(l.value.hours).includes(q)) return false
-        if (l.type === 'exercise' && !(l.value.type || '').toLowerCase().includes(q) && !String(l.value.minutes).includes(q)) return false
-        if (l.type === 'meal' && !(l.value.note || '').toLowerCase().includes(q)) return false
-        if (l.type === 'symptom' && !(l.value.name || '').toLowerCase().includes(q)) return false
-      }
-      return true
-    })
-    .slice(0, 10).map(l => {
-      const d = new Date(l.at)
-      const time = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-      if (l.type === 'sleep') return { id: l.id, icon: '😴', text: `睡眠 ${l.value.hours}h`, time }
-      if (l.type === 'exercise') return { id: l.id, icon: '🏃', text: `${l.value.type || '运动'} ${l.value.minutes}分钟`, time }
-      if (l.type === 'symptom') return { id: l.id, icon: '🩺', text: `症状 ${l.value.name} · ${SYMPTOM_SEVERITY_META[(l.value.severity ?? 0) as 0 | 1 | 2 | 3]?.label ?? ''}`, time }
-      return { id: l.id, icon: '🍽', text: l.value.note, time }
-    })
-)
+const searchQuery = ref('')
+const filterType = ref('')
+const { recentLogs } = useBgRecentLogs(logs, searchQuery, filterType)
 </script>
+
 
 <style scoped>
 /* ===== 深夜食堂 · 暖琥珀主题 ===== */
