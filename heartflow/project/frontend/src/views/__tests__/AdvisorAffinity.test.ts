@@ -295,4 +295,15 @@ it('空态不渲染任何写控件', async () => {
   expect(wrapper.find('[data-test="ritual"]').exists()).toBe(false)
   expect(wrapper.find('[data-test="note-input"]').exists()).toBe(false)
 })
+
+it('桌面宽屏令牌块须在 .af 基础宽度块之后（否则被同特异性覆盖）', () => {
+  // 用源码顺序断言：@media(min-width:1024px){.af{...wide}} 必须晚于 .af{...content-width}
+  const { readFileSync } = require('node:fs') as typeof import('node:fs')
+  const src = readFileSync('src/views/AdvisorAffinity.vue', 'utf8')
+  const wideAt = src.indexOf('@media (min-width: 1024px)')
+  const baseAt = src.indexOf('max-width: var(--hf-content-width, 600px)')
+  expect(wideAt).toBeGreaterThan(-1)
+  expect(baseAt).toBeGreaterThan(-1)
+  expect(wideAt).toBeGreaterThan(baseAt)
+})
 })
