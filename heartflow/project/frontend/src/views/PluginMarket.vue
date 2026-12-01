@@ -423,15 +423,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { usePlugin } from '../resonance/bridges/plugin'
-import type { PluginTier } from '../modules/plugin/types'
+import { onMounted, onUnmounted } from 'vue'
 import type { SandboxTier } from '../modules/plugin/sandbox/types'
-import type { MarketplaceEntry, PluginCategoryId } from '../modules/plugin/plugin-registry'
-import type { MarketplaceUpdate } from '../resonance/bridges/plugin'
-import type { PluginDependency } from '../modules/plugin/plugin-marketplace'
-import type { CapabilityApiDocs } from '../modules/plugin/capability-docs'
+import { usePlugin } from '../resonance/bridges/plugin'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { usePmDocs } from '../modules/plugin/use-pm-docs'
+import { usePmSandbox } from '../modules/plugin/use-pm-sandbox'
+import { usePmMarket } from '../modules/plugin/use-pm-market'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 
@@ -439,266 +437,29 @@ const { entranceRef, entranceClass } = useViewEntrance()
 const pluginBridge = usePlugin()
 const { plugins } = pluginBridge
 
+// ---- view logic clusters (modules/plugin/use-pm-*.ts) ----
+const {
+  capabilityDocs, docsCollapsed, refreshDocs,
+  sandboxTierLabel, limitText, permissionLabel,
+} = usePmDocs(pluginBridge)
+const {
+  sandboxSnapshot, refreshSandbox, startGuard, stopGuard, tierLabelMX, sandboxRatio,
+} = usePmSandbox(pluginBridge, plugins, refreshDocs)
+const {
+  catalogTotal, categories, searchQuery, selectedCategory, availablePlugins,
+  formatDownload, isInstalled, updates, updateCount,
+  depsOf, depName,
+  install, togglePlugin, updatePlugin, updateAll, uninstall, tierLabel,
+} = usePmMarket(pluginBridge, { refreshSandbox, refreshDocs })
+
 onMounted(() => {
   pluginBridge.init()
   startGuard()
 })
 
-// ---- 能力 API 文档（从真实常量派生的开发指南数据源） ----
-const capabilityDocs = ref<CapabilityApiDocs>(pluginBridge.capabilityDocs())
-
-/** 文档区块折叠开关 */
-const docsCollapsed = ref(false)
-
-/** 刷新文档（能力启用/授权状态变化后实时更新「可用能力」） */
-function refreshDocs() {
-  capabilityDocs.value = pluginBridge.capabilityDocs()
-}
-
-/** 沙箱等级中文名 */
-function sandboxTierLabel(tier: string): string {
-  const map: Record<string, string> = { L0: '只读', L1: '受限', L2: '完全' }
-  return map[tier] ?? tier
-}
-
-/** 资源限制可读化（取内存上限） */
-function limitText(limit: { maxMemoryMB: number; maxAPICallsPerMinute: number }): string {
-  return `${limit.maxMemoryMB} MB · ${limit.maxAPICallsPerMinute} 次/分`
-}
-
-/** 能力所需权限的权限中文名 */
-function permissionLabel(perm: string): string {
-  const m: Record<string, string> = {
-    'read:current': '读当前上下文',
-    'read:history': '读历史',
-    'write:data': '写数据',
-    'export:data': '导出',
-    network: '网络',
-    filesystem: '文件系统',
-    read_sessions: '读会话',
-    read_notes: '读笔记',
-  }
-  return m[perm] ?? perm
-}
-
-// ---- 沙箱运行状态 ----
-
-/** 沙箱运行时快照（ref，随守卫轮询刷新；读 bridge 暴露的实时状态） */
-const sandboxSnapshot = ref(pluginBridge.sandboxRuntime.snapshot())
-
-/** 守卫与刷新轮询 */
-let sandboxTimer: ReturnType<typeof setInterval> | null = null
-
-function refreshSandbox() {
-  sandboxSnapshot.value = pluginBridge.sandboxRuntime.snapshot()
-}
-
-function startGuard() {
-  pluginBridge.sandboxRuntime.startGuard()
-
-  // 同步已启用插件 → 沙箱（核心插件默认启用，立即纳入守卫）
-  for (const p of plugins.value) {
-    if (p.enabled) {
-      pluginBridge.sandboxRuntime.enable(p.id)
-    }
-  }
-
-  // 定时刷新快照，感知守卫检查/资源计数/挂钩变化
-  if (!sandboxTimer) {
-    sandboxTimer = setInterval(refreshSandbox, 3000)
-  }
-  refreshSandbox()
-  refreshDocs()
-}
-
 onUnmounted(() => {
-  if (sandboxTimer) {
-    clearInterval(sandboxTimer)
-    sandboxTimer = null
-  }
+  stopGuard()
 })
-
-/** 沙箱等级中文名 */
-const SANDBOX_TIER_LABEL: Record<SandboxTier, string> = { L2: '完全沙箱', L1: '受限沙箱', L0: '只读沙箱' }
-function tierLabelMX(t: SandboxTier): string {
-  return SANDBOX_TIER_LABEL[t] ?? t
-}
-
-/** 某等级沙箱占比（0-100） */
-function sandboxRatio(t: SandboxTier): number {
-  const total = sandboxSnapshot.value.totalSandboxes
-  if (total === 0) return 0
-  return Math.round((sandboxSnapshot.value.tierDistribution[t] / total) * 100)
-}
-
-// ---- 市场源注册表 ----
-const marketplace = pluginBridge.marketplace
-
-/** 市场可选插件总数（真实统计） */
-const catalogTotal = computed(() => marketplace.count())
-
-/** 市场分类（含计数，真实统计） */
-const categories = computed(() => marketplace.getCategories())
-
-/** 搜索关键词 */
-const searchQuery = ref('')
-
-/** 当前选中分类（null = 全部） */
-const selectedCategory = ref<PluginCategoryId | null>(null)
-
-/** 可安装插件（经关键词搜索 + 分类筛选后的市场条目） */
-const availablePlugins = computed<MarketplaceEntry[]>(() => {
-  const kw = searchQuery.value.trim().toLowerCase()
-  const matchIds = kw ? new Set(marketplace.search(searchQuery.value).map(m => m.meta.id)) : null
-  return marketplace.getAll().filter(e => {
-    const m = e.manifest
-    if (selectedCategory.value && m.meta.category !== selectedCategory.value) return false
-    if (matchIds && !matchIds.has(m.meta.id)) return false
-    return true
-  })
-})
-
-/** 下载量格式化（千/万可读化） */
-function formatDownload(n: number): string {
-  if (n >= 10000) return `${(n / 10000).toFixed(1)}w`
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
-  return String(n)
-}
-
-function isInstalled(id: string): boolean {
-  return plugins.value.some(p => p.manifest.meta.id === id)
-}
-
-/** 可用更新（已安装但版本落后于市场目录） */
-const updates = computed(() => marketplace.listUpdates())
-
-/** 可用更新数 */
-const updateCount = computed(() => updates.value.length)
-
-/** 插件声明的依赖列表 */
-function depsOf(entry: MarketplaceEntry): PluginDependency[] {
-  return entry.dependencies ?? []
-}
-
-/** 尚未安装的必选依赖（可选依赖不阻断安装） */
-function missingDeps(entry: MarketplaceEntry): PluginDependency[] {
-  return depsOf(entry).filter(d => !isInstalled(d.pluginId) && !d.optional)
-}
-
-/** 依赖中文名（市场注册表查名） */
-function depName(id: string): string {
-  const entry = marketplace.getAll().find(e => e.manifest.meta.id === id)
-  return entry?.manifest.meta.name ?? id
-}
-
-/** 安装反馈动画 */
-function animateInstalled(pluginId: string) {
-  const card = document.querySelector(`[data-plugin-id="${pluginId}"]`)
-  if (card) {
-    card.classList.add('installed-anim')
-    setTimeout(() => card.classList.remove('installed-anim'), 600)
-  }
-}
-
-/** 安装插件：先按依赖解析安装未安装的依赖，存在缺失/冲突/循环时中止 */
-function install(entry: MarketplaceEntry) {
-  const id = entry.manifest.meta.id
-  const resolution = marketplace.resolveDependencies(id)
-  const missing = missingDeps(entry)
-
-  if (!resolution.resolved || missing.length > 0) {
-    const reasons: string[] = []
-    if (missing.length) {
-      reasons.push(`缺失依赖：${missing.map(d => `${depName(d.pluginId)} ${d.minVersion}`).join('、')}`)
-    }
-    if (resolution.conflicts.length) reasons.push('存在依赖版本冲突')
-    if (resolution.cycles.length) reasons.push('存在循环依赖')
-    alert(`无法安装「${entry.manifest.meta.name}」：\n` + (reasons.join('\n') || '依赖解析失败'))
-    return
-  }
-
-  // 待安装项 = 解析出的安装顺序中尚未安装者（依赖优先）
-  const toInstall = resolution.installOrder.filter(p => !isInstalled(p))
-  if (toInstall.length > 1) {
-    const plan = toInstall.map(p => {
-      const isSelf = p === id
-      return ` · ${depName(p)}${isSelf ? '（本次安装）' : ''}`
-    }).join('\n')
-    if (!confirm(`将按顺序安装依赖并安装「${entry.manifest.meta.name}」：\n${plan}\n\n是否继续？`)) return
-  }
-
-  for (const pid of toInstall) {
-    const e = marketplace.getAll().find(item => item.manifest.meta.id === pid)
-    if (!e) continue
-    if (!pluginBridge.installPlugin(e.manifest)) {
-      alert(`安装失败：${depName(pid)}`)
-      return
-    }
-    // 接线：为新增插件创建沙箱环境
-    pluginBridge.sandboxRuntime.install(e.manifest)
-  }
-  refreshSandbox()
-  animateInstalled(id)
-}
-
-/** 启用/禁用插件，并同步沙箱环境 */
-function togglePlugin(p: { manifest: { meta: { id: string } }; enabled: boolean }) {
-  pluginBridge.toggle(p.manifest.meta.id)
-  if (p.enabled) {
-    pluginBridge.sandboxRuntime.disable(p.manifest.meta.id)
-  } else {
-    pluginBridge.sandboxRuntime.enable(p.manifest.meta.id)
-  }
-  refreshSandbox()
-  refreshDocs()
-}
-
-/** 安装单个更新 */
-function updatePlugin(u: MarketplaceUpdate) {
-  const entry = marketplace.getAll().find(e => e.manifest.meta.id === u.pluginId)
-  if (!entry) return
-  if (pluginBridge.installPlugin(entry.manifest)) {
-    pluginBridge.sandboxRuntime.enable(u.pluginId)
-    refreshSandbox()
-    animateInstalled(u.pluginId)
-  }
-}
-
-/** 全部更新 */
-function updateAll() {
-  const n = updates.value.length
-  if (n === 0) return
-  if (!confirm(`将安装 ${n} 个可用更新，是否继续？`)) return
-  let ok = 0
-  for (const u of updates.value) {
-    const entry = marketplace.getAll().find(e => e.manifest.meta.id === u.pluginId)
-    if (entry && pluginBridge.installPlugin(entry.manifest)) {
-      pluginBridge.sandboxRuntime.enable(u.pluginId)
-      ok++
-    }
-  }
-  refreshSandbox()
-  if (ok > 0) {
-    alert(`已更新 ${ok} 个插件`)
-  }
-}
-
-function uninstall(id: string) {
-  if (confirm('确定要卸载此插件吗？卸载后数据不受影响。')) {
-    pluginBridge.uninstallPlugin(id)
-    pluginBridge.sandboxRuntime.uninstall(id)
-    refreshSandbox()
-  }
-}
-
-function tierLabel(t: PluginTier): string {
-  const map: Record<PluginTier, string> = {
-    official: '官方',
-    community: '社区',
-    experimental: '实验',
-  }
-  return map[t] ?? t
-}
 </script>
 
 <style scoped>
