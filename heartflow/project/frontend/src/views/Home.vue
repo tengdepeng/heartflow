@@ -142,6 +142,7 @@ import { useRoomNavigation, navigateToRoom } from '../composables/useRoomNavigat
 import { createGestureDispatcher } from '../modules/gesture/dispatcher'
 import { createCoreGestureActionMap } from '../modules/gesture/actionMap'
 import type { useAstrolabe } from '../modules/astrolabe'
+import { getTodayCard, invalidateDashboard } from '../engine/dashboard'
 
 import JadeBead from '../components/JadeBead.vue'
 import TimerControls from '../components/TimerControls.vue'
@@ -332,7 +333,11 @@ const latestEmotion = computed(() => emotion.records.value[0])
 const pendingAnchors = computed(() => anchor.todayAnchors.value.filter(item => !item.done))
 const totalFocusMinutes = computed(() => {
   trackStorage()
-  // ⚠️ 今日专注按本地日历日；completedAt 是 UTC ISO 串，用 startsWith 前缀匹配会漏掉凌晨记录。
+  // 优先从 dashboard engine 读，降级手写 storage 调用
+  try {
+    const card = getTodayCard()
+    if (card.focus.totalMinutes > 0) return card.focus.totalMinutes
+  } catch { /* fallback */ }
   const today = getLocalDateKey()
   return storage.getSessions()
     .filter(item => item.status === 'completed' && item.completedAt
@@ -340,23 +345,51 @@ const totalFocusMinutes = computed(() => {
     .reduce((sum, item) => sum + Math.round(item.elapsed / 60000), 0)
 })
 
-const dashboardStats = computed(() => [
-  {
-    label: '今日专注',
-    value: `${timer.todayCompletedCount} 次`,
-    note: totalFocusMinutes.value > 0 ? `${totalFocusMinutes.value} 分钟已经沉进今天` : '这里暂时还没有新的结晶',
-  },
-  {
-    label: '逐日心锚',
-    value: `${pendingAnchors.value.length} 项`,
-    note: pendingAnchors.value[0]?.text ?? '如果脑子里有悬念，可以先放进锚点池',
-  },
-  {
-    label: '花房记录',
-    value: latestEmotion.value ? moodMap[latestEmotion.value.type] ?? '平静' : '尚未留下',
-    note: latestEmotion.value?.note || '花房现在很安静',
-  },
-])
+const dashboardStats = computed(() => {
+  // 优先走 dashboard engine（聚合 6 个 engine 的数据）
+  let card: ReturnType<typeof getTodayCard> | null = null
+  try {
+    card = getTodayCard()
+  } catch { card = null }
+
+  const focusValue = card && card.focus.focusScore > 0
+    ? `${timer.todayCompletedCount} 次 · ${Math.round(card.focus.focusScore / 10)} 分`
+    : `${timer.todayCompletedCount} 次`
+  const focusNote = card
+    ? card.focus.totalMinutes > 0
+      ? `${card.focus.totalMinutes} 分钟已经沉进今天`
+      : '这里暂时还没有新的结晶'
+    : (totalFocusMinutes.value > 0 ? `${totalFocusMinutes.value} 分钟已经沉进今天` : '这里暂时还没有新的结晶')
+
+  const anchorValue = card
+    ? `${Math.round(card.checkin.anchorCompletion * 100)}%`
+    : `${pendingAnchors.value.length} 项`
+  const anchorNote = card
+    ? card.entries.length > 0
+      ? `今日已有 ${card.entries.length} 条思绪落进各个角落`
+      : '如果脑子里有悬念，可以先放进锚点池'
+    : (pendingAnchors.value[0]?.text ?? '如果脑子里有悬念，可以先放进锚点池')
+
+  const emotionValue = card
+    ? card.checkin.emotionChecked ? '已打卡' : '尚未留下'
+    : (latestEmotion.value ? moodMap[latestEmotion.value.type] ?? '平静' : '尚未留下')
+  const emotionNote = card
+    ? card.focus.streakDays > 1
+      ? `连续 ${card.focus.streakDays} 天保持了节奏`
+      : '花房现在很安静'
+    : (latestEmotion.value?.note || '花房现在很安静')
+
+  return [
+    { label: '今日专注', value: focusValue, note: focusNote },
+    { label: '逐日心锚', value: anchorValue, note: anchorNote },
+    { label: '花房记录', value: emotionValue, note: emotionNote },
+  ]
+})
+
+// storage 变更 → 失效 dashboard 缓存
+watch(() => storage.getSessions().length, () => invalidateDashboard())
+watch(() => storage.getAnchors().length, () => invalidateDashboard())
+watch(() => storage.getEmotions().length, () => invalidateDashboard())
 
 onMounted(() => {
   attach()

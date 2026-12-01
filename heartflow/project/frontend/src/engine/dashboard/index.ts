@@ -99,7 +99,7 @@ export function getTodayCard(): TodayCard {
     entries,
     backlinks,
     stats: {
-      totalEntries: entries.length === 0 ? getAllEntries().length : getAllEntries().length,
+      totalEntries: getAllEntries().length,
       totalTags: getTagStats().topTags.length,
       graphEdges: gs.totalEdges,
     },
