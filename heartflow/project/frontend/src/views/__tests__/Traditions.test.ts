@@ -87,6 +87,45 @@ describe('TraditionsView', () => {
     expect(wrapper.find('.trad-mirror').exists()).toBe(false)
   })
 
+  it('根系收录：收入收藏后徽标变 1 条、显示根系名并落盘，移出后回落', async () => {
+    storage.setKV(ENTRIES_KEY, [makeEntry('e1', '端午龙舟')])
+    storage.setKV(MIRRORS_KEY, [makeMirror('m1', '江南水乡岁时记')])
+
+    const wrapper = mount(TraditionsView)
+    await flushPromises()
+    // 展开收录选择器
+    const linkBtn = wrapper.findAll('.trad-entry .trad-card-actions button').find(b => b.text() === '收入收藏')
+    expect(linkBtn).toBeDefined()
+    await linkBtn!.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    const option = wrapper.find('.trad-link-option')
+    expect(option.text()).toContain('江南水乡岁时记')
+    await option.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    // 收藏卡片显示真实条数 + 根系名
+    const mirror = wrapper.find('.trad-mirror')
+    expect(mirror.text()).toContain('1 条根系')
+    expect(mirror.text()).toContain('端午龙舟')
+    // 落盘回读
+    const persisted = storage.getKV<any[]>(MIRRORS_KEY, [])
+    expect(persisted[0].entryIds).toEqual(['e1'])
+    expect(persisted[0].entryCount).toBe(1)
+    expect(persisted[0].public).toBe(false)
+    // 移出（picker 收录后自动收起，需重新展开）
+    const linkBtn2 = wrapper.findAll('.trad-entry .trad-card-actions button').find(b => b.text() === '收入收藏')
+    await linkBtn2!.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    const unlinkBtn = wrapper.find('.trad-link-unlink')
+    expect(unlinkBtn.exists()).toBe(true)
+    await unlinkBtn.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.trad-mirror').text()).toContain('0 条根系')
+  })
+
   it('UI 不出现"公共/公开"等社交措辞', async () => {
     const wrapper = mount(TraditionsView)
     await flushPromises()

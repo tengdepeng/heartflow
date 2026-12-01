@@ -104,7 +104,31 @@
               {{ entry.endangered ? '取消濒危' : '标记濒危' }}
             </button>
             <button class="trad-btn trad-btn--sm" @click="editEntry(entry)">编辑</button>
+            <button class="trad-btn trad-btn--sm" @click="toggleLinkEntry(entry.id)">
+              {{ linkingEntryId === entry.id ? '收起' : '收入收藏' }}
+            </button>
             <button class="trad-btn trad-btn--sm trad-btn--danger" @click="removeEntryAction(entry.id)">删除</button>
+          </div>
+          <!-- 收录目标选择：仅本地收藏，公开标记不可改、零上传 -->
+          <div v-if="linkingEntryId === entry.id" class="trad-link-picker">
+            <span v-if="mirrors.length === 0" class="trad-link-empty">先在下方「个人文明收藏」建一个收藏</span>
+            <button
+              v-for="m in mirrors"
+              :key="m.id"
+              type="button"
+              class="trad-link-option"
+              :class="{ active: mirrorHasEntry(m, entry.id) }"
+              @click="linkEntryTo(entry.id, m.id)"
+            >
+              {{ mirrorHasEntry(m, entry.id) ? '✓ ' : '＋ ' }}{{ m.name }}
+            </button>
+            <button
+              v-for="m in mirrors.filter(mm => mirrorHasEntry(mm, entry.id))"
+              :key="'unlink-' + m.id"
+              type="button"
+              class="trad-link-unlink"
+              @click="unlinkEntryFrom(entry.id, m.id)"
+            >移出 {{ m.name }}</button>
           </div>
         </li>
       </ul>
@@ -167,6 +191,11 @@
           </div>
           <p class="trad-card-meta">{{ m.region || '未知地区' }} · {{ m.period || '不限时期' }}</p>
           <p v-if="m.description" class="trad-card-desc">{{ m.description }}</p>
+          <div v-if="m.entryIds?.length" class="trad-mirror-roots">
+            <span v-for="rid in m.entryIds" :key="rid" class="trad-mirror-root">
+              {{ entries.find(e => e.id === rid)?.name ?? '（已删除的根系）' }}
+            </span>
+          </div>
           <div v-if="m.tags.length" class="trad-tags">
             <span v-for="t in m.tags" :key="t" class="trad-tag">#{{ t }}</span>
           </div>
@@ -204,6 +233,8 @@ const {
   search,
   createMirror,
   removeMirror,
+  linkEntryToMirror,
+  unlinkEntryFromMirror,
   initialize,
 } = useTraditionsBridge()
 
@@ -375,6 +406,27 @@ function submitMirror(): void {
 
 function removeMirrorAction(id: string): void {
   removeMirror(id)
+}
+
+// ---- 根系收录进本地收藏：内联选择目标收藏，幂等；不触碰 public 标记、零上传 ----
+const linkingEntryId = ref<string | null>(null)
+
+function toggleLinkEntry(entryId: string): void {
+  linkingEntryId.value = linkingEntryId.value === entryId ? null : entryId
+}
+
+function linkEntryTo(entryId: string, mirrorId: string): void {
+  linkEntryToMirror(mirrorId, entryId)
+  linkingEntryId.value = null
+}
+
+function unlinkEntryFrom(entryId: string, mirrorId: string): void {
+  unlinkEntryFromMirror(mirrorId, entryId)
+}
+
+/** 某收藏是否已收录该根系 */
+function mirrorHasEntry(mirror: { entryIds?: string[] }, entryId: string): boolean {
+  return mirror.entryIds?.includes(entryId) ?? false
 }
 
 onMounted(async () => {
@@ -644,6 +696,59 @@ onMounted(async () => {
 
 .trad-mirror-add {
   align-self: flex-start;
+}
+
+/* 根系收录进本地收藏：内联目标选择 */
+.trad-link-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+  align-items: center;
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border: 1px dashed var(--border-color, rgba(var(--accent-rgb), 0.18));
+  border-radius: var(--radius-md, 10px);
+}
+.trad-link-empty {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+}
+.trad-link-option {
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--accent-text, #d4a574);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.trad-link-option.active {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.16);
+}
+.trad-link-unlink {
+  background: transparent;
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.trad-mirror-roots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xxs);
+  margin: var(--hf-s-xs) 0;
+}
+.trad-mirror-root {
+  font-size: var(--hf-f-micro);
+  padding: 0 var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
 }
 
 </style>

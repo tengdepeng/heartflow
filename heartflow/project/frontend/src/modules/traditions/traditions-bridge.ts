@@ -115,6 +115,16 @@ export function useTraditionsBridge() {
     return traditions.removeMirror(id)
   }
 
+  /** 收录根系进本地收藏（透传，幂等，零上传） */
+  function linkEntryToMirror(mirrorId: string, entryId: string): boolean {
+    return traditions.linkEntryToMirror(mirrorId, entryId)
+  }
+
+  /** 取消收录（透传） */
+  function unlinkEntryFromMirror(mirrorId: string, entryId: string): boolean {
+    return traditions.unlinkEntryFromMirror(mirrorId, entryId)
+  }
+
   return {
     // 状态
     entries: traditions.entries,
@@ -141,6 +151,8 @@ export function useTraditionsBridge() {
     createMirror,
     updateMirror,
     removeMirror,
+    linkEntryToMirror,
+    unlinkEntryFromMirror,
     // 子模块直通
     traditions,
   }

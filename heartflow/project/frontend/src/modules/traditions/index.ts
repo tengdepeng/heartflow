@@ -125,12 +125,23 @@ export function useTraditions() {
     return true
   }
 
-  /** 删除民俗条目 */
+  /** 删除民俗条目（级联清理所有收藏中的引用，不留悬空 id） */
   function removeEntry(id: string): boolean {
     const idx = entries.value.findIndex(e => e.id === id)
     if (idx === -1) return false
     entries.value = entries.value.filter(e => e.id !== id)
     persistEntries(entries.value)
+    // 级联：清掉各收藏对该根系的引用，并同步派生 entryCount
+    let dirty = false
+    for (const m of mirrors.value) {
+      if (m.entryIds?.includes(id)) {
+        m.entryIds = m.entryIds.filter(x => x !== id)
+        m.entryCount = m.entryIds.length
+        m.updatedAt = new Date().toISOString()
+        dirty = true
+      }
+    }
+    if (dirty) persistMirrors(mirrors.value)
     return true
   }
 
@@ -286,6 +297,36 @@ export function useTraditions() {
     return true
   }
 
+  /**
+   * 把一条根系收录进本地收藏（幂等）。
+   * 宪法安全：只改本地 hf:civilization_mirrors，不触碰 public 标记，零上传。
+   */
+  function linkEntryToMirror(mirrorId: string, entryId: string): boolean {
+    const m = mirrors.value.find(x => x.id === mirrorId)
+    if (!m || !entries.value.some(e => e.id === entryId)) return false
+    const ids = m.entryIds ?? []
+    if (!ids.includes(entryId)) {
+      m.entryIds = [...ids, entryId]
+      m.entryCount = m.entryIds.length
+      m.updatedAt = new Date().toISOString()
+      persistMirrors(mirrors.value)
+    }
+    return true
+  }
+
+  /** 从本地收藏取消收录一条根系 */
+  function unlinkEntryFromMirror(mirrorId: string, entryId: string): boolean {
+    const m = mirrors.value.find(x => x.id === mirrorId)
+    if (!m) return false
+    if (m.entryIds?.includes(entryId)) {
+      m.entryIds = m.entryIds.filter(x => x !== entryId)
+      m.entryCount = m.entryIds.length
+      m.updatedAt = new Date().toISOString()
+      persistMirrors(mirrors.value)
+    }
+    return true
+  }
+
   /** 公开镜像 */
   const publicMirrors = computed(() => mirrors.value.filter(m => m.public))
 
@@ -315,6 +356,8 @@ export function useTraditions() {
     createMirror,
     updateMirror,
     removeMirror,
+    linkEntryToMirror,
+    unlinkEntryFromMirror,
     reload,
   }
 }

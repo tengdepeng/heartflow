@@ -109,8 +109,10 @@ export interface CivilizationMirror {
   region: string
   /** 覆盖时期 */
   period: string
-  /** 包含的民俗条目数 */
+  /** 包含的民俗条目数（由 entryIds 派生；旧数据无 entryIds 时保持原值） */
   entryCount: number
+  /** 收录的根系条目 id（可选，兼容旧数据；本地私有，零上传） */
+  entryIds?: string[]
   /** 创建时间 */
   createdAt: string
   /** 更新时间 */
