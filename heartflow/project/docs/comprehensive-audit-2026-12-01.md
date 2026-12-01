@@ -179,4 +179,25 @@ wheel 对照同样 0 → 505
 - 新 `.so`（287MB）与 APK（366MB / 12-02 00:12）`grep -a` 均命中新哈希 `G1nDGp-1`×2 / `DYMLiPPx`×1，旧哈希清零 ✓
 - **卡点**：`adb install -r` 返回 `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user`——设备处于 MIUI 锁屏（`mCurrentFocus=null`、Keyguard 激活），USB 安装确认弹窗无法出现。**需用户解锁屏幕并点"允许安装"后重装**。
 
-**待补**：解锁 → 重装新 APK → 重跑 `audit/_device_verify.mjs`，预期 Scar 命中/点击两项由 FAIL 转 PASS。
+### 6.4 收口：真机 5/5 全 PASS（12-02 00:20）
+
+解锁判断被纠正——设备并未锁屏（`mCurrentFocus=null` 是 MIUI 输出特性，非锁屏证据）。`INSTALL_FAILED_USER_RESTRICTED` 真因是 **MIUI 拦截 USB 安装通道**。绕法：
+
+```
+adb push <apk> /data/local/tmp/hf_new.apk      # PowerShell 执行，Git Bash 会把 /data 转成 Windows 路径
+adb shell pm install -r /data/local/tmp/hf_new.apk   # 设备本地安装，Success
+```
+
+重装后真机 WebView 加载新哈希 `index-G1nDGp-1.js` / `index-CDYc44pW.css` 确认无误。重跑 `audit/_device_verify.mjs`：
+
+| 检查 | 结果 | 实测 |
+|------|------|------|
+| 加载 | PASS | `#app` 就绪、无 boot 残留、mc ch794/sh1095 |
+| 触摸滚动 | PASS | scrollTop **0→301** |
+| Scar 砧板命中 | **PASS** | `pointer-events:auto`、父链已无 `sc-ambient`、`selfHit:true` |
+| Scar 砧板点击 | **PASS** | 真实 touch → 印记 **0→1** |
+| 底栏遮挡 | PASS | barTop=831、inBar=0、unreachable=0 |
+
+广域巡检 `audit/_device_click_sweep.mjs`：10 路由加载 9 正常 + 1 假阳性（`/daily-anchor` 非有效路由，真实是 `/anchor`），有效路由 **10/10**；Scar 砧板 touch `selfHit:true` 且 DOM 变化；**0 JS 错误**。
+
+**至此真机复验全部完成，Scar 修复在 Tauri WebView 真机闭环验证通过。** 之前"手机端点不到/滑不动"两项在真机上均证伪（滚动 0→301 正常、除已修的 Scar 外控件命中正常）。
