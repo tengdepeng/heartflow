@@ -162,14 +162,15 @@ describe('全局搜索引擎 INCR-413', () => {
       }
     })
 
-    it('getSources 返回 10 个已注册源', () => {
+    it('getSources 返回 11 个已注册源（含 calendar 时间廊）', () => {
       const sources = globalAggregator.getSources()
-      expect(sources.length).toBe(10)
+      expect(sources.length).toBe(11)
       const ids = sources.map((s) => s.sourceId)
       expect(ids).toContain('note')
       expect(ids).toContain('emotion')
       expect(ids).toContain('anchor')
       expect(ids).toContain('goal')
+      expect(ids).toContain('calendar')
     })
   })
 

@@ -17,7 +17,8 @@
 // 本层严格只做"类型映射 + 错误收敛 + 降级兜底"
 // ============================================================
 
-import { safeInvoke, hasCapability } from '../tauri-bridge'
+import { safeInvoke } from '../tauri-bridge'
+import { hasCapability } from '../../utils/platform'
 import type {
   CalendarEvent,
   CalendarSource,

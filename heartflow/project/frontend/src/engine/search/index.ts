@@ -16,6 +16,7 @@ import type {
   KnowledgeEntryType,
 } from '../../resonance/knowledge'
 import type { ResonanceResult } from '../../resonance/types'
+import { listEvents as listCalendarEvents } from '../calendar/api'
 
 /**
  * 搜索源注册表：每个源定义从 storage 拉数据的方式和字段权重
@@ -188,6 +189,27 @@ const SOURCES: SearchSource[] = [
       tags: [],
       source: '载体编辑器',
       createdAt: c.createdAt ?? '',
+    }),
+  },
+  {
+    id: 'calendar',
+    name: '时间廊',
+    type: 'note',
+    pullRaw: () => {
+      try {
+        const now = Date.now()
+        return listCalendarEvents({ start: now - 90 * 86400_000, end: now + 90 * 86400_000 })
+      } catch { return [] }
+    },
+    toEntry: (e: any) => ({
+      id: `calendar:${e.uid}`,
+      type: 'note',
+      title: e.title ?? '(无标题事件)',
+      content: [e.description ?? '', e.location ?? '', (e.attendees ?? []).join(', ')]
+        .filter(Boolean).join(' · '),
+      tags: e.attendees ?? [],
+      source: '时间廊',
+      createdAt: new Date(e.start ?? Date.now()).toISOString(),
     }),
   },
 ]
