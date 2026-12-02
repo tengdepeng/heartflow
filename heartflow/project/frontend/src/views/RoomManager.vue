@@ -63,6 +63,11 @@ const { entranceRef, entranceClass } = useViewEntrance()
   overflow: hidden;
 }
 
+/* Desktop content width customization: narrow screens keep original 720px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .rm-room-manager { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 /* =============================================
    Ambient Background Layer
    ============================================= */

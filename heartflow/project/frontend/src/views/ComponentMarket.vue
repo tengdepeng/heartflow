@@ -374,6 +374,11 @@ function saveConfig() {
   min-height: 100%;
 }
 
+/* Desktop content width customization: narrow screens keep original 720px, wide screens follow user setting */
+@media (min-width: 1024px) {
+  .cm { max-width: var(--hf-content-width-wide, 860px); }
+}
+
 .cm :deep(.room-layout) {
   position: relative;
   z-index: var(--hf-z-raised);
