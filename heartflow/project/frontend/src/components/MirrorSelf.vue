@@ -182,27 +182,21 @@
 </template>
 
 <script setup lang="ts">
-import { getLocalDateKey } from '../utils/time'
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAdvisor } from '../resonance/bridges/advisor'
-import { useRoomAtmosphere, ROOM_SCENES } from '../composables/useRoomAtmosphere'
-import { storage } from '../engine/storage'
-import { FloatAnchor, FloatPos, ZERO_SAFE, floatPosToPx, pxToFloatPos } from '../utils/float-pos'
-import { HOME_ROOMS } from '../modules/home/rooms'
-import { carrierIsImage } from '../types/advisor'
-import type { AdvisorCarrierGeometry, AdvisorProfile } from '../types/advisor'
 import MirrorDialogue from './MirrorDialogue.vue'
 import OrbShell from './OrbShell.vue'
-import { navigateToRoom } from '../composables/useRoomNavigation'
+import type { AdvisorProfile } from '../types/advisor'
+import { useCompanionCarrier } from './companion/use-companion-carrier'
+import type { ICompanionStatusAdvisor } from './companion/use-companion-status'
+import { useCompanionStatus } from './companion/use-companion-status'
+import { useCompanionWidget } from './companion/use-companion-widget'
+import { useMeteorMenu } from './companion/use-meteor-menu'
 
 const router = useRouter()
 const route = useRoute()
 const advisor = useAdvisor()
-
-// 主陪伴幕僚（原镜我/玉珠）：合并为一颗「幕僚」珠，在「幕僚设置」里改载体几何，珠子实时反映。
-const COMPANION_ID = 'preset-jingwo'
-const DISPLAY_NAME = '幕僚'
 
 // embedded：作为幕僚坞内的内嵌面板，取消 fixed 定位、随父容器布局
 // hallAnchor：门厅态（屏风契约）下，玉珠光球定位到的屏侧坐标（逻辑像素，相对视口）。
@@ -223,504 +217,62 @@ const props = withDefaults(defineProps<{
   homeCentered: false,
 })
 
+const emit = defineEmits<{ (e: 'update:activeRoomId', id: string): void }>()
+
 // 守护岛（安全岛）隐藏整颗珠子
 const isSanctuary = computed(() => route.path === '/sanctuary' || route.name === 'sanctuary')
 
-// ---- 主陪伴幕僚载体（实时反映「幕僚设置」里的几何形态）----
-const companion = computed<AdvisorProfile | undefined>(() =>
-  (advisor.advisors as AdvisorProfile[]).find((a) => a.id === COMPANION_ID),
-)
-const carrierImage = computed<string | null>(() => {
-  const c = companion.value
-  if (c && c.carrier && carrierIsImage(c.carrier)) return c.carrier.imageData ?? null
-  return null
-})
-const form = computed<AdvisorCarrierGeometry>(() => {
-  const c = companion.value
-  if (!c || !c.carrier || c.carrier.kind === 'user-image') return 'orb'
-  return (c.carrier.geometry as AdvisorCarrierGeometry) || 'orb'
-})
-
-// ---- 载体视觉自定义（通透度 glass / 辉光 glow / 缩放 size / 色调 tint）----
-// 宪法第二条超级自定义：幕僚设置里调过的透明度/辉光/缩放/色调，珠子实时反映。
-const carrierVisual = computed(() => {
-  const c = companion.value?.carrier
-  const tint = c?.tint
-  return {
-    glass: typeof c?.glass === 'number' ? c.glass : 1,
-    glow: typeof c?.glow === 'number' ? c.glow : 0.6,
-    size: typeof c?.size === 'number' ? c.size : 1,
-    tint: tint ?? '',
-    tintOn: !!tint,
-  }
-})
-const orbStyle = computed<Record<string, string>>(() => {
-  const v = carrierVisual.value
-  return {
-    '--orb-glass': String(v.glass),
-    '--orb-glow': String(v.glow),
-    '--orb-size': String(v.size),
-    '--orb-tint': v.tintOn ? v.tint : 'transparent',
-    '--orb-tint-opacity': v.tintOn ? '0.55' : '0',
-  }
-})
-const displayName = DISPLAY_NAME
-
-// ---- 拖拽 + 隐藏 本地持久化（宪法第1条：本地私有）----
-// 坐标存「相对比例 + 锚边 FloatPos」，跨端/旋转不丢、不被状态栏/手势条吞没（T4.1）
-interface WidgetState { rx: number; ry: number; anchor: FloatAnchor; hidden: boolean }
-const WIDGET_KEY = 'companion-widget'
-
-// 兼容旧绝对坐标数据：运行时迁移一次（旧 {x,y} -> 相对 FloatPos）
-function loadWidget(): WidgetState {
-  const raw = storage.getKV<{ x?: number; y?: number; rx?: number; ry?: number; anchor?: FloatAnchor; hidden?: boolean }>(WIDGET_KEY, {})
-  if (typeof raw?.x === 'number' && typeof raw?.y === 'number') {
-    const vw = window.innerWidth || 1280
-    const vh = window.innerHeight || 800
-    const p = pxToFloatPos(raw.x, raw.y, 'br', vw, vh)
-    return { rx: p.rx, ry: p.ry, anchor: p.anchor, hidden: !!raw.hidden }
-  }
-  return { rx: raw?.rx ?? 0, ry: raw?.ry ?? 0, anchor: raw?.anchor ?? 'br', hidden: !!raw?.hidden }
-}
-const widget = ref<WidgetState>(loadWidget())
-const dragPos = ref<FloatPos | null>(null)
-
-// 响应式视口尺寸：窗口缩放时驱动 wrapperStyle 重算，否则拖动过的珠子在缩窗后僵死不跟随
-const viewport = ref({
-  w: typeof window !== 'undefined' ? window.innerWidth : 1280,
-  h: typeof window !== 'undefined' ? window.innerHeight : 800,
-})
-function onViewportResize() {
-  viewport.value = { w: window.innerWidth, h: window.innerHeight }
-}
-onMounted(() => window.addEventListener('resize', onViewportResize))
-onUnmounted(() => window.removeEventListener('resize', onViewportResize))
-// 旧绝对坐标数据：还原 dragPos（拖拽接管后才写回相对坐标）
-{
-  const raw = storage.getKV<{ x?: number; y?: number }>(WIDGET_KEY, {})
-  if (typeof raw?.x === 'number' && typeof raw?.y === 'number') {
-    const vw = window.innerWidth || 1280
-    const vh = window.innerHeight || 800
-    dragPos.value = pxToFloatPos(raw.x, raw.y, 'br', vw, vh)
-  }
-}
-const hidden = ref<boolean>(!!widget.value.hidden)
-function persistWidget() {
-  storage.setKV(WIDGET_KEY, {
-    rx: dragPos.value?.rx ?? 0,
-    ry: dragPos.value?.ry ?? 0,
-    anchor: dragPos.value?.anchor ?? ('br' as FloatAnchor),
-    hidden: hidden.value,
-  })
-}
-function hideBead() { hidden.value = true; persistWidget() }
-function restoreBead() { hidden.value = false; persistWidget() }
-
-// 左滑切房间：向父组件抛出新房间 id（update:activeRoomId 事件，供父组件监听以切换当前房间）
-const emit = defineEmits<{ (e: 'update:activeRoomId', id: string): void }>()
-
-const showDialogue = ref(false)
-const showInfoSheet = ref(false)
-function toggleInfoSheet() { showInfoSheet.value = !showInfoSheet.value }
-
-// 手势：按住并移动 = 重定位；未移动松手 = 单击（唤对话）
-let pressing = false
-let moved = false
-let startX = 0
-let startY = 0
-let pressId = -1
-const isDragging = ref(false)
-let suppressClick = false
-
-function canDrag() {
-  // 仅「内嵌卡片」由宿主控制位置、不允许拖动；其余页面（含宅院居中 / 门厅锚定）
-  // 珠子均可像悬浮液态栏一样自由拖动——一旦拖动 dragPos 接管，离开系统定位。
-  return !props.embedded
-}
-
-function onPointerDown(e: PointerEvent) {
-  showInfoSheet.value = false
-  if (!canDrag()) return
-  pressing = true
-  moved = false
-  startX = e.clientX ?? 0
-  startY = e.clientY ?? 0
-  pressId = e.pointerId
-  try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch { /* noop */ }
-}
-function onPointerMove(e: PointerEvent) {
-  if (!pressing || !canDrag()) return
-  const dx = (e.clientX ?? 0) - startX
-  const dy = (e.clientY ?? 0) - startY
-  if (!moved && Math.hypot(dx, dy) < 8) return
-  moved = true
-  isDragging.value = true
-  const w = 54
-  const h = 54
-  const vw = window.innerWidth
-  const vh = window.innerHeight
-  const x = Math.max(w / 2 + 4, Math.min(vw - w / 2 - 4, e.clientX ?? startX))
-  const y = Math.max(h / 2 + 4, Math.min(vh - h / 2 - 4, e.clientY ?? startY))
-  // 存相对坐标（跨端稳定），锚边默认右下；渲染时再按 safe-area clamp
-  dragPos.value = pxToFloatPos(x, y, 'br', vw, vh)
-}
-function onPointerUp(e: PointerEvent) {
-  if (!pressing) return
-  pressing = false
-  try { if (pressId >= 0) (e.currentTarget as HTMLElement).releasePointerCapture?.(pressId) } catch { /* noop */ }
-  pressId = -1
-  if (isDragging.value) {
-    isDragging.value = false
-    if (moved) {
-      persistWidget()
-      suppressClick = true
-      setTimeout(() => { suppressClick = false }, 0)
-      closeMeteors()   // 拖动珠体即收起径向菜单（点击仍由 onBeadClick 切换）
-    }
-    moved = false
-    return
-  }
-  moved = false
-}
-function onPointerCancel() {
-  pressing = false
-  isDragging.value = false
-  pressId = -1
-}
-function onBeadClick() {
-  if (suppressClick) { suppressClick = false; return }
-  toggleMeteors()
-}
-// 触屏不再依赖 hover 显形：状态面板改由 ℹ 按钮点击切换（T3）
-
-// 门厅态定位：玉珠光球锚定到屏风计时器旁（固定屏位，不随背景转动）
-// centered（按需启用）：玉珠居中悬浮。曾随宅院壳全局触发，实测遮挡所有页面中央内容，现仅由宿主按页显式开启
-const wrapperStyle = computed(() => {
-  if (props.embedded) return {}
-  const base: Record<string, string> = {
-    position: 'fixed',
-    left: 'auto',
-    top: 'auto',
-    right: 'auto',
-    bottom: 'auto',
-    transform: 'none',
-    zIndex: 'var(--z-jade, 20)',
-  }
-  // 拖动过：自由浮动接管（D5/D6，置于 homeCentered/centered 之上）
-  if (dragPos.value) {
-    const px = floatPosToPx(dragPos.value, { w: 54, h: 54 }, ZERO_SAFE, viewport.value.w, viewport.value.h)
-    base.left = `${px.x}px`
-    base.top = `${px.y}px`
-    base.right = 'auto'
-    base.bottom = 'auto'
-    base.transform = 'translate(-50%, -50%)'
-    return base
-  }
-  // 心流页('/')：抬至计时珠正上方，与居中计时珠形成纵向珠列（D4/D5）
-  if (props.homeCentered) {
-    base.left = '50%'
-    base.top = '50%'
-    base.right = 'auto'
-    base.bottom = 'auto'
-    base.transform = 'translate(-50%, calc(-50% - var(--column-offset, 220px)))'
-    return base
-  }
-  if (props.centered) {
-    base.left = '50%'
-    base.top = '50%'
-    base.right = 'auto'
-    base.bottom = 'auto'
-    base.transform = 'translate(-50%, -50%)'
-    return base
-  }
-  if (props.hallAnchor) {
-    base.left = `${props.hallAnchor.x}px`
-    base.top = `${props.hallAnchor.y}px`
-    base.right = 'auto'
-    base.bottom = 'auto'
-    base.transform = 'translate(-50%, -50%)'
-    return base
-  }
-  // 回落默认右下常驻位
-  base.right = '32px'
-  base.bottom = '80px'
-  return base
-})
-
-const stats = computed(() => advisor.getQuickStats())
-
-/** M6：今日专注时段分布（晨/午/昼/暮/夜），供长按面板迷你时间轴 */
-const focusTimeline = computed(() => {
-  void showInfoSheet.value // 依赖面板开关，确保每次打开时重读最新专注数据
-  const today = getLocalDateKey()
-  const buckets: { label: string; test: (h: number) => boolean }[] = [
-    { label: '晨', test: (h) => h >= 5 && h < 12 },
-    { label: '午', test: (h) => h >= 12 && h < 14 },
-    { label: '昼', test: (h) => h >= 14 && h < 18 },
-    { label: '暮', test: (h) => h >= 18 && h < 22 },
-    { label: '夜', test: (h) => h >= 22 || h < 5 },
-  ]
-  const counts = buckets.map(() => 0)
-  for (const s of storage.getSessions()) {
-    if (s.status !== 'completed' || !s.completedAt) continue
-    if (getLocalDateKey(new Date(s.completedAt)) !== today) continue
-    const h = new Date(s.completedAt).getHours()
-    const bi = buckets.findIndex((b) => b.test(h))
-    if (bi >= 0) counts[bi]++
-  }
-  const max = Math.max(1, ...counts)
-  return buckets.map((b, i) => ({ label: b.label, count: counts[i], ratio: counts[i] / max }))
-})
-
-/** 时间轴无障碍摘要（供 role=img 的 aria-label） */
-const timelineAria = computed(() =>
-  '今日专注时段分布：' + focusTimeline.value.map((b) => `${b.label} ${b.count} 次`).join('，'),
-)
-
-/** M6：当前房间今日记录数（仅嵌入且有 activeRoomId 时显示） */
-const roomNoteCount = computed<number | null>(() => {
-  if (!props.activeRoomId) return null
-  const today = getLocalDateKey()
-  return storage.getNotes().filter((n) =>
-    n.roomId === props.activeRoomId &&
-    !n.archived &&
-    !n.deletedAt &&
-    (getLocalDateKey(new Date(n.createdAt)) === today ||
-     (n.updatedAt != null && getLocalDateKey(new Date(n.updatedAt)) === today)),
-  ).length
-})
-
-const now = new Date()
-const hour = now.getHours()
-
-/** 光球状态：根据时段变换颜色 */
-const orbState = computed(() => {
-  if (hour >= 5 && hour < 8) return 'orb-dawn'
-  if (hour >= 8 && hour < 17) return 'orb-day'
-  if (hour >= 17 && hour < 20) return 'orb-dusk'
-  return 'orb-night'
-})
-
-/** 定音锤进度列表 */
-const dingyinProgressList = computed(() => {
-  const p = advisor.getAllDingyinProgress('default')
-  return [
-    { label: '专注', ...p.focus_complete },
-    { label: '情绪', ...p.emotion_logged },
-    { label: '笔记', ...p.note_created },
-  ]
-})
-
-function toggleDialogue() {
-  showDialogue.value = !showDialogue.value
-  if (showDialogue.value) {
-    showInfoSheet.value = false
-    advisor.onTap()
-  }
-}
-
-/** 切房间：在当前家房间列表中循环；dir=1 下一间，dir=-1 上一间。向上转发新 id */
-function switchRoom(dir: 1 | -1 = 1) {
-  if (!HOME_ROOMS.length) return
-  const idx = HOME_ROOMS.findIndex((r) => r.id === props.activeRoomId)
-  const base = idx < 0 ? 0 : idx
-  const next = HOME_ROOMS[(base + dir + HOME_ROOMS.length) % HOME_ROOMS.length]
-  emit('update:activeRoomId', next.id)
-}
-
-// ================= 流星径向菜单（点珠唤起，功能化作流星环向铺开，暖琥珀） =================
-interface MeteorItem {
-  key: string
-  name: string
-  desc: string
-  i: number
-  cx: number
-  cy: number
-  dx: number
-  dy: number
-  ix: number
-  iy: number
-  ccx: number
-  ccy: number
-  sx1: number
-  sy1: number
-  sx2: number
-  sy2: number
-  leftSide: boolean
-  bobDur: string
-  bobDelay: string
-  bobX: string
-  bobY: string
-  bobRot: string
-}
-const METEOR_FUNCS = [
-  { key: 'dialogue', name: '对话', desc: '唤出幕僚对话' },
-  { key: 'status', name: '状态', desc: '今日笔记 / 锚点 / 花房' },
-  { key: 'focus', name: '专注', desc: '心流页·计时器' },
-  { key: 'emotion', name: '情绪', desc: '情绪花房' },
-  { key: 'note', name: '笔记', desc: '思绪书房' },
-  { key: 'echo', name: '回响', desc: '共鸣图谱' },
-  { key: 'room', name: '切房', desc: '切换所在房间' },
-  { key: 'hide', name: '隐藏', desc: '隐藏幕僚' },
-]
-const METEOR_R = 88
-const meteorOpen = ref(false)
-const orbFlash = ref(false)
-const firedKey = ref<string | null>(null)
-const meteorCenter = ref({ x: 0, y: 0 })
 const orbBtn = ref<HTMLElement | null>(null)
-let meteorDocHandler: ((e: MouseEvent) => void) | null = null
-let meteorRAF: number | null = null
-// 流星展开时持续把中心同步到珠体实时位置（覆盖 resize / 拖拽 / 0.3s 定位过渡），避免流星不跟随
-function trackMeteorCenter() {
-  if (!meteorOpen.value) { meteorRAF = null; return }
-  const r = orbBtn.value?.getBoundingClientRect()
-  if (r) {
-    const nx = r.left + r.width / 2
-    const ny = r.top + r.height / 2
-    const cur = meteorCenter.value
-    // 珠体静止时不改写 ref → 不触发重渲染 → 流星空闲浮动动画不受影响
-    if (Math.abs(nx - cur.x) > 0.5 || Math.abs(ny - cur.y) > 0.5) {
-      meteorCenter.value = { x: nx, y: ny }
-    }
-  }
-  meteorRAF = requestAnimationFrame(trackMeteorCenter)
-}
 
-const meteorItems = computed<MeteorItem[]>(() => {
-  const N = METEOR_FUNCS.length
-  const startA = -Math.PI / 2
-  return METEOR_FUNCS.map((f, i) => {
-    const a = startA + (Math.PI * 2 * i) / N
-    const px = Math.cos(a) * METEOR_R
-    const py = Math.sin(a) * METEOR_R
-    const tx = Math.sin(a)
-    const ty = -Math.cos(a)
-    const ox = Math.cos(a)
-    const oy = Math.sin(a)
-    const Ld = 44
-    const Li = 32
-    const dx = tx * Ld
-    const dy = ty * Ld
-    const ix = ox * Li
-    const iy = oy * Li
-    const ccx = tx * Ld * 0.5 - oy * 12
-    const ccy = ty * Ld * 0.5 + ox * 12
-    const sx1 = tx * Ld * 0.42
-    const sy1 = ty * Ld * 0.42
-    const sx2 = tx * Ld * 0.72
-    const sy2 = ty * Ld * 0.72
-    const leftSide = Math.cos(a) < 0
-    // bob 随机值放进记忆化 computed：每流星只算一次，避免每次重渲染重掷导致空闲浮动动画被重置
-    const bobDur = (2.6 + Math.random() * 1.6).toFixed(2) + 's'
-    const bobDelay = (Math.random() * 2).toFixed(2) + 's'
-    const bobX = ((Math.random() * 2 - 1) * 4).toFixed(1) + 'px'
-    const bobY = (11 + Math.random() * 5).toFixed(1) + 'px'          // 垂直摆幅 11~16px（重力浮动）
-    const bobRot = ((Math.random() * 2 - 1) * 3.5).toFixed(2) + 'deg' // 钟摆倾角 ±3.5deg
-    return { ...f, i, cx: px, cy: py, dx, dy, ix, iy, ccx, ccy, sx1, sy1, sx2, sy2, leftSide, bobDur, bobDelay, bobX, bobY, bobRot }
-  })
+// ---- 主陪伴幕僚载体（实时反映「幕僚设置」里的几何形态）----
+const carrier = useCompanionCarrier({ advisors: () => advisor.advisors as AdvisorProfile[] })
+const { carrierImage, form, orbStyle, displayName } = carrier
+
+// ---- 状态 / 面板 / 切房 ----
+const status = useCompanionStatus({
+  advisor: advisor as unknown as ICompanionStatusAdvisor,
+  activeRoomId: () => props.activeRoomId,
+  emit: (e, id) => emit(e, id),
 })
+const {
+  showDialogue, showInfoSheet, toggleInfoSheet,
+  stats, focusTimeline, timelineAria, roomNoteCount, orbState, dingyinProgressList,
+  toggleDialogue, switchRoom,
+} = status
 
-function meteorStyle(m: MeteorItem): Record<string, string> {
-  return {
-    '--cx': m.cx.toFixed(1) + 'px',
-    '--cy': m.cy.toFixed(1) + 'px',
-    '--i': String(m.i),
-    '--bobdur': m.bobDur,
-    '--bobdelay': m.bobDelay,
-    '--bobx': m.bobX,
-    '--boby': m.bobY,
-    '--bobrot': m.bobRot,
-  }
-}
-
-function computeMeteorCenter() {
-  const r = orbBtn.value?.getBoundingClientRect()
-  if (r) meteorCenter.value = { x: r.left + r.width / 2, y: r.top + r.height / 2 }
-}
-function closeMeteors() {
-  meteorOpen.value = false
-  firedKey.value = null
-  if (meteorRAF !== null) { cancelAnimationFrame(meteorRAF); meteorRAF = null }
-  if (meteorDocHandler) {
-    document.removeEventListener('click', meteorDocHandler, false)
-    meteorDocHandler = null
-  }
-}
-function toggleMeteors() {
-  if (meteorOpen.value) closeMeteors()
-  else burstMeteors()
-}
-function burstMeteors() {
-  if (meteorOpen.value) return
-  computeMeteorCenter()
-  showInfoSheet.value = false
-  showDialogue.value = false
-  meteorOpen.value = true
-  if (meteorRAF === null) meteorRAF = requestAnimationFrame(trackMeteorCenter)
-  setTimeout(() => {
-    meteorDocHandler = (e: MouseEvent) => {
-      const t = e.target as HTMLElement | null
-      if (!t || !t.closest) return
-      if (t.closest('.mirror-self-wrapper')) return   // 点珠体：交给 onBeadClick 切换（开/收）
-      if (t.closest('.ms-meteor-layer')) return        // 点流星：交给 onMeteorClick 执行动作并收起
-      closeMeteors()
-    }
-    // 冒泡阶段注册：保证在 onBeadClick 之后执行，避免捕获阶段「先关又被 toggle 重开」的竞态
-    document.addEventListener('click', meteorDocHandler, false)
-  }, 0)
-}
-function onMeteorClick(m: MeteorItem) {
-  if (firedKey.value) return
-  firedKey.value = m.key
-  orbFlash.value = true
-  setTimeout(() => { orbFlash.value = false }, 600)
-  // 状态/对话是就地面板，无需等流星飞行动画，立即执行以消除"点击后卡顿"
-  const instant = m.key === 'status' || m.key === 'dialogue'
-  setTimeout(() => runMeteorAction(m), instant ? 0 : 440)
-}
-function runMeteorAction(m: MeteorItem) {
-  switch (m.key) {
-    case 'dialogue':
-      toggleDialogue()
-      break
-    case 'status':
-      toggleInfoSheet()
-      break
-    case 'focus':
-      navigateToRoom('home')
-      break
-    case 'note':
-      navigateToRoom('study')
-      break
-    case 'emotion':
-      navigateToRoom('garden')
-      break
-    case 'echo':
-      router.push('/association-graph')
-      break
-    case 'room': {
-      // 切家内部房间：心流页看不到场景切换，故直接跳到家视图并带 ?room= 下一间（HomeSpace 经 ROOM_ID_ALIAS→switchScene 真正切房，可见且不与 /study 等视图撞 id）
-      const atmos = useRoomAtmosphere()
-      const ids = ROOM_SCENES.map((s) => s.id)
-      const cur = atmos.currentSceneId.value
-      const idx = ids.indexOf(cur)
-      const base = idx < 0 ? 0 : idx
-      const next = ids[(base + 1) % ids.length]
-      if (next) router.push({ path: '/home-space', query: { room: next } })
-      break
-    }
-    case 'hide':
-      hideBead()
-      break
-  }
-  closeMeteors()
-}
-
-onUnmounted(() => {
-  if (meteorDocHandler) document.removeEventListener('click', meteorDocHandler, false)
-  if (meteorRAF !== null) cancelAnimationFrame(meteorRAF)
+// ---- 流星径向菜单 ----
+const meteor = useMeteorMenu({
+  orbBtn,
+  showInfoSheet,
+  showDialogue,
+  toggleDialogue,
+  toggleInfoSheet,
+  hideBead: () => widget.hideBead(),
+  router,
 })
+const {
+  meteorOpen, orbFlash, firedKey, meteorCenter, meteorItems, meteorStyle,
+  onMeteorClick, closeMeteors, toggleMeteors,
+} = meteor
+onUnmounted(() => meteor.dispose())
+
+// ---- 拖拽 + 隐藏 本地持久化与定位样式 ----
+const widget = useCompanionWidget({
+  embedded: () => props.embedded,
+  homeCentered: () => props.homeCentered,
+  centered: () => props.centered,
+  hallAnchor: () => props.hallAnchor,
+  clearPanels: () => { showInfoSheet.value = false },
+  onDragEnd: () => closeMeteors(),
+})
+const {
+  hidden, isDragging, restoreBead, wrapperStyle,
+  onPointerDown, onPointerMove, onPointerUp, onPointerCancel,
+} = widget
+
+function onBeadClick() {
+  if (widget.onBeadClick()) toggleMeteors()
+}
 </script>
 
 <style scoped>
