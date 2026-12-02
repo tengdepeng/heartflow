@@ -25,9 +25,23 @@ vi.mock('../../modules/template/types', () => ({
 }))
 
 // ---- 模拟 pinia ----
+// useTemplateStore 现为模板目录真源：mock 提供最小可用 store，保既有断言（极简书房等示例）
+const mockRoomTpl = vi.hoisted(() => ({
+  id: 'room-minimal-study', name: '极简书房', description: '', author: '心流工坊',
+  version: '1.2.0', type: 'room', tags: [], data: {}, createdAt: '',
+}))
 vi.mock('pinia', () => ({
   storeToRefs: (store: any) => store,
-  defineStore: () => () => ({}),
+  defineStore: () => () => ({
+    roomTemplates: [mockRoomTpl],
+    advisorTemplates: [],
+    searchQuery: '',
+    isBuiltin: () => true,
+    importShareFormat: vi.fn(),
+    createTemplate: vi.fn(),
+    removeTemplate: vi.fn(),
+    applyTemplate: vi.fn(),
+  }),
   setActivePinia: () => {},
   createPinia: () => ({}),
 }))
@@ -86,5 +100,18 @@ describe('TemplateMarket 模板市场', () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('导入模板')
     expect(wrapper.text()).toContain('选择文件并导入')
+  })
+
+  it('本地目录管理：搜索框与新建模板入口存在', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('input[aria-label="搜索模板"]').exists()).toBe(true)
+    expect(wrapper.text()).toContain('+ 新建模板')
+  })
+
+  it('新建表单展开后有类型/名称/描述/标签与保存按钮', async () => {
+    const wrapper = await getWrapper()
+    await wrapper.findAll('button').find(b => b.text().includes('新建模板'))!.trigger('click')
+    expect(wrapper.find('.tm-create-form').exists()).toBe(true)
+    expect(wrapper.text()).toContain('保存到本地目录')
   })
 })

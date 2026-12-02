@@ -33,6 +33,45 @@
     </div>
       </template>
 
+    <!-- 模板搜索与新建（本地目录真源） -->
+    <section data-enter class="tm-manage-section">
+      <div class="tm-manage-row">
+        <input
+          v-model="searchQuery"
+          class="tm-search-input"
+          type="search"
+          placeholder="搜索模板名称 / 标签 / 作者…"
+          aria-label="搜索模板"
+        />
+        <button class="tm-import-btn" @click="showCreate = !showCreate">
+          {{ showCreate ? '收起' : '+ 新建模板' }}
+        </button>
+      </div>
+      <div v-if="showCreate" class="tm-create-form">
+        <label class="tm-create-field">
+          <span>类型</span>
+          <select v-model="createType" class="tm-create-select">
+            <option value="room">房间</option>
+            <option value="advisor">幕僚</option>
+          </select>
+        </label>
+        <label class="tm-create-field">
+          <span>名称</span>
+          <input v-model="createName" class="tm-create-input" type="text" placeholder="我的模板" />
+        </label>
+        <label class="tm-create-field">
+          <span>描述</span>
+          <input v-model="createDesc" class="tm-create-input" type="text" placeholder="这个模板的用途" />
+        </label>
+        <label class="tm-create-field">
+          <span>标签</span>
+          <input v-model="createTags" class="tm-create-input" type="text" placeholder="专注、阅读（逗号分隔）" />
+        </label>
+        <button class="tm-import-btn" @click="handleCreateTemplate">保存到本地目录</button>
+        <p v-if="createError" class="tm-import-error">{{ createError }}</p>
+      </div>
+    </section>
+
     <!-- 房间模板 -->
     <section data-enter class="tm-room-section">
       <h2 class="tm-section-title">房间模板</h2>
@@ -59,6 +98,12 @@
           <div class="tm-template-actions">
             <button class="tm-template-btn" @click.stop="applyTemplate(tmpl)">应用</button>
             <button class="tm-template-btn" @click.stop="handleExport(tmpl)">导出</button>
+            <button
+              v-if="!tplStore.isBuiltin(tmpl.id)"
+              class="tm-template-btn tm-template-btn--danger"
+              :aria-label="`删除模板 ${tmpl.name}`"
+              @click.stop="handleRemoveTemplate(tmpl)"
+            >删除</button>
           </div>
         </article>
       </div>
@@ -90,6 +135,12 @@
           <div class="tm-template-actions">
             <button class="tm-template-btn" @click.stop="applyTemplate(tmpl)">应用</button>
             <button class="tm-template-btn" @click.stop="handleExport(tmpl)">导出</button>
+            <button
+              v-if="!tplStore.isBuiltin(tmpl.id)"
+              class="tm-template-btn tm-template-btn--danger"
+              :aria-label="`删除模板 ${tmpl.name}`"
+              @click.stop="handleRemoveTemplate(tmpl)"
+            >删除</button>
           </div>
         </article>
       </div>
@@ -123,10 +174,11 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
 import { storage } from '../engine/storage'
 import { exportTemplate as exportTemplateToFile, downloadTemplate, importTemplate } from '../modules/template/types'
 import type { RoomTemplate } from '../modules/template/types'
-import { useTemplateMarket } from '../modules/template'
+import { useTemplateMarket, useTemplateStore } from '../modules/template'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -145,247 +197,40 @@ const importSuccess = ref('')
 const advisorMarket = useTemplateMarket()
 onMounted(advisorMarket.load)
 
+// ---- 模板目录真源：useTemplateStore（内置 + 用户自定义，CRUD/导入导出均持久化） ----
+const tplStore = useTemplateStore()
+const { roomTemplates, advisorTemplates, searchQuery } = storeToRefs(tplStore)
+
+// 新建模板表单（用户主动填写，落库后即时出现在列表）
+const showCreate = ref(false)
+const createType = ref<'room' | 'advisor'>('room')
+const createName = ref('')
+const createDesc = ref('')
+const createTags = ref('')
+const createError = ref('')
+
+function handleCreateTemplate() {
+  const name = createName.value.trim()
+  if (!name) { createError.value = '请填写模板名称'; return }
+  const tags = createTags.value.split(/[、,，]/).map(t => t.trim()).filter(Boolean)
+  const data = createType.value === 'room'
+    ? { layout: 'single-center', background: 'default' }
+    : { persona: 'custom', tone: 'calm', traits: [], greeting: '此刻，你感受到什么？' }
+  tplStore.createTemplate({ name, description: createDesc.value.trim(), type: createType.value, tags, data })
+  createName.value = ''
+  createDesc.value = ''
+  createTags.value = ''
+  createError.value = ''
+  showCreate.value = false
+}
+
+function handleRemoveTemplate(tmpl: RoomTemplate) {
+  if (tplStore.isBuiltin(tmpl.id)) return
+  tplStore.removeTemplate(tmpl.id)
+}
+
 // ---- 风格包桥接（与材料工坊同源：applyTemplate 时应用真实风格包到全局 :root） ----
 const style = useStyle()
-
-// ---- 示例房间模板 ----
-
-const roomTemplates: RoomTemplate[] = [
-  {
-    id: 'room-minimal-study',
-    name: '极简书房',
-    description: '干净、安静的专注空间，适合深度阅读与写作。',
-    author: '心流工坊',
-    version: '1.2.0',
-    type: 'room',
-    data: {
-      layout: 'single-center',
-      background: 'warm-wood',
-      presetScene: 'mountain-cloud',
-      widgets: ['timer', 'notes', 'goals'],
-      style: {
-        mode: 'dark',
-        colors: {
-          accent: '#a8967a',
-          bgPrimary: '#0e0d0b',
-          bgSecondary: '#17150f',
-          textPrimary: '#e8e2d6',
-          textSecondary: '#9a9284',
-          border: 'rgba(255,255,255,0.06)',
-        },
-      },
-    },
-    createdAt: '2025-01-15T00:00:00.000Z',
-    tags: ['专注', '阅读', '写作'],
-  },
-  {
-    id: 'room-meditation-garden',
-    name: '冥想庭院',
-    description: '静谧的禅意空间，适合冥想、呼吸与情绪整理。',
-    author: '心流工坊',
-    version: '1.1.0',
-    type: 'room',
-    data: {
-      layout: 'single-center',
-      background: 'zen-garden',
-      presetScene: 'forest-dawn',
-      widgets: ['emotion', 'breathing', 'journal'],
-      soundscape: 'forest-ambient',
-      style: {
-        mode: 'dark',
-        colors: {
-          accent: '#7fae8a',
-          bgPrimary: '#080f0b',
-          bgSecondary: '#0f1812',
-          textPrimary: '#dceee0',
-          textSecondary: '#8fa896',
-          border: 'rgba(255,255,255,0.06)',
-        },
-      },
-    },
-    createdAt: '2025-02-20T00:00:00.000Z',
-    tags: ['冥想', '放松', '自然'],
-  },
-  {
-    id: 'room-dashboard',
-    name: '效率看板',
-    description: '一目了然的专注统计与任务看板，适合日回顾与规划。',
-    author: '心流工坊',
-    version: '1.1.0',
-    type: 'room',
-    data: {
-      layout: 'grid',
-      background: 'dark-professional',
-      presetScene: 'none',
-      widgets: ['stats', 'goals', 'timeline', 'calendar'],
-      style: {
-        mode: 'dark',
-        colors: {
-          accent: '#5b9bd5',
-          bgPrimary: '#070b12',
-          bgSecondary: '#0e1726',
-          textPrimary: '#dce6f2',
-          textSecondary: '#7f93ac',
-          border: 'rgba(91,155,213,0.10)',
-        },
-      },
-    },
-    createdAt: '2025-03-10T00:00:00.000Z',
-    tags: ['效率', '统计', '规划'],
-  },
-  {
-    id: 'room-night-sanctuary',
-    name: '深夜安全岛',
-    description: '低刺激、暗色调的庇护空间，适合夜间情绪整理。',
-    author: '心流工坊',
-    version: '1.0.0',
-    type: 'room',
-    data: {
-      layout: 'single-center',
-      background: 'deep-night',
-      presetScene: 'snowy-night',
-      widgets: ['emotion', 'journal'],
-      dimming: 0.3,
-      style: {
-        mode: 'dark',
-        colors: {
-          accent: '#8a7fb0',
-          bgPrimary: '#0a0812',
-          bgSecondary: '#140f20',
-          textPrimary: '#e2dcf0',
-          textSecondary: '#9488ac',
-          border: 'rgba(255,255,255,0.06)',
-        },
-      },
-    },
-    createdAt: '2025-04-05T00:00:00.000Z',
-    tags: ['夜间', '情绪', '庇护'],
-  },
-  {
-    id: 'room-body-temple',
-    name: '身体温室',
-    description: '融合运动记录与身体觉察的空间，适合晨间唤醒与晚间放松。',
-    author: '心流工坊',
-    version: '1.0.0',
-    type: 'room',
-    data: {
-      layout: 'split',
-      background: 'warm-sunset',
-      presetScene: 'autumn-courtyard',
-      widgets: ['movement', 'breathing', 'body-stats'],
-      style: {
-        mode: 'dark',
-        colors: {
-          accent: '#d4a574',
-          bgPrimary: '#0e0a06',
-          bgSecondary: '#1a120a',
-          textPrimary: '#f0e2d0',
-          textSecondary: '#a8917a',
-          border: 'rgba(255,255,255,0.06)',
-        },
-      },
-    },
-    createdAt: '2025-05-01T00:00:00.000Z',
-    tags: ['运动', '身体', '觉察'],
-  },
-  {
-    id: 'room-focus-peak',
-    name: '专注峰顶',
-    description: '高度专注的极简空间，排除一切干扰，适合高强度工作。',
-    author: '心流工坊',
-    version: '1.0.0',
-    type: 'room',
-    data: {
-      layout: 'fullscreen',
-      background: 'sheer-white',
-      presetScene: 'none',
-      widgets: ['timer', 'progress'],
-      dimming: 0.1,
-      style: {
-        mode: 'dark',
-        colors: {
-          accent: '#c9c9d4',
-          bgPrimary: '#16161c',
-          bgSecondary: '#22222a',
-          textPrimary: '#f5f5f7',
-          textSecondary: '#9a9aa6',
-          border: 'rgba(255,255,255,0.08)',
-        },
-      },
-    },
-    createdAt: '2025-05-15T00:00:00.000Z',
-    tags: ['专注', '极简', '高强度'],
-  },
-]
-
-// ---- 示例幕僚性格模板 ----
-
-const advisorTemplates: RoomTemplate[] = [
-  {
-    id: 'advisor-wise-elder',
-    name: '睿智长者',
-    description: '沉稳、温和的引导型幕僚，适合需要鼓励与大局观的时刻。',
-    author: '心流工坊',
-    version: '1.0.0',
-    type: 'advisor',
-    data: {
-      persona: 'wise-elder',
-      tone: 'gentle',
-      traits: ['patience', 'wisdom', 'encouraging'],
-      greeting: '孩子，今天的路，你走得很好。',
-    },
-    createdAt: '2025-01-20T00:00:00.000Z',
-    tags: ['温和', '引导', '鼓励'],
-  },
-  {
-    id: 'advisor-accountability-partner',
-    name: '问责伙伴',
-    description: '直接、干脆的督促型幕僚，帮你守住承诺、推进计划。',
-    author: '心流工坊',
-    version: '1.0.0',
-    type: 'advisor',
-    data: {
-      persona: 'accountability-partner',
-      tone: 'direct',
-      traits: ['firm', 'honest', 'motivating'],
-      greeting: '你上周说这周要完成的事，开始了吗？',
-    },
-    createdAt: '2025-02-10T00:00:00.000Z',
-    tags: ['督促', '直接', '效率'],
-  },
-  {
-    id: 'advisor-creative-spark',
-    name: '灵感火花',
-    description: '天马行空、充满想象力的幕僚，适合创意产出与头脑风暴。',
-    author: '心流工坊',
-    version: '1.0.0',
-    type: 'advisor',
-    data: {
-      persona: 'creative-spark',
-      tone: 'playful',
-      traits: ['imaginative', 'curious', 'unconventional'],
-      greeting: '嘿，如果今天没什么规则，你最想做什么？',
-    },
-    createdAt: '2025-03-01T00:00:00.000Z',
-    tags: ['创意', '想象', '轻松'],
-  },
-  {
-    id: 'advisor-mindful-observer',
-    name: '静观者',
-    description: '安静、内省的幕僚，帮助你觉察当下、梳理内心。',
-    author: '心流工坊',
-    version: '1.0.0',
-    type: 'advisor',
-    data: {
-      persona: 'mindful-observer',
-      tone: 'calm',
-      traits: ['introspective', 'patient', 'observant'],
-      greeting: '此刻，你感受到什么？',
-    },
-    createdAt: '2025-03-25T00:00:00.000Z',
-    tags: ['内省', '静观', '情绪'],
-  },
-]
 
 function handleExport(tmpl: RoomTemplate) {
   const share = exportTemplateToFile(tmpl)
@@ -437,6 +282,7 @@ function applyTemplate(tmpl: RoomTemplate) {
       const advisorData = tmpl.data as any
       advisorMarket.applyAdvisor(advisorData)
     }
+    tplStore.applyTemplate(tmpl.id)
     alert(`模板「${tmpl.name}」已应用`)
   } catch {
     alert('应用模板失败，请稍后重试')
@@ -459,7 +305,12 @@ function handleImport(event: Event) {
       importError.value = '文件格式不正确，请检查是否为有效的模板文件。'
       return
     }
-    importSuccess.value = `成功导入模板「${share.name}」（${share.type === 'room' ? '房间' : '幕僚'}）`
+    const saved = tplStore.importShareFormat(share)
+    if (!saved) {
+      importError.value = `模板「${share.name}」已存在，未重复导入。`
+      return
+    }
+    importSuccess.value = `成功导入并保存模板「${saved.name}」（${saved.type === 'room' ? '房间' : '幕僚'}）`
   }
   reader.onerror = () => {
     importError.value = '文件读取失败，请重试。'
@@ -760,6 +611,73 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-xs);
   color: #7ab87a;
 }
+
+/* ---- 本地目录管理：搜索 / 新建（沿用令牌，零新设计语言） ---- */
+.tm-manage-section {
+  margin: 0 0 var(--hf-s-xl);
+}
+
+.tm-manage-row {
+  display: flex;
+  gap: var(--hf-s-sm);
+  align-items: stretch;
+}
+
+.tm-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-primary);
+  font-size: var(--hf-f-sm);
+  font-family: inherit;
+}
+
+.tm-search-input::placeholder { color: var(--text-secondary); }
+
+.tm-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px dashed rgba(var(--accent-rgb), 0.2);
+}
+
+.tm-create-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+}
+
+.tm-create-input,
+.tm-create-select {
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-primary);
+  font-size: var(--hf-f-sm);
+  font-family: inherit;
+}
+
+.tm-template-btn--danger {
+  color: #e07060;
+  border-color: rgba(224, 112, 96, 0.28);
+}
+
+.tm-template-btn--danger:hover {
+  background: rgba(224, 112, 96, 0.14);
+  border-color: rgba(224, 112, 96, 0.5);
+}
+
+[data-bg="light"] .tm-search-input::placeholder { color: rgba(var(--text-primary-rgb), 0.7); }
 
 /* ---- Empty Hint ---- */
 
