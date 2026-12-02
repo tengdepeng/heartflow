@@ -289,16 +289,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, watch, computed, nextTick, onBeforeUnmount } from 'vue'
+import { ref, reactive, watch, computed, nextTick } from 'vue'
 import type { Note } from '../types'
 import { SPINE_COLORS } from '../modules/study/types'
-import { renderMarkdown, countWords, countChars } from '../utils/markdown'
+import { countWords, countChars } from '../utils/markdown'
 import { useStudy } from '../modules/study'
-import { resolveTargetId, useNoteLinks, getBlockContent, splitBlockRef } from '../modules/study/note-links'
+import { useNoteLinks } from '../modules/study/note-links'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import BacklinksPanel from './BacklinksPanel.vue'
 import { storage } from '../engine/storage'
-import { escapeHtml } from '../utils/html'
+import { useNoteTypewriter, getLineHeightPx } from '../modules/note/use-note-typewriter'
+import { useNoteOutline } from '../modules/note/use-note-outline'
+import { useNotePreview } from '../modules/note/use-note-preview'
+import { useNoteGoal } from '../modules/note/use-note-goal'
+import { useNoteCharacterCards } from '../modules/note/use-note-character-cards'
+import { useNoteLinkInsert } from '../modules/note/use-note-link-insert'
 
 const props = defineProps<{
   visible: boolean
@@ -340,141 +345,38 @@ const charCount = computed(() => countChars(form.content))
 
 // ============================================================
 // G1 打字机滚动（默认关，本地持久化 hf:note:typewriter）
-// 编辑时让当前光标行恒居视口约 1/3 高度（文字上滚、光标固定）。
-// 纯原生 scroll + 光标/selection 监听，零联网。
+// 注入 contentRef / 正文 getter，零隐式耦合。
 // ============================================================
-const TYPEWRITER_KEY = 'hf:note:typewriter'
-const typewriter = ref<boolean>(storage.getKV(TYPEWRITER_KEY, false))
-watch(typewriter, (v) => {
-  storage.setKV(TYPEWRITER_KEY, v)
-  // 开启瞬间把当前光标行对齐到 1/3（若编辑器已打开）
-  if (v && contentRef.value) {
-    nextTick(() => updateTypewriterScroll())
-  }
+const { typewriter, updateTypewriterScroll } = useNoteTypewriter({
+  contentRef,
+  getContent: () => form.content,
 })
-
-/** 读取 textarea 单行像素高度（兼容 line-height 为 normal 的情况） */
-function getLineHeightPx(el: HTMLTextAreaElement): number {
-  const style = getComputedStyle(el)
-  const lh = parseFloat(style.lineHeight)
-  if (!Number.isNaN(lh) && lh > 0) return lh
-  const fs = parseFloat(style.fontSize) || 16
-  return fs * 1.7
-}
-
-/** 让当前光标行对齐到视口约 1/3 高度 */
-function updateTypewriterScroll(): void {
-  const ta = contentRef.value
-  if (!ta || !typewriter.value) return
-  const caret = ta.selectionStart ?? 0
-  const lineIndex = form.content.slice(0, caret).split('\n').length - 1
-  const lineHeight = getLineHeightPx(ta)
-  const target = lineIndex * lineHeight - ta.clientHeight / 3
-  ta.scrollTop = Math.max(0, target)
-}
 
 // ============================================================
 // G3 文档大纲导航（默认关，本地持久化 hf:note:outline）
-// 从正文 Markdown 标题（# … ######）解析生成大纲树，点击跳锚、节点折叠。
-// 就地小函数解析标题，不污染 mind-map.ts（其 parseOutline 解析缩进大纲、非 MD 标题）。
+// 从 Markdown 标题解析树；折叠态仅会话内记忆。
 // ============================================================
-const OUTLINE_KEY = 'hf:note:outline'
-const outlineOn = ref<boolean>(storage.getKV(OUTLINE_KEY, false))
-watch(outlineOn, (v) => storage.setKV(OUTLINE_KEY, v))
-
-/** 大纲节点（就地结构，不进入全局类型） */
-interface OutlineNode {
-  level: number
-  text: string
-  /** 0 起行号（用于跳锚） */
-  line: number
-  /** 该行在 form.content 中的字符偏移（用于 setSelectionRange） */
-  charStart: number
-  children: OutlineNode[]
-}
-
-/** 从 Markdown 正文提取标题层级树。
- *  忽略围栏代码块（``` / ~~~）内的 #；支持 # ~ ######；要求 # 后至少一个空格。 */
-function extractOutline(md: string): OutlineNode[] {
-  const lines = md.split('\n')
-  const roots: OutlineNode[] = []
-  const stack: OutlineNode[] = []
-  let inFence = false
-  lines.forEach((raw, idx) => {
-    const trimmed = raw.trim()
-    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
-      inFence = !inFence
-      return
-    }
-    if (inFence) return
-    const m = raw.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/)
-    if (!m) return
-    const level = m[1].length
-    const text = m[2].trim()
-    const charStart = lines.slice(0, idx).reduce((acc, l) => acc + l.length + 1, 0)
-    const node: OutlineNode = { level, text, line: idx, charStart, children: [] }
-    while (stack.length > 0 && stack[stack.length - 1].level >= level) stack.pop()
-    if (stack.length === 0) roots.push(node)
-    else stack[stack.length - 1].children.push(node)
-    stack.push(node)
-  })
-  return roots
-}
-
-const outlineTree = computed<OutlineNode[]>(() => extractOutline(form.content))
-
-/** 折叠态仅会话内记忆（不持久化，避免与内容漂移）；键含行号+文本以稳定身份 */
-const outlineCollapsed = ref<Record<string, boolean>>({})
-function outlineNodeKey(node: OutlineNode): string {
-  return `${node.level}:${node.text}:${node.line}`
-}
-function isOutlineCollapsed(node: OutlineNode): boolean {
-  return !!outlineCollapsed.value[outlineNodeKey(node)]
-}
-function toggleOutlineCollapse(node: OutlineNode): void {
-  const k = outlineNodeKey(node)
-  outlineCollapsed.value = { ...outlineCollapsed.value, [k]: !outlineCollapsed.value[k] }
-}
-
-/** 扁平化可见大纲（遵循折叠态），供模板 v-for 渲染 */
-const visibleOutline = computed<Array<{ node: OutlineNode; depth: number }>>(() => {
-  const out: Array<{ node: OutlineNode; depth: number }> = []
-  const walk = (nodes: OutlineNode[], depth: number) => {
-    for (const n of nodes) {
-      out.push({ node: n, depth })
-      if (!isOutlineCollapsed(n) && n.children.length) walk(n.children, depth + 1)
-    }
-  }
-  walk(outlineTree.value, 0)
-  return out
+const {
+  outlineOn, visibleOutline, outlineNodeKey, isOutlineCollapsed,
+  toggleOutlineCollapse, jumpToHeading,
+} = useNoteOutline({
+  getContent: () => form.content,
+  editMode,
+  contentRef,
+  getLineHeightPx,
+  typewriter,
 })
-
-/** 点击大纲节点：跳到对应锚点（编辑态定位光标并滚动；预览态切回编辑后定位） */
-async function jumpToHeading(node: OutlineNode): Promise<void> {
-  if (editMode.value !== 'edit') {
-    editMode.value = 'edit'
-    await nextTick()
-  }
-  const ta = contentRef.value
-  if (!ta) return
-  ta.focus()
-  ta.setSelectionRange(node.charStart, node.charStart)
-  const lineHeight = getLineHeightPx(ta)
-  // 标题行靠近视口顶部；若打字机开启则对齐 1/3（光标高亮更明显）
-  const y = node.line * lineHeight - ta.clientHeight * (typewriter.value ? 1 / 3 : 0.12)
-  ta.scrollTop = Math.max(0, y)
-}
 
 // ============================================================
 // G4 专注/沉浸全屏（默认关，本地持久化 hf:note:focus）
-// 编辑器进入全屏沉浸态：隐去页面 chrome、放大写作区、背景加深模糊；Esc 退出。
+// 编辑器进入全屏沉浸态；Esc / 点击背景 / 浮动按钮共用退出。
 // ============================================================
 const FOCUS_KEY = 'hf:note:focus'
 const focus = ref<boolean>(storage.getKV(FOCUS_KEY, false))
 watch(focus, (v) => {
   storage.setKV(FOCUS_KEY, v)
   if (v && editMode.value === 'edit') {
-    nextTick(() => contentRef.value?.focus())
+    void nextTick(() => contentRef.value?.focus())
   }
 })
 
@@ -493,324 +395,59 @@ function onOverlaySelfClick(): void {
 }
 
 // ============================================================
-// G5 待办交互勾选（默认关，本地持久化 hf:note:task-check）
-// 预览区把 - [ ] / - [x] 渲染为可点击 checkbox；点击写回 form.content
-// （笔记正文工作副本），经现有保存流程（@save → Study.handleSave）持久化，
-// 不另造存储。任务行按「源文顺序、跳过围栏代码块」与渲染顺序对齐。
+// G5 待办交互勾选 + G7 块引用内联嵌入（默认关，本地持久化）
+// 预览 HTML 在 composable 内统一产出，点击写回正文走现有保存流程。
 // ============================================================
-const TASK_CHECK_KEY = 'hf:note:task-check'
-const taskCheck = ref<boolean>(storage.getKV(TASK_CHECK_KEY, false))
-watch(taskCheck, (v) => storage.setKV(TASK_CHECK_KEY, v))
-
-/** 把渲染后的任务清单 checkbox 变为可点击（去掉 disabled，带上源文序号） */
-function decorateTaskCheckboxes(html: string): string {
-  let idx = 0
-  return html.replace(
-    /<li class="task-item( done)?">\s*<input type="checkbox" disabled( checked)?>/g,
-    (_m: string, doneCls: string, checked: string) => {
-      const i = idx++
-      const cls = doneCls ? ' done' : ''
-      const chk = checked ? ' checked' : ''
-      return `<li class="task-item${cls}" data-task-index="${i}"><input type="checkbox" class="task-cb" data-task-index="${i}"${chk}>`
-    },
-  )
-}
-
-/** 按渲染顺序切换第 i 个任务行的勾选状态，写回 form.content */
-function toggleTaskByIndex(i: number): void {
-  const lines = form.content.split('\n')
-  let count = -1
-  let inFence = false
-  for (let li = 0; li < lines.length; li++) {
-    const trimmed = lines[li].trim()
-    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
-      inFence = !inFence
-      continue
-    }
-    if (inFence) continue
-    const m = lines[li].match(/^[-*+]\s+\[([ xX])\]\s/)
-    if (!m) continue
-    count++
-    if (count === i) {
-      const isChecked = m[1].toLowerCase() === 'x'
-      const mark = isChecked ? '[ ]' : '[x]'
-      lines[li] = lines[li].replace(/^([-*+]\s+)\[[ xX]\](\s)/, `$1${mark}$2`)
-      break
-    }
-  }
-  form.content = lines.join('\n')
-}
-
-// ============================================================
-// G7 块引用内联嵌入（默认关，本地持久化 hf:note:block-embed）
-// 解析 ![[noteId#anchor]]，用 note-links 的 getBlockContent 取块内容，
-// 以只读镜像内联渲染（源改即变）。对不含 ![[ 的块复用 renderMarkdown 防递归。
-// ============================================================
-const BLOCK_EMBED_KEY = 'hf:note:block-embed'
-const blockEmbed = ref<boolean>(storage.getKV(BLOCK_EMBED_KEY, false))
-watch(blockEmbed, (v) => storage.setKV(BLOCK_EMBED_KEY, v))
-
-/** 安全渲染嵌入块正文（剥离内层 ![[ 防递归，复用既有 renderMarkdown） */
-function renderEmbedContent(content: string): string {
-  const stripped = content.replace(/!\[\[[^\]]+\]\]/g, '⟦嵌入块⟧')
-  return renderMarkdown(stripped)
-}
-
-/** 将正文中的 ![[token]] 替换为只读内联嵌入块（找不到则降级提示） */
-function transformBlockEmbeds(md: string): string {
-  return md.replace(/!\[\[([^\]]+)\]\]/g, (_m: string, raw: string) => {
-    const token = raw.trim()
-    const { ref, blockId } = splitBlockRef(token)
-    const id = resolveTargetId(ref, study.notes.value)
-    if (!id) {
-      return `<div class="hf-block-embed hf-block-embed--missing">⚠ 未找到引用：${escapeHtml(token)}</div>`
-    }
-    const note = study.notes.value.find((n) => n.id === id)
-    if (!note) {
-      return `<div class="hf-block-embed hf-block-embed--missing">⚠ 引用已失效：${escapeHtml(token)}</div>`
-    }
-    const block = blockId ? getBlockContent(note.content, blockId) : note.content
-    if (!block) {
-      return `<div class="hf-block-embed hf-block-embed--missing">⚠ 块未找到：${escapeHtml(token)}</div>`
-    }
-    const body = renderEmbedContent(block)
-    return (
-      `<div class="hf-block-embed" data-embed-note="${escapeHtml(id)}" data-embed-block="${escapeHtml(blockId || '')}">` +
-      `<div class="hf-block-embed__head">▸ ${escapeHtml(note.title || '未命名笔记')}</div>` +
-      `<div class="hf-block-embed__body">${body}</div></div>`
-    )
-  })
-}
-
-// ============================================================
-// 预览 HTML（G5/G7 增强后的最终产物）
-// ============================================================
-const previewHtml = computed<string>(() => {
-  const md = blockEmbed.value ? transformBlockEmbeds(form.content) : form.content
-  const html = renderMarkdown(md)
-  return taskCheck.value ? decorateTaskCheckboxes(html) : html
+const { taskCheck, blockEmbed, previewHtml, onPreviewClick } = useNotePreview({
+  getContent: () => form.content,
+  setContent: (v) => { form.content = v },
+  notes: study.notes,
+  emit: emit as unknown as (event: 'open' | 'openBlock', ...args: unknown[]) => void,
 })
 
 // ============================================================
 // G8 写作目标（默认关，本地持久化 hf:note:write-goal）
-// 字数 / 分钟目标 + 进度环，达标提示；纯本地。目标数值另行持久化。
+// 字数 / 分钟目标 + 进度环；计时器由 composable 自管并在卸载时清理。
 // ============================================================
-const WRITE_GOAL_KEY = 'hf:note:write-goal'
-const WRITE_GOAL_WORDS_KEY = 'hf:note:write-goal:words'
-const WRITE_GOAL_MINS_KEY = 'hf:note:write-goal:mins'
-const writeGoal = ref<boolean>(storage.getKV(WRITE_GOAL_KEY, false))
-const targetWords = ref<number>(storage.getKV<number>(WRITE_GOAL_WORDS_KEY, 0))
-const targetMins = ref<number>(storage.getKV<number>(WRITE_GOAL_MINS_KEY, 0))
-watch(writeGoal, (v) => storage.setKV(WRITE_GOAL_KEY, v))
-watch(targetWords, (v) => storage.setKV(WRITE_GOAL_WORDS_KEY, Number.isFinite(v) && v >= 0 ? v : 0))
-watch(targetMins, (v) => storage.setKV(WRITE_GOAL_MINS_KEY, Number.isFinite(v) && v >= 0 ? v : 0))
-
-const elapsedSec = ref(0)
-let goalTimer: ReturnType<typeof setInterval> | null = null
-const elapsedMin = computed(() => Math.floor(elapsedSec.value / 60))
-
-function startGoalTimer(): void {
-  stopGoalTimer()
-  if (writeGoal.value && props.visible) {
-    goalTimer = setInterval(() => {
-      elapsedSec.value++
-    }, 1000)
-  }
-}
-function stopGoalTimer(): void {
-  if (goalTimer !== null) {
-    clearInterval(goalTimer)
-    goalTimer = null
-  }
-}
-
-const wordsMet = computed(() => targetWords.value > 0 && wordCount.value >= targetWords.value)
-const minsMet = computed(() => targetMins.value > 0 && elapsedMin.value >= targetMins.value)
-const goalMet = computed(
-  () =>
-    (targetWords.value > 0 || targetMins.value > 0) &&
-    (!targetWords.value || wordsMet.value) &&
-    (!targetMins.value || minsMet.value),
-)
-const goalProgress = computed(() => {
-  if (!targetWords.value || targetWords.value <= 0) return 0
-  return Math.min(1, wordCount.value / targetWords.value)
+const {
+  writeGoal, targetWords, targetMins, elapsedMin, goalMet, goalRingSvg,
+  stopGoalTimer, resetElapsed,
+} = useNoteGoal({
+  getWordCount: () => wordCount.value,
+  isVisible: () => props.visible,
 })
-const goalRingSvg = computed(() => {
-  const p = goalProgress.value
-  const r = 9
-  const circ = 2 * Math.PI * r
-  const off = circ * (1 - p)
-  return (
-    `<svg width="22" height="22" viewBox="0 0 22 22" class="goal-ring-svg" aria-hidden="true">` +
-    `<circle cx="11" cy="11" r="${r}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>` +
-    `<circle cx="11" cy="11" r="${r}" fill="none" stroke-width="3" stroke-linecap="round" ` +
-    `stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 11 11)" style="stroke: var(--accent, #d4a574)"/>` +
-    `</svg>`
-  )
-})
-
-watch([writeGoal, () => props.visible], () => {
-  if (writeGoal.value && props.visible) startGoalTimer()
-  else stopGoalTimer()
-})
-onBeforeUnmount(stopGoalTimer)
 
 // ============================================================
-// G10 角色/场景卡（默认关，本地持久化 hf:note:character-cards）
-// 在编辑器内维护人物/场景/其他卡片，纯本地 KV 存储，可关联到当前笔记。
-// 不改动 Note 模型与 useNote()。form 无 id 字段 ⇒ 关联目标取自 props.note.id。
-// 说明：开关布尔态与卡片数组不能共用同一 KV 键，故开关单独存于
-//      hf:note:character-cards:on（默认 false，宪法默认关），
-//      卡片数据存于 hf:note:character-cards（默认 []，即验收要求的 3 个键之一）。
+// G10 角色/场景卡（默认关，本地持久化 hf:note:character-cards:on）
+// 卡片数组单独存 hf:note:character-cards，不共用开关键。
 // ============================================================
-const CARDS_ON_KEY = 'hf:note:character-cards:on'
-const CARDS_KEY = 'hf:note:character-cards'
-interface CharacterCard {
-  id: string
-  name: string
-  kind: 'character' | 'scene' | 'other'
-  role?: string
-  desc?: string
-  relatedNoteIds: string[]
-  createdAt: string
-}
-const characterCardsOn = ref<boolean>(storage.getKV(CARDS_ON_KEY, false))
-watch(characterCardsOn, (v) => storage.setKV(CARDS_ON_KEY, v))
-const characterCards = ref<CharacterCard[]>(storage.getKV(CARDS_KEY, []))
-watch(characterCards, (v) => storage.setKV(CARDS_KEY, v), { deep: true })
-
-/** 新增卡片（名称经 prompt 获取，默认 kind=character） */
-function addCharacterCard(): void {
-  const raw = window.prompt('卡片名称（角色 / 场景名）', '')
-  if (raw === null) return
-  const name = raw.trim()
-  if (!name) return
-  const card: CharacterCard = {
-    id: 'cc' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    name,
-    kind: 'character',
-    relatedNoteIds: [],
-    createdAt: new Date().toISOString(),
-  }
-  characterCards.value = [...characterCards.value, card]
-}
-
-/** 删除卡片 */
-function deleteCharacterCard(id: string): void {
-  characterCards.value = characterCards.value.filter(c => c.id !== id)
-}
-
-/** 关联当前笔记（去重） */
-function linkCurrentNote(card: CharacterCard): void {
-  const noteId = props.note?.id
-  if (!noteId) return
-  if (card.relatedNoteIds.includes(noteId)) return
-  const updated: CharacterCard = { ...card, relatedNoteIds: [...card.relatedNoteIds, noteId] }
-  characterCards.value = characterCards.value.map(c => c.id === card.id ? updated : c)
-}
-
-/** 取消关联某笔记 */
-function unlinkNote(card: CharacterCard, noteId: string): void {
-  const updated: CharacterCard = { ...card, relatedNoteIds: card.relatedNoteIds.filter(id => id !== noteId) }
-  characterCards.value = characterCards.value.map(c => c.id === card.id ? updated : c)
-}
-
-/** 关联笔记的标题（用于展示；找不到显示已删除） */
-function noteTitleById(id: string): string {
-  const n = study.notes.value.find(x => x.id === id)
-  return n ? (n.title || '未命名笔记') : '（已删除）'
-}
-
-/** 预览区点击：G5 待办勾选优先；否则既有内联双链打开 */
-function onPreviewClick(e: MouseEvent) {
-  if (taskCheck.value) {
-    const hit = (e.target as HTMLElement).closest('[data-task-index]')
-    if (hit) {
-      const raw = hit.getAttribute('data-task-index')
-      const i = raw == null ? NaN : Number(raw)
-      if (!Number.isNaN(i)) {
-        toggleTaskByIndex(i)
-        return
-      }
-    }
-  }
-  const target = e.target as HTMLElement | null
-  const link = target?.closest('.wikilink') as HTMLElement | null
-  if (!link) return
-  const token = link.getAttribute('data-wikilink')
-  if (!token) return
-  const id = resolveTargetId(token, study.notes.value)
-  if (!id) return
-  const blockId = link.getAttribute('data-blockid')
-  if (blockId) emit('openBlock', id, blockId)
-  else emit('open', id)
-}
-
-/** 在光标所在行尾插入块锚点 ^id（Obsidian 风格，便于被 [[笔记#id]] 引用） */
-function insertBlockAnchor() {
-  const ta = contentRef.value
-  const id = 'b' + Math.random().toString(36).slice(2, 8)
-  const caret = ta ? (ta.selectionStart ?? form.content.length) : form.content.length
-  const nl = form.content.indexOf('\n', caret)
-  const end = nl === -1 ? form.content.length : nl
-  const anchor = ` ^${id}`
-  form.content = form.content.slice(0, end) + anchor + form.content.slice(end)
-  nextTick(() => {
-    if (!ta) return
-    const pos = end + anchor.length
-    ta.focus()
-    ta.setSelectionRange(pos, pos)
-  })
-}
-
-/** 插入双链浮层：列出除自身外的笔记，选中后于光标处插入 [[id]] */
-const showLinkPicker = ref(false)
-const linkQuery = ref('')
-const linkCandidates = computed(() => {
-  const q = linkQuery.value.trim().toLowerCase()
-  const selfId = props.note?.id ?? null
-  return study.notes.value
-    .filter(n => n.id !== selfId)
-    .filter(n => !q || (n.title || '').toLowerCase().includes(q))
-    .slice(0, 30)
+const {
+  characterCardsOn, characterCards, addCharacterCard, deleteCharacterCard,
+  linkCurrentNote, unlinkNote, noteTitleById,
+} = useNoteCharacterCards({
+  notes: study.notes,
+  getNoteId: () => props.note?.id,
 })
-function openLinkPicker() {
-  showLinkPicker.value = true
-  linkQuery.value = ''
-}
-function closeLinkPicker() {
-  showLinkPicker.value = false
-}
-function insertLink(noteId: string) {
-  const ta = contentRef.value
-  const token = `[[${noteId}]]`
-  const caret = ta ? (ta.selectionStart ?? form.content.length) : form.content.length
-  form.content = form.content.slice(0, caret) + token + form.content.slice(caret)
-  closeLinkPicker()
-  nextTick(() => {
-    if (!ta) return
-    const pos = caret + token.length
-    ta.focus()
-    ta.setSelectionRange(pos, pos)
-  })
-}
 
-/** 定位到指定块锚点（滚动 textarea 并选中） */
-function focusBlockAnchor(blockId: string) {
-  const ta = contentRef.value
-  if (!ta) return
-  const escaped = blockId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const m = form.content.match(new RegExp(`\\^${escaped}`))
-  if (!m || m.index === undefined) return
-  ta.focus()
-  ta.setSelectionRange(m.index, m.index + ('^' + blockId).length)
-}
+// ============================================================
+// 块锚点插入 + [[双链]] 选择浮层
+// ============================================================
+const {
+  insertBlockAnchor, showLinkPicker, linkQuery, linkCandidates,
+  openLinkPicker, closeLinkPicker, insertLink, focusBlockAnchor,
+} = useNoteLinkInsert({
+  getContent: () => form.content,
+  setContent: (v) => { form.content = v },
+  notes: study.notes,
+  getNoteId: () => props.note?.id,
+  contentRef,
+})
 
+// 打开时载入正文；块引用跳转定位到锚点；关闭时停计时器
 watch(() => props.visible, async (v) => {
   if (v) {
     editMode.value = 'edit'
-    elapsedSec.value = 0
+    resetElapsed()
     if (props.note) {
       form.title = props.note.title
       form.content = props.note.content
@@ -885,9 +522,7 @@ function cancel() {
   emit('close')
 }
 
-// Esc 关闭契约（替换原 editor-card 上的 @keydown.escape）：
-// 原写法只在焦点落在卡片内时生效，且双链浮层打开时一次 Esc 会「连关两层」。
-// 现在：编辑器先入栈，双链浮层后入栈 ⇒ 一次 Esc 只关最上层（浮层优先）。
+// Esc 关闭契约：编辑器先入栈，双链浮层后入栈 ⇒ 一次 Esc 只关最上层（浮层优先）。
 useEscapeDismiss(() => props.visible, cancel)
 useEscapeDismiss(() => showLinkPicker.value, closeLinkPicker)
 useEscapeDismiss(() => focus.value, exitFocus)
