@@ -535,6 +535,217 @@
     </section>
 
     <!-- ============================================================ -->
+    <!-- 房间模板市场 -->
+    <!-- ============================================================ -->
+    <section class="mw-section">
+      <h2 class="section-label">
+        <svg class="section-label-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M3 9h18M9 21V9" />
+        </svg>
+        房间模板市场
+        <span class="mw-tag mw-tag--count">{{ mwTpl.stats.totalRooms }} 模板 · {{ mwTpl.stats.handwritten }} 手写深度</span>
+      </h2>
+      <p class="section-desc">每个房间一份"吸取包"：预设笔记骨架 + 签到问题 + 氛围关键词。纯本地，随时吸取。</p>
+
+      <!-- 筛选栏 -->
+      <div class="tpl-filter-bar">
+        <select
+          class="form-input form-input--sm tpl-filter-select"
+          :value="mwTpl.flavorFilter.value"
+          @change="mwTpl.flavorFilter.value = ($event.target as HTMLSelectElement).value as any"
+        >
+          <option v-for="(label, k) in mwTpl.FLAVOR_LABELS" :key="k" :value="k">{{ label }}</option>
+        </select>
+        <select
+          class="form-input form-input--sm tpl-filter-select"
+          :value="mwTpl.domainFilter.value"
+          @change="mwTpl.domainFilter.value = ($event.target as HTMLSelectElement).value as any"
+        >
+          <option v-for="(label, k) in mwTpl.DOMAIN_LABELS" :key="k" :value="k">{{ label }}</option>
+        </select>
+        <select
+          class="form-input form-input--sm tpl-filter-select"
+          :value="mwTpl.sourceFilter.value"
+          @change="mwTpl.sourceFilter.value = ($event.target as HTMLSelectElement).value as any"
+        >
+          <option value="all">全部来源</option>
+          <option value="handwritten">手写深度</option>
+          <option value="skeleton">自动骨架</option>
+        </select>
+        <input
+          v-model="mwTpl.searchQuery.value"
+          class="form-input form-input--sm tpl-filter-search"
+          type="text"
+          placeholder="搜索模板..."
+        />
+        <button
+          class="mw-btn mw-btn--primary"
+          type="button"
+          @click="doAbsorbAllHandwritten"
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+          一键吸取全部手写
+        </button>
+      </div>
+
+      <!-- 模板网格 -->
+      <div class="tpl-grid">
+        <div
+          v-for="tpl in mwTpl.filteredTemplates.value"
+          :key="tpl.roomId"
+          class="tpl-card"
+          :class="{
+            'tpl-card--handwritten': isTplHandwritten(tpl.roomId),
+            'tpl-card--absorbed': mwTpl.isAbsorbed(tpl.roomId),
+            'tpl-card--selected': mwTpl.selectedRoomId.value === tpl.roomId,
+          }"
+          role="button"
+          tabindex="0"
+          @click="mwTpl.selectRoom(tpl.roomId)"
+        >
+          <div class="tpl-card-accent" :style="{ background: getRoomColor(tpl.roomId) }"></div>
+          <div class="tpl-card-body">
+            <div class="tpl-card-head">
+              <RoomGlyph class="tpl-card-icon" :room-id="tpl.roomId" :fallback="getRoomIcon(tpl.roomId)" />
+              <div class="tpl-card-name-wrap">
+                <h3 class="tpl-card-name">{{ tpl.displayName }}</h3>
+                <span class="tpl-card-tags">
+                  <span class="tpl-tag">{{ mwTpl.FLAVOR_LABELS[tpl.flavor] }}</span>
+                  <span class="tpl-tag">{{ mwTpl.DOMAIN_LABELS[tpl.domain] }}</span>
+                  <span v-if="isTplHandwritten(tpl.roomId)" class="tpl-tag tpl-tag--handwritten">手写</span>
+                  <span v-else class="tpl-tag tpl-tag--skeleton">骨架</span>
+                </span>
+              </div>
+              <span v-if="mwTpl.isAbsorbed(tpl.roomId)" class="tpl-absorbed-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+            </div>
+            <p class="tpl-card-tagline">{{ tpl.tagline }}</p>
+            <div class="tpl-card-meta">
+              <span class="tpl-meta-item">📝 {{ tpl.presetNotes.length }} 笔记骨架</span>
+              <span class="tpl-meta-item">❓ {{ tpl.checkinQuestions.length }} 签到</span>
+              <span class="tpl-meta-item">🔗 {{ tpl.adjacentHints.length }} 邻接</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 选中模板的详情面板 -->
+      <transition name="fade">
+        <div v-if="mwTpl.selectedTemplate.value" class="tpl-detail">
+          <div class="tpl-detail-head">
+            <div class="tpl-detail-title-row">
+              <RoomGlyph class="tpl-detail-icon" :room-id="mwTpl.selectedTemplate.value.roomId" :fallback="getRoomIcon(mwTpl.selectedTemplate.value.roomId)" />
+              <div>
+                <h3 class="tpl-detail-title">{{ mwTpl.selectedTemplate.value.displayName }}</h3>
+                <p class="tpl-detail-tagline">{{ mwTpl.selectedTemplate.value.tagline }}</p>
+              </div>
+              <div class="tpl-detail-actions">
+                <button
+                  v-if="!mwTpl.isAbsorbed(mwTpl.selectedTemplate.value.roomId)"
+                  class="mw-btn mw-btn--primary"
+                  type="button"
+                  @click="doAbsorbOne(mwTpl.selectedTemplate.value.roomId)"
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                  </svg>
+                  吸取模板
+                </button>
+                <button
+                  v-else
+                  class="mw-btn"
+                  type="button"
+                  disabled
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  已吸取
+                </button>
+                <button
+                  class="mw-btn"
+                  type="button"
+                  @click="mwTpl.selectRoom(null)"
+                >
+                  关闭
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tpl-detail-body">
+            <!-- 房间仪式 -->
+            <div class="tpl-detail-section">
+              <h4 class="tpl-detail-section-title">房间仪式</h4>
+              <p class="tpl-ritual-greeting">"{{ mwTpl.selectedTemplate.value.roomRitual.greeting }}"</p>
+              <div class="tpl-ritual-quickstart">
+                <span v-for="(s, i) in mwTpl.selectedTemplate.value.roomRitual.quickStart" :key="i" class="tpl-ritual-step">
+                  {{ s }}
+                </span>
+              </div>
+            </div>
+
+            <!-- 预设笔记骨架 -->
+            <div class="tpl-detail-section">
+              <h4 class="tpl-detail-section-title">预设笔记骨架（{{ mwTpl.selectedTemplate.value.presetNotes.length }}）</h4>
+              <div
+                v-for="(note, i) in mwTpl.selectedTemplate.value.presetNotes"
+                :key="i"
+                class="tpl-note-card"
+              >
+                <div class="tpl-note-head" @click="mwTpl.toggleNoteExpand(mwTpl.selectedTemplate.value!.roomId + ':' + i)">
+                  <span class="tpl-note-title">{{ note.title }}</span>
+                  <span class="tpl-note-arrow" :class="{ expanded: mwTpl.isNoteExpanded(mwTpl.selectedTemplate.value!.roomId + ':' + i) }">›</span>
+                </div>
+                <transition name="slide">
+                  <pre v-if="mwTpl.isNoteExpanded(mwTpl.selectedTemplate.value!.roomId + ':' + i)" class="tpl-note-skeleton">{{ note.skeleton }}</pre>
+                </transition>
+                <div class="tpl-note-tags">
+                  <span v-for="tag in note.tags" :key="tag" class="tpl-kw">#{{ tag }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 签到问题 -->
+            <div class="tpl-detail-section">
+              <h4 class="tpl-detail-section-title">签到问题（{{ mwTpl.selectedTemplate.value.checkinQuestions.length }}）</h4>
+              <ul class="tpl-checkin-list">
+                <li v-for="(q, i) in mwTpl.selectedTemplate.value.checkinQuestions" :key="i">{{ q }}</li>
+              </ul>
+            </div>
+
+            <!-- 氛围关键词 -->
+            <div class="tpl-detail-section">
+              <h4 class="tpl-detail-section-title">氛围关键词</h4>
+              <div class="tpl-kw-cloud">
+                <span v-for="kw in mwTpl.selectedTemplate.value.moodKeywords" :key="kw" class="tpl-kw">{{ kw }}</span>
+              </div>
+            </div>
+
+            <!-- 推荐邻接房间 -->
+            <div class="tpl-detail-section">
+              <h4 class="tpl-detail-section-title">推荐邻接房间</h4>
+              <div class="tpl-adjacent-hints">
+                <span v-for="adj in mwTpl.selectedTemplate.value.adjacentHints" :key="adj" class="tpl-adj-badge">{{ getRoomName(adj) ?? adj }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </transition>
+
+      <!-- 吸取消息 -->
+      <p v-if="tplMessage" class="mw-message" :class="`mw-message--${tplMessageType}`">
+        {{ tplMessage }}
+      </p>
+    </section>
+
+    <!-- ============================================================ -->
     <!-- 导入 / 导出 -->
     <!-- ============================================================ -->
     <section class="mw-section">
@@ -600,6 +811,9 @@ import { useRoomStyle } from '../modules/customization/useRoomStyle'
 import { useMwRoomStyle } from '../modules/customization/use-mw-room-style'
 import { useMwPalette, PALETTE_KEY_LABELS } from '../modules/customization/use-mw-palette'
 import { useMwPack } from '../modules/customization/use-mw-pack'
+import { useMwRoomTemplates } from '../modules/customization/use-mw-room-templates'
+import { getTemplateSource } from '../engine/room-template'
+import { getAllRooms } from '../engine/room-graph'
 import MaterialLibraryPanel from '../components/MaterialLibraryPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -625,6 +839,46 @@ const {
   createForm, handleCreatePack, handleActivatePack,
   fileInputRef, importMessage, importMessageType, handleExportPack, handleImportPack,
 } = useMwPack(style, activeId)
+
+// ---- 房间模板市场 ----
+const mwTpl = useMwRoomTemplates()
+
+// 吸取操作消息
+const tplMessage = ref('')
+const tplMessageType = ref<'success' | 'info' | 'error'>('success')
+
+function isTplHandwritten(roomId: string): boolean {
+  return getTemplateSource(roomId) === 'handwritten'
+}
+
+function getRoomColor(roomId: string): string {
+  const room = allRooms.value.find((r: any) => r.id === roomId)
+  return room?.color ?? '#a8b5c8'
+}
+
+function getRoomIcon(roomId: string): string {
+  const room = allRooms.value.find((r: any) => r.id === roomId)
+  return room?.icon ?? '○'
+}
+
+function getRoomName(roomId: string): string | undefined {
+  const room = getAllRooms().find((r) => r.id === roomId)
+  return room?.name
+}
+
+function doAbsorbOne(roomId: string) {
+  const res = mwTpl.absorbTemplate(roomId)
+  tplMessage.value = res.message
+  tplMessageType.value = res.ok ? 'success' : 'error'
+  if (res.ok) setTimeout(() => (tplMessage.value = ''), 3000)
+}
+
+function doAbsorbAllHandwritten() {
+  const res = mwTpl.absorbAllHandwritten()
+  tplMessage.value = res.message
+  tplMessageType.value = res.ok ? 'success' : 'info'
+  if (res.ok) setTimeout(() => (tplMessage.value = ''), 3000)
+}
 </script>
 
 <style scoped>
@@ -1735,5 +1989,373 @@ const {
    值守恒：仅新增浅底覆写块，深底态取值完全不变。 */
 [data-bg="light"] .material-workshop {
   --mw-bg: rgba(255, 255, 255, 0.55);
+}
+
+/* ============================================================
+   房间模板市场样式
+   ============================================================ */
+
+.mw-tag--count {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 10px;
+  background: var(--mw-accent, #b8a080);
+  color: #fff;
+  line-height: 1.5;
+}
+
+.tpl-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: rgba(184, 160, 128, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(184, 160, 128, 0.15);
+}
+
+.tpl-filter-select {
+  min-width: 110px;
+}
+
+.tpl-filter-search {
+  flex: 1;
+  min-width: 150px;
+}
+
+.tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tpl-card {
+  position: relative;
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(184, 160, 128, 0.15);
+  background: var(--mw-surface, rgba(255, 255, 255, 0.04));
+  transition: all 0.18s ease;
+}
+
+.tpl-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--mw-accent, #b8a080);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tpl-card--handwritten {
+  border-left: 3px solid var(--mw-accent, #b8a080);
+}
+
+.tpl-card--absorbed {
+  opacity: 0.75;
+}
+
+.tpl-card--selected {
+  border-color: var(--mw-accent, #b8a080);
+  box-shadow: 0 0 0 2px rgba(184, 160, 128, 0.2);
+}
+
+.tpl-card-accent {
+  width: 4px;
+  flex-shrink: 0;
+  min-height: 100%;
+}
+
+.tpl-card-body {
+  flex: 1;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.tpl-card-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.tpl-card-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.tpl-card-name-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.tpl-card-name {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mw-text, #f0ebe3);
+  line-height: 1.3;
+}
+
+.tpl-card-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tpl-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(184, 160, 128, 0.15);
+  color: var(--mw-muted, #a89c8a);
+  line-height: 1.5;
+}
+
+.tpl-tag--handwritten {
+  background: rgba(184, 160, 128, 0.3);
+  color: var(--mw-accent, #b8a080);
+}
+
+.tpl-tag--skeleton {
+  background: rgba(120, 120, 120, 0.15);
+  color: #888;
+}
+
+.tpl-absorbed-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(100, 180, 120, 0.25);
+  color: #7ab890;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tpl-card-tagline {
+  margin: 6px 0 4px;
+  font-size: 11px;
+  color: var(--mw-muted, #a89c8a);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tpl-card-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--mw-muted, #888);
+}
+
+.tpl-meta-item {
+  white-space: nowrap;
+}
+
+/* ---- 详情面板 ---- */
+.tpl-detail {
+  background: var(--mw-surface, rgba(255, 255, 255, 0.04));
+  border-radius: 12px;
+  border: 1px solid rgba(184, 160, 128, 0.2);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.tpl-detail-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(184, 160, 128, 0.1);
+  background: rgba(184, 160, 128, 0.05);
+}
+
+.tpl-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tpl-detail-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.tpl-detail-title {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mw-text, #f0ebe3);
+}
+
+.tpl-detail-tagline {
+  margin: 0;
+  font-size: 12px;
+  color: var(--mw-muted, #a89c8a);
+}
+
+.tpl-detail-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.tpl-detail-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tpl-detail-section-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mw-muted, #a89c8a);
+}
+
+.tpl-ritual-greeting {
+  font-size: 13px;
+  color: var(--mw-accent, #b8a080);
+  font-style: italic;
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.tpl-ritual-quickstart {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tpl-ritual-step {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: rgba(184, 160, 128, 0.12);
+  color: var(--mw-text, #d0c8b8);
+}
+
+/* ---- 笔记骨架卡 ---- */
+.tpl-note-card {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.tpl-note-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tpl-note-head:hover {
+  background: rgba(184, 160, 128, 0.08);
+}
+
+.tpl-note-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mw-text, #d0c8b8);
+}
+
+.tpl-note-arrow {
+  font-size: 12px;
+  color: var(--mw-muted, #888);
+  transition: transform 0.2s;
+}
+
+.tpl-note-arrow.expanded {
+  transform: rotate(90deg);
+}
+
+.tpl-note-skeleton {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  color: var(--mw-muted, #a89c8a);
+  white-space: pre-wrap;
+  border-top: 1px solid rgba(184, 160, 128, 0.08);
+  line-height: 1.6;
+}
+
+.tpl-note-tags {
+  padding: 4px 12px 8px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tpl-checkin-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.tpl-checkin-list li {
+  font-size: 12px;
+  color: var(--mw-text, #c8c0b0);
+  line-height: 1.8;
+}
+
+.tpl-kw-cloud {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tpl-kw {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: rgba(184, 160, 128, 0.12);
+  color: var(--mw-text, #c8c0b0);
+}
+
+.tpl-adjacent-hints {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tpl-adj-badge {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: rgba(120, 120, 120, 0.15);
+  color: var(--mw-muted, #a89c8a);
+  border: 1px dashed rgba(184, 160, 128, 0.2);
+}
+
+/* ---- transition ---- */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.slide-enter-active, .slide-leave-active {
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+  overflow: hidden;
+}
+.slide-enter-from, .slide-leave-to {
+  max-height: 0;
+  opacity: 0;
 }
 </style>
