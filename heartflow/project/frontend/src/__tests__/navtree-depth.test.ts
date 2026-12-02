@@ -160,11 +160,20 @@ describe('侧栏导航树 · 4 层嵌套还原', () => {
     }
   })
 
-  it('④ 收编契约接线：20 间默认不进侧栏', () => {
+  it('④ 收编契约接线：收编房默认不进侧栏', () => {
     const tree = buildNavTree('domain')
     const ids = new Set(flatten(tree).map((n) => n.id))
-    for (const deduped of ['style-market', 'component-market', 'advisor-affinity', 'automation', 'transform-gallery', 'body-wisdom', 'mirror-self', 'star-map', 'home-replica']) {
+    // 2026-12-02 曝光治理（870c0470，滕拍板）：mirror-self / home-replica /
+    // visualization-studio / plugins 四房有独立产品价值，已从 DEDUPED_ROOM_IDS
+    // 移出、默认进侧栏；以下仍收编的房间继续断言隐藏。
+    for (const deduped of ['style-market', 'component-market', 'advisor-affinity', 'automation', 'transform-gallery', 'body-wisdom', 'star-map']) {
       expect(ids.has(deduped), `${deduped} 应被收编隐藏`).toBe(false)
+    }
+    // 四房默认不再收编（曝光治理决策，防未来回归）：真源 defaultNavVisible 不为 false。
+    // 与 nav-dedupe.test.ts 同一口径（不依赖某一 taxonomy 树是否恰好渲染该房）。
+    for (const exposed of ['mirror-self', 'home-replica', 'visualization-studio', 'plugins']) {
+      expect(getAllRooms().find(r => r.id === exposed)?.defaultNavVisible,
+        `${exposed} 应默认进侧栏（曝光治理）`).not.toBe(false)
     }
     // 用户显式开回 ⇒ 重现（超级自定义优先）
     const rm = useRoomManager()

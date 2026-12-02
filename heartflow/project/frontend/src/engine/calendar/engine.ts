@@ -107,8 +107,8 @@ function writeEventPool(pool: Record<string, CalendarEvent>): void {
 export function mergeEvents(
   incoming: CalendarEvent[],
   opts: {
-    /** 源 id，incoming 里每个 event.sourceId 应该一致 */
-    sourceId: string
+    /** 源 id，incoming 里每个 event.sourceId 应该一致（默认参数下缺省，真实调用点均显式传入） */
+    sourceId?: string
     /** 同步窗口（天）；超过窗口外的事件直接跳过 */
     windowDays?: number
     /** 冲突策略 */
@@ -200,7 +200,7 @@ export function mergeEvents(
   writeEventPool(pool)
 
   return {
-    sourceId,
+    sourceId: sourceId!,
     added,
     updated,
     skipped,

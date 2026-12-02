@@ -66,7 +66,7 @@ export function splitLiteralSegs(raw: string): string[] {
 export function projectStarsOf<T extends { name: string; mansion: string | number; ra: number; dec: number }>(
   stars: T[],
   view: IStarView,
-): ProjectedStar[] {
+): Array<ProjectedStar & { source: T }> {
   return projectXingguan(stars, {
     centerRa: view.centerRa,
     fovDeg: view.fovDeg,
@@ -75,7 +75,7 @@ export function projectStarsOf<T extends { name: string; mansion: string | numbe
 }
 
 /** 全天模式不做地平裁剪；否则只留地平以上 */
-export function visibleOf(projected: ProjectedStar[], allSky: boolean): ProjectedStar[] {
+export function visibleOf<T extends ProjectedStar>(projected: T[], allSky: boolean): T[] {
   return allSky
     ? projected.filter((s) => Math.hypot(s.x, s.y) <= 1)
     : visibleStars(projected)

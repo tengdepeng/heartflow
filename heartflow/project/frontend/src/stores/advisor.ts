@@ -1092,7 +1092,8 @@ export const useAdvisorStore = defineStore('advisor', () => {
 
     // 好感度提升
     const current = affinityMap.value.get(advisorId) ?? 0
-    const affinityMax = storage.getConfig().advisor.affinityMax
+    // 与 recordInteraction / say / replySync 统一口径：上限读配置 affinityMax（默认仍 100）
+    const affinityMax = storage.getConfig().advisor.affinityMax ?? 100
     affinityMap.value.set(advisorId, Math.min(affinityMax, current + 0.5))
     const count = interactionCountMap.value.get(advisorId) ?? 0
     interactionCountMap.value.set(advisorId, count + 1)

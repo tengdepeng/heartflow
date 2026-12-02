@@ -238,7 +238,7 @@ describe('AI Agent', () => {
       const tools = a.listTools()
       expect(tools.map((t) => t.name)).toContain('x')
       // run 不应该在类型里暴露（agent.listTools() 返回的是 AgentToolSpec，但我们已经把 run 替换成 ()=>null）
-      expect(tools[0].run()).toBeNull()
+      expect(tools[0].run({})).toBeNull()
     })
   })
 })

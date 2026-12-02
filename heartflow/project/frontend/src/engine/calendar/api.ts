@@ -36,7 +36,6 @@ import { getKV, setKV } from '../storage/kv'
 
 const KV_SOURCES = 'hf:calendar:sources'
 
-const ALL_KINDS: CalendarSourceKind[] = ['local', 'caldav', 'ical', 'google', 'outlook', 'apple', 'mock']
 const OAUTH_KINDS: CalendarSourceKind[] = ['google', 'outlook']
 
 // ---- 类型映射（Rust 侧返回 snake_case 时转 camelCase）----

@@ -79,7 +79,8 @@ describe('ReadingHall · 书架打开阅读（乙-1b）', () => {
 
     // 切到书架 tab（顺序：书卷[0]/摘录集[1]/回顾[2]/待读箱[3]/人生之书[4]/书架[5]/藏书阁[6]/日历[7]/金句[8]/报告[9]/叙事[10]/成书[11]/读书便签[12]/速度·洞察[13]；藏书阁及之后均追加在书架之后，书架仍居 index 5）
     const tabs = wrapper.findAll('.rh-tab')
-    expect(tabs.length).toBe(14)
+    // 2026-12-02：d4b17a11 新增「知识炼化」tab（ReadingHall.vue），书架仍在 index 5。
+    expect(tabs.length).toBe(15)
     await tabs[5].trigger('click')
     await wrapper.vm.$nextTick()
 

@@ -261,15 +261,9 @@ function getNodes(): KnowledgeNode[] {
   const raw = storage.getKV<
     Array<{ id: string; title: string; desc: string; cat: string; links: string[] }>
   >(KNOWLEDGE_NODES_KEY, [])
-  return raw.map((n) => ({
-    id: n.id,
-    title: n.title,
-    desc: n.desc,
-    cat: n.cat as KnowledgeCategory,
-    tags: [],
-    createdAt: '',
-    updatedAt: '',
-  }))
+  // 与经略阁面板同口径：复用真源适配器（links→tags + fail-soft），
+  // 不再手写 tags: [] 造成双口径。
+  return raw.map(toKnowledgeNode)
 }
 
 export function useKnowledgeBridge() {

@@ -70,7 +70,7 @@ export interface AgentResponse {
 export interface AgentTraceEntry {
   step: number
   tool: string | null
-  params: Record<string, unknown> | null
+  params: Record<string, unknown> | null | undefined
   result: string | null
   duration: number
   error?: string
@@ -386,6 +386,12 @@ interface ParsedToolCall {
   params?: Record<string, unknown>
 }
 
+/** JSON.parse 后的原始对象形状（替代宽泛的 Record，保留 params 的结构类型） */
+interface ParsedJSONObject {
+  tool?: unknown
+  params?: Record<string, unknown>
+}
+
 /**
  * 从 LLM 输出里解析工具调用 JSON。
  * 容错：去掉 ```json 包裹、带平衡括号解析完整 JSON 对象。
@@ -409,8 +415,8 @@ function tryParseToolCall(text: string): ParsedToolCall | null {
 }
 
 /** 尝试 parse 一段文本，失败返回 null */
-function tryParseJSON(s: string): Record<string, unknown> | null {
-  try { return JSON.parse(s) as Record<string, unknown> } catch { return null }
+function tryParseJSON(s: string): ParsedJSONObject | null {
+  try { return JSON.parse(s) as ParsedJSONObject } catch { return null }
 }
 
 /**

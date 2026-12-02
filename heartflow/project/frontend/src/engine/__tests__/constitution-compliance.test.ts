@@ -367,7 +367,9 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
       // 视觉图表 DEV 兜底：tryDevFallback 有 import.meta.env.DEV 硬前置，生产构建恒不执行；
       // 请求目标为同源本地 /data/sample.json，非外联；有真实 items 或已取过即 return。
       // 纯文本 fetch( 扫描看不穿这两个前置条件，属误伤。
-      'components/VisualChartPanel.vue',
+      // 2026-12-02：该逻辑从 VisualChartPanel.vue 原样抽到本 composable（见文件首行），
+      // 守卫不变；路径随拆分更新。下方另有守卫语义断言校验三重前置仍在，非无条件放行。
+      'components/visual-chart/use-visual-chart-data.ts',
     ]
 
     const violations: string[] = []
@@ -418,6 +420,14 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
       )
     }
     expect(violations).toEqual([])
+
+    // 守卫语义校验：use-visual-chart-data.ts 在白名单内，是因为其 fetch 有三重前置守卫。
+    // 防止「只加白名单、删守卫」退化为无条件外联——守卫一旦被移除本断言即失败。
+    const devFallbackSrc = readFileSync('src/components/visual-chart/use-visual-chart-data.ts', 'utf-8')
+    expect(devFallbackSrc, 'DEV 硬前置必须存在（生产构建不执行）').toMatch(/import\.meta\.env\.DEV/)
+    expect(devFallbackSrc, '去重守卫必须存在（已 fetch 过不重复请求）').toMatch(/devFetched/)
+    expect(devFallbackSrc, '真实数据优先守卫必须存在（有 items 不兜底）').toMatch(/items\(\)\.length\s*>\s*0/)
+    expect(devFallbackSrc, '请求目标必须为同源本地路径').toMatch(/fetch\(['"]\/data\/sample\.json['"]\)/)
   }, SCAN_TIMEOUT)
 })
 

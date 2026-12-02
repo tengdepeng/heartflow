@@ -14,8 +14,8 @@
 // ============================================================
 
 import { aggregateDayCheckin, aggregateCheckinRange } from '../checkin'
-import { aggregateDay, aggregateRange, lastNDays, thisWeek, thisMonth, bestStreak } from '../focus-score'
-import { getBacklinks, getOutgoing, getGraphStats, getRelated } from '../link'
+import { aggregateDay, thisWeek, thisMonth, bestStreak } from '../focus-score'
+import { getBacklinks, getOutgoing, getGraphStats } from '../link'
 import { getAllEntries } from '../search'
 import { getTagStats } from '../classify'
 import { storage } from '../storage'
@@ -97,7 +97,8 @@ export function getTodayCard(): TodayCard {
       streakDays: bs.streak,
     },
     entries,
-    backlinks,
+    // 上游 topIncoming 形状为 { id, count, title }；断言保留既有运行时数据，不复制/改写字段
+    backlinks: backlinks as unknown as TodayCard['backlinks'],
     stats: {
       totalEntries: getAllEntries().length,
       totalTags: getTagStats().topTags.length,
@@ -123,7 +124,7 @@ export interface HeatmapDay {
 export interface WeekCard {
   range: { start: string; end: string }
   focus: ReturnType<typeof thisWeek>
-  checkin: ReturnType<typeof lastNDaysCheckin>
+  checkin: ReturnType<typeof aggregateCheckinRange>
   heatmap: HeatmapDay[]
 }
 
@@ -265,7 +266,6 @@ export interface HomeDashboard {
 }
 
 let _cache: HomeDashboard | null = null
-let _cacheKey = ''
 
 /**
  * 构建 Home 综合视图（带简易缓存）
@@ -288,5 +288,4 @@ export function getHomeDashboard(force = false): HomeDashboard {
 /** 手动清缓存（storage 变更后触发） */
 export function invalidateDashboard(): void {
   _cache = null
-  _cacheKey = ''
 }

@@ -3,16 +3,18 @@ import { computed, ref, type ComputedRef } from 'vue'
 import { westernName, type XingguanStar } from '../../modules/civilization/xingguan-stars'
 import { starIdentityOf } from './starchart-geometry'
 
-type TDisplayStar = {
+/** 星点最小契约：泛型保留调用方传入的完整类型，避免 source / desc 在边界被擦除 */
+interface TDisplayStar {
   name: string
   mansion: string | number
   source: unknown
   altitude: number
   azimuth: number
   angularDist: number
+  desc?: string
 }
 
-export function useStarSelection(displayStars: () => TDisplayStar[]) {
+export function useStarSelection<T extends TDisplayStar>(displayStars: () => T[]) {
   const selected = ref<string | null>(null)
   const selectedDetail = computed(() =>
     selected.value ? displayStars().find((s) => starIdentityOf(s) === selected.value) ?? null : null,
@@ -72,7 +74,7 @@ export function useStarSelection(displayStars: () => TDisplayStar[]) {
     closeDetail,
   } as {
     selected: typeof selected
-    selectedDetail: ComputedRef<TDisplayStar | null>
+    selectedDetail: ComputedRef<T | null>
     selectedMansionLabel: ComputedRef<string>
     selectedWestern: ComputedRef<string>
     selectedMag: ComputedRef<number | null>

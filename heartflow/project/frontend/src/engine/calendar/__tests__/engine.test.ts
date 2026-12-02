@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import type { CalendarEvent, ConflictStrategy } from '../types'
+import type { CalendarEvent } from '../types'
 
 const { kvStore } = vi.hoisted(() => ({
   kvStore: {} as Record<string, any>,
@@ -152,7 +152,6 @@ describe('calendar 去重引擎', () => {
     it('窗口外事件 → 直接 skipped（不计 added）', () => {
       const t = Date.now()
       const farPast = t - 365 * 86400_000 // 一年前
-      const farFuture = t + 365 * 86400_000 // 一年后
       const e = mkEvent({ uid: 'far', start: farPast, end: farPast + 3600_000 })
       const r = mergeEvents([e], { sourceId: 'src:x', windowDays: 30 })
       expect(r.skipped).toBe(1)

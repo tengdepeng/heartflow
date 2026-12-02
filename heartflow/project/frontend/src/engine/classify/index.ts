@@ -17,8 +17,6 @@ import { getKV, setKV } from '../storage/kv'
 import type { KnowledgeEntry } from '../../resonance/knowledge'
 
 const KV_TAG_CACHE = 'hf:ai:tag_cache'
-const KV_TAG_VERSION = 'hf:ai:tag_version'
-const TAG_SCHEMA_VERSION = 1
 
 // ---- 预定义主题词库（启发式 fallback 用） ----
 // 结构：tag → { keywords[], domain }
@@ -56,14 +54,6 @@ const TAG_PATTERNS: TagPattern[] = [
 // ============================================================
 // 启发式分类（纯本地，无网络）
 // ============================================================
-
-/** 从 text 里做中文单字分词（去重） */
-function splitChineseChars(text: string): Set<string> {
-  const seen = new Set<string>()
-  const zhRun = text.toLowerCase().match(/[\u4e00-\u9fff]/g) ?? []
-  for (const c of zhRun) seen.add(c)
-  return seen
-}
 
 /** 启发式：基于关键词包含匹配给 text 打标签 */
 export function heuristicClassify(text: string, options?: { maxTags?: number }): string[] {

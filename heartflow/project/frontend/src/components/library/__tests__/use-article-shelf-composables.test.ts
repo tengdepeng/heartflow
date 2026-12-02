@@ -36,7 +36,7 @@ function collection(overrides: Record<string, any> = {}): Collection {
   return { id: 'c1', kind: 'collection', title: '随笔', ...overrides } as Collection
 }
 function article(overrides: Record<string, any> = {}): Article {
-  return { id: 'a1', title: '文章', tags: [], ...overrides } as Article
+  return { id: 'a1', title: '文章', tags: [], ...overrides } as unknown as Article
 }
 
 describe('书架 composable 契约', () => {
