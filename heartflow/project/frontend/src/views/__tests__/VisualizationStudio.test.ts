@@ -140,6 +140,14 @@ describe('VisualizationStudio 视图', () => {
     // 不抛错即通过（jsdom 无 2D 上下文，渲染已降级）
     expect(wrapper.find('[data-testid="nl-hint"]').exists()).toBe(true)
   })
+
+  it('配置保存/载入按钮存在，保存后给出本地提示', async () => {
+    const wrapper = mount(VisualizationStudio)
+    expect(wrapper.find('[data-testid="config-save"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="config-load"]').exists()).toBe(true)
+    await wrapper.find('[data-testid="config-save"]').trigger('click')
+    expect(wrapper.find('[data-testid="config-saved-hint"]').exists()).toBe(true)
+  })
 })
 
 describe('集成：数据变换流水线面板（INCR-226：补挂载孤儿面板 TransformPipelinePanel）', () => {

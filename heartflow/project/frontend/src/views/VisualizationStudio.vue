@@ -82,6 +82,18 @@ function onReset(): void {
   nextTick(renderToCanvas)
 }
 
+// 配置持久化：显式用户触发（零强制），保存/载入当前主题+描述+七维配置
+const configSaved = ref(false)
+function onSaveConfig(): void {
+  configSaved.value = studio.saveConfig()
+}
+function onLoadConfig(): void {
+  if (studio.loadConfig()) {
+    configSaved.value = false
+    nextTick(renderToCanvas)
+  }
+}
+
 // 数据或主题变化时重绘
 watch(
   () => [studio.activeSubject.value, studio.items.value.length, studio.engine.value],
@@ -133,7 +145,14 @@ onMounted(renderToCanvas)
         <button class="studio-btn" type="button" data-testid="nl-reset" @click="onReset">
           重置
         </button>
+        <button class="studio-btn" type="button" data-testid="config-save" @click="onSaveConfig">
+          保存配置
+        </button>
+        <button class="studio-btn" type="button" data-testid="config-load" @click="onLoadConfig">
+          载入配置
+        </button>
       </div>
+      <p v-if="configSaved" class="studio-control__hint" data-testid="config-saved-hint">配置已保存到本地</p>
       <p
         v-if="studio.lastApplied.value"
         class="studio-control__hint"

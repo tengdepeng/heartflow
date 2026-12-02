@@ -215,6 +215,15 @@ export function buildDefaultConfig(subject: VizSubject): Partial<SevenDimensionC
 // 组合式：数据视觉工坊运行时状态
 // ============================================================
 
+/** 配置持久化键：显式保存/载入，纯本地、零强制、零联网 */
+export const STUDIO_CONFIG_KEY = 'hf:viz_studio_config'
+
+interface SavedStudioConfig {
+  activeSubject: VizSubject
+  nlDescription: string
+  config: SevenDimensionConfig
+}
+
 export function useVisualizationStudio() {
   const subjects = ref<Record<VizSubject, SevenDimensionDataItem[]>>(loadVisualizationSubjects())
   const activeSubject = ref<VizSubject>('sessions')
@@ -253,6 +262,38 @@ export function useVisualizationStudio() {
     engine.value = createSevenDimensionEngine(buildDefaultConfig(activeSubject.value))
   }
 
+  /** 显式保存当前主题+描述+七维配置到本地 KV（用户主动触发，零强制/零联网） */
+  function saveConfig(): boolean {
+    try {
+      const payload: SavedStudioConfig = {
+        activeSubject: activeSubject.value,
+        nlDescription: nlDescription.value,
+        config: engine.value.getConfig(),
+      }
+      storage.setKV(STUDIO_CONFIG_KEY, payload)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  /** 从本地 KV 载入上次保存的配置；脏数据 fail-soft 回退默认，返回是否成功 */
+  function loadConfig(): boolean {
+    try {
+      const saved = storage.getKV<SavedStudioConfig | null>(STUDIO_CONFIG_KEY, null)
+      if (!saved || typeof saved !== 'object') return false
+      if (!saved.activeSubject || !saved.config || typeof saved.config !== 'object') return false
+      if (!VIZ_SUBJECTS.some(s => s.key === saved.activeSubject)) return false
+      activeSubject.value = saved.activeSubject
+      nlDescription.value = typeof saved.nlDescription === 'string' ? saved.nlDescription : ''
+      lastApplied.value = null
+      engine.value = createSevenDimensionEngine(saved.config)
+      return true
+    } catch {
+      return false
+    }
+  }
+
   return {
     subjects,
     activeSubject,
@@ -264,5 +305,7 @@ export function useVisualizationStudio() {
     selectSubject,
     applyNaturalLanguage,
     resetConfig,
+    saveConfig,
+    loadConfig,
   }
 }
