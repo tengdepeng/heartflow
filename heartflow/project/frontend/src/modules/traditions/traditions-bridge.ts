@@ -4,8 +4,8 @@
 // ============================================================
 
 import { computed, ref } from 'vue'
-import { useTraditions } from './index'
-import type { FolkloreEntry, CivilizationMirror, FolkloreStats } from './index'
+import { useTraditions } from './traditions-store'
+import type { FolkloreEntry, CivilizationMirror, FolkloreStats } from './types'
 
 export interface TraditionsSummary {
   totalEntries: number

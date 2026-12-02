@@ -33,7 +33,7 @@ vi.mock('../../engine/storage', () => ({
   },
 }))
 
-vi.mock('../index', () => ({
+vi.mock('../resonance-store', () => ({
   useResonance: () => mockProtocol,
 }))
 

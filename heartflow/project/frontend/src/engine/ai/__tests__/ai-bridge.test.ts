@@ -36,12 +36,15 @@ const mockEngineStats = {
   lastActivityAt: null,
 }
 
-vi.mock('../index', () => ({
+vi.mock('../ai-engine', () => ({
   aiEngine: {
     initialize: () => mockEngineInitialize(),
     get stats() { return mockEngineStats },
     reset: vi.fn(),
   },
+}))
+
+vi.mock('../config', () => ({
   getAIEngineConfig: vi.fn(() => ({
     enabled: true,
     activeProviderId: 'default',
@@ -71,7 +74,6 @@ vi.mock('../index', () => ({
   })),
   isAIEngineEnabled: vi.fn(() => true),
   hasUsableProvider: vi.fn(() => true),
-  makeConversationId: vi.fn(),
 }))
 
 // ---- Mock Provider ----

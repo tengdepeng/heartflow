@@ -7,7 +7,7 @@
 // ============================================================
 
 import { ref, computed } from 'vue'
-import { useResonance } from './index'
+import { useResonance } from './resonance-store'
 import { useResonanceEnhanced, CURRENT_PROTOCOL_VERSION } from './health-monitor'
 import type {
   ModuleRegistration,

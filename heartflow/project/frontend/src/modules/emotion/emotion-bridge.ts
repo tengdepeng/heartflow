@@ -9,7 +9,8 @@
 
 import { ref, computed } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
-import { useEmotionGarden, useEmotionDetector } from './index'
+import { useEmotionGarden } from './emotion-store'
+import { useEmotionDetector } from './emotion-detector'
 import { useEmotionTrends } from './emotion-trends'
 import { useGardenNarrative } from './garden-narrative'
 import { useGardenSocial } from './garden-social'

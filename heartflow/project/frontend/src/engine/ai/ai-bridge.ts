@@ -7,12 +7,8 @@
 import { computed, ref, shallowRef } from 'vue'
 import { TauriAIProvider, createTauriAIProvider } from './tauri-provider'
 import type { AiAgentStatus } from '../tauri-bridge'
-import {
-  aiEngine,
-  getAIEngineConfig,
-  isAIEngineEnabled,
-  hasUsableProvider,
-} from './index'
+import { aiEngine } from './ai-engine'
+import { getAIEngineConfig, isAIEngineEnabled, hasUsableProvider } from './config'
 import type { AIProviderConfig } from './types'
 import { registerProvider, unregisterProvider } from './provider'
 

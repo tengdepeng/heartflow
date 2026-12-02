@@ -8,7 +8,7 @@
 // ============================================================
 
 import { ref, computed } from 'vue'
-import { useAnchor } from './index'
+import { useAnchor } from './anchor-store'
 import { useAnchorClustering } from './anchor-cluster'
 import { useAnchorReview } from './anchor-review'
 import { useAnchorBatch } from './anchor-batch'

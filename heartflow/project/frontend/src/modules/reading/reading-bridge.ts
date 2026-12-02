@@ -4,22 +4,15 @@
 // ============================================================
 
 import { computed, ref } from 'vue'
+import { useReadingHall } from './hall'
 import {
-  useReadingHall,
   useReadingChallenges,
   useBookReviews,
   useReadingNotes,
   useReadingDashboard,
-} from './index'
-import type {
-  Book,
-  ReadingStatus,
-  ReadingGoal,
-  ReadingChallenge,
-  BookReview,
-  ReadingNote,
-  ChallengeType,
-} from './index'
+} from './challenges'
+import type { Book, ReadingStatus, ReadingGoal } from './types'
+import type { ReadingChallenge, BookReview, ReadingNote, ChallengeType } from './challenges'
 import { flowHighlightToStudy } from './highlight-flow'
 
 // ---- 聚合类型 ----
