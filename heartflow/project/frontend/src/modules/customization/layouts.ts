@@ -5,6 +5,9 @@
 
 import { ref, computed } from 'vue'
 import { storage } from '../../engine/storage'
+import { generateLayoutPositions } from './layout-geometry'
+
+export { LAYOUT_CANVAS } from './layout-geometry'
 
 // ---- 类型定义 ----
 
@@ -125,7 +128,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     description: '3x3 网格布局，经典规整，一目了然',
     columns: 3,
     gap: 16,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('grid', ['home','garden','study','craft','relation','archive','emotion','touchpoints','career'], { columns: 3, gap: 16 }),
     preset: true,
   },
   {
@@ -135,7 +138,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     description: '2列网格布局，适合内容较多的空间',
     columns: 2,
     gap: 20,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('grid', ['home','garden','study','craft','relation','archive'], { columns: 2, gap: 20 }),
     preset: true,
   },
   {
@@ -144,7 +147,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     type: 'radial',
     description: '以核心房间为中心的放射状布局',
     gap: 24,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('radial', ['home','garden','study','craft','relation','archive','emotion'], { gap: 24 }),
     preset: true,
   },
   {
@@ -153,7 +156,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     type: 'spiral',
     description: '遵循黄金比例的螺旋布局，视觉流动自然',
     gap: 18,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('spiral', ['home','garden','study','craft','relation','archive','emotion','touchpoints'], { gap: 18 }),
     preset: true,
   },
   {
@@ -162,7 +165,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     type: 'honeycomb',
     description: '六边形蜂巢布局，空间利用率高',
     gap: 12,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('honeycomb', ['home','garden','study','craft','relation','archive','emotion','touchpoints','career','knowledge'], { gap: 12 }),
     preset: true,
   },
   {
@@ -171,7 +174,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     type: 'freeform',
     description: '完全自由的拖拽布局，随心所欲',
     gap: 0,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('freeform', ['home','garden','study','craft','relation','archive'], { gap: 0 }),
     preset: true,
   },
   {
@@ -181,7 +184,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     description: '瀑布流布局，错落有致',
     columns: 3,
     gap: 16,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('masonry', ['home','garden','study','craft','relation','archive','emotion','touchpoints','career'], { columns: 3, gap: 16 }),
     preset: true,
   },
   {
@@ -190,7 +193,7 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     type: 'list',
     description: '紧凑的垂直列表，最大化信息密度',
     gap: 8,
-    roomPositions: [],
+    roomPositions: generateLayoutPositions('list', ['home','garden','study','craft','relation','archive'], { gap: 8 }),
     preset: true,
   },
 ]

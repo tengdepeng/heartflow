@@ -56,6 +56,32 @@
       </div>
     </section>
 
+    <!-- 空间布局模板库：8 个预设各有真实房间坐标，切换即在此渲染可见预览（2026-12-02 接上孤儿） -->
+    <section data-enter class="sc-section" data-test="layout-templates">
+      <h3 class="sc-section-title">空间布局</h3>
+      <p class="sc-section-desc">选择布局查看房间排布预览；坐标由本地算法生成，仅在此预览与空间快照中使用，不改变全局界面。</p>
+      <div class="sc-layout-grid">
+        <button
+          v-for="l in allLayouts"
+          :key="l.id"
+          type="button"
+          class="sc-layout-btn hf-press"
+          :class="{ active: activeLayoutId === l.id }"
+          :aria-pressed="activeLayoutId === l.id"
+          @click="setActiveLayout(l.id)"
+        >
+          <span class="sc-layout-btn__icon">{{ layoutTypeMeta[l.type]?.icon }}</span>
+          <span class="sc-layout-btn__name">{{ l.name }}</span>
+        </button>
+      </div>
+      <LayoutPreview
+        class="sc-layout-preview"
+        :positions="activeLayoutPositions"
+        :layout-name="activeLayoutName"
+        :active-room-id="activeConfig?.presetId ?? undefined"
+      />
+    </section>
+
     <!-- H14 每日壁纸轮换 -->
     <section data-enter class="sc-section">
       <h3 class="sc-section-title">🖼️ 每日壁纸轮换</h3>
@@ -396,6 +422,8 @@ import CustomizationAdvancedPanel from '../components/CustomizationAdvancedPanel
 import WorkspaceAdvancedPanel from '../components/WorkspaceAdvancedPanel.vue'
 import PreviewEnginePanel from '../components/PreviewEnginePanel.vue'
 import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
+import LayoutPreview from '../components/LayoutPreview.vue'
+import { useLayoutTemplates, LAYOUT_TYPE_META } from '../modules/customization'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useWallpaperRotator } from '../composables/useWallpaperRotator'
 import { useAppearance, PRESET_CARD_LAYOUT_OPTIONS, type PresetCardLayout } from '../modules/customization/useAppearance'
@@ -457,6 +485,19 @@ const ALL_SCENES = [
 // 响应式状态
 // ============================================================
 const { presetCardLayout, setPresetCardLayout } = useAppearance()
+
+// 空间布局模板库（原孤儿：有数据与坐标但无 UI；2026-12-02 接可见切换 + 真实预览）
+const layoutTemplates = useLayoutTemplates()
+const allLayouts = computed(() => layoutTemplates.getAllLayouts())
+const layoutTypeMeta = LAYOUT_TYPE_META
+const activeLayoutId = ref(layoutTemplates.getActiveLayout().id)
+const activeLayoutPositions = computed(() => layoutTemplates.getActiveLayout().roomPositions)
+const activeLayoutName = computed(() => layoutTemplates.getActiveLayout().name)
+function setActiveLayout(id: string) {
+  layoutTemplates.setActiveLayout(id)
+  activeLayoutId.value = id
+}
+
 const spaceConfigs = ref(getSpaceConfigs())
 const activeConfig = ref(getActiveConfig())
 const editingConfigId = ref<string | null>(null)
@@ -745,6 +786,24 @@ function sceneLabel(v: string): string {
 .sc-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; gap: var(--hf-s-sm); }
 .sc-section-header .sc-section-title { margin: 0; }
 .sc-layout-select { background: var(--card-bg); color: var(--text-medium); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); font-size: var(--hf-f-xs); cursor: pointer; }
+/* 空间布局模板库：8 预设按钮 + 真实坐标预览 */
+.sc-layout-grid { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin: var(--hf-s-sm) 0; }
+.sc-layout-btn {
+  display: inline-flex; align-items: center; gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all calc(var(--hf-motion-lg) - 30ms);
+}
+.sc-layout-btn:hover { border-color: rgba(var(--accent-rgb), 0.36); background: rgba(var(--accent-rgb), 0.1); }
+.sc-layout-btn.active { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.18); color: var(--accent-text, #d4a574); }
+.sc-layout-btn__icon { font-size: var(--hf-f-md); line-height: 1; }
+.sc-layout-preview { margin-top: var(--hf-s-sm); }
 /* Narrow screens keep the fixed two-column vertical layout: no switcher there. */
 @media (max-width: 639px) { .sc-layout-select { display: none; } }
 .sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }
