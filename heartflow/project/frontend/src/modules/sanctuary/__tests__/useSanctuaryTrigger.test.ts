@@ -3,6 +3,7 @@
 // ============================================================
 
 import { describe, expect, it, beforeEach } from 'vitest'
+import { isSanctuaryExcludedTarget, isTapGesture, type TapMotion } from '../composables/useSanctuaryTrigger'
 
 // ---- 纯函数等价逻辑（与 useSanctuaryTrigger 内部实现一致） ----
 
@@ -201,6 +202,72 @@ describe('TapDetector', () => {
     }
 
     expect(triggered).toBe(true)
+  })
+})
+
+describe('isTapGesture', () => {
+  const motion = (maxMovePx: number, startTime = 1000): TapMotion => ({
+    startX: 100,
+    startY: 300,
+    startTime,
+    maxMovePx,
+  })
+
+  it('轻点计入五击：位移和时长都在阈值内', () => {
+    expect(isTapGesture(motion(4), 1150)).toBe(true)
+  })
+
+  it('上下滑动不计入五击：单次位移远超阈值', () => {
+    expect(isTapGesture(motion(460), 1220)).toBe(false)
+  })
+
+  it('来回滑动后回到原点也不计入：取轨迹最大位移', () => {
+    expect(isTapGesture(motion(120), 1180)).toBe(false)
+  })
+
+  it('长按不计入五击：时长超过阈值', () => {
+    expect(isTapGesture(motion(0), 1600)).toBe(false)
+  })
+})
+
+describe('isSanctuaryExcludedTarget', () => {
+  it('底栏按钮与其子元素都不计入五击（连点底栏不再弹安全岛）', () => {
+    const nav = document.createElement('div')
+    nav.className = 'floating-nav'
+    const cluster = document.createElement('div')
+    cluster.className = 'bar-cluster'
+    const btn = document.createElement('button')
+    btn.className = 'bar-menu'
+    const line = document.createElement('span')
+    btn.appendChild(line)
+    cluster.appendChild(btn)
+    nav.appendChild(cluster)
+    document.body.appendChild(nav)
+
+    expect(isSanctuaryExcludedTarget(line)).toBe(true)
+    expect(isSanctuaryExcludedTarget(btn)).toBe(true)
+    expect(isSanctuaryExcludedTarget(cluster)).toBe(true)
+    nav.remove()
+  })
+
+  it('侧栏与遮罩不计入五击', () => {
+    const sidebar = document.createElement('aside')
+    sidebar.className = 'nav-bar'
+    const overlay = document.createElement('div')
+    overlay.className = 'sidebar-overlay'
+    document.body.append(sidebar, overlay)
+    expect(isSanctuaryExcludedTarget(sidebar)).toBe(true)
+    expect(isSanctuaryExcludedTarget(overlay)).toBe(true)
+    sidebar.remove()
+    overlay.remove()
+  })
+
+  it('普通内容区不被排除，保留五击入口', () => {
+    const content = document.createElement('div')
+    content.className = 'home'
+    document.body.appendChild(content)
+    expect(isSanctuaryExcludedTarget(content)).toBe(false)
+    content.remove()
   })
 })
 

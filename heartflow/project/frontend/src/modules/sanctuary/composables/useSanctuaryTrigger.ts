@@ -16,6 +16,49 @@ export interface SanctuaryTriggerConfig {
   autoExit?: boolean
 }
 
+/** 一次指针按压的运动轨迹（用于区分「轻点」与「上下滑动」） */
+export interface TapMotion {
+  startX: number
+  startY: number
+  startTime: number
+  maxMovePx: number
+}
+
+/** 轻点判定：位移小、时长短，才算一次五击计数。
+ *  滑动手势虽然也会产生 pointerdown，但 maxMovePx 会远大于阈值，绝不能误入安全岛。 */
+export function isTapGesture(motion: TapMotion, endTime: number, maxMovePx = 12, maxDurationMs = 350): boolean {
+  const duration = endTime - motion.startTime
+  return duration >= 0 && duration <= maxDurationMs && motion.maxMovePx <= maxMovePx
+}
+
+/** 五击黑名单：交互控件与壳层一律不计入，且会清空已有计数。
+ *  真机证据：连续点底栏 5 次会被旧实现判成五击 → sanctuary-overlay 覆盖全屏，
+ *  表现为「底栏闪一下 / 点不到」。安全岛是内容区的隐藏手势，不该抢导航交互。 */
+const SANCTUARY_EXCLUDED_SELECTOR = [
+  'button',
+  'a',
+  'input',
+  'textarea',
+  'select',
+  'label',
+  '[role="button"]',
+  '[role="link"]',
+  '[contenteditable="true"]',
+  '.floating-nav',
+  '.bar-cluster',
+  '.nav-bar',
+  '.sidebar-overlay',
+  '.sanctuary-overlay',
+  '[role="dialog"]',
+  '[aria-modal="true"]',
+  '[data-no-sanctuary-trigger]',
+].join(',')
+
+export function isSanctuaryExcludedTarget(target: EventTarget | null): boolean {
+  if (!target || !(target instanceof Element)) return false
+  return !!target.closest(SANCTUARY_EXCLUDED_SELECTOR)
+}
+
 export function useSanctuaryTrigger(config: SanctuaryTriggerConfig = {}) {
   const {
     windowMs = 2000,
@@ -95,16 +138,74 @@ export function useSanctuaryTrigger(config: SanctuaryTriggerConfig = {}) {
     isCooldown.value = false
   }
 
-  // ⚠️ 只监听 pointerdown：一次物理点击只触发一次。
-  // 旧实现同时监听 click + touchstart，触屏设备上一次触摸会先触发 touchstart、
-  // 浏览器再合成 click，导致每次点击被计 2 次 —— "五击"实际约 2.5 次即触发，极易误入安全岛。
-  // Pointer Events 统一了鼠标/触摸/笔，且无 click 的 300ms 延迟。
+  // ⚠️ 五击必须区分「轻点」与「上下滑动」：旧实现在 pointerdown 直接计数，
+  // 手机上连续 5 次滚动手势会被误判成 5 击，直接弹出安全岛遮罩，表现为「上下滑动卡死」。
+  // 现在按下只记录候选，抬手时按位移/时长判定：只有真正的轻点才进入队列。
+  const pending = new Map<number, TapMotion>()
+
+  function onPointerDown(e: PointerEvent) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    // 底栏/侧栏/按钮等交互控件不参与五击；并清空此前在内容区攒下的计数。
+    if (isSanctuaryExcludedTarget(e.target)) {
+      pending.delete(e.pointerId)
+      resetTaps()
+      return
+    }
+    // 多指手势直接作废，避免 pinch / 双指滚动误计
+    if (pending.size > 0) {
+      pending.clear()
+      return
+    }
+    pending.set(e.pointerId, {
+      startX: e.clientX,
+      startY: e.clientY,
+      startTime: Date.now(),
+      maxMovePx: 0,
+    })
+  }
+
+  function onPointerMove(e: PointerEvent) {
+    const motion = pending.get(e.pointerId)
+    if (!motion) return
+    motion.maxMovePx = Math.max(
+      motion.maxMovePx,
+      Math.hypot(e.clientX - motion.startX, e.clientY - motion.startY),
+    )
+  }
+
+  function onPointerUp(e: PointerEvent) {
+    const motion = pending.get(e.pointerId)
+    pending.delete(e.pointerId)
+    // 抬手落在交互控件上同样不计入（例如从内容区拖到按钮上松手）
+    if (isSanctuaryExcludedTarget(e.target)) {
+      resetTaps()
+      return
+    }
+    if (!motion) return
+    motion.maxMovePx = Math.max(
+      motion.maxMovePx,
+      Math.hypot(e.clientX - motion.startX, e.clientY - motion.startY),
+    )
+    if (isTapGesture(motion, Date.now())) handleTap()
+  }
+
+  function onPointerCancel(e: PointerEvent) {
+    pending.delete(e.pointerId)
+  }
+
   onMounted(() => {
-    document.addEventListener('pointerdown', handleTap, { passive: true })
+    document.addEventListener('pointerdown', onPointerDown, { passive: true })
+    document.addEventListener('pointermove', onPointerMove, { passive: true })
+    document.addEventListener('pointerup', onPointerUp, { passive: true })
+    document.addEventListener('pointercancel', onPointerCancel, { passive: true })
   })
 
   onUnmounted(() => {
-    document.removeEventListener('pointerdown', handleTap)
+    document.removeEventListener('pointerdown', onPointerDown)
+    document.removeEventListener('pointermove', onPointerMove)
+    document.removeEventListener('pointerup', onPointerUp)
+    document.removeEventListener('pointercancel', onPointerCancel)
+    pending.clear()
     if (clearTimer) clearTimeout(clearTimer)
   })
 
