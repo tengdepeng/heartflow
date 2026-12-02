@@ -5,7 +5,7 @@ import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 /** After vi.resetModules() a static import points at the old core instance. */
 let flushKV: () => Promise<void> = async () => {}
 
-const NODES_KEY = 'hf:knowledge_nodes'
+const NODES_KEY = 'hf:knowledge'
 const VERSIONS_KEY = 'hf:knowledge:versions'
 
 function makeNode(overrides: Record<string, any> = {}) {

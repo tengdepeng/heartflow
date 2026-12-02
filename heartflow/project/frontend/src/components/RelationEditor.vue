@@ -52,7 +52,7 @@
 
 <script setup lang="ts">
 import { reactive, computed } from 'vue'
-import { RELATION_TYPE_META, createRelation, deleteRelation, getNodeRelations, getNodes } from '../modules/knowledge/index'
+import { RELATION_TYPE_META, createRelation, deleteRelation, getNodeRelations, getKnowledgeNodes, loadNodes } from '../modules/knowledge/index'
 import type { RelationType } from '../modules/knowledge/types'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
@@ -66,7 +66,9 @@ const emit = defineEmits<{ close: [] }>()
 // Esc 关闭：本浮层由父级 v-if 控制挂载，挂着即「打开」
 useEscapeDismiss(() => true, () => emit('close'))
 
-const allNodes = computed(() => getNodes())
+// 统一读真源 hf:knowledge（不再读孤儿库）；setup 期主动 load，computed 保持响应式。
+loadNodes()
+const allNodes = computed(() => getKnowledgeNodes())
 const nodeId = props.nodeId
 
 const existingRelations = computed(() => getNodeRelations(nodeId))

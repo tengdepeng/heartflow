@@ -115,13 +115,15 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { getNodes } from '../../modules/knowledge'
+import { getKnowledgeNodes, loadNodes } from '../../modules/knowledge'
 import { useVersionManager } from '../../modules/knowledge'
 import type { KnowledgeNode, KnowledgeVersion } from '../../modules/knowledge'
 
 const api = useVersionManager()
 
-const nodes = computed<KnowledgeNode[]>(() => getNodes())
+// 统一读真源 hf:knowledge（不再读孤儿库）；setup 期主动 load，computed 保持响应式。
+loadNodes()
+const nodes = computed<KnowledgeNode[]>(() => getKnowledgeNodes())
 const stats = computed(() => api.getVersionStats())
 
 const versionedNodes = computed(() =>

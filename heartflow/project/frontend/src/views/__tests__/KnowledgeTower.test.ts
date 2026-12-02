@@ -693,7 +693,7 @@ describe('KnowledgeTower 书架模式', () => {
 // ============================================================
 describe('KnowledgeTower 版本留档集成', () => {
   const K_VERSIONS = 'hf:knowledge:versions'
-  const K_NODES = 'hf:knowledge_nodes'
+  const K_NODES = 'hf:knowledge'
 
   beforeEach(() => {
     vi.clearAllMocks()
@@ -852,14 +852,15 @@ describe('KnowledgeTower 版本留档集成', () => {
 // 直接在视图级断言面板行为。
 // ============================================================
 describe('KnowledgeTower 间隔复习集成', () => {
-  const K_NODES = 'hf:knowledge_nodes'
+  const K_NODES = 'hf:knowledge'
   const K_REVIEW = 'hf:knowledge:review_plans'
   // 引擎以 new Date().toISOString() 为锚（UTC 日）——测试种子日期须与之一致
   const todayStr = getLocalDateKey()
   const tomorrowStr = getLocalDateKey(new Date(Date.now() + 86400000))
 
   function node(id: string, title: string, cat = 'concept', tags: string[] = []) {
-    return { id, title, desc: `${title}要点`, cat, links: [], tags }
+    // 真源 KNode 无 tags 字段，标签存于 links；toKnowledgeNode 会把 links 映射回 tags
+    return { id, title, desc: `${title}要点`, cat, links: tags }
   }
 
   function planItem(nodeId: string, title: string, mastery: number, overrides: Record<string, any> = {}) {

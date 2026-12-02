@@ -2,7 +2,7 @@
 // AI管家·连接与追问面板（KnowledgeStewardPanel）集成测试
 // 覆盖：空态 / 标题副题 / 节点下拉 / 串网建议(分数条) /
 //       建立连接后建议收敛 / 苏格拉底追问 / 无建议提示
-// 数据源：storage['hf:knowledge_nodes'|'hf:knowledge_relations']，每例重新播种。
+// 数据源：storage['hf:knowledge'(真源)|'hf:knowledge_relations']，每例重新播种。
 // ============================================================
 
 import { describe, expect, it, beforeEach, vi } from 'vitest'
@@ -32,7 +32,7 @@ function node(id: string, title: string, cat: KnowledgeCategory = 'concept', tag
 
 function seed(nodes: KnowledgeNode[], relations: KnowledgeRelation[] = []) {
   Object.keys(store).forEach((k) => delete store[k])
-  store['hf:knowledge_nodes'] = nodes
+  store['hf:knowledge'] = nodes
   store['hf:knowledge_relations'] = relations
 }
 

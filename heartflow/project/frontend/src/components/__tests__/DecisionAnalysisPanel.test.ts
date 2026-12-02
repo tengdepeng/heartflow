@@ -10,7 +10,7 @@ import { invalidateCache } from '../../engine/storage/core'
 let flushPanelStorage: () => Promise<void> = async () => {}
 
 const STRATEGIES_KEY = 'hf:knowledge:strategies'
-const NODES_KEY = 'hf:knowledge_nodes'
+const NODES_KEY = 'hf:knowledge'
 
 function node(overrides: Record<string, any> = {}) {
   return {

@@ -19,7 +19,7 @@ async function mountPanel(nodes: Record<string, any>[] = [], reviewPlans: Record
   vi.resetModules()
   const storageMock = createMockStorage()
   const kvStore: Record<string, any> = {}
-  if (nodes.length) kvStore['hf:knowledge_nodes'] = nodes
+  if (nodes.length) kvStore['hf:knowledge'] = nodes
   if (reviewPlans.length) kvStore['hf:knowledge:review_plans'] = reviewPlans
   storageMock.setItem('heartflow:storage', JSON.stringify({
     version: 10,

@@ -929,3 +929,57 @@ describe('advisor recordInteraction（安静登记互动）', () => {
     expect(after.witnessLog).toBeUndefined()
   })
 })
+
+describe('advisor 好感上限统一读 affinityMax（R2 口径修复）', () => {
+  function makeProfile(id: string): AdvisorProfile {
+    return {
+      id,
+      name: id,
+      role: 'scholar',
+      personality: 'steady',
+      state: 'awake',
+      affinity: 50,
+      level: 1,
+      totalInteractions: 0,
+      createdAt: new Date().toISOString(),
+      lastActiveAt: null,
+      unlocked: true,
+    }
+  }
+
+  beforeEach(() => {
+    const memoryStorage = new Map<string, string>()
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: {
+        getItem: (key: string) => memoryStorage.get(key) ?? null,
+        setItem: (key: string, value: string) => { memoryStorage.set(key, value) },
+        removeItem: (key: string) => { memoryStorage.delete(key) },
+      },
+      configurable: true,
+    })
+    setActivePinia(createPinia())
+    storage.clear()
+    const cfg = storage.getConfig()
+    storage.setConfig({
+      ...cfg,
+      advisorEnabled: true,
+      advisor: { ...cfg.advisor, affinityMax: 50 },
+    })
+    storage.setAdvisors([makeProfile('cap-1')])
+  })
+
+  it('say() 封顶读 affinityMax 而非硬编码 100', () => {
+    const advisor = useAdvisorStore()
+    expect(advisor.affinityMap.get('cap-1')).toBe(50)
+    // focus_complete 触发正增量；当前已满 50，读配置封顶仍 50，硬编码 100 会涨过 50
+    advisor.say('记录一次专注', 'focus_complete', 'cap-1')
+    expect(advisor.affinityMap.get('cap-1')).toBe(50)
+  })
+
+  it('replySync() 封顶读 affinityMax 而非硬编码 100', () => {
+    const advisor = useAdvisorStore()
+    advisor.replySync('cap-1', '你好')
+    // replySync 固定 +0.5；当前 50，读配置封顶仍 50，硬编码 100 会变 50.5
+    expect(advisor.affinityMap.get('cap-1')).toBe(50)
+  })
+})

@@ -143,7 +143,7 @@
 import { computed, reactive, ref, onMounted } from 'vue'
 import { getDecisionAnalysisStore } from '../modules/knowledge/decision-analysis-store'
 import { useStrategyEvaluator } from '../modules/knowledge/strategy-evaluator'
-import { getNodes } from '../modules/knowledge/relation'
+import { getKnowledgeNodes, loadNodes } from '../modules/knowledge'
 import type { EvalDimension, EvalGrade, StrategyOption, StrategyComparison } from '../modules/knowledge/strategy-evaluator'
 import type { KnowledgeNode } from '../modules/knowledge/types'
 
@@ -235,7 +235,9 @@ function scoreById(id: string): number {
 }
 
 onMounted(() => {
-  nodes.value = getNodes()
+  // 统一读真源 hf:knowledge（不再读孤儿库 hf:knowledge_nodes）
+  loadNodes()
+  nodes.value = getKnowledgeNodes()
 })
 </script>
 

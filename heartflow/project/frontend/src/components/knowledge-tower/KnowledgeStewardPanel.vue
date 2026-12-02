@@ -59,12 +59,15 @@ import { computed, ref, watch } from 'vue'
 import {
   suggestConnections,
   generateQuestions,
-  getNodes,
+  getKnowledgeNodes,
+  loadNodes,
   getRelations,
   createRelation,
 } from '../../modules/knowledge'
 
-const nodes = ref(getNodes())
+// 统一读真源 hf:knowledge（不再读孤儿库）；setup 期主动 load，computed 保持响应式。
+loadNodes()
+const nodes = computed(() => getKnowledgeNodes())
 const relations = ref(getRelations())
 
 const selectedId = ref<string>('')

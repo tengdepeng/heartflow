@@ -137,7 +137,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { getNodes } from '../../modules/knowledge/relation'
+import { getKnowledgeNodes, loadNodes } from '../../modules/knowledge'
 import { useDecisionTree } from '../../modules/knowledge'
 import { getDecisionAnalysisStore } from '../../modules/knowledge'
 import type { DecisionTreeNode, DecisionTreeNodeType, DecisionTreeStats, DecisionAnalysisReport } from '../../modules/knowledge'
@@ -145,8 +145,11 @@ import type { DecisionTreeNode, DecisionTreeNodeType, DecisionTreeStats, Decisio
 const store = getDecisionAnalysisStore()
 const api = useDecisionTree()
 
+// 真源统一：从 useKnowledgeTower 单例读 hf:knowledge（不再读孤儿库 hf:knowledge_nodes）。
+// setup 期主动 load，computed 保持响应式，避免单例未 load 时读到空数组。
+loadNodes()
 const trees = store.trees
-const nodes = ref(getNodes())
+const nodes = computed(() => getKnowledgeNodes())
 
 const newName = ref('')
 const currentId = ref<string | null>(null)
@@ -281,7 +284,7 @@ function runReport() {
 
 onMounted(() => {
   store.load()
-  nodes.value = getNodes()
+  loadNodes() // 父视图 onMounted 可能晚于本子组件，主动刷新真源
 })
 </script>
 

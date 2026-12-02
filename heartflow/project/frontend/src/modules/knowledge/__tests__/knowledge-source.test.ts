@@ -50,14 +50,14 @@ describe('knowledge-source 真源门面', () => {
     vi.restoreAllMocks()
   })
 
-  it('toKnowledgeNode 适配 KNode，tags/createdAt/updatedAt 用占位值', () => {
+  it('toKnowledgeNode 适配 KNode：links→tags（真源标签字段），createdAt/updatedAt 用占位值', () => {
     const adapted = toKnowledgeNode(makeNode('n1', '心流'))
     expect(adapted).toEqual({
       id: 'n1',
       title: '心流',
       desc: '心流 描述',
       cat: 'concept',
-      tags: [],
+      tags: ['tag-a'],
       createdAt: '',
       updatedAt: '',
     })

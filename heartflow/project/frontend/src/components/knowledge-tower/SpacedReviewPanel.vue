@@ -84,12 +84,14 @@
 import { getLocalDateKey } from '../../utils/time'
 import { computed, onMounted, ref } from 'vue'
 import { useSpacedReview } from '../../modules/knowledge'
-import { getNodes } from '../../modules/knowledge/relation'
+import { getKnowledgeNodes, loadNodes } from '../../modules/knowledge'
 
 const api = useSpacedReview()
 
-// 知识节点源
-const nodes = computed(() => getNodes())
+// 知识节点源：统一读真源 hf:knowledge（不再读孤儿库 hf:knowledge_nodes）。
+// setup 期主动 load + computed，避免单例未 load 时读到空数组。
+loadNodes()
+const nodes = computed(() => getKnowledgeNodes())
 const nodeCount = computed(() => nodes.value.length)
 const nodesEmpty = computed(() => nodeCount.value === 0)
 
