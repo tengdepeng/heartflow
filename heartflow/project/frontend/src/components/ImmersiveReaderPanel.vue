@@ -298,11 +298,8 @@ import {
   READER_VERTICAL_DIRS,
   READER_GESTURE_SLOTS,
   READER_GESTURE_ACTIONS,
-  clampAutoScrollSpeed,
-  clampAutoFlipInterval,
   READER_TEXT_LANGS,
   READER_TOOLBAR_ITEMS,
-  type ReaderToolbarItemId,
   charsPerPageFor,
   countChars,
   paginateParagraphs,
@@ -318,11 +315,13 @@ import type {
   ReaderMode,
   ReaderLayout,
   ReaderVerticalDir,
-  ReaderGestureSlot,
   ReaderGestureAction,
 } from '../modules/reading/immersive-reader'
 import type { ParagraphAnnotation } from '../modules/reading/annotation-layer'
-import type { Excerpt } from '../modules/reading/reading-content'
+import { useReaderStatus } from '../modules/reading/use-reader-status'
+import { useReaderAnnotations } from '../modules/reading/use-reader-annotations'
+import { useReaderDictionary } from '../modules/reading/use-reader-dictionary'
+import { useReaderHandsfree } from '../modules/reading/use-reader-handsfree'
 
 const props = withDefaults(
   defineProps<{
@@ -359,24 +358,8 @@ const fullscreen = ref(false)
 const currentPage = ref(0)
 const scrollerRef = ref<HTMLElement | null>(null)
 
-// ---- 欧路① 工具条可勾选项 + 欧路② 选中查词弹层 ----
-const wordPopup = ref<{ query: string; x: number; y: number } | null>(null)
-const dictInputOpen = ref(false)
-const dictInputText = ref('')
-const dictBtnRef = ref<HTMLButtonElement | null>(null)
-const dictInputRef = ref<HTMLInputElement | null>(null)
-
-// ---- 排版方向 · 自动滚动 · 手势自定义（静读天下式） ----
-const autoScrollPlaying = ref(false)
-const gestureOpen = ref(false)
-const autoScrollRaf = ref<number | undefined>(undefined)
-const autoScrollLast = ref(0)
-const touchStartX = ref(0)
-const touchStartY = ref(0)
-
-// ---- 自动翻页（番茄式：paged 模式 hands-free 定时翻页） ----
-const autoFlipPlaying = ref(false)
-const autoFlipTimer = ref<number | undefined>(undefined)
+const status = useReaderStatus(theme)
+const { themeVars, clockLabel, batteryLabel } = status
 
 const surfaceClass = computed(() => [`mode-${prefs.value.mode}`, `layout-${prefs.value.layout}`])
 const surfaceStyle = computed<CSSProperties>(() => ({
@@ -402,34 +385,47 @@ const verticalDirEntries = computed(() =>
 // 翻页方向（驱动仿真翻页动画）
 const turnDir = ref<'next' | 'prev'>('next')
 
-// 展开的段落批注（段落下标；null 表示未展开）
-const openAnnot = ref<number | null>(null)
-
-// ---- 常驻时间 / 电量（沉浸态状态栏，电量 API 缺失则静默降级） ----
-interface BatteryLike {
-  level: number
-  charging: boolean
-  addEventListener?: (type: string, listener: () => void) => void
-}
-interface NavigatorWithBattery extends Navigator {
-  getBattery?: () => Promise<BatteryLike>
-}
-
-const nowTick = ref(Date.now())
-let clockTimer: number | undefined
-const batteryLevel = ref<number | null>(null)
-const batteryCharging = ref(false)
-
-const themeVars = computed(() => ({
-  '--ird-bg': theme.value.bg,
-  '--ird-text': theme.value.text,
-  '--ird-muted': theme.value.muted,
-  '--ird-accent': theme.value.accent,
-}))
-
 const charsPerPage = computed(() => charsPerPageFor(prefs.value.fontSize))
 const pages = computed(() => paginateParagraphs(props.paragraphs, charsPerPage.value))
 const totalPages = computed(() => pages.value.length)
+
+// ---- 抽出簇接线：段落批注 / 查词弹层 / 免手持（注入式，零隐式依赖） ----
+const annotationsComposable = useReaderAnnotations(() => props.annotations)
+const {
+  hasAnnotations, openAnnot, annotFor, hasThoughts,
+  badgeLabel, badgeTitle, bubbleText, annotHighlights, toggleAnnot,
+} = annotationsComposable
+
+const dictionary = useReaderDictionary({
+  prefs,
+  setPref,
+  onTextSelect: () => emit('text-select'),
+  onParagraphClick: (idx, text) => emit('paragraph-click', idx, text),
+})
+const {
+  wordPopup, dictInputOpen, dictInputText, dictBtnRef, dictInputRef,
+  setToolbarItem, onSurfaceMouseUp,
+  closeWordPopup, openDictFromToolbar, onDictInputBlur, onDocMouseDown,
+  onParagraphClick,
+} = dictionary
+
+// handsfree 的 goPage 在下方定义 —— 用闭包函数延迟求值，避免 TDZ
+const handsfree = useReaderHandsfree({
+  prefs,
+  setPref,
+  scrollerRef,
+  currentPage,
+  totalPages,
+  fullscreen,
+  goPage: (delta, fromAuto) => goPage(delta, fromAuto),
+})
+const {
+  autoScrollPlaying, gestureOpen, autoFlipPlaying,
+  toggleAutoScroll, toggleAutoFlip, stopAutoFlip,
+  bumpAutoScroll, bumpAutoFlip,
+  handleGesture, setGesture, hotzoneDisabled,
+  onWheel, onTouchStart, onTouchEnd,
+} = handsfree
 const progress = computed(() => pageProgress(currentPage.value, totalPages.value))
 const pageInfo = computed(() => pages.value[currentPage.value] ?? null)
 
@@ -443,39 +439,6 @@ const visibleParagraphs = computed<{ text: string; idx: number }[]>(() => {
   for (let i = p.paraStart; i < p.paraEnd; i++) out.push({ text: props.paragraphs[i], idx: i })
   return out
 })
-
-// ---- 段落批注（划线 / 想法聚合，INCR-523）----
-const annotations = computed(() => props.annotations ?? new Map<number, ParagraphAnnotation>())
-const hasAnnotations = computed(() => annotations.value.size > 0)
-
-function annotFor(idx: number): ParagraphAnnotation | undefined {
-  return annotations.value.get(idx)
-}
-function hasThoughts(idx: number): boolean {
-  return (annotFor(idx)?.thoughts.length ?? 0) > 0
-}
-function badgeLabel(idx: number): string {
-  const ann = annotFor(idx)
-  if (!ann) return ''
-  const parts: string[] = []
-  if (ann.highlights.length) parts.push(`${ann.highlights.length} 条划线`)
-  if (ann.thoughts.length) parts.push(`${ann.thoughts.length} 条想法`)
-  return parts.join(' · ')
-}
-function badgeTitle(idx: number): string {
-  return `${badgeLabel(idx)}（点击查看）`
-}
-function bubbleText(idx: number): string {
-  const ann = annotFor(idx)
-  if (!ann || !ann.thoughts.length) return ''
-  return (ann.thoughts[0].note || '').trim()
-}
-function annotHighlights(idx: number): Excerpt[] {
-  return annotFor(idx)?.highlights ?? []
-}
-function toggleAnnot(idx: number): void {
-  openAnnot.value = openAnnot.value === idx ? null : idx
-}
 
 const totalChars = computed(() => props.paragraphs.reduce((sum, t) => sum + countChars(t), 0))
 const charsBefore = computed(() => {
@@ -504,37 +467,6 @@ const pageKey = computed(() =>
 const turnClass = computed(() =>
   prefs.value.mode === 'paged' ? `ird-turn-${turnDir.value}` : '',
 )
-
-const clockLabel = computed(() => {
-  const d = new Date(nowTick.value)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`
-})
-const batteryLabel = computed(() => {
-  if (batteryLevel.value === null) return ''
-  const pct = Math.round(batteryLevel.value * 100)
-  return batteryCharging.value ? `充电 ${pct}%` : `${pct}%`
-})
-
-function loadBattery(): void {
-  const nav = navigator as NavigatorWithBattery
-  if (typeof nav.getBattery !== 'function') return
-  nav
-    .getBattery()
-    .then((b) => {
-      batteryLevel.value = typeof b.level === 'number' ? b.level : null
-      batteryCharging.value = !!b.charging
-      b.addEventListener?.('levelchange', () => {
-        batteryLevel.value = typeof b.level === 'number' ? b.level : null
-      })
-      b.addEventListener?.('chargingchange', () => {
-        batteryCharging.value = !!b.charging
-      })
-    })
-    .catch(() => {
-      /* 电量 API 不可用：静默降级，不显示电量 */
-    })
-}
 
 // 字号变化导致总页数收缩时，夹取当前页，避免落到空白页
 watch(totalPages, (n) => {
@@ -668,233 +600,9 @@ function setLayout(layout: ReaderLayout): void {
   setPref('layout', layout)
 }
 
-function bumpAutoScroll(delta: number): void {
-  setPref('autoScrollSpeed', clampAutoScrollSpeed(prefs.value.autoScrollSpeed + delta))
-}
-
-function setGesture(slot: ReaderGestureSlot, action: ReaderGestureAction): void {
-  setPref('gestures', { ...prefs.value.gestures, [slot]: action })
-}
-
-function hotzoneDisabled(slot: ReaderGestureSlot): boolean {
-  const action = prefs.value.gestures[slot]
-  if (action === 'prev') return currentPage.value <= 0
-  if (action === 'next') return currentPage.value >= totalPages.value - 1
-  return false
-}
-
-// ---- 自动滚动（免手持阅读，仅滚动模式） ----
-
-function toggleAutoScroll(): void {
-  if (prefs.value.mode !== 'scroll') return
-  if (autoScrollPlaying.value) stopAutoScroll()
-  else startAutoScroll()
-}
-
-function startAutoScroll(): void {
-  if (autoScrollPlaying.value) return
-  autoScrollPlaying.value = true
-  autoScrollLast.value = performance.now()
-  autoScrollRaf.value = requestAnimationFrame(autoScrollLoop)
-}
-
-function stopAutoScroll(): void {
-  autoScrollPlaying.value = false
-  if (autoScrollRaf.value !== undefined) {
-    cancelAnimationFrame(autoScrollRaf.value)
-    autoScrollRaf.value = undefined
-  }
-}
-
-function autoScrollLoop(ts: number): void {
-  if (!autoScrollPlaying.value) return
-  const scroller = scrollerRef.value
-  const dt = ts - autoScrollLast.value
-  autoScrollLast.value = ts
-  if (scroller && dt > 0) {
-    const step = (prefs.value.autoScrollSpeed * dt) / 1000
-    const isVertical = prefs.value.layout === 'vertical'
-    if (isVertical) scroller.scrollLeft += step
-    else scroller.scrollTop += step
-    const atEnd = isVertical
-      ? scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 1
-      : scroller.scrollTop >= scroller.scrollHeight - scroller.clientHeight - 1
-    if (atEnd) {
-      stopAutoScroll()
-      return
-    }
-  }
-  autoScrollRaf.value = requestAnimationFrame(autoScrollLoop)
-}
-
-// ---- 自动翻页（番茄式：paged 模式定时翻页，免手持） ----
-
-function toggleAutoFlip(): void {
-  if (prefs.value.mode !== 'paged') return
-  if (autoFlipPlaying.value) stopAutoFlip()
-  else startAutoFlip()
-}
-
-function startAutoFlip(): void {
-  if (autoFlipPlaying.value || prefs.value.mode !== 'paged') return
-  if (currentPage.value >= totalPages.value - 1) return
-  autoFlipPlaying.value = true
-  const tick = (): void => {
-    if (!autoFlipPlaying.value) return
-    if (currentPage.value >= totalPages.value - 1) {
-      stopAutoFlip()
-      return
-    }
-    goPage(1, true)
-  }
-  autoFlipTimer.value = window.setInterval(tick, Math.max(1000, prefs.value.autoFlipIntervalSec * 1000))
-}
-
-function stopAutoFlip(): void {
-  autoFlipPlaying.value = false
-  if (autoFlipTimer.value !== undefined) {
-    clearInterval(autoFlipTimer.value)
-    autoFlipTimer.value = undefined
-  }
-}
-
-function bumpAutoFlip(delta: number): void {
-  setPref('autoFlipIntervalSec', clampAutoFlipInterval(prefs.value.autoFlipIntervalSec + delta))
-}
-
-// 翻页间隔在播放中调整 → 重启定时器
-watch(
-  () => prefs.value.autoFlipIntervalSec,
-  () => {
-    if (autoFlipPlaying.value) {
-      stopAutoFlip()
-      startAutoFlip()
-    }
-  },
-)
-
-// ---- 手势动作分发 ----
-
-function pageOrScrollViewport(dir: number): void {
-  if (prefs.value.mode === 'paged') {
-    goPage(dir)
-    return
-  }
-  const scroller = scrollerRef.value
-  if (!scroller) return
-  const isVertical = prefs.value.layout === 'vertical'
-  const viewport = isVertical ? scroller.clientWidth : scroller.clientHeight
-  const delta = dir * Math.max(40, viewport * 0.9)
-  if (isVertical) scroller.scrollLeft = Math.max(0, Math.min(scroller.scrollWidth - scroller.clientWidth, scroller.scrollLeft + delta))
-  else scroller.scrollTop = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight, scroller.scrollTop + delta))
-}
-
-function handleGesture(slot: ReaderGestureSlot): void {
-  const action = prefs.value.gestures[slot]
-  if (action === 'none') return
-  if (action === 'fullscreen') {
-    fullscreen.value = !fullscreen.value
-    return
-  }
-  if (action === 'autoscroll') {
-    toggleAutoScroll()
-    return
-  }
-  if (action === 'prev') pageOrScrollViewport(-1)
-  else if (action === 'next') pageOrScrollViewport(1)
-}
-
-function onWheel(): void {
-  if (autoScrollPlaying.value) stopAutoScroll()
-  if (autoFlipPlaying.value) stopAutoFlip()
-}
-
-function onTouchStart(e: TouchEvent): void {
-  const t = e.changedTouches[0]
-  if (t) {
-    touchStartX.value = t.clientX
-    touchStartY.value = t.clientY
-  }
-  if (autoScrollPlaying.value) stopAutoScroll()
-  if (autoFlipPlaying.value) stopAutoFlip()
-}
-
-function onTouchEnd(e: TouchEvent): void {
-  const t = e.changedTouches[0]
-  if (!t) return
-  const dx = t.clientX - touchStartX.value
-  const dy = t.clientY - touchStartY.value
-  if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 30) {
-    handleGesture(dy < 0 ? 'swipeUp' : 'swipeDown')
-  }
-}
-
 function doReset(): void {
-  stopAutoScroll()
-  stopAutoFlip()
+  handsfree.dispose()
   reset()
-}
-
-// ---- 欧路① 工具条可勾选项设置 ----
-function setToolbarItem(id: ReaderToolbarItemId, val: boolean): void {
-  const next = { ...prefs.value.toolbarItems }
-  next[id] = val
-  setPref('toolbarItems', next)
-}
-
-// ---- 欧路② 选中查词弹层（本地谷子典） ----
-function onSurfaceMouseUp(): void {
-  emit('text-select')
-  captureSelection()
-}
-
-function captureSelection(): void {
-  const sel = window.getSelection?.()
-  const text = sel?.toString().trim() ?? ''
-  if (!text || text.length > 30) return
-  const rect = sel && sel.rangeCount > 0 ? sel.getRangeAt(0).getBoundingClientRect() : null
-  if (!rect || (rect.width === 0 && rect.height === 0)) return
-  showWordPopup(text, rect.left, rect.bottom + 8)
-}
-
-function showWordPopup(query: string, x: number, y: number): void {
-  const vw = window.innerWidth
-  const vh = window.innerHeight
-  const px = Math.min(Math.max(8, x), vw - 272)
-  const py = Math.min(Math.max(8, y), vh - 40)
-  wordPopup.value = { query, x: px, y: py }
-}
-
-function closeWordPopup(): void {
-  wordPopup.value = null
-}
-
-function openDictFromToolbar(): void {
-  if (dictInputText.value.trim()) {
-    const r = dictBtnRef.value?.getBoundingClientRect()
-    showWordPopup(dictInputText.value.trim(), r?.left ?? 80, (r?.top ?? 80) - 8)
-    dictInputText.value = ''
-    dictInputOpen.value = false
-  } else {
-    dictInputOpen.value = !dictInputOpen.value
-    if (dictInputOpen.value) nextTick(() => dictInputRef.value?.focus())
-  }
-}
-
-function onDictInputBlur(): void {
-  dictInputOpen.value = false
-}
-
-// 点击弹层以外的区域关闭查词弹层
-function onDocMouseDown(e: MouseEvent): void {
-  if (!wordPopup.value) return
-  const el = e.target as HTMLElement | null
-  if (el && el.closest('.rwp')) return
-  closeWordPopup()
-}
-
-function onParagraphClick(idx: number, text: string): void {
-  emit('paragraph-click', idx, text)
 }
 
 function applyResume(): void {
@@ -920,16 +628,13 @@ watch(() => props.resumeIndex, () => nextTick(applyResume))
 watch(() => props.resumeToken, () => nextTick(applyResume))
 onMounted(() => {
   applyResume()
-  clockTimer = window.setInterval(() => {
-    nowTick.value = Date.now()
-  }, 30_000)
-  loadBattery()
+  status.startClock()
+  status.loadBattery()
   window.addEventListener('mousedown', onDocMouseDown)
 })
 onBeforeUnmount(() => {
-  if (clockTimer !== undefined) window.clearInterval(clockTimer)
-  stopAutoScroll()
-  stopAutoFlip()
+  status.stopClock()
+  handsfree.dispose()
   window.removeEventListener('mousedown', onDocMouseDown)
 })
 </script>
