@@ -6,7 +6,12 @@
 import { describe, expect, it, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { storage } from '../../engine/storage'
-import { reloadFontLibrary, FONT_PRESETS } from '../../modules/font-library/font-library'
+import {
+  reloadFontLibrary,
+  FONT_PRESETS,
+  FONT_SCALE_STORAGE_KEY,
+  FONT_SCALE_CSS_VAR,
+} from '../../modules/font-library/font-library'
 import FontLibraryPanel from '../FontLibraryPanel.vue'
 
 const KEY = 'hf:font_library'
@@ -14,6 +19,7 @@ const KEY = 'hf:font_library'
 describe('FontLibraryPanel · 字体库', () => {
   beforeEach(() => {
     storage.setKV(KEY, '')
+    storage.setKV(FONT_SCALE_STORAGE_KEY, null)
     reloadFontLibrary()
   })
 
@@ -51,5 +57,53 @@ describe('FontLibraryPanel · 字体库', () => {
     await w.find('.flp-reset').trigger('click')
     await w.vm.$nextTick()
     expect(storage.getKV(KEY, null)).toEqual({ bodyId: 'sans', headingId: 'serif' })
+  })
+})
+
+describe('FontLibraryPanel · 字号缩放', () => {
+  beforeEach(() => {
+    storage.setKV(FONT_SCALE_STORAGE_KEY, null)
+    reloadFontLibrary()
+  })
+
+  it('滑块范围 0.9–1.5 / 步长 0.05，默认显示 100%', () => {
+    const w = mount(FontLibraryPanel)
+    expect(w.find('.flp-panel').exists()).toBe(true)
+    expect(w.text()).toContain('字号缩放')
+    expect(w.text()).toContain('100%')
+
+    const slider = w.find('input.flp-scale-range')
+    expect(slider.attributes('type')).toBe('range')
+    expect(slider.attributes('min')).toBe('0.9')
+    expect(slider.attributes('max')).toBe('1.5')
+    expect(slider.attributes('step')).toBe('0.05')
+  })
+
+  it('拖动滑块即时更新百分比、CSS 变量并持久化', async () => {
+    const w = mount(FontLibraryPanel)
+    await w.find('input.flp-scale-range').setValue('1.35')
+
+    expect(w.text()).toContain('135%')
+    expect(document.documentElement.style.getPropertyValue(FONT_SCALE_CSS_VAR)).toBe('1.35')
+    expect(storage.getKV(FONT_SCALE_STORAGE_KEY, null)).toBe(1.35)
+  })
+
+  it('恢复默认同时归零字号缩放', async () => {
+    const w = mount(FontLibraryPanel)
+    await w.find('input.flp-scale-range').setValue('1.5')
+    await w.find('.flp-reset').trigger('click')
+
+    expect(w.text()).toContain('100%')
+    expect(document.documentElement.style.getPropertyValue(FONT_SCALE_CSS_VAR)).toBe('1')
+    expect(storage.getKV(FONT_SCALE_STORAGE_KEY, null)).toBe(1)
+  })
+
+  it('重载后滑块回填已持久化的倍率', () => {
+    storage.setKV(FONT_SCALE_STORAGE_KEY, 1.2)
+    reloadFontLibrary()
+    const w = mount(FontLibraryPanel)
+
+    expect(w.text()).toContain('120%')
+    expect((w.find('input.flp-scale-range').element as HTMLInputElement).value).toBe('1.2')
   })
 })

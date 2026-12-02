@@ -13,6 +13,47 @@ import { storage } from '../../engine/storage'
 
 const STORAGE_KEY = 'hf:font_library'
 
+/* ---- Font size scale (ui:font-scale) ------------------------------------
+   Unitless multiplier consumed by the --hf-f-* size ladder in
+   design-tokens.css via calc(Npx * var(--hf-font-scale, 1)).
+   Default 1 keeps every computed size byte-identical to the original. */
+export const FONT_SCALE_STORAGE_KEY = 'ui:font-scale'
+export const FONT_SCALE_CSS_VAR = '--hf-font-scale'
+export const DEFAULT_FONT_SCALE = 1
+export const FONT_SCALE_MIN = 0.9
+export const FONT_SCALE_MAX = 1.5
+export const FONT_SCALE_STEP = 0.05
+
+/** Pure helper: snap to the 0.05 step, clamp to [0.9, 1.5]; bad values -> 1. */
+export function clampFontScale(value: unknown): number {
+  if (value === null || value === undefined || value === '') return DEFAULT_FONT_SCALE
+  const numeric = typeof value === 'number' ? value : Number(value)
+  if (!Number.isFinite(numeric)) return DEFAULT_FONT_SCALE
+  const steps = Math.round((numeric - FONT_SCALE_MIN) / FONT_SCALE_STEP)
+  const stepped = FONT_SCALE_MIN + steps * FONT_SCALE_STEP
+  const bounded = Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, stepped))
+  return Math.round(bounded * 100) / 100
+}
+
+const fontScale = ref<number>(DEFAULT_FONT_SCALE)
+
+/** Current multiplier (reactive read for the settings panel). */
+export function getFontScale(): number {
+  return fontScale.value
+}
+
+/** Persist + apply through applyFonts (single CSS-variable owner). */
+export function setFontScale(value: number): number {
+  fontScale.value = clampFontScale(value)
+  try {
+    storage.setKV(FONT_SCALE_STORAGE_KEY, fontScale.value)
+  } catch {
+    /* private mode / disabled storage: keep the in-memory value */
+  }
+  if (typeof document !== 'undefined') applyFonts(state.value, fontScale.value)
+  return fontScale.value
+}
+
 export interface FontPreset {
   id: string
   label: string
@@ -121,11 +162,16 @@ export function fontCssVars(s: FontLibraryState): Record<string, string> {
 const state = ref<FontLibraryState>({ ...DEFAULT_FONT_LIBRARY })
 
 /** 把当前选择写入 <html> 内联 CSS 变量（环境无 document 时静默跳过） */
-export function applyFonts(s: FontLibraryState = state.value): void {
+export function applyFonts(
+  s: FontLibraryState = state.value,
+  scale: number = fontScale.value,
+): void {
   if (typeof document === 'undefined') return
   const root = document.documentElement
   const vars = fontCssVars(s)
   for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v)
+  /* Same owner as the four family variables: unitless multiplier for calc(). */
+  root.style.setProperty(FONT_SCALE_CSS_VAR, String(clampFontScale(scale)))
 }
 
 function load(): void {
@@ -140,11 +186,17 @@ function load(): void {
   } catch {
     state.value = { ...DEFAULT_FONT_LIBRARY }
   }
-  applyFonts(state.value)
+  try {
+    fontScale.value = clampFontScale(storage.getKV<number | null>(FONT_SCALE_STORAGE_KEY, null))
+  } catch {
+    fontScale.value = DEFAULT_FONT_SCALE
+  }
+  applyFonts(state.value, fontScale.value)
 }
 
 function persist(): void {
   storage.setKV(STORAGE_KEY, state.value)
+  storage.setKV(FONT_SCALE_STORAGE_KEY, fontScale.value)
 }
 
 load()
@@ -159,26 +211,41 @@ export function useFontLibrary() {
   const headingId = computed(() => state.value.headingId)
   const body = computed(() => fontPreset(state.value.bodyId))
   const heading = computed(() => fontPreset(state.value.headingId))
+  const scale = computed(() => fontScale.value)
+  const scalePercent = computed(() => Math.round(fontScale.value * 100))
 
   function setBody(id: string): string {
     state.value = { ...state.value, bodyId: fontPreset(id).id }
     persist()
-    applyFonts(state.value)
+    applyFonts(state.value, fontScale.value)
     return state.value.bodyId
   }
 
   function setHeading(id: string): string {
     state.value = { ...state.value, headingId: fontPreset(id).id }
     persist()
-    applyFonts(state.value)
+    applyFonts(state.value, fontScale.value)
     return state.value.headingId
   }
 
   function reset(): void {
     state.value = { ...DEFAULT_FONT_LIBRARY }
+    fontScale.value = DEFAULT_FONT_SCALE
     persist()
-    applyFonts(state.value)
+    applyFonts(state.value, fontScale.value)
   }
 
-  return { presets, bodyId, headingId, body, heading, setBody, setHeading, reset }
+  return {
+    presets,
+    bodyId,
+    headingId,
+    body,
+    heading,
+    fontScale: scale,
+    scalePercent,
+    setBody,
+    setHeading,
+    setFontScale,
+    reset,
+  }
 }

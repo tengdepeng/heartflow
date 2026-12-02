@@ -1157,9 +1157,14 @@ onUnmounted(() => disable3D())
   line-height: 1.5;
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-style: italic;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Font scale up to 1.5 grows the quote intrinsic width 252px -> 378px,
+     while .home-mantra stays fixed at 600px/358px: nowrap + ellipsis drops
+     characters. Wrapping keeps the 1.0 single-line layout pixel-identical and
+     shows two full lines at 1.5; overflow-wrap guards unbreakable tokens. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
   margin: 0;
 }
 

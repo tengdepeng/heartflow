@@ -108,7 +108,7 @@ describe('设计令牌 · 三层合并', () => {
     s.groups = [{ id: 'g1', name: '组1', rooms: ['room-a'], overrides: { '--hf-f-base': 16 } }]
     s.rooms['room-a'] = { '--hf-f-base': 18 }
     const v = effectiveVars(s, { groupIds: ['g1'], roomId: 'room-a' })
-    expect(v['--hf-f-base']).toBe('18px')
+    expect(v['--hf-f-base']).toBe('calc(18px * var(--hf-font-scale, 1))')
   })
 
   it('未设置覆盖时回落全局', () => {
@@ -141,13 +141,13 @@ describe('设计令牌 · 三层合并', () => {
 describe('设计令牌 · CSS 变量输出', () => {
   it('覆盖表转 CSS 变量（px 单位）', () => {
     const out = toCssVars({ '--hf-r-sm': 8, '--hf-f-base': 14 })
-    expect(out).toEqual({ '--hf-r-sm': '8px', '--hf-f-base': '14px' })
+    expect(out).toEqual({ '--hf-r-sm': '8px', '--hf-f-base': 'calc(14px * var(--hf-font-scale, 1))' })
   })
 
   it('非法值（NaN / 非数字）被忽略', () => {
     const out = toCssVars({ '--hf-r-sm': Number.NaN, '--hf-f-base': 14 } as Record<string, number>)
     expect(out['--hf-r-sm']).toBeUndefined()
-    expect(out['--hf-f-base']).toBe('14px')
+    expect(out['--hf-f-base']).toBe('calc(14px * var(--hf-font-scale, 1))')
   })
 
   it('默认全局层覆盖全部令牌', () => {

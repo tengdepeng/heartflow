@@ -4,9 +4,32 @@
 // 正文 / 标题可分别选择字族，卡片以内联字体即时预览；
 // 选中写入 CSS 变量全局生效并持久化。纯本地、零网络。
 // ============================================================
-import { useFontLibrary } from '../modules/font-library/font-library'
+import {
+  useFontLibrary,
+  FONT_SCALE_MIN,
+  FONT_SCALE_MAX,
+  FONT_SCALE_STEP,
+} from '../modules/font-library/font-library'
 
-const { presets, bodyId, headingId, body, heading, setBody, setHeading, reset } = useFontLibrary()
+const {
+  presets,
+  bodyId,
+  headingId,
+  body,
+  heading,
+  fontScale,
+  scalePercent,
+  setBody,
+  setHeading,
+  setFontScale,
+  reset,
+} = useFontLibrary()
+
+/** Range input handler: keep the cast in script, never in the template. */
+function onScaleInput(event: Event): void {
+  const input = event.target as HTMLInputElement
+  setFontScale(Number(input.value))
+}
 
 const SAMPLE_ZH = '心流所至，皆是归途'
 const SAMPLE_EN = 'Mind in flow'
@@ -61,6 +84,28 @@ const SAMPLE_EN = 'Mind in flow'
           <span class="flp-sample-en" :style="{ fontFamily: p.stackEn }">{{ p.labelEn }}</span>
           <span class="flp-tags"><em v-for="t in p.tags" :key="t">{{ t }}</em></span>
         </button>
+      </div>
+    </div>
+
+    <div class="flp-scale">
+      <div class="flp-group-head">
+        <span class="flp-group-label">字号缩放</span>
+        <span class="flp-group-current">{{ scalePercent }}%</span>
+      </div>
+      <input
+        class="flp-scale-range"
+        type="range"
+        aria-label="字号缩放"
+        :min="FONT_SCALE_MIN"
+        :max="FONT_SCALE_MAX"
+        :step="FONT_SCALE_STEP"
+        :value="fontScale"
+        @input="onScaleInput"
+      />
+      <div class="flp-scale-legend">
+        <span>90%</span>
+        <span>100% 默认</span>
+        <span>150%</span>
       </div>
     </div>
 
@@ -163,6 +208,20 @@ const SAMPLE_EN = 'Mind in flow'
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-text-rgb), 0.85);
+}
+
+.flp-scale { margin-bottom: var(--hf-s-md); }
+.flp-scale-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.flp-scale-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-micro);
+  color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .flp-foot {

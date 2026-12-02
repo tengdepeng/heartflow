@@ -213,7 +213,13 @@ export function toCssVars(overrides: TokenOverrides): Record<string, string> {
     // 单位由令牌定义决定：无单位令牌（如 z-index）输出裸数字，其余输出 px。
     const def = TOKEN_DEFS.find((d) => d.varName === k)
     const unit = def && def.unit !== undefined ? def.unit : 'px'
-    out[k] = unit === '' ? `${v}` : `${v}${unit}`
+    /* 字号档位是运行时唯一被 --hf-font-scale（font-library 模块持有）乘的族：
+       本函数产出的内联值会覆盖 design-tokens.css 的同名静态声明，故此处必须
+       同样写成 calc，否则设置页拖字号滑块时用户看到的 computed 值不会变化。
+       默认倍率 1 时 calc(Npx * 1) 与原 Npx 逐字等价，零行为变化。 */
+    out[k] = def?.group === 'font'
+      ? `calc(${v}${unit} * var(--hf-font-scale, 1))`
+      : unit === '' ? `${v}` : `${v}${unit}`
   }
   return out
 }

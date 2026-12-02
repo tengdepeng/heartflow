@@ -16,6 +16,14 @@
   initial-value: 1;
 }
 
+/* 字号缩放倍率：无单位乘数。注册为 <number> 使非法值回退 1、未注入时恒为 1，
+   保证字号阶梯在默认态逐字等于原值。 */
+@property --hf-font-scale {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
 /* ---- 基础色调 — 温暖深色 ---- */
 :root {
   --bg-primary: #0d0b09;
@@ -292,20 +300,23 @@
   --hf-s-5xl: 48px;
   --hf-s-6xl: 64px;
 
-  /* ---- 字号 ---- */
-  --hf-f-micro: 8px;
-  --hf-f-xs: 12px;
-  --hf-f-sm: 13px;
-  --hf-f-base: 14px;
-  --hf-f-md: 16px;
-  --hf-f-lg: 18px;
-  --hf-f-xl: 20px;
-  --hf-f-2xl: 24px;
-  --hf-f-3xl: 28px;
-  --hf-f-4xl: 32px;
-  --hf-f-5xl: 36px;
-  --hf-f-6xl: 40px;
-  --hf-f-7xl: 48px;
+  /* ---- 字号 ----
+     全档统一乘 --hf-font-scale（无单位，默认 1）：默认态计算值与原字面量
+     逐字相等；「设置 · 字体库」把倍率写入 :root 即全局放大/缩小文字阶梯。 */
+  --hf-font-scale: 1;
+  --hf-f-micro: calc(8px * var(--hf-font-scale, 1));
+  --hf-f-xs: calc(12px * var(--hf-font-scale, 1));
+  --hf-f-sm: calc(13px * var(--hf-font-scale, 1));
+  --hf-f-base: calc(14px * var(--hf-font-scale, 1));
+  --hf-f-md: calc(16px * var(--hf-font-scale, 1));
+  --hf-f-lg: calc(18px * var(--hf-font-scale, 1));
+  --hf-f-xl: calc(20px * var(--hf-font-scale, 1));
+  --hf-f-2xl: calc(24px * var(--hf-font-scale, 1));
+  --hf-f-3xl: calc(28px * var(--hf-font-scale, 1));
+  --hf-f-4xl: calc(32px * var(--hf-font-scale, 1));
+  --hf-f-5xl: calc(36px * var(--hf-font-scale, 1));
+  --hf-f-6xl: calc(40px * var(--hf-font-scale, 1));
+  --hf-f-7xl: calc(48px * var(--hf-font-scale, 1));
 
   /* ---- 控件高度（触控目标） ---- */
   --hf-ctrl-btn: 40px;

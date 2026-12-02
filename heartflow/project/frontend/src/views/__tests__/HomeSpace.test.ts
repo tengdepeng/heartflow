@@ -5,6 +5,8 @@
 import { describe, expect, it, vi, beforeAll, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 const { mockPush } = vi.hoisted(() => ({
   mockPush: vi.fn(),
@@ -159,5 +161,22 @@ describe('HomeSpace 场景切换', () => {
     expect(wrapper.text()).toContain('卧室')
     // 卧室应显示睡眠相关健康数据（身体温室汇聚）
     expect(wrapper.text()).toContain('睡眠概况')
+  })
+
+  it('字号缩放 1.5 档箴言不截断：不再 nowrap + 固定宽 ellipsis', async () => {
+    // happy-dom has no layout: scrollWidth/clientWidth are unavailable here,
+    // so assert the root-cause CSS combination is gone instead.
+    const source = readFileSync(resolve(process.cwd(), 'src/views/HomeSpace.vue'), 'utf8')
+    const blocks = [...source.matchAll(/\.mantra-text\s*\{([^}]*)\}/g)].map((m) => m[1])
+    const block = blocks.find((b) => b.includes('font-size: var(--hf-f-xs)')) ?? ''
+    expect(block).toContain('white-space: normal')
+    expect(block).not.toContain('white-space: nowrap')
+    expect(block).not.toContain('text-overflow: ellipsis')
+    expect(block).not.toContain('overflow: hidden')
+
+    const wrapper = await getWrapper()
+    const mantra = wrapper.find('.mantra-text')
+    expect(mantra.exists()).toBe(true)
+    expect(mantra.text().length).toBeGreaterThan(0)
   })
 })
