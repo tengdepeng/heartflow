@@ -370,17 +370,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, nextTick, watch } from 'vue'
-import { useStudy, tagFrequencies, pickRandom, computeStudyStreak } from '../modules/study'
-// 文件拖入自动导入：hf://files-dropped → create() 入库（借鉴 OneNote SharingActivity）
-import { useDropImport } from '../modules/study/useDropImport'
-// R2: 桌面角标连续学习天数（对标多邻国 READ_APP_BADGE）
-import { refreshStreakBadge } from '../composables/useTrayBadge'
-import { useNoteLinks } from '../modules/study/note-links'
+import { useStudy } from '../modules/study'
 import { getSpineColor, formatNoteDate } from '../modules/study/types'
-import { storage } from '../engine/storage'
-import { useStudySerendipity } from '../modules/study/use-study-serendipity'
+import { useDropImport } from '../modules/study/useDropImport'
 import { useStudyImport } from '../modules/study/use-study-import'
+import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEffect } from '../modules/constitution/use-effect'
+import { useStudyResonance } from '../modules/study/use-study-resonance'
+import { useStudyFilters } from '../modules/study/use-study-filters'
+import { useStudyCloud } from '../modules/study/use-study-cloud'
+import { useStudyEditor } from '../modules/study/use-study-editor'
 import NoteEditor from '../components/NoteEditor.vue'
 import QuickCapture from '../components/QuickCapture.vue'
 import MindMapPanel from '../components/MindMapPanel.vue'
@@ -400,13 +399,8 @@ import PdfAnnotatePanel from '../components/PdfAnnotatePanel.vue'
 import StudySubjectsPanel from '../components/StudySubjectsPanel.vue'
 import MaterialPipelinePanel from '../components/MaterialPipelinePanel.vue'
 import FeynmanPanel from '../components/FeynmanPanel.vue'
-import type { Note } from '../types'
-import { useViewEntrance } from '../composables/useViewEntrance'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useRoomResonance, ROOM_LABELS } from '../modules/room-resonance'
-import { useEffect } from '../modules/constitution/use-effect'
 
 // 宪法 note:fragment：片段速记入口受门控，默认 enabled ⇒ 零行为变化；关闭后隐藏入口，API 直调不变。
 const fragmentGate = useEffect('note:fragment')
@@ -416,392 +410,48 @@ const study = useStudy()
 // 全局文件拖入自动导入监听：进入思绪书房时激活，离开时自动解绑
 useDropImport()
 
-// ---- 跨房间共鸣联动：思绪书房发射「笔记」信号，并呈现其他房间的回声 ----
-const { crossRoomFeed, emitRoomSignal } = useRoomResonance()
-const externalFeed = computed(() => crossRoomFeed.value.filter(s => s.room !== 'study'))
+const { externalFeed, roomLabel } = useStudyResonance(study.notes, () => study.load())
 
-function roomLabel(r: keyof typeof ROOM_LABELS): string {
-  return ROOM_LABELS[r]
-}
-
-function studySignalLabel(): string {
-  const n = study.notes.value.length
-  if (n === 0) return '书架还空着'
-  const latest = [...study.notes.value].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-  )[0]
-  return `${n} 篇思绪在架上 · 最近《${latest.title || '未命名'}》`
-}
-
-function emitStudySignal() {
-  emitRoomSignal({
-    room: 'study',
-    kind: 'note',
-    label: studySignalLabel(),
-    detail: '本地书房·思绪沉淀',
-    ts: Date.now(),
-  })
-}
-
-onMounted(() => {
-  study.load()
-  emitStudySignal()
-  // R2: 进入思绪书房时刷新桌面角标（连续学习天数）
-  void refreshStreakBadge(computeStudyStreak(study.notes.value))
-})
-// 笔记增减时刷新书房信号，让其他房间实时感知（守本地私有·不外发）
-watch(() => study.notes.value.length, emitStudySignal)
-// R2: 笔记增删改 → 实时刷新托盘角标
-watch(
-  () => study.notes.value,
-  (notes) => { void refreshStreakBadge(computeStudyStreak(notes)) },
-  { deep: true },
-)
-
-// 筛选
-const activeTag = ref('')
-const showArchived = ref(false)
-// G9 状态机筛选：当前选中的状态（'' = 全部）
-const activeStatus = ref<string>('')
-
-// G6 嵌套标签（默认关，本地持久化 hf:tag:nested）：
-// 标签支持 a/b/c 层级写法，存储保持字符串兼容（旧扁平标签 a 仍可用）。
-// 默认扁平兼容（不强制层级）；开关开启后标签筛选与标签云按层级展开/聚合。
-const NESTED_TAGS_KEY = 'hf:tag:nested'
-const nestedTags = ref<boolean>(storage.getKV(NESTED_TAGS_KEY, false))
-watch(nestedTags, v => storage.setKV(NESTED_TAGS_KEY, v))
-
-// G9 文稿库状态机（默认关，本地持久化 hf:note:status-machine）：
-// 给笔记一个独立的写作状态（草稿/写作中/修订/定稿），与归档概念解耦；
-// 状态存于单独的 KV 映射，不改动 Note 模型与 useNote().update() 签名。
-const STATUS_MACHINE_KEY = 'hf:note:status-machine'
-const STATUS_MAP_KEY = 'hf:note:status-map'
-type NoteStatus = 'draft' | 'writing' | 'review' | 'final'
-const STATUS_ORDER: NoteStatus[] = ['draft', 'writing', 'review', 'final']
-const STATUS_LABELS: Record<NoteStatus, string> = {
-  draft: '草稿',
-  writing: '写作中',
-  review: '修订',
-  final: '定稿',
-}
-const statusMachine = ref<boolean>(storage.getKV(STATUS_MACHINE_KEY, false))
-watch(statusMachine, v => storage.setKV(STATUS_MACHINE_KEY, v))
-const statusMap = ref<Record<string, NoteStatus>>(storage.getKV(STATUS_MAP_KEY, {}))
-watch(statusMap, v => storage.setKV(STATUS_MAP_KEY, v), { deep: true })
-
-/** 设置某笔记的写作状态（写回 statusMap，deep watch 自动持久化） */
-function onStatusChange(e: Event, note: Note): void {
-  const val = (e.target as HTMLSelectElement).value as NoteStatus
-  statusMap.value = { ...statusMap.value, [note.id]: val }
-}
-
-/** 标签树节点（就地结构） */
-interface TagNode {
-  /** 完整路径，如 'a/b/c' */
-  path: string
-  /** 末级名，如 'c' */
-  name: string
-  /** 子树覆盖的去重笔记数 */
-  count: number
-  children: TagNode[]
-}
-
-/** 由一组笔记构建标签层级树（/ 分隔层级）。
- *  每个前缀路径都成为节点；count = 子树下覆盖的去重笔记数。 */
-function buildTagTree(notes: Note[]): TagNode[] {
-  const idSets = new Map<string, Set<string>>()
-  for (const n of notes) {
-    for (const tag of n.tags) {
-      if (!tag) continue
-      const parts = tag.split('/')
-      let acc = ''
-      for (let i = 0; i < parts.length; i++) {
-        acc = i === 0 ? parts[0] : acc + '/' + parts[i]
-        if (!idSets.has(acc)) idSets.set(acc, new Set())
-        idSets.get(acc)!.add(n.id)
-      }
-    }
-  }
-  const nodes = new Map<string, TagNode>()
-  const get = (path: string): TagNode => {
-    let node = nodes.get(path)
-    if (!node) {
-      const idx = path.lastIndexOf('/')
-      node = {
-        path,
-        name: idx === -1 ? path : path.slice(idx + 1),
-        count: idSets.get(path)?.size ?? 0,
-        children: [],
-      }
-      nodes.set(path, node)
-    }
-    return node
-  }
-  const roots: TagNode[] = []
-  for (const path of idSets.keys()) {
-    const node = get(path)
-    const idx = path.lastIndexOf('/')
-    if (idx === -1) roots.push(node)
-    else get(path.slice(0, idx)).children.push(node)
-  }
-  const sortRec = (arr: TagNode[]) => {
-    arr.sort((a, b) => (b.count - a.count) || a.path.localeCompare(b.path))
-    arr.forEach(c => sortRec(c.children))
-  }
-  sortRec(roots)
-  return roots
-}
-
-/** 扁平化标签树 */
-function flattenTagTree(nodes: TagNode[]): TagNode[] {
-  return nodes.flatMap(n => [n, ...flattenTagTree(n.children)])
-}
-
-/** 判断某路径是否存在子级（用于展开指示） */
-function tagHasChildren(path: string): boolean {
-  return flattenTagTree(tagTree.value).some(n => n.path.startsWith(path + '/'))
-}
-
-/** 笔记是否命中某标签子树（点 a 聚合命中 a、a/b、a/c） */
-function tagInSubtree(note: Note, path: string): boolean {
-  return note.tags.some(t => t === path || t.startsWith(path + '/'))
-}
-
-// 标签树的数据源（受"已归档"开关影响，但不按标签过滤）
-const tagScopeNotes = computed(() =>
-  study.notes.value.filter(n => !!n.archived === showArchived.value),
-)
-const tagTree = computed(() => buildTagTree(tagScopeNotes.value))
-
-// 折叠态仅会话内记忆（不持久化）；键为路径
-const tagExpanded = ref<Record<string, boolean>>({})
-function isTagExpanded(path: string): boolean { return !!tagExpanded.value[path] }
-
-/** 扁平化可见标签节点（遵循折叠态） */
-function visibleTagNodesOf(roots: TagNode[]): Array<{ node: TagNode; depth: number; hasChildren: boolean }> {
-  const out: Array<{ node: TagNode; depth: number; hasChildren: boolean }> = []
-  const walk = (nodes: TagNode[], depth: number) => {
-    for (const n of nodes) {
-      const hasChildren = n.children.length > 0
-      out.push({ node: n, depth, hasChildren })
-      if (isTagExpanded(n.path) && hasChildren) walk(n.children, depth + 1)
-    }
-  }
-  walk(roots, 0)
-  return out
-}
-
-const visibleTagNodes = computed(() => visibleTagNodesOf(tagTree.value))
-
-/** 点 a 展开 a/b、a/c，同时按子树聚合筛选 */
-function selectTagNode(node: TagNode): void {
-  if (node.children.length) {
-    tagExpanded.value = { ...tagExpanded.value, [node.path]: !isTagExpanded(node.path) }
-  }
-  activeTag.value = activeTag.value === node.path ? '' : node.path
-}
-
-const filteredNotes = computed(() => {
-  let base = study.notes.value.filter(n => !!n.archived === showArchived.value)
-  // G9 状态机筛选（仅开启且选中具体状态时生效；'' = 全部）
-  if (statusMachine.value && activeStatus.value) {
-    base = base.filter(n => (statusMap.value[n.id] ?? 'draft') === activeStatus.value)
-  }
-  if (!activeTag.value) return base
-  if (nestedTags.value) return base.filter(n => tagInSubtree(n, activeTag.value))
-  return base.filter(n => n.tags.includes(activeTag.value))
-})
-const archivedCount = computed(() => study.notes.value.filter(n => n.archived && !n.deletedAt).length)
+const {
+  activeTag, showArchived, activeStatus, STATUS_ORDER, STATUS_LABELS,
+  statusMachine, statusMap, nestedTags, onStatusChange,
+  tagTree, isTagExpanded, visibleTagNodes, selectTagNode, toggleTagExpanded,
+  tagHasChildrenOf: tagHasChildren, filteredNotes, archivedCount,
+} = useStudyFilters(study.notes)
 
 const { importDomains, importOpen, importResult, toggleAllDomains, runImport } = useStudyImport()
 
-// ---- 标签云数据源：当前书架可见笔记（受"已归档"开关影响，但不按标签过滤） ----
-const cloudNotes = computed(() =>
-  study.notes.value.filter(n => !!n.archived === showArchived.value)
-)
-
-// ---- 标签云：词频 → 字号（min/max 钳制），按频率降序 ----
-const CLOUD_MIN_PX = 13
-const CLOUD_MAX_PX = 30
-const cloudItems = computed(() => {
-  const freq = tagFrequencies(cloudNotes.value)
-  const entries = Object.entries(freq)
-  if (entries.length === 0) return []
-  const counts = entries.map(e => e[1])
-  const min = Math.min(...counts)
-  const max = Math.max(...counts)
-  return entries
-    .map(([tag, count]) => {
-      const ratio = max === min ? 0.6 : (count - min) / (max - min)
-      const size = Math.round(CLOUD_MIN_PX + ratio * (CLOUD_MAX_PX - CLOUD_MIN_PX))
-      return { tag, count, size }
-    })
-    .sort((a, b) => b.count - a.count)
+const editor = useStudyEditor({
+  notes: study.notes,
+  allTags: study.allTags,
+  create: (title, content, tags, isAtomic) => study.create(title, content, tags, isAtomic),
+  update: (id, data) => study.update(id, data),
+  remove: (id) => study.remove(id),
+  archive: (id) => study.archive(id),
+  unarchive: (id) => study.unarchive(id),
+  quickCapture: (raw) => study.quickCapture(raw),
 })
+const {
+  totalNotes, totalTags, latestNoteTitle,
+  editorVisible, isEditing, editingNote, pendingBlockId,
+  openCreate, openEdit, handleSave, onRestoreVersion, onEditorClose,
+  openBlock, onQuickCapture, handleCreateNoteFromTemplate,
+  deleteTarget, confirmDelete, doDelete, openNoteById, toggleArchive,
+} = editor
 
-// G6 嵌套标签云：复用 tagTree + 可见扁平化，按子树聚合计数 + 缩进
-const cloudNestedItems = computed(() => {
-  const items = visibleTagNodes.value
-  if (items.length === 0) return []
-  const counts = items.map(i => i.node.count)
-  const min = Math.min(...counts)
-  const max = Math.max(...counts)
-  return items
-    .map(({ node, depth }) => {
-      const ratio = max === min ? 0.6 : (node.count - min) / (max - min)
-      const size = Math.round(CLOUD_MIN_PX + ratio * (CLOUD_MAX_PX - CLOUD_MIN_PX))
-      return { path: node.path, name: node.name, count: node.count, size, depth }
-    })
-    .sort((a, b) => b.count - a.count)
+const {
+  cloudItems, cloudNestedItems, selectCloudNode, tagCloudVisible, toggleCloudTag,
+  recallNote, randomRecall, recallBacklinks, recallOutgoing,
+  dailySerendipity, refreshSerendipity, openRecallTarget,
+} = useStudyCloud({
+  notes: study.notes,
+  showArchived,
+  tagTree,
+  visibleTagNodes,
+  activeTag,
+  toggleTagExpanded,
+  getOpenEdit: () => openEdit,
 })
-
-/** 标签云（嵌套态）点击：展开 + 子树聚合筛选 */
-function selectCloudNode(item: { path: string; name: string; count: number; depth: number }): void {
-  if (tagHasChildren(item.path)) {
-    tagExpanded.value = { ...tagExpanded.value, [item.path]: !isTagExpanded(item.path) }
-  }
-  activeTag.value = activeTag.value === item.path ? '' : item.path
-}
-
-// ---- 标签云可见性（storage key: hf:tagcloud_visible，默认 true） ----
-const TAG_CLOUD_KEY = 'hf:tagcloud_visible'
-const tagCloudVisible = ref<boolean>(storage.getKV(TAG_CLOUD_KEY, true))
-watch(tagCloudVisible, v => storage.setKV(TAG_CLOUD_KEY, v))
-
-function toggleCloudTag(tag: string) {
-  activeTag.value = activeTag.value === tag ? '' : tag
-}
-
-// ---- 随机回顾（纯用户触发，绝不发推送） ----
-const recallNote = ref<Note | null>(null)
-
-function randomRecall() {
-  recallNote.value = pickRandom(cloudNotes.value)
-}
-
-// Esc 关闭契约：随机回顾浮层（删除确认更晚渲染 ⇒ 处于栈顶，先关它）
-useEscapeDismiss(() => !!recallNote.value, () => { recallNote.value = null })
-
-// ---- 双向链接（INCR-229 薄委托化）：宿主从 note-links 引擎取数据，面板纯展示） ----
-const { getBacklinks, getOutgoingLinks } = useNoteLinks()
-const recallBacklinks = computed(() => recallNote.value ? getBacklinks(recallNote.value.id) : [])
-const recallOutgoing = computed(() => recallNote.value ? getOutgoingLinks(recallNote.value.id) : [])
-
-// ---- 每日随机回顾：flomo 式 3 条历史笔记偶遇（日期种子，每天同一组） ----
-const { dailySerendipity, refreshSerendipity } = useStudySerendipity(study.notes)
-
-function openRecallTarget() {
-  if (recallNote.value) openEdit(recallNote.value)
-}
-
-// 概览
-const totalNotes = computed(() => study.notes.value.length)
-const totalTags = computed(() => study.allTags.value.length)
-const latestNoteTitle = computed(() => {
-  if (study.notes.value.length === 0) return '--'
-  const sorted = [...study.notes.value].sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-  return sorted[0].title.slice(0, 8) || '未命名'
-})
-
-// 编辑器
-const editorVisible = ref(false)
-const isEditing = ref(false)
-const editingNote = ref<Note | null>(null)
-const pendingBlockId = ref<string | null>(null)
-
-function openCreate() {
-  editingNote.value = null
-  isEditing.value = false
-  pendingBlockId.value = null
-  editorVisible.value = true
-}
-
-function openEdit(note: Note) {
-  editingNote.value = note
-  isEditing.value = true
-  pendingBlockId.value = null
-  editorVisible.value = true
-}
-
-function handleSave(data: { title: string; content: string; tags: string[]; isAtomic: boolean }) {
-  if (isEditing.value && editingNote.value) {
-    study.update(editingNote.value.id, data)
-  } else {
-    study.create(data.title, data.content, data.tags, data.isAtomic)
-  }
-  onEditorClose()
-}
-
-// 版本历史恢复回写：将快照写入目标笔记（保留原子笔记标记，INCR-263）
-function onRestoreVersion(payload: { noteId: string; snapshot: { title: string; content: string; tags: string[] } }) {
-  const target = study.notes.value.find(n => n.id === payload.noteId)
-  if (!target) return
-  study.update(payload.noteId, { ...payload.snapshot, isAtomic: target.isAtomic })
-}
-
-function onEditorClose() {
-  editorVisible.value = false
-  pendingBlockId.value = null
-}
-
-// 从反向链接/预览的块级引用跳转到目标笔记并定位块锚点
-function openBlock(noteId: string, blockId: string) {
-  const target = study.notes.value.find(n => n.id === noteId)
-  if (!target) return
-  editorVisible.value = false
-  nextTick(() => {
-    editingNote.value = target
-    isEditing.value = true
-    pendingBlockId.value = blockId
-    editorVisible.value = true
-  })
-}
-
-// 快速记录：原子卡片落库（无标题 / 自动标签）
-function onQuickCapture(raw: string) {
-  study.quickCapture(raw)
-}
-
-// 笔记模板创建落库：薄委托化，把面板生成的笔记写入书房（INCR-274）
-function handleCreateNoteFromTemplate(payload: { title: string; content: string; tags: string[] }) {
-  study.create(payload.title, payload.content, payload.tags, false)
-}
-
-// 删除
-const deleteTarget = ref<Note | null>(null)
-
-// Esc 关闭契约：删除确认（Esc = 取消删除，绝不触发破坏性操作）
-useEscapeDismiss(() => !!deleteTarget.value, () => { deleteTarget.value = null })
-
-function confirmDelete(note: Note) {
-  deleteTarget.value = note
-}
-
-function doDelete() {
-  if (deleteTarget.value) {
-    study.remove(deleteTarget.value.id)
-    deleteTarget.value = null
-  }
-}
-
-// 双向链接：从反向链接面板跳转到目标笔记
-function openNoteById(id: string) {
-  const target = study.notes.value.find(n => n.id === id)
-  if (!target) return
-  editorVisible.value = false
-  nextTick(() => {
-    editingNote.value = target
-    isEditing.value = true
-    pendingBlockId.value = null
-    editorVisible.value = true
-  })
-}
-
-// 归档 / 取消归档
-function toggleArchive(note: Note) {
-  if (note.archived) study.unarchive(note.id)
-  else study.archive(note.id)
-}
 </script>
 
 <style scoped>
