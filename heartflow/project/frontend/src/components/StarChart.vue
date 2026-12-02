@@ -19,33 +19,16 @@
   赤经赤纬为 J2000 近似值（源 App 提供），精度约 0.01°。
 -->
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref } from 'vue'
 import { XINGGUAN, THREE_ENCLOSURES } from '../modules/civilization/xingguan-data'
-import {
-  projectXingguan,
-  visibleStars,
-  groupByMansion,
-  clampFov,
-  DEFAULT_LATITUDE,
-  DEFAULT_CENTER_RA,
-  MAX_FOV_DEG,
-  type ProjectedStar,
-} from '../modules/civilization/starchart'
-import { WESTERN_CONST_LINES } from '../modules/civilization/western-constellation-lines'
-import {
-  WESTERN_CONST_CONTENT,
-  westernConstByAbbr,
-  type IWesternConstContent,
-} from '../modules/civilization/western-constellation-content'
-import { ASTEROIDS, asteroidRaDecAll } from '../modules/civilization/asteroid-data'
-import {
-  parseXingguanStars,
-  parseStarLines,
-  lineEndpointCandidates,
-  westernName,
-  type XingguanStar,
-} from '../modules/civilization/xingguan-stars'
-import { starMythOf, xingguanMythOf } from '../modules/civilization/xingguan-myth'
+import { DEFAULT_CENTER_RA, DEFAULT_LATITUDE, MAX_FOV_DEG } from '../modules/civilization/starchart'
+import { WESTERN_CONST_CONTENT } from '../modules/civilization/western-constellation-content'
+import { dotRadiusOf, starIdentityOf } from './star-chart/starchart-geometry'
+import { useStarChartView, TOTAL_INDIVIDUAL } from './star-chart/use-star-chart-view'
+import { useStarSelection } from './star-chart/use-star-selection'
+import { useStarDetailContent } from './star-chart/use-star-detail-content'
+import { useStarWesternContent } from './star-chart/use-star-western-content'
+import { useStarChartInteraction } from './star-chart/use-star-chart-interaction'
 
 const SIZE = 320
 const R = SIZE / 2
@@ -56,551 +39,111 @@ const fovDeg = ref(120)
 const latitude = ref(DEFAULT_LATITUDE)
 const showMansionLink = ref(true)
 const showGrid = ref(true)
-/**
- * 全天模式：关闭地平线裁剪，纯按天球位置绘制。
- * 默认关闭时只看地平线以上的星（真实肉眼可见范围），
- * 但那样北纬 40° 只能看到约 1/4 的星官，看不到星宿全貌。
- */
+/** 全天模式：关闭地平线裁剪，纯按天球位置绘制。默认关闭时只看地平线以上的星。 */
 const allSky = ref(false)
 
-/**
- * 逐星详图（弹性条款 · 默认关闭，零行为变化）：
- * 开启后由 313 星官均值点切换为 3151 颗逐星精位 + 星官连线 + 西文名。
- */
+/** 逐星详图（弹性条款 · 默认关闭，零行为变化） */
 const showIndividualStars = ref(false)
 /** 逐星模式下是否绘制星官连线（仅在该模式下生效） */
 const showStarLines = ref(true)
 
-/**
- * 逐星释义（弹性条款 · 默认关闭，零行为变化）：
- * 开启后点击逐星，详情面板追加该星的中文释义（来自 APK Data_XxStarDescription，
- * 3151 颗全覆盖）。释义正文按 32 宿分片，动态 import 懒加载：开关关闭时不进主包，
- * 开启后仅加载当前选中星所属宿（约 3–90 KB），不再一次解析 865 KB 全文。
- */
+/** 逐星释义（弹性条款 · 默认关闭，零行为变化） */
 const showStarDesc = ref(false)
-type StarDescModule = typeof import('../modules/civilization/xingguan-star-desc')
-const descModule = ref<StarDescModule | null>(null)
-const descLoading = ref(false)
-
-/**
- * 逐星「西文视角」（弹性条款 · 默认关闭，零行为变化）：
- * 开启后详情面板追加该星的西方天文描述 / 西文传说（来自 APK
- * Data_HygStarDescription 589 条 + Data_HygStarMyth 16 条，覆盖 601 / 3151 颗星）。
- * 正文按 32 宿分片，同样**动态 import 懒加载**：仅加载当前选中星所属宿。
- */
+/** 逐星「西文视角」（弹性条款 · 默认关闭，零行为变化） */
 const showHygDesc = ref(false)
-type StarHygModule = typeof import('../modules/civilization/xingguan-star-hyg')
-const hygModule = ref<StarHygModule | null>(null)
-const hygLoading = ref(false)
 
-/**
- * 西方星座连线（弹性条款 · 默认关闭，零行为变化）：
- * 开启后在星盘叠加 88 西方星座的轮廓连线（纯天文图形，与西方占星无涉）。
- * 坐标经 HYG-id 桥接到本项目逐星精位，与中文星官共用同一投影，完美对齐。
- * 默认关闭时此 <g> 不渲染，DOM 与旧版逐字节一致。
- */
+/** 西方星座连线（弹性条款 · 默认关闭，零行为变化） */
 const showWesternLines = ref(false)
-
-/**
- * 小行星落图（弹性条款 · 默认关闭，零行为变化）：
- * 开启后把 4 颗最大主带小行星（Ceres/Pallas/Juno/Vesta）经开普勒传播引擎
- * 投影到星盘。默认关闭时此 <g> 不渲染，DOM 与旧版逐字节一致。
- */
+/** 小行星落图（弹性条款 · 默认关闭，零行为变化） */
 const showAsteroids = ref(false)
-
-/**
- * 西方星座档案（弹性条款 · 默认关闭，零行为变化）：
- * 开启后在星盘旁列出星座简介（纯天文：面积/位置/排行）与神话叙事
- * （来自 APK Data_Constellation_Content，88 座全覆盖）。
- * ⚠️ 源表第四列 Astrology（生辰/每日运程/占星术）已剔除，零导入；
- *    本功能与西方占星无涉。默认关闭时此面板不渲染，DOM 与旧版逐字节一致。
- */
+/** 西方星座档案（弹性条款 · 默认关闭，零行为变化） */
 const showWesternContent = ref(false)
 /** 当前展开的星座档案 key（1..88）；再次点击同一项收起 */
 const selectedConstKey = ref<number | null>(null)
-
-const svgRef = ref<SVGSVGElement | null>(null)
-const dragging = ref(false)
-const lastPointer = ref<{ x: number; y: number } | null>(null)
-
-const projected = computed(() =>
-  projectXingguan(XINGGUAN, {
-    centerRa: centerRa.value,
-    fovDeg: fovDeg.value,
-    latitude: latitude.value,
-  }),
-)
-
-/** 应渲染的点（313 星官均值点）：全天模式不做地平裁剪 */
-const shown = computed(() =>
-  allSky.value
-    ? projected.value.filter((s) => Math.hypot(s.x, s.y) <= 1)
-    : visibleStars(projected.value),
-)
-
-// ---- 逐星层（弹性条款，默认不进入） ----
-const INDIVIDUAL_STARS = parseXingguanStars()
-const totalIndividual = INDIVIDUAL_STARS.length
-
-const individualProjected = computed(() =>
-  projectXingguan(INDIVIDUAL_STARS, {
-    centerRa: centerRa.value,
-    fovDeg: fovDeg.value,
-    latitude: latitude.value,
-  }),
-)
-const individualShown = computed(() =>
-  allSky.value
-    ? individualProjected.value.filter((s) => Math.hypot(s.x, s.y) <= 1)
-    : visibleStars(individualProjected.value),
-)
-
-/** 当前实际渲染的星点：逐星模式开 → 逐星，关 → 313 星官（与旧版一致） */
-const displayStars = computed(() =>
-  showIndividualStars.value ? individualShown.value : shown.value,
-)
-
-/** 宿界连线（313 星官，按同宿角距首尾相连） */
-const mansionLinks = computed(() =>
-  showMansionLink.value
-    ? groupByMansion(shown.value)
-        .map((g) => ({
-          mansion: g.mansion,
-          d: g.stars
-            .slice()
-            .sort((a, b) => a.azimuth - b.azimuth)
-            .map((s, i) => `${i === 0 ? 'M' : 'L'}${px(s.x)},${py(s.y)}`)
-            .join(' '),
-        }))
-        .filter((l) => l.d.includes('L'))
-    : [],
-)
-
-/**
- * 逐星星官连线：星官内逐星按 Data/Xingguan_Line 的 [A,B] 对连线。
- * ⚠️ APK 连线端点可能是「同星异名」写法（斜杠分隔，如 "云雨三/云雨增十"
- *   指同一颗星的两个名），故端点按候选名列表处理，任一命中即取其坐标。
- */
-const individualLines = computed(() => {
-  const map = new Map<string, { x: number; y: number }>()
-  for (const s of individualShown.value) {
-    if (!map.has(s.name)) map.set(s.name, { x: s.x, y: s.y })
-  }
-  /** 候选名 → 坐标：任一候选命中即可 */
-  const resolve = (cell: string): { x: number; y: number } | null => {
-    for (const cand of lineEndpointCandidates(cell)) {
-      const hit = map.get(cand)
-      if (hit) return hit
-    }
-    return null
-  }
-  const out: Array<{ group: string; d: string }> = []
-  for (const ln of parseStarLines()) {
-    const segs: string[] = []
-    for (const [a, b] of ln.edges) {
-      const pa = resolve(a)
-      const pb = resolve(b)
-      if (!pa || !pb) continue
-      segs.push(`M${px(pa.x)},${py(pa.y)} L${px(pb.x)},${py(pb.y)}`)
-    }
-    if (segs.length) out.push({ group: ln.group, d: segs.join(' ') })
-  }
-  return out
-})
-
-/** 连线层：逐星模式用星官连线，否则用宿界连线（受各自开关控制） */
-const linesToDraw = computed(() => {
-  if (showIndividualStars.value) return showStarLines.value ? individualLines.value : []
-  return mansionLinks.value
-})
-
-/**
- * 西方星座连线（弹性条款）：把每条边的两端顶点经同一 projectXingguan 投影到屏幕，
- * 生成 SVG path。与中文星官共用同一投影函数，故二者完美对齐。
- * 视场外 / 地平线下的边按与星点一致的可见性规则跳过（全天模式仅判视场内）。
- */
-const westernSegs = computed<Array<{ d: string; key: string }>>(() => {
-  if (!showWesternLines.value) return []
-  const keyOf = (ra: number, dec: number) => `${ra.toFixed(4)},${dec.toFixed(4)}`
-  const verts: Array<{ ra: number; dec: number }> = []
-  const idx = new Map<string, number>()
-  for (const c of WESTERN_CONST_LINES) {
-    for (const seg of c.segs) {
-      for (const v of seg) {
-        const k = keyOf(v[0], v[1])
-        if (!idx.has(k)) {
-          idx.set(k, verts.length)
-          verts.push({ ra: v[0], dec: v[1] })
-        }
-      }
-    }
-  }
-  const projected = projectXingguan(
-    verts.map((v, i) => ({ name: String(i), mansion: '', ra: v.ra, dec: v.dec })),
-    { centerRa: centerRa.value, fovDeg: fovDeg.value, latitude: latitude.value },
-  )
-  const byKey = new Map<string, ProjectedStar>()
-  for (const p of projected) byKey.set(keyOf(Number(p.source.ra), Number(p.source.dec)), p)
-  const out: Array<{ d: string; key: string }> = []
-  for (const c of WESTERN_CONST_LINES) {
-    for (let si = 0; si < c.segs.length; si++) {
-      const [a, b] = c.segs[si]
-      const pa = byKey.get(keyOf(a[0], a[1]))
-      const pb = byKey.get(keyOf(b[0], b[1]))
-      if (!pa || !pb) continue
-      const inView = allSky.value
-        ? Math.hypot(pa.x, pa.y) <= 1 && Math.hypot(pb.x, pb.y) <= 1
-        : pa.visible && pb.visible
-      if (!inView) continue
-      out.push({ d: `M${px(pa.x)} ${py(pa.y)} L${px(pb.x)} ${py(pb.y)}`, key: `${c.con}-${si}` })
-    }
-  }
-  return out
-})
-
-/**
- * 小行星落图（弹性条款）：把全部小行星经开普勒传播引擎求出的赤道坐标，
- * 经同一 projectXingguan 投影到屏幕，生成 SVG circle。与中文星官共用同一投影，
- * 故二者完美对齐。默认关闭时返回空数组 ⇒ 对应 <g> 不渲染（零行为变化）。
- * 关键：用 source.id 取 key（而非过滤后索引），避免过滤后索引错位。
- * 携带 en/a/e/i/H/major 供 hover 名称标签与原文 tooltip 使用。
- */
-const asteroidPts = computed<
-  Array<{
-    key: number
-    cx: number
-    cy: number
-    r: number
-    name: string
-    en: string
-    a: number
-    e: number
-    i: number
-    H: number
-    major: boolean
-  }>
->(() => {
-  if (!showAsteroids.value) return []
-  // RA/Dec 只依赖时间，按时间缓存 ⇒ pan/zoom 高频重投影不再重复开普勒传播
-  const radec = asteroidRaDecAll()
-  const items = ASTEROIDS.map((o, i) => {
-    const { raHours, decDeg } = radec[i]
-    return {
-      id: o.id,
-      name: o.cn,
-      en: o.en,
-      a: o.a,
-      e: o.e,
-      i: o.i,
-      H: o.H,
-      major: o.id <= 4,
-      mansion: '',
-      ra: raHours,
-      dec: decDeg,
-    }
-  })
-  const proj = projectXingguan(items, {
-    centerRa: centerRa.value,
-    fovDeg: fovDeg.value,
-    latitude: latitude.value,
-  })
-  return proj
-    .filter((p) => (allSky.value ? Math.hypot(p.x, p.y) <= 1 : p.visible))
-    .map((p) => ({
-      key: p.source.id,
-      cx: px(p.x),
-      cy: py(p.y),
-      r: 2.4,
-      name: p.source.name,
-      en: p.source.en,
-      a: p.source.a,
-      e: p.source.e,
-      i: p.source.i,
-      H: p.source.H,
-      major: p.source.major,
-    }))
-})
-
-/**
- * 西方星座档案列表（弹性条款 · 默认关闭）：
- * 只列出「已绘出连线」的星座 —— 按 WESTERN_CONST_LINES 的 con 缩写去重，
- * 再用 westernConstByAbbr 取档案；档案缺失的缩写直接跳过（优雅降级，不抛错）。
- * 列表由**静态连线表**派生，与当前视场/地平线/时间无关 ⇒ 结果确定可复现。
- */
-const westernContentItems = computed<IWesternConstContent[]>(() => {
-  if (!showWesternContent.value) return []
-  const seen = new Set<string>()
-  const out: IWesternConstContent[] = []
-  for (const c of WESTERN_CONST_LINES) {
-    const norm = c.con.trim().toLowerCase()
-    if (seen.has(norm)) continue
-    seen.add(norm)
-    const item = westernConstByAbbr(c.con)
-    if (item) out.push(item)
-  }
-  return out.sort((a, b) => a.key - b.key)
-})
-
-/** 展开项：简介（纯天文）。APK 正文换行是字面 '\n'，按 splitSegs 切开逐段渲染 */
-const selectedConstInfoLines = computed<string[]>(() => {
-  const c = westernContentItems.value.find((i) => i.key === selectedConstKey.value)
-  return c ? splitSegs(c.info) : []
-})
-
-/** 展开项：神话（希腊罗马神话叙事） */
-const selectedConstMythLines = computed<string[]>(() => {
-  const c = westernContentItems.value.find((i) => i.key === selectedConstKey.value)
-  return c ? splitSegs(c.myth) : []
-})
-
-/**
- * 展开项是否有神话：源表对「无神话」的星座填的是占位符，已在生成脚本里
- * 归一化为 ''（如 key=55 狐狸座 Vul）⇒ 此处走兜底文案，不再把占位符当正文。
- */
-const selectedConstHasMyth = computed<boolean>(() => selectedConstMythLines.value.length > 0)
-
-/** 投影坐标 → SVG 像素（y 取负，因为屏幕 y 向下） */
-function px(x: number): number {
-  return R + x * R
-}
-function py(y: number): number {
-  return R - y * R
-}
-
-/** 每 15° 一条经线（赤经圈），30° 一条纬线（赤纬圈），画成同心/放射参考 */
-const gridLines = computed(() => {
-  const rad = (d: number) => (d * Math.PI) / 180
-  const out: string[] = []
-  const half = fovDeg.value / 2
-  // 纬线：角距 = half 的同心圆（每 30°）
-  for (let d = 30; d < half; d += 30) {
-    const k = Math.tan(rad(d)) / Math.tan(rad(half))
-    out.push(`M${R + k * R},${R} a${k * R},${k * R} 0 1,0 ${-2 * k * R},0`)
-  }
-  // 经线：每 2h 一条放射线
-  for (let h = -6; h <= 6; h += 2) {
-    if (h === 0) continue
-    const th = rad(h * 15)
-    out.push(`M${R},${R} L${px(Math.sin(th))},${py(Math.cos(th))}`)
-  }
-  return out
-})
-
-/** 逐星按星等定半径（越亮越大）；313 星官无星等，统一 2.2 */
-function dotR(s: { source: unknown }): number {
-  const mag = (s.source as Partial<XingguanStar>).mag
-  if (typeof mag === 'number') return Math.max(1.1, Math.min(3.4, 3.2 - mag * 0.35))
-  return 2.2
-}
-
-// ---- 点选 ----
-/**
- * 星官唯一身份。⚠️ 不能用 name 单独作 key/选中值：数据里有 9 个**重名星官**
- *   （如「柱」在角宿与毕宿各一、「天田」在角宿与牛宿各一），单用 name 会
- *   ① Vue 重复 key 警告/漏渲染 ② 点一个却高亮两个 ③ 详情永远显示第一个。
- *   用「名|宿」区分（每个 (名,宿) 配对唯一）。
- *
- * 逐星模式下宿主是**星官ID**（xg）：同名逐星跨宿时（如「柱一」在角宿与毕宿
- *   各一）用「名|宿名」仍会撞车——三垣内「上卫/少卫」就有 6 处同宿同名，
- *   故逐星一律用「名|xg」（实测 name+xg 3151 行 0 冲突）。
- */
-function starId(s: { name: string; mansion: string | number; source?: unknown }): string {
-  const xg = (s.source as { xg?: number } | undefined)?.xg
-  if (typeof xg === 'number') return `${s.name}|${xg}`
-  return `${s.name}|${s.mansion}`
-}
-
-const selected = ref<string | null>(null)
-const selectedDetail = computed(() =>
-  selected.value ? displayStars.value.find((s) => starId(s) === selected.value) ?? null : null,
-)
-
-/** 详情：宿名（313 星官与逐星均为中文宿名） */
-const selectedMansionLabel = computed(() => {
-  const m = selectedDetail.value?.mansion
-  return m === undefined ? '' : String(m)
-})
-/** 详情：西文名（仅逐星有 proper/bayer/con） */
-const selectedWestern = computed(() => {
-  const s = selectedDetail.value?.source as Partial<XingguanStar> | undefined
-  if (!s || !('proper' in s)) return ''
-  return westernName(s as XingguanStar)
-})
-/** 详情：星等（仅逐星有） */
-const selectedMag = computed<number | null>(() => {
-  const s = selectedDetail.value?.source as Partial<XingguanStar> | undefined
-  return typeof s?.mag === 'number' ? s.mag : null
-})
-
-/**
- * 当前选中逐星的身份键「名|星官ID」（与释义/西文/传说三张表的键同源）。
- * 星官模式下 source 无 xg（只有 mansion），返回 null ⇒ 逐星专属内容一律不渲染。
- */
-const selectedStarKey = computed<string | null>(() => {
-  const s = selectedDetail.value
-  const src = s?.source as Partial<XingguanStar> | undefined
-  if (!s || typeof src?.xg !== 'number') return null
-  return `${s.name}|${src.xg}`
-})
-
-/** 当前选中星所属宿（星官模式无 mansion ⇒ null） */
-const selectedMansion = computed<string | null>(() => {
-  const s = selectedDetail.value?.source as Partial<XingguanStar> | undefined
-  return typeof s?.mansion === 'string' ? s.mansion : null
-})
-
-/**
- * 释义分片按需加载：开关开启 / 切换宿时只取当前宿。
- * 同一宿重复切换不重复解析；并发竞态以最后一次为准，避免旧的 finally 提前清掉 loading。
- */
-let descLoadSeq = 0
-watch(
-  [showStarDesc, selectedMansion],
-  async ([on, mansion]) => {
-    if (!on) return
-    const seq = ++descLoadSeq
-    descLoading.value = true
-    try {
-      let mod = descModule.value
-      if (!mod) {
-        mod = await import('../modules/civilization/xingguan-star-desc')
-        descModule.value = mod
-      }
-      if (mansion && !mod.isDescLoaded(mansion)) {
-        await mod.ensureDescLoaded(mansion)
-      }
-    } finally {
-      if (seq === descLoadSeq) descLoading.value = false
-    }
-  },
-  { immediate: true },
-)
-
-/** 西文视角分片按需加载（与释义同口径，独立竞态序号） */
-let hygLoadSeq = 0
-watch(
-  [showHygDesc, selectedMansion],
-  async ([on, mansion]) => {
-    if (!on) return
-    const seq = ++hygLoadSeq
-    hygLoading.value = true
-    try {
-      let mod = hygModule.value
-      if (!mod) {
-        mod = await import('../modules/civilization/xingguan-star-hyg')
-        hygModule.value = mod
-      }
-      if (mansion && !mod.isHygLoaded(mansion)) {
-        await mod.ensureHygLoaded(mansion)
-      }
-    } finally {
-      if (seq === hygLoadSeq) hygLoading.value = false
-    }
-  },
-  { immediate: true },
-)
-
-/** 按字面 '\n'（反斜杠 n）切段——APK 正文的换行是字面两字符，不是真换行 */
-function splitSegs(raw: string): string[] {
-  return raw ? raw.split('\\n').filter(Boolean) : []
-}
-
-/**
- * 详情：逐星中文释义（弹性条款，默认关闭）。
- * 释义里 APK 用字面 "\n"（反斜杠 n）分段，故按 '\\n' 切开逐段渲染。
- */
-const selectedDescLines = computed<string[]>(() => {
-  if (!showStarDesc.value || !descModule.value || !selectedStarKey.value) return []
-  return splitSegs(descModule.value.starDescOf(selectedStarKey.value))
-})
-
-/** 详情：逐星传说（弹性条款，与释义同一开关；仅 10 颗星有） */
-const selectedMythLines = computed<string[]>(() => {
-  if (!showStarDesc.value || !selectedStarKey.value) return []
-  return splitSegs(starMythOf(selectedStarKey.value))
-})
-
-/** 详情：西文描述（弹性条款，默认关闭；601 / 3151 颗星有） */
-const selectedHygLines = computed<string[]>(() => {
-  if (!showHygDesc.value || !hygModule.value || !selectedStarKey.value) return []
-  return splitSegs(hygModule.value.hygDescOf(selectedStarKey.value))
-})
-
-/** 详情：西文传说（仅 16 颗星有，随西文开关一起呈现） */
-const selectedHygMythLines = computed<string[]>(() => {
-  if (!showHygDesc.value || !hygModule.value || !selectedStarKey.value) return []
-  return splitSegs(hygModule.value.hygMythOf(selectedStarKey.value))
-})
-
-/**
- * 星官传说（弹性条款 · 默认关闭，零行为变化）：
- * 仅在**星官模式**（非逐星）生效 —— 传说挂在星官名上，逐星层走的是 `starMythOf`。
- * APK 只有 15 / 313 个星官有传说，故无内容时给明确兜底文案。
- */
+/** 星官传说（弹性条款 · 默认关闭，零行为变化） */
 const showXgMyth = ref(false)
-const selectedXgMythLines = computed<string[]>(() => {
-  if (!showXgMyth.value || !selectedDetail.value) return []
-  const src = selectedDetail.value.source as Partial<XingguanStar> | undefined
-  if (typeof src?.xg === 'number') return [] // 逐星层不适用
-  return splitSegs(xingguanMythOf(selectedDetail.value.name))
+
+// ---- 视场 → 投影 / 连线 / 网格 / 小行星（纯计算见 star-chart/*） ----
+const view = useStarChartView({
+  centerRa,
+  fovDeg,
+  latitude,
+  allSky,
+  showMansionLink,
+  showIndividualStars,
+  showStarLines,
+  showWesternLines,
+  showAsteroids,
+  size: SIZE,
+})
+const {
+  px,
+  py,
+  displayStars,
+  linesToDraw,
+  westernSegs,
+  asteroidPts,
+  gridLines,
+  centerMansion,
+} = view
+const totalIndividual = TOTAL_INDIVIDUAL
+
+// ---- 点选与详情字段 ----
+const selection = useStarSelection(() => displayStars.value)
+const {
+  selected,
+  selectedDetail,
+  selectedMansionLabel,
+  selectedWestern,
+  selectedMag,
+  selectedStarKey,
+  selectedMansion,
+  pick,
+  closeDetail,
+} = selection
+
+// ---- 逐星释义 / 传说 / 西文（分片按需加载，默认不进主包） ----
+const {
+  descLoading,
+  selectedDescLines,
+  selectedMythLines,
+  hygLoading,
+  selectedHygLines,
+  selectedHygMythLines,
+  selectedXgMythLines,
+} = useStarDetailContent({
+  showStarDesc,
+  showHygDesc,
+  showXgMyth,
+  selectedStarKey,
+  selectedMansion,
+  selectedDetail,
 })
 
-function pick(s: { name: string; mansion: string | number }) {
-  const id = starId(s)
-  selected.value = selected.value === id ? null : id
-}
+// ---- 西方星座档案 ----
+const {
+  westernContentItems,
+  selectedConstInfoLines,
+  selectedConstMythLines,
+  selectedConstHasMyth,
+} = useStarWesternContent({ showWesternContent, selectedConstKey })
 
-/** 关闭详情（模板里 ref 会自动解包，不能写 selected.value = null） */
-function closeDetail() {
-  selected.value = null
-}
+// ---- 拖拽旋转 / 键盘 / 复位（就地交互，不自动转） ----
+const {
+  svgRef,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  nudge,
+  resetView,
+  safeFov,
+} = useStarChartInteraction({ centerRa, fovDeg, latitude, selected, size: SIZE })
 
-// ---- 拖拽旋转（就地交互，不自动转） ----
-function onPointerDown(e: PointerEvent) {
-  dragging.value = true
-  lastPointer.value = { x: e.clientX, y: e.clientY }
-  ;(e.target as Element).setPointerCapture?.(e.pointerId)
+/** 模板辅助：保持旧的调用形态与符号名（实现收敛在纯模块） */
+const starId = starIdentityOf
+function dotR(s: { source: unknown }): number {
+  return dotRadiusOf(s)
 }
-function onPointerMove(e: PointerEvent) {
-  if (!dragging.value || !lastPointer.value) return
-  const dx = e.clientX - lastPointer.value.x
-  // 横向拖 1 像素 ≈ 视场的 0.6°（缩放感知的换算）
-  const degPerPx = fovDeg.value / SIZE
-  centerRa.value =
-    (((centerRa.value + (dx * degPerPx) / 15) % 24) + 24) % 24
-  lastPointer.value = { x: e.clientX, y: e.clientY }
-}
-function onPointerUp() {
-  dragging.value = false
-  lastPointer.value = null
-}
-
-// ---- 键盘可达（无障碍） ----
-function nudge(delta: number) {
-  centerRa.value = (((centerRa.value + delta) % 24) + 24) % 24
-}
-
-function resetView() {
-  centerRa.value = DEFAULT_CENTER_RA
-  fovDeg.value = 120
-  latitude.value = DEFAULT_LATITUDE
-  selected.value = null
-}
-
-// 外部把 fov 设成非法值时（如滑杆边界）也夹紧，避免坐标退化
-function safeFov(v: number): number {
-  return clampFov(v)
-}
-
-/** 当前视场中心附近的宿（用于标题） */
-const centerMansion = computed(() => {
-  let best: { label: string; d: number } | null = null
-  for (const s of displayStars.value) {
-    const label = String(s.mansion)
-    if (!best || s.angularDist < best.d) best = { label, d: s.angularDist }
-  }
-  return best?.label ?? '—'
-})
 
 const enclosures = THREE_ENCLOSURES
 </script>
