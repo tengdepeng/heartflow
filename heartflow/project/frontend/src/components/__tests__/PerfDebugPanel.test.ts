@@ -31,7 +31,7 @@ vi.mock('../../modules/customization/useAppearance', () => ({
     tileLiteBgAlpha: { value: 85 }, setTileLiteBgAlpha: vi.fn(),
   }),
 }))
-vi.mock('../../modules/perf/routePrefetch', () => ({
+vi.mock('../../modules/perf/prefetch-switch', () => ({
   useRoutePrefetch: () => ({ enabled: { value: true }, setEnabled: vi.fn() }),
 }))
 

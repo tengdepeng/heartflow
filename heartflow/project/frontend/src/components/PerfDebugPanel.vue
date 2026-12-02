@@ -60,7 +60,7 @@
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { usePerfDebug } from '../modules/perf/use-perf-debug'
 import { useAppearance } from '../modules/customization/useAppearance'
-import { useRoutePrefetch } from '../modules/perf/routePrefetch'
+import { useRoutePrefetch } from '../modules/perf/prefetch-switch'
 
 const perf = usePerfDebug()
 const { enabled, fps, memoryMB, setEnabled } = perf

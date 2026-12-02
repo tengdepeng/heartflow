@@ -8,15 +8,19 @@
 //   串行预取对应路由分片；每片之间让出主线程，且任何失败均静默，
 //   绝不阻塞首屏初始化或正常导航。
 // 开关：useRoutePrefetch() 经 KV(perf:route-prefetch) 控制总开关，默认开启。
+//   开关实现下沉在 ./prefetch-switch，避免本模块被 UI 组件反向依赖成环。
 //   旧「无效」结论基于 dev 模式；2026-11-26 用生产构建 + 4G + CPU4× 重做 A/B：
 //   首进房间中位数 1496→1032ms（−31%），分片下载从导航时(14.3s)前置到空闲期(6.1s)，
 //   首屏 FCP/load/TBT 无系统性恶化。用户可设 false 关闭（宪法第2条超级自定义）。
 // 注意：loader 路径必须与 router/index.ts 中对应路由的 component 完全一致。
 // ============================================================
 
-import { ref } from 'vue'
 import type { Component } from 'vue'
 import { storage } from '../../engine/storage'
+import { PREFETCH_KV_KEY } from './prefetch-switch'
+
+// 对外保留 useRoutePrefetch 导出（实现在 prefetch-switch，UI 组件直接从那里引入以免成环）
+export { useRoutePrefetch } from './prefetch-switch'
 
 type RoomLoader = () => Promise<{ default: Component }>
 
@@ -46,8 +50,6 @@ const DEFAULT_PREFETCH_ROOMS: PrefetchRoom[] = [
   { name: 'anchor', loader: () => import('../../views/DailyAnchor.vue') },
   { name: 'map', loader: () => import('../../views/MapRoom.vue') },
 ]
-
-const PREFETCH_KV_KEY = 'perf:route-prefetch'
 
 function scheduleIdle(cb: () => void): void {
   const w = window as unknown as {
@@ -80,16 +82,4 @@ export async function prefetchRooms(rooms: PrefetchRoom[] = DEFAULT_PREFETCH_ROO
       })
     })
   }
-}
-
-/**
- * 空闲预取总开关（KV 持久化，默认开启，用户可关）。
- */
-export function useRoutePrefetch() {
-  const enabled = ref(storage.getKV<boolean>(PREFETCH_KV_KEY, true))
-  function setEnabled(v: boolean) {
-    enabled.value = v
-    storage.setKV(PREFETCH_KV_KEY, v)
-  }
-  return { enabled, setEnabled }
 }
