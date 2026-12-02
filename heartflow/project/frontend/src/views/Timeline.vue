@@ -37,6 +37,10 @@
           <span class="hub-nav-icon">◈</span>
           <span>时间长廊</span>
         </button>
+        <button class="hub-nav-btn" data-test="viz-studio-entry" @click="router.push('/visualization-studio')">
+          <span class="hub-nav-icon">◇</span>
+          <span>数据视觉工坊</span>
+        </button>
       </div>
 
       <div class="tab-bar" data-enter>

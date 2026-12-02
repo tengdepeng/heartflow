@@ -1244,11 +1244,14 @@ export function getExtraRooms(): RoomNode[] {
 // 删除任何房间直达入口前，务必先确认此处未将其标记为 defaultNavVisible:false（默认进侧栏）。
 // 与 views/Settings.vue 的 EXCLUDED_ROOM_IDS 是两套独立「隐藏名单」：本集合管侧栏导航可见性，
 // EXCLUDED_ROOM_IDS 管设置页房间自定义列表。新增需双处隐藏的房间时两处都要改。
+// 2026-12-02 曝光治理（滕拍板）：mirror-self / visualization-studio / home-replica / plugins
+// 四房有独立产品或沉浸价值，从收编集合移出，默认进侧栏；父房仍保留原生内链。
+// 用户可在房间管理器自行收编（零强制，默认开可关）。
 const DEDUPED_ROOM_IDS = new Set<string>([
   'style-market', 'template-market', 'component-market', 'carrier-editor',
   'advisor-affinity', 'plugin-market', 'space-customizer', 'data-outflow',
-  'mirror-self', 'decoration-workshop', 'app-space', 'plugins',
-  'time-corridor', 'timeline-index', 'visualization-studio', 'home-replica',
+  'decoration-workshop', 'app-space',
+  'time-corridor', 'timeline-index',
   'star-map', 'automation', 'transform-gallery', 'body-wisdom',
 ])
 for (const id of DEDUPED_ROOM_IDS) {

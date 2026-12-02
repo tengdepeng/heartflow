@@ -48,6 +48,14 @@
       </button>
     </section>
 
+    <!-- 跨房直达：家 · 1:1 复刻（独立 WebGL 沉浸房间，曝光治理后默认进侧栏） -->
+    <div data-enter class="home-room-links">
+      <button class="home-room-link" data-test="home-replica-entry" @click="handleNavigate('home-replica')">
+        <span class="home-room-link-icon">🏠</span>
+        <span>家 · 1:1 复刻</span>
+      </button>
+    </div>
+
     <!-- 氛围签名（光维度 + 气味维度） -->
     <section data-enter class="ambiance-signature">
       <span class="amb-sig-item amb-sig-light">💡 <b>{{ currentScene.atmosphereLabel }}</b></span>
@@ -677,6 +685,33 @@ onUnmounted(() => disable3D())
 /* 场景标签栏入场动画（延迟） */
 .scene-tabs {
   animation: home-fade-up calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) var(--hf-motion-xs) both;
+}
+
+/* 跨房直达入口（曝光治理 · 家 1:1 复刻） */
+.home-room-links {
+  display: flex;
+  justify-content: center;
+  margin: var(--hf-s-md) auto 0;
+}
+
+.home-room-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--accent-text);
+  font-size: var(--hf-f-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+}
+
+.home-room-link:hover {
+  background: rgba(var(--accent-rgb), 0.14);
+  border-color: rgba(var(--accent-rgb), 0.32);
 }
 
 /* 房间视口入场动画 */

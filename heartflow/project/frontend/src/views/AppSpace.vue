@@ -107,6 +107,11 @@
       </div>
     </section>
 
+    <!-- 插件管理直达（曝光治理：plugins 房默认进侧栏，此处保留管理中枢入口） -->
+    <section data-enter class="as-section">
+      <button class="as-plugin-entry" data-test="plugins-entry" @click="router.push('/plugins')">🔌 插件管理器</button>
+    </section>
+
     <!-- 分类入口网格 -->
     <section data-enter class="as-section" v-for="(categoryEntries, catKey) in entriesByCategory" :key="catKey">
       <h2 class="section-label">
@@ -441,6 +446,26 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   transform: translateY(-2px);
   border-color: rgba(var(--accent-rgb), 0.2);
   box-shadow: var(--hf-shadow-sm);
+}
+
+/* 插件管理直达（曝光治理） */
+.as-plugin-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
+  background: var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  color: var(--text-primary);
+  font-size: var(--hf-f-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--hf-motion-lg);
+}
+
+.as-plugin-entry:hover {
+  border-color: rgba(var(--accent-rgb), 0.28);
 }
 
 .as-quick-icon {

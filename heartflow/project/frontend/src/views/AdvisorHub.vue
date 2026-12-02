@@ -125,6 +125,7 @@
         <button class="ah-btn-new" @click="openCreate" :disabled="userAdvisors.length >= maxAdvisors">+ 创建幕僚</button>
         <button class="ah-btn-affinity" @click="navigateToRoom('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
         <button class="ah-btn-affinity ah-btn-chat" @click="chatWithSelectedAdvisor" :disabled="!advisors.length">💬 与幕僚对话</button>
+        <button class="ah-btn-affinity" data-test="mirror-self-entry" @click="$router.push('/mirror-self')">🪞 镜我</button>
       </div>
 
       <!-- 镜我对白会话（归档） -->
