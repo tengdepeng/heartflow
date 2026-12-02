@@ -9,20 +9,14 @@
   直接喂 Markdown 会丢失图片与行内格式，故此处自建轻量阅读面。
 -->
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { markdownToText, renderMarkdown, resolveHtmlAssets } from '../../engine/library/markdown'
-import {
-  applyHighlights,
-  applyLiveHighlight,
-  clearLiveHighlight,
-  currentSelectionOffsets,
-  locateText,
-  type HighlightTarget,
-} from '../../engine/library/highlight'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useArticleShelf } from '../../engine/library/useArticleShelf'
 import { useReadingTts } from '../../modules/reading/tts'
 import * as api from '../../engine/library/api'
-import type { Article, ArticleAnnotation, RelatedArticle } from '../../engine/library/types'
+import type { Article } from '../../engine/library/types'
+import { useArticleReaderDocument } from './composables/use-article-reader-document'
+import { useArticleReaderTts } from './composables/use-article-reader-tts'
+import { useArticleReaderNav } from './composables/use-article-reader-nav'
 
 const props = defineProps<{
   article: Article
@@ -36,393 +30,80 @@ const emit = defineEmits<{
 }>()
 
 const { collections } = useArticleShelf()
-
-/** 可归架的目标文集（用户自建文集） */
-const targetCollections = computed(() => collections.value.filter((c) => c.kind === 'collection'))
-
-const rawMd = ref('')
-const html = ref('')
-const loadError = ref('')
-const retryBusy = ref(false)
-const retryError = ref('')
-const fontSize = ref(16)
-const theme = ref<'warm' | 'ink' | 'indigo' | 'night'>('warm')
-
-const THEMES: Array<{ key: 'warm' | 'ink' | 'indigo' | 'night'; label: string }> = [
-  { key: 'warm', label: '暖褐' },
-  { key: 'ink', label: '墨绿' },
-  { key: 'indigo', label: '靛蓝' },
-  { key: 'night', label: '雪夜' },
-]
-
-/** 划线配色（与项目既有划线色一致：暖黄/暖橙/薄荷/天蓝/粉） */
-const HL_COLORS: Array<{ key: string; label: string }> = [
-  { key: 'mark', label: '暖黄' },
-  { key: 'orange', label: '暖橙' },
-  { key: 'mint', label: '薄荷' },
-  { key: 'sky', label: '天蓝' },
-  { key: 'rose', label: '粉' },
-]
-
-const contentEl = ref<HTMLElement | null>(null)
-const annotations = ref<ArticleAnnotation[]>([])
-const annoError = ref('')
-const annoWarn = ref('')
-/** 待保存的选区 */
-const pending = ref<{ start: number; end: number; text: string } | null>(null)
-/** 选区浮层位置（视口坐标，fixed 定位） */
-const pendingPos = ref({ x: 0, y: 0 })
-const noteDraft = ref('')
-const editingAnnoId = ref<string | null>(null)
-const editingNote = ref('')
-
 const tts = useReadingTts()
-const plainText = ref('')
-const ttsSupported = tts.supported
-
-async function loadContent(a: Article): Promise<void> {
-  loadError.value = ''
-  rawMd.value = ''
-  html.value = ''
-  pending.value = null
-  annotations.value = []
-  annoWarn.value = ''
-  annoError.value = ''
-  tts.stop()
-  if (!a.contentMdPath) {
-    // 未抓取正文时退回摘要，保证阅读层不空白
-    html.value = renderMarkdown(a.excerpt || '_（这篇文章还没有正文）_')
-    await resolveAssets()
-    await loadPlainText(a)
-    await refreshHighlights()
-    return
-  }
-  const r = await api.readMarkdown(a.contentMdPath)
-  if (!r.success || r.data == null) {
-    loadError.value = r.error ?? '读取正文失败'
-    html.value = renderMarkdown(a.excerpt || '')
-  } else {
-    rawMd.value = r.data
-    html.value = renderMarkdown(r.data)
-  }
-  await resolveAssets()
-  await loadPlainText(a)
-  await loadAnnotations()
-  await refreshHighlights()
-  await loadRelated()
-}
-
-/** 「仅摘要」条目：回源重抓全文，成功后同步本地来源标记并刷新正文 */
-async function retryFetchFullText(): Promise<void> {
-  if (retryBusy.value) return
-  retryBusy.value = true
-  retryError.value = ''
-  try {
-    const res = await api.retryFetch(props.article.id)
-    if (!res.success || !res.data) {
-      retryError.value = res.error ?? '重新抓取失败'
-      return
-    }
-    // 后端 fetch_and_store 已把 feed_items.content_source 同步为 fetched；
-    // 这里改同一个 article 对象，返回列表后角标也会立即消失。
-    props.article.contentSource = 'fetched'
-    await loadContent(props.article)
-  } catch (e) {
-    retryError.value = e instanceof Error ? e.message : String(e)
-  } finally {
-    retryBusy.value = false
-  }
-}
-
-/** 把渲染结果里的相对图片地址改写为可加载的本地 asset URL */
-async function resolveAssets(): Promise<void> {
-  html.value = await resolveHtmlAssets(html.value)
-}
-
-/** 朗读用的纯文本（优先取落盘的 txt，退回 Markdown 抽纯文本） */
-async function loadPlainText(a: Article): Promise<void> {
-  plainText.value = ''
-  if (a.contentTextPath) {
-    const r = await api.readTextFile(a.contentTextPath)
-    if (r.success && r.data) {
-      plainText.value = r.data
-      return
-    }
-  }
-  plainText.value = markdownToText(rawMd.value)
-}
-
-// ───────────────── 相似文章推荐 ─────────────────
-
-const related = ref<RelatedArticle[]>([])
-const relatedBusy = ref(false)
-const relatedError = ref('')
-
-async function loadRelated(): Promise<void> {
-  related.value = []
-  relatedError.value = ''
-  relatedBusy.value = true
-  try {
-    const r = await api.relatedArticles(props.article.id, 6)
-    if (r.success && r.data) {
-      related.value = r.data
-    } else if (!r.success) {
-      relatedError.value = r.error ?? '相关阅读加载失败'
-    }
-  } finally {
-    relatedBusy.value = false
-  }
-}
-
-// ───────────────── 划线 / 想法 ─────────────────
-
-async function loadAnnotations(): Promise<void> {
-  const r = await api.listAnnotations(props.article.id)
-  if (r.success && r.data) {
-    annotations.value = r.data
-  } else {
-    annotations.value = []
-  }
-}
-
-/** 把已存的划线回放到正文上 */
-async function refreshHighlights(): Promise<void> {
-  await nextTick()
-  const el = contentEl.value
-  if (!el) return
-  // 朗读文本 = 渲染后的可见文本（与画面一致，句块因此是渲染文本的子串）
-  renderedText.value = el.textContent ?? ''
-  const targets: HighlightTarget[] = annotations.value.map((a) => ({
-    id: a.id,
-    startOffset: a.startOffset,
-    endOffset: a.endOffset,
-    quotedText: a.quotedText,
-    color: a.color,
-  }))
-  const res = applyHighlights(el, targets)
-  annoWarn.value = res.skipped > 0 ? `${res.skipped} 条划线与当前正文对不上，未显示` : ''
-}
-
-/** 鼠标抬起时捕获选区（等浏览器更新完选区再取） */
-function onContentMouseUp(): void {
-  window.setTimeout(() => {
-    const el = contentEl.value
-    if (!el) return
-    const sel = typeof window !== 'undefined' ? window.getSelection() : null
-    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
-      pending.value = null
-      return
-    }
-    const off = currentSelectionOffsets(el)
-    if (!off) {
-      pending.value = null
-      return
-    }
-    pending.value = off
-    noteDraft.value = ''
-    try {
-      const rect = sel.getRangeAt(0).getBoundingClientRect()
-      pendingPos.value = { x: rect.left + rect.width / 2, y: rect.top }
-    } catch {
-      pendingPos.value = { x: 0, y: 0 }
-    }
-  }, 0)
-}
-
-async function saveHighlight(color: string): Promise<void> {
-  const p = pending.value
-  if (!p) return
-  annoError.value = ''
-  const r = await api.addAnnotation({
-    articleId: props.article.id,
-    startOffset: p.start,
-    endOffset: p.end,
-    quotedText: p.text,
-    color,
-    note: noteDraft.value.trim(),
-  })
-  if (!r.success) {
-    annoError.value = r.error ?? '保存划线失败'
-    return
-  }
-  pending.value = null
-  noteDraft.value = ''
-  await loadAnnotations()
-  await refreshHighlights()
-}
-
-async function removeHighlight(id: string): Promise<void> {
-  annoError.value = ''
-  const r = await api.deleteAnnotation(id)
-  if (!r.success) {
-    annoError.value = r.error ?? '删除划线失败'
-    return
-  }
-  await loadAnnotations()
-  await refreshHighlights()
-}
-
-function startEditNote(a: ArticleAnnotation): void {
-  editingAnnoId.value = a.id
-  editingNote.value = a.note
-}
-
-async function saveNote(a: ArticleAnnotation): Promise<void> {
-  const r = await api.updateAnnotation(a.id, { note: editingNote.value })
-  if (!r.success) {
-    annoError.value = r.error ?? '保存想法失败'
-    return
-  }
-  editingAnnoId.value = null
-  editingNote.value = ''
-  await loadAnnotations()
-}
-
-/** 点击划线条目 → 滚动到正文对应位置 */
-function scrollToHighlight(a: ArticleAnnotation): void {
-  const el = contentEl.value
-  if (!el) return
-  const mark = el.querySelector(`mark[data-anno-id="${a.id}"]`)
-  if (mark && typeof (mark as HTMLElement).scrollIntoView === 'function') {
-    ;(mark as HTMLElement).scrollIntoView({ block: 'center', behavior: 'smooth' })
-  }
-}
-
-// ───────────────── TTS 朗读 + 跟读高亮 ─────────────────
-
-/** 上次写回进度的句块下标（避免每块都写库） */
-let lastSavedChunk = -1
-
-/** 渲染后的可见文本（喂给 TTS，保证朗读内容与所见完全一致） */
+const contentEl = ref<HTMLElement | null>(null)
 const renderedText = ref('')
-/** 跟读游标：记录已朗读到的文本位置，避免重复定位同一句 */
-const liveCursor = ref(0)
 
-/** 朗读文本：优先渲染文本（与画面一致），无正文时退回纯文本 */
-function readAloudText(): string {
-  return renderedText.value.trim() || plainText.value.trim()
-}
-
-/** 跟读高亮：把当前朗读句块在正文里标出来并滚动到视野中央 */
-function syncLiveHighlight(): void {
-  const el = contentEl.value
-  if (!el) return
-  if (tts.state.value === 'idle') {
-    clearLiveHighlight(el)
-    liveCursor.value = 0
-    return
-  }
-  if (tts.state.value !== 'playing') return
-  const idx = tts.progress.value.index
-  const chunk = tts.sentences.value[idx]
-  if (!chunk) return
-  const found = locateText(el, chunk, liveCursor.value)
-  if (!found) return
-  if (!applyLiveHighlight(el, found.start, found.end)) return
-  liveCursor.value = found.end
-  const mark = el.querySelector('mark[data-live="1"]') as HTMLElement | null
-  if (mark && typeof mark.scrollIntoView === 'function') {
-    mark.scrollIntoView({ block: 'center', behavior: 'smooth' })
-  }
-}
-
-watch(
-  () => tts.progress.value.index,
-  (idx) => {
-    const total = tts.progress.value.total
-    if (!total) return
-    if (idx - lastSavedChunk >= 10 || idx >= total) {
-      lastSavedChunk = idx
-      void api.updateArticle(props.article.id, {
-        progress: Math.min(1, idx / total),
-        readStatus: 'reading',
-      })
-    }
-    syncLiveHighlight()
-  },
-)
-
-watch(
-  () => tts.state.value,
-  () => {
-    if (tts.state.value === 'idle') liveCursor.value = 0
-    syncLiveHighlight()
-  },
-)
-
-function toggleSpeak(): void {
-  if (tts.state.value === 'playing') {
-    tts.pause()
-    return
-  }
-  if (tts.state.value === 'paused') {
-    tts.resume()
-    return
-  }
-  const text = readAloudText()
-  if (!text) return
-  liveCursor.value = 0
-  tts.speak(text)
-}
-
-function stopSpeak(): void {
-  tts.stop()
-  lastSavedChunk = -1
-  void api.updateArticle(props.article.id, { readStatus: 'read', progress: 1 })
-}
-
-const RATES = [0.8, 1, 1.2, 1.5] as const
-
-function cycleRate(): void {
-  const cur = tts.rate.value
-  const i = RATES.indexOf(cur as (typeof RATES)[number])
-  tts.setRate(RATES[(i + 1) % RATES.length])
-}
-
-// ───────────────── 上/下篇 ─────────────────
-
-const siblingIndex = computed(() =>
-  (props.siblings ?? []).findIndex((s) => s.id === props.article.id),
-)
-const prevArticle = computed(() => {
-  const list = props.siblings ?? []
-  const i = siblingIndex.value
-  return i > 0 ? list[i - 1] : null
+// ── 正文 / 划线 / 相关推荐（三簇合一避免循环注入） ──
+const doc = useArticleReaderDocument({
+  article: () => props.article,
+  contentEl,
+  renderedText,
+  stopTts: () => tts.stop(),
+  api,
 })
-const nextArticle = computed(() => {
-  const list = props.siblings ?? []
-  const i = siblingIndex.value
-  return i >= 0 && i < list.length - 1 ? list[i + 1] : null
+const {
+  html,
+  loadError,
+  retryBusy,
+  retryError,
+  annotations,
+  annoError,
+  annoWarn,
+  pending,
+  pendingPos,
+  noteDraft,
+  editingAnnoId,
+  editingNote,
+  related,
+  relatedBusy,
+  relatedError,
+  loadContent,
+  retryFetchFullText,
+  onContentMouseUp,
+  saveHighlight,
+  removeHighlight,
+  startEditNote,
+  saveNote,
+  scrollToHighlight,
+} = doc
+
+// ── TTS 朗读 + 跟读高亮 ──
+const readerTts = useArticleReaderTts({
+  article: () => props.article,
+  tts,
+  api,
+  contentEl,
+  plainText: doc.plainText,
+  renderedText,
 })
+const { ttsSupported, toggleSpeak, stopSpeak, cycleRate } = readerTts
 
-// ───────────────── 归架 / 移出 ─────────────────
-
-const copyTarget = ref('')
-
-async function copyTo(): Promise<void> {
-  const target = copyTarget.value
-  if (!target) return
-  await api.copyArticleTo(props.article.id, target)
-  copyTarget.value = ''
-}
-
-async function detachFromCurrent(): Promise<void> {
-  if (!props.collectionId) return
-  await api.detachArticle(props.article.id, props.collectionId)
-  emit('close')
-}
-
-async function markRead(): Promise<void> {
-  await api.updateArticle(props.article.id, { readStatus: 'read', progress: 1 })
-}
-
-function bigger(): void {
-  fontSize.value = Math.min(26, fontSize.value + 1)
-}
-
-function smaller(): void {
-  fontSize.value = Math.max(14, fontSize.value - 1)
-}
+// ── 上下篇 / 归架 / 字号主题 ──
+const nav = useArticleReaderNav({
+  article: () => props.article,
+  collectionId: () => props.collectionId,
+  siblings: () => props.siblings ?? [],
+  emit,
+  collections,
+  api,
+})
+const {
+  THEMES,
+  HL_COLORS,
+  targetCollections,
+  fontSize,
+  theme,
+  siblingIndex,
+  prevArticle,
+  nextArticle,
+  copyTarget,
+  copyTo,
+  detachFromCurrent,
+  markRead,
+  bigger,
+  smaller,
+} = nav
 
 onMounted(() => {
   void loadContent(props.article)
