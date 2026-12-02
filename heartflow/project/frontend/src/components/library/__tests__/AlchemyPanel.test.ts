@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 
-const { alchemize, ingest, commitArtifacts, setOcrEnabled } = vi.hoisted(() => ({
+const { alchemize, ingest, ingestFileContent, commitArtifacts, setOcrEnabled, recognizeImages } = vi.hoisted(() => ({
   alchemize: vi.fn(() => ({
     outline: [{ level: 0, text: '标题' }],
     entities: [{ name: '实体甲', count: 3, firstAt: 0, source: 'heading' as const }],
@@ -10,12 +10,14 @@ const { alchemize, ingest, commitArtifacts, setOcrEnabled } = vi.hoisted(() => (
     stats: { chars: 100, paragraphs: 2, headings: 1, entityCount: 1, relationCount: 0, cardCount: 0, degraded: false },
   })),
   ingest: vi.fn(async () => ({ ok: true as const, doc: { id: 'd1', kind: 'text' as const, title: '测试文档', markdown: '# 标题', text: '标题', origin: 'test', meta: {}, images: [], ocrApplied: false } })),
+  ingestFileContent: vi.fn((name: string) => ({ ok: true as const, doc: { id: 'd2', kind: 'file' as const, title: name, markdown: '# 标题\n正文', text: '标题\n正文', origin: name, meta: {}, images: [], ocrApplied: false } })),
   commitArtifacts: vi.fn(async () => ({
     doc: {} as never, artifacts: {} as never,
     created: { mindMapId: 'map-1', nodeIds: ['n1'], relationIds: [], cardIds: [], articleId: undefined },
     targets: {}, errors: [] as string[],
   })),
   setOcrEnabled: vi.fn(),
+  recognizeImages: vi.fn(async () => ({ ok: true, text: '识别文字', elapsedMs: 12, confidence: 90, errors: [] as string[] })),
 }))
 
 vi.mock('../../../modules/knowledge/alchemy', () => ({
@@ -23,10 +25,11 @@ vi.mock('../../../modules/knowledge/alchemy', () => ({
   commitArtifacts,
   detectUrlKind: () => 'text',
   ingest,
+  ingestFileContent,
   ingestOcrText: () => ({ ok: true, doc: {} }),
   isOcrEnabled: () => false,
   isLocalTextFile: (s: string) => /\.md$/.test(s),
-  recognizeImages: vi.fn(),
+  recognizeImages,
   setOcrEnabled,
   EMPTY_TARGETS: { mindMap: false, knowledgeGraph: false, cards: false, shelf: false },
 }))
@@ -36,8 +39,10 @@ import AlchemyPanel from '../AlchemyPanel.vue'
 beforeEach(() => {
   alchemize.mockClear()
   ingest.mockClear()
+  ingestFileContent.mockClear()
   commitArtifacts.mockClear()
   setOcrEnabled.mockClear()
+  recognizeImages.mockClear()
 })
 
 function mountPanel() {
@@ -97,6 +102,36 @@ describe('AlchemyPanel', () => {
     await sw.trigger('click')
     expect(setOcrEnabled).toHaveBeenCalledWith(true)
     expect(sw.text()).toContain('已开启')
+  })
+
+  it('选择 md 文件：直接读入内容并炼化', async () => {
+    const w = mountPanel()
+    const fileInput = w.findAll('input[type="file"]')[0]
+    const content = '# 标题\n正文'
+    const fakeFile = { name: '笔记.md', text: async () => content }
+    Object.defineProperty(fileInput.element, 'files', { value: [fakeFile], configurable: true })
+    await fileInput.trigger('change')
+    await flushPromises()
+    await w.vm.$nextTick()
+    expect(ingestFileContent).toHaveBeenCalledWith('笔记.md', content)
+    expect(w.text()).toContain('已读入 笔记.md')
+  })
+
+  it('选择多张图片后可一键 OCR 炼化', async () => {
+    const w = mountPanel()
+    await w.find('button.alchemy-switch').trigger('click')
+    const fileInput = w.findAll('input[type="file"]')[1]
+    const files = [{ name: 'a.png' }, { name: 'b.png' }]
+    Object.defineProperty(fileInput.element, 'files', { value: files, configurable: true })
+    await fileInput.trigger('change')
+    await flushPromises()
+    expect(w.text()).toContain('已选 2 张')
+    const ocrBtn = w.findAll('button').find((b) => b.text().includes('识别所选图片'))
+    expect(ocrBtn).toBeDefined()
+    await ocrBtn!.trigger('click')
+    await flushPromises()
+    expect(recognizeImages).toHaveBeenCalledWith(files)
+    expect(w.text()).toContain('OCR 完成')
   })
 
   it('清空按钮复位输入与产物', async () => {

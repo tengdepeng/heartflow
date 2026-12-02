@@ -33,13 +33,15 @@ export {
 export {
   detectUrlKind,
   isLocalTextFile,
+  imagePathsFromMarkdown,
   ingestText,
   ingestUrl,
   ingestFile,
+  ingestFileContent,
   ingest,
   ingestOcrText,
 } from './ingest'
-export type { IngestResult } from './ingest'
+export type { IngestResult, AlchemyIngestOptions } from './ingest'
 
 export {
   isOcrEnabled,

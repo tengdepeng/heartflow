@@ -89,10 +89,10 @@ describe('ReadingHall 阅览殿', () => {
     expect(wrapper.text()).toContain('结晶数')
   })
 
-  it('显示十四个标签页（书卷/摘录集/回顾/待读箱/人生之书/书架/藏书阁/日历/金句/报告/叙事/成书/读书便签/速度·洞察）', async () => {
+  it('显示十五个标签页（书卷/摘录集/回顾/待读箱/人生之书/书架/藏书阁/知识炼化/日历/金句/报告/叙事/成书/读书便签/速度·洞察）', async () => {
     const wrapper = await getWrapper()
     const tabs = wrapper.findAll('.rh-tab')
-    expect(tabs.length).toBe(14)
+    expect(tabs.length).toBe(15)
     expect(tabs[0].text()).toContain('书卷')
     expect(tabs[1].text()).toContain('摘录集')
     expect(tabs[2].text()).toContain('回顾')
@@ -100,13 +100,20 @@ describe('ReadingHall 阅览殿', () => {
     expect(tabs[4].text()).toContain('人生之书')
     expect(tabs[5].text()).toContain('书架')
     expect(tabs[6].text()).toContain('藏书阁')
-    expect(tabs[7].text()).toContain('日历')
-    expect(tabs[8].text()).toContain('金句')
-    expect(tabs[9].text()).toContain('报告')
-    expect(tabs[10].text()).toContain('叙事')
-    expect(tabs[11].text()).toContain('成书')
-    expect(tabs[12].text()).toContain('读书便签')
-    expect(tabs[13].text()).toContain('速度·洞察')
+    expect(tabs[7].text()).toContain('知识炼化')
+    expect(tabs[8].text()).toContain('日历')
+    expect(tabs[9].text()).toContain('金句')
+    expect(tabs[10].text()).toContain('报告')
+    expect(tabs[11].text()).toContain('叙事')
+    expect(tabs[12].text()).toContain('成书')
+    expect(tabs[13].text()).toContain('读书便签')
+    expect(tabs[14].text()).toContain('速度·洞察')
+  })
+
+  it('切换到知识炼化标签时挂载 AlchemyPanel', async () => {
+    const wrapper = await getWrapper()
+    await clickTabByLabel(wrapper, '知识炼化')
+    expect(wrapper.find('alchemy-panel-stub').exists()).toBe(true)
   })
 
   it('挂载可翻阅成书面板 FlipBookPanel', async () => {

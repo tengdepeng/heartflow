@@ -131,7 +131,18 @@ export async function recognizeImages(inputs: OcrInput[]): Promise<OcrResult & {
   const errors: string[] = []
   let confidenceSum = 0
   for (let i = 0; i < inputs.length; i++) {
-    const r = await recognizeImage(inputs[i])
+    const raw = inputs[i]
+    let input: OcrInput = raw
+    // 库内相对路径（fetchUrl 缓存到 library/assets/）先转成 WebView 可加载地址
+    if (typeof raw === 'string' && raw && !/^(blob|data):/i.test(raw)) {
+      try {
+        const { resolveLibraryAsset } = await import('../../../engine/library/markdown')
+        input = await resolveLibraryAsset(raw)
+      } catch {
+        input = raw
+      }
+    }
+    const r = await recognizeImage(input)
     if (r.ok && r.text) {
       chunks.push(r.text)
       confidenceSum += r.confidence

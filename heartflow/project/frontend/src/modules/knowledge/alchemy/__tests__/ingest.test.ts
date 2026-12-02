@@ -1,21 +1,34 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const fetchUrl = vi.fn()
 const readTextFile = vi.fn()
+const ocrRunner = vi.fn()
 
 vi.mock('../../../../engine/library/api', () => ({
   fetchUrl: (...args: unknown[]) => fetchUrl(...args),
   readTextFile: (...args: unknown[]) => readTextFile(...args),
 }))
 
+vi.mock('../ocr', () => ({
+  recognizeImages: (...args: unknown[]) => ocrRunner(...args),
+}))
+
 import {
   detectUrlKind,
+  imagePathsFromMarkdown,
   ingest,
   ingestFile,
+  ingestFileContent,
   ingestOcrText,
   ingestText,
   isLocalTextFile,
 } from '../ingest'
+
+beforeEach(() => {
+  fetchUrl.mockReset()
+  readTextFile.mockReset()
+  ocrRunner.mockReset()
+})
 
 describe('alchemy/ingest 形态判定', () => {
   it('detectUrlKind 识别 http(s)', () => {
@@ -28,6 +41,11 @@ describe('alchemy/ingest 形态判定', () => {
     expect(isLocalTextFile('a.markdown')).toBe(true)
     expect(isLocalTextFile('a.txt')).toBe(true)
     expect(isLocalTextFile('a.png')).toBe(false)
+  })
+
+  it('imagePathsFromMarkdown 抽出图片地址', () => {
+    expect(imagePathsFromMarkdown('# t\n\n![a](assets/a.jpg)\n![b](https://x/b.png)'))
+      .toEqual(['assets/a.jpg', 'https://x/b.png'])
   })
 })
 
@@ -94,6 +112,91 @@ describe('alchemy/ingest URL', () => {
     if (!r.ok) expect(r.reason).toContain('OCR')
   })
 
+  it('公众号图片消息：自动 OCR，合并识别正文与图片占位', async () => {
+    fetchUrl.mockResolvedValueOnce({
+      success: true,
+      data: {
+        article: {
+          id: 'art_img',
+          title: '图片消息',
+          contentMdPath: 'md/art_img.md',
+          excerpt: '',
+          sourceAccount: '',
+          author: '',
+        },
+        duplicated: false,
+      },
+    })
+    readTextFile.mockResolvedValueOnce({
+      success: true,
+      data: '# 图片消息\n\n![](assets/art_img/1.jpg)\n![](assets/art_img/2.jpg)',
+    })
+    ocrRunner.mockResolvedValueOnce({
+      ok: true,
+      text: '甲方案导致乙结果\n甲方案和丙方案不同',
+      elapsedMs: 12,
+      confidence: 88,
+      errors: [],
+    })
+    const r = await ingest('https://mp.weixin.qq.com/s?t=pages/image_detail&mid=1', {
+      ocrRunner,
+      resolveAsset: (p: string) => `resolved:${p}`,
+    })
+    expect(r.ok).toBe(true)
+    if (r.ok) {
+      expect(r.doc.ocrApplied).toBe(true)
+      expect(r.doc.meta.ocrApplied).toBe('true')
+      expect(r.doc.text).toContain('甲方案')
+      expect(r.doc.markdown).toContain('![图片](assets/art_img/1.jpg)')
+    }
+    expect(ocrRunner).toHaveBeenCalledWith([
+      'resolved:assets/art_img/1.jpg',
+      'resolved:assets/art_img/2.jpg',
+    ])
+  })
+
+  it('普通图文正文足够长时不触发 OCR', async () => {
+    fetchUrl.mockResolvedValueOnce({
+      success: true,
+      data: {
+        article: { id: 'art_long', title: '长文', contentMdPath: 'md/art_long.md', excerpt: '' },
+        duplicated: false,
+      },
+    })
+    readTextFile.mockResolvedValueOnce({
+      success: true,
+      data: `# 长文\n\n${'正文内容足够长'.repeat(12)}\n\n![](assets/a.jpg)`,
+    })
+    const r = await ingest('https://example.com/long', { ocrRunner })
+    expect(r.ok).toBe(true)
+    expect(ocrRunner).not.toHaveBeenCalled()
+  })
+
+  it('图片消息 OCR 未开启时给出明确原因', async () => {
+    fetchUrl.mockResolvedValueOnce({
+      success: true,
+      data: {
+        article: { id: 'art_off', title: '图片消息', contentMdPath: 'md/art_off.md', excerpt: '' },
+        duplicated: false,
+      },
+    })
+    readTextFile.mockResolvedValueOnce({ success: true, data: '# 图片消息\n\n![](assets/a.jpg)' })
+    ocrRunner.mockResolvedValueOnce({
+      ok: false,
+      text: '',
+      elapsedMs: 0,
+      confidence: 0,
+      error: 'OCR 未开启（设置里打开「图片文字识别」）',
+      errors: [],
+    })
+    const r = await ingest('https://mp.weixin.qq.com/s?t=pages/image_detail&mid=2', {
+      ocrRunner,
+      resolveAsset: (p: string) => p,
+    })
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.reason).toContain('OCR 未开启')
+  })
+
   it('抓取失败 fail-soft', async () => {
     fetchUrl.mockResolvedValueOnce({ success: false, error: 'network' })
     const r = await ingestUrlDirect('https://example.com/x')
@@ -116,6 +219,17 @@ describe('alchemy/ingest 文件', () => {
   it('非文本扩展名直接拒', async () => {
     const r = await ingestFile('pic.png')
     expect(r.ok).toBe(false)
+  })
+
+  it('系统选择器读入的内容：kind=file，标题取文件名', () => {
+    const r = ingestFileContent('我的笔记.txt', '# 文件内标题\n正文')
+    expect(r.ok).toBe(true)
+    if (r.ok) {
+      expect(r.doc.kind).toBe('file')
+      expect(r.doc.title).toBe('我的笔记')
+      expect(r.doc.meta.inputType).toBe('picked')
+      expect(r.doc.text).toContain('正文')
+    }
   })
 })
 

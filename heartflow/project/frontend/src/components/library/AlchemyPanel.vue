@@ -11,6 +11,7 @@ import {
   alchemize,
   commitArtifacts,
   ingest,
+  ingestFileContent,
   ingestOcrText,
   isOcrEnabled,
   isLocalTextFile,
@@ -18,7 +19,7 @@ import {
   setOcrEnabled,
   EMPTY_TARGETS,
 } from '../../modules/knowledge/alchemy'
-import type { AlchemyArtifacts, ArtifactTargets, SourceDoc } from '../../modules/knowledge/alchemy'
+import type { AlchemyArtifacts, ArtifactTargets, OcrInput, SourceDoc } from '../../modules/knowledge/alchemy'
 
 const input = ref('')
 const busy = ref(false)
@@ -57,6 +58,9 @@ const kindLabel: Record<string, string> = {
 const ocrOn = ref(isOcrEnabled())
 /** textarea 原文（每行一个路径），解析交给 splitImagePaths */
 const imagePathsText = ref('')
+const textFileInput = ref<HTMLInputElement | null>(null)
+const imageFileInput = ref<HTMLInputElement | null>(null)
+const pickedImages = ref<File[]>([])
 
 function splitImagePaths(): string[] {
   return imagePathsText.value.split('\n').map((s) => s.trim()).filter(Boolean)
@@ -93,36 +97,94 @@ async function doRefine() {
   }
 }
 
-/** OCR 分支：把图片路径识别成文字再炼化 */
-async function doOcrRefine() {
-  const paths = splitImagePaths()
-  if (!paths.length) {
-    err.value = '请先填入图片路径（每行一个）'
-    return
-  }
+/** 系统文件选择器：md/txt 内容直接在内存，无需再走 Rust 路径读取 */
+async function onTextFilePicked(event: Event) {
+  const target = event.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (!file) return
   busy.value = true
   msg.value = ''
   err.value = ''
   try {
-    const r = await recognizeImages(paths)
+    const text = await file.text()
+    const r = ingestFileContent(file.name, text)
+    if (!r.ok) {
+      err.value = r.reason
+      return
+    }
+    input.value = text
+    doc.value = r.doc
+    artifacts.value = alchemize(r.doc)
+    resultCreated.value = null
+    resultErrors.value = []
+    committed.value = false
+    msg.value = `已读入 ${file.name} · ${artifacts.value.entities.length} 实体 / ${artifacts.value.cards.length} 卡片`
+  } catch (e) {
+    err.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    target.value = ''
+    busy.value = false
+  }
+}
+
+/** 系统文件选择器：一次可选多张图片 */
+function onImagesPicked(event: Event) {
+  const target = event.target as HTMLInputElement
+  pickedImages.value = Array.from(target.files ?? [])
+  msg.value = pickedImages.value.length
+    ? `已选 ${pickedImages.value.length} 张图片，点「识别所选图片」开始`
+    : ''
+  err.value = ''
+  target.value = ''
+}
+
+/** OCR 公共回路：路径输入与文件选择器共用 */
+async function runOcr(inputs: OcrInput[], labels: string[], origin: string) {
+  busy.value = true
+  msg.value = ''
+  err.value = ''
+  try {
+    const r = await recognizeImages(inputs)
     if (!r.ok) {
       err.value = r.error ?? 'OCR 未识别到文字'
       if (r.errors.length) err.value += `（${r.errors.join('；')}）`
       return
     }
-    const ingested = ingestOcrText(r.text, paths, 'ocr')
+    const ingested = ingestOcrText(r.text, labels, origin)
     if (!ingested.ok) {
       err.value = ingested.reason
       return
     }
     doc.value = ingested.doc
     artifacts.value = alchemize(ingested.doc)
+    resultCreated.value = null
+    resultErrors.value = []
+    committed.value = false
     msg.value = `OCR 完成（${r.elapsedMs}ms，置信度 ${r.confidence}%）· ${r.text.length} 字 · ${artifacts.value.entities.length} 实体 / ${artifacts.value.cards.length} 卡片`
   } catch (e) {
     err.value = e instanceof Error ? e.message : String(e)
   } finally {
     busy.value = false
   }
+}
+
+/** OCR 分支：把图片路径识别成文字再炼化 */
+async function doOcrRefine() {
+  const paths = splitImagePaths()
+  if (!paths.length) {
+    err.value = '请先填入图片路径（每行一个）或选择图片'
+    return
+  }
+  await runOcr(paths, paths, 'ocr')
+}
+
+/** OCR 分支：直接识别系统选择器选中的图片文件 */
+async function doPickedOcr() {
+  if (!pickedImages.value.length) {
+    err.value = '请先选择图片'
+    return
+  }
+  await runOcr(pickedImages.value, pickedImages.value.map((f) => f.name), 'picker')
 }
 
 /** 第二步：提交勾选产物到真源 */
@@ -158,6 +220,7 @@ async function doCommit() {
 function reset() {
   input.value = ''
   imagePathsText.value = ''
+  pickedImages.value = []
   doc.value = null
   artifacts.value = null
   resultCreated.value = null
@@ -201,6 +264,16 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
             rows="7"
             placeholder="粘贴公众号/网页链接、任意文字或 Markdown，或填本地 md/txt 路径…"
           ></textarea>
+          <button type="button" class="alchemy-btn alchemy-btn-ghost" @click="textFileInput && textFileInput.click()">
+            选择 md / txt 文件
+          </button>
+          <input
+            ref="textFileInput"
+            type="file"
+            accept=".md,.markdown,.txt"
+            class="alchemy-file-input"
+            @change="onTextFilePicked"
+          />
           <button type="button" class="alchemy-btn alchemy-btn-primary" :disabled="busy || !input.trim()" @click="doRefine">
             {{ busy ? '炼化中…' : '炼化提取' }}
           </button>
@@ -214,11 +287,33 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
               {{ ocrOn ? '已开启' : '已关闭' }}
             </button>
           </div>
+          <div class="alchemy-file-row">
+            <button type="button" class="alchemy-btn alchemy-btn-ghost" @click="imageFileInput && imageFileInput.click()">
+              选择图片（可多选）
+            </button>
+            <button
+              type="button"
+              class="alchemy-btn alchemy-btn-ghost"
+              :disabled="busy || !ocrOn || !pickedImages.length"
+              @click="doPickedOcr"
+            >
+              识别所选图片
+            </button>
+          </div>
+          <input
+            ref="imageFileInput"
+            type="file"
+            accept="image/*"
+            multiple
+            class="alchemy-file-input"
+            @change="onImagesPicked"
+          />
+          <span v-if="pickedImages.length" class="alchemy-file-hint">已选 {{ pickedImages.length }} 张</span>
           <textarea
             v-model="imagePathsText"
             class="alchemy-input alchemy-input-sm"
-            rows="3"
-            placeholder="每行一个图片路径（本地文件或 data URL）"
+            rows="2"
+            placeholder="高级：每行一个图片路径（库内相对路径 / data URL）"
           ></textarea>
           <button
             type="button"
@@ -226,7 +321,7 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
             :disabled="busy || !ocrOn || !imagePathsText.trim()"
             @click="doOcrRefine"
           >
-            {{ busy ? '识别中…' : 'OCR 炼化' }}
+            {{ busy ? '识别中…' : 'OCR 炼化（路径）' }}
           </button>
         </div>
       </div>
@@ -308,6 +403,11 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
 .alchemy-btn { margin-top: var(--hf-s-sm); width: 100%; padding: 8px 12px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.24); background: transparent; color: var(--text-primary); font-size: var(--hf-f-sm); cursor: pointer; }
 .alchemy-btn-primary { background: rgba(var(--accent-rgb), 0.16); color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.32); }
 .alchemy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.alchemy-btn-ghost { color: var(--text-secondary); }
+.alchemy-file-input { display: none; }
+.alchemy-file-row { display: flex; gap: 8px; }
+.alchemy-file-row .alchemy-btn { margin-top: 0; }
+.alchemy-file-hint { display: block; margin-top: 6px; font-size: var(--hf-f-xs); color: var(--accent-text); }
 .alchemy-target { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(var(--accent-rgb), 0.08); cursor: pointer; }
 .alchemy-target-text { display: flex; flex-direction: column; gap: 2px; }
 .alchemy-target-text strong { font-size: var(--hf-f-sm); font-weight: 500; }
