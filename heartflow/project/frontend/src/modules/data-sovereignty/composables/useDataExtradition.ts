@@ -3,7 +3,7 @@
 // 蓝图定义：
 //   将数据导出包装为仪式化流程
 //   支持 6 阶段引渡：准备→打包→传输→验证→完成
-//   生成加密引渡包 + 传输码 + 接收端恢复
+//   生成轻量混淆的引渡包 + 传输码 + 接收端恢复（非密码学加密，见 encryptPayload）
 // ============================================================
 
 import { ref, computed, reactive } from 'vue'
@@ -21,7 +21,7 @@ import type {
 export const EXTRADITION_PHASES: { phase: ExtraditionPhase; label: string; icon: string; description: string }[] = [
   { phase: 'idle', label: '待命', icon: '🪷', description: '引渡仪式尚未开始' },
   { phase: 'preparing', label: '准备', icon: '📋', description: '选择模块，生成密钥，准备引渡' },
-  { phase: 'packaging', label: '打包', icon: '📦', description: '序列化数据，压缩加密，签名封印' },
+  { phase: 'packaging', label: '打包', icon: '📦', description: '序列化数据，轻量混淆，生成校验和' },
   { phase: 'transferring', label: '传输', icon: '📡', description: '生成传输码，等待接收端扫描' },
   { phase: 'verifying', label: '验证', icon: '🔍', description: '校验数据完整性，确认引渡成功' },
   { phase: 'completed', label: '完成', icon: '✨', description: '引渡仪式完成，数据已安全抵达' },
@@ -33,7 +33,7 @@ export const EXTRADITION_PHASES: { phase: ExtraditionPhase; label: string; icon:
 const RITUAL_MEDITATIONS: Record<ExtraditionPhase, string> = {
   idle: '每一份数据，都是时间的沉淀。',
   preparing: '选择即告别，打包即新生。',
-  packaging: '加密为守护，签名为承诺。',
+  packaging: '打包为守护，校验为承诺。',
   transferring: '跨越虚空的桥梁，连接此岸与彼岸。',
   verifying: '确信每一字节都完好无损。',
   completed: '引渡完成。此处的星火，已在他处点燃。',
@@ -119,7 +119,8 @@ function generatePasscode(): string {
 }
 
 function generateChecksum(data: string): string {
-  // 模拟 SHA-256 摘要
+  // 32 位轻量校验和（djb2 变体）——仅检测载荷损坏，非密码学哈希。
+  // 不用 SHA-256：本模块是内存态仪式化导出，不承诺完整性防伪，避免给出虚假安全保证。
   let hash = 0
   for (let i = 0; i < data.length; i++) {
     const char = data.charCodeAt(i)
@@ -154,7 +155,7 @@ export function useDataExtradition() {
   /** 选中的模块 */
   const selectedModules = ref<Set<string>>(new Set())
 
-  /** 加密密钥（用户自定义或自动生成） */
+  /** 混淆密钥（用户自定义或自动生成） */
   const encryptionKey = ref('')
 
   /** 仪式冥想文本 */
@@ -223,7 +224,7 @@ export function useDataExtradition() {
     selectedModuleDetails.value.reduce((sum, m) => sum + m.sizeBytes, 0)
   )
 
-  /** 生成加密密钥 */
+  /** 生成混淆密钥 */
   function generateKey(): string {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*'
     let key = ''
@@ -281,8 +282,8 @@ export function useDataExtradition() {
         await delay(200)
       }
 
-      // 序列化并加密
-      state.currentModule = '加密封装'
+      // 序列化并轻量混淆
+      state.currentModule = '混淆封装'
       const payloadStr = JSON.stringify(payloadParts)
       const checksum = generateChecksum(payloadStr)
       const encryptedPayload = encryptPayload(payloadStr, encryptionKey.value)
@@ -301,7 +302,7 @@ export function useDataExtradition() {
           sensitive: m.sensitive,
         })),
         checksum,
-        encryption: 'aes-256',
+        encryption: 'xor-obfuscation',
         version: '1.0.0',
         passcode,
       }
@@ -386,7 +387,7 @@ export function useDataExtradition() {
         throw new Error('引渡包已过期')
       }
 
-      state.currentModule = '解密数据'
+      state.currentModule = '解混淆数据'
       await delay(300)
 
       const decrypted = decryptPayload(pkg.payload, key)
@@ -528,7 +529,8 @@ function collectModuleData(moduleKey: string): Record<string, any> | null {
 }
 
 function encryptPayload(data: string, key: string): string {
-  // 模拟 AES-256 加密
+  // 轻量 XOR 混淆（非密码学加密）——仅防止载荷肉眼直读，不具备机密性。
+  // 需要真加密请用 Vault 的 encryptWithPassphrase（PBKDF2+AES-GCM）。
   let encrypted = ''
   for (let i = 0; i < data.length; i++) {
     encrypted += String.fromCharCode(data.charCodeAt(i) ^ key.charCodeAt(i % key.length))
@@ -563,7 +565,7 @@ function parseTransferCode(code: string): ExtraditionManifest | null {
       createdAt: Number(parts[2]),
       modules: [],
       checksum: parts[1],
-      encryption: 'aes-256',
+      encryption: 'xor-obfuscation',
       version: '1.0.0',
       passcode: '',
     }

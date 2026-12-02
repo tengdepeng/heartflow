@@ -4,8 +4,9 @@
     <div class="sub-card-section">
       <h5 class="sub-card-section-title">数据引渡仪式</h5>
       <p class="setting-hint">
-        把选定模块的数据打包为加密引渡包，生成传输码，可供接收端无损恢复。
+        把选定模块的数据打包为轻量混淆的引渡包，生成传输码，可在同一设备上恢复。
         六阶段仪式：准备 → 打包 → 传输 → 验证 → 完成。本地闭环，不经任何服务器。
+        注：这是仪式化导出，混淆不是密码学加密，也不可跨设备恢复（载荷仅驻留当前页面内存）。
       </p>
 
       <!-- 阶段指示 -->
@@ -79,7 +80,7 @@
     <div class="sub-card-section">
       <h5 class="sub-card-section-title">封存引渡包（源端导出）</h5>
       <label class="setting-row">
-        <span>加密密钥</span>
+        <span>混淆密钥</span>
         <div class="exp-key-row">
           <input
             class="guard-input"
@@ -114,7 +115,7 @@
     <!-- ====== 导入（接收端） ====== -->
     <div class="sub-card-section">
       <h5 class="sub-card-section-title">接收引渡包（目标端导入）</h5>
-      <p class="setting-hint">在目标端输入源端传输码 + 引渡密码 + 解密密钥，把数据完整恢复到本地。</p>
+      <p class="setting-hint">在同一设备输入传输码 + 引渡密码 + 混淆密钥，把数据恢复到本机（需保持导出页面未关闭）。</p>
       <div class="exp-import-grid">
         <label class="cd-field">
           <span>传输码</span>
@@ -129,7 +130,7 @@
           <input class="guard-input" v-model="importPass" type="text" placeholder="6 位引渡密码" />
         </label>
         <label class="cd-field">
-          <span>解密密钥</span>
+          <span>混淆密钥</span>
           <input class="guard-input" v-model="importKey" type="text" placeholder="与源端相同的密钥" />
         </label>
       </div>
@@ -243,7 +244,7 @@ async function handleExport() {
 async function handleImport() {
   importResult.value = null
   if (!importCode.value.trim() || !importPass.value.trim() || !importKey.value.trim()) {
-    importResult.value = { success: false, importedModules: [], error: '请填写传输码、引渡密码与解密密钥' }
+    importResult.value = { success: false, importedModules: [], error: '请填写传输码、引渡密码与混淆密钥' }
     return
   }
   const res = await exp.importExtradition(importCode.value.trim(), importPass.value.trim(), importKey.value)

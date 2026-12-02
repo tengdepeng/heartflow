@@ -241,7 +241,15 @@ describe('ExtraditionPanel · 数据引渡仪式（INCR-406）', () => {
     await wrapper.findAll('button').find((b) => b.text().includes('恢复引渡数据'))!.trigger('click')
     await flushPromises()
     expect(h.importExtradition).not.toHaveBeenCalled()
-    expect(wrapper.text()).toContain('请填写传输码、引渡密码与解密密钥')
+    expect(wrapper.text()).toContain('请填写传输码、引渡密码与混淆密钥')
+  })
+
+  it('不出现虚假的加密承诺（XOR 混淆不等于 AES-256）', () => {
+    const wrapper = mount(ExtraditionPanel)
+    const text = wrapper.text()
+    expect(text).not.toContain('加密引渡包')
+    expect(text).not.toContain('无损恢复')
+    expect(text).toContain('混淆不是密码学加密')
   })
 
   it('渲染引渡历史列表', () => {

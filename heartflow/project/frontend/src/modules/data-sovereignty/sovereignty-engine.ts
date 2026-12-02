@@ -84,9 +84,9 @@ export const FORGET_METHODS: ForgetMethodInfo[] = [
   },
   {
     id: 'seal',
-    label: '加密封存',
+    label: '封存归档',
     icon: '📦',
-    description: '将数据加密封存归档，在保留期内可恢复',
+    description: '将数据移入保留区归档，在保留期内可恢复（明文存储，非加密）',
     reversible: true,
     needsRitual: false,
   },
@@ -368,7 +368,9 @@ export function deleteModuleData(prefix: string): { affectedCount: number; freed
 
 /**
  * 封存模块数据（seal 方法）
- * 将数据复制到封存区，然后删除原数据
+ * 将数据复制到封存区，然后删除原数据。
+ * 注意：封存区是明文存储（与原始 localStorage 同载体），encrypted 字段是历史遗留
+ * 的「已封存保护」状态标记，不代表密码学加密；切勿据此宣称数据已加密。
  */
 export function sealModuleData(moduleKey: string, prefix: string): SealedData {
   const data = getModuleData(prefix)
@@ -377,7 +379,7 @@ export function sealModuleData(moduleKey: string, prefix: string): SealedData {
     moduleKey,
     data,
     sealedAt: Date.now(),
-    encrypted: true,
+    encrypted: true, // 历史遗留标记：仅表示「已封存」，非密码学加密（见上方注释）
     expiresAt: Date.now() + config.value.sealRetentionDays * 86400000,
   }
   // 保存封存数据

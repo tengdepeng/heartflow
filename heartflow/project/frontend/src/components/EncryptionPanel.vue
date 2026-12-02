@@ -22,7 +22,7 @@
       <div class="en-status">
         <span class="en-status-t">已加密备份</span>
         <span class="en-status-meta">{{ backup.label }} · {{ fmtDate(backup.savedAt) }}</span>
-        <span class="en-status-enc">AES-RC4 · {{ backup.box.ct.length }} 字符</span>
+        <span class="en-status-enc">RC4 流加密 · {{ backup.box.ct.length }} 字符</span>
       </div>
 
       <form class="en-form" @submit.prevent="doRestore">

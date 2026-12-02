@@ -18,7 +18,7 @@
   <section class="pl-panel" aria-label="隐私锁">
     <header class="pl-head">
       <span class="pl-title">🔐 隐私锁</span>
-      <span class="pl-sub">主密码守护 · 数据加密 · 锁定时隐藏账务</span>
+      <span class="pl-sub">主密码守护 · 解锁查看 · 锁定时隐藏账务</span>
     </header>
 
     <!-- 未配置：首次设置 -->

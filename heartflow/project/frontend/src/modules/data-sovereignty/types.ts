@@ -5,7 +5,7 @@
 /** 5 种遗忘方法 */
 export type ForgetMethod =
   | 'natural-aging'    // 自然老化：数据随时间自然淡化（标记 + 渐进衰减）
-  | 'seal'             // 封存：加密封存归档
+  | 'seal'             // 封存：移入保留区归档（明文存储，非加密）
   | 'release'          // 释放：物理删除，永久消失
   | 'hibernate'        // 休眠：压缩休眠，可恢复
   | 'forgetting-ritual' // 遗忘仪式：视觉化删除（粒子消散动画）
@@ -94,6 +94,7 @@ export interface SealedData {
   moduleKey: string
   data: Record<string, any>
   sealedAt: number
+  /** 历史遗留标记：仅表示「已进入封存区」，非密码学加密（封存数据明文落盘） */
   encrypted: boolean
   expiresAt: number
 }
@@ -142,7 +143,7 @@ export interface ForgetResult {
 /** 引渡阶段 */
 export type ExtraditionPhase =
   | 'idle'
-  | 'preparing'     // 准备中：选择模块、加密密钥
+  | 'preparing'     // 准备中：选择模块、混淆密钥
   | 'packaging'     // 打包中：序列化 + 压缩 + 签名
   | 'transferring'  // 传输中：生成传输码/二维码
   | 'verifying'     // 验证中：校验完整性
@@ -159,10 +160,10 @@ export interface ExtraditionManifest {
   createdAt: number
   /** 包含的模块列表 */
   modules: ExtraditionModule[]
-  /** 数据摘要（SHA-256 模拟） */
+  /** 数据摘要（32 位轻量校验和，非密码学哈希，仅用于检测传输码/载荷损坏） */
   checksum: string
-  /** 加密方式 */
-  encryption: 'aes-256' | 'none'
+  /** 载荷保护方式：轻量 XOR 混淆（非密码学加密，不可用于机密数据） */
+  encryption: 'xor-obfuscation' | 'none'
   /** 版本号 */
   version: string
   /** 引渡密码（6位数字） */
@@ -182,7 +183,7 @@ export interface ExtraditionModule {
 /** 引渡包 */
 export interface ExtraditionPackage {
   manifest: ExtraditionManifest
-  /** 加密后的数据负载 */
+  /** 轻量混淆后的数据负载（非密码学密文） */
   payload: string
   /** 传输码（用于接收端导入） */
   transferCode: string
