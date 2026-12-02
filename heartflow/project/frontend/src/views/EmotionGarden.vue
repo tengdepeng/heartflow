@@ -855,52 +855,27 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, computed } from 'vue'
-import { } from 'vue-router'
+import { computed, onMounted } from 'vue'
 import { useEmotionGarden } from '../modules/emotion'
-import { EMOTION_OPTIONS, EMOTION_FLOWERS, WEATHER_OPTIONS, INTENSITY_LEVELS, DEFAULT_INTENSITY, normalizeIntensity } from '../modules/emotion/types'
-import type { EmotionType, EmotionWeather } from '../modules/emotion/types'
-// INCR-551/554/555/556/558/559：市面借鉴反哺引擎（Daylio 线）
 import {
-  ACTIVITY_PRESETS,
-  activityMoodStats,
-  rankActivities,
-  detectThinkingTraps,
-  reframePrompts,
-  suggestCoping,
-  collectDayFactors,
-  collectDayFactorsFromModules,
-  // INCR-552：情绪粒度 / 心情格
-  EMOTION_FINE_WORDS,
-  DEFAULT_AXIS,
-  moodMeterQuadrant,
-  MOOD_QUADRANT_LABELS,
-  mapToCoreEmotion,
-  // INCR-553：身体感受
-  BODY_SENSATION_PRESETS,
-  emotionBodyMatrix,
-  CORE_TYPES,
-  // INCR-557：温和状态自评题目（非诊断，必挂安全岛）
-  SELF_CHECK_ITEMS,
+  ACTIVITY_PRESETS, activityMoodStats, rankActivities, CORE_TYPES,
+  BODY_SENSATION_PRESETS, SELF_CHECK_ITEMS, EMOTION_FINE_WORDS,
+  collectDayFactors, collectDayFactorsFromModules,
+  EMOTION_OPTIONS, EMOTION_FLOWERS, WEATHER_OPTIONS, INTENSITY_LEVELS,
 } from '../modules/emotion'
-import type { ThinkingTrap } from '../modules/emotion'
-import { useGreenhouseEnvironment } from '../modules/emotion/use-greenhouse-environment'
-import {
-  useEmotionDynamics,
-  sparkPoints,
-  baselineTrendLabel,
-} from '../modules/emotion/use-emotion-dynamics'
-import {
-  useEmotionStats,
-  barHeight,
-  segmentHeight,
-} from '../modules/emotion/use-emotion-stats'
+import { useEmotionDynamics, sparkPoints, baselineTrendLabel } from '../modules/emotion/use-emotion-dynamics'
+import { useEmotionStats, barHeight, segmentHeight } from '../modules/emotion/use-emotion-stats'
 import { useEmotionCalendar } from '../modules/emotion/use-emotion-calendar'
 import { useEmotionFirstAidSelfCheck } from '../modules/emotion/use-emotion-first-aid-self-check'
 import { useEmotionYearPixels } from '../modules/emotion/use-emotion-year-pixels'
 import { useEmotionDisplay } from '../modules/emotion/use-emotion-display'
 import { useEmotionZoneLayout, zoneFlowerTitle } from '../modules/emotion/use-emotion-zone-layout'
 import { useEmotionLod } from '../modules/emotion/use-emotion-lod'
+import { useGreenhouseEnvironment } from '../modules/emotion/use-greenhouse-environment'
+import { useEmotionInput } from '../modules/emotion/use-emotion-input'
+import { useEmotionAmbience } from '../modules/emotion/use-emotion-ambience'
+import { useEmotionResonance } from '../modules/emotion/use-emotion-resonance'
+import { useEmotionExport } from '../modules/emotion/use-emotion-export'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -916,365 +891,109 @@ import GardenNarrativePanel from '../components/GardenNarrativePanel.vue'
 import GardenSocialPanel from '../components/GardenSocialPanel.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEffect } from '../modules/constitution/use-effect'
-import { useRoomResonance } from '../modules/room-resonance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { navigateToRoom } from '../composables/useRoomNavigation'
 
 // A2.3 批3：情绪可视化是否展示受宪法「情绪可视化」条款门控
-// （emotion:visualization，enable 型默认开启＝默认显示；关闭条款即隐藏趋势图与日历）。
 const emotionViz = useEffect('emotion:visualization')
-// 任务②：情绪中性呈现受宪法「情绪中性呈现」条款门控（emotion:neutral）。
-// 启用后根容器切到 ambient-neutral，去除 warm/bright/dim 倾向性辉光，落实第4条「只呈现不评判」。
+// 任务②：情绪中性呈现受宪法「情绪中性呈现」条款门控
 const emotionNeutral = useEffect('emotion:neutral')
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const garden = useEmotionGarden()
 const advisor = useAdvisor()
-// 跨房间共鸣联动：情绪花房发射 mood 信号（守本地私有，零外发）
-const { emitRoomSignal } = useRoomResonance()
-const selectedType = ref<EmotionType>('calm')
-const selectedWeather = ref<EmotionWeather | null>(null)
-// INCR-550：情绪强度（1-5，缺省 3 中性），仅描述强弱不代表好坏
-const selectedIntensity = ref<number>(DEFAULT_INTENSITY)
-const noteText = ref('')
 
-// ============================================================
-// INCR-551：活动多选（可叠加在情绪之上，用于活动↔情绪关联分析）
-// ============================================================
-const selectedActivities = ref<string[]>([])
-function toggleActivity(a: string) {
-  selectedActivities.value = selectedActivities.value.includes(a)
-    ? selectedActivities.value.filter(x => x !== a)
-    : [...selectedActivities.value, a]
-}
-
-// INCR-552：心情格（能量 × 愉悦两轴，可选附加维度；不评分、不评判，花朵体系零破坏）
-const selectedEnergy = ref<number>(DEFAULT_AXIS)
-const selectedPleasantness = ref<number>(DEFAULT_AXIS)
-// 点细分词：把它归到对应花朵类型（细分词始终回映射 5 类，花朵体系零破坏）
-function pickFineWord(word: string) {
-  const core = mapToCoreEmotion(word)
-  if (core) selectedType.value = core
-}
-const moodQuadrantLabel = computed(() =>
-  MOOD_QUADRANT_LABELS[moodMeterQuadrant(selectedEnergy.value, selectedPleasantness.value)],
-)
-
-// INCR-553：身体感受多选（可叠加在情绪之上，用于情绪×身体共现地图）
-const selectedBody = ref<string[]>([])
-function toggleBody(b: string) {
-  selectedBody.value = selectedBody.value.includes(b)
-    ? selectedBody.value.filter(x => x !== b)
-    : [...selectedBody.value, b]
-}
-// INCR-553：情绪 × 身体共现地图（基于全部记录只读聚合）
-const bodyMatrix = computed(() => emotionBodyMatrix(garden.records.value))
-const hasBodyData = computed(() => bodyMatrix.value.length > 0)
-function coreLabel(t: EmotionType): string {
-  return EMOTION_FLOWERS[t].label
-}
-
-// INCR-560：呈现式情绪动力学（逻辑抽至 modules/emotion/use-emotion-dynamics.ts）
-const {
-  baseline,
-  stress,
-  inertia,
-  resourceShare,
-  switching,
-  fatigue,
-  hasDynamicsData,
-} = useEmotionDynamics(() => garden.records.value)
-
-// INCR-554：思维陷阱温和提示（保存备注后检测，仅提供换视角，不评判）
-const showThinkingTraps = ref(false)
-const thinkingTraps = ref<ThinkingTrap[]>([])
-const thinkingReframes = ref<string[]>([])
-
-// INCR-555：舒缓策略卡（按当前所选情绪 + 强度）
-const copingSuggestions = computed(() => suggestCoping(selectedType.value, selectedIntensity.value))
-
-// INCR-556/557：低情绪急救包 + 温和自评（逻辑抽至 modules/emotion/use-emotion-first-aid-self-check.ts）
-const {
-  firstAid,
-  selfCheckOpen,
-  selfCheckAnswers,
-  selfCheckResult,
-  openSelfCheck,
-  submitSelfCheck,
-  resetSelfCheck,
-} = useEmotionFirstAidSelfCheck(
-  () => selectedType.value,
-  () => selectedIntensity.value,
-)
-
-// INCR-551：活动↔情绪关联（基于全部记录只读聚合）
-const activityStats = computed(() => activityMoodStats(garden.records.value))
-const activityRankUp = computed(() => rankActivities(activityStats.value, 'up'))
-const activityRankDown = computed(() => rankActivities(activityStats.value, 'down'))
-const hasActivityData = computed(() => activityStats.value.length > 0)
-
-// INCR-558：跨域因素关联（只读桥接 body / timer，按本地日键对齐）
-const dayFactors = computed(() => collectDayFactorsFromModules(garden.records.value))
-const factorResult = computed(() => collectDayFactors(dayFactors.value, garden.records.value))
-const factorImpacts = computed(() => factorResult.value.impacts.filter(i => i.presentDays > 0))
-const hasFactorData = computed(() => factorImpacts.value.length > 0)
-
-// INCR-559：年度像素视图（逻辑抽至 modules/emotion/use-emotion-year-pixels.ts）
-const {
-  showYearPixels,
-  yearPixels,
-  yearPixelMonthLabels,
-  copyYearPixels,
-} = useEmotionYearPixels(() => garden.records.value)
-
-// 情绪趋势深度分析入参：garden.records 为模块级 ref，模板需解包后传入
-const allEmotionRecords = computed(() => garden.records.value)
-
-// ---- 温和情感反馈：连续负面情绪检测 + 关怀提示 ----
-const showCare = ref(false)
-
-const consecutiveNegative = computed(() => {
-  const recent = garden.records.value.slice(-3)
-  if (recent.length < 3) return false
-  return recent.every(r => ['sad', 'anxious', 'angry'].includes(r.type))
-})
-
-const careMessages = [
-  '最近似乎有些低落，让花房陪你待一会儿吧',
-  '连续几天心情不太好呢，需要一个虚拟的拥抱吗？',
-  '负面情绪像乌云，总会散去的，花房的光还亮着',
-  '这里没有催促，也没有评判，只是陪着你',
-  '每一朵暗色的花，也会被花房温柔地收下',
-]
-
-const careMessage = computed(() => {
-  if (!consecutiveNegative.value) return ''
-  const idx = Math.floor(Math.random() * careMessages.length)
-  return careMessages[idx]
-})
-
-// 连续负面时自动弹出关怀提示
-watch(consecutiveNegative, (val) => {
-  if (val) showCare.value = true
-})
-
+// load 必须在 ambience 的初始化 watch 之前注册；信号句柄在下方同步绑定（延迟求值）
+let emitGardenSignal: () => void = () => {}
 onMounted(() => {
   garden.load()
   emitGardenSignal()
 })
 
-const weatherLabel = computed(
-  () => WEATHER_OPTIONS.find(o => o.type === selectedWeather.value)?.label || '',
-)
-
-// INCR-550：当前强度档位文案
-const intensityLabel = computed(
-  () => INTENSITY_LEVELS.find(l => l.value === selectedIntensity.value)?.label || '',
-)
-
-function toggleWeather(type: EmotionWeather) {
-  selectedWeather.value = selectedWeather.value === type ? null : type
-}
-
-function plantFlower() {
-  const note = noteText.value
-  // INCR-551/552/553：透传活动标签、能量/愉悦轴、身体感受（第五/六/七参）
-  garden.add(selectedType.value, note, selectedWeather.value ?? undefined, selectedIntensity.value, selectedActivities.value, selectedEnergy.value, selectedPleasantness.value, selectedBody.value)
-  advisor.onEmotionLogged(selectedType.value, note)
-  // INCR-554：保存后温和检测思维陷阱（仅当备注非空），提供换视角而非评判
-  const traps = note.trim() ? detectThinkingTraps(note) : []
-  if (traps.length) {
-    thinkingTraps.value = traps
-    thinkingReframes.value = reframePrompts(traps)
-    showThinkingTraps.value = true
-  } else {
-    showThinkingTraps.value = false
-  }
-  noteText.value = ''
-  selectedWeather.value = null
-  selectedIntensity.value = DEFAULT_INTENSITY
-  selectedActivities.value = []
-  // INCR-552/553：重置心情格与身体感受（仅记录时一次性取值，不累积）
-  selectedEnergy.value = DEFAULT_AXIS
-  selectedPleasantness.value = DEFAULT_AXIS
-  selectedBody.value = []
-}
-
-// 花房氛围自动回应
-const lingxiVisited = ref(false)
-const ambientMood = ref<'normal' | 'warm' | 'dim' | 'bright'>(garden.getAmbientMood())
-// 任务② 情绪中性呈现：emotion:neutral 启用时强制 ambient-neutral（均匀中性，
-// 去除 warm/bright/dim 倾向性辉光），落实第4条「只呈现不评判」。
-const ambientClass = computed(() =>
-  emotionNeutral.active.value ? 'ambient-neutral' : `ambient-${ambientMood.value}`,
-)
-
-// 蓝图心理安全机制（蓝图13:1233）：持续低落（ambientMood='dim'）时，
-// 以温和的"安全岛光路"内嵌卡片引向圣所——不弹窗、不推送、不报警、不泄露。
-const showSafetyPath = computed(() => ambientMood.value === 'dim')
-function goSanctuary() { navigateToRoom('sanctuary') }
-const previewHints: Record<EmotionType, string> = {
-  happy: '轻快先留在这里，不需要额外证明什么。',
-  calm: '平静就这样放着，也是一种此刻状态。',
-  sad: '低落先放在这里，暂时不用把它解释清楚。',
-  anxious: '紧绷先被看见，不急着把它立刻处理掉。',
-  angry: '烦躁也可以被安放，它只是此刻的一种感受。',
-}
-
-const previewNote = computed(() => previewHints[selectedType.value])
-const latestRecord = computed(() => garden.records.value[0])
-const overviewCards = computed(() => [
-  {
-    label: '花房总数',
-    value: `${garden.records.value.length} 朵`,
-    note: garden.records.value.length > 0 ? '它们都在，不会催你解释' : '还没有第一朵花落地',
-  },
-  {
-    label: '最近一朵',
-    value: latestRecord.value ? EMOTION_FLOWERS[latestRecord.value.type].label : '未记录',
-    note: latestRecord.value?.note || '最近还没有留下新的心情',
-  },
-  {
-    label: '花房气候',
-    value: ambientMood.value === 'normal' ? '安静' : ambientMood.value === 'warm' ? '偏暖' : ambientMood.value === 'bright' ? '微亮' : '收暗',
-    note: lingxiVisited.value ? '灵犀来过，悄悄浇过一次水' : '这里目前由你自己照看',
-  },
-])
-
-watch(() => garden.records.value.length, (next, prev) => {
-  if (next > prev) {
-    ambientMood.value = garden.getAmbientMood()
-    if (ambientMood.value === 'warm') lingxiVisited.value = true
-    window.setTimeout(() => { ambientMood.value = garden.getAmbientMood() }, 8000)
-  }
-})
-
-onMounted(() => {
-  const sad = garden.records.value.filter(r => r.type === 'sad').slice(-3).length
-  if (sad >= 2) lingxiVisited.value = true
-  ambientMood.value = garden.getAmbientMood()
-})
-
-// ============================================================
-// 1. 情绪统计概览 + 近 7 天趋势（逻辑抽至 modules/emotion/use-emotion-stats.ts）
-// ============================================================
+// 输入表单 / 氛围关怀：写库仍走宿主唯一的 garden / advisor
 const {
-  todayEmotions,
-  weekEmotions,
-  mostFrequentLabel,
-  weekAvg,
-  emotionTypes,
-  last7Days,
+  selectedType, selectedWeather, selectedIntensity, noteText,
+  selectedActivities, toggleActivity,
+  selectedEnergy, selectedPleasantness, pickFineWord, moodQuadrantLabel,
+  selectedBody, toggleBody, bodyMatrix, hasBodyData, coreLabel,
+  showThinkingTraps, thinkingTraps, copingSuggestions,
+  weatherLabel, intensityLabel, toggleWeather, plantFlower,
+} = useEmotionInput({
+  getRecords: () => garden.records.value,
+  add: (type, note, weather, intensity, activities, energy, pleasantness, body) =>
+    garden.add(type, note, weather, intensity, activities, energy, pleasantness, body),
+  onLogged: (type, note) => advisor.onEmotionLogged(type, note),
+})
+const {
+  showCare, careMessage, lingxiVisited, ambientMood, ambientClass,
+  showSafetyPath, goSanctuary, previewNote, overviewCards,
+} = useEmotionAmbience({
+  getRecords: () => garden.records.value,
+  getAmbientMood: () => garden.getAmbientMood(),
+  selectedType: () => selectedType.value,
+  neutralActive: emotionNeutral.active,
+})
+
+// INCR-560：呈现式情绪动力学
+const {
+  baseline, stress, inertia, resourceShare, switching, fatigue, hasDynamicsData,
+} = useEmotionDynamics(() => garden.records.value)
+
+// INCR-556/557：低情绪急救包 + 温和自评
+const {
+  firstAid, selfCheckOpen, selfCheckAnswers, selfCheckResult,
+  openSelfCheck, submitSelfCheck, resetSelfCheck,
+} = useEmotionFirstAidSelfCheck(
+  () => selectedType.value,
+  () => selectedIntensity.value,
+)
+
+// INCR-551/558：活动↔情绪关联、跨域因素关联（只读聚合）
+const activityStats = computed(() => activityMoodStats(garden.records.value))
+const activityRankUp = computed(() => rankActivities(activityStats.value, 'up'))
+const activityRankDown = computed(() => rankActivities(activityStats.value, 'down'))
+const hasActivityData = computed(() => activityStats.value.length > 0)
+const dayFactors = computed(() => collectDayFactorsFromModules(garden.records.value))
+const factorResult = computed(() => collectDayFactors(dayFactors.value, garden.records.value))
+const factorImpacts = computed(() => factorResult.value.impacts.filter(i => i.presentDays > 0))
+const hasFactorData = computed(() => factorImpacts.value.length > 0)
+
+// INCR-559：年度像素视图
+const {
+  showYearPixels, yearPixels, yearPixelMonthLabels, copyYearPixels,
+} = useEmotionYearPixels(() => garden.records.value)
+const allEmotionRecords = computed(() => garden.records.value)
+
+// 统计概览 + 近 7 天趋势
+const {
+  todayEmotions, weekEmotions, mostFrequentLabel, weekAvg,
+  emotionTypes, last7Days,
 } = useEmotionStats(
   () => garden.records.value,
   () => garden.counts.value,
   d => garden.recent(d),
 )
 
-// 跨房间共鸣联动：情绪花房发射 mood 信号（守本地私有，零外发）
-function gardenMoodLabel(): string {
-  const count = garden.records.value.length
-  if (count === 0) return '花房待第一朵花'
-  const top = mostFrequentLabel.value !== '—' ? mostFrequentLabel.value : '情绪'
-  const moodText =
-    ambientMood.value === 'normal' ? '安静'
-    : ambientMood.value === 'warm' ? '偏暖'
-    : ambientMood.value === 'bright' ? '微亮'
-    : '收暗'
-  return `${top} · ${moodText} · ${count}朵`
-}
+const resonance = useEmotionResonance({
+  getRecords: () => garden.records.value,
+  mostFrequentLabel,
+  ambientMood,
+})
+emitGardenSignal = resonance.emitGardenSignal
 
-function emitGardenSignal() {
-  emitRoomSignal({
-    room: 'emotion-garden',
-    kind: 'mood',
-    label: gardenMoodLabel(),
-    detail: '本地私有情绪记录',
-    ts: Date.now(),
-  })
-}
-
-// 种下 / 删除花朵后，花房气候随之变化，重新发射信号
-watch(() => garden.records.value.length, emitGardenSignal)
-
-// ============================================================
-// 3. 情绪日历（逻辑抽至 modules/emotion/use-emotion-calendar.ts）
-// ============================================================
+// 情绪日历 / 导出 / 筛选展示 / 空间布局 / LOD / 温室环境
 const {
-  weekDays,
-  currentYear,
-  currentMonth,
-  prevMonth,
-  nextMonth,
-  calendarDays,
+  weekDays, currentYear, currentMonth, prevMonth, nextMonth, calendarDays,
 } = useEmotionCalendar(() => garden.records.value)
-
-// ============================================================
-// 4. 情绪导出
-// ============================================================
-const showExport = ref(false)
-const exportText = ref('')
-
-function toggleExport() {
-  if (showExport.value) {
-    showExport.value = false
-    return
-  }
-  const records = garden.records.value
-  if (records.length === 0) {
-    exportText.value = '暂无情绪记录。'
-    showExport.value = true
-    return
-  }
-  const lines = records.map(r => {
-    const d = new Date(r.createdAt)
-    const pad = (n: number) => n.toString().padStart(2, '0')
-    const dateStr = `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
-    const typeLabel = EMOTION_FLOWERS[r.type]?.label || r.type
-    const icon = EMOTION_OPTIONS.find(o => o.type === r.type)?.icon || ''
-    const weatherPart = r.weather ? ` 天气：${WEATHER_OPTIONS.find(o => o.type === r.weather)?.label || ''}` : ''
-    const intensityPart = r.intensity !== undefined
-      ? ` 强度：${INTENSITY_LEVELS.find(l => l.value === normalizeIntensity(r.intensity))?.label || ''}`
-      : ''
-    const notePart = r.note ? ` 备注：${r.note}` : ''
-    return `${icon} [${dateStr}] ${typeLabel}${intensityPart}${weatherPart}${notePart}`
-  })
-  exportText.value = `=== 情绪花房导出 ===\n总记录数：${records.length}\n\n${lines.join('\n')}`
-  showExport.value = true
-}
-
-// ============================================================
-// 5. 删除情绪
-// ============================================================
-function deleteRecord(id: string) {
-  garden.remove(id)
-}
-
-// ============================================================
-// 6. 情绪分类筛选（逻辑抽至 modules/emotion/use-emotion-display.ts）
-// ============================================================
-const {
-  filterType,
-  viewMode,
-  displayRecords,
-} = useEmotionDisplay(() => garden.records.value)
-
-// ============================================================
-// 6a/7. 花房空间布局 + LOD 降级（逻辑抽至 modules/emotion/use-emotion-zone-layout.ts / use-emotion-lod.ts）
-// ============================================================
+const { showExport, exportText, toggleExport, deleteRecord } = useEmotionExport({
+  getRecords: () => garden.records.value,
+  remove: (id) => garden.remove(id),
+})
+const { filterType, viewMode, displayRecords } = useEmotionDisplay(() => garden.records.value)
 const { zoneData } = useEmotionZoneLayout(() => garden.records.value)
 const { currentLOD, lodInfo } = useEmotionLod(() => garden.records.value)
-
-// ============================================================
-// 8. 温室环境参数（逻辑抽至 modules/emotion/use-greenhouse-environment.ts）
-// ============================================================
-// 解构出的 ref/computed 仍是响应式对象，template 顶层自动解包，行为零变化。
 const {
-  greenhouseParams,
-  envScore,
-  ambientMoodByEnv,
-  adjustParam,
+  greenhouseParams, envScore, ambientMoodByEnv, adjustParam,
 } = useGreenhouseEnvironment()
 </script>
 
