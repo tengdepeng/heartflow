@@ -525,7 +525,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
 import { storage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -533,9 +532,7 @@ import EmptyState from '../components/EmptyState.vue'
 import { useRewardBridge } from '../modules/reward/reward-bridge'
 import { useBudgetOptimizer } from '../modules/reward/budget-optimizer'
 import { useFinancialForecast } from '../modules/reward/financial-forecast'
-import type { WorkRewardRecord, Budget, RewardStats, IncomeCategory, ExpenseCategory } from '../modules/reward/types'
 import { useReward, type RewardRecord } from '../modules/reward/reward-list'
-import { useAccounts } from '../modules/reward/accounts'
 import FinanceGoalsPanel from '../components/FinanceGoalsPanel.vue'
 import RewardMilestonePanel from '../components/RewardMilestonePanel.vue'
 import PeriodicRewardPanel from '../components/PeriodicRewardPanel.vue'
@@ -561,451 +558,71 @@ import PrivacyLockPanel from '../components/PrivacyLockPanel.vue'
 import EncryptionPanel from '../components/EncryptionPanel.vue'
 import CurrencyPanel from '../components/CurrencyPanel.vue'
 import InvestmentPanel from '../components/InvestmentPanel.vue'
-import { dedupe, type ImportRow, type ImportSource } from '../modules/reward/importer'
-import { useRecurring, nextOccurrenceAfter, toRecurringDraft, type RecurringRule } from '../modules/reward/recurring'
-import { useCustomCategories, categoryOptionsFor, categoryLabelAny, categoryIconAny, categoryColor, type CategoryKind, type CustomCategory } from '../modules/reward/custom-category'
-import { quickEntryToRecord, type QuickEntryDraft } from '../modules/reward/nlp-entry'
-import { useLoans, type LoanRecord } from '../modules/reward/loan'
-import { useCreditCards, type CreditCardRecord } from '../modules/reward/credit-card'
-import { getLocalDateKey, getLocalMonthKey } from '../utils/time'
+import { fmt, trendLabel, healthGradeLabel } from './reward-composables/reward-labels'
+import { useRewardForm } from './reward-composables/use-reward-form'
+import { useRewardFilter } from './reward-composables/use-reward-filter'
+import { useRewardCategories } from './reward-composables/use-reward-categories'
+import { useRewardStats } from './reward-composables/use-reward-stats'
+import { useRewardAnalysis } from './reward-composables/use-reward-analysis'
+import { useRewardLedger } from './reward-composables/use-reward-ledger'
+
 const { entranceRef, entranceClass } = useViewEntrance()
 const rewardBridge = useRewardBridge()
 const budgetOptimizer = useBudgetOptimizer()
 const forecast = useFinancialForecast()
 const displayCfg = storage.getConfig().display
 
-const formType = ref<'income' | 'expense'>('income')
-const formCategory = ref('')
-const formAmount = ref(0)
-const formDesc = ref('')
-const formDate = ref('')
-const editingRecord = ref<RewardRecord | null>(null)
-// ⚠️ 日期输入提示的「今天」按本地日历日
-const todayForHint = getLocalDateKey()
-
-// 搜索与筛选
-const searchQuery = ref('')
-const filterType = ref('')
-const filterCategory = ref('')
-const trendType = ref<'income' | 'expense' | 'net'>('income')
-
-// ---- 自定义分类（INCR-23）：动态分类选项，随用户增删改实时刷新 ----
-const customCats = useCustomCategories()
-const customCategories = customCats.categories
-const formCategories = computed(() => categoryOptionsFor(formType.value))
-const filterIncomeOptions = computed(() => categoryOptionsFor('income'))
-const filterExpenseOptions = computed(() => categoryOptionsFor('expense'))
-
-function onCreateCategory(data: { name: string; kind: CategoryKind; icon: string; color: string; parentId?: string | null }): void {
-  customCats.create(data)
-}
-function onUpdateCategory(payload: { id: string; patch: Partial<CustomCategory> }): void {
-  customCats.update(payload.id, payload.patch)
-}
-function onRemoveCategory(id: string): void {
-  customCats.remove(id)
-}
-
-const formValid = computed(() =>
-  formCategory.value && formAmount.value > 0
-)
-
 const reward = useReward()
 const records = reward.records
-const accounts = useAccounts()
-const transfers = accounts.transfers
-const recurring = useRecurring()
-const recurringRules = recurring.rules
-const loans = useLoans()
-const loanRecords = loans.records
-const accountList = accounts.accounts
-
-// ---- 周期记账（INCR-22）：建/改/删规则、到期入账或跳过 ----
-function onCreateRule(data: Omit<RecurringRule, 'id' | 'nextRunAt'>): void {
-  recurring.create(data)
-}
-function onUpdateRule(payload: { id: string; patch: Partial<RecurringRule> }): void {
-  recurring.update(payload.id, payload.patch)
-}
-function onRemoveRule(id: string): void {
-  recurring.remove(id)
-}
-function onApplyRule(rule: RecurringRule): void {
-  const draft = toRecurringDraft(rule, rule.nextRunAt)
-  const newRecord: RewardRecord = {
-    id: `rec-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-    type: draft.type,
-    category: draft.category,
-    amount: draft.amount,
-    description: draft.description,
-    at: new Date(`${draft.at}T12:00:00`).toISOString(),
-    account: draft.account,
-    bizId: `rec-${rule.id}-${draft.at}`,
-  }
-  saveRecords([...records.value, newRecord])
-  recurring.update(rule.id, { nextRunAt: nextOccurrenceAfter(rule, rule.nextRunAt) })
-}
-function onSkipRule(rule: RecurringRule): void {
-  recurring.update(rule.id, { nextRunAt: nextOccurrenceAfter(rule, rule.nextRunAt) })
-}
-
 function saveRecords(list: RewardRecord[]) {
   reward.save(list)
 }
 
-// ---- 自然语言快速记账（INCR-24）：草稿 → 一键落库 ----
-function onQuickCommit(draft: QuickEntryDraft): void {
-  saveRecords([...records.value, quickEntryToRecord(draft)])
-}
+// ---- 表单新增/编辑/删除/滚动定位 ----
+const form = useRewardForm({ records: () => records.value, saveRecords, entranceRef })
+const {
+  formType, formCategory, formAmount, formDesc, formDate, editingRecord,
+  todayForHint, formValid, saveRecord, editRecord, focusRecordForm, cancelEdit, deleteRecord,
+} = form
 
-// ---- 借贷/往来（INCR-25）：借出借入记录 + 还款/收债 ----
-function onLoanCreate(data: Omit<LoanRecord, 'id' | 'settlements'>): void {
-  loans.create(data)
-}
-function onLoanSettle(payload: { id: string; amount: number; at: string; note?: string }): void {
-  loans.settle(payload.id, payload.amount, payload.at, payload.note)
-}
-function onLoanRemove(id: string): void {
-  loans.remove(id)
-}
+// ---- 搜索筛选与月度趋势 ----
+const filter = useRewardFilter({ records: () => records.value })
+const {
+  searchQuery, filterType, filterCategory, trendType,
+  filteredRecords, trendData, trendMax, categoryLabel,
+} = filter
 
-// ---- 信用卡/负债（INCR-26）：额度 + 还款/还款计划 ----
-const creditCardsStore = useCreditCards()
-const creditCards = creditCardsStore.records
+// ---- 自定义分类 ----
+const categories = useRewardCategories({ formType: () => formType.value })
+const {
+  customCategories, formCategories, filterIncomeOptions, filterExpenseOptions,
+  onCreateCategory, onUpdateCategory, onRemoveCategory,
+} = categories
 
-function onCardCreate(data: Omit<CreditCardRecord, 'id' | 'repayments'>): void {
-  creditCardsStore.create(data)
-}
-function onCardRepay(payload: { id: string; amount: number; at: string; note?: string }): void {
-  creditCardsStore.repay(payload.id, payload.amount, payload.at, payload.note)
-}
-function onCardPlan(payload: { id: string; planMonthly?: number }): void {
-  creditCardsStore.updatePlan(payload.id, payload.planMonthly)
-}
-function onCardRemove(id: string): void {
-  creditCardsStore.remove(id)
-}
+// ---- 统计聚合 ----
+const stats = useRewardStats({ records: () => records.value })
+const {
+  netBalance, netBalanceClass,
+  incomeRatio, expenseRatio, tiltAngle,
+  careerStats, thisMonthIncome, thisMonthExpense, categoryStats,
+} = stats
 
-// 导入：去重 → 自动建账户 → 映射为 RewardRecord 持久化
-function onImportRecords(rows: ImportRow[], source: ImportSource): void {
-  const accName = source === 'alipay' ? '支付宝' : source === 'wechat' ? '微信' : '银联'
-  const accType = source === 'alipay' ? 'alipay' : source === 'wechat' ? 'wechat' : 'bank'
-  accounts.ensure(accName, accType)
-  const fresh = dedupe(records.value, rows)
-  if (!fresh.length) return
-  const now = Date.now()
-  const newRecs: RewardRecord[] = fresh.map((r, i) => ({
-    id: `imp-${now}-${i}`,
-    type: r.type,
-    category: r.category as RewardRecord['category'],
-    amount: r.amount,
-    description: r.note,
-    at: r.at,
-    account: accType,
-    bizId: r.bizId,
-  }))
-  reward.save([...records.value, ...newRecs])
-}
-
-const totalIncome = computed(() => {
-  const sum = records.value.filter(r => r.type === 'income').reduce((a, r) => a + r.amount, 0)
-  return sum.toFixed(1)
+// ---- 分析适配（bridge 同步 + 预算/预测/健康）----
+const analysis = useRewardAnalysis({
+  records: () => records.value, rewardBridge, budgetOptimizer, forecast,
 })
-const totalExpense = computed(() => {
-  const sum = records.value.filter(r => r.type === 'expense').reduce((a, r) => a + r.amount, 0)
-  return sum.toFixed(1)
-})
-const netBalance = computed(() => {
-  const inc = records.value.filter(r => r.type === 'income').reduce((a, r) => a + r.amount, 0)
-  const exp = records.value.filter(r => r.type === 'expense').reduce((a, r) => a + r.amount, 0)
-  return (inc - exp).toFixed(1)
-})
-const netBalanceClass = computed(() => {
-  const val = parseFloat(netBalance.value)
-  if (val > 0) return 'rw-stat-value--pos'
-  if (val < 0) return 'rw-stat-value--neg'
-  return ''
-})
+const { adaptedRecords, budgetReport, financeForecast, financeHealth } = analysis
 
-const totalVal = computed(() => parseFloat(totalIncome.value) + parseFloat(totalExpense.value))
-const incomeRatio = computed(() => {
-  const t = totalVal.value
-  return t > 0 ? parseFloat(totalIncome.value) / t : 0.5
-})
-const expenseRatio = computed(() => {
-  const t = totalVal.value
-  return t > 0 ? parseFloat(totalExpense.value) / t : 0.5
-})
-const tiltAngle = computed(() => {
-  const diff = incomeRatio.value - expenseRatio.value
-  return diff * 15
-})
-
-const careerStats = computed(() => {
-  const inc = parseFloat(totalIncome.value)
-  const exp = parseFloat(totalExpense.value)
-  const ratio = exp > 0 ? (inc / exp).toFixed(2) : '∞'
-  const ratioClass = parseFloat(ratio as string) >= 1.5 ? 'rw-career-pos' : 'rw-career-neg'
-  const uniqueDays = new Set(records.value.map(r => getLocalDateKey(new Date(r.at)))).size
-  const avgDaily = uniqueDays > 0 ? (inc / uniqueDays).toFixed(1) : '0'
-  return {
-    totalIncome: totalIncome.value,
-    totalExpense: totalExpense.value,
-    ratio,
-    ratioClass,
-    avgDailyIncome: avgDaily,
-    workDays: uniqueDays,
-  }
-})
-
-const thisMonthIncome = computed(() => {
-  const now = new Date()
-  const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-  const sum = records.value.filter(r => r.type === 'income' && getLocalMonthKey(new Date(r.at)) === ym).reduce((a, r) => a + r.amount, 0)
-  return sum.toFixed(1)
-})
-const thisMonthExpense = computed(() => {
-  const now = new Date()
-  const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-  const sum = records.value.filter(r => r.type === 'expense' && getLocalMonthKey(new Date(r.at)) === ym).reduce((a, r) => a + r.amount, 0)
-  return sum.toFixed(1)
-})
-
-const categoryStats = computed(() => {
-  const map = new Map<string, { total: number; count: number; kind: 'income' | 'expense' }>()
-  records.value.forEach(r => {
-    const entry = map.get(r.category) || { total: 0, count: 0, kind: r.type }
-    entry.total += r.amount
-    entry.count += 1
-    map.set(r.category, entry)
-  })
-  const maxTotal = Math.max(...Array.from(map.values()).map(v => v.total), 1)
-  return Array.from(map.entries())
-    .map(([key, val]) => ({
-      label: categoryLabelAny(key),
-      icon: categoryIconAny(key),
-      total: val.total.toFixed(1),
-      count: val.count,
-      percent: Math.round((val.total / maxTotal) * 100),
-      color: categoryColor(val.kind, key),
-    }))
-    .sort((a, b) => parseFloat(b.total) - parseFloat(a.total))
-})
-
-// 搜索与筛选计算
-const filteredRecords = computed(() => {
-  let result = [...records.value]
-  // 类型筛选
-  if (filterType.value) {
-    result = result.filter(r => r.type === filterType.value)
-  }
-  // 类别筛选
-  if (filterCategory.value) {
-    result = result.filter(r => r.category === filterCategory.value)
-  }
-  // 搜索筛选
-  if (searchQuery.value.trim()) {
-    const q = searchQuery.value.toLowerCase()
-    result = result.filter(r =>
-      r.description.toLowerCase().includes(q) ||
-      categoryLabel(r.category).toLowerCase().includes(q) ||
-      String(r.amount).includes(q)
-    )
-  }
-  return result.sort((a, b) => b.at.localeCompare(a.at))
-})
-
-// 月度趋势
-const trendData = computed(() => {
-  const map = new Map<string, { income: number; expense: number }>()
-  for (const r of records.value) {
-    const m = getLocalMonthKey(r.at)
-    const entry = map.get(m) || { income: 0, expense: 0 }
-    if (r.type === 'income') entry.income += r.amount
-    else entry.expense += r.amount
-    map.set(m, entry)
-  }
-  const months = [...map.keys()].sort().slice(-6)
-  return months.map(m => {
-    const data = map.get(m)!
-    const raw = trendType.value === 'income' ? data.income
-      : trendType.value === 'expense' ? data.expense
-      : data.income - data.expense
-    const prefix = raw >= 0 ? '' : '-'
-    const abs = Math.abs(raw)
-    const value = abs >= 10000 ? prefix + '¥' + (abs / 10000).toFixed(1) + 'w'
-      : prefix + '¥' + abs.toFixed(0)
-    const color = trendType.value === 'income' ? '#80c080'
-      : trendType.value === 'expense' ? '#c08080'
-      : raw >= 0 ? '#80c080' : '#c08080'
-    return { month: m, raw: Math.abs(raw), value, color }
-  })
-})
-
-const trendMax = computed(() => {
-  const values = trendData.value.map(t => t.raw)
-  return values.length > 0 ? Math.max(...values) : 1
-})
-
-// ---- 适配现有 records 为 composable 格式 ----
-const adaptedRecords = computed<WorkRewardRecord[]>(() =>
-  records.value.map(r => ({
-    id: r.id,
-    type: r.type,
-    category: r.category as IncomeCategory | ExpenseCategory,
-    amount: r.amount,
-    description: r.description,
-    recordedAt: r.at,
-    projectId: undefined,
-    worklogId: undefined,
-  }))
-)
-
-// 当记录变化时同步到 rewardBridge
-watch(adaptedRecords, (newRecords) => {
-  rewardBridge.initialize(newRecords)
-}, { immediate: true })
-
-const adaptedStats = computed<RewardStats>(() => {
-  const now = new Date()
-  const currentMonth = getLocalMonthKey(now)
-  const incomeRecords = records.value.filter(r => r.type === 'income')
-  const expenseRecords = records.value.filter(r => r.type === 'expense')
-  const totalIncome = incomeRecords.reduce((a, r) => a + r.amount, 0)
-  const totalExpense = expenseRecords.reduce((a, r) => a + r.amount, 0)
-  const monthIncome = incomeRecords.filter(r => getLocalMonthKey(r.at) === currentMonth).reduce((a, r) => a + r.amount, 0)
-  const monthExpense = expenseRecords.filter(r => getLocalMonthKey(r.at) === currentMonth).reduce((a, r) => a + r.amount, 0)
-  const incomeDistribution: Record<string, number> = {}
-  incomeRecords.forEach(r => { incomeDistribution[r.category] = (incomeDistribution[r.category] || 0) + r.amount })
-  const expenseDistribution: Record<string, number> = {}
-  expenseRecords.forEach(r => { expenseDistribution[r.category] = (expenseDistribution[r.category] || 0) + r.amount })
-  const monthlyTrend: { month: string; income: number; expense: number; balance: number }[] = []
-  for (let i = 11; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
-    const m = getLocalMonthKey(d)
-    const mi = incomeRecords.filter(r => getLocalMonthKey(r.at) === m).reduce((a, r) => a + r.amount, 0)
-    const me = expenseRecords.filter(r => getLocalMonthKey(r.at) === m).reduce((a, r) => a + r.amount, 0)
-    monthlyTrend.push({ month: m, income: mi, expense: me, balance: mi - me })
-  }
-  const uniqueDays = new Set(records.value.map(r => getLocalDateKey(new Date(r.at)))).size
-  return {
-    totalIncome,
-    totalExpense,
-    netBalance: totalIncome - totalExpense,
-    recordCount: records.value.length,
-    monthIncome,
-    monthExpense,
-    monthBalance: monthIncome - monthExpense,
-    savingsRate: monthIncome > 0 ? Math.round((monthIncome - monthExpense) / monthIncome * 100) : 0,
-    incomeDistribution,
-    expenseDistribution,
-    monthlyTrend,
-    career: {
-      totalIncome, totalExpense,
-      totalBalance: totalIncome - totalExpense,
-      workingDays: uniqueDays,
-      avgDailyIncome: uniqueDays > 0 ? Math.round(totalIncome / uniqueDays) : 0,
-      incomeExpenseRatio: totalExpense > 0 ? Math.round(totalIncome / totalExpense * 100) / 100 : 0,
-    },
-  }
-})
-
-// ---- 预算优化报告 ----
-const budgetReport = computed(() => {
-  if (adaptedRecords.value.length === 0) return null
-  const stats = adaptedStats.value
-  const budgets: Budget[] = []
-  const totalBudget = stats.totalIncome > 0 ? stats.totalIncome * 0.7 : stats.totalExpense * 1.1
-  return budgetOptimizer.generateReport(adaptedRecords.value, stats, budgets, totalBudget)
-})
-
-// ---- 财务预测 ----
-const financeForecast = computed(() => {
-  if (adaptedRecords.value.length < 5) return null
-  return forecast.predictFinances(adaptedRecords.value)
-})
-
-// ---- 财务健康检查 ----
-const financeHealth = computed(() => {
-  if (adaptedRecords.value.length < 5) return null
-  return forecast.checkFinanceHealth(adaptedRecords.value, adaptedStats.value)
-})
-
-// ---- 标签辅助函数 ----
-function trendLabel(trend: string) {
-  const map: Record<string, string> = { rising: '上升', falling: '下降', stable: '稳定' }
-  return map[trend] || trend
-}
-
-function healthGradeLabel(grade: string) {
-  const map: Record<string, string> = { excellent: '优秀', good: '良好', fair: '一般', poor: '较差' }
-  return map[grade] || grade
-}
-
-function categoryLabel(cat: string) {
-  return categoryLabelAny(cat)
-}
-
-function saveRecord() {
-  const base = formDate.value ? new Date(`${formDate.value}T12:00:00`) : new Date()
-  const now = base.toISOString()
-  if (editingRecord.value) {
-    const list = records.value.map(r =>
-      r.id === editingRecord.value!.id
-        ? { ...r, type: formType.value, category: formCategory.value, amount: formAmount.value, description: formDesc.value.trim(), at: now }
-        : r
-    )
-    saveRecords(list)
-    cancelEdit()
-  } else {
-    const newRecord: RewardRecord = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      type: formType.value,
-      category: formCategory.value,
-      amount: formAmount.value,
-      description: formDesc.value.trim(),
-      at: now,
-    }
-    saveRecords([...records.value, newRecord])
-    formCategory.value = ''
-    formAmount.value = 0
-    formDesc.value = ''
-    formDate.value = ''
-  }
-}
-
-function editRecord(r: RewardRecord) {
-  editingRecord.value = r
-  formType.value = r.type
-  formCategory.value = r.category
-  formAmount.value = r.amount
-  formDesc.value = r.description
-  // ⚠️ 编辑回填的日期标签按本地日历日（r.at 是 UTC ISO 串）
-  formDate.value = r.at ? getLocalDateKey(new Date(r.at)) : ''
-}
-
-// 记账提醒面板「现在记一笔」滚动到新增记录表单
-function focusRecordForm() {
-  entranceRef.value?.querySelector('.rw-form-section')?.scrollIntoView({ behavior: 'smooth' })
-}
-
-function cancelEdit() {
-  editingRecord.value = null
-  formType.value = 'income'
-  formCategory.value = ''
-  formAmount.value = 0
-  formDesc.value = ''
-  formDate.value = ''
-}
-
-function deleteRecord(id: string) {
-  saveRecords(records.value.filter(r => r.id !== id))
-}
-
-function fmt(iso: string) {
-  const d = new Date(iso)
-  return `${d.getMonth() + 1}/${d.getDate()}`
-}
+// ---- 账本（账户/周期/借贷/卡片/导入/快捷记账）----
+const ledger = useRewardLedger({ records: () => records.value, saveRecords })
+const {
+  accounts, transfers, recurringRules, loanRecords, accountList, creditCards,
+  onCreateRule, onUpdateRule, onRemoveRule, onApplyRule, onSkipRule,
+  onQuickCommit,
+  onLoanCreate, onLoanSettle, onLoanRemove,
+  onCardCreate, onCardRepay, onCardPlan, onCardRemove,
+  onImportRecords,
+} = ledger
 </script>
 
 <style scoped>
