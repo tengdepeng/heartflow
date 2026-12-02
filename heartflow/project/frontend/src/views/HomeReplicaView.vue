@@ -637,6 +637,7 @@ onUnmounted(() => {
 }
 .hr-import__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--hf-s-sm);
   align-items: center;
   margin-top: var(--hf-s-sm);
@@ -650,14 +651,24 @@ onUnmounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
   font-size: var(--hf-f-sm);
+  /* 原生 file input 在窄屏会吃掉 300px+，按钮若可收缩会被压成 36px 竖排文字。 */
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .hr-import__btn:hover,
 .hr-import__file:hover {
   background: rgba(var(--accent-rgb), 0.24);
 }
 .hr-import__input {
-  font-size: var(--hf-f-xs);
-  color: var(--text-secondary);
+  /* 仅保留可点击的程序化入口，不再占据 flex 行宽；按钮仍通过 ref.click() 调起。 */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 .hr-import__error {
   font-size: var(--hf-f-xs);

@@ -7,7 +7,7 @@
         'rail-expand': sidebarCollapseMode === 'rail-expand',
         'rail-text': sidebarCollapseMode === 'rail-text',
         'rail-three': sidebarCollapseMode === 'three-state',
-        'chrome-hidden': chromeHidden, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass',
+        'chrome-hidden': chromeHidden, 'immersive-timer': immersiveTimer, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass',
         'tile-lite': tileLiteMode !== 'off', 'tile-lite-deep': tileLiteMode === 'performance'
       }" :style="shellStyle">
     <!-- 全局自定义背景层：垫在画布之下，跨路由持久化 -->
@@ -33,8 +33,10 @@
 
     <!-- 引力场画布背景层（跨路由持久化 — 全强度常驻）。
          render-mode="ambient"：全局仅作世界壳氛围背景，不渲染 crystal-count 与空态、
-         不拦截点击（否则 full 态的「N 颗结晶 / 尚未收集到任何结晶」会透到每个内容页造成杂乱）。 -->
-    <CanvasRoom :intensity="canvasIntensity" render-mode="ambient" />
+         不拦截点击（否则 full 态的「N 颗结晶 / 尚未收集到任何结晶」会透到每个内容页造成杂乱）。
+         手机端默认不挂载：真机侧栏开合/路由切换时这张纯装饰画布触发 103 次布局、+1214 节点，
+         是「点侧栏卡」的根因（瓦片减负开时不卡正因它隐藏了本层）。设置可开回。 -->
+    <CanvasRoom v-if="mountAmbientCanvas" :intensity="canvasIntensity" render-mode="ambient" />
 
     <!-- 中层交互面容器：整屏三态（屏风/3D正厅/2D宅院俯瞰），非屏风态整屏接管屏幕 -->
     <SurfaceStage />
@@ -556,6 +558,7 @@ const {
   setSidebarCollapsed,
   sidebarCollapseMode,
   tileLiteMode,
+  mobileAmbientCanvas,
 } = useAppearance()
 
 // 导航布局模式：floating（悬浮双浮岛）/ docked（桌面端上下固定栏），由 navMode 直接驱动模板
@@ -788,6 +791,9 @@ const bp = useBreakpoint()
 const isMobile = bp.isPhone
 const isMobileOrTablet = computed(() => !bp.isDesktop.value)
 const isDesktop = bp.isDesktop
+// 手机/平板默认不挂载纯装饰氛围画布（可开回）：消除侧栏开合/路由切换的 103 次布局抖动。
+// 桌面端恒挂载，零行为变化。
+const mountAmbientCanvas = computed(() => !isMobileOrTablet.value || mobileAmbientCanvas.value)
 
 // 侧栏收起形态：rail 仅桌面端(≥1024)生效；三态循环的「完全隐藏」子态由 railHidden 记录。
 // appearance：expanded(全展开) / rail(窄栏常驻) / hidden(完全隐藏·现状)。

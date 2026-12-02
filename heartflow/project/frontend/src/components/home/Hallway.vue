@@ -611,7 +611,10 @@ const emit = defineEmits<{
   }
 
   .door-icon {
-    font-size: var(--hf-icon-sm);
+    /* RoomGlyph 根盒强制正方形，emoji/矢量不再一个扁一个方。 */
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
   }
 
   .door-label {

@@ -45,6 +45,15 @@ describe('HomeReplicaView · 家 3D 复刻（程序化）', () => {
     expect(wrapper.find('.hr-export').exists()).toBe(true)
   })
 
+  it('「选择 .json 文件」按钮仍可调起原生 file input', async () => {
+    const wrapper = mount(HomeReplicaView)
+    await wrapper.vm.$nextTick()
+    const input = wrapper.find('.hr-import__input').element as HTMLInputElement
+    const click = vi.spyOn(input, 'click')
+    await wrapper.find('.hr-import__file').trigger('click')
+    expect(click).toHaveBeenCalledOnce()
+  })
+
   it('有清单时仍渲染 3D 复刻舞台 + 房间导航', async () => {
     storage.setKV(KEY, {
       version: 1,

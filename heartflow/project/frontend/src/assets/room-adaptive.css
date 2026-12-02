@@ -340,4 +340,56 @@
   .light-gate-return-enter-from {
     transform: scale(0.92) translateY(-16px);
   }
+
+  /* ---- 手机端取消路由淡入/逐段浮现（真机证据：点侧栏后整页 opacity=0 保持 500ms，
+         文字与图标凭空消失再回来，观感等同加载闪烁）。桌面保持原光门过渡不变。 ---- */
+  .light-gate-forward-enter-active,
+  .light-gate-backward-enter-active,
+  .light-gate-branch-enter-active,
+  .light-gate-return-enter-active,
+  .light-gate-forward-leave-active,
+  .light-gate-backward-leave-active,
+  .light-gate-branch-leave-active,
+  .light-gate-return-leave-active {
+    transition: none !important;
+  }
+
+  .light-gate-forward-enter-from,
+  .light-gate-backward-enter-from,
+  .light-gate-branch-enter-from,
+  .light-gate-return-enter-from,
+  .light-gate-forward-leave-to,
+  .light-gate-backward-leave-to,
+  .light-gate-branch-leave-to,
+  .light-gate-return-leave-to {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .light-gate-forward-enter-active::before,
+  .light-gate-backward-enter-active::before,
+  .light-gate-branch-enter-active::before,
+  .light-gate-return-enter-active::before {
+    display: none !important;
+  }
+
+  /* page-fade 用于冷启动/首次导航（App.vue lastNavigation 为空时返回 page-fade）。
+     真机证据：冷启动 .view-entrance 根 opacity 0→1 淡入 340ms，整页文字从无到有。
+     手机端同样直接到位，桌面保留原淡入。 */
+  .page-fade-enter-active,
+  .page-fade-leave-active {
+    transition: none !important;
+  }
+  .page-fade-enter-from,
+  .page-fade-leave-to {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .view-entrance > [data-enter],
+  .view-entrance.enter-to > [data-enter] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

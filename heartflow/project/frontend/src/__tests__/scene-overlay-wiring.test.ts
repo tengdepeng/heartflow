@@ -1,6 +1,8 @@
-// 死接线回归守卫：确保 --hf-night-dim / --hf-sabbath 既被宪法引擎注入、又被 App.vue 叠层
+// 死接线回归守卫：确保 --hf-night-dim / --hf-sabbath 既被宪法引擎注入、又被 App 叠层
 // 真实消费为强度倍率；且 composable 不再用 1/0 覆盖（否则会抹掉用户宪法调校）。
 // 这类「只写不读」缺陷无法靠类型检查发现，故用静态源码断言兜底。
+// 注：cde2216b（2026-11-30）把全局壳层 scoped 样式从 App.vue 外移到 App.css，
+// 断言须同时读取两个文件，否则 CSS 外移后误报失败（源码行为实际完好）。
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
@@ -9,7 +11,8 @@ import { describe, expect, it } from 'vitest'
 const here = dirname(fileURLToPath(import.meta.url))
 const read = (p: string) => readFileSync(resolve(here, '..', p), 'utf-8')
 
-const appVue = read('App.vue')
+// CSS 可能内联在 App.vue 或已外移到 App.css（cde2216b），两者拼接后统一断言。
+const appShell = read('App.vue') + '\n' + read('App.css')
 const constitutionEffect = read('engine/constitution-effect.ts')
 const useNightDim = read('composables/useNightDim.ts')
 const useDigitalSabbath = read('composables/useDigitalSabbath.ts')
@@ -31,15 +34,15 @@ describe('scene overlay 死接线守卫（night-dim / sabbath）', () => {
     ).toBe(true)
   })
 
-  it('App.vue .night-dim-overlay.active 消费 --hf-night-dim 作 opacity 强度乘子', () => {
+  it('App 壳层 .night-dim-overlay.active 消费 --hf-night-dim 作 opacity 强度乘子', () => {
     expect(
-      /\.night-dim-overlay\.active\s*\{[^}]*opacity:\s*var\(--hf-night-dim/.test(appVue),
+      /\.night-dim-overlay\.active\s*\{[^}]*opacity:\s*var\(--hf-night-dim/.test(appShell),
     ).toBe(true)
   })
 
-  it('App.vue .sabbath-overlay.active 消费 --hf-sabbath 作 opacity 强度乘子', () => {
+  it('App 壳层 .sabbath-overlay.active 消费 --hf-sabbath 作 opacity 强度乘子', () => {
     expect(
-      /\.sabbath-overlay\.active\s*\{[^}]*opacity:\s*var\(--hf-sabbath/.test(appVue),
+      /\.sabbath-overlay\.active\s*\{[^}]*opacity:\s*var\(--hf-sabbath/.test(appShell),
     ).toBe(true)
   })
 

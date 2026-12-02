@@ -335,6 +335,12 @@ const deskEnterAnimCtrl = createSimple<boolean>('ui:desk-enter-anim', false)
 // 关闭时 quoteText/quoteAuthor 保持原有「按日期取一言」，行为不变。
 const widgetPeriodSwapCtrl = createSimple<boolean>('ui:widget-period-swap', false)
 
+// ---- 手机端氛围画布（默认关闭挂载；可开回）----
+// 真机证据：手机端 ambient 画布在侧栏开合时触发 103 次布局 / 导航时新增 1214 DOM 节点，
+// 而瓦片减负隐藏画布后同动作仅 2 次布局、+3 节点。它是纯装饰背景，
+// 手机端默认不挂载即可消除卡顿；用户可在设置里打开恢复原行为。
+const mobileAmbientCanvasCtrl = createSimple<boolean>('ui:mobile-ambient-canvas', false)
+
 export function useAppearance() {
   return {
     // ---- 状态（Ref，模板自动解包） ----
@@ -387,6 +393,7 @@ export function useAppearance() {
     crystalStyle: crystalStyleCtrl.state,
     deskEnterAnim: deskEnterAnimCtrl.state,
     widgetPeriodSwap: widgetPeriodSwapCtrl.state,
+    mobileAmbientCanvas: mobileAmbientCanvasCtrl.state,
     // ---- 设置器（写入 CSS 变量 + 持久化） ----
     setCanvasAlpha: canvasAlphaCtrl.set,
     setAmbientGlowAlpha: ambientGlowAlphaCtrl.set,
@@ -437,6 +444,7 @@ export function useAppearance() {
     setCrystalStyle: crystalStyleCtrl.set,
     setDeskEnterAnim: deskEnterAnimCtrl.set,
     setWidgetPeriodSwap: widgetPeriodSwapCtrl.set,
+    setMobileAmbientCanvas: mobileAmbientCanvasCtrl.set,
   }
 }
 

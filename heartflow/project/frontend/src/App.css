@@ -823,6 +823,30 @@
   transform: translateY(12px);
   transition: opacity var(--hf-motion-2xl) var(--hf-ease-base), transform var(--hf-motion-2xl) var(--hf-ease-base);
 }
+/* 手机端：空闲自动隐藏不得把底部操作栏整条吞掉。
+   真机证据：冷启动 3.3s 后 chrome-hidden 令浮栏 opacity=0，下一次触摸才恢复，
+   用户看到的就是「底栏一闪一闪、点不到」。沉浸计时器（用户主动进入）仍允许全隐藏。 */
+@media (max-width: 639px) {
+  /* ⚠️ App.css 通过 <style scoped src> 引入：子组件内部节点必须用 :deep() 穿透。
+     上一版漏了 :deep，编译后规则带 App scope 哈希，命中不到 FloatingNavBar 的
+     .bar-cluster（其哈希不同），所以 bar-idle 仍把底栏压到 0.45。 */
+  .app-shell.chrome-hidden:not(.immersive-timer) :deep(.floating-nav) {
+    opacity: 1;
+    pointer-events: none;
+    transform: none;
+    transition: none;
+  }
+  .app-shell.chrome-hidden:not(.immersive-timer) :deep(.floating-nav .bar-cluster) {
+    pointer-events: auto;
+  }
+  /* 手机端非沉浸态：bar-idle 不得把底栏压到 0.45。
+     真机证据：静置 4.5s 后 .bar-idle 让左右浮岛 opacity 1→0.45，
+     下一次点击又淡回 1，用户看到的就是「底边栏闪一下」。 */
+  .app-shell:not(.immersive-timer) :deep(.floating-nav__drag.bar-idle .bar-cluster) {
+    opacity: 1;
+    transition: none;
+  }
+}
 /* 侧栏同样随沉浸模式淡出（铁律清单要求；此前仅淡出浮栏/镜我，遗漏侧栏，
    导致 chrome-hidden 态侧栏仍杵着挡内容）。!important 确保沉浸态优先于 surface-3d 降级。 */
 .app-shell.chrome-hidden .nav-bar {
@@ -1191,6 +1215,14 @@
     transform: translateX(0);
     width: clamp(240px, 78vw, 300px);
     box-shadow: 4px 0 32px rgba(0, 0, 0, 0.5);
+  }
+
+  /* 移动端玻璃侧栏必须实底兜底：原 0.27 alpha 在浅色壁纸区域会把 #8e8e93 文字吞掉。
+     保留 sheen 层维持质感，仅把基底压深，导航文字全程可读。 */
+  .app-shell.sidebar-glass .nav-bar {
+    background:
+      var(--glass-clear-sheen),
+      linear-gradient(180deg, rgba(14, 12, 16, 0.94) 0%, rgba(10, 9, 12, 0.96) 100%);
   }
 
   .nav-bar.collapsed {

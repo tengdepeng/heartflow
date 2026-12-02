@@ -57,4 +57,17 @@ const surfaceState = computed(() => configStore.config.worldShell.surfaceState ?
 .surface-fade-leave-to {
   opacity: 0;
 }
+
+/* 手机端点底栏 bar-mode 循环世界壳三态时，整屏 surface-stage 会 0↔1 淡变，
+   观感就是「点一下闪一下」。手机端直接切换到位，桌面保留淡入淡出。 */
+@media (max-width: 640px) {
+  .surface-fade-enter-active,
+  .surface-fade-leave-active {
+    transition: none !important;
+  }
+  .surface-fade-enter-from,
+  .surface-fade-leave-to {
+    opacity: 1 !important;
+  }
+}
 </style>

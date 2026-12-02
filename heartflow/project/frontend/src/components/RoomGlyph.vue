@@ -111,15 +111,25 @@ const rootClass = computed(() => ({
 
 <style scoped>
 .room-glyph {
-  display: inline-block;
+  /* 矢量与 emoji 统一占 1em 正方形盒并居中，避免两套字形盒宽不同（emoji 17.9x14.4 / SVG 16x16）。 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
   flex-shrink: 0;
   line-height: 1;
+  text-align: center;
+  vertical-align: middle;
 }
 .room-glyph--emoji {
-  text-align: center;
+  /* emoji 字面比 SVG 线描视觉更大，收 0.9em 让两者观感接近。 */
+  font-size: 0.9em;
 }
 .room-glyph__svg {
   display: block;
-  margin: 0 auto;
+  width: 1em;
+  height: 1em;
+  margin: 0;
 }
 </style>

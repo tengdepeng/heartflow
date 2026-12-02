@@ -262,4 +262,19 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(restored.presetCardLayout.value).toBe('four')
     expect(document.documentElement.dataset.presetLayout).toBe('four')
   })
+
+
+  // ---- 手机端氛围画布：默认不挂载（消除侧栏/路由切换卡顿）、可开回 ----
+  it('手机端氛围画布默认关闭挂载，且可持久化开回', async () => {
+    const a = await loadApi()
+    expect(a.mobileAmbientCanvas.value).toBe(false)
+    a.setMobileAmbientCanvas(true)
+    expect(a.mobileAmbientCanvas.value).toBe(true)
+    expect(mockSetKV).toHaveBeenCalledWith('ui:mobile-ambient-canvas', true)
+  })
+
+  it('手机端氛围画布从 KV 恢复', async () => {
+    const restored = await loadApiWith({ 'ui:mobile-ambient-canvas': true })
+    expect(restored.mobileAmbientCanvas.value).toBe(true)
+  })
 })
