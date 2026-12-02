@@ -545,6 +545,8 @@ import RoomLayout from '../components/RoomLayout.vue'
 import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
 import { getKV, setKV } from '../engine/storage/kv'
 import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
+import { useSrSortSearch } from '../modules/seasonal/use-sr-sort-search'
+import { useSrCocoon } from '../modules/seasonal/use-sr-cocoon'
 // 强调色轴单一真源（房间级 --sr-* 族）：中式氛围开关与调色板不再由本视图自行读 KV，
 // 消除「本视图读一份 + AlmanacCalendar 读一份」的双重事实源与「切包要刷新」问题。
 import { useSeasonalAccent } from '../modules/almanac/use-seasonal-accent'
@@ -662,68 +664,11 @@ function handleAddRitual(): void {
   form.description = ''
 }
 
-// ---- 排序 & 搜索状态 ----
-const sortField = ref<'name' | 'count' | 'lastCompleted'>('count')
-const sortOrder = ref<'asc' | 'desc'>('desc')
-const searchQuery = ref('')
-
-const sortOptions = [
-  { field: 'name' as const, label: '名称' },
-  { field: 'count' as const, label: '完成次数' },
-  { field: 'lastCompleted' as const, label: '最近完成' },
-]
-
-function setSort(field: 'name' | 'count' | 'lastCompleted'): void {
-  if (sortField.value === field) {
-    sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
-  } else {
-    sortField.value = field
-    sortOrder.value = 'desc'
-  }
-}
-
-/** 排序 & 过滤后的仪式列表 */
-const sortedRituals = computed(() => {
-  let list = srCtx.currentSeasonRituals.value
-  // 搜索过滤
-  if (searchQuery.value.trim()) {
-    const q = searchQuery.value.trim().toLowerCase()
-    list = list.filter(r =>
-      r.name.toLowerCase().includes(q) ||
-      (r.description && r.description.toLowerCase().includes(q))
-    )
-  }
-  // 排序
-  const order = sortOrder.value === 'asc' ? 1 : -1
-  return [...list].sort((a, b) => {
-    if (sortField.value === 'name') {
-      return order * a.name.localeCompare(b.name)
-    }
-    if (sortField.value === 'count') {
-      return order * (a.count - b.count)
-    }
-    // lastCompleted
-    const aVal = a.lastCompletedAt ? new Date(a.lastCompletedAt).getTime() : 0
-    const bVal = b.lastCompletedAt ? new Date(b.lastCompletedAt).getTime() : 0
-    return order * (aVal - bVal)
-  })
-})
-
-/** 季节分布统计 */
-const seasonDistribution = computed(() => {
-  const seasons = ['spring', 'summer', 'autumn', 'winter'] as const
-  const total = srCtx.rituals.value.length || 1
-  return seasons.map(s => {
-    const count = srCtx.rituals.value.filter(r => r.season === s).length
-    return {
-      season: s,
-      label: SEASON_META.find(m => m.key === s)?.label || s,
-      icon: SEASON_META.find(m => m.key === s)?.icon || '',
-      count,
-      pct: Math.round((count / total) * 100),
-    }
-  })
-})
+// ---- 排序 & 搜索状态（useSrSortSearch；srCtx 注入）----
+const {
+  sortField, sortOrder, searchQuery, sortOptions,
+  setSort, sortedRituals, seasonDistribution,
+} = useSrSortSearch(srCtx)
 
 // ---- 私人仪式表单 ----
 const rform = reactive({ name: '', date: '' })
@@ -748,56 +693,11 @@ function handleAddLifeRitual(): void {
   lform.note = ''
 }
 
-// ---- 蜕变光茧动画 ----
-const cocoonState = ref<'idle' | 'cocooning' | 'hatching' | 'emerged'>('idle')
-const hatchingRitualId = ref<string | null>(null)
-
-// 保存 timer ID 用于卸载时清理，防止组件销毁后异步回调触发 Vue patch 到已分离 DOM
-let cocoonTimers: ReturnType<typeof setTimeout>[] = []
-
-function clearCocoonTimers(): void {
-  for (const t of cocoonTimers) clearTimeout(t)
-  cocoonTimers = []
-}
-
-function scheduleCocoonTransition(fn: () => void, delay: number): void {
-  const id = setTimeout(() => {
-    cocoonTimers = cocoonTimers.filter(t => t !== id)
-    fn()
-  }, delay)
-  cocoonTimers.push(id)
-}
-
-const cocoonStateLabel = computed(() => {
-  const labels: Record<string, string> = {
-    cocooning: '蜕变中...',
-    hatching: '破茧而出',
-    emerged: '化蝶飞去',
-  }
-  return labels[cocoonState.value] || ''
-})
-
-function handleCompleteLifeRitual(id: string): void {
-  const ritual = prCtx.lifeRituals.value.find(r => r.id === id)
-  if (!ritual) return
-
-  // 标记为已完成
-  prCtx.completeLifeRitual(id)
-
-  // 清掉上一轮未完成的动画 timer（防止连续触发时叠加）
-  clearCocoonTimers()
-
-  // 触发光茧动画序列
-  hatchingRitualId.value = id
-  cocoonState.value = 'cocooning'
-
-  scheduleCocoonTransition(() => { cocoonState.value = 'hatching' }, 1000)
-  scheduleCocoonTransition(() => { cocoonState.value = 'emerged' }, 2000)
-  scheduleCocoonTransition(() => {
-    cocoonState.value = 'idle'
-    hatchingRitualId.value = null
-  }, 3000)
-}
+// ---- 蜕变光茧动画（useSrCocoon；prCtx 注入，卸载仍调 clearCocoonTimers）----
+const {
+  cocoonState, hatchingRitualId, cocoonStateLabel,
+  handleCompleteLifeRitual, clearCocoonTimers,
+} = useSrCocoon(prCtx)
 
 // 对外暴露统计（兼容模板引用）
 const srStats = srCtx.stats
