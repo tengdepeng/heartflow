@@ -234,12 +234,12 @@ async function toggleFullscreen() {
 <style scoped>
 .wallpaper-wrap { padding: var(--hf-s-lg); border: 1px solid var(--card-border, var(--border-color)); border-radius: var(--hf-r-lg); background: var(--bg-surface); color: var(--text-primary); }
 .wpp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.wpp-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--sr-accent-text, var(--text-primary)); }
+.wpp-title { margin: 0; font-size: calc(15px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--sr-accent-text, var(--text-primary)); }
 .wpp-actions { display: flex; align-items: center; gap: 10px; }
-.wpp-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
+.wpp-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: calc(12px * var(--hf-font-scale, 1)); cursor: pointer; }
 .wpp-toggle input { accent-color: var(--sr-accent, var(--accent)); }
-.wpp-btn { padding: 3px 12px; font-size: 11px; cursor: pointer; border: 1px solid var(--border-color); border-radius: var(--hf-r-pill, 999px); background: transparent; color: var(--text-secondary); }
-.wpp-off { margin: 10px 0 0; font-size: 11px; color: var(--text-secondary); }
+.wpp-btn { padding: 3px 12px; font-size: calc(11px * var(--hf-font-scale, 1)); cursor: pointer; border: 1px solid var(--border-color); border-radius: var(--hf-r-pill, 999px); background: transparent; color: var(--text-secondary); }
+.wpp-off { margin: 10px 0 0; font-size: calc(11px * var(--hf-font-scale, 1)); color: var(--text-secondary); }
 
 .wpp-screen {
   position: relative; overflow: hidden; margin-top: 12px; padding: 22px;
@@ -261,33 +261,33 @@ async function toggleFullscreen() {
 @keyframes wpaper-fall { 0% { transform: translateY(-10%); opacity: 0; } 20% { opacity: 0.7; } 100% { transform: translateY(2400%); opacity: 0; } }
 .wpp-screen.wp-bg--clear .wpp-drop, .wpp-screen.wp-bg--partly-cloudy .wpp-drop { display: none; }
 
-.wpp-top { position: relative; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; opacity: 0.86; }
+.wpp-top { position: relative; display: flex; justify-content: space-between; gap: 12px; font-size: calc(12px * var(--hf-font-scale, 1)); opacity: 0.86; }
 .wpp-clock { position: relative; margin: 18px 0 6px; font-size: clamp(52px, 12vw, 104px); font-weight: 300; line-height: 0.95; letter-spacing: -3px; }
-.wpp-cond { position: relative; display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: 0.9; }
-.wpp-wicon { font-size: 18px; }
-.wpp-ganzhi { position: relative; margin-top: 6px; font-size: 11px; opacity: 0.7; letter-spacing: 1px; }
+.wpp-cond { position: relative; display: flex; align-items: center; gap: 8px; font-size: calc(13px * var(--hf-font-scale, 1)); opacity: 0.9; }
+.wpp-wicon { font-size: calc(18px * var(--hf-font-scale, 1)); }
+.wpp-ganzhi { position: relative; margin-top: 6px; font-size: calc(11px * var(--hf-font-scale, 1)); opacity: 0.7; letter-spacing: 1px; }
 .wpp-mid { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 22px 0 16px; }
 .wpp-pillars, .wpp-term { display: flex; gap: 10px; flex-wrap: wrap; }
 .wpp-pillars > div, .wpp-term { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.wpp-pillars small, .wpp-term small { font-size: 9px; opacity: 0.6; }
-.wpp-pillars b, .wpp-term b { font-size: 13px; font-weight: 500; }
+.wpp-pillars small, .wpp-term small { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.6; }
+.wpp-pillars b, .wpp-term b { font-size: calc(13px * var(--hf-font-scale, 1)); font-weight: 500; }
 /* 六爻装卦：竖排六行，动爻高亮 */
 .wpp-liuyao { position: relative; margin: 16px 0; }
-.wpp-sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 600; color: var(--wp-accent); margin-bottom: 7px; }
-.wpp-sec-meta { font-size: 9px; font-weight: 400; opacity: 0.65; }
+.wpp-sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: calc(11px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--wp-accent); margin-bottom: 7px; }
+.wpp-sec-meta { font-size: calc(10px * var(--hf-font-scale, 1)); font-weight: 400; opacity: 0.65; }
 .wpp-yao-list { display: grid; gap: 2px; }
-.wpp-yao { display: grid; grid-template-columns: 48px 40px 44px 1fr auto; align-items: center; gap: 6px; padding: 2px 6px 2px 0; font-size: 10px; opacity: 0.82; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.wpp-yao { display: grid; grid-template-columns: 48px 40px 44px 1fr auto; align-items: center; gap: 6px; padding: 2px 6px 2px 0; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.82; border-bottom: 1px solid rgba(255,255,255,0.04); }
 .wpp-yao-sym { letter-spacing: -1px; opacity: 0.7; }
 .wpp-yao-sixqin { color: var(--wp-accent); }
 .wpp-yao-na { opacity: 0.9; }
 .wpp-yao-god { opacity: 0.6; }
 /* 伏神（密集档）：本卦六亲不全时自本宫纯卦取，一亲一伏 */
-.wpp-fushen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 6px; font-size: 9px; }
+.wpp-fushen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 6px; font-size: calc(10px * var(--hf-font-scale, 1)); }
 .wpp-fushen-label { color: var(--wp-accent); font-weight: 600; }
 .wpp-fushen-item { opacity: 0.82; }
-.wpp-fushen-item small { font-size: 8px; opacity: 0.6; margin-left: 2px; }
+.wpp-fushen-item small { font-size: calc(11px * var(--hf-font-scale, 1)); opacity: 0.6; margin-left: 2px; }
 .wpp-fushen-none { opacity: 0.5; }
-.wpp-yao-mark { font-size: 9px; padding: 0 3px; border: 1px solid var(--wp-accent); border-radius: 3px; }
+.wpp-yao-mark { font-size: calc(10px * var(--hf-font-scale, 1)); padding: 0 3px; border: 1px solid var(--wp-accent); border-radius: 3px; }
 .wpp-yao.is-moving { opacity: 1; background: rgba(var(--wp-accent-rgb), 0.10); }
 .wpp-yao.is-moving .wpp-yao-sym { color: var(--wp-accent); }
 .wpp-yao.is-world .wpp-yao-mark { background: var(--wp-accent); color: #10131c; }
@@ -297,18 +297,18 @@ async function toggleFullscreen() {
 .wpp-liuren-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .wpp-palace { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 46px; padding: 3px; border: 1px solid rgba(var(--wp-accent-rgb), 0.2); border-radius: 6px; background: rgba(255,255,255,0.03); }
 .wpp-palace.is-noble { border-color: var(--wp-accent); background: rgba(var(--wp-accent-rgb), 0.14); }
-.wpp-palace-god { font-size: 9px; opacity: 0.7; }
-.wpp-palace-heaven { font-size: 15px; font-weight: 600; color: var(--wp-accent); line-height: 1.05; }
-.wpp-palace-earth { font-size: 9px; opacity: 0.62; }
+.wpp-palace-god { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.7; }
+.wpp-palace-heaven { font-size: calc(15px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--wp-accent); line-height: 1.05; }
+.wpp-palace-earth { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.62; }
 .wpp-liuren-core { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 8px; border: 1px solid rgba(var(--wp-accent-rgb), 0.32); border-radius: 6px; background: rgba(var(--wp-accent-rgb), 0.10); }
-.wpp-core-label { font-size: 9px; opacity: 0.65; }
-.wpp-core-passes { font-size: 13px; font-weight: 600; letter-spacing: 2px; color: var(--wp-accent); }
-.wpp-core-method { font-size: 9px; opacity: 0.6; }
+.wpp-core-label { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.65; }
+.wpp-core-passes { font-size: calc(13px * var(--hf-font-scale, 1)); font-weight: 600; letter-spacing: 2px; color: var(--wp-accent); }
+.wpp-core-method { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.6; }
 .wpp-core-partial { font-style: normal; margin-left: 4px; padding: 0 3px; border: 1px solid rgba(var(--wp-accent-rgb), 0.45); border-radius: 3px; color: var(--wp-accent); opacity: 0.9; }
-.wpp-liuren-foot { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 6px; font-size: 9px; opacity: 0.62; }
+.wpp-liuren-foot { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 6px; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.62; }
 
 .wpp-qimen { position: relative; }
-.wpp-qimen-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 600; color: var(--wp-accent); opacity: 0.9; margin-bottom: 8px; }
+.wpp-qimen-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: calc(11px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--wp-accent); opacity: 0.9; margin-bottom: 8px; }
 .wpp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-width: 560px; }
 .wpp-cell {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
@@ -319,29 +319,29 @@ async function toggleFullscreen() {
 .wpp-cell.is-zhifu { border-color: var(--wp-accent); background: rgba(var(--wp-accent-rgb), 0.16); }
 .wpp-cell.is-zhishi { border-style: dashed; border-color: var(--wp-accent); }
 .wpp-cell-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; width: 100%; }
-.wpp-cell-palace { font-size: 9px; font-weight: 600; color: var(--wp-accent); }
-.wpp-cell-god { font-size: 9px; opacity: 0.65; }
-.wpp-cell-stem { font-size: 18px; font-weight: 600; color: var(--wp-accent); line-height: 1.1; }
-.wpp-cell-stem small { font-size: 11px; font-weight: 400; opacity: 0.6; margin-left: 3px; }
-.wpp-cell-sub { font-size: 9px; opacity: 0.72; text-align: center; }
+.wpp-cell-palace { font-size: calc(10px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--wp-accent); }
+.wpp-cell-god { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.65; }
+.wpp-cell-stem { font-size: calc(18px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--wp-accent); line-height: 1.1; }
+.wpp-cell-stem small { font-size: calc(11px * var(--hf-font-scale, 1)); font-weight: 400; opacity: 0.6; margin-left: 3px; }
+.wpp-cell-sub { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.72; text-align: center; }
 .wpp-cell-sub.is-key { font-weight: 700; opacity: 0.95; }
 /* 关系量角标（密集档）：门迫/门制/空亡/驿马/入墓/击刑/伏吟，只标客观事实 */
-.wpp-cell-rel { font-size: 8px; line-height: 1.15; text-align: center; color: var(--wp-accent); opacity: 0.85; }
-.wpp-qimen-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 7px; font-size: 9px; opacity: 0.7; }
-.wpp-rel-note { flex-basis: 100%; opacity: 0.55; font-size: 8px; }
+.wpp-cell-rel { font-size: calc(11px * var(--hf-font-scale, 1)); line-height: 1.15; text-align: center; color: var(--wp-accent); opacity: 0.85; }
+.wpp-qimen-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 7px; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.7; }
+.wpp-rel-note { flex-basis: 100%; opacity: 0.55; font-size: calc(11px * var(--hf-font-scale, 1)); }
 
 .wpp-almanac {
   position: relative; margin-top: 14px; padding: 10px 12px;
   border: 1px solid rgba(var(--wp-accent-rgb), 0.22); border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
 }
-.wpp-yiji { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; line-height: 1.5; }
+.wpp-yiji { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: calc(11px * var(--hf-font-scale, 1)); line-height: 1.5; }
 .wpp-yiji > span { display: block; min-width: 0; }
-.wpp-yiji b { display: inline-block; margin-right: 5px; padding: 0 4px; border-radius: 4px; font-size: 10px; }
+.wpp-yiji b { display: inline-block; margin-right: 5px; padding: 0 4px; border-radius: 4px; font-size: calc(10px * var(--hf-font-scale, 1)); }
 .wpp-yi b { background: rgba(var(--wp-accent-rgb), 0.28); }
 .wpp-ji b { background: rgba(255, 255, 255, 0.14); }
-.wpp-fields { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 10px; opacity: 0.8; }
-.wpp-disclaimer { margin-top: 8px; font-size: 9px; opacity: 0.55; }
+.wpp-fields { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.8; }
+.wpp-disclaimer { margin-top: 8px; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.55; }
 @media (max-width: 560px) { .wpp-yiji { grid-template-columns: 1fr; } }
 
 /* 全屏投屏：竖屏锁屏图版式——内容收窄成海报列居中，氛围底铺满，字号随视口等比放大。
