@@ -582,7 +582,7 @@ const DEFAULT_WORLDSHELL_CONFIG: WorldShellConfig = {
   surfaceState: 'screen',
   shellConfig: { starsMode: '2d', courtyardMode: '2d', courtyard3d: false },
   floatingLayers: [],
-  switchTrigger: { key: 'long-press', longPressMs: 1500 },
+  switchTrigger: { key: 'Backquote', longPressMs: 1500 },
 }
 
 /** 默认 TTS 配置：默认 Web Speech，Breeze 可选且默认关闭（需用户自跑本地服务 + 接受非商用许可） */

@@ -54,6 +54,76 @@
       <h2 class="section-title">超级自定义</h2>
       <p class="section-desc">统一调校你的心流工坊环境、动效与界面显隐，打造只属于你的沉浸空间。</p>
 
+      <!-- 排版与布局快捷区：把原本藏在折叠组里的高频布局开关提到首屏，一眼可见、即点即生效。
+           各项仍指向同一 store/KV，与深度设置页双向同步；默认档位零行为变化。 -->
+      <div class="layout-quick" data-test="layout-quick">
+        <div class="layout-quick__head">
+          <h3 class="layout-quick__title">排版与布局</h3>
+          <p class="layout-quick__desc">常显的高频布局开关，点选即时生效并本地保存；深度设置里仍可细调。</p>
+        </div>
+        <div class="layout-quick__grid">
+          <div class="layout-quick__item" data-layout-quick="nav">
+            <span class="layout-quick__label">导航模式</span>
+            <div class="seg seg--compact">
+              <button
+                v-for="opt in NAV_MODE_OPTIONS"
+                :key="opt.value"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: navMode === opt.value }]"
+                :aria-pressed="navMode === opt.value"
+                @click="setNavMode(opt.value)"
+              >{{ opt.label }}</button>
+            </div>
+          </div>
+          <div class="layout-quick__item" data-layout-quick="wide">
+            <label class="layout-quick__label">桌面内容宽度 · {{ wideContentWidth }}px</label>
+            <input
+              type="range"
+              min="600" max="1200" step="20"
+              class="slider-input"
+              :value="wideContentWidth"
+              @input="onAlpha(setWideContentWidth, $event)"
+              aria-label="桌面内容宽度"/>
+          </div>
+          <div class="layout-quick__item" data-layout-quick="tile">
+            <span class="layout-quick__label">瓦片减负</span>
+            <div class="seg seg--compact">
+              <button
+                v-for="opt in tileLiteModeOptions"
+                :key="opt.value"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: tileLiteMode === opt.value }]"
+                :aria-pressed="tileLiteMode === opt.value"
+                @click="setTileLiteMode(opt.value)"
+              >{{ opt.label }}</button>
+            </div>
+          </div>
+          <div class="layout-quick__item" data-layout-quick="sidebar">
+            <span class="layout-quick__label">侧栏密度</span>
+            <div class="seg seg--compact">
+              <button
+                v-for="d in sidebarDensityOptions"
+                :key="d.value"
+                type="button"
+                :class="['seg-btn', 'hf-press', { active: sidebarDensity === d.value }]"
+                :aria-pressed="sidebarDensity === d.value"
+                @click="setSidebarDensity(d.value)"
+              >{{ d.label }}</button>
+            </div>
+          </div>
+          <div class="layout-quick__item" data-layout-quick="room">
+            <span class="layout-quick__label">房间外观（内边距 / 对齐 / 标题尺度）</span>
+            <button
+              type="button"
+              class="layout-quick__action hf-press"
+              data-test="room-shell-quick"
+              @click="roomAppearanceOpen = true"
+            >打开房间外观面板</button>
+          </div>
+        </div>
+        <p class="field-desc seg-desc">导航「上下固定栏」仅桌面端（≥1024px）生效，移动端恒为悬浮浮岛。全部档位持久化、随时可切回。</p>
+      </div>
+
       <TtsSettingsPanel />
 
       <AlmanacDayCardSettingsPanel />
@@ -1305,6 +1375,9 @@
     </div>
     </div>
     </div>
+
+    <!-- 房间外观常驻面板：由排版快捷区按钮打开，与全局壳层共享同一本地 KV 单例 -->
+    <RoomAppearancePopover v-if="roomAppearanceOpen" v-model:open="roomAppearanceOpen" />
   </div>
 </template>
 
@@ -1365,6 +1438,7 @@ import IconPicker from '../components/IconPicker.vue'
 import DesktopIconWizard from '../components/DesktopIconWizard.vue'
 import RoomHeader from '../components/RoomHeader.vue'
 import TtsSettingsPanel from '../components/TtsSettingsPanel.vue'
+import RoomAppearancePopover from '../components/RoomAppearancePopover.vue'
 import { useConfigStore } from '../stores/config'
 import { WIDGET_ACCENT_PRESETS } from '../modules/touchpoints'
 import {
@@ -1452,6 +1526,15 @@ const {
 } = useSettingsTaxonomy(taxonomy)
 
 // ---- 三级操作模式 ----
+// 房间外观常驻面板（排版快捷区入口；与 App.vue 的命令面板入口共用同一本地 KV 单例）
+const roomAppearanceOpen = ref(false)
+
+// 导航布局模式（原孤儿 ui:nav-mode：有状态与 CSS 分支但无 UI 入口，2026-12-02 接上）
+const NAV_MODE_OPTIONS: { value: 'floating' | 'docked'; label: string }[] = [
+  { value: 'floating', label: '悬浮浮岛' },
+  { value: 'docked', label: '上下固定栏' },
+]
+
 const OPERATION_MODE_OPTIONS: { value: 'silent' | 'confirm' | 'suggest'; icon: string; label: string; desc: string }[] = [
   { value: 'silent', icon: '🤫', label: '静默执行', desc: '系统安静自动完成，不打扰' },
   { value: 'confirm', icon: '🖐️', label: '执行前确认', desc: '自动动作先待确认，点头才执行' },
@@ -1562,6 +1645,7 @@ const {
   sidebarBorderRadius,
   sidebarEdgePeek,
   edgeBarAlpha,
+  navMode,
   bgVideoRate,
   dialogueShape,
   crystalStyle,
@@ -1589,6 +1673,7 @@ const {
   setSidebarBorderTone,
   setSidebarBorderWidth,
   setSidebarBorderRadius,
+  setNavMode,
   setDialogueShape,
   setCrystalStyle,
   setDeskEnterAnim,
