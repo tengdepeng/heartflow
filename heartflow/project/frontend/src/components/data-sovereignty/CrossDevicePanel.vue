@@ -264,30 +264,15 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { useCrossDevice } from '../../modules/data-sovereignty/composables/useCrossDevice'
 import type { ContinuitySession } from '../../modules/data-sovereignty/types'
-import { formatDateTime as formatTime, getLocalDateKey } from '../../utils/time'
+import { formatDateTime as formatTime } from '../../utils/time'
 import QrCode from './QrCode.vue'
-import {
-  createLocalSnapshotAdapter,
-  createLanTransportAdapter,
-  exportSnapshot,
-  importSnapshot,
-  isLocalBoundaryUrl,
-  setTransportAdapter,
-} from '../../modules/sync'
-import {
-  startLanSnapshotServer,
-  stopLanSnapshotServer,
-  importIncomingSnapshot,
-  publishSharedSnapshot,
-} from '../../engine/lan-bridge'
 import LanQrScanner from './LanQrScanner.vue'
+import { useCrossDeviceLan } from '../../modules/data-sovereignty/composables/use-cross-device-lan'
+import { useLocalSnapshot } from '../../modules/data-sovereignty/composables/use-local-snapshot'
 
 const cd = useCrossDevice()
-
-const enabled = computed({
-  get: () => cd.isEnabled.value,
-  set: (v: boolean) => (cd.isEnabled.value = v),
-})
+const LAN_PORT = 54321
+const enabled = computed({ get: () => cd.isEnabled.value, set: (v: boolean) => (cd.isEnabled.value = v) })
 const config = cd.config
 const activeSession = cd.activeSession
 const trustedDevices = cd.trustedDevices
@@ -299,50 +284,18 @@ const currentRoom = ref('home-space')
 const currentRoute = ref('/home-space')
 const inputToken = ref('')
 const pairError = ref('')
-const localStatus = ref('')
 
-// 局域网接续（B1.4）：默认关闭，用户显式开启 + 填本机接收地址（LAN IP）/ 对端地址。
-// 适配器层再以 isLocalBoundaryUrl 硬拒公网地址（守宪法第1条）。
-const lanEnabled = ref(false)
-const peerUrl = ref('')
-const localBindHost = ref('127.0.0.1')
-const lanStatus = ref('')
-const lanServing = ref(false)
-
-const LAN_PORT = 54321
-
-// 扫码即配对：源端发码 + 目标端扫码接收（免手动填 IP）
-const lanQrData = ref('')
-const lanQrStatus = ref('')
-const showScanner = ref(false)
-
-function isLanSourceReady(): boolean {
-  return (
-    localBindHost.value.trim() !== '' && isLocalBoundaryUrl(localBindHost.value.trim())
-  )
+// 会话计时器
+const remaining = ref(0)
+let timer: number | null = null
+function tickRemaining() {
+  if (!activeSession.value) { remaining.value = 0; return }
+  remaining.value = cd.getSessionRemaining(activeSession.value.sessionId)
 }
-
-// 发送端「推送到对端」就绪：需启用且对端地址合法（本地边界内）
-function isLanPeerReady(): boolean {
-  return lanEnabled.value && peerUrl.value.trim() !== '' && isLocalBoundaryUrl(peerUrl.value.trim())
-}
-// 接收端「本机开启接收」就绪：需启用且本机接收地址合法（本地边界内）
-function isLanBindReady(): boolean {
-  return (
-    lanEnabled.value &&
-    localBindHost.value.trim() !== '' &&
-    isLocalBoundaryUrl(localBindHost.value.trim())
-  )
-}
-
-// 确保存在活跃接续会话以取得配对 token：启动 LAN 服务的 token 与 QR 内嵌 token
-// 必须同源，否则对端扫码后拿到的凭据无法通过 Rust 配对服务鉴权。
+const remainingText = computed(() => cd.formatRemaining(remaining.value))
 function ensureActiveSessionToken(): string {
   if (!activeSession.value) {
-    cd.createSession(
-      currentRoom.value.trim() || 'home-space',
-      currentRoute.value.trim() || '/home-space',
-    )
+    cd.createSession(currentRoom.value.trim() || 'home-space', currentRoute.value.trim() || '/home-space')
     pairError.value = ''
     tickRemaining()
     if (timer) clearInterval(timer)
@@ -351,126 +304,18 @@ function ensureActiveSessionToken(): string {
   return activeSession.value?.token ?? ''
 }
 
-async function startLanReceive() {
-  lanStatus.value = ''
-  if (!isLanBindReady()) {
-    lanStatus.value = '请先启用并填写合法的本机接收地址（LAN IP，如 192.168.1.30）'
-    return
-  }
-  // 启动服务的 token 必须与后续发布的 QR 内嵌 token 一致
-  const token = ensureActiveSessionToken()
-  const res = await startLanSnapshotServer(LAN_PORT, localBindHost.value.trim(), token)
-  if (res.success) {
-    lanServing.value = true
-    lanStatus.value = `本机已在 ${localBindHost.value.trim()}:${LAN_PORT} 开启接收，等待对端推送`
-  } else {
-    lanStatus.value = '开启接收失败：' + (res.error ?? '未知错误')
-  }
-}
-
-async function exportLan() {
-  lanStatus.value = ''
-  if (!isLanPeerReady()) {
-    lanStatus.value = '请先启用并填写合法的本地对端地址'
-    return
-  }
-  try {
-    setTransportAdapter(createLanTransportAdapter({
-      peerUrl: peerUrl.value.trim(),
-      token: activeSession.value?.token ?? '',
-    }))
-    const blob = await exportSnapshot()
-    if (!blob) {
-      lanStatus.value = '推送失败：未配置传输通道'
-      return
-    }
-    lanStatus.value = '已推送到对端'
-  } catch (e) {
-    lanStatus.value = '推送失败：' + (e instanceof Error ? e.message : String(e))
-  }
-}
-
-async function importLan() {
-  lanStatus.value = ''
-  if (!lanEnabled.value || !lanServing.value) {
-    lanStatus.value = '请先开启本机接收，并等待对端推送'
-    return
-  }
-  try {
-    // 经后端桥接取回对端推送进本机 incoming 的快照并接续（不再 GET 对端 shared，避免收发方向错配）
-    const res = await importIncomingSnapshot()
-    if (res.success) {
-      lanStatus.value = '已从对端拉取并接续本机'
-    } else {
-      lanStatus.value = '拉取失败：' + (res.error ?? '未知错误')
-    }
-  } catch (e) {
-    lanStatus.value = '拉取失败：' + (e instanceof Error ? e.message : String(e))
-  }
-}
-
-// 源端：开启本机 LAN 服务 + 发布快照 + 生成含本机端点的二维码
-async function generateLanQr() {
-  lanQrStatus.value = ''
-  if (!isLanSourceReady()) {
-    lanQrStatus.value = '请先填写合法的本机 LAN 地址（如 192.168.1.30）'
-    return
-  }
-  try {
-    // 与「本机开启接收」同源：若尚无会话先建一个，服务 token = QR 内嵌 token
-    const token = ensureActiveSessionToken()
-    const serve = await startLanSnapshotServer(LAN_PORT, localBindHost.value.trim(), token)
-    if (!serve.success) {
-      lanQrStatus.value = '开启局域网服务失败：' + (serve.error ?? '未知错误')
-      return
-    }
-    lanServing.value = true
-    const blob = await createLocalSnapshotAdapter().export()
-    const pub = await publishSharedSnapshot(JSON.stringify(blob))
-    if (!pub.success) {
-      lanQrStatus.value = '发布快照失败：' + (pub.error ?? '未知错误')
-      return
-    }
-    lanQrData.value = cd.buildLanQrPayload(`http://${localBindHost.value.trim()}:${LAN_PORT}`)
-    lanQrStatus.value = '已生成二维码并发布快照，等待目标端扫码'
-  } catch (e) {
-    lanQrStatus.value = '生成失败：' + (e instanceof Error ? e.message : String(e))
-  }
-}
-
-// 目标端：扫码得到源端 URL → 校验本地边界 → 拉取并导入快照
-async function onScanDetected(text: string) {
-  showScanner.value = false
-  lanQrStatus.value = ''
-  const parsed = cd.parseLanQrPayload(text)
-  if (!parsed) {
-    lanQrStatus.value = '二维码无效，或非本应用局域网接续码'
-    return
-  }
-  try {
-    const res = await cd.receiveFromLanUrl(parsed.url, parsed.token)
-    if (res.success) {
-      lanQrStatus.value = '已从对端拉取并接续本机'
-    } else {
-      lanQrStatus.value = '拉取失败：' + (res.error ?? '未知错误')
-    }
-  } catch (e) {
-    lanQrStatus.value = '拉取失败：' + (e instanceof Error ? e.message : String(e))
-  }
-}
-
-// 剩余时间计时器
-const remaining = ref(0)
-let timer: number | null = null
-
-function tickRemaining() {
-  if (!activeSession.value) {
-    remaining.value = 0
-    return
-  }
-  remaining.value = cd.getSessionRemaining(activeSession.value.sessionId)
-}
-const remainingText = computed(() => cd.formatRemaining(remaining.value))
+// LAN 接续簇（注入会话/计时回调）
+const lan = useCrossDeviceLan({
+  cd, activeSession: activeSession as never,
+  ensureSessionToken: ensureActiveSessionToken,
+})
+const {
+  lanEnabled, peerUrl, localBindHost, lanStatus, lanServing, lanQrData, lanQrStatus, showScanner,
+  isLanSourceReady, isLanPeerReady, isLanBindReady,
+  startLanReceive, exportLan, importLan, generateLanQr, onScanDetected,
+} = lan
+const local = useLocalSnapshot()
+const { localStatus, exportLocal, importLocal } = local
 
 function startSession() {
   cd.createSession(currentRoom.value.trim() || 'home-space', currentRoute.value.trim() || '/home-space')
@@ -479,136 +324,49 @@ function startSession() {
   if (timer) clearInterval(timer)
   timer = window.setInterval(tickRemaining, 1000)
 }
-
 function cancelActive() {
   if (activeSession.value) cd.cancelSession(activeSession.value.sessionId)
   if (timer) clearInterval(timer)
   timer = null
   remaining.value = 0
 }
-
 function onTtlChange(e: Event) {
   const v = parseInt((e.target as HTMLInputElement).value, 10)
   if (!isNaN(v) && v > 0) cd.updateConfig({ sessionTTLMinutes: Math.min(120, v) })
 }
-
-const qrData = computed(() => {
-  if (!activeSession.value) return ''
-  return cd.getQRCodeData(activeSession.value.sessionId)
-})
-
+const qrData = computed(() => activeSession.value ? cd.getQRCodeData(activeSession.value.sessionId) : '')
 async function pair() {
   pairError.value = ''
   const session = cd.pairSession(inputToken.value)
-  if (!session) {
-    pairError.value = '令牌无效或已过期'
-    return
-  }
+  if (!session) { pairError.value = '令牌无效或已过期'; return }
   inputToken.value = ''
-  // 配对成功后由源端执行传输
   await cd.executeContinuity(session.sessionId)
 }
-
 function recover(sessionId: string) {
   const counts = cd.recoverContinuity(sessionId)
-  if (!counts) {
-    pairError.value = '恢复失败：数据无效'
-  }
+  if (!counts) pairError.value = '恢复失败：数据无效'
 }
-
-function removeDevice(id: string) {
-  cd.removeDevice(id)
-}
-
-// 本地快照（文件接续）：导出当前完整数据为本地文件，或导入另一设备的快照文件。
-// 复用 sync 传输抽象层的本地适配器（纯本地、零网络，符合宪法第1条）。
-async function exportLocal() {
-  localStatus.value = ''
-  try {
-    setTransportAdapter(createLocalSnapshotAdapter())
-    const blob = await exportSnapshot()
-    if (!blob) {
-      localStatus.value = '导出失败：未配置传输通道'
-      return
-    }
-    const json = JSON.stringify(blob, null, 2)
-    const file = new Blob([json], { type: 'application/json' })
-    const url = URL.createObjectURL(file)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `heartflow-continuation-${getLocalDateKey()}.json`
-    a.click()
-    URL.revokeObjectURL(url)
-    localStatus.value = '已导出快照文件，请将其带到目标设备导入'
-  } catch (e) {
-    localStatus.value = '导出失败：' + (e instanceof Error ? e.message : String(e))
-  }
-}
-
-async function importLocal(e: Event) {
-  localStatus.value = ''
-  const input = e.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-  const reader = new FileReader()
-  reader.onload = () => {
-    try {
-      const blob = JSON.parse(reader.result as string)
-      setTransportAdapter(createLocalSnapshotAdapter())
-      void importSnapshot(blob)
-        .then((ok) => {
-          localStatus.value = ok ? '已导入快照，本机数据已接续' : '导入失败：未配置传输通道'
-        })
-        .catch(() => {
-          // 传输层 reject（通道异常等）→ 兜底提示，避免 void 承诺逃逸成未处理拒绝
-          localStatus.value = '导入失败：传输过程异常'
-        })
-    } catch {
-      localStatus.value = '导入失败：文件无效或已损坏'
-    } finally {
-      input.value = ''
-    }
-  }
-  reader.onerror = () => {
-    localStatus.value = '导入失败：文件读取失败'
-    input.value = ''
-  }
-  reader.readAsText(file)
-}
-
+function removeDevice(id: string) { cd.removeDevice(id) }
 function statusIcon(status: ContinuitySession['status']): string {
   const map: Record<ContinuitySession['status'], string> = {
-    waiting: '⏳',
-    paired: '🔗',
-    transferring: '📡',
-    completed: '✅',
-    expired: '⌛',
-    cancelled: '✖',
+    waiting: '⏳', paired: '🔗', transferring: '📡', completed: '✅', expired: '⌛', cancelled: '✖',
   }
   return map[status]
 }
-
 function statusLabel(status: ContinuitySession['status']): string {
   const map: Record<ContinuitySession['status'], string> = {
-    waiting: '等待中',
-    paired: '已配对',
-    transferring: '传输中',
-    completed: '已完成',
-    expired: '已过期',
-    cancelled: '已取消',
+    waiting: '等待中', paired: '已配对', transferring: '传输中', completed: '已完成', expired: '已过期', cancelled: '已取消',
   }
   return map[status]
 }
-
 
 onUnmounted(() => {
   if (timer) clearInterval(timer)
-  // 离开面板时若仍在接收，停止局域网快照服务，避免端口残留占用
-  if (lanServing.value) {
-    void stopLanSnapshotServer()
-  }
+  lan.stopServer()
 })
 </script>
+
+
 
 <style scoped>
 .cd-room-row,

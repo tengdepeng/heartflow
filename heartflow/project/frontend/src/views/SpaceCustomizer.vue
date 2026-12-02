@@ -408,25 +408,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import type { DimensionConfig } from '../modules/customization/types'
 import { getLocalDateKey } from '../utils/time'
-import {
-  SPACE_PRESETS, getPresetById,
-  getSpaceConfigs, getActiveConfig, setActiveConfigId,
-  createSpaceConfig, deleteSpaceConfig, duplicateSpaceConfig, updateSpaceConfig,
-} from '../modules/customization/index'
+import { SPACE_PRESETS, getPresetById, useLayoutTemplates } from '../modules/customization/index'
 import { useAppSpaceManager } from '../modules/space/app-space-manager'
 import CustomizationAdvancedPanel from '../components/CustomizationAdvancedPanel.vue'
 import WorkspaceAdvancedPanel from '../components/WorkspaceAdvancedPanel.vue'
 import PreviewEnginePanel from '../components/PreviewEnginePanel.vue'
 import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
 import LayoutPreview from '../components/LayoutPreview.vue'
-import { useLayoutTemplates, LAYOUT_TYPE_META } from '../modules/customization'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useWallpaperRotator } from '../composables/useWallpaperRotator'
 import { useAppearance, PRESET_CARD_LAYOUT_OPTIONS, type PresetCardLayout } from '../modules/customization/useAppearance'
+import {
+  ALL_ROOMS, ALL_FEATURES, ALL_SCENES,
+  decodeNumericEntities, presetIcon, gestureLabel, themeLabel, syncLabel, sceneLabel,
+} from '../modules/customization/space-view-meta'
+import { useSpaceConfig } from '../modules/customization/use-space-config'
 
 // H14 壁纸轮换
 const {
@@ -437,263 +435,28 @@ const {
 const { entranceRef, entranceClass } = useViewEntrance()
 const { recordActivity } = useAppSpaceManager()
 
-// ============================================================
-// 常量
-// ============================================================
-const ALL_ROOMS = [
-  { key: 'home', label: '家' },
-  { key: 'garden', label: '花园' },
-  { key: 'study', label: '书房' },
-  { key: 'craft', label: '工坊' },
-  { key: 'relation', label: '关系' },
-  { key: 'archive', label: '档案' },
-  { key: 'emotion', label: '情绪' },
-  { key: 'touchpoints', label: '触点' },
-  { key: 'career', label: '职业' },
-  { key: 'knowledge', label: '知识' },
-]
-
-const ALL_FEATURES = [
-  { key: 'timer', label: '计时器' },
-  { key: 'anchor', label: '锚点' },
-  { key: 'carrier', label: '载体' },
-  { key: 'astrolabe', label: '星盘' },
-  { key: 'gesture', label: '手势' },
-  { key: 'goal', label: '目标' },
-  { key: 'output', label: '输出' },
-  { key: 'seasonal', label: '季节' },
-  { key: 'bag', label: '行囊' },
-  { key: 'plugin', label: '插件' },
-  { key: 'advisor', label: '顾问' },
-  { key: 'automation', label: '自动化' },
-  { key: 'visualization', label: '可视化' },
-  { key: 'sync', label: '同步' },
-]
-
-const ALL_SCENES = [
-  { key: 'default', label: '默认', icon: '&#127757;' },
-  { key: 'focus', label: '专注', icon: '&#127919;' },
-  { key: 'relax', label: '放松', icon: '&#127796;' },
-  { key: 'night', label: '夜间', icon: '&#127769;' },
-  { key: 'creative', label: '创意', icon: '&#127912;' },
-  { key: 'study', label: '学习', icon: '&#128218;' },
-  { key: 'social', label: '社交', icon: '&#128101;' },
-  { key: 'heal', label: '疗愈', icon: '&#10084;' },
-]
-
-// ============================================================
-// 响应式状态
-// ============================================================
 const { presetCardLayout, setPresetCardLayout } = useAppearance()
 
-// 空间布局模板库（原孤儿：有数据与坐标但无 UI；2026-12-02 接可见切换 + 真实预览）
+// 空间布局模板库（原孤儿：有数据与坐标但无 UI；接可见切换 + 真实预览）
 const layoutTemplates = useLayoutTemplates()
-const allLayouts = computed(() => layoutTemplates.getAllLayouts())
-const layoutTypeMeta = LAYOUT_TYPE_META
-const activeLayoutId = ref(layoutTemplates.getActiveLayout().id)
-const activeLayoutPositions = computed(() => layoutTemplates.getActiveLayout().roomPositions)
-const activeLayoutName = computed(() => layoutTemplates.getActiveLayout().name)
-function setActiveLayout(id: string) {
-  layoutTemplates.setActiveLayout(id)
-  activeLayoutId.value = id
-}
 
-const spaceConfigs = ref(getSpaceConfigs())
-const activeConfig = ref(getActiveConfig())
-const editingConfigId = ref<string | null>(null)
-
-// ============================================================
-// 计算属性
-// ============================================================
-const editingConfig = computed(() => {
-  if (!editingConfigId.value) return null
-  return spaceConfigs.value.find(c => c.id === editingConfigId.value) ?? null
+const {
+  allLayouts, layoutTypeMeta, activeLayoutId,
+  activeLayoutPositions, activeLayoutName, setActiveLayout,
+  spaceConfigs, activeConfig, editingConfigId, editingConfig,
+  applyPresetTemplate, createNewConfig, activateConfig, duplicateConfig, deleteConfig,
+  startEditing, stopEditing, getDimOption, setDimOption,
+  toggleRoom, toggleFeature, toggleScene, saveDimensionChanges,
+} = useSpaceConfig({
+  recordActivity: (type, detail, id) => { recordActivity(type as any, detail, id) },
+  layoutTemplates,
 })
-
-// ============================================================
-// 数据刷新
-// ============================================================
-function refresh() {
-  spaceConfigs.value = getSpaceConfigs()
-  activeConfig.value = getActiveConfig()
-}
-
-// ============================================================
-// 预设图标映射
-// ============================================================
-// Numeric HTML entities stored in JS strings are escaped by {{ }} interpolation
-// and render literally (e.g. "&#10084;"). Decode to real code points first.
-function decodeNumericEntities(s: string): string {
-  return s.replace(/&#(\d+);/g, (_m, d: string) => String.fromCodePoint(Number(d)))
-}
-
-function presetIcon(icon: string): string {
-  const map: Record<string, string> = {
-    Building2: '&#127963;',
-    Minimize2: '&#9883;',
-    Leaf: '&#127807;',
-    Palette: '&#127912;',
-    BookOpen: '&#128218;',
-    Users: '&#128101;',
-    Compass: '&#129517;',
-    Heart: '&#10084;',
-  }
-  return decodeNumericEntities(map[icon] ?? '&#9672;')
-}
-
-// ============================================================
-// 配置操作
-// ============================================================
-function applyPresetTemplate(presetId: string) {
-  const preset = getPresetById(presetId)
-  if (!preset) return
-  const config = createSpaceConfig({
-    name: preset.name,
-    description: preset.description,
-    presetId: preset.id,
-    dimensions: JSON.parse(JSON.stringify(preset.dimensions)),
-  })
-  setActiveConfigId(config.id)
-  refresh()
-}
-
-function createNewConfig() {
-  const name = prompt('输入配置名称：')
-  if (!name) return
-  const config = createSpaceConfig({ name, description: '', presetId: '', dimensions: [] })
-  setActiveConfigId(config.id)
-  refresh()
-}
-
-function activateConfig(id: string) {
-  setActiveConfigId(id)
-  refresh()
-}
-
-function duplicateConfig(id: string) {
-  duplicateSpaceConfig(id)
-  refresh()
-}
-
-function deleteConfig(id: string) {
-  deleteSpaceConfig(id)
-  if (editingConfigId.value === id) editingConfigId.value = null
-  refresh()
-}
-
-// ============================================================
-// 维度编辑
-// ============================================================
-function startEditing(id: string) {
-  editingConfigId.value = id
-}
-
-function stopEditing() {
-  editingConfigId.value = null
-}
-
-/** 获取指定维度的配置对象 */
-function getDimension(dim: string): DimensionConfig | undefined {
-  if (!editingConfig.value) return undefined
-  return editingConfig.value.dimensions.find(d => d.dimension === dim)
-}
-
-/** 获取维度选项值 */
-function getDimOption(dim: string, key: string, def: any): any {
-  const d = getDimension(dim)
-  if (!d || !d.options) return def
-  return d.options[key] ?? def
-}
-
-/** 设置维度选项值 */
-function setDimOption(dim: string, key: string, value: any) {
-  if (!editingConfig.value) return
-  const cfg = editingConfig.value
-  let d = cfg.dimensions.find(dd => dd.dimension === dim)
-  if (!d) {
-    d = {
-      dimension: dim as any,
-      label: dimLabel(dim),
-      icon: '',
-      options: {},
-    }
-    cfg.dimensions.push(d)
-  }
-  if (!d.options) d.options = {}
-  d.options[key] = value
-}
-
-/** 切换房间 */
-function toggleRoom(roomKey: string) {
-  const rooms: string[] = getDimOption('structure', 'rooms', [])
-  const idx = rooms.indexOf(roomKey)
-  if (idx >= 0) rooms.splice(idx, 1)
-  else rooms.push(roomKey)
-  setDimOption('structure', 'rooms', [...rooms])
-}
-
-/** 切换功能 */
-function toggleFeature(featKey: string) {
-  const enabled: string[] = getDimOption('features', 'enabled', [])
-  const idx = enabled.indexOf(featKey)
-  if (idx >= 0) enabled.splice(idx, 1)
-  else enabled.push(featKey)
-  setDimOption('features', 'enabled', [...enabled])
-}
-
-/** 切换场景 */
-function toggleScene(sceneKey: string) {
-  const presets: string[] = getDimOption('scene', 'presets', [])
-  const idx = presets.indexOf(sceneKey)
-  if (idx >= 0) presets.splice(idx, 1)
-  else presets.push(sceneKey)
-  setDimOption('scene', 'presets', [...presets])
-}
-
-/** 保存维度修改 */
-function saveDimensionChanges() {
-  if (!editingConfig.value) return
-  const cfg = editingConfig.value
-  updateSpaceConfig(cfg.id, {
-    dimensions: JSON.parse(JSON.stringify(cfg.dimensions)),
-  })
-  recordActivity('dimension_edited', `编辑了「${cfg.name}」的维度配置`, cfg.id)
-  stopEditing()
-  refresh()
-}
-
-// ============================================================
-// 标签映射
-// ============================================================
-function dimLabel(dim: string): string {
-  const map: Record<string, string> = {
-    structure: '空间结构', features: '功能特性', interaction: '交互方式',
-    style: '视觉风格', data: '数据管理', permission: '权限配置', scene: '场景预设',
-  }
-  return map[dim] ?? dim
-}
-
-function gestureLabel(v: string): string {
-  const map: Record<string, string> = { minimal: '最少', essential: '核心', full: '完整' }
-  return map[v] ?? v
-}
-
-function themeLabel(v: string): string {
-  return v === 'dark' ? '暗色' : '亮色'
-}
-
-function syncLabel(v: string): string {
-  return v === 'full' ? '全量同步' : '本地存储'
-}
-
-function sceneLabel(v: string): string {
-  const map: Record<string, string> = {
-    default: '默认', focus: '专注', relax: '放松', night: '夜间',
-    creative: '创意', study: '学习', social: '社交', heal: '疗愈',
-  }
-  return map[v] ?? v
-}
 </script>
+
+
+
+
+
 
 <style scoped>
 .sc {

@@ -294,13 +294,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAdvisor } from '../resonance/bridges/advisor'
+import { ref, computed, onMounted } from 'vue'
 import { navigateToRoom } from '../composables/useRoomNavigation'
-import { storage } from '../engine/storage'
-import type { AdvisorProfile, AdvisorRole, AdvisorPersonality, AdvisorCarrier } from '../types'
-import { advisorCarrierStageOf, carrierGlyph, carrierIsImage } from '../types'
+import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useAdvisor } from '../resonance/bridges/advisor'
+import type { AdvisorProfile } from '../types'
+import { advisorCarrierStageOf, carrierIsImage } from '../types'
+import { useAdvisorCommand } from '../modules/advisor/use-advisor-command'
+import { useAdvisorCrud } from '../modules/advisor/use-advisor-crud'
+import { useAdvisorNotes } from '../modules/advisor/use-advisor-notes'
+import { ROLE_OPTIONS, PERSONALITY_OPTIONS, COLORS } from '../modules/advisor/advisor-meta'
 import AdvisorScheduler from '../components/AdvisorScheduler.vue'
 import DialogueSessionList from '../components/DialogueSessionList.vue'
 import CoordinatorSettingsPanel from '../components/CoordinatorSettingsPanel.vue'
@@ -321,352 +325,38 @@ import NoteSticky from '../components/NoteSticky.vue'
 import FabButton from '../components/FabButton.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
-import { useCommandExecutor } from '../modules/advisor/commandExecutor'
-import { detectStrategy } from '../modules/dispatch'
-import type { DispatchStrategy } from '../modules/dispatch'
-import { getNoteStore } from '../modules/note'
-import { useNoteEditor } from '../modules/note/useNoteEditor'
-import type { StickyNote } from '../modules/note/types'
-import { useViewEntrance } from '../composables/useViewEntrance'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
 const { entranceRef, entranceClass } = useViewEntrance()
-const $router = useRouter()
-
-// ---- 调令系统（幕僚管家闭环）：下达 → 派单 → 任务中 → 完成光点 → 真办事 ----
-const commandText = ref('')
-const commandTasksReversed = computed(() => [...(advisor.commandTasks ?? [])].reverse())
-const executor = useCommandExecutor()
-function sendCommand() {
-  const text = commandText.value.trim()
-  if (!text) return
-  const task = advisor.issueCommand(text)
-  commandText.value = ''
-  if (!task) return
-  // 调令要真办事，不能只汇报：
-  // navigate 类（如「打开殿堂设置」）下达即跳转，不等完成光点
-  if (task.targetRoute) {
-    $router.push(task.targetRoute)
-    return
-  }
-  // action 类：真正触发对应能力（开启专注 / 写笔记 / 跳锚点庭院 / 跳情绪花房）
-  executor.runAction(task)
-}
-
-// ---- 执行策略判定（dispatch·detectStrategy 独有维度，INCR-360） ----
-const activeAdvisorIds = computed(() =>
-  advisors.value.filter(a => a.state !== 'slumber').map(a => a.id),
-)
-const strategyPreview = computed<DispatchStrategy>(() =>
-  detectStrategy(commandText.value, activeAdvisorIds.value),
-)
-const STRATEGY_NAME: Record<DispatchStrategy, string> = {
-  single: '单一',
-  parallel: '并行',
-  serial: '串行',
-}
-function strategyName(s: DispatchStrategy): string {
-  return STRATEGY_NAME[s] ?? s
-}
-const strategyReason = computed(() => {
-  const s = strategyPreview.value
-  const count = activeAdvisorIds.value.length
-  if (s === 'serial') return '检测到先后依赖词（先/再/然后/随后/接着），按序推进'
-  if (s === 'single') return count <= 1 ? '单幕僚直接执行' : '调令整体交予单一幕僚'
-  return `多幕僚并行，${count} 位在位幕僚协同收集`
-})
 
 // ---- 统一到真实 advisor 档案层（含 6 固定预设）；与幕僚坞共享同一批幕僚 ----
 const advisor = useAdvisor()
 const advisors = computed<AdvisorProfile[]>(() => advisor.advisors)
-
-const maxAdvisors = 5
-const isPreset = (id: string) => id.startsWith('preset-')
-const userAdvisors = computed(() => advisors.value.filter(a => !isPreset(a.id)))
-
-// ---- 与幕僚对话：卡片点击选中幕僚；未显式选中时回退到第一位幕僚 ----
-const chatAdvisorId = ref('')
-function chatWithSelectedAdvisor() {
-  const id = chatAdvisorId.value || advisors.value[0]?.id
-  if (!id) return
-  $router.push({ name: 'advisor-chat', params: { id } })
-}
-
-// ---- 一次性迁移：旧表单层 hf:advisors → 真实档案层（保留用户已创建的幕僚） ----
-const LEGACY_ADVISORS_KEY = 'hf:advisors'
-interface LegacyAdvisor {
-  id: string
-  name: string
-  role?: string
-  personality?: string
-  icon?: string
-  color?: string
-  rhythm?: string
-  scene?: string
-  dormant?: boolean
-  createdAt?: string
-}
-const PERSONALITY_FROM_CN: Record<string, AdvisorPersonality> = {
-  '沉稳': 'steady',
-  '活泼': 'lively',
-  '严谨': 'rigorous',
-  '直觉': 'intuitive',
-  '关怀': 'caring',
-}
-function migrateLegacyAdvisors() {
-  const legacy = storage.getKV<LegacyAdvisor[]>(LEGACY_ADVISORS_KEY, [])
-  if (!legacy.length) return
-  for (const f of legacy) {
-    if (advisor.advisors.some(a => a.id === f.id)) continue
-    advisor.addAdvisorProfile({
-      id: f.id,
-      name: f.name || '无名幕僚',
-      role: (f.role as AdvisorRole) || 'guardian',
-      personality: PERSONALITY_FROM_CN[f.personality ?? ''] ?? 'steady',
-      state: f.dormant ? 'slumber' : 'awake',
-      affinity: 0,
-      level: 1,
-      totalInteractions: 0,
-      createdAt: f.createdAt || new Date().toISOString(),
-      lastActiveAt: null,
-      unlocked: true,
-      customColorScheme: f.color
-        ? { primary: f.color, secondary: f.color, aura: f.color, text: '#ffffff' }
-        : undefined,
-      carrier: { kind: 'official-geometry', geometry: 'orb' },
-    })
-  }
-  storage.setKV(LEGACY_ADVISORS_KEY, [])
-}
-
-onMounted(migrateLegacyAdvisors)
-
-// ---- 展示映射 ----
-const ROLE_OPTIONS: { value: AdvisorRole; label: string }[] = [
-  { value: 'guardian', label: '陪伴型' },
-  { value: 'scholar', label: '研究型' },
-  { value: 'craftsman', label: '工作型' },
-  { value: 'hermit', label: '生活型' },
-]
-const PERSONALITY_OPTIONS: { value: AdvisorPersonality; label: string }[] = [
-  { value: 'steady', label: '沉稳' },
-  { value: 'lively', label: '活泼' },
-  { value: 'rigorous', label: '严谨' },
-  { value: 'intuitive', label: '直觉' },
-  { value: 'caring', label: '关怀' },
-]
-const COLORS = ['#f0c040', '#a07c8c', '#8a9a7a', '#d98c7a', '#6b9fc4', '#5ab8a0']
-
-function roleLabel(r: AdvisorRole): string {
-  return ROLE_OPTIONS.find(o => o.value === r)?.label ?? r
-}
-function personalityLabel(p: AdvisorPersonality): string {
-  return PERSONALITY_OPTIONS.find(o => o.value === p)?.label ?? p
-}
-function glyphOf(a: AdvisorProfile): string {
-  // 载体有官方几何 → 字形；用户图片 → 占位（模板改用 <img>）；无载体 → 回退星形
-  // 按幕僚当前生命阶段解析对应形态（蓝图16:585 生命周期）
-  return carrierGlyph(a.carrier, advisorCarrierStageOf(a)) ?? '✦'
-}
-
-// ---- 好感度等级（真实档案层，统一后有效） ----
-const AFFINITY_BG = [
-  'rgba(120,120,120,0.2)',
-  'rgba(160,160,160,0.2)',
-  'rgba(140,120,200,0.2)',
-  'rgba(120,100,220,0.25)',
-  'rgba(200,160,80,0.25)',
-  'rgba(220,180,60,0.3)',
-]
-const AFFINITY_TEXT = [
-  'rgba(255,255,255,0.78)',
-  'rgba(255,255,255,0.84)',
-  'rgba(255,255,255,0.9)',
-  'rgba(200,180,255,0.85)',
-  'rgba(255,220,120,0.9)',
-  'rgba(255,200,80,1)',
-]
-function affinityTierLabel(id: string): string {
-  return advisor.getAffinityTier(id)?.title ?? '--'
-}
-function affinityTierStyle(id: string): Record<string, string> {
-  const tier = advisor.getAffinityTier(id)
-  const idx = tier?.index ?? 0
-  return { background: AFFINITY_BG[idx] ?? AFFINITY_BG[0], '--a-affinity-tier-src': AFFINITY_TEXT[idx] ?? AFFINITY_TEXT[0] }
-}
-
-// ---- 创建 / 编辑 / 沉睡 / 删除（全部走真实档案层） ----
 const showModal = ref(false)
-const editing = ref(false)
-const editingId = ref('')
-const form = reactive<{
-  name: string
-  role: AdvisorRole
-  personality: AdvisorPersonality
-  carrier: AdvisorCarrier | undefined
-  color: string
-  derivedFrom: string
-}>({
-  name: '',
-  role: 'guardian',
-  personality: 'steady',
-  carrier: undefined,
-  color: '',
-  derivedFrom: '',
-})
+const chatAdvisorId = ref('')
 
-function openCreate() {
-  editing.value = false
-  editingId.value = ''
-  form.name = ''
-  form.role = 'guardian'
-  form.personality = 'steady'
-  form.carrier = undefined
-  form.color = ''
-  form.derivedFrom = ''
-  showModal.value = true
-}
+const command = useAdvisorCommand({ advisor, advisors })
+const {
+  commandText, commandTasksReversed, sendCommand,
+  strategyPreview, strategyName, strategyReason,
+} = command
+const crud = useAdvisorCrud({ advisor, advisors, showModal, chatAdvisorId })
+const {
+  maxAdvisors, isPreset, userAdvisors, chatWithSelectedAdvisor,
+  roleLabel, personalityLabel, glyphOf, affinityTierLabel, affinityTierStyle,
+  form, editing, openCreate, deriveFromPreset, presetName, editAdvisor,
+  saveAdvisor, toggleDormant, removeAdvisor,
+} = crud
+const notes = useAdvisorNotes()
+const {
+  noteEditor, noteQuery, noteList, asSticky, isNoteSticky, noteColor,
+  noteToggleSticky, noteDelete, noteFmt, stickyLayer, floatingStickyNotes, stickyCount,
+  onStickyPosition, onStickyMode, onStickyEdit, onStickyPin,
+} = notes
 
-/** 基于某固定预设派生自定义幕僚：克隆其角色/性格/载体/色系/职责到表单，
- *  标 derivedFrom = 预设 id；保存时以非 preset- 前缀新 id 存入自定义层，
- *  绝不覆盖 6 固定预设（ensureDefaultAdvisors 幂等注入不受影响）。 */
-function deriveFromPreset(preset: AdvisorProfile) {
-  editing.value = false
-  editingId.value = ''
-  form.name = `${preset.name}的变体`
-  form.role = preset.role
-  form.personality = preset.personality
-  form.carrier = preset.carrier ? (JSON.parse(JSON.stringify(preset.carrier)) as AdvisorCarrier) : undefined
-  form.color = preset.customColorScheme?.primary ?? ''
-  form.derivedFrom = preset.id
-  showModal.value = true
-}
-
-/** 由预设 id 反查中文名（用于派生体「源自 X」展示） */
-function presetName(presetId: string): string {
-  return advisor.advisors.find(a => a.id === presetId)?.name ?? '预设'
-}
-function editAdvisor(a: AdvisorProfile) {
-  editing.value = true
-  editingId.value = a.id
-  chatAdvisorId.value = a.id
-  form.name = a.name
-  form.role = a.role
-  form.personality = a.personality
-  // 深拷贝，避免编辑中途影响真实档案
-  form.carrier = a.carrier ? (JSON.parse(JSON.stringify(a.carrier)) as AdvisorCarrier) : undefined
-  form.color = a.customColorScheme?.primary ?? ''
-  showModal.value = true
-}
-function saveAdvisor() {
-  if (!form.name.trim()) return
-  const colorScheme = form.color
-    ? { primary: form.color, secondary: form.color, aura: form.color, text: '#ffffff' }
-    : undefined
-  if (editing.value) {
-    advisor.updateAdvisorProfile(editingId.value, {
-      name: form.name.trim(),
-      role: form.role,
-      personality: form.personality,
-      carrier: form.carrier,
-      customColorScheme: colorScheme,
-    })
-  } else {
-    advisor.addAdvisorProfile({
-      id: `adv${Date.now()}`,
-      name: form.name.trim(),
-      role: form.role,
-      personality: form.personality,
-      state: 'awake',
-      affinity: 0,
-      level: 1,
-      totalInteractions: 0,
-      createdAt: new Date().toISOString(),
-      lastActiveAt: null,
-      unlocked: true,
-      customColorScheme: colorScheme,
-      carrier: form.carrier,
-      // 派生体溯源：标注入来源预设 id；空白创建时 derivedFrom 为空串 → undefined
-      derivedFrom: form.derivedFrom || undefined,
-    })
-  }
-  showModal.value = false
-}
-
-// Esc 关闭契约：幕僚编辑浮层（Esc = 放弃未保存草稿）
 useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
-
-function toggleDormant(id: string) {
-  const a = advisor.advisors.find(x => x.id === id)
-  if (!a) return
-  advisor.updateAdvisorProfile(id, { state: a.state === 'slumber' ? 'awake' : 'slumber' })
-}
-function removeAdvisor(id: string) {
-  // 固定预设不可删，仅用户自建可删（避免误删 6 类固定幕僚）
-  if (isPreset(id)) return
-  advisor.removeAdvisorProfile(id)
-}
-
-// ---- 笔记（并入幕僚阁：内联列表 + 复用全局编辑器，原独立 FAB 已删） ----
-const noteStore = getNoteStore()
-const noteEditor = useNoteEditor()
-const noteQuery = ref('')
-
-const noteList = computed(() => {
-  const all = noteStore.allNotes.value
-  if (!noteQuery.value.trim()) return all.slice(0, 20)
-  const q = noteQuery.value.toLowerCase()
-  return all
-    .filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q))
-    .slice(0, 20)
-})
-
-/** 每篇笔记都有对应的便签扩展状态（create 时同步写入），取之喂给编辑器 */
-function asSticky(n: { id: string }): StickyNote {
-  return noteStore.getStickyById(n.id) as StickyNote
-}
-
-function isNoteSticky(id: string): boolean {
-  const s = noteStore.getStickyById(id)
-  return !!s && (s.displayMode === 'sticky' || s.displayMode === 'minimized')
-}
-
-function noteColor(id: string): string {
-  return noteStore.getStickyById(id)?.color ?? 'cccccc'
-}
-
-function noteToggleSticky(id: string) {
-  if (isNoteSticky(id)) noteStore.moveToBoard(id)
-  else noteStore.moveToSticky(id)
-}
-
-function noteDelete(id: string) {
-  noteStore.hardRemove(id)
-}
-
-function noteFmt(iso: string): string {
-  const d = new Date(iso)
-  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-}
-
-// ---- 浮层便签（NoteSticky 真接入）：allStickyNotes 由 note 引擎维护，事件在此回写 store ----
-const stickyLayer = ref(true)
-const floatingStickyNotes = computed(() => noteStore.allStickyNotes.value)
-const stickyCount = computed(() => floatingStickyNotes.value.length)
-
-function onStickyPosition(id: string, x: number, y: number) {
-  noteStore.updateStickyPosition(id, x, y)
-}
-function onStickyMode(id: string, mode: 'sticky' | 'minimized') {
-  noteStore.updateStickyMode(id, mode)
-}
-function onStickyEdit(note: StickyNote) {
-  noteEditor.openEdit(note)
-}
-function onStickyPin(id: string) {
-  noteStore.togglePin(id)
-}
+onMounted(() => crud.migrateLegacyAdvisors())
 </script>
+
 
 <style scoped>
 /* =========================================================

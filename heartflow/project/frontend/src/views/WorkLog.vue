@@ -451,13 +451,12 @@
 <script setup lang="ts">
 import RoomGlyph from '../components/RoomGlyph.vue'
 import RoomLayout from '../components/RoomLayout.vue'
-import { ref, computed, onMounted } from 'vue'
-import { getLocalDateKey, getLocalMonthKey } from '../utils/time'
+import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { storage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useWorklogAnalytics, useWorkLog } from '../modules/worklog'
-import type { WorkShift } from '../modules/worklog'
+import { useWorkLog } from '../modules/worklog'
+import { useShiftOperations } from '../modules/worklog/use-shift-operations'
+import { useShiftAnalytics } from '../modules/worklog/use-shift-analytics'
 import WorklogExportPanel from '../components/WorklogExportPanel.vue'
 import WorklogRewardPanel from '../components/WorklogRewardPanel.vue'
 import ProductivityPanel from '../components/ProductivityPanel.vue'
@@ -468,322 +467,36 @@ import ClepsydraPanel from '../components/ClepsydraPanel.vue'
 import TimeBlockPanel from '../components/TimeBlockPanel.vue'
 import TimeLogPanel from '../components/TimeLogPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useClepsydra, workRhythmPerception } from '../modules/clepsydra'
 
 const { entranceRef, entranceClass } = useViewEntrance()
-
-// ---- 呈现式工作节律（INCR-567：#13 任务熵 / #19 任务切换损耗）----
-// 数据源：更漏光仪工作记录（WorkRecord.category 五分类 + 时长）。只呈现不评判。
-const clep = useClepsydra()
-const rhythm = computed(() => workRhythmPerception(clep.records.value))
-const hasRhythmData = computed(() => rhythm.value.entropy.recordCount > 0)
-const pct = (v: number): number => Math.round(v * 100)
-const entropyBits = computed(() => rhythm.value.entropy.entropy)
-const entropyMaxBits = computed(() => rhythm.value.entropy.maxEntropy)
-const entropyPct = computed(() => pct(rhythm.value.entropy.normalized))
-const switchRatePct = computed(() => pct(rhythm.value.switch.switchRate))
-
-// ---- 工作日志分析模块集成 ----
-const worklogAnalytics = useWorklogAnalytics()
-
-const analyticsSummary = computed(() => {
-  const a = worklogAnalytics.analytics.value
-  return {
-    totalEntries: a.totalEntries,
-    weeklyEntries: a.weeklyEntries,
-    monthlyEntries: a.monthlyEntries,
-    streak: a.streak,
-    bestStreak: a.bestStreak,
-    avgContentLength: a.avgContentLength,
-  }
-})
-
-type Shift = WorkShift
-
-// ---- 班次 / 时薪（下沉到 useWorkLog 数据层） ----
 const { shifts, hourlyRate, load, save, saveHourlyRate } = useWorkLog()
 onMounted(load)
+const pct = (v: number): number => Math.round(v * 100)
 
-// ⚠️ 新增班次的默认日期按本地日历日（与 <input type=date> 同口径）
-const todayStr = getLocalDateKey()
-const form = ref({ type: 'regular' as Shift['type'], date: todayStr, start: '09:00', end: '18:00', note: '' })
-const formError = ref('')
-const loadMoreCount = ref(15)
+const ops = useShiftOperations({ shifts, save, saveHourlyRate, hourlyRate })
+const {
+  form, formError, loadMoreCount, calcHours, formValid, addShift, removeShift,
+  filter, filterTypes, hasActiveFilter, clearFilter, filteredShifts, paginatedShifts,
+  hasMore, estMonthly, statsOverview, editingId, editForm, startEdit, saveEdit, cancelEdit, typeLabel,
+} = ops
+const analytics = useShiftAnalytics({ shifts })
+const {
+  rhythm, hasRhythmData, entropyBits, entropyMaxBits, entropyPct, switchRatePct,
+  analyticsSummary, dailyHours30, maxDailyHours, avgHours30, typeStats,
+  monthlySummary, monthlyRings, shiftSundialPoints, weeklyBreath, crossRoomStats,
+} = analytics
 
-function calcHours(start: string, end: string): number {
-  const [sh, sm] = start.split(':').map(Number)
-  const [eh, em] = end.split(':').map(Number)
-  let h = eh - sh + (em - sm) / 60
-  if (h <= 0) h += 24 // 跨天（夜班）
-  return Math.round(h * 10) / 10
-}
-
-const formValid = computed(() => {
-  if (!form.value.date) return false
-  if (!form.value.start || !form.value.end) return false
-  const h = calcHours(form.value.start, form.value.end)
-  return h > 0 && h <= 24
-})
-
-function addShift() {
-  formError.value = ''
-  const hours = calcHours(form.value.start, form.value.end)
-  if (hours <= 0) { formError.value = '结束时间必须晚于开始时间'; return }
-  if (hours > 24) { formError.value = '单次班次不能超过 24 小时'; return }
-  shifts.value.unshift({ id: `shift_${Date.now()}`, type: form.value.type, date: form.value.date, start: form.value.start, end: form.value.end, hours, note: form.value.note || undefined })
-  save(shifts.value)
-  saveHourlyRate()
-  form.value.note = ''
-}
-
-function removeShift(id: string) { shifts.value = shifts.value.filter(s => s.id !== id); save(shifts.value) }
-
-// 搜索筛选
-const filter = ref({ dateFrom: '', dateTo: '', type: 'all' as 'all' | Shift['type'] })
-const filterTypes: { value: 'all' | 'regular' | 'night' | 'overtime'; label: string }[] = [
-  { value: 'all', label: '全部' },
-  { value: 'regular', label: '常规' },
-  { value: 'night', label: '夜班' },
-  { value: 'overtime', label: '加班' },
-]
-
-const hasActiveFilter = computed(() => filter.value.dateFrom !== '' || filter.value.dateTo !== '' || filter.value.type !== 'all')
-
-function clearFilter() {
-  filter.value = { dateFrom: '', dateTo: '', type: 'all' }
-}
-
-const filteredShifts = computed(() => {
-  let result = shifts.value
-  if (filter.value.dateFrom) result = result.filter(s => s.date >= filter.value.dateFrom)
-  if (filter.value.dateTo) result = result.filter(s => s.date <= filter.value.dateTo)
-  if (filter.value.type !== 'all') result = result.filter(s => s.type === filter.value.type)
-  return result
-})
-
-const paginatedShifts = computed(() => filteredShifts.value.slice(0, loadMoreCount.value))
-const hasMore = computed(() => filteredShifts.value.length > loadMoreCount.value)
-
-const estMonthly = computed(() => {
-  const totalH = filteredShifts.value.slice(0, 30).reduce((s, shift) => {
-    const rate = shift.type === 'overtime' ? 1.5 : shift.type === 'night' ? 1.3 : 1
-    return s + shift.hours * rate * hourlyRate.value
-  }, 0)
-  return Math.round(totalH)
-})
-
-// 统计概览
-const statsOverview = computed(() => {
-  const totalShifts = shifts.value.length
-  const totalHours = Math.round(shifts.value.reduce((s, x) => s + x.hours, 0) * 10) / 10
-  const now = new Date()
-  const curMonth = getLocalMonthKey(now)
-  // ⚠️ 双侧同基：s.date 是本地日键，取其本地月键做等值比较（startsWith 前缀匹配已废）
-  const monthShifts = shifts.value.filter(s => getLocalMonthKey(s.date) === curMonth)
-  const monthHours = Math.round(monthShifts.reduce((s, x) => s + x.hours, 0) * 10) / 10
-  const daysWithRecords = new Set(monthShifts.map(s => s.date)).size
-  const avgDaily = daysWithRecords > 0 ? Math.round((monthHours / daysWithRecords) * 10) / 10 : 0
-  return { totalShifts, totalHours, monthHours, avgDaily }
-})
-
-// 近 30 日工时分布
-const dailyHours30 = computed(() => {
-  const now = new Date()
-  const map: Record<string, number> = {}
-  for (const s of shifts.value) {
-    map[s.date] = (map[s.date] || 0) + s.hours
-  }
-  const days: { date: string; hours: number; dayLabel: string; isToday: boolean }[] = []
-  for (let i = 29; i >= 0; i--) {
-    const d = new Date(now)
-    d.setDate(d.getDate() - i)
-    // ⚠️ 分桶键须与 map 的键（s.date，本地日键）同基，故用本地日历日
-    const dateStr = getLocalDateKey(d)
-    const hours = map[dateStr] || 0
-    days.push({
-      date: dateStr,
-      hours: Math.round(hours * 10) / 10,
-      dayLabel: String(d.getDate()),
-      isToday: i === 0,
-    })
-  }
-  return days
-})
-
-const maxDailyHours = computed(() => Math.max(...dailyHours30.value.map(d => d.hours), 1))
-const avgHours30 = computed(() => {
-  const total = dailyHours30.value.reduce((s, d) => s + d.hours, 0)
-  return Math.round((total / 30) * 10) / 10
-})
-
-// 班次类型分析
-const typeStats = computed(() => {
-  const typeMap: Record<string, { count: number; label: string; color: string }> = {
-    regular: { count: 0, label: '常规班次', color: '#6b9fc4' },
-    night: { count: 0, label: '夜班', color: '#a07c8c' },
-    overtime: { count: 0, label: '加班', color: '#ef4444' },
-  }
-  for (const s of shifts.value) {
-    if (typeMap[s.type]) typeMap[s.type].count++
-  }
-  const total = shifts.value.length
-  return Object.entries(typeMap).map(([type, info]) => ({
-    type,
-    ...info,
-    percent: total > 0 ? Math.round((info.count / total) * 100) : 0,
-  }))
-})
-
-// 编辑模式
-const editingId = ref<string | null>(null)
-const editForm = ref({ type: 'regular' as Shift['type'], date: '', start: '', end: '' })
-
-function startEdit(shift: Shift) {
-  editingId.value = shift.id
-  editForm.value = { type: shift.type, date: shift.date, start: shift.start, end: shift.end }
-}
-
-function saveEdit(id: string) {
-  const idx = shifts.value.findIndex(s => s.id === id)
-  if (idx === -1) return
-  const hours = calcHours(editForm.value.start, editForm.value.end)
-  shifts.value[idx] = { ...shifts.value[idx], type: editForm.value.type, date: editForm.value.date, start: editForm.value.start, end: editForm.value.end, hours }
-  save(shifts.value)
-  editingId.value = null
-}
-
-function cancelEdit() { editingId.value = null }
-
-// 月度汇总
-const monthlySummary = computed(() => {
-  const map: Record<string, { totalHours: number; count: number }> = {}
-  for (const s of shifts.value) {
-    const m = getLocalMonthKey(s.date)
-    if (!map[m]) map[m] = { totalHours: 0, count: 0 }
-    map[m].totalHours += s.hours
-    map[m].count++
-  }
-  return Object.entries(map)
-    .sort((a, b) => b[0].localeCompare(a[0]))
-    .map(([month, data]) => ({
-      month,
-      totalHours: Math.round(data.totalHours * 10) / 10,
-      count: data.count,
-      avgDuration: Math.round((data.totalHours / data.count) * 10) / 10,
-    }))
-})
-
-// 月度工时统计（年轮用）
-const monthlyRings = computed(() => {
-  const map: Record<string, { regular: number; night: number; overtime: number }> = {}
-  for (const s of shifts.value) {
-    const m = getLocalMonthKey(s.date)
-    if (!map[m]) map[m] = { regular: 0, night: 0, overtime: 0 }
-    map[m][s.type] += s.hours
-  }
-  return Object.entries(map).sort().slice(-6).map(([month, d]) => {
-    const total = d.regular + d.night + d.overtime
-    const nightRatio = d.night / Math.max(total, 1)
-    const hue = 40 - nightRatio * 30
-    return {
-      month: month.slice(5),
-      hours: Math.round(total),
-      color: `hsl(${hue}, 60%, ${50 + Math.min(total / 200, 30)}%)`,
-    }
-  })
-})
-
-function typeLabel(t: Shift['type']): string {
-  return t === 'regular' ? '🔵 常规' : t === 'night' ? '🌙 夜班' : '🔴 加班'
-}
-
-// ===== 光仪编织 (Sundial Weaving) =====
-const shiftSundialPoints = computed(() => {
-  const sorted = [...shifts.value].sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start))
-  const maxHours = Math.max(...sorted.map(s => s.hours), 1)
-  const centerX = 120, centerY = 120, radius = 90
-  const colorMap: Record<string, string> = { regular: '#d4a574', night: '#b8865a', overtime: '#e8a040' }
-  return sorted.map((s, i) => {
-    const angle = (i / Math.max(sorted.length, 1)) * Math.PI * 2 - Math.PI / 2
-    const r = 3 + (s.hours / maxHours) * 8
-    return {
-      x: centerX + Math.cos(angle) * radius,
-      y: centerY + Math.sin(angle) * radius,
-      r: Math.round(r * 10) / 10,
-      color: colorMap[s.type] || '#d4a574',
-    }
-  })
-})
-
-// ===== 周度呼吸 (Weekly Breath) =====
-const weeklyBreath = computed(() => {
-  const now = new Date()
-  const weeks: { label: string; shortLabel: string; hours: number }[] = []
-  for (let i = 7; i >= 0; i--) {
-    const weekStart = new Date(now)
-    weekStart.setDate(weekStart.getDate() - weekStart.getDay() - i * 7)
-    const weekEnd = new Date(weekStart)
-    weekEnd.setDate(weekEnd.getDate() + 6)
-    // ⚠️ 周范围边界须与 s.date（本地日键）同基，否则跨月周会整周落空
-    const startStr = getLocalDateKey(weekStart)
-    const endStr = getLocalDateKey(weekEnd)
-    let hours = 0
-    for (const s of shifts.value) {
-      if (s.date >= startStr && s.date <= endStr) {
-        hours += s.hours
-      }
-    }
-    const label = `${weekStart.getMonth() + 1}/${weekStart.getDate()}`
-    weeks.push({
-      label: `${weekStart.getMonth() + 1}/${weekStart.getDate()} - ${weekEnd.getMonth() + 1}/${weekEnd.getDate()}`,
-      shortLabel: label,
-      hours: Math.round(hours * 10) / 10,
-    })
-  }
-  const maxHours = Math.max(...weeks.map(w => w.hours), 1)
-  return weeks.map(w => ({
-    ...w,
-    percent: Math.round((w.hours / maxHours) * 100),
-    ratio: w.hours / maxHours,
-  }))
-})
-
-// ===== 跨房间联动 (Cross-Room Linkage) =====
 const router = useRouter()
-
-const crossRoomStats = computed(() => {
-  const scars = storage.getKV<any[]>('heartflow:scars', [])
-  const rewards = storage.getKV<any[]>('heartflow:rewards', [])
-  const craftWorks = storage.getKV<any[]>('heartflow:craft-works', [])
-  const careerContacts = storage.getKV<any[]>('heartflow:career-contacts', [])
-  const bagItems = storage.getKV<any[]>('heartflow:bag-items', [])
-  const restRecords = storage.getKV<any[]>('heartflow:rest-records', [])
-
-  const monthTotal = rewards.reduce((sum, r) => sum + (r.amount || 0), 0)
-
-  return [
-    { key: 'scar', icon: '🩸', name: '工痕', label: '工痕印记', value: scars.length },
-    { key: 'reward', icon: '💰', name: '劳酬', label: '本月收入', value: `¥${monthTotal}` },
-    { key: 'craft', icon: '🔨', name: '匠庐', label: '作品数', value: craftWorks.length },
-    { key: 'career', icon: '📇', name: '业脉', label: '联系人', value: careerContacts.length },
-    { key: 'bag', icon: '🎒', name: '行囊', label: '物品数', value: bagItems.length },
-    { key: 'rest', icon: '🛌', name: '息壤', label: '休息天数', value: restRecords.length },
-  ]
-})
-
 function navigateToRoom(key: string) {
   const routeMap: Record<string, string> = {
-    scar: '/scar',
-    reward: '/reward',
-    craft: '/craft',
-    career: '/career',
-    bag: '/bag',
-    rest: '/rest',
+    scar: '/scar', reward: '/reward', craft: '/craft', career: '/career', bag: '/bag', rest: '/rest',
   }
   const path = routeMap[key]
   if (path) router.push(path)
 }
 </script>
+
+
 
 <style scoped>
 /* ===== 容器 ===== */

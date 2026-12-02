@@ -2,306 +2,41 @@
 import RoomGlyph from './RoomGlyph.vue'
 /**
  * 外观定制 · 设计令牌面板
- * ------------------------------------------------------------
  * 宪法第二条「超级自定义」：规则 / 界面 / 交互均可由用户自定义。
- * 本面板把「房间 UI 尺寸」从各房间的硬编码里抽出来，收敛为一套令牌刻度，
- * 并提供三层作用域：
- *   ① 全局   —— 所有房间共用
- *   ② 分组   —— 「这几个房间用这套、那几个房间用那套」
- *   ③ 房间   —— 每间房间各自不同
- * 覆盖优先级：全局 → 分组 → 房间。
- *
- * 全部数据仅存本机（storage.setKV），不联网、不上传（宪法第一条）。
+ * 三层作用域：全局 → 分组 → 房间；全部数据仅存本机（宪法第一条）。
  */
 import { ref, computed } from 'vue'
-import { showToast } from '../modules/toast'
 import { useDesignTokensStore } from '../stores/designTokens'
 import { getAllRooms } from '../engine/room-graph'
 import { useAppearance } from '../modules/customization/useAppearance'
+import { TOKEN_GROUP_LABELS } from '../modules/design-tokens/schema'
 import {
-  TOKEN_DEFS,
-  TOKEN_GROUP_LABELS,
-  type TokenGroup,
-} from '../modules/design-tokens/schema'
+  radiusPresets, enterPresets, speedPresets,
+} from '../modules/design-tokens/presets'
+import { useTokenOperations } from '../modules/design-tokens/use-token-operations'
 
 const store = useDesignTokensStore()
-const { animateSpeedPreset, setAnimateSpeedPreset } = useAppearance()
+const { animateSpeedPreset } = useAppearance()
 
-/** 分组维度：全局 / 分组 / 房间 */
 type Scope = 'global' | 'group' | 'room'
 const scope = ref<Scope>('global')
-
-/** 当前选中的分组 id / 房间 id */
 const activeGroupId = ref<string>('')
 const activeRoomId = ref<string>('')
 
-/** 全部房间（用于分组成员与房间覆盖的选择） */
 const allRooms = computed(() => getAllRooms())
 const roomOptions = computed(() =>
-  allRooms.value.map((r) => ({ id: r.id, name: r.name, icon: r.icon, group: r.group })),
+  allRooms.value.map(r => ({ id: r.id, name: r.name, icon: r.icon, group: r.group })),
 )
 
-/** 按令牌家族分组，便于分区展示 */
-const groupedDefs = computed(() => {
-  const map = new Map<TokenGroup, typeof TOKEN_DEFS>()
-  for (const d of TOKEN_DEFS) {
-    if (!map.has(d.group)) map.set(d.group, [])
-    map.get(d.group)!.push(d)
-  }
-  return [...map.entries()]
-})
-
-/** 当前作用域下各令牌的「生效值」与「是否被覆盖」 */
-interface SlotState {
-  /** 生效值（px） */
-  value: number
-  /** 是否存在覆盖（该作用域显式设置过） */
-  overridden: boolean
-  /** 继承来源描述 */
-  origin: string
-}
-
-function slotsFor(s: Scope): Record<string, SlotState> {
-  const out: Record<string, SlotState> = {}
-
-  if (s === 'global') {
-    for (const d of TOKEN_DEFS) {
-      const v = store.global[d.varName] ?? d.default
-      out[d.varName] = {
-        value: v,
-        overridden: v !== d.default,
-        origin: v !== d.default ? '已自定义' : '推荐刻度',
-      }
-    }
-    return out
-  }
-
-  if (s === 'group') {
-    const g = store.groups.find((x) => x.id === activeGroupId.value)
-    for (const d of TOKEN_DEFS) {
-      const ov = g?.overrides?.[d.varName]
-      const has = typeof ov === 'number'
-      out[d.varName] = {
-        value: has ? ov : (store.global[d.varName] ?? d.default),
-        overridden: has,
-        origin: has ? '本组自定义' : '继承全局',
-      }
-    }
-    return out
-  }
-
-  // room
-  const roomOv = store.rooms[activeRoomId.value]
-  const gid = store.groupIdsOfRoom(activeRoomId.value)[0]
-  const g = gid ? store.groups.find((x) => x.id === gid) : undefined
-  for (const d of TOKEN_DEFS) {
-    const ov = roomOv?.[d.varName]
-    const has = typeof ov === 'number'
-    let origin = '继承全局'
-    if (!has && g?.overrides?.[d.varName] !== undefined) origin = '继承分组'
-    out[d.varName] = {
-      value: has ? ov : (g?.overrides?.[d.varName] ?? store.global[d.varName] ?? d.default),
-      overridden: has,
-      origin: has ? '本房间自定义' : origin,
-    }
-  }
-  return out
-}
-
-const slots = computed(() => slotsFor(scope.value))
-
-/** 令牌输入（数字） */
-function onTokenInput(varName: string, raw: string): void {
-  const n = Math.round(Number(raw))
-  if (!Number.isFinite(n) || n < 0) return
-  if (scope.value === 'global') {
-    store.setGlobalToken(varName, n)
-  } else if (scope.value === 'group') {
-    if (!activeGroupId.value) return
-    store.setGroupToken(activeGroupId.value, varName, n)
-  } else {
-    if (!activeRoomId.value) return
-    store.setRoomToken(activeRoomId.value, varName, n)
-  }
-}
-
-/** 清除当前作用域的某个覆盖（回落继承） */
-function onClearToken(varName: string): void {
-  if (scope.value === 'group') {
-    if (!activeGroupId.value) return
-    store.clearGroupToken(activeGroupId.value, varName)
-  } else if (scope.value === 'room') {
-    if (!activeRoomId.value) return
-    store.clearRoomToken(activeRoomId.value, varName)
-  }
-}
-
-/** 清除当前作用域全部覆盖 */
-function onClearAll(): void {
-  if (scope.value === 'group' && activeGroupId.value) {
-    for (const d of TOKEN_DEFS) store.clearGroupToken(activeGroupId.value, d.varName)
-    showToast('已清除本组全部覆盖')
-  } else if (scope.value === 'room' && activeRoomId.value) {
-    store.clearRoom(activeRoomId.value)
-    showToast('已清除本房间全部覆盖')
-  }
-}
-
-// ---- 分组管理 ----
-
-const newGroupName = ref('')
-
-function onCreateGroup(): void {
-  const name = newGroupName.value.trim()
-  const id = store.createGroup(name)
-  activeGroupId.value = id
-  scope.value = 'group'
-  newGroupName.value = ''
-  showToast(`已创建分组「${name || '未命名'}」`)
-}
-
-function onDeleteGroup(id: string): void {
-  store.deleteGroup(id)
-  if (activeGroupId.value === id) activeGroupId.value = ''
-  showToast('分组已删除')
-}
-
-/** 分组成员多选（房间可属于多个分组） */
-function toggleGroupRoom(groupId: string, roomId: string): void {
-  const g = store.groups.find((x) => x.id === groupId)
-  if (!g) return
-  const next = g.rooms.includes(roomId)
-    ? g.rooms.filter((r) => r !== roomId)
-    : [...g.rooms, roomId]
-  store.setGroupRooms(groupId, next)
-}
-
-function isInGroup(groupId: string, roomId: string): boolean {
-  return !!store.groups.find((x) => x.id === groupId)?.rooms.includes(roomId)
-}
-
-/** 房间所属分组（用于房间覆盖时提示继承来源） */
-function roomGroups(roomId: string): string[] {
-  return store.groupIdsOfRoom(roomId)
-    .map((id) => store.groups.find((g) => g.id === id)?.name)
-    .filter(Boolean) as string[]
-}
-
-// ---- 零风险一键预设 ----
-// 只写 store.global（现有 setGlobalToken API：持久化 + 实时应用 :root），
-// 不改 schema.ts 的 default、不动 group / room 覆盖层。
-// 「推荐」档直接用 TOKEN_DEFS 的 default 构造，保证「默认值 = 现状」同源。
-
-interface PresetOption {
-  id: string
-  label: string
-  hint: string
-  /** 是否为「恢复推荐刻度」档（选中 = 现状） */
-  recommended?: boolean
-  /** 该档要写入的全局令牌值（CSS 变量名 → 数值） */
-  values: Record<string, number>
-}
-
-/** 从 schema 默认值取一组令牌的推荐值（单一事实源，避免预设值与 schema 漂移） */
-function defaultsOf(varNames: string[]): Record<string, number> {
-  const out: Record<string, number> = {}
-  for (const name of varNames) {
-    const def = TOKEN_DEFS.find((d) => d.varName === name)
-    if (def) out[name] = def.default
-  }
-  return out
-}
-
-const RADIUS_VARS = [
-  '--hf-r-hair', '--hf-r-xs', '--hf-r-sm', '--hf-r-md',
-  '--hf-r-lg', '--hf-r-badge', '--hf-r-device', '--hf-r-pill',
-]
-const ENTER_VARS = [
-  '--hf-enter-distance', '--hf-enter-stagger', '--hf-enter-duration',
-]
-
-/** 圆角风格：pill 恒 999（药丸语义档），其余按档位递进 */
-const radiusPresets: PresetOption[] = [
-  {
-    id: 'square', label: '方角', hint: '利落硬朗',
-    values: {
-      '--hf-r-hair': 0, '--hf-r-xs': 0, '--hf-r-sm': 2, '--hf-r-md': 4,
-      '--hf-r-lg': 6, '--hf-r-badge': 8, '--hf-r-device': 12, '--hf-r-pill': 999,
-    },
-  },
-  {
-    id: 'micro', label: '微圆', hint: '推荐刻度', recommended: true,
-    values: defaultsOf(RADIUS_VARS),
-  },
-  {
-    id: 'round', label: '大圆', hint: '柔和圆润',
-    values: {
-      '--hf-r-hair': 4, '--hf-r-xs': 6, '--hf-r-sm': 10, '--hf-r-md': 14,
-      '--hf-r-lg': 20, '--hf-r-badge': 24, '--hf-r-device': 36, '--hf-r-pill': 999,
-    },
-  },
-]
-
-/** 入场节奏：位移 / 分段间隔 / 时长三令牌；标准档 = schema default */
-const enterPresets: PresetOption[] = [
-  {
-    id: 'restrained', label: '克制', hint: '轻微位移 · 快速落位',
-    values: {
-      '--hf-enter-distance': 8, '--hf-enter-stagger': 35, '--hf-enter-duration': 320,
-    },
-  },
-  {
-    id: 'standard', label: '标准', hint: '推荐刻度', recommended: true,
-    values: defaultsOf(ENTER_VARS),
-  },
-  {
-    id: 'relaxed', label: '舒展', hint: '大幅位移 · 舒缓落位',
-    values: {
-      '--hf-enter-distance': 24, '--hf-enter-stagger': 90, '--hf-enter-duration': 700,
-    },
-  },
-]
-
-/** 动效速度：不走 store.setGlobalToken（该变量非长度令牌，会被拼 px），
- *  改由 useAppearance 用户侧 owner 写 --hf-animate-speed-user。 */
-interface SpeedPresetOption {
-  id: 'calm' | 'standard' | 'brisk'
-  label: string
-  hint: string
-  recommended?: boolean
-}
-
-const speedPresets: SpeedPresetOption[] = [
-  { id: 'calm', label: '从容', hint: '放慢 20%' },
-  { id: 'standard', label: '标准', hint: '推荐速度', recommended: true },
-  { id: 'brisk', label: '轻快', hint: '加快 25%' },
-]
-
-function applySpeedPreset(p: SpeedPresetOption): void {
-  setAnimateSpeedPreset(p.id)
-  showToast(p.recommended ? `已恢复「${p.label}」推荐速度` : `已应用「${p.label}」动效速度`)
-}
-
-/** 全局层某令牌的生效值（缺失时回落 schema default） */
-function globalValueOf(varName: string): number {
-  const v = store.global[varName]
-  if (typeof v === 'number') return v
-  return TOKEN_DEFS.find((d) => d.varName === varName)?.default ?? 0
-}
-
-/** 该档是否与当前全局刻度逐项一致 */
-function presetMatches(p: PresetOption): boolean {
-  return Object.entries(p.values).every(([k, v]) => globalValueOf(k) === v)
-}
-
-/** 套用预设：逐项写入全局层（复用 store API 与持久化），不动分组 / 房间层 */
-function applyPreset(p: PresetOption): void {
-  for (const [varName, value] of Object.entries(p.values)) {
-    store.setGlobalToken(varName, value)
-  }
-  showToast(p.recommended ? `已恢复「${p.label}」推荐刻度` : `已应用「${p.label}」预设`)
-}
+const ops = useTokenOperations({ store, scope, activeGroupId, activeRoomId })
+const {
+  groupedDefs, slots, newGroupName,
+  onTokenInput, onClearToken, onClearAll, onCreateGroup, onDeleteGroup,
+  toggleGroupRoom, isInGroup, roomGroups, presetMatches, applyPreset, applySpeedPreset,
+} = ops
 </script>
+
+
 
 <template>
   <div class="dt-panel">

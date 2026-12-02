@@ -459,261 +459,82 @@
 import { ref, computed, onMounted } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useDisciplineBridge } from '../modules/discipline/workshop-bridge'
-import { getLocalDateKey } from '../utils/time'
+import {
+  getHabitTemplatesByCategory, getChallengeTemplatesByDifficulty,
+} from '../modules/discipline/workshop-bridge'
+import { useChallengeRecommender } from '../modules/discipline/challenge-recommender'
+import type { ChallengeRecommendation } from '../modules/discipline/challenge-recommender'
+import type { Habit, DisciplineChallenge, HabitTemplate, ChallengeTemplate } from '../modules/discipline'
+import { useTaskManager } from '../modules/tasks'
+import {
+  TABS, BADGE_CATEGORIES, HABIT_CATEGORIES, habitIconOf, challengeIconOf, diffLabel,
+} from '../modules/discipline/workshop-meta'
+import { useWorkshopPerception } from '../modules/discipline/use-workshop-perception'
 import HabitPredictArchivePanel from '../components/HabitPredictArchivePanel.vue'
 import HabitFailurePanel from '../components/HabitFailurePanel.vue'
 import HabitSuggestionPanel from '../components/HabitSuggestionPanel.vue'
 import HabitBundlePanel from '../components/HabitBundlePanel.vue'
 import GrowthSettingsPanel from '../components/GrowthSettingsPanel.vue'
 import HabitPredictorPanel from '../components/HabitPredictorPanel.vue'
-import type { Habit, DisciplineChallenge, HabitDifficulty } from '../modules/discipline/types'
-import { STREAK_LEVELS, computeHabitStrength, strengthTrend, strengthLevel } from '../modules/discipline'
-import type { StreakLevel, StrengthLevel } from '../modules/discipline'
-import { habitAutomation, taskCostDistribution, willpowerCircadian } from '../modules/discipline'
-import { getHabitTemplatesByCategory, getChallengeTemplatesByDifficulty, habitsToCalendarLikes } from '../modules/discipline/workshop-bridge'
-import type { HabitTemplate, ChallengeTemplate } from '../modules/discipline/preset-library'
 import PomodoroForestPanel from '../components/discipline/PomodoroForestPanel.vue'
 import DailyRitualPanel from '../components/discipline/DailyRitualPanel.vue'
 import HabitCalendarPanel from '../components/HabitCalendarPanel.vue'
 import MeditationStudio from '../components/MeditationStudio.vue'
 import ChallengeAdvisorPanel from '../components/ChallengeAdvisorPanel.vue'
-import type { ChallengeRecommendation } from '../modules/discipline/challenge-recommender'
-import { useChallengeRecommender } from '../modules/discipline/challenge-recommender'
-import { HABIT_DIFFICULTY_META } from '../modules/discipline/types'
 import QuadrantBoardPanel from '../components/QuadrantBoardPanel.vue'
 import MultiPeriodReminderPanel from '../components/MultiPeriodReminderPanel.vue'
-import { useTaskManager } from '../modules/tasks'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
-
 const bridge = useDisciplineBridge()
-
 const taskManager = useTaskManager()
 
-// 标签状态
-const tabs = [
-  { key: 'checkin', icon: '📋', label: '今日打卡' },
-  { key: 'challenges', icon: '⚔️', label: '挑战赛' },
-  { key: 'badges', icon: '🏅', label: '徽章墙' },
-  { key: 'stats', icon: '📊', label: '统计' },
-  { key: 'calendar', icon: '🗓', label: '打卡日历' },
-  { key: 'forest', icon: '🌳', label: '番茄树园' },
-  { key: 'meditation', icon: '🧘', label: '冥想工坊' },
-  { key: 'tasks', icon: '🗂️', label: '任务看板' },
-  { key: 'rituals', icon: '🕯️', label: '每日仪式' },
-  { key: 'reminder', icon: '⏰', label: '多时段提醒' },
-]
+const tabs = TABS
 const activeTab = ref('checkin')
-
-// 徽章筛选
 const badgeFilter = ref('all')
-const badgeCategories = [
-  { key: 'all', label: '全部' },
-  { key: 'streak', label: '连续' },
-  { key: 'milestone', label: '里程碑' },
-  { key: 'variety', label: '多样' },
-  { key: 'challenge', label: '挑战' },
-  { key: 'special', label: '特殊' },
-]
+const badgeCategories = BADGE_CATEGORIES
+const habitCategories = HABIT_CATEGORIES
 
-// 习惯分类
-const habitCategories = [
-  { key: 'health', label: '健康', color: '#8a9a7a' },
-  { key: 'learning', label: '学习', color: '#6b9fc4' },
-  { key: 'productivity', label: '效率', color: '#f59e0b' },
-  { key: 'mindfulness', label: '正念', color: '#a07c8c' },
-  { key: 'social', label: '社交', color: '#b5707a' },
-  { key: 'creative', label: '创造', color: '#5ab8a0' },
-]
-
-// 从模板库构建标题→分类映射
 const habitCategoryMap = computed<Record<string, string>>(() => {
   const map: Record<string, string> = {}
-  for (const tpl of bridge.HABIT_TEMPLATES) {
-    map[tpl.title] = tpl.category
-  }
+  for (const tpl of bridge.HABIT_TEMPLATES) map[tpl.title] = tpl.category
   return map
 })
-
-// 挑战标题→难度映射
 const challengeDifficultyMap = computed<Record<string, string>>(() => {
   const map: Record<string, string> = {}
-  for (const tpl of bridge.CHALLENGE_TEMPLATES) {
-    map[tpl.title] = tpl.difficulty
-  }
+  for (const tpl of bridge.CHALLENGE_TEMPLATES) map[tpl.title] = tpl.difficulty
   return map
 })
+const quickTemplates = computed(() => getHabitTemplatesByCategory('productivity').slice(0, 4))
+const challengeTemplates = computed(() => getChallengeTemplatesByDifficulty('easy').slice(0, 3))
 
-// 快速模板
-const quickTemplates = computed(() => {
-  return getHabitTemplatesByCategory('productivity').slice(0, 4)
-})
-
-const challengeTemplates = computed(() => {
-  return getChallengeTemplatesByDifficulty('easy').slice(0, 3)
-})
-
-// 数据
 const stats = ref(bridge.getStats())
-const healthScore = computed(() => bridge.getHabitHealthScore())
-// 健康度评估（INCR-441）：以桥引擎单一真源（含 label + suggestions），替换原视图侧自算阈值文案
-const habitHealth = computed(() => bridge.getHabitHealthAssessment())
-
 const todayHabits = ref<Habit[]>([])
 const activeChallenges = ref<DisciplineChallenge[]>([])
 const allBadges = ref<any[]>([])
-const unlockedBadges = computed(() => allBadges.value.filter(b => b.unlocked))
 
-// INCR-529 · 习惯强度环（纯引擎：强度为主镜头、streak 为辅；错过只衰减不清零）
-const habitStrengthMap = computed<Record<string, { value: number; level: StrengthLevel; trend: number }>>(() => {
-  const map: Record<string, { value: number; level: StrengthLevel; trend: number }> = {}
-  for (const h of todayHabits.value) {
-    const value = computeHabitStrength(h)
-    map[h.id] = { value, level: strengthLevel(value), trend: strengthTrend(h) }
-  }
-  return map
+const perception = useWorkshopPerception({
+  bridge, todayHabits, allBadges, badgeFilter, habitCategoryMap, challengeDifficultyMap,
 })
-function strengthOf(habit: Habit) {
-  return habitStrengthMap.value[habit.id] ?? { value: 0, level: '弱' as StrengthLevel, trend: 0 }
+const {
+  healthScore, habitHealth, unlockedBadges, strengthOf,
+  trendArrow, trendClass, strengthTitle,
+  habitAuto, taskCost, wpCircadian, hasWillpowerData, automatedSharePct,
+  medianStrength, scheduledSharePct, calendarHabits, topStreakCount, topStreaks,
+  streakLevelMeta, streakLadder, maxStreakCount, topStreakHabit,
+  isHabitCompletedToday, isHabitSkippedToday, completionRate, filteredBadges,
+  getHabitCategory, getChallengeDifficulty, getChallengeProgress,
+  getCategoryCount, getCategoryPercent, formatDate,
+} = perception
+
+const adaptiveRecEngine = useChallengeRecommender()
+const adaptiveChallenge = ref<ChallengeRecommendation | null>(null)
+function refreshAdaptiveChallenge() {
+  if (bridge.habits.value.length === 0) { adaptiveChallenge.value = null; return }
+  const profile = adaptiveRecEngine.buildProfile(bridge.habits.value, activeChallenges.value)
+  adaptiveChallenge.value = adaptiveRecEngine.generateAdaptiveChallenge(bridge.habits.value, activeChallenges.value, profile)
 }
-function trendArrow(habit: Habit): string {
-  const t = strengthOf(habit).trend
-  if (t > 0) return `↑${t}`
-  if (t < 0) return `↓${-t}`
-  return '→0'
-}
-function trendClass(habit: Habit): string {
-  const t = strengthOf(habit).trend
-  if (t > 0) return 'trend-up'
-  if (t < 0) return 'trend-down'
-  return 'trend-flat'
-}
-function strengthTitle(habit: Habit): string {
-  const m = strengthOf(habit)
-  const t = m.trend > 0 ? `+${m.trend}` : `${m.trend}`
-  return `强度 ${m.value}（${m.level}）· 近30天趋势 ${t} —— 错过只衰减不清零，不必从零开始`
-}
-
-// INCR-563 · 意志力感知（呈现式：市面借鉴反哺 #82/#74/#83）
-// 宪法约束：只呈现不评判、零新存储、零新采集。数据源走既有桥。
-// 引擎已在 willpower-perception.ts 以中性口径聚合：强度等级分布 / 难度构成 / 仪式时段偏好（粗粒度代理）。
-const perceptionHabits = computed<Habit[]>(() => bridge.habits.value)
-const perceptionRituals = computed(() => bridge.rituals.value)
-
-const habitAuto = computed(() => habitAutomation(perceptionHabits.value))
-const taskCost = computed(() => taskCostDistribution(perceptionHabits.value))
-const wpCircadian = computed(() => willpowerCircadian(perceptionRituals.value))
-
-const hasWillpowerData = computed(
-  () => habitAuto.value.totalHabits > 0 || wpCircadian.value.totalRituals > 0,
-)
-const automatedSharePct = computed(() => Math.round(habitAuto.value.automatedShare * 100))
-const medianStrength = computed(() => habitAuto.value.medianStrength)
-const scheduledSharePct = computed(() => Math.round(wpCircadian.value.scheduledShare * 100))
-
-// 打卡日历数据（INCR-537）：自律工坊习惯 → 日历面板所需形状（跳过日不计入打卡命中）
-const calendarHabits = computed(() => habitsToCalendarLikes(bridge.habits.value))
-
-// 最长连续打卡
-const topStreakCount = computed(() => {
-  if (bridge.streaks.value.length === 0) return 0
-  return Math.max(...bridge.streaks.value.map(s => s.currentStreak))
-})
-
-/**
- * 连击段位与排行榜（INCR-434）：把已在引擎算出、但从未上盘的
- * 「段位（STREAK_LEVELS）+ 距下一级天数 + 连击排行」挂到统计页。
- * 纯展示：不写存储、不发提醒。
- */
-const topStreaks = computed(() => bridge.getTopStreaks(5))
-function streakLevelMeta(level: StreakLevel) {
-  return STREAK_LEVELS[level] ?? STREAK_LEVELS.bronze
-}
-const streakLadder = (Object.keys(STREAK_LEVELS) as StreakLevel[]).map(k => ({
-  key: k,
-  ...STREAK_LEVELS[k],
-}))
-const maxStreakCount = computed(() => topStreaks.value[0]?.currentStreak ?? 0)
-
-const topStreakHabit = computed(() => {
-  if (bridge.streaks.value.length === 0) return '—'
-  const top = bridge.streaks.value.reduce((a, b) =>
-    a.currentStreak > b.currentStreak ? a : b
-  )
-  return top.habitName || '—'
-})
-
-const completionRate = computed(() => {
-  if (todayHabits.value.length === 0) return 0
-  const completed = todayHabits.value.filter(h => isHabitCompletedToday(h)).length
-  return Math.round((completed / todayHabits.value.length) * 100)
-})
-
-const filteredBadges = computed(() => {
-  if (badgeFilter.value === 'all') return allBadges.value
-  return allBadges.value.filter(b => b.category === badgeFilter.value)
-})
-
-// ---- 辅助函数 ----
-
-function isHabitCompletedToday(habit: Habit): boolean {
-  // ⚠️ 「今天」按本地日历日（completedDates 为本地日键数组，等值比较）
-  const today = getLocalDateKey()
-  return habit.completedDates.includes(today)
-}
-
-function isHabitSkippedToday(habit: Habit): boolean {
-  // 跳过 = 主动选择「今天特殊」：不计分、不解徽章，但连续链不断
-  const today = getLocalDateKey()
-  return (habit.skippedDates ?? []).includes(today)
-}
-
-function getHabitCategory(habit: Habit): string {
-  return habitCategoryMap.value[habit.title] || 'productivity'
-}
-
-function getHabitIcon(habit: Habit): string {
-  const icons: Record<string, string> = {
-    health: '💪', learning: '📚', productivity: '⚡',
-    mindfulness: '🧘', social: '🤝', creative: '🎨',
-  }
-  return icons[getHabitCategory(habit)] || habit.icon || '📌'
-}
-
-function getChallengeDifficulty(ch: DisciplineChallenge): string {
-  return challengeDifficultyMap.value[ch.title] || 'medium'
-}
-
-function getChallengeIcon(ch: DisciplineChallenge): string {
-  const icons: Record<string, string> = {
-    easy: '🌟', medium: '🔥', hard: '💎', extreme: '👑',
-  }
-  return icons[getChallengeDifficulty(ch)] || '⚔️'
-}
-
-function getChallengeProgress(ch: DisciplineChallenge): number {
-  if (ch.duration === 0) return 0
-  return Math.round((ch.currentDay / ch.duration) * 100)
-}
-
-function getCategoryCount(category: string): number {
-  return todayHabits.value.filter(h => getHabitCategory(h) === category).length
-}
-
-function getCategoryPercent(category: string): number {
-  if (todayHabits.value.length === 0) return 0
-  return Math.round((getCategoryCount(category) / todayHabits.value.length) * 100)
-}
-
-function formatDate(dateStr?: string): string {
-  if (!dateStr) return ''
-  const d = new Date(dateStr)
-  return `${d.getMonth() + 1}/${d.getDate()}`
-}
-
-// ---- 数据加载与操作 ----
 
 function loadData() {
   stats.value = bridge.getStats()
@@ -722,25 +543,11 @@ function loadData() {
   allBadges.value = bridge.badges.value
   refreshAdaptiveChallenge()
 }
-
-// 自适应挑战（discipline/challenge-recommender · generateAdaptiveChallenge 独有维度）
-const adaptiveRecEngine = useChallengeRecommender()
-const adaptiveChallenge = ref<ChallengeRecommendation | null>(null)
-function refreshAdaptiveChallenge() {
-  if (bridge.habits.value.length === 0) {
-    adaptiveChallenge.value = null
-    return
-  }
-  const profile = adaptiveRecEngine.buildProfile(bridge.habits.value, activeChallenges.value)
-  adaptiveChallenge.value = adaptiveRecEngine.generateAdaptiveChallenge(
-    bridge.habits.value,
-    activeChallenges.value,
-    profile,
-  )
+function getHabitIcon(habit: Habit): string {
+  return habitIconOf(getHabitCategory(habit), habit.icon || '')
 }
-
-function diffLabel(d: HabitDifficulty): string {
-  return HABIT_DIFFICULTY_META[d]?.label ?? d
+function getChallengeIcon(ch: DisciplineChallenge): string {
+  return challengeIconOf(getChallengeDifficulty(ch))
 }
 
 function toggleHabit(habit: Habit) {
@@ -748,36 +555,27 @@ function toggleHabit(habit: Habit) {
   bridge.completeHabit(habit.id)
   loadData()
 }
-
-/** 三态打卡：跳过今日（不计分、不解徽章、不断连续） */
 function skipHabit(habit: Habit) {
   if (isHabitCompletedToday(habit) || isHabitSkippedToday(habit)) return
   bridge.completeHabit(habit.id, 'skip')
   loadData()
 }
-
-/** 撤销今日打卡 / 跳过，回退到「未完成」 */
 function undoHabitCheckin(habit: Habit) {
   bridge.clearHabitCheckin(habit.id)
   loadData()
 }
-
 function toggleAutoCheckIn(habit: Habit) {
   bridge.updateHabit(habit.id, { autoCheckInOnFocus: !habit.autoCheckInOnFocus })
   loadData()
 }
-
 function createFromTemplate(template: HabitTemplate) {
   bridge.createHabitFromTemplate(template)
   loadData()
 }
-
 function createChallengeFromTpl(template: ChallengeTemplate) {
   bridge.createChallengeFromTemplate(template, todayHabits.value)
   loadData()
 }
-
-// 采纳挑战顾问推荐（INCR-231）
 function createChallengeFromRecommendation(rec: ChallengeRecommendation) {
   bridge.createChallenge(rec.title, rec.description, rec.duration, rec.suggestedHabits, rec.suggestedReward)
   loadData()
@@ -789,6 +587,9 @@ onMounted(() => {
   loadData()
 })
 </script>
+
+
+
 
 <style scoped>
 /* ============================================================

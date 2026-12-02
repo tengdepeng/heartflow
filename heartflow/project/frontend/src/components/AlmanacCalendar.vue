@@ -3,47 +3,12 @@ import ShichenYiJiPanel from './ShichenYiJiPanel.vue'
 import DirectionCompass from './DirectionCompass.vue'
 import BaziPanel from './BaziPanel.vue'
 /**
- * 黄历月历 · 视图层
- *
- * 内核宪法（仅第 1-2 条，不可关）：
- *  ① 本地私有：数据全部来自本地静态表，无任何网络请求。
- *  ② 超级自定义：农历 / 干支 / 黄道标记 / 宜忌四类显示各有开关，用户可自行关闭；
- *     周起始日（日/一）也可切换。
- *
- * 弹性条款（可开关，默认关闭 → 零行为变化）：
- *  ③ 心流第一 / ④ 数据驱动自我探索：不做弹窗、不做推送、不催促（切换月份就地渲染，
- *     点击日期只更新右侧详情）；「只呈现不评判」经开关 almanac:neutral 门控，详见下方说明。
- *
- * 设计取向：只呈现不评判。黄道吉日以一枚淡琥珀点表示，**不写「吉/凶」字样**，
- * 避免把民俗口径渲染成对用户的结论。
- *
- * ⚠️ 口径更正（弹性条款，非内核）：「只呈现不评判」出自第3条「心流第一」/ 第4条「数据驱动
- * 自我探索」——二者均为 `type:'system'` + `severity:'statutory'` 的**弹性条款**，可开关；
- * 内核只有第1条（数据本地私有）与第2条（超级自定义）。故本组件不再把它当硬约束写死，
- * 而是接宪法开关 `almanac:neutral`（黄历中性呈现）：
- *   默认关闭 → 保持现状（黄道吉日仍为一枚淡点、不写吉凶字样），**零行为变化**；
- *   用户在宪法面板开启 → 连淡点一并隐去，取「只呈现不评判」的更中性口径。
- * 与 emotion:neutral（情绪花房中性辉光）同一落地范式：门控 + 默认关闭 + 用户可开可关。
+ * 黄历月历 · 视图层（内核宪法第 1-2 条；弹性条款门控默认关闭、零行为变化）
+ * 状态逻辑见 modules/almanac/use-almanac-view.ts；展示常量见 almanac-view-meta.ts。
  */
-import { computed, ref, watch } from 'vue'
-import { useEffect } from '../modules/constitution/use-effect'
-import {
-  buildMonthGrid,
-  detailOf,
-  shiftMonth,
-  weekHeaderMondayFirst,
-  weekHeaderSundayFirst,
-  type AlmanacDetail,
-} from '../modules/almanac/calendar'
-import { todayLunar } from '../modules/almanac/lunar'
-import { festivalsOf, nextFestivals, daysUntil } from '../modules/almanac/festival'
-import { seasonalThemeOf } from '../modules/almanac/seasonal-theme'
-// 强调色轴单一真源：中式氛围开关与调色板不再由本组件自行读写 KV（此前读/写分离，
-// 与岁时阁各持一份 ⇒ 切包要刷新）。改由 composable 统一持久化与跨标签页同步。
-import { useSeasonalAccent, useCalendarAccent } from '../modules/almanac/use-seasonal-accent'
-import type { TCalendarPalette } from '../modules/almanac/use-seasonal-accent'
-import { useNow } from '../utils/clock'
-import { getKV, setKV } from '../engine/storage/kv'
+import { computed } from 'vue'
+import { useAlmanacView } from '../modules/almanac/use-almanac-view'
+import { tradPalettes, luminaryIndexOf, koujueGroupOf } from '../modules/almanac/almanac-view-meta'
 
 const props = withDefaults(
   defineProps<{
@@ -54,98 +19,22 @@ const props = withDefaults(
   { initialYear: 0, initialMonth: 0 },
 )
 
-/** 全局共享时钟：跨午夜/跨节气自动刷新（此前组件内 new Date() 只在 setup 取一次） */
-const now = useNow()
-const year = ref(props.initialYear || now.value.getFullYear())
-const month = ref(props.initialMonth || now.value.getMonth() + 1)
+const view = useAlmanacView({ initialYear: props.initialYear, initialMonth: props.initialMonth })
 
-const selected = ref<string>('')
-const weekStartsMonday = ref(true)
-
-// ---- 超级自定义：显示开关 ----
-const showLunar = ref(true)
-const showGanZhi = ref(true)
-const showAuspiciousMark = ref(true)
-const showYiJi = ref(true)
-const showMoon = ref(true)
-const showTerm = ref(true)
-/**
- * 是否展开「值宿异说」对照。
- * 默认收起 —— 一进详情就铺满两派方言反而干扰阅读；由用户主动展开。
- */
-const showMansionDual = ref(false)
-
-/**
- * 超级自定义：方位罗盘（喜神/财神/福神 + 煞方 + 日支对冲方位）。
- * 默认展开 —— 属新增的方位呈现，用户可按需关闭。
- */
-const showCompass = ref(true)
-
-/**
- * 超级自定义：神煞三层（日柱吉神 / 月令吉神 / 年方）。
- * 默认展开 —— 只呈现传统口径，不作吉凶判断，用户可按需关闭。
- */
-const showShensha = ref(true)
-
-/**
- * 超级自定义：四柱排盘（年/月/日/时柱 + 纳音 + 五行分布）。
- * 默认展开 —— 只呈现干支事实，不作强弱喜忌判断，用户可按需关闭。
- */
-const showBazi = ref(true)
-
-/**
- * 超级自定义：节日标注（传统农历节日 / 佛道俗节 / 公历节日）。
- * 默认展开 —— 按真实历法推算落日（农历节日经反查落公历），不作吉凶判断。
- */
-const showFestival = ref(true)
-
-/**
- * 超级自定义：二十八宿值日（月格逐日显示，复用详情同款的体系 A 宿值）。
- * 默认展开 —— 七曜/宿本就是黄历核心字段，与「干支」同列；可关、持久化、零强制。
- * 注：详情面板仍有完整「二十八宿 + 双体系对照」，此处只在月格铺一行速览，点击前即可见。
- */
-const showMansion = ref(getKV<boolean>('hf:almanac:mansion', true))
-watch(showMansion, (v) => setKV('hf:almanac:mansion', v))
-
-/**
- * 排版精简：日详情里的「神煞 / 四柱 / 方位罗盘 / 时辰宜忌」四块合计约 1400px，
- * 默认收起只留摘要 + 七曜干支 + 宜忌 + 胎神；需要完整信息勾选「完整详情」即可，
- * 开关持久化，原有四个独立开关仍在（完整详情打开后各自生效）。
- */
-const FULL_DETAIL_KEY = 'hf:almanac:detail-full'
-const fullDetail = ref(getKV<boolean>(FULL_DETAIL_KEY, false))
-watch(fullDetail, (v) => setKV(FULL_DETAIL_KEY, v))
-
-/**
- * 超级自定义：中式氛围（暗底墨韵 · 朱砂点睛 · 描金辅）。
- * 默认开启 —— 用户已确认该视觉方向；关闭则回退到中性原样式（零强制）。
- * 仅经 .ac-traditional 门控消费 --hf-c-* 令牌，不写死任何外观。
- */
-/** 中式氛围总开关仍是房间级（保持零行为变化）；调色板改为日历专属，互不串色 */
-const { tradOn: showTraditional, setTraditional } = useSeasonalAccent()
 const {
-  palette: calendarPalette,
-  effectivePalette: calendarEffectivePalette,
-  hex: calendarHex,
-  rgb: calendarRgb,
-  setPalette: setCalendarPalette,
-} = useCalendarAccent(now)
-/** 中式氛围开关：受控写法，经 setter 落盘（v-model 直改 ref 会绕过持久化） */
-const onTraditionalChange = (e: Event) => setTraditional((e.target as HTMLInputElement).checked)
-/** 包4 · 随令变：当前节气主题（随共享时钟刷新，跨午夜/跨节气自动更新） */
-const seasonal = computed(() => seasonalThemeOf(now.value))
-const tradPalettes: Array<{ id: TCalendarPalette; name: string; swatch: string }> = [
-  // 跟随大主题（默认）：色卡用全局强调色，切风格包即时联动
-  { id: 'theme', name: '跟随大主题', swatch: 'var(--accent)' },
-  { id: 'vermilion', name: '朱砂墨韵', swatch: '#c5402e' },
-  { id: 'jade', name: '青绿山水', swatch: '#6e9c8e' },
-  { id: 'gold', name: '金碧辉煌', swatch: '#b07a3c' },
-  { id: 'moon', name: '月白清风', swatch: '#5c84a0' },
-  // 随节气：色卡与名称随当前节气实时变化（如「霜降·秋」）
-  { id: 'season', name: '', swatch: '' },
-  // 跟随房间：清空日历专属键 ⇒ 回到与房间同色（可撤销前面的独立选择）
-  { id: 'inherit', name: '跟随房间', swatch: '' },
-]
+  year, month, weekStartsMonday,
+  showLunar, showGanZhi, showAuspiciousMark, showYiJi, showMoon, showTerm, showMansionDual,
+  showCompass, showShensha, showBazi, showFestival,
+  showMansion, fullDetail,
+  palette: calendarPalette, effectivePalette: calendarEffectivePalette,
+  hex: calendarHex, rgb: calendarRgb, setPalette: setCalendarPalette,
+  tradOn: showTraditional, onTraditionalChange, seasonChip,
+  showPaperTexture, showSeal, showGoldType,
+  showAuspiciousDot, headers, cells, selectedDate, selectedDetail, selectedFestivals,
+  upcoming, jumpToFestival, todayInfo, prev, next, backToToday, prevYear, nextYear,
+  yearOptions, pick,
+} = view
+
 /**
  * 主色只绑到日历根元素自己的 --ac-trad-*：内联样式优先级高于 .ac-pal-* 类，
  * 且作用域天然限于日历子树 —— 日历换色不再改房间根 accentVars。
@@ -155,143 +44,9 @@ const tradStyle = computed(() =>
     ? { '--ac-trad-accent': calendarHex.value, '--ac-trad-accent-rgb': calendarRgb.value }
     : {}
 )
-/** 「随节气」项的展示名与色卡（随节气实时变） */
-const seasonChip = computed(() => ({
-  name: seasonal.value.termName ? `${seasonal.value.termName}·${seasonal.value.seasonLabel}` : `随${seasonal.value.seasonLabel}`,
-  swatch: seasonal.value.accent,
-}))
-/** 墨韵宣纸底（包1）：独立开关，默认开、可关、持久化；关掉只留配色不留纸纹。 */
-const showPaperTexture = ref(getKV<boolean>('hf:almanac:trad-texture', true))
-/** 朱砂钤印（包2）：独立开关，默认开、可关、持久化；关掉只留配色不留印章。 */
-const showSeal = ref(getKV<boolean>('hf:almanac:trad-seal', true))
-/** 描金楷宋（包3）：独立开关，默认开、可关、持久化；关掉回系统字体与静态描金。 */
-const showGoldType = ref(getKV<boolean>('hf:almanac:trad-gold', true))
-// 注：trad-on / trad-palette 的持久化已由 use-seasonal-accent 的 setter 承担，
-//     此处不再重复 watch 写入（避免两处写同一键、互相覆盖）。
-watch(showPaperTexture, (v) => setKV('hf:almanac:trad-texture', v))
-watch(showSeal, (v) => setKV('hf:almanac:trad-seal', v))
-watch(showGoldType, (v) => setKV('hf:almanac:trad-gold', v))
-
-/**
- * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
- * 第4条数据驱动自我探索，二者均非内核）。
- * - 默认关闭（active=false）→ showAuspiciousDot 等价于旧的 showAuspiciousMark，
- *   渲染与改造前逐像素一致（淡点保留、不写吉凶字样），零行为变化；
- * - 用户在宪法面板开启（active=true）→ 隐去黄道吉日淡点，取更中性的「只呈现不评判」。
- */
-const almanacNeutral = useEffect('almanac:neutral')
-const showAuspiciousDot = computed(() => showAuspiciousMark.value && !almanacNeutral.active.value)
-
-const headers = computed(() => (weekStartsMonday.value ? weekHeaderMondayFirst() : weekHeaderSundayFirst()))
-const cells = computed(() => buildMonthGrid(year.value, month.value))
-
-const selectedDate = computed(() => {
-  const key = selected.value || todayKey()
-  const [y, m, d] = key.split('-').map(Number)
-  return new Date(y, m - 1, d, 12, 0, 0)
-})
-
-const selectedDetail = computed<AlmanacDetail | null>(() => detailOf(selectedDate.value))
-
-/** 当日节日（传统农历节日 / 佛道俗节 / 公历节日）——随「节日」开关显隐 */
-const selectedFestivals = computed(() => (showFestival.value ? festivalsOf(selectedDate.value) : []))
-
-/** 近期节日（从今天起最近 3 个，含距今天数）——随「节日」开关显隐 */
-const upcoming = computed(() => {
-  if (!showFestival.value) return []
-  const today = new Date(now.value.getFullYear(), now.value.getMonth(), now.value.getDate(), 12, 0, 0)
-  return nextFestivals(today, 3).map((f) => {
-    const d = daysUntil(f.dateKey, today)
-    return { ...f, days: d, daysText: d === 0 ? '今天' : d === 1 ? '明天' : `${d} 天后` }
-  })
-})
-
-/** 点击近期节日 → 切到该月并选中该日 */
-function jumpToFestival(dateKey: string) {
-  const [y, m, d] = dateKey.split('-').map(Number)
-  if (!y || !m || !d) return
-  year.value = y
-  month.value = m
-  selected.value = dateKey
-}
-
-const todayInfo = computed(() => {
-  const l = todayLunar()
-  return l ? `农历 ${l.year}年 ${l.monthName}${l.dayName}` : '农历超出 1900-2100'
-})
-
-/** 七曜在「日月火水木金土」中的序位（1 起，便于展示） */
-function luminaryIndexOf(l: string): number {
-  return ['日', '月', '火', '水', '木', '金', '土'].indexOf(l) + 1
-}
-
-/** 日支所属的三合组（用于展示口诀推演过程） */
-function koujueGroupOf(branch: string): string {
-  const map: Record<string, string> = {
-    寅: '寅午戌', 午: '寅午戌', 戌: '寅午戌',
-    巳: '巳酉丑', 酉: '巳酉丑', 丑: '巳酉丑',
-    申: '申子辰', 子: '申子辰', 辰: '申子辰',
-    亥: '亥卯未', 卯: '亥卯未', 未: '亥卯未',
-  }
-  return map[branch] ?? '—'
-}
-
-function todayKey(): string {
-  const d = now.value
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
-
-function prev() {
-  const t = shiftMonth(year.value, month.value, -1)
-  year.value = t.year
-  month.value = t.month
-}
-function next() {
-  const t = shiftMonth(year.value, month.value, 1)
-  year.value = t.year
-  month.value = t.month
-}
-function backToToday() {
-  const d = now.value
-  year.value = d.getFullYear()
-  month.value = d.getMonth() + 1
-  selected.value = ''
-}
-
-/** 上一年（保持当前月，跨年由 shiftMonth 处理） */
-function prevYear() {
-  const t = shiftMonth(year.value, month.value, -12)
-  year.value = t.year
-  month.value = t.month
-}
-/** 下一年 */
-function nextYear() {
-  const t = shiftMonth(year.value, month.value, 12)
-  year.value = t.year
-  month.value = t.month
-}
-
-/** 年份跳转可选范围（万年历常规跨度） */
-const YEAR_MIN = 1901
-const YEAR_MAX = 2100
-const yearOptions = computed<number[]>(() => {
-  const out: number[] = []
-  for (let y = YEAR_MIN; y <= YEAR_MAX; y++) out.push(y)
-  return out
-})
-
-function pick(key: string) {
-  selected.value = key
-}
-
-// 切月后，若原选中日不在新月份则回到该月一号，避免详情与网格错位
-watch([year, month], () => {
-  if (selected.value && !cells.value.some((c) => c.dateKey === selected.value && c.inMonth)) {
-    const first = cells.value.find((c) => c.inMonth)
-    if (first) selected.value = first.dateKey
-  }
-})
 </script>
+
+
 
 <template>
   <section

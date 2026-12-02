@@ -455,103 +455,50 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { useHealingJourney } from '../modules/scar/healing-journey'
 import { useNarrativeEnhancer } from '../modules/scar/narrative-enhancer'
 import { useScarMarks } from '../modules/scar/marks'
-import type { BodyMark as ModuleBodyMark, ScarStats, HealingStage, SeverityLevel, BodyPart, GrowthRecord } from '../modules/scar/types'
+import type { GrowthRecord } from '../modules/scar/types'
 import { SCAR_STORAGE_KEYS } from '../modules/scar/types'
+import type { ScarMark } from '../modules/scar/marks'
+import {
+  getScarState, healProgress, dotStyle, fmt,
+  SCAR_TYPES, SCAR_STATES, TONE_LABELS, ARC_TYPE_LABELS, SUGGESTION_TYPE_LABELS, BODY_PARTS,
+} from '../modules/scar/scar-meta'
+import { useScarStats } from '../modules/scar/use-scar-stats'
+import { useScarInput } from '../modules/scar/use-scar-input'
 import ScarVisualizationPanel from '../components/ScarVisualizationPanel.vue'
 import CausalChainPanel from '../components/CausalChainPanel.vue'
 import ScarArchivePanel from '../components/ScarArchivePanel.vue'
 import ScarNarrativeWorkshopPanel from '../components/ScarNarrativeWorkshopPanel.vue'
 import HealingPredictionPanel from '../components/HealingPredictionPanel.vue'
-import { getLocalMonthKey } from '../utils/time'
 const { entranceRef, entranceClass } = useViewEntrance()
 const healingJourney = useHealingJourney()
 const narrative = useNarrativeEnhancer()
 const scarMarks = useScarMarks()
 const displayCfg = storage.getConfig().display
 
-// 生长日志（愈合预测的历史基线样本，INCR-221 薄委托化）
 const growthRecords = ref<GrowthRecord[]>([])
-
-// 视图挂载时从存储载入痕记
 onMounted(() => {
   scarMarks.load()
   growthRecords.value = storage.getKV<GrowthRecord[]>(SCAR_STORAGE_KEYS.GROWTH, [])
 })
 
-type ScarType = 'impact' | 'cut' | 'burn' | 'wear'
+const bodyParts = BODY_PARTS
+const marks = scarMarks.marks
+function saveMarks(list: ScarMark[]) { scarMarks.save(list) }
 
-const SCAR_TYPES: { type: ScarType; icon: string; color: string; label: string }[] = [
-  { type: 'impact', icon: '🔨', color: '#c48a6a', label: '撞击' },
-  { type: 'cut', icon: '🔪', color: '#d08080', label: '割裂' },
-  { type: 'burn', icon: '🔥', color: '#e06040', label: '灼烧' },
-  { type: 'wear', icon: '🧊', color: '#8a8a7a', label: '磨损' },
-]
-
-type ScarState = 'fresh' | 'healing' | 'scarred'
-
-const SCAR_STATES: { state: ScarState; label: string; days: number }[] = [
-  { state: 'fresh', label: '新鲜', days: 0 },
-  { state: 'healing', label: '愈合', days: 3 },
-  { state: 'scarred', label: '疤痕', days: 7 },
-]
-
-// ---- 叙事增强标签映射 ----
-const TONE_LABELS: Record<string, string> = {
-  triumphant: '胜利',
-  reflective: '反思',
-  melancholic: '忧郁',
-  hopeful: '希望',
-  stoic: '坚忍',
-  compassionate: '共情',
-}
-
-const ARC_TYPE_LABELS: Record<string, string> = {
-  rising: '上升型',
-  'falling-then-rising': '先降后升',
-  'hero-journey': '英雄之旅',
-  transformation: '转化型',
-  redemption: '救赎型',
-}
-
-const SUGGESTION_TYPE_LABELS: Record<string, string> = {
-  structure: '结构',
-  emotion: '情感',
-  detail: '细节',
-  perspective: '视角',
-  language: '语言',
-}
-
-function getScarState(at: string): ScarState {
-  const days = (Date.now() - new Date(at).getTime()) / (1000 * 60 * 60 * 24)
-  if (days >= 7) return 'scarred'
-  if (days >= 3) return 'healing'
-  return 'fresh'
-}
-
-/** 愈合进度：0%（新鲜）→ 100%（疤痕） */
-function healProgress(at: string): number {
-  const days = (Date.now() - new Date(at).getTime()) / (1000 * 60 * 60 * 24)
-  if (days >= 7) return 100
-  if (days <= 0) return 0
-  return Math.round((days / 7) * 100)
-}
-
-interface BodyMark {
-  id: string
-  bodyPart: string
-  severity: number // 1-5
-  description: string
-  scarType: ScarType
-  at: string
-}
-
-const bodyParts = ['头', '颈', '肩', '臂', '手', '背', '腰', '腿', '足', '眼', '全身']
-
-const formPart = ref('')
-const formSeverity = ref(3)
-const formDesc = ref('')
-const formScarType = ref<ScarType>('impact')
-const editingMark = ref<BodyMark | null>(null)
+const stats = useScarStats({
+  marks,
+  trackJourney: healingJourney.trackJourney,
+  enhanceNarrative: narrative.enhanceNarrative,
+})
+const {
+  severeCount, thisMonthCount, bodyPartCount, bodyDistribution, typeDistribution,
+  adaptedMarks, journeyData, narrativeData,
+} = stats
+const input = useScarInput({ marks, saveMarks })
+const {
+  formPart, formSeverity, formDesc, formScarType, editingMark,
+  isStriking, showSpark, formValid, saveMark, editMark, cancelEdit, deleteMark, strikeAnvil,
+} = input
 
 // 搜索与筛选
 const searchQuery = ref('')
@@ -560,272 +507,31 @@ const filterSeverityMin = ref(0)
 const filterSeverityMax = ref(0)
 const sortBy = ref('date-newest')
 
-// 砧板交互状态
-const isStriking = ref(false)
-const showSpark = ref(false)
-
-const formValid = computed(() => formPart.value && formDesc.value.trim())
-
-const marks = scarMarks.marks
-
-function saveMarks(list: BodyMark[]) {
-  scarMarks.save(list)
-}
-
-const severeCount = computed(() => marks.value.filter(m => m.severity >= 4).length)
-const thisMonthCount = computed(() => {
-  const now = new Date()
-  const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-  return marks.value.filter(m => getLocalMonthKey(new Date(m.at)) === ym).length
-})
-const bodyPartCount = computed(() => new Set(marks.value.map(m => m.bodyPart)).size)
-
-const bodyDistribution = computed(() => {
-  const map = new Map<string, number>()
-  marks.value.forEach(m => map.set(m.bodyPart, (map.get(m.bodyPart) || 0) + 1))
-  const total = marks.value.length
-  return Array.from(map.entries())
-    .map(([part, count]) => ({ part, count, percent: Math.round((count / total) * 100) }))
-    .sort((a, b) => b.count - a.count)
-})
-
-const typeDistribution = computed(() => {
-  const map = new Map<ScarType, number>()
-  for (const st of SCAR_TYPES) map.set(st.type, 0)
-  for (const m of marks.value) {
-    map.set(m.scarType, (map.get(m.scarType) || 0) + 1)
-  }
-  const total = marks.value.length || 1
-  return SCAR_TYPES.map(st => ({
-    ...st,
-    count: map.get(st.type) || 0,
-    percent: Math.round(((map.get(st.type) || 0) / total) * 100),
-  }))
-})
-
 const filteredMarks = computed(() => {
   let result = [...marks.value]
-  // 部位筛选
-  if (filterPart.value) {
-    result = result.filter(m => m.bodyPart === filterPart.value)
-  }
-  // 严重度筛选
+  if (filterPart.value) result = result.filter(m => m.bodyPart === filterPart.value)
   if (filterSeverityMin.value > 0 || filterSeverityMax.value > 0) {
     result = result.filter(m => m.severity >= filterSeverityMin.value && m.severity <= filterSeverityMax.value)
   }
-  // 搜索筛选
   if (searchQuery.value.trim()) {
     const q = searchQuery.value.toLowerCase()
     result = result.filter(m =>
-      m.description.toLowerCase().includes(q) ||
-      m.bodyPart.toLowerCase().includes(q)
+      m.description.toLowerCase().includes(q) || m.bodyPart.toLowerCase().includes(q)
     )
   }
-  // 排序
   result.sort((a, b) => {
     switch (sortBy.value) {
-      case 'date-oldest':
-        return a.at.localeCompare(b.at)
-      case 'severity-desc':
-        return b.severity - a.severity
-      case 'severity-asc':
-        return a.severity - b.severity
-      default: // date-newest
-        return b.at.localeCompare(a.at)
+      case 'date-oldest': return a.at.localeCompare(b.at)
+      case 'severity-desc': return b.severity - a.severity
+      case 'severity-asc': return a.severity - b.severity
+      default: return b.at.localeCompare(a.at)
     }
   })
   return result
 })
-
-// ---- 适配本地 BodyMark 到模块 BodyMark 格式 ----
-const adaptedMarks = computed<ModuleBodyMark[]>(() =>
-  marks.value.map(m => ({
-    id: m.id,
-    bodyPart: m.bodyPart as unknown as BodyPart,
-    severity: m.severity as SeverityLevel,
-    description: m.description,
-    scarType: m.scarType,
-    recordedAt: m.at,
-    healingStage: getHealingStage(m.at) as HealingStage,
-    healingProgress: healProgress(m.at),
-    transformed: false,
-  }))
-)
-
-/** 根据记录时间判定愈合阶段 */
-function getHealingStage(at: string): HealingStage {
-  const days = (Date.now() - new Date(at).getTime()) / (1000 * 60 * 60 * 24)
-  if (days < 3) return 'acute'
-  if (days < 14) return 'proliferation'
-  if (days < 90) return 'remodeling'
-  return 'matured'
-}
-
-// ---- 工痕统计数据 ----
-const scarStats = computed<ScarStats>(() => {
-  const total = adaptedMarks.value.length
-  const fresh = adaptedMarks.value.filter(m => m.healingStage === 'acute').length
-  const healing = adaptedMarks.value.filter(m => m.healingStage === 'proliferation' || m.healingStage === 'remodeling').length
-  const scarred = total - fresh - healing
-  const transformed = adaptedMarks.value.filter(m => m.transformed).length
-  const bodyPartDistribution: Record<BodyPart, number> = {} as Record<BodyPart, number>
-  const typeDistribution: Record<import('../modules/scar/types').ScarType, number> = { impact: 0, cut: 0, burn: 0, wear: 0 }
-  let totalProgress = 0
-  for (const m of adaptedMarks.value) {
-    bodyPartDistribution[m.bodyPart] = (bodyPartDistribution[m.bodyPart] || 0) + 1
-    typeDistribution[m.scarType]++
-    totalProgress += m.healingProgress
-  }
-  return {
-    total,
-    fresh,
-    healing,
-    scarred,
-    transformed,
-    bodyPartDistribution,
-    typeDistribution,
-    avgHealingProgress: total > 0 ? Math.round(totalProgress / total) : 0,
-    transformationRate: total > 0 ? Math.round((transformed / total) * 100) : 0,
-  }
-})
-
-// ---- 愈合旅程数据 ----
-const journeyData = computed(() =>
-  healingJourney.trackJourney(adaptedMarks.value, [], 0, 0)
-)
-
-// ---- 叙事增强数据 ----
-const narrativeData = computed(() =>
-  narrative.enhanceNarrative(adaptedMarks.value, scarStats.value)
-)
-
-function dotStyle(severity: number) {
-  const colors = ['#c48a6a', '#d49a6a', '#e0a070', '#e8a060', '#f0a050']
-  return { background: colors[severity - 1] || colors[0] }
-}
-
-function saveMark() {
-  const now = new Date().toISOString()
-  if (editingMark.value) {
-    const list = marks.value.map(m =>
-      m.id === editingMark.value!.id
-        ? { ...m, bodyPart: formPart.value, severity: formSeverity.value, scarType: formScarType.value, description: formDesc.value.trim(), at: now }
-        : m
-    )
-    saveMarks(list)
-    cancelEdit()
-  } else {
-    const newMark: BodyMark = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      bodyPart: formPart.value,
-      severity: formSeverity.value,
-      scarType: formScarType.value,
-      description: formDesc.value.trim(),
-      at: now,
-    }
-    saveMarks([...marks.value, newMark])
-    formPart.value = ''
-    formSeverity.value = 3
-    formScarType.value = 'impact'
-    formDesc.value = ''
-  }
-}
-
-function editMark(m: BodyMark) {
-  editingMark.value = m
-  formPart.value = m.bodyPart
-  formSeverity.value = m.severity
-  formScarType.value = m.scarType
-  formDesc.value = m.description
-}
-
-function cancelEdit() {
-  editingMark.value = null
-  formPart.value = ''
-  formSeverity.value = 3
-  formScarType.value = 'impact'
-  formDesc.value = ''
-}
-
-function deleteMark(id: string) {
-  saveMarks(marks.value.filter(m => m.id !== id))
-}
-
-function fmt(iso: string) {
-  const d = new Date(iso)
-  return `${d.getMonth() + 1}/${d.getDate()}`
-}
-
-/** 随机部位描述词 */
-const PART_DESCRIPTIONS: Record<string, string[]> = {
-  '头': ['久坐伏案头痛', '连续加班头晕', '深夜代码头痛'],
-  '颈': ['长时间低头颈痛', '屏幕前颈部僵硬', '凌晨颈椎酸痛'],
-  '肩': ['高负荷肩周酸痛', '双肩扛重后酸痛', '久坐肩部僵硬'],
-  '臂': ['持续敲击手臂酸', '搬重物臂肌拉伤', '重复动作臂痛'],
-  '手': ['键盘敲击手指痛', '鼠标手复发', '长时间握笔手僵'],
-  '背': ['久坐背部酸痛', '搬设备背部拉伤', '长时间伏案背痛'],
-  '腰': ['久坐腰部酸痛', '搬重物腰肌拉伤', '连续加班腰疼'],
-  '腿': ['长时间站立腿酸', '奔波后腿部酸痛', '通勤久站腿肿'],
-  '足': ['长时间站立脚痛', '奔走一天足底痛', '久站后足跟疼'],
-  '眼': ['连续熬夜眼干涩', '长时间盯屏眼酸', '深夜加班眼疲劳'],
-  '全身': ['高强度加班全身酸痛', '连续熬夜全身疲惫', '赶项目全身乏力'],
-}
-
-/** 随机副词 */
-const SEVERITY_ADVERBS: Record<string, string[]> = {
-  'impact': ['重击', '冲撞', '冲击'],
-  'cut': ['割伤', '划伤', '撕裂'],
-  'burn': ['灼痛', '烧灼', '烫伤'],
-  'wear': ['磨损', '劳损', '耗损'],
-}
-
-/** 砧板锻打：随机生成一个印记 */
-function strikeAnvil() {
-  if (isStriking.value) return
-  isStriking.value = true
-  showSpark.value = true
-
-  // 随机选择部位
-  const part = bodyParts[Math.floor(Math.random() * bodyParts.length)]
-  // 随机严重度（偏向轻中度）
-  const weights = [0.3, 0.25, 0.2, 0.15, 0.1]
-  const rand = Math.random()
-  let cum = 0
-  let severity = 1
-  for (let i = 0; i < weights.length; i++) {
-    cum += weights[i]
-    if (rand <= cum) { severity = i + 1; break }
-  }
-  // 随机痕迹类型
-  const types: ScarType[] = ['impact', 'cut', 'burn', 'wear']
-  const scarType = types[Math.floor(Math.random() * types.length)]
-
-  // 生成描述
-  const descs = PART_DESCRIPTIONS[part] || ['工作留下的印记']
-  const advs = SEVERITY_ADVERBS[scarType] || ['留下']
-  const prefix = severity >= 4 ? '严重' : severity >= 3 ? '明显' : '轻微'
-  const description = `${prefix}${advs[Math.floor(Math.random() * advs.length)]}：${descs[Math.floor(Math.random() * descs.length)]}`
-
-  // 延迟创建印记（配合火花动画）
-  setTimeout(() => {
-    const newMark: BodyMark = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      bodyPart: part,
-      severity,
-      scarType,
-      description,
-      at: new Date().toISOString(),
-    }
-    saveMarks([...marks.value, newMark])
-
-    // 火花消失
-    setTimeout(() => {
-      showSpark.value = false
-      isStriking.value = false
-    }, 400)
-  }, 300)
-}
 </script>
+
+
 
 <style scoped>
 /* =========================================================

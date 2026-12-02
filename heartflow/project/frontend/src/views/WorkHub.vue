@@ -339,289 +339,34 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue'
+import { ref } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 import { useWorkHub } from '../modules/workhub'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import SlackingPanel from '../components/SlackingPanel.vue'
+import {
+  tabs, severityOptions, valueTypeOptions, roleIcon, roleLabel, breakTypeLabel,
+} from '../modules/workhub/workhub-meta'
+import { useWorkHubCrud } from '../modules/workhub/use-workhub-crud'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const tab = ref('marks')
-const tabs = [
-  { key: 'marks', label: '工痕', icon: '🦴' },
-  { key: 'value', label: '劳酬', icon: '⚖️' },
-  { key: 'works', label: '匠庐', icon: '🏆' },
-  { key: 'network', label: '业脉', icon: '🔗' },
-  { key: 'skills', label: '行囊', icon: '🎒' },
-  { key: 'breaks', label: '息壤', icon: '☕' }
-]
 
 const wh = useWorkHub()
-const fmt = (iso: string) => { const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()}` }
-const getYear = (iso: string) => new Date(iso).getFullYear()
-
-// ===== 工痕：身体印记 =====
-interface Mark { id: string; part: string; desc: string; severity: string; at: string }
-const marks = ref<Mark[]>(wh.load('marks'))
-const markForm = reactive({ part: '', desc: '', severity: 'mild' })
-
-const severityOptions = [
-  { key: 'all', label: '全部' },
-  { key: 'mild', label: '轻微' },
-  { key: 'moderate', label: '中等' },
-  { key: 'severe', label: '严重' }
-]
-const severityFilter = ref('all')
-
-const severityLabels: Record<string, string> = {
-  mild: '轻微',
-  moderate: '中等',
-  severe: '严重'
-}
-
-const severityGroups = computed(() => {
-  const filtered = severityFilter.value === 'all'
-    ? marks.value
-    : marks.value.filter(m => m.severity === severityFilter.value)
-  const groups: { key: string; label: string; items: Mark[] }[] = []
-  const order = ['severe', 'moderate', 'mild']
-  for (const key of order) {
-    const items = filtered.filter(m => m.severity === key)
-    if (items.length > 0) {
-      groups.push({ key, label: severityLabels[key] || key, items })
-    }
-  }
-  return groups
-})
-
-function addMark() {
-  if (!markForm.part) return
-  marks.value.unshift({
-    id: `mk${Date.now()}`,
-    part: markForm.part,
-    desc: markForm.desc,
-    severity: markForm.severity,
-    at: new Date().toISOString()
-  })
-  wh.save('marks', marks.value)
-  markForm.part = ''
-  markForm.desc = ''
-}
-
-function removeMark(id: string) {
-  marks.value = marks.value.filter(m => m.id !== id)
-  wh.save('marks', marks.value)
-}
-
-// ===== 劳酬：工作价值 =====
-interface Value { id: string; text: string; type: string; at: string }
-const values = ref<Value[]>(wh.load('values'))
-const valForm = reactive({ text: '', type: 'gain' })
-
-const gainCount = computed(() => values.value.filter(v => v.type === 'gain').length)
-const lossCount = computed(() => values.value.filter(v => v.type === 'loss').length)
-const netGain = computed(() => gainCount.value - lossCount.value)
-
-const valueTypeOptions = [
-  { key: 'all', label: '全部' },
-  { key: 'gain', label: '获得' },
-  { key: 'loss', label: '损失' }
-]
-const valueTypeFilter = ref('all')
-
-const filteredValues = computed(() => {
-  if (valueTypeFilter.value === 'all') return values.value
-  return values.value.filter(v => v.type === valueTypeFilter.value)
-})
-
-function addValue() {
-  if (!valForm.text) return
-  values.value.unshift({
-    id: `vl${Date.now()}`,
-    text: valForm.text,
-    type: valForm.type,
-    at: new Date().toISOString()
-  })
-  wh.save('values', values.value)
-  valForm.text = ''
-}
-
-function removeVal(id: string) {
-  values.value = values.value.filter(v => v.id !== id)
-  wh.save('values', values.value)
-}
-
-// ===== 匠庐：工作成果 =====
-interface Work { id: string; title: string; desc: string; at: string }
-const works = ref<Work[]>(wh.load('works'))
-const workForm = reactive({ title: '', desc: '' })
-
-const workYearGroups = computed(() => {
-  const map: Record<number, Work[]> = {}
-  for (const w of works.value) {
-    const y = getYear(w.at)
-    if (!map[y]) map[y] = []
-    map[y].push(w)
-  }
-  return Object.keys(map)
-    .map(Number)
-    .sort((a, b) => b - a)
-    .map(year => ({ year, items: map[year] }))
-})
-
-function addWork() {
-  if (!workForm.title) return
-  works.value.unshift({
-    id: `wk${Date.now()}`,
-    title: workForm.title,
-    desc: workForm.desc,
-    at: new Date().toISOString()
-  })
-  wh.save('works', works.value)
-  workForm.title = ''
-  workForm.desc = ''
-}
-
-function removeWork(id: string) {
-  works.value = works.value.filter(w => w.id !== id)
-  wh.save('works', works.value)
-}
-
-// ===== 业脉：职业关系 =====
-interface Net { id: string; name: string; role: string; at: string }
-const networks = ref<Net[]>(wh.load('nets'))
-const netForm = reactive({ name: '', role: 'peer' })
-
-const roleIcons: Record<string, string> = {
-  mentor: '🧑‍🏫',
-  peer: '👥',
-  boss: '👔',
-  client: '🤝'
-}
-function roleIcon(r: string) { return roleIcons[r] || '👤' }
-
-const roleLabels: Record<string, string> = {
-  mentor: '导师',
-  peer: '同事',
-  boss: '上级',
-  client: '客户'
-}
-function roleLabel(r: string) { return roleLabels[r] || r }
-
-const roleGroups = computed(() => {
-  const map: Record<string, Net[]> = {}
-  for (const n of networks.value) {
-    if (!map[n.role]) map[n.role] = []
-    map[n.role].push(n)
-  }
-  const order = ['mentor', 'peer', 'boss', 'client']
-  return order
-    .filter(r => map[r] && map[r].length > 0)
-    .map(role => ({ role, items: map[role] }))
-})
-
-function addNet() {
-  if (!netForm.name) return
-  networks.value.unshift({
-    id: `nt${Date.now()}`,
-    name: netForm.name,
-    role: netForm.role,
-    at: new Date().toISOString()
-  })
-  wh.save('nets', networks.value)
-  netForm.name = ''
-}
-
-function removeNet(id: string) {
-  networks.value = networks.value.filter(n => n.id !== id)
-  wh.save('nets', networks.value)
-}
-
-// ===== 行囊：技能与工具 =====
-interface Skill { id: string; name: string; level: number; at: string }
-const skills = ref<Skill[]>(wh.load('skills'))
-const skillForm = reactive({ name: '', level: '2' })
-
-const levelLabels: Record<number, string> = {
-  3: '熟练',
-  2: '掌握',
-  1: '学习中'
-}
-
-const levelGroups = computed(() => {
-  const map: Record<number, Skill[]> = {}
-  for (const s of skills.value) {
-    if (!map[s.level]) map[s.level] = []
-    map[s.level].push(s)
-  }
-  return [3, 2, 1]
-    .filter(l => map[l] && map[l].length > 0)
-    .map(level => ({ level, label: levelLabels[level], items: map[level] }))
-})
-
-function addSkill() {
-  if (!skillForm.name) return
-  skills.value.unshift({
-    id: `sk${Date.now()}`,
-    name: skillForm.name,
-    level: parseInt(skillForm.level),
-    at: new Date().toISOString()
-  })
-  wh.save('skills', skills.value)
-  skillForm.name = ''
-}
-
-function removeSkill(id: string) {
-  skills.value = skills.value.filter(s => s.id !== id)
-  wh.save('skills', skills.value)
-}
-
-// ===== 息壤：工作中的间歇 =====
-interface Break { id: string; text: string; type: string; at: string }
-const breaks = ref<Break[]>(wh.load('breaks'))
-const breakForm = reactive({ text: '', type: 'other' })
-
-const breakTypeLabels: Record<string, string> = {
-  lunch: '午休',
-  tea: '茶歇',
-  slack: '摸鱼',
-  vacation: '年假',
-  other: '其他'
-}
-function breakTypeLabel(t: string) { return breakTypeLabels[t] || t }
-
-const breakTypeGroups = computed(() => {
-  const map: Record<string, Break[]> = {}
-  for (const b of breaks.value) {
-    const t = b.type || 'other'
-    if (!map[t]) map[t] = []
-    map[t].push(b)
-  }
-  const order = ['lunch', 'tea', 'slack', 'vacation', 'other']
-  return order
-    .filter(t => map[t] && map[t].length > 0)
-    .map(type => ({ type, items: map[type] }))
-})
-
-function addBreak() {
-  if (!breakForm.text) return
-  breaks.value.unshift({
-    id: `br${Date.now()}`,
-    text: breakForm.text,
-    type: breakForm.type,
-    at: new Date().toISOString()
-  })
-  wh.save('breaks', breaks.value)
-  breakForm.text = ''
-}
-
-function removeBreak(id: string) {
-  breaks.value = breaks.value.filter(b => b.id !== id)
-  wh.save('breaks', breaks.value)
-}
+const {
+  fmt,
+  marks, markForm, severityFilter, severityGroups, addMark, removeMark,
+  values, valForm, gainCount, lossCount, netGain, valueTypeFilter, filteredValues, addValue, removeVal,
+  workForm, workYearGroups, addWork, removeWork,
+  networks, netForm, roleGroups, addNet, removeNet,
+  skills, skillForm, levelGroups, addSkill, removeSkill,
+  breakForm, breakTypeGroups, addBreak, removeBreak,
+} = useWorkHubCrud(wh)
 </script>
+
+
 
 <style scoped>
 /* ============================================
@@ -991,6 +736,6 @@ section h3 {
 }
 
 /* ---- 空状态（已迁共享 EmptyState，原 .wh-empty/.wh-empty-icon/.wh-empty-title/.wh-empty-hint 死 CSS 删除） ---- */
-/* W2 E�stat-label -pa� rgb(156,155,154)� �0.6 � 2.97 � � */
+/* W2 E�stat-label -pa� rgb(156,155,154)� �0.6 � 2.97 � � */
 [data-bg="light"] .stat-label { color: rgba(31, 27, 22, 0.95); }
 </style>

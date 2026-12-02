@@ -688,19 +688,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { getLocalDateKey } from '../utils/time'
+
 import { useConstitutionStore } from '@/stores/constitution'
 import { useConfigStore } from '@/stores/config'
 import { showToast } from '@/modules/toast'
 import { syncRemoteFonts } from '@/modules/guard/useRemoteFonts'
 import type { MutableRule } from '@/types'
-import { useConstitutionEffect, useRuleEffectPreview } from '@/composables/useConstitutionEffect'
+import { useConstitutionEffect } from '@/composables/useConstitutionEffect'
 import { ruleHasRuntimeEffect } from '@/engine/constitution-effects'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
-// R1: 开机自启守护（对标夜间模式 RECEIVE_BOOT_COMPLETED）
 import { useAutostart } from '../composables/useAutostart'
+import { useRuleOperations } from '../modules/constitution/use-rule-operations'
+import { useNeutralExt } from '../modules/constitution/use-neutral-ext'
 import ConstitutionStatusPanel from '@/components/ConstitutionStatusPanel.vue'
 import ConstitutionBridgePanel from '@/components/ConstitutionBridgePanel.vue'
 import OsNotificationAuditPanel from '@/components/OsNotificationAuditPanel.vue'
@@ -722,336 +721,40 @@ async function onAutostartToggle(v: boolean) {
 }
 
 const romanNumerals = ['I', 'II', 'III', 'IV']
-
-/**
- * 远程字体授权开关：写配置后立即同步 <head> 注入，无需重启。
- * 关 → 收回外链回落系统字体栈；开 → 注入 Google Fonts。
- */
 function toggleRemoteFonts(enabled: boolean) {
   configStore.updateComplianceOverride('allowRemoteFonts', enabled)
-  // 必须传入 store 内存态：updateComplianceOverride 只改内存不落盘，
-  // 若 syncRemoteFonts 走读盘会拿到旧值（单测绿、真机不注入的根因）。
   syncRemoteFonts(enabled)
-  showToast(
-    enabled
-      ? '已允许远程字体加载：将向 Google Fonts 发起请求'
-      : '已收回远程字体：回落系统字体栈，恢复零外链',
-  )
+  showToast(enabled
+    ? '已允许远程字体加载：将向 Google Fonts 发起请求'
+    : '已收回远程字体：回落系统字体栈，恢复零外链')
 }
 
-const typeLabels: Record<string, string> = {
-  value: '价值观',
-  behavior: '行为',
-  limit: '限制',
-  ritual: '仪式',
-}
-function typeLabel(t: string): string {
-  return typeLabels[t] ?? t
-}
-
-// 该条款是否在运行时真正生效（其效果目标中至少有一个已被组件 / override / CSS 消费）
-function ruleRuntimeActive(id: string): boolean {
-  return ruleHasRuntimeEffect(id)
-}
-
+const typeLabels: Record<string, string> = { value: '价值观', behavior: '行为', limit: '限制', ritual: '仪式' }
+function typeLabel(t: string): string { return typeLabels[t] ?? t }
+function ruleRuntimeActive(id: string): boolean { return ruleHasRuntimeEffect(id) }
 const typeOptions = [
   { value: 'behavior' as MutableRule['type'], label: '行为' },
   { value: 'ritual' as MutableRule['type'], label: '仪式' },
   { value: 'limit' as MutableRule['type'], label: '限制' },
   { value: 'value' as MutableRule['type'], label: '价值观' },
 ]
+const filterTypeOptions = [{ value: 'all', label: '全部' }, ...typeOptions]
+const periodLabels: Record<string, string> = { day: '天', week: '周', month: '月' }
+function trackingLabel(p: string): string { return periodLabels[p] ?? p }
 
-const sortedMutableRules = computed(() =>
-  store.mutableRules.slice().sort((a, b) => a.order - b.order)
-)
-
-const searchQuery = ref('')
-const filterType = ref('all')
-
-const filterTypeOptions = [
-  { value: 'all', label: '全部' },
-  ...typeOptions,
-]
-
-const filteredRules = computed(() => {
-  let list = sortedMutableRules.value
-  if (filterType.value !== 'all') {
-    list = list.filter(r => r.type === filterType.value)
-  }
-  if (searchQuery.value.trim()) {
-    const q = searchQuery.value.trim().toLowerCase()
-    list = list.filter(
-      r =>
-        r.title.toLowerCase().includes(q) ||
-        r.description.toLowerCase().includes(q)
-    )
-  }
-  return list
-})
-
-// ---- 效果预览 ----
-
-const expandedEffects = ref<Record<string, boolean>>({})
-
-function toggleEffectPreview(ruleId: string) {
-  expandedEffects.value[ruleId] = !expandedEffects.value[ruleId]
-}
-
-const effectPreviewMap = computed(() => {
-  const map: Record<string, { hasEffects: boolean; effectCount: number; effects: ReturnType<typeof useRuleEffectPreview>['effects']['value'] }> = {}
-  for (const rule of sortedMutableRules.value) {
-    const preview = useRuleEffectPreview(rule.id)
-    map[rule.id] = {
-      hasEffects: preview.hasEffects,
-      effectCount: preview.effectCount,
-      effects: preview.effects.value,
-    }
-  }
-  return map
-})
-
-let dragId: string | null = null
-
-function onDragStart(e: DragEvent, id: string) {
-  dragId = id
-  if (e.dataTransfer) {
-    e.dataTransfer.effectAllowed = 'move'
-  }
-}
-
-function onDragOver(_e: DragEvent, id: string) {
-  if (!dragId || dragId === id) return
-  const rules = sortedMutableRules.value
-  const fromIdx = rules.findIndex(r => r.id === dragId)
-  const toIdx = rules.findIndex(r => r.id === id)
-  if (fromIdx === -1 || toIdx === -1) return
-  const newOrder = rules.map(r => ({ id: r.id, order: r.order }))
-  const [moved] = newOrder.splice(fromIdx, 1)
-  newOrder.splice(toIdx, 0, moved)
-  store.reorderRules(newOrder.map(r => r.id))
-  dragId = id
-}
-
-function onDragEnd() {
-  dragId = null
-}
-
-const importInputRef = ref<HTMLInputElement | null>(null)
-
-function handleExport() {
-  const json = store.exportConstitution()
-  const blob = new Blob([json], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `constitution-${getLocalDateKey()}.json`
-  a.click()
-  URL.revokeObjectURL(url)
-  showToast('宪法已导出', 'success')
-}
-
-function triggerImport() {
-  importInputRef.value?.click()
-}
-
-function handleImport(e: Event) {
-  const input = e.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-  const reader = new FileReader()
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result as string)
-      if (store.importConstitution(data)) {
-        showToast('宪法已导入', 'success')
-      } else {
-        showToast('导入失败：格式不正确', 'error')
-      }
-    } catch {
-      showToast('导入失败：无法解析文件', 'error')
-    }
-  }
-  reader.readAsText(file)
-  input.value = ''
-}
-
-const periodLabels: Record<string, string> = {
-  day: '天',
-  week: '周',
-  month: '月',
-}
-function trackingLabel(p: string): string {
-  return periodLabels[p] ?? p
-}
-
-const showModal = ref(false)
-const isEditing = ref(false)
-const editingId = ref<string | null>(null)
-
-const form = ref({
-  title: '',
-  description: '',
-  type: 'behavior' as MutableRule['type'],
-  trackingTarget: 1,
-  trackingPeriod: 'daily' as 'daily' | 'weekly' | 'monthly',
-})
-
-const canShowTracking = computed(() =>
-  form.value.type === 'behavior' || form.value.type === 'ritual'
-)
-
-function resetForm(): void {
-  form.value = {
-    title: '',
-    description: '',
-    type: 'behavior',
-    trackingTarget: 1,
-    trackingPeriod: 'daily',
-  }
-  editingId.value = null
-  isEditing.value = false
-}
-
-function openAddModal(): void {
-  resetForm()
-  showModal.value = true
-}
-
-function openEditModal(rule: MutableRule): void {
-  isEditing.value = true
-  editingId.value = rule.id
-  form.value = {
-    title: rule.title,
-    description: rule.description,
-    type: rule.type,
-    trackingTarget: rule.tracking?.target ?? 1,
-    trackingPeriod: rule.tracking?.period ?? 'daily',
-  }
-  showModal.value = true
-}
-
-function closeModal(): void {
-  showModal.value = false
-  resetForm()
-}
-
-// Esc 关闭契约：规则编辑浮层（删除确认在其声明后单独接入，避免闭包捕获早于声明）
-useEscapeDismiss(() => showModal.value, closeModal)
-
-function saveRule(): void {
-  if (!form.value.title.trim()) return
-
-  if (isEditing.value && editingId.value) {
-    const updates: Partial<MutableRule> = {
-      title: form.value.title.trim(),
-      description: form.value.description.trim(),
-      type: form.value.type,
-    }
-    store.updateRule(editingId.value, updates)
-
-    if (canShowTracking.value) {
-      store.initTracking(
-        editingId.value,
-        form.value.trackingTarget,
-        form.value.trackingPeriod
-      )
-    }
-  } else {
-    store.addRule({
-      title: form.value.title.trim(),
-      description: form.value.description.trim(),
-      type: form.value.type,
-      enabled: true,
-      tracking: canShowTracking.value
-        ? {
-            count: 0,
-            target: form.value.trackingTarget,
-            period: form.value.trackingPeriod,
-            lastReset: null,
-          }
-        : undefined,
-    })
-  }
-
-  closeModal()
-}
-
-const showDeleteConfirm = ref(false)
-const deletingRule = ref<MutableRule | null>(null)
-
-// Esc 关闭契约：删除确认（Esc = 取消删除）
-useEscapeDismiss(() => showDeleteConfirm.value, () => { showDeleteConfirm.value = false })
-
-function confirmDelete(rule: MutableRule): void {
-  deletingRule.value = rule
-  showDeleteConfirm.value = true
-}
-
-function doDelete(): void {
-  if (deletingRule.value) {
-    store.removeRule(deletingRule.value.id)
-  }
-  showDeleteConfirm.value = false
-  deletingRule.value = null
-}
-
-function formatDate(iso: string): string {
-  if (!iso) return '—'
-  const d = new Date(iso)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
-
-// ---- C2-EXT · 中性检测词表本地扩展（零外网 / 本地 KV）----
-import {
-  getNeutralityCoverageReport,
-  getUserNeutralityExtensions,
-  addNeutralityExtension,
-  removeNeutralityExtension,
-  setNeutralityFlagThreshold,
-} from '@/modules/constitution/neutrality-checker'
-
-type NeutralCatKey = 'forbidden' | 'comparative' | 'personification'
-
-const neutralCategories: { key: NeutralCatKey; label: string; hint: string; placeholder: string }[] = [
-  { key: 'forbidden', label: '评价性 / 指令性', hint: '添加短语，命中即提示（如「务必」「赶紧」）', placeholder: '输入本地评价性短语…' },
-  { key: 'comparative', label: '比较性（正则）', hint: '添加正则表达式 source，匹配比较性表达', placeholder: '输入正则，如 比.*强' },
-  { key: 'personification', label: '拟人化（正则）', hint: '添加正则表达式 source，匹配拟人化人称', placeholder: '输入正则，如 它希望' },
-]
-
-const extInput = ref<Record<NeutralCatKey, string>>({ forbidden: '', comparative: '', personification: '' })
-
-function buildExtList(): Record<NeutralCatKey, string[]> {
-  const ext = getUserNeutralityExtensions()
-  return { forbidden: ext.forbidden, comparative: ext.comparative, personification: ext.personification }
-}
-
-const extList = ref<Record<NeutralCatKey, string[]>>(buildExtList())
-const coverage = ref(getNeutralityCoverageReport())
-
-function refreshNeutralExt(): void {
-  extList.value = buildExtList()
-  coverage.value = getNeutralityCoverageReport()
-}
-
-function addExt(key: NeutralCatKey): void {
-  const v = extInput.value[key].trim()
-  if (!v) return
-  addNeutralityExtension(key, v)
-  extInput.value[key] = ''
-  refreshNeutralExt()
-  showToast('已添加本地词', 'success')
-}
-
-function removeExt(key: NeutralCatKey, value: string): void {
-  removeNeutralityExtension(key, value)
-  refreshNeutralExt()
-}
-
-function onThresholdChange(e: Event): void {
-  const n = Number((e.target as HTMLInputElement).value)
-  setNeutralityFlagThreshold(n)
-  refreshNeutralExt()
-}
+const rules = useRuleOperations({ store })
+const {
+  searchQuery, filterType, filteredRules,
+  expandedEffects, toggleEffectPreview, effectPreviewMap,
+  onDragStart, onDragOver, onDragEnd,
+  importInputRef, handleExport, triggerImport, handleImport,
+  showModal, isEditing, form, canShowTracking,
+  openAddModal, openEditModal, closeModal, saveRule,
+  showDeleteConfirm, deletingRule, confirmDelete, doDelete, formatDate,
+} = rules
+const neutral = useNeutralExt()
+const { neutralCategories, extInput, extList, coverage, addExt, removeExt, onThresholdChange } = neutral
 </script>
+
 
 <style scoped src="./Constitution.css"></style>

@@ -208,36 +208,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
-import { getLocalDateKey } from '../utils/time'
+import { ref, onMounted } from 'vue'
 import { useBookmarks } from '../modules/bookmarks'
+import type { Bookmark } from '../modules/bookmarks'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { isExternalLinkBlocked } from '../engine/compliance-gate'
+import { useBookmarkViews } from '../modules/bookmarks/use-bookmark-views'
+import { useBookmarkActions } from '../modules/bookmarks/use-bookmark-actions'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import ClipPanel from '../components/ClipPanel.vue'
 import BookmarkArchivePanel from '../components/BookmarkArchivePanel.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
-
-interface Bookmark {
-  bookmark_id: string
-  url: string
-  title: string
-  description: string
-  folder: string
-  folder_color: string
-  favicon: string
-  tags: string[]
-  created_at: string
-  last_visited_at: string
-  visit_count: number
-  related_room_ids: string[]
-  related_note_ids: string[]
-  note: string
-  status: 'active' | 'archived'
-}
-
 const { bookmarks, load, save } = useBookmarks()
 onMounted(load)
 
@@ -246,35 +228,9 @@ const filterFolder = ref('')
 const filterStatus = ref<'all' | 'active' | 'archived'>('all')
 const filterTag = ref('')
 const viewMode = ref<'drawer' | 'list' | 'tagcloud'>('drawer')
-const showAddForm = ref(false)
-const editingId = ref<string | null>(null)
-const editUrl = ref('')
-const editTitle = ref('')
-const editFolder = ref('')
-const editTags = ref('')
-const editDescription = ref('')
-const editNote = ref('')
-const importInput = ref<HTMLInputElement>()
 const openDrawers = ref<Set<string>>(new Set())
 const flippedCards = ref<Set<string>>(new Set())
 const showArchive = ref(false)
-
-const activeBookmarks = computed(() => bookmarks.value.filter(b => b.status !== 'archived'))
-const archivedBookmarks = computed(() => bookmarks.value.filter(b => b.status === 'archived'))
-
-const folders = computed(() => {
-  const fs = new Set(bookmarks.value.map(b => b.folder).filter(Boolean))
-  return [...fs].sort()
-})
-
-const folderStats = computed(() => {
-  const map: Record<string, number> = {}
-  for (const b of bookmarks.value) {
-    const key = b.folder || '未分类'
-    map[key] = (map[key] || 0) + 1
-  }
-  return map
-})
 
 const folderColors = ['#a07c8c', '#5ab8a0', '#f0c040', '#8a9a7a', '#d98c7a', '#cf8b6b', '#b5707a', '#6b9fc4']
 function folderColor(folder: string): string {
@@ -283,89 +239,29 @@ function folderColor(folder: string): string {
   return folderColors[Math.abs(hash) % folderColors.length]
 }
 
-const filteredBookmarks = computed(() => {
-  let result = bookmarks.value
-  if (filterStatus.value === 'active') result = result.filter(b => b.status !== 'archived')
-  else if (filterStatus.value === 'archived') result = result.filter(b => b.status === 'archived')
-  if (searchQuery.value) {
-    const q = searchQuery.value.toLowerCase()
-    result = result.filter(b =>
-      b.title.toLowerCase().includes(q) ||
-      b.url.toLowerCase().includes(q) ||
-      (b.description && b.description.toLowerCase().includes(q)) ||
-      (b.tags && b.tags.some(t => t.toLowerCase().includes(q)))
-    )
-  }
-  if (filterFolder.value) result = result.filter(b => b.folder === filterFolder.value)
-  return result.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-})
-
-const tagFilteredBookmarks = computed(() => {
-  if (!filterTag.value) return []
-  return activeBookmarks.value.filter(b => b.tags && b.tags.includes(filterTag.value))
-})
-
-const folderDrawers = computed(() => {
-  const map: Record<string, Bookmark[]> = {}
-  for (const b of activeBookmarks.value) {
-    const key = b.folder || '未分类'
-    if (!map[key]) map[key] = []
-    map[key].push(b)
-  }
-  // Sort bookmarks within each folder by visit_count desc
-  for (const key of Object.keys(map)) {
-    map[key].sort((a, b) => (b.visit_count || 0) - (a.visit_count || 0))
-  }
-  return Object.entries(map).map(([name, bms]) => ({ name, bookmarks: bms }))
-})
-
-const allTags = computed(() => {
-  const tagMap: Record<string, number> = {}
-  for (const b of bookmarks.value) {
-    if (b.tags) {
-      for (const t of b.tags) {
-        tagMap[t] = (tagMap[t] || 0) + 1
-      }
-    }
-  }
-  return tagMap
-})
-
-const tagCloud = computed(() => {
-  const tags = allTags.value
-  const entries = Object.entries(tags)
-  if (!entries.length) return []
-  const maxCount = Math.max(...entries.map(([, c]) => c))
-  return entries.map(([name, count]) => ({
-    name,
-    count,
-    weight: maxCount > 0 ? count / maxCount : 0.3,
-    size: 12 + (maxCount > 0 ? (count / maxCount) * 16 : 0),
-  })).sort((a, b) => b.count - a.count)
-})
+const views = useBookmarkViews({ bookmarks, searchQuery, filterFolder, filterStatus, filterTag })
+const {
+  activeBookmarks, archivedBookmarks, folders, folderStats,
+  filteredBookmarks, tagFilteredBookmarks, folderDrawers, tagCloud,
+} = views
+const actions = useBookmarkActions({ bookmarks, save, folderColor, flippedCards })
+const {
+  showAddForm, editingId, editUrl, editTitle, editFolder, editTags, editDescription, editNote, importInput,
+  openAddForm, editBookmark, cancelEdit, saveBookmark, openBookmark,
+  archiveBookmark, unarchiveBookmark, deleteBookmark, exportBookmarks, triggerImport, importBookmarks,
+} = actions
 
 function toggleDrawer(folder: string) {
-  if (openDrawers.value.has(folder)) {
-    openDrawers.value.delete(folder)
-  } else {
-    openDrawers.value.add(folder)
-  }
+  if (openDrawers.value.has(folder)) openDrawers.value.delete(folder)
+  else openDrawers.value.add(folder)
   openDrawers.value = new Set(openDrawers.value)
 }
-
 function toggleCardFlip(id: string) {
-  if (flippedCards.value.has(id)) {
-    flippedCards.value.delete(id)
-  } else {
-    flippedCards.value.add(id)
-  }
+  if (flippedCards.value.has(id)) flippedCards.value.delete(id)
+  else flippedCards.value.add(id)
   flippedCards.value = new Set(flippedCards.value)
 }
-
-function toggleTagFilter(tag: string) {
-  filterTag.value = filterTag.value === tag ? '' : tag
-}
-
+function toggleTagFilter(tag: string) { filterTag.value = filterTag.value === tag ? '' : tag }
 function cardClass(b: Bookmark) {
   const days = (Date.now() - new Date(b.created_at).getTime()) / (1000 * 60 * 60 * 24)
   const isNew = days < 7
@@ -378,187 +274,16 @@ function cardClass(b: Bookmark) {
     'archived-card': b.status === 'archived',
   }
 }
-
-function openAddForm() {
-  editingId.value = null
-  editUrl.value = ''
-  editTitle.value = ''
-  editFolder.value = ''
-  editTags.value = ''
-  editDescription.value = ''
-  editNote.value = ''
-  showAddForm.value = true
-}
-
-function editBookmark(b: Bookmark) {
-  editingId.value = b.bookmark_id
-  editUrl.value = b.url
-  editTitle.value = b.title
-  editFolder.value = b.folder
-  editTags.value = (b.tags || []).join(', ')
-  editDescription.value = b.description || ''
-  editNote.value = b.note || ''
-  showAddForm.value = true
-}
-
-function cancelEdit() {
-  showAddForm.value = false
-  editingId.value = null
-}
-
-function saveBookmark() {
-  let url = editUrl.value.trim()
-  if (!url) return
-  if (!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://' + url
-  const tags = editTags.value.split(',').map(t => t.trim()).filter(Boolean)
-
-  if (editingId.value) {
-    const idx = bookmarks.value.findIndex(b => b.bookmark_id === editingId.value)
-    if (idx !== -1) {
-      bookmarks.value[idx] = {
-        ...bookmarks.value[idx],
-        url,
-        title: editTitle.value.trim() || url,
-        description: editDescription.value.trim(),
-        folder: editFolder.value.trim(),
-        tags,
-        note: editNote.value.trim(),
-      }
-    }
-  } else {
-    bookmarks.value.push({
-      bookmark_id: `bm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      url,
-      title: editTitle.value.trim() || url,
-      description: editDescription.value.trim(),
-      folder: editFolder.value.trim(),
-      folder_color: folderColor(editFolder.value.trim()),
-      favicon: '📎',
-      tags,
-      created_at: new Date().toISOString(),
-      last_visited_at: '',
-      visit_count: 0,
-      related_room_ids: [],
-      related_note_ids: [],
-      note: editNote.value.trim(),
-      status: 'active',
-    })
-  }
-  save()
-  cancelEdit()
-}
-
-function openBookmark(b: Bookmark) {
-  // 宪法第1条：外部链接默认阻断，用户须显式开启 allowExternalLinks
-  if (isExternalLinkBlocked()) {
-    console.warn(`[openBookmark] 宪法第1条阻断外链：${b.url}`)
-    return
-  }
-  // Update visit tracking
-  const idx = bookmarks.value.findIndex(bm => bm.bookmark_id === b.bookmark_id)
-  if (idx !== -1) {
-    bookmarks.value[idx].last_visited_at = new Date().toISOString()
-    bookmarks.value[idx].visit_count = (bookmarks.value[idx].visit_count || 0) + 1
-    save()
-  }
-  window.open(b.url, '_blank', 'noopener')
-}
-
-function archiveBookmark(id: string) {
-  const idx = bookmarks.value.findIndex(b => b.bookmark_id === id)
-  if (idx !== -1) {
-    bookmarks.value[idx].status = 'archived'
-    save()
-  }
-}
-
-function unarchiveBookmark(id: string) {
-  const idx = bookmarks.value.findIndex(b => b.bookmark_id === id)
-  if (idx !== -1) {
-    bookmarks.value[idx].status = 'active'
-    save()
-  }
-}
-
-function deleteBookmark(id: string) {
-  bookmarks.value = bookmarks.value.filter(b => b.bookmark_id !== id)
-  save()
-  flippedCards.value.delete(id)
-}
-
-function exportBookmarks() {
-  const data = JSON.stringify(bookmarks.value, null, 2)
-  const blob = new Blob([data], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url; a.download = `heartflow-bookmarks-${getLocalDateKey()}.json`
-  a.click(); URL.revokeObjectURL(url)
-}
-
-function triggerImport() { importInput.value?.click() }
-
-function importBookmarks(e: Event) {
-  const input = e.target as HTMLInputElement
-  const file = input.files?.[0]; if (!file) return
-  if (file.size > 10 * 1024 * 1024) {
-    alert('文件过大，请检查是否选择了正确的文件')
-    input.value = ''
-    return
-  }
-  const reader = new FileReader()
-  reader.onload = () => {
-    try {
-      const imported = JSON.parse(reader.result as string)
-      if (!Array.isArray(imported)) {
-        alert('文件格式不兼容，请使用心流工坊导出的书签文件')
-        return
-      }
-      const existing = new Set(bookmarks.value.map(b => b.url))
-      let added = 0
-      let skipped = 0
-      for (const item of imported) {
-        if (item.url && !existing.has(item.url)) {
-          bookmarks.value.push({
-            bookmark_id: item.bookmark_id || item.id || `bm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            url: item.url,
-            title: item.title || '',
-            description: item.description || '',
-            folder: item.folder || '',
-            folder_color: item.folder_color || folderColor(item.folder || ''),
-            favicon: item.favicon || '📎',
-            tags: item.tags || [],
-            created_at: item.created_at || item.at || new Date().toISOString(),
-            last_visited_at: item.last_visited_at || '',
-            visit_count: item.visit_count || 0,
-            related_room_ids: item.related_room_ids || [],
-            related_note_ids: item.related_note_ids || [],
-            note: item.note || '',
-            status: item.status || 'active',
-          })
-          existing.add(item.url)
-          added++
-        } else {
-          skipped++
-        }
-      }
-      save()
-      alert(`导入完成，新增 ${added} 条${skipped ? `，${skipped} 条已存在被跳过` : ''}`)
-    } catch { alert('导入失败：文件格式不正确') }
-  }
-  reader.readAsText(file)
-  input.value = ''
-}
-
 function extractDomain(url: string): string {
   try { return new URL(url).hostname } catch { return url }
 }
-
 function fmt(iso: string) {
   if (!iso) return ''
   const d = new Date(iso)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 </script>
+
 
 <style scoped>
 .bookmarks {

@@ -209,20 +209,17 @@ import { useRoute, useRouter } from 'vue-router'
 import RoomGlyph from './RoomGlyph.vue'
 import {
   useDeskSpaces, DESK_ICON_PRESETS, DESK_ACCENT_PRESETS,
-  DESK_WALLPAPER_PRESETS, DESK_LAYOUTS, deskItemKey,
-  downloadSpaceShare, parseSpaceShare, copySpaceShare, readClipboardText,
+  DESK_WALLPAPER_PRESETS, DESK_LAYOUTS,
 } from '../modules/desk'
-import type { DeskItem, DeskSpace, DeskItemConfig, DeskSpaceLook } from '../modules/desk'
+import type { DeskItem, DeskSpace, DeskSpaceLook } from '../modules/desk'
 import { launchExec } from '../modules/launcher/open'
-import {
-  createShortcutForRoom,
-  removeDesktopShortcut,
-  isShortcutSupported,
-  refreshShortcutList,
-  hasShortcutFor,
-} from '../modules/desktop-shortcut'
+import { refreshShortcutList } from '../modules/desktop-shortcut'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useAppearance } from '../modules/customization'
+import { useDeskShortcut } from '../modules/desk/use-desk-shortcut'
+import { useDeskShare } from '../modules/desk/use-desk-share'
+import { useDeskUndo } from '../modules/desk/use-desk-undo'
+import { useDeskItemConfig } from '../modules/desk/use-desk-item-config'
 
 const {
   spaces, candidates, itemsOf, createSpace, renameSpace,
@@ -242,25 +239,10 @@ const showAll = ref(false)
 const q = ref('')
 const name = ref('')
 const configItem = ref<DeskItem | null>(null)
-const noteDraft = ref('')
 const quickHint = ref('')
-const shareHint = ref('')
-const fileInput = ref<HTMLInputElement | null>(null)
 
-// 删除保护：二次确认 + 8 秒撤销窗口（含原索引与桌面快捷方式状态）
-interface UndoState { space: DeskSpace; index: number; wasPinned: boolean }
-const confirmDel = ref(false)
-const undoState = ref<UndoState | null>(null)
-let undoTimer: ReturnType<typeof setTimeout> | null = null
-function clearUndo() {
-  if (undoTimer) clearTimeout(undoTimer)
-  undoTimer = null
-  undoState.value = null
-}
-function scheduleUndoHide() {
-  if (undoTimer) clearTimeout(undoTimer)
-  undoTimer = setTimeout(() => { undoTimer = null; undoState.value = null }, 8_000)
-}
+const current = computed(() => (openId.value ? getSpace(openId.value) : undefined))
+const items = computed<DeskItem[]>(() => (current.value ? itemsOf(current.value) : []))
 
 // 进入动效：默认关闭（useAppearance 持久化）；用 key 触发每次打开重播；尊重系统减少动态偏好。
 const { deskEnterAnim } = useAppearance()
@@ -269,39 +251,6 @@ const reducedMotion = ref(false)
 const animKey = ref(0)
 let motionQuery: MediaQueryList | null = null
 function onMotionChange(ev: MediaQueryListEvent | MediaQueryList) { reducedMotion.value = ev.matches }
-
-const current = computed(() => (openId.value ? getSpace(openId.value) : undefined))
-const items = computed<DeskItem[]>(() => (current.value ? itemsOf(current.value) : []))
-const itemCfg = computed<DeskItemConfig>(() => configItem.value?.config ?? {})
-
-/**
- * 候选过滤：房间图 + 系统已装应用可到 200+ 项，不砍条数；
- * 搜索即时收窄。空搜索即全量候选。
- */
-const filtered = computed<DeskItem[]>(() => {
-  const k = q.value.trim().toLowerCase()
-  if (!k) return candidates.value
-  return candidates.value.filter(c => c.name.toLowerCase().includes(k))
-})
-
-/**
- * 长列表性能折叠：未搜索且候选超过 pickCap 时，先渲染前 pickCap 项，
- * 配合 .ds-pick 的 content-visibility:auto，保证 200+ 项首屏不卡；
- * 点「展开全部」或输入搜索即呈现完整结果。
- */
-const pickCap = 150
-const visiblePicks = computed<DeskItem[]>(() => {
-  const list = filtered.value
-  if (!q.value.trim() && !showAll.value && list.length > pickCap) {
-    return list.slice(0, pickCap)
-  }
-  return list
-})
-
-/** 文件夹缩略：取前 4 个收纳项 */
-function previewOf(s: DeskSpace): DeskItem[] {
-  return itemsOf(s).slice(0, 4)
-}
 
 function open(id: string) {
   animKey.value += 1
@@ -323,18 +272,36 @@ function close() {
   confirmDel.value = false
 }
 
+// ---- 逻辑簇（注入共享状态，useDeskSpaces 仅此一处实例化） ----
+const shortcut = useDeskShortcut({ current })
+const { canPin, pinned, pinHint, spaceRoute, togglePin } = shortcut
+const itemConfig = useDeskItemConfig({ openId, configItem, items, setItemConfig, clearItemConfig, toggleItem, hasItem, removeItem })
+const { noteDraft, itemCfg, openItemConfig, setItemCfg, commitNote, clearCfg, toggle, has, takeOut } = itemConfig
+const share = useDeskShare({ current, open, showStyle, importSpaceShare })
+const { shareHint, fileInput, shareOut, shareIn, onShareFile, copyShare, pasteShare } = share
+const undo = useDeskUndo({ current, spaces, canPin, pinned, spaceRoute, close, removeSpace, restoreSpace })
+const { confirmDel, undoState, clearUndo, askDelete, cancelDelete, confirmDelete, undoDelete } = undo
+
 // Esc 关闭契约：删除确认 → 单项配置 → 全屏空间 / 气泡面板，逐层退出
 useEscapeDismiss(() => !!current.value, () => {
-  if (confirmDel.value) {
-    confirmDel.value = false
-    return
-  }
-  if (configItem.value) {
-    configItem.value = null
-    return
-  }
+  if (confirmDel.value) { confirmDel.value = false; return }
+  if (configItem.value) { configItem.value = null; return }
   close()
 })
+
+const filtered = computed<DeskItem[]>(() => {
+  const k = q.value.trim().toLowerCase()
+  if (!k) return candidates.value
+  return candidates.value.filter(c => c.name.toLowerCase().includes(k))
+})
+const pickCap = 150
+const visiblePicks = computed<DeskItem[]>(() => {
+  const list = filtered.value
+  if (!q.value.trim() && !showAll.value && list.length > pickCap) return list.slice(0, pickCap)
+  return list
+})
+function previewOf(s: DeskSpace): DeskItem[] { return itemsOf(s).slice(0, 4) }
+
 function create() {
   const s = createSpace()
   open(s.id)
@@ -348,194 +315,16 @@ function quickCollect() {
   const n = collectFrequentRooms(openId.value)
   quickHint.value = n > 0 ? `已收纳 ${n} 个常去房间，可继续手动增减` : '暂无可新增的常去房间'
 }
-
-// ---- 主题分享：纯本地 JSON 文件，全链路不联网 ----
-function shareOut() {
-  const cur = current.value
-  if (!cur) return
-  downloadSpaceShare(cur)
-  shareHint.value = '已导出到本地下载目录'
-}
-function shareIn() {
-  shareHint.value = ''
-  fileInput.value?.click()
-}
-async function onShareFile(ev: Event) {
-  const input = ev.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-  try {
-    const text = await file.text()
-    const share = parseSpaceShare(text)
-    if (!share) {
-      shareHint.value = '导入失败：文件格式不正确或含不安全内容'
-      return
-    }
-    const created = importSpaceShare(share)
-    shareHint.value = `已导入空间「${created.name}」，失效的房间/应用已自动跳过`
-    open(created.id)
-    showStyle.value = true // 保留在样式面板，让导入结果提示可见
-  } catch {
-    shareHint.value = '导入失败：无法读取该文件'
-  } finally {
-    // 允许重复选择同一文件
-    input.value = ''
-  }
-}
-
-/** 手机端免文件选择器：直接复制/粘贴主题 JSON，校验口径与文件导入完全一致 */
-async function copyShare() {
-  const cur = current.value
-  if (!cur) return
-  shareHint.value = await copySpaceShare(cur)
-    ? '已复制主题 JSON 到剪贴板（纯本地）'
-    : '复制失败：浏览器未开放剪贴板，请用「导出」'
-}
-
-async function pasteShare() {
-  shareHint.value = ''
-  const text = await readClipboardText()
-  if (!text) {
-    shareHint.value = '读取剪贴板失败：请用「导入」选择本地 JSON 文件'
-    return
-  }
-  const share = parseSpaceShare(text.trim())
-  if (!share) {
-    shareHint.value = '粘贴失败：内容不是有效的空间主题 JSON'
-    return
-  }
-  const created = importSpaceShare(share)
-  shareHint.value = `已从剪贴板导入空间「${created.name}」，失效项已跳过`
-  open(created.id)
-  showStyle.value = true
-}
-function askDelete() { confirmDel.value = true }
-function cancelDelete() { confirmDel.value = false }
-
-/** 删除：先清理桌面快捷方式（避免留下打不开空间的死链），再删空间并开启撤销窗口 */
-async function confirmDelete() {
-  const s = current.value
-  if (!s) return
-  const index = spaces.value.findIndex(x => x.id === s.id)
-  const wasPinned = canPin && pinned.value
-  if (wasPinned) {
-    await removeDesktopShortcut(s.name, spaceRoute(s.id))
-    await refreshShortcutList()
-  }
-  removeSpace(s.id)
-  undoState.value = { space: s, index, wasPinned }
-  scheduleUndoHide()
-  close()
-}
-
-/** 撤销删除：原位置放回；若删除前已 pin 到桌面，同步恢复快捷方式 */
-async function undoDelete() {
-  const u = undoState.value
-  if (!u) return
-  restoreSpace(u.space, u.index)
-  if (u.wasPinned && canPin) {
-    await createShortcutForRoom(u.space.name, spaceRoute(u.space.id), u.space.icon)
-    await refreshShortcutList()
-  }
-  clearUndo()
-}
-function setIcon(icon: string) {
-  if (openId.value) setSpaceIcon(openId.value, icon)
-}
-function setAccent(accent: string) {
-  if (openId.value) setSpaceAccent(openId.value, accent)
-}
-function setLook(patch: Partial<DeskSpaceLook>) {
-  if (openId.value) setSpaceLook(openId.value, patch)
-}
-
-// ---- 单项配置（置顶 / 备注 / 专属色）----
-function refreshConfigItem() {
-  const cur = configItem.value
-  if (!cur) return
-  configItem.value = items.value.find(i => i.id === cur.id && i.kind === cur.kind) ?? null
-}
-function openItemConfig(it: DeskItem) {
-  configItem.value = it
-  noteDraft.value = it.config?.note ?? ''
-}
-function setItemCfg(patch: Partial<DeskItemConfig>) {
-  const cur = configItem.value
-  if (!openId.value || !cur) return
-  setItemConfig(openId.value, deskItemKey(cur.kind, cur.id), patch)
-  refreshConfigItem()
-}
-function commitNote() {
-  setItemCfg({ note: noteDraft.value.trim() })
-}
-function clearCfg() {
-  const cur = configItem.value
-  if (!openId.value || !cur) return
-  clearItemConfig(openId.value, deskItemKey(cur.kind, cur.id))
-  noteDraft.value = ''
-  refreshConfigItem()
-}
-function toggle(it: DeskItem) {
-  if (openId.value) toggleItem(openId.value, it)
-}
-function has(it: DeskItem): boolean {
-  return openId.value ? hasItem(openId.value, it) : false
-}
-function takeOut(it: DeskItem) {
-  if (openId.value) removeItem(openId.value, it)
-}
+function setIcon(icon: string) { if (openId.value) setSpaceIcon(openId.value, icon) }
+function setAccent(accent: string) { if (openId.value) setSpaceAccent(openId.value, accent) }
+function setLook(patch: Partial<DeskSpaceLook>) { if (openId.value) setSpaceLook(openId.value, patch) }
 function go(it: DeskItem) {
   close()
-  // 系统应用：直接启动（.lnk/.app 路径或安卓包名）
-  if (it.kind === 'app' && it.launch) {
-    void launchExec(it.launch)
-    return
-  }
-  // 房间：跳转对应路由
+  if (it.kind === 'app' && it.launch) { void launchExec(it.launch); return }
   if (it.path) void router.push(it.path)
 }
 
-// ---- 桌面快捷方式（仅 Windows 桌面端；其余平台整段隐藏） ----
-
-/** 当前平台是否可创建系统桌面快捷方式 */
-const canPin = isShortcutSupported()
-
-/** 当前空间是否已有快捷方式（列表在 onMounted 时刷新一次） */
-const pinned = computed(() => {
-  const s = current.value
-  if (!s || !canPin) return false
-  return hasShortcutFor(spaceRoute(s.id))
-})
-
-/**
- * 空间的桌面入口寻址：/home-space?desk=<id>。
- * 空间本身不是路由（是房间 ID 集合），故走 query 深链，
- * 与既有 /home-space?room= 同构。
- */
-function spaceRoute(id: string): string {
-  return `/home-space?desk=${encodeURIComponent(id)}`
-}
-
-const pinHint = ref('')
-
-async function togglePin() {
-  const s = current.value
-  if (!s || !canPin) return
-  pinHint.value = ''
-  if (pinned.value) {
-    const r = await removeDesktopShortcut(s.name, spaceRoute(s.id))
-    if (!r.ok) pinHint.value = r.message || '移除失败'
-  } else {
-    // 图标取空间图标（emoji 字形 → 前端渲染成 ICO），空则用应用默认
-    const r = await createShortcutForRoom(s.name, spaceRoute(s.id), s.icon)
-    if (!r.ok) pinHint.value = r.message || '创建失败'
-  }
-  await refreshShortcutList()
-}
-
-// 桌面快捷方式二次启动 / 深链打开：?desk=<id> 自动展开对应空间
 let stopShortcutWatch: (() => void) | null = null
-
 onMounted(async () => {
   if (typeof window !== 'undefined' && window.matchMedia) {
     motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -543,12 +332,8 @@ onMounted(async () => {
     motionQuery.addEventListener?.('change', onMotionChange)
   }
   if (canPin) await refreshShortcutList()
-  // 冷启动：命令行 --hf-room=/home-space?desk=xxx 直接展开
   const fromRoute = route.query.desk
-  if (typeof fromRoute === 'string' && getSpace(fromRoute)) {
-    open(fromRoute)
-  }
-  // 热接续：单实例插件转发的第二次启动
+  if (typeof fromRoute === 'string' && getSpace(fromRoute)) open(fromRoute)
   const { watchOpenRoom } = await import('../modules/desktop-shortcut')
   stopShortcutWatch = await watchOpenRoom((room) => {
     try {
@@ -559,12 +344,9 @@ onMounted(async () => {
       } else {
         void router.push(room)
       }
-    } catch {
-      // 非法目标路由：忽略，不打断主流程
-    }
+    } catch { /* 非法目标路由：忽略 */ }
   })
 })
-
 onUnmounted(() => {
   motionQuery?.removeEventListener?.('change', onMotionChange)
   motionQuery = null
@@ -572,12 +354,11 @@ onUnmounted(() => {
   stopShortcutWatch = null
   clearUndo()
 })
-
-// 路由变化时同步（用户手动改了地址栏 query）
 watch(() => route.query.desk, (id) => {
   if (typeof id === 'string' && id && getSpace(id)) open(id)
 })
 </script>
+
 
 <style scoped>
 .desk-spaces { width: 100%; }

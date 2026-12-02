@@ -413,16 +413,19 @@
 <script setup lang="ts">
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { storage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 import { useWordAssociation } from '../modules/word-mirror/word-association'
 import { useWritingEnhance } from '../modules/word-mirror/writing-enhance'
 import { usePersonalVocabulary } from '../modules/word-mirror/personal-vocabulary'
-import { useWordMirror, type WordItem } from '../modules/word-mirror/word-mirror-store'
+import { useWordMirror } from '../modules/word-mirror/word-mirror-store'
 import { isStale } from '../modules/word-mirror/stale'
-import { dueWords, nextReviewState } from '../modules/word-mirror/spaced-repetition'
+import { dueWords } from '../modules/word-mirror/spaced-repetition'
+import { useWordAnalysis } from '../modules/word-mirror/use-word-analysis'
+import { useWordVocab } from '../modules/word-mirror/use-word-vocab'
+import { useWordAssocWriting } from '../modules/word-mirror/use-word-assoc-writing'
 import TextAnalysisPanel from '../components/TextAnalysisPanel.vue'
 import WordNetworkPanel from '../components/WordNetworkPanel.vue'
 import WordRootPanel from '../components/WordRootPanel.vue'
@@ -431,266 +434,37 @@ import WritingAssistantPanel from '../components/WritingAssistantPanel.vue'
 import ReviewSessionPanel from '../components/ReviewSessionPanel.vue'
 import DailyRecommendationPanel from '../components/DailyRecommendationPanel.vue'
 import WordMirrorArchivePanel from '../components/WordMirrorArchivePanel.vue'
-import type { WordEntry } from '../modules/word-mirror/types'
 
-/* ============== 类型定义 ============== */
 const { entranceRef, entranceClass } = useViewEntrance()
 const wordAssoc = useWordAssociation()
 const writingEnhance = useWritingEnhance()
 const vocab = usePersonalVocabulary()
 
-// ---- F8 生疏词变暗：可关闭，默认开启 ----
 const dimStale = ref(storage.getKV<boolean>('hf:wordmirror_dim_stale', true))
 watch(dimStale, (v) => storage.setKV('hf:wordmirror_dim_stale', v))
-
-// ---- F9 间隔重复：今日待复习（默认展开；被动展示，不写入） ----
 const reviewOpen = ref(true)
-const dueList = computed(() => dueWords(words.value, Date.now()))
-
-// Tab 导航
 type WmTab = 'analyze' | 'vocabulary' | 'association' | 'writing'
 const activeTab = ref<WmTab>('analyze')
-interface WAnalysis {
-  words: { char: string; count: number; emotionColor: string }[]
-  mood: { label: string; color: string; intensity: number } | null
-  pairs: { pair: string; count: number }[]
-  rhythm: { length: number; density: number }[]
-  avgSpacing: string
-  avgSentLen: number
-}
-interface WordGroup {
-  key: string
-  label: string
-  count: number
-  items: WordItem[]
-  expanded: boolean
-}
 
-/* ============== 文字分析相关 ============== */
 const wm = useWordMirror()
-const text = ref('')
-const analysis = reactive<WAnalysis>({ words: [], mood: null, pairs: [], rhythm: [], avgSpacing: '', avgSentLen: 0 })
+const words = wm.words
 const history = wm.history
 onMounted(() => wm.load())
 
-const emotionMap: Record<string, { label: string; color: string }> = {
-  '开心|快乐|高兴|喜欢|爱|幸福|美好|感谢|感恩|笑|暖|亮|光|花': { label: '积极词汇', color: '#f0c040' },
-  '难过|悲伤|痛苦|哭|累|疲惫|厌倦|烦|焦虑|怕|担心|害怕|紧张|暗|冷|灰': { label: '低沉词汇', color: '#9080b8' },
-  '应该|必须|一定|要|得|不能|不许|必须|绝|绝对|永远': { label: '强约束词汇', color: '#c05050' },
-  '可以|也许|可能|试试|慢慢|不急|随便|都行|让|等|放|允许|空|静': { label: '缓和词汇', color: '#80b8d0' },
-  '愤怒|气|恨|讨厌|讨厌|厌恶|恶心|滚|滚蛋': { label: '强烈词汇', color: '#e87030' },
-}
+const analysisMod = useWordAnalysis({ history, saveHistory: () => wm.saveHistory() })
+const { text, analysis, analyze } = analysisMod
+const vocabMod = useWordVocab({ words, saveWords: () => wm.saveWords(), vocab, dueWords })
+const {
+  newWord, newDef, searchQuery, filterProficiency, dueList, wordEntries, stats,
+  vocabProfile, vocabProgress, displayGroups,
+  toggleGroup, addWord, upgradeProficiency, reviewWord, toggleFavorite, deleteWord,
+} = vocabMod
+const assocMod = useWordAssocWriting({ words, wordAssoc, writingEnhance })
+const {
+  assocSeed, assocGraph, assocClusters, writingText, selectedTemplate, writingResult,
+  buildAssocGraph, getRelationColor, analyzeWriting,
+} = assocMod
 
-function getEmotionColor(char: string): string {
-  for (const [pattern, info] of Object.entries(emotionMap)) {
-    if (new RegExp(pattern).test(char)) return info.color
-  }
-  return 'rgba(255,255,255,0.5)'
-}
-
-function analyze() {
-  const t = text.value.trim()
-  if (!t) return
-  const map = new Map<string, number>()
-  const clean = t.replace(/\s/g, '')
-  for (const c of clean) { map.set(c, (map.get(c) || 0) + 1) }
-  const words = [...map.entries()].map(([char, count]) => ({ char, count, emotionColor: getEmotionColor(char) })).sort((a, b) => b.count - a.count)
-
-  let mood: WAnalysis['mood'] = null
-  for (const [pattern, info] of Object.entries(emotionMap)) {
-    const regex = new RegExp(pattern)
-    const matches = t.match(regex)
-    if (matches) { mood = { label: info.label, color: info.color, intensity: Math.min(Math.round(matches.length / t.length * 500), 100) }; break }
-  }
-
-  const pairMap = new Map<string, number>()
-  for (let i = 0; i < clean.length - 1; i++) { const p = clean[i] + clean[i + 1]; pairMap.set(p, (pairMap.get(p) || 0) + 1) }
-  const pairs = [...pairMap.entries()].filter(([, c]) => c >= 2).map(([pair, count]) => ({ pair, count })).sort((a, b) => b.count - a.count)
-
-  const sentences = t.split(/[。！？\n]+/).filter(Boolean)
-  const rhythm = sentences.map(s => ({ length: s.length, density: s.replace(/\s/g, '').length / Math.max(s.length, 1) }))
-  const avgSentLen = Math.round(sentences.reduce((a, s) => a + s.length, 0) / Math.max(sentences.length, 1))
-  const avgSpacing = rhythm.reduce((a, r) => a + r.density, 0) / Math.max(rhythm.length, 1) > 0.7 ? '紧密' : '舒缓'
-
-  analysis.words = words; analysis.mood = mood; analysis.pairs = pairs; analysis.rhythm = rhythm; analysis.avgSpacing = avgSpacing; analysis.avgSentLen = avgSentLen
-
-  const top = words.slice(0, 5).map(w => w.char)
-  history.value.unshift({ id: `wh${Date.now()}`, text: t.slice(0, 100), topWords: top, mood: mood?.label || '', at: new Date().toISOString() })
-  if (history.value.length > 20) history.value.length = 20
-  wm.saveHistory()
-  text.value = ''
-}
-
-/* ============== 词汇管理相关 ============== */
-const words = wm.words
-const newWord = ref('')
-const newDef = ref('')
-const searchQuery = ref('')
-const filterProficiency = ref('')
-
-// 文字分析面板所需：WordItem → WordEntry
-const wordEntries = computed<WordEntry[]>(() =>
-  words.value.map(w => ({
-    id: w.id,
-    word: w.word,
-    definition: w.definition,
-    proficiency: w.proficiency as WordEntry['proficiency'],
-    favorite: w.favorite,
-    tags: [],
-    createdAt: w.createdAt,
-    lastReviewedAt: w.lastReviewedAt,
-    reviewCount: 0,
-  })),
-)
-
-// 分组展开状态
-const groupExpanded: Record<string, boolean> = { learning: true, memorized: false, favorites: false }
-
-/* 统计概览 */
-const stats = computed(() => {
-  const total = words.value.length
-  const memorized = words.value.filter(w => w.proficiency >= 5 && !w.favorite).length
-  const learning = words.value.filter(w => w.proficiency < 5 && !w.favorite).length
-  const today = words.value.filter(w => {
-    const d = new Date(w.createdAt)
-    const now = new Date()
-    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()
-  }).length
-  return { total, memorized, learning, today }
-})
-
-/* 词汇画像（接入 usePersonalVocabulary） */
-const vocabProfile = computed(() => {
-  if (!words.value.length) return null
-  const wordEntries = words.value.map(w => ({
-    id: w.id,
-    word: w.word,
-    definition: w.definition,
-    proficiency: Math.min(Math.max(w.proficiency, 1), 5) as 1|2|3|4|5,
-    createdAt: w.createdAt,
-    tags: [] as string[],
-    favorite: w.favorite,
-    reviewCount: 0,
-  }))
-  return vocab.getProfile(wordEntries)
-})
-
-const vocabProgress = computed(() => {
-  if (!words.value.length) return null
-  const wordEntries = words.value.map(w => ({
-    id: w.id,
-    word: w.word,
-    definition: w.definition,
-    proficiency: Math.min(Math.max(w.proficiency, 1), 5) as 1|2|3|4|5,
-    createdAt: w.createdAt,
-    tags: [] as string[],
-    favorite: w.favorite,
-    reviewCount: 0,
-  }))
-  return vocab.getProgress(wordEntries)
-})
-
-/* 筛选后的词汇列表 */
-const filteredWords = computed(() => {
-  return words.value.filter(w => {
-    // 搜索过滤
-    const matchSearch = !searchQuery.value
-      || w.word.toLowerCase().includes(searchQuery.value.toLowerCase())
-      || w.definition.toLowerCase().includes(searchQuery.value.toLowerCase())
-    if (!matchSearch) return false
-    // 熟练度筛选
-    if (filterProficiency.value === 'memorized' && w.proficiency < 5) return false
-    if (filterProficiency.value === 'learning' && w.proficiency >= 5) return false
-    if (filterProficiency.value === 'favorites' && !w.favorite) return false
-    return true
-  })
-})
-
-/* 分组展示 */
-const displayGroups = computed<WordGroup[]>(() => {
-  const learning: WordItem[] = []
-  const memorized: WordItem[] = []
-  const favorites: WordItem[] = []
-
-  for (const w of filteredWords.value) {
-    if (w.favorite) {
-      favorites.push(w)
-    } else if (w.proficiency >= 5) {
-      memorized.push(w)
-    } else {
-      learning.push(w)
-    }
-  }
-
-  // 按创建时间倒序排列
-  const sortByTime = (a: WordItem, b: WordItem) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  learning.sort(sortByTime)
-  memorized.sort(sortByTime)
-  favorites.sort(sortByTime)
-
-  return [
-    { key: 'learning', label: '学习中', count: learning.length, items: learning, expanded: groupExpanded.learning },
-    { key: 'memorized', label: '熟记', count: memorized.length, items: memorized, expanded: groupExpanded.memorized },
-    { key: 'favorites', label: '收藏', count: favorites.length, items: favorites, expanded: groupExpanded.favorites },
-  ]
-})
-
-function toggleGroup(key: string) {
-  groupExpanded[key] = !groupExpanded[key]
-}
-
-/* 添加词汇 */
-function addWord() {
-  const word = newWord.value.trim()
-  if (!word) return
-  words.value.push({
-    id: `wm_${Date.now()}`,
-    word,
-    definition: newDef.value.trim(),
-    proficiency: 1,
-    favorite: false,
-    createdAt: new Date().toISOString(),
-    lastReviewedAt: new Date().toISOString(),
-  })
-  wm.saveWords()
-  newWord.value = ''
-  newDef.value = ''
-}
-
-/* 熟练度升级 */
-function upgradeProficiency(id: string) {
-  const item = words.value.find(w => w.id === id)
-  if (!item || item.proficiency >= 5) return
-  item.proficiency = Math.min(item.proficiency + 1, 5)
-  item.lastReviewedAt = new Date().toISOString()
-  wm.saveWords()
-}
-
-/* F9 间隔重复：标记一次复习（刷新 lastReviewedAt，熟练度 +1 封顶 5） */
-function reviewWord(id: string) {
-  const item = words.value.find(w => w.id === id)
-  if (!item) return
-  const next = nextReviewState(item, Date.now())
-  item.proficiency = next.proficiency
-  item.lastReviewedAt = next.lastReviewedAt
-  wm.saveWords()
-}
-
-/* 收藏切换 */
-function toggleFavorite(id: string) {
-  const item = words.value.find(w => w.id === id)
-  if (!item) return
-  item.favorite = !item.favorite
-  wm.saveWords()
-}
-
-/* 删除词汇 */
-function deleteWord(id: string) {
-  words.value = words.value.filter(w => w.id !== id)
-  wm.saveWords()
-}
-
-/* ============== 通用工具函数 ============== */
 function fmt(iso: string): string {
   const d = new Date(iso)
   const now = new Date()
@@ -699,64 +473,9 @@ function fmt(iso: string): string {
   if (diff < 172800000) return '昨天'
   return `${d.getMonth() + 1}/${d.getDate()}`
 }
-
-/* ============== 联想网络 ============== */
-const assocSeed = ref('')
-const assocGraph = ref<any>(null)
-const assocClusters = ref<any[]>([])
-
-function buildAssocGraph() {
-  const seed = assocSeed.value.trim()
-  if (!seed) return
-  const wordItems = words.value.map(w => ({
-    id: w.id,
-    word: w.word,
-    definition: w.definition,
-    proficiency: Math.min(Math.max(w.proficiency, 1), 5) as 1|2|3|4|5,
-    createdAt: w.createdAt,
-    tags: [] as string[],
-    favorite: w.favorite,
-    reviewCount: 0,
-  }))
-  const graph = wordAssoc.buildGraph(seed, wordItems)
-  assocGraph.value = graph
-  assocClusters.value = wordAssoc.getClusters(graph)
-}
-
-function getRelationColor(relation: string): string {
-  const meta = (wordAssoc as any).ASSOCIATION_RELATION_META?.[relation]
-  return meta?.color ?? 'rgba(255,255,255,0.5)'
-}
-
-/* ============== 写作增强 ============== */
-const writingText = ref('')
-const selectedTemplate = ref<any>(null)
-const writingResult = ref<any>(null)
-
-function analyzeWriting() {
-  const text = writingText.value.trim()
-  if (!text) return
-  const session = writingEnhance.createSession(
-    '即时分析',
-    text,
-    selectedTemplate.value?.category ?? 'daily',
-    selectedTemplate.value?.id,
-  )
-  const wordItems2 = words.value.map(w => ({
-    id: w.id,
-    word: w.word,
-    definition: w.definition,
-    proficiency: Math.min(Math.max(w.proficiency, 1), 5) as 1|2|3|4|5,
-    createdAt: w.createdAt,
-    tags: [] as string[],
-    favorite: w.favorite,
-    reviewCount: 0,
-  }))
-  const analysis = writingEnhance.analyzeWriting(session, wordItems2)
-  const score = writingEnhance.scoreWriting(analysis)
-  writingResult.value = { analysis, score }
-}
 </script>
+
+
 
 <style scoped>
 /* ============== 根容器 ============== */

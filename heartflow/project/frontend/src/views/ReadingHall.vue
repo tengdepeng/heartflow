@@ -344,15 +344,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
-import { storage, trackStorage } from '../engine/storage'
+import { ref, onMounted, watch } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useReadingInsights, useReadingSpeed, useReading, useReadingHall, flowHighlightToStudy, getBookContent, parseBookFile, useReadingInbox, useReadingExport, EXCERPT_MARK_COLORS, DEFAULT_EXCERPT_MARK, excerptMarkColor, applyExcerptMark, markDistribution, filterExcerptsByMark, buildAnnotationLayer, annotationMarkMap } from '../modules/reading'
-import type { Excerpt } from '../modules/reading'
-import { useRoomResonance, ROOM_LABELS } from '../modules/room-resonance'
+import {
+  useReadingInsights, useReadingSpeed, useReading, useReadingHall, useReadingInbox,
+  useReadingExport, EXCERPT_MARK_COLORS, excerptMarkColor,
+} from '../modules/reading'
+import { useRoomResonance } from '../modules/room-resonance'
+import { useReadingText } from '../modules/reading/use-reading-text'
+import { useReadingExcerpts } from '../modules/reading/use-reading-excerpts'
+import { useReadingStats } from '../modules/reading/use-reading-stats'
+import { useReadingSignal } from '../modules/reading/use-reading-signal'
 import ReadingSrsPanel from '../components/ReadingSrsPanel.vue'
 import ClassicalVerticalPanel from '../components/ClassicalVerticalPanel.vue'
 import ReadingHabitsPanel from '../components/ReadingHabitsPanel.vue'
@@ -384,338 +388,51 @@ const { entranceRef, entranceClass } = useViewEntrance()
 const readingInsights = useReadingInsights()
 const readingSpeed = useReadingSpeed()
 const tabs = [
-  { key: 'book', label: '书卷' },
-  { key: 'excerpts', label: '摘录集' },
-  { key: 'review', label: '回顾' },
-  { key: 'inbox', label: '待读箱' },
-  { key: 'lifebook', label: '人生之书' },
-  { key: 'shelf', label: '书架' },
-  { key: 'library', label: '藏书阁' },
-  { key: 'alchemy', label: '知识炼化' },
-  { key: 'calendar', label: '日历' },
-  { key: 'quote', label: '金句' },
-  { key: 'report', label: '报告' },
-  { key: 'narrative', label: '叙事' },
-  { key: 'flipbook', label: '成书' },
-  { key: 'memo', label: '读书便签' },
+  { key: 'book', label: '书卷' }, { key: 'excerpts', label: '摘录集' },
+  { key: 'review', label: '回顾' }, { key: 'inbox', label: '待读箱' },
+  { key: 'lifebook', label: '人生之书' }, { key: 'shelf', label: '书架' },
+  { key: 'library', label: '藏书阁' }, { key: 'alchemy', label: '知识炼化' },
+  { key: 'calendar', label: '日历' }, { key: 'quote', label: '金句' },
+  { key: 'report', label: '报告' }, { key: 'narrative', label: '叙事' },
+  { key: 'flipbook', label: '成书' }, { key: 'memo', label: '读书便签' },
   { key: 'speed', label: '速度·洞察' },
 ] as const
-const activeTab = ref<'book' | 'excerpts' | 'review' | 'inbox' | 'lifebook' | 'shelf' | 'library' | 'alchemy' | 'calendar' | 'quote' | 'report' | 'narrative' | 'flipbook' | 'memo' | 'speed'>('book')
+const activeTab = ref<string>('book')
 
-// ---- 阅读文本 ----
+// ---- 共享状态（宿主持有，注入各簇） ----
 const reading = useReading()
 const { readingText, excerpts } = reading
-
-// ---- 摘录 / 便签 本地导出（#41） ----
 const readingExport = useReadingExport()
-
-const pastedText = ref('')
-// 沉浸阅读器：续读段落 + 段内句块偏移 + 句内进度（读↔听词级续接）+ 触发令牌（令牌自增以强制同一书重复打开也重新定位）
-const resumeParagraph = ref(0)
-const resumeChunkOffset = ref(0)
-const resumeChunkRatio = ref(0)
-const resumeToken = ref(0)
-
-// 当前选中的待摘录文本
+const hall = useReadingHall()
+const inbox = useReadingInbox()
+const { crossRoomFeed, emitRoomSignal } = useRoomResonance()
 const pendingText = ref('')
-const showDialog = ref(false)
-const excerptNote = ref('')
-// AI 问书面板（读书 #5）：就选中原文提问
-const showAskBook = ref(false)
-// 多色标记（INCR-477）：新摘录待选色 + 摘录集筛选色
-const excerptColor = ref<string>(DEFAULT_EXCERPT_MARK)
-const markFilter = ref<string>('')
-
-// ---- 按书登记与续读 ----
-// 当前正在阅读的书（导入文本时按标题去重建书，正文存入按书存储域）
 const activeBookId = ref('')
 const activeBookTitle = ref('')
-const flowedHint = ref(false)
 
-// 由正文推导书名（首行非空，截断 40 字；无则「粘贴文本」）
-function deriveTitle(text: string): string {
-  const firstLine = text.split(/\n+/).map(p => p.trim()).find(p => p) ?? ''
-  return firstLine ? firstLine.slice(0, 40) : '粘贴文本'
-}
-// 粗略页数估计：按非空段数
-function estimatePages(text: string): number {
-  return Math.max(1, text.split(/\n+/).filter(p => p.trim()).length)
-}
-// 把当前正文登记成书架书目（去重）+ 记录激活书，必要时续读定位
-function registerActiveBook(text: string, preferredTitle?: string) {
-  const title = preferredTitle?.trim() || deriveTitle(text)
-  const book = hall.addBookFromText(title, '', estimatePages(text), text)
-  activeBookId.value = book.id
-  activeBookTitle.value = book.title
-  requestResume(book.lastPosition ?? 0, book.lastChunkOffset ?? 0, book.lastChunkRatio ?? 0)
-}
-// 请求沉浸阅读器定位到指定段落 + 段内句块偏移 + 句内进度（令牌自增以强制重定位）
-function requestResume(idx: number, chunkOffset = 0, chunkRatio = 0) {
-  resumeParagraph.value = Math.max(0, idx)
-  resumeChunkOffset.value = Math.max(0, chunkOffset)
-  resumeChunkRatio.value = Math.min(1, Math.max(0, chunkRatio))
-  resumeToken.value += 1
-}
-// 阅读器滚动/翻页 → 节流记录续读位置（按段落索引）
-let lastProgressSave = 0
-function onReaderProgress(idx: number) {
-  if (!activeBookId.value) return
-  // 跟读时阅读器位置由 TTS 驱动（requestResume 会触发阅读器滚动回声），若回声落库会把句块偏移抹平为段首，故忽略
-  if (ttsFollow.value) return
-  const now = Date.now()
-  if (now - lastProgressSave > 800) {
-    lastProgressSave = now
-    hall.setBookProgress(activeBookId.value, idx, 0)
-  }
-}
-// 跟读开关（INCR-526 读↔听续接）：开启后朗读推进时阅读器跟随定位
-const ttsFollow = ref(false)
-// 听→读：朗读推进到某段落第几句第几成 → 落库续读位置（词级）；开启跟读时同步把阅读器定位过去
-function onTtsProgress(paragraphIndex: number, chunkOffset: number, chunkRatio: number) {
-  if (activeBookId.value) hall.setBookProgress(activeBookId.value, paragraphIndex, chunkOffset, chunkRatio)
-  if (ttsFollow.value) requestResume(paragraphIndex, chunkOffset, chunkRatio)
-}
-// 从书架打开某本已导入正文的书籍：切换书卷 tab + 按书加载正文 + 定位续读
-function openBookForReading(bookId: string) {
-  const book = hall.books.value.find(b => b.id === bookId)
-  if (!book) return
-  const content = getBookContent(bookId)
-  if (!content) return
-  activeTab.value = 'book'
-  readingText.value = content
-  reading.saveText()
-  activeBookId.value = book.id
-  activeBookTitle.value = book.title
-  requestResume(book.lastPosition ?? 0, book.lastChunkOffset ?? 0, book.lastChunkRatio ?? 0)
-}
-// 划线/摘录 流入思绪书房（全局 Note，自动进入双链与间隔重复）
-function flowHighlight() {
-  if (!pendingText.value) return
-  flowHighlightToStudy(pendingText.value, activeBookTitle.value)
-  flowedHint.value = true
-  setTimeout(() => { flowedHint.value = false }, 2000)
-}
+// ---- 逻辑簇 ----
+const text = useReadingText({ hall, reading, activeTab, readingText, activeBookId, activeBookTitle, pendingText })
+const ex = useReadingExcerpts({ reading, readingExport, activeBookTitle, readingText, pendingText, excerpts })
+const stats = useReadingStats({ readingInsights, readingSpeed })
+const signal = useReadingSignal({ hall, inbox, reading, readingText, activeTab, activeBookId, activeBookTitle, crossRoomFeed, emitRoomSignal })
 
-// 段落
-const paragraphs = computed(() => {
-  if (!readingText.value) return []
-  return readingText.value.split(/\n+/).filter(p => p.trim())
-})
-
-// 段落批注层（INCR-523）：摘录按段聚合为「划线/想法」，供阅读器段末角标 + 边距气泡
-const annotationLayer = computed(() => buildAnnotationLayer(excerpts.value, paragraphs.value))
-
-// 已摘录段落 → 标记色（多色高亮；同段多条摘录取首条色）
-const paragraphMark = computed(() => annotationMarkMap(annotationLayer.value))
-
-// 阅读器内一键导出划线/想法（复用摘录导出：本地 Markdown，不触云）
-function onExportAnnotations() {
-  readingExport.exportExcerpts()
-}
-
-// 摘录集筛选与各色分布（INCR-477）
-const filteredExcerpts = computed(() =>
-  filterExcerptsByMark(excerpts.value, markFilter.value || undefined),
-)
-const markStats = computed(() => markDistribution(excerpts.value))
-
-// 按色改标记
-function setExcerptMark(id: string, color: string) {
-  excerpts.value = applyExcerptMark(excerpts.value, id, color)
-  reading.saveExcerpts()
-}
-
-// ---- 摘录持久化（数据层由 useReading 提供） ----
-
-// ---- 文本载入 ----
-function loadPastedText() {
-  if (!pastedText.value.trim()) return
-  readingText.value = pastedText.value
-  pastedText.value = ''
-  reading.saveText()
-  registerActiveBook(readingText.value)
-}
-
-function handleFileUpload(e: Event) {
-  const input = e.target as HTMLInputElement
-  const file = input?.files?.[0]
-  input.value = '' // allow re-upload
-  if (!file) return
-  // 本地解析 .txt/.epub/.pdf（动态懒加载解析库，不触云）
-  parseBookFile(file)
-    .then(({ title, text }) => {
-      if (!text) return
-      readingText.value = text
-      reading.saveText()
-      registerActiveBook(text, title)
-    })
-    .catch((err) => {
-      console.error('[ReadingHall] 解析书籍文件失败', err)
-    })
-}
-
-function clearReadingText() {
-  readingText.value = ''
-  pendingText.value = ''
-  activeBookId.value = ''
-  activeBookTitle.value = ''
-  reading.saveText()
-}
-
-// ---- 文本选择 ----
-function onParagraphClick(_idx: number, text: string) {
-  // 点击段落 = 选中该段全部文字
-  pendingText.value = text
-}
-
-function onTextSelect() {
-  const sel = window.getSelection()
-  if (!sel || sel.isCollapsed) {
-    // 未选中文字时不自动清除 pendingText，保留段落点击的结果
-    return
-  }
-  const text = sel.toString().trim()
-  if (text) {
-    pendingText.value = text
-  }
-}
-
-// ---- 摘录操作 ----
-function openExcerptDialog() {
-  if (!pendingText.value) return
-  showDialog.value = true
-  excerptNote.value = ''
-  excerptColor.value = DEFAULT_EXCERPT_MARK
-}
-
-// 打开 AI 问书（就当前选中原文提问，本地模型作答）
-function openAskBook() {
-  if (!pendingText.value) return
-  showAskBook.value = true
-}
-
-function closeDialog() {
-  showDialog.value = false
-  excerptNote.value = ''
-  pendingText.value = ''
-  showAskBook.value = false
-}
-
-// Esc 关闭契约：摘录浮层（Esc 与「取消」同义）
-useEscapeDismiss(() => showDialog.value, closeDialog)
-
-function confirmExcerpt() {
-  if (!pendingText.value) return
-  const ex: Excerpt = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    source: '当前文本',
-    text: pendingText.value,
-    note: excerptNote.value.trim(),
-    createdAt: new Date().toISOString(),
-    color: excerptColor.value,
-  }
-  excerpts.value.push(ex)
-  reading.saveExcerpts()
-  closeDialog()
-}
-
-function deleteExcerpt(id: string) {
-  excerpts.value = excerpts.value.filter(e => e.id !== id)
-  reading.saveExcerpts()
-}
-
-// ---- 时间格式化 ----
-function formatTime(iso: string): string {
-  const d = new Date(iso)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
-}
-
-// ---- 回顾统计 ----
-// trackStorage() 必须写在 getter 内：loadSchema 不碰任何 ref，
-// 不建立依赖边则 computed 永久缓存（统计数字不刷新且零报错）。
-const sessions = computed(() => {
-  trackStorage()
-  return storage.getSessions().filter((s) => s.status === 'completed')
-})
-const totalFocusMinutes = computed(() => {
-  return Math.round(sessions.value.reduce((sum, s) => sum + s.elapsed / 60000, 0))
-})
-const crystalCount = computed(() => {
-  trackStorage()
-  return storage.getCrystals().length
-})
-const noteCount = computed(() => {
-  trackStorage()
-  return storage.getNotes().length
-})
-const emotionCount = computed(() => {
-  trackStorage()
-  return storage.getEmotions().length
-})
-
-// ---- 阅读洞察（来自 reading 模块） ----
-const readingAnalytics = computed(() => {
-  const a = readingInsights.analytics.value
-  return {
-    totalBooks: a.totalBooks,
-    totalPages: a.totalPages,
-    totalReadingTime: a.totalReadingTime,
-    avgReadingSpeed: a.avgReadingSpeed,
-    monthlyBooks: a.monthlyBooks,
-    monthlyReadingTime: a.monthlyReadingTime,
-    streak: a.streak,
-    bestReadingDay: a.bestReadingDay,
-  }
-})
-
-const speedStats = computed(() => readingSpeed.computeSpeedStats())
-
-// ---- 跨房间共鸣联动：阅览殿发射「阅读」信号，并呈现其他房间的光痕 ----
-// 数据源 = 阅览殿自有引擎 useReadingHall（hf:reading:books / hf:reading:sessions）；
-// 信号纯内存态、不落盘、不外发（守「本地私有」）。
-const { crossRoomFeed, emitRoomSignal } = useRoomResonance()
-const hall = useReadingHall()
-const externalFeed = computed(() => crossRoomFeed.value.filter((s) => s.room !== 'reading'))
-
-// ---- 待读箱：打开某项内容进入书卷阅读（不入书架，不写续读进度） ----
-const inbox = useReadingInbox()
-function openInboxItem(id: string) {
-  const item = inbox.inbox.value.find(i => i.id === id)
-  const content = inbox.getInboxContent(id)
-  if (!content) return
-  activeTab.value = 'book'
-  readingText.value = content
-  reading.saveText()
-  activeBookId.value = '' // 待读箱项不直接入书架，不写续读进度
-  activeBookTitle.value = item?.title || '待读内容'
-  inbox.markInboxRead(id)
-}
-
-function roomLabel(r: keyof typeof ROOM_LABELS): string {
-  return ROOM_LABELS[r]
-}
-
-function emitReadingSignal() {
-  const stats = hall.getReadingStats()
-  const readingNow = hall.getBooksByStatus('reading').length
-  const label = stats.totalBooks === 0
-    ? '书架还空着'
-    : `藏书 ${stats.totalBooks} 本${readingNow > 0 ? ` · 在读 ${readingNow}` : ''}${stats.todayMinutes > 0 ? ` · 今日 ${stats.todayMinutes} 分` : ''}`
-  emitRoomSignal({
-    room: 'reading',
-    kind: 'reading',
-    label,
-    detail: stats.finishedBooks > 0 ? `已读完 ${stats.finishedBooks} 本` : undefined,
-    ts: Date.now(),
-    strength: Math.min(1, hall.getGoalProgress().dailyProgress),
-  })
-}
+const {
+  pastedText, resumeParagraph, resumeChunkOffset, resumeChunkRatio, resumeToken,
+  ttsFollow, deriveTitle, onReaderProgress,
+  onTtsProgress, openBookForReading, loadPastedText, handleFileUpload, clearReadingText,
+} = text
+const {
+  showDialog, excerptNote, showAskBook, excerptColor, markFilter, flowedHint,
+  paragraphs, annotationLayer, paragraphMark, filteredExcerpts, markStats,
+  flowHighlight, onExportAnnotations, setExcerptMark, onParagraphClick, onTextSelect,
+  openExcerptDialog, openAskBook, closeDialog, confirmExcerpt, deleteExcerpt, formatTime,
+} = ex
+const { sessions, totalFocusMinutes, crystalCount, noteCount, emotionCount, readingAnalytics, speedStats } = stats
+const { externalFeed, openInboxItem, roomLabel, emitReadingSignal } = signal
 
 // ---- 初始化 ----
 onMounted(() => {
   reading.load()
-  // 若已有正文，尝试把激活书关联到同名书目，延续「流入思绪书房」的溯源标签
   if (readingText.value) {
     const match = hall.books.value.find(b => b.title === deriveTitle(readingText.value))
     if (match) {
@@ -725,9 +442,9 @@ onMounted(() => {
   }
   emitReadingSignal()
 })
-// 藏书 / 阅读会话增减时刷新阅览殿信号，让其他房间实时感知
 watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSignal)
 </script>
+
 
 <style scoped>
 /* =============================================
