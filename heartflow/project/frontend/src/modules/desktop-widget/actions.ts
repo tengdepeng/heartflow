@@ -78,9 +78,11 @@ let stopFn: (() => void) | null = null
  * - visibilitychange → visible 再拉一次
  * - 前台每 15s 兜底一次（覆盖 App 在前台但无可见性切换的场景）
  * 返回停止函数（供测试/卸载）。
+ * onConsumed：动作被消费后的刷新回调，由调用方注入（本模块不反向依赖 sync.ts）。
  */
 export function startWidgetActionSync(
   handlers: Partial<Record<WidgetActionName, WidgetActionHandler>>,
+  onConsumed?: () => void,
 ): () => void {
   if (started && stopFn) return stopFn
   started = true
@@ -93,11 +95,11 @@ export function startWidgetActionSync(
     const actions = await takeWidgetActions()
     if (actions.length) {
       const done = await dispatchWidgetActions(actions, handlers)
-      if (done.length) {
+      if (done.length && onConsumed) {
         // 执行完立即重推快照刷新 widget 状态（专注播放/暂停图标、心锚条数等）
+        // 刷新函数由调用方注入，避免本模块反向依赖 sync.ts 成环
         try {
-          const { pushWidgetSnapshotNow } = await import('./sync')
-          pushWidgetSnapshotNow()
+          onConsumed()
         } catch {
           /* 刷新失败不影响动作本身已执行 */
         }

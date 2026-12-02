@@ -163,7 +163,8 @@ export function startWidgetSnapshotSync(): void {
       if (typeof window !== 'undefined') window.location.hash = '#/discipline-workshop'
     },
   }
-  startWidgetActionSync(handlers)
+  // 动作消费后立即刷新快照的回调由本模块注入，打断 actions ↔ sync 的循环依赖
+  startWidgetActionSync(handlers, () => pushWidgetSnapshotNow())
 }
 
 /** Android 广播刷新最小间隔（ms）：番茄钟每秒 tick 不必每秒广播刷新全部 widget */
