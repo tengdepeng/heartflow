@@ -224,6 +224,11 @@
       <ArticleShelfPanel />
     </div>
 
+    <!-- ========== 知识炼化（任意内容 → 导图 / 图谱 / 卡片 / 书架） ========== -->
+    <div data-enter v-if="activeTab === 'alchemy'" class="rh-panel rh-alchemy-panel">
+      <AlchemyPanel />
+    </div>
+
     <!-- ========== 待读箱（乙-3：本地 content_snapshot，打开阅读 / 转正书架） ========== -->
     <div data-enter v-if="activeTab === 'inbox'" class="rh-panel rh-inbox-panel">
       <ReadingInboxPanel @open-item="openInboxItem" />
@@ -372,6 +377,7 @@ import ReadingSpeedInsightPanel from '../components/ReadingSpeedInsightPanel.vue
 import AskBookPanel from '../components/AskBookPanel.vue'
 import FlipBookPanel from '../components/FlipBookPanel.vue'
 import ArticleShelfPanel from '../components/library/ArticleShelfPanel.vue'
+import AlchemyPanel from '../components/library/AlchemyPanel.vue'
 
 // ---- 选项卡 ----
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -385,6 +391,7 @@ const tabs = [
   { key: 'lifebook', label: '人生之书' },
   { key: 'shelf', label: '书架' },
   { key: 'library', label: '藏书阁' },
+  { key: 'alchemy', label: '知识炼化' },
   { key: 'calendar', label: '日历' },
   { key: 'quote', label: '金句' },
   { key: 'report', label: '报告' },
@@ -393,7 +400,7 @@ const tabs = [
   { key: 'memo', label: '读书便签' },
   { key: 'speed', label: '速度·洞察' },
 ] as const
-const activeTab = ref<'book' | 'excerpts' | 'review' | 'inbox' | 'lifebook' | 'shelf' | 'library' | 'calendar' | 'quote' | 'report' | 'narrative' | 'flipbook' | 'memo' | 'speed'>('book')
+const activeTab = ref<'book' | 'excerpts' | 'review' | 'inbox' | 'lifebook' | 'shelf' | 'library' | 'alchemy' | 'calendar' | 'quote' | 'report' | 'narrative' | 'flipbook' | 'memo' | 'speed'>('book')
 
 // ---- 阅读文本 ----
 const reading = useReading()
@@ -812,10 +819,14 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   padding: var(--hf-s-xxs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   margin-bottom: var(--hf-s-lg);
+  /* 15 个页签：窄屏横向滚动，避免 flex:1 挤压到重叠 */
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .rh-tab {
-  flex: 1;
+  flex: 1 0 auto;
+  min-width: max-content;
   padding: var(--hf-s-sm) 0;
   border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
