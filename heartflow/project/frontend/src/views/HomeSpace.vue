@@ -1152,6 +1152,19 @@ onUnmounted(() => disable3D())
   }
 }
 
+/* 640–1023px 底栏避让（2026-12-04 hit-test 实测 640/641/700/720/760/820/900/1023 全被挡）：
+   .home-mantra 是 position:fixed 贴视口底，上面的避让只在 <=639 生效；而
+   FloatingNavBar.vue:757 在 <=1023 就 docked 贴底（900 高视口 navTop~822），
+   导致整个区间箴言点击中心被 bar-astro-icon / bar-btn 抢点。沿用同一 edge-bar 契约，
+   只补 bottom，不动桌面（>1023 走左侧轨道、无底栏）。 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .home-mantra {
+    /* +48（非移动端块的 +16）：@820 实测 +16 时点击中心虽通过，
+       但箴言卡片下沿仍被底栏压住约 13px；+48 留出完整视觉间距。 */
+    bottom: calc(var(--edge-bar-h, 56px) + 48px);
+  }
+}
+
 .mantra-text {
   font-size: var(--hf-f-xs);
   line-height: 1.5;

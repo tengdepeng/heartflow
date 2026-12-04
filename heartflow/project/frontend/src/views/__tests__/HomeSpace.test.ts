@@ -180,3 +180,21 @@ describe('HomeSpace 场景切换', () => {
     expect(mantra.text().length).toBeGreaterThan(0)
   })
 })
+
+// 2026-12-04 hit-test 实测：640–1023 全区间 .home-mantra（position:fixed）被 docked 底栏抢点，
+// 1024 才恢复。修复为在 ≤1023 补避让，且桌面（>1023）零行为变化。源码断言固化防回退。
+describe('HomeSpace · 640–1023 底栏避让', () => {
+  const source = readFileSync(resolve(process.cwd(), 'src/views/HomeSpace.vue'), 'utf8')
+
+  it('存在 640–1023 断点且箴言按 edge-bar 契约抬高', () => {
+    const m = source.match(/@media \(min-width: 640px\) and \(max-width: 1023px\)\s*\{([\s\S]*?)\n\}/)
+    expect(m).toBeTruthy()
+    expect(m![1]).toMatch(/\.home-mantra\s*\{[^}]*bottom:\s*calc\(var\(--edge-bar-h,\s*56px\)\s*\+\s*48px\)/s)
+  })
+
+  it('移动端 ≤639 原有 +16px 避让保持不变', () => {
+    const m = source.match(/@media \(max-width: 639px\)\s*\{([\s\S]*?)\n\}/)
+    expect(m).toBeTruthy()
+    expect(m![1]).toMatch(/\.home-mantra\s*\{[^}]*bottom:\s*calc\(var\(--edge-bar-h,\s*56px\)\s*\+\s*16px\)/s)
+  })
+})
