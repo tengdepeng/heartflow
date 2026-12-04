@@ -7,6 +7,7 @@ import { mount } from '@vue/test-utils'
 import { ref, computed } from 'vue'
 import { invalidateCache } from '../../engine/storage/core'
 import { storage } from '../../engine/storage'
+import { removeKV } from '../../engine/storage/kv'
 
 const { mockSetFourDiagnosisFocus } = vi.hoisted(() => ({
   mockSetFourDiagnosisFocus: vi.fn(),
@@ -184,7 +185,7 @@ async function getWrapper() {
 // ---- 可控的健康仪表盘（仅覆写 useHealthDashboard，保留 rings 等真实导出供 BodyRingsPanel） ----
 const { mockDashboard, mockRouter } = vi.hoisted(() => ({
   mockDashboard: { value: { overallScore: 0, achievementRate: 0, greenhouseHealth: 0, streak: 0, activeGoals: [] as any[] } },
-  mockRouter: { push: vi.fn() },
+  mockRouter: { push: vi.fn(), replace: vi.fn() },
 }))
 vi.mock('../../modules/body', async () => {
   const actual = await vi.importActual<typeof import('../../modules/body')>('../../modules/body')
@@ -195,7 +196,7 @@ vi.mock('../../modules/body', async () => {
 })
 vi.mock('vue-router', () => ({
   useRouter: () => mockRouter,
-  useRoute: () => ({ path: '/body-greenhouse' }),
+  useRoute: () => ({ path: '/body-greenhouse', query: {} }),
   RouterLink: { template: '<a><slot/></a>' },
 }))
 
@@ -217,6 +218,8 @@ describe('BodyGreenhouse 视图', () => {
     mockDashboard.value = { overallScore: 85, achievementRate: 1, greenhouseHealth: 80, streak: 5, activeGoals: [{}] }
     mockRouter.push.mockClear()
     mockSetFourDiagnosisFocus.mockClear()
+    // E 批内嵌视图 KV：四诊测试点击会写入 body-wisdom，清理避免污染后续主视图断言
+    removeKV('hf:body:active-view')
   })
 
   // ---- 渲染 ----
@@ -234,13 +237,15 @@ describe('BodyGreenhouse 视图', () => {
     expect(btn!.classes()).toContain('bh-btn-primary')
   })
 
-  it('点击先设四诊跳转意图，再经既有 navigateToRoom 进入藏象阁', async () => {
+  it('点击先设四诊跳转意图，再内嵌切到藏象阁（E 批合并后语义）', async () => {
     mockSetFourDiagnosisFocus.mockClear()
+    mockRouter.replace.mockClear()
     const wrapper = await getWrapper()
     const btn = wrapper.findAll('button').find(b => b.text() === '藏象阁·四诊')
     await btn!.trigger('click')
     expect(mockSetFourDiagnosisFocus).toHaveBeenCalledTimes(1)
-    expect(mockRouter.push).toHaveBeenCalledWith('/body-wisdom')
+    expect(mockRouter.replace).toHaveBeenCalledWith(expect.objectContaining({ query: expect.objectContaining({ view: 'body-wisdom' }) }))
+    expect(wrapper.find('[data-test="embedded-panel"]').exists()).toBe(true)
   })
 
   it('渲染统计概览', async () => {

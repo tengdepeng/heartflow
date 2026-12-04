@@ -10,7 +10,8 @@ import { getRoom } from '../../engine/room-graph'
 // 接入层收口新增/补注册的功能空间（含本轮回填的 4 个已路由未注册空间）
 const ACCESS_LAYER_ROOMS = [
   'automation',
-  'transform-gallery',
+  // E 批整合：transform-gallery / movement / body-wisdom 并入 body（身体温室）
+  'body',
   'output',
   'study',
   'dream-nook',

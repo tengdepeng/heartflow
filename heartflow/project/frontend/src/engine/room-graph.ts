@@ -51,6 +51,10 @@ export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   // D 批功能整合：知微阁 / 古典语引 → dictionary（辞典阁）
   'wisdom': 'dictionary',
   'morphology': 'dictionary',
+  // E 批功能整合：动律之间 / 藏象阁 / 蜕变回廊 → body（身体温室）
+  'movement': 'body',
+  'body-wisdom': 'body',
+  'transform-gallery': 'body',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -165,7 +169,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'system',
     domain: 'system',
     description: '静默庇护 · 暂停与恢复',
-    adjacentTo: ['home-space', 'garden', 'body', 'movement'],
+    adjacentTo: ['home-space', 'garden', 'body'],
     isMainPath: false,
     mainPathOrder: -1,
   },
@@ -241,7 +245,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'body',
     description: '生命节律 · 身体养护',
-    adjacentTo: ['sanctuary', 'body-wisdom', 'movement', 'home-space'],
+    adjacentTo: ['sanctuary', 'home-space'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -270,7 +274,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'inward',
     description: '趣味互动 · 放松一隅',
-    adjacentTo: ['home-space', 'movement', 'seasonal', 'relations'],
+    adjacentTo: ['home-space', 'body', 'seasonal', 'relations'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -284,7 +288,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'system',
     description: '房间总览 · 所有空间一览',
-    adjacentTo: ['home-space', 'relations', 'movement', 'timeline'],
+    adjacentTo: ['home-space', 'relations', 'body', 'timeline'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -368,7 +372,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'time',
     description: '岁时仪式 · 节律与纪念',
-    adjacentTo: ['home-space', 'play', 'roots', 'body-wisdom', 'cognition'],
+    adjacentTo: ['home-space', 'play', 'roots', 'body', 'cognition'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -386,20 +390,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'garden',
-  },
-  movement: {
-    id: 'movement',
-    path: '/movement',
-    name: '动律之间',
-    icon: '🏃',
-    color: '#c48a6a',
-    group: 'world',
-    domain: 'body',
-    description: '运动记录 · 身体律动',
-    adjacentTo: ['sanctuary', 'body', 'play'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'home-space',
   },
   roots: {
     id: 'roots',
@@ -472,20 +462,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'dictionary',
-  },
-  'body-wisdom': {
-    id: 'body-wisdom',
-    path: '/body-wisdom',
-    name: '藏象阁',
-    icon: '☯',
-    color: '#7a9a8a',
-    group: 'world',
-    domain: 'body',
-    description: '藏象智慧 · 身体与感知',
-    adjacentTo: ['body', 'movement', 'seasonal', 'garden', 'home-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'body',
   },
   'discipline-workshop': {
     id: 'discipline-workshop',
@@ -825,20 +801,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'workhub',
   },
-  'transform-gallery': {
-    id: 'transform-gallery',
-    path: '/transform-gallery',
-    name: '蜕变回廊',
-    icon: '🦋',
-    color: '#a08ac4',
-    group: 'world',
-    domain: 'body',
-    description: '记录身体与心灵的每一次蜕变',
-    adjacentTo: ['cognition', 'seasonal', 'body-wisdom', 'parallel'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'cognition',
-  },
   output: {
     id: 'output',
     path: '/output',
@@ -1078,7 +1040,7 @@ export function getExtraRooms(): RoomNode[] {
 const DEDUPED_ROOM_IDS = new Set<string>([
   // B 批整合：8 个自定义/市场工具并为 creation（仍收编，不进侧栏）
   'creation', 'advisor-affinity', 'data-outflow',
-  'automation', 'transform-gallery', 'body-wisdom',
+  'automation',
 ])
 for (const id of DEDUPED_ROOM_IDS) {
   const r = ROOM_GRAPH[id]

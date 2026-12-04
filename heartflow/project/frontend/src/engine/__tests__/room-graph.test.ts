@@ -363,7 +363,8 @@ describe('room-graph 房间图引擎', () => {
   describe('接入层收口 · 新注册功能空间', () => {
     const newRooms = [
       'automation',
-      'transform-gallery',
+      // E 批整合：transform-gallery / movement / body-wisdom 并入 body（身体温室）
+      'body',
       'output',
       'study',
       'dream-nook',

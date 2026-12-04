@@ -1,6 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance bw">
     <RoomLayout
+      :headless="shellProps.embedded"
       title="藏象阁"
       kicker="身体是智慧的殿堂"
       data-enter
@@ -208,6 +209,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import RoomLayout from '../components/RoomLayout.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useHealth } from '../resonance/bridges/health'

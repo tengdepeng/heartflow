@@ -1,7 +1,22 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance greenhouse">
-    <!-- 统一房间壳层 -->
-    <RoomLayout
+    <!-- E 批：藏象阁 / 动律之间 / 蜕变回廊并入身体温室，顶部 hub-nav 切内嵌视图 -->
+    <div class="bh-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="bh-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="bh-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="bh-embedded-panel" data-test="embedded-panel">
+      <div class="bh-embedded-bar">
+        <button type="button" class="bh-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回身体温室</button>
+        <span class="bh-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
+    <!-- 统一房间壳层；E 批内嵌视图态隐藏主房头 -->
+    <RoomLayout v-else
       title="身体温室"
       kicker="身体也是需要被照顾的温室"
       size="hero"
@@ -425,7 +440,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import { storage } from '../engine/storage'
 import { useHealth } from '../resonance/bridges/health'
 import { useEmotion } from '../resonance/bridges/emotion'
@@ -467,8 +482,9 @@ import HealthReportPanel from '../components/HealthReportPanel.vue'
 import WellnessPlanPanel from '../components/WellnessPlanPanel.vue'
 import { usePerceptionStore } from '../stores/perception'
 import { setFourDiagnosisFocus } from '../composables/useFourDiagnosis'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { getRoom } from '../engine/room-graph'
+import { getKV, setKV } from '../engine/storage/kv'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 
@@ -493,21 +509,43 @@ function goEmotionGarden() {
 }
 
 /**
- * 藏象阁·四诊直达入口：先设一次性跳转意图（BodyWisdom onMounted 消费后定位四诊 tab），
- * 再导航到藏象阁；零网络请求、不改隐藏房状态。
- *
- * ★ 必须在此处 setup 上下文里预先取 router：模板绑定的是函数引用
- *   （onClick: $setup.enterFourDiagnosis，无 withCtx 包装），事件触发时
- *   currentInstance 为 null。若在回调里调 navigateToRoom（其内部 useRouter()
- *   依赖调用时 inject），会拿到 undefined → `undefined.push` 真机崩溃。
- *   故直接用 setup 期捕获的 router 实例，与 navigateToRoom 的签名/行为互不影响。
+ * 藏象阁·四诊直达入口（E 批合并后语义）：先设一次性跳转意图
+ * （BodyWisdom onMounted 消费后定位四诊 tab），再切到身体温室内嵌的藏象视图。
+ * 零网络请求、不改导航栈；四诊意图仍由子视图 onMounted 消费。
+ * router 仍保留供下方「去情绪花房」跨房导航使用。
  */
 const router = useRouter()
 
 function enterFourDiagnosis(): void {
   setFourDiagnosisFocus()
-  void router.push(getRoom('body-wisdom')?.path ?? '/body-wisdom')
+  setEmbedded('body-wisdom')
 }
+
+// ---- E 批内嵌视图状态（与 C/D 批同构）----
+const route = useRoute()
+const EMBEDDED_KEY = 'hf:body:active-view'
+const embeddedViews = [
+  { id: 'body-wisdom', label: '藏象阁', icon: '☯', comp: defineAsyncComponent(() => import('./BodyWisdom.vue')) },
+  { id: 'movement', label: '动律之间', icon: '🏃', comp: defineAsyncComponent(() => import('./MovementRoom.vue')) },
+  { id: 'transform-gallery', label: '蜕变回廊', icon: '🦋', comp: defineAsyncComponent(() => import('./TransformGallery.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+// 真实路由下 query 恒在；部分测试 mock 只给 path 不给 query，故兜底空对象避免读 undefined.view。
+const routeQuery = computed(() => route.query ?? ({} as Record<string, any>))
+const initEmbedded = routeQuery.value.view ?? getKV<string>(EMBEDDED_KEY, '')
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...routeQuery.value }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => routeQuery.value.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 
 const health = useHealth()
 const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl } = health
@@ -1488,4 +1526,52 @@ const { recentLogs } = useBgRecentLogs(logs, searchQuery, filterType)
 [data-bg="light"] .bg-hide { --w2-bg-hide-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .ov-value small { opacity: 0.8; } /* 0.6 稀释 4.35→6.01（分/h 单位） */
 /* 注：.bg-phase 是 phase-in/out 呼吸动画中间态（opacity 0→1→0），非静态对比度缺陷，探针假阳性豁免 */
+
+/* E 批：身体温室内嵌视图 hub-nav（与经略阁/时间长廊同款令牌风格） */
+.bh-hub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.bh-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line, rgba(122, 184, 122, 0.35));
+  border-radius: 999px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+  color: var(--text-main, var(--text, inherit));
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background var(--hf-motion-fast, 160ms) ease, border-color var(--hf-motion-fast, 160ms) ease;
+}
+.bh-hub-btn:hover,
+.bh-hub-btn.is-on {
+  border-color: var(--accent, #7ab87a);
+  background: var(--accent-soft, rgba(122, 184, 122, 0.14));
+}
+.bh-hub-icon { font-size: 1.05rem; line-height: 1; }
+.bh-embedded-panel { margin-top: 4px; }
+.bh-embedded-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bh-embedded-back {
+  padding: 5px 10px;
+  border: 1px solid var(--line, rgba(122, 184, 122, 0.35));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main, var(--text, inherit));
+  font: inherit;
+  cursor: pointer;
+}
+.bh-embedded-title {
+  font-weight: 600;
+  color: var(--accent-text, var(--accent, inherit));
+}
 </style>

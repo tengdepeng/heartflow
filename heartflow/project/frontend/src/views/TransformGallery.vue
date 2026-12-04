@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance tg">
-    <RoomLayout title="蜕变回廊" kicker="记录身体与心灵的每一次蜕变" size="hero" data-enter>
+    <RoomLayout :headless="shellProps.embedded" title="蜕变回廊" kicker="记录身体与心灵的每一次蜕变" size="hero" data-enter>
       <template #meta>
         <button class="tg-btn-new" @click="openCreate">+ 记录蜕变</button>
         <p class="tg-summary" v-if="stats.totalRecords > 0">🦋 {{ stats.totalRecords }} 次蜕变 · ⏱ {{ stats.totalDurationText }} · 最近 {{ stats.lastChangeText }}</p>
@@ -212,6 +212,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { getLocalMonthKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'

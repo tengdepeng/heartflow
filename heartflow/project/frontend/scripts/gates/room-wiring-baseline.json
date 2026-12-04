@@ -49,6 +49,7 @@
   "viewsWithoutRoute": [
     "AppSpace.vue",
     "AssociationGraph.vue",
+    "BodyWisdom.vue",
     "Capsule.vue",
     "CarrierEditor.vue",
     "ComponentMarket.vue",
@@ -58,6 +59,7 @@
     "KnowledgeBoards.vue",
     "KnowledgeGraph.vue",
     "MorphologyAnalysis.vue",
+    "MovementRoom.vue",
     "PluginDemoRoom.vue",
     "PluginMarket.vue",
     "PluginRoomShell.vue",
@@ -69,6 +71,7 @@
     "TemplateMarket.vue",
     "TimeCorridorView.vue",
     "TimelineIndex.vue",
+    "TransformGallery.vue",
     "WisdomPavilion.vue"
   ],
   "$viewsNote": {
@@ -94,6 +97,9 @@
     "KnowledgeBoards.vue": "D 批经略阁内嵌子页（embedded）；原工具页 /knowledge-boards 仍独立路由（routesWithoutRoom 保留）",
     "AssociationGraph.vue": "D 批经略阁内嵌子页（embedded）；原工具页 /association-graph 仍独立路由（routesWithoutRoom 保留）",
     "WisdomPavilion.vue": "D 批辞典阁内嵌子页（embedded），旧 /wisdom redirect 到 /dictionary?view=wisdom",
-    "MorphologyAnalysis.vue": "D 批辞典阁内嵌子页（embedded），旧 /morphology redirect 到 /dictionary?view=morphology"
+    "MorphologyAnalysis.vue": "D 批辞典阁内嵌子页（embedded），旧 /morphology redirect 到 /dictionary?view=morphology",
+    "BodyWisdom.vue": "E 批身体温室内嵌子页（embedded），旧 /body-wisdom redirect 到 /body?view=body-wisdom",
+    "MovementRoom.vue": "E 批身体温室内嵌子页（embedded），旧 /movement redirect 到 /body?view=movement",
+    "TransformGallery.vue": "E 批身体温室内嵌子页（embedded），旧 /transform-gallery redirect 到 /body?view=transform-gallery"
   }
 }

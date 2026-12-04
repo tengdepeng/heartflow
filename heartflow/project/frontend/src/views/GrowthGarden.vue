@@ -3,7 +3,7 @@
     <RoomLayout title="成长庭院" kicker="播下种子，培育习惯，收获成长" size="hero" data-enter>
       <!-- 蜕变回廊（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="gw-btn" @click="navigateToRoom('transform-gallery')">蜕变回廊</button>
+        <button type="button" class="gw-btn" @click="router.push('/transform-gallery')">蜕变回廊</button>
       </template>
       <template #meta>
         <p class="gw-tended">🌰 {{ seedCount }} 颗种子 · 🔄 {{ habitCount }} 个习惯 · 🌀 {{ cocoonCount }} 枚蜕变光茧</p>
@@ -205,7 +205,7 @@ import { useJournalStore } from '../modules/seasonal/journal-store'
 import { generateYearReview, type Season, type SeasonalJournalEntry, type CocoonStage } from '../modules/seasonal'
 import { placeInUnfinishedGarden } from '../modules/unfinished'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { navigateToRoom } from '../composables/useRoomNavigation'
+import { useRouter } from 'vue-router'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import type { GoalStatus } from '../modules/goal'
@@ -219,6 +219,7 @@ import GoalGrowthStateMachinePanel from '../components/GoalGrowthStateMachinePan
 import SeasonalDepthPanel from '../components/SeasonalDepthPanel.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+const router = useRouter()
 
 // 目标系统统一来自留光阁（modules/goal）
 const goal = useGoal()

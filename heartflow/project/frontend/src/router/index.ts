@@ -193,12 +193,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/UnfinishedGarden.vue'),
     meta: { title: '未完成花园' },
   }),
-  withRoomMeta({
-    path: '/movement',
-    name: 'movement',
-    component: () => import('../views/MovementRoom.vue'),
-    meta: { title: '动律之间' },
-  }),
+  // E 批整合：动律之间 → body（身体温室内嵌视图）
+  { path: '/movement', redirect: { path: '/body', query: { view: 'movement' } } },
   withRoomMeta({
     path: '/roots',
     name: 'roots',
@@ -235,12 +231,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/CognitionHall.vue'),
     meta: { title: '释光阁·素镜' },
   }),
-  withRoomMeta({
-    path: '/body-wisdom',
-    name: 'body-wisdom',
-    component: () => import('../views/BodyWisdom.vue'),
-    meta: { title: '藏象阁' },
-  }),
+  // E 批整合：藏象阁 → body（身体温室内嵌视图）
+  { path: '/body-wisdom', redirect: { path: '/body', query: { view: 'body-wisdom' } } },
   withRoomMeta({
     path: '/discipline-workshop',
     name: 'discipline-workshop',
@@ -514,12 +506,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/AutomationWorkshop.vue'),
     meta: { title: '自动化工坊' },
   }),
-  withRoomMeta({
-    path: '/transform-gallery',
-    name: 'transform-gallery',
-    component: () => import('../views/TransformGallery.vue'),
-    meta: { title: '蜕变回廊' },
-  }),
+  // E 批整合：蜕变回廊 → body（身体温室内嵌视图）
+  { path: '/transform-gallery', redirect: { path: '/body', query: { view: 'transform-gallery' } } },
   withRoomMeta({
     path: '/mirror-self',
     name: 'mirror-self',
