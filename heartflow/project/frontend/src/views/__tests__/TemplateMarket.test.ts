@@ -16,6 +16,13 @@ vi.mock('../../engine/storage', () => ({
   },
 }))
 
+// ---- 模拟 vue-router：RoomLayout 的 useRoomNavigation 会读 route.path（并发改动引入）----
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  useRoute: () => ({ path: '/template-market' }),
+  RouterLink: { template: '<a><slot /></a>' },
+}))
+
 // ---- 模拟 template types ----
 vi.mock('../../modules/template/types', () => ({
   exportTemplate: vi.fn(),
@@ -41,6 +48,12 @@ vi.mock('pinia', () => ({
     createTemplate: vi.fn(),
     removeTemplate: vi.fn(),
     applyTemplate: vi.fn(),
+    // 本轮静态数据房编辑闭环新增 API
+    isBuiltinEditEnabled: () => false,
+    setBuiltinEditEnabled: vi.fn(),
+    hasOverride: () => false,
+    updateBuiltinTemplate: vi.fn(),
+    resetBuiltinTemplate: vi.fn(),
   }),
   setActivePinia: () => {},
   createPinia: () => ({}),

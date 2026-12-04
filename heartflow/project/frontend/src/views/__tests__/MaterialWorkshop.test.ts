@@ -33,6 +33,12 @@ const mockEnterRoom = vi.fn()
 vi.mock('../../composables/useRoomNavigation', () => ({
   useRoomNavigation: () => ({
     enterRoom: (path: string) => mockEnterRoom(path),
+    // 并发 RoomLayout 新增：currentRoomId 等字段为 watch/ref 消费，缺字段会导致挂载崩
+    currentRoomId: { value: 'material-workshop' },
+    adjacentRooms: { value: [] },
+    mainPath: { value: [] },
+    previousOnMainPath: { value: null },
+    nextOnMainPath: { value: null },
   }),
 }))
 

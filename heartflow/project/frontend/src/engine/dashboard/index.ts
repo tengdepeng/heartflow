@@ -19,6 +19,8 @@ import { getBacklinks, getOutgoing, getGraphStats } from '../link'
 import { getAllEntries } from '../search'
 import { getTagStats } from '../classify'
 import { storage } from '../storage'
+import { getRecentRooms, getMostVisited, getMostTimeSpent } from '../room-state'
+import { getRoom } from '../room-graph'
 
 // ============================================================
 // TodayCard — 今日一张卡
@@ -255,12 +257,60 @@ export function getTagCard(): TagCard {
 // 综合视图（Home 房间一次拿齐）
 // ============================================================
 
+export interface RecentRoomItem {
+  roomId: string
+  roomName: string
+  roomIcon: string
+  lastVisitedAt: string
+  visitCount: number
+  consecutiveDaysStreak: number
+  cumulativeSeconds: number
+}
+
+export interface RoomActivityCard {
+  recent: RecentRoomItem[]
+  active: RecentRoomItem[]
+  timeSpent: RecentRoomItem[]
+  totalTrackedRooms: number
+}
+
+export function getRoomActivityCard(limit = 5): RoomActivityCard {
+  // 轻量缓存：limit 相同且未失效时直接返回
+  if (_rvCache && _rvCache.limit === limit) return _rvCache.card
+
+  const map = (src: ReturnType<typeof getRecentRooms>): RecentRoomItem[] =>
+    src.map((s) => {
+      const room = getRoom(s.roomId)
+      return {
+        roomId: s.roomId,
+        roomName: room?.name ?? s.roomId,
+        roomIcon: room?.icon ?? '○',
+        lastVisitedAt: s.lastVisitedAt,
+        visitCount: s.visitCount,
+        consecutiveDaysStreak: s.consecutiveDaysStreak,
+        cumulativeSeconds: s.cumulativeSeconds,
+      }
+    })
+
+  const card: RoomActivityCard = {
+    recent: map(getRecentRooms(limit)),
+    active: map(getMostVisited(limit)),
+    timeSpent: map(getMostTimeSpent(limit)),
+    totalTrackedRooms: getRecentRooms(9999).length,
+  }
+  _rvCache = { limit, card }
+  return card
+}
+
+let _rvCache: { limit: number; card: RoomActivityCard } | null = null
+
 export interface HomeDashboard {
   today: TodayCard
   week: WeekCard
   month: MonthCard
   graph: GraphCard
   tags: TagCard
+  rooms: RoomActivityCard
   /** 版本号，用于缓存失效检测 */
   v: number
 }
@@ -280,6 +330,7 @@ export function getHomeDashboard(force = false): HomeDashboard {
     month: getMonthCard(),
     graph: getGraphCard(),
     tags: getTagCard(),
+    rooms: getRoomActivityCard(),
     v: Date.now(),
   }
   return _cache
@@ -288,4 +339,5 @@ export function getHomeDashboard(force = false): HomeDashboard {
 /** 手动清缓存（storage 变更后触发） */
 export function invalidateDashboard(): void {
   _cache = null
+  _rvCache = null
 }

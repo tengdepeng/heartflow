@@ -47,11 +47,22 @@
           <span class="as-attn-level">{{ attentionReport.level }}</span>
         </div>
         <div class="as-attn-metrics">
+          <span>今日专注 {{ todayFocusMinutes }} 分钟</span>
           <span>专注占比 {{ attentionReport.focusRatio }}</span>
           <span>数字舒展 {{ attentionReport.wellbeingIndex }}</span>
           <span>疲劳 {{ attentionReport.fatigueSignal }}</span>
           <span>作息对齐 {{ attentionReport.rhythmAlignment }}</span>
         </div>
+        <AttentionChartsPanel
+          v-if="attentionTrend.hasData"
+          :points="trendPointsForDisplay"
+          :total-focus-minutes="attentionTrend.totalFocusMinutes"
+          :avg-focus-minutes="attentionTrend.avgFocusMinutes"
+          :week-over-week="attentionTrend.weekOverWeek"
+        />
+        <AttentionWeeklyCard :report="attentionWeekly" :trend="attentionTrend" :ranking="roomRanking" />
+        <RoomUsagePanel :entries="hotEntries" />
+
         <ul class="as-attn-signals">
           <li v-for="(s, i) in attentionReport.signals" :key="i">{{ s }}</li>
         </ul>
@@ -209,20 +220,29 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { storage } from '../engine/storage'
 import { useRouter } from 'vue-router'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import AppMarketPanel from '../components/AppMarketPanel.vue'
 import { useAppSpaceManager } from '../modules/space/app-space-manager'
 import type { AppSpaceEntry } from '../modules/space/app-space-manager'
+import { buildRoomUsageRanking } from '../modules/attention/room-usage'
+import RoomUsagePanel from '../components/RoomUsagePanel.vue'
 
 /** 本地日历日（dayOf）：UTC 串切日会把凌晨记录归到前一天 */
 function dayOf(iso: string): string {
   return getLocalDateKey(new Date(iso))
 }
 import { getPerception, isPerceptionAllowed, setPerceptionAllowed } from '../modules/perception'
-import { deriveAttentionReport, attentionToBodyWisdomSignal } from '../modules/attention/attention-model'
+import {
+  deriveAttentionReport, attentionToBodyWisdomSignal,
+  focusMinutesFromSessions, recordAttentionSample,
+  attentionTrendOf, loadAttentionSamples, buildAttentionWeeklyReport,
+} from '../modules/attention/attention-model'
+import AttentionWeeklyCard from '../components/AttentionWeeklyCard.vue'
+import AttentionChartsPanel from '../components/AttentionChartsPanel.vue'
 import { formatDateTime as formatTime, getLocalDateKey } from '../utils/time'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -231,6 +251,7 @@ const router = useRouter()
 const {
   entriesByCategory,
   usageStats,
+  hotEntries,
   quickSuggestions,
   recentActivities,
   getSpaceComparisons,
@@ -243,15 +264,61 @@ const comparisons = computed(() => getSpaceComparisons())
 // ---- 本地注意力 · 数字健康（#84 感知层本地壳，默认关闭 / 沉默的默认）----
 const attentionEnabled = ref(isPerceptionAllowed('attention'))
 
+// 今日专注分钟：取本地已完成会话，读取失败降级为 0（沉默的默认）。
+const todayFocusMinutes = computed(() => {
+  try {
+    return focusMinutesFromSessions(storage.getSessions())
+  } catch { return 0 }
+})
+
 const attentionReport = computed(() => {
   const env = getPerception().snapshot()
   const totalAccesses = usageStats.value?.totalAccesses ?? 0
   return deriveAttentionReport(env, {
     navigationCount: totalAccesses,
-    focusMinutes: 0,
+    focusMinutes: todayFocusMinutes.value,
     dateStr: getLocalDateKey(),
   })
 })
+
+// 用量趋势：样本是普通存储，用版本号手动触发重算
+const samplesVersion = ref(0)
+const attentionTrend = computed(() => {
+  samplesVersion.value
+  try {
+    return attentionTrendOf(loadAttentionSamples())
+  } catch { return attentionTrendOf([]) }
+})
+
+// 数字健康周报：与趋势共用样本版本号，写入后同步重算
+const attentionWeekly = computed(() => {
+  samplesVersion.value
+  try {
+    return buildAttentionWeeklyReport(loadAttentionSamples())
+  } catch {
+    return buildAttentionWeeklyReport([])
+  }
+})
+
+// 常用入口排行：只用已缓存的应用内入口访问次数（本地估算，非系统级 App 时长）
+const roomRanking = computed(() => buildRoomUsageRanking(hotEntries.value))
+
+// 展示层按旧 → 新排列（模型点序仍是今天 → 6 天前，保持不变以免破坏既有断言）
+const trendPointsForDisplay = computed(() => [...attentionTrend.value.points].reverse())
+
+// 仅在感知层开启时落盘当日样本；同日重复进入只覆盖，不产生多条。
+// 依赖 dateStr + 报告分值：跨日或分值变化（如新增专注会话）时刷新样本。
+watch(
+  [attentionEnabled, () => attentionReport.value.dateStr, () => attentionReport.value.score],
+  ([on, dateStr]) => {
+    if (!on || !dateStr) return
+    try {
+      recordAttentionSample(attentionReport.value, todayFocusMinutes.value)
+      samplesVersion.value += 1
+    } catch { /* fail-soft */ }
+  },
+  { immediate: true },
+)
 
 const bodyWisdomSignals = computed(() => attentionToBodyWisdomSignal(attentionReport.value))
 

@@ -47,6 +47,16 @@
           {{ showCreate ? '收起' : '+ 新建模板' }}
         </button>
       </div>
+      <!-- 弹性条款：编辑内置模板开关（默认关，关闭时内置模板只读） -->
+      <label class="tm-edit-toggle">
+        <input
+          type="checkbox"
+          :checked="tplStore.isBuiltinEditEnabled()"
+          @change="tplStore.setBuiltinEditEnabled(($event.target as HTMLInputElement).checked)"
+        />
+        <span>允许编辑内置模板</span>
+        <span class="tm-edit-toggle-hint">开启后可修改内置模板并可一键恢复出厂默认</span>
+      </label>
       <div v-if="showCreate" class="tm-create-form">
         <label class="tm-create-field">
           <span>类型</span>
@@ -104,6 +114,20 @@
               :aria-label="`删除模板 ${tmpl.name}`"
               @click.stop="handleRemoveTemplate(tmpl)"
             >删除</button>
+            <!-- 弹性条款：仅开关开启时，内置模板显示编辑/恢复入口 -->
+            <template v-if="tplStore.isBuiltinEditEnabled() && tplStore.isBuiltin(tmpl.id)">
+              <button
+                class="tm-template-btn"
+                :aria-label="`编辑内置模板 ${tmpl.name}`"
+                @click.stop="openEdit(tmpl)"
+              >编辑</button>
+              <button
+                v-if="tplStore.hasOverride(tmpl.id)"
+                class="tm-template-btn"
+                :aria-label="`恢复默认 ${tmpl.name}`"
+                @click.stop="tplStore.resetBuiltinTemplate(tmpl.id)"
+              >恢复默认</button>
+            </template>
           </div>
         </article>
       </div>
@@ -141,6 +165,20 @@
               :aria-label="`删除模板 ${tmpl.name}`"
               @click.stop="handleRemoveTemplate(tmpl)"
             >删除</button>
+            <!-- 弹性条款：仅开关开启时，内置模板显示编辑/恢复入口 -->
+            <template v-if="tplStore.isBuiltinEditEnabled() && tplStore.isBuiltin(tmpl.id)">
+              <button
+                class="tm-template-btn"
+                :aria-label="`编辑内置模板 ${tmpl.name}`"
+                @click.stop="openEdit(tmpl)"
+              >编辑</button>
+              <button
+                v-if="tplStore.hasOverride(tmpl.id)"
+                class="tm-template-btn"
+                :aria-label="`恢复默认 ${tmpl.name}`"
+                @click.stop="tplStore.resetBuiltinTemplate(tmpl.id)"
+              >恢复默认</button>
+            </template>
           </div>
         </article>
       </div>
@@ -169,6 +207,88 @@
       </div>
     </section>
     </RoomLayout>
+
+    <!-- 编辑内置模板模态框（弹性条款：仅开关开启后可达） -->
+    <div v-if="editingTmpl" class="tm-mask" @click.self="editingTmpl = null">
+      <div class="tm-modal" role="dialog" aria-modal="true" aria-label="编辑内置模板">
+        <div class="tm-modal-head">
+          <span>编辑内置模板</span>
+          <button class="tm-modal-x" aria-label="关闭" @click="editingTmpl = null">✕</button>
+        </div>
+        <div class="tm-modal-body">
+          <label class="tm-create-field">
+            <span>名称</span>
+            <input v-model="editName" class="tm-create-input" type="text" />
+          </label>
+          <label class="tm-create-field">
+            <span>描述</span>
+            <input v-model="editDesc" class="tm-create-input" type="text" />
+          </label>
+          <label class="tm-create-field">
+            <span>标签（逗号分隔）</span>
+            <input v-model="editTags" class="tm-create-input" type="text" />
+          </label>
+
+          <!-- 房间模板：结构化编辑关键 data 字段（白名单，杜绝结构漂移） -->
+          <template v-if="editingTmpl.type === 'room'">
+            <label class="tm-create-field">
+              <span>布局（layout）</span>
+              <select v-model="editLayout" class="tm-create-select">
+                <option value="single-center">单列居中</option>
+                <option value="grid">网格</option>
+                <option value="free">自由</option>
+              </select>
+            </label>
+            <label class="tm-create-field">
+              <span>背景（background）</span>
+              <input v-model="editBackground" class="tm-create-input" type="text" placeholder="warm-wood" />
+            </label>
+            <label class="tm-create-field">
+              <span>预设场景（presetScene）</span>
+              <select v-model="editPresetScene" class="tm-create-select">
+                <option value="">（保持出厂）</option>
+                <option value="mountain-cloud">山云</option>
+                <option value="forest-dawn">晨林</option>
+                <option value="zen-garden">禅庭</option>
+                <option value="starry-night">星夜</option>
+                <option value="ocean-dawn">海曦</option>
+                <option value="mist-lake">雾湖</option>
+              </select>
+            </label>
+            <label class="tm-create-field">
+              <span>组件（widgets，逗号分隔）</span>
+              <input v-model="editWidgets" class="tm-create-input" type="text" placeholder="timer,notes,goals" />
+            </label>
+          </template>
+
+          <!-- 幕僚模板：结构化编辑性格字段 -->
+          <template v-else>
+            <label class="tm-create-field">
+              <span>人设（persona）</span>
+              <input v-model="editPersona" class="tm-create-input" type="text" />
+            </label>
+            <label class="tm-create-field">
+              <span>语气（tone）</span>
+              <select v-model="editTone" class="tm-create-select">
+                <option value="calm">平静</option>
+                <option value="warm">温暖</option>
+                <option value="strict">严厉</option>
+                <option value="humorous">幽默</option>
+              </select>
+            </label>
+            <label class="tm-create-field">
+              <span>问候语（greeting）</span>
+              <input v-model="editGreeting" class="tm-create-input" type="text" />
+            </label>
+          </template>
+          <p v-if="editError" class="tm-import-error">{{ editError }}</p>
+        </div>
+        <div class="tm-modal-foot">
+          <button class="tm-import-btn" @click="editingTmpl = null">取消</button>
+          <button class="tm-import-btn tm-import-btn--primary" @click="handleSaveEdit">保存修改</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -227,6 +347,73 @@ function handleCreateTemplate() {
 function handleRemoveTemplate(tmpl: RoomTemplate) {
   if (tplStore.isBuiltin(tmpl.id)) return
   tplStore.removeTemplate(tmpl.id)
+}
+
+// ---- 弹性条款：编辑内置模板（结构化表单，白名单字段） ----
+const editingTmpl = ref<RoomTemplate | null>(null)
+const editName = ref('')
+const editDesc = ref('')
+const editTags = ref('')
+const editError = ref('')
+// 房间模板字段
+const editLayout = ref('single-center')
+const editBackground = ref('')
+const editPresetScene = ref('')
+const editWidgets = ref('')
+// 幕僚模板字段
+const editPersona = ref('')
+const editTone = ref('calm')
+const editGreeting = ref('')
+
+function openEdit(tmpl: RoomTemplate) {
+  if (!tplStore.isBuiltinEditEnabled() || !tplStore.isBuiltin(tmpl.id)) return
+  editingTmpl.value = tmpl
+  editName.value = tmpl.name
+  editDesc.value = tmpl.description
+  editTags.value = tmpl.tags.join('、')
+  editError.value = ''
+  if (tmpl.type === 'room') {
+    const d = tmpl.data as any
+    editLayout.value = d.layout ?? 'single-center'
+    editBackground.value = d.background ?? ''
+    editPresetScene.value = d.presetScene ?? ''
+    editWidgets.value = Array.isArray(d.widgets) ? d.widgets.join(',') : ''
+  } else {
+    const d = tmpl.data as any
+    editPersona.value = d.persona ?? ''
+    editTone.value = d.tone ?? 'calm'
+    editGreeting.value = d.greeting ?? ''
+  }
+}
+
+function handleSaveEdit() {
+  const tmpl = editingTmpl.value
+  if (!tmpl) return
+  if (!editName.value.trim()) { editError.value = '请填写模板名称'; return }
+  const tags = editTags.value.split(/[、,，]/).map(t => t.trim()).filter(Boolean)
+  let data: Record<string, any>
+  if (tmpl.type === 'room') {
+    data = {
+      layout: editLayout.value,
+      ...(editBackground.value.trim() ? { background: editBackground.value.trim() } : {}),
+      widgets: editWidgets.value.split(/[、,，]/).map(t => t.trim()).filter(Boolean),
+    }
+    if (editPresetScene.value) data.presetScene = editPresetScene.value
+  } else {
+    data = {
+      persona: editPersona.value.trim(),
+      tone: editTone.value,
+      greeting: editGreeting.value.trim(),
+    }
+  }
+  const ok = tplStore.updateBuiltinTemplate(tmpl.id, {
+    name: editName.value.trim(),
+    description: editDesc.value.trim(),
+    tags,
+    data,
+  })
+  if (!ok) { editError.value = '保存失败：编辑内置模板开关未开启'; return }
+  editingTmpl.value = null
 }
 
 // ---- 风格包桥接（与材料工坊同源：applyTemplate 时应用真实风格包到全局 :root） ----
@@ -722,4 +909,65 @@ function handleImport(event: Event) {
   .tm-template-card { padding: var(--hf-s-md); }
 }
 [data-bg="light"] .tm-import-hint { color: rgba(var(--text-primary-rgb), 0.7); }
+
+/* === 弹性条款：编辑内置模板开关 + 模态框 === */
+.tm-edit-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border: 1px solid var(--border);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-xs);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.tm-edit-toggle input { accent-color: var(--accent); cursor: pointer; }
+.tm-edit-toggle-hint { opacity: 0.65; font-size: var(--hf-f-xxs); }
+
+.tm-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: var(--hf-s-lg);
+}
+.tm-modal {
+  width: min(520px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--hf-r-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.tm-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+.tm-modal-x {
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--hf-f-md);
+}
+.tm-modal-body { display: flex; flex-direction: column; gap: var(--hf-s-md); padding: var(--hf-s-lg); }
+.tm-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-top: 1px solid var(--border);
+}
+.tm-import-btn--primary { background: var(--accent); color: var(--bg-deepest); border-color: var(--accent); }
 </style>

@@ -42,7 +42,7 @@ describe('useRoomShellAppearance · 统一房间壳层外观', () => {
     expect(a.headerAlign.value).toBe('left')
     expect(a.ornament.value).toBe(true)
     expect(a.showKicker.value).toBe(true)
-    expect(a.titleScale.value).toBe('default')
+    expect(a.titleScale.value).toBe('hero')
   })
 
   it('contentPad set 写入 :root --room-content-pad 并持久化', async () => {

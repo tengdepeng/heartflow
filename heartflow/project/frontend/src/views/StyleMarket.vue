@@ -27,6 +27,16 @@
     <!-- 我的风格包 -->
     <section data-enter class="sm-section">
       <h2 class="sm-section-title">我的风格包</h2>
+      <!-- 弹性条款：编辑内置风格包开关（默认关，关闭时内置包只读） -->
+      <label class="sm-edit-toggle">
+        <input
+          type="checkbox"
+          :checked="style.isBuiltinEditEnabled()"
+          @change="style.setBuiltinEditEnabled(($event.target as HTMLInputElement).checked)"
+        />
+        <span>允许编辑内置风格包</span>
+        <span class="sm-edit-toggle-hint">开启后可修改内置包并可一键恢复出厂默认</span>
+      </label>
       <EmptyState
         v-if="packs.length === 0"
         icon="🎨"
@@ -63,6 +73,20 @@
             <button class="sm-pack-btn" @click="style.exportPack(pack.id)">
               导出
             </button>
+            <!-- 弹性条款：仅开关开启时，内置风格包显示编辑/恢复入口 -->
+            <template v-if="style.isBuiltinEditEnabled() && style.isBuiltinPack(pack.id)">
+              <button class="sm-pack-btn" :aria-label="`编辑内置风格包 ${pack.name}`" @click="openEdit(pack)">
+                编辑
+              </button>
+              <button
+                v-if="style.hasPackOverride(pack.id)"
+                class="sm-pack-btn"
+                :aria-label="`恢复默认 ${pack.name}`"
+                @click="style.resetBuiltinPack(pack.id)"
+              >
+                恢复默认
+              </button>
+            </template>
           </div>
         </article>
       </div>
@@ -140,17 +164,55 @@
       </div>
     </section>
     </RoomLayout>
+
+    <!-- 编辑内置风格包模态框（弹性条款：仅开关开启后可达） -->
+    <div v-if="editingPack" class="sm-mask" @click.self="editingPack = null">
+      <div class="sm-modal" role="dialog" aria-modal="true" aria-label="编辑内置风格包">
+        <div class="sm-modal-head">
+          <span>编辑内置风格包</span>
+          <button class="sm-modal-x" aria-label="关闭" @click="editingPack = null">✕</button>
+        </div>
+        <div class="sm-modal-body">
+          <label class="sm-form-row">
+            <span class="sm-form-label">名称</span>
+            <input v-model="editPackName" class="sm-form-input" type="text" />
+          </label>
+          <div class="sm-edit-colors">
+            <span class="sm-form-label">主题色（六色）</span>
+            <label v-for="c in COLOR_KEYS" :key="c.key" class="sm-edit-color-row">
+              <span>{{ c.label }}</span>
+              <input v-model="editColors[c.key]" class="sm-form-input" type="text" :placeholder="c.key" />
+              <span class="sm-edit-color-swatch" :style="{ background: editColors[c.key] }" />
+            </label>
+          </div>
+          <div class="sm-form-row">
+            <label class="sm-form-label">呼吸速度（breathingSpeed）</label>
+            <input v-model.number="editBreathing" class="sm-form-input" type="number" step="0.1" min="0.1" max="5" />
+          </div>
+          <div class="sm-form-row">
+            <label class="sm-form-label">粒子密度（particleDensity）</label>
+            <input v-model.number="editDensity" class="sm-form-input" type="number" step="0.1" min="0" max="5" />
+          </div>
+          <p v-if="editError" class="sm-empty-hint sm-empty-hint--error">{{ editError }}</p>
+        </div>
+        <div class="sm-modal-foot">
+          <button class="sm-import-btn" @click="editingPack = null">取消</button>
+          <button class="sm-import-btn sm-import-btn--primary" @click="handleSaveEdit">保存修改</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 import { useStyle } from '../resonance/bridges/style'
 import { importStylePack } from '../modules/style'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { CATEGORY_PALETTE } from '../theme/categoryColors'
+import type { StylePack } from '../types'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const style = useStyle()
@@ -208,6 +270,52 @@ function handleImport(event: Event) {
   }
   reader.readAsText(file)
   input.value = ''
+}
+
+// ---- 弹性条款：编辑内置风格包（结构化表单，白名单字段） ----
+const COLOR_KEYS: Array<{ key: keyof StylePack['theme']['colors']; label: string }> = [
+  { key: 'accent', label: '强调色' },
+  { key: 'bgPrimary', label: '主背景' },
+  { key: 'bgSecondary', label: '次背景' },
+  { key: 'textPrimary', label: '主文字' },
+  { key: 'textSecondary', label: '次文字' },
+  { key: 'border', label: '边框' },
+]
+
+const editingPack = ref<StylePack | null>(null)
+const editPackName = ref('')
+const editColors = reactive<Record<string, string>>({})
+const editBreathing = ref(1)
+const editDensity = ref(1)
+const editError = ref('')
+
+function openEdit(pack: StylePack) {
+  if (!style.isBuiltinEditEnabled() || !style.isBuiltinPack(pack.id)) return
+  editingPack.value = pack
+  editPackName.value = pack.name
+  for (const c of COLOR_KEYS) editColors[c.key] = pack.theme.colors[c.key]
+  editBreathing.value = pack.animations.breathingSpeed
+  editDensity.value = pack.animations.particleDensity
+  editError.value = ''
+}
+
+function handleSaveEdit() {
+  const pack = editingPack.value
+  if (!pack) return
+  if (!editPackName.value.trim()) { editError.value = '请填写风格包名称'; return }
+  const colors: Partial<StylePack['theme']['colors']> = {}
+  for (const c of COLOR_KEYS) {
+    const v = editColors[c.key]
+    if (typeof v === 'string' && v.trim()) colors[c.key] = v.trim()
+  }
+  const ok = style.updateBuiltinPack(pack.id, {
+    name: editPackName.value.trim(),
+    colors,
+    breathingSpeed: editBreathing.value,
+    particleDensity: editDensity.value,
+  })
+  if (!ok) { editError.value = '保存失败：编辑内置风格包开关未开启'; return }
+  editingPack.value = null
 }
 </script>
 
@@ -633,6 +741,59 @@ function handleImport(event: Event) {
   .sm-pack-actions { flex-direction: column; }
   .sm-pack-btn { width: 100%; }
 }
-/* W2 E�sm-overview-label �0.6=4.36 4� � 0.75 */
+/* W2 E�sm-overview-label �0.6=4.36 4� � 0.75 */
 [data-bg="light"] .sm-overview-label { color: rgba(31, 27, 22, 0.75); }
+
+/* === 弹性条款：编辑内置风格包开关 + 模态框 === */
+.sm-edit-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border: 1px solid var(--border);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-xs);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.sm-edit-toggle input { accent-color: var(--accent); cursor: pointer; }
+.sm-edit-toggle-hint { opacity: 0.65; font-size: var(--hf-f-xxs); }
+
+.sm-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: var(--hf-s-lg);
+}
+.sm-modal {
+  width: min(520px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--hf-r-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.sm-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+.sm-modal-x { background: none; border: 0; color: var(--text-secondary); cursor: pointer; font-size: var(--hf-f-md); }
+.sm-modal-body { display: flex; flex-direction: column; gap: var(--hf-s-md); padding: var(--hf-s-lg); }
+.sm-modal-foot { display: flex; justify-content: flex-end; gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-lg); border-top: 1px solid var(--border); }
+.sm-import-btn--primary { background: var(--accent); color: var(--bg-deepest); border-color: var(--accent); }
+.sm-edit-colors { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.sm-edit-color-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-primary); }
+.sm-edit-color-row .sm-form-input { flex: 1; }
+.sm-edit-color-swatch { width: 24px; height: 24px; border-radius: var(--hf-r-sm); border: 1px solid var(--border); flex: none; }
 </style>

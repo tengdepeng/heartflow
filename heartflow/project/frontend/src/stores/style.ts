@@ -226,12 +226,46 @@ function deepenForLight(hex: string): { hex: string; rgb: string } {
 
 /** 自定义风格包持久化键：内置包走 STYLE_PACKS，用户创建/导入的放 KV，刷新后由 init 恢复 */
 const CUSTOM_PACKS_KEY = 'hf:style:custom-packs'
+// 弹性条款（默认关）：允许用户编辑内置风格包。覆盖层与 STYLE_PACKS 物理隔离，
+// 关闭开关 = 零行为变化；改动写入独立键，恢复默认即删除覆盖项。
+const BUILTIN_EDIT_KEY = 'hf:style:builtin-edit'
+const PACK_OVERRIDES_KEY = 'hf:style:pack-overrides'
+
+/** 出厂风格包快照（只读，恢复默认的数据源） */
+function builtinPackById(id: string): StylePack | undefined {
+  return STYLE_PACKS.find(p => p.id === id)
+}
+
+/** 把覆盖项应用到内置包：仅覆盖 name / theme.colors 已知键 / animations 数值，杜绝结构漂移 */
+function applyPackOverride(base: StylePack, ov: Partial<StylePack> | undefined): StylePack {
+  if (!ov || typeof ov !== 'object') return base
+  const next: StylePack = {
+    ...base,
+    theme: { ...base.theme, colors: { ...base.theme.colors } },
+    animations: { ...base.animations },
+  }
+  if (typeof ov.name === 'string') next.name = ov.name
+  if (ov.theme?.colors && typeof ov.theme.colors === 'object') {
+    for (const k of Object.keys(base.theme.colors) as Array<keyof StylePack['theme']['colors']>) {
+      const v = ov.theme.colors[k]
+      if (typeof v === 'string') next.theme.colors[k] = v
+    }
+  }
+  if (ov.animations && typeof ov.animations === 'object') {
+    if (typeof ov.animations.breathingSpeed === 'number') next.animations.breathingSpeed = ov.animations.breathingSpeed
+    if (typeof ov.animations.particleDensity === 'number') next.animations.particleDensity = ov.animations.particleDensity
+  }
+  return next
+}
 
 export const useStyleStore = defineStore('style', () => {
   const packs = ref<StylePack[]>([...STYLE_PACKS])
   const activeId = ref<string>(STYLE_PACKS[0].id)
   const activePack = computed(() => packs.value.find(p => p.id === activeId.value) ?? STYLE_PACKS[0])
   const installedPacks = computed(() => packs.value.map(p => ({ id: p.id, name: p.name })))
+  // 弹性条款门控：默认关。覆盖层不因开关关闭而删除，仅隐藏入口/拒绝写入。
+  const builtinEditEnabled = ref(false)
+  const packOverrides = ref<Record<string, Partial<StylePack>>>({})
 
   function applyPack(pack: StylePack) {
     const root = document.documentElement
@@ -360,6 +394,15 @@ export const useStyleStore = defineStore('style', () => {
         seen.add(p.id)
       }
     }
+    // 弹性条款：读取开关与内置包覆盖层，把用户改动叠加到内置包上（不改 STYLE_PACKS 常量）。
+    builtinEditEnabled.value = storage.getKV<boolean>(BUILTIN_EDIT_KEY, false) === true
+    const savedOverrides = storage.getKV<Record<string, Partial<StylePack>>>(PACK_OVERRIDES_KEY, {})
+    if (savedOverrides && typeof savedOverrides === 'object') {
+      packOverrides.value = savedOverrides
+      packs.value = packs.value.map(p =>
+        STYLE_PACKS.some(b => b.id === p.id) ? applyPackOverride(p, savedOverrides[p.id]) : p,
+      )
+    }
     const saved = storage.getActiveStylePack()
     if (saved && packs.value.some(p => p.id === saved)) activeId.value = saved
     applyPack(activePack.value)
@@ -370,6 +413,8 @@ export const useStyleStore = defineStore('style', () => {
   function persistCustomPacks() {
     const builtinIds = new Set(STYLE_PACKS.map(p => p.id))
     storage.setKV(CUSTOM_PACKS_KEY, packs.value.filter(p => !builtinIds.has(p.id)))
+    storage.setKV(PACK_OVERRIDES_KEY, packOverrides.value)
+    storage.setKV(BUILTIN_EDIT_KEY, builtinEditEnabled.value)
   }
 
   function activate(id: string) {
@@ -421,5 +466,81 @@ export const useStyleStore = defineStore('style', () => {
     activate(pack.id)
   }
 
-  return { packs, activeId, activePack, installedPacks, init, activate, applyEnvironmentConfig, exportPack, createFromBaseColor, importPack }
+  // ---- 弹性条款：内置风格包可编辑（默认关，覆盖层持久化，可恢复默认） ----
+
+  function isBuiltinEditEnabled(): boolean {
+    return builtinEditEnabled.value
+  }
+  function setBuiltinEditEnabled(v: boolean) {
+    builtinEditEnabled.value = v === true
+    storage.setKV(BUILTIN_EDIT_KEY, builtinEditEnabled.value)
+  }
+
+  /**
+   * 编辑内置包：写入覆盖层（不改动 STYLE_PACKS 常量），即时叠加到内存包。
+   * 受开关门控——关闭时返回 false（零行为变化）。
+   */
+  function updateBuiltinPack(
+    id: string,
+    updates: { name?: string; colors?: Partial<StylePack['theme']['colors']>; breathingSpeed?: number; particleDensity?: number },
+  ): boolean {
+    if (!builtinEditEnabled.value) return false
+    const builtin = builtinPackById(id)
+    if (!builtin) return false
+    const ov: Partial<StylePack> = { ...(packOverrides.value[id] ?? {}) }
+    if (typeof updates.name === 'string') ov.name = updates.name
+    if (updates.colors && typeof updates.colors === 'object') {
+      const colors = { ...(ov.theme?.colors ?? {}) } as StylePack['theme']['colors']
+      for (const k of Object.keys(builtin.theme.colors) as Array<keyof StylePack['theme']['colors']>) {
+        const v = updates.colors[k]
+        if (typeof v === 'string') colors[k] = v
+      }
+      ov.theme = { ...builtin.theme, colors }
+    }
+    if (typeof updates.breathingSpeed === 'number') {
+      ov.animations = { ...(ov.animations ?? builtin.animations), breathingSpeed: updates.breathingSpeed }
+    }
+    if (typeof updates.particleDensity === 'number') {
+      ov.animations = { ...(ov.animations ?? builtin.animations), particleDensity: updates.particleDensity }
+    }
+    packOverrides.value = { ...packOverrides.value, [id]: ov }
+    const idx = packs.value.findIndex(p => p.id === id)
+    if (idx !== -1) {
+      const edited = applyPackOverride(builtin, ov)
+      packs.value[idx] = edited
+      if (activeId.value === id) applyPack(edited)
+    }
+    persistCustomPacks()
+    return true
+  }
+
+  /** 恢复内置包出厂默认：删除覆盖项，还原常量；若正激活则重新应用 */
+  function resetBuiltinPack(id: string): boolean {
+    if (!builtinEditEnabled.value) return false
+    const builtin = builtinPackById(id)
+    if (!builtin) return false
+    const next = { ...packOverrides.value }
+    delete next[id]
+    packOverrides.value = next
+    const idx = packs.value.findIndex(p => p.id === id)
+    if (idx !== -1) packs.value[idx] = { ...builtin }
+    if (activeId.value === id) applyPack(builtin)
+    persistCustomPacks()
+    return true
+  }
+
+  function hasPackOverride(id: string): boolean {
+    return Object.prototype.hasOwnProperty.call(packOverrides.value, id)
+  }
+  function isBuiltinPack(id: string): boolean {
+    return STYLE_PACKS.some(p => p.id === id)
+  }
+
+  return {
+    packs, activeId, activePack, installedPacks, init, activate, applyEnvironmentConfig,
+    exportPack, createFromBaseColor, importPack,
+    builtinEditEnabled,
+    isBuiltinEditEnabled, setBuiltinEditEnabled,
+    updateBuiltinPack, resetBuiltinPack, hasPackOverride, isBuiltinPack,
+  }
 })

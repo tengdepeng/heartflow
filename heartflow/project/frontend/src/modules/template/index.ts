@@ -13,6 +13,10 @@ import { getKV, setKV } from '../../engine/storage/kv'
 const TEMPLATE_STORAGE_KEY = 'hf:templates'
 const APPLIED_ROOM_KEY = 'hf:applied_room_template'
 const APPLIED_ADVISOR_KEY = 'hf:applied_advisor_template'
+// 弹性条款（默认关）：允许用户编辑内置模板。覆盖层与出厂常量物理隔离，
+// 关闭开关 = 零行为变化；改动写入独立键，恢复默认即删除覆盖项。
+const BUILTIN_EDIT_KEY = 'hf:template:builtin-edit'
+const OVERRIDES_KEY = 'hf:templates:overrides'
 
 // ---- 内置模板 ----
 
@@ -255,12 +259,31 @@ function isBuiltin(id: string): boolean {
   return BUILTIN_ROOM_TEMPLATES.some(t => t.id === id) || BUILTIN_ADVISOR_TEMPLATES.some(t => t.id === id)
 }
 
+/** 出厂模板快照（只读，恢复默认的数据源） */
+function builtinById(id: string): RoomTemplate | undefined {
+  return [...BUILTIN_ROOM_TEMPLATES, ...BUILTIN_ADVISOR_TEMPLATES].find(t => t.id === id)
+}
+
+/** 把覆盖项应用到内置模板：浅层白名单字段 + data 浅合并（仅已知键，杜绝结构漂移） */
+function applyOverride(base: RoomTemplate, ov: Partial<RoomTemplate> | undefined): RoomTemplate {
+  if (!ov || typeof ov !== 'object') return base
+  const next: RoomTemplate = { ...base }
+  if (typeof ov.name === 'string') next.name = ov.name
+  if (typeof ov.description === 'string') next.description = ov.description
+  if (Array.isArray(ov.tags)) next.tags = ov.tags
+  if (ov.data && typeof ov.data === 'object') next.data = { ...base.data, ...ov.data }
+  return next
+}
+
 export const useTemplateStore = defineStore('template', () => {
   // ---- 状态 ----
   const templates = ref<RoomTemplate[]>([...BUILTIN_ROOM_TEMPLATES, ...BUILTIN_ADVISOR_TEMPLATES])
   const appliedRoomId = ref<string | null>(null)
   const appliedAdvisorId = ref<string | null>(null)
   const searchQuery = ref('')
+  // 弹性条款门控：默认关。覆盖层本身不因开关关闭而删除，仅隐藏编辑入口/拒绝写入。
+  const builtinEditEnabled = ref(false)
+  const overrides = ref<Record<string, Partial<RoomTemplate>>>({})
 
   // ---- 持久化 ----
   function loadPersisted() {
@@ -275,6 +298,13 @@ export const useTemplateStore = defineStore('template', () => {
         }
       }
     }
+    // 弹性条款：读取开关与内置覆盖层，把用户改动叠加到内置项上（不改出厂常量）。
+    builtinEditEnabled.value = getKV<boolean>(BUILTIN_EDIT_KEY, false) === true
+    const savedOverrides = getKV<Record<string, Partial<RoomTemplate>>>(OVERRIDES_KEY, {})
+    if (savedOverrides && typeof savedOverrides === 'object') {
+      overrides.value = savedOverrides
+      templates.value = templates.value.map(t => isBuiltin(t.id) ? applyOverride(t, savedOverrides[t.id]) : t)
+    }
     appliedRoomId.value = getKV<string | null>(APPLIED_ROOM_KEY, null)
     appliedAdvisorId.value = getKV<string | null>(APPLIED_ADVISOR_KEY, null)
   }
@@ -284,6 +314,8 @@ export const useTemplateStore = defineStore('template', () => {
     setKV(TEMPLATE_STORAGE_KEY, userTemplates)
     setKV(APPLIED_ROOM_KEY, appliedRoomId.value)
     setKV(APPLIED_ADVISOR_KEY, appliedAdvisorId.value)
+    setKV(OVERRIDES_KEY, overrides.value)
+    setKV(BUILTIN_EDIT_KEY, builtinEditEnabled.value)
   }
 
   // ---- 计算属性 ----
@@ -430,6 +462,60 @@ export const useTemplateStore = defineStore('template', () => {
     searchQuery.value = query
   }
 
+  // ---- 弹性条款：内置模板可编辑（默认关，覆盖层持久化，可恢复默认） ----
+
+  /** 编辑内置项开关（默认 false）；关闭不影响已存覆盖层，仅拒绝新的编辑写入 */
+  function isBuiltinEditEnabled(): boolean {
+    return builtinEditEnabled.value
+  }
+  function setBuiltinEditEnabled(v: boolean) {
+    builtinEditEnabled.value = v === true
+    setKV(BUILTIN_EDIT_KEY, builtinEditEnabled.value)
+  }
+
+  /**
+   * 编辑内置模板：写入覆盖层（不改动 BUILTIN 常量），并即时叠加到内存中的模板项。
+   * 受开关门控——关闭时返回 false（零行为变化）。
+   */
+  function updateBuiltinTemplate(
+    id: string,
+    updates: Partial<Pick<RoomTemplate, 'name' | 'description' | 'tags' | 'data'>>,
+  ): boolean {
+    if (!builtinEditEnabled.value || !isBuiltin(id)) return false
+    const builtin = builtinById(id)
+    if (!builtin) return false
+    // 只保留白名单字段，data 与出厂 data 浅合并，避免写入非法结构
+    const ov: Partial<RoomTemplate> = {}
+    if (typeof updates.name === 'string') ov.name = updates.name
+    if (typeof updates.description === 'string') ov.description = updates.description
+    if (Array.isArray(updates.tags)) ov.tags = updates.tags
+    if (updates.data && typeof updates.data === 'object') ov.data = { ...builtin.data, ...updates.data }
+    overrides.value = { ...overrides.value, [id]: ov }
+    const idx = templates.value.findIndex(t => t.id === id)
+    if (idx !== -1) templates.value[idx] = applyOverride(builtin, ov)
+    persist()
+    return true
+  }
+
+  /** 恢复内置模板出厂默认：删除覆盖项，还原常量 */
+  function resetBuiltinTemplate(id: string): boolean {
+    if (!builtinEditEnabled.value || !isBuiltin(id)) return false
+    const builtin = builtinById(id)
+    if (!builtin) return false
+    const next = { ...overrides.value }
+    delete next[id]
+    overrides.value = next
+    const idx = templates.value.findIndex(t => t.id === id)
+    if (idx !== -1) templates.value[idx] = { ...builtin }
+    persist()
+    return true
+  }
+
+  /** 查询某内置项是否已有用户覆盖（供视图显示"恢复默认"按钮） */
+  function hasOverride(id: string): boolean {
+    return Object.prototype.hasOwnProperty.call(overrides.value, id)
+  }
+
   // ---- 初始化 ----
   loadPersisted()
 
@@ -455,6 +541,12 @@ export const useTemplateStore = defineStore('template', () => {
     createTemplate,
     setSearch,
     isBuiltin,
+    builtinEditEnabled,
+    isBuiltinEditEnabled,
+    setBuiltinEditEnabled,
+    updateBuiltinTemplate,
+    resetBuiltinTemplate,
+    hasOverride,
   }
 })
 

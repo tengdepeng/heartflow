@@ -318,7 +318,8 @@ import { useUnlockStore } from './stores/unlock'
 // （首屏不请求这些 chunk；v-if=false 时行为零变化）
 const UnlockGate = defineAsyncComponent(() => import('./components/safety/UnlockGate.vue'))
 import { useRoomNavigation } from './composables/useRoomNavigation'
-import { getAllRooms, type RoomNode, type RoomGroup, type RoomSlot, type RoomDomain } from './engine/room-graph'
+import { getAllRooms, getRoomByPath, type RoomNode, type RoomGroup, type RoomSlot, type RoomDomain } from './engine/room-graph'
+import { getRoomTemplate } from './engine/room-template'
 import NavTreeNode from './components/NavTreeNode.vue'
 import { useRoomManager } from './modules/room-manager'
 import { useRoomTaxonomy, DOMAIN_LABELS, GROUP_LABELS, SLOT_LABELS, UNGROUPED_KEY, collectTaxonomyKeys } from './modules/room-taxonomy'
@@ -515,7 +516,45 @@ const commandItems = computed<CommandItem[]>(() => {
     { id: 'act:edge-panel', kind: 'action', label: '打开边缘面板', keywords: 'edge panel 边缘 相邻 房间 adjacent 导航', hint: '相邻房', run: () => { panelVisible.value = true } },
     { id: 'act:home', kind: 'action', label: '回到首页', keywords: 'home 首页 心流', hint: '/', run: () => safePush(router, '/') },
   ]
-  return [...actions, ...rooms, ...pages]
+  // ---- 房间级上下文命令：当前路由指向某房间时，从模板里抽 checkinQuestions + suggestedEngines ----
+  const roomActions: CommandItem[] = []
+  const currentRoom = getRoomByPath(route.path)
+  if (currentRoom) {
+    const tpl = getRoomTemplate(currentRoom.id)
+    if (tpl) {
+      const prefix = `[${tpl.displayName}]`
+      for (let i = 0; i < tpl.checkinQuestions.length; i++) {
+        const q = tpl.checkinQuestions[i]
+        roomActions.push({
+          id: `act:room-checkin:${currentRoom.id}:${i}`,
+          kind: 'action',
+          label: `${prefix} Check-in：${q}`,
+          keywords: `checkin 签到 ${q} ${currentRoom.id} ${tpl.displayName}`,
+          hint: currentRoom.path,
+          run: () => showToast(`💡 试试回答这个："${q}" — 可以在当前房间写一条笔记`),
+        })
+      }
+      for (const eng of tpl.suggestedEngines) {
+        const engLabel: Record<string, string> = {
+          'checkin': '签到引擎',
+          'focus-score': '专注记分',
+          'link': '双链关联',
+          'gantt': '甘特规划',
+          'streak': '连续记录',
+        }
+        const label = engLabel[eng] ?? eng
+        roomActions.push({
+          id: `act:room-engine:${currentRoom.id}:${eng}`,
+          kind: 'action',
+          label: `${prefix} ▶ 启动 ${label}`,
+          keywords: `engine 引擎 ${eng} ${label} ${currentRoom.id}`,
+          hint: currentRoom.path,
+          run: () => showToast(`⚙️ ${tpl.displayName} 推荐引擎：${label}（${eng}）`),
+        })
+      }
+    }
+  }
+  return [...roomActions, ...actions, ...rooms, ...pages]
 })
 
 function onCommandSelect(item: CommandItem) {

@@ -24,5 +24,12 @@ export function useStyle() {
     exportPack: store.exportPack?.bind(store),
     createFromBaseColor: store.createFromBaseColor?.bind(store),
     importPack: store.importPack?.bind(store),
+    // 弹性条款：内置包可编辑（默认关 / 覆盖层持久化 / 可恢复默认）
+    isBuiltinEditEnabled: store.isBuiltinEditEnabled?.bind(store),
+    setBuiltinEditEnabled: store.setBuiltinEditEnabled?.bind(store),
+    updateBuiltinPack: store.updateBuiltinPack?.bind(store),
+    resetBuiltinPack: store.resetBuiltinPack?.bind(store),
+    hasPackOverride: store.hasPackOverride?.bind(store),
+    isBuiltinPack: store.isBuiltinPack?.bind(store),
   })
 }

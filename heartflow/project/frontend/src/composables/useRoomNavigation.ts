@@ -3,7 +3,7 @@
 // 提供房间感知的导航体验：穿行、邻接、返回路径
 // ============================================================
 
-import { computed, ref, watch } from 'vue'
+import { computed, getCurrentInstance, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import {
   getRoom,
@@ -18,6 +18,7 @@ import {
   getAllRooms,
 } from '../engine/room-graph'
 import { storage } from '../engine/storage'
+import { enterRoomState, leaveRoomState } from '../engine/room-state'
 
 /**
  * 房间感知导航（模块级，供组件 setup 与组合式内调用）。
@@ -89,18 +90,27 @@ export function useRoomNavigation() {
   const lastNavigation = ref<NavigationEvent | null>(null)
 
   // 监听历史变化，自动持久化
+  // history 是 ref<string[]>，push/slice 都会换新数组引用 → 浅 watch 足够，不需 deep
   watch(history, (h) => {
     saveHistory(h)
-  }, { deep: true })
+  })
 
   // 监听路由变化，自动记录历史
   watch(
     () => route.path,
     (newPath, oldPath) => {
-      if (!oldPath) return
       const newRoom = getRoomByPath(newPath)
+      // 首次加载（无 oldPath）→ 仅 enter 当前房间
+      if (!oldPath) {
+        if (newRoom) enterRoomState(newRoom.id)
+        return
+      }
       const oldRoom = getRoomByPath(oldPath)
       if (newRoom && oldRoom && newRoom.id !== oldRoom.id) {
+        // ---- 房间状态引擎：离开旧房间 + 进入新房间 ----
+        leaveRoomState(oldRoom.id)
+        enterRoomState(newRoom.id)
+
         history.value.push(oldRoom.id)
         // 限制历史栈深度
         if (history.value.length > 50) {
@@ -201,6 +211,16 @@ export function useRoomNavigation() {
       adjacentCount: adjacentRooms.value.length,
     }
   })
+
+  // 组件卸载（SPA 关闭 / 刷新前）：结算当前房间的停留时间
+  // 这样即使关闭应用，cumulativeSeconds 也不会丢
+  // guard：单元测试里 composable 可能在无组件实例环境下被调用
+  if (getCurrentInstance()) {
+    onBeforeUnmount(() => {
+      const rid = currentRoomId.value
+      if (rid) leaveRoomState(rid)
+    })
+  }
 
   return {
     // 状态

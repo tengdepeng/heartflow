@@ -44,7 +44,7 @@ const headerAlignRef = ref<HeaderAlign>(
 const ornamentRef = ref<boolean>(storage.getKV<boolean>('room-shell:ornament', true))
 const showKickerRef = ref<boolean>(storage.getKV<boolean>('room-shell:show-kicker', true))
 const titleScaleRef = ref<TitleScale>(
-  storage.getKV<TitleScale>('room-shell:title-scale', 'default'),
+  storage.getKV<TitleScale>('room-shell:title-scale', 'hero'),
 )
 
 /** 把当前的 contentPad 写到 :root（其余四项由 RoomLayout 读 store 实时驱动，不在此写） */

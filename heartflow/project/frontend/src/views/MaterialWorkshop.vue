@@ -801,6 +801,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import RoomGlyph from '../components/RoomGlyph.vue'
 
 import { useRoomNavigation } from '../composables/useRoomNavigation'

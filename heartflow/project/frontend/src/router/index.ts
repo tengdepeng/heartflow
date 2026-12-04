@@ -123,6 +123,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '留光阁' },
   }),
   withRoomMeta({
+    path: '/streak-grace',
+    name: 'streak-grace',
+    component: () => import('../views/StreakGraceRoom.vue'),
+    meta: { title: '宽容阁' },
+  }),
+  withRoomMeta({
     path: '/reading',
     name: 'reading',
     component: () => import('../views/ReadingHall.vue'),
@@ -503,6 +509,13 @@ const routes: RouteRecordRaw[] = [
     name: 'external',
     component: () => import('../views/ExternalRoom.vue'),
     meta: { title: '外链房' },
+  }),
+  // G3：知识白板（独立工具页，不进房间图 80 节点；一卡多板布局）
+  withRoomMeta({
+    path: '/knowledge-boards',
+    name: 'knowledge-boards',
+    component: () => import('../views/KnowledgeBoards.vue'),
+    meta: { title: '知识白板' },
   }),
   withRoomMeta({
     path: '/interaction-config',

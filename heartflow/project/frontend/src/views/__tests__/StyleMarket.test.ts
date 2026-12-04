@@ -16,6 +16,13 @@ vi.mock('../../engine/storage', () => ({
   },
 }))
 
+// ---- 模拟 vue-router：RoomLayout 的 useRoomNavigation 会读 route.path（并发改动引入）----
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  useRoute: () => ({ path: '/style-market' }),
+  RouterLink: { template: '<a><slot /></a>' },
+}))
+
 // ---- 模拟 style store ----
 const mockActivate = vi.fn()
 const mockExportPack = vi.fn()
@@ -32,9 +39,21 @@ vi.mock('../../stores/style', () => ({
   useStyleStore: () => ({
     packs: [mockPack],
     activeId: 'test-pack',
+    activePack: mockPack,
+    installedPacks: [],
+    init: vi.fn(),
     activate: (id: string) => mockActivate(id),
     exportPack: (id: string) => mockExportPack(id),
+    createFromBaseColor: vi.fn(),
+    importPack: vi.fn(),
     addPack: vi.fn(),
+    // 本轮静态数据房编辑闭环新增 API（bridge 白名单用 ?.bind，缺方法会 undefined）
+    isBuiltinEditEnabled: () => false,
+    setBuiltinEditEnabled: vi.fn(),
+    hasPackOverride: () => false,
+    updateBuiltinPack: vi.fn(),
+    resetBuiltinPack: vi.fn(),
+    isBuiltinPack: () => false,
   }),
 }))
 

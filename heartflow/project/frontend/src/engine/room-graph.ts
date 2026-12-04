@@ -162,10 +162,25 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'inward',
     description: '目标体系 · 留光存志',
-    adjacentTo: ['home-space', 'unfinished', 'worklog', 'anchor'],
+    adjacentTo: ['home-space', 'unfinished', 'worklog', 'anchor', 'streak-grace'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'anchor',
+    slot: 'hall',
+  },
+  'streak-grace': {
+    id: 'streak-grace',
+    path: '/streak-grace',
+    name: '宽容阁',
+    icon: '🛡',
+    color: '#c2a878',
+    group: 'world',
+    domain: 'inward',
+    description: '连续宽容 · 休息日与冻结卡 · 由你决定',
+    adjacentTo: ['goals'],
+    isMainPath: false,
+    mainPathOrder: -1,
+    branchFrom: 'goals',
     slot: 'hall',
   },
   reading: {
@@ -1242,7 +1257,7 @@ export function getExtraRooms(): RoomNode[] {
 // ---- 收编房间默认不进侧边栏（路由保留、父房间内链可达） ----
 // 与 modules/room-manager/__tests__/nav-dedupe.test.ts 契约一致；
 // 删除任何房间直达入口前，务必先确认此处未将其标记为 defaultNavVisible:false（默认进侧栏）。
-// 与 views/Settings.vue 的 EXCLUDED_ROOM_IDS 是两套独立「隐藏名单」：本集合管侧栏导航可见性，
+// 与 modules/settings/use-settings-room-background.ts:21 的 EXCLUDED_ROOM_IDS 是两套独立「隐藏名单」：本集合管侧栏导航可见性，
 // EXCLUDED_ROOM_IDS 管设置页房间自定义列表。新增需双处隐藏的房间时两处都要改。
 // 2026-12-02 曝光治理（滕拍板）：mirror-self / visualization-studio / home-replica / plugins
 // 四房有独立产品或沉浸价值，从收编集合移出，默认进侧栏；父房仍保留原生内链。
