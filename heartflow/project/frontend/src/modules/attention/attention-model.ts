@@ -86,6 +86,26 @@ export const ATTENTION_STORAGE_KEY = 'hf:attention:samples_v1'
 export interface AttentionSample {
   dateStr: string
   report: AttentionReport
+  /** 当日专注分钟（旧样本无此字段，趋势中按 0 处理） */
+  focusMinutes?: number
+}
+
+/** 近 N 日每日用量点（对标系统「屏幕使用时间」趋势图） */
+export interface AttentionTrendPoint {
+  dateStr: string
+  focusMinutes: number
+  score: number
+  wellbeingIndex: number
+  hasSample: boolean
+}
+
+export interface AttentionTrend {
+  points: AttentionTrendPoint[]
+  totalFocusMinutes: number
+  avgFocusMinutes: number
+  /** 较前 N 日变化百分比；前段无样本时为 null（不做 0→∞ 的假增长） */
+  weekOverWeek: number | null
+  hasData: boolean
 }
 
 // ---- 工具 ----
@@ -199,14 +219,38 @@ export function deriveAttentionReport(
 }
 
 // ============================================================
+// 本地输入补全：从已完成专注会话取当日专注分钟
+// ============================================================
+
+/**
+ * 从本地专注会话计算某日专注分钟（UTC ISO → 本地日历日）。
+ * 纯函数；只计 completed 且时间落在目标本地日的会话，避免凌晨跨日误归。
+ */
+export function focusMinutesFromSessions(
+  sessions: Array<{ elapsed?: number; completedAt?: string | null; startedAt?: string | null; status?: string }>,
+  now = new Date(),
+): number {
+  const key = getLocalDateKey(now)
+  const ms = sessions.reduce((sum, s) => {
+    if (s.status && s.status !== 'completed') return sum
+    const at = s.completedAt || s.startedAt
+    if (!at) return sum
+    const d = new Date(at)
+    if (Number.isNaN(d.getTime()) || getLocalDateKey(d) !== key) return sum
+    return sum + Math.max(0, Number(s.elapsed) || 0)
+  }, 0)
+  return Math.floor(ms / 60000)
+}
+
+// ============================================================
 // 持久化（本地，仅存趋势摘要）
 // ============================================================
 
 /** 写入 / 覆盖某日样本（保留最近 90 天） */
-export function recordAttentionSample(report: AttentionReport): AttentionSample {
+export function recordAttentionSample(report: AttentionReport, focusMinutes = 0): AttentionSample {
   const samples = loadAttentionSamples()
   const idx = samples.findIndex(s => s.dateStr === report.dateStr)
-  const sample: AttentionSample = { dateStr: report.dateStr, report }
+  const sample: AttentionSample = { dateStr: report.dateStr, report, focusMinutes }
   if (idx >= 0) samples[idx] = sample
   else samples.push(sample)
   const trimmed = samples.slice(-90)
@@ -217,6 +261,132 @@ export function recordAttentionSample(report: AttentionReport): AttentionSample 
 /** 读取全部样本 */
 export function loadAttentionSamples(): AttentionSample[] {
   return storage.getKV<AttentionSample[]>(ATTENTION_STORAGE_KEY, [])
+}
+
+/**
+ * 近 N 日用量趋势 + 与前一 N 日对比（纯函数）。
+ * 旧样本无 focusMinutes 字段时按 0 计，不使用 score 反推时长（避免假数据）。
+ */
+export function attentionTrendOf(
+  samples: AttentionSample[], now = new Date(), days = 7,
+): AttentionTrend {
+  const byDate = new Map<string, AttentionSample>()
+  for (const s of samples) {
+    if (s && typeof s.dateStr === 'string') byDate.set(s.dateStr, s)
+  }
+  const keysOf = (offset: number): string[] => {
+    const out: string[] = []
+    for (let i = 0; i < days; i += 1) {
+      const d = new Date(now)
+      d.setDate(d.getDate() - (offset + i))
+      out.push(getLocalDateKey(d))
+    }
+    return out
+  }
+  const toPoint = (dateStr: string): AttentionTrendPoint => {
+    const s = byDate.get(dateStr)
+    return {
+      dateStr,
+      focusMinutes: Math.max(0, Number(s?.focusMinutes) || 0),
+      score: Number(s?.report?.score) || 0,
+      wellbeingIndex: Number(s?.report?.wellbeingIndex) || 0,
+      hasSample: !!s,
+    }
+  }
+  const points = keysOf(0).map(toPoint)
+  const prev = keysOf(days).map(toPoint)
+  const total = points.reduce((a, p) => a + p.focusMinutes, 0)
+  const prevTotal = prev.reduce((a, p) => a + p.focusMinutes, 0)
+  const hasPrev = prev.some(p => p.hasSample && p.focusMinutes > 0)
+  return {
+    points,
+    totalFocusMinutes: total,
+    avgFocusMinutes: points.length ? Math.round(total / points.length) : 0,
+    weekOverWeek: hasPrev && prevTotal > 0 ? Math.round((total - prevTotal) / prevTotal * 100) : null,
+    hasData: points.some(p => p.hasSample),
+  }
+}
+
+/**
+ * 数字健康周报（纯函数，对标市面「每周屏幕时间报告」）。
+ * 复用 attentionTrendOf，不重复定义周窗口；连续天数按本地日历日回数，
+ * 今日尚无投入时从昨日起算，避免一大早就把连续天数清零。
+ */
+export interface AttentionWeeklyReport {
+  totalFocusMinutes: number
+  avgFocusMinutes: number
+  weekOverWeek: number | null
+  bestDay: { dateStr: string; focusMinutes: number } | null
+  /** 截至今日（或昨日）连续有专注投入的天数 */
+  focusStreakDays: number
+  /** 近 N 日作息对齐偏低的样本天数 */
+  lateNightDays: number
+  /** 有样本日的平均注意力得分 */
+  averageScore: number
+  highlights: string[]
+  hasData: boolean
+}
+
+export function buildAttentionWeeklyReport(
+  samples: AttentionSample[], now = new Date(), days = 7,
+): AttentionWeeklyReport {
+  const trend = attentionTrendOf(samples, now, days)
+  const byDate = new Map<string, AttentionSample>()
+  for (const s of samples) {
+    if (s && typeof s.dateStr === 'string') byDate.set(s.dateStr, s)
+  }
+  const keyOf = (d: Date): string => getLocalDateKey(d)
+
+  let streak = 0
+  const cursor = new Date(now)
+  if (!(Number(byDate.get(keyOf(cursor))?.focusMinutes) > 0)) {
+    cursor.setDate(cursor.getDate() - 1)
+  }
+  while (streak < 90 && Number(byDate.get(keyOf(cursor))?.focusMinutes) > 0) {
+    streak += 1
+    cursor.setDate(cursor.getDate() - 1)
+  }
+
+  const scored = trend.points.filter(p => p.hasSample)
+  const averageScore = scored.length
+    ? Math.round(scored.reduce((sum, p) => sum + p.score, 0) / scored.length)
+    : 0
+  const withFocus = trend.points.filter(p => p.focusMinutes > 0)
+  const best = withFocus.reduce<AttentionWeeklyReport['bestDay']>(
+    (acc, p) => (!acc || p.focusMinutes > acc.focusMinutes
+      ? { dateStr: p.dateStr, focusMinutes: p.focusMinutes } : acc),
+    null,
+  )
+  const lateNightDays = trend.points.filter(p => {
+    const r = byDate.get(p.dateStr)?.report
+    return p.hasSample && typeof r?.rhythmAlignment === 'number' && r.rhythmAlignment < 50
+  }).length
+
+  const highlights: string[] = []
+  if (!trend.hasData) {
+    highlights.push('开启本地感知后，可查看每周数字节奏。')
+  } else {
+    highlights.push(`近 ${days} 日累计专注 ${trend.totalFocusMinutes} 分钟，日均 ${trend.avgFocusMinutes} 分钟。`)
+    if (trend.weekOverWeek !== null) {
+      highlights.push(`较前 ${days} 日 ${trend.weekOverWeek >= 0 ? '+' : ''}${trend.weekOverWeek}%。`)
+    }
+    if (streak >= 2) highlights.push(`连续 ${streak} 天有专注投入。`)
+    if (best) highlights.push(`投入最长的一天是 ${best.dateStr.slice(5)}，${best.focusMinutes} 分钟。`)
+    if (lateNightDays > 0) highlights.push(`${lateNightDays} 天作息对齐偏低，留意夜间休息。`)
+    if (highlights.length === 1) highlights.push('信号平稳，暂无特别提示。')
+  }
+
+  return {
+    totalFocusMinutes: trend.totalFocusMinutes,
+    avgFocusMinutes: trend.avgFocusMinutes,
+    weekOverWeek: trend.weekOverWeek,
+    bestDay: best,
+    focusStreakDays: streak,
+    lateNightDays,
+    averageScore,
+    highlights,
+    hasData: trend.hasData,
+  }
 }
 
 /** 清空样本 */

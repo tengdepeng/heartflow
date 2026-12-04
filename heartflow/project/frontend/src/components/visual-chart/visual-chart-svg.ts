@@ -25,10 +25,17 @@ export interface IVisualChartRenderCtx {
   fit: boolean
   isEmpty: boolean
   isSample: boolean
+  /** 用户自定义调色板；未传时用暖金 PALETTE，既有调用方零行为变化。 */
+  palette?: string[]
 }
 
 // ---- 温暖调色板（与工坊星金同源） ----
 export const PALETTE = ['#d4a574', '#e87030', '#80b8d0', '#8a9a7a', '#f0c040', '#c46a5a', '#9080b8', '#5ab8a0']
+
+/** 单处收敛调色板取值，空数组/脏值一律回退原暖金。 */
+function paletteOf(ctx: IVisualChartRenderCtx): string[] {
+  return ctx.palette && ctx.palette.length > 0 ? ctx.palette : PALETTE
+}
 
 export const chartTypes: { key: TChartType; label: string }[] = [
   { key: 'line', label: '折线' },
@@ -42,7 +49,7 @@ export const interpModes: { key: TInterpKey; label: string }[] = [
 ]
 
 export function fieldLabel(f: string): string {
-  return { elapsedMin: '专注分钟', plannedMin: '计划分钟', focusRatio: '专注达成', weight: '情绪强度', driftCount: '漂移次数', tagCount: '标签数', titleLen: '标题长度' }[f] ?? f
+  return { elapsedMin: '专注分钟', focusMinutes: '专注分钟', plannedMin: '计划分钟', focusRatio: '专注达成', score: '注意力得分', wellbeingIndex: '数字健康', weight: '情绪强度', driftCount: '漂移次数', tagCount: '标签数', titleLen: '标题长度' }[f] ?? f
 }
 
 const SIZE = { width: 640, height: 320, padding: { top: 28, right: 26, bottom: 48, left: 62 } }
@@ -78,12 +85,13 @@ const plotH = SIZE.height - pad.top - pad.bottom
 // ---- 数值序列（DataPoint） ----
 function series(ctx: IVisualChartRenderCtx) {
   if (ctx.isEmpty) return []
+  const pal = paletteOf(ctx)
   return ctx.items.map((it, i) => ({
     x: i,
     y: it.values[ctx.field] ?? 0,
     label: it.label ?? `#${i + 1}`,
     value: it.values[ctx.field] ?? 0,
-    color: PALETTE[i % PALETTE.length],
+    color: pal[i % pal.length],
   }))
 }
 
@@ -129,7 +137,7 @@ function wrapLegend(inner: string, itemCount: number, itemWidth: number, itemGap
 
 function legendBlock(ctx: IVisualChartRenderCtx): string {
   if (ctx.chartType === 'donut') return donutLegend(ctx)
-  const items = [{ label: fieldLabel(ctx.field), color: PALETTE[0], shape: ctx.chartType === 'line' ? 'line' as const : 'rect' as const }]
+  const items = [{ label: fieldLabel(ctx.field), color: paletteOf(ctx)[0], shape: ctx.chartType === 'line' ? 'line' as const : 'rect' as const }]
   return wrapLegend(
     generateLegend(items, { show: true, position: 'bottom', itemWidth: 180, itemGap: 24 }),
     1, 180, 24,
@@ -177,6 +185,7 @@ function buildTicks(pts: { value: number }[], minV: number, maxV: number, tickCo
 
 function buildCartesianSvg(ctx: IVisualChartRenderCtx): string {
   const pts = series(ctx)
+  const pal = paletteOf(ctx)
   const isBar = ctx.chartType === 'bar'
   // X 始终铺满宽度。Y 轴：折线关闭边界适配时零基准、开启时贴合数据值域；
   // 柱条一律零基准——非零基准会按比例扭曲柱长（值等于最小值时柱高趋近 0，误读为「无」）。
@@ -201,14 +210,14 @@ function buildCartesianSvg(ctx: IVisualChartRenderCtx): string {
     const interpFn = getInterpolator(ctx.interp)
     const baseY = pad.top + plotH
     const path = interpFn(mapped)
-    body += `<path d="${path}" fill="none" stroke="${PALETTE[0]}" stroke-width="${LINE_STROKE_WIDTH}" stroke-linecap="round" />`
+    body += `<path d="${path}" fill="none" stroke="${pal[0]}" stroke-width="${LINE_STROKE_WIDTH}" stroke-linecap="round" />`
     // 折线下方面积：线性渐变（顶部 22% 暖金 → 底部透明），比纯色 fill-opacity=0.10 更有质感
     defs = `<defs><linearGradient id="vcp-area-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${PALETTE[0]}" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="${PALETTE[0]}" stop-opacity="0.02" />
+      <stop offset="0%" stop-color="${pal[0]}" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="${pal[0]}" stop-opacity="0.02" />
     </linearGradient></defs>`
     body += `<path d="${generateAreaPath(mapped, baseY, interpFn)}" fill="url(#vcp-area-grad)" />`
-    body += mapped.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${LINE_DOT_R}" fill="${PALETTE[0]}" />`).join('')
+    body += mapped.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${LINE_DOT_R}" fill="${pal[0]}" />`).join('')
   } else {
     const n = pts.length || 1
     const barW = (plotW / n) * BAR_WIDTH_RATIO
@@ -234,7 +243,7 @@ function buildCartesianSvg(ctx: IVisualChartRenderCtx): string {
         // 单系列同色：与图例的单条目一致（彩虹色会暗示分类，而柱条只是同一字段的不同记录）
         // 圆角在远离零线端：正值柱（valY<zeroY）圆角在顶部（默认）、负值柱圆角在底部
         const roundedEnd: 'top' | 'bottom' = valY < zeroY ? 'top' : 'bottom'
-        return { x, y: barY, width: barW, height: h, color: PALETTE[0], radius: BAR_RADIUS, roundedEnd }
+        return { x, y: barY, width: barW, height: h, color: pal[0], radius: BAR_RADIUS, roundedEnd }
       })
       .filter((b): b is NonNullable<typeof b> => b !== null)
     body += generateBarRects(bars)
@@ -251,6 +260,7 @@ function catField(ctx: IVisualChartRenderCtx): string {
 
 function donutSegments(ctx: IVisualChartRenderCtx): { key: string; value: number; color: string }[] {
   const key = catField(ctx)
+  const pal = paletteOf(ctx)
   const map = new Map<string, number>()
   for (const it of ctx.items) {
     const k = (it.categories && it.categories[key]) || '未分组'
@@ -260,11 +270,12 @@ function donutSegments(ctx: IVisualChartRenderCtx): { key: string; value: number
   // 值为 0 的汇总类别在环影上是 0° 空扇区，且占图例位置——过滤掉
   return [...map.entries()]
     .filter(([, value]) => value !== 0)
-    .map(([k, value], i) => ({ key: k, value, color: PALETTE[i % PALETTE.length] }))
+    .map(([k, value], i) => ({ key: k, value, color: pal[i % pal.length] }))
 }
 
 function buildDonutSvg(ctx: IVisualChartRenderCtx): string {
   const segs = donutSegments(ctx)
+  const pal = paletteOf(ctx)
   const total = segs.reduce((s, g) => s + g.value, 0)
   const cx = SIZE.width / 2
   const cy = SIZE.height / 2 + DONUT_CENTER_Y_OFFSET
@@ -292,7 +303,7 @@ function buildDonutSvg(ctx: IVisualChartRenderCtx): string {
       mainMsg = '无有效数据'
       subMsg = '正负抵消 · 总和为 0'
     }
-    const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5,4" />`
+    const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${pal[0]}" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5,4" />`
     const emptyCenter = `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="16" opacity="0.55" font-weight="500" fill="currentColor">${mainMsg}</text>`
     const emptySub = `<text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" opacity="0.40" fill="currentColor">${subMsg}</text>`
     // dev-only 标记：仅在 sample.json 兜底激活时提示
@@ -304,7 +315,7 @@ function buildDonutSvg(ctx: IVisualChartRenderCtx): string {
 
   const sectors = generateRingSectors(segs.map((g) => ({ value: g.value, color: g.color })), cx, cy, innerR, outerR, DONUT_GAP_DEG)
   const arcs = sectors.map((s) => `<path d="${s.path}" fill="${s.color}" stroke="${DONUT_SEG_STROKE}" stroke-width="2" />`).join('')
-  const outline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.25" stroke-width="1" />`
+  const outline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${pal[0]}" stroke-opacity="0.25" stroke-width="1" />`
   // 中心总数字体大小随数值位数自适应，避免长数字挤爆环心
   const totalText = total >= 10 ? Math.round(total).toLocaleString('en-US') : total.toFixed(1)
   // 用实际数字位数而非 totalText.length——toLocaleString 加逗号让字符串长度偏倚（如 "12,345" 长度 7 实际 5 位）

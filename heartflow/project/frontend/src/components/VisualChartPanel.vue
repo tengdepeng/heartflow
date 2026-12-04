@@ -71,8 +71,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import type { SevenDimensionDataItem } from '../modules/visualization/dimension-mapping/seven-dimensions'
+import {
+  cssColorToHex,
+  readChartCustomColors,
+  readChartPaletteScheme,
+  resolveChartPalette,
+  type ChartPaletteScheme,
+} from '../theme/chart-palette'
 import { useVisualChartData } from './visual-chart/use-visual-chart-data'
 import {
   chartTypes,
@@ -84,9 +91,21 @@ import {
   type TInterpKey,
 } from './visual-chart/visual-chart-svg'
 
-const props = defineProps<{ items: SevenDimensionDataItem[] }>()
+const props = defineProps<{ items: SevenDimensionDataItem[]; palette?: string[] }>()
 
 const { items: resolvedItems, fields, field, isEmpty, devFallbackItems } = useVisualChartData(() => props.items)
+
+// 全局图表配色偏好：默认 default 原暖金；用户切过方案后所有图表同步。
+const paletteScheme = ref<ChartPaletteScheme>(readChartPaletteScheme())
+const customColors = reactive(readChartCustomColors())
+const accentHex = ref('')
+onMounted(() => {
+  accentHex.value = cssColorToHex(getComputedStyle(document.documentElement).getPropertyValue('--accent'))
+})
+const palette = computed(() => props.palette ?? resolveChartPalette(paletteScheme.value, {
+  accent: accentHex.value,
+  custom: { ...customColors },
+}))
 
 const chartType = ref<TChartType>('line')
 const interp = ref<TInterpKey>('catmull-rom')
@@ -100,6 +119,7 @@ const renderCtx = computed(() => ({
   fit: fit.value,
   isEmpty: isEmpty.value,
   isSample: devFallbackItems.value.length > 0,
+  palette: palette.value,
 }))
 const svgMarkup = computed(() => buildSvgMarkup(renderCtx.value))
 const bboxLabel = computed(() => buildBboxLabel(renderCtx.value))
