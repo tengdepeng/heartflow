@@ -7,6 +7,7 @@
     </div>
 
     <RoomLayout
+      :headless="shellProps.embedded"
       title="殿堂装修工坊"
       kicker="雕琢殿堂的每一寸肌理"
       align="center"
@@ -148,6 +149,8 @@
 </template>
 
 <script setup lang="ts">
+// B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useViewEntrance } from '../composables/useViewEntrance'

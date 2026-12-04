@@ -2,6 +2,7 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance tm">
     <!-- 统一房间壳层 -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="本地模板目录"
       kicker="本地模板 · 导入与复用"
       data-enter
@@ -293,6 +294,8 @@
 </template>
 
 <script setup lang="ts">
+// B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { storage } from '../engine/storage'

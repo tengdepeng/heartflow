@@ -1,6 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance sc">
     <RoomLayout
+      :headless="shellProps.embedded"
       data-enter
       align="center"
       title="空间自定义"
@@ -408,6 +409,8 @@
 </template>
 
 <script setup lang="ts">
+// B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { getLocalDateKey } from '../utils/time'
 import { SPACE_PRESETS, getPresetById, useLayoutTemplates } from '../modules/customization/index'

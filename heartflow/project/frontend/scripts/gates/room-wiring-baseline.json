@@ -52,7 +52,15 @@
     "PluginDemoRoom.vue",
     "PluginRoomShell.vue",
     "RestRitualPanel.vue",
-    "RestSleepPanel.vue"
+    "RestSleepPanel.vue",
+    "AppSpace.vue",
+    "CarrierEditor.vue",
+    "ComponentMarket.vue",
+    "DecorationWorkshop.vue",
+    "PluginMarket.vue",
+    "SpaceCustomizer.vue",
+    "StyleMarket.vue",
+    "TemplateMarket.vue"
   ],
   "$viewsNote": {
     "DesktopWidgetView.vue": "Tauri 桌面小组件专用浮窗，App.vue 以 v-if=isDesktopWidgetWindow 渲染，非路由页面",
@@ -60,6 +68,14 @@
     "PluginDemoRoom.vue": "插件 demo-room 的动态加载目标（modules/plugin/room-registrar.ts）",
     "PluginRoomShell.vue": "未注册自定义加载器的插件房间通用外壳回退",
     "RestRitualPanel.vue": "Rest.vue 的子组件（休息仪式面板），非路由页面",
-    "RestSleepPanel.vue": "Rest.vue 的子组件（睡眠仪表盘面板），非路由页面"
+    "RestSleepPanel.vue": "Rest.vue 的子组件（睡眠仪表盘面板），非路由页面",
+    "AppSpace.vue": "B 批造物工坊内嵌子页（embedded），旧 /app-space redirect 到 /creation?tab=app-space",
+    "CarrierEditor.vue": "B 批造物工坊内嵌子页（embedded），旧 /carrier-editor redirect 到 /creation?tab=carrier-editor",
+    "ComponentMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /component-market redirect 到 /creation?tab=component-market",
+    "DecorationWorkshop.vue": "B 批造物工坊内嵌子页（embedded），旧 /decoration-workshop redirect 到 /creation?tab=decoration-workshop",
+    "PluginMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /plugin-market redirect 到 /creation?tab=plugin-market",
+    "SpaceCustomizer.vue": "B 批造物工坊内嵌子页（embedded），旧 /space-customizer redirect 到 /creation?tab=space-customizer",
+    "StyleMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /style-market redirect 到 /creation?tab=style-market",
+    "TemplateMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /template-market redirect 到 /creation?tab=template-market"
   }
 }

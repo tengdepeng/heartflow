@@ -360,9 +360,8 @@ describe('room-graph 房间图引擎', () => {
       'study',
       'dream-nook',
       'growth-garden',
-      'app-space',
-      'decoration-workshop',
-      'space-customizer',
+      // B 批整合：app-space / decoration-workshop / space-customizer 等 8 工具并为 creation
+      'creation',
       'time-corridor',
       'timeline-index',
       'will',
@@ -411,8 +410,8 @@ describe('room-graph 房间图引擎', () => {
       expect(will?.icon).toBe('🕯️')
       expect(will?.group).toBe('world')
       expect(will?.isMainPath).toBe(false)
-      expect(will?.branchFrom).toBe('carrier-editor')
-      expect(will?.adjacentTo).toContain('carrier-editor')
+      expect(will?.branchFrom).toBe('creation')
+      expect(will?.adjacentTo).toContain('creation')
       expect(will?.adjacentTo).toContain('relations')
       expect(will?.adjacentTo).toContain('home-space')
     })

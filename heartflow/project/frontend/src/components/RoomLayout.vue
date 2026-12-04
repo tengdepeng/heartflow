@@ -2,7 +2,7 @@
   <div class="room-layout" :class="[`room-layout--${effSize}`, { 'room-layout--bare': bare, 'room-layout--focus': effFocus }]">
     <!-- 统一房间头：专注模式下不渲染，只保留内容区 -->
     <RoomHeader
-      v-if="!effFocus"
+      v-if="!effFocus && !headless"
       :title="title"
       :kicker="effKicker"
       :subtitle="effSubtitle"
@@ -238,6 +238,8 @@ const props = withDefaults(
     bare?: boolean
     /** 专注模式：隐藏 header/chrome，只保留内容区 */
     focus?: boolean
+    /** 无头模式：不渲染房间头（嵌入父房间时由父级提供头部），默认 false */
+    headless?: boolean
   }>(),
   {
     title: '',
@@ -249,6 +251,7 @@ const props = withDefaults(
     align: undefined,
     bare: false,
     focus: false,
+    headless: false,
   },
 )
 

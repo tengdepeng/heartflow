@@ -2,6 +2,7 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance cm">
     <!-- 统一房间壳层 -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="本地组件目录"
       kicker="可视化组件 · 本地配置"
       data-enter
@@ -299,6 +300,8 @@
 </template>
 
 <script setup lang="ts">
+// B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, computed } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'

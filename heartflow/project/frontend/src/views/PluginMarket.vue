@@ -2,6 +2,7 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance pm">
     <!-- 统一房间壳层 -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="本地插件目录"
       kicker="扩展你的殿堂功能"
       data-enter
@@ -423,6 +424,8 @@
 </template>
 
 <script setup lang="ts">
+// B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { onMounted, onUnmounted } from 'vue'
 import type { SandboxTier } from '../modules/plugin/sandbox/types'
 import { usePlugin } from '../resonance/bridges/plugin'

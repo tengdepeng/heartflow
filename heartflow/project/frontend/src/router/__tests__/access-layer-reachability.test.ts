@@ -15,9 +15,8 @@ const ACCESS_LAYER_ROOMS = [
   'study',
   'dream-nook',
   'growth-garden',
-  'app-space',
-  'decoration-workshop',
-  'space-customizer',
+  // B 批整合：三工具并为造物工坊（含其余 5 工具共 8 项）
+  'creation',
   'time-corridor',
   'time-capsule',
   'mirror-self',

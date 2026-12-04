@@ -8,6 +8,7 @@
 
     <!-- 统一房间壳层 -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="应用空间"
       kicker="你的空间，由你定义"
       data-enter
@@ -220,6 +221,8 @@
 </template>
 
 <script setup lang="ts">
+// B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, computed, watch } from 'vue'
 import { storage } from '../engine/storage'
 import { useRouter } from 'vue-router'

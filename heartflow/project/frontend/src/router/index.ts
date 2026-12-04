@@ -244,12 +244,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/MathHall.vue'),
     meta: { title: '数学殿堂' },
   }),
-  withRoomMeta({
-    path: '/carrier-editor',
-    name: 'carrier-editor',
-    component: () => import('../views/CarrierEditor.vue'),
-    meta: { title: '载体编辑器' },
-  }),
+  // B 批整合（2026-12-04）：carrier-editor → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/carrier-editor', redirect: { path: '/creation', query: { tab: 'carrier-editor' } } },
   withRoomMeta({
     path: '/cognition',
     name: 'cognition',
@@ -292,12 +288,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/ParallelWorld.vue'),
     meta: { title: '平行世界' },
   }),
-  withRoomMeta({
-    path: '/plugin-market',
-    name: 'plugin-market',
-    component: () => import('../views/PluginMarket.vue'),
-    meta: { title: '插件市场' },
-  }),
+  // B 批整合（2026-12-04）：plugin-market → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/plugin-market', redirect: { path: '/creation', query: { tab: 'plugin-market' } } },
   withRoomMeta({
     path: '/workhub',
     name: 'workhub',
@@ -334,18 +326,10 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/AdvisorArchive.vue'),
     meta: { title: '幕僚 · 荣休录' },
   }),
-  withRoomMeta({
-    path: '/style-market',
-    name: 'style-market',
-    component: () => import('../views/StyleMarket.vue'),
-    meta: { title: '风格包市场' },
-  }),
-  withRoomMeta({
-    path: '/template-market',
-    name: 'template-market',
-    component: () => import('../views/TemplateMarket.vue'),
-    meta: { title: '模板市场' },
-  }),
+  // B 批整合（2026-12-04）：style-market → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/style-market', redirect: { path: '/creation', query: { tab: 'style-market' } } },
+  // B 批整合（2026-12-04）：template-market → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/template-market', redirect: { path: '/creation', query: { tab: 'template-market' } } },
 
   // ================================================================
   // 工作类房间（从更漏分支）
@@ -380,12 +364,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/MaterialWorkshop.vue'),
     meta: { title: '材质工坊' },
   }),
-  withRoomMeta({
-    path: '/component-market',
-    name: 'component-market',
-    component: () => import('../views/ComponentMarket.vue'),
-    meta: { title: '组件市场' },
-  }),
+  // B 批整合（2026-12-04）：component-market → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/component-market', redirect: { path: '/creation', query: { tab: 'component-market' } } },
   withRoomMeta({
     path: '/career',
     name: 'career',
@@ -464,12 +444,8 @@ const routes: RouteRecordRaw[] = [
   // ================================================================
   // B 阶段：新模块
   // ================================================================
-  withRoomMeta({
-    path: '/space-customizer',
-    name: 'space-customizer',
-    component: () => import('../views/SpaceCustomizer.vue'),
-    meta: { title: '空间自定义' },
-  }),
+  // B 批整合（2026-12-04）：space-customizer → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/space-customizer', redirect: { path: '/creation', query: { tab: 'space-customizer' } } },
   withRoomMeta({
     path: '/scene-editor',
     name: 'scene-editor',
@@ -482,18 +458,16 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/EnvironmentEditor.vue'),
     meta: { title: '环境编辑器' },
   }),
+  // B 批整合（2026-12-04）：decoration-workshop → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/decoration-workshop', redirect: { path: '/creation', query: { tab: 'decoration-workshop' } } },
   withRoomMeta({
-    path: '/decoration-workshop',
-    name: 'decoration-workshop',
-    component: () => import('../views/DecorationWorkshop.vue'),
-    meta: { title: '殿堂装修工坊' },
+    path: '/creation',
+    name: 'creation',
+    component: () => import('../views/CreationWorkshop.vue'),
+    meta: { title: '造物工坊' },
   }),
-  withRoomMeta({
-    path: '/app-space',
-    name: 'app-space',
-    component: () => import('../views/AppSpace.vue'),
-    meta: { title: '应用空间' },
-  }),
+  // B 批整合（2026-12-04）：app-space → 造物工坊；旧路由保留重定向直达对应 tab
+  { path: '/app-space', redirect: { path: '/creation', query: { tab: 'app-space' } } },
   withRoomMeta({
     path: '/launcher',
     name: 'launcher',
