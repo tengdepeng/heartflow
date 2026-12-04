@@ -1,7 +1,22 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance wh">
+    <!-- H 批：自动化工坊并入工作中心，顶部 hub-nav 切内嵌视图（FIRST tab 保留显眼入口） -->
+    <div class="wh-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="wh-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="wh-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="wh-embedded-panel" data-test="embedded-panel">
+      <div class="wh-embedded-bar">
+        <button type="button" class="wh-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回工作中心</button>
+        <span class="wh-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
     <!-- 装饰头 -->
-    <RoomLayout
+    <RoomLayout v-else
       title="工作中心"
       kicker="把工作痕迹也放回自己这里"
       align="center"
@@ -9,7 +24,7 @@
     >
       <!-- 自动化工坊（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="wh-room-link" @click="navigateToRoom('automation')">自动化工坊</button>
+        <button type="button" class="wh-room-link" @click="setEmbedded('automation')">自动化工坊</button>
       </template>
 
     <!-- 概览卡片 -->
@@ -339,9 +354,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed, watch, defineAsyncComponent } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { navigateToRoom } from '../composables/useRoomNavigation'
 import { useWorkHub } from '../modules/workhub'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -352,6 +368,29 @@ import {
 import { useWorkHubCrud } from '../modules/workhub/use-workhub-crud'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// H 批：原 /automation 并入本房间为内嵌视图（自动化工坊是独立产品价值，入口保留在 hub-nav 首位）
+const route = useRoute()
+const router = useRouter()
+const EMBEDDED_KEY = 'hf:workhub:active-view'
+const embeddedViews = [
+  { id: 'automation', label: '自动化工坊', icon: '🪢', comp: defineAsyncComponent(() => import('./AutomationWorkshop.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...(route.query ?? {}) }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query?.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 const tab = ref('marks')
 
 const wh = useWorkHub()
@@ -736,6 +775,20 @@ section h3 {
 }
 
 /* ---- 空状态（已迁共享 EmptyState，原 .wh-empty/.wh-empty-icon/.wh-empty-title/.wh-empty-hint 死 CSS 删除） ---- */
-/* W2 E�stat-label -pa� rgb(156,155,154)� �0.6 � 2.97 � � */
+/* W2 E�stat-label -pa� rgb(156,155,154)� �0.6 � 2.97 � �
+ */
 [data-bg="light"] .stat-label { color: rgba(31, 27, 22, 0.95); }
+
+/* H 批：内嵌视图 hub-nav + embedded-panel */
+.wh-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.wh-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.wh-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.wh-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.wh-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wh-hub-icon { font-size: var(--hf-icon-sm); }
+.wh-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.wh-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.wh-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.wh-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.wh-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>

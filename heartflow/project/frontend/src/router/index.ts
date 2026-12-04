@@ -295,6 +295,9 @@ const routes: RouteRecordRaw[] = [
   { path: '/vault', redirect: { path: '/guard', query: { view: 'vault' } } },
   { path: '/data-outflow', redirect: { path: '/guard', query: { view: 'data-outflow' } } },
   { path: '/plugins', redirect: { path: '/guard', query: { view: 'plugins' } } },
+  // H 批整合（2026-12-04）：自动化工坊 → 工作中心；材质工坊 → 匠庐；旧路由保留重定向直达对应内嵌视图
+  { path: '/automation', redirect: { path: '/workhub', query: { view: 'automation' } } },
+  { path: '/material-workshop', redirect: { path: '/craft', query: { view: 'material-workshop' } } },
   // B 批整合（2026-12-04）：style-market → 造物工坊；旧路由保留重定向直达对应 tab
   { path: '/style-market', redirect: { path: '/creation', query: { tab: 'style-market' } } },
   // B 批整合（2026-12-04）：template-market → 造物工坊；旧路由保留重定向直达对应 tab
@@ -326,12 +329,6 @@ const routes: RouteRecordRaw[] = [
     name: 'craft',
     component: () => import('../views/Craft.vue'),
     meta: { title: '匠庐' },
-  }),
-  withRoomMeta({
-    path: '/material-workshop',
-    name: 'material-workshop',
-    component: () => import('../views/MaterialWorkshop.vue'),
-    meta: { title: '材质工坊' },
   }),
   // B 批整合（2026-12-04）：component-market → 造物工坊；旧路由保留重定向直达对应 tab
   { path: '/component-market', redirect: { path: '/creation', query: { tab: 'component-market' } } },
@@ -457,12 +454,6 @@ const routes: RouteRecordRaw[] = [
     name: 'growth-garden',
     component: () => import('../views/GrowthGarden.vue'),
     meta: { title: '成长庭院' },
-  }),
-  withRoomMeta({
-    path: '/automation',
-    name: 'automation',
-    component: () => import('../views/AutomationWorkshop.vue'),
-    meta: { title: '自动化工坊' },
   }),
   // E 批整合：蜕变回廊 → body（身体温室内嵌视图）
   { path: '/transform-gallery', redirect: { path: '/body', query: { view: 'transform-gallery' } } },

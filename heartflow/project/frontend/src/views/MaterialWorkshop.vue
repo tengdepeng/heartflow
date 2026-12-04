@@ -59,7 +59,7 @@
       <div class="atmos-work-light"></div>
     </div>
 
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       :title="roomData?.name"
       kicker="材质配方 · 风格包与视觉隐喻的自定义工坊"
       :subtitle="roomData?.description"
@@ -801,6 +801,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref } from 'vue'
 import RoomGlyph from '../components/RoomGlyph.vue'
 

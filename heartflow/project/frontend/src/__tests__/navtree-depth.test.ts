@@ -138,7 +138,7 @@ describe('侧栏导航树 · 4 层嵌套还原', () => {
     expect(depthOf(tree, 'advisors')).toBe(3)
     // 时间线枢纽 → 更漏 → 劳酬 → 自奖（桶链含组头共 5 层，房间链 4 层）
     expect(depthOf(tree, 'self-reward')).toBe(5)
-    expect(depthOf(tree, 'material-workshop')).toBe(5) // 更漏 → 匠庐 → 材质工坊
+    expect(depthOf(tree, 'craft')).toBe(4) // H 批材质工坊并入匠庐后少一层
     // 经略阁被用户钉到正堂（hall）⇒ 离开家子树归 knowledge 桶，其子仍挂父下
     const knowledge = findNode(tree, 'knowledge')!
     expect(knowledge.children.map((c) => c.id).sort()).toEqual(['knowledge-graph', 'math-hall'])
@@ -166,7 +166,7 @@ describe('侧栏导航树 · 4 层嵌套还原', () => {
     // 2026-12-02 曝光治理（870c0470，滕拍板）：mirror-self / home-replica /
     // visualization-studio / plugins 四房有独立产品价值，已从 DEDUPED_ROOM_IDS
     // 移出、默认进侧栏；以下仍收编的房间继续断言隐藏。
-    for (const deduped of ['style-market', 'component-market', 'automation', 'transform-gallery', 'body-wisdom', 'star-map']) {
+    for (const deduped of ['style-market', 'component-market', 'transform-gallery', 'body-wisdom', 'star-map']) {
       expect(ids.has(deduped), `${deduped} 应被收编隐藏`).toBe(false)
     }
     // 四房默认不再收编（曝光治理决策，防未来回归）：真源 defaultNavVisible 不为 false。

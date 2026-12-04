@@ -1,7 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance aw">
     <!-- 统一房间壳层 -->
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       title="自动化工坊"
       kicker="自动化工作流编排"
       data-enter
@@ -141,6 +141,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, onMounted } from 'vue'
 import { automationEngine, getFlowTemplates, type SavedFlow, type ExecutionRecord, type FlowStep, type FlowTemplate } from '../engine/automation'
 import { useAutomationFlows } from '../modules/automation'

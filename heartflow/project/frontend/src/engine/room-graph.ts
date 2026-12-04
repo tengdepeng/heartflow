@@ -28,7 +28,7 @@ export type RoomDomain = 'inward' | 'outward' | 'body' | 'knowledge' | 'work' | 
  * 否则用户对这两个房间的可见性、自定义名与分组归属会静默丢失。
  */
 export const ROOM_ID_MIGRATIONS: Record<string, string> = {
-  automation: 'discipline-workshop',
+  automation: 'workhub',
   'automation-workshop': 'automation',
   // A 批功能整合：访客中心 + 外链房 → 内外厅
   visitor: 'exchange',
@@ -63,6 +63,8 @@ export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   'vault': 'guard',
   'plugins': 'guard',
   'data-outflow': 'guard',
+  // H 批功能整合：自动化工坊 → workhub；材质工坊 → craft
+  'material-workshop': 'craft',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -641,24 +643,10 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'work',
     description: '工作成果与作品集',
-    adjacentTo: ['worklog', 'scar', 'knowledge', 'goals', 'material-workshop', 'home-space'],
+    adjacentTo: ['worklog', 'scar', 'knowledge', 'goals', 'home-space'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'worklog',
-  },
-  'material-workshop': {
-    id: 'material-workshop',
-    path: '/material-workshop',
-    name: '材质工坊',
-    icon: '◈',
-    color: '#b8a080',
-    group: 'world',
-    domain: 'system',
-    description: '材质工坊 · 风格包与视觉隐喻管理中心',
-    adjacentTo: ['craft', 'creation', 'home-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'craft',
   },
   career: {
     id: 'career',
@@ -740,20 +728,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
   // 接入层收口：已建但未注册到房间图的功能空间
   // （使星盘搜索 / 外环 / 最近访问能直达这些空间）
   // ================================================================
-  automation: {
-    id: 'automation',
-    path: '/automation',
-    name: '自动化工坊',
-    icon: '🪢',
-    color: '#b89a6a',
-    group: 'world',
-    domain: 'system',
-    description: '自动化工作流编排 · 触发条件与操作',
-    adjacentTo: ['workhub', 'worklog', 'discipline-workshop', 'touchpoints'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'workhub',
-  },
   output: {
     id: 'output',
     path: '/output',
@@ -965,7 +939,6 @@ export function getExtraRooms(): RoomNode[] {
 const DEDUPED_ROOM_IDS = new Set<string>([
   // B 批整合：8 个自定义/市场工具并为 creation（仍收编，不进侧栏）
   'creation',
-  'automation',
 ])
 for (const id of DEDUPED_ROOM_IDS) {
   const r = ROOM_GRAPH[id]

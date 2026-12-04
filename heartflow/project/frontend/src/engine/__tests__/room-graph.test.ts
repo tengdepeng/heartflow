@@ -360,7 +360,8 @@ describe('room-graph 房间图引擎', () => {
   // ------- 接入层收口：新注册功能空间 -------
   describe('接入层收口 · 新注册功能空间', () => {
     const newRooms = [
-      'automation',
+      // H 批整合：automation 并入 workhub，material-workshop 并入 craft
+      'craft',
       // E 批整合：transform-gallery / movement / body-wisdom 并入 body（身体温室）
       'body',
       'output',

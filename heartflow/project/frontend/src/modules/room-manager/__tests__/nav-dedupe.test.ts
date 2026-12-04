@@ -10,7 +10,6 @@ import { getRoom, getAllRooms } from '../../../engine/room-graph'
 const DEDUPED: Record<string, string> = {
   // B~F 批合并后仅存三个真实的收编房间；已合并节点不再登记（否则测试断言不存在房间）
   'creation': '造物工坊',
-  'automation': '自律工坊 · 自动化入口',
 }
 
 describe('侧边栏去重 · defaultNavVisible', () => {

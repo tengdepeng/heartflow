@@ -51,6 +51,7 @@
     "AdvisorArchive.vue",
     "AppSpace.vue",
     "AssociationGraph.vue",
+    "AutomationWorkshop.vue",
     "BodyWisdom.vue",
     "Capsule.vue",
     "CarrierEditor.vue",
@@ -63,6 +64,7 @@
     "InteractionConfig.vue",
     "KnowledgeBoards.vue",
     "KnowledgeGraph.vue",
+    "MaterialWorkshop.vue",
     "MorphologyAnalysis.vue",
     "MovementRoom.vue",
     "PluginDemoRoom.vue",
@@ -120,6 +122,8 @@
     "WidgetsManage.vue": "G 批殿堂设置内嵌子页（embedded，无 RoomLayout），旧 /widgets redirect 到 /settings?view=widgets",
     "DataOutflowView.vue": "G 批守护室内嵌子页（embedded），旧 /data-outflow redirect 到 /guard?view=data-outflow",
     "Vault.vue": "G 批守护室内嵌子页（embedded），旧 /vault redirect 到 /guard?view=vault",
-    "Plugins.vue": "G 批守护室内嵌子页（embedded），旧 /plugins redirect 到 /guard?view=plugins"
+    "Plugins.vue": "G 批守护室内嵌子页（embedded），旧 /plugins redirect 到 /guard?view=plugins",
+    "AutomationWorkshop.vue": "H 批工作中心内嵌子页（embedded），旧 /automation redirect 到 /workhub?view=automation",
+    "MaterialWorkshop.vue": "H 批匠庐内嵌子页（embedded），旧 /material-workshop redirect 到 /craft?view=material-workshop"
   }
 }
