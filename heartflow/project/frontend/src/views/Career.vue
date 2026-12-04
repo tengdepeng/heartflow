@@ -337,6 +337,11 @@
       <LearningPathPanel :skills="skillList" />
     </section>
 
+    <!-- 成长闭环（career/career-growth-loop：业脉技能 × 经略目标 × 匠庐作品，默认关） -->
+    <section data-enter class="career-section cgl-section">
+      <CareerGrowthLoopPanel />
+    </section>
+
     <!-- 影响力分析 · 网络健康度/影响力排行/中心度/传播力（career/skill-path useInfluenceAnalysis 引擎，INCR-232） -->
     <section data-enter class="career-section iap-section">
       <InfluenceAnalysisPanel :contacts="contacts" :connections="connections" />
@@ -500,6 +505,7 @@ import CareerSimulatorPanel from '../components/CareerSimulatorPanel.vue'
 import SkillGapArchivePanel from '../components/SkillGapArchivePanel.vue'
 import SkillGapVisualizationPanel from '../components/SkillGapVisualizationPanel.vue'
 import LearningPathPanel from '../components/LearningPathPanel.vue'
+import CareerGrowthLoopPanel from '../components/CareerGrowthLoopPanel.vue'
 import TransitionRecommendPanel from '../components/TransitionRecommendPanel.vue'
 import InfluenceAnalysisPanel from '../components/InfluenceAnalysisPanel.vue'
 import EmptyState from '../components/EmptyState.vue'

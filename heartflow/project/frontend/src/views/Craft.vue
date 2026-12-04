@@ -61,6 +61,8 @@
       <CraftMaterialsPanel />
       <!-- 高级工坊（craft/craft-advanced 引擎：创作分析/类型分布/月度趋势/灵感追踪/版本留档，INCR-210） -->
       <CraftAdvancedPanel />
+      <!-- 灵感整理剧本（inspiration-script 引擎：速记入库→节拍卡→分场剧本，借鉴 flomo/幕布/剧云；独立 KV + 开关默认开） -->
+      <InspirationScriptPanel />
       <CraftScenePresets />
       <WorkFormModal />
 
@@ -90,6 +92,7 @@ import CraftWorkbench from '../components/craft/CraftWorkbench.vue'
 import CraftWipBench from '../components/craft/CraftWipBench.vue'
 import CraftMaterialsPanel from '../components/craft/CraftMaterialsPanel.vue'
 import CraftAdvancedPanel from '../components/craft/CraftAdvancedPanel.vue'
+import InspirationScriptPanel from '../components/craft/InspirationScriptPanel.vue'
 import CraftExhibitionShelf from '../components/craft/CraftExhibitionShelf.vue'
 import CraftEvolutionTimeline from '../components/craft/CraftEvolutionTimeline.vue'
 import CraftScenePresets from '../components/craft/CraftScenePresets.vue'

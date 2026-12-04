@@ -432,6 +432,11 @@
       <HealingPredictionPanel :marks="adaptedMarks" :growth="growthRecords" />
     </section>
 
+    <!-- 回响闭环（联动清单 #2：印记 ↔ 日志基调 ↔ 未达成目标） -->
+    <section data-enter class="sc-echo-section">
+      <ScarEchoLoopPanel />
+    </section>
+
     <!-- 空状态 -->
     <EmptyState
       v-if="!marks.length"
@@ -469,6 +474,7 @@ import CausalChainPanel from '../components/CausalChainPanel.vue'
 import ScarArchivePanel from '../components/ScarArchivePanel.vue'
 import ScarNarrativeWorkshopPanel from '../components/ScarNarrativeWorkshopPanel.vue'
 import HealingPredictionPanel from '../components/HealingPredictionPanel.vue'
+import ScarEchoLoopPanel from '../components/ScarEchoLoopPanel.vue'
 const { entranceRef, entranceClass } = useViewEntrance()
 const healingJourney = useHealingJourney()
 const narrative = useNarrativeEnhancer()

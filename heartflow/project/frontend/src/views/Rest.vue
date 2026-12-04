@@ -302,6 +302,9 @@
     <!-- ===== 专注休憩联动（rest·useFocusRestLink，INCR-174） ===== -->
     <RestFocusLinkPanel />
 
+    <!-- ===== 恢复闭环（rest·recovery-loop：更漏负荷+情绪余量+身体睡眠三房联动，默认关） ===== -->
+    <RestRecoveryLoopPanel />
+
     <!-- ===== 休息质量面板（rest，INCR-174） ===== -->
     <RestQualityPanel />
 
@@ -454,6 +457,7 @@ import RestSleepPanel from './RestSleepPanel.vue'
 import RestRitualPanel from './RestRitualPanel.vue'
 import RestReminderPanel from '../components/RestReminderPanel.vue'
 import RestFocusLinkPanel from '../components/RestFocusLinkPanel.vue'
+import RestRecoveryLoopPanel from '../components/RestRecoveryLoopPanel.vue'
 import RestQualityPanel from '../components/RestQualityPanel.vue'
 import RestArchivePanel from '../components/RestArchivePanel.vue'
 import RestAchievementTrendPanel from '../components/RestAchievementTrendPanel.vue'
