@@ -18,6 +18,8 @@ import {
 import { createRelation } from '../relation'
 import { useKnowledgeBridge } from '../knowledge-bridge'
 import type { KnowledgeRelation } from '../types'
+import { KB_POSITIONS_KEY } from '../knowledge-boards'
+import type { BoardPositions } from '../knowledge-boards'
 
 const KNOWLEDGE_KEY = 'hf:knowledge'
 const ORPHAN_KEY = 'hf:knowledge_nodes'
@@ -43,6 +45,7 @@ describe('knowledge-source 真源门面', () => {
     storage.setKV(KNOWLEDGE_KEY, [])
     storage.setKV(ORPHAN_KEY, [])
     storage.setKV(RELATIONS_KEY, [])
+    storage.setKV(KB_POSITIONS_KEY, {} as BoardPositions)
     loadNodes()
   })
 
@@ -111,6 +114,19 @@ describe('knowledge-source 真源门面', () => {
     createRelation(makeRelation('r1', 'ghost', 'n2'))
     expect(deleteNodeAndRelations('ghost')).toBe(false)
     expect(getRelations()).toHaveLength(1)
+  })
+
+  it('G3：删真源节点级联清白板引用，保留其它板与其它卡片', () => {
+    upsertNode(makeNode('n1', '心流'))
+    const pos: BoardPositions = {
+      b1: { n1: { x: 1, y: 1 }, n2: { x: 2, y: 2 } },
+      b2: { n1: { x: 3, y: 3 } },
+    }
+    storage.setKV(KB_POSITIONS_KEY, pos)
+    expect(deleteNodeAndRelations('n1')).toBe(true)
+    const after = storage.getKV<BoardPositions>(KB_POSITIONS_KEY, {})
+    expect(after.b1).toEqual({ n2: { x: 2, y: 2 } })
+    expect(after.b2).toEqual({})
   })
 
   it('T9 守卫：所有 setKV 调用参数均不含 hf:knowledge_nodes', () => {

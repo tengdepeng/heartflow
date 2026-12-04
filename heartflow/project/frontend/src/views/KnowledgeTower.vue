@@ -110,9 +110,13 @@
     </div>
 
     <!-- 内容层（位于背景之上，承载入场动画 data-enter） -->
-    <RoomLayout title="经略阁" kicker="知识的高塔，由你亲手搭建" data-enter>
+    <RoomLayout title="经略阁" kicker="知识的高塔，由你亲手搭建" size="hero" data-enter>
       <template #actions>
         <button type="button" class="kt-star-map-entry" @click="navigateToRoom('star-map')">→ 知识星图</button>
+        <button type="button" class="kt-port-entry" data-test="export-knowledge" @click="exportKnowledge">📤 导出知识库</button>
+        <button type="button" class="kt-port-entry" data-test="import-knowledge" @click="restoreKnowledge">📥 恢复备份</button>
+        <input ref="restoreInputRef" class="sr-only" type="file" accept="application/json,.json" data-test="restore-input" @change="onRestoreFile" aria-label="选择知识库备份文件" />
+        <span v-if="portHint" class="kt-port-hint" data-test="port-hint">{{ portHint }}</span>
       </template>
       <template #meta>
         <!-- AI管家浮动按钮 -->
@@ -410,8 +414,10 @@
 
 <script setup lang="ts">
 import '../components/knowledge-tower/knowledge-shared.css'
-import { provide } from 'vue'
+import { provide, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { getLocalDateKey } from '../utils/time'
+import { exportKnowledgePort, importKnowledgePort } from '../modules/knowledge/knowledge-port'
 import { useKnowledgeTowerUi, KT_UI_KEY } from '../modules/knowledge/useKnowledgeTowerUi'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -469,6 +475,50 @@ const biasScale = Math.max(cognition.bias.multiplicative - 1, cognition.bias.add
 const router = useRouter()
 function goMathHall() {
   router.push('/math-hall')
+}
+
+// 知识库独立携带：只补不覆盖的导出/恢复（全量备份仍走数据资产房）
+const restoreInputRef = ref<HTMLInputElement | null>(null)
+const portHint = ref('')
+function exportKnowledge() {
+  try {
+    const json = exportKnowledgePort()
+    const blob = new Blob([json], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `heartflow-knowledge-${getLocalDateKey()}.json`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    URL.revokeObjectURL(url)
+    portHint.value = '知识库已导出'
+  } catch {
+    portHint.value = '导出失败，请重试'
+  }
+}
+function restoreKnowledge() {
+  portHint.value = ''
+  restoreInputRef.value?.click()
+}
+async function onRestoreFile(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+  try {
+    const text = await file.text()
+    const result = importKnowledgePort(text)
+    if (!result.ok) {
+      portHint.value = `恢复失败：${result.error}`
+      return
+    }
+    portHint.value = result.addedKeys.length
+      ? `已补入 ${result.addedKeys.length} 个知识域（${result.addedRecords} 条），刷新后可见`
+      : '备份内容已存在，无需重复补入'
+  } catch {
+    portHint.value = '读取文件失败，请重试'
+  }
 }
 
 // 骨架自身仅需驱动 chrome（头部/概览/标签/搜索）与三个独立弹窗的编排。
@@ -613,5 +663,24 @@ const lifeCycle = lifeCyclePerception()
 .kt-star-map-entry:hover {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.35);
+}
+/* ---- 知识库独立导出/恢复入口 ---- */
+.kt-port-entry {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+}
+.kt-port-entry:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+.kt-port-hint {
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text);
 }
 </style>
