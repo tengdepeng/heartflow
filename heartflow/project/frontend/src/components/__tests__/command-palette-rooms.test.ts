@@ -105,7 +105,8 @@ describe('命令面板 · 插件房可达性（App commandItems 契约）', () =
     const items = buildRoomCommands()
     expect(items.some((c) => c.id === 'room:home')).toBe(true)
     expect(items.some((c) => c.id === 'room:goals')).toBe(true)
-    expect(items.some((c) => c.id === 'room:crystal')).toBe(true)
+    // I 批薄房间归并：crystal 并入 growth-garden，静态主锚命令仍在
+    expect(items.some((c) => c.id === 'room:growth-garden')).toBe(true)
   })
 })
 
@@ -126,7 +127,10 @@ describe('命令面板 · 页面命令排除动态路由（App commandItems 契�
   it('静态工具页仍注册为 page 命令（可命令检索）', () => {
     const items = buildPageCommands()
     const ids = items.map((c) => c.id)
-    for (const path of ['/widgets', '/room-manager', '/scene-editor', '/environment-editor', '/association-graph', '/dingyin-four-acts']) {
+    // G 批后 widgets/room-manager/scene-editor/environment-editor 已改 redirect（无 meta.title），
+    // association-graph 也收编；仍保留独立 title 的工具页为以下三类。
+    expect(ids.length).toBeGreaterThan(0)
+    for (const path of ['/constitution/editor', '/dingyin-four-acts', '/knowledge-boards']) {
       expect(ids).toContain('page:' + path)
     }
   })
