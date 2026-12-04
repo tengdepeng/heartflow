@@ -60,6 +60,7 @@ export type EffectTarget =
   | 'time:solar-timeline'       // 真太阳时·读数入时间线记录
   | 'time:solar-rebucket'       // 真太阳时·时段记录重切
   | 'time:solar-shichen'        // 真太阳时·对照十二时辰
+  | 'tcm:four-diagnosis-hint'   // 四诊辨证提示（默认关）
 
 /** 效果类型 */
 export type EffectType = 'enable' | 'disable' | 'reduce' | 'increase' | 'set'
@@ -773,6 +774,18 @@ export const DEFAULT_EFFECT_MAP: ConstitutionEffect[] = [
     description: '真太阳时·对照时辰：真太阳时对应的十二时辰，与黄历时辰口径打通',
     scope: 'modules/solar-time/use-solar-time.ts 时辰对照；默认关闭不做时辰换算',
   },
+
+  // === 第58条 四诊辨证提示（弹性条款，默认关）===
+  // 只给「证据→倾向」，常驻免责声明；不输出疾病诊断、不给用药剂量。
+  // elastic-four-diagnosis-hint 默认 enabled:false ⇒ 该目标默认不活跃，
+  // isTargetActive 为假 ⇒ 零提示、既有面板零行为变化。
+  {
+    ruleId: 'elastic-four-diagnosis-hint',
+    target: 'tcm:four-diagnosis-hint',
+    type: 'enable',
+    description: '四诊辨证提示：按本地规则输出证据→倾向提示，常驻免责声明',
+    scope: 'components/DifferentiationHint.vue 显隐；默认关闭零提示、零行为变化',
+  },
 ]
 
 // ---- 效果查询 ----
@@ -895,6 +908,11 @@ export const CONSUMED_TARGETS: ReadonlySet<EffectTarget> = new Set<EffectTarget>
   // 默认 elastic-light-memory enabled ⇒ 入口照常渲染，零行为变化；关闭后隐藏入口，
   // study.quickCapture() API 直调不变。归入真实消费集，与账本 composable 同源。
   'note:fragment',
+  // tcm:four-diagnosis-hint：四诊辨证提示（第58条弹性条款，默认关）——
+  // composables/useFourDiagnosis.ts 经 isTargetActive 运行时门控差异化提示的显隐与计算；
+  // 默认关闭⇒deriveHints 不被调用、界面零倾向 DOM，零行为变化。归入真实消费集，
+  // 与 effect-consumer-map 的 composable 分类保持一致（反漂移同源）。
+  'tcm:four-diagnosis-hint',
 ])
 
 /** 规则是否对运行时产生可见效果（其效果目标中至少有一个已被消费） */

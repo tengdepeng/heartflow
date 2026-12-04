@@ -1,6 +1,6 @@
 // ============================================================
 // effect-consumer-map 宪法效果消费账本 · 测试（A2.1）
-// 验证：45 个目标全覆盖、与 CONSUMED_TARGETS 真实消费语义一致、关键修正项正确。
+// 验证：目标全覆盖、与 CONSUMED_TARGETS 真实消费语义一致、关键修正项正确。
 // 本表为「宪法之实」的单一事实源，任何接线/误标都必须在此暴露。
 // ============================================================
 
@@ -13,14 +13,14 @@ import {
 import { CONSUMED_TARGETS, DEFAULT_EFFECT_MAP } from '../../../engine/constitution-effects'
 
 describe('消费账本完整性', () => {
-  it('枚举全部 50 个 EffectTarget 且无重复（含真太阳时四形态）', () => {
+  it('枚举全部 51 个 EffectTarget 且无重复（含四诊辨证提示）', () => {
     // 2026-10-22：新增真太阳时四形态（time:solar-clock / solar-timeline /
     // solar-rebucket / solar-shichen）⇒ 46 → 50。四者均为运行时真实消费，
     // 故 runtime 数同步 33 → 37。2026-11-25 B1 评审改判 data:unfinished /
     // note:fragment 两条 declared → 真实消费 ⇒ runtime 37 → 39、declared 13 → 11。
-    expect(EFFECT_CONSUMER_MAP.length).toBe(50)
+    expect(EFFECT_CONSUMER_MAP.length).toBe(51)
     const uniq = new Set(EFFECT_CONSUMER_MAP.map(c => c.target))
-    expect(uniq.size).toBe(50)
+    expect(uniq.size).toBe(51)
   })
 
   it('每条记录 label 由引擎 getTargetLabel 提供（非空、非 target 本身）', () => {
@@ -42,17 +42,17 @@ describe('与 CONSUMED_TARGETS 的真实消费语义一致', () => {
     }
   })
 
-  it('已解析 50 个、待接线 0 个（39 运行时真实消费 + 11 诚实声明式 declared）', () => {
+  it('已解析 51 个、待接线 0 个（40 运行时真实消费 + 11 诚实声明式 declared）', () => {
     // 2026-10-22：真太阳时四形态接入 ⇒ resolved 46→50、runtime 33→37；
     // 2026-11-25 B1 评审改判 data:unfinished / note:fragment ⇒ runtime 37→39、declared 13→11。
     const resolved = EFFECT_CONSUMER_MAP.filter(c => c.consumed)
-    expect(resolved.length).toBe(50)
+    expect(resolved.length).toBe(51)
     // 无待接线目标（全部 consumed:true，pending 计数归零，由账本头注释诚实声明）
     expect(EFFECT_CONSUMER_MAP.filter(c => !c.consumed)).toHaveLength(0)
     const declared = EFFECT_CONSUMER_MAP.filter(c => c.mechanism === 'declared')
     expect(declared.length).toBe(11)
     const runtime = EFFECT_CONSUMER_MAP.filter(c => c.consumed && c.mechanism !== 'declared')
-    expect(runtime.length).toBe(39)
+    expect(runtime.length).toBe(40)
   })
 
   it('B1 改判两条已接线：data:unfinished=module-gate、note:fragment=composable', () => {

@@ -150,6 +150,7 @@ export const BODY_WISDOM_STORAGE_KEYS = {
   CONSTITUTION: 'hf:body_wisdom_constitution',
   SUTRAS: 'hf:body_wisdom_sutras',
   READING: 'hf:body_wisdom_reading',
+  FOUR_DIAGNOSIS: 'hf:body_wisdom_four_diagnosis',
 } as const
 
 /** 五脏与五行映射 */

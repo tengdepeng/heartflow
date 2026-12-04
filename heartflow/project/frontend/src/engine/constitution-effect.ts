@@ -493,6 +493,7 @@ export function getTargetLabel(target: EffectTarget): string {
     'time:solar-timeline': '真太阳时·读数入时间线',
     'time:solar-rebucket': '真太阳时·时段重切',
     'time:solar-shichen': '真太阳时·对照时辰',
+    'tcm:four-diagnosis-hint': '四诊辨证提示',
   }
   return labels[target] ?? target
 }

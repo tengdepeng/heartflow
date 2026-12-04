@@ -34,7 +34,9 @@ const CORE_IMMUTABLE_RULES: ImmutableRule[] = [
 // 原第49/50/51条（夜静调暗 / 数字安息日 / 长眠守护）顺延至第53/54/55条。
 // 第56条「黄历中性呈现」（elastic-almanac-neutral）默认关闭：新约束默认不施加，用户开启后才生效。
 // 第57条「真太阳时（跨房间）」（elastic-solar-time）同样默认关闭：四形态各自独立开关。
-// 用户自定义条款自第58条起。已初始化用户沿用本地持久化宪法，不受重排影响。
+// 第58条「四诊辨证提示」（elastic-four-diagnosis-hint）默认关闭：只给证据→倾向、常驻免责声明。
+// 用户自定义条款自第59条起。已初始化用户沿用本地持久化宪法，经 loadConstitution 的
+// 默认条款补齐迁移获得第56/57/58条默认态（不覆盖用户已有条款）。
 export const DEFAULT_ELASTIC_RULES: MutableRule[] = [
   {
     id: 'elastic-flow-first',
@@ -593,6 +595,17 @@ export const DEFAULT_ELASTIC_RULES: MutableRule[] = [
     isDefault: true,
     articleNumber: 57,
   },
+  {
+    id: 'elastic-four-diagnosis-hint',
+    title: '四诊辨证提示',
+    description: '开启后在藏象阁四诊面板按本地规则输出「证据→倾向」提示（如舌苔厚腻→湿热倾向），常驻免责声明；只给倾向参考，不作诊断、不给用药剂量。默认关闭，关闭时零提示、既有功能不变。语义归属第4条「数据驱动自我探索」与第2条「超级自定义」（非内核）。宪法第58条，默认关闭，可随时开启。',
+    type: 'value',
+    // 默认关闭：门控关闭时 deriveHints 不被调用，界面零倾向提示、既有面板零行为变化。
+    enabled: false,
+    order: 53,
+    isDefault: true,
+    articleNumber: 58,
+  },
 ]
 
 /** 默认宪法名称 */
@@ -646,6 +659,15 @@ export const useConstitutionStore = defineStore('constitution', () => {
       // 旧数据可能缺少 preamble
       if (!stored.preamble) {
         stored.preamble = CONSTITUTION_PREAMBLE
+      }
+      // 默认弹性条款补齐迁移（P0：老用户能打开新开关的前提）：
+      // 已持久化宪法不含第56/57/58条等新默认条款时，toggleRule 找不到 id ⇒ 开关永远打不开。
+      // 仅补齐 isDefault 且缺失的条款（以默认态 enabled 写入），不覆盖用户已有同名条款；
+      // 默认关闭的条款补齐后 isTargetActive 仍为 false，故既有功能零行为变化。
+      for (const def of DEFAULT_ELASTIC_RULES) {
+        if (def.isDefault && !stored.mutableRules.some(r => r.id === def.id)) {
+          stored.mutableRules.push({ ...def })
+        }
       }
       return stored
     }

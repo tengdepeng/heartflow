@@ -5,7 +5,7 @@
       <div class="atmos-glow"></div>
     </div>
 
-    <RoomLayout title="宪法编辑器" subtitle="修改弹性宪法（第3-52条）· 默认开启 · 用户可关闭" data-enter>
+    <RoomLayout title="宪法编辑器" subtitle="修改弹性宪法（第3-52条）· 默认开启 · 用户可关闭" size="hero" data-enter>
 
     <!-- 序言 / 第1-2条（只读，锁定） -->
     <section data-enter class="ce-preamble-section">

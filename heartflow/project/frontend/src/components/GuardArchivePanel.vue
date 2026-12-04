@@ -114,7 +114,9 @@ function refresh(now = new Date()) {
   rhythmTips.value = tips
 }
 
-watch(() => props, () => refresh(), { deep: true })
+// 显式列 watch 目标（6 个），比 watch(() => props, deep:true) 更轻
+// Vue 不再递归追踪整个 props Proxy 的所有字段，只追踪 refresh 真正依赖的那 5 个数据 prop + privacy computed
+watch([() => props.visits, () => props.sessions, () => props.perms, () => props.contacts, () => props.crashes, privacy], () => refresh(), { deep: true })
 
 // 圆环：低→沉静的青灰，高→清透的靛蓝
 const ringStyle = computed(() => {

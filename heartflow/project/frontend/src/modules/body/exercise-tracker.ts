@@ -7,6 +7,7 @@ import { ref } from 'vue'
 import type { BodyMetric, HrZoneMinutes } from './types'
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
+import { useStreakGrace, isGraceDay } from '../streak/grace'
 import { normalizeHrZones } from './training-load'
 
 // ============================================================
@@ -307,6 +308,8 @@ function dayDiff(date1: string, date2: string): number {
 // ============================================================
 
 export function useExerciseTracker() {
+  // G2 全局宽容：与其它 streak 引擎共享配置单例；默认关时 isGraceDay 恒 false
+  const grace = useStreakGrace()
   // ---- 状态 ----
   const records = ref<ExerciseRecord[]>(loadExerciseRecords())
   const goals = ref<ExerciseGoal[]>(loadExerciseGoals())
@@ -968,6 +971,8 @@ export function useExerciseTracker() {
       const date = getLocalDateKey(new Date(today.getTime() - i * 86400000))
       if (activeDates.has(date)) {
         streak++
+      } else if (i > 0 && isGraceDay(date, grace.config.value)) {
+        continue // G2：宽容日跳过，连续不中断
       } else if (i > 0) {
         break
       }

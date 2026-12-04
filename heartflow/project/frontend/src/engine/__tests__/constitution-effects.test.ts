@@ -167,15 +167,13 @@ describe('groupEffectsByTarget', () => {
 describe('宪法效果覆盖完整性（无零条目死开关）', () => {
   // v21.3：蓝图定义 2 强制 + 53 弹性 = 55 条（新增第43/44/45条：感知的边界 / 幕僚的克制 / 遗忘的权利）。
   // 弹性规则 id 均以 elastic- 开头，且 DEFAULT_EFFECT_MAP 全部为 elastic-*（见上文测试）。
-  // 故覆盖全部 54 条弹性规则等价于「没有规则在 DEFAULT_EFFECT_MAP 中零条目」。
-  // 54 = stores/constitution.ts 的 DEFAULT_ELASTIC_RULES.length（53 → 54：新增第56条
-  // elastic-almanac-neutral「黄历中性呈现」，默认 enabled:false，同步登记 1 条效果）。
-  // 2026-10-22：新增第57条弹性规则「真太阳时（跨房间）」（elastic-solar-time，
-// 默认关闭）⇒ 54 → 55。该规则一条规则带四个效果目标（共享时钟条 / 读数入
-  // 时间线 / 时段重切 / 对照时辰），各自独立受同一开关门控。
-  const EXPECTED_ELASTIC_COUNT = 55
+  // 故覆盖全部 56 条弹性规则等价于「没有规则在 DEFAULT_EFFECT_MAP 中零条目」。
+  // 55 = 第57条 elastic-solar-time 加入后的实际条数（此前注释写 54 已过时）。
+  // 2026-12-03：新增第58条弹性规则「四诊辨证提示」（elastic-four-diagnosis-hint，
+  // 默认关闭）⇒ 55 → 56，同步登记 1 条 tcm:four-diagnosis-hint 效果。
+  const EXPECTED_ELASTIC_COUNT = 56
 
-  it('DEFAULT_EFFECT_MAP 覆盖全部 55 条弹性规则', () => {
+  it('DEFAULT_EFFECT_MAP 覆盖全部 56 条弹性规则', () => {
     const ids = [...new Set(DEFAULT_EFFECT_MAP.map(e => e.ruleId))]
     expect(ids.length).toBe(EXPECTED_ELASTIC_COUNT)
   })

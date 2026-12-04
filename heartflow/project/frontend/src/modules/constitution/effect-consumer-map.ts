@@ -15,7 +15,7 @@
 //   与 pending 区别——pending 表示「尚未审计/接线」，declared 表示「已审计、确认无门控、诚实声明式」。
 //   declared 在状态层恒渲染为「声明式」，永不显示「生效中」（名实诚实，不伪造宪法之实）。
 //
-// 现状（2026-11-25 B1 评审后更新）：50 个目标全部已解析（consumed:true）——其中 39 个经运行时真实消费
+// 现状（2026-12-03 四诊补充后更新）：51 个目标全部已解析（consumed:true）——其中 40 个经运行时真实消费
 // （css-var/composable/compliance-override/module-gate），11 个经诚实审计确认无真实门控可接、标 declared
 // （scene:preset / timer:pause-interval / gesture:haptic / focus:interrupt / focus:return /
 // behavior:tracking / relation:unbounded / note:auto-categorize /
@@ -119,6 +119,9 @@ export const EFFECT_CONSUMER_MAP: EffectConsumer[] = [
   { target: 'time:solar-timeline', label: getTargetLabel('time:solar-timeline'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/solar-time/use-solar-time.ts（makeSolarTimelineEntry 仅在开关开启时产出条目）', note: '真太阳时·读数入时间线（形态②）：条目含钟表时/真太阳时/总差/经度时差/均时差/来源房间（roomSource），可回溯且能区分「差值来自经度还是均时差」。⚠️ 口径如实标注：赤纬精度 ±0.05°，**均时差用 Meeus 简化式约 ±5 分**（本项目只做「呈现量级」，非授时）。默认关闭⇒不产生任何新条目，既有时间线不变。' },
   { target: 'time:solar-rebucket', label: getTargetLabel('time:solar-rebucket'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/solar-time/use-solar-time.ts（rebucketBySolar / solarBucketOf 六时段划分）', note: '真太阳时·时段重切（形态③）：按真太阳时把记录归入深夜/凌晨/上午/午后/下午/晚间，**符合当地日照**而非行政时区的钟表时。经度差足够大时归属会变（如乌鲁木齐钟表 02:00 → 真太阳时前一日 23:50，真太阳时日键跨日）。默认关闭⇒统计口径仍用钟表时，与改造前一致。' },
   { target: 'time:solar-shichen', label: getTargetLabel('time:solar-shichen'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/solar-time/use-solar-time.ts（shichenOfSolarMinutes 十二时辰；shichen 开启时才换算）', note: '真太阳时·对照十二时辰（形态④）：打通黄历时辰口径 —— 子时**起于 23:00、止于次日 01:00 跨零点**（这是十二时辰最易写错的一处，已被单测锁定）。用钟表时算时辰会整体错位约等于经度时差（可达数小时），故必须用真太阳时。默认关闭⇒不做时辰换算。' },
+
+  // ===== 四诊辨证提示（2026-12-03 · 第58条弹性条款，默认关）=====
+  { target: 'tcm:four-diagnosis-hint', label: getTargetLabel('tcm:four-diagnosis-hint'), form: 'data', consumed: true, mechanism: 'composable', consumer: 'composables/useFourDiagnosis.ts（useFourDiagnosisHint 经 isTargetActive 门控 deriveHints 调用与倾向 DOM）', note: '四诊辨证提示只给「证据→倾向」、常驻免责声明，不含疾病诊断名词与用药剂量。默认 elastic-four-diagnosis-hint 关闭⇒isTargetActive 为假⇒deriveHints 不被调用、界面零倾向提示、既有面板零行为变化；用户在宪法面板开启后才计算并展示。' },
 
   // ===== 安全岛（pending）=====
   { target: 'sanctuary:enable', label: getTargetLabel('sanctuary:enable'), form: 'behavior', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·规则级 elastic-sanctuary 门控·非 isTargetActive 运行时）', note: 'B1 评审（2026-11-25）维持 declared：确有运行时特性 useDesktopSilentOverlay，门控走规则级 useRuleEnabled("elastic-sanctuary")，已有等价门控，重复接线造双闸；不在引擎 CONSUMED_TARGETS（该集合仅登记经 isTargetActive 消费的效果目标）。诚实声明式，不伪造宪法之实。' },
