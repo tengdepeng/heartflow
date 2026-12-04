@@ -106,7 +106,7 @@ export function usePhotoDiaryTransfer(deps: ITransferDeps) {
       const text = await file.text()
       const r = diary.importJson(text)
       if (r.error) setError(r.error)
-      else if (r.added === 0) setError('没有新的条目可导入')
+      else if (r.added === 0 && !(r.restored > 0)) setError('没有新的条目可导入')
     } catch {
       setError('备份文件读取失败')
     }

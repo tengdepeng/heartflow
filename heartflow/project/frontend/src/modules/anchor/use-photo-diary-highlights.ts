@@ -1,10 +1,14 @@
 import { computed, ref } from 'vue'
+import { trackStorage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
 import type { usePhotoDiary } from './photo-diary'
 import {
   buildDailyMoments, dailyRitualCue, buildTagGroups, collectPhotoTags,
   buildSlideshowPlaylist, type IPhotoFilter, type IPhotoSlide, type TPhotoSlideSource,
 } from './photo-diary-analytics'
+import { buildMemoryFields, filterByExcludes, filterByFrequency } from './photo-memory'
+import { loadPhotoMemory } from './photo-memory-store'
+import { loadPhotoSearch } from './photo-search-index'
 
 type TDiaryApi = ReturnType<typeof usePhotoDiary>
 type TViewMode = 'corridor' | 'month' | 'calendar' | 'map' | 'album' | 'trash' | 'favorites' | 'tags' | 'daily' | 'stats' | 'dupes' | 'storage'
@@ -27,7 +31,18 @@ export function usePhotoDiaryHighlights({
   diary, getFilterActive, getFilterableView, getViewMode, getSelectedAlbumId, photoFilter, setError,
 }: IHighlightsDeps) {
   const todayKeyStr = computed(() => getLocalDateKey())
-  const dailyMoments = computed(() => buildDailyMoments(diary.entries.value, todayKeyStr.value))
+  const dailyMomentsRaw = computed(() => buildDailyMoments(diary.entries.value, todayKeyStr.value))
+  // E1：默认关 / daily + 无排除时直接返回原数组引用（逐字节零变化）
+  const dailyMoments = computed(() => {
+    trackStorage()
+    const s = loadPhotoMemory()
+    if (!s.enabled) return dailyMomentsRaw.value
+    let list = filterByFrequency(dailyMomentsRaw.value, s.frequency, todayKeyStr.value)
+    if (!s.excludes.length) return list
+    const fields = buildMemoryFields(diary.entries.value, loadPhotoSearch().docs)
+    list = filterByExcludes(list, s.excludes, item => fields.get(item.date) ?? {})
+    return list
+  })
   const ritualCue = computed(() => dailyRitualCue(diary.entries.value, todayKeyStr.value))
   const tagGroups = computed(() => buildTagGroups(diary.entries.value))
   const allTagCounts = computed(() => collectPhotoTags(diary.entries.value))

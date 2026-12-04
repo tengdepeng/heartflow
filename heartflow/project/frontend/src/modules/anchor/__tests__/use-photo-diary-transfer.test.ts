@@ -133,12 +133,12 @@ describe('usePhotoDiaryTransfer', () => {
 
   it('onImport 区分数据层错误 / 无新增 / 读取失败', async () => {
     const a = setup()
-    vi.mocked(a.diary.importJson).mockReturnValueOnce({ added: 0, error: '格式不对' })
+    vi.mocked(a.diary.importJson).mockReturnValueOnce({ added: 0, restored: 0, error: '格式不对' })
     await a.api.onImport(importEvent('bad'))
     expect(a.setError).toHaveBeenLastCalledWith('格式不对')
 
     const b = setup()
-    vi.mocked(b.diary.importJson).mockReturnValueOnce({ added: 0, error: undefined })
+    vi.mocked(b.diary.importJson).mockReturnValueOnce({ added: 0, restored: 0, error: undefined })
     await b.api.onImport(importEvent('none'))
     expect(b.setError).toHaveBeenLastCalledWith('没有新的条目可导入')
 

@@ -1182,8 +1182,11 @@ describe('PhotoDiaryPanel T06-3 存储用量', () => {
     const pctText = wrapper.find('[data-test="pd-storage-pct"]').text()
     expect(parseInt(pctText, 10)).toBeGreaterThanOrEqual(100)
     expect(wrapper.find('[data-test="pd-storage-level"]').text()).toBe('已超预算')
-    // 预算直存 localStorage 键（字符串数字，单位 MB）
-    expect((globalThis as any).localStorage.getItem('hf:anchor:photo_budget')).toBe('0.0002')
+    // H4 后预算走统一 KV：flush 后读 heartflow:storage.kvStore，且不再产生裸键
+    await flushPanelDiary()
+    const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')!)
+    expect(saved.kvStore['hf:anchor:photo_budget']).toBe(0.0002)
+    expect((globalThis as any).localStorage.getItem('hf:anchor:photo_budget')).toBeNull()
   })
 
   it('pd-storage-backup 点击 ⇒ 走导出 zip 链路（触发下载）', async () => {

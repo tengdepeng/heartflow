@@ -1329,6 +1329,37 @@
   color: rgba(var(--text-primary-rgb), 0.18);
 }
 
+/* G1：手札关联地点下拉 */
+.journal-location-row {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+}
+
+.journal-location-label {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.journal-location-select {
+  flex: 1;
+  min-width: 0;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.15);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  outline: none;
+}
+
+.journal-location-select:focus {
+  border-color: rgba(var(--accent-rgb), 0.4);
+}
+
 .journal-actions {
   display: flex;
   align-items: center;

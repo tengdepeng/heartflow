@@ -99,8 +99,10 @@ import {
   type IPhotoUsageBreakdown,
 } from '../modules/anchor/photo-diary-analytics'
 import {
-  PHOTO_SOFT_LIMIT_CHARS,
   estimateEnvelopeLen,
+  DEFAULT_PHOTO_BUDGET_MB,
+  readPhotoBudgetMB,
+  writePhotoBudgetMB,
   type IPhotoStorageDetail,
 } from '../modules/anchor/photo-diary'
 import { encryptionActive } from '../engine/storage/unlock-state'
@@ -117,37 +119,16 @@ const emit = defineEmits<{
   (e: 'refresh'): void
 }>()
 
-const BUDGET_KEY = 'hf:anchor:photo_budget'
+/**
+ * H4：预算读写统一走 photo-diary 的 KV 帮助函数（含旧 localStorage 键一次性迁移），
+ * 不再裸写 localStorage —— 否则加密态 / 文件后端 / 防抖落盘全部绕过。
+ * 默认值口径不变：4.0054 MB（1024 进制），严格小于 4.2M 字符硬拦截点。
+ */
+const DEFAULT_BUDGET_MB = DEFAULT_PHOTO_BUDGET_MB
 /** MB 定义与 formatPhotoBytes 同为 1024 进制，保证「输入框数字 == 预算展示数字」可对账 */
 const MB = 1_048_576
-/**
- * 默认预算锚定硬拦截点：= PHOTO_SOFT_LIMIT_CHARS（4.2M 字符），1024 进制下 ≈4.0054 MB。
- * ⚠️ 用户拍板：宁可显示 4.0 MB，也不要显示成 4.2 MB —— 后者会让预算条变红晚于底层
- *    （photo-diary.ts L424 `<= PHOTO_SOFT_LIMIT_CHARS`）拒绝新增照片，预警晚于拦截。
- * 圆整到 step 精度（0.0001）只为输入框好看；代价约 34 字符，仍严格 < 4.2M，不改变拦截语义。
- */
-const DEFAULT_BUDGET_MB = Math.round((PHOTO_SOFT_LIMIT_CHARS / MB) * 10000) / 10000 // 4.0054
 
-function readBudget(): number {
-  try {
-    const raw = localStorage.getItem(BUDGET_KEY)
-    const v = raw ? Number(raw) : DEFAULT_BUDGET_MB
-    // ⚠️ 下限须与 saveBudget 的 `v < 0.0001` 及 input min 对齐，
-    //    否则 0.0001 ≤ v < 1「能存不能读」，重载后静默回退默认值（QA D3）
-    return Number.isFinite(v) && v >= 0.0001 ? v : DEFAULT_BUDGET_MB
-  } catch {
-    return DEFAULT_BUDGET_MB
-  }
-}
-function writeBudget(mb: number) {
-  try {
-    localStorage.setItem(BUDGET_KEY, String(mb))
-  } catch {
-    /* 忽略写入失败（如隐私模式） */
-  }
-}
-
-const budgetMB = ref(readBudget())
+const budgetMB = ref(readPhotoBudgetMB())
 const budgetSaved = ref(false)
 
 const budgetChars = computed(() => Math.round(budgetMB.value * MB))
@@ -242,7 +223,7 @@ function saveBudget() {
   if (!Number.isFinite(v) || v < 0.0001) {
     budgetMB.value = DEFAULT_BUDGET_MB
   }
-  writeBudget(budgetMB.value)
+  writePhotoBudgetMB(budgetMB.value)
   budgetSaved.value = true
   setTimeout(() => (budgetSaved.value = false), 2000)
 }

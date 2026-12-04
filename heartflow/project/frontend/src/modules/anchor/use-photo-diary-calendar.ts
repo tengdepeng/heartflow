@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue'
+import { trackStorage } from '../../engine/storage'
 import { todayKey, type usePhotoDiary } from './photo-diary'
 import {
   computePhotoStreak,
@@ -8,6 +9,9 @@ import {
   findPhotosOnThisDay,
   type PhotoDayCell,
 } from './photo-diary-analytics'
+import { buildMemoryFields, filterByExcludes, filterByFrequency } from './photo-memory'
+import { loadPhotoMemory } from './photo-memory-store'
+import { loadPhotoSearch } from './photo-search-index'
 
 type TDiaryApi = ReturnType<typeof usePhotoDiary>
 
@@ -34,7 +38,18 @@ export function usePhotoDiaryCalendar(deps: ICalendarDeps) {
   )
   const heatmapWeeks = computed(() => buildPhotoHeatmap(diary.entries.value, todayKey()))
   const heatmapLabels = computed(() => heatmapMonthLabels(heatmapWeeks.value))
-  const onThisDay = computed(() => findPhotosOnThisDay(diary.entries.value, todayKey()))
+  const onThisDayRaw = computed(() => findPhotosOnThisDay(diary.entries.value, todayKey()))
+  // E1：默认关 / daily + 无排除时直接返回原数组引用（逐字节零变化）
+  const onThisDay = computed(() => {
+    trackStorage()
+    const s = loadPhotoMemory()
+    if (!s.enabled) return onThisDayRaw.value
+    let list = filterByFrequency(onThisDayRaw.value, s.frequency, todayKey())
+    if (!s.excludes.length) return list
+    const fields = buildMemoryFields(diary.entries.value, loadPhotoSearch().docs)
+    list = filterByExcludes(list, s.excludes, item => fields.get(item.date) ?? {})
+    return list
+  })
 
   function shiftMonth(delta: number) {
     const d = new Date(calYear.value, calMonth.value + delta, 1)

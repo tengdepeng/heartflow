@@ -34,10 +34,59 @@
         <input v-model="date" type="date" class="pd-input pd-date" aria-label="记录日期" />
         <button class="pd-btn pd-today" @click="date = todayKey()">今天</button>
         <input ref="fileInput" type="file" accept="image/*" multiple class="pd-file" aria-label="选择照片文件" @change="onFiles" />
+        <input ref="folderInput" type="file" webkitdirectory directory multiple class="pd-file" aria-label="导入文件夹（递归）" data-test="pd-folder-input" @change="onFolderFiles" />
         <button class="pd-btn pd-btn-primary" :disabled="!pendingFiles.length || uploading" @click="confirmUpload">
           {{ uploading ? '处理中…' : '上传' }}
         </button>
       </div>
+
+      <!-- A1：原图/压缩双轨 + 可视化压缩参数 + 可配置单日上限 -->
+      <div class="pd-upload-settings" data-test="pd-upload-settings">
+        <label class="pd-hint">导入方式
+          <select class="pd-input pd-caption" data-test="pd-upload-mode" :value="settings.mode"
+            @change="updateSettings({ mode: ($event.target as HTMLSelectElement).value as 'compressed' | 'original' })">
+            <option value="compressed">压缩（默认）</option>
+            <option value="original">原图保真</option>
+          </select>
+        </label>
+        <template v-if="settings.mode === 'compressed'">
+          <label class="pd-hint">展示图最长边
+            <select class="pd-input pd-caption" data-test="pd-upload-dim" :value="settings.fullDim"
+              @change="updateSettings({ fullDim: Number(($event.target as HTMLSelectElement).value) })">
+              <option :value="960">960 px</option>
+              <option :value="1280">1280 px</option>
+              <option :value="1920">1920 px</option>
+            </select>
+          </label>
+          <label class="pd-hint">质量 {{ Math.round(settings.fullQuality * 100) }}%
+            <input class="pd-upload-quality" type="range" min="0.3" max="1" step="0.02"
+              data-test="pd-upload-quality" :value="settings.fullQuality"
+              @change="updateSettings({ fullQuality: Number(($event.target as HTMLInputElement).value) })" />
+          </label>
+        </template>
+        <label class="pd-hint">单日上限
+          <input class="pd-input pd-caption" type="number" min="1" max="30" data-test="pd-upload-limit"
+            :value="settings.maxPerEntry"
+            @change="updateSettings({ maxPerEntry: Number(($event.target as HTMLInputElement).value) })" />
+        </label>
+      </div>
+
+      <!-- A3：第三方备份迁移（Takeout / Day One / Apple 导出），全部本地解析 -->
+      <div class="pd-upload-settings" data-test="pd-migration">
+        <label class="pd-hint">外部格式
+          <select class="pd-input pd-caption" data-test="pd-migration-kind" v-model="migrationKind">
+            <option value="takeout">Google Takeout</option>
+            <option value="dayone">Day One</option>
+            <option value="apple">Apple 照片导出</option>
+          </select>
+        </label>
+        <input ref="migrationInput" type="file" webkitdirectory directory multiple class="pd-file"
+          aria-label="选择第三方导出目录或 zip" data-test="pd-migration-input" @change="onMigrationFiles" />
+        <button class="pd-btn pd-mini" data-test="pd-migration-zip" @click="migrationZipInput?.click()">选择导出 zip</button>
+        <input ref="migrationZipInput" type="file" accept=".zip" class="pd-file-hidden"
+          aria-label="选择第三方导出 zip" data-test="pd-migration-zip-input" @change="onMigrationFiles" />
+      </div>
+      <p v-if="migrationReport" class="pd-hint" data-test="pd-migration-report">{{ migrationReport }}</p>
 
       <!-- 录音：本地 MediaRecorder，dataURL 存本地，不上云（对标 Day One 语音日记） -->
       <div class="pd-record-row">
@@ -62,12 +111,49 @@
       </p>
 
       <input v-model="caption" class="pd-input pd-caption" placeholder="整条日记说明（可选）" />
-      <p v-if="pendingFiles.length" class="pd-pending">
-        已选 {{ pendingFiles.length }} 张 · 本日还可放 {{ remaining }} 张 · 压缩至 {{ PHOTO_FULL_DIM }}px 后本地保存
+      <p v-if="pendingFiles.length" class="pd-pending" :class="{ 'is-folder': folderImport }" data-test="pd-pending">
+        已选 {{ pendingFiles.length }} 张 · 本日还可放 {{ remaining }} 张<template v-if="preview"> · 目录共 {{ preview.total }} 张 · 重复 {{ preview.duplicate }} · 新增 {{ preview.fresh }}</template> · {{ settings.mode === 'original' ? '原图保真' : `压缩至 ${settings.fullDim}px` }} 后本地保存
       </p>
       <p v-if="noticeMsg" class="pd-notice">{{ noticeMsg }}</p>
       <p v-if="errorMsg" class="pd-error">{{ errorMsg }}</p>
     </div>
+
+    <!-- B3：端侧相似照片分组（默认关、零网络） -->
+    <FacialGroupPanel :photos="corridorPhotos" />
+
+    <!-- C2：本地多字段检索（默认关，关闭时旧筛选行为不变） -->
+    <LocalPhotoSearch :entries="diary.entries.value" :albums="albums" />
+    <!-- B4：地点 / 旅行相册（默认关，派生视图，不复制照片） -->
+    <PhotoTravelPanel :entries="diary.entries.value" @open="openTravel" />
+    <!-- B5：事件 / 场景自动分组（默认关，纯派生，不覆盖手工相册） -->
+    <PhotoEventPanel :entries="diary.entries.value" @open="openEvent" />
+    <!-- B6：相似图聚类与最佳一张（默认关，软删除可撤销） -->
+    <PhotoBestPickPanel :entries="diary.entries.value" @open="openBestPick" />
+    <!-- C1：智能相册（默认关，只保存筛选条件，不复制照片） -->
+    <SmartAlbumPanel :filter="photoFilter" :entries="diary.entries.value" @apply="onApplySmart" />
+    <!-- B1：自定义视图顺序 + 默认视图记忆（默认关，零行为变化） -->
+    <PhotoViewPrefsPanel @change="onViewPrefsChange" />
+    <!-- A4：引用式附件（默认关，本体存 IndexedDB） -->
+    <PhotoAttachmentsPanel :entries="diary.entries.value" :date="date" />
+    <!-- A5：活动照片收集包（默认关，离线文件交换） -->
+    <PhotoCollectionPanel :entries="diary.entries.value" />
+    <!-- C4：属性检索（默认关，端侧启发式） -->
+    <PhotoAttributesPanel :entries="diary.entries.value" />
+    <!-- C5：语音搜索开关（默认关，出网路径需出口闸同意） -->
+    <PhotoVoiceSearchPanel />
+    <!-- D5：端侧增强面板（默认关，副本另存、不碰原图） -->
+    <PhotoEnhancePanel :entries="diary.entries.value" />
+    <!-- E1：回忆频率与排除项（默认关，只读派生过滤 + 页面内提醒） -->
+    <PhotoMemoryPanel />
+    <!-- E2：回忆故事页 / 静默 WebM 导出（默认关，全本地） -->
+    <PhotoStoryExportPanel :entries="diary.entries.value" />
+    <!-- E3：年度回顾 / 精选集（默认关，只读派生） -->
+    <PhotoYearReviewPanel :entries="diary.entries.value" />
+    <!-- E4：地图轨迹回放（默认关，纯本地 SVG，无定时器） -->
+    <PhotoRouteReplayPanel :entries="diary.entries.value" />
+    <!-- F1：多图一页排版打印 / PNG 拼版（默认关，选图为会话态） -->
+    <PhotoPrintLayoutPanel :entries="diary.entries.value" :albums="albums" />
+    <PhotoSharePackagePanel :entries="diary.entries.value" :albums="albums" />
 
     <!-- 备份 -->
     <div class="pd-block pd-backup">
@@ -88,17 +174,14 @@
     <!-- 画廊：模式切换（长廊 / 按月 / 日历 / 收藏册 / 回收站） -->
     <div v-if="diary.entries.value.length || trashCount > 0" class="pd-block">
       <div class="pd-mode-bar">
-        <button class="pd-mode" :class="{ active: viewMode === 'corridor' }" data-test="pd-mode-corridor" @click="viewMode = 'corridor'">长廊</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'month' }" data-test="pd-mode-month" @click="viewMode = 'month'">按月</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'calendar' }" data-test="pd-mode-calendar" @click="viewMode = 'calendar'">日历</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'map' }" data-test="pd-mode-map" @click="viewMode = 'map'">地图</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'album' }" data-test="pd-mode-album" @click="viewMode = 'album'">收藏册</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'favorites' }" data-test="pd-mode-favorites" @click="viewMode = 'favorites'">最爱 ★</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'daily' }" data-test="pd-mode-daily" @click="viewMode = 'daily'">每日一瞬</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'tags' }" data-test="pd-mode-tags" @click="viewMode = 'tags'">标签</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'stats' }" data-test="pd-mode-stats" @click="viewMode = 'stats'">统计</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'dupes' }" data-test="pd-mode-dupes" @click="viewMode = 'dupes'">查重</button>
-        <button class="pd-mode" :class="{ active: viewMode === 'storage' }" data-test="pd-mode-storage" @click="viewMode = 'storage'">存储</button>
+        <button
+          v-for="m in visibleModes"
+          :key="m"
+          class="pd-mode"
+          :class="{ active: viewMode === m }"
+          :data-test="'pd-mode-' + m"
+          @click="setMode(m)"
+        >{{ VIEW_MODE_LABELS[m] }}</button>
         <button class="pd-btn pd-mini" data-test="pd-slideshow-open" @click="openSlideshow">▶ 放映</button>
       </div>
 
@@ -466,7 +549,7 @@
           <div v-for="entry in group.entries" :key="entry.id" class="pd-entry">
           <div class="pd-entry-head">
             <span class="pd-entry-date">{{ entry.date }}</span>
-            <span class="pd-entry-count">{{ entry.images.length }} / {{ PHOTO_MAX_PER_ENTRY }} 张</span>
+            <span class="pd-entry-count">{{ entry.images.length }} / {{ settings.maxPerEntry }} 张</span>
             <select class="pd-album-select" data-test="pd-album-select" :value="entry.albumId || ''" @change="onAssignAlbum(entry, $event)">
               <option value="">未分类</option>
               <option v-for="a in albums" :key="a.id" :value="a.id">{{ a.name }}</option>
@@ -519,6 +602,11 @@
 
       <!-- 收藏册列表 -->
       <template v-else>
+        <!-- B2：开关本身常显（关着也能点开）；只有下方排序操作区受开关控制 -->
+        <label class="pd-album-order-toggle" data-test="pd-album-order-toggle-row">
+          <input type="checkbox" data-test="pd-album-order-toggle" :checked="albumOrderEnabled" @change="onAlbumOrderToggle" />
+          自定义相册排序（置顶/拖拽/隐藏）
+        </label>
         <div class="pd-album-new">
           <input v-model="newAlbumName" class="pd-input pd-caption" data-test="pd-new-album-input" placeholder="新建相册名称" />
           <button class="pd-btn pd-btn-primary" data-test="pd-new-album" @click="createAlbum">新建</button>
@@ -532,9 +620,13 @@
             role="button"
             tabindex="0"
             :aria-label="`打开相册 ${a.name}`"
+            :draggable="albumOrderEnabled ? 'true' : 'false'"
             @click="openAlbum(a.id)"
             @keydown.enter.prevent="openAlbum(a.id)"
             @keydown.space.prevent="openAlbum(a.id)"
+            @dragstart="onAlbumDragStart($event, a.id)"
+            @dragover="onAlbumDragOver($event)"
+            @drop="onAlbumDrop($event, a.id)"
           >
             <div class="pd-album-cover">
               <PhotoTile v-if="a.cover" class="pd-img" :src="a.cover" alt="封面" rounded="md" />
@@ -688,6 +780,7 @@
           :thumb="''"
           :edit="editorEdit"
           @edit="onEdit"
+          @edit-patch="onEditPatch"
           @close="editor.open = false"
         />
         <!-- T06-4 照片详情：覆盖在查看器右侧的抽屉，列出该张图全部元数据 -->
@@ -718,14 +811,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, onUnmounted } from 'vue'
+import { computed, reactive, ref, onUnmounted, watch } from 'vue'
 import {
   usePhotoDiary,
   todayKey,
   photoDiaryError,
   photoDiaryNotice,
-  PHOTO_FULL_DIM,
-  PHOTO_MAX_PER_ENTRY,
 } from '../modules/anchor/photo-diary'
 import { usePhotoDiaryBatch } from '../modules/anchor/use-photo-diary-batch'
 import { usePhotoDiaryViewerGesture } from '../modules/anchor/use-photo-diary-viewer-gesture'
@@ -735,6 +826,10 @@ import { usePhotoDiaryAlbums } from '../modules/anchor/use-photo-diary-albums'
 import { usePhotoDiaryCalendar } from '../modules/anchor/use-photo-diary-calendar'
 import { usePhotoDiaryStorage } from '../modules/anchor/use-photo-diary-storage'
 import { usePhotoDiaryUpload } from '../modules/anchor/use-photo-diary-upload'
+import {
+  migrateThirdParty,
+  type MigrationKind,
+} from '../modules/anchor/photo-migration'
 import { usePhotoDiaryMap } from '../modules/anchor/use-photo-diary-map'
 import { usePhotoDiaryDrag } from '../modules/anchor/use-photo-diary-drag'
 import { usePhotoDiaryEditor } from '../modules/anchor/use-photo-diary-editor'
@@ -756,6 +851,32 @@ import PhotoDuplicatesView from './PhotoDuplicatesView.vue'
 import PhotoStorageView from './PhotoStorageView.vue'
 import PhotoDetailPanel from './PhotoDetailPanel.vue'
 import RecordLinkPicker from './RecordLinkPicker.vue'
+import FacialGroupPanel from './FacialGroupPanel.vue'
+import LocalPhotoSearch from './LocalPhotoSearch.vue'
+import PhotoTravelPanel from './PhotoTravelPanel.vue'
+import PhotoEventPanel from './PhotoEventPanel.vue'
+import PhotoBestPickPanel from './PhotoBestPickPanel.vue'
+import SmartAlbumPanel from './SmartAlbumPanel.vue'
+import type { IPhotoFilter } from '../modules/anchor/photo-diary-analytics'
+import PhotoViewPrefsPanel from './PhotoViewPrefsPanel.vue'
+import PhotoAttachmentsPanel from './PhotoAttachmentsPanel.vue'
+import PhotoCollectionPanel from './PhotoCollectionPanel.vue'
+import PhotoAttributesPanel from './PhotoAttributesPanel.vue'
+import PhotoVoiceSearchPanel from './PhotoVoiceSearchPanel.vue'
+import PhotoEnhancePanel from './PhotoEnhancePanel.vue'
+import PhotoMemoryPanel from './PhotoMemoryPanel.vue'
+import PhotoStoryExportPanel from './PhotoStoryExportPanel.vue'
+import PhotoYearReviewPanel from './PhotoYearReviewPanel.vue'
+import PhotoRouteReplayPanel from './PhotoRouteReplayPanel.vue'
+import PhotoPrintLayoutPanel from './PhotoPrintLayoutPanel.vue'
+import PhotoSharePackagePanel from './PhotoSharePackagePanel.vue'
+import {
+  DEFAULT_PHOTO_VIEW_PREFS,
+  loadPhotoViewPrefs,
+  setPhotoViewDefault,
+  type PhotoViewPrefsData,
+} from '../modules/anchor/photo-view-prefs'
+import { useAlbumCustomOrder } from '../modules/anchor/anchor-feature-flags'
 
 const props = defineProps<{
   /** 逐日心锚中「有心锚」的日期（YYYY-MM-DD），用于日期强绑定与快速跳转 */
@@ -778,10 +899,16 @@ const localError = ref<string | null>(null)
 // ---- 上传簇（选文件 → 本地压缩 → 落盘，composable）----
 const {
   fileInput,
+  folderInput,
   pendingFiles,
   uploading,
+  folderImport,
+  preview,
+  settings,
+  updateSettings,
   remaining,
   onFiles,
+  onFolderFiles,
   confirmUpload,
 } = usePhotoDiaryUpload({
   diary,
@@ -790,6 +917,25 @@ const {
   clearCaption: () => { caption.value = '' },
   setError: (msg) => { localError.value = msg },
 })
+
+// ---- A3 第三方格式迁移 ----
+const migrationKind = ref<MigrationKind>('takeout')
+const migrationInput = ref<HTMLInputElement | null>(null)
+const migrationZipInput = ref<HTMLInputElement | null>(null)
+const migrationReport = ref('')
+
+async function onMigrationFiles(e: Event): Promise<void> {
+  const input = e.target as HTMLInputElement
+  const files = input.files ? Array.from(input.files) : []
+  if (!files.length) return
+  localError.value = null
+  const report = await migrateThirdParty(migrationKind.value, files, date.value, (d, imgs, cap, thumbs) =>
+    diary.addImages(d, imgs, cap, thumbs),
+  )
+  migrationReport.value = `已导入 ${report.imported} 张，分布 ${report.grouped} 天；跳过 ${report.failures.length} 项` +
+    (report.failures.length ? `：${report.failures.slice(0, 3).join('；')}` : '')
+  input.value = ''
+}
 
 // ---- 备份导入 / 多格式导出（全部本地完成，不触云）----
 const {
@@ -825,7 +971,60 @@ const viewer = reactive({ open: false, date: '', index: 0 })
 const { drag, onDragStart, onDragOver, onDrop, onDragEnd } = usePhotoDiaryDrag(diary)
 
 // ---- 编辑工具条（T03；composable）----
-const { editor, editorEdit, editorImage, openEditor, onEdit } = usePhotoDiaryEditor(diary)
+const { editor, editorEdit, editorImage, openEditor, onEdit, onEditPatch } = usePhotoDiaryEditor(diary)
+
+/** B4 旅行相册封面 → 灯箱（模板里不放 TS 类型标注，交由脚本层收口） */
+function openTravel(payload: { date: string; index: number }): void {
+  openViewer(payload.date, payload.index)
+}
+
+/** B5 事件集封面 → 灯箱（与旅行相册共用打开逻辑） */
+function openEvent(payload: { date: string; index: number }): void {
+  openTravel(payload)
+}
+
+/** B6 相似图缩略图 → 灯箱（与旅行相册 / 事件集共用打开逻辑） */
+function openBestPick(payload: { date: string; index: number }): void {
+  openTravel(payload)
+}
+
+/** C1 智能相册应用：重置后逐字段回填，保持 photoFilter 的 reactive 引用不变 */
+function onApplySmart(filter: IPhotoFilter): void {
+  resetFilter()
+  photoFilter.keyword = filter.keyword ?? ''
+  photoFilter.dateFrom = filter.dateFrom
+  photoFilter.dateTo = filter.dateTo
+  photoFilter.albumId = filter.albumId
+  photoFilter.tags = filter.tags ? [...filter.tags] : undefined
+  photoFilter.favoriteOnly = filter.favoriteOnly === true
+  viewMode.value = 'corridor'
+}
+
+// ---- B2：收藏册自定义排序开关与拖拽（开关常显，排序区受开关控制）----
+const albumDragId = ref('')
+
+function onAlbumOrderToggle(e: Event): void {
+  useAlbumCustomOrder().setEnabled((e.target as HTMLInputElement).checked)
+}
+
+function onAlbumDragStart(e: Event, id: string): void {
+  if (!albumOrderEnabled.value) return
+  albumDragId.value = id
+  const transfer = (e as DragEvent).dataTransfer
+  if (transfer) transfer.effectAllowed = 'move'
+}
+
+function onAlbumDragOver(e: Event): void {
+  if (!albumOrderEnabled.value) return
+  e.preventDefault()
+}
+
+function onAlbumDrop(e: Event, targetId: string): void {
+  e.preventDefault()
+  if (!albumOrderEnabled.value || !albumDragId.value) return
+  if (albumDragId.value !== targetId) diary.reorderAlbums(albumDragId.value, targetId)
+  albumDragId.value = ''
+}
 
 const errorMsg = computed(() => localError.value || photoDiaryError.value)
 const noticeMsg = computed(() => photoDiaryNotice.value)
@@ -854,7 +1053,47 @@ const {
 })
 
 // ---- 相册（收藏册）视图状态 ----
-const viewMode = ref<'corridor' | 'month' | 'calendar' | 'map' | 'album' | 'trash' | 'favorites' | 'tags' | 'daily' | 'stats' | 'dupes' | 'storage'>('month')
+type TPhotoViewMode = 'corridor' | 'month' | 'calendar' | 'map' | 'album' | 'trash' | 'favorites' | 'tags' | 'daily' | 'stats' | 'dupes' | 'storage'
+
+// B1：仅当开关开启且默认视图合法时才改变初始视图；关闭时严格保持原 'month'。
+const initialViewPrefs = loadPhotoViewPrefs()
+const viewPrefs = ref<PhotoViewPrefsData>(initialViewPrefs)
+const viewMode = ref<TPhotoViewMode>(
+  initialViewPrefs.enabled === true && DEFAULT_PHOTO_VIEW_PREFS.order.includes(initialViewPrefs.defaultView)
+    ? initialViewPrefs.defaultView as TPhotoViewMode
+    : 'month',
+)
+const VIEW_MODE_LABELS: Record<string, string> = {
+  corridor: '长廊',
+  month: '按月',
+  calendar: '日历',
+  map: '地图',
+  album: '收藏册',
+  favorites: '最爱 ★',
+  daily: '每日一瞬',
+  tags: '标签',
+  stats: '统计',
+  dupes: '查重',
+  storage: '存储',
+}
+const visibleModes = computed(() =>
+  viewPrefs.value.enabled === true ? viewPrefs.value.order : DEFAULT_PHOTO_VIEW_PREFS.order,
+)
+
+function setMode(mode: string): void {
+  viewMode.value = mode as TPhotoViewMode
+}
+
+function onViewPrefsChange(next: PhotoViewPrefsData): void {
+  viewPrefs.value = next
+}
+
+watch(viewMode, (mode) => {
+  // 关闭时零写入；trash 等非常规按钮视图不覆盖已记住的默认视图。
+  if (viewPrefs.value.enabled !== true) return
+  if (!DEFAULT_PHOTO_VIEW_PREFS.order.includes(mode)) return
+  viewPrefs.value = setPhotoViewDefault(mode)
+})
 const {
   selectedAlbumId,
   newAlbumName,

@@ -33,6 +33,8 @@ export interface AnchorJournal {
   mood?: string
   /** 关联的照片日记引用（照片进手札）；可挂多张 */
   photoRef?: PhotoRef[]
+  /** 关联地点 id（指向地图室地点，G1 日记×地图联动）；可选，老数据无此字段 fail-soft */
+  locationId?: string
 }
 
 // ---- 模块级单例 ref ----

@@ -40,10 +40,35 @@ import { ref } from 'vue'
 import { storage } from '../../engine/storage'
 import { encryptionActive } from '../../engine/storage/unlock-state'
 import { getLocalDateKey } from '../../utils/time'
-import { flipEdit, isEditEmpty, normalizeEdit, rotateEdit, setFilter } from './photo-edit'
+import { loadPhotoUploadSettings } from './photo-upload-settings'
+import {
+  locationFieldsOf,
+  normalizePhotoLocation,
+  type PhotoLocationFields,
+  type PhotoLocationPatch,
+} from './photo-location'
+import {
+  flipEdit, isEditEmpty, normalizeEdit, rotateEdit, setFilter,
+  type PhotoAnnotation, type PhotoSticker, type PhotoFrame,
+} from './photo-edit'
 import { collectPhotoTags, filterPhotoEntries, utf8Len } from './photo-diary-analytics'
 import type { IPhotoFilter, IPhotoDuplicateGroup } from './photo-diary-analytics'
-import { photoRecordId, pruneRecordLinks } from './record-links'
+import {
+  photoRecordId,
+  pruneRecordLinks,
+  hash32,
+  RECORD_LINKS_KEY,
+  type IRecordLink,
+} from './record-links'
+import {
+  estimateAttachmentUsage,
+  kindOfMime,
+  loadPhotoAttachments,
+  normalizeAttachmentRefs,
+  type PhotoAttachmentKind,
+  type PhotoAttachmentRef,
+} from './photo-attachments'
+import { deleteMediaBlob, listMediaBlobs, putMediaBlob } from '../settings/media-blob-store'
 
 export const PHOTO_DIARY_KEY = 'hf:anchor:photo_diary'
 export const PHOTO_ALBUMS_KEY = 'hf:anchor:photo_albums'
@@ -100,12 +125,86 @@ export interface PhotoTrashItem {
   caption?: string
   albumId?: string
   audio?: string
+  /** B4 地点：整条删除时随条目搬运，单图删除时不携带 */
+  locationId?: string
+  locationName?: string
+  latlng?: { lng: number; lat: number }
   /** 移入回收站时间（ISO），用于保留期自动清理 */
   deletedAt: string
+  /** A4：整条回收时携带附件引用；软删不删 IndexedDB 本体，真删除时才清理 */
+  attachments?: PhotoAttachmentRef[]
+}
+
+/** 备份 v2 的四张关联表 + 预算（G1/J1：旧版只导 entries，导出再导入会丢表） */
+export interface PhotoBackupTables {
+  entries: PhotoEntry[]
+  albums: PhotoAlbum[]
+  trash: PhotoTrashItem[]
+  recordLinks: IRecordLink[]
+  budget: { key: string; valueMB: number }
+}
+
+export interface PhotoBackupV2 {
+  key: string
+  schemaVersion: 2
+  exportedAt: string
+  /** 仅覆盖 tables，不含导出时间；同一份数据校验和恒定 */
+  checksum: string
+  tables: PhotoBackupTables
+}
+
+export interface PhotoImportResult {
+  added: number
+  /** 本次恢复的非 entries 表行数（相册/回收站/引用/预算），用于避免误报「没有新条目」 */
+  restored: number
+  error?: string
+  warnings?: string[]
 }
 
 /** localStorage 后端下的软上限（字符数），留余量给其它数据 */
 export const PHOTO_SOFT_LIMIT_CHARS = 4_200_000
+
+/**
+ * 存储预算统一 KV 键（H4/G1）。
+ * 旧版 `PhotoStorageView.vue` 曾直接 localStorage.setItem 这个键，绕开统一 KV、
+ * 加密信封与文件后端；下面 readPhotoBudgetMB 保留旧键的一次性迁移。
+ */
+export const PHOTO_BUDGET_KEY = 'hf:anchor:photo_budget'
+const PHOTO_BUDGET_MB_CHARS = 1_048_576
+const MIN_PHOTO_BUDGET_MB = 0.0001
+/** 与旧 UI 完全一致的默认预算（4.0054 MB，严格小于硬拦截点） */
+export const DEFAULT_PHOTO_BUDGET_MB =
+  Math.round((PHOTO_SOFT_LIMIT_CHARS / PHOTO_BUDGET_MB_CHARS) * 10000) / 10000
+
+function validPhotoBudget(v: number): boolean {
+  return Number.isFinite(v) && v >= MIN_PHOTO_BUDGET_MB
+}
+
+/** 读预算：统一 KV 优先；旧 localStorage 键存在则一次性迁入 KV 并清除 */
+export function readPhotoBudgetMB(): number {
+  const raw = storage.getKV<unknown>(PHOTO_BUDGET_KEY, null)
+  const fromKV = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw) : NaN
+  if (validPhotoBudget(fromKV)) return fromKV
+  try {
+    const legacy = typeof localStorage !== 'undefined' ? localStorage.getItem(PHOTO_BUDGET_KEY) : null
+    if (legacy) {
+      const fromLegacy = Number(legacy)
+      if (validPhotoBudget(fromLegacy)) {
+        storage.setKV(PHOTO_BUDGET_KEY, fromLegacy)
+        localStorage.removeItem(PHOTO_BUDGET_KEY)
+        return fromLegacy
+      }
+    }
+  } catch {
+    /* 隐私模式 / 无 localStorage：静默回退默认值 */
+  }
+  return DEFAULT_PHOTO_BUDGET_MB
+}
+
+/** 写预算：只写统一 KV，不再产生裸 localStorage 键 */
+export function writePhotoBudgetMB(mb: number): void {
+  storage.setKV(PHOTO_BUDGET_KEY, validPhotoBudget(mb) ? mb : DEFAULT_PHOTO_BUDGET_MB)
+}
 
 /**
  * 加密态信封软上限（字符数）。低于 localStorage ~5MB 墙，留出余量给其它数据。
@@ -138,8 +237,13 @@ export function estimateEnvelopeLen(plaintextBytes: number): number {
 export const PHOTO_FULL_DIM = 1280
 export const PHOTO_THUMB_DIM = 320
 
-/** 单日照片上限（九宫格一屏）。对标 Day One「每日精选」节奏，同时防止单日堆积撑爆主库 */
+/** 单日照片上限默认值（九宫格一屏）。A1 起可由 KV 配置，默认仍为 9 */
 export const PHOTO_MAX_PER_ENTRY = 9
+
+/** 当前单日上限：读独立 KV，脏数据由 settings 层兜底为 9 */
+function maxPhotosPerEntry(): number {
+  return loadPhotoUploadSettings().maxPerEntry
+}
 
 /** 单个标签最大字数（超出截断，避免超长标签撑爆存储） */
 export const PHOTO_TAG_MAX_LEN = 12
@@ -157,6 +261,26 @@ export interface IPhotoImageEdit {
   flipped: boolean
   /** 滤镜 id；'none' = 无滤镜。取值见 photo-edit.ts FILTER_PRESETS */
   filter: string
+  /** D2：源图归一化裁剪框（0~1）；undefined = 整图，reset 即还原 */
+  crop?: { x: number; y: number; w: number; h: number }
+  /** D3：基础调整参数；缺省即默认值，reset 即还原 */
+  adjust?: {
+    brightness: number
+    contrast: number
+    saturate: number
+    exposure: number
+    temperature: number
+  }
+  /** D1：滤镜强度 0~1（逐函数向中性缩放）；1=中性，归一后删除该字段 */
+  filterIntensity?: number
+  /** D1：原图/成品交叉淡化覆盖度 0~1；1=纯滤镜（现有行为），归一后删除该字段 */
+  filterBlend?: number
+  /** D4：标注覆盖层（归一化画布坐标 0~1，不随 crop/rotate/flip 变换）；缺省=无标注 */
+  annotations?: PhotoAnnotation[]
+  /** D6：贴纸覆盖层（归一化坐标 + 素材标识；custom 仅存 idb: 引用）；缺省=无贴纸 */
+  stickers?: PhotoSticker[]
+  /** D6：相框样式（纯描边/填充，非图片本体）；缺省=无相框 */
+  frame?: PhotoFrame
 }
 
 /** 编辑操作标识（对应 PhotoEditToolbar 的四个按钮） */
@@ -184,6 +308,14 @@ export interface PhotoEntry {
   albumId?: string
   /** 可选语音记录（dataURL，本地录制，不上云） */
   audio?: string
+  /** A4 引用式附件（视频 / GIF / PDF / 手绘）：只存 idb: 引用，本体在 IndexedDB */
+  attachments?: PhotoAttachmentRef[]
+  /** B4 地点：地图室地点 id（手工指派；未指派时不存在） */
+  locationId?: string
+  /** B4 地点：自定义地点名（无地图地点时手写） */
+  locationName?: string
+  /** B4 地点：经纬度；地图地点自动继承，也可手填 */
+  latlng?: { lng: number; lat: number }
   /**
    * 按图收藏（最爱，A1 升级 2026-10-23）：与 images 同序等长。
    * 全 false 时省略不落盘（省存储）；存在时必至少一个 true。
@@ -398,7 +530,7 @@ function alignEntry(raw: Partial<PhotoEntry> & { images?: unknown }): PhotoEntry
       keepIdx.push(i)
     }
   }
-  const n = Math.min(keptImages.length, PHOTO_MAX_PER_ENTRY)
+  const n = Math.min(keptImages.length, maxPhotosPerEntry())
   const images = keptImages.slice(0, n)
   const srcIdx = keepIdx.slice(0, n)
   // 截断可能砍掉最后几张，dailyPick 需按新下标重映射
@@ -412,6 +544,7 @@ function alignEntry(raw: Partial<PhotoEntry> & { images?: unknown }): PhotoEntry
   const legacyFav = raw.favorite === true && !Array.isArray((raw as { favorites?: unknown }).favorites)
   const favorites = alignFavorites((raw as { favorites?: unknown }).favorites, n, srcIdx)
   if (legacyFav) for (let i = 0; i < n; i++) favorites[i] = true
+  const location = locationFieldsOf(raw)
   return {
     id: typeof raw.id === 'string' && raw.id ? raw.id : `pd_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     date: typeof raw.date === 'string' ? raw.date : getLocalDateKey(),
@@ -426,6 +559,13 @@ function alignEntry(raw: Partial<PhotoEntry> & { images?: unknown }): PhotoEntry
     caption: typeof raw.caption === 'string' && raw.caption ? raw.caption : undefined,
     albumId: typeof raw.albumId === 'string' ? raw.albumId : undefined,
     audio: typeof raw.audio === 'string' && raw.audio ? raw.audio : undefined,
+    // A4：附件是独立引用数组，不参与六数组不变量；非法项丢弃、全空不落空壳
+    attachments: (() => {
+      const refs = normalizeAttachmentRefs(raw.attachments)
+      return refs.length ? refs : undefined
+    })(),
+    // B4：无地点时这三个键都不输出，避免给普通条目塞空壳
+    ...(location ? location : {}),
     // ⚠️ 不再输出 favorite：迁移后双真相源必须消灭（favorites 是唯一真源）
     favorite: undefined,
     createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
@@ -515,7 +655,7 @@ function usedSlots(date: string): number {
 
 /** 某日期剩余可添加张数 */
 function remainingSlots(date: string): number {
-  return Math.max(0, PHOTO_MAX_PER_ENTRY - usedSlots(date))
+  return Math.max(0, maxPhotosPerEntry() - usedSlots(date))
 }
 
 /**
@@ -568,6 +708,65 @@ export interface IPhotoStorageDetail {
   backend: 'localStorage' | 'file'
 }
 
+/** 备份引用边逐条校验（脏数据整条丢弃，与 record-links 的 readLinks 同口径） */
+function isRecordLinkShape(v: unknown): v is IRecordLink {
+  if (!v || typeof v !== 'object') return false
+  const l = v as Partial<IRecordLink>
+  if (typeof l.id !== 'string' || !l.id || typeof l.createdAt !== 'string') return false
+  const okRef = (r: unknown): boolean => {
+    if (!r || typeof r !== 'object') return false
+    const ref = r as { kind?: unknown; id?: unknown }
+    return (
+      typeof ref.id === 'string' &&
+      ref.id.length > 0 &&
+      (ref.kind === 'photo' || ref.kind === 'journal' || ref.kind === 'note')
+    )
+  }
+  return okRef(l.from) && okRef(l.to)
+}
+
+/** 关联表按 id 合并导入：已存在 id 不覆盖，脏数据跳过 */
+function mergeAuxTable<T extends { id: string }>(
+  key: string,
+  current: T[],
+  incoming: unknown,
+  normalize: (v: unknown) => T | null,
+): { next: T[]; added: number } {
+  const list = Array.isArray(incoming) ? incoming : []
+  const seen = new Set(current.map(x => x.id))
+  const next = current.slice()
+  for (const raw of list) {
+    const item = normalize(raw)
+    if (!item || seen.has(item.id)) continue
+    seen.add(item.id)
+    next.push(item)
+  }
+  if (next.length !== current.length) storage.setKV(key, next)
+  return { next, added: next.length - current.length }
+}
+
+/** 跨记录引用导入：按 id 去重，并剔除指向不存在照片的边（journal/note 端不碰） */
+function ingestPhotoLinks(raw: unknown, livePhotoIds: Set<string>): number {
+  const incoming = Array.isArray(raw) ? raw.filter(isRecordLinkShape) : []
+  const rawExisting = storage.getKV<unknown>(RECORD_LINKS_KEY, [])
+  const existing = Array.isArray(rawExisting) ? rawExisting.filter(isRecordLinkShape) : []
+  const seen = new Set(existing.map(l => l.id))
+  const next = existing.slice()
+  for (const l of incoming) {
+    if (seen.has(l.id)) continue
+    seen.add(l.id)
+    next.push({ id: l.id, from: { ...l.from }, to: { ...l.to }, createdAt: l.createdAt })
+  }
+  const kept = next.filter(l =>
+    [l.from, l.to].every(ref => ref.kind !== 'photo' || livePhotoIds.has(ref.id)),
+  )
+  if (kept.length !== existing.length || kept.length !== next.length) {
+    storage.setKV(RECORD_LINKS_KEY, kept)
+  }
+  const existingIds = new Set(existing.map(l => l.id))
+  return kept.filter(l => !existingIds.has(l.id)).length
+}
+
 export function usePhotoDiary() {
   /**
    * 追加图片到指定日期。
@@ -586,13 +785,13 @@ export function usePhotoDiary() {
 
     const room = remainingSlots(date)
     if (room <= 0) {
-      photoDiaryError.value = `单日最多 ${PHOTO_MAX_PER_ENTRY} 张照片，请先删除后再添加。`
+      photoDiaryError.value = `单日最多 ${maxPhotosPerEntry()} 张照片，请先删除后再添加。`
       return null
     }
     let take = images.length
     if (take > room) {
       take = room
-      photoDiaryNotice.value = `单日上限 ${PHOTO_MAX_PER_ENTRY} 张，已选 ${images.length} 张，本次仅写入前 ${take} 张。`
+      photoDiaryNotice.value = `单日上限 ${maxPhotosPerEntry()} 张，已选 ${images.length} 张，本次仅写入前 ${take} 张。`
     }
     const addImagesSlice = images.slice(0, take)
     const addThumbsSlice = thumbs ? thumbs.slice(0, take) : undefined
@@ -759,6 +958,99 @@ export function usePhotoDiary() {
     return true
   }
 
+  // ---- A4 引用式附件（默认关；本体 IndexedDB，条目只存 idb: 引用）----
+  function listAttachments(date: string): PhotoAttachmentRef[] {
+    return normalizeAttachmentRefs(entries.value.find(x => x.date === date)?.attachments)
+  }
+
+  /** 先落 IndexedDB 再落条目；任一步失败都删除本次已 put 的 blob 回滚 */
+  async function addAttachments(
+    date: string,
+    files: File[],
+  ): Promise<{ ok: number; failed: Array<{ name: string; reason: string }> }> {
+    const failed: Array<{ name: string; reason: string }> = []
+    const list = Array.isArray(files) ? files : []
+    const prefs = loadPhotoAttachments()
+    if (prefs.enabled !== true) {
+      return { ok: 0, failed: list.map(f => ({ name: f.name, reason: '功能未开启' })) }
+    }
+    const entry = entries.value.find(x => x.date === date)
+    if (!entry) {
+      return { ok: 0, failed: list.map(f => ({ name: f.name, reason: '当天没有照片日记' })) }
+    }
+
+    const refs = listAttachments(date)
+    let usedBytes = estimateAttachmentUsage(refs, await listMediaBlobs())
+    const budgetBytes = prefs.budgetMB * 1024 * 1024
+    const staged: string[] = []
+    const nextRefs = [...refs]
+    let ok = 0
+
+    for (const file of list) {
+      const name = typeof file?.name === 'string' ? file.name : '未命名文件'
+      const mime = typeof file?.type === 'string' ? file.type : ''
+      const kind: PhotoAttachmentKind | null = kindOfMime(mime)
+      if (!kind) {
+        failed.push({ name, reason: '不支持的文件类型' })
+        continue
+      }
+      const size = typeof file.size === 'number' && Number.isFinite(file.size) ? file.size : 0
+      if (usedBytes + size > budgetBytes) {
+        failed.push({ name, reason: '附件预算不足' })
+        continue
+      }
+      try {
+        const ref = await putMediaBlob(file)
+        staged.push(ref)
+        nextRefs.push({
+          id: ref,
+          kind,
+          mime,
+          name,
+          size,
+          addedAt: new Date().toISOString(),
+        })
+        usedBytes += size
+        ok += 1
+      } catch {
+        failed.push({ name, reason: '本地存储写入失败' })
+      }
+    }
+
+    // 任一张失败 ⇒ 整批原子回滚：本次已 put 的 blob 全部删除，条目保持原样。
+    if (failed.length || !ok) {
+      for (const ref of staged) await deleteMediaBlob(ref).catch(() => {})
+      return { ok: 0, failed }
+    }
+    const nextEntries = entries.value.map(x => (x.date === date ? { ...x, attachments: nextRefs } : x))
+    if (!canWrite(nextEntries)) {
+      for (const ref of staged) await deleteMediaBlob(ref).catch(() => {})
+      return { ok: 0, failed: list.map(f => ({ name: f.name, reason: '本地存储空间不足' })) }
+    }
+    entry.attachments = nextRefs
+    entries.value = [...entries.value]
+    save()
+    return { ok, failed }
+  }
+
+  /** 移除引用并删除 IndexedDB 本体；引用不存在返回 false */
+  async function removeAttachment(date: string, attachmentId: string): Promise<boolean> {
+    const entry = entries.value.find(x => x.date === date)
+    const refs = normalizeAttachmentRefs(entry?.attachments)
+    const target = refs.find(r => r.id === attachmentId)
+    if (!entry || !target) return false
+    const kept = refs.filter(r => r.id !== attachmentId)
+    const nextEntries = entries.value.map(x =>
+      x.date === date ? { ...x, attachments: kept } : x,
+    )
+    if (!canWrite(nextEntries)) return false
+    entry.attachments = kept.length ? kept : undefined
+    entries.value = [...entries.value]
+    save()
+    await deleteMediaBlob(attachmentId).catch(() => {})
+    return true
+  }
+
   // ---- 收藏册（用户自定义相册）----
   function getAlbum(id: string): PhotoAlbum | undefined {
     return albums.value.find(a => a.id === id)
@@ -870,6 +1162,25 @@ export function usePhotoDiary() {
     return true
   }
 
+  /**
+   * B2 拖拽排序：把 fromId 移到 toId 所在位置，重排 order 为 0..n-1。
+   * 只改相册元数据，不动照片本体；容量预检与既有写入口同口径。
+   */
+  function reorderAlbums(fromId: string, toId: string): boolean {
+    if (fromId === toId) return false
+    const list = [...albums.value]
+    const from = list.findIndex(a => a.id === fromId)
+    const to = list.findIndex(a => a.id === toId)
+    if (from < 0 || to < 0) return false
+    if (!canWrite(entries.value)) return false
+    const [moved] = list.splice(from, 1)
+    list.splice(to, 0, moved)
+    list.forEach((a, i) => { a.order = i })
+    albums.value = list
+    saveAlbums()
+    return true
+  }
+
   // ---- 标签（按图粒度）----
   /**
    * 规范化一批标签：去空白 / 去重 / 单标签 ≤PHOTO_TAG_MAX_LEN 字 / 总量 ≤PHOTO_TAG_MAX_COUNT 个。
@@ -975,6 +1286,52 @@ export function usePhotoDiary() {
     return true
   }
 
+  /**
+   * D2/D3：直接写入局部编辑参数（crop / adjust）。
+   * 与 applyImageEdit 共用 canWrite + 落盘路径；只写参数，不碰原图。
+   */
+  function applyImageEditPatch(date: string, index: number, patch: Partial<IPhotoImageEdit>): boolean {
+    const e = entries.value.find(x => x.date === date)
+    if (!e || index < 0 || index >= e.images.length) return false
+    const cur = normalizeEdit(e.edits[index])
+    const nextEdit = normalizeEdit({ ...cur, ...patch })
+    const nextEdits = e.edits.map((v, i) => (i === index ? nextEdit : v))
+    const nextEntries = entries.value.map(x => (x.date === date ? alignEntry({ ...x, edits: nextEdits }) : x))
+    if (!canWrite(nextEntries)) {
+      photoDiaryError.value = '本地存储空间不足，未能保存编辑。请先导出备份并删除部分旧照片。'
+      return false
+    }
+    entries.value = nextEntries
+    save()
+    return true
+  }
+
+  /**
+   * B4：手工指派 / 清除某日照片的地点。
+   * 传空补丁即清除（三字段一起抹掉），不做自动推断、不联网。
+   * 与编辑 patch 共用 canWrite + 落盘路径，失败明确报错不静默丢。
+   */
+  function assignPhotoLocation(date: string, patch: PhotoLocationPatch): boolean {
+    if (!entries.value.some(x => x.date === date)) return false
+    // 先显式清空旧值，再展开归一化后的新值；避免清除时残留半截坐标
+    const cleared: PhotoLocationFields = {
+      locationId: undefined,
+      locationName: undefined,
+      latlng: undefined,
+    }
+    const nextLocation = normalizePhotoLocation(patch)
+    const nextEntries = entries.value.map(x => (
+      x.date === date ? alignEntry({ ...x, ...cleared, ...(nextLocation ? nextLocation : {}) }) : x
+    ))
+    if (!canWrite(nextEntries)) {
+      photoDiaryError.value = '本地存储空间不足，未能保存地点。请先导出备份并删除部分旧照片。'
+      return false
+    }
+    entries.value = nextEntries
+    save()
+    return true
+  }
+
   /** 清除某图编辑态（恢复原图朝向与滤镜） */
   function resetImageEdit(date: string, index: number): boolean {
     return applyImageEdit(date, index, 'reset')
@@ -1020,21 +1377,45 @@ export function usePhotoDiary() {
     return filterPhotoEntries(entries.value, filter)
   }
 
-  /** 导出全部图片日记为 JSON 字符串（本地备份，不上传） */
+  /**
+   * 导出完整备份（本地，不上传）。
+   * v2 覆盖 entries / albums / trash / record_links / budget 五部分；
+   * 校验和只覆盖 tables，不含导出时间，同一份数据校验和恒定。
+   */
   function exportJson(): string {
-    return JSON.stringify(
-      { key: PHOTO_DIARY_KEY, exportedAt: new Date().toISOString(), entries: entries.value },
-      null,
-      2,
-    )
+    const rawLinks = storage.getKV<unknown>(RECORD_LINKS_KEY, [])
+    const tables: PhotoBackupTables = {
+      entries: entries.value.slice(),
+      albums: albums.value.slice(),
+      trash: trash.value.slice(),
+      recordLinks: Array.isArray(rawLinks) ? rawLinks.filter(isRecordLinkShape) : [],
+      budget: { key: PHOTO_BUDGET_KEY, valueMB: readPhotoBudgetMB() },
+    }
+    const payload: PhotoBackupV2 = {
+      key: PHOTO_DIARY_KEY,
+      schemaVersion: 2,
+      exportedAt: new Date().toISOString(),
+      checksum: hash32(JSON.stringify(tables)),
+      tables,
+    }
+    return JSON.stringify(payload, null, 2)
   }
 
-  /** 从导出 JSON 合并导入（按 id 去重；每条先过归一化，超 9 张自动截断） */
-  function importJson(json: string): { added: number; error?: string } {
+  /**
+   * 从导出 JSON 合并导入（按 id 去重；每条先过归一化，超 9 张自动截断）。
+   * v1 只有 entries：保持原有合并行为，并提示缺失的四张关联表。
+   * v2 额外恢复相册 / 回收站 / 跨记录引用 / 预算；校验和不符时整份拒绝。
+   */
+  function importJson(json: string): PhotoImportResult {
     try {
       const parsed = JSON.parse(json)
-      const list = Array.isArray(parsed) ? parsed : parsed?.entries
-      if (!Array.isArray(list)) return { added: 0, error: '文件格式不正确' }
+      const isV2 = !!parsed && typeof parsed === 'object' && parsed.schemaVersion === 2 && !!parsed.tables
+      const tables = isV2 ? (parsed.tables as PhotoBackupTables) : null
+      if (isV2 && typeof parsed.checksum === 'string' && parsed.checksum !== hash32(JSON.stringify(tables))) {
+        return { added: 0, restored: 0, error: '备份校验失败，文件可能已损坏' }
+      }
+      const list = isV2 ? tables!.entries : Array.isArray(parsed) ? parsed : parsed?.entries
+      if (!Array.isArray(list)) return { added: 0, restored: 0, error: '文件格式不正确' }
       const valid = list
         .filter((e): e is Partial<PhotoEntry> => !!e && typeof e === 'object' && typeof e.date === 'string' && Array.isArray((e as { images?: unknown }).images))
         .map(e => alignEntry(e))
@@ -1051,16 +1432,38 @@ export function usePhotoDiary() {
         existingDates.add(e.date)
         fresh.push(e)
       }
-      if (!fresh.length) return { added: 0 }
       const next = [...fresh, ...entries.value]
-      if (!canWrite(next)) {
-        return { added: 0, error: '本地存储空间不足，导入已取消' }
+      if (fresh.length && !canWrite(next)) {
+        return { added: 0, restored: 0, error: '本地存储空间不足，导入已取消' }
       }
-      entries.value = next
-      save()
-      return { added: fresh.length }
+      let restored = 0
+      if (isV2 && tables) {
+        const a = mergeAuxTable(PHOTO_ALBUMS_KEY, albums.value, tables.albums, normalizeAlbum)
+        albums.value = a.next
+        restored += a.added
+        const t = mergeAuxTable(PHOTO_TRASH_KEY, trash.value, tables.trash, v => isValidTrash(v) ? v : null)
+        trash.value = t.next
+        restored += t.added
+        const live = new Set<string>()
+        for (const e of next) for (const img of e.images) live.add(photoRecordId(e.date, img))
+        restored += ingestPhotoLinks(tables.recordLinks, live)
+        const b = tables.budget
+        if (b && b.key === PHOTO_BUDGET_KEY && typeof b.valueMB === 'number' && validPhotoBudget(b.valueMB)) {
+          writePhotoBudgetMB(b.valueMB)
+          restored += 1
+        }
+        purgeExpiredTrash()
+      }
+      if (fresh.length) {
+        entries.value = next
+        save()
+      }
+      const warnings: string[] = []
+      if (!isV2) warnings.push('旧版备份仅含照片条目，相册 / 回收站 / 跨记录引用 / 预算未包含')
+      if (warnings.length) photoDiaryNotice.value = warnings.join('；')
+      return { added: fresh.length, restored, ...(warnings.length ? { warnings } : {}) }
     } catch {
-      return { added: 0, error: '文件解析失败' }
+      return { added: 0, restored: 0, error: '文件解析失败' }
     }
   }
 
@@ -1179,6 +1582,10 @@ export function usePhotoDiary() {
         caption: wholeEntry ? e.caption : undefined,
         albumId: wholeEntry ? e.albumId : undefined,
         audio: wholeEntry ? e.audio : undefined,
+        // A4：附件属于整天；单图软删不拆附件引用，整条回收才携带
+        attachments: wholeEntry ? normalizeAttachmentRefs(e.attachments) : undefined,
+        // B4：地点属于整条日记，只在整条回收时带走（单图删除不复制地点到碎片）
+        ...(wholeEntry ? (locationFieldsOf(e) ?? {}) : {}),
         // A1 按图收藏：trashImage 永远只携带被删那一张，favorites 长度 1。
         // （整条回收走 trashEntry，那里携带当天全部图的收藏态）
         favorites: removed.favorites,
@@ -1304,6 +1711,8 @@ export function usePhotoDiary() {
         caption: e.caption,
         albumId: e.albumId,
         audio: e.audio,
+        attachments: normalizeAttachmentRefs(e.attachments),
+        ...(locationFieldsOf(e) ?? {}),
         // A1 按图收藏：整天删除 ⇒ 携带当天全部图的收藏态（与 images 同序）。
         // ⚠️ 修既有缺陷：过去不携带 favorite ⇒ 整天最爱条目还原后最爱标记静默消失
         favorites: e.favorites ? [...e.favorites] : undefined,
@@ -1332,11 +1741,11 @@ export function usePhotoDiary() {
     //    并给出 photoDiaryNotice 提示（与 addImages 超限时同一口径）。
     const sameDay = entries.value.find(x => x.date === t.date)
     const current = sameDay?.images.length ?? 0
-    const available = PHOTO_MAX_PER_ENTRY - current
+    const available = maxPhotosPerEntry() - current
     const canRestore = Math.min(available, t.images.length)
     if (canRestore <= 0) {
       // 一张都放不下 ⇒ 完全不还原，回收站条目原样保留
-      photoDiaryError.value = `当天已有 ${current} 张照片（单日上限 ${PHOTO_MAX_PER_ENTRY} 张），请先删除部分照片再还原。`
+      photoDiaryError.value = `当天已有 ${current} 张照片（单日上限 ${maxPhotosPerEntry()} 张），请先删除部分照片再还原。`
       photoDiaryNotice.value = '回收站中的照片已保留，删除当天部分照片后即可还原。'
       return false
     }
@@ -1364,6 +1773,11 @@ export function usePhotoDiary() {
     // 整条回收时 dailyPick 是「相对于携带的 images 数组」的指针，切分后需相应平移
     const partPick = typeof t.dailyPick === 'number' && t.dailyPick < canRestore ? t.dailyPick : null
     const restPick = typeof t.dailyPick === 'number' && t.dailyPick >= canRestore ? t.dailyPick - canRestore : null
+    // B4：整条回收时地点随条目走；还原时当天条目已有地点则保留其选择，否则继承回收站里的。
+    const trashLocation = locationFieldsOf(t)
+    const locFallback = (current: unknown): PhotoLocationFields | undefined => (
+      locationFieldsOf(current) ? undefined : trashLocation
+    )
 
     if (typeof t.originalIndex === 'number') {
       let e = entries.value.find(x => x.date === t.date)
@@ -1388,6 +1802,7 @@ export function usePhotoDiary() {
       const mergedFavs = spliceIn(baseFavs, at, part.favorites)
       const merged = alignEntry({
         ...e,
+        ...(locFallback(e) ?? {}),
         images: spliceIn(e.images, at, part.images),
         thumbs: spliceIn(e.thumbs, at, part.thumbs),
         captions: spliceIn(e.captions, at, part.captions),
@@ -1411,6 +1826,7 @@ export function usePhotoDiary() {
           : undefined
         const merged = alignEntry({
           ...existing,
+          ...(locFallback(existing) ?? {}),
           images: [...existing.images, ...part.images],
           thumbs: [...existing.thumbs, ...part.thumbs],
           captions: [...existing.captions, ...part.captions],
@@ -1426,6 +1842,8 @@ export function usePhotoDiary() {
           caption: existing.caption || t.caption,
           albumId: existing.albumId || t.albumId,
           audio: existing.audio || t.audio,
+          // A4 附件属于整天：完全还原时随条目回库；部分还原时留在回收站碎片上避免双份引用
+          attachments: partial ? existing.attachments : normalizeAttachmentRefs(t.attachments),
           // 已有条目自己选过就保留它的；否则用回收站带来的（已偏移）
           dailyPick: typeof existing.dailyPick === 'number' ? existing.dailyPick : restoredPick,
         })
@@ -1434,6 +1852,7 @@ export function usePhotoDiary() {
         entries.value = [
           alignEntry({
             date: t.date,
+            ...(trashLocation ?? {}),
             images: part.images,
             thumbs: part.thumbs,
             captions: part.captions,
@@ -1443,6 +1862,7 @@ export function usePhotoDiary() {
             caption: t.caption,
             albumId: t.albumId,
             audio: t.audio,
+            attachments: partial ? undefined : normalizeAttachmentRefs(t.attachments),
             dailyPick: partPick ?? undefined,
           }),
           ...entries.value,
@@ -1464,7 +1884,7 @@ export function usePhotoDiary() {
             dailyPick: restPick,
           }
         : x))
-      photoDiaryNotice.value = `当天最多 ${PHOTO_MAX_PER_ENTRY} 张照片，本次已还原 ${canRestore} 张，剩余 ${rest.images.length} 张仍在回收站。`
+      photoDiaryNotice.value = `当天最多 ${maxPhotosPerEntry()} 张照片，本次已还原 ${canRestore} 张，剩余 ${rest.images.length} 张仍在回收站。`
     } else {
       trash.value = trash.value.filter(x => x.id !== trashId)
     }
@@ -1473,17 +1893,31 @@ export function usePhotoDiary() {
     return true
   }
 
+  /** A4 真删除时清 IndexedDB 本体（软删阶段不调用，保留恢复能力） */
+  function disposeTrashAttachments(items: PhotoTrashItem[]): void {
+    for (const item of items) {
+      for (const ref of normalizeAttachmentRefs(item.attachments)) {
+        void deleteMediaBlob(ref.id).catch(() => {})
+      }
+    }
+  }
+
   /** 永久删除回收站单条 */
   function purgeTrashItem(trashId: string): boolean {
     const before = trash.value.length
+    const removed = trash.value.filter(x => x.id === trashId)
     trash.value = trash.value.filter(x => x.id !== trashId)
     const changed = trash.value.length !== before
-    if (changed) saveTrash()
+    if (changed) {
+      disposeTrashAttachments(removed)
+      saveTrash()
+    }
     return changed
   }
 
   /** 清空回收站 */
   function emptyTrash(): void {
+    disposeTrashAttachments(trash.value)
     trash.value = []
     saveTrash()
   }
@@ -1505,6 +1939,9 @@ export function usePhotoDiary() {
     removeEntry,
     addAudio,
     removeAudio,
+    addAttachments,
+    removeAttachment,
+    listAttachments,
     getAlbum,
     addAlbum,
     renameAlbum,
@@ -1514,11 +1951,14 @@ export function usePhotoDiary() {
     setAlbumPinned,
     setAlbumHidden,
     moveAlbum,
+    reorderAlbums,
     toggleFavorite,
     setImageTags,
     toggleImageTag,
     allTags,
     applyImageEdit,
+    applyImageEditPatch,
+    assignPhotoLocation,
     resetImageEdit,
     refreshThumb,
     setDailyPick,

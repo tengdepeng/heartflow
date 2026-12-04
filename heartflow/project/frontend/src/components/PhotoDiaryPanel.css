@@ -903,3 +903,28 @@
 [data-bg="light"] .pd-block-label { color: rgb(var(--hf-ink-white-rgb)); } /* 块标签（中间灰底）：1.46 → 4.03:1 */
 [data-bg="light"] .pd-hint { color: rgb(var(--hf-ink-white-rgb)); } /* 提示（中间灰底）：1.19 → 4.03:1 */
 [data-bg="light"] .pd-btn { color: rgba(62, 52, 40, 0.9); } /* 浅灰蓝按钮落在页面浅底 1.85 → 8.2 */
+
+/* A1：导入双轨参数区 */
+.pd-upload-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
+}
+.pd-upload-settings .pd-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+}
+.pd-upload-quality {
+  width: calc(var(--hf-s-2xl) * 3);
+  accent-color: var(--accent, #7dd3c0);
+}
+.pd-file-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

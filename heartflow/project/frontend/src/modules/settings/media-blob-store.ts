@@ -103,6 +103,20 @@ export async function resolveMediaSrc(ref: string | null | undefined): Promise<s
   return url
 }
 
+/**
+ * 直接取回 Blob 本体（E2 故事页内嵌音频用）：仅读本地 IndexedDB，
+ * 不产生 objectURL、不触发任何网络请求。旧 dataUrl/blob 引用原样返回其 URL 不可读 ⇒ 返回 null。
+ */
+export async function readMediaBlob(ref: string | null | undefined): Promise<Blob | null> {
+  if (!ref || !ref.startsWith(IDB_PREFIX)) return null
+  try {
+    const rec = await backend.get(ref.slice(IDB_PREFIX.length))
+    return rec?.blob ?? null
+  } catch {
+    return null
+  }
+}
+
 /** 删除媒体本体；同时释放已缓存的 objectURL。 */
 export async function deleteMediaBlob(ref: string): Promise<void> {
   if (!ref.startsWith(IDB_PREFIX)) return

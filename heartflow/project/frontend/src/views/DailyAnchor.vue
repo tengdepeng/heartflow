@@ -13,6 +13,7 @@
     <RoomLayout
       class="anchor-room-header"
       data-enter
+      size="hero"
       kicker="今日安放台"
       title="逐日心锚"
       :subtitle="`${todayLabel} · ${scalePeriodLabel} ${pendingCount} 个停留中 · 连续锚定 ${currentStreak} 天`"
@@ -434,6 +435,13 @@
         <button class="journal-close" @click="selectedJournalAnchorId = null">&times;</button>
       </div>
       <textarea v-model="journalDraft" class="journal-textarea" placeholder="写下与这个锚点相关的思绪…" rows="4"></textarea>
+      <div class="journal-location-row">
+        <label class="journal-location-label" for="journal-place">关联地点</label>
+        <select id="journal-place" v-model="journalLocationId" class="journal-location-select">
+          <option value="">不关联</option>
+          <option v-for="p in journalPlaces" :key="p.id" :value="p.id">{{ p.name }}{{ p.city ? ` · ${p.city}` : '' }}</option>
+        </select>
+      </div>
       <div class="journal-actions">
         <button class="journal-save-btn" @click="saveJournal">保存手札</button>
         <span v-if="journalSavedHint" class="journal-saved-hint">{{ journalSavedHint }}</span>
@@ -492,7 +500,9 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { useNow } from '../utils/clock'
+import { useMap } from '../modules/map'
 import { useAnchor, useAnchorReview, useAnchorBatch, BATCH_OPERATION_LABELS, BATCH_OPERATION_ICONS } from '../modules/anchor'
 import type { BatchOperationType } from '../modules/anchor'
 import { PRIORITY_COLORS } from '../modules/anchor/types'
@@ -527,6 +537,8 @@ import ZeitgeistPanel from '../components/ZeitgeistPanel.vue'
 import PrivacyLockPanel from '../components/PrivacyLockPanel.vue'
 
 const { entranceClass } = useViewEntrance()
+const route = useRoute()
+const { places: journalPlaces, load: loadJournalPlaces } = useMap()
 
 const anchor = useAnchor()
 const anchorReview = useAnchorReview()
@@ -543,7 +555,13 @@ const {
   reviewData,
   reviewPeriods,
 } = useDailyAnchorFeedback(anchor, celebration, anchorReview)
-onMounted(() => { anchor.load(); anchor.driftPending(); emitAnchorResonanceSignal() })
+onMounted(() => {
+  anchor.load(); anchor.driftPending(); emitAnchorResonanceSignal()
+  loadJournalPlaces()
+  // G1：从地图室「此地的手札」跳入时，按 ?journal=<anchorId> 打开对应手札
+  const jid = route.query.journal
+  if (typeof jid === 'string' && jid) toggleJournal(jid)
+})
 
 
 // ---- 关联心锚聚类（→ composable，逻辑零变化） ----
@@ -597,6 +615,7 @@ const {
   selectedJournalAnchorId,
   journalDraft,
   journalSavedHint,
+  journalLocationId,
   activeJournalAnchorText,
   relatedAnchorText,
   toggleJournal,
