@@ -278,7 +278,7 @@ const HANDWRITTEN_TEMPLATES: Record<string, RoomTemplate> = {
     suggestedGoals: ['每周深度交流一次', '维护重要关系的密度'],
     moodKeywords: ['人', '关系', '羁绊', '连接', '靠近'],
     suggestedEngines: ['checkin', 'link'],
-    adjacentHints: ['roots', 'advisors', 'visitor'],
+    adjacentHints: ['roots', 'advisors', 'exchange'],
     roomRitual: { greeting: '羁绊之厅。谁在你心上？', quickStart: ['看一眼重要的人', '写一句话给 TA', '链接到根脉'] },
   },
   body: {

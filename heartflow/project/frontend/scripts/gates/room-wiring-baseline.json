@@ -30,6 +30,10 @@
       "note": "交互配置，站内 3 处入口可达"
     },
     {
+      "path": "/knowledge-boards",
+      "note": "知识白板（12-03 新增功能页），站内入口可达；不占房间图，收口批次 4217158b 未登记，A 批补登"
+    },
+    {
       "path": "/room-manager",
       "note": "房间管理器，站内 7 处入口可达（殿堂设置等管理入口）"
     },
@@ -44,6 +48,7 @@
   ],
   "viewsWithoutRoute": [
     "DesktopWidgetView.vue",
+    "ExternalRoom.vue",
     "PluginDemoRoom.vue",
     "PluginRoomShell.vue",
     "RestRitualPanel.vue",
@@ -51,6 +56,7 @@
   ],
   "$viewsNote": {
     "DesktopWidgetView.vue": "Tauri 桌面小组件专用浮窗，App.vue 以 v-if=isDesktopWidgetWindow 渲染，非路由页面",
+    "ExternalRoom.vue": "A 批内外厅合并前的旧外链房视图，功能已并入 Visitor.vue；/external 改重定向兼容书签，本文件暂留待统一清理孤儿时删除",
     "PluginDemoRoom.vue": "插件 demo-room 的动态加载目标（modules/plugin/room-registrar.ts）",
     "PluginRoomShell.vue": "未注册自定义加载器的插件房间通用外壳回退",
     "RestRitualPanel.vue": "Rest.vue 的子组件（休息仪式面板），非路由页面",

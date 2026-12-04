@@ -68,10 +68,11 @@ describe('room-graph 房间图引擎', () => {
 
   it('getRoomsByGroup 返回系统房间', () => {
     const systemRooms = getRoomsByGroup('system')
-    // 7 = 原有 5 个 + 外链房 /external（Item 8 新增）+ 交互配置 /interaction-config（G4 补入）
-    expect(systemRooms.length).toBe(7)
-    expect(systemRooms.some((r) => r.id === 'external')).toBe(true)
+    // A 批整合：外链房 /external 并入内外厅 exchange（world 域）
+    // 6 = 原有 5 个 + 交互配置 /interaction-config（G4 补入）
+    expect(systemRooms.length).toBe(6)
     expect(systemRooms.some((r) => r.id === 'interaction-config')).toBe(true)
+    expect(getRoom('external')).toBeUndefined()
   })
 
   // ------- 主链路 -------
@@ -366,7 +367,7 @@ describe('room-graph 房间图引擎', () => {
       'timeline-index',
       'will',
       'data-asset',
-      'visitor',
+      'exchange',
     ]
     for (const id of newRooms) {
       it(`房间 ${id} 已注册且路径可被星盘解析`, () => {
@@ -444,18 +445,20 @@ describe('room-graph 房间图引擎', () => {
       expect(da?.adjacentTo).toContain('timeline')
     })
 
-    it('访客中心 visitor 从家分支且邻接正确', () => {
-      const vs = getRoom('visitor')
-      expect(vs).toBeDefined()
-      expect(vs?.path).toBe('/visitor')
-      expect(vs?.name).toBe('访客中心')
-      expect(vs?.icon).toBe('🚪')
-      expect(vs?.group).toBe('world')
-      expect(vs?.isMainPath).toBe(false)
-      expect(vs?.branchFrom).toBe('home-space')
-      expect(vs?.adjacentTo).toContain('home-space')
-      expect(vs?.adjacentTo).toContain('relations')
-      expect(vs?.adjacentTo).toContain('garden')
+    it('内外厅 exchange 从家分支且邻接正确（A 批 visitor+external 合并）', () => {
+      const ex = getRoom('exchange')
+      expect(ex).toBeDefined()
+      expect(ex?.path).toBe('/exchange')
+      expect(ex?.name).toBe('内外厅')
+      expect(ex?.icon).toBe('⇄')
+      expect(ex?.group).toBe('world')
+      expect(ex?.isMainPath).toBe(false)
+      expect(ex?.branchFrom).toBe('home-space')
+      expect(ex?.adjacentTo).toContain('home-space')
+      expect(ex?.adjacentTo).toContain('relations')
+      expect(ex?.adjacentTo).toContain('garden')
+      expect(ex?.adjacentTo).toContain('launcher')
+      expect(getRoom('visitor')).toBeUndefined()
     })
   })
 })

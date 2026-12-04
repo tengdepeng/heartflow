@@ -91,13 +91,13 @@ function footprint(over: Record<string, any> = {}) {
   }
 }
 
-describe('Visitor 访客中心视图', () => {
+describe('Visitor 内外厅视图（A 批：访客视角 + 外部能力）', () => {
   it('空态：标题/副题/概览/四功能区/空提示', async () => {
     const wrapper = await mountView()
     const text = wrapper.text()
-    // 标题与副题
-    expect(text).toContain('访客中心')
-    expect(text).toContain('让访客以受限视角，看见你的殿堂')
+    // 标题与副题（原访客中心已并入内外厅）
+    expect(text).toContain('内外厅')
+    expect(text).toContain('内外交流 · 访客视角')
     // 面包屑回「家」
     expect(text).toContain('家')
     // 概览统计标签
@@ -149,5 +149,26 @@ describe('Visitor 访客中心视图', () => {
     expect(text).toContain('查看')
     // 空提示应消失
     expect(text).not.toContain('还没有访客会话。')
+  })
+
+  // A 批整合：双区切换 + 出口闸常驻（原外链房并入）
+  it('内外厅：默认访客视角、出口闸常驻、可切到外部能力 5 分区', async () => {
+    const wrapper = await mountView()
+    const zones = wrapper.findAll('.vs-zone')
+    expect(zones).toHaveLength(2)
+    expect(zones[0].text()).toContain('访客视角')
+    expect(zones[1].text()).toContain('外部能力')
+    expect(zones[0].classes()).toContain('is-on')
+    // 出口闸常驻（宪法第 1 条，默认仅本地端点）
+    expect(wrapper.find('.gate-banner').classes()).toContain('is-closed')
+    expect(wrapper.find('.gate-text').text()).toContain('仅本地端点放行')
+    // 切到外部能力：5 个分区标签 + AI 面板
+    await zones[1].trigger('click')
+    expect(zones[1].classes()).toContain('is-on')
+    const outTabs = wrapper.findAll('.vs-out-tab')
+    expect(outTabs).toHaveLength(5)
+    expect(outTabs[0].text()).toContain('AI 模型与接口')
+    expect(outTabs[4].text()).toContain('榜单通道')
+    expect(wrapper.find('.ai-settings').exists()).toBe(true)
   })
 })

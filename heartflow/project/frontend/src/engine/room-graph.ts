@@ -30,6 +30,9 @@ export type RoomDomain = 'inward' | 'outward' | 'body' | 'knowledge' | 'work' | 
 export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   automation: 'discipline-workshop',
   'automation-workshop': 'automation',
+  // A 批功能整合：访客中心 + 外链房 → 内外厅
+  visitor: 'exchange',
+  external: 'exchange',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -538,16 +541,19 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'timeline',
   },
-  visitor: {
-    id: 'visitor',
-    path: '/visitor',
-    name: '访客中心',
-    icon: '🚪',
+  // A 批功能整合（2026-12-04）：原 visitor 访客中心 + external 外链房合并为
+  // exchange 内外厅——「请人进来」与「把能力接出去」同为内外交流，一房双区。
+  // 旧 id 经 ROOM_ID_MIGRATIONS 迁移；旧路由 /visitor /external 保留重定向兼容。
+  exchange: {
+    id: 'exchange',
+    path: '/exchange',
+    name: '内外厅',
+    icon: '⇄',
     color: '#b89a6a',
     group: 'world',
     domain: 'outward',
-    description: '让访客以受限视角，看见你的殿堂',
-    adjacentTo: ['home-space', 'relations', 'garden'],
+    description: '内外交流 · 访客视角（请人进来）+ 外部能力（把能力接出去）',
+    adjacentTo: ['home-space', 'relations', 'garden', 'launcher'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -1176,19 +1182,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     domain: 'system',
     description: '桌面启动台 · 外部应用入口（仅找入口启动，深链跳子页，不嵌入外部窗口）',
     adjacentTo: ['home-space', 'app-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-  },
-  'external': {
-    id: 'external',
-    path: '/external',
-    name: '外链房',
-    icon: '⇄',
-    color: '#7fb3d5',
-    group: 'system',
-    domain: 'system',
-    description: '外部链接房 · AI 模型与接口 / 技能 / 云同步 / 写作提示词 / 榜单通道',
-    adjacentTo: ['home-space', 'launcher'],
     isMainPath: false,
     mainPathOrder: -1,
   },

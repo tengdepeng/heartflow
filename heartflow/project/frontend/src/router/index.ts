@@ -88,12 +88,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/WorldLife.vue'),
     meta: { title: '世界生命' },
   }),
-  withRoomMeta({
-    path: '/visitor',
-    name: 'visitor',
-    component: () => import('../views/Visitor.vue'),
-    meta: { title: '访客中心' },
-  }),
+  // A 批整合（2026-12-04）：访客中心 → 内外厅；旧路由保留重定向，书签/外链不失效
+  { path: '/visitor', redirect: '/exchange' },
   withRoomMeta({
     path: '/anchor',
     name: 'anchor',
@@ -504,13 +500,15 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../modules/launcher/Launcher.vue'),
     meta: { title: '启动器' },
   }),
+  // A 批整合（2026-12-04）：外链房 → 内外厅；旧路由保留重定向，书签/外链不失效
+  { path: '/external', redirect: '/exchange' },
   withRoomMeta({
-    path: '/external',
-    name: 'external',
-    component: () => import('../views/ExternalRoom.vue'),
-    meta: { title: '外链房' },
+    path: '/exchange',
+    name: 'exchange',
+    component: () => import('../views/Visitor.vue'),
+    meta: { title: '内外厅' },
   }),
-  // G3：知识白板（独立工具页，不进房间图 80 节点；一卡多板布局）
+  // G3：知识白板（独立工具页，不进房间图 N 节点；一卡多板布局）
   withRoomMeta({
     path: '/knowledge-boards',
     name: 'knowledge-boards',

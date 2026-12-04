@@ -38,9 +38,25 @@
       </div>
       <h1 class="vs-title">{{ roomData?.name }}</h1>
       <p class="vs-subtitle">{{ roomData?.description }}</p>
-      <p class="vs-kicker">让访客以受限视角，看见你的殿堂</p>
+      <p class="vs-kicker">一扇门向外：请人进来，也把能力接出去</p>
     </header>
 
+    <!-- 出口闸状态：内外两区常驻共用（宪法第 1 条，用户随时知情） -->
+    <div data-enter class="gate-banner" :class="externalConsented ? 'is-open' : 'is-closed'">
+      <span class="gate-dot"></span>
+      <span class="gate-text">
+        出口闸：{{ externalConsented ? '已允许远程 AI 端点' : '仅本地端点放行（默认）' }}
+      </span>
+    </div>
+
+    <!-- 顶层双区切换 -->
+    <div data-enter class="vs-zone-row" role="tablist">
+      <button class="vs-zone" :class="{ 'is-on': zone === 'visitor' }" role="tab" :aria-selected="zone === 'visitor'" @click="selectZone('visitor')">🚪 访客视角</button>
+      <button class="vs-zone" :class="{ 'is-on': zone === 'outbound' }" role="tab" :aria-selected="zone === 'outbound'" @click="selectZone('outbound')">⇄ 外部能力</button>
+    </div>
+
+    <!-- ============ 访客视角区 ============ -->
+    <div v-show="zone === 'visitor'" class="vs-zone-body">
     <!-- 概览统计 -->
     <section data-enter class="vs-section">
       <div class="vs-overview">
@@ -174,6 +190,29 @@
       </div>
       <EmptyState v-else icon="👣" title="还没有访客足迹。" :glow="false" cta-label="" />
     </section>
+    </div>
+
+    <!-- ============ 外部能力区（原外链房 5 分区） ============ -->
+    <div v-show="zone === 'outbound'" class="vs-zone-body">
+      <div class="vs-out-tabs" role="tablist">
+        <button
+          v-for="s in OUT_SECTIONS"
+          :key="s.id"
+          class="vs-out-tab"
+          :class="{ 'is-on': outActive === s.id }"
+          role="tab"
+          :aria-selected="outActive === s.id"
+          @click="selectOut(s.id)"
+        >{{ s.label }}</button>
+      </div>
+      <section data-enter class="vs-section vs-out-panel">
+        <AIModelSettings v-if="outActive === 'ai'" />
+        <SkillChannel v-else-if="outActive === 'skill'" />
+        <CloudSync v-else-if="outActive === 'sync'" />
+        <PromptTemplates v-else-if="outActive === 'prompt'" />
+        <RankChannel v-else-if="outActive === 'rank'" />
+      </section>
+    </div>
   </div>
 </template>
 
@@ -188,10 +227,47 @@ import type { VisitorRole } from '../modules/visitor'
 import VisitorBridgePanel from '../components/VisitorBridgePanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { getAllRooms, getRoom } from '../engine/room-graph'
+// 内外厅 = 访客视角 + 外部能力（A 批合并：原 visitor + external 两房）
+import { storage } from '../engine/storage'
+import { useExternalAIConsent } from '../engine/ai/external-gate'
+import AIModelSettings from '../components/external-room/AIModelSettings.vue'
+import PromptTemplates from '../components/external-room/PromptTemplates.vue'
+import CloudSync from '../components/external-room/CloudSync.vue'
+import RankChannel from '../components/external-room/RankChannel.vue'
+import SkillChannel from '../components/external-room/SkillChannel.vue'
 
 const { entranceClass, entranceRef } = useViewEntrance()
 const nav = useRoomNavigation()
-const roomData = computed(() => getRoom('visitor'))
+const roomData = computed(() => getRoom('exchange'))
+
+// ---- 顶层双区：访客视角 / 外部能力 ----
+type HallZone = 'visitor' | 'outbound'
+const HALL_ZONE_KEY = 'exchange:zone'
+const storedZone = storage.getKV<string>(HALL_ZONE_KEY, 'visitor')
+const zone = ref<HallZone>(storedZone === 'outbound' ? 'outbound' : 'visitor')
+function selectZone(z: HallZone): void {
+  zone.value = z
+  storage.setKV(HALL_ZONE_KEY, z)
+}
+
+// ---- 外部能力子分区（原外链房 5 分区，KV 键 external:tab 保持兼容）----
+type OutSection = 'ai' | 'skill' | 'sync' | 'prompt' | 'rank'
+const OUT_TAB_KEY = 'external:tab'
+const OUT_VALID: OutSection[] = ['ai', 'skill', 'sync', 'prompt', 'rank']
+const storedOut = storage.getKV<string>(OUT_TAB_KEY, 'ai')
+const outActive = ref<OutSection>((OUT_VALID as string[]).includes(storedOut) ? (storedOut as OutSection) : 'ai')
+function selectOut(id: OutSection): void {
+  outActive.value = id
+  storage.setKV(OUT_TAB_KEY, id)
+}
+const OUT_SECTIONS: ReadonlyArray<{ id: OutSection; label: string }> = [
+  { id: 'ai', label: 'AI 模型与接口' },
+  { id: 'skill', label: '技能 Skill' },
+  { id: 'sync', label: '同步盘（本地快照）' },
+  { id: 'prompt', label: '写作提示词' },
+  { id: 'rank', label: '榜单通道' },
+]
+const externalConsented = useExternalAIConsent()
 
 const visitor = useVisitor()
 const rooms = computed(() => getAllRooms())
@@ -297,6 +373,26 @@ onMounted(() => {
 .vs-title { font-size: var(--hf-f-2xl); letter-spacing: 4px; color: var(--text-high, rgba(232, 224, 216, 0.88)); margin: var(--hf-s-sm) 0 var(--hf-s-xs); }
 .vs-subtitle { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.6); margin: 0 0 var(--hf-s-xs); }
 .vs-kicker { font-size: var(--hf-f-xs); letter-spacing: 2px; color: rgba(var(--accent-text-rgb), 0.85); margin: 0; } /* W2: accent 3.85 -> accent-text; light stays deep-indigo */
+
+/* 出口闸常驻（内外两区共用） */
+.gate-banner { position: relative; z-index: var(--hf-z-raised); display: flex; align-items: center; justify-content: center; gap: var(--hf-s-sm); margin: 0 0 var(--hf-s-md); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); border: 1px solid var(--hf-overlay-white-7); background: var(--hf-overlay-white-2); }
+.gate-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.gate-banner.is-closed .gate-dot { background: #7fd0bb; }
+.gate-banner.is-open .gate-dot { background: #e0a06a; }
+.gate-text { opacity: 0.75; }
+
+/* 顶层双区切换 */
+.vs-zone-row { position: relative; z-index: var(--hf-z-raised); display: flex; justify-content: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin: 0 0 var(--hf-s-xl); }
+.vs-zone { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); cursor: pointer; color: var(--text-high, rgba(232, 224, 216, 0.88)); background: var(--hf-overlay-white-2); border: 1px solid var(--hf-overlay-white-6); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base); }
+.vs-zone:hover { border-color: rgba(var(--accent-rgb), 0.3); }
+.vs-zone.is-on { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.12); }
+
+/* 外部能力子分区 */
+.vs-out-tabs { position: relative; z-index: var(--hf-z-raised); display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; margin: 0 0 var(--hf-s-lg); }
+.vs-out-tab { position: relative; padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); font-size: var(--hf-f-sm); cursor: pointer; color: var(--text-primary, #e8e0d8); background: var(--hf-overlay-white-2); border: 1px solid var(--hf-overlay-white-6); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base); }
+.vs-out-tab:hover { border-color: rgba(var(--accent-rgb), 0.3); }
+.vs-out-tab.is-on { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.12); }
+.vs-out-panel { min-height: 240px; }
 
 .vs-section { position: relative; z-index: var(--hf-z-raised); margin-bottom: var(--hf-s-xl); padding: var(--hf-s-lg) var(--hf-s-xl); border-radius: var(--hf-r-lg); background: var(--card-bg, rgba(18, 14, 11, 0.6)); border: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
 .vs-section-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); margin: 0 0 var(--hf-s-md); }
