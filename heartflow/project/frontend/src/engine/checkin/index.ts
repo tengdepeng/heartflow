@@ -165,6 +165,8 @@ export function aggregateCheckinRange(
     emotions?: EmotionRecord[]
     sessions?: FocusSession[]
     goals?: Goal[]
+    /** G2 全局宽容：返回 true 的日期在连续计算中跳过（不计数、不中断）；不传则零行为变化 */
+    isGrace?: (dateKey: string) => boolean
   },
 ): CheckinRangeSummary {
   const anchors = opts?.anchors ?? storage.getAnchors()
@@ -188,6 +190,7 @@ export function aggregateCheckinRange(
   let streakDays = 0
   for (let i = sorted.length - 1; i >= 0; i--) {
     if (sorted[i].score > 0) streakDays++
+    else if (opts?.isGrace?.(sorted[i].date)) continue // G2：宽容日跳过，连续不中断
     else if (streakDays > 0) break
   }
   let maxStreak = 0

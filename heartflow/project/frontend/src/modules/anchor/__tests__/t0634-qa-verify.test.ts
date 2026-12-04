@@ -543,7 +543,9 @@ describe('QA-G · PhotoStorageView 独立挂载', () => {
     await w.find('[data-test="pd-storage-budget-save"]').trigger('click')
     await w.vm.$nextTick()
 
-    expect((globalThis as any).localStorage.getItem(BUDGET_KEY)).toBe('1')
+    // H4：预算已迁到统一 KV，裸 localStorage 键必须为空，值从 KV 读回
+    expect((globalThis as any).localStorage.getItem(BUDGET_KEY)).toBeNull()
+    expect((await import('../photo-diary')).readPhotoBudgetMB()).toBe(1)
     expect(w.find('[data-test="pd-storage-budget-ok"]').exists()).toBe(true)
     const after = parseInt(w.find('[data-test="pd-storage-pct"]').text())
     expect(after).toBeGreaterThan(before)
@@ -630,7 +632,9 @@ describe('QA-H · PhotoDiaryPanel 存储视图接线', () => {
     await w.vm.$nextTick()
     const after = parseInt(w.find('[data-test="pd-storage-pct"]').text())
     expect(after).toBeGreaterThan(before)
-    expect((globalThis as any).localStorage.getItem(BUDGET_KEY)).toBe('1')
+    // H4：预算落统一 KV，不再直写裸 localStorage 键
+    expect((globalThis as any).localStorage.getItem(BUDGET_KEY)).toBeNull()
+    expect((await import('../photo-diary')).readPhotoBudgetMB()).toBe(1)
   })
 
   it('H3 点「导出 zip 备份」⇒ 触发下载（jszip 异步，轮询等待）', async () => {

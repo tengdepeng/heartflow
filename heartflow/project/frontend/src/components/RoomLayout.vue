@@ -1,10 +1,11 @@
 <template>
-  <div class="room-layout" :class="[`room-layout--${effSize}`, { 'room-layout--bare': bare }]">
-    <!-- 统一房间头：复用现有 RoomHeader（全局 rh-* 类），各房间不再各自包裹 *-room-header -->
+  <div class="room-layout" :class="[`room-layout--${effSize}`, { 'room-layout--bare': bare, 'room-layout--focus': effFocus }]">
+    <!-- 统一房间头：专注模式下不渲染，只保留内容区 -->
     <RoomHeader
+      v-if="!effFocus"
       :title="title"
       :kicker="effKicker"
-      :subtitle="subtitle"
+      :subtitle="effSubtitle"
       :breadcrumb="breadcrumb"
       :ornament="effOrnament"
       :align="effAlign"
@@ -15,12 +16,186 @@
       <template v-if="$slots.kicker" #kicker><slot name="kicker" /></template>
       <template v-if="$slots.title" #title><slot name="title" /></template>
       <template v-if="$slots.subtitle" #subtitle><slot name="subtitle" /></template>
-      <template v-if="$slots.actions" #actions><slot name="actions" /></template>
-      <template v-if="$slots.meta" #meta><slot name="meta" /></template>
+      <template #actions>
+        <!-- 邻接快捷跳转：主链前后 + 分支邻接，各房间零改动 -->
+        <div class="adj-nav">
+          <router-link
+            v-if="nav.previousOnMainPath.value"
+            :to="`/${nav.previousOnMainPath.value.id}`"
+            class="adj-btn adj-btn--prev"
+            :title="`回到 ${nav.previousOnMainPath.value.name}`"
+          >‹ {{ nav.previousOnMainPath.value.name }}</router-link>
+          <router-link
+            v-for="room in nav.adjacentRooms.value"
+            :key="room.id"
+            :to="`/${room.id}`"
+            class="adj-btn adj-btn--adj"
+            :title="room.description"
+          >{{ room.icon }}</router-link>
+          <router-link
+            v-if="nav.nextOnMainPath.value"
+            :to="`/${nav.nextOnMainPath.value.id}`"
+            class="adj-btn adj-btn--next"
+            :title="`前往 ${nav.nextOnMainPath.value.name}`"
+          >{{ nav.nextOnMainPath.value.name }} ›</router-link>
+          <!-- 模板推荐邻接房：room-template.adjacentHints，去重后追加 -->
+          <router-link
+            v-for="room in effAdjacentHints"
+            :key="'hint-' + room.id"
+            :to="`/${room.id}`"
+            class="adj-btn adj-btn--hint"
+            :title="`模板推荐：前往 ${room.name}`"
+          >{{ room.icon }}</router-link>
+          <button
+            class="adj-btn adj-btn--focus"
+            title="进入专注模式"
+            aria-label="进入专注模式"
+            @click="toggleFocus"
+          >◯</button>
+          <slot name="actions" />
+        </div>
+      </template>
+      <template #meta>
+        <template v-if="ritualBadge">
+          <div class="ritual-badge" role="status" :aria-label="ritualBadge.label">
+            <span class="ritual-badge-emoji" aria-hidden="true">{{ ritualBadge.emoji }}</span>
+            <span class="ritual-badge-label">{{ ritualBadge.label }}</span>
+          </div>
+        </template>
+        <!-- 氛围关键词 chips：模板引擎自动注入，各房间零改动 -->
+        <div v-if="effMoodKeywords.length > 0" class="mood-chips">
+          <span
+            v-for="kw in effMoodKeywords"
+            :key="kw"
+            class="mood-chip"
+          >{{ kw }}</span>
+        </div>
+        <!-- 推荐目标 chips：模板引擎自动注入 suggestedGoals，点击给引导提示 -->
+        <div v-if="effSuggestedGoals.length > 0" class="goal-chips">
+          <span
+            v-for="g in effSuggestedGoals"
+            :key="g"
+            class="goal-chip"
+            @click="handleSuggestedGoal(g)"
+          >🎯 {{ g }}</span>
+        </div>
+        <!-- 房间状态汇总：visitCount / streak / 累计停留，给用户量化感知 -->
+        <div v-if="roomStats" class="room-stats" role="status">
+          <span>{{ roomStats.label }}</span>
+        </div>
+        <!-- 主链路位置徽章：room-graph 消费，显示主链路位置或分支来源 -->
+        <div v-if="pathPosition" class="path-badge" :class="`path-badge--${pathPosition.type}`" title="当前房在殿堂图谱中的位置">
+          <span class="path-emoji">{{ pathPosition.emoji }}</span>
+          <span class="path-label">{{ pathPosition.label }}</span>
+        </div>
+        <!-- 访问维度三 tab 切换：dashboard 全消费（recent/active/timeSpent），排除当前房 -->
+        <div v-if="rvVisibleRooms.length > 0" class="recent-visited-bar">
+          <!-- Tab 按钮：用户可切「最近 / 常去 / 最久」三个维度 -->
+          <div class="rv-tabs" role="tablist">
+            <button
+              v-for="t in _RV_TABS"
+              :key="t.id"
+              role="tab"
+              :aria-selected="rvTab === t.id"
+              :class="['rv-tab', { 'rv-tab--active': rvTab === t.id }]"
+              @click="rvTab = t.id"
+            >{{ t.label }}</button>
+          </div>
+          <router-link
+            v-for="r in rvVisibleRooms"
+            :key="r.roomId"
+            :to="`/${r.roomId}`"
+            class="rv-pill"
+            :title="`${r.roomName} · 来 ${r.visitCount} 次 · 连 ${r.consecutiveDaysStreak} 天`"
+          >
+            <span class="rv-icon">{{ r.roomIcon }}</span>
+            <span class="rv-name">{{ r.roomName }}</span>
+          </router-link>
+        </div>
+        <slot name="meta" />
+      </template>
     </RoomHeader>
 
     <!-- 统一内容区：单一标准内边距，与壳层 .main-content 滚动契约一致 -->
     <div class="room-layout__body">
+      <!-- QuickStart Checklist：首次进入某房间时弹出，打勾即标记完成不再弹 -->
+      <Transition name="qs-fade">
+        <div
+          v-if="showQuickStart"
+          class="quickstart-card"
+          role="dialog"
+          aria-label="开始之前"
+        >
+          <div class="qs-header">
+            <span class="qs-title">开始之前 · 快速仪式</span>
+            <span class="qs-close" @click="dismissQuickStart" title="跳过本次">✕</span>
+          </div>
+          <ul class="qs-list">
+            <li
+              v-for="(step, i) in quickStartSteps"
+              :key="i"
+              class="qs-item"
+              :class="{ 'qs-item--done': qsDone.has(i) }"
+              @click="toggleQuickStart(i)"
+            >
+              <span class="qs-check" aria-hidden="true">
+                {{ qsDone.has(i) ? '✓' : '' }}
+              </span>
+              <span class="qs-text">{{ step }}</span>
+            </li>
+          </ul>
+          <div class="qs-footer">
+            <span class="qs-progress" aria-live="polite">
+              {{ qsDone.size }} / {{ quickStartSteps.length }}
+            </span>
+            <button
+              class="qs-complete"
+              :disabled="!canComplete"
+              @click="completeQuickStart"
+            >{{ canComplete ? '好，开始了' : '打完勾就不再打扰你' }}</button>
+          </div>
+        </div>
+      </Transition>
+      <!-- 房间级最近笔记 feed：该房最近写的笔记（前 5 条），给用户「这个房里我在做什么」的即时感知 -->
+      <div v-if="recentRoomNotes.length > 0" class="recent-notes">
+        <div class="rn-header">
+          <span class="rn-title">📝 最近在这个房间</span>
+          <span class="rn-count" aria-label="共 {{ recentRoomNotes.length }} 条">{{ recentRoomNotes.length }}</span>
+        </div>
+        <ul class="rn-list">
+          <li
+            v-for="n in recentRoomNotes"
+            :key="n.id"
+            class="rn-item"
+            @click="noteEditor.openEdit(n)"
+            title="点击打开笔记"
+          >
+            <span class="rn-item-title">{{ n.title }}</span>
+            <span class="rn-item-time">{{ timeAgo(n.updatedAt) }}</span>
+          </li>
+        </ul>
+      </div>
+      <!-- 专注模式退出悬浮按钮：header 隐藏时唯一出口 -->
+      <button
+        v-if="effFocus"
+        class="focus-exit-fab"
+        aria-label="退出专注模式"
+        title="退出专注模式"
+        @click="toggleFocus"
+      >✕ 退出专注</button>
+      <!-- 空状态引导卡：首次进入（visitCount≤1）且没有任何笔记时，给模板 quickStart CTA -->
+      <div
+        v-if="showEmptyState"
+        class="empty-state-card"
+      >
+        <div class="es-title">🌟 欢迎来到 {{ getRoomTemplate(nav.currentRoomId.value)?.displayName ?? '这个房间' }}</div>
+        <div v-if="quickStartSteps.length > 0" class="es-cta">
+          <span class="es-cta-label">试试这 {{ quickStartSteps.length }} 步：</span>
+          <button class="es-cta-btn" @click="dismissEmptyAndShowQuickStart">
+            开始快速仪式 →
+          </button>
+        </div>
+      </div>
       <slot />
     </div>
   </div>
@@ -29,7 +204,19 @@
 <script setup lang="ts">
 import RoomHeader, { type BreadcrumbItem } from './RoomHeader.vue'
 import { useRoomShellAppearance } from '../modules/customization/useRoomShellAppearance'
-import { computed } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useRouter } from 'vue-router'
+import { useRoomNavigation } from '../composables/useRoomNavigation'
+import { roomStates, getRitualBadge, enrichGreeting, shouldShowQuickStart, markQuickStartDone } from '../engine/room-state'
+import { getRoomTemplate } from '../engine/room-template'
+import { getRoom } from '../engine/room-graph'
+import { getRoomActivityCard } from '../engine/dashboard'
+import { notes } from '../engine/storage/notes-state'
+import { showToast } from '../modules/toast'
+import { useNoteEditor } from '../modules/note/useNoteEditor'
+
+const router = useRouter()
+const noteEditor = useNoteEditor()
 
 const props = withDefaults(
   defineProps<{
@@ -49,6 +236,8 @@ const props = withDefaults(
     align?: 'left' | 'center'
     /** 极简模式：去掉内容区额外留白（如嵌入浮层时） */
     bare?: boolean
+    /** 专注模式：隐藏 header/chrome，只保留内容区 */
+    focus?: boolean
   }>(),
   {
     title: '',
@@ -59,10 +248,37 @@ const props = withDefaults(
     size: undefined,
     align: undefined,
     bare: false,
+    focus: false,
   },
 )
 
-defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
+defineEmits<{
+  (e: 'navigate', item: BreadcrumbItem): void
+  (e: 'update:focus', val: boolean): void
+}>()
+
+// ---- 专注模式：props.focus 可被内部 toggle 按钮覆盖
+const _internalFocus = ref(false)
+const effFocus = computed(() => props.focus || _internalFocus.value)
+
+function toggleFocus() {
+  _internalFocus.value = !_internalFocus.value
+}
+
+/** 推荐目标 chips 点击 → 跳转到留光阁 (/goals) 并提示关联动作 */
+function handleSuggestedGoal(g: string) {
+  router.push('/goals')
+  showToast(`🎯 已前往留光阁，去关联「${g}」目标`)
+}
+
+// ---- 专注模式全局 Esc 快捷键：退出专注态 ----
+function _onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && _internalFocus.value) {
+    _internalFocus.value = false
+  }
+}
+onMounted(() => document.addEventListener('keydown', _onKeydown))
+onBeforeUnmount(() => document.removeEventListener('keydown', _onKeydown))
 
 // ---- 统一房间壳层外观（宪法第二条 · 超级自定义）----
 // 全局默认（useRoomShellAppearance）+ 单房间可覆盖（房间显式传 prop 即覆盖全局）。
@@ -74,6 +290,227 @@ const effKicker = computed(() =>
 )
 const effSize = computed(() => props.size ?? shell.titleScale.value)
 const effAlign = computed(() => props.align ?? shell.headerAlign.value)
+
+// ---- 仪式 badge：房间状态引擎自动注入 ----
+// 只在 visitCount >= 2 时显示，避免首次进入过多噪音
+const nav = useRoomNavigation()
+const ritualBadge = computed(() => {
+  const roomId = nav.currentRoomId.value
+  const state = roomStates.value[roomId] ?? null
+  return getRitualBadge(state)
+})
+
+// subtitle：优先用模板引擎的 roomRitual.greeting（各房间 view 零改动），
+// 再注入房间状态上下文（streak / visitCount / 累计停留）。
+// 首次进入 (visitCount <= 1) 时原样返回模板 greeting，不打扰新用户。
+const effSubtitle = computed(() => {
+  const roomId = nav.currentRoomId.value
+  // 优先级：props.subtitle 手动传 > 模板引擎自动抓 > 空
+  const base = props.subtitle?.trim()
+    ? props.subtitle
+    : (getRoomTemplate(roomId)?.roomRitual?.greeting ?? '')
+  if (!base) return ''
+  const state = roomStates.value[roomId] ?? null
+  return enrichGreeting(base, state)
+})
+
+// ---- 氛围关键词 chips：从模板引擎自动抓 moodKeywords，各房间零改动 ----
+const effMoodKeywords = computed<string[]>(() => {
+  const roomId = nav.currentRoomId.value
+  return getRoomTemplate(roomId)?.moodKeywords ?? []
+})
+
+// ---- 推荐目标 chips：从模板引擎自动抓 suggestedGoals，点击给引导提示 ----
+const effSuggestedGoals = computed<string[]>(() => {
+  const roomId = nav.currentRoomId.value
+  return getRoomTemplate(roomId)?.suggestedGoals ?? []
+})
+
+// ---- 模板推荐邻接房：room-template.adjacentHints 超越 room-graph 静态邻接，
+//      给用户更多"下一步去哪"的引导。去重：排除 room-graph 已有的相邻房 ----
+const effAdjacentHints = computed(() => {
+  const roomId = nav.currentRoomId.value
+  if (!roomId) return []
+  const hints = getRoomTemplate(roomId)?.adjacentHints ?? []
+  const existingIds = new Set([
+    nav.previousOnMainPath.value?.id,
+    nav.nextOnMainPath.value?.id,
+    ...nav.adjacentRooms.value.map((r) => r.id),
+  ].filter(Boolean))
+  return hints
+    .filter((id) => !existingIds.has(id) && id !== roomId)
+    .map((id) => getRoom(id))
+    .filter(Boolean) as NonNullable<ReturnType<typeof getRoom>>[]
+})
+
+// ---- 房间状态汇总条：visitCount / streak / 累计停留 ----
+const roomStats = computed(() => {
+  const roomId = nav.currentRoomId.value
+  const s = roomStates.value[roomId]
+  if (!s) return null
+  const mins = Math.floor(s.cumulativeSeconds / 60)
+  return {
+    visitCount: s.visitCount,
+    streak: s.consecutiveDaysStreak,
+    minutes: mins,
+    label: `来 ${s.visitCount} 次 · 连 ${s.consecutiveDaysStreak} 天 · 累计 ${mins} 分钟`,
+  }
+})
+
+// ---- 房间级最近笔记 feed：该房间最近写的笔记，按更新时间排，取前 5 条 ----
+const recentRoomNotes = computed(() => {
+  const roomId = nav.currentRoomId.value
+  if (!roomId) return []
+  return notes.value
+    .filter((n) => n.roomId === roomId && !n.archived && !n.deletedAt)
+    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+    .slice(0, 5)
+})
+
+// ---- 空状态引导：首次进入（visitCount ≤ 1）且没有任何笔记时显示
+const showEmptyState = computed(() => {
+  if (effFocus.value) return false
+  if (recentRoomNotes.value.length > 0) return false
+  const roomId = nav.currentRoomId.value
+  if (!roomId) return false
+  const s = roomStates.value[roomId]
+  // 没有状态记录（第一次进）或状态显示 visitCount ≤ 1
+  if (!s) return true
+  return s.visitCount <= 1
+})
+
+// 空状态 CTA：进入后关闭空状态卡并弹出 QuickStart
+function dismissEmptyAndShowQuickStart() {
+  qsDismissed.value = false
+}
+
+// ---- 访问维度三 tab 切换（dashboard 三维度全消费）
+const _RV_TABS = [
+  { id: 'recent' as const, label: '最近' },
+  { id: 'active' as const, label: '常去' },
+  { id: 'timeSpent' as const, label: '最久' },
+]
+const rvTab = ref<'recent' | 'active' | 'timeSpent'>('recent')
+
+function _filterExcludeCurrent<T extends { roomId: string }>(list: T[]): T[] {
+  const currentRoomId = nav.currentRoomId.value
+  return list.filter((r) => r.roomId !== currentRoomId).slice(0, 4)
+}
+// 单次 dashboard 计算源：三个维度共用同一份 RoomActivityCard，避免每个 tab computed 各调一次 getRoomActivityCard
+const _rvCard = computed(() => getRoomActivityCard(4))
+const _rvRecent = computed(() => _filterExcludeCurrent(_rvCard.value.recent))
+const _rvActive = computed(() => _filterExcludeCurrent(_rvCard.value.active))
+const _rvTimeSpent = computed(() => _filterExcludeCurrent(_rvCard.value.timeSpent))
+
+// 统一出口：根据 rvTab 显示对应维度
+const rvVisibleRooms = computed(() => {
+  if (rvTab.value === 'active') return _rvActive.value
+  if (rvTab.value === 'timeSpent') return _rvTimeSpent.value
+  return _rvRecent.value
+})
+
+// ---- 主链路位置徽章：在 meta slot 显示当前房在 room-graph 主链路的位置
+const pathPosition = computed(() => {
+  const currentRoomId = nav.currentRoomId.value
+  if (!currentRoomId) return null
+  const room = getRoom(currentRoomId)
+  if (!room) return null
+  if (room.isMainPath) {
+    const total = nav.mainPath.value.length
+    const currentIdx = nav.mainPath.value.findIndex((r) => r.id === currentRoomId)
+    return {
+      type: 'main' as const,
+      label: `主链路 ${currentIdx + 1}/${total}`,
+      emoji: '🏛️',
+    }
+  }
+  if (room.branchFrom) {
+    const from = getRoom(room.branchFrom)
+    return {
+      type: 'branch' as const,
+      label: from ? `从「${from.name}」岔出` : '分支房',
+      emoji: '🌿',
+    }
+  }
+  return null
+})
+
+/** 相对时间格式化：刚刚 / 5分钟前 / 2小时前 / 昨天 / YYYY-MM-DD */
+function timeAgo(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime()
+  const mins = Math.floor(diff / 60000)
+  if (mins < 1) return '刚刚'
+  if (mins < 60) return `${mins}分钟前`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `${hrs}小时前`
+  const days = Math.floor(hrs / 24)
+  if (days < 2) return '昨天'
+  if (days < 7) return `${days}天前`
+  return new Date(iso).toISOString().slice(0, 10)
+}
+
+// ============================================================
+// QuickStart Checklist 交互
+// ============================================================
+
+const quickStartSteps = computed<string[]>(() => {
+  const tpl = getRoomTemplate(nav.currentRoomId.value)
+  return tpl?.roomRitual?.quickStart ?? []
+})
+
+// 组件级关闭标记：允许用户点 ✕ 临时隐藏（不标记完成），
+// 但切到同房间路由时仍可能再次弹出（因为 shouldShowQuickStart 看 KV）
+const qsDismissed = ref(false)
+
+const showQuickStart = computed(() => {
+  const roomId = nav.currentRoomId.value
+  if (!roomId) return false
+  if (qsDismissed.value) return false
+  const steps = quickStartSteps.value
+  return shouldShowQuickStart(roomId, steps)
+})
+
+// 路由变化 → 重置 dismissed 标记，让新房间有机会弹
+watch(
+  () => nav.currentRoomId.value,
+  () => { qsDismissed.value = false },
+)
+
+// 选中状态（Set<index>，逐间独立）
+const qsDone = ref<Set<number>>(new Set())
+
+// 路由变化时清空当前勾选（或保留？保留更友好）
+watch(
+  () => nav.currentRoomId.value,
+  () => { qsDone.value = new Set() },
+)
+
+const canComplete = computed(() => qsDone.value.size >= Math.max(1, quickStartSteps.value.length))
+
+function toggleQuickStart(i: number) {
+  const next = new Set(qsDone.value)
+  if (next.has(i)) next.delete(i)
+  else next.add(i)
+  qsDone.value = next
+}
+
+function dismissQuickStart() {
+  qsDismissed.value = true
+}
+
+function completeQuickStart() {
+  const roomId = nav.currentRoomId.value
+  if (roomId) markQuickStartDone(roomId)
+  qsDismissed.value = true
+  // QuickStart 完成后自动吸取该房模板的 presetNotes（让模板骨架立即生效）
+  if (roomId) {
+    import('../modules/customization/use-mw-room-templates').then(({ useMwRoomTemplates }) => {
+      const { absorbTemplate } = useMwRoomTemplates()
+      const result = absorbTemplate(roomId)
+      if (result.ok) showToast(`✨ ${result.message}`)
+    })
+  }
+}
 </script>
 
 <style scoped>
@@ -105,6 +542,550 @@ const effAlign = computed(() => props.align ?? shell.headerAlign.value)
 .room-layout--hero :deep(.rh-title) {
   font-size: clamp(28px, 4vw, 40px);
   letter-spacing: 4px;
+}
+
+/* 仪式 badge：房间状态引擎自动注入的装饰性徽章 */
+.ritual-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.08);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.2);
+  color: var(--accent-text, #b8a080);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.ritual-badge-emoji {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ritual-badge-label {
+  opacity: 0.85;
+}
+
+/* ---- QuickStart Checklist ---- */
+.quickstart-card {
+  margin-bottom: var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
+  background: rgba(var(--bg-primary-rgb, 20, 16, 12), 0.85);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.qs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--hf-s-md);
+}
+
+.qs-title {
+  font-size: var(--hf-f-xs);
+  font-weight: var(--hf-fw-medium);
+  color: var(--accent-text, #b8a080);
+  letter-spacing: 1px;
+}
+
+.qs-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
+  font-size: var(--hf-f-sm);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--hf-r-sm);
+  line-height: 1;
+  transition: color var(--hf-motion-sm), background var(--hf-motion-sm);
+}
+
+.qs-close:hover {
+  color: var(--text-primary, #e8e0d8);
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.08);
+}
+
+.qs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--hf-s-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+}
+
+.qs-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  cursor: pointer;
+  transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
+}
+
+.qs-item:hover {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.06);
+}
+
+.qs-check {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.4);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--hf-f-micro);
+  color: var(--accent-text, #b8a080);
+  flex-shrink: 0;
+  transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm);
+}
+
+.qs-item--done .qs-check {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.15);
+  border-color: var(--accent-text, #b8a080);
+}
+
+.qs-text {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.66));
+  letter-spacing: 0.5px;
+  transition: color var(--hf-motion-sm);
+}
+
+.qs-item--done .qs-text {
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.36));
+  text-decoration: line-through;
+}
+
+.qs-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--hf-s-sm);
+  border-top: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.08);
+}
+
+.qs-progress {
+  font-size: var(--hf-f-micro);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
+  letter-spacing: 1px;
+}
+
+.qs-complete {
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.3);
+  background: transparent;
+  color: var(--accent-text, #b8a080);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  letter-spacing: 1px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  cursor: pointer;
+  transition: all var(--hf-motion-sm);
+}
+
+.qs-complete:hover:not(:disabled) {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.1);
+  border-color: var(--accent-text, #b8a080);
+}
+
+.qs-complete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qs-fade-enter-active, .qs-fade-leave-active {
+  transition: opacity var(--hf-motion-md), transform var(--hf-motion-md);
+}
+
+.qs-fade-enter-from, .qs-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* ---- 邻接快捷导航 ---- */
+.adj-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.adj-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.4);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.12);
+  transition: all var(--hf-motion-sm);
+  cursor: pointer;
+}
+
+.adj-btn:hover {
+  color: var(--accent-text, #b8a080);
+  border-color: rgba(var(--accent-rgb, 184, 160, 128), 0.3);
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.06);
+}
+
+.adj-btn--prev,
+.adj-btn--next {
+  font-size: var(--hf-f-xs);
+  padding: 5px 12px;
+}
+
+.adj-btn--adj {
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  font-size: var(--hf-f-sm);
+  padding: 0;
+}
+
+.adj-btn--hint {
+  width: 26px;
+  height: 26px;
+  justify-content: center;
+  font-size: var(--hf-f-xs);
+  padding: 0;
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+.adj-btn--hint:hover {
+  opacity: 1;
+}
+
+/* ---- 房间级最近笔记 feed ---- */
+.recent-notes {
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.35);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.1);
+}
+
+.rn-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--hf-s-xs);
+}
+
+.rn-title {
+  font-size: var(--hf-f-xs);
+  font-weight: var(--hf-fw-medium);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  letter-spacing: 0.5px;
+}
+
+.rn-count {
+  font-size: var(--hf-f-micro);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.08);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.rn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rn-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  cursor: pointer;
+  transition: background var(--hf-motion-sm);
+}
+
+.rn-item:hover {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.06);
+}
+
+.rn-item-title {
+  font-size: var(--hf-f-xs);
+  color: var(--text-primary, #e8e0d8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.rn-item-time {
+  font-size: var(--hf-f-micro);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
+  flex-shrink: 0;
+}
+
+/* ---- 氛围关键词 chips（meta slot 追加）---- */
+.mood-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.mood-chip {
+  font-size: var(--hf-f-micro);
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.06);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.15);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+}
+
+/* ---- 推荐目标 chips（meta slot 追加，可点击）---- */
+.goal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.goal-chip {
+  font-size: var(--hf-f-micro);
+  letter-spacing: 0.3px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.1);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.25);
+  color: var(--accent-text, #b8a080);
+  cursor: pointer;
+  transition: all var(--hf-motion-sm);
+}
+
+.goal-chip:hover {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.18);
+  border-color: var(--accent-text, #b8a080);
+}
+
+/* ---- 房间状态汇总条（meta slot 追加）---- */
+.room-stats {
+  margin-top: 6px;
+  font-size: var(--hf-f-micro);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
+  letter-spacing: 0.3px;
+}
+
+/* ---- 主链路位置徽章（meta slot 追加，消费 room-graph）---- */
+.path-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  letter-spacing: 0.3px;
+  background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.5);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.18);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+}
+
+.path-badge--main {
+  border-color: rgba(var(--accent-rgb, 184, 160, 128), 0.35);
+  color: var(--accent-text, #b8a080);
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.08);
+}
+
+.path-badge--branch {
+  border-color: rgba(var(--text-secondary-rgb, 128, 128, 128), 0.2);
+}
+
+.path-emoji {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.path-label {
+  white-space: nowrap;
+}
+.recent-visited-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.rv-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 1px;
+  border-radius: 999px;
+  background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.4);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.12);
+  flex-shrink: 0;
+}
+
+.rv-tab {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
+  cursor: pointer;
+  transition: all var(--hf-motion-sm);
+  white-space: nowrap;
+}
+
+.rv-tab--active {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.15);
+  color: var(--accent-text, #b8a080);
+}
+
+.rv-tab:hover:not(.rv-tab--active) {
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
+}
+
+.rv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.5);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.15);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
+  font-size: var(--hf-f-micro);
+  text-decoration: none;
+  transition: all var(--hf-motion-sm);
+  cursor: pointer;
+}
+
+.rv-pill:hover {
+  color: var(--accent-text, #b8a080);
+  border-color: rgba(var(--accent-rgb, 184, 160, 128), 0.35);
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.08);
+}
+
+.rv-icon {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.rv-name {
+  white-space: nowrap;
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- 专注模式：header 隐藏 + 内容区铺满 ---- */
+.room-layout--focus .room-layout__body {
+  padding: var(--hf-s-lg, 16px);
+  gap: var(--hf-s-md);
+}
+
+/* ---- 专注模式 toggle 按钮（header actions 区域）---- */
+.adj-btn--focus {
+  width: 26px;
+  height: 26px;
+  justify-content: center;
+  font-size: var(--hf-f-sm);
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.5);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.2);
+  cursor: pointer;
+}
+
+.adj-btn--focus:hover {
+  color: var(--accent-text, #b8a080);
+  border-color: var(--accent-text, #b8a080);
+}
+
+/* ---- 专注模式退出悬浮按钮（focus 模式时可见）---- */
+.focus-exit-fab {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 999;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  letter-spacing: 0.5px;
+  background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.85);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.3);
+  color: var(--accent-text, #b8a080);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--hf-motion-sm);
+}
+
+.focus-exit-fab:hover {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.15);
+  border-color: var(--accent-text, #b8a080);
+}
+
+/* ---- 空状态引导卡 ---- */
+.empty-state-card {
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb, 184, 160, 128), 0.08), rgba(var(--bg-surface-rgb, 30, 24, 18), 0.6));
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.2);
+}
+
+.es-title {
+  font-size: var(--hf-f-sm);
+  font-weight: var(--hf-fw-medium);
+  color: var(--text-primary, #e8e0d8);
+  margin-bottom: var(--hf-s-sm);
+}
+
+.es-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-md);
+}
+
+.es-cta-label {
+  font-size: var(--hf-f-xs);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.5));
+}
+
+.es-cta-btn {
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
+  letter-spacing: 0.5px;
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.15);
+  border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.4);
+  color: var(--accent-text, #b8a080);
+  cursor: pointer;
+  transition: all var(--hf-motion-sm);
+}
+
+.es-cta-btn:hover {
+  background: rgba(var(--accent-rgb, 184, 160, 128), 0.25);
+  border-color: var(--accent-text, #b8a080);
 }
 
 @media (max-width: 639px) {

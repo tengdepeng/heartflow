@@ -3,13 +3,16 @@
 // 增强版：搜索 API、归档/恢复、最近笔记、软删除
 // ============================================================
 
-import { ref, computed } from 'vue'
+import { computed, getCurrentInstance, ref } from 'vue'
 import type { Note } from '../../types'
 import type { StickyNote, NoteDisplayMode, NoteViewMode } from './types'
 import { STICKY_COLORS } from './types'
 import { storage } from '../../engine/storage'
 import { notes, loadNotesState, persistNotesState } from '../../engine/storage/notes-state'
 import { syncLinksForNote, removeLinksForNote } from '../study/note-links'
+import { getRoomByPath } from '../../engine/room-graph'
+import { touchRoomNote } from '../../engine/room-state'
+import { useRoute } from 'vue-router'
 import {
   createKnowledgeRing,
   recordReview,
@@ -209,6 +212,19 @@ export function useNote() {
 
   function create(title: string, content: string, tags: string[] = []): StickyNote {
     const now = new Date().toISOString()
+
+    // ---- 自动推断 roomId：从当前路由拿（零调用方改动）----
+    // 只在 Vue 组件上下文里有效（useRoute 需要 active instance）
+    let roomId: string | undefined
+    if (getCurrentInstance()) {
+      try {
+        const room = getRoomByPath(useRoute().path)
+        if (room) roomId = room.id
+      } catch {
+        // ignore
+      }
+    }
+
     const note: Note = {
       id: `note_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       title: title.trim(),
@@ -216,6 +232,7 @@ export function useNote() {
       tags,
       createdAt: now,
       updatedAt: now,
+      roomId,
     }
 
     // 随机位置
@@ -241,6 +258,9 @@ export function useNote() {
 
     stickyNotes.value.push(sticky)
     saveStickyState()
+
+    // ---- 房间状态引擎：更新 lastNoteAt ----
+    if (roomId) touchRoomNote(roomId, new Date(now))
 
     return sticky
   }

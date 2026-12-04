@@ -22,6 +22,8 @@ export function useDailyAnchorJournal(
   const selectedJournalAnchorId = ref<string | null>(null)
   const journalDraft = ref('')
   const journalSavedHint = ref('')
+  /** G1：手札关联地点 id（地图室地点），空串代表不关联；默认关零行为变化 */
+  const journalLocationId = ref('')
 
   const activeJournalAnchorText = computed(() => {
     if (!selectedJournalAnchorId.value) return ''
@@ -43,21 +45,26 @@ export function useDailyAnchorJournal(
     selectedJournalAnchorId.value = anchorId
     const existing = journals.value.find(j => j.anchorId === anchorId)
     journalDraft.value = existing ? existing.content : ''
+    journalLocationId.value = existing?.locationId ?? ''
     journalSavedHint.value = ''
   }
 
   function saveJournal() {
     if (!selectedJournalAnchorId.value) return
     const idx = journals.value.findIndex(j => j.anchorId === selectedJournalAnchorId.value)
+    const locationId = journalLocationId.value.trim()
     if (idx >= 0) {
       journals.value[idx]!.content = journalDraft.value
       journals.value[idx]!.updatedAt = new Date().toISOString()
+      if (locationId) journals.value[idx]!.locationId = locationId
+      else delete journals.value[idx]!.locationId
     } else {
       journals.value.push({
         anchorId: selectedJournalAnchorId.value,
         content: journalDraft.value,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
+        ...(locationId ? { locationId } : {}),
       })
     }
     journalStore.save()
@@ -86,6 +93,7 @@ export function useDailyAnchorJournal(
     selectedJournalAnchorId,
     journalDraft,
     journalSavedHint,
+    journalLocationId,
     activeJournalAnchorText,
     relatedAnchorText,
     toggleJournal,

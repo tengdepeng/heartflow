@@ -63,6 +63,46 @@
             <span v-if="currentRoom.hasInteractive" class="meta-tag meta-tag--interactive">可交互</span>
           </div>
         </div>
+
+        <!-- 房间活动足迹（消费 engine/room-state + dashboard） -->
+        <div v-if="roomsCard.totalTrackedRooms > 0" class="room-activity" aria-label="你的房间足迹">
+          <div class="ra-header">
+            <span class="ra-title">你的足迹</span>
+            <span class="ra-sub">已踏足 {{ roomsCard.totalTrackedRooms }} 处</span>
+          </div>
+
+          <div class="ra-section">
+            <span class="ra-section-label">最近</span>
+            <div class="ra-list">
+              <router-link
+                v-for="item in roomsCard.recent.slice(0, 3)"
+                :key="'r-' + item.roomId"
+                :to="`/${item.roomId}`"
+                class="ra-item"
+              >
+                <span class="ra-item-icon">{{ item.roomIcon }}</span>
+                <span class="ra-item-name">{{ item.roomName }}</span>
+                <span v-if="item.consecutiveDaysStreak >= 2" class="ra-item-streak">🔥{{ item.consecutiveDaysStreak }}</span>
+              </router-link>
+            </div>
+          </div>
+
+          <div class="ra-section">
+            <span class="ra-section-label">常去</span>
+            <div class="ra-list">
+              <router-link
+                v-for="item in roomsCard.active.slice(0, 3)"
+                :key="'a-' + item.roomId"
+                :to="`/${item.roomId}`"
+                class="ra-item"
+              >
+                <span class="ra-item-icon">{{ item.roomIcon }}</span>
+                <span class="ra-item-name">{{ item.roomName }}</span>
+                <span class="ra-item-count">{{ item.visitCount }}次</span>
+              </router-link>
+            </div>
+          </div>
+        </div>
       </div>
     </Transition>
   </div>
@@ -70,10 +110,11 @@
 
 <script setup lang="ts">
 import RoomGlyph from '../../components/RoomGlyph.vue'
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 import { HOME_ROOMS, DEFAULT_HOME_ROOM, getHomeRoom } from './rooms'
 import type { HomeRoom } from './rooms'
 import { useRoomActivity } from './useRoomActivity'
+import { getHomeDashboard } from '../../engine/dashboard'
 
 const props = withDefaults(defineProps<{
   activeRoomId?: string
@@ -92,13 +133,16 @@ const rooms = HOME_ROOMS
 
 const { roomNotesToday, todayFocusCount } = useRoomActivity()
 
-const activeRoomId = ref(props.activeRoomId)
+const activeRoomId = computed(() => props.activeRoomId)
 const currentRoom = computed<HomeRoom>(() => {
   return getHomeRoom(activeRoomId.value) ?? DEFAULT_HOME_ROOM
 })
 
+// 消费 engine/room-state 聚合后的房间活动数据
+// 用 computed 每次重取（dashboard 内部有 cache，room-states 变化时 invalidate）
+const roomsCard = computed(() => getHomeDashboard(true).rooms)
+
 function selectRoom(id: string) {
-  activeRoomId.value = id
   emit('update:active-room-id', id)
 }
 </script>
@@ -419,6 +463,102 @@ function selectRoom(id: string) {
   text-align: center;
   box-shadow: 0 0 8px color-mix(in srgb, var(--room-color, #d4a574) 40%, transparent);
 }
+/* ---- R7：房间足迹活动面板 ---- */
+.room-activity {
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  background: var(--hf-overlay-white-1);
+  border: 1px solid var(--bg-surface);
+}
+
+.ra-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--hf-s-sm);
+}
+
+.ra-title {
+  font-size: var(--hf-f-xs);
+  font-weight: var(--hf-fw-medium);
+  color: var(--text-primary, #e8e0d8);
+  letter-spacing: 1px;
+}
+
+.ra-sub {
+  font-size: var(--hf-f-micro);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
+  letter-spacing: 0.5px;
+}
+
+.ra-section {
+  margin-bottom: var(--hf-s-sm);
+}
+
+.ra-section:last-child {
+  margin-bottom: 0;
+}
+
+.ra-section-label {
+  display: block;
+  font-size: var(--hf-f-micro);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.36));
+  letter-spacing: 1px;
+  margin-bottom: var(--hf-s-xs);
+  text-transform: uppercase;
+}
+
+.ra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ra-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  text-decoration: none;
+  font-family: inherit;
+  transition: background var(--hf-motion-sm) var(--hf-ease-base);
+}
+
+.ra-item:hover {
+  background: var(--hf-overlay-white-2);
+}
+
+.ra-item-icon {
+  font-size: var(--hf-f-sm);
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.ra-item-name {
+  flex: 1;
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  letter-spacing: 0.5px;
+}
+
+.ra-item:hover .ra-item-name {
+  color: var(--text-primary, #e8e0d8);
+}
+
+.ra-item-streak {
+  font-size: var(--hf-f-micro);
+  color: rgba(255, 160, 80, 0.85);
+  letter-spacing: 0.5px;
+}
+
+.ra-item-count {
+  font-size: var(--hf-f-micro);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
+  letter-spacing: 0.5px;
+}
+
 .room-card:focus-visible {
   outline: 2px solid rgba(124, 108, 240, 0.6);
   outline-offset: 2px;

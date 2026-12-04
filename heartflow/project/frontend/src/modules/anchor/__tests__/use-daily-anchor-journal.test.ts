@@ -123,6 +123,39 @@ describe('useDailyAnchorJournal', () => {
     expect(ctx.api.relatedAnchorText.value).toBe('')
   })
 
+  it('G1：默认无地点关联，toggleJournal 载入已有关联地点，空串代表不关联', () => {
+    const ctx = setup([{
+      anchorId: 'a1', content: '旧手札', createdAt: '2026-11-29T00:00:00.000Z', updatedAt: '2026-11-29T00:00:00.000Z',
+      locationId: 'p1',
+    }])
+    expect(ctx.api.journalLocationId.value).toBe('')
+    ctx.api.toggleJournal('a1')
+    expect(ctx.api.journalLocationId.value).toBe('p1')
+    ctx.api.toggleJournal('a2')
+    expect(ctx.api.journalLocationId.value).toBe('')
+  })
+
+  it('G1：saveJournal 写入 locationId；清空后从既有条目删除该字段', () => {
+    const ctx = setup()
+    ctx.api.toggleJournal('a2')
+    ctx.api.journalDraft.value = '在北京'
+    ctx.api.journalLocationId.value = 'p-beijing'
+    ctx.api.saveJournal()
+    expect(ctx.api.journals.value[0]!.locationId).toBe('p-beijing')
+
+    ctx.api.journalLocationId.value = ''
+    ctx.api.saveJournal()
+    expect(ctx.api.journals.value[0]!.locationId).toBeUndefined()
+  })
+
+  it('G1：位置 id 去空格，纯空格视为不关联', () => {
+    const ctx = setup()
+    ctx.api.toggleJournal('a1')
+    ctx.api.journalLocationId.value = '   '
+    ctx.api.saveJournal()
+    expect(ctx.api.journals.value[0]!.locationId).toBeUndefined()
+  })
+
   it('onSendPhotoToJournal 命中当日锚点时写入 photoRef，未命中时静默跳过', () => {
     const ctx = setup()
     ctx.api.onSendPhotoToJournal({ date: '2026-11-29', index: 2 })

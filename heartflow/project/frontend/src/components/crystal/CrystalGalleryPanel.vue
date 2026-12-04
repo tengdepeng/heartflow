@@ -30,6 +30,7 @@
             <span class="cry-gem-meta">强度 {{ Math.round(c.intensity * 100) }}% · {{ fmtDate(c.createdAt) }}</span>
             <span v-if="c.tags.length" class="cry-gem-tags">{{ c.tags.slice(0, 3).join(' · ') }}</span>
             <span v-if="c.insight" class="cry-gem-insight">{{ c.insight }}</span>
+            <router-link class="cry-gem-timeline" :to="{ path: '/timeline', query: { date: localDay(c.createdAt) } }" :title="`在时间线查看 ${localDay(c.createdAt)}`">在时间线看这天 →</router-link>
           </div>
           <button class="cry-btn danger" @click="removeCrystal(c.id)" aria-label="删除这颗结晶">×</button>
         </div>
@@ -78,6 +79,10 @@ function shapeIcon(shape: CrystalShape): string {
 function fmtDate(iso: string): string {
   const d = new Date(iso)
   return `${d.getMonth() + 1}/${d.getDate()}`
+}
+/** 本地日历日键，与时间线的 ?date= 定位同一口径（createdAt 是 UTC ISO） */
+function localDay(iso: string): string {
+  return getLocalDateKey(new Date(iso))
 }
 
 function removeCrystal(id: string) {
@@ -230,6 +235,16 @@ onMounted(load)
 .cry-gem-tags {
   font-size: var(--hf-f-micro);
   color: var(--text-medium);
+}
+
+.cry-gem-timeline {
+  font-size: var(--hf-f-micro);
+  color: var(--accent-text);
+  text-decoration: none;
+  align-self: flex-start;
+}
+.cry-gem-timeline:hover {
+  text-decoration: underline;
 }
 
 .cry-gem-insight {

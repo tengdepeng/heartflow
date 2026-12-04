@@ -3,14 +3,16 @@
 // 供画布便签（CanvasNotes / NoteLayer）与幕僚阁（AdvisorHub）共享同一份编辑态，
 // 避免重复挂载 NoteEditor 或状态分裂。笔记「入口」统一收口到幕僚阁，
 // 原独立浮动 FAB（接线孤儿）已删除。
+// openEdit 接受 Note 或 StickyNote（StickyNote extends Note），NoteEditor 只消费 base 字段。
 // ============================================================
 
 import { ref } from 'vue'
+import type { Note } from '../../types'
 import type { StickyNote } from './types'
 import { getNoteStore } from './index'
 
 const editorVisible = ref(false)
-const editingNote = ref<StickyNote | null>(null)
+const editingNote = ref<Note | null>(null)
 const noteStore = getNoteStore()
 
 function openCreate() {
@@ -18,7 +20,8 @@ function openCreate() {
   editorVisible.value = true
 }
 
-function openEdit(note: StickyNote) {
+/** 打开已有笔记（接受 Note 或 StickyNote，NoteEditor 只消费 base 字段） */
+function openEdit(note: Note | StickyNote) {
   editingNote.value = note
   editorVisible.value = true
 }

@@ -34,7 +34,17 @@ async function mountPanel(crystals: any[] = []) {
   core.invalidateCache()
   flushHF = core.flushStorage
   const mod = await import('../CrystalGalleryPanel.vue')
-  const wrapper = mount(mod.default)
+  const wrapper = mount(mod.default, {
+    global: {
+      stubs: {
+        'router-link': {
+          name: 'RouterLinkStub',
+          props: ['to'],
+          template: '<a class="router-link-stub" :href="`${to.path}?date=${to.query.date}`"><slot/></a>',
+        },
+      },
+    },
+  })
   await wrapper.vm.$nextTick()
   return wrapper
 }
@@ -87,6 +97,17 @@ describe('CrystalGalleryPanel 结晶画廊', () => {
     await wrapper.vm.$nextTick()
     expect((await storedCrystals()).length).toBe(0)
     expect(wrapper.text()).toContain('尚无结晶')
+  })
+
+  it('结晶卡带「在时间线看这天」链接，指向本地日历日（跨房联动）', async () => {
+    // createdAt 为 UTC，本地东八区应归到 08-26（16:30Z + 8h）
+    process.env.TZ = 'Asia/Shanghai'
+    const c = crystal({ id: 'c_link', createdAt: '2026-08-25T16:30:00.000Z' })
+    const wrapper = await mountPanel([c])
+    const link = wrapper.find('.cry-gem-timeline')
+    expect(link.exists()).toBe(true)
+    expect(link.text()).toContain('在时间线看这天')
+    expect(link.attributes('href')).toBe('/timeline?date=2026-08-26')
   })
 
   it('今日结晶按本地日历日统计（东八区跨 UTC 日界）', async () => {
