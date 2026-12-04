@@ -19,6 +19,7 @@
       title="结晶阁"
       kicker="Crystal Pavilion"
       subtitle="时间结晶 · 心流的凝固与珍藏"
+      size="hero"
       data-enter
     >
 

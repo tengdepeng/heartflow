@@ -8,6 +8,13 @@ import { ref, computed } from 'vue'
 import { invalidateCache } from '../../engine/storage/core'
 import { storage } from '../../engine/storage'
 
+const { mockSetFourDiagnosisFocus } = vi.hoisted(() => ({
+  mockSetFourDiagnosisFocus: vi.fn(),
+}))
+vi.mock('../../composables/useFourDiagnosis', () => ({
+  setFourDiagnosisFocus: mockSetFourDiagnosisFocus,
+}))
+
 interface BodyLog { id: string; type: string; value: Record<string, any>; at: string }
 
 const mockLogs: BodyLog[] = [
@@ -168,6 +175,7 @@ async function getWrapper() {
         HealthGoalsPanel: true,
         HealthRemindersPanel: true,
         HealthReportPanel: { template: '<div class="hrp-stub" />' },
+        'router-link': true,
       },
     },
   })
@@ -208,6 +216,7 @@ describe('BodyGreenhouse 视图', () => {
     // 默认设为健康状态（联动卡片隐藏）
     mockDashboard.value = { overallScore: 85, achievementRate: 1, greenhouseHealth: 80, streak: 5, activeGoals: [{}] }
     mockRouter.push.mockClear()
+    mockSetFourDiagnosisFocus.mockClear()
   })
 
   // ---- 渲染 ----
@@ -217,11 +226,21 @@ describe('BodyGreenhouse 视图', () => {
     expect(wrapper.text()).toContain('身体温室')
   })
 
-  it('提供「藏象阁」父房内链按钮', async () => {
+  it('提供「藏象阁·四诊」父房内链按钮', async () => {
     const wrapper = await getWrapper()
-    const btn = wrapper.findAll('button').find(b => b.text() === '藏象阁')
+    const btn = wrapper.findAll('button').find(b => b.text() === '藏象阁·四诊')
     expect(btn).toBeTruthy()
     expect(btn!.attributes('type')).toBe('button')
+    expect(btn!.classes()).toContain('bh-btn-primary')
+  })
+
+  it('点击先设四诊跳转意图，再经既有 navigateToRoom 进入藏象阁', async () => {
+    mockSetFourDiagnosisFocus.mockClear()
+    const wrapper = await getWrapper()
+    const btn = wrapper.findAll('button').find(b => b.text() === '藏象阁·四诊')
+    await btn!.trigger('click')
+    expect(mockSetFourDiagnosisFocus).toHaveBeenCalledTimes(1)
+    expect(mockRouter.push).toHaveBeenCalledWith('/body-wisdom')
   })
 
   it('渲染统计概览', async () => {

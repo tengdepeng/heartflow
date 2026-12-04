@@ -4,11 +4,12 @@
     <RoomLayout
       title="身体温室"
       kicker="身体也是需要被照顾的温室"
+      size="hero"
       data-enter
     >
       <!-- 藏象阁（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="bh-btn" @click="navigateToRoom('body-wisdom')">藏象阁</button>
+        <button type="button" class="bh-btn bh-btn-primary" @click="enterFourDiagnosis">藏象阁·四诊</button>
       </template>
       <template #meta>
     <!-- 统计概览行 -->
@@ -465,7 +466,9 @@ import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
 import HealthReportPanel from '../components/HealthReportPanel.vue'
 import WellnessPlanPanel from '../components/WellnessPlanPanel.vue'
 import { usePerceptionStore } from '../stores/perception'
-import { navigateToRoom } from '../composables/useRoomNavigation'
+import { setFourDiagnosisFocus } from '../composables/useFourDiagnosis'
+import { useRouter } from 'vue-router'
+import { getRoom } from '../engine/room-graph'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 
@@ -477,7 +480,34 @@ const {
   showBodyEmotionLink,
   goEmotionGarden: _goEmotionGarden,
 } = useBgDashboard(healthDashboard)
-function goEmotionGarden() { _goEmotionGarden(navigateToRoom) }
+/**
+ * 既有「去情绪花房」互指卡片：原把裸函数 navigateToRoom 交给 _goEmotionGarden，
+ * 与四诊入口同构——事件触发时 useRouter inject 无组件实例 ⇒ undefined.push。
+ * 改为传入「用 setup 期捕获的 router」的等价导航闭包；目的地仍由 _goEmotionGarden
+ * 决定（'garden'），不改既有 dashboard 逻辑。既有同类 bug 顺手修。
+ */
+function goEmotionGarden() {
+  _goEmotionGarden((roomId) => {
+    void router.push(getRoom(roomId)?.path ?? `/${roomId}`)
+  })
+}
+
+/**
+ * 藏象阁·四诊直达入口：先设一次性跳转意图（BodyWisdom onMounted 消费后定位四诊 tab），
+ * 再导航到藏象阁；零网络请求、不改隐藏房状态。
+ *
+ * ★ 必须在此处 setup 上下文里预先取 router：模板绑定的是函数引用
+ *   （onClick: $setup.enterFourDiagnosis，无 withCtx 包装），事件触发时
+ *   currentInstance 为 null。若在回调里调 navigateToRoom（其内部 useRouter()
+ *   依赖调用时 inject），会拿到 undefined → `undefined.push` 真机崩溃。
+ *   故直接用 setup 期捕获的 router 实例，与 navigateToRoom 的签名/行为互不影响。
+ */
+const router = useRouter()
+
+function enterFourDiagnosis(): void {
+  setFourDiagnosisFocus()
+  void router.push(getRoom('body-wisdom')?.path ?? '/body-wisdom')
+}
 
 const health = useHealth()
 const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl } = health
@@ -660,6 +690,15 @@ const { recentLogs } = useBgRecentLogs(logs, searchQuery, filterType)
 .bh-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
   border-color: rgba(var(--accent-rgb), 0.85);
+}
+/* 藏象阁·四诊：父房显式入口，强化可见性（不改变导航行为/隐藏房状态） */
+.bh-btn-primary {
+  border-color: rgba(var(--accent-rgb), 0.75);
+  background: rgba(var(--accent-rgb), 0.22);
+  font-weight: 600;
+}
+.bh-btn-primary:hover {
+  background: rgba(var(--accent-rgb), 0.32);
 }
 .bh-btn-ghost {
   border-color: var(--amber-border);

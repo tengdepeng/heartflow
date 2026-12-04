@@ -1,7 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance asm">
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="众生象" kicker="众生皆我 · 我皆众生" align="center" data-enter>
+    <RoomLayout title="众生象" kicker="众生皆我 · 我皆众生" align="center" size="hero" data-enter>
       <template #actions>
         <button type="button" data-test="link-word-mirror" @click="navigateToRoom('word-mirror')">→ 字镜阁</button>
       </template>

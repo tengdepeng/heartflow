@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance mv">
-    <RoomLayout title="动律之间" kicker="动律之间，记录每一次身体的律动" data-enter>
+    <RoomLayout title="动律之间" kicker="动律之间，记录每一次身体的律动" size="hero" data-enter>
 
     <!-- 运动轨迹图 -->
     <section data-enter class="mv-trajectory-section">

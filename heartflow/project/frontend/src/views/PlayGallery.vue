@@ -62,7 +62,7 @@
       </div>
     </div>
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="逸趣阁" kicker="让喜欢的游戏与藏品有一个落脚的地方" align="center" data-enter>
+    <RoomLayout title="逸趣阁" kicker="让喜欢的游戏与藏品有一个落脚的地方" align="center" size="hero" data-enter>
       <template #meta>
         <div class="header-cards">
           <div class="header-card">

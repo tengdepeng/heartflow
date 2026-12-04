@@ -90,7 +90,7 @@
       />
     </div>
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" data-enter>
+    <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" size="hero" data-enter>
     <!-- 定音四幕入口：四幕页此前只有路由无入口，挂到房间头 actions 使其可点可达 -->
     <template #actions>
       <button

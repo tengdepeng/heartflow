@@ -5,7 +5,7 @@
       <div class="mr-glow-right" />
     </div>
 
-    <RoomLayout title="地图室" kicker="你的足迹 · 所有去过的地方" data-enter>
+    <RoomLayout title="地图室" kicker="你的足迹 · 所有去过的地方" size="hero" data-enter>
       <template #meta>
         <div class="mr-overview">
           <article class="ov-card">
@@ -108,6 +108,14 @@
             <button class="mr-del" @click.stop="removePlace(p.id)">×</button>
           </div>
           <div v-if="p._expanded && editingId !== p.id && p.note" class="place-detail"><p>{{ p.note }}</p></div>
+          <div v-if="p._expanded && editingId !== p.id && journalsAt(p.id).length" class="place-journals">
+            <div class="pj-title">此地的手札 · {{ journalsAt(p.id).length }}</div>
+            <button v-for="j in journalsAt(p.id)" :key="j.anchorId" type="button" class="pj-item" @click.stop="goJournal(j.anchorId)">
+              <span class="pj-date">{{ journalDateKey(j.createdAt) }}</span>
+              <span class="pj-excerpt">{{ (j.content || '（空手札）').slice(0, 40) }}</span>
+              <span class="pj-go">→</span>
+            </button>
+          </div>
           <div v-if="p._expanded && editingId === p.id" class="edit-form" @click.stop>
             <input v-model="editForm.name" placeholder="编辑名称" class="mr-input" />
             <input v-model="editForm.city" placeholder="编辑城市" class="mr-input" list="cityList" />
@@ -204,6 +212,8 @@ import RoomLayout from '../components/RoomLayout.vue'
 import { useMap } from '../modules/map'
 import type { Place } from '../modules/map'
 import { useFootprint } from '../modules/footprint'
+import { useAnchorJournals, journalDateKey } from '../modules/anchor/anchor-journals'
+import type { AnchorJournal } from '../modules/anchor/anchor-journals'
 import FootprintPanel from '../components/FootprintPanel.vue'
 import JourneyArchivePanel from '../components/JourneyArchivePanel.vue'
 import ObservingPanel from '../components/ObservingPanel.vue'
@@ -218,6 +228,14 @@ const router = useRouter()
 function goRoom(path: string) { router.push(path) }
 const { places, lifeNodes, load, save, loadNodes, saveNodes } = useMap()
 const { records } = useFootprint()
+// G1：地图 × 手札联动——按地点聚合关联手札
+const anchorJournals = useAnchorJournals()
+function journalsAt(placeId: string): AnchorJournal[] {
+  return anchorJournals.items.value.filter(j => j.locationId === placeId)
+}
+function goJournal(anchorId: string) {
+  router.push({ path: '/anchor', query: { journal: anchorId } })
+}
 
 // 内置城市经纬度（完全本地，无任何外部请求 / 瓦片 / SDK）
 const CITY_COORDS: Record<string, { lng: number; lat: number }> = {
@@ -410,6 +428,7 @@ function fmt(iso: string) {
 onMounted(() => {
   load()
   loadNodes()
+  anchorJournals.load()
   // R5: 进入地图室时激活 AR 悬浮标注球（透明 80x80 小窗悬浮 + 点击穿透）
   void showARBubble()
 })
@@ -713,6 +732,54 @@ onBeforeUnmount(() => {
   line-height: 1.5;
   color: rgba(var(--text-primary-rgb), 0.45);
   margin: 0;
+}
+
+/* ---- G1：此地的手札 ---- */
+.place-journals {
+  margin-top: var(--hf-s-sm);
+  padding-left: var(--hf-s-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+}
+.pj-title {
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text);
+  margin-bottom: var(--hf-s-xxs);
+}
+.pj-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  width: 100%;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-primary);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pj-item:hover {
+  border-color: rgba(var(--accent-rgb), 0.35);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+.pj-date {
+  color: var(--text-faint);
+  flex: 0 0 auto;
+}
+.pj-excerpt {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pj-go {
+  color: var(--accent-text);
+  flex: 0 0 auto;
 }
 
 /* ---- 编辑态 ---- */

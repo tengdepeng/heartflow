@@ -89,6 +89,7 @@
     <RoomLayout
       class="garden-room-header"
       data-enter
+      size="hero"
       :ornament="false"
       subtitle="每一种情绪都先有位置，再谈理解。你不需要解释自己为什么这样，只需要把这一朵花放下。"
     >

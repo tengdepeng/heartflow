@@ -6,6 +6,27 @@ import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
 
+// RoomLayout 引入 useRoomNavigation 后必须补路由/导航 mock，否则挂载即崩。
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual<typeof import('vue-router')>('vue-router')
+  return {
+    ...actual,
+    useRoute: () => ({ query: {}, params: {}, path: '/body-wisdom' }),
+    useRouter: () => ({ push: vi.fn() }),
+    RouterLink: { template: '<a><slot /></a>' },
+  }
+})
+
+vi.mock('../../composables/useRoomNavigation', () => ({
+  useRoomNavigation: () => ({
+    currentRoomId: ref('body-wisdom'),
+    adjacentRooms: ref([]),
+    mainPath: ref([]),
+    previousOnMainPath: ref(null),
+    nextOnMainPath: ref(null),
+  }),
+}))
+
 // ---- 模拟 health store ----
 const mockBodyLogs = ref<any[]>([])
 const mockMeridianLogs = ref<any[]>([])
@@ -45,8 +66,8 @@ vi.mock('../../stores/health', () => ({
 }))
 
 // ---- 模拟 pinia storeToRefs ----
-vi.mock('pinia', () => {
-  const actual = vi.importActual('pinia')
+vi.mock('pinia', async () => {
+  const actual = await vi.importActual<typeof import('pinia')>('pinia')
   return {
     ...actual,
     storeToRefs: (store: any) => {
@@ -80,6 +101,9 @@ vi.mock('../../engine/storage', () => ({
       worklog: { overtimeRate: 1.5, nightRate: 1.3, defaultStart: '09:00', defaultEnd: '18:00', trendDays: 30, trendMonths: 6, recentShiftLimit: 15 },
     }),
     setConfig: vi.fn(),
+    // useFourDiagnosis → useConstitutionStore 顶层加载需要这两个方法
+    getConstitution: () => null,
+    setConstitution: vi.fn(),
   },
 }))
 
@@ -90,6 +114,7 @@ async function getWrapper() {
       stubs: {
         Teleport: true,
         Transition: true,
+        'router-link': true,
       },
     },
   })
@@ -121,13 +146,30 @@ describe('BodyWisdom 藏象阁', () => {
     expect(wrapper.text()).toContain('阅读记录')
   })
 
-  it('显示三个标签页', async () => {
+  it('显示四个标签页（含新增「四诊合参」）', async () => {
     const wrapper = await getWrapper()
     const tabs = wrapper.findAll('.bw-tab')
-    expect(tabs.length).toBe(3)
+    expect(tabs.length).toBe(4)
     expect(tabs[0].text()).toContain('身体层')
     expect(tabs[1].text()).toContain('感知层')
     expect(tabs[2].text()).toContain('护持层')
+    expect(tabs[3].text()).toContain('四诊合参')
+  })
+
+  it('既有三个标签页行为不变，四诊合参挂载统一面板', async () => {
+    const wrapper = await getWrapper()
+    const tabs = wrapper.findAll('.bw-tab')
+    await tabs[1].trigger('click')
+    expect(wrapper.text()).toContain('问境角落')
+    await tabs[2].trigger('click')
+    expect(wrapper.text()).toContain('藏经角落')
+    expect(wrapper.find('.fdp').exists()).toBe(false)
+    await tabs[3].trigger('click')
+    expect(wrapper.find('.fdp').exists()).toBe(true)
+    expect(wrapper.text()).toContain('四诊记录')
+    expect(wrapper.text()).toContain('历史回溯')
+    expect(wrapper.text()).toContain('十二时辰养生')
+    expect(wrapper.text()).toContain('本提示由本地规则生成')
   })
 
   it('默认显示身体层标签', async () => {

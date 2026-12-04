@@ -5,6 +5,7 @@
       title="数据档案馆"
       kicker="ARCHIVE"
       subtitle="这里存放着你在这个世界留下的所有痕迹"
+      size="hero"
       data-enter
     >
       <template #actions>

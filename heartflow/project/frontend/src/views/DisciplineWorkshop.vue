@@ -1,7 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance dw">
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="自律工坊" kicker="习惯养成 · 挑战自我 · 成就收集" align="center" data-enter>
+    <RoomLayout title="自律工坊" kicker="习惯养成 · 挑战自我 · 成就收集" align="center" size="hero" data-enter>
 
     <!-- 概览卡片 -->
     <div data-enter class="overview-cards">

@@ -28,6 +28,7 @@
       <button :class="['bw-tab',{active:tab==='body'}]" @click="tab='body'">身体层</button>
       <button :class="['bw-tab',{active:tab==='sense'}]" @click="tab='sense'">感知层</button>
       <button :class="['bw-tab',{active:tab==='sutra'}]" @click="tab='sutra'">护持层</button>
+      <button :class="['bw-tab',{active:tab==='four-diagnosis'}]" @click="tab='four-diagnosis'">四诊合参</button>
     </div>
 
     <!-- ===== 身体层 ===== -->
@@ -186,6 +187,11 @@
       <SutraAnnotationPanel />
     </div>
 
+    <!-- ===== 四诊合参（统一入口：四诊记录 + 体质记录 + 十二时辰养生 + 历史回溯） ===== -->
+    <div data-enter v-if="tab==='four-diagnosis'">
+      <FourDiagnosisPanel />
+    </div>
+
     <!-- ===== 笔记弹窗 ===== -->
     <div data-enter v-if="noteTarget" class="bw-note-overlay" @click.self="closeNote">
       <div class="bw-note-dialog">
@@ -203,7 +209,7 @@
 
 <script setup lang="ts">
 import RoomLayout from '../components/RoomLayout.vue'
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useHealth } from '../resonance/bridges/health'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { derivePassiveHealthImagery } from '../modules/body-wisdom/passive-health-imagery'
@@ -223,6 +229,8 @@ import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
 import { MERIDIAN_HOURS } from '../modules/body-wisdom'
 import type { MeridianRecord, MoodRecord } from '../modules/body-wisdom'
 import { getLocalDateKey } from '../utils/time'
+import FourDiagnosisPanel from '../components/FourDiagnosisPanel.vue'
+import { consumeFourDiagnosisFocus } from '../composables/useFourDiagnosis'
 
 const health = useHealth()
 const { meridianLogs, wisdomLogs, readingLogs, bodyNotes, senseNotes, sutraNotes } = health
@@ -409,6 +417,12 @@ function saveExcerpt() {
 function sutraReadCount(s:string):number {
   return readingLogs.value.filter(l=>l.sutraName===s).length
 }
+
+// 身体温室「藏象阁·四诊」入口设置的一次性意图：进入即定位四诊合参 tab。
+// 纯内存消费，不改 navigateToRoom 行为、不改隐藏房状态、不落盘。
+onMounted(() => {
+  if (consumeFourDiagnosisFocus()) tab.value = 'four-diagnosis'
+})
 
 onUnmounted(()=>{
   if (timerInterval) clearInterval(timerInterval)

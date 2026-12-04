@@ -6,7 +6,7 @@
       <div class="rh-glow-right" />
     </div>
 
-    <RoomLayout title="羁绊之厅" subtitle="记录你生命中重要的人" data-enter>
+    <RoomLayout title="羁绊之厅" subtitle="记录你生命中重要的人" size="hero" data-enter>
       <template #meta>
         <div class="overview-row" v-if="rel.persons.value.length > 0">
           <div class="overview-card">

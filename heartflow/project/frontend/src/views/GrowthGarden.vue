@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance gw">
-    <RoomLayout title="成长庭院" kicker="播下种子，培育习惯，收获成长" data-enter>
+    <RoomLayout title="成长庭院" kicker="播下种子，培育习惯，收获成长" size="hero" data-enter>
       <!-- 蜕变回廊（隐藏房间父房内链） -->
       <template #actions>
         <button type="button" class="gw-btn" @click="navigateToRoom('transform-gallery')">蜕变回廊</button>

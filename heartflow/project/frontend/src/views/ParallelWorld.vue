@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance pw">
-    <RoomLayout title="平行世界" kicker="平行世界中的你，也在闪闪发光" data-enter>
+    <RoomLayout title="平行世界" kicker="平行世界中的你，也在闪闪发光" size="hero" data-enter>
       <template #meta>
         <div class="pw-overview">
           <div class="pw-overview-card">

@@ -1,7 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance ag">
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="共鸣图谱" kicker="我的记录如何彼此相连" align="center" data-enter>
+    <RoomLayout title="共鸣图谱" kicker="我的记录如何彼此相连" align="center" size="hero" data-enter>
 
     <!-- 概览 -->
     <div data-enter class="ag-overview">

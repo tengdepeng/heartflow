@@ -3,7 +3,7 @@
     <!-- 氛围背景 -->
     <div data-enter class="dfa-atmos" />
 
-    <RoomLayout title="定音锤" subtitle="四幕 · 回响集" data-enter>
+    <RoomLayout title="定音锤" subtitle="四幕 · 回响集" size="hero" data-enter>
       <template #breadcrumb>
         <button class="dingyin-back-btn" @click="goBack">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -578,7 +578,7 @@ onMounted(() => {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-/* W2 E�dingyin-act-summary �� �0.45 �E� � � */
+/* W2 E�dingyin-act-summary �� �0.45 �E� � � */
 [data-bg="light"] .dingyin-act-summary { color: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .dingyin-back-btn,
 [data-bg="light"] .dfa-knock-time { color: rgba(59, 51, 43, 0.9); }

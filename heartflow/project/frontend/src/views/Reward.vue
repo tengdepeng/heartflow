@@ -52,7 +52,7 @@
       <div class="rw-coin rw-c-6"></div>
     </div>
 
-    <RoomLayout title="劳酬" kicker="工作的价值回报" data-enter>
+    <RoomLayout title="劳酬" kicker="工作的价值回报" size="hero" data-enter>
 
     <!-- 光质天平 SVG（含粒子光效） -->
     <section data-enter class="rw-balance">

@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance ee">
-    <RoomLayout title="环境编辑器" kicker="调整全局环境参数" data-enter>
+    <RoomLayout title="环境编辑器" kicker="调整全局环境参数" size="hero" data-enter>
       <div class="ee-form" data-enter>
         <!-- 背景氛围 -->
         <div class="ee-field">

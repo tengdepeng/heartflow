@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance rh">
-    <RoomLayout title="阅览殿" kicker="在书卷中寻找答案" data-enter>
+    <RoomLayout title="阅览殿" kicker="在书卷中寻找答案" size="hero" data-enter>
       <template #meta>
         <div class="overview-cards">
           <div class="overview-card">
@@ -216,7 +216,7 @@
 
     <!-- ========== 书架（接 hall 引擎：增书/改状态/记会话/评分/目标） ========== -->
     <div data-enter v-if="activeTab === 'shelf'" class="rh-panel rh-shelf-panel">
-      <BookShelfPanel @open-reading="openBookForReading" />
+      <UnifiedShelfPanel @open-reading="openBookForReading" />
     </div>
 
     <!-- ========== 藏书阁（书架式文章收藏：文集 / 一文多归属 / 拖拽排序，T05–T07） ========== -->
@@ -368,7 +368,7 @@ import TtsControlPanel from '../components/TtsControlPanel.vue'
 import VoiceLibraryPanel from '../components/VoiceLibraryPanel.vue'
 import MiniPlayerBar from '../components/MiniPlayerBar.vue'
 import ImmersiveReaderPanel from '../components/ImmersiveReaderPanel.vue'
-import BookShelfPanel from '../components/BookShelfPanel.vue'
+import UnifiedShelfPanel from '../components/UnifiedShelfPanel.vue'
 import ReadingInboxPanel from '../components/ReadingInboxPanel.vue'
 import LifeBookPanel from '../components/LifeBookPanel.vue'
 import ReadingMemoPanel from '../components/ReadingMemoPanel.vue'

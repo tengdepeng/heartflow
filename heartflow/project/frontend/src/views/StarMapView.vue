@@ -1,6 +1,6 @@
 <template>
   <div class="star-map-view">
-    <RoomLayout title="知识星图" subtitle="把经略阁的知识节点铺成可旋转的 3D 星云，选中即可在此编辑">
+    <RoomLayout title="知识星图" subtitle="把经略阁的知识节点铺成可旋转的 3D 星云，选中即可在此编辑" size="hero">
       <template #actions>
         <button type="button" class="smv-btn" @click="navigateToRoom('knowledge-graph')">关系图谱</button>
       </template>
@@ -44,6 +44,7 @@
               <button type="button" class="smv-btn smv-btn-danger" data-test="delete-node" @click="askDelete">删除节点</button>
               <button type="button" class="smv-btn" @click="navigateToRoom('knowledge')">在经略阁查看</button>
               <button type="button" class="smv-btn" @click="navigateToRoom('knowledge-graph')">查看关系图谱</button>
+              <button type="button" class="smv-btn" data-test="add-to-board" @click="addToBoard">加入白板</button>
             </div>
 
             <div v-if="confirmDelete" class="smv-confirm" data-test="delete-confirm">
@@ -68,6 +69,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import StarMap3D from '../components/knowledge/StarMap3D.vue'
@@ -81,6 +83,15 @@ import {
   deleteNodeAndRelations,
 } from '../modules/knowledge/knowledge-source'
 import type { KnowledgeNode, KnowledgeRelation, KnowledgeCategory } from '../modules/knowledge/types'
+import { addNodeToFirstBoard } from '../modules/knowledge/knowledge-boards'
+
+const router = useRouter()
+/** G3：把当前选中节点加入第一块白板；无板则到白板页引导建板 */
+function addToBoard() {
+  if (!selected.value) return
+  const boardId = addNodeToFirstBoard(selected.value.id)
+  router.push(boardId ? { path: '/knowledge-boards', query: { board: boardId, card: selected.value.id } } : '/knowledge-boards')
+}
 
 // 真源：useKnowledgeTower 的模块级单例 ref（hf:knowledge），视图不建持久化副本。
 const tower = useKnowledgeTower()

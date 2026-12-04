@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance unfinished">
-    <RoomLayout title="未完成花园" kicker="它们没有结束，只是暂时在这里停一停" data-enter>
+    <RoomLayout title="未完成花园" kicker="它们没有结束，只是暂时在这里停一停" size="hero" data-enter>
       <template #meta>
         <p class="uf-summary">🌫 {{ lightDots.length }} 枚光点漂浮 · 共 {{ items.length }} 件未完成 · ✅ {{ completedItems.length }} 件已完成</p>
 

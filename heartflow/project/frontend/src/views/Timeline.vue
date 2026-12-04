@@ -122,7 +122,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onUnmounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import RoomLayout from '../components/RoomLayout.vue'
 import CalendarView from '../components/CalendarView.vue'
 import StatsPanel from '../components/StatsPanel.vue'
@@ -148,7 +148,7 @@ import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceClass } = useViewEntrance()
 
-const router=useRouter();const dataPort=useDataPort()
+const router=useRouter();const route=useRoute();const dataPort=useDataPort()
 const activeSubTab=ref<string>('river')
 const subTabs=[{id:'river',label:'时间之河',icon:'≋'},{id:'calendar',label:'日历',icon:'📅'},{id:'stats',label:'统计',icon:'📊'},{id:'radar',label:'数据雷达',icon:'📡'},{id:'search',label:'检索',icon:'🔎'},{id:'export',label:'导出',icon:'📤'},{id:'lens',label:'透视',icon:'🔭'},{id:'archive',label:'时光档案',icon:'🗓️'},{id:'records',label:'记录',icon:'📋'},{id:'corridor',label:'时间长廊',icon:'◈'}]
 const activeFilters=ref<RiverItemType[]>(['crystal','note','emotion','session','anchor','body','habit','movement','rest','dialogue','photo'])
@@ -265,6 +265,15 @@ function handleFragmentClick(item:RiverItem){
   else if(item.type==='rest')navigateToRoom('rest')
   else if(item.type==='dialogue')navigateToRoom('word-mirror')
   else if(item.type==='photo')navigateToRoom('anchor')
+}
+
+// 跨房定位：?date=YYYY-MM-DD 跳到指定日并高亮（结晶阁等源房回跳用）。
+// 放在 script 末尾确保 riverFragments/riverDateKeys 等依赖已初始化；
+// 无 query 时零行为变化；日期格式不合法则忽略。
+const focusDate=typeof route.query.date==='string'?route.query.date:''
+if(/^\d{4}-\d{2}-\d{2}$/.test(focusDate)){
+  replayMode.value=true
+  startReplay({date:focusDate,paused:true})
 }
 
 onUnmounted(stopReplay)

@@ -1,6 +1,6 @@
 <template>
   <div class="traditions-view">
-    <RoomLayout title="文明根系" subtitle="把技艺、仪式与民俗沉淀成本地记忆，随实践而生长">
+    <RoomLayout title="文明根系" subtitle="把技艺、仪式与民俗沉淀成本地记忆，随实践而生长" size="hero">
     <!-- 文明根系 -->
     <section class="trad-block">
 

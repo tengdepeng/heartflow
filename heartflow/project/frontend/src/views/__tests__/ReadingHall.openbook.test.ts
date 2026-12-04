@@ -51,6 +51,8 @@ async function getWrapper() {
           template: '<div><i class="stub-room-title">{{ title }}</i><slot name="meta" /><slot /></div>',
         },
         TtsControlPanel: true,
+        // 2026-12-03：书架新增五分区，本用例只验证藏书链路，功能书分区桩化
+        FeatureBookShelf: true,
         ReadingSrsPanel: true,
         ClassicalVerticalPanel: true,
         ReadingHabitsPanel: true,
@@ -82,6 +84,10 @@ describe('ReadingHall · 书架打开阅读（乙-1b）', () => {
     // 2026-12-02：d4b17a11 新增「知识炼化」tab（ReadingHall.vue），书架仍在 index 5。
     expect(tabs.length).toBe(15)
     await tabs[5].trigger('click')
+    await wrapper.vm.$nextTick()
+
+    // 2026-12-03：书架内新增五分区，切到「藏书」再验证原打开阅读链路
+    await wrapper.get('[data-test="shelf-section-books"]').trigger('click')
     await wrapper.vm.$nextTick()
 
     // 已导入正文的书籍出现「打开阅读」按钮

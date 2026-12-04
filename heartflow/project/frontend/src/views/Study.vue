@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance study-room">
-    <RoomLayout title="思绪书房" kicker="把思绪写成书，排在书架上" data-enter>
+    <RoomLayout title="思绪书房" kicker="把思绪写成书，排在书架上" size="hero" data-enter>
       <template #meta>
         <div class="overview-cards">
           <div class="overview-card">

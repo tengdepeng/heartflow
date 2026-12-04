@@ -13,7 +13,7 @@
       <div class="atmos-work-light"></div>
     </div>
 
-    <RoomLayout title="自我奖励" kicker="为自己设一份兑现清单" data-enter>
+    <RoomLayout title="自我奖励" kicker="为自己设一份兑现清单" size="hero" data-enter>
       <template #breadcrumb>
         <nav class="sr-breadcrumb">
           <router-link to="/home-space" class="bc-link">家</router-link>

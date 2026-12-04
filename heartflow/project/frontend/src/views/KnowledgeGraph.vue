@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useKnowledgeBridge } from '../modules/knowledge/knowledge-bridge'
 import type { GraphNode, GraphEdge } from '../modules/knowledge/graph-visualization'
+import { addNodeToFirstBoard } from '../modules/knowledge/knowledge-boards'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 
@@ -38,6 +39,14 @@ const selectedNode = computed(() =>
   bridge.getNodes().find((n) => n.id === (selectedGraphNode.value?.knowledgeId ?? selectedId.value)),
 )
 const neighborCount = computed(() => (selectedId.value ? neighborsOf(selectedId.value).size : 0))
+
+/** G3：把当前选中节点加入第一块白板；无板则到白板页引导建板 */
+function addToBoard() {
+  const id = selectedNode.value?.id
+  if (!id) return
+  const boardId = addNodeToFirstBoard(id)
+  router.push(boardId ? { path: '/knowledge-boards', query: { board: boardId, card: id } } : '/knowledge-boards')
+}
 
 function relayout() {
   const res = bridge.applyLayout()
@@ -156,6 +165,7 @@ const viewBox = computed(() => {
         <div class="kg-detail-actions">
           <button type="button" class="kg-btn" @click="router.push('/knowledge')">在经略阁编辑</button>
           <button type="button" class="kg-btn" @click="router.push('/star-map')">查看知识星图</button>
+          <button type="button" class="kg-btn" data-test="add-to-board" @click="addToBoard">加入白板</button>
         </div>
       </aside>
     </RoomLayout>

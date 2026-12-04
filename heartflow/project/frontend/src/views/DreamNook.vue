@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance dn">
-    <RoomLayout title="梦乡小筑" kicker="记录、整理、回看你的梦境" data-enter>
+    <RoomLayout title="梦乡小筑" kicker="记录、整理、回看你的梦境" size="hero" data-enter>
 
     <transition name="dn-flash">
       <div v-if="flash" class="dn-flash">{{ flash }}</div>

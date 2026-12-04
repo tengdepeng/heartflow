@@ -29,6 +29,7 @@ vi.mock('../../composables/useViewEntrance', () => ({
 // ---- 模拟 vue-router ----
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: vi.fn() }),
+  useRoute: () => ({ query: {} }),
 }))
 
 // ---- 模拟 storage ----

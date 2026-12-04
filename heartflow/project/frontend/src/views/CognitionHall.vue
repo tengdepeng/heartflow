@@ -108,7 +108,7 @@
       </div>
     </div>
 
-    <RoomLayout title="释光阁" kicker="释光 · 素镜 · 回看自我" data-enter>
+    <RoomLayout title="释光阁" kicker="释光 · 素镜 · 回看自我" size="hero" data-enter>
       <template #meta>
         <div class="cog-overview">
           <div class="cog-overview-card">
