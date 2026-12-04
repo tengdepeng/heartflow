@@ -15,7 +15,7 @@
     </div>
 
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标） -->
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       title="结晶阁"
       kicker="Crystal Pavilion"
       subtitle="时间结晶 · 心流的凝固与珍藏"
@@ -54,6 +54,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { useViewEntrance } from '../composables/useViewEntrance'
 import CrystalGalleryPanel from '../components/crystal/CrystalGalleryPanel.vue'
 import CrystalGenePanel from '../components/crystal/CrystalGenePanel.vue'

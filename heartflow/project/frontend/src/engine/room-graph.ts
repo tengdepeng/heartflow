@@ -65,6 +65,11 @@ export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   'data-outflow': 'guard',
   // H 批功能整合：自动化工坊 → workhub；材质工坊 → craft
   'material-workshop': 'craft',
+  // I 批薄房间归并：遗志堂→根脉之庭；结晶阁→成长庭院；自奖→劳酬；数据资产→数据档案馆
+  'will': 'roots',
+  'crystal': 'growth-garden',
+  'self-reward': 'reward',
+  'data-asset': 'archive',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -487,20 +492,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'timeline',
   },
-  'data-asset': {
-    id: 'data-asset',
-    path: '/data-asset',
-    name: '数据资产',
-    icon: '📊',
-    color: '#6b9fc4',
-    group: 'world',
-    domain: 'system',
-    description: '你的每一粒数据，都是资产',
-    adjacentTo: ['archive', 'home-space', 'timeline'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'timeline',
-  },
   // A 批功能整合（2026-12-04）：原 visitor 访客中心 + external 外链房合并为
   // exchange 内外厅——「请人进来」与「把能力接出去」同为内外交流，一房双区。
   // 旧 id 经 ROOM_ID_MIGRATIONS 迁移；旧路由 /visitor /external 保留重定向兼容。
@@ -615,24 +606,10 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'work',
     description: '工作的价值回报',
-    adjacentTo: ['worklog', 'scar', 'goals', 'home-space', 'self-reward'],
+    adjacentTo: ['worklog', 'scar', 'goals', 'home-space'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'worklog',
-  },
-  'self-reward': {
-    id: 'self-reward',
-    path: '/self-reward',
-    name: '自奖',
-    icon: '🎁',
-    color: '#e0a96d',
-    group: 'world',
-    domain: 'inward',
-    description: '自我奖励 · 成就兑现清单',
-    adjacentTo: ['reward', 'worklog', 'craft'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'reward',
   },
   craft: {
     id: 'craft',
@@ -789,34 +766,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
   // 接入层补充：已路由但未注册进房间图的空间 / 时间线变体
   // （让星盘地图 / 搜索 / 最近访问能直达这些空间，并理清 /time-corridor 与 /timeline 的重复命名）
   // ================================================================
-  crystal: {
-    id: 'crystal',
-    path: '/crystal',
-    name: '结晶阁',
-    icon: '💎',
-    color: '#c4a0b8',
-    group: 'world',
-    domain: 'time',
-    description: '时间结晶 · 心流的凝固与珍藏',
-    adjacentTo: ['timeline', 'home-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'timeline',
-  },
-  will: {
-    id: 'will',
-    path: '/will',
-    name: '遗志堂',
-    icon: '🕯️',
-    color: '#b08968',
-    group: 'world',
-    domain: 'outward',
-    description: '传承与告别 · 把珍贵的留给值得的',
-    adjacentTo: ['creation', 'relations', 'home-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'creation',
-  },
   'world-life': {
     id: 'world-life',
     path: '/world-life',

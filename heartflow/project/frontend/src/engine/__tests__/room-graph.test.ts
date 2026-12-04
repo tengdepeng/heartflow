@@ -21,6 +21,7 @@ import {
   registerRoom,
   unregisterRoom,
   getExtraRooms,
+  ROOM_ID_MIGRATIONS,
   type RoomNode,
 } from '../room-graph'
 
@@ -270,10 +271,9 @@ describe('room-graph 房间图引擎', () => {
     }
   })
 
-  it('getBranchRooms 对无分支的房间返回空数组（D 批：dictionary 已收 cognition 分支，改用 knowledge-graph 原父以外的叶子）', () => {
-    // D 批整合：wisdom 并入 dictionary，cognition 的 branchFrom 随之从 wisdom 改指 dictionary，
-    // dictionary 不再是无分支房间；改用无 downstream 分支的叶子房间验证空数组语义。
-    const noBranches = getBranchRooms('crystal')
+  it('getBranchRooms 对无分支的房间返回空数组（I 批：crystal 已并入 growth-garden，改用 roots 叶子）', () => {
+    // I 批整合：crystal 房间节点已删；roots 无 downstream 分支，验证空数组语义。
+    const noBranches = getBranchRooms('roots')
     expect(noBranches).toEqual([])
   })
 
@@ -371,8 +371,8 @@ describe('room-graph 房间图引擎', () => {
       // B 批整合：app-space / decoration-workshop / space-customizer 等 8 工具并为 creation
       'creation',
       // C 批整合：time-corridor / timeline-index / time-capsule 并为 timeline
-      'will',
-      'data-asset',
+      'roots',
+      'reward',
       'exchange',
     ]
     for (const id of newRooms) {
@@ -395,32 +395,15 @@ describe('room-graph 房间图引擎', () => {
       }
     })
 
-    it('结晶阁 crystal 从时间长廊分支且邻接正确', () => {
-      const crystal = getRoom('crystal')
-      expect(crystal).toBeDefined()
-      expect(crystal?.path).toBe('/crystal')
-      expect(crystal?.name).toBe('结晶阁')
-      expect(crystal?.icon).toBe('💎')
-      expect(crystal?.group).toBe('world')
-      expect(crystal?.isMainPath).toBe(false)
-      expect(crystal?.branchFrom).toBe('timeline')
-      expect(crystal?.adjacentTo).toContain('timeline')
-      // C 批整合：time-corridor 并入 timeline，邻接改指 timeline
-      expect(crystal?.adjacentTo).toContain('home-space')
-    })
-
-    it('遗志堂 will 从载体编辑器分支且邻接正确', () => {
-      const will = getRoom('will')
-      expect(will).toBeDefined()
-      expect(will?.path).toBe('/will')
-      expect(will?.name).toBe('遗志堂')
-      expect(will?.icon).toBe('🕯️')
-      expect(will?.group).toBe('world')
-      expect(will?.isMainPath).toBe(false)
-      expect(will?.branchFrom).toBe('creation')
-      expect(will?.adjacentTo).toContain('creation')
-      expect(will?.adjacentTo).toContain('relations')
-      expect(will?.adjacentTo).toContain('home-space')
+    it('I 批薄房间已并入四主锚且保留迁移映射', () => {
+      for (const oldId of ['will', 'crystal', 'self-reward', 'data-asset']) {
+        expect(getRoom(oldId), `${oldId} 不应保留独立房间节点`).toBeUndefined()
+      }
+      expect(ROOM_ID_MIGRATIONS['will']).toBe('roots')
+      expect(ROOM_ID_MIGRATIONS['crystal']).toBe('growth-garden')
+      expect(ROOM_ID_MIGRATIONS['self-reward']).toBe('reward')
+      expect(ROOM_ID_MIGRATIONS['data-asset']).toBe('archive')
+      expect(getAllRooms().length).toBe(51)
     })
 
     it('世界生命 world-life 从家分支且邻接正确', () => {
@@ -435,20 +418,6 @@ describe('room-graph 房间图引擎', () => {
       expect(wl?.adjacentTo).toContain('home-space')
       expect(wl?.adjacentTo).toContain('timeline')
       expect(wl?.adjacentTo).toContain('garden')
-    })
-
-    it('数据资产 data-asset 从时间线分支且邻接正确', () => {
-      const da = getRoom('data-asset')
-      expect(da).toBeDefined()
-      expect(da?.path).toBe('/data-asset')
-      expect(da?.name).toBe('数据资产')
-      expect(da?.icon).toBe('📊')
-      expect(da?.group).toBe('world')
-      expect(da?.isMainPath).toBe(false)
-      expect(da?.branchFrom).toBe('timeline')
-      expect(da?.adjacentTo).toContain('archive')
-      expect(da?.adjacentTo).toContain('home-space')
-      expect(da?.adjacentTo).toContain('timeline')
     })
 
     it('内外厅 exchange 从家分支且邻接正确（A 批 visitor+external 合并）', () => {

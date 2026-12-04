@@ -37,6 +37,7 @@ describe('P24-3 路由配置增强', () => {
       const router = await fresh()
       const routes = router.getRoutes()
       for (const r of routes) {
+        if (r.redirect) continue // 兼容旧 path 的 redirect 不挂房间元数据
         expect(r.meta?.roomId).toBeDefined()
         expect(typeof (r.meta as any).roomId).toBe('string')
         expect(String((r.meta as any).roomId).length).toBeGreaterThan(0)
@@ -47,6 +48,7 @@ describe('P24-3 路由配置增强', () => {
       const router = await fresh()
       const routes = router.getRoutes()
       for (const r of routes) {
+        if (r.redirect) continue // 兼容旧 path 的 redirect 不挂房间元数据
         expect(r.meta?.title).toBeDefined()
         expect(typeof (r.meta as any).title).toBe('string')
         expect(String((r.meta as any).title).length).toBeGreaterThan(0)

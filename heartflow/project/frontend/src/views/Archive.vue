@@ -1,7 +1,22 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance archive">
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标 / 概述） -->
-    <RoomLayout
+    <!-- I 批：数据资产并入数据档案馆，顶部 hub-nav 切内嵌视图 -->
+    <div class="ar-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="ar-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="ar-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="ar-embedded-panel" data-test="embedded-panel">
+      <div class="ar-embedded-bar">
+        <button type="button" class="ar-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回数据档案馆</button>
+        <span class="ar-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
+    <RoomLayout v-else
       title="数据档案馆"
       kicker="ARCHIVE"
       subtitle="这里存放着你在这个世界留下的所有痕迹"
@@ -9,7 +24,7 @@
       data-enter
     >
       <template #actions>
-        <button type="button" data-test="link-data-asset" @click="navigateToRoom('data-asset')">→ 数据资产</button>
+        <button type="button" data-test="link-data-asset" @click="setEmbedded('data-asset')">→ 数据资产</button>
       </template>
       <template #meta>
         <p class="archive-positioning" data-test="positioning">数据档案馆 = 导入导出 / 备份恢复；数据资产 = 资产视图与导出协议。</p>
@@ -96,7 +111,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch, defineAsyncComponent } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { useDataPort } from '../composables/useDataPort'
 import { useDataBackup } from '../composables/useDataBackup'
 import { getImportCountEntries } from '../engine/data-port'
@@ -108,9 +125,31 @@ import DialogueSessionList from '../components/DialogueSessionList.vue'
 import AutoArchivePanel from '../components/AutoArchivePanel.vue'
 import NoteHealthArchivePanel from '../components/NoteHealthArchivePanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
-import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// I 批：原 /data-asset 并入本房间为内嵌视图
+const route = useRoute()
+const router = useRouter()
+const EMBEDDED_KEY = 'hf:archive:active-view'
+const embeddedViews = [
+  { id: 'data-asset', label: '数据资产', icon: '📦', comp: defineAsyncComponent(() => import('./DataAsset.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...(route.query ?? {}) }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query?.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 const dataPort = useDataPort()
 const { backupFormat, restoreFromBackup } = useDataBackup()
 const statsStore = useStatsStore()
@@ -501,4 +540,18 @@ async function handleImportFileChange(event: Event) {
   .stat-count { font-size: var(--hf-f-md); }
   .stat-label { font-size: var(--hf-f-micro); }
 }
+
+
+/* I 批：内嵌视图 hub-nav + embedded-panel */
+.ar-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.ar-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.ar-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.ar-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.ar-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ar-hub-icon { font-size: var(--hf-icon-sm); }
+.ar-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.ar-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.ar-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.ar-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.ar-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>

@@ -1,6 +1,21 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance root">
-    <RoomLayout
+    <!-- I 批：遗志堂并入根脉之庭，顶部 hub-nav 切内嵌视图 -->
+    <div class="rg-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="rg-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="rg-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="rg-embedded-panel" data-test="embedded-panel">
+      <div class="rg-embedded-bar">
+        <button type="button" class="rg-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回根脉之庭</button>
+        <span class="rg-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
+    <RoomLayout v-else
       title="根脉之庭"
       kicker="追溯「我为什么会变成今天这个样子」"
       data-enter
@@ -296,7 +311,9 @@
 <script setup lang="ts">
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, watch, defineAsyncComponent, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useDecayEngine } from '../modules/roots/decay-engine'
 import { computeGardenHealth } from '../modules/roots/root-narrative'
@@ -308,6 +325,29 @@ import RootNarrativeArchivePanel from '../components/RootNarrativeArchivePanel.v
 import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// I 批：原 /will 并入本房间为内嵌视图
+const route = useRoute()
+const router = useRouter()
+const EMBEDDED_KEY = 'hf:roots:active-view'
+const embeddedViews = [
+  { id: 'will', label: '遗志堂', icon: '📜', comp: defineAsyncComponent(() => import('./Will.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...(route.query ?? {}) }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query?.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 const rootGarden = useRootGarden()
 const roots = rootGarden.items
 
@@ -980,4 +1020,18 @@ header {
   .stat-num { font-size: var(--hf-f-lg); }
   .stat-label { font-size: var(--hf-f-micro); }
 }
+
+
+/* I 批：内嵌视图 hub-nav + embedded-panel */
+.rg-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.rg-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.rg-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.rg-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.rg-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rg-hub-icon { font-size: var(--hf-icon-sm); }
+.rg-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.rg-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.rg-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.rg-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.rg-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>

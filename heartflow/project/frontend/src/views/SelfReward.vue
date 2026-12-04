@@ -13,7 +13,7 @@
       <div class="atmos-work-light"></div>
     </div>
 
-    <RoomLayout title="自我奖励" kicker="为自己设一份兑现清单" size="hero" data-enter>
+    <RoomLayout :headless="shellProps.embedded" title="自我奖励" kicker="为自己设一份兑现清单" size="hero" data-enter>
       <template #breadcrumb>
         <nav class="sr-breadcrumb">
           <router-link to="/home-space" class="bc-link">家</router-link>
@@ -182,6 +182,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, computed, onMounted } from 'vue'
 import { useSelfReward, SELF_REWARD_TRIGGER_META } from '../modules/self-reward'
 import RewardLedgerPanel from '../components/RewardLedgerPanel.vue'

@@ -7,7 +7,7 @@
     </div>
 
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标） -->
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       title="遗志堂"
       kicker="Will & Testament Hall"
       subtitle="传承与告别 · 把珍贵的留给值得的"
@@ -33,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import WillHeritagePanel from '../components/will/WillHeritagePanel.vue'

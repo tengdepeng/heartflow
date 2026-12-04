@@ -26,7 +26,7 @@
     </div>
 
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标 / 面包屑） -->
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       :title="roomData?.name ?? '数据资产'"
       :subtitle="roomData?.description ?? ''"
       kicker="你在这座殿堂里留下的每一粒数据，都是资产"
@@ -246,6 +246,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import RoomGlyph from '../components/RoomGlyph.vue'
 import { ref, computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'

@@ -136,12 +136,14 @@ describe('侧栏导航树 · 4 层嵌套还原', () => {
     const tree = buildNavTree('domain')
     // F 批合并后荣休录节点已删；幕僚大厅仍在羁绊之厅下（家子树 3 层）
     expect(depthOf(tree, 'advisors')).toBe(3)
-    // 时间线枢纽 → 更漏 → 劳酬 → 自奖（桶链含组头共 5 层，房间链 4 层）
-    expect(depthOf(tree, 'self-reward')).toBe(5)
+    // I 批整合：自奖已并入劳酬，独立节点从导航树消失
+    expect(depthOf(tree, 'self-reward')).toBe(0)
+    expect(findNode(tree, 'reward')).toBeDefined()
     expect(depthOf(tree, 'craft')).toBe(4) // H 批材质工坊并入匠庐后少一层
     // 经略阁被用户钉到正堂（hall）⇒ 离开家子树归 knowledge 桶，其子仍挂父下
     const knowledge = findNode(tree, 'knowledge')!
-    expect(knowledge.children.map((c) => c.id).sort()).toEqual(['knowledge-graph', 'math-hall'])
+    // D 批 knowledge-graph 已并入经略阁（仅保留迁移与内嵌视图），只剩数学殿堂子节点
+    expect(knowledge.children.map((c) => c.id).sort()).toEqual(['math-hall'])
     expect(depthOf(tree, 'math-hall')).toBe(3) // knowledge 桶头 → 经略阁 → 数学殿堂
   })
 
@@ -177,17 +179,18 @@ describe('侧栏导航树 · 4 层嵌套还原', () => {
     }
     // 用户显式开回 ⇒ 重现（超级自定义优先）
     const rm = useRoomManager()
-    rm.updateRoomConfig('star-map', { visible: true })
-    expect(new Set(flatten(buildNavTree('domain')).map((n) => n.id)).has('star-map')).toBe(true)
+    // star-map 已在 D 批并入 knowledge，改验仍存在的收编房 creation（唯一保留 DEDUPED 节点）
+    rm.updateRoomConfig('creation', { visible: true })
+    expect(new Set(flatten(buildNavTree('domain')).map((n) => n.id)).has('creation')).toBe(true)
   })
 
   it('⑤ 父被隐藏时子级回落桶内 flat（不丢入口）', () => {
     const rm = useRoomManager()
-    rm.updateRoomConfig('carrier-editor', { visible: false }) // 收编 + 用户再隐藏
+    rm.updateRoomConfig('relations', { visible: false }) // 父房隐藏
     const tree = buildNavTree('domain')
-    // 遗志堂（branchFrom=carrier-editor）父不可见 ⇒ 回落 outward 桶 flat
+    // I 批后遗志堂已并入根脉之庭；改验幕僚大厅（branchFrom=relations）父不可见 ⇒ 回落 outward 桶 flat
     const outward = findNode(tree, 'tax-domain-outward')!
-    expect(outward.children.map((c) => c.id)).toContain('will')
+    expect(outward.children.map((c) => c.id)).toContain('advisors')
   })
 
   it('⑥ 分支环防御（插件房理论可能）：不无限递归', () => {

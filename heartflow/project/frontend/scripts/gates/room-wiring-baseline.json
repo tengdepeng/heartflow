@@ -56,6 +56,8 @@
     "Capsule.vue",
     "CarrierEditor.vue",
     "ComponentMarket.vue",
+    "Crystal.vue",
+    "DataAsset.vue",
     "DataOutflowView.vue",
     "DecorationWorkshop.vue",
     "DesktopWidgetView.vue",
@@ -75,6 +77,7 @@
     "RestSleepPanel.vue",
     "RoomManager.vue",
     "SceneEditor.vue",
+    "SelfReward.vue",
     "SpaceCustomizer.vue",
     "StarMapView.vue",
     "StyleMarket.vue",
@@ -84,6 +87,7 @@
     "TransformGallery.vue",
     "Vault.vue",
     "WidgetsManage.vue",
+    "Will.vue",
     "WisdomPavilion.vue"
   ],
   "$viewsNote": {
@@ -124,6 +128,10 @@
     "Vault.vue": "G 批守护室内嵌子页（embedded），旧 /vault redirect 到 /guard?view=vault",
     "Plugins.vue": "G 批守护室内嵌子页（embedded），旧 /plugins redirect 到 /guard?view=plugins",
     "AutomationWorkshop.vue": "H 批工作中心内嵌子页（embedded），旧 /automation redirect 到 /workhub?view=automation",
-    "MaterialWorkshop.vue": "H 批匠庐内嵌子页（embedded），旧 /material-workshop redirect 到 /craft?view=material-workshop"
+    "MaterialWorkshop.vue": "H 批匠庐内嵌子页（embedded），旧 /material-workshop redirect 到 /craft?view=material-workshop",
+    "Crystal.vue": "I 批成长庭院内嵌子页（embedded），旧 /crystal redirect 到 /growth-garden?view=crystal",
+    "DataAsset.vue": "I 批数据档案馆内嵌子页（embedded），旧 /data-asset redirect 到 /archive?view=data-asset",
+    "SelfReward.vue": "I 批劳酬内嵌子页（embedded），旧 /self-reward redirect 到 /reward?view=self-reward",
+    "Will.vue": "I 批根脉之庭内嵌子页（embedded），旧 /will redirect 到 /roots?view=will"
   }
 }

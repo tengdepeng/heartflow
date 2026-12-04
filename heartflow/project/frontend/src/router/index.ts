@@ -62,18 +62,6 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '时间线枢纽' },
   }),
   withRoomMeta({
-    path: '/crystal',
-    name: 'crystal',
-    component: () => import('../views/Crystal.vue'),
-    meta: { title: '结晶阁' },
-  }),
-  withRoomMeta({
-    path: '/will',
-    name: 'will',
-    component: () => import('../views/Will.vue'),
-    meta: { title: '遗志堂' },
-  }),
-  withRoomMeta({
     path: '/world-life',
     name: 'world-life',
     component: () => import('../views/WorldLife.vue'),
@@ -240,12 +228,6 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '数据档案馆' },
   }),
   withRoomMeta({
-    path: '/data-asset',
-    name: 'data-asset',
-    component: () => import('../views/DataAsset.vue'),
-    meta: { title: '数据资产' },
-  }),
-  withRoomMeta({
     path: '/all-selves',
     name: 'all-selves',
     component: () => import('../views/AllSelvesMirror.vue'),
@@ -298,6 +280,11 @@ const routes: RouteRecordRaw[] = [
   // H 批整合（2026-12-04）：自动化工坊 → 工作中心；材质工坊 → 匠庐；旧路由保留重定向直达对应内嵌视图
   { path: '/automation', redirect: { path: '/workhub', query: { view: 'automation' } } },
   { path: '/material-workshop', redirect: { path: '/craft', query: { view: 'material-workshop' } } },
+  // I 批薄房间归并（2026-12-04）：旧路由保留重定向直达对应内嵌视图
+  { path: '/will', redirect: { path: '/roots', query: { view: 'will' } } },
+  { path: '/crystal', redirect: { path: '/growth-garden', query: { view: 'crystal' } } },
+  { path: '/self-reward', redirect: { path: '/reward', query: { view: 'self-reward' } } },
+  { path: '/data-asset', redirect: { path: '/archive', query: { view: 'data-asset' } } },
   // B 批整合（2026-12-04）：style-market → 造物工坊；旧路由保留重定向直达对应 tab
   { path: '/style-market', redirect: { path: '/creation', query: { tab: 'style-market' } } },
   // B 批整合（2026-12-04）：template-market → 造物工坊；旧路由保留重定向直达对应 tab
@@ -317,12 +304,6 @@ const routes: RouteRecordRaw[] = [
     name: 'reward',
     component: () => import('../views/Reward.vue'),
     meta: { title: '劳酬' },
-  }),
-  withRoomMeta({
-    path: '/self-reward',
-    name: 'self-reward',
-    component: () => import('../views/SelfReward.vue'),
-    meta: { title: '自我奖励' },
   }),
   withRoomMeta({
     path: '/craft',
