@@ -125,6 +125,8 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
   display: flex;
   align-items: center;
   gap: var(--hf-s-lg);
+  /* 窄容器鲁棒：actions 超宽时换到下一行，不再挤掉标题（/knowledge 536px 容器实测标题被压成 0 宽） */
+  flex-wrap: wrap;
 }
 /* 居中模式：主行整体居中，标题组与装饰一并居中（全局外观「标题对齐」切换到 center 时） */
 .room-header--center .rh-main {
@@ -160,7 +162,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
-  min-width: 0;
+  min-width: min(200px, 100%);
   flex: 1 1 auto;
 }
 .rh-kicker {
@@ -189,7 +191,14 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
   gap: var(--hf-s-sm);
   margin-left: auto;
   flex-shrink: 0;
+  /* 宽视口下的窄房间（/knowledge 容器 536px、actions 649px）不再溢出，可横向滚动 */
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.rh-actions::-webkit-scrollbar { display: none; }
 
 /* 窄屏 Header 防挤压（2026-12-04 真机 411px 实测 21/55 房标题被压成 0 宽竖排）：
    .rh-main 横向 flex 下，flex-shrink:0 的 .rh-actions（邻接导航+自定义操作）会挤掉
@@ -199,6 +208,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
   .rh-main {
     flex-direction: column;
     align-items: stretch;
+    flex-wrap: nowrap;
     gap: var(--hf-s-sm);
   }
   .room-header--center .rh-main {

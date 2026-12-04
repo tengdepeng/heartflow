@@ -61,3 +61,30 @@ describe('RoomHeader · 窄屏防挤压布局', () => {
     expect(block).toMatch(/\.rh-actions \.adj-nav\s*\{[^}]*width:\s*max-content/s)
   })
 })
+
+// 真机 411px 修复后的遗留项：宽视口下的窄房间（/knowledge 容器仅 536px）仍把标题挤成 0 宽、
+// actions 宽 649px 溢出容器约 200px（820/1440 稳定复现，非动画瞬态）。
+// 全局改容器级鲁棒布局：允许换行 + 标题保底 + 操作区不越界可滚动。
+describe('RoomHeader · 窄容器防挤压布局', () => {
+  const src = readFileSync('src/components/RoomHeader.vue', 'utf8')
+  const block = (cls: string) => src.match(new RegExp(`(?:^|\\n)\\.${cls}\\s*\\{[^}]*\\}`))![0]
+
+  it('主行允许换行，超宽操作区不再挤掉标题', () => {
+    expect(block('rh-main')).toMatch(/flex-wrap:\s*wrap/)
+  })
+
+  it('标题组有最小宽度保底', () => {
+    expect(block('rh-titles')).toMatch(/min-width:\s*min\(200px,\s*100%\)/)
+  })
+
+  it('操作区不越出容器且可横向滚动', () => {
+    const a = block('rh-actions')
+    expect(a).toMatch(/max-width:\s*100%/)
+    expect(a).toMatch(/overflow-x:\s*auto/)
+  })
+
+  it('窄屏纵向布局不被全局换行规则反转成多列', () => {
+    const narrow = src.match(/@media \(max-width: 720px\)[\s\S]*?\n\}/)![0]
+    expect(narrow).toMatch(/\.rh-main\s*\{[^}]*flex-wrap:\s*nowrap/s)
+  })
+})
