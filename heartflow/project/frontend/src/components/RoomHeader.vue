@@ -191,6 +191,44 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
   flex-shrink: 0;
 }
 
+/* 窄屏 Header 防挤压（2026-12-04 真机 411px 实测 21/55 房标题被压成 0 宽竖排）：
+   .rh-main 横向 flex 下，flex-shrink:0 的 .rh-actions（邻接导航+自定义操作）会挤掉
+   min-width:0 的 .rh-titles。改纵向：标题独占全宽，actions 独占一行可横向滑动。
+   断点 720px 覆盖真机 411 / headless 390 / 640-641 缝隙及窄屏横屏。 */
+@media (max-width: 720px) {
+  .rh-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--hf-s-sm);
+  }
+  .room-header--center .rh-main {
+    justify-content: flex-start;
+  }
+  .rh-titles {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  .room-header--center .rh-titles {
+    align-items: center;
+    text-align: center;
+  }
+  .rh-actions {
+    width: 100%;
+    margin-left: 0;
+    flex: 0 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .rh-actions::-webkit-scrollbar { display: none; }
+  .rh-actions .adj-nav {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+}
+
 
 /* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
