@@ -278,12 +278,6 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '幕僚大厅' },
   }),
   withRoomMeta({
-    path: '/advisors/affinity',
-    name: 'advisor-affinity',
-    component: () => import('../views/AdvisorAffinity.vue'),
-    meta: { title: '幕僚好感' },
-  }),
-  withRoomMeta({
     path: '/advisors/witness/:id',
     name: 'advisor-witness',
     component: () => import('../views/AdvisorWitnessLog.vue'),
@@ -295,12 +289,9 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/AdvisorChat.vue'),
     meta: { title: '幕僚对话' },
   }),
-  withRoomMeta({
-    path: '/advisors/archive',
-    name: 'advisor-archive',
-    component: () => import('../views/AdvisorArchive.vue'),
-    meta: { title: '幕僚 · 荣休录' },
-  }),
+  // F 批整合（2026-12-04）：幕僚好感 / 荣休录 → 幕僚大厅；旧路由保留重定向直达对应内嵌视图
+  { path: '/advisors/affinity', redirect: { path: '/advisors', query: { view: 'advisor-affinity' } } },
+  { path: '/advisors/archive', redirect: { path: '/advisors', query: { view: 'advisor-archive' } } },
   // B 批整合（2026-12-04）：style-market → 造物工坊；旧路由保留重定向直达对应 tab
   { path: '/style-market', redirect: { path: '/creation', query: { tab: 'style-market' } } },
   // B 批整合（2026-12-04）：template-market → 造物工坊；旧路由保留重定向直达对应 tab

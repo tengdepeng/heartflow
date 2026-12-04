@@ -3,6 +3,7 @@
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（返回入口入 #breadcrumb、标题/眉标/装饰菱形），
          取代原 bespoke .aar-header；概览统计入 #meta 子头位 -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="幕僚 · 荣休录"
       kicker="退役幕僚 · 档案室"
       :ornament="true"
@@ -85,6 +86,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAdvisor } from '../resonance/bridges/advisor'

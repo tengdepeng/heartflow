@@ -3,6 +3,7 @@
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（标题/眉标/装饰菱形），
          取代原 bespoke .af-header；返回入口入 #breadcrumb、概览统计入 #meta 子头位 -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="好感度"
       kicker="与幕僚的羁绊"
       subtitle="好感值由互动自然产生，本页记录互动与备注，不直接改数值"
@@ -154,6 +155,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, reactive, ref } from 'vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { ADVISOR_ROLES, ADVISOR_PERSONALITIES, AFFINITY_TIERS } from '../types'

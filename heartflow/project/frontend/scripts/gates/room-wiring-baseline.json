@@ -47,6 +47,8 @@
     }
   ],
   "viewsWithoutRoute": [
+    "AdvisorAffinity.vue",
+    "AdvisorArchive.vue",
     "AppSpace.vue",
     "AssociationGraph.vue",
     "BodyWisdom.vue",
@@ -100,6 +102,8 @@
     "MorphologyAnalysis.vue": "D 批辞典阁内嵌子页（embedded），旧 /morphology redirect 到 /dictionary?view=morphology",
     "BodyWisdom.vue": "E 批身体温室内嵌子页（embedded），旧 /body-wisdom redirect 到 /body?view=body-wisdom",
     "MovementRoom.vue": "E 批身体温室内嵌子页（embedded），旧 /movement redirect 到 /body?view=movement",
-    "TransformGallery.vue": "E 批身体温室内嵌子页（embedded），旧 /transform-gallery redirect 到 /body?view=transform-gallery"
+    "TransformGallery.vue": "E 批身体温室内嵌子页（embedded），旧 /transform-gallery redirect 到 /body?view=transform-gallery",
+    "AdvisorAffinity.vue": "F 批幕僚大厅内嵌子页（embedded），旧 /advisors/affinity redirect 到 /advisors?view=advisor-affinity",
+    "AdvisorArchive.vue": "F 批幕僚大厅内嵌子页（embedded），旧 /advisors/archive redirect 到 /advisors?view=advisor-archive"
   }
 }

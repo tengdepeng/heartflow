@@ -316,12 +316,11 @@ describe('room-graph 房间图引擎', () => {
   })
 
   it('getBranchAncestors 返回多层分支的祖先链', () => {
-    const ancestors = getBranchAncestors('advisor-affinity')
-    // advisor-affinity → advisors → relations → home-space
-    expect(ancestors.length).toBe(3)
+    const ancestors = getBranchAncestors('all-selves')
+    // F 批合并后 advisor-affinity 节点已删；all-selves → relations → home-space 同为三层链
+    expect(ancestors.length).toBe(2)
     expect(ancestors[0].id).toBe('home-space')
     expect(ancestors[1].id).toBe('relations')
-    expect(ancestors[2].id).toBe('advisors')
   })
 
   it('getBranchAncestors 返回空数组对不存在的房间', () => {

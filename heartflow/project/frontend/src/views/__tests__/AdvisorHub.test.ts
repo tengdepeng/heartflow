@@ -3,14 +3,15 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { getRoom } from '../../engine/room-graph'
+import { removeKV } from '../../engine/storage/kv'
 
 // ---- 模拟路由 ----
 const mockPush = vi.fn()
+const mockReplace = vi.fn()
 
 vi.mock('vue-router', () => ({
-  useRouter: () => ({ push: mockPush }),
-  useRoute: () => ({ path: '/advisor-hub' }),
+  useRouter: () => ({ push: mockPush, replace: mockReplace }),
+  useRoute: () => ({ path: '/advisor-hub', query: {} }),
 }))
 
 // ---- 模拟 storage（迁移读取旧 hf:advisors 用） ----
@@ -162,6 +163,8 @@ async function getWrapper() {
 describe('AdvisorHub 视图（真实档案层）', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     mockStore['mirror.dispatch.records'] = undefined
@@ -404,25 +407,24 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     expect(card.classes()).toContain('dormant')
   })
 
-  // ---- 导航到好感度页面（经房间图解析，路径为 /advisors/affinity） ----
-  it('点击"好感"按钮导航到好感度房间 /advisors/affinity', async () => {
+  // ---- F 批合并后好感入口走内嵌视图，不再 navigateToRoom ----
+  it('点击"好感"按钮不再触发房间导航（内嵌视图承接）', async () => {
     mockAdvisors.push(sampleProfile())
     const wrapper = await getWrapper()
     const affinityBtn = wrapper.find('.ah-btn-affinity')
     await affinityBtn.trigger('click')
-    expect(mockPush).toHaveBeenCalledWith('/advisors/affinity')
+    expect(mockPush).not.toHaveBeenCalled()
   })
 
-  it('好感入口走房间图 advisor-affinity（保留既有实现，不重复造入口）', async () => {
+  it('好感入口内嵌切到好感视图（F 批合并后语义）', async () => {
     mockAdvisors.push(sampleProfile())
     const wrapper = await getWrapper()
     const btn = wrapper.find('.ah-btn-affinity')
     expect(btn.exists()).toBe(true)
     expect(btn.text()).toContain('好感')
-    const room = getRoom('advisor-affinity')
-    expect(room).toBeTruthy()
     await btn.trigger('click')
-    expect(mockPush).toHaveBeenCalledWith(room!.path)
+    expect(mockReplace).toHaveBeenCalledWith(expect.objectContaining({ query: expect.objectContaining({ view: 'advisor-affinity' }) }))
+    expect(wrapper.find('[data-test="embedded-panel"]').exists()).toBe(true)
   })
 
   // ---- 一次性迁移旧表单层 hf:advisors ----
@@ -506,6 +508,8 @@ describe('AdvisorHub 视图（真实档案层）', () => {
 describe('集成：幕僚互动面板', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     mockStore['mirror.dispatch.records'] = undefined
@@ -556,6 +560,8 @@ describe('集成：幕僚互动面板', () => {
 describe('集成：见证收件箱', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     delete mockStore['hf:advisor:witnesses']
@@ -658,6 +664,8 @@ describe('集成：见证收件箱', () => {
 describe('集成：庆祝与退休', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     delete mockStore['hf:advisor:celebrations']
@@ -804,6 +812,8 @@ describe('集成：庆祝与退休', () => {
 describe('集成：作息与场景', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     delete mockStore['hf:advisor:schedules']
@@ -911,6 +921,8 @@ describe('集成：作息与场景', () => {
 describe('集成：协调权设置面板', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     delete mockStore['advisor:coordinator']
@@ -976,6 +988,8 @@ describe('集成：协调权设置面板', () => {
 describe('集成：执行策略判定', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     mockStore['mirror.dispatch.records'] = undefined
@@ -1035,6 +1049,8 @@ describe('集成：执行策略判定', () => {
 describe('集成：笔记浮层与统一新建（INCR-363）', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // F 批：好感入口点击会写 hf:advisors:active-view，清理避免污染后续用例
+    removeKV('hf:advisors:active-view')
     mockAdvisors.length = 0
     mockStore['hf:advisors'] = []
     notesArray.length = 0

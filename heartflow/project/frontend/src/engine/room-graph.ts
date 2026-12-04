@@ -55,6 +55,9 @@ export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   'movement': 'body',
   'body-wisdom': 'body',
   'transform-gallery': 'body',
+  // F 批功能整合：幕僚好感 / 幕僚荣休录 → advisors（幕僚大厅）
+  'advisor-affinity': 'advisors',
+  'advisor-archive': 'advisors',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -592,20 +595,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'home-space',
   },
-  'advisor-affinity': {
-    id: 'advisor-affinity',
-    path: '/advisors/affinity',
-    name: '幕僚好感',
-    icon: '💝',
-    color: '#c48a9a',
-    group: 'world',
-    domain: 'outward',
-    description: '幕僚好感度 · 羁绊等级',
-    adjacentTo: ['advisors', 'home-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'advisors',
-  },
 
   // ================================================================
   // 工作类房间（从更漏分支）
@@ -984,20 +973,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
   // 接线孤儿上盘：下面这个房间此前既有路由、又有完整实现视图，
   // 但既无房间图节点、也无任何站内入口 —— 用户完全无法到达。
   // 接入房间图后：侧栏可见 + 星盘/邻接可达 + 命令面板可搜（resolveRoomRoute 第 2/3 步）。
-  'advisor-archive': {
-    id: 'advisor-archive',
-    path: '/advisors/archive',
-    name: '幕僚 · 荣休录',
-    icon: '🗂',
-    color: '#b89a6a',
-    group: 'world',
-    domain: 'outward',
-    description: '退役幕僚名录 · 荣休与在位的记录',
-    adjacentTo: ['advisors', 'advisor-affinity'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'advisors',
-  },
 }
 
 // ---- 主链路顺序列表 ----
@@ -1039,7 +1014,7 @@ export function getExtraRooms(): RoomNode[] {
 // 用户可在房间管理器自行收编（零强制，默认开可关）。
 const DEDUPED_ROOM_IDS = new Set<string>([
   // B 批整合：8 个自定义/市场工具并为 creation（仍收编，不进侧栏）
-  'creation', 'advisor-affinity', 'data-outflow',
+  'creation', 'data-outflow',
   'automation',
 ])
 for (const id of DEDUPED_ROOM_IDS) {

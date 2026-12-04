@@ -8,22 +8,10 @@ import { getRoom, getAllRooms } from '../../../engine/room-graph'
 
 /** 被收编、默认不进侧边栏的房间及收编它的父房间 */
 const DEDUPED: Record<string, string> = {
-  'style-market': '材质工坊（风格包管理）/ 殿堂装修工坊',
-  'template-market': '殿堂装修工坊',
-  'component-market': '材质工坊 / 殿堂装修工坊',
-  'carrier-editor': '殿堂装修工坊',
-  'advisor-affinity': '幕僚大厅',
-  'plugin-market': '插件管理器 / 插件生态',
-  'space-customizer': '殿堂装修工坊 / 应用空间',
+  // B~F 批合并后仅存三个真实的收编房间；已合并节点不再登记（否则测试断言不存在房间）
+  'creation': '造物工坊',
+  'automation': '自律工坊 · 自动化入口',
   'data-outflow': '守护室',
-  'decoration-workshop': '殿堂设置「管理入口」',
-  'app-space': '殿堂设置「管理入口」',
-  'time-corridor': '时间线枢纽（时间可视化视角）',
-  'timeline-index': '时间线枢纽（索引视角）',
-  'star-map': '经略阁（3D 视图）',
-  'automation': '自动化工坊 · 工作流编排（与自律工坊互不相干）',
-  'transform-gallery': '成长庭院',
-  'body-wisdom': '身体温室',
 }
 
 describe('侧边栏去重 · defaultNavVisible', () => {

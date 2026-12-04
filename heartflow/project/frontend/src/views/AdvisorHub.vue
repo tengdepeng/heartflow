@@ -1,8 +1,23 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance ah">
+    <!-- F 批：幕僚好感 / 荣休录并入幕僚大厅，顶部 hub-nav 切内嵌视图 -->
+    <div class="ah-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="ah-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="ah-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="ah-embedded-panel" data-test="embedded-panel">
+      <div class="ah-embedded-bar">
+        <button type="button" class="ah-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回幕僚大厅</button>
+        <span class="ah-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（标题/眉标/装饰菱形），
          取代原 bespoke .ah-header；概览统计入 #meta 子头位 -->
-    <RoomLayout
+    <RoomLayout v-else
       title="幕僚阁"
       kicker="你的专属幕僚团"
       :ornament="true"
@@ -123,7 +138,7 @@
       <!-- 操作按钮组 -->
       <div data-enter class="ah-action-row">
         <button class="ah-btn-new" @click="openCreate" :disabled="userAdvisors.length >= maxAdvisors">+ 创建幕僚</button>
-        <button class="ah-btn-affinity" @click="navigateToRoom('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
+        <button class="ah-btn-affinity" @click="setEmbedded('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
         <button class="ah-btn-affinity ah-btn-chat" @click="chatWithSelectedAdvisor" :disabled="!advisors.length">💬 与幕僚对话</button>
         <button class="ah-btn-affinity" data-test="mirror-self-entry" @click="$router.push('/mirror-self')">🪞 镜我</button>
       </div>
@@ -294,8 +309,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
-import { navigateToRoom } from '../composables/useRoomNavigation'
+import { ref, computed, watch, defineAsyncComponent, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useAdvisor } from '../resonance/bridges/advisor'
@@ -327,6 +343,31 @@ import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// F 批：原 /advisors/affinity /advisors/archive 并入本房间为内嵌视图
+// 注意：镜我球全局常驻与 advisor.onFocusComplete 单向数据线不在此动。
+const route = useRoute()
+const router = useRouter()
+const EMBEDDED_KEY = 'hf:advisors:active-view'
+const embeddedViews = [
+  { id: 'advisor-affinity', label: '好感', icon: '💝', comp: defineAsyncComponent(() => import('./AdvisorAffinity.vue')) },
+  { id: 'advisor-archive', label: '荣休录', icon: '🗂', comp: defineAsyncComponent(() => import('./AdvisorArchive.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...(route.query ?? {}) }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query?.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 
 // ---- 统一到真实 advisor 档案层（含 6 固定预设）；与幕僚坞共享同一批幕僚 ----
 const advisor = useAdvisor()
@@ -1143,4 +1184,17 @@ onMounted(() => crud.migrateLegacyAdvisors())
 
 /* W2 第48批：内联只传 --a-affinity-tier-src，浅底在此改语义键；原 color 覆写被内联压过故失效 */
 [data-bg="light"] .a-affinity-tier { --w2-a-tier-fg: rgba(32, 20, 123, 0.92); }
+
+/* F 批：内嵌视图 hub-nav + embedded-panel */
+.ah-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.ah-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.ah-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.ah-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.ah-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ah-hub-icon { font-size: var(--hf-icon-sm); }
+.ah-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.ah-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.ah-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.ah-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.ah-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
