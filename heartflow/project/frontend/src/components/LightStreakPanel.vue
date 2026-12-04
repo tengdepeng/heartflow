@@ -77,6 +77,28 @@
       </div>
     </div>
 
+    <!-- G2：连续宽容入口（配置主阵地在宽容阁房间） -->
+    <div class="ls-grace">
+      <div class="ls-grace-head">
+        <span class="ls-grace-title">🛡 连续宽容</span>
+        <span class="ls-grace-state">{{ grace.config.value.enabled ? '已开启' : '已关闭' }}</span>
+      </div>
+      <p class="ls-grace-desc">休息日与冻结日不断签；由你决定，不强制、不自动补偿。默认关闭。</p>
+      <div v-if="grace.config.value.enabled" class="ls-grace-body">
+        <div class="ls-grace-row">
+          <span class="ls-grace-label">每周休息日</span>
+          <span class="ls-grace-quota">{{ restDayLabel }}</span>
+        </div>
+        <div class="ls-grace-row">
+          <span class="ls-grace-label">本月冻结</span>
+          <span class="ls-grace-quota">剩余 {{ remaining }} / {{ grace.config.value.freezeQuota }}</span>
+        </div>
+      </div>
+      <button type="button" class="ls-grace-toggle ls-grace-goto" data-test="go-grace-room" @click="goGraceRoom">
+        到宽容阁配置 →
+      </button>
+    </div>
+
     <!-- 空数据温和提示 -->
     <div v-if="records.length === 0" class="ls-empty-note">
       还没有冥想记录。开始你的第一次吧——这里会慢慢长出你的光痕。
@@ -86,6 +108,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   aggregateDailyMeditations,
   buildMonthlyHeatmap,
@@ -93,6 +116,7 @@ import {
   computeStreakSnapshot,
 } from '../modules/light/light-streak'
 import type { MeditationRecord } from '../modules/light/types'
+import { useStreakGrace, isGraceDay, remainingFreeze } from '../modules/light/streak-grace'
 
 const props = defineProps<{
   records: MeditationRecord[]
@@ -110,7 +134,21 @@ const records = computed(() => props.records ?? [])
 
 const dailyMap = computed(() => aggregateDailyMeditations(records.value))
 
-const streak = computed(() => computeStreakSnapshot(records.value))
+// G2：宽容配置注入；关闭时 isGraceDay 恒 false ⇒ 快照走原逻辑，零行为变化
+const grace = useStreakGrace()
+const router = useRouter()
+const streak = computed(() => computeStreakSnapshot(records.value, undefined, {
+  isGrace: (key) => isGraceDay(key, grace.config.value),
+}))
+const remaining = computed(() => remainingFreeze(grace.config.value))
+const restDayLabel = computed(() => {
+  const days = grace.config.value.restWeekdays
+  return days.length ? days.map(d => weekdayLabels[d]).join('、') : '未设置'
+})
+
+function goGraceRoom() {
+  router.push('/streak-grace')
+}
 
 const heatmapRows = computed(() =>
   buildMonthlyHeatmap(dailyMap.value, viewYear.value, viewMonth.value),
@@ -304,6 +342,118 @@ const heatmapMonthLabel = computed(() => {
   font-size: var(--hf-f-micro);
   color: rgba(100, 200, 140, 0.8);
 }
+
+/* ---- G2：连续宽容 ---- */
+.ls-grace {
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--bg-card-rgb), 0.5);
+}
+.ls-grace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+}
+.ls-grace-title {
+  font-size: var(--hf-f-sm);
+  color: var(--accent-text);
+}
+.ls-grace-toggle {
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.ls-grace-toggle:hover {
+  background: rgba(var(--accent-rgb), 0.2);
+}
+.ls-grace-state {
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text);
+}
+.ls-grace-goto {
+  margin-top: var(--hf-s-sm);
+}
+.ls-grace-desc {
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.ls-grace-body {
+  margin-top: var(--hf-s-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+}
+.ls-grace-row {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  flex-wrap: wrap;
+}
+.ls-grace-label {
+  font-size: var(--hf-f-xs);
+  color: var(--text-primary);
+  min-width: 5em;
+}
+.ls-grace-weekdays {
+  display: flex;
+  gap: var(--hf-s-xxs);
+}
+.ls-grace-day {
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0;
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: var(--hf-r-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.ls-grace-day.on {
+  background: rgba(var(--accent-rgb), 0.25);
+  color: var(--accent-text);
+  border-color: rgba(var(--accent-rgb), 0.55);
+}
+.ls-grace-quota {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+.ls-grace-use {
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.ls-grace-use:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ls-grace-frozen {
+  font-size: var(--hf-f-xs);
+  color: var(--text-faint);
+  line-height: 1.5;
+  word-break: break-all;
+}
+[data-bg="light"] .ls-grace-desc,
+[data-bg="light"] .ls-grace-label,
+[data-bg="light"] .ls-grace-quota { color: var(--text-primary); }
+[data-bg="light"] .ls-grace-frozen { color: var(--text-secondary); }
 
 /* ---- 空提示 ---- */
 .ls-empty-note {

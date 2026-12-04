@@ -5,6 +5,7 @@
 
 import { ref } from 'vue'
 import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
+import { useStreakGrace, streakGapIsGrace } from '../streak/grace'
 import type { Habit } from './types'
 
 // ---- 连续打卡 ----
@@ -147,6 +148,8 @@ export interface HabitBundle {
 
 export function useStreakTracker() {
   const streaks = ref<StreakRecord[]>([])
+  // G2 全局宽容：与 light / checkin / exercise 共享同一配置单例；默认关时恒 false
+  const grace = useStreakGrace()
 
   /** 记录打卡并更新连续天数 */
   function recordCheckin(
@@ -185,6 +188,12 @@ export function useStreakTracker() {
 
     // 更新连续天数
     if (record.lastCheckinDate === yesterday || record.lastCheckinDate === checkinDate) {
+      record.currentStreak++
+    } else if (
+      record.lastCheckinDate !== null &&
+      streakGapIsGrace(record.lastCheckinDate, checkinDate, grace.config.value)
+    ) {
+      // G2：空档全部落在宽容日 ⇒ 连续不断，只累加实际打卡的当天
       record.currentStreak++
     } else if (record.lastCheckinDate !== null) {
       // 中断了，保存旧的连续记录
@@ -263,7 +272,9 @@ export function useStreakTracker() {
       (today.getTime() - lastDate.getTime()) / 86400000,
     )
 
-    return diffDays > 1
+    if (diffDays <= 1) return false
+    // G2：空档全部落在宽容日 ⇒ 视为未断签（默认关时 streakGapIsGrace 恒 false）
+    return !streakGapIsGrace(record.lastCheckinDate, getLocalDateKey(today), grace.config.value)
   }
 
   return {

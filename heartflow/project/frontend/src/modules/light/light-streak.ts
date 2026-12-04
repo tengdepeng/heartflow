@@ -337,18 +337,74 @@ export function checkMilestones(
 }
 
 // ============================================================
+// G2：带宽容日的连续计算（默认不启用，零行为变化）
+// ============================================================
+
+/**
+ * 带宽容日的连续天数：遇到实际打卡日 +1，遇到宽容日跳过（不中断也不计数），
+ * 遇到既非打卡日也非宽容日则中断。grace 为空时行为与 computeCurrentStreak 一致。
+ *
+ * @param isGrace 判定某日期键是否为宽容日（休息日/冻结日）
+ */
+export function computeCurrentStreakWithGrace(
+  dailyMap: Map<string, DailyMeditationStat>,
+  today: Date | undefined,
+  isGrace: (dateKey: string) => boolean,
+): number {
+  if (dailyMap.size === 0) return 0
+
+  const now = today ?? new Date()
+  const todayKey = getLocalDateKey(now)
+  const yesterday = new Date(now)
+  yesterday.setDate(now.getDate() - 1)
+  const yesterdayKey = getLocalDateKey(yesterday)
+
+  // 今天和昨天都没记录时，只有两者都是宽容日才视为未断
+  if (!dailyMap.has(todayKey) && !dailyMap.has(yesterdayKey)) {
+    if (!isGrace(todayKey) || !isGrace(yesterdayKey)) return 0
+  }
+
+  const startDate = dailyMap.has(todayKey) ? now : yesterday
+  let streak = 0
+  let cursor = new Date(startDate)
+
+  // 最多回溯 3660 天（10 年）护栏，防止全宽容配置下无限循环
+  for (let guard = 0; guard < 3660; guard++) {
+    const key = getLocalDateKey(cursor)
+    if (dailyMap.has(key)) {
+      streak++
+    } else if (!isGrace(key)) {
+      break
+    }
+    cursor.setDate(cursor.getDate() - 1)
+  }
+
+  return streak
+}
+
+// ============================================================
 // 聚合入口：一次算完全部快照
 // ============================================================
+
+export interface StreakGraceOptions {
+  /** 宽容日判定；不传则走原逻辑（零行为变化） */
+  isGrace?: (dateKey: string) => boolean
+}
 
 export function computeStreakSnapshot(
   records: MeditationRecord[],
   today?: Date,
+  grace?: StreakGraceOptions,
 ): StreakSnapshot {
   const dailyMap = aggregateDailyMeditations(records)
   const now = today ?? new Date()
 
+  const currentStreak = grace?.isGrace
+    ? computeCurrentStreakWithGrace(dailyMap, now, grace.isGrace)
+    : computeCurrentStreak(dailyMap, now)
+
   return {
-    currentStreak: computeCurrentStreak(dailyMap, now),
+    currentStreak,
     longestStreak: computeLongestStreak(dailyMap),
     lastBrokenDate: null, // 简化：以后可从断段推导
     totalActiveDays: dailyMap.size,
