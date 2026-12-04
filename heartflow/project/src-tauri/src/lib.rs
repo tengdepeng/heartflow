@@ -17,6 +17,8 @@ use tauri_plugin_deep_link::DeepLinkExt;
 #[cfg(desktop)]
 use tauri_plugin_autostart::MacosLauncher;
 
+mod advisor_touchpoints;
+mod ai_agent;
 mod backup;
 mod batch;
 mod calendar;
@@ -915,6 +917,22 @@ pub fn run() {
             gateway::cmd_api_gateway_status,
             // INCR-605：IPC 批量通道（异构命令混合，一次 IPC round-trip）
             batch::cmd_batch_invoke,
+            // ---- 主后端移植：AI 代理 6 条（旧后端 ai_agent.rs；宪法第1条 fail-closed 保留）----
+            ai_agent::cmd_ai_chat,
+            ai_agent::cmd_ai_configure,
+            ai_agent::cmd_ai_get_status,
+            ai_agent::cmd_ai_generate_summary,
+            ai_agent::cmd_ai_analyze_sentiment,
+            ai_agent::cmd_ai_suggest_actions,
+            // ---- 主后端移植：殿堂触角 8 条（旧后端 touchpoints.rs；平台内部分支门控）----
+            advisor_touchpoints::cmd_check_auto_start,
+            advisor_touchpoints::cmd_set_auto_start,
+            advisor_touchpoints::cmd_register_passing_shortcut,
+            advisor_touchpoints::cmd_unregister_all_shortcuts,
+            advisor_touchpoints::cmd_open_overlay_window,
+            advisor_touchpoints::cmd_close_overlay_window,
+            advisor_touchpoints::cmd_get_touchpoint_status,
+            advisor_touchpoints::cmd_start_session_lock_monitor,
             // fs 插件运行时路径授权（release 下 scope 未覆盖用户自选目录时使用）
             cmd_fs_grant_path,
         ])
