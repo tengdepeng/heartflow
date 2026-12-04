@@ -47,6 +47,15 @@ describe('item2 房间自适应排版基底接入', () => {
     expect(cardsInGrid).toBe(allCards)
   })
 
+  it('RoomSettingsPanel：概览卡接入 --3 网格，列数回落交给全局基类', () => {
+    const wrapper = shallowMount(RoomSettingsPanel)
+    const overview = wrapper.find('.rm-overview')
+    expect(overview.exists()).toBe(true)
+    expect(overview.classes()).toContain('hf-room-grid--3')
+    // 三张概览卡仍在容器内（接入未丢卡）
+    expect(overview.findAll('.rm-overview-card').length).toBe(3)
+  })
+
   it('Settings：默认仅展开首个分组（bg），其余全部折叠', async () => {
     const wrapper = shallowMount(Settings)
     const { SETTINGS_NAV_ITEMS } = await import('../../views/Settings.vue')

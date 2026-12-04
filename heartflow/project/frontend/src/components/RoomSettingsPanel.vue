@@ -1,7 +1,7 @@
 <template>
   <div class="room-settings-panel">
     <!-- Overview Cards -->
-    <div class="rm-overview">
+    <div class="rm-overview hf-room-grid--3">
       <div class="rm-overview-card">
         <span class="rm-overview-icon">🏠</span>
         <span class="rm-overview-label">总房间</span>
@@ -478,10 +478,9 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 /* =============================================
    Overview Cards
    ============================================= */
+/* 列数与断点回落交给全局 .hf-room-grid--3（1023→2列 / 640→1列），
+   组件仅保留自身间距；双类选择器保证基类压过 scoped 单类。 */
 .rm-overview {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-2xl);
 }
 
