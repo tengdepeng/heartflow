@@ -28,7 +28,7 @@
     </div>
 
     <!-- 已解锁：原有内容 -->
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       v-else
       title="保险库"
       kicker="保管你的财富与珍贵档案"
@@ -163,6 +163,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted, watch, onUnmounted } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import {

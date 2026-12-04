@@ -191,6 +191,7 @@
 </template>
 
 <script setup lang="ts">
+defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'

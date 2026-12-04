@@ -5,7 +5,7 @@
       <div class="dov-warm-glow"></div>
     </div>
 
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       data-enter
       align="center"
       title="数据流出日志"
@@ -59,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { onMounted } from 'vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import OutflowArchivePanel from '../components/OutflowArchivePanel.vue'

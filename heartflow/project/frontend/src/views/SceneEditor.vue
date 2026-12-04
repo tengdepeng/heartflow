@@ -1,7 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance se">
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标） -->
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       title="场景编辑器"
       kicker="调整空间的氛围和场景参数"
       :ornament="true"
@@ -84,6 +84,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'

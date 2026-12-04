@@ -50,7 +50,7 @@ describe('router 路由配置', () => {
     const router = await fresh()
     const names = router.getRoutes().map(r => r.name).filter(Boolean)
 
-    const coreRoutes = ['home', 'home-space', 'timeline', 'anchor', 'goals', 'reading', 'relations', 'body', 'worklog', 'play', 'map', 'bookmarks', 'vault', 'scar', 'reward', 'craft', 'career', 'bag', 'rest']
+    const coreRoutes = ['home', 'home-space', 'timeline', 'anchor', 'goals', 'reading', 'relations', 'body', 'worklog', 'play', 'map', 'bookmarks', 'guard', 'scar', 'reward', 'craft', 'career', 'bag', 'rest']
     for (const name of coreRoutes) {
       expect(names).toContain(name)
     }
@@ -60,6 +60,8 @@ describe('router 路由配置', () => {
     const router = await fresh()
     const routes = router.getRoutes()
     for (const r of routes) {
+      // redirect 路由不挂房间 meta（历批合并保留的旧 path 均为 redirect）
+      if (r.redirect) continue
       expect(r.meta?.title).toBeDefined()
       expect(typeof (r.meta as any).title).toBe('string')
       expect(String((r.meta as any).title).length).toBeGreaterThan(0)
@@ -70,6 +72,8 @@ describe('router 路由配置', () => {
     const router = await fresh()
     const routes = router.getRoutes()
     for (const r of routes) {
+      // redirect 路由不挂房间 meta
+      if (r.redirect) continue
       expect(r.meta?.roomId).toBeDefined()
       expect(typeof (r.meta as any).roomId).toBe('string')
       expect(String((r.meta as any).roomId).length).toBeGreaterThan(0)

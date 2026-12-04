@@ -20,7 +20,7 @@ const ACCESS_LAYER_ROOMS = [
   'creation',
   // C 批整合：time-corridor / time-capsule 并为 timeline
   'mirror-self',
-  'data-outflow',
+  // G 批整合：data-outflow 并入 guard（守护室内嵌视图），旧 /data-outflow 改 redirect
   'visualization-studio',
   // D 批整合：star-map 并入 knowledge（经略阁内嵌视图），旧 /star-map 改 redirect，不再有 roomId 节点
   'home-replica',

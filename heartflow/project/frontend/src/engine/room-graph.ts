@@ -58,6 +58,11 @@ export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   // F 批功能整合：幕僚好感 / 幕僚荣休录 → advisors（幕僚大厅）
   'advisor-affinity': 'advisors',
   'advisor-archive': 'advisors',
+  // G 批功能整合：交互配置 / 保险库 / 插件管理 / 数据流出 → settings 或 guard
+  'interaction-config': 'settings',
+  'vault': 'guard',
+  'plugins': 'guard',
+  'data-outflow': 'guard',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -324,20 +329,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'garden',
   },
-  vault: {
-    id: 'vault',
-    path: '/vault',
-    name: '保险库',
-    icon: '🔐',
-    color: '#7a8a9a',
-    group: 'world',
-    domain: 'system',
-    description: '加密存储 · 私密空间',
-    adjacentTo: ['home-space', 'guard'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'home-space',
-  },
   guard: {
     id: 'guard',
     path: '/guard',
@@ -347,7 +338,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'system',
     description: '安全守护 · 隐私管理',
-    adjacentTo: ['vault', 'home-space', 'body', 'constitution'],
+    adjacentTo: ['home-space', 'body', 'constitution'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -489,7 +480,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'system',
     description: '数据导入导出 · 备份恢复',
-    adjacentTo: ['timeline', 'home-space', 'vault'],
+    adjacentTo: ['timeline', 'home-space', 'guard'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'timeline',
@@ -590,7 +581,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'system',
     description: '造物工坊 · 主题风格 / 房间模板 / 载体 / 组件 / 插件 / 应用空间 / 空间布局 / 装修',
-    adjacentTo: ['home-space', 'plugins', 'craft', 'constitution', 'relations'],
+    adjacentTo: ['home-space', 'guard', 'craft', 'constitution', 'relations'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -728,19 +719,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     isMainPath: false,
     mainPathOrder: -1,
   },
-  plugins: {
-    id: 'plugins',
-    path: '/plugins',
-    name: '插件管理器',
-    icon: '▤',
-    color: '#8a9ab8',
-    group: 'system',
-    domain: 'system',
-    description: '插件管理 · 安装与卸载',
-    adjacentTo: ['creation', 'constitution'],
-    isMainPath: false,
-    mainPathOrder: -1,
-  },
   settings: {
     id: 'settings',
     path: '/settings',
@@ -757,20 +735,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
   // G4（审计 P1 缺口）：/interaction-config 已建成可用（InteractionConfig.vue +
   // interaction-engine），但此前未注册进房间图 —— 侧栏/星盘/命令面板均不可达，
   // 用户只能在 app-space-manager 里偶遇。补入后与其余配置类房间一致可导航。
-  'interaction-config': {
-    id: 'interaction-config',
-    path: '/interaction-config',
-    name: '交互配置',
-    icon: '🖐️',
-    color: '#8a9ab8',
-    group: 'system',
-    domain: 'system',
-    description: '配置手势、快捷键、触觉反馈等交互规则',
-    adjacentTo: ['settings', 'home-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'settings',
-  },
 
   // ================================================================
   // 接入层收口：已建但未注册到房间图的功能空间
@@ -921,20 +885,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'home-space',
   },
-  'data-outflow': {
-    id: 'data-outflow',
-    path: '/data-outflow',
-    name: '数据流出日志',
-    icon: '🚪',
-    color: '#8a7a6a',
-    group: 'world',
-    domain: 'system',
-    description: '守护室 · 记录每一次数据离开本设备的去向',
-    adjacentTo: ['guard', 'output', 'home-space'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'guard',
-  },
   'home-replica': {
     id: 'home-replica', path: '/home-replica', name: '家 · 1:1 复刻', icon: '🏠',
     color: '#b89a6a', group: 'world',
@@ -1014,7 +964,7 @@ export function getExtraRooms(): RoomNode[] {
 // 用户可在房间管理器自行收编（零强制，默认开可关）。
 const DEDUPED_ROOM_IDS = new Set<string>([
   // B 批整合：8 个自定义/市场工具并为 creation（仍收编，不进侧栏）
-  'creation', 'data-outflow',
+  'creation',
   'automation',
 ])
 for (const id of DEDUPED_ROOM_IDS) {

@@ -68,10 +68,9 @@ describe('room-graph 房间图引擎', () => {
 
   it('getRoomsByGroup 返回系统房间', () => {
     const systemRooms = getRoomsByGroup('system')
-    // A 批整合：外链房 /external 并入内外厅 exchange（world 域）
-    // 6 = 原有 5 个 + 交互配置 /interaction-config（G4 补入）
-    expect(systemRooms.length).toBe(6)
-    expect(systemRooms.some((r) => r.id === 'interaction-config')).toBe(true)
+    // G 批整合：plugins / interaction-config 已并入 settings / guard；外链房 /external 早前并入 exchange
+    expect(systemRooms.length).toBe(4)
+    expect(systemRooms.some((r) => r.id === 'settings')).toBe(true)
     expect(getRoom('external')).toBeUndefined()
   })
 

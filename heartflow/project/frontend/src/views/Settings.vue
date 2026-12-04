@@ -1,12 +1,27 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance settings">
+    <!-- G 批：交互配置/房间管理/场景/环境/小组件并入殿堂设置，顶部 hub-nav 切内嵌视图 -->
+    <div class="st-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="st-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="st-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="st-embedded-panel" data-test="embedded-panel">
+      <div class="st-embedded-bar">
+        <button type="button" class="st-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回殿堂设置</button>
+        <span class="st-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
     <!-- Ambient background layer -->
-    <div data-enter class="settings-ambient" aria-hidden="true">
+    <div v-if="!activeEmbedded" data-enter class="settings-ambient" aria-hidden="true">
       <div class="ambient-grid"></div>
       <div class="ambient-glow"></div>
     </div>
 
-    <div class="settings-layout">
+    <div v-if="!activeEmbedded" class="settings-layout">
       <nav class="settings-nav" aria-label="设置分组导航">
         <p class="settings-nav__title">分组</p>
         <ul class="settings-nav__list">
@@ -1377,7 +1392,7 @@
     </div>
 
     <!-- 房间外观常驻面板：由排版快捷区按钮打开，与全局壳层共享同一本地 KV 单例 -->
-    <RoomAppearancePopover v-if="roomAppearanceOpen" v-model:open="roomAppearanceOpen" />
+    <RoomAppearancePopover v-if="!activeEmbedded && roomAppearanceOpen" v-model:open="roomAppearanceOpen" />
   </div>
 </template>
 
@@ -1409,8 +1424,9 @@ export const SETTINGS_NAV_ITEMS = [
 </script>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, watch, defineAsyncComponent, onMounted, onUnmounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useAppearance, PRESET_CARD_LAYOUT_OPTIONS } from '../modules/customization/useAppearance'
@@ -1458,6 +1474,33 @@ import { useSettingsVideoPreview } from '../modules/settings/use-settings-video-
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const router = useRouter()
+
+// G 批：原 /interaction-config /widgets /room-manager /scene-editor /environment-editor 并入本房间为内嵌视图
+// room-manager 承担侧栏可见性控制，入口保留在 hub-nav 第二位。
+const route = useRoute()
+const EMBEDDED_KEY = 'hf:settings:active-view'
+const embeddedViews = [
+  { id: 'interaction-config', label: '交互配置', icon: '🖐️', comp: defineAsyncComponent(() => import('./InteractionConfig.vue')) },
+  { id: 'room-manager', label: '房间管理', icon: '▦', comp: defineAsyncComponent(() => import('./RoomManager.vue')) },
+  { id: 'scene-editor', label: '场景编辑', icon: '🎬', comp: defineAsyncComponent(() => import('./SceneEditor.vue')) },
+  { id: 'environment-editor', label: '环境编辑', icon: '🌤', comp: defineAsyncComponent(() => import('./EnvironmentEditor.vue')) },
+  { id: 'widgets', label: '小组件', icon: '🧩', comp: defineAsyncComponent(() => import('./WidgetsManage.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...(route.query ?? {}) }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query?.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 const configBridge = useConfig()
 const { config: configRef } = configBridge
 
@@ -1748,3 +1791,18 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 </script>
 
 <style scoped src="./Settings.css"></style>
+
+<style scoped>
+/* G 批：系统/设置内嵌视图 hub-nav + embedded-panel */
+.st-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.st-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.st-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.st-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.st-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-hub-icon { font-size: var(--hf-icon-sm); }
+.st-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.st-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.st-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.st-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.st-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

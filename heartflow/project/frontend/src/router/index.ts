@@ -164,12 +164,6 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '殿堂触角' },
   }),
   withRoomMeta({
-    path: '/vault',
-    name: 'vault',
-    component: () => import('../views/Vault.vue'),
-    meta: { title: '保险库' },
-  }),
-  withRoomMeta({
     path: '/guard',
     name: 'guard',
     component: () => import('../views/GuardRoom.vue'),
@@ -292,6 +286,15 @@ const routes: RouteRecordRaw[] = [
   // F 批整合（2026-12-04）：幕僚好感 / 荣休录 → 幕僚大厅；旧路由保留重定向直达对应内嵌视图
   { path: '/advisors/affinity', redirect: { path: '/advisors', query: { view: 'advisor-affinity' } } },
   { path: '/advisors/archive', redirect: { path: '/advisors', query: { view: 'advisor-archive' } } },
+  // G 批整合（2026-12-04）：系统/设置簇 → 殿堂设置与守护室；旧路由保留重定向直达对应内嵌视图
+  { path: '/interaction-config', redirect: { path: '/settings', query: { view: 'interaction-config' } } },
+  { path: '/widgets', redirect: { path: '/settings', query: { view: 'widgets' } } },
+  { path: '/room-manager', redirect: { path: '/settings', query: { view: 'room-manager' } } },
+  { path: '/scene-editor', redirect: { path: '/settings', query: { view: 'scene-editor' } } },
+  { path: '/environment-editor', redirect: { path: '/settings', query: { view: 'environment-editor' } } },
+  { path: '/vault', redirect: { path: '/guard', query: { view: 'vault' } } },
+  { path: '/data-outflow', redirect: { path: '/guard', query: { view: 'data-outflow' } } },
+  { path: '/plugins', redirect: { path: '/guard', query: { view: 'plugins' } } },
   // B 批整合（2026-12-04）：style-market → 造物工坊；旧路由保留重定向直达对应 tab
   { path: '/style-market', redirect: { path: '/creation', query: { tab: 'style-market' } } },
   // B 批整合（2026-12-04）：template-market → 造物工坊；旧路由保留重定向直达对应 tab
@@ -367,12 +370,6 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '宪法编辑器' },
   }),
   withRoomMeta({
-    path: '/plugins',
-    name: 'plugins',
-    component: () => import('../views/Plugins.vue'),
-    meta: { title: '插件管理器' },
-  }),
-  withRoomMeta({
     path: '/settings',
     name: 'settings',
     component: () => import('../views/Settings.vue'),
@@ -384,18 +381,6 @@ const routes: RouteRecordRaw[] = [
   // ================================================================
   // 桌面小组件管理页（从首页主窗移出：常驻展示只发生在系统桌面
   // Tauri 浮窗 / 安卓原生 widget，此处仅作「选组件 / 排布」编辑面）
-  withRoomMeta({
-    path: '/widgets',
-    name: 'widgets',
-    component: () => import('../views/WidgetsManage.vue'),
-    meta: { title: '小组件管理' },
-  }),
-  withRoomMeta({
-    path: '/room-manager',
-    name: 'room-manager',
-    component: () => import('../views/RoomManager.vue'),
-    meta: { title: '房间管理器' },
-  }),
 
   // ================================================================
   // 定音四幕
@@ -412,18 +397,6 @@ const routes: RouteRecordRaw[] = [
   // ================================================================
   // B 批整合（2026-12-04）：space-customizer → 造物工坊；旧路由保留重定向直达对应 tab
   { path: '/space-customizer', redirect: { path: '/creation', query: { tab: 'space-customizer' } } },
-  withRoomMeta({
-    path: '/scene-editor',
-    name: 'scene-editor',
-    component: () => import('../views/SceneEditor.vue'),
-    meta: { title: '场景编辑器' },
-  }),
-  withRoomMeta({
-    path: '/environment-editor',
-    name: 'environment-editor',
-    component: () => import('../views/EnvironmentEditor.vue'),
-    meta: { title: '环境编辑器' },
-  }),
   // B 批整合（2026-12-04）：decoration-workshop → 造物工坊；旧路由保留重定向直达对应 tab
   { path: '/decoration-workshop', redirect: { path: '/creation', query: { tab: 'decoration-workshop' } } },
   withRoomMeta({
@@ -454,12 +427,6 @@ const routes: RouteRecordRaw[] = [
     name: 'knowledge-boards',
     component: () => import('../views/KnowledgeBoards.vue'),
     meta: { title: '知识白板' },
-  }),
-  withRoomMeta({
-    path: '/interaction-config',
-    name: 'interaction-config',
-    component: () => import('../views/InteractionConfig.vue'),
-    meta: { title: '交互配置' },
   }),
 
   // ================================================================
@@ -524,12 +491,6 @@ const routes: RouteRecordRaw[] = [
     name: 'traditions',
     component: () => import('../views/Traditions.vue'),
     meta: { title: '文明根系' },
-  }),
-  withRoomMeta({
-    path: '/data-outflow',
-    name: 'data-outflow',
-    component: () => import('../views/DataOutflowView.vue'),
-    meta: { title: '数据流出日志' },
   }),
   withRoomMeta({
     path: '/home-replica',

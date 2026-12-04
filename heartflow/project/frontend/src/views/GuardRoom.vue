@@ -1,20 +1,35 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance guard">
+    <!-- G 批：保险库/数据流出/插件并入守护室，顶部 hub-nav 切内嵌视图 -->
+    <div class="gr-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="gr-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="gr-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="gr-embedded-panel" data-test="embedded-panel">
+      <div class="gr-embedded-bar">
+        <button type="button" class="gr-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回守护室</button>
+        <span class="gr-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
     <!-- 氛围背景 -->
-    <div data-enter class="guard-atmos">
+    <div v-if="!activeEmbedded" data-enter class="guard-atmos">
       <div class="atmos-warm-glow"></div>
     </div>
 
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题） -->
-    <RoomLayout
+    <RoomLayout v-else
       title="守护室"
       subtitle="你的安全与隐私控制中心"
       data-enter
     >
       <!-- 数据流出日志（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="guard-btn" @click="navigateToRoom('data-outflow')">数据流出日志</button>
-        <button type="button" class="guard-btn" data-test="link-vault" @click="navigateToRoom('vault')">→ 保险库</button>
+        <button type="button" class="guard-btn" @click="setEmbedded('data-outflow')">数据流出日志</button>
+        <button type="button" class="guard-btn" data-test="link-vault" @click="setEmbedded('vault')">→ 保险库</button>
       </template>
       <template #meta>
         <p class="guard-positioning" data-test="positioning">守护室 = 安全 / 隐私总控中心；保险库 = 加密私密存储。</p>
@@ -140,8 +155,10 @@
 
 <script setup lang="ts">
 import '../components/guard-room/guard-shared.css'
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, watch, defineAsyncComponent, onMounted } from 'vue'
 import { useConfig } from '../resonance/bridges/config'
+import { useRoute, useRouter } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { useGuard } from '../modules/guard'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRoomResonance, ROOM_LABELS, aggregateClimate } from '../modules/room-resonance'
@@ -174,9 +191,33 @@ import PsychologicalSafetyPanel from '../components/safety/PsychologicalSafetyPa
 import SecurityIncidentPanel from '../components/SecurityIncidentPanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// G 批：原 /vault /data-outflow /plugins 并入本房间为内嵌视图
+const route = useRoute()
+const router = useRouter()
+const EMBEDDED_KEY = 'hf:guard:active-view'
+const embeddedViews = [
+  { id: 'data-outflow', label: '数据流出', icon: '🚪', comp: defineAsyncComponent(() => import('./DataOutflowView.vue')) },
+  { id: 'vault', label: '保险库', icon: '🔐', comp: defineAsyncComponent(() => import('./Vault.vue')) },
+  { id: 'plugins', label: '插件权限', icon: '▤', comp: defineAsyncComponent(() => import('./Plugins.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...(route.query ?? {}) }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query?.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 
 // ---- 跨房间共鸣联动：守护室既消费各房间态势，也发射自身守护信号 ----
 const { crossRoomFeed, summarizeClimate, emitRoomSignal, getSignals } = useRoomResonance()
@@ -325,4 +366,17 @@ const securityLevel = computed(() => {
   color: var(--w2-guard-stat-fg, var(--w2-guard-stat-src, rgba(var(--text-primary-rgb), 0.85)));
 }
 [data-bg="light"] .stat-value { --w2-guard-stat-fg: #991515; }
+
+/* G 批：守护室内嵌视图 hub-nav + embedded-panel */
+.gr-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.gr-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.gr-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.gr-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.gr-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gr-hub-icon { font-size: var(--hf-icon-sm); }
+.gr-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.gr-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.gr-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.gr-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.gr-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>

@@ -171,7 +171,7 @@ describe('侧栏导航树 · 4 层嵌套还原', () => {
     }
     // 四房默认不再收编（曝光治理决策，防未来回归）：真源 defaultNavVisible 不为 false。
     // 与 nav-dedupe.test.ts 同一口径（不依赖某一 taxonomy 树是否恰好渲染该房）。
-    for (const exposed of ['mirror-self', 'home-replica', 'visualization-studio', 'plugins']) {
+    for (const exposed of ['mirror-self', 'home-replica', 'visualization-studio', 'settings']) {
       expect(getAllRooms().find(r => r.id === exposed)?.defaultNavVisible,
         `${exposed} 应默认进侧栏（曝光治理）`).not.toBe(false)
     }

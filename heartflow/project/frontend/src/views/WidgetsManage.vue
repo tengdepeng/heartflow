@@ -8,6 +8,7 @@
 </template>
 
 <script setup lang="ts">
+defineProps<{ embedded?: boolean }>()
 import WidgetBox from '../components/WidgetBox.vue'
 </script>
 

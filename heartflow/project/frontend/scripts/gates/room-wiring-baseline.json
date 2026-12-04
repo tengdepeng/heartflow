@@ -55,9 +55,12 @@
     "Capsule.vue",
     "CarrierEditor.vue",
     "ComponentMarket.vue",
+    "DataOutflowView.vue",
     "DecorationWorkshop.vue",
     "DesktopWidgetView.vue",
+    "EnvironmentEditor.vue",
     "ExternalRoom.vue",
+    "InteractionConfig.vue",
     "KnowledgeBoards.vue",
     "KnowledgeGraph.vue",
     "MorphologyAnalysis.vue",
@@ -65,8 +68,11 @@
     "PluginDemoRoom.vue",
     "PluginMarket.vue",
     "PluginRoomShell.vue",
+    "Plugins.vue",
     "RestRitualPanel.vue",
     "RestSleepPanel.vue",
+    "RoomManager.vue",
+    "SceneEditor.vue",
     "SpaceCustomizer.vue",
     "StarMapView.vue",
     "StyleMarket.vue",
@@ -74,6 +80,8 @@
     "TimeCorridorView.vue",
     "TimelineIndex.vue",
     "TransformGallery.vue",
+    "Vault.vue",
+    "WidgetsManage.vue",
     "WisdomPavilion.vue"
   ],
   "$viewsNote": {
@@ -104,6 +112,14 @@
     "MovementRoom.vue": "E 批身体温室内嵌子页（embedded），旧 /movement redirect 到 /body?view=movement",
     "TransformGallery.vue": "E 批身体温室内嵌子页（embedded），旧 /transform-gallery redirect 到 /body?view=transform-gallery",
     "AdvisorAffinity.vue": "F 批幕僚大厅内嵌子页（embedded），旧 /advisors/affinity redirect 到 /advisors?view=advisor-affinity",
-    "AdvisorArchive.vue": "F 批幕僚大厅内嵌子页（embedded），旧 /advisors/archive redirect 到 /advisors?view=advisor-archive"
+    "AdvisorArchive.vue": "F 批幕僚大厅内嵌子页（embedded），旧 /advisors/archive redirect 到 /advisors?view=advisor-archive",
+    "InteractionConfig.vue": "G 批殿堂设置内嵌子页（embedded，无 RoomLayout），旧 /interaction-config redirect 到 /settings?view=interaction-config",
+    "RoomManager.vue": "G 批殿堂设置内嵌子页（embedded），旧 /room-manager redirect 到 /settings?view=room-manager；侧栏可见性入口保留在第二位",
+    "SceneEditor.vue": "G 批殿堂设置内嵌子页（embedded），旧 /scene-editor redirect 到 /settings?view=scene-editor",
+    "EnvironmentEditor.vue": "G 批殿堂设置内嵌子页（embedded），旧 /environment-editor redirect 到 /settings?view=environment-editor",
+    "WidgetsManage.vue": "G 批殿堂设置内嵌子页（embedded，无 RoomLayout），旧 /widgets redirect 到 /settings?view=widgets",
+    "DataOutflowView.vue": "G 批守护室内嵌子页（embedded），旧 /data-outflow redirect 到 /guard?view=data-outflow",
+    "Vault.vue": "G 批守护室内嵌子页（embedded），旧 /vault redirect 到 /guard?view=vault",
+    "Plugins.vue": "G 批守护室内嵌子页（embedded），旧 /plugins redirect 到 /guard?view=plugins"
   }
 }

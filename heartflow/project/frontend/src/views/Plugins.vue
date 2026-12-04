@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance pl">
-    <RoomLayout
+    <RoomLayout :headless="shellProps.embedded"
       title="插件管理"
       kicker="管理你的插件"
       align="center"
@@ -181,6 +181,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, onMounted } from 'vue'
 import { usePlugin } from '../resonance/bridges/plugin'
 import type {
