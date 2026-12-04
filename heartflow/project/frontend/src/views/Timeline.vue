@@ -27,15 +27,11 @@
         </div>
       </template>
 
-      <!-- 时间线枢纽导航 -->
+      <!-- 时间线枢纽导航（C 批：索引/长廊/胶囊并入本房间，改切内嵌视图，旧路由 redirect 兼容书签） -->
       <div class="hub-nav" data-enter>
-        <button class="hub-nav-btn" @click="navigateToRoom('timeline-index')">
-          <span class="hub-nav-icon">◉</span>
-          <span>时间线索引</span>
-        </button>
-        <button class="hub-nav-btn" @click="navigateToRoom('time-corridor')">
-          <span class="hub-nav-icon">◈</span>
-          <span>时间长廊</span>
+        <button v-for="v in embeddedViews" :key="v.id" class="hub-nav-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+          <span class="hub-nav-icon">{{v.icon}}</span>
+          <span>{{v.label}}</span>
         </button>
         <button class="hub-nav-btn" data-test="viz-studio-entry" @click="router.push('/visualization-studio')">
           <span class="hub-nav-icon">◇</span>
@@ -43,14 +39,24 @@
         </button>
       </div>
 
-      <div class="tab-bar" data-enter>
+      <div class="tab-bar" data-enter v-if="!activeEmbedded">
         <button v-for="t in subTabs" :key="t.id" :class="['sub-tab',{active:activeSubTab===t.id}]" @click="activeSubTab=t.id">
           <span class="sub-tab-icon">{{t.icon}}</span><span>{{t.label}}</span>
         </button>
       </div>
 
       <div class="sub-view-container">
-        <Transition name="slide-up" mode="out-in">
+        <!-- C 批：时间线索引 / 时间长廊 / 时光胶囊内嵌视图（懒加载，返回按钮回主时间流） -->
+        <div v-if="activeEmbedded" class="embedded-panel">
+          <div class="embedded-bar">
+            <button class="embedded-back" @click="setEmbedded('')">← 返回时间之河</button>
+            <span class="embedded-title">{{ currentEmbedded?.label }}</span>
+          </div>
+          <Transition name="slide-up" mode="out-in">
+            <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+          </Transition>
+        </div>
+        <Transition v-else name="slide-up" mode="out-in">
           <!-- 统一时间线 -->
           <div v-if="activeSubTab==='river'" key="river" class="river-view">
             <!-- 模式切换 -->
@@ -121,8 +127,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted, defineAsyncComponent, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import RoomLayout from '../components/RoomLayout.vue'
 import CalendarView from '../components/CalendarView.vue'
 import StatsPanel from '../components/StatsPanel.vue'
@@ -149,6 +156,30 @@ import { navigateToRoom } from '../composables/useRoomNavigation'
 const { entranceClass } = useViewEntrance()
 
 const router=useRouter();const route=useRoute();const dataPort=useDataPort()
+
+// C 批：原 /timeline-index /time-corridor /capsule 三房间并入本房间为内嵌视图
+const EMBEDDED_KEY='hf:timeline:active-view'
+const embeddedViews=[
+  {id:'index',label:'时间线索引',icon:'◉',comp:defineAsyncComponent(()=>import('./TimelineIndex.vue'))},
+  {id:'corridor',label:'时间长廊',icon:'◈',comp:defineAsyncComponent(()=>import('./TimeCorridorView.vue'))},
+  {id:'capsule',label:'时光胶囊',icon:'⏳',comp:defineAsyncComponent(()=>import('./Capsule.vue'))},
+] as const
+const isValidEmbedded=(v:unknown):v is string=>typeof v==='string'&&embeddedViews.some(x=>x.id===v)
+const initEmbedded=route.query.view??getKV<string>(EMBEDDED_KEY,'')
+const activeEmbedded=ref<string>(isValidEmbedded(initEmbedded)?initEmbedded:'')
+const currentEmbedded=computed(()=>embeddedViews.find(x=>x.id===activeEmbedded.value))
+function setEmbedded(id:string){
+  activeEmbedded.value=id
+  setKV(EMBEDDED_KEY,id)
+  const query={...route.query}
+  if(id)query.view=id;else delete query.view
+  void router.replace({path:route.path,query})
+}
+watch(()=>route.query.view,v=>{
+  const next=isValidEmbedded(v)?v:''
+  if(next!==activeEmbedded.value)activeEmbedded.value=next
+})
+
 const activeSubTab=ref<string>('river')
 const subTabs=[{id:'river',label:'时间之河',icon:'≋'},{id:'calendar',label:'日历',icon:'📅'},{id:'stats',label:'统计',icon:'📊'},{id:'radar',label:'数据雷达',icon:'📡'},{id:'search',label:'检索',icon:'🔎'},{id:'export',label:'导出',icon:'📤'},{id:'lens',label:'透视',icon:'🔭'},{id:'archive',label:'时光档案',icon:'🗓️'},{id:'records',label:'记录',icon:'📋'},{id:'corridor',label:'时间长廊',icon:'◈'}]
 const activeFilters=ref<RiverItemType[]>(['crystal','note','emotion','session','anchor','body','habit','movement','rest','dialogue','photo'])
@@ -430,6 +461,25 @@ onUnmounted(stopReplay)
 .hub-nav-icon {
   font-size: var(--hf-icon-sm);
 }
+
+.hub-nav-btn.is-on {
+  color: var(--accent-text);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.hub-nav-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* C 批内嵌子视图 */
+.embedded-panel { min-height: 320px; }
+.embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.embedded-title { font-size: var(--hf-f-sm); color: var(--text-secondary); }
 
 /* 标签栏 */
 .tab-bar {

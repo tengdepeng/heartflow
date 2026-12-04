@@ -1,6 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance capsule-room">
     <RoomLayout
+      :headless="shellProps.embedded"
       title="时光胶囊"
       kicker="把此刻的心流封存，留给未来的自己开启"
       data-enter
@@ -177,6 +178,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { ref, computed, reactive } from 'vue'

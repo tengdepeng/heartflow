@@ -7,6 +7,7 @@
     </div>
 
     <RoomLayout
+      :headless="shellProps.embedded"
       title="时间线索引"
       kicker="在时间轴上俯瞰你的每一天"
       align="center"
@@ -192,6 +193,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useViewEntrance } from '../composables/useViewEntrance'

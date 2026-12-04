@@ -60,7 +60,10 @@
     "PluginMarket.vue",
     "SpaceCustomizer.vue",
     "StyleMarket.vue",
-    "TemplateMarket.vue"
+    "TemplateMarket.vue",
+    "Capsule.vue",
+    "TimeCorridorView.vue",
+    "TimelineIndex.vue"
   ],
   "$viewsNote": {
     "DesktopWidgetView.vue": "Tauri 桌面小组件专用浮窗，App.vue 以 v-if=isDesktopWidgetWindow 渲染，非路由页面",
@@ -76,6 +79,9 @@
     "PluginMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /plugin-market redirect 到 /creation?tab=plugin-market",
     "SpaceCustomizer.vue": "B 批造物工坊内嵌子页（embedded），旧 /space-customizer redirect 到 /creation?tab=space-customizer",
     "StyleMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /style-market redirect 到 /creation?tab=style-market",
-    "TemplateMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /template-market redirect 到 /creation?tab=template-market"
+    "TemplateMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /template-market redirect 到 /creation?tab=template-market",
+    "Capsule.vue": "C 批时间长廊内嵌子页（embedded），旧 /capsule redirect 到 /timeline?view=capsule",
+    "TimeCorridorView.vue": "C 批时间长廊内嵌子页（embedded），旧 /time-corridor redirect 到 /timeline?view=corridor",
+    "TimelineIndex.vue": "C 批时间长廊内嵌子页（embedded），旧 /timeline-index redirect 到 /timeline?view=index"
   }
 }

@@ -41,6 +41,10 @@ export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   'carrier-editor': 'creation',
   'component-market': 'creation',
   'plugin-market': 'creation',
+  // C 批功能整合：时间线索引 / 时间长廊 / 时光胶囊 → timeline
+  'timeline-index': 'timeline',
+  'time-corridor': 'timeline',
+  'time-capsule': 'timeline',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -593,20 +597,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'home-space',
   },
-  'time-capsule': {
-    id: 'time-capsule',
-    path: '/capsule',
-    name: '时光胶囊',
-    icon: '⏳',
-    color: '#7c5cfc',
-    group: 'world',
-    domain: 'time',
-    description: '封存此刻心流，留给未来的自己开启',
-    adjacentTo: ['parallel', 'dream-nook', 'timeline'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'parallel',
-  },
   workhub: {
     id: 'workhub',
     path: '/workhub',
@@ -933,34 +923,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
   // 接入层补充：已路由但未注册进房间图的空间 / 时间线变体
   // （让星盘地图 / 搜索 / 最近访问能直达这些空间，并理清 /time-corridor 与 /timeline 的重复命名）
   // ================================================================
-  'time-corridor': {
-    id: 'time-corridor',
-    path: '/time-corridor',
-    name: '时间长廊',
-    icon: '⌛',
-    color: '#c4a060',
-    group: 'world',
-    domain: 'time',
-    description: '时间长廊 · 时间的可视化长廊',
-    adjacentTo: ['timeline', 'home-space', 'archive', 'parallel'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'timeline',
-  },
-  'timeline-index': {
-    id: 'timeline-index',
-    path: '/timeline-index',
-    name: '时间线索引',
-    icon: '🗂',
-    color: '#c4a060',
-    group: 'world',
-    domain: 'time',
-    description: '时间线索引 · 按天分片与二级索引梳理',
-    adjacentTo: ['timeline', 'home-space', 'archive', 'time-corridor', 'garden'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'timeline',
-  },
   crystal: {
     id: 'crystal',
     path: '/crystal',
@@ -970,7 +932,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'time',
     description: '时间结晶 · 心流的凝固与珍藏',
-    adjacentTo: ['timeline', 'time-corridor', 'home-space'],
+    adjacentTo: ['timeline', 'home-space'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'timeline',
@@ -1166,7 +1128,7 @@ export function getExtraRooms(): RoomNode[] {
 // 用户可在房间管理器自行收编（零强制，默认开可关）。
 const DEDUPED_ROOM_IDS = new Set<string>([
   // B 批整合：8 个自定义/市场工具并为 creation（仍收编，不进侧栏）
-  'creation', 'advisor-affinity', 'data-outflow', 'time-corridor', 'timeline-index',
+  'creation', 'advisor-affinity', 'data-outflow',
   'star-map', 'automation', 'transform-gallery', 'body-wisdom',
 ])
 for (const id of DEDUPED_ROOM_IDS) {

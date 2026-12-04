@@ -52,23 +52,14 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/HomeSpace.vue'),
     meta: { title: '家' },
   }),
+  // C 批整合（2026-12-04）：索引/长廊并入时间长廊；旧路由保留重定向直达对应内嵌视图
+  { path: '/timeline-index', redirect: { path: '/timeline', query: { view: 'index' } } },
+  { path: '/time-corridor', redirect: { path: '/timeline', query: { view: 'corridor' } } },
   withRoomMeta({
     path: '/timeline',
     name: 'timeline',
     component: () => import('../views/Timeline.vue'),
     meta: { title: '时间线枢纽' },
-  }),
-  withRoomMeta({
-    path: '/timeline-index',
-    name: 'timeline-index',
-    component: () => import('../views/TimelineIndex.vue'),
-    meta: { title: '时间线索引' },
-  }),
-  withRoomMeta({
-    path: '/time-corridor',
-    name: 'time-corridor',
-    component: () => import('../views/TimeCorridorView.vue'),
-    meta: { title: '时间长廊' },
   }),
   withRoomMeta({
     path: '/crystal',
@@ -511,12 +502,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/Study.vue'),
     meta: { title: '思绪书房' },
   }),
-  withRoomMeta({
-    path: '/capsule',
-    name: 'capsule',
-    component: () => import('../views/Capsule.vue'),
-    meta: { title: '时光胶囊' },
-  }),
+  // C 批整合（2026-12-04）：时光胶囊并入时间长廊；旧路由保留重定向直达内嵌视图
+  { path: '/capsule', redirect: { path: '/timeline', query: { view: 'capsule' } } },
   withRoomMeta({
     path: '/dream-nook',
     name: 'dream-nook',

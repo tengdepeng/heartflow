@@ -9,6 +9,7 @@
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 眉标 / 副标题），
          取代原 bespoke 装饰性顶部；统计卡片上提 RoomHeader #meta 子头位 -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="时间长廊"
       kicker="时间 · 万象"
       subtitle="结晶为光点，在时间轴上铺展"
@@ -250,6 +251,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useViewEntrance } from '../composables/useViewEntrance'

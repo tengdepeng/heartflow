@@ -362,8 +362,7 @@ describe('room-graph 房间图引擎', () => {
       'growth-garden',
       // B 批整合：app-space / decoration-workshop / space-customizer 等 8 工具并为 creation
       'creation',
-      'time-corridor',
-      'timeline-index',
+      // C 批整合：time-corridor / timeline-index / time-capsule 并为 timeline
       'will',
       'data-asset',
       'exchange',
@@ -398,7 +397,7 @@ describe('room-graph 房间图引擎', () => {
       expect(crystal?.isMainPath).toBe(false)
       expect(crystal?.branchFrom).toBe('timeline')
       expect(crystal?.adjacentTo).toContain('timeline')
-      expect(crystal?.adjacentTo).toContain('time-corridor')
+      // C 批整合：time-corridor 并入 timeline，邻接改指 timeline
       expect(crystal?.adjacentTo).toContain('home-space')
     })
 

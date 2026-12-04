@@ -17,8 +17,7 @@ const ACCESS_LAYER_ROOMS = [
   'growth-garden',
   // B 批整合：三工具并为造物工坊（含其余 5 工具共 8 项）
   'creation',
-  'time-corridor',
-  'time-capsule',
+  // C 批整合：time-corridor / time-capsule 并为 timeline
   'mirror-self',
   'data-outflow',
   'visualization-studio',
