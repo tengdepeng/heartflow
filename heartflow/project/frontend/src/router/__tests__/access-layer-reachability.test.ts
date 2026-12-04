@@ -21,7 +21,7 @@ const ACCESS_LAYER_ROOMS = [
   'mirror-self',
   'data-outflow',
   'visualization-studio',
-  'star-map',
+  // D 批整合：star-map 并入 knowledge（经略阁内嵌视图），旧 /star-map 改 redirect，不再有 roomId 节点
   'home-replica',
   'traditions',
 ] as const

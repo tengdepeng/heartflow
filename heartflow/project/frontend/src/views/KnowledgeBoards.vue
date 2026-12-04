@@ -1,6 +1,6 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance kb-view">
-    <RoomLayout title="知识白板" subtitle="同一张卡片，摆进多块板，各自保留布局" size="hero">
+    <RoomLayout :headless="shellProps.embedded" title="知识白板" subtitle="同一张卡片，摆进多块板，各自保留布局" size="hero">
       <template #actions>
         <button type="button" class="kb-btn" @click="router.push('/knowledge')">经略阁</button>
         <button type="button" class="kb-btn" @click="router.push('/star-map')">知识星图</button>
@@ -87,6 +87,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import RoomLayout from '../components/RoomLayout.vue'

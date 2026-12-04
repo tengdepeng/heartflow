@@ -23,8 +23,23 @@
         </div>
       </template>
 
+    <!-- D 批：知微阁 / 古典语引并入辞典阁，顶部 hub-nav 切内嵌视图 -->
+    <div class="dc-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="dc-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="dc-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="dc-embedded-panel" data-test="embedded-panel">
+      <div class="dc-embedded-bar">
+        <button type="button" class="dc-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回辞典阁</button>
+        <span class="dc-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
     <!-- 搜索 + 分类筛选 + 排序 + 视图切换 -->
-    <div data-enter class="toolbar">
+    <div v-if="!activeEmbedded" data-enter class="toolbar">
       <input class="search-input" v-model="searchQuery" placeholder="搜索词条或释义…" />
       <select class="cat-select" v-model="filterCategory">
         <option value="">全部分类</option>
@@ -175,7 +190,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch, defineAsyncComponent } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { getLocalDateKey } from '../utils/time'
 import { useDictionaryStore, type DictEntry } from '../stores/dictionary'
 import { speakText, isTtsSupported } from '../modules/tts'
@@ -196,6 +213,29 @@ import type { WordItem } from '../modules/word-mirror/word-mirror-store'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const store = useDictionaryStore()
+const router = useRouter(); const route = useRoute()
+
+// D 批：原 /wisdom /morphology 并入本房间为内嵌视图
+const EMBEDDED_KEY = 'hf:dictionary:active-view'
+const embeddedViews = [
+  { id: 'wisdom', label: '知微阁', icon: '🔮', comp: defineAsyncComponent(() => import('./WisdomPavilion.vue')) },
+  { id: 'morphology', label: '古典语引', icon: 'Ω', comp: defineAsyncComponent(() => import('./MorphologyAnalysis.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = route.query.view ?? getKV<string>(EMBEDDED_KEY, '')
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...route.query }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 
 // 词条 → 字镜阁 WordItem 映射（每日荐字数据源，INCR-224）
 const wordItems = computed<WordItem[]>(() =>
@@ -978,4 +1018,19 @@ function importDict(e: Event) {
   .overview-cards { flex-direction: column; gap: var(--hf-s-xs); }
   .search-input { width: 100%; }
 }
+
+/* D 批：内嵌视图 hub-nav + embedded-panel */
+.dc-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.dc-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.dc-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.dc-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.dc-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dc-hub-icon { font-size: var(--hf-icon-sm); }
+.dc-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.dc-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.dc-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.dc-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.dc-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dc-embedded-title { font-size: var(--hf-f-sm); color: var(--text-secondary); }
+@media (max-width: 639px) { .dc-hub-nav { gap: var(--hf-s-xxs); } .dc-hub-btn { padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-micro); } .dc-embedded-panel { padding: var(--hf-s-sm); } }
 </style>

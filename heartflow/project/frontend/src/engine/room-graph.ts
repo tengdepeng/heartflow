@@ -45,6 +45,12 @@ export const ROOM_ID_MIGRATIONS: Record<string, string> = {
   'timeline-index': 'timeline',
   'time-corridor': 'timeline',
   'time-capsule': 'timeline',
+  // D 批功能整合：知识星图 / 关系图谱 → knowledge（经略阁）
+  'star-map': 'knowledge',
+  'knowledge-graph': 'knowledge',
+  // D 批功能整合：知微阁 / 古典语引 → dictionary（辞典阁）
+  'wisdom': 'dictionary',
+  'morphology': 'dictionary',
 }
 
 /** 把存档键/分组成员里的旧房间 id 改写为新 id（一次成表，不做链式迭代） */
@@ -212,21 +218,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'home-space',
   },
-  morphology: {
-    id: 'morphology',
-    path: '/morphology',
-    name: '古典语引',
-    icon: 'Ω',
-    color: '#b08d57',
-    group: 'world',
-    domain: 'knowledge',
-    description: '古典语引 · 词法形态解析：输入动词变形体，自动判别语言并还原时态·语气·语态·人称',
-    adjacentTo: ['reading', 'traditions', 'dictionary'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'home-space',
-    defaultNavVisible: true,
-  },
   relations: {
     id: 'relations',
     path: '/relations',
@@ -363,7 +354,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'knowledge',
     description: '文字镜像 · 表达与反思',
-    adjacentTo: ['home-space', 'wisdom', 'parallel'],
+    adjacentTo: ['home-space', 'dictionary', 'parallel'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -424,20 +415,6 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     mainPathOrder: -1,
     branchFrom: 'home-space',
   },
-  wisdom: {
-    id: 'wisdom',
-    path: '/wisdom',
-    name: '知微阁',
-    icon: '🔮',
-    color: '#a08ac4',
-    group: 'world',
-    domain: 'knowledge',
-    description: '智慧沉淀 · 见微知著',
-    adjacentTo: ['home-space', 'word-mirror', 'cognition'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'home-space',
-  },
   dictionary: {
     id: 'dictionary',
     path: '/dictionary',
@@ -461,7 +438,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'knowledge',
     description: '知识体系 · 系统化学习',
-    adjacentTo: ['reading', 'dictionary', 'wisdom'],
+    adjacentTo: ['reading', 'dictionary'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'reading',
@@ -476,7 +453,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'knowledge',
     description: '数学殿堂 · 112 模型全集索引',
-    adjacentTo: ['knowledge', 'dictionary', 'wisdom'],
+    adjacentTo: ['knowledge', 'dictionary'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'knowledge',
@@ -491,10 +468,10 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'inward',
     description: '认知觉察 · 素镜自照',
-    adjacentTo: ['wisdom', 'home-space', 'seasonal'],
+    adjacentTo: ['dictionary', 'home-space', 'seasonal'],
     isMainPath: false,
     mainPathOrder: -1,
-    branchFrom: 'wisdom',
+    branchFrom: 'dictionary',
   },
   'body-wisdom': {
     id: 'body-wisdom',
@@ -1012,22 +989,8 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     color: '#b89a6a', group: 'world',
     domain: 'outward',
     description: '家 · 1:1 3D 复刻：WebGL 场景 / manifest 导入导出 / 第一人称漫游 / 11 房间骨架 + 5 个真实模型',
-    adjacentTo: ['home-space', 'star-map'],
+    adjacentTo: ['home-space', 'knowledge'],
     isMainPath: false, mainPathOrder: -1, branchFrom: 'home-space',
-  },
-  'star-map': {
-    id: 'star-map',
-    path: '/star-map',
-    name: '知识星图',
-    icon: '✦',
-    color: '#7c5cfc',
-    group: 'world',
-    domain: 'knowledge',
-    description: '知识星图 · 用 3D 力导向把经略阁知识节点铺成可旋转的星云',
-    adjacentTo: ['home-space', 'mirror-self', 'visualization-studio'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'home-space',
   },
   'traditions': {
     id: 'traditions',
@@ -1038,7 +1001,7 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     group: 'world',
     domain: 'outward',
     description: '文明根系 · 本地私有的技艺/仪式/民俗记录与个人文明收藏',
-    adjacentTo: ['home-space', 'star-map', 'mirror-self', 'all-selves'],
+    adjacentTo: ['home-space', 'knowledge', 'mirror-self', 'all-selves'],
     isMainPath: false,
     mainPathOrder: -1,
     branchFrom: 'home-space',
@@ -1056,23 +1019,9 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     isMainPath: false,
     mainPathOrder: -1,
   },
-  // 接线孤儿上盘：下面两个房间此前既有路由、又有完整实现视图，
+  // 接线孤儿上盘：下面这个房间此前既有路由、又有完整实现视图，
   // 但既无房间图节点、也无任何站内入口 —— 用户完全无法到达。
   // 接入房间图后：侧栏可见 + 星盘/邻接可达 + 命令面板可搜（resolveRoomRoute 第 2/3 步）。
-  'knowledge-graph': {
-    id: 'knowledge-graph',
-    path: '/knowledge-graph',
-    name: '经略阁 · 关系图谱',
-    icon: '🕸',
-    color: '#8a7fd0',
-    group: 'world',
-    domain: 'knowledge',
-    description: '知识关系图谱 · 笔记节点之间的连接网络',
-    adjacentTo: ['knowledge', 'star-map', 'study'],
-    isMainPath: false,
-    mainPathOrder: -1,
-    branchFrom: 'knowledge',
-  },
   'advisor-archive': {
     id: 'advisor-archive',
     path: '/advisors/archive',
@@ -1129,7 +1078,7 @@ export function getExtraRooms(): RoomNode[] {
 const DEDUPED_ROOM_IDS = new Set<string>([
   // B 批整合：8 个自定义/市场工具并为 creation（仍收编，不进侧栏）
   'creation', 'advisor-affinity', 'data-outflow',
-  'star-map', 'automation', 'transform-gallery', 'body-wisdom',
+  'automation', 'transform-gallery', 'body-wisdom',
 ])
 for (const id of DEDUPED_ROOM_IDS) {
   const r = ROOM_GRAPH[id]

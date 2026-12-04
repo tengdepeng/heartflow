@@ -201,17 +201,14 @@ describe('MorphologyAnalysis 视图', () => {
 })
 
 describe('古典语引房间注册', () => {
-  it('room-graph 已注册 morphology 且路径与路由一致', async () => {
-    const { getRoom, getRoomByPath } = await import('../../engine/room-graph')
-    const room = getRoom('morphology')
-    expect(room).toBeDefined()
-    expect(room?.path).toBe('/morphology')
-    expect(room?.group).toBe('world')
-    expect(room?.domain).toBe('knowledge')
-    expect(room?.adjacentTo.length).toBeGreaterThan(0)
-    if (room?.branchFrom) {
-      expect(getRoom(room.branchFrom)).toBeDefined()
-    }
-    expect(getRoomByPath('/morphology')?.id).toBe('morphology')
+  it('D 批：morphology 并入辞典阁，旧 roomId 迁移且旧路径重定向', async () => {
+    const { getRoom, getRoomByPath, migrateRoomId } = await import('../../engine/room-graph')
+    // 不再是独立房间节点，专属入口保留为 dictionary 的内嵌视图
+    expect(getRoom('morphology')).toBeUndefined()
+    expect(getRoomByPath('/morphology')).toBeUndefined()
+    expect(migrateRoomId('morphology')).toBe('dictionary')
+    const parent = getRoom('dictionary')
+    expect(parent).toBeDefined()
+    expect(parent?.domain).toBe('knowledge')
   })
 })

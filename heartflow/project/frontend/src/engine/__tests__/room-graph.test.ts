@@ -271,9 +271,17 @@ describe('room-graph 房间图引擎', () => {
     }
   })
 
-  it('getBranchRooms 返回空数组对无分支的房间', () => {
-    const noBranches = getBranchRooms('dictionary')
+  it('getBranchRooms 对无分支的房间返回空数组（D 批：dictionary 已收 cognition 分支，改用 knowledge-graph 原父以外的叶子）', () => {
+    // D 批整合：wisdom 并入 dictionary，cognition 的 branchFrom 随之从 wisdom 改指 dictionary，
+    // dictionary 不再是无分支房间；改用无 downstream 分支的叶子房间验证空数组语义。
+    const noBranches = getBranchRooms('crystal')
     expect(noBranches).toEqual([])
+  })
+
+  it('D 批：释光阁 cognition 从 dictionary 分支（wisdom 并入辞典阁）', () => {
+    const cognition = getRoom('cognition')
+    expect(cognition?.branchFrom).toBe('dictionary')
+    expect(getBranchRooms('dictionary').some((r) => r.id === 'cognition')).toBe(true)
   })
 
   it('getBranchRooms 返回空数组对不存在的 ID', () => {

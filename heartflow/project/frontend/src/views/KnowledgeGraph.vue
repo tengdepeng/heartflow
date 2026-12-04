@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useKnowledgeBridge } from '../modules/knowledge/knowledge-bridge'
@@ -100,6 +101,7 @@ const viewBox = computed(() => {
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标），
          取代原 bespoke .kg-bar（操作钮入 #actions、节点统计入 #meta） -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="经略阁 · 关系图谱"
       kicker="知识 · 关系"
       subtitle="知识关系图谱 · 笔记节点之间的连接网络"

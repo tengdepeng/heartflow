@@ -1,5 +1,6 @@
 <template>
   <RoomLayout
+    :headless="shellProps.embedded"
     title="古典语引"
     kicker="知识 · 词法形态"
     subtitle="输入动词变形体，自动判别语言并还原时态 · 语气 · 语态 · 人称"
@@ -288,6 +289,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref } from 'vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import { type ClassicalLanguage } from '../modules/morphology-langs'

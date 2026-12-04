@@ -1,7 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance ag">
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="共鸣图谱" kicker="我的记录如何彼此相连" align="center" size="hero" data-enter>
+    <RoomLayout :headless="shellProps.embedded" title="共鸣图谱" kicker="我的记录如何彼此相连" align="center" size="hero" data-enter>
 
     <!-- 概览 -->
     <div data-enter class="ag-overview">
@@ -174,6 +174,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AssociationArchivePanel from '../components/AssociationArchivePanel.vue'

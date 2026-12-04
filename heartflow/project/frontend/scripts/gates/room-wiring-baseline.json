@@ -47,23 +47,29 @@
     }
   ],
   "viewsWithoutRoute": [
-    "DesktopWidgetView.vue",
-    "ExternalRoom.vue",
-    "PluginDemoRoom.vue",
-    "PluginRoomShell.vue",
-    "RestRitualPanel.vue",
-    "RestSleepPanel.vue",
     "AppSpace.vue",
+    "AssociationGraph.vue",
+    "Capsule.vue",
     "CarrierEditor.vue",
     "ComponentMarket.vue",
     "DecorationWorkshop.vue",
+    "DesktopWidgetView.vue",
+    "ExternalRoom.vue",
+    "KnowledgeBoards.vue",
+    "KnowledgeGraph.vue",
+    "MorphologyAnalysis.vue",
+    "PluginDemoRoom.vue",
     "PluginMarket.vue",
+    "PluginRoomShell.vue",
+    "RestRitualPanel.vue",
+    "RestSleepPanel.vue",
     "SpaceCustomizer.vue",
+    "StarMapView.vue",
     "StyleMarket.vue",
     "TemplateMarket.vue",
-    "Capsule.vue",
     "TimeCorridorView.vue",
-    "TimelineIndex.vue"
+    "TimelineIndex.vue",
+    "WisdomPavilion.vue"
   ],
   "$viewsNote": {
     "DesktopWidgetView.vue": "Tauri 桌面小组件专用浮窗，App.vue 以 v-if=isDesktopWidgetWindow 渲染，非路由页面",
@@ -82,6 +88,12 @@
     "TemplateMarket.vue": "B 批造物工坊内嵌子页（embedded），旧 /template-market redirect 到 /creation?tab=template-market",
     "Capsule.vue": "C 批时间长廊内嵌子页（embedded），旧 /capsule redirect 到 /timeline?view=capsule",
     "TimeCorridorView.vue": "C 批时间长廊内嵌子页（embedded），旧 /time-corridor redirect 到 /timeline?view=corridor",
-    "TimelineIndex.vue": "C 批时间长廊内嵌子页（embedded），旧 /timeline-index redirect 到 /timeline?view=index"
+    "TimelineIndex.vue": "C 批时间长廊内嵌子页（embedded），旧 /timeline-index redirect 到 /timeline?view=index",
+    "StarMapView.vue": "D 批经略阁内嵌子页（embedded），旧 /star-map redirect 到 /knowledge?view=star-map",
+    "KnowledgeGraph.vue": "D 批经略阁内嵌子页（embedded），旧 /knowledge-graph redirect 到 /knowledge?view=graph",
+    "KnowledgeBoards.vue": "D 批经略阁内嵌子页（embedded）；原工具页 /knowledge-boards 仍独立路由（routesWithoutRoom 保留）",
+    "AssociationGraph.vue": "D 批经略阁内嵌子页（embedded）；原工具页 /association-graph 仍独立路由（routesWithoutRoom 保留）",
+    "WisdomPavilion.vue": "D 批辞典阁内嵌子页（embedded），旧 /wisdom redirect 到 /dictionary?view=wisdom",
+    "MorphologyAnalysis.vue": "D 批辞典阁内嵌子页（embedded），旧 /morphology redirect 到 /dictionary?view=morphology"
   }
 }

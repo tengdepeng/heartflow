@@ -205,12 +205,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/RootGarden.vue'),
     meta: { title: '根脉之庭' },
   }),
-  withRoomMeta({
-    path: '/wisdom',
-    name: 'wisdom',
-    component: () => import('../views/WisdomPavilion.vue'),
-    meta: { title: '知微阁' },
-  }),
+  // D 批整合（2026-12-04）：知微阁并入辞典阁；旧路由保留重定向直达内嵌视图
+  { path: '/wisdom', redirect: { path: '/dictionary', query: { view: 'wisdom' } } },
   withRoomMeta({
     path: '/dictionary',
     name: 'dictionary',
@@ -223,12 +219,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/KnowledgeTower.vue'),
     meta: { title: '经略阁' },
   }),
-  withRoomMeta({
-    path: '/knowledge-graph',
-    name: 'knowledge-graph',
-    component: () => import('../views/KnowledgeGraph.vue'),
-    meta: { title: '经略阁 · 关系图谱' },
-  }),
+  // D 批整合（2026-12-04）：关系图谱并入经略阁；旧路由保留重定向直达内嵌视图
+  { path: '/knowledge-graph', redirect: { path: '/knowledge', query: { view: 'graph' } } },
   withRoomMeta({
     path: '/math-hall',
     name: 'math-hall',
@@ -540,12 +532,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/VisualizationStudio.vue'),
     meta: { title: '数据视觉工坊' },
   }),
-  withRoomMeta({
-    path: '/star-map',
-    name: 'star-map',
-    component: () => import('../views/StarMapView.vue'),
-    meta: { title: '知识星图' },
-  }),
+  // D 批整合（2026-12-04）：知识星图并入经略阁；旧路由保留重定向直达内嵌视图
+  { path: '/star-map', redirect: { path: '/knowledge', query: { view: 'star-map' } } },
   withRoomMeta({
     path: '/association-graph',
     name: 'association-graph',
@@ -570,12 +558,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/HomeReplicaView.vue'),
     meta: { title: '家 · 1:1 复刻' },
   }),
-  withRoomMeta({
-    path: '/morphology',
-    name: 'morphology',
-    component: () => import('../views/MorphologyAnalysis.vue'),
-    meta: { title: '古典语引 · 形态解析' },
-  }),
+  // D 批整合（2026-12-04）：古典语引并入辞典阁，保留专属导航入口；旧路由重定向直达内嵌视图
+  { path: '/morphology', redirect: { path: '/dictionary', query: { view: 'morphology' } } },
 ]
 
 const router = createRouter({

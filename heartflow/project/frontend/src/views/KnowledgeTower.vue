@@ -109,10 +109,25 @@
       <KnowledgeCircle :categoriesCount="6" />
     </div>
 
-    <!-- 内容层（位于背景之上，承载入场动画 data-enter） -->
-    <RoomLayout title="经略阁" kicker="知识的高塔，由你亲手搭建" size="hero" data-enter>
+    <!-- D 批：关系图谱/知识星图/知识白板/共鸣图谱并入经略阁，顶部 hub-nav 切内嵌视图 -->
+    <div class="kt-hub-nav" data-enter>
+      <button v-for="v in embeddedViews" :key="v.id" type="button" class="kt-hub-btn" :class="{'is-on':activeEmbedded===v.id}" @click="setEmbedded(v.id)">
+        <span class="kt-hub-icon">{{v.icon}}</span><span>{{v.label}}</span>
+      </button>
+    </div>
+
+    <div v-if="activeEmbedded" class="kt-embedded-panel" data-test="embedded-panel">
+      <div class="kt-embedded-bar">
+        <button type="button" class="kt-embedded-back" data-test="embedded-back" @click="setEmbedded('')">← 返回经略阁</button>
+        <span class="kt-embedded-title">{{ currentEmbedded?.label }}</span>
+      </div>
+      <component :is="currentEmbedded?.comp" :key="activeEmbedded" :embedded="true" />
+    </div>
+
+    <!-- 内容层（位于背景之上，承载入场动画 data-enter）；D 批内嵌视图态隐藏主房头 -->
+    <RoomLayout v-else title="经略阁" kicker="知识的高塔，由你亲手搭建" size="hero" data-enter>
       <template #actions>
-        <button type="button" class="kt-star-map-entry" @click="navigateToRoom('star-map')">→ 知识星图</button>
+        <button type="button" class="kt-star-map-entry" @click="setEmbedded('star-map')">→ 知识星图</button>
         <button type="button" class="kt-port-entry" data-test="export-knowledge" @click="exportKnowledge">📤 导出知识库</button>
         <button type="button" class="kt-port-entry" data-test="import-knowledge" @click="restoreKnowledge">📥 恢复备份</button>
         <input ref="restoreInputRef" class="sr-only" type="file" accept="application/json,.json" data-test="restore-input" @change="onRestoreFile" aria-label="选择知识库备份文件" />
@@ -414,14 +429,14 @@
 
 <script setup lang="ts">
 import '../components/knowledge-tower/knowledge-shared.css'
-import { provide, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { provide, ref, computed, watch, defineAsyncComponent } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { getKV, setKV } from '../engine/storage/kv'
 import { getLocalDateKey } from '../utils/time'
 import { exportKnowledgePort, importKnowledgePort } from '../modules/knowledge/knowledge-port'
 import { useKnowledgeTowerUi, KT_UI_KEY } from '../modules/knowledge/useKnowledgeTowerUi'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
-import { navigateToRoom } from '../composables/useRoomNavigation'
 
 import ImportSourceModal from '../components/ImportSourceModal.vue'
 import RelationEditor from '../components/RelationEditor.vue'
@@ -472,7 +487,31 @@ const prospectExample = cognition.prospect.find((p) => p.magnitude === 100) ?? c
 const biasScale = Math.max(cognition.bias.multiplicative - 1, cognition.bias.additive - 1) || 1
 
 // 数学殿堂入口（INCR-566）：跳转至 112 模型全集索引
-const router = useRouter()
+const router = useRouter(); const route = useRoute()
+
+// D 批：原 /knowledge-graph /star-map /knowledge-boards /association-graph 并入本房间为内嵌视图
+const EMBEDDED_KEY = 'hf:knowledge:active-view'
+const embeddedViews = [
+  { id: 'graph', label: '关系图谱', icon: '🕸', comp: defineAsyncComponent(() => import('./KnowledgeGraph.vue')) },
+  { id: 'star-map', label: '知识星图', icon: '✦', comp: defineAsyncComponent(() => import('./StarMapView.vue')) },
+  { id: 'boards', label: '知识白板', icon: '▦', comp: defineAsyncComponent(() => import('./KnowledgeBoards.vue')) },
+  { id: 'association', label: '共鸣图谱', icon: '⌁', comp: defineAsyncComponent(() => import('./AssociationGraph.vue')) },
+] as const
+const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
+const initEmbedded = route.query.view ?? getKV<string>(EMBEDDED_KEY, '')
+const activeEmbedded = ref<string>(isValidEmbedded(initEmbedded) ? initEmbedded : '')
+const currentEmbedded = computed(() => embeddedViews.find((x) => x.id === activeEmbedded.value))
+function setEmbedded(id: string) {
+  activeEmbedded.value = id
+  setKV(EMBEDDED_KEY, id)
+  const query = { ...route.query }
+  if (id) query.view = id; else delete query.view
+  void router.replace({ path: route.path, query })
+}
+watch(() => route.query.view, (v) => {
+  const next = isValidEmbedded(v) ? v : ''
+  if (next !== activeEmbedded.value) activeEmbedded.value = next
+})
 function goMathHall() {
   router.push('/math-hall')
 }
@@ -683,4 +722,19 @@ const lifeCycle = lifeCyclePerception()
   font-size: var(--hf-f-xs);
   color: var(--accent-text);
 }
+
+/* D 批：内嵌视图 hub-nav + embedded-panel */
+.kt-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
+.kt-hub-btn { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); border: 1px solid rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-text-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.kt-hub-btn:hover { border-color: rgba(var(--accent-rgb), 0.25); color: var(--accent-text); }
+.kt-hub-btn.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
+.kt-hub-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kt-hub-icon { font-size: var(--hf-icon-sm); }
+.kt-embedded-panel { padding: var(--hf-s-lg) var(--hf-s-xl); margin: var(--hf-s-md) 0; border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.12); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); min-height: 320px; }
+.kt-embedded-bar { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.kt-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.kt-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
+.kt-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kt-embedded-title { font-size: var(--hf-f-sm); color: var(--text-secondary); }
+@media (max-width: 639px) { .kt-hub-nav { gap: var(--hf-s-xxs); } .kt-hub-btn { padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-micro); } .kt-embedded-panel { padding: var(--hf-s-sm); } }
 </style>

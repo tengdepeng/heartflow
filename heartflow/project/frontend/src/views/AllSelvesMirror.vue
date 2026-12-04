@@ -261,7 +261,7 @@ const roomInsight = computed(() => activeRoom.value?.desc || '点击上面一个
 
 // 导航联动
 function navigateToWisdom() {
-  navigateToRoom('wisdom')
+  router.push('/wisdom')
 }
 
 function navigateToMirror() {

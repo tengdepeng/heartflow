@@ -2,6 +2,7 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance wp">
     <!-- ========== 头部装饰 ========== -->
     <RoomLayout
+      :headless="shellProps.embedded"
       title="知微阁"
       kicker="知微见著，慧从心生"
       data-enter
@@ -178,6 +179,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { ref, computed, onMounted } from 'vue'

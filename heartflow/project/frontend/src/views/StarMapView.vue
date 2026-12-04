@@ -1,8 +1,8 @@
 <template>
   <div class="star-map-view">
-    <RoomLayout title="知识星图" subtitle="把经略阁的知识节点铺成可旋转的 3D 星云，选中即可在此编辑" size="hero">
+    <RoomLayout :headless="shellProps.embedded" title="知识星图" subtitle="把经略阁的知识节点铺成可旋转的 3D 星云，选中即可在此编辑" size="hero">
       <template #actions>
-        <button type="button" class="smv-btn" @click="navigateToRoom('knowledge-graph')">关系图谱</button>
+        <button type="button" class="smv-btn" @click="router.push('/knowledge-graph')">关系图谱</button>
       </template>
       <template #meta>
         <p class="smv-hint">本房可编辑 · 与经略阁共享同一份知识数据，保存后两房一致</p>
@@ -43,7 +43,7 @@
               <button type="button" class="smv-btn" data-test="save-edit" :disabled="!draft.title.trim()" @click="saveEdit">保存修改</button>
               <button type="button" class="smv-btn smv-btn-danger" data-test="delete-node" @click="askDelete">删除节点</button>
               <button type="button" class="smv-btn" @click="navigateToRoom('knowledge')">在经略阁查看</button>
-              <button type="button" class="smv-btn" @click="navigateToRoom('knowledge-graph')">查看关系图谱</button>
+              <button type="button" class="smv-btn" @click="router.push('/knowledge-graph')">查看关系图谱</button>
               <button type="button" class="smv-btn" data-test="add-to-board" @click="addToBoard">加入白板</button>
             </div>
 
@@ -68,6 +68,7 @@
 </template>
 
 <script setup lang="ts">
+const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import RoomLayout from '../components/RoomLayout.vue'
