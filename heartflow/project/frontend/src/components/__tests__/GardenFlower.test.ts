@@ -4,6 +4,8 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import GardenFlower from '../GardenFlower.vue'
+import { FORM_SKELETON } from '../../modules/emotion/garden-plants'
+import { PLANT_VARIETIES } from '../../modules/emotion/garden-plants'
 
 describe('GardenFlower', () => {
   it('渲染 SVG 和标签', () => {
@@ -134,4 +136,87 @@ describe('GardenFlower', () => {
     const wrapper = mount(GardenFlower, { props: { type: 'happy', intensity: 99 } })
     expect(wrapper.find('.flower-intensity').attributes('title')).toBe('强度：很强')
   })
+})
+
+describe('GardenFlower · 自定义品种模式（B 路线）', () => {
+  it('旧模式不挂水墨滤镜、不出现档位缩放（零行为变化）', () => {
+    const wrapper = mount(GardenFlower, { props: { type: 'calm' } })
+    expect(wrapper.find('filter').exists()).toBe(false)
+    expect(wrapper.find('g > g').attributes('transform')).toBeUndefined()
+  })
+
+  it('自定义品种挂载水墨滤镜并使用该品种 path 与标签', () => {
+    const wrapper = mount(GardenFlower, { props: { type: 'calm', variety: 'lotus', progress: 60 } })
+    expect(wrapper.find('filter').exists()).toBe(true)
+    expect(wrapper.find('path').attributes('d')).toBe(PLANT_VARIETIES.lotus.petalPath)
+    expect(wrapper.text()).toContain('荷')
+  })
+
+  it('五档：同品种不同进度花瓣数与缩放不同', () => {
+    const bud = mount(GardenFlower, { props: { type: 'calm', variety: 'lotus', progress: 40 } })
+    const bloom = mount(GardenFlower, { props: { type: 'calm', variety: 'lotus', progress: 75 } })
+    expect(bloom.findAll('path').length).toBeGreaterThan(bud.findAll('path').length)
+    expect(bud.find('g > g').attributes('transform')).toContain('scale(0.58)')
+    expect(bloom.find('g > g').attributes('transform')).toContain('scale(1)')
+  })
+
+  it('画风正交：换 palette 只改颜色，不改花瓣数与 path', () => {
+    const jade = mount(GardenFlower, { props: { type: 'calm', variety: 'orchid', progress: 80, palette: 'jade' } })
+    const gold = mount(GardenFlower, { props: { type: 'calm', variety: 'orchid', progress: 80, palette: 'gold' } })
+    expect(jade.find('line').attributes('stroke')).toBe('#6e9c8e')
+    expect(gold.find('line').attributes('stroke')).toBe('#b07a3c')
+    expect(jade.findAll('path').length).toBe(gold.findAll('path').length)
+    expect(jade.find('path').attributes('d')).toBe(gold.find('path').attributes('d'))
+  })
+
+  it('theme 画风跟随全局 --accent，不写死 hex', () => {
+    const wrapper = mount(GardenFlower, { props: { type: 'calm', variety: 'pine', progress: 90 } })
+    expect(wrapper.find('line').attributes('stroke')).toBe('var(--accent)')
+  })
+
+  it('墨色浓淡只改透明度，不突破 [0.35,1]', () => {
+    const light = mount(GardenFlower, { props: { type: 'calm', variety: 'plum', progress: 60, inkDensity: 0 } })
+    const dark = mount(GardenFlower, { props: { type: 'calm', variety: 'plum', progress: 60, inkDensity: 1 } })
+    expect(Number(light.find('path').attributes('opacity'))).toBeLessThan(Number(dark.find('path').attributes('opacity')))
+    expect(Number(light.find('path').attributes('opacity'))).toBeGreaterThanOrEqual(0.245)
+  })
+
+  it('12 品种全部能渲染且不崩', () => {
+    for (const variety of Object.keys(PLANT_VARIETIES) as Array<keyof typeof PLANT_VARIETIES>) {
+      const wrapper = mount(GardenFlower, { props: { type: 'calm', variety, progress: 60 } })
+      expect(wrapper.find('svg').exists()).toBe(true)
+      expect(wrapper.findAll('path').length).toBeGreaterThan(0)
+    }
+  })
+
+  it('非法品种 fail-soft 回落旧逻辑', () => {
+    const wrapper = mount(GardenFlower, {
+      props: { type: 'happy', variety: 'nope' as never, progress: 60 },
+    })
+    expect(wrapper.find('filter').exists()).toBe(false)
+    expect(wrapper.text()).toContain('轻快')
+    expect(wrapper.find('line').attributes('stroke')).toBe('#f0c040')
+  })
+
+  it('form 骨架：旧模式零渲染，自定义模式按形态渲染且随档递增', () => {
+    const old = mount(GardenFlower, { props: { type: 'calm' } })
+    expect(old.find('.form-skeleton').exists()).toBe(false)
+
+    const bamboo = mount(GardenFlower, { props: { type: 'calm', variety: 'bamboo', progress: 75 } })
+    const lotus = mount(GardenFlower, { props: { type: 'calm', variety: 'lotus', progress: 75 } })
+    expect(bamboo.find('.form-skeleton').exists()).toBe(true)
+    expect(bamboo.find('.form-skeleton path').attributes('d')).toBe(FORM_SKELETON.grass[0])
+    expect(lotus.find('.form-skeleton path').attributes('d')).toBe(FORM_SKELETON.flower[0])
+    expect(bamboo.findAll('.form-skeleton path').length).toBeGreaterThan(
+      lotus.findAll('.form-skeleton path').length,
+    )
+  })
+
+  it('form 骨架数随档位递进，且 path[0] 仍是主花瓣', () => {
+    const bud = mount(GardenFlower, { props: { type: 'calm', variety: 'bamboo', progress: 40 } })
+    const bloom = mount(GardenFlower, { props: { type: 'calm', variety: 'bamboo', progress: 75 } })
+    expect(bloom.findAll('.form-skeleton path').length).toBeGreaterThan(bud.findAll('.form-skeleton path').length)
+    expect(bud.find('path').attributes('d')).toBe(PLANT_VARIETIES.bamboo.petalPath)
+  })
+
 })

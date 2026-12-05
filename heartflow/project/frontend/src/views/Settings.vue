@@ -1365,6 +1365,9 @@
         </div>
       </div>
 
+      <!-- 专注花园 · 植物自定义（独立面板，自带 KV 开关；不占 sub-group 配额） -->
+      <GardenPlantPanel />
+
       <!-- 性能调试（超级自定义 · 默认关闭：关闭时零 DOM、零采样） -->
       <PerfDebugPanel />
 
@@ -1495,6 +1498,7 @@ import AuraThemePicker from '../modules/aura/AuraThemePicker.vue'
 import RoomSettingsPanel from '../components/RoomSettingsPanel.vue'
 import LanguageSettingsPanel from '../components/LanguageSettingsPanel.vue'
 import PositiveFeedbackPanel from '../components/PositiveFeedbackPanel.vue'
+import GardenPlantPanel from '../components/GardenPlantPanel.vue'
 import FontLibraryPanel from '../components/FontLibraryPanel.vue'
 import IconPicker from '../components/IconPicker.vue'
 import DesktopIconWizard from '../components/DesktopIconWizard.vue'

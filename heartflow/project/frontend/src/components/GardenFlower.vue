@@ -1,29 +1,54 @@
 <template>
   <div class="garden-flower" :class="stateClass" :style="flowerStyle">
     <svg viewBox="0 0 120 120" class="flower-svg">
+      <!-- 水墨晕染滤镜：仅在自定义品种模式启用，旧模式不挂载（零行为变化） -->
+      <defs v-if="customMode">
+        <filter id="hf-ink-wash" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+
       <!-- 茎 -->
       <line
         x1="60" y1="70" x2="60" y2="115"
-        :stroke="config.color"
+        :stroke="activeColor"
         stroke-width="2"
         opacity="0.4"
         :class="{ 'stem-sway': !paused }"
       />
 
-      <!-- 花瓣 -->
+      <!-- 花瓣：外层摆动、内层档位缩放，避免 transform 互相覆盖 -->
       <g :class="{ 'petals-sway': !paused }">
-        <path
-          v-for="i in config.petals"
-          :key="i"
-          :d="petalPath()"
-          :fill="config.petalColor"
-          :opacity="0.7 + (i % 3) * 0.1"
-          :transform="`rotate(${(360 / config.petals) * (i - 1)}, 60, 60)`"
-        />
+        <g :transform="stageTransform">
+          <path
+            v-for="i in activePetals"
+            :key="i"
+            :d="petalPath()"
+            :fill="activePetalColor"
+            :opacity="petalOpacity(i)"
+            :filter="customMode ? 'url(#hf-ink-wash)' : undefined"
+            :transform="`rotate(${petalAngle(i)}, 60, 60)`"
+          />
+        </g>
+
+        <!-- form 辨识骨架：竹节/兰叶/松针/藤蔓，描边不填充；放花瓣之后保持 path[0] 仍是花瓣 -->
+        <g v-if="customMode && formSkeleton.length" class="form-skeleton" :transform="stageTransform">
+          <path
+            v-for="(s, i) in formSkeleton"
+            :key="`sk${i}`"
+            :d="s"
+            fill="none"
+            :stroke="activeCoreColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            :opacity="inkOpacity"
+          />
+        </g>
       </g>
 
       <!-- 花心 -->
-      <circle cx="60" cy="60" r="10" :fill="coreColor" opacity="0.8" />
+      <circle cx="60" cy="60" :r="activeCoreRadius" :fill="activeCoreColor" opacity="0.8" />
       <circle cx="60" cy="60" r="5" fill="rgba(255,255,255,0.2)" />
 
       <!-- 微光粒子 -->
@@ -33,7 +58,7 @@
         :cx="gp.cx"
         :cy="gp.cy"
         r="1.5"
-        :fill="config.color"
+        :fill="activeColor"
         opacity="0.4"
         class="glow-dot"
         :style="{ animationDelay: gp.delay }"
@@ -41,7 +66,7 @@
     </svg>
 
     <!-- 标签 -->
-    <span class="flower-label">{{ config.label }}</span>
+    <span class="flower-label">{{ activeLabel }}</span>
     <!-- 情绪强度（INCR-550）：五格点阵，仅描述强弱不代表好坏 -->
     <span
       v-if="showIntensity"
@@ -52,7 +77,7 @@
         v-for="n in 5"
         :key="n"
         class="fi-dot"
-        :style="{ background: n <= intensityValue ? config.color : 'rgba(255,255,255,0.18)' }"
+        :style="{ background: n <= intensityValue ? activeColor : 'rgba(255,255,255,0.18)' }"
       />
     </span>
     <span v-if="note" class="flower-note">{{ note }}</span>
@@ -64,6 +89,11 @@
 import { computed } from 'vue'
 import type { EmotionType } from '../modules/emotion/types'
 import { EMOTION_FLOWERS, INTENSITY_LEVELS, normalizeIntensity } from '../modules/emotion/types'
+import {
+  FORM_SKELETON, GARDEN_PALETTES, PLANT_VARIETIES, geometryOf, inkOpacityOf,
+  normalizePalette, normalizeVariety, petalCountOf, skeletonCountOf, stageOf,
+  type TGardenPalette, type TPlantVariety,
+} from '../modules/emotion/garden-plants'
 
 const props = withDefaults(defineProps<{
   type: EmotionType
@@ -74,15 +104,82 @@ const props = withDefaults(defineProps<{
   envScore?: number
   /** 情绪强度 1-5（INCR-550，可选） */
   intensity?: number
+  /** 自定义品种（可选）：不传则完全走旧情绪花逻辑 */
+  variety?: TPlantVariety
+  /** 任务进度 0-100：仅自定义品种模式生效，驱动五档形态 */
+  progress?: number
+  /** 画风：默认 theme 跟随全局主题 */
+  palette?: TGardenPalette
+  /** 墨色浓淡 0-1：仅自定义品种模式生效 */
+  inkDensity?: number
 }>(), {
   note: '',
   paused: false,
   size: 100,
   envScore: undefined,
   intensity: undefined,
+  variety: undefined,
+  progress: undefined,
+  palette: 'theme',
+  inkDensity: 1,
 })
 
 const config = computed(() => EMOTION_FLOWERS[props.type] ?? EMOTION_FLOWERS.calm)
+
+/** 脏 KV fail-soft：非法品种回落旧逻辑，不让组件崩 */
+const activeVariety = computed(() => normalizeVariety(props.variety))
+const customMode = computed(() => activeVariety.value !== null)
+const activeStage = computed(() => stageOf(props.progress ?? 0))
+const activePalette = computed(() => GARDEN_PALETTES[normalizePalette(props.palette)])
+const varietyConfig = computed(() =>
+  activeVariety.value ? PLANT_VARIETIES[activeVariety.value] : null,
+)
+
+// 旧模式原样取 config 色；新模式从画风色板注入（正交：品种管形态、画风管颜色）
+const activeColor = computed(() => customMode.value ? activePalette.value.color : config.value.color)
+const activePetalColor = computed(() => customMode.value ? activePalette.value.petalColor : config.value.petalColor)
+const activeCoreColor = computed(() => customMode.value ? activePalette.value.coreColor : coreColor.value)
+const activeLabel = computed(() => varietyConfig.value?.label ?? config.value.label)
+const activePetals = computed(() =>
+  customMode.value && activeVariety.value
+    ? petalCountOf(activeVariety.value, activeStage.value)
+    : config.value.petals,
+)
+const activeCoreRadius = computed(() =>
+  customMode.value && varietyConfig.value
+    ? Math.max(2, varietyConfig.value.coreRadius * geometryOf(activeStage.value).core)
+    : 10,
+)
+const stageTransform = computed(() => {
+  if (!customMode.value) return undefined
+  const s = geometryOf(activeStage.value).scale
+  return `translate(60,60) scale(${s}) translate(-60,-60)`
+})
+const inkOpacity = computed(() => inkOpacityOf(props.inkDensity))
+
+/** form 辨识骨架：按品种形态 + 档位取条数；旧模式恒空，零行为变化 */
+const formSkeleton = computed(() => {
+  if (!customMode.value || !varietyConfig.value) return []
+  const form = varietyConfig.value.form
+  const paths = FORM_SKELETON[form] ?? []
+  const n = Math.min(skeletonCountOf(activeStage.value), paths.length)
+  return paths.slice(0, n)
+})
+
+function petalOpacity(i: number): number {
+  const base = 0.7 + (i % 3) * 0.1
+  return customMode.value ? Number((base * inkOpacity.value).toFixed(3)) : base
+}
+
+/** 花瓣/叶的排列角度：花类放射 360°，草/木/藤按形态扇形展开（辨识度关键） */
+function petalAngle(i: number): number {
+  if (!customMode.value || !varietyConfig.value) return (360 / activePetals.value) * (i - 1)
+  const form = varietyConfig.value.form
+  if (form === 'flower') return (360 / activePetals.value) * (i - 1)
+  const n = Math.max(1, activePetals.value - 1)
+  const spread = form === 'grass' ? 120 : form === 'tree' ? 150 : 180
+  return -spread / 2 + (spread / n) * (i - 1)
+}
 
 const glowParticles = computed(() =>
   [1, 2, 3].map(i => ({
@@ -126,6 +223,8 @@ const coreColor = computed(() => {
 })
 
 function petalPath(): string {
+  // 自定义品种优先用 12 品种 path，旧模式保持原有三档形状
+  if (varietyConfig.value) return varietyConfig.value.petalPath
   const shape = config.value.petalShape
   if (shape === 'pointed') {
     return 'M60,60 C50,38 55,25 60,18 C65,25 70,38 60,60'
