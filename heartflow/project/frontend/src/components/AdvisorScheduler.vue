@@ -198,7 +198,7 @@ function handleDispatch(taskType: string) {
 }
 
 .as-card-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--w2-as-card-label-fg, rgba(var(--hf-ink-white-rgb), 0.6));
   letter-spacing: 0.3px;
 }
@@ -275,7 +275,7 @@ function handleDispatch(taskType: string) {
 }
 
 .as-dispatch-hint {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--w2-as-dispatch-hint-fg, rgba(var(--hf-ink-white-rgb), 0.6));
   margin-top: var(--hf-s-xxs);
 }
@@ -300,12 +300,12 @@ function handleDispatch(taskType: string) {
 }
 
 .as-progress-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--w2-as-progress-label-fg, rgba(var(--hf-ink-white-rgb), 0.5));
 }
 
 .as-progress-count {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--w2-as-progress-count-fg, rgba(var(--hf-ink-white-rgb), 0.5));
   font-weight: var(--hf-fw-medium);
 }

@@ -590,7 +590,7 @@ onMounted(() => crud.migrateLegacyAdvisors())
   left: 10px;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   color: var(--w2-a-tier-fg, var(--a-affinity-tier-src, rgba(255,255,255,0.78)));
   pointer-events: none;

@@ -330,7 +330,7 @@
 }
 
 .brand-note {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -616,7 +616,7 @@
 
 /* 基石标签 */
 .constitution-foundation-seal {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--accent);
   opacity: 0.3;
@@ -752,7 +752,7 @@
 }
 
 .hint-key {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-xs);
@@ -768,7 +768,7 @@
 }
 
 .hint-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   /* W2 第十五批：深底对比度收口。原先 --text-faint（深底 rgba(232,232,237,0.34)）在深底
      对 rgb(14,14,19) 仅 2.73:1（门槛 4.5）⇒ 全站 20 路由 × 2 = 40 处违规。
      深底改用 --text-secondary（0.55 alpha），实测 5.03:1；

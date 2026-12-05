@@ -679,7 +679,7 @@ function completeQuickStart() {
 }
 
 .qs-progress {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
   letter-spacing: 1px;
 }
@@ -837,7 +837,7 @@ function completeQuickStart() {
 }
 
 .rn-item-time {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
   flex-shrink: 0;
 }
@@ -851,7 +851,7 @@ function completeQuickStart() {
 }
 
 .mood-chip {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   padding: 2px 8px;
   border-radius: 999px;
@@ -869,7 +869,7 @@ function completeQuickStart() {
 }
 
 .goal-chip {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.3px;
   padding: 3px 10px;
   border-radius: 999px;
@@ -888,7 +888,7 @@ function completeQuickStart() {
 /* ---- 房间状态汇总条（meta slot 追加）---- */
 .room-stats {
   margin-top: 6px;
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));
   letter-spacing: 0.3px;
 }
@@ -901,7 +901,7 @@ function completeQuickStart() {
   margin-top: 4px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.3px;
   background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.5);
   border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.18);
@@ -975,7 +975,7 @@ function completeQuickStart() {
   background: rgba(var(--bg-surface-rgb, 30, 24, 18), 0.5);
   border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.15);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   text-decoration: none;
   transition: all var(--hf-motion-sm);
   cursor: pointer;

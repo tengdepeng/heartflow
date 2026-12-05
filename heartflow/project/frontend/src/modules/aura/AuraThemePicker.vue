@@ -159,7 +159,7 @@ function toggleEnabled(): void {
   letter-spacing: 0.5px;
 }
 .atp-card__desc {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   line-height: 1.4;
   color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;

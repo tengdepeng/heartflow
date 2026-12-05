@@ -108,7 +108,7 @@
 }
 
 .settings-room-header :deep(.rh-kicker) {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: rgba(232, 224, 216, 0.72);

@@ -1921,7 +1921,7 @@
 @media (max-width: 480px) {
   .anchor-page { padding: 0 0 var(--hf-bottom-safe, 72px); }
   .anchor-room-header :deep(.rh-title) { font-size: var(--hf-f-xl); letter-spacing: 3px; }
-  .anchor-room-header :deep(.rh-kicker) { font-size: var(--hf-f-micro); letter-spacing: 2px; }
+  .anchor-room-header :deep(.rh-kicker) { font-size: var(--hf-f-xs); letter-spacing: 2px; }
 
   .header-ornament { gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
   .orn-line { width: 28px; }

@@ -377,7 +377,7 @@ function toggle() {
 .nav-empty-hint {
   margin-left: auto;
   flex: 0 0 auto;
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.4px;
   color: var(--text-secondary);
   /* W2：原 0.65 合成后 2.84:1。这是给用户的操作指引文案，须达正文 4.5:1。 */
@@ -446,7 +446,7 @@ function toggle() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-4);
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--w2-nav-pill-fg, rgba(var(--hf-ink-white-rgb), 0.5));
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -478,7 +478,7 @@ function toggle() {
 }
 
 .constitution-foundation-seal {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   /* W2：「基石」是文字标签（非装饰），原 opacity:0.3 合成后仅 1.45:1，
      远低于正文 4.5:1。accent 色本身不透明时在该底色上为 4.87:1，故直接撤掉压暗。 */
@@ -497,7 +497,7 @@ function toggle() {
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   line-height: 1;
   cursor: pointer;
   /* W2：原 0.5 合成后 2.33:1，展开/收起指示看不清。0.66 → 3.21:1 达非文本 3:1。 */
@@ -536,7 +536,7 @@ function toggle() {
 
 .nav-child-count {
   margin-left: auto;
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   /* W2：子项数量是文本，原 0.6 合成后仅 2.84:1。取不透明——弱化已由小字号、
      pill 边框与 margin-left:auto 的右端对齐承担，不需要再压暗到不可读。
      普通底色 5.55:1，active 项的 accent 叠加底色上也有 5.55:1。 */

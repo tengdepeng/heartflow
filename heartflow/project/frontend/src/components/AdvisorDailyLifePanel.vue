@@ -130,10 +130,10 @@ onMounted(() => {
 .adp-scene.active { border-color: rgba(var(--accent-rgb), 0.25); }
 .adp-scene-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .adp-scene-name { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.adp-scene-occ { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-occ-fg, rgba(232, 221, 208, 0.65)); }
-.adp-scene-desc { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-desc-fg, rgba(232, 221, 208, 0.65)); margin: var(--hf-s-xs) 0; line-height: 1.4; }
+.adp-scene-occ { font-size: var(--hf-f-xs); color: var(--w2-adp-scene-occ-fg, rgba(232, 221, 208, 0.65)); }
+.adp-scene-desc { font-size: var(--hf-f-xs); color: var(--w2-adp-scene-desc-fg, rgba(232, 221, 208, 0.65)); margin: var(--hf-s-xs) 0; line-height: 1.4; }
 .adp-scene-acts { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.adp-scene-empty { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-empty-fg, rgba(232, 221, 208, 0.65)); }
+.adp-scene-empty { font-size: var(--hf-f-xs); color: var(--w2-adp-scene-empty-fg, rgba(232, 221, 208, 0.65)); }
 /* W2 第39批原锁暖墨 0.4/0.45，实测浅底仅 1.11~1.13（白字白底）⇒ 改深墨 0.9 */
 [data-bg="light"] .adp-scene-occ { --w2-adp-scene-occ-fg: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .adp-scene-desc { --w2-adp-scene-desc-fg: rgba(62, 52, 40, 0.9); }
@@ -149,10 +149,10 @@ onMounted(() => {
 .adp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); }
 .adp-item-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
 .adp-item-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.adp-item-state { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(138,154,122,0.15); color: #8a9a7a; }
+.adp-item-state { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(138,154,122,0.15); color: #8a9a7a; }
 .adp-item-state.off { background: rgba(148,163,184,0.12); color: #94a3b8; }
 .adp-item-acts { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
-.adp-act-chip { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); }
+.adp-act-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); }
 .adp-item-ctrl { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .adp-select { flex: 1; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
 .adp-select:focus { border-color: rgba(var(--accent-rgb), 0.85); }

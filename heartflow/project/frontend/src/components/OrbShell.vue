@@ -309,7 +309,7 @@ defineProps<{
 
 /* 名称（精简：去掉时段标签；静默不显形，hover / 唤出对话时淡入） */
 .ms-name {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(var(--hf-ink-white-rgb), 0.62);
   opacity: 0;
