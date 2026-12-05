@@ -82,7 +82,9 @@
 }
 
 /* ---- 概览卡片 ---- */
-.overview-cards {
+/* 必须限定 .kt：本文件由 KnowledgeTower 全局 import，裸 .overview-cards 会泄漏到
+   Study 等房间，延迟加载时把头部三列顶成竖排（375px CLS 0.14）。 */
+.kt .overview-cards {
   position: relative;
   z-index: var(--hf-z-raised);
   display: flex;
@@ -1207,18 +1209,18 @@
 /* === Responsive === */
 @media (max-width: 860px) {
   .kt { padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl); }
-  .overview-cards { gap: var(--hf-s-sm); }
+  .kt .overview-cards { gap: var(--hf-s-sm); }
   .kt-tabs { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 639px) {
   .kt { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
-  .overview-cards { flex-direction: column; }
+  .kt .overview-cards { flex-direction: column; }
 }
 
 @media (max-width: 480px) {
   .kt { padding: var(--hf-s-md); }
-  .overview-cards { flex-direction: column; gap: var(--hf-s-xs); }
+  .kt .overview-cards { flex-direction: column; gap: var(--hf-s-xs); }
   .kt-title { font-size: var(--hf-f-xl); }
 }
 
