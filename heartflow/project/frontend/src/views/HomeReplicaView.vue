@@ -389,6 +389,7 @@ onUnmounted(() => {
 }
 .hr-canvas {
   flex: 1;
+  min-width: 0;
   width: 100%;
   height: 100%;
   border-radius: var(--hf-r-lg);
@@ -747,6 +748,32 @@ onUnmounted(() => {
 }
 .hr-enter-walk:hover {
   background: rgba(var(--accent-rgb), 0.28);
+}
+
+/* 481–1080px：两列在此区间会挤压舞台（260px 侧栏 + width:100% 画布），
+   房间面板会被推到视口外且 .main-content 裁剪后不可达，改为单列。 */
+@media (min-width: 481px) and (max-width: 1080px) {
+  .hr-stage {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    gap: var(--hf-s-lg);
+  }
+
+  .hr-canvas {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: 52vh;
+    min-height: 280px;
+  }
+
+  .hr-rooms {
+    width: 100%;
+    max-width: none;
+    flex: none;
+    max-height: 320px;
+  }
 }
 
 /* 480px 及以下 */

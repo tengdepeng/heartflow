@@ -401,9 +401,9 @@ const showFinish = computed(() =>
 }
 
 .mode-tab.active {
-  background: linear-gradient(180deg, rgba(124, 108, 240, 0.26), rgba(124, 108, 240, 0.16));
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.16));
   color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 18px rgba(124, 108, 240, 0.22);
+  box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.22);
 }
 
 /* 次要模式展开行（收起的「更多」内容） */
@@ -530,10 +530,10 @@ const showFinish = computed(() =>
 }
 
 .overflow-toggle.active {
-  background: linear-gradient(180deg, rgba(124, 108, 240, 0.26), rgba(124, 108, 240, 0.16));
-  border-color: rgba(124, 108, 240, 0.32);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.16));
+  border-color: rgba(var(--accent-rgb), 0.32);
   color: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 18px rgba(124, 108, 240, 0.22);
+  box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.22);
 }
 
 .overflow-toggle__icon {
@@ -563,13 +563,13 @@ const showFinish = computed(() =>
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, rgba(124, 108, 240, 0.22), rgba(124, 108, 240, 0.14));
-  border-color: rgba(124, 108, 240, 0.26);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.14));
+  border-color: rgba(var(--accent-rgb), 0.26);
   color: rgba(255, 255, 255, 0.92);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, rgba(124, 108, 240, 0.28), rgba(124, 108, 240, 0.18));
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.28), rgba(var(--accent-rgb), 0.18));
   transform: translateY(-1px);
 }
 

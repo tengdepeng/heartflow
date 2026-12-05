@@ -4,7 +4,7 @@
 // 纯展示组件：由父级（App.vue）传入 items 与 visible，
 // 负责检索过滤、键盘导航、无障碍（combobox/listbox）与玻璃拟态样式。
 // ============================================================
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
 import type { CommandItem, CommandKind } from '../modules/command-palette/types'
 import { globalSearch, invalidateIndex } from '../engine/search'
 import RoomGlyph from './RoomGlyph.vue'
@@ -23,6 +23,59 @@ const query = ref('')
 const selectedIndex = ref(0)
 const inputEl = ref<HTMLInputElement | null>(null)
 const listEl = ref<HTMLElement | null>(null)
+const rootEl = ref<HTMLElement | null>(null)
+
+// 面板是模态对话框：可见期间在 window 捕获阶段收敛 Tab / 处理 Escape，
+// 避免焦点从第 2 次 Tab 起逃逸到侧栏（EdgePanel 已有同款契约）。
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ')
+let lastFocused: HTMLElement | null = null
+
+function getFocusable(): HTMLElement[] {
+  if (!rootEl.value) return []
+  return Array.from(rootEl.value.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
+    .filter((el) => el.getClientRects().length > 0)
+}
+
+function handleGlobalKeydown(e: KeyboardEvent) {
+  if (!props.visible) return
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    emit('close')
+    return
+  }
+  if (e.key !== 'Tab') return
+  const panel = rootEl.value
+  if (!panel) return
+  const focusable = getFocusable()
+  if (!focusable.length) {
+    e.preventDefault()
+    panel.focus()
+    return
+  }
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  const active = document.activeElement
+  if (e.shiftKey) {
+    if (active === first || !panel.contains(active)) {
+      e.preventDefault()
+      last.focus()
+    }
+  } else if (active === last || !panel.contains(active)) {
+    e.preventDefault()
+    first.focus()
+  }
+}
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleGlobalKeydown, true)
+})
 
 const KIND_LABEL: Record<CommandKind, string> = {
   room: '房间',
@@ -94,12 +147,19 @@ watch(
   () => props.visible,
   (v) => {
     if (v) {
+      lastFocused = document.activeElement as HTMLElement | null
       query.value = ''
       selectedIndex.value = 0
       invalidateIndex() // 每次打开面板时刷新索引（storage 可能已变更）
+      window.addEventListener('keydown', handleGlobalKeydown, true)
       nextTick(() => inputEl.value?.focus())
+    } else {
+      window.removeEventListener('keydown', handleGlobalKeydown, true)
+      lastFocused?.focus?.()
+      lastFocused = null
     }
   },
+  { immediate: true },
 )
 
 function onInput() {
@@ -135,7 +195,9 @@ function onKeydown(e: KeyboardEvent) {
   } else if (e.key === 'Enter') {
     e.preventDefault()
     confirm()
-  } else if (e.key === 'Escape') {
+  } else if (e.key === 'Escape' && !e.defaultPrevented) {
+    // 正常浏览器由 window 捕获阶段先处理并 preventDefault；这里保留兜底，
+    // 兼容只把事件派发到输入框的测试/嵌入环境，同时避免重复 emit close。
     e.preventDefault()
     emit('close')
   }
@@ -164,7 +226,7 @@ function onSelect(item: CommandItem) {
   <Teleport to="body">
     <Transition name="cp-fade">
       <div v-if="visible" class="cp-overlay" @click.self="emit('close')">
-        <div class="cp-panel" role="dialog" aria-modal="true" aria-label="命令面板">
+        <div ref="rootEl" class="cp-panel" role="dialog" aria-modal="true" aria-label="命令面板" tabindex="-1">
           <div class="cp-search">
             <span class="cp-search-icon">⌘</span>
             <input
