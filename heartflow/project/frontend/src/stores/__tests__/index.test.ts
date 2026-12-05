@@ -62,6 +62,27 @@ describe('stores 入口', () => {
     expect(raw2).toContain('"appBrandIcon":null')
   })
 
+  it('useConfigStore · 品牌名/标语默认 null，空白回退 null 且持久化', async () => {
+    const stores = await import('../index')
+    const config = stores.useConfigStore()
+    expect(config.config.appBrandName).toBeNull()
+    expect(config.config.appBrandSlogan).toBeNull()
+    config.updateAppBrandName('  我的工坊  ')
+    config.updateAppBrandSlogan('  夜灯长明  ')
+    expect(config.config.appBrandName).toBe('我的工坊')
+    expect(config.config.appBrandSlogan).toBe('夜灯长明')
+    await flushPromises()
+    const core = await import('../../engine/storage/core')
+    await core.flushStorage()
+    const raw = (globalThis as any).localStorage.getItem('heartflow:storage')
+    expect(raw).toContain('"appBrandName":"我的工坊"')
+    expect(raw).toContain('"appBrandSlogan":"夜灯长明"')
+    config.updateAppBrandName('   ')
+    config.updateAppBrandSlogan(null)
+    expect(config.config.appBrandName).toBeNull()
+    expect(config.config.appBrandSlogan).toBeNull()
+  })
+
   it('useRuntimeStore 创建后返回预期状态', async () => {
     const stores = await import('../index')
     const runtime = stores.useRuntimeStore()

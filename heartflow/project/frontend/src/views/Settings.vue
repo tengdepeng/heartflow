@@ -1275,14 +1275,42 @@
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('appicon')" @keydown.enter="toggleSection('appicon')" @keydown.space.prevent="toggleSection('appicon')">
           <span class="sub-group__chevron">{{ openSections.appicon ? '▾' : '▸' }}</span>
           <div class="sub-group__heading">
-            <h3 class="sub-title">应用图标</h3>
-            <p class="sub-desc">自定义 app 品牌图标（侧栏徽标 / favicon）与房间图标；电脑端窗口图标为构建期资源，见向导。</p>
+            <h3 class="sub-title">应用品牌</h3>
+            <p class="sub-desc">自定义 app 品牌名 / 标语 / 图标（侧栏徽标 / favicon）与房间图标；电脑端窗口图标为构建期资源，见向导。</p>
           </div>
         </div>
 
         <div class="rm-detail-field">
           <label class="rm-detail-label">应用品牌图标（app 自身 logo）</label>
           <IconPicker :model-value="appBrandIcon" label="心流工坊" @change="onAppBrandIconChange" />
+        </div>
+
+        <div class="rm-detail-field">
+          <label class="rm-detail-label" for="brand-name">应用品牌名</label>
+          <input
+            id="brand-name"
+            class="brand-text-input"
+            type="text"
+            maxlength="24"
+            placeholder="心流工坊"
+            :value="appBrandName"
+            @change="onAppBrandNameChange"
+            aria-label="应用品牌名"/>
+          <p class="sub-desc">留空恢复默认「心流工坊」；实时同步侧栏品牌与窗口标题。</p>
+        </div>
+
+        <div class="rm-detail-field">
+          <label class="rm-detail-label" for="brand-slogan">品牌标语</label>
+          <input
+            id="brand-slogan"
+            class="brand-text-input"
+            type="text"
+            maxlength="48"
+            placeholder="深夜食堂 · 灯一直亮着"
+            :value="appBrandSlogan"
+            @change="onAppBrandSloganChange"
+            aria-label="品牌标语"/>
+          <p class="sub-desc">留空恢复默认标语；仅存本机，不联网。</p>
         </div>
 
         <div class="rm-detail-field">
@@ -1527,6 +1555,14 @@ const configStore = useConfigStore()
 const appBrandIcon = computed(() => configStore.config.appBrandIcon ?? null)
 function onAppBrandIconChange(v: string | null) {
   configStore.updateAppBrandIcon(v)
+}
+const appBrandName = computed(() => configStore.config.appBrandName ?? '')
+const appBrandSlogan = computed(() => configStore.config.appBrandSlogan ?? '')
+function onAppBrandNameChange(e: Event) {
+  configStore.updateAppBrandName((e.target as HTMLInputElement).value)
+}
+function onAppBrandSloganChange(e: Event) {
+  configStore.updateAppBrandSlogan((e.target as HTMLInputElement).value)
 }
 
 // ---- 子分组折叠 + 导航过滤（逻辑见 modules/settings/use-settings-navigation.ts）----

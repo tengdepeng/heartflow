@@ -815,6 +815,21 @@
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0;
 }
+/* 品牌名 / 标语输入：与应用图标同组，宽度随容器收缩，窄屏不溢出 */
+.brand-text-input {
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  border: 1px solid rgba(138, 138, 138, 0.18);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: var(--hf-f-sm);
+  outline: none;
+}
+.brand-text-input:focus { border-color: var(--accent); }
 .roombg-select {
   width: 100%;
   max-width: 320px;

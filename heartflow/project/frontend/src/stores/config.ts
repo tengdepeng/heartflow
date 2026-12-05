@@ -78,6 +78,18 @@ export const useConfigStore = defineStore('config', () => {
     config.value.appBrandIcon = icon || null
   }
 
+  /** 设置应用品牌名；空白回退内置默认「心流工坊」 */
+  function updateAppBrandName(name: string | null) {
+    const v = name?.trim()
+    config.value.appBrandName = v || null
+  }
+
+  /** 设置应用品牌标语；空白回退内置默认「深夜食堂 · 灯一直亮着」 */
+  function updateAppBrandSlogan(slogan: string | null) {
+    const v = slogan?.trim()
+    config.value.appBrandSlogan = v || null
+  }
+
   function updateBackgroundMedia(background: AppConfig['background']) {
     config.value.background = { ...background }
   }
@@ -218,6 +230,8 @@ export const useConfigStore = defineStore('config', () => {
     updateAdvisorEnabled,
     updateOperationMode,
     updateAppBrandIcon,
+    updateAppBrandName,
+    updateAppBrandSlogan,
     updateBackgroundMedia,
     resetBackgroundMedia,
     setPresetScene,

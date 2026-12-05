@@ -570,6 +570,13 @@ export interface AppConfig {
    * 图片型为 data-uri 或 url；字形型为单个 emoji/字符。null = 沿用默认 ✦。
    */
   appBrandIcon: string | null
+  /**
+   * 应用品牌名与标语（侧栏品牌文字 / 文档标题）。
+   * null 或空白 = 沿用内置默认值「心流工坊」/「深夜食堂 · 灯一直亮着」，
+   * 与「超级自定义」一致：用户可改，默认叙事由产品提供。
+   */
+  appBrandName: string | null
+  appBrandSlogan: string | null
   /** 语音合成（TTS）配置：默认 Web Speech，Breeze TTS 2 为可选本地大模型语音（需用户自跑本地服务且接受其研究/非商用许可） */
   tts: TtsConfig
 }

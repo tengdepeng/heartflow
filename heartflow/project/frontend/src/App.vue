@@ -85,8 +85,8 @@
           <template v-else>{{ appBrandIcon || '✦' }}</template>
         </div>
         <div class="brand-text">
-          <strong>心流工坊</strong>
-          <span class="brand-note">深夜食堂 · 灯一直亮着</span>
+          <strong>{{ appBrandName }}</strong>
+          <span class="brand-note">{{ appBrandSlogan }}</span>
         </div>
       </div>
 
@@ -793,6 +793,13 @@ void is3dShell.value
 
 // 应用品牌图标（app 自身 logo）：侧栏品牌徽标 + 运行时 favicon 同步
 const appBrandIcon = computed(() => configStore.config.appBrandIcon ?? null)
+
+// 应用品牌文案：空值/空白回退内置默认值，保持「超级自定义」但默认叙事完整
+const DEFAULT_BRAND_NAME = '心流工坊'
+const DEFAULT_BRAND_SLOGAN = '深夜食堂 · 灯一直亮着'
+const appBrandName = computed(() => configStore.config.appBrandName?.trim() || DEFAULT_BRAND_NAME)
+const appBrandSlogan = computed(() => configStore.config.appBrandSlogan?.trim() || DEFAULT_BRAND_SLOGAN)
+watch(appBrandName, (v) => { document.title = `${v} · Heartflow` }, { immediate: true })
 watch(appBrandIcon, async (v) => {
   const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
   if (link && v && isImageIcon(v)) link.href = v

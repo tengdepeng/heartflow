@@ -737,6 +737,9 @@ export const DEFAULT_CONFIG: AppConfig = {
   overrideUserTouched: [],
   /** 应用品牌图标（app 自身 logo）；null = 默认 ✦ */
   appBrandIcon: null,
+  /** 应用品牌名 / 标语；null = 沿用内置默认文案 */
+  appBrandName: null,
+  appBrandSlogan: null,
   /** 世界壳（三层空间）配置单一真源 */
   worldShell: structuredClone(DEFAULT_WORLDSHELL_CONFIG),
   /** 语音合成（TTS）配置单一真源 */
