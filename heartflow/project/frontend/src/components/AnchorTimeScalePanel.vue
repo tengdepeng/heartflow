@@ -151,7 +151,7 @@ function prioLabel(a: Anchor) {
    且深底下 #201a14 深字压在 rgba(accent,.5) 中紫底上仅 1.91，故文字色改走
    --text-primary（深底浅字 / 浅底深墨，双态均达 4.5+）。alpha 上限 0.65：
    深底最热格底 rgb(87,77,167)（lum .10），浅字实测 5.70。 */
-.ats-dist-cell { flex: 1; text-align: center; font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) 0; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), var(--ats-cell-a, 0.12)); color: var(--text-primary); }
+.ats-dist-cell { flex: 1; text-align: center; font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) 0; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), var(--ats-cell-a, 0.12)); color: var(--text-primary); }
 
 .ats-groups { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .ats-group-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }

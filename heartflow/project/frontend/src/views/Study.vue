@@ -1335,7 +1335,7 @@ const {
   }
 
   .overview-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .study-header {
@@ -1434,7 +1434,7 @@ const {
   }
 
   .overview-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .study-header {
@@ -1489,7 +1489,7 @@ const {
   }
 
   .overview-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .study-header {

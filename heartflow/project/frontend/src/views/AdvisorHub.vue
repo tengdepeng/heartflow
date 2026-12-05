@@ -472,7 +472,7 @@ onMounted(() => crud.migrateLegacyAdvisors())
   line-height: 1.1;
 }
 .ah-overview-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--w2-ah-overview-label-fg, rgba(var(--accent-text-rgb), 0.85));
 }

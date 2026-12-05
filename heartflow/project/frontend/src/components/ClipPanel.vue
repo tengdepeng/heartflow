@@ -190,7 +190,7 @@ function saveClip() {
   color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .cl-panel-sub {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--text-low);
 }

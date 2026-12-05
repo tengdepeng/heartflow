@@ -796,7 +796,7 @@ const {
 }
 .orn-diamond {
   color: var(--accent-text);
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
 }
 .header-kicker {
@@ -840,7 +840,7 @@ const {
   line-height: 1.2;
 }
 .stat-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;

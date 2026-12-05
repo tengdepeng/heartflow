@@ -181,7 +181,7 @@ function fmtSigned(n: number): string {
 .ba2-daily-item { flex: 1; background: #11140f; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm) var(--hf-s-sm); }
 .ba2-daily-label { display: block; font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ba2-daily-val { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #d9decf; }
-.ba2-daily-sub { font-size: var(--hf-f-micro); color: #8a9a7a; }
+.ba2-daily-sub { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ba2-form { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .ba2-input {
   background: #11140f; border: 1px solid #374136; border-radius: var(--hf-r-sm);

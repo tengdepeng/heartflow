@@ -346,7 +346,7 @@ function fmt(iso: string) {
   color: var(--accent-text);
 }
 .overview-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 

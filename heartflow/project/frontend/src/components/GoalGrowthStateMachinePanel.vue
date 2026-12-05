@@ -210,7 +210,7 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-stage--active .gsm-stage-dot { box-shadow: 0 0 8px var(--gsm-accent); }
 .gsm-stage-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.85); }
 .gsm-edge { display: flex; align-items: center; gap: var(--hf-s-xs); color: rgba(232, 221, 208, 0.4); }
-.gsm-edge-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.gsm-edge-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); }
 .gsm-edge-arrow { font-size: var(--hf-f-sm); }
 .gsm-side { display: flex; align-items: center; gap: var(--hf-s-sm); color: rgba(240, 192, 64, 0.6); font-size: var(--hf-f-xs); }
 .gsm-side-line { width: 26px; height: 1px; background: rgba(240, 192, 64, 0.4); }

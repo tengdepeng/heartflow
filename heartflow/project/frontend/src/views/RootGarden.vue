@@ -581,7 +581,7 @@ header {
   background: rgba(var(--accent-rgb), 0.2);
 }
 .orn-diamond {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--accent-text);
   /* W2：0.5 在近黑 header 底（rgb(10,10,15)）上对比度 2.7 < 字形 3:1 阈值；
      提到 0.65（与本族 LightPavilion/Vault/WorkLog 等 0.6-0.7 常态一致）达 ~3.6:1。 */
@@ -650,7 +650,7 @@ header {
   color: var(--accent-text);
 }
 .stat-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   margin-top: var(--hf-s-xxs);
   display: block;
@@ -1018,7 +1018,7 @@ header {
   .stats-row { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xs); }
   .stat-item { padding: var(--hf-s-sm); }
   .stat-num { font-size: var(--hf-f-lg); }
-  .stat-label { font-size: var(--hf-f-micro); }
+  .stat-label { font-size: var(--hf-f-xs); }
 }
 
 

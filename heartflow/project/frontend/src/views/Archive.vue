@@ -538,7 +538,7 @@ async function handleImportFileChange(event: Event) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xs); }
   .stat-card { padding: var(--hf-s-sm); }
   .stat-count { font-size: var(--hf-f-md); }
-  .stat-label { font-size: var(--hf-f-micro); }
+  .stat-label { font-size: var(--hf-f-xs); }
 }
 
 

@@ -320,7 +320,7 @@ onUnmounted(() => {
 }
 .ph-egg-btn-emoji { font-size: var(--hf-icon-sm); }
 .ph-egg-btn-name { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.88); }
-.ph-egg-btn-time { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.6); }
+.ph-egg-btn-time { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.6); }
 .ph-egg-start {
   grid-column: 1 / -1;
   justify-self: center;

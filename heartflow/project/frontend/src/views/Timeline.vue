@@ -606,7 +606,7 @@ onUnmounted(stopReplay)
 }
 
 .export-btn {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
 }
 
@@ -960,7 +960,7 @@ onUnmounted(stopReplay)
   }
 
   .stat-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .tab-bar {
@@ -988,7 +988,7 @@ onUnmounted(stopReplay)
   }
 
   .river-filter-btn {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
     padding: var(--hf-s-xxs) var(--hf-s-sm);
   }
 }
@@ -1042,7 +1042,7 @@ onUnmounted(stopReplay)
   }
 
   .stat-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .sub-tab {
@@ -1066,17 +1066,17 @@ onUnmounted(stopReplay)
   }
 
   .river-filter-btn {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
     padding: var(--hf-s-xxs) var(--hf-s-xs);
     border-radius: var(--hf-r-sm);
   }
 
   .replay-btn {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .export-btn {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .replay-bar {

@@ -512,7 +512,7 @@ function importAll(e: Event) {
   line-height: 1.2;
 }
 .gw-stat-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;

@@ -757,7 +757,7 @@ onUnmounted(() => disable3D())
 }
 
 .orn-diamond {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--accent-text, #d4a574);
   opacity: 0.85;
 }
@@ -1272,7 +1272,7 @@ onUnmounted(() => disable3D())
   }
 
   .orn-diamond {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   /* 场景切换栏：水平滚动 */
@@ -1289,7 +1289,7 @@ onUnmounted(() => disable3D())
   .scene-tab {
     flex-shrink: 0;
     padding: var(--hf-s-xs) var(--hf-s-sm);
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .scene-tab-icon {
@@ -1297,7 +1297,7 @@ onUnmounted(() => disable3D())
   }
 
   .scene-tab-name {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   /* 殿堂状况：2列紧凑 */
@@ -1318,7 +1318,7 @@ onUnmounted(() => disable3D())
   }
 
   .status-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   /* 访客模式：紧凑 */

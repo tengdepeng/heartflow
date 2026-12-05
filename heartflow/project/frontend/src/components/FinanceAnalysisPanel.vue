@@ -422,7 +422,7 @@ watch(adaptedRecords, () => {
 
 .fap-body { display: flex; flex-direction: column; gap: var(--hf-s-md); }
 
-.fap-block-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.55); letter-spacing: 1px; }
+.fap-block-label { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.55); letter-spacing: 1px; }
 
 .fap-input {
   background: rgba(0, 0, 0, 0.25);

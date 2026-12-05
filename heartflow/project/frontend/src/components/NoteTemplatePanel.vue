@@ -413,7 +413,7 @@ function doDelete(id: string) {
 }
 
 .ntp-card-meta {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--w2-ntp-card-meta-fg, var(--accent-text));
 }
 

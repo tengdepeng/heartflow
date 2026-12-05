@@ -327,7 +327,7 @@ function diffText(d: VersionDiff): string {
 .vhp-stat-label {
   display: block;
   margin-top: var(--hf-s-xxs);
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--w2-vhp-stat-label-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 

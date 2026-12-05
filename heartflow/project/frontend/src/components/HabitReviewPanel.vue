@@ -151,7 +151,7 @@ const avgStreak = computed(() => {
   background: var(--hf-overlay-black-5);
 }
 .hr-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
-.hr-stat-l { font-size: var(--hf-f-micro); color: var(--text-secondary); }
+.hr-stat-l { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 
 .hr-heat { margin-bottom: var(--hf-s-md); }
 .hr-heat-caption {

@@ -142,7 +142,7 @@ function scrollToForm(): void {
 .hr-k { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .hr-emoji { font-size: var(--hf-icon-md); }
 .hr-big { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #e8c060; }
-.hr-tip { font-size: var(--hf-f-micro); color: #8a9a7a; }
+.hr-tip { font-size: var(--hf-f-xs); color: #8a9a7a; }
 
 .hr-remind { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-top: var(--hf-s-xs); }
 .hr-switch { display: inline-flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer; }

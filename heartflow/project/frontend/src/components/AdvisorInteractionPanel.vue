@@ -192,7 +192,7 @@ onMounted(() => {
 .aip-empty p { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
 
 .aip-add { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); }
-.aip-add-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); }
+.aip-add-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-text-rgb), 0.85); }
 .aip-add-row { display: flex; gap: var(--hf-s-sm); align-items: center; }
 .aip-select { flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
 .aip-select:focus { border-color: rgba(var(--accent-rgb), 0.85); }

@@ -69,7 +69,7 @@
 }
 
 .orn-diamond {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   opacity: 0.35;
 }

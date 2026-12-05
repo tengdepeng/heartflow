@@ -537,7 +537,7 @@ function confirmCleanup() {
 }
 .stat-card.accent .stat-num { color: var(--amber-accent-text); }
 .stat-unit { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 1; margin-left: var(--hf-s-xxs); }
-.stat-label { font-size: var(--hf-f-micro); color: var(--amber-text-secondary); white-space: nowrap; }
+.stat-label { font-size: var(--hf-f-xs); color: var(--amber-text-secondary); white-space: nowrap; }
 
 /* ========== 通用 section ========== */
 

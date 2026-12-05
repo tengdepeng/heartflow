@@ -945,7 +945,7 @@ onUnmounted(() => {
 }
 
 .stat-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -1803,7 +1803,7 @@ onUnmounted(() => {
   }
 
   .stat-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .breath-orb {

@@ -211,7 +211,7 @@ function cancelEdit(): void {
 .ccp-name { font-weight: var(--hf-fw-semibold); }
 .ccp-parent { color: #6b7563; font-size: var(--hf-f-xs); }
 .ccp-badge {
-  font-size: var(--hf-f-micro); color: #8a9a7a; border: 1px solid #374136;
+  font-size: var(--hf-f-xs); color: #8a9a7a; border: 1px solid #374136;
   border-radius: var(--hf-r-xs); padding: 0 var(--hf-s-xs);
 }
 .ccp-empty { font-size: var(--hf-f-xs); color: #8a9a7a; }

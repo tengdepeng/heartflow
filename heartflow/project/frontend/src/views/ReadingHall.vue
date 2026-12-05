@@ -519,7 +519,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 }
 
 .overview-label {
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
   white-space: nowrap;
@@ -1081,7 +1081,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   }
 
   .overview-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .rh-tab-bar {

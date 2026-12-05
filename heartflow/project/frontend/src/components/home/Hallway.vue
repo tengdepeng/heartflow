@@ -449,7 +449,7 @@ const emit = defineEmits<{
   position: absolute;
   top: var(--hf-s-sm);
   right: var(--hf-s-sm);
-  font-size: var(--hf-f-micro);
+  font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   color: var(--amber-50);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -618,11 +618,11 @@ const emit = defineEmits<{
   }
 
   .door-label {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
   }
 
   .door-current-badge {
-    font-size: var(--hf-f-micro);
+    font-size: var(--hf-f-xs);
     padding: var(--hf-s-xxs) var(--hf-s-xs);
     top: var(--hf-s-xs);
     right: var(--hf-s-xs);
