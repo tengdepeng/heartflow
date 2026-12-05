@@ -6,7 +6,8 @@
 import { ref, computed } from 'vue'
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
-import type { BreakRecord, RestPractice, RestActivityType } from './types'
+import { REST_STORAGE_KEYS } from './types'
+import type { BreakRecord, RestPractice, RestActivityType, PlantState } from './types'
 
 /** 将 Date 转为本地日期字符串 YYYY-MM-DD */
 function toLocalDateStr(date: Date): string {
@@ -319,7 +320,15 @@ export function useRestReminders() {
 // 成就系统
 // ============================================================
 
-export function useRestAchievements(getRecords: () => BreakRecord[], getPractices: () => RestPractice[]) {
+/**
+ * @param getPlants 可选：植被状态来源。未注入时回退读 `rest:plants` KV（与 useRestQuality 同源）。
+ *                  注入是为让调用方（如趋势面板）可传响应式副本，保持既有 getRecords/getPractices 风格。
+ */
+export function useRestAchievements(
+  getRecords: () => BreakRecord[],
+  getPractices: () => RestPractice[],
+  getPlants?: () => PlantState[],
+) {
   const achievements = ref<RestAchievement[]>(loadAchievements())
 
   function loadAchievements(): RestAchievement[] {
@@ -404,8 +413,18 @@ export function useRestAchievements(getRecords: () => BreakRecord[], getPractice
     // 7. 百次休憩
     update('rest_100', records.length >= 100, Math.min(1, records.length / 100), `${Math.min(records.length, 100)}/100次`)
 
-    // 8. 满园春色（基于植被养成状态，此处简化检查）
-    update('garden_full', false, 0, '待实现')
+    // 8. 满园春色：所有已种植被都长到最终阶段（growthStage >= 4）。
+    //    空园不解锁（避免空真值 vacuous truth —— 没种任何植被谈不上"满园"）。
+    //    进度 = 达标株数 / 总株数；未注入 getPlants 时读 rest:plants（与 useRestQuality 同源）。
+    const plants = (getPlants ? getPlants() : storage.getKV<PlantState[]>(REST_STORAGE_KEYS.PLANTS, [])) ?? []
+    const matureCount = plants.filter((p) => p.growthStage >= 4).length
+    const gardenFull = plants.length > 0 && matureCount === plants.length
+    update(
+      'garden_full',
+      gardenFull,
+      plants.length === 0 ? 0 : matureCount / plants.length,
+      plants.length === 0 ? '0/0株' : `${matureCount}/${plants.length}株`,
+    )
 
     saveAchievements()
     return unlocked

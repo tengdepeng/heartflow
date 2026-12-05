@@ -678,6 +678,60 @@ describe('useRestAchievements', () => {
 })
 
 // ============================================================
+// 7b. 满园春色成就（garden_full）—— 植被养成状态驱动
+// ============================================================
+
+describe('garden_full 满园春色', () => {
+  // 每个用例独立 storage：否则上一条写入的 hf:rest_achievements 解锁态会串到下一条
+  beforeEach(() => storageData.clear())
+  const plant = (id: string, growthStage: number): PlantState => ({
+    id, name: `植被${id}`, practiceId: 'p1', growthStage, health: 100,
+    bloomCount: growthStage >= 4 ? 1 : 0, plantedAt: '2026-01-01T00:00:00.000Z',
+  })
+
+  it('空园不解锁（避免空真值误判满园）', () => {
+    const a = useRestAchievements(() => [], () => DEFAULT_PRACTICES, () => [])
+    a.checkAchievements()
+    const g = a.achievements.value.find(x => x.id === 'garden_full')!
+    expect(g.unlocked).toBe(false)
+    expect(g.progress).toBe(0)
+    expect(g.progressLabel).toBe('0/0株')
+  })
+
+  it('部分植被养成：不解锁，进度按达标比例', () => {
+    const a = useRestAchievements(() => [], () => DEFAULT_PRACTICES, () => [
+      plant('1', 4), plant('2', 4), plant('3', 2),
+    ])
+    a.checkAchievements()
+    const g = a.achievements.value.find(x => x.id === 'garden_full')!
+    expect(g.unlocked).toBe(false)
+    expect(g.progress).toBeCloseTo(2 / 3)
+    expect(g.progressLabel).toBe('2/3株')
+  })
+
+  it('全部植被养成：解锁并作为新解锁项返回一次', () => {
+    const a = useRestAchievements(() => [], () => DEFAULT_PRACTICES, () => [
+      plant('1', 4), plant('2', 4),
+    ])
+    const first = a.checkAchievements().find(x => x.id === 'garden_full')
+    expect(first).toBeDefined()
+    expect(first!.unlocked).toBe(true)
+    // 幂等：再次检查不再重复计入新解锁
+    const second = a.checkAchievements().find(x => x.id === 'garden_full')
+    expect(second).toBeUndefined()
+  })
+
+  it('未注入 getPlants 时回退读 rest:plants KV', () => {
+    storageData.set('rest:plants', [plant('1', 4), plant('2', 3)])
+    const a = useRestAchievements(() => [], () => DEFAULT_PRACTICES)
+    a.checkAchievements()
+    const g = a.achievements.value.find(x => x.id === 'garden_full')!
+    expect(g.unlocked).toBe(false)
+    expect(g.progressLabel).toBe('1/2株')
+  })
+})
+
+// ============================================================
 // 8. useFocusRestLink — 专注联动
 // ============================================================
 
