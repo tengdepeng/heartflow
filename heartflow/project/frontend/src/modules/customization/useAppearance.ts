@@ -311,6 +311,15 @@ const barBreathSpeedCtrl = createSimple<number>('ui:bar-breath-speed', 1)
 // ---- 导航布局模式：floating（悬浮双浮岛，默认）/ docked（桌面端上下固定栏） ----
 const navModeCtrl = createSimple<string>('ui:nav-mode', 'floating')
 
+// ---- 空间布局侧栏直达入口：被造物工坊收编后无独立侧栏项，用户可主动加回（默认关，零行为变化） ----
+const spaceCustomizerShortcutCtrl = createSimple<boolean>('ui:space-customizer-nav-shortcut', false)
+
+// ---- 安卓系统状态栏（超级自定义 · 默认隐藏，可关回）----
+// 仅 Android WebView 生效：通过 Tauri 原生插件调 WindowInsetsController 隐藏状态栏；
+// 桌面/Web 端只读写 KV、不产生任何副作用。关闭后原生层立即 show(statusBars)，
+// 重启后由 App.vue 重放该偏好，零强制。
+const androidStatusBarHiddenCtrl = createSimple<boolean>('ui:android-status-bar-hidden', true)
+
 // ---- 时钟形态（沉浸模式可切换）：bead 玉珠内数字 / minimal 极简数字 / ring 环形进度 / analog 指针模拟钟 ----
 const clockModeCtrl = createSimple<string>('ui:clock-mode', 'bead')
 // ---- 常驻沉浸（专注模式）：常显隐藏全部壳层 chrome，计时器固定居中全屏（可持久化，与 autoHideChrome 独立） ----
@@ -387,6 +396,8 @@ export function useAppearance() {
     positiveFeedbackEnabled: positiveFeedbackCtrl.state,
     rewardContracts: rewardContractsCtrl.state,
     navMode: navModeCtrl.state,
+    spaceCustomizerShortcut: spaceCustomizerShortcutCtrl.state,
+    androidStatusBarHidden: androidStatusBarHiddenCtrl.state,
     clockMode: clockModeCtrl.state,
     immersiveTimer: immersiveTimerCtrl.state,
     dialogueShape: dialogueShapeCtrl.state,
@@ -438,6 +449,8 @@ export function useAppearance() {
     setPositiveFeedbackEnabled: positiveFeedbackCtrl.set,
     setRewardContracts: rewardContractsCtrl.set,
     setNavMode: navModeCtrl.set,
+    setSpaceCustomizerShortcut: spaceCustomizerShortcutCtrl.set,
+    setAndroidStatusBarHidden: androidStatusBarHiddenCtrl.set,
     setClockMode: clockModeCtrl.set,
     setImmersiveTimer: immersiveTimerCtrl.set,
     setDialogueShape: dialogueShapeCtrl.set,

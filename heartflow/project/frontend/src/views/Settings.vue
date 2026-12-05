@@ -936,6 +936,24 @@
         <div
           class="toggle-row"
           role="switch"
+          :aria-checked="androidStatusBarHidden"
+          tabindex="0"
+          @click="toggleAndroidStatusBar"
+          @keydown.enter="toggleAndroidStatusBar"
+          @keydown.space.prevent="toggleAndroidStatusBar"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">安卓隐藏系统状态栏</span>
+            <span class="toggle-desc">默认开启 · 进入应用即全屏沉浸；关闭后恢复系统状态栏（桌面/Web 不受影响）</span>
+          </div>
+          <span class="switch" :class="{ on: androidStatusBarHidden }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
+
+        <div
+          class="toggle-row"
+          role="switch"
           :aria-checked="immersiveHint"
           tabindex="0"
           @click="toggleImmersiveHint"
@@ -1675,6 +1693,7 @@ const {
   tileLiteBgAlpha,
   autoHideChrome,
   autoHideDelay,
+  androidStatusBarHidden,
   immersiveHint,
   sidebarWidth,
   sidebarGlass,
@@ -1767,6 +1786,7 @@ const {
   sidebarBorderWidthOptions,
   sidebarBorderRadiusOptions,
   toggleAutoHide,
+  toggleAndroidStatusBar,
   toggleImmersiveHint,
   onAutoHideDelay,
   toggleSidebarBgMode,

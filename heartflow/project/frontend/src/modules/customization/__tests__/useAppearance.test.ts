@@ -277,4 +277,18 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     const restored = await loadApiWith({ 'ui:mobile-ambient-canvas': true })
     expect(restored.mobileAmbientCanvas.value).toBe(true)
   })
+
+  // ---- 安卓系统状态栏：默认隐藏、可关回、持久化 ----
+  it('安卓系统状态栏默认隐藏，且可关回并持久化', async () => {
+    const a = await loadApi()
+    expect(a.androidStatusBarHidden.value).toBe(true)
+    a.setAndroidStatusBarHidden(false)
+    expect(a.androidStatusBarHidden.value).toBe(false)
+    expect(mockSetKV).toHaveBeenCalledWith('ui:android-status-bar-hidden', false)
+  })
+
+  it('安卓系统状态栏从 KV 恢复关闭态（零强制）', async () => {
+    const restored = await loadApiWith({ 'ui:android-status-bar-hidden': false })
+    expect(restored.androidStatusBarHidden.value).toBe(false)
+  })
 })

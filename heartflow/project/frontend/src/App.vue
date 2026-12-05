@@ -333,6 +333,7 @@ const CommandPalette = defineAsyncComponent(() => import('./components/CommandPa
 const RoomAppearancePopover = defineAsyncComponent(() => import('./components/RoomAppearancePopover.vue'))
 import type { CommandItem } from './modules/command-palette/types'
 import { useAppearance } from './modules/customization/useAppearance'
+import { applyAndroidStatusBar } from './modules/customization/android-status-bar'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
 import { showToast } from './modules/toast'
 import { useRoomStyle } from './modules/customization/useRoomStyle'
@@ -593,6 +594,8 @@ const {
   immersiveHintShown,
   setImmersiveHintShown,
   navMode,
+  spaceCustomizerShortcut,
+  androidStatusBarHidden,
   sidebarCollapsed,
   setSidebarCollapsed,
   sidebarCollapseMode,
@@ -616,6 +619,10 @@ const { sidebarFloatEdge, setSidebarFloatEdge, sidebarFloatPos, setSidebarFloatP
 watch(autoHideChrome, (on) => { if (on) poke() })
 // 空闲时长变更时，若界面当前可见则重启计时，使新时长即时生效（隐藏态不强行唤醒）
 watch(autoHideDelay, () => { if (!chromeHidden.value) poke() })
+
+// 安卓系统状态栏：偏好变更即时下发原生；首屏在 onMounted 中再重放一次。
+// 非安卓由 applyAndroidStatusBar 内部直接返回，桌面/Web 零副作用。
+watch(androidStatusBarHidden, (hidden) => { void applyAndroidStatusBar(hidden) })
 
 // 沉浸首次提示：第一次进入沉浸（含「启动即沉浸」初始态）时，给一次信息性 toast 告知如何唤出导航。
 // - 排除常驻沉浸（immersiveTimer）：那是用户主动进的专注模式，无需提示。
@@ -960,6 +967,9 @@ onMounted(() => {
   // 超级自定义 · 视觉强度初始化（粒子画布 / 环境辉光 / 颗粒 / 微尘 / 背景 各项不透明度）
   initAppearance()
 
+  // 安卓系统状态栏偏好重放（JS 侧 KV → 原生窗口）；非安卓直接跳过
+  void applyAndroidStatusBar(androidStatusBarHidden.value)
+
   // 超级自定义 · 统一房间壳层外观初始化（内容内边距写入 :root，全局即时生效）
   applyRoomShellAppearance()
 
@@ -1245,6 +1255,20 @@ const navTree = computed<NavNode[]>(() => {
   for (const key of orderedKeys) {
     const rooms = (buckets.get(key) ?? []).sort((a, b) => roomOrder(a.id) - roomOrder(b.id))
     tree.push(buildGroupHead(key, rooms.map(buildNode)))
+  }
+
+  // 超级自定义 · 空间布局直达：被造物工坊收编后无独立房间节点，用户主动加回时
+  // 在系统分组后追加一个直达项（默认关 = 零行为变化）。id 用特殊前缀避免与真实房间冲突。
+  if (spaceCustomizerShortcut.value) {
+    tree.push({
+      id: '__shortcut_space_customizer',
+      name: '空间布局',
+      icon: '🧭',
+      color: 'var(--accent)',
+      path: '/creation?tab=space-customizer',
+      group: 'system',
+      children: [],
+    })
   }
 
   return tree

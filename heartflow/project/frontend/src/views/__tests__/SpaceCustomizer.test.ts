@@ -1,6 +1,13 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 
+// 子组件 RoomLayout 的 useRoomNavigation 依赖 vue-router（房间合并后新增 route.path watch），
+// 本视图测试不涉及导航，补最小 mock 避免 useRoute() 返回 undefined。
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  useRoute: () => ({ path: '/creation', query: {}, params: {} }),
+}))
+
 const mockStore: Record<string, any> = {}
 const mockGetKV = vi.fn((_key: string, def: any) => mockStore[_key] ?? def)
 const mockSetKV = vi.fn((key: string, val: any) => { mockStore[key] = val })
@@ -412,5 +419,25 @@ describe('SpaceCustomizer 图标实体解码', () => {
     expect(icons.some((t) => t.includes('&#'))).toBe(false)
     expect(icons[0]).toBe(String.fromCodePoint(0x1F3DB))
     expect(icons[7]).toBe(String.fromCodePoint(0x2764))
+  })
+})
+
+describe('SpaceCustomizer 空间布局侧栏直达入口', () => {
+  beforeEach(() => {
+    mockStore['hf:space_configs'] = []
+    mockStore['hf:active_space_config'] = null
+    delete mockStore['ui:space-customizer-nav-shortcut']
+  })
+
+  it('默认渲染「加回侧栏直达」入口按钮（独立 KV 开关默认关）', async () => {
+    const wrapper = await getWrapper()
+    const btn = wrapper.find('[data-test="space-customizer-nav-entry"]')
+    expect(btn.exists()).toBe(true)
+    // 侧栏直达默认关，按钮应为「加回」且 aria-pressed=false
+    expect(btn.text()).toContain('加回侧栏直达')
+    expect(btn.attributes('aria-pressed')).toBe('false')
+    // 提示文案说明入口位置
+    expect(wrapper.find('.sc-layout-entry-hint').text()).toContain('侧栏')
+    // 点击写 KV + 侧栏出现直达项由真机 CDP 探针验证
   })
 })

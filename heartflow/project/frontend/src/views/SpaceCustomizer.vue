@@ -81,6 +81,17 @@
         :layout-name="activeLayoutName"
         :active-room-id="activeConfig?.presetId ?? undefined"
       />
+      <!-- 入口收敛：空间布局被并进造物工坊后无独立侧栏项，给一个显式的「加回直达」开关（默认关，零行为变化） -->
+      <div class="sc-layout-entry-hint">
+        <span class="sc-layout-entry-hint-txt">这里已并入造物工坊，默认不在侧栏单列。想更快找到，可加回侧栏直达入口。</span>
+        <button
+          type="button"
+          class="sc-layout-entry-btn"
+          data-test="space-customizer-nav-entry"
+          :aria-pressed="spaceCustomizerNavVisible ? 'true' : 'false'"
+          @click="onToggleSpaceCustomizerNav"
+        >{{ spaceCustomizerNavVisible ? '移出侧栏' : '加回侧栏直达' }}</button>
+      </div>
     </section>
 
     <!-- H14 每日壁纸轮换 -->
@@ -409,10 +420,12 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { getLocalDateKey } from '../utils/time'
+import { showToast } from '../modules/toast'
 import { SPACE_PRESETS, getPresetById, useLayoutTemplates } from '../modules/customization/index'
 import { useAppSpaceManager } from '../modules/space/app-space-manager'
 import CustomizationAdvancedPanel from '../components/CustomizationAdvancedPanel.vue'
@@ -438,7 +451,7 @@ const {
 const { entranceRef, entranceClass } = useViewEntrance()
 const { recordActivity } = useAppSpaceManager()
 
-const { presetCardLayout, setPresetCardLayout } = useAppearance()
+const { presetCardLayout, setPresetCardLayout, spaceCustomizerShortcut, setSpaceCustomizerShortcut } = useAppearance()
 
 // 空间布局模板库（原孤儿：有数据与坐标但无 UI；接可见切换 + 真实预览）
 const layoutTemplates = useLayoutTemplates()
@@ -454,6 +467,15 @@ const {
   recordActivity: (type, detail, id) => { recordActivity(type as any, detail, id) },
   layoutTemplates,
 })
+
+// 空间布局被造物工坊收编后无独立房间节点（room-manager 的 toggleVisibility 对它无效），
+// 用独立 KV 开关控制侧栏直达项；App.vue 读同一份 state 渲染。默认关 = 零行为变化。
+const spaceCustomizerNavVisible = computed(() => spaceCustomizerShortcut.value)
+function onToggleSpaceCustomizerNav(): void {
+  const willShow = !spaceCustomizerNavVisible.value
+  setSpaceCustomizerShortcut(willShow)
+  showToast(willShow ? '已加回侧栏 · 可在导航中找到「空间布局」' : '已从侧栏移出 · 仍可从造物工坊进入', 'info')
+}
 </script>
 
 
@@ -570,6 +592,23 @@ const {
 .sc-layout-btn.active { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.18); color: var(--accent-text, #d4a574); }
 .sc-layout-btn__icon { font-size: var(--hf-f-md); line-height: 1; }
 .sc-layout-preview { margin-top: var(--hf-s-sm); }
+.sc-layout-entry-hint {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--hf-s-xs); margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.04);
+}
+.sc-layout-entry-hint-txt { flex: 1 1 240px; font-size: var(--hf-f-micro); color: var(--text-low); line-height: 1.5; }
+.sc-layout-entry-btn {
+  flex: none; padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.4); border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent-text, #d4a574);
+  font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
+}
+.sc-layout-entry-btn:hover { border-color: rgba(var(--accent-rgb), 0.7); background: rgba(var(--accent-rgb), 0.2); }
+.sc-layout-entry-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Narrow screens keep the fixed two-column vertical layout: no switcher there. */
 @media (max-width: 639px) { .sc-layout-select { display: none; } }
 .sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }

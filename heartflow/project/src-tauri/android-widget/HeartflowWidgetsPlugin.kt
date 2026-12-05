@@ -39,6 +39,14 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         // 冷启动即刷新一次：App 重启后 widget 不必等系统 30min 周期才拿到最新快照。
         // 失败静默（widget 尚未放置 / 服务未就绪），不阻断启动。
         runCatching { WidgetBridge.refreshAll(activity) }
+        // 系统状态栏偏好原生镜像：JS 尚未启动时先恢复一次（真源仍是前端 KV）
+        StatusBarBridge.apply(activity, StatusBarBridge.read(activity))
+    }
+
+    /** 从后台回前台时重放，防止系统/其他界面把状态栏显示出来后不自动收回。 */
+    override fun onResume() {
+        super.onResume()
+        StatusBarBridge.apply(activity, StatusBarBridge.read(activity))
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -52,6 +60,21 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         val n = runCatching { WidgetBridge.refreshAll(activity) }.getOrDefault(0)
         val ret = JSObject()
         ret.put("refreshed", n)
+        invoke.resolve(ret)
+    }
+
+    /**
+     * 安卓系统状态栏显隐：前端偏好变更时下发。
+     * 参数 hidden=true 隐藏（全屏沉浸），false 恢复系统状态栏。
+     * 原生侧只写一份 SharedPreferences 镜像供冷启动/回前台重放，前端 KV 仍是真源。
+     */
+    @Command
+    fun setStatusBarHidden(invoke: Invoke) {
+        val hidden = invoke.getArgs().getBoolean("hidden", false)
+        StatusBarBridge.write(activity, hidden)
+        StatusBarBridge.apply(activity, hidden)
+        val ret = JSObject()
+        ret.put("ok", true)
         invoke.resolve(ret)
     }
 

@@ -6,6 +6,12 @@ import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 // 设置页依赖 vue-router（仅在幕僚阁调令框等用到），单元测试中桩掉
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: vi.fn() }),
+  // 房间合并后 Settings.vue 也会读 route.query 判断内嵌视图，缺此导出会让整组测试假失败
+  useRoute: () => ({ query: {} }),
+}))
+// PerfDebugPanel 的 mounted 会读 IndexedDB（happy-dom 无此 API），与本组 UI 断言无关
+vi.mock('../../components/PerfDebugPanel.vue', () => ({
+  default: { name: 'PerfDebugPanel', template: '<div />' },
 }))
 
 import Settings, { SETTINGS_NAV_ITEMS } from '../Settings.vue'
@@ -69,6 +75,14 @@ describe('Settings 两栏导航 + 搜索过滤（② 自适应）', () => {
   it('渲染 SyncCenterPanel 同步中心面板', () => {
     const wrapper = shallowMount(Settings)
     expect(wrapper.findComponent(SyncCenterPanel).exists()).toBe(true)
+  })
+
+  it('界面显隐提供安卓状态栏开关（默认开、可关回）', () => {
+    const wrapper = shallowMount(Settings)
+    expect(wrapper.text()).toContain('安卓隐藏系统状态栏')
+    const toggle = wrapper.findAll('[role="switch"]').find((n) => n.text().includes('安卓隐藏系统状态栏'))
+    expect(toggle).toBeTruthy()
+    expect(toggle!.attributes('aria-checked')).toBe('true')
   })
 })
 

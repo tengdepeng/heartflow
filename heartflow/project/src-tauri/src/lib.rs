@@ -583,6 +583,21 @@ pub fn run() {
         // heartflow:///morphology → /morphology 路由
         .plugin(tauri_plugin_deep_link::init());
 
+    // 心流自研安卓插件：桌面小组件刷新 / 主屏快捷方式 / 系统状态栏显隐。
+    // @TauriPlugin 只声明 Kotlin 类，不会自动注册；必须在 Rust 侧显式注册，
+    // 否则前端 invoke('plugin:heartflowWidgets|*') 一律报 "Plugin not found"。
+    #[cfg(target_os = "android")]
+    {
+        builder = builder.plugin(
+            tauri::plugin::Builder::<tauri::Wry, ()>::new("heartflowWidgets")
+                .setup(|_app, api| {
+                    api.register_android_plugin("com.heartflow.app", "HeartflowWidgetsPlugin")?;
+                    Ok(())
+                })
+                .build(),
+        );
+    }
+
     // 全局热键插件：桌面专用（切换 AuraLayer 透明窗显隐），移动端不支持该 API
     #[cfg(desktop)]
     {
