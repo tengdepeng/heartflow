@@ -1282,7 +1282,7 @@
 
         <div class="rm-detail-field">
           <label class="rm-detail-label">应用品牌图标（app 自身 logo）</label>
-          <IconPicker :model-value="appBrandIcon" label="心流工坊" @change="onAppBrandIconChange" />
+          <IconPicker :model-value="appBrandIcon" :label="appBrandName || '心流工坊'" @change="onAppBrandIconChange" />
         </div>
 
         <div class="rm-detail-field">
