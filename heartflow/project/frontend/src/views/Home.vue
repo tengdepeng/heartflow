@@ -104,6 +104,9 @@
         />
       </div>
 
+      <!-- 心流花园：默认关闭零 DOM；开启后三株随本轮专注进度生长 -->
+      <FocusGarden :progress="progress * 100" />
+
       <!-- 统计卡片：测试断言依赖，视觉隐藏 -->
       <div class="home-sr-only" aria-hidden="true">
         <div class="home-stats">
@@ -150,6 +153,7 @@ import ClockFace from '../components/ClockFace.vue'
 import { useChromeAutoHide } from '../modules/customization/useChromeAutoHide'
 import { useAppearance } from '../modules/customization/useAppearance'
 import FocusStats from '../components/FocusStats.vue'
+import FocusGarden from '../components/FocusGarden.vue'
 import DeskSpaces from '../components/DeskSpaces.vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { useViewEntrance } from '../composables/useViewEntrance'
