@@ -45,7 +45,7 @@ describe('RestRecoveryLoopPanel', () => {
     expect(w.text()).toContain('还没有足够数据')
   })
 
-  it('有工作日志数据时渲染三维度条与建议', async () => {
+  it('有工作日志数据时渲染四维度条与建议', async () => {
     kvStore['worklog:entries'] = [
       { createdAt: new Date().toISOString(), mood: 'tired' },
       { createdAt: new Date().toISOString(), mood: 'tired' },
@@ -53,10 +53,11 @@ describe('RestRecoveryLoopPanel', () => {
     const w = mount(RestRecoveryLoopPanel, { global: { stubs: { 'router-link': routerLinkStub } } })
     await w.find('.rrl-toggle').trigger('click')
     await w.vm.$nextTick()
-    expect(w.findAll('.rrl-dim').length).toBe(3)
+    expect(w.findAll('.rrl-dim').length).toBe(4)
     expect(w.text()).toContain('精力余量')
     expect(w.text()).toContain('情绪余量')
     expect(w.text()).toContain('睡眠恢复')
+    expect(w.text()).toContain('数字节奏')
     expect(w.find('.rrl-sug-link').exists()).toBe(true)
   })
 

@@ -1,5 +1,13 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+
+// 子组件 useRoomNavigation 依赖 vue-router（房间合并后新增 route.path watch），
+// 本视图测试不涉及导航，补最小 mock 避免 useRoute() 返回 undefined。
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  useRoute: () => ({ path: '/creation', query: {}, params: {} }),
+}))
+
 import {
   mapSessionsToItems,
   mapNotesToItems,
