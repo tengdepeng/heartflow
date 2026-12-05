@@ -124,6 +124,10 @@ async function bootstrap() {
   // 远程 webfont 宪法门控（默认关闭 → 零外链；仅用户显式授权才注入 Google Fonts <link>）
   void safe('remoteFonts', () => syncRemoteFonts())
 
+  // 等待首屏路由解析完成再挂载：hash 路由首帧 route.path 仍是 START_LOCATION('/')，
+  // MirrorSelf 会先按首页居中渲染、随后跳到右下常驻位（375px 实测 CLS 0.141）。
+  await router.isReady()
+
   // 挂载（即使以上步骤有失败，也必须挂载，保证界面可见）
   app.mount('#app')
 }
