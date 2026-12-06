@@ -19,6 +19,10 @@
 
 import { safeInvoke } from '../tauri-bridge'
 import { hasCapability } from '../../utils/platform'
+import {
+  getCalendarWriteTransport,
+  tauriCalendarWriteTransport,
+} from './write-transport'
 import type {
   CalendarEvent,
   CalendarSource,
@@ -259,6 +263,15 @@ export function getPoolStats(): { total: number; byStatus: Record<string, number
 
 const WRITABLE_EXTERNAL_KINDS: CalendarSourceKind[] = ['caldav', 'google', 'outlook', 'apple']
 
+function writeStatusOf(
+  status: string | undefined,
+  fallback: ICalendarWriteResult['status'],
+): ICalendarWriteResult['status'] {
+  return status === 'synced' || status === 'readonly' || status === 'unsupported' || status === 'error'
+    ? status
+    : fallback
+}
+
 export function createLocalCalendarEvent(input: {
   title: string
   start: number
@@ -308,7 +321,8 @@ export async function writeEventToSource(sourceId: string, event: CalendarEvent)
   if (!WRITABLE_EXTERNAL_KINDS.includes(source.kind)) {
     return { ok: false, sourceId, status: 'unsupported', error: `源类型 ${source.kind} 不支持写入` }
   }
-  if (!getCalendarCapabilities().tauriBackend) {
+  const injectedTransport = getCalendarWriteTransport()
+  if (!injectedTransport && !getCalendarCapabilities().tauriBackend) {
     return {
       ok: false,
       sourceId,
@@ -317,29 +331,22 @@ export async function writeEventToSource(sourceId: string, event: CalendarEvent)
     }
   }
 
-  const res = await safeInvoke<string>('cmd_calendar_upsert_event', {
-    source_id: sourceId,
-    kind: source.kind,
-    event_json: JSON.stringify(event),
-    config_json: JSON.stringify(source.config),
-  })
-  if (!res.success) {
-    return { ok: false, sourceId, status: 'error', error: res.error ?? '写入命令不可用' }
-  }
-  try {
-    const parsed = JSON.parse(res.data ?? '{}') as { ok?: boolean; status?: string; error?: string }
-    if (!parsed.ok) {
-      return {
-        ok: false,
-        sourceId,
-        status: 'error',
-        error: parsed.error ?? '外部源未确认写入',
-      }
+  // 注入传输优先（测试 / 未来桌面适配层）；未注入时仍走原 Tauri 命令，外部能力不被伪造。
+  const transport = injectedTransport ?? tauriCalendarWriteTransport
+  const ack = await transport({ sourceId, kind: source.kind, event, config: source.config })
+  if (!ack.ok) {
+    return {
+      ok: false,
+      sourceId,
+      status: writeStatusOf(ack.status, 'error'),
+      error: ack.error ?? '外部源未确认写入',
     }
-    return { ok: true, sourceId, status: 'synced', error: '' }
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err)
-    return { ok: false, sourceId, status: 'error', error: `写入结果解析失败: ${message}` }
+  }
+  return {
+    ok: true,
+    sourceId,
+    status: writeStatusOf(ack.status, 'synced'),
+    error: '',
   }
 }
 
