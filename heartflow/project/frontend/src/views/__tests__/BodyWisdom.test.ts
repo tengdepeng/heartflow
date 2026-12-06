@@ -194,6 +194,21 @@ describe('BodyWisdom 藏象阁', () => {
     expect(wrapper.text()).toContain('藏经角落')
   })
 
+  it('切换经书时正文随篇目变化，不再固定为心经', async () => {
+    const wrapper = await getWrapper()
+    const tabs = wrapper.findAll('.bw-tab')
+    await tabs[2].trigger('click')
+    const qingjing = wrapper.find('[aria-label="展开或收起经文 清静经"]')
+    expect(qingjing.exists()).toBe(true)
+    await qingjing.trigger('click')
+    expect(wrapper.find('.bw-sutra-text').text()).toContain('大道无形')
+
+    const heart = wrapper.find('[aria-label="展开或收起经文 心经"]')
+    await heart.trigger('click')
+    expect(wrapper.find('.bw-sutra-text').text()).toContain('色即是空，空即是色')
+    await heart.trigger('click')
+  })
+
   it('身体层显示经络记录概览为 0', async () => {
     const wrapper = await getWrapper()
     const nums = wrapper.findAll('.bw-overview-num')

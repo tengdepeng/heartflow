@@ -15,6 +15,22 @@ export type MeridianType =
   | 'heart' | 'small-intestine' | 'bladder' | 'kidney'
   | 'pericardium' | 'triple-burner' | 'gallbladder' | 'liver'
 
+/** 经络中文全名（单一真源，供时辰钟与经络检查共用） */
+export const MERIDIAN_FULL_NAMES: Record<MeridianType, string> = {
+  lung: '手太阴肺经',
+  'large-intestine': '手阳明大肠经',
+  stomach: '足阳明胃经',
+  spleen: '足太阴脾经',
+  heart: '手少阴心经',
+  'small-intestine': '手太阳小肠经',
+  bladder: '足太阳膀胱经',
+  kidney: '足少阴肾经',
+  pericardium: '手厥阴心包经',
+  'triple-burner': '手少阳三焦经',
+  gallbladder: '足少阳胆经',
+  liver: '足厥阴肝经',
+}
+
 /** 经络感受 */
 export type MeridianFeeling = 'good' | 'ok' | 'bad'
 

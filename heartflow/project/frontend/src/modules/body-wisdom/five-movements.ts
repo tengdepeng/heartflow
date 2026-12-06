@@ -16,7 +16,7 @@ import type {
   ConstitutionType,
   ConstitutionAnalysis,
 } from './types'
-import { CONSTITUTION_META } from './types'
+import { CONSTITUTION_META, MERIDIAN_FULL_NAMES } from './types'
 
 // ---- 五运六气 ----
 
@@ -651,21 +651,7 @@ export function useMeridianCheck() {
 
   /** 获取经络名称 */
   function getMeridianName(meridian: MeridianType): string {
-    const names: Record<MeridianType, string> = {
-      lung: '手太阴肺经',
-      'large-intestine': '手阳明大肠经',
-      stomach: '足阳明胃经',
-      spleen: '足太阴脾经',
-      heart: '手少阴心经',
-      'small-intestine': '手太阳小肠经',
-      bladder: '足太阳膀胱经',
-      kidney: '足少阴肾经',
-      pericardium: '手厥阴心包经',
-      'triple-burner': '手少阳三焦经',
-      gallbladder: '足少阳胆经',
-      liver: '足厥阴肝经',
-    }
-    return names[meridian] || meridian
+    return MERIDIAN_FULL_NAMES[meridian] || meridian
   }
 
   /** 获取经络对应脏腑 */

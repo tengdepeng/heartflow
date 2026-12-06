@@ -60,7 +60,10 @@ export {
   ORGAN_ELEMENT_MAP,
   CONSTITUTION_META,
   MERIDIAN_HOURS,
+  MERIDIAN_FULL_NAMES,
 } from './types'
+
+export { SUTRA_TEXTS, getSutraContent } from './sutra-texts'
 
 // ---- #86 被动健康意象数据源 ----
 export { derivePassiveHealthImagery } from './passive-health-imagery'

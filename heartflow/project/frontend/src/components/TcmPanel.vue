@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useCurrentHour } from '../composables/use-current-hour'
 import {
   listMeridians,
   meridianById,
@@ -23,7 +24,7 @@ const acupoints = listAcupoints()
 const excerpts = classicExcerpts()
 const songs = acupointSongs()
 
-const nowHour = ref(new Date().getHours())
+const nowHour = useCurrentHour()
 const activeSlot = computed(() => activeMeridianSlot(nowHour.value))
 const clockSlots = computed(() => meridianClock(nowHour.value))
 

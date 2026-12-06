@@ -3,6 +3,7 @@
 // 体质辨识 + 五运六气 + 调理建议
 // ============================================================
 
+import { ref } from 'vue'
 import { storage } from '@/engine/storage'
 import type { ConstitutionType, ConstitutionAnalysis, FiveMovementsSixQi, FiveElement } from './types'
 import { BODY_WISDOM_STORAGE_KEYS, CONSTITUTION_META } from './types'
@@ -356,37 +357,6 @@ export function useConstitutionAnalyzer() {
     }
   }
 
-  /**
-   * 根据体质和当前运气生成养生建议
-   */
-  function generateWellnessAdvice(
-    constitution: ConstitutionAnalysis,
-    fiveSix: FiveMovementsSixQi
-  ): { daily: string[]; diet: string[]; activity: string[] } {
-    const elementAdvice: Record<FiveElement, string[]> = {
-      wood: ['舒展筋骨', '户外活动', '避免压抑情绪'],
-      fire: ['保持心情平和', '避免过度兴奋', '适当午休'],
-      earth: ['规律作息', '饮食定时', '避免思虑过度'],
-      metal: ['深呼吸练习', '保持空气清新', '防燥保湿'],
-      water: ['保暖防寒', '早睡晚起', '减少消耗'],
-    }
-
-    const daily = [
-      ...(elementAdvice[fiveSix.greatMovement] || []),
-      '顺应时辰作息',
-    ]
-
-    const diet = [...CONSTITUTION_META[constitution.type].advice.split('，')].slice(0, 3)
-
-    const activity = [
-      '每日适度运动30分钟',
-      '保持心情愉悦',
-      '定期记录身体感受',
-    ]
-
-    return { daily, diet, activity }
-  }
-
   load().catch((e) => console.error('[constitution] 加载失败：', e))
 
   return {
@@ -395,11 +365,8 @@ export function useConstitutionAnalyzer() {
     saveAnalysis,
     clearAnalysis,
     calculateFiveMovementsSixQi,
-    generateWellnessAdvice,
     load,
     // 导出问卷供 UI 使用
     CONSTITUTION_QUESTIONS,
   }
 }
-
-import { ref } from 'vue'

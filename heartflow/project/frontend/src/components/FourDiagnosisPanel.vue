@@ -69,7 +69,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
+import { useCurrentHour } from '../composables/use-current-hour'
 import ConstitutionPanel from './ConstitutionPanel.vue'
 import ConstitutionTrendPanel from './ConstitutionTrendPanel.vue'
 import TcmPanel from './TcmPanel.vue'
@@ -101,7 +102,7 @@ const meridianHours = MERIDIAN_HOURS
 const hintRef = ref<InstanceType<typeof DifferentiationHint> | null>(null)
 const historyRef = ref<InstanceType<typeof FourDiagnosisHistory> | null>(null)
 
-const currentHour = computed(() => new Date().getHours())
+const currentHour = useCurrentHour()
 
 function pad(hour: number): string {
   return String(hour).padStart(2, '0')

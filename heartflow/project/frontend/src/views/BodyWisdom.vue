@@ -214,6 +214,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useHealth } from '../resonance/bridges/health'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useCurrentHour } from '../composables/use-current-hour'
 import { derivePassiveHealthImagery } from '../modules/body-wisdom/passive-health-imagery'
 import ConstitutionTrendPanel from '../components/ConstitutionTrendPanel.vue'
 import ConstitutionPanel from '../components/ConstitutionPanel.vue'
@@ -228,7 +229,7 @@ import MetricTrendsPanel from '../components/MetricTrendsPanel.vue'
 import SutraAnnotationPanel from '../components/SutraAnnotationPanel.vue'
 import GuidedCapturePanel from '../components/GuidedCapturePanel.vue'
 import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
-import { MERIDIAN_HOURS } from '../modules/body-wisdom'
+import { MERIDIAN_HOURS, MERIDIAN_FULL_NAMES, getSutraContent } from '../modules/body-wisdom'
 import type { MeridianRecord, MoodRecord } from '../modules/body-wisdom'
 import { getLocalDateKey } from '../utils/time'
 import FourDiagnosisPanel from '../components/FourDiagnosisPanel.vue'
@@ -240,15 +241,12 @@ const { meridianLogs, wisdomLogs, readingLogs, bodyNotes, senseNotes, sutraNotes
 const { entranceRef, entranceClass } = useViewEntrance()
 
 const tab = ref('body')
-const currentHour = new Date().getHours()
-const meridians = [
-  {hour:1,organ:'肝',name:'足厥阴肝经'},{hour:3,organ:'肺',name:'手太阴肺经'},
-  {hour:5,organ:'大肠',name:'手阳明大肠经'},{hour:7,organ:'胃',name:'足阳明胃经'},
-  {hour:9,organ:'脾',name:'足太阴脾经'},{hour:11,organ:'心',name:'手少阴心经'},
-  {hour:13,organ:'小肠',name:'手太阳小肠经'},{hour:15,organ:'膀胱',name:'足太阳膀胱经'},
-  {hour:17,organ:'肾',name:'足少阴肾经'},{hour:19,organ:'心包',name:'手厥阴心包经'},
-  {hour:21,organ:'三焦',name:'手少阳三焦经'},{hour:23,organ:'胆',name:'足少阳胆经'},
-]
+const currentHour = useCurrentHour()
+const meridians = MERIDIAN_HOURS.map((m) => ({
+  hour: m.hour,
+  organ: m.organ,
+  name: MERIDIAN_FULL_NAMES[m.meridian],
+}))
 
 // ========================
 // 身体层 - 子午流注钟
@@ -366,7 +364,7 @@ function saveWisdomLog() {
 // ========================
 const sutras = ['心经','清静经','大学·首章','黄帝内经·上古天真论']
 const activeSutra = ref('')
-const sutraContent = ref('观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。舍利子，色不异空，空不异色，色即是空，空即是色。受想行识，亦复如是。')
+const sutraContent = computed(() => getSutraContent(activeSutra.value))
 
 const readingSutra = ref('')
 const readingStart = ref(0)
