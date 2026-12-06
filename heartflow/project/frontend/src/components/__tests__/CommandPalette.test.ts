@@ -49,6 +49,34 @@ describe('CommandPalette 命令面板', () => {
     expect(wrapper.find('.cp-item').text()).toContain('动作')
   })
 
+  it('图片型 customIcon 渲染 <img>，字形型仍走 RoomGlyph', () => {
+    const withImage = mount(CommandPalette, {
+      props: {
+        visible: true,
+        items: [{
+          id: 'room:crystal', kind: 'room', label: '结晶阁', hint: '/crystal',
+          customIcon: 'data:image/png;base64,AAAA', run: vi.fn(),
+        }],
+      },
+      global: { stubs: { teleport: true } },
+    })
+    expect(withImage.find('.cp-icon-img').attributes('src')).toBe('data:image/png;base64,AAAA')
+    expect(withImage.find('.cp-icon.room-glyph').exists()).toBe(false)
+
+    const withGlyph = mount(CommandPalette, {
+      props: {
+        visible: true,
+        items: [{
+          id: 'room:crystal', kind: 'room', label: '结晶阁', hint: '/crystal',
+          roomId: 'crystal', customIcon: '📖', run: vi.fn(),
+        }],
+      },
+      global: { stubs: { teleport: true } },
+    })
+    expect(withGlyph.find('.cp-icon-img').exists()).toBe(false)
+    expect(withGlyph.find('.cp-icon.room-glyph').exists()).toBe(true)
+  })
+
   it('房间超 16 截断时空查询仍展示插件房（追加注册房间不被截断隐藏）', () => {
     const wrapper = mount(CommandPalette, {
       props: { visible: true, items: manyRooms() },

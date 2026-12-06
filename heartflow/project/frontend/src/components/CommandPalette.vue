@@ -8,6 +8,7 @@ import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
 import type { CommandItem, CommandKind } from '../modules/command-palette/types'
 import { globalSearch, invalidateIndex } from '../engine/search'
 import RoomGlyph from './RoomGlyph.vue'
+import { isImageIcon } from '../utils/icon'
 
 const props = defineProps<{
   visible: boolean
@@ -259,8 +260,16 @@ function onSelect(item: CommandItem) {
               @mousemove="selectedIndex = idx"
               @click="onSelect(item)"
             >
+              <!-- 图片型自定义图标由宿主渲染 <img>：RoomGlyph 按设计忽略图片型 custom，退到内置字形。
+                   与侧栏/顶栏同一判据（utils/icon.ts isImageIcon），保证三处显示一致。 -->
+              <img
+                v-if="item.kind === 'room' && isImageIcon(item.customIcon)"
+                class="cp-icon cp-icon-img"
+                :src="item.customIcon ?? ''"
+                :alt="item.label"
+              />
               <RoomGlyph
-                v-if="item.kind === 'room' && item.roomId"
+                v-else-if="item.kind === 'room' && item.roomId"
                 class="cp-icon"
                 :room-id="item.roomId"
                 :custom="item.customIcon"
@@ -378,6 +387,13 @@ function onSelect(item: CommandItem) {
   width: 20px;
   text-align: center;
   opacity: 0.85;
+}
+/* 图片型房间图标：保整图不裁切（用户上传比例任意），与字形图标同一 20px 盒 */
+.cp-icon-img {
+  height: 20px;
+  display: block;
+  object-fit: contain;
+  border-radius: var(--hf-r-xs);
 }
 
 .cp-kind {

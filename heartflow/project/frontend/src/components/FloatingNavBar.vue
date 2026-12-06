@@ -23,7 +23,17 @@
 
       <!-- 当前房间：图标 + 名，点击回引力场 -->
       <button class="bar-room" @click="nav.goHome()" :title="`${currentRoom?.name ?? '心流工坊'} · 返回引力场`">
+        <!-- 图片型自定义图标由宿主渲染 <img>：RoomGlyph 按设计忽略图片型 custom，退到内置字形。
+             与侧栏/星盘同一判据（utils/icon.ts isImageIcon），保证三处显示一致。 -->
+        <img
+          v-if="isImageIcon(currentCustomIcon)"
+          class="bar-room-icon bar-room-icon-img"
+          :src="currentCustomIcon ?? ''"
+          :alt="currentRoom?.name ?? ''"
+          aria-hidden="true"
+        />
         <RoomGlyph
+          v-else
           class="bar-room-icon"
           :room-id="currentRoom?.id"
           :custom="currentCustomIcon"
@@ -180,6 +190,7 @@
 import { ref, computed, inject, onMounted, onUnmounted, type Ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import RoomGlyph from './RoomGlyph.vue'
+import { isImageIcon } from '../utils/icon'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { useRoomManager } from '../modules/room-manager'
 import { useCanvasRoom } from '../modules/canvas'
@@ -650,6 +661,14 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 }
 .bar-room:active { transform: scale(0.96); }
 .bar-room-icon { font-size: var(--hf-icon-micro); flex-shrink: 0; }
+/* 图片型房间图标：与 RoomGlyph 的 1em 字形盒同尺寸，contain 保整图不裁切（用户上传比例任意） */
+.bar-room-icon-img {
+  width: 1.05em;
+  height: 1.05em;
+  display: block;
+  object-fit: contain;
+  border-radius: var(--hf-r-xs);
+}
 .bar-room-name {
   font-size: var(--hf-f-sm);
   letter-spacing: 1px;

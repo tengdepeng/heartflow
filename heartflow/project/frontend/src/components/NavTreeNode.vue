@@ -38,7 +38,9 @@
     <span v-else class="nav-caret-spacer" aria-hidden="true" />
 
       <router-link v-if="node.path" :to="node.path" class="nav-link-row" @click="onNavClick">
-        <span v-if="isImageIcon(node.icon)" class="nav-icon nav-icon-img"><img :src="node.icon" :alt="node.name" /></span>
+        <!-- 图片型图标必须由宿主渲染 <img>：RoomGlyph 按设计显式忽略图片型 custom（退到内置字形）。
+             优先用户选定的 customIcon；兼容历史把图片直接写在 icon 的节点。 -->
+        <span v-if="imageIconSrc" class="nav-icon nav-icon-img"><img :src="imageIconSrc" :alt="node.name" /></span>
         <RoomGlyph v-else class="nav-icon" :room-id="node.id" :custom="node.customIcon" :fallback="node.icon" />
         <span class="nav-label">{{ node.name }}</span>
         <span v-if="node.id === 'sanctuary'" class="nav-pill pill-silent">静默</span>
@@ -55,7 +57,7 @@
         @keydown.enter.prevent="hasChildren && toggle()"
         @keydown.space.prevent="hasChildren && toggle()"
       >
-        <span v-if="isImageIcon(node.icon)" class="nav-icon nav-icon-img"><img :src="node.icon" :alt="node.name" /></span>
+        <span v-if="imageIconSrc" class="nav-icon nav-icon-img"><img :src="imageIconSrc" :alt="node.name" /></span>
         <RoomGlyph v-else class="nav-icon" :room-id="node.id" :custom="node.customIcon" :fallback="node.icon" />
         <span class="nav-label">{{ node.name }}</span>
         <span v-if="hasChildren && !isOpen" class="nav-child-count">{{ node.children.length }}</span>
@@ -119,6 +121,14 @@ const emit = defineEmits<{
   /** 长按拖拽落到本节点：draggedId 被移到 targetId 之前（targetId 可能是房间或分组头 id） */
   moveNode: [draggedId: string, targetId: string]
 }>()
+
+/** 图片型自定义图标：优先用户在房间管理器选定的 customIcon，兼容历史把图片写在 icon 的节点。
+ *  字形型 customIcon 不走这里，仍由 RoomGlyph 按优先级解析（用户字形 > 内置矢量 > 兜底 emoji）。 */
+const imageIconSrc = computed(() => {
+  if (isImageIcon(props.node.customIcon)) return props.node.customIcon ?? ''
+  if (isImageIcon(props.node.icon)) return props.node.icon
+  return ''
+})
 
 const hasChildren = computed(() => props.node.children.length > 0)
 const isOpen = computed(() => props.expandedIds.has(props.node.id))

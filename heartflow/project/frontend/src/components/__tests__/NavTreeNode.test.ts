@@ -69,6 +69,32 @@ describe('NavTreeNode · 图标可定制', () => {
     expect(glyph.text()).toBe('📖')
     expect(glyph.find('svg.room-glyph__svg').exists()).toBe(false)
   })
+
+  it('图片型 customIcon 渲染 <img>，不再退化成内置字形', () => {
+    const wrapper = mountNode({
+      ...room('crystal', '结晶阁', '/crystal', '🏠'),
+      customIcon: 'data:image/png;base64,AAAA',
+    })
+    const img = wrapper.find('.nav-icon-img img')
+    expect(img.exists()).toBe(true)
+    expect(img.attributes('src')).toBe('data:image/png;base64,AAAA')
+    expect(img.attributes('alt')).toBe('结晶阁')
+    expect(wrapper.find('.nav-icon.room-glyph').exists()).toBe(false)
+  })
+
+  it('图片型 customIcon 在分组头也渲染 <img>', () => {
+    const head = groupHead('tax-world', '世界', [])
+    head.customIcon = '/icons/ink-astrolabe.png'
+    const wrapper = mountNode(head, [], false)
+    expect(wrapper.find('.nav-icon-img img').attributes('src')).toBe('/icons/ink-astrolabe.png')
+    expect(wrapper.find('.nav-icon.room-glyph').exists()).toBe(false)
+  })
+
+  it('字形型 customIcon 不被误判为图片，仍走 RoomGlyph', () => {
+    const wrapper = mountNode({ ...room('home', '心流', '/', '🏠'), customIcon: '✦' })
+    expect(wrapper.find('.nav-icon-img img').exists()).toBe(false)
+    expect(wrapper.find('.nav-icon.room-glyph').text()).toBe('✦')
+  })
 })
 
 describe('NavTreeNode · 空分组头', () => {
