@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "description": "Heartflow 生产源码 hf:/ui: 字面量键注册表；由 check-kv-registry.mjs 生成",
+  "schema": 2,
+  "description": "Heartflow 生产源码 hf:/ui: 字面量键与动态调用点注册表；由 check-kv-registry.mjs 生成",
   "keys": [
     {
       "key": "hf:active_space_config",
@@ -4852,6 +4852,3524 @@
       "files": [
         "src/modules/customization/useAppearance.ts"
       ]
+    }
+  ],
+  "dynamic": [
+    {
+      "file": "src/components/AlmanacGlossaryPanel.vue",
+      "expr": "GLOSS_KEY"
+    },
+    {
+      "file": "src/components/AlmanacWallpaper.vue",
+      "expr": "ON_KEY"
+    },
+    {
+      "file": "src/components/AlmanacWallpaper.vue",
+      "expr": "DENSITY_KEY"
+    },
+    {
+      "file": "src/components/BudgetAlertPanel.vue",
+      "expr": "BUDGETS_KEY"
+    },
+    {
+      "file": "src/components/companion/use-companion-widget.ts",
+      "expr": "WIDGET_KEY"
+    },
+    {
+      "file": "src/components/crystal/GeneBreedingPanel.vue",
+      "expr": "BREEDING_KEY"
+    },
+    {
+      "file": "src/components/crystal/GeneBreedingPanel.vue",
+      "expr": "BREEDING_KEY"
+    },
+    {
+      "file": "src/components/crystal/GeneBreedingPanel.vue",
+      "expr": "BREEDING_KEY"
+    },
+    {
+      "file": "src/components/DivinationPanel.vue",
+      "expr": "LIUYAO_KEY"
+    },
+    {
+      "file": "src/components/DivinationPanel.vue",
+      "expr": "BAGUA_KEY"
+    },
+    {
+      "file": "src/components/DivinationSuitePanel.vue",
+      "expr": "ON_KEY"
+    },
+    {
+      "file": "src/components/DivinationSuitePanel.vue",
+      "expr": "DENSITY_KEY"
+    },
+    {
+      "file": "src/components/home/EntranceHall.vue",
+      "expr": "MOOD_KEY"
+    },
+    {
+      "file": "src/components/home/LivingRoom.vue",
+      "expr": "VISITOR_MODE_KEY"
+    },
+    {
+      "file": "src/components/NoteEditor.vue",
+      "expr": "FOCUS_KEY"
+    },
+    {
+      "file": "src/components/NoteEditor.vue",
+      "expr": "FOCUS_KEY"
+    },
+    {
+      "file": "src/components/QimenPanel.vue",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/components/RoomUsagePanel.vue",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/components/SolarTermPanel.vue",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/components/SolarTermPanel.vue",
+      "expr": "BRIEF_KEY"
+    },
+    {
+      "file": "src/components/VaultCredentialPanel.vue",
+      "expr": "CREDENTIALS_KEY"
+    },
+    {
+      "file": "src/components/WeatherPanel.vue",
+      "expr": "PANEL_KEY"
+    },
+    {
+      "file": "src/components/WeatherPanel.vue",
+      "expr": "WEATHER_LIVE_ON_KEY"
+    },
+    {
+      "file": "src/components/WeatherPanel.vue",
+      "expr": "WEATHER_LOCATION_KEY"
+    },
+    {
+      "file": "src/components/WeatherPanel.vue",
+      "expr": "WEATHER_TEMP_KEY"
+    },
+    {
+      "file": "src/components/WidgetCard.vue",
+      "expr": "WIDGET_NOTE_KEY"
+    },
+    {
+      "file": "src/components/WorldMergePanel.vue",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.BRANCHES"
+    },
+    {
+      "file": "src/components/WorldMergePanel.vue",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.CHECKPOINTS"
+    },
+    {
+      "file": "src/components/WorldMergePanel.vue",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.SNAPSHOTS"
+    },
+    {
+      "file": "src/composables/useRoomNavigation.ts",
+      "expr": "NAV_HISTORY_KEY"
+    },
+    {
+      "file": "src/composables/useRoomNavigation.ts",
+      "expr": "NAV_HISTORY_KEY"
+    },
+    {
+      "file": "src/engine/agent/index.ts",
+      "expr": "KV_AGENT_AUDIT"
+    },
+    {
+      "file": "src/engine/agent/index.ts",
+      "expr": "KV_AGENT_AUDIT"
+    },
+    {
+      "file": "src/engine/ai/memory.ts",
+      "expr": "memoryKey(conversationId"
+    },
+    {
+      "file": "src/engine/ai/memory.ts",
+      "expr": "memoryKey(conversationId"
+    },
+    {
+      "file": "src/engine/ai/memory.ts",
+      "expr": "memoryKey(conversationId"
+    },
+    {
+      "file": "src/engine/ai/memory.ts",
+      "expr": "summaryKey(conversationId"
+    },
+    {
+      "file": "src/engine/ai/memory.ts",
+      "expr": "summaryKey(conversationId"
+    },
+    {
+      "file": "src/engine/calendar/api.ts",
+      "expr": "KV_SOURCES"
+    },
+    {
+      "file": "src/engine/calendar/api.ts",
+      "expr": "KV_SOURCES"
+    },
+    {
+      "file": "src/engine/calendar/api.ts",
+      "expr": "KV_SOURCES"
+    },
+    {
+      "file": "src/engine/calendar/engine.ts",
+      "expr": "KV_UID_MAP"
+    },
+    {
+      "file": "src/engine/calendar/engine.ts",
+      "expr": "KV_EVENT_POOL"
+    },
+    {
+      "file": "src/engine/calendar/engine.ts",
+      "expr": "KV_UID_MAP"
+    },
+    {
+      "file": "src/engine/calendar/engine.ts",
+      "expr": "KV_EVENT_POOL"
+    },
+    {
+      "file": "src/engine/calendar/engine.ts",
+      "expr": "KV_META"
+    },
+    {
+      "file": "src/engine/classify/index.ts",
+      "expr": "KV_TAG_CACHE"
+    },
+    {
+      "file": "src/engine/classify/index.ts",
+      "expr": "KV_TAG_CACHE"
+    },
+    {
+      "file": "src/engine/classify/index.ts",
+      "expr": "KV_TAG_CACHE"
+    },
+    {
+      "file": "src/engine/data-outflow.ts",
+      "expr": "OUTFLOW_KEY"
+    },
+    {
+      "file": "src/engine/data-port.ts",
+      "expr": "LAST_EXPORT_TIME_KEY"
+    },
+    {
+      "file": "src/engine/link/index.ts",
+      "expr": "KV_MANUAL_LINKS"
+    },
+    {
+      "file": "src/engine/link/index.ts",
+      "expr": "KV_MANUAL_LINKS"
+    },
+    {
+      "file": "src/engine/os-notification-audit.ts",
+      "expr": "AUDIT_KEY"
+    },
+    {
+      "file": "src/engine/os-notification-audit.ts",
+      "expr": "AUDIT_KEY"
+    },
+    {
+      "file": "src/engine/room-state/index.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/engine/room-state/index.ts",
+      "expr": "QUICKSTART_DONE_KEY"
+    },
+    {
+      "file": "src/engine/storage/kv.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/engine/storage/kv.ts",
+      "expr": "K"
+    },
+    {
+      "file": "src/engine/storage/kv.ts",
+      "expr": "key: string"
+    },
+    {
+      "file": "src/engine/storage/kv.ts",
+      "expr": "key: string"
+    },
+    {
+      "file": "src/modules/adaptive/useAdaptiveQuality.ts",
+      "expr": "OVERRIDE_KEY"
+    },
+    {
+      "file": "src/modules/advisor/celebration.ts",
+      "expr": "ADVISOR_STORAGE_KEYS.celebrations"
+    },
+    {
+      "file": "src/modules/advisor/celebration.ts",
+      "expr": "ADVISOR_STORAGE_KEYS.retirements"
+    },
+    {
+      "file": "src/modules/advisor/coordinator.ts",
+      "expr": "COORDINATOR_KEY"
+    },
+    {
+      "file": "src/modules/advisor/daily-life.ts",
+      "expr": "ADVISOR_STORAGE_KEYS.schedules"
+    },
+    {
+      "file": "src/modules/advisor/interaction.ts",
+      "expr": "ADVISOR_STORAGE_KEYS.relations"
+    },
+    {
+      "file": "src/modules/advisor/use-advisor-crud.ts",
+      "expr": "LEGACY_ADVISORS_KEY"
+    },
+    {
+      "file": "src/modules/advisor/witness.ts",
+      "expr": "ADVISOR_STORAGE_KEYS.witnesses"
+    },
+    {
+      "file": "src/modules/almanac/use-almanac-prefs.ts",
+      "expr": "ALMANAC_DAY_CARD_KEY"
+    },
+    {
+      "file": "src/modules/almanac/use-almanac-prefs.ts",
+      "expr": "键"
+    },
+    {
+      "file": "src/modules/almanac/use-almanac-prefs.ts",
+      "expr": "ALMANAC_DISPLAY_KEYS[k]"
+    },
+    {
+      "file": "src/modules/almanac/use-almanac-view.ts",
+      "expr": "FULL_DETAIL_KEY"
+    },
+    {
+      "file": "src/modules/almanac/use-seasonal-accent.ts",
+      "expr": "SEASONAL_TRAD_ON_KEY"
+    },
+    {
+      "file": "src/modules/almanac/use-seasonal-accent.ts",
+      "expr": "SEASONAL_PALETTE_KEY"
+    },
+    {
+      "file": "src/modules/almanac/use-seasonal-accent.ts",
+      "expr": "CALENDAR_PALETTE_KEY"
+    },
+    {
+      "file": "src/modules/almanac/use-seasonal-accent.ts",
+      "expr": "CALENDAR_PALETTE_KEY"
+    },
+    {
+      "file": "src/modules/almanac/weather-source.ts",
+      "expr": "WEATHER_SOURCE_KEY"
+    },
+    {
+      "file": "src/modules/anchor/anchor-feature-flags.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/anchor/anchor-feature-flags.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/anchor/anchor-journal.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/anchor/anchor-journals.ts",
+      "expr": "ANCHOR_JOURNALS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/celebration.ts",
+      "expr": "CELEBRATION_KEYS.HISTORY"
+    },
+    {
+      "file": "src/modules/anchor/celebration.ts",
+      "expr": "CELEBRATION_KEYS.RULES"
+    },
+    {
+      "file": "src/modules/anchor/celebration.ts",
+      "expr": "CELEBRATION_KEYS.REMINDERS"
+    },
+    {
+      "file": "src/modules/anchor/photo-attachments.ts",
+      "expr": "PHOTO_ATTACHMENTS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-attachments.ts",
+      "expr": "PHOTO_ATTACHMENTS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-attributes.ts",
+      "expr": "PHOTO_ATTRS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-attributes.ts",
+      "expr": "PHOTO_ATTRS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-bestpick.ts",
+      "expr": "PHOTO_BESTPICK_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-bestpick.ts",
+      "expr": "PHOTO_BESTPICK_UNDO_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-bestpick.ts",
+      "expr": "PHOTO_BESTPICK_UNDO_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-bestpick.ts",
+      "expr": "PHOTO_BESTPICK_UNDO_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-collection.ts",
+      "expr": "PHOTO_COLLECTION_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "PHOTO_TRASH_RETENTION_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "PHOTO_BUDGET_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "PHOTO_BUDGET_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "PHOTO_ALBUMS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "PHOTO_TRASH_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "PHOTO_DIARY_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/anchor/photo-diary.ts",
+      "expr": "RECORD_LINKS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-enhance-store.ts",
+      "expr": "PHOTO_ENHANCE_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-events.ts",
+      "expr": "PHOTO_EVENTS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-events.ts",
+      "expr": "PHOTO_EVENTS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-faces.ts",
+      "expr": "PHOTO_FACES_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-filter-presets.ts",
+      "expr": "PHOTO_FILTER_PRESETS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-import-index.ts",
+      "expr": "PHOTO_IMPORT_INDEX_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-memory-store.ts",
+      "expr": "PHOTO_MEMORY_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-privacy.ts",
+      "expr": "PRIVACY_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-privacy.ts",
+      "expr": "PRIVACY_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-privacy.ts",
+      "expr": "PRIVACY_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-route-replay-store.ts",
+      "expr": "PHOTO_ROUTE_REPLAY_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-search-index.ts",
+      "expr": "PHOTO_SEARCH_INDEX_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-share-package.ts",
+      "expr": "PHOTO_SHARE_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-smart-albums.ts",
+      "expr": "PHOTO_SMART_ALBUMS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-story-export-browser.ts",
+      "expr": "PHOTO_STORY_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-travel.ts",
+      "expr": "PHOTO_TRAVEL_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-upload-settings.ts",
+      "expr": "PHOTO_UPLOAD_SETTINGS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-view-prefs.ts",
+      "expr": "PHOTO_VIEW_PREFS_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-voice-search.ts",
+      "expr": "PHOTO_VOICE_SEARCH_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-wallpaper.ts",
+      "expr": "PHOTO_WALLPAPER_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-wallpaper.ts",
+      "expr": "PHOTO_WALLPAPER_KEY"
+    },
+    {
+      "file": "src/modules/anchor/photo-year-review-store.ts",
+      "expr": "PHOTO_YEAR_REVIEW_KEY"
+    },
+    {
+      "file": "src/modules/anchor/record-links.ts",
+      "expr": "RECORD_LINKS_KEY"
+    },
+    {
+      "file": "src/modules/aquarium/aquarium.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/archive/auto-archive.ts",
+      "expr": "AUTO_ARCHIVE_LOG_KEY"
+    },
+    {
+      "file": "src/modules/astrolabe/useAstrolabe.ts",
+      "expr": "RECENT_ROOMS_KEY"
+    },
+    {
+      "file": "src/modules/astrolabe/useAstrolabeTheme.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/attention/attention-model.ts",
+      "expr": "ATTENTION_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/attention/attention-model.ts",
+      "expr": "ATTENTION_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/audio-note/index.ts",
+      "expr": "META_KEY"
+    },
+    {
+      "file": "src/modules/automation/flows.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-analytics.ts",
+      "expr": "GROWTH_TREND_KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-analytics.ts",
+      "expr": "LEARNING_PATHS_KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-store.ts",
+      "expr": "CATEGORIES_KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-store.ts",
+      "expr": "CATEGORIES_KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-store.ts",
+      "expr": "CATEGORIES_KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-store.ts",
+      "expr": "EVOLUTION_KEY"
+    },
+    {
+      "file": "src/modules/bag/evolution.ts",
+      "expr": "BAG_STORAGE_KEYS.EVOLUTION_PATHS"
+    },
+    {
+      "file": "src/modules/bag/organize.ts",
+      "expr": "ORGANIZE_STORAGE_KEYS.RULES"
+    },
+    {
+      "file": "src/modules/bag/organize.ts",
+      "expr": "ORGANIZE_STORAGE_KEYS.RESULTS"
+    },
+    {
+      "file": "src/modules/bag/organize.ts",
+      "expr": "ORGANIZE_STORAGE_KEYS.SORT_CONFIG"
+    },
+    {
+      "file": "src/modules/bag/organize.ts",
+      "expr": "ORGANIZE_STORAGE_KEYS.BATCH_OPS"
+    },
+    {
+      "file": "src/modules/body/exercise-tracker.ts",
+      "expr": "EXERCISE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/body/exercise-tracker.ts",
+      "expr": "EXERCISE_GOALS_KEY"
+    },
+    {
+      "file": "src/modules/body/greenhouse.ts",
+      "expr": "BODY_STORAGE_KEYS.metrics"
+    },
+    {
+      "file": "src/modules/body/greenhouse.ts",
+      "expr": "BODY_STORAGE_KEYS.sleep"
+    },
+    {
+      "file": "src/modules/body/health-dashboard.ts",
+      "expr": "BODY_STORAGE_KEYS.goals"
+    },
+    {
+      "file": "src/modules/body/health-report.ts",
+      "expr": "REPORT_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/body/health-report.ts",
+      "expr": "REPORT_TEMPLATES_KEY"
+    },
+    {
+      "file": "src/modules/body/rings.ts",
+      "expr": "RING_KEY"
+    },
+    {
+      "file": "src/modules/body/use-bg-guide.ts",
+      "expr": "k: string"
+    },
+    {
+      "file": "src/modules/body-wisdom/body-wisdom-bridge.ts",
+      "expr": "BRIDGE_STORAGE_KEYS.constitutionHistory"
+    },
+    {
+      "file": "src/modules/body-wisdom/body-wisdom-bridge.ts",
+      "expr": "BODY_WISDOM_STORAGE_KEYS.MOODS"
+    },
+    {
+      "file": "src/modules/body-wisdom/constitution-trend.ts",
+      "expr": "STORAGE_KEYS.trendHistory"
+    },
+    {
+      "file": "src/modules/body-wisdom/constitution-trend.ts",
+      "expr": "STORAGE_KEYS.wellnessScores"
+    },
+    {
+      "file": "src/modules/body-wisdom/constitution-trend.ts",
+      "expr": "STORAGE_KEYS.changeLog"
+    },
+    {
+      "file": "src/modules/body-wisdom/constitution.ts",
+      "expr": "BODY_WISDOM_STORAGE_KEYS.CONSTITUTION"
+    },
+    {
+      "file": "src/modules/body-wisdom/constitution.ts",
+      "expr": "BODY_WISDOM_STORAGE_KEYS.CONSTITUTION"
+    },
+    {
+      "file": "src/modules/body-wisdom/five-movements.ts",
+      "expr": "BODY_WISDOM_ADVANCED_STORAGE_KEYS.ANNOTATIONS"
+    },
+    {
+      "file": "src/modules/body-wisdom/five-movements.ts",
+      "expr": "BODY_WISDOM_ADVANCED_STORAGE_KEYS.CHECK_REPORTS"
+    },
+    {
+      "file": "src/modules/body-wisdom/four-diagnosis/custom-rules.ts",
+      "expr": "CUSTOM_RULES_KEY"
+    },
+    {
+      "file": "src/modules/body-wisdom/four-diagnosis/storage.ts",
+      "expr": "FOUR_DIAGNOSIS_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/body-wisdom/four-diagnosis/storage.ts",
+      "expr": "FOUR_DIAGNOSIS_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/body-wisdom/four-diagnosis/storage.ts",
+      "expr": "FOUR_DIAGNOSIS_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/body-wisdom/health-analysis.ts",
+      "expr": "HEALTH_ANALYSIS_KEY"
+    },
+    {
+      "file": "src/modules/body-wisdom/medicinal-diet.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/body-wisdom/meridians.ts",
+      "expr": "BODY_WISDOM_STORAGE_KEYS.MERIDIANS"
+    },
+    {
+      "file": "src/modules/body-wisdom/solar-term.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/bookmarks/bookmarks.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/calendar-prefs/calendar-prefs.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/canvas/canvas-gravity.ts",
+      "expr": "CONSTELLATIONS_KEY"
+    },
+    {
+      "file": "src/modules/canvas/canvas-gravity.ts",
+      "expr": "LANDINGS_KEY"
+    },
+    {
+      "file": "src/modules/capsule/index.ts",
+      "expr": "CAPSULE_KEY"
+    },
+    {
+      "file": "src/modules/career/career-growth-loop.ts",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "CONTACTS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "PROJECTS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "CONNECTIONS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "CONTACTS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "CONNECTIONS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "PROJECTS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "CONTACTS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "CONNECTIONS_KEY"
+    },
+    {
+      "file": "src/modules/career/career.ts",
+      "expr": "PROJECTS_KEY"
+    },
+    {
+      "file": "src/modules/career/path.ts",
+      "expr": "CAREER_STORAGE_KEYS.CONTACTS"
+    },
+    {
+      "file": "src/modules/career/path.ts",
+      "expr": "CAREER_STORAGE_KEYS.CONNECTIONS"
+    },
+    {
+      "file": "src/modules/career/path.ts",
+      "expr": "CAREER_STORAGE_KEYS.PROJECTS"
+    },
+    {
+      "file": "src/modules/career/path.ts",
+      "expr": "CAREER_STORAGE_KEYS.POSITIONS"
+    },
+    {
+      "file": "src/modules/career/skill-map.ts",
+      "expr": "CAREER_ADVANCED_STORAGE_KEYS.SKILLS"
+    },
+    {
+      "file": "src/modules/career/skill-map.ts",
+      "expr": "CAREER_ADVANCED_STORAGE_KEYS.INTERACTIONS"
+    },
+    {
+      "file": "src/modules/career/skill-map.ts",
+      "expr": "CAREER_ADVANCED_STORAGE_KEYS.MILESTONES"
+    },
+    {
+      "file": "src/modules/career/skill-path.ts",
+      "expr": "SKILL_PATH_KEYS.LEARNING_PATHS"
+    },
+    {
+      "file": "src/modules/civilization/family.ts",
+      "expr": "TREE_KEY"
+    },
+    {
+      "file": "src/modules/civilization/family.ts",
+      "expr": "TREE_KEY"
+    },
+    {
+      "file": "src/modules/clepsydra/clepsydra.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/clepsydra/countdown.ts",
+      "expr": "COUNTDOWN_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/clepsydra/time-block.ts",
+      "expr": "TASK_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/clepsydra/time-block.ts",
+      "expr": "BLOCK_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/clepsydra/time-block.ts",
+      "expr": "TEMPLATE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/clepsydra/time-block.ts",
+      "expr": "GOAL_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/cognition/decision-journal.ts",
+      "expr": "DECISION_JOURNAL_KEY"
+    },
+    {
+      "file": "src/modules/cognition/meditation-analytics.ts",
+      "expr": "MEDITATION_STORAGE_KEYS.sessions"
+    },
+    {
+      "file": "src/modules/cognition/meditation-analytics.ts",
+      "expr": "MEDITATION_STORAGE_KEYS.stats"
+    },
+    {
+      "file": "src/modules/cognition/meditation-analytics.ts",
+      "expr": "MEDITATION_STORAGE_KEYS.streak"
+    },
+    {
+      "file": "src/modules/cognition/meditation-analytics.ts",
+      "expr": "MEDITATION_STORAGE_KEYS.insights"
+    },
+    {
+      "file": "src/modules/cognition/reflections.ts",
+      "expr": "COGNITION_REFLECTIONS_KEY"
+    },
+    {
+      "file": "src/modules/cognition/ten-ten-ten.ts",
+      "expr": "TEN_TEN_TEN_KEY"
+    },
+    {
+      "file": "src/modules/cognition/wheel-of-life.ts",
+      "expr": "WHEEL_KEY"
+    },
+    {
+      "file": "src/modules/cognition/wheel-of-life.ts",
+      "expr": "WHEEL_SNAPSHOTS_KEY"
+    },
+    {
+      "file": "src/modules/constitution/clause-editor.ts",
+      "expr": "CLAUSE_STORAGE_KEYS.CLAUSES"
+    },
+    {
+      "file": "src/modules/constitution/clause-editor.ts",
+      "expr": "CLAUSE_STORAGE_KEYS.AMENDMENTS"
+    },
+    {
+      "file": "src/modules/constitution/clause-editor.ts",
+      "expr": "CLAUSE_STORAGE_KEYS.CONFLICTS"
+    },
+    {
+      "file": "src/modules/constitution/compliance-baseline.ts",
+      "expr": "CONSTITUTION_STORAGE_KEYS.auditLog"
+    },
+    {
+      "file": "src/modules/constitution/compliance-baseline.ts",
+      "expr": "CONSTITUTION_STORAGE_KEYS.complianceConfig"
+    },
+    {
+      "file": "src/modules/constitution/literary-titles.ts",
+      "expr": "LITERARY_TITLES_KEY"
+    },
+    {
+      "file": "src/modules/constitution/neutrality-checker.ts",
+      "expr": "EXT_KEY"
+    },
+    {
+      "file": "src/modules/constitution/neutrality-checker.ts",
+      "expr": "THRESHOLD_KEY"
+    },
+    {
+      "file": "src/modules/constitution/use-constitution-status.ts",
+      "expr": "CONSTITUTION_STATUS_SNAPSHOT_KEY"
+    },
+    {
+      "file": "src/modules/constitution/use-declared-backlog.ts",
+      "expr": "ACK_KEY"
+    },
+    {
+      "file": "src/modules/corner-transition/corner-transition.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/craft/craft-advanced.ts",
+      "expr": "CRAFT_ANALYTICS_KEY"
+    },
+    {
+      "file": "src/modules/craft/craft-advanced.ts",
+      "expr": "INSPIRATIONS_KEY"
+    },
+    {
+      "file": "src/modules/craft/craft-advanced.ts",
+      "expr": "WORK_VERSIONS_KEY"
+    },
+    {
+      "file": "src/modules/craft/craft-badges.ts",
+      "expr": "BADGES_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/craft/craft-store.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/craft/inspiration-script.ts",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/craft/inspiration-script.ts",
+      "expr": "PROJECTS_KEY"
+    },
+    {
+      "file": "src/modules/craft/materials.ts",
+      "expr": "CRAFT_STORAGE_KEYS.MATERIALS"
+    },
+    {
+      "file": "src/modules/craft/materials.ts",
+      "expr": "CRAFT_STORAGE_KEYS.USAGES"
+    },
+    {
+      "file": "src/modules/craft/synthesis.ts",
+      "expr": "SYNTHESIS_STORAGE_KEYS.RECIPES"
+    },
+    {
+      "file": "src/modules/craft/synthesis.ts",
+      "expr": "SYNTHESIS_STORAGE_KEYS.RESULTS"
+    },
+    {
+      "file": "src/modules/craft/synthesis.ts",
+      "expr": "SYNTHESIS_STORAGE_KEYS.QUEUE"
+    },
+    {
+      "file": "src/modules/customization/customization-advanced.ts",
+      "expr": "THEME_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/customization/customization-advanced.ts",
+      "expr": "SNAPSHOT_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/customization/engine.ts",
+      "expr": "SPACE_CONFIGS_KEY"
+    },
+    {
+      "file": "src/modules/customization/engine.ts",
+      "expr": "ACTIVE_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/customization/environment-template-manager.ts",
+      "expr": "TEMPLATE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/customization/layouts.ts",
+      "expr": "LAYOUTS_KEY"
+    },
+    {
+      "file": "src/modules/customization/layouts.ts",
+      "expr": "THEMES_KEY"
+    },
+    {
+      "file": "src/modules/customization/layouts.ts",
+      "expr": "SNAPSHOTS_KEY"
+    },
+    {
+      "file": "src/modules/customization/layouts.ts",
+      "expr": "ACTIVE_LAYOUT_KEY"
+    },
+    {
+      "file": "src/modules/customization/layouts.ts",
+      "expr": "ACTIVE_THEME_KEY"
+    },
+    {
+      "file": "src/modules/customization/preview-engine.ts",
+      "expr": "UNDO_STACK_KEY"
+    },
+    {
+      "file": "src/modules/customization/preview-engine.ts",
+      "expr": "REDO_STACK_KEY"
+    },
+    {
+      "file": "src/modules/customization/preview-engine.ts",
+      "expr": "HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/customization/preview-engine.ts",
+      "expr": "BATCH_OPS_KEY"
+    },
+    {
+      "file": "src/modules/customization/preview-engine.ts",
+      "expr": "STYLE_MIGRATIONS_KEY"
+    },
+    {
+      "file": "src/modules/customization/preview-engine.ts",
+      "expr": "PREVIEW_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/customization/scene-sequences.ts",
+      "expr": "SEQUENCE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/customization/use-mw-room-templates.ts",
+      "expr": "ABSORBED_KEY"
+    },
+    {
+      "file": "src/modules/customization/use-mw-room-templates.ts",
+      "expr": "ABSORBED_KEY"
+    },
+    {
+      "file": "src/modules/customization/use-mw-room-templates.ts",
+      "expr": "ABSORBED_KEY"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/useRoomPalette.ts",
+      "expr": "PARTITION_KEY"
+    },
+    {
+      "file": "src/modules/customization/useRoomStyle.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/composables/useCrossDevice.ts",
+      "expr": "CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/composables/useCrossDevice.ts",
+      "expr": "DEVICES_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/composables/useCrossDevice.ts",
+      "expr": "SESSIONS_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
+      "expr": "CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
+      "expr": "RECORDS_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
+      "expr": "AGING_MARKS_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
+      "expr": "SEALED_DATA_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
+      "expr": "SEALED_DATA_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
+      "expr": "HIBERNATED_DATA_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
+      "expr": "HIBERNATED_DATA_KEY"
+    },
+    {
+      "file": "src/modules/decision-wheel/decision-wheel.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/decomposer/decomposer.ts",
+      "expr": "DECOMPOSER_STORAGE_KEYS.plans"
+    },
+    {
+      "file": "src/modules/decoration-history.ts",
+      "expr": "HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/desk/useDeskSpaces.ts",
+      "expr": "DESK_SPACES_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/desktop-companion/companion.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/desktop-widget/index.ts",
+      "expr": "PINNED_KEY"
+    },
+    {
+      "file": "src/modules/desktop-widget/index.ts",
+      "expr": "PINNED_KEY"
+    },
+    {
+      "file": "src/modules/desktop-widget/theme.ts",
+      "expr": "NATIVE_WIDGET_THEME_KEY"
+    },
+    {
+      "file": "src/modules/desktop-widget/theme.ts",
+      "expr": "NATIVE_WIDGET_THEME_KEY"
+    },
+    {
+      "file": "src/modules/discipline/growth-toggles.ts",
+      "expr": "GROWTH_TOGGLE_KEY"
+    },
+    {
+      "file": "src/modules/discipline/growth-toggles.ts",
+      "expr": "GROWTH_TOGGLE_KEY"
+    },
+    {
+      "file": "src/modules/discipline/pomodoro-forest.ts",
+      "expr": "INTERRUPTIONS_KEY"
+    },
+    {
+      "file": "src/modules/discipline/workshop-bridge.ts",
+      "expr": "BRIDGE_STORAGE_KEYS.badges"
+    },
+    {
+      "file": "src/modules/discipline/workshop-bridge.ts",
+      "expr": "BRIDGE_STORAGE_KEYS.streaks"
+    },
+    {
+      "file": "src/modules/discipline/workshop-bridge.ts",
+      "expr": "BRIDGE_STORAGE_KEYS.failures"
+    },
+    {
+      "file": "src/modules/discipline/workshop-bridge.ts",
+      "expr": "BRIDGE_STORAGE_KEYS.bundles"
+    },
+    {
+      "file": "src/modules/discipline/workshop.ts",
+      "expr": "DISCIPLINE_STORAGE_KEYS.habits"
+    },
+    {
+      "file": "src/modules/discipline/workshop.ts",
+      "expr": "DISCIPLINE_STORAGE_KEYS.challenges"
+    },
+    {
+      "file": "src/modules/discipline/workshop.ts",
+      "expr": "DISCIPLINE_STORAGE_KEYS.rituals"
+    },
+    {
+      "file": "src/modules/dispatch/dispatch.ts",
+      "expr": "DISPATCH_STORAGE_KEYS.records"
+    },
+    {
+      "file": "src/modules/drift-bottle/drift-bottle.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/dynamic-island/dynamic-island.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/emotion/garden-handbook.ts",
+      "expr": "HANDBOOK_KEY"
+    },
+    {
+      "file": "src/modules/emotion/happy-box.ts",
+      "expr": "HAPPY_BOX_KEY"
+    },
+    {
+      "file": "src/modules/emotion/use-garden-plant-custom.ts",
+      "expr": "GARDEN_PLANT_SLOTS_KEY"
+    },
+    {
+      "file": "src/modules/emotion/use-garden-plant-custom.ts",
+      "expr": "GARDEN_PLANT_CUSTOM_KEY"
+    },
+    {
+      "file": "src/modules/external-room/prompts.ts",
+      "expr": "KV_KEY"
+    },
+    {
+      "file": "src/modules/external-room/rank-feed.ts",
+      "expr": "KV_SOURCES"
+    },
+    {
+      "file": "src/modules/external-room/rank-feed.ts",
+      "expr": "KV_SOURCES"
+    },
+    {
+      "file": "src/modules/external-room/rank-feed.ts",
+      "expr": "KV_ENABLED"
+    },
+    {
+      "file": "src/modules/external-room/skills.ts",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/external-room/skills.ts",
+      "expr": "EXTERNAL_KEY"
+    },
+    {
+      "file": "src/modules/external-room/skills.ts",
+      "expr": "EXTERNAL_KEY"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_DIR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_DIR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_PULL"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_REMOTE"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_DIR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_PUSH"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_REMOTE"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_PULL"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_REMOTE"
+    },
+    {
+      "file": "src/modules/external-room/sync.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/eye-shield/eye-shield.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/eye-shield/scheduler.ts",
+      "expr": "EYE_BREAK_LAST_REST_KEY"
+    },
+    {
+      "file": "src/modules/eye-shield/scheduler.ts",
+      "expr": "EYE_BREAK_LAST_REST_KEY"
+    },
+    {
+      "file": "src/modules/eye-shield/scheduler.ts",
+      "expr": "EYE_BREAK_LOGS_KEY"
+    },
+    {
+      "file": "src/modules/flip-clock/flip-clock.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/font-library/font-library.ts",
+      "expr": "FONT_SCALE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/font-library/font-library.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/font-library/font-library.ts",
+      "expr": "FONT_SCALE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/footprint/footprint.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/garden/index.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/garden/wish-list.ts",
+      "expr": "WISHES_KEY"
+    },
+    {
+      "file": "src/modules/goal/goal-deadline.ts",
+      "expr": "DEADLINES_KEY"
+    },
+    {
+      "file": "src/modules/goal/goal-progress.ts",
+      "expr": "PROGRESS_STORAGE_KEYS.SNAPSHOTS"
+    },
+    {
+      "file": "src/modules/goal/goal-progress.ts",
+      "expr": "PROGRESS_STORAGE_KEYS.LOGS"
+    },
+    {
+      "file": "src/modules/goal/goal-progress.ts",
+      "expr": "PROGRESS_STORAGE_KEYS.MILESTONES"
+    },
+    {
+      "file": "src/modules/goal/goal-visualization.ts",
+      "expr": "PROGRESS_HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/goal/goal-visualization.ts",
+      "expr": "GOAL_MILESTONES_KEY"
+    },
+    {
+      "file": "src/modules/guard/eye-care.ts",
+      "expr": "EYE_KEY"
+    },
+    {
+      "file": "src/modules/guard/eye-care.ts",
+      "expr": "SCHEDULE_KEY"
+    },
+    {
+      "file": "src/modules/guard/sun-schedule.ts",
+      "expr": "SUN_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "SESSION_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "CONTACTS_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "VISITS_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "PERMISSION_LIGHTS_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "CRASH_LOG_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "ANON_MODE_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "DATA_REFLUX_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "EXTERNAL_LINK_KEY"
+    },
+    {
+      "file": "src/modules/guard/useGuard.ts",
+      "expr": "EXTERNAL_DICTIONARY_KEY"
+    },
+    {
+      "file": "src/modules/guard/white-noise.ts",
+      "expr": "NOISE_KEY"
+    },
+    {
+      "file": "src/modules/guard/white-noise.ts",
+      "expr": "VOLUME_KEY"
+    },
+    {
+      "file": "src/modules/guide-tour/guide-tour.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/hanzi/hanzi-data.ts",
+      "expr": "CUSTOM_KEY"
+    },
+    {
+      "file": "src/modules/home/home-atmosphere-engine.ts",
+      "expr": "HOME_TRANSITIONS_KEY"
+    },
+    {
+      "file": "src/modules/home/home-atmosphere-engine.ts",
+      "expr": "HOME_ATMOSPHERE_KEY"
+    },
+    {
+      "file": "src/modules/home/home-atmosphere-engine.ts",
+      "expr": "HOME_ACTIVITIES_KEY"
+    },
+    {
+      "file": "src/modules/home/home-atmosphere-engine.ts",
+      "expr": "HOME_DASHBOARD_KEY"
+    },
+    {
+      "file": "src/modules/home/home-interaction-engine.ts",
+      "expr": "ACTIVITIES_KEY"
+    },
+    {
+      "file": "src/modules/home/home-interaction-engine.ts",
+      "expr": "MOOD_SNAPSHOTS_KEY"
+    },
+    {
+      "file": "src/modules/home/home-interaction-engine.ts",
+      "expr": "INTERACTION_CHAINS_KEY"
+    },
+    {
+      "file": "src/modules/home/home-room-interaction.ts",
+      "expr": "HOME_CUSTOM_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/home/home-room-interaction.ts",
+      "expr": "HOME_INTERACTION_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/home/home-room-interaction.ts",
+      "expr": "HOME_SCENE_EDITOR_KEY"
+    },
+    {
+      "file": "src/modules/home/useHomeReplica.ts",
+      "expr": "REPLICA_ASSETS_KEY"
+    },
+    {
+      "file": "src/modules/home/useHomeReplica.ts",
+      "expr": "REPLICA_ASSETS_KEY"
+    },
+    {
+      "file": "src/modules/home/useHomeReplica.ts",
+      "expr": "REPLICA_ASSETS_KEY"
+    },
+    {
+      "file": "src/modules/interaction/interaction.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/interaction/interaction.ts",
+      "expr": "CONFIGS_KEY"
+    },
+    {
+      "file": "src/modules/journey/journey.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/alchemy/ocr.ts",
+      "expr": "OCR_ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/alchemy/ocr.ts",
+      "expr": "OCR_LANG_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/decision-analysis-store.ts",
+      "expr": "STRATEGIES_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/decision-analysis-store.ts",
+      "expr": "DECISION_TREES_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/decision-analysis-store.ts",
+      "expr": "SCENARIOS_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/graph-visualization.ts",
+      "expr": "GRAPH_KEYS.REVIEW_PLANS"
+    },
+    {
+      "file": "src/modules/knowledge/graph-visualization.ts",
+      "expr": "GRAPH_KEYS.VERSIONS"
+    },
+    {
+      "file": "src/modules/knowledge/knowledge-boards.ts",
+      "expr": "KB_BOARDS_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/knowledge-boards.ts",
+      "expr": "KB_POSITIONS_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/knowledge-source.ts",
+      "expr": "KB_POSITIONS_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/knowledge-tower.ts",
+      "expr": "KNOWLEDGE_NODES_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/knowledge-tower.ts",
+      "expr": "KNOWLEDGE_IMPORT_SOURCES_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/knowledge-tower.ts",
+      "expr": "KNOWLEDGE_STAR_POSITIONS_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/relation.ts",
+      "expr": "NODES_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/relation.ts",
+      "expr": "RELATIONS_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/spaced-repetition.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/launcher/Launcher.vue",
+      "expr": "VIEW_KEY"
+    },
+    {
+      "file": "src/modules/launcher/spaceTheme.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/launcher/spaceTheme.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/launcher/useLauncher.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/life-epoch/life-epoch.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/light/guided-meditation.ts",
+      "expr": "GUIDED_KEY"
+    },
+    {
+      "file": "src/modules/light/guided-meditation.ts",
+      "expr": "RITUALS_KEY"
+    },
+    {
+      "file": "src/modules/light/light-practice.ts",
+      "expr": "LIGHT_PRACTICE_KEY"
+    },
+    {
+      "file": "src/modules/light/light-practice.ts",
+      "expr": "CLARITY_TRACKER_KEY"
+    },
+    {
+      "file": "src/modules/light/light-practice.ts",
+      "expr": "LIGHT_PRACTICE_TODAY_KEY"
+    },
+    {
+      "file": "src/modules/light/light-practice.ts",
+      "expr": "LIGHT_PRACTICE_HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/light/light-practice.ts",
+      "expr": "LIGHT_PRACTICE_TODAY_KEY"
+    },
+    {
+      "file": "src/modules/light/light-practice.ts",
+      "expr": "LIGHT_PRACTICE_HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/light/light-timer.ts",
+      "expr": "TIMER_PREF_KEY"
+    },
+    {
+      "file": "src/modules/light/pavilion-data.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/light/pavilion-data.ts",
+      "expr": "WEALTH_TARGET_KEY"
+    },
+    {
+      "file": "src/modules/light/pavilion-data.ts",
+      "expr": "WEALTH_TARGET_KEY"
+    },
+    {
+      "file": "src/modules/light/pavilion-data.ts",
+      "expr": "SPECIAL_PLANS_KEY"
+    },
+    {
+      "file": "src/modules/light/pavilion.ts",
+      "expr": "LIGHT_STORAGE_KEYS.meditations"
+    },
+    {
+      "file": "src/modules/light/pavilion.ts",
+      "expr": "LIGHT_STORAGE_KEYS.releases"
+    },
+    {
+      "file": "src/modules/light/sequence-adapter.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/long-press-speed/long-press-speed.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/map/map.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/map/map.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/map/map.ts",
+      "expr": "PLACES_KEY"
+    },
+    {
+      "file": "src/modules/map/map.ts",
+      "expr": "LIFE_NODES_KEY"
+    },
+    {
+      "file": "src/modules/mastery/mastery.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/merit-wooden-fish/wooden-fish.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/mirror/dialogue-persistence.ts",
+      "expr": "SESSIONS_KEY"
+    },
+    {
+      "file": "src/modules/mirror/dialogue-persistence.ts",
+      "expr": "TEMPLATES_KEY"
+    },
+    {
+      "file": "src/modules/mirror/dialogue-persistence.ts",
+      "expr": "FEEDBACK_KEY"
+    },
+    {
+      "file": "src/modules/mirror/dialogue-persistence.ts",
+      "expr": "LEARNING_MODEL_KEY"
+    },
+    {
+      "file": "src/modules/mirror/dingyin-engine.ts",
+      "expr": "DINGYIN_KNOCK_KEY"
+    },
+    {
+      "file": "src/modules/mirror/personality-model.ts",
+      "expr": "STORAGE_KEYS.CONFIG"
+    },
+    {
+      "file": "src/modules/mirror/personality-model.ts",
+      "expr": "STORAGE_KEYS.STYLE_PROFILES"
+    },
+    {
+      "file": "src/modules/mirror/personality-model.ts",
+      "expr": "STORAGE_KEYS.VALUE_PROFILES"
+    },
+    {
+      "file": "src/modules/mirror/personality-model.ts",
+      "expr": "STORAGE_KEYS.TRAJECTORIES"
+    },
+    {
+      "file": "src/modules/mirror/personality-model.ts",
+      "expr": "STORAGE_KEYS.REPORTS"
+    },
+    {
+      "file": "src/modules/mirror/personality-model.ts",
+      "expr": "STORAGE_KEYS.PREDICTIONS"
+    },
+    {
+      "file": "src/modules/mirror/tool-cards.ts",
+      "expr": "MIRROR_TOOL_CARDS_KEY"
+    },
+    {
+      "file": "src/modules/morphology-overrides.ts",
+      "expr": "OVERRIDES_KEY"
+    },
+    {
+      "file": "src/modules/morphology-overrides.ts",
+      "expr": "OVERRIDES_KEY"
+    },
+    {
+      "file": "src/modules/morphology-pending.ts",
+      "expr": "MORPH_PENDING_KEY"
+    },
+    {
+      "file": "src/modules/morphology-vocab.ts",
+      "expr": "VOCAB_KEY"
+    },
+    {
+      "file": "src/modules/morphology-vocab.ts",
+      "expr": "VOCAB_KEY"
+    },
+    {
+      "file": "src/modules/morphology-vocab.ts",
+      "expr": "VOCAB_KEY"
+    },
+    {
+      "file": "src/modules/movement/achievements.ts",
+      "expr": "PLANS_KEY"
+    },
+    {
+      "file": "src/modules/movement/achievements.ts",
+      "expr": "ACHIEVEMENTS_KEY"
+    },
+    {
+      "file": "src/modules/movement/movement-analytics.ts",
+      "expr": "MOVEMENT_ANALYTICS_KEY"
+    },
+    {
+      "file": "src/modules/movement/movement-analytics.ts",
+      "expr": "FITNESS_ASSESSMENT_KEY"
+    },
+    {
+      "file": "src/modules/movement/movement-log.ts",
+      "expr": "MOVES_KEY"
+    },
+    {
+      "file": "src/modules/movement/rhythm.ts",
+      "expr": "MOVEMENT_STORAGE_KEYS.records"
+    },
+    {
+      "file": "src/modules/movement/rhythm.ts",
+      "expr": "MOVEMENT_STORAGE_KEYS.rhythm"
+    },
+    {
+      "file": "src/modules/multi-reminder/multi-reminder.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/note/index.ts",
+      "expr": "STICKY_KV_KEY"
+    },
+    {
+      "file": "src/modules/note/index.ts",
+      "expr": "STICKY_KV_KEY"
+    },
+    {
+      "file": "src/modules/note/index.ts",
+      "expr": "RING_KV_KEY"
+    },
+    {
+      "file": "src/modules/note/index.ts",
+      "expr": "RING_KV_KEY"
+    },
+    {
+      "file": "src/modules/note/mind-map.ts",
+      "expr": "MIND_MAP_STORAGE_KEYS.MAPS"
+    },
+    {
+      "file": "src/modules/note/mind-map.ts",
+      "expr": "MIND_MAP_STORAGE_KEYS.CONNECTIONS"
+    },
+    {
+      "file": "src/modules/note/use-note-character-cards.ts",
+      "expr": "CARDS_ON_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-character-cards.ts",
+      "expr": "CARDS_ON_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-character-cards.ts",
+      "expr": "CARDS_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-character-cards.ts",
+      "expr": "CARDS_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-goal.ts",
+      "expr": "WRITE_GOAL_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-goal.ts",
+      "expr": "WRITE_GOAL_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-goal.ts",
+      "expr": "WRITE_GOAL_WORDS_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-goal.ts",
+      "expr": "WRITE_GOAL_MINS_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-outline.ts",
+      "expr": "OUTLINE_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-outline.ts",
+      "expr": "OUTLINE_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-preview.ts",
+      "expr": "TASK_CHECK_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-preview.ts",
+      "expr": "BLOCK_EMBED_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-preview.ts",
+      "expr": "TASK_CHECK_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-preview.ts",
+      "expr": "BLOCK_EMBED_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-typewriter.ts",
+      "expr": "TYPEWRITER_KEY"
+    },
+    {
+      "file": "src/modules/note/use-note-typewriter.ts",
+      "expr": "TYPEWRITER_KEY"
+    },
+    {
+      "file": "src/modules/note/version-history.ts",
+      "expr": "VERSION_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/note/version-history.ts",
+      "expr": "VERSION_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/observing/observing.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/on-this-day/on-this-day.ts",
+      "expr": "FAV_KEY"
+    },
+    {
+      "file": "src/modules/output/clipboard.ts",
+      "expr": "CLIPBOARD_STORAGE_KEYS.items"
+    },
+    {
+      "file": "src/modules/output/clipboard.ts",
+      "expr": "CLIPBOARD_STORAGE_KEYS.snippets"
+    },
+    {
+      "file": "src/modules/output/clipboard.ts",
+      "expr": "CLIPBOARD_STORAGE_KEYS.policy"
+    },
+    {
+      "file": "src/modules/output/clipboard.ts",
+      "expr": "CLIPBOARD_STORAGE_KEYS.policy"
+    },
+    {
+      "file": "src/modules/output/publish-pipeline.ts",
+      "expr": "STORAGE_KEYS.CONFIG"
+    },
+    {
+      "file": "src/modules/output/publish-pipeline.ts",
+      "expr": "STORAGE_KEYS.PIPELINES"
+    },
+    {
+      "file": "src/modules/output/publish-pipeline.ts",
+      "expr": "STORAGE_KEYS.VERSIONS"
+    },
+    {
+      "file": "src/modules/output/publish-pipeline.ts",
+      "expr": "STORAGE_KEYS.COMMENTS"
+    },
+    {
+      "file": "src/modules/output/snapshot.ts",
+      "expr": "SNAPSHOTS_KEY"
+    },
+    {
+      "file": "src/modules/parallel-world/auto-conflict-resolution.ts",
+      "expr": "RESOLUTION_STORAGE_KEYS.RULES"
+    },
+    {
+      "file": "src/modules/parallel-world/auto-conflict-resolution.ts",
+      "expr": "RESOLUTION_STORAGE_KEYS.HISTORY"
+    },
+    {
+      "file": "src/modules/parallel-world/auto-conflict-resolution.ts",
+      "expr": "RESOLUTION_STORAGE_KEYS.DEFAULT_STRATEGY"
+    },
+    {
+      "file": "src/modules/parallel-world/branch-replay.ts",
+      "expr": "REPLAY_STORAGE_KEYS.PLAYS"
+    },
+    {
+      "file": "src/modules/parallel-world/branch-timeline.ts",
+      "expr": "BRANCH_TIMELINE_STORAGE_KEYS.COMPARISONS"
+    },
+    {
+      "file": "src/modules/parallel-world/parallel-selves.ts",
+      "expr": "K_FORKS"
+    },
+    {
+      "file": "src/modules/parallel-world/parallel-selves.ts",
+      "expr": "K_ALTS"
+    },
+    {
+      "file": "src/modules/parallel-world/scenario-sim.ts",
+      "expr": "SIM_STORAGE_KEYS.SCENARIOS"
+    },
+    {
+      "file": "src/modules/parallel-world/scenario-sim.ts",
+      "expr": "SIM_STORAGE_KEYS.OUTCOMES"
+    },
+    {
+      "file": "src/modules/parallel-world/scenario-sim.ts",
+      "expr": "SIM_STORAGE_KEYS.DECISION_TREES"
+    },
+    {
+      "file": "src/modules/parallel-world/scenario-sim.ts",
+      "expr": "SIM_STORAGE_KEYS.SIMULATIONS"
+    },
+    {
+      "file": "src/modules/parallel-world/scenario-sim.ts",
+      "expr": "SIM_STORAGE_KEYS.WHATIF"
+    },
+    {
+      "file": "src/modules/parallel-world/scene-sync.ts",
+      "expr": "SCENE_SYNC_STORAGE_KEYS.CONFIG"
+    },
+    {
+      "file": "src/modules/parallel-world/scene-sync.ts",
+      "expr": "SCENE_SYNC_STORAGE_KEYS.HISTORY"
+    },
+    {
+      "file": "src/modules/parallel-world/world-comparison.ts",
+      "expr": "COMPARISON_STORAGE_KEYS.COMPARISONS"
+    },
+    {
+      "file": "src/modules/parallel-world/world-comparison.ts",
+      "expr": "COMPARISON_STORAGE_KEYS.RESULTS"
+    },
+    {
+      "file": "src/modules/parallel-world/worlds.ts",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.BRANCHES"
+    },
+    {
+      "file": "src/modules/parallel-world/worlds.ts",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.CHECKPOINTS"
+    },
+    {
+      "file": "src/modules/parallel-world/worlds.ts",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.SNAPSHOTS"
+    },
+    {
+      "file": "src/modules/pdf-annotate/index.ts",
+      "expr": "DOCS_KEY"
+    },
+    {
+      "file": "src/modules/pdf-annotate/index.ts",
+      "expr": "ANNO_PREFIX + docId"
+    },
+    {
+      "file": "src/modules/pdf-annotate/index.ts",
+      "expr": "ANNO_PREFIX + docId"
+    },
+    {
+      "file": "src/modules/perf/prefetch-switch.ts",
+      "expr": "PREFETCH_KV_KEY"
+    },
+    {
+      "file": "src/modules/perf/use-perf-debug.ts",
+      "expr": "ENABLE_KEY"
+    },
+    {
+      "file": "src/modules/pet-hatch/pet-hatch.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/photo-guide/photo-guide.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/play/play-store.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/play/received-seed.ts",
+      "expr": "RECEIVED_KEY"
+    },
+    {
+      "file": "src/modules/play/seed-transfer.ts",
+      "expr": "TRANSFER_LOG_KEY"
+    },
+    {
+      "file": "src/modules/play/seeds.ts",
+      "expr": "SEEDS_KEY"
+    },
+    {
+      "file": "src/modules/plugin/plugin-marketplace.ts",
+      "expr": "PLUGIN_UPDATES_KEY"
+    },
+    {
+      "file": "src/modules/plugin/plugin-marketplace.ts",
+      "expr": "PLUGIN_POLICY_KEY"
+    },
+    {
+      "file": "src/modules/plugin/plugin-scheduler.ts",
+      "expr": "SCHEDULE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/plugin/plugin-scheduler.ts",
+      "expr": "SCHEDULE_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/radial-menu/radial-menu.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "contentKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "contentKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-recommendations.ts",
+      "expr": "RECOMMENDATIONS_KEY"
+    },
+    {
+      "file": "src/modules/reading/book-recommendations.ts",
+      "expr": "PREFERENCES_KEY"
+    },
+    {
+      "file": "src/modules/reading/challenges.ts",
+      "expr": "CHALLENGES_KEY"
+    },
+    {
+      "file": "src/modules/reading/challenges.ts",
+      "expr": "REVIEWS_KEY"
+    },
+    {
+      "file": "src/modules/reading/challenges.ts",
+      "expr": "NOTES_KEY"
+    },
+    {
+      "file": "src/modules/reading/classical-vertical.ts",
+      "expr": "STORAGE_KEY_BOOKS"
+    },
+    {
+      "file": "src/modules/reading/hall.ts",
+      "expr": "READING_STORAGE_KEYS.books"
+    },
+    {
+      "file": "src/modules/reading/hall.ts",
+      "expr": "READING_STORAGE_KEYS.sessions"
+    },
+    {
+      "file": "src/modules/reading/hall.ts",
+      "expr": "READING_STORAGE_KEYS.goal"
+    },
+    {
+      "file": "src/modules/reading/immersive-reader.ts",
+      "expr": "READER_PREFS_KEY"
+    },
+    {
+      "file": "src/modules/reading/inbox.ts",
+      "expr": "INBOX_LIST_KEY"
+    },
+    {
+      "file": "src/modules/reading/inbox.ts",
+      "expr": "inboxContentKey(id"
+    },
+    {
+      "file": "src/modules/reading/inbox.ts",
+      "expr": "inboxContentKey(id"
+    },
+    {
+      "file": "src/modules/reading/mini-player.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-content.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/reading/reading-content.ts",
+      "expr": "STORAGE_KEY_TEXT"
+    },
+    {
+      "file": "src/modules/reading/reading-content.ts",
+      "expr": "STORAGE_KEY_EXCERPTS"
+    },
+    {
+      "file": "src/modules/reading/reading-content.ts",
+      "expr": "STORAGE_KEY_TEXT"
+    },
+    {
+      "file": "src/modules/reading/reading-content.ts",
+      "expr": "STORAGE_KEY_EXCERPTS"
+    },
+    {
+      "file": "src/modules/reading/reading-habits.ts",
+      "expr": "HABITS_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-habits.ts",
+      "expr": "INSIGHTS_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-insights.ts",
+      "expr": "READING_ANALYTICS_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-insights.ts",
+      "expr": "KNOWLEDGE_NODES_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-insights.ts",
+      "expr": "READING_PLANS_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-memo.ts",
+      "expr": "MEMO_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-speed.ts",
+      "expr": "SPEED_RECORDS_KEY"
+    },
+    {
+      "file": "src/modules/reading/reading-speed.ts",
+      "expr": "SPEED_GOAL_KEY"
+    },
+    {
+      "file": "src/modules/reading/shelf-organizer.ts",
+      "expr": "SHELF_ORGANIZER_KEYS.prefs"
+    },
+    {
+      "file": "src/modules/reading/shelf-organizer.ts",
+      "expr": "SHELF_ORGANIZER_KEYS.pins"
+    },
+    {
+      "file": "src/modules/reading/shelf-organizer.ts",
+      "expr": "SHELF_ORGANIZER_KEYS.private"
+    },
+    {
+      "file": "src/modules/reading/voice-library.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/recite/recite.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/relation/interaction-journal.ts",
+      "expr": "INTERACTION_STORAGE_KEYS.INTERACTIONS"
+    },
+    {
+      "file": "src/modules/relation/interaction-journal.ts",
+      "expr": "INTERACTION_STORAGE_KEYS.ANNIVERSARIES"
+    },
+    {
+      "file": "src/modules/relation/memorial-seats.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/relation/memorial-seats.ts",
+      "expr": "MEMORIAL_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/rest/notification-bridge.ts",
+      "expr": "NOTIFICATION_STORAGE_KEYS.PREFERENCE"
+    },
+    {
+      "file": "src/modules/rest/notification-bridge.ts",
+      "expr": "NOTIFICATION_STORAGE_KEYS.RECORDS"
+    },
+    {
+      "file": "src/modules/rest/quality.ts",
+      "expr": "RECORDS"
+    },
+    {
+      "file": "src/modules/rest/quality.ts",
+      "expr": "REST_STORAGE_KEYS.RECORDS"
+    },
+    {
+      "file": "src/modules/rest/quality.ts",
+      "expr": "REST_STORAGE_KEYS.PRACTICES"
+    },
+    {
+      "file": "src/modules/rest/recovery-loop.ts",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-advanced.ts",
+      "expr": "REMINDERS_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-advanced.ts",
+      "expr": "ACHIEVEMENTS_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-advanced.ts",
+      "expr": "FOCUS_LINKS_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-data.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/rest/rest-data.ts",
+      "expr": "PRACTICES_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-data.ts",
+      "expr": "BREAK_RECORDS_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-data.ts",
+      "expr": "PRACTICES_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-data.ts",
+      "expr": "BREAK_RECORDS_KEY"
+    },
+    {
+      "file": "src/modules/rest/rest-rituals.ts",
+      "expr": "REST_ADVANCED_STORAGE_KEYS.RITUALS"
+    },
+    {
+      "file": "src/modules/rest/sleep-quality.ts",
+      "expr": "STORAGE_KEYS.SLEEP_RECORDS"
+    },
+    {
+      "file": "src/modules/rest/sleep-quality.ts",
+      "expr": "STORAGE_KEYS.ALARM_CONFIGS"
+    },
+    {
+      "file": "src/modules/rest/sleep-quality.ts",
+      "expr": "STORAGE_KEYS.HYGIENE_CHECKLIST"
+    },
+    {
+      "file": "src/modules/reward/accounts.ts",
+      "expr": "ACCOUNTS_KEY"
+    },
+    {
+      "file": "src/modules/reward/accounts.ts",
+      "expr": "TRANSFERS_KEY"
+    },
+    {
+      "file": "src/modules/reward/budget-advance.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/reward/credit-card.ts",
+      "expr": "CC_KEY"
+    },
+    {
+      "file": "src/modules/reward/custom-category.ts",
+      "expr": "CATEGORIES_KEY"
+    },
+    {
+      "file": "src/modules/reward/daily-reminder.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/reward/data-encryption.ts",
+      "expr": "BACKUP_KEY"
+    },
+    {
+      "file": "src/modules/reward/data-encryption.ts",
+      "expr": "BACKUP_KEY"
+    },
+    {
+      "file": "src/modules/reward/finance-analysis.ts",
+      "expr": "FILTER_PRESETS_KEY"
+    },
+    {
+      "file": "src/modules/reward/finance-goals.ts",
+      "expr": "FINANCE_STORAGE_KEYS.GOALS"
+    },
+    {
+      "file": "src/modules/reward/finance-goals.ts",
+      "expr": "FINANCE_STORAGE_KEYS.INVESTMENTS"
+    },
+    {
+      "file": "src/modules/reward/finance-goals.ts",
+      "expr": "FINANCE_STORAGE_KEYS.HEALTH_SCORES"
+    },
+    {
+      "file": "src/modules/reward/investment.ts",
+      "expr": "HOLDINGS_KEY"
+    },
+    {
+      "file": "src/modules/reward/loan.ts",
+      "expr": "LOANS_KEY"
+    },
+    {
+      "file": "src/modules/reward/milestones.ts",
+      "expr": "REWARD_STORAGE_KEYS.RECORDS"
+    },
+    {
+      "file": "src/modules/reward/milestones.ts",
+      "expr": "REWARD_STORAGE_KEYS.MILESTONES"
+    },
+    {
+      "file": "src/modules/reward/milestones.ts",
+      "expr": "REWARD_STORAGE_KEYS.BUDGETS"
+    },
+    {
+      "file": "src/modules/reward/multi-currency.ts",
+      "expr": "CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/reward/privacy-lock.ts",
+      "expr": "LOCK_KEY"
+    },
+    {
+      "file": "src/modules/reward/privacy-lock.ts",
+      "expr": "LOCK_KEY"
+    },
+    {
+      "file": "src/modules/reward/recurring.ts",
+      "expr": "RECURRING_KEY"
+    },
+    {
+      "file": "src/modules/reward/reward-list.ts",
+      "expr": "REWARDS_KEY"
+    },
+    {
+      "file": "src/modules/reward/saving-plan.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/room-lock/index.ts",
+      "expr": "ROOM_LOCK_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/room-manager/index.ts",
+      "expr": "ROOM_CONFIG_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/room-taxonomy/index.ts",
+      "expr": "TAXONOMY_KEY"
+    },
+    {
+      "file": "src/modules/room-taxonomy/index.ts",
+      "expr": "CUSTOM_GROUPS_KEY"
+    },
+    {
+      "file": "src/modules/room-taxonomy/index.ts",
+      "expr": "GROUP_ORDER_OVERRIDE_KEY"
+    },
+    {
+      "file": "src/modules/roots/roots-garden.ts",
+      "expr": "ROOTS_KEY"
+    },
+    {
+      "file": "src/modules/roots/roots-store.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/roots/visual-tree.ts",
+      "expr": "VISUAL_TREE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/rotary-picker/rotary-picker.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/safety/anomaly-detector.ts",
+      "expr": "WINDOW_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/safety/anomaly-detector.ts",
+      "expr": "RULES_KEY"
+    },
+    {
+      "file": "src/modules/safety/anomaly-detector.ts",
+      "expr": "DATA_POINTS_KEY"
+    },
+    {
+      "file": "src/modules/safety/anomaly-detector.ts",
+      "expr": "ANOMALIES_KEY"
+    },
+    {
+      "file": "src/modules/safety/anomaly-detector.ts",
+      "expr": "BASELINES_KEY"
+    },
+    {
+      "file": "src/modules/safety/audit-timeline.ts",
+      "expr": "TIMELINE_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/safety/backup-recovery.ts",
+      "expr": "BACKUPS_KEY"
+    },
+    {
+      "file": "src/modules/safety/backup-recovery.ts",
+      "expr": "backupKey"
+    },
+    {
+      "file": "src/modules/safety/backup-recovery.ts",
+      "expr": "backupKey"
+    },
+    {
+      "file": "src/modules/safety/backup-recovery.ts",
+      "expr": "REPORTS_KEY"
+    },
+    {
+      "file": "src/modules/safety/backup-recovery.ts",
+      "expr": "ALERTS_KEY"
+    },
+    {
+      "file": "src/modules/safety/backup-recovery.ts",
+      "expr": "SENSOR_STATUS_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/useDataSecurity.ts",
+      "expr": "BACKUP_STATUS_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/usePersonalSafety.ts",
+      "expr": "CONTACTS_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/usePersonalSafety.ts",
+      "expr": "SOS_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/usePersonalSafety.ts",
+      "expr": "SOS_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/usePersonalSafety.ts",
+      "expr": "FALL_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/usePersonalSafety.ts",
+      "expr": "FALL_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/usePersonalSafety.ts",
+      "expr": "FALL_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/safety/composables/usePropertySafety.ts",
+      "expr": "CHECKIN_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/safety/crypto-guard.ts",
+      "expr": "CRYPTO_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/safety/crypto-guard.ts",
+      "expr": "KEY_META_KEY"
+    },
+    {
+      "file": "src/modules/safety/crypto-guard.ts",
+      "expr": "CRYPTO_STATUS_KEY"
+    },
+    {
+      "file": "src/modules/safety/crypto-guard.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/safety/incident-response.ts",
+      "expr": "INCIDENT_KEY"
+    },
+    {
+      "file": "src/modules/safety/incident-response.ts",
+      "expr": "AUDIT_LOG_KEY"
+    },
+    {
+      "file": "src/modules/safety/incident-response.ts",
+      "expr": "RULES_KEY"
+    },
+    {
+      "file": "src/modules/safety/index.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/safety/privacy-dashboard.ts",
+      "expr": "STORAGE_KEYS.CONFIG"
+    },
+    {
+      "file": "src/modules/safety/privacy-dashboard.ts",
+      "expr": "STORAGE_KEYS.EXPOSURES"
+    },
+    {
+      "file": "src/modules/safety/privacy-dashboard.ts",
+      "expr": "STORAGE_KEYS.PERMISSIONS"
+    },
+    {
+      "file": "src/modules/safety/privacy-dashboard.ts",
+      "expr": "STORAGE_KEYS.AUDITS"
+    },
+    {
+      "file": "src/modules/safety/privacy-dashboard.ts",
+      "expr": "STORAGE_KEYS.SCORES"
+    },
+    {
+      "file": "src/modules/safety/privacy-dashboard.ts",
+      "expr": "STORAGE_KEYS.WARNINGS"
+    },
+    {
+      "file": "src/modules/safety/privacy-dashboard.ts",
+      "expr": "STORAGE_KEYS.LOCK_STATE"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "DESKTOP_SILENT_OVERLAY_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "LOCK_MODE_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_FORM_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_SHOW_BEACON_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_SHOW_HINT_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_GLOW_INTENSITY_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "DESKTOP_SILENT_OVERLAY_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "DESKTOP_SILENT_OVERLAY_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_FORM_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_SHOW_BEACON_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_SHOW_HINT_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "OVERLAY_GLOW_INTENSITY_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "LOCK_MODE_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useDesktopSilentOverlay.ts",
+      "expr": "LOCK_MODE_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useSanctuary.ts",
+      "expr": "SANCTUARY_NOTES_KEY"
+    },
+    {
+      "file": "src/modules/sanctuary/useSanctuary.ts",
+      "expr": "SANCTUARY_LOGS_KEY"
+    },
+    {
+      "file": "src/modules/scar/healing.ts",
+      "expr": "SCAR_STORAGE_KEYS.MARKS"
+    },
+    {
+      "file": "src/modules/scar/healing.ts",
+      "expr": "SCAR_STORAGE_KEYS.GROWTH"
+    },
+    {
+      "file": "src/modules/scar/healing.ts",
+      "expr": "SCAR_STORAGE_KEYS.FORGING"
+    },
+    {
+      "file": "src/modules/scar/marks.ts",
+      "expr": "SCAR_STORAGE_KEYS.MARKS"
+    },
+    {
+      "file": "src/modules/scar/narrative-template.ts",
+      "expr": "NARRATIVE_KEYS.TEMPLATES"
+    },
+    {
+      "file": "src/modules/scar/narrative-template.ts",
+      "expr": "NARRATIVE_KEYS.DRAFTS"
+    },
+    {
+      "file": "src/modules/scar/narrative-template.ts",
+      "expr": "NARRATIVE_KEYS.RESONANCE"
+    },
+    {
+      "file": "src/modules/scar/scar-echo-loop.ts",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/scar/scar-story.ts",
+      "expr": "SCAR_ADVANCED_STORAGE_KEYS.STORIES"
+    },
+    {
+      "file": "src/modules/scar/scar-story.ts",
+      "expr": "SCAR_ADVANCED_STORAGE_KEYS.SHARES"
+    },
+    {
+      "file": "src/modules/scar/scar-story.ts",
+      "expr": "SCAR_ADVANCED_STORAGE_KEYS.RITUALS"
+    },
+    {
+      "file": "src/modules/scene/scene.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/scene/scene.ts",
+      "expr": "SCENES_KEY"
+    },
+    {
+      "file": "src/modules/scene/scent.ts",
+      "expr": "SCENT_KEY"
+    },
+    {
+      "file": "src/modules/seasonal/cocoon-store.ts",
+      "expr": "COCOON_KEY"
+    },
+    {
+      "file": "src/modules/seasonal/journal-store.ts",
+      "expr": "JOURNAL_KEY"
+    },
+    {
+      "file": "src/modules/seasonal/seasonal-store.ts",
+      "expr": "SR_KEY"
+    },
+    {
+      "file": "src/modules/seasonal/seasonal-store.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/self/index.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/self-mirror/houses-store.ts",
+      "expr": "HOUSES_KEY"
+    },
+    {
+      "file": "src/modules/self-reward/store.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/sky/stargazing-spots.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/sky/stargazing-spots.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/slacking/slacking.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/solar-time/geo.ts",
+      "expr": "GEO_KEY"
+    },
+    {
+      "file": "src/modules/solar-time/geo.ts",
+      "expr": "GEO_KEY"
+    },
+    {
+      "file": "src/modules/sound-scene/sound-scene.ts",
+      "expr": "PREF_KEY"
+    },
+    {
+      "file": "src/modules/space/app-market.ts",
+      "expr": "STORAGE_KEYS.installedItems"
+    },
+    {
+      "file": "src/modules/space/app-market.ts",
+      "expr": "STORAGE_KEYS.installHistory"
+    },
+    {
+      "file": "src/modules/space/app-market.ts",
+      "expr": "STORAGE_KEYS.favorites"
+    },
+    {
+      "file": "src/modules/space/app-space-manager.ts",
+      "expr": "STORAGE_KEYS.activities"
+    },
+    {
+      "file": "src/modules/space/app-space-manager.ts",
+      "expr": "STORAGE_KEYS.entryAccess"
+    },
+    {
+      "file": "src/modules/space/dynamic-routes.ts",
+      "expr": "STORAGE_KEYS.dynamicRoutes"
+    },
+    {
+      "file": "src/modules/space/dynamic-routes.ts",
+      "expr": "STORAGE_KEYS.routeEvents"
+    },
+    {
+      "file": "src/modules/space/room-templates.ts",
+      "expr": "STORAGE_KEYS.templates"
+    },
+    {
+      "file": "src/modules/space/room-templates.ts",
+      "expr": "STORAGE_KEYS.layouts"
+    },
+    {
+      "file": "src/modules/space/room-templates.ts",
+      "expr": "STORAGE_KEYS.scenes"
+    },
+    {
+      "file": "src/modules/space/room-templates.ts",
+      "expr": "STORAGE_KEYS.activeTemplate"
+    },
+    {
+      "file": "src/modules/space/space-health.ts",
+      "expr": "STORAGE_KEYS.healthReports"
+    },
+    {
+      "file": "src/modules/space/space-health.ts",
+      "expr": "STORAGE_KEYS.healthIssues"
+    },
+    {
+      "file": "src/modules/space/space-health.ts",
+      "expr": "STORAGE_KEYS.performanceSnapshots"
+    },
+    {
+      "file": "src/modules/space/space-health.ts",
+      "expr": "STORAGE_KEYS.errorTracking"
+    },
+    {
+      "file": "src/modules/space/space-health.ts",
+      "expr": "STORAGE_KEYS.healthAlerts"
+    },
+    {
+      "file": "src/modules/space/space-orchestrator.ts",
+      "expr": "STORAGE_KEYS.snapshots"
+    },
+    {
+      "file": "src/modules/space/space-orchestrator.ts",
+      "expr": "STORAGE_KEYS.orchestration"
+    },
+    {
+      "file": "src/modules/space/space-orchestrator.ts",
+      "expr": "STORAGE_KEYS.transitions"
+    },
+    {
+      "file": "src/modules/standby-scene/standby-scene.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/streak/grace.ts",
+      "expr": "STREAK_GRACE_KEY"
+    },
+    {
+      "file": "src/modules/study/feynman.ts",
+      "expr": "FEYNMAN_NOTES_KEY"
+    },
+    {
+      "file": "src/modules/study/letters.ts",
+      "expr": "LETTERS_KEY"
+    },
+    {
+      "file": "src/modules/study/material-pipeline.ts",
+      "expr": "DIGESTS_KEY"
+    },
+    {
+      "file": "src/modules/study/material-pipeline.ts",
+      "expr": "QUIZZES_KEY"
+    },
+    {
+      "file": "src/modules/study/material-pipeline.ts",
+      "expr": "QUIZZES_KEY"
+    },
+    {
+      "file": "src/modules/study/material-pipeline.ts",
+      "expr": "DIGESTS_KEY"
+    },
+    {
+      "file": "src/modules/study/note-links.ts",
+      "expr": "LINKS_KEY"
+    },
+    {
+      "file": "src/modules/study/subjects.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/study/tapes.ts",
+      "expr": "TAPES_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-cloud.ts",
+      "expr": "TAG_CLOUD_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-cloud.ts",
+      "expr": "TAG_CLOUD_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-filters.ts",
+      "expr": "NESTED_TAGS_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-filters.ts",
+      "expr": "NESTED_TAGS_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-filters.ts",
+      "expr": "STATUS_MACHINE_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-filters.ts",
+      "expr": "STATUS_MACHINE_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-filters.ts",
+      "expr": "STATUS_MAP_KEY"
+    },
+    {
+      "file": "src/modules/study/use-study-filters.ts",
+      "expr": "STATUS_MAP_KEY"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "SYNC_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "SYNC_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "SYNC_TARGETS_KEY"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "SYNC_LOGS_KEY"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "SYNC_CONFLICTS_KEY"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "SYNC_SNAPSHOTS_KEY"
+    },
+    {
+      "file": "src/modules/sync/index.ts",
+      "expr": "SYNC_CURSOR_KEY"
+    },
+    {
+      "file": "src/modules/tasks/task.ts",
+      "expr": "TASKS_KEY"
+    },
+    {
+      "file": "src/modules/template/index.ts",
+      "expr": "TEMPLATE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/template/index.ts",
+      "expr": "APPLIED_ROOM_KEY"
+    },
+    {
+      "file": "src/modules/template/index.ts",
+      "expr": "APPLIED_ADVISOR_KEY"
+    },
+    {
+      "file": "src/modules/template/index.ts",
+      "expr": "OVERRIDES_KEY"
+    },
+    {
+      "file": "src/modules/template/index.ts",
+      "expr": "BUILTIN_EDIT_KEY"
+    },
+    {
+      "file": "src/modules/template/index.ts",
+      "expr": "BUILTIN_EDIT_KEY"
+    },
+    {
+      "file": "src/modules/template/template-market.ts",
+      "expr": "PERSONA_KEY"
+    },
+    {
+      "file": "src/modules/template/template-market.ts",
+      "expr": "TONE_KEY"
+    },
+    {
+      "file": "src/modules/text-sense/index.ts",
+      "expr": "TEXT_SENSE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/timeline/narrative-generator.ts",
+      "expr": "NARRATIVE_KEYS.REPORTS"
+    },
+    {
+      "file": "src/modules/timeline/timeline-search-store.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/timeline-index/index.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/timeline-index/index.ts",
+      "expr": "cfg.secondaryIndexKey"
+    },
+    {
+      "file": "src/modules/timeline-index/index.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/timeline-index/index.ts",
+      "expr": "SHARD_MIGRATION_FLAG_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/ab-test-engine.ts",
+      "expr": "STORAGE_KEYS.experiments"
+    },
+    {
+      "file": "src/modules/touchpoints/ab-test-engine.ts",
+      "expr": "STORAGE_KEYS.reports"
+    },
+    {
+      "file": "src/modules/touchpoints/ab-test-engine.ts",
+      "expr": "STORAGE_KEYS.assignments"
+    },
+    {
+      "file": "src/modules/touchpoints/channel-optimizer.ts",
+      "expr": "STORAGE_KEYS.optimizerState"
+    },
+    {
+      "file": "src/modules/touchpoints/channel-optimizer.ts",
+      "expr": "STORAGE_KEYS.suggestions"
+    },
+    {
+      "file": "src/modules/touchpoints/channel-optimizer.ts",
+      "expr": "STORAGE_KEYS.recommendations"
+    },
+    {
+      "file": "src/modules/touchpoints/channel-optimizer.ts",
+      "expr": "STORAGE_KEYS.timeSlots"
+    },
+    {
+      "file": "src/modules/touchpoints/glow-engine.ts",
+      "expr": "TOUCHPOINTS_STORAGE_KEYS.glow"
+    },
+    {
+      "file": "src/modules/touchpoints/greeting-engine.ts",
+      "expr": "TOUCHPOINTS_STORAGE_KEYS.floating"
+    },
+    {
+      "file": "src/modules/touchpoints/greeting-engine.ts",
+      "expr": "LAST_SHOWN_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/greeting-engine.ts",
+      "expr": "LAST_SHOWN_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/notification-engine.ts",
+      "expr": "NOTIFICATION_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/notification-engine.ts",
+      "expr": "NOTIFICATION_RULES_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/notification-engine.ts",
+      "expr": "NOTIFICATION_PREFS_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/notification-strategy.ts",
+      "expr": "STORAGE_KEYS.strategies"
+    },
+    {
+      "file": "src/modules/touchpoints/notification-strategy.ts",
+      "expr": "STORAGE_KEYS.queue"
+    },
+    {
+      "file": "src/modules/touchpoints/notification-strategy.ts",
+      "expr": "STORAGE_KEYS.behaviorProfile"
+    },
+    {
+      "file": "src/modules/touchpoints/notification-strategy.ts",
+      "expr": "STORAGE_KEYS.abTests"
+    },
+    {
+      "file": "src/modules/touchpoints/orchestration-engine.ts",
+      "expr": "ORCHESTRATION_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/orchestration-engine.ts",
+      "expr": "LINKAGE_RULES_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/orchestration-engine.ts",
+      "expr": "SCENE_PRESETS_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/orchestration-engine.ts",
+      "expr": "STATS_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/orchestration-engine.ts",
+      "expr": "ADAPTIVE_LAYOUTS_KEY"
+    },
+    {
+      "file": "src/modules/touchpoints/push-channel.ts",
+      "expr": "STORAGE_KEYS.channels"
+    },
+    {
+      "file": "src/modules/touchpoints/push-channel.ts",
+      "expr": "STORAGE_KEYS.records"
+    },
+    {
+      "file": "src/modules/touchpoints/touch-analytics.ts",
+      "expr": "STORAGE_KEYS.reports"
+    },
+    {
+      "file": "src/modules/touchpoints/touch-analytics.ts",
+      "expr": "STORAGE_KEYS.suggestions"
+    },
+    {
+      "file": "src/modules/touchpoints/touch-analytics.ts",
+      "expr": "STORAGE_KEYS.feedback"
+    },
+    {
+      "file": "src/modules/touchpoints/touch-channels.ts",
+      "expr": "CHANNEL_CAP_KEYS[ch]"
+    },
+    {
+      "file": "src/modules/touchpoints/widget-manager.ts",
+      "expr": "TOUCHPOINTS_STORAGE_KEYS.widgets"
+    },
+    {
+      "file": "src/modules/touchpoints/widget-manager.ts",
+      "expr": "TOUCHPOINTS_STORAGE_KEYS.themePacks"
+    },
+    {
+      "file": "src/modules/traditions/traditions-store.ts",
+      "expr": "ENTRIES_KEY"
+    },
+    {
+      "file": "src/modules/traditions/traditions-store.ts",
+      "expr": "MIRRORS_KEY"
+    },
+    {
+      "file": "src/modules/transform/gallery.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/unfinished/index.ts",
+      "expr": "UNFINISHED_KEY"
+    },
+    {
+      "file": "src/modules/unfinished/unfinished-store.ts",
+      "expr": "..."
+    },
+    {
+      "file": "src/modules/unfinished/unfinished-store.ts",
+      "expr": "UNFINISHED_KEY"
+    },
+    {
+      "file": "src/modules/unfinished/unfinished-store.ts",
+      "expr": "SEEDS_KEY"
+    },
+    {
+      "file": "src/modules/unfinished/unfinished-store.ts",
+      "expr": "SEEDS_KEY"
+    },
+    {
+      "file": "src/modules/vault/auto-lock.ts",
+      "expr": "AUTO_LOCK_KEY"
+    },
+    {
+      "file": "src/modules/vault/vault.ts",
+      "expr": "VAULT_CIPHER_KEY"
+    },
+    {
+      "file": "src/modules/vault/vault.ts",
+      "expr": "VAULT_LEGACY_K"
+    },
+    {
+      "file": "src/modules/vault/vault.ts",
+      "expr": "VAULT_LEGACY_KA"
+    },
+    {
+      "file": "src/modules/vertical-marquee/vertical-marquee.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/visitor/visitor-store.ts",
+      "expr": "SESSIONS_KEY"
+    },
+    {
+      "file": "src/modules/visitor/visitor-store.ts",
+      "expr": "FOOTPRINTS_KEY"
+    },
+    {
+      "file": "src/modules/visitor/visitor-store.ts",
+      "expr": "INVITATIONS_KEY"
+    },
+    {
+      "file": "src/modules/visitor/visitor-store.ts",
+      "expr": "RULES_KEY"
+    },
+    {
+      "file": "src/modules/visualization/component-market/useComponentMarket.ts",
+      "expr": "MARKET_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/visualization/studio-data.ts",
+      "expr": "STUDIO_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/visualization/workshop/index.ts",
+      "expr": "MATERIALS_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/water-drink/water-drink.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/widget-hotzone/widget-hotzone.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/widget-style/widget-style.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/will/index.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/will/testament.ts",
+      "expr": "TESTAMENTS_KEY"
+    },
+    {
+      "file": "src/modules/will/testament.ts",
+      "expr": "RITUALS_KEY"
+    },
+    {
+      "file": "src/modules/wisdom/history.ts",
+      "expr": "WISDOM_HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/wisdom/index.ts",
+      "expr": "WISDOM_ITEMS_KEY"
+    },
+    {
+      "file": "src/modules/wisdom/poetry.ts",
+      "expr": "FAV_KEY"
+    },
+    {
+      "file": "src/modules/wisdom/tcm.ts",
+      "expr": "FAV_KEY"
+    },
+    {
+      "file": "src/modules/wisdom/vocab.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/wish-anchor/wish-anchor.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/wish-anchor/wish-anchor.ts",
+      "expr": "PREF_KEY"
+    },
+    {
+      "file": "src/modules/word-mirror/daily-recommendation.ts",
+      "expr": "RECOMMENDATION_HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/word-mirror/daily-recommendation.ts",
+      "expr": "DAILY_RECOMMENDATION_KEY"
+    },
+    {
+      "file": "src/modules/word-mirror/etymology.ts",
+      "expr": "WORD_MIRROR_STORAGE_KEYS.NETWORKS"
+    },
+    {
+      "file": "src/modules/word-mirror/semantic-network.ts",
+      "expr": "WORD_MIRROR_STORAGE_KEYS.NETWORKS"
+    },
+    {
+      "file": "src/modules/word-mirror/text-analysis.ts",
+      "expr": "TEXT_ANALYSIS_KEYS.REVIEWS"
+    },
+    {
+      "file": "src/modules/word-mirror/text-analysis.ts",
+      "expr": "TEXT_ANALYSIS_KEYS.PROMPTS"
+    },
+    {
+      "file": "src/modules/word-mirror/text-analysis.ts",
+      "expr": "TEXT_ANALYSIS_KEYS.RECORDS"
+    },
+    {
+      "file": "src/modules/word-mirror/word-games.ts",
+      "expr": "WORD_MIRROR_STORAGE_KEYS.GAMES"
+    },
+    {
+      "file": "src/modules/word-mirror/word-mirror-store.ts",
+      "expr": "HK"
+    },
+    {
+      "file": "src/modules/word-mirror/word-mirror-store.ts",
+      "expr": "WK"
+    },
+    {
+      "file": "src/modules/workhub/workhub.ts",
+      "expr": "K(kind"
+    },
+    {
+      "file": "src/modules/worklog/entries.ts",
+      "expr": "WORKLOG_STORAGE_KEYS.ENTRIES"
+    },
+    {
+      "file": "src/modules/worklog/time-log.ts",
+      "expr": "TIME_LOG_KEY"
+    },
+    {
+      "file": "src/modules/worklog/worklog-analytics.ts",
+      "expr": "WORKLOG_ANALYTICS_KEY"
+    },
+    {
+      "file": "src/modules/worklog/worklog-analytics.ts",
+      "expr": "PRODUCTIVITY_REPORTS_KEY"
+    },
+    {
+      "file": "src/modules/worklog/worklog-shifts.ts",
+      "expr": "HOURLY_RATE_KEY"
+    },
+    {
+      "file": "src/modules/worklog/worklog-shifts.ts",
+      "expr": "SHIFTS_KEY"
+    },
+    {
+      "file": "src/modules/worklog/worklog-shifts.ts",
+      "expr": "HOURLY_RATE_KEY"
+    },
+    {
+      "file": "src/modules/world-life/day-night-cycle.ts",
+      "expr": "DNC_ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/world-life/day-night-cycle.ts",
+      "expr": "DNC_ENABLED_KEY"
+    },
+    {
+      "file": "src/modules/world-life/day-night-cycle.ts",
+      "expr": "DNC_OVERRIDE_KEY"
+    },
+    {
+      "file": "src/modules/world-life/use-seasonal-weather-hint.ts",
+      "expr": "SEASONAL_HINT_ON_KEY"
+    },
+    {
+      "file": "src/modules/world-life/weather-system.ts",
+      "expr": "WEATHER_KEY"
+    },
+    {
+      "file": "src/modules/world-life/weather-system.ts",
+      "expr": "WEATHER_AUTO_KEY"
+    },
+    {
+      "file": "src/modules/world-life/weather-system.ts",
+      "expr": "WEATHER_AUTO_KEY"
+    },
+    {
+      "file": "src/modules/world-life/world-legacy.ts",
+      "expr": "GENERATIONS_KEY"
+    },
+    {
+      "file": "src/modules/zeitgeist/zeitgeist.ts",
+      "expr": "STORAGE_KEY_PREF"
+    },
+    {
+      "file": "src/modules/zeitgeist/zeitgeist.ts",
+      "expr": "STORAGE_KEY_LAST"
+    },
+    {
+      "file": "src/resonance/health-monitor.ts",
+      "expr": "RESONANCE_HEALTH_KEY"
+    },
+    {
+      "file": "src/resonance/health-monitor.ts",
+      "expr": "RESONANCE_ERRORS_KEY"
+    },
+    {
+      "file": "src/resonance/health-monitor.ts",
+      "expr": "RESONANCE_MIGRATIONS_KEY"
+    },
+    {
+      "file": "src/stores/advisor.ts",
+      "expr": "DINGYIN_STORAGE_KEY"
+    },
+    {
+      "file": "src/stores/advisor.ts",
+      "expr": "COMMAND_TASKS_KEY"
+    },
+    {
+      "file": "src/stores/advisor.ts",
+      "expr": "ANNUAL_DIALOGUE_KEY"
+    },
+    {
+      "file": "src/stores/advisor.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/stores/designTokens.ts",
+      "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/stores/dictionary.ts",
+      "expr": "K"
+    },
+    {
+      "file": "src/stores/dreamNook.ts",
+      "expr": "K"
+    },
+    {
+      "file": "src/stores/health.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/stores/selfMirror.ts",
+      "expr": "K_BIRTH"
+    },
+    {
+      "file": "src/stores/selfMirror.ts",
+      "expr": "K_HOUSES"
+    },
+    {
+      "file": "src/stores/style.ts",
+      "expr": "CUSTOM_PACKS_KEY"
+    },
+    {
+      "file": "src/stores/style.ts",
+      "expr": "PACK_OVERRIDES_KEY"
+    },
+    {
+      "file": "src/stores/style.ts",
+      "expr": "BUILTIN_EDIT_KEY"
+    },
+    {
+      "file": "src/stores/style.ts",
+      "expr": "BUILTIN_EDIT_KEY"
+    },
+    {
+      "file": "src/theme/chart-palette.ts",
+      "expr": "CHART_PALETTE_KEY"
+    },
+    {
+      "file": "src/theme/chart-palette.ts",
+      "expr": "CHART_CUSTOM_COLORS_KEY"
+    },
+    {
+      "file": "src/views/AdvisorHub.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/Archive.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/BodyGreenhouse.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/Craft.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/CreationWorkshop.vue",
+      "expr": "TAB_KEY"
+    },
+    {
+      "file": "src/views/Dictionary.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/ExternalRoom.vue",
+      "expr": "TAB_KEY"
+    },
+    {
+      "file": "src/views/GrowthGarden.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/GuardRoom.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/KnowledgeTower.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/MathHall.vue",
+      "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/views/ParallelWorld.vue",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.CHECKPOINTS"
+    },
+    {
+      "file": "src/views/ParallelWorld.vue",
+      "expr": "PARALLEL_WORLD_STORAGE_KEYS.CHECKPOINTS"
+    },
+    {
+      "file": "src/views/Reward.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/RootGarden.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/SeasonalRituals.vue",
+      "expr": "COMPACT_KEY"
+    },
+    {
+      "file": "src/views/SeasonalRituals.vue",
+      "expr": "FOLD_KEY"
+    },
+    {
+      "file": "src/views/Settings.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/Timeline.vue",
+      "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/Visitor.vue",
+      "expr": "HALL_ZONE_KEY"
+    },
+    {
+      "file": "src/views/Visitor.vue",
+      "expr": "OUT_TAB_KEY"
+    },
+    {
+      "file": "src/views/WorkHub.vue",
+      "expr": "EMBEDDED_KEY"
     }
   ]
 }

@@ -19,7 +19,7 @@ import path from 'node:path'
 const ROOT = process.cwd()
 const SRC = path.join(ROOT, 'src')
 const BASELINE = path.join(ROOT, 'scripts/gates/kv-registry.json')
-const SCHEMA = 1
+const SCHEMA = 2
 const KEY_BODY = '(?:hf|ui):[A-Za-z0-9_.-]+(?::[A-Za-z0-9_.-]+)*'
 const KEY_RE = new RegExp(`'(${KEY_BODY})'|"(${KEY_BODY})"|\`(${KEY_BODY})\``, 'g')
 const DYNAMIC_CALL_RE = /\b(?:storage\.)?(?:getKV|setKV|removeKV)\s*\(\s*([^'"`)][^,)]*)/g
@@ -69,8 +69,9 @@ function scan() {
 const scanned = scan()
 const built = {
   schema: SCHEMA,
-  description: 'Heartflow 生产源码 hf:/ui: 字面量键注册表；由 check-kv-registry.mjs 生成',
+  description: 'Heartflow 生产源码 hf:/ui: 字面量键与动态调用点注册表；由 check-kv-registry.mjs 生成',
   keys: scanned.keys,
+  dynamic: scanned.dynamic,
 }
 
 if (process.argv.includes('--update-baseline')) {
@@ -101,12 +102,21 @@ if (baseline) {
   check('unregistered_keys', 0, unregistered.length, unregistered.length === 0, unregistered.slice(0, 20).join(', '))
   check('stale_keys', 0, stale.length, stale.length === 0, stale.slice(0, 20).join(', '))
   check('key_count', registered.size, actual.size, registered.size === actual.size)
+
+  // 动态调用点同样登记：新增或移除动态 getKV/setKV 都必须人工复核后更新基线。
+  const sig = (d) => `${d.file}::${d.expr}`
+  const registeredDynamic = new Set((baseline.dynamic ?? []).map(sig))
+  const actualDynamic = new Set(scanned.dynamic.map(sig))
+  const newDynamic = [...actualDynamic].filter((s) => !registeredDynamic.has(s))
+  const staleDynamic = [...registeredDynamic].filter((s) => !actualDynamic.has(s))
+  check('unregistered_dynamic', 0, newDynamic.length, newDynamic.length === 0, newDynamic.slice(0, 10).join(' | '))
+  check('stale_dynamic', 0, staleDynamic.length, staleDynamic.length === 0, staleDynamic.slice(0, 10).join(' | '))
   check(
     'dynamic_call_sites',
-    'tracked in report',
+    'tracked in registry',
     `${scanned.dynamic.length} sites`,
     true,
-    scanned.dynamic.slice(0, 10).map((d) => `${d.file}: ${d.expr}`).join(' | '),
+    scanned.dynamic.slice(0, 10).map(sig).join(' | '),
   )
 }
 
