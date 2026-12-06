@@ -408,6 +408,9 @@
     <!-- 身体数据接入（INCR-06：运动手记 · 手动录入聚合） -->
     <ExerciseTrackerPanel />
 
+    <!-- 长期趋势三曲线（默认关 · 统一时间窗口 · 本地私有） -->
+    <WellnessTrendsPanel />
+
     <!-- 作息时段分析（body·chronotype，INCR-175） -->
     <ChronotypeAnalysisPanel />
 
@@ -467,6 +470,7 @@ import BodyRingsPanel from '../components/BodyRingsPanel.vue'
 import NutritionPanel from '../components/NutritionPanel.vue'
 import MealNutritionPanel from '../components/MealNutritionPanel.vue'
 import ExerciseTrackerPanel from '../components/ExerciseTrackerPanel.vue'
+import WellnessTrendsPanel from '../components/WellnessTrendsPanel.vue'
 import SleepStagesPanel from '../components/SleepStagesPanel.vue'
 import HydrationPanel from '../components/HydrationPanel.vue'
 import SymptomPanel from '../components/SymptomPanel.vue'

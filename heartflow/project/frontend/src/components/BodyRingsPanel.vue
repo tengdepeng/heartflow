@@ -26,6 +26,13 @@
         <div class="ring-control">
           <input v-model.number="activityMinutes" type="number" min="0" class="ring-input act-input" placeholder="分钟" />
           <button class="ring-btn" @click="onLogActivity">记录活动</button>
+          <button
+            v-if="todayExerciseMin > 0"
+            class="ring-btn ring-btn--auto"
+            data-testid="ring-auto-activity"
+            :title="`今日运动手记合计 ${todayExerciseMin} 分钟，一键带入避免重复手填`"
+            @click="activityMinutes = todayExerciseMin"
+          >带入今日运动 {{ todayExerciseMin }} 分</button>
         </div>
       </article>
 
@@ -87,10 +94,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useBodyRings, TIER_LABELS, type RingTier } from '../modules/body/rings'
+import { useExerciseTracker } from '../modules/body/exercise-tracker'
+import { todayExerciseMinutes } from '../modules/wellness/wellness-trends'
+import { getLocalDateKey } from '../utils/time'
 
 const { activityRing, restRing, feelingRing, logActivity, logRest, setFeeling } = useBodyRings()
+
+// 被动带入：今日运动手记分钟数直接取自已有记录，避免同一份数据手填两遍
+const exercise = useExerciseTracker()
+const todayExerciseMin = computed(() => todayExerciseMinutes(
+  exercise.records.value,
+  getLocalDateKey(),
+  r => r.date,
+  r => r.duration,
+))
 
 const activityMinutes = ref(30)
 const restMinutes = ref(60)
@@ -218,6 +237,11 @@ function trendHeight(tier: number): string {
 }
 .ring-btn:hover {
   background: rgba(107, 159, 196, 0.3);
+}
+.ring-btn--auto {
+  flex: 1 1 100%;
+  border: 1px dashed var(--hf-overlay-white-14);
+  background: transparent;
 }
 .ring-feeling {
   display: flex;

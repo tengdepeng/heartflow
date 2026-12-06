@@ -7,10 +7,24 @@
       </span>
     </div>
 
+    <!-- 时间窗口：与身体温室长期趋势共享，默认 30 天零行为变化 -->
+    <div class="etp-window-bar" role="group" aria-label="情绪趋势时间窗口">
+      <button
+        v-for="d in windows"
+        :key="d"
+        type="button"
+        class="etp-window"
+        :class="{ 'etp-window--on': windowDays === d }"
+        :aria-pressed="windowDays === d"
+        :data-testid="`etp-window-${d}`"
+        @click="setWindowDays(d)"
+      >{{ d }} 天</button>
+    </div>
+
     <!-- 概览指标 -->
     <div v-if="summary" class="etp-metrics">
       <div class="etp-metric">
-        <b>{{ summary.totalRecords }}</b><span>近30天记录</span>
+        <b>{{ summary.totalRecords }}</b><span>近 {{ windowDays }} 天记录</span>
       </div>
       <div class="etp-metric">
         <b :style="{ color: emotionColor(summary.dominantEmotion) }">{{ emotionLabel(summary.dominantEmotion) }}</b><span>主导情绪</span>
@@ -88,14 +102,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useEmotionTrends } from '../modules/emotion/emotion-trends'
+import { useWellnessTrends } from '../modules/wellness/wellness-trends'
 import { EMOTION_FLOWERS } from '../modules/emotion/types'
 import type { EmotionRecord, EmotionType } from '../modules/emotion/types'
 
 const props = defineProps<{ records: EmotionRecord[] }>()
 
 const { analyzeAll } = useEmotionTrends()
+// 与身体温室「长期趋势」共享同一窗口 KV：默认 30 天，与既有口径一致
+const { windowDays, windows, setWindowDays } = useWellnessTrends()
 
-const analysis = computed(() => analyzeAll(props.records, 30))
+const analysis = computed(() => analyzeAll(props.records, windowDays.value))
 const summary = computed(() => analysis.value.summary)
 const patterns = computed(() => analysis.value.patterns)
 const predictions = computed(() => analysis.value.predictions)
@@ -106,8 +123,8 @@ const H = 72
 const trendPoints = computed(() => {
   const trends = analysis.value.trends
   if (trends.length <= 1) return []
-  // 取最近 30 个点，避免过密
-  return trends.slice(-30)
+  // 按统一窗口取点，避免过密；默认 30 天与既有口径一致
+  return trends.slice(-windowDays.value)
 })
 
 const linePoints = computed(() => {
@@ -196,6 +213,26 @@ function pct(r: number): string {
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--hf-s-md);
+}
+
+.etp-window-bar {
+  display: flex;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
+}
+.etp-window {
+  appearance: none;
+  border: 1px solid var(--hf-overlay-white-10);
+  border-radius: var(--hf-r-pill, 8px);
+  background: transparent;
+  color: var(--foreground);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+}
+.etp-window--on {
+  border-color: var(--hf-accent, rgb(240, 192, 64));
+  color: var(--hf-accent, rgb(240, 192, 64));
 }
 
 .etp-title {

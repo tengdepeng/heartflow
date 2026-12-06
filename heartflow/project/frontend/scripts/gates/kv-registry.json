@@ -4848,6 +4848,18 @@
       ]
     },
     {
+      "key": "ui:wellness-trends-on",
+      "files": [
+        "src/modules/wellness/wellness-trends.ts"
+      ]
+    },
+    {
+      "key": "ui:wellness-window",
+      "files": [
+        "src/modules/wellness/wellness-trends.ts"
+      ]
+    },
+    {
       "key": "ui:wide-content-width",
       "files": [
         "src/modules/customization/useAppearance.ts"
@@ -8144,6 +8156,14 @@
     {
       "file": "src/modules/workhub/workhub.ts",
       "expr": "K(kind"
+    },
+    {
+      "file": "src/modules/wellness/wellness-trends.ts",
+      "expr": "WELLNESS_ON_KEY"
+    },
+    {
+      "file": "src/modules/wellness/wellness-trends.ts",
+      "expr": "WELLNESS_WINDOW_KEY"
     },
     {
       "file": "src/modules/worklog/entries.ts",

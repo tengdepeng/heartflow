@@ -43,4 +43,25 @@ describe('BodyRingsPanel', () => {
     // 90 分钟 >= 60 阈值 → 档位 3「充盈」
     expect(wrapper.findAll('.ring-label').map(e => e.text())[0]).toBe('充盈')
   })
+
+  it('今日有运动手记时显示一键带入，点击后填入输入框', async () => {
+    const { storage } = await import('../../engine/storage')
+    const { getLocalDateKey } = await import('../../utils/time')
+    storage.setKV('hf:body:exercise:records', JSON.stringify([{
+      id: 'e1', date: getLocalDateKey(), duration: 35, type: 'running', name: '晨跑',
+      intensity: 'moderate', calories: 0, moodAfter: 5, energyAfter: 3,
+      timestamp: '', completion: 1,
+    }]))
+    const wrapper = await mountPanel()
+    const auto = wrapper.find('[data-testid="ring-auto-activity"]')
+    expect(auto.exists()).toBe(true)
+    expect(auto.text()).toContain('35')
+    await auto.trigger('click')
+    expect((wrapper.find('.act-input').element as HTMLInputElement).value).toBe('35')
+  })
+
+  it('今日无运动手记时不显示带入按钮（零干扰）', async () => {
+    const wrapper = await mountPanel()
+    expect(wrapper.find('[data-testid="ring-auto-activity"]').exists()).toBe(false)
+  })
 })
