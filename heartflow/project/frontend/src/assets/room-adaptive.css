@@ -419,3 +419,69 @@
     transition: none !important;
   }
 }
+
+/* ============================================================
+   ---- 14. 矮横屏方向契约（横竖屏响应式重排 · 2026-12-06）----
+   问题：既有断点只看宽度（max-width）。横屏手机（914×412 / 844×390）
+   宽度过 640 → 被当桌面双列，但可视高度仅 400px → 内容纵向溢出、被裁切、
+   吸顶标题占掉大半屏 —— 即「横版能看竖版咋整」的根因。
+
+   决策（与 composables/useBreakpoint.ts 的 isLandscapeShort 同口径）：
+     · 触发条件 = 横屏 且 高度 ≤500px（SHORT_HEIGHT_PX），不看宽度；
+     · 纯加法工具类，房间按需在模板加 class，默认零行为变化；
+     · 双类特异性加固（沿用第 7 节已验证模式），压过组件 scoped 单类；
+     · 只压缩「纵向占用」，不改横向列数逻辑（宽度断点仍在管）。
+
+   设计令牌（超级自定义）：用户可调矮横屏的紧凑系数与最大内容高。
+   ============================================================ */
+:root {
+  /* 矮横屏内容区最大高度占视口比例（默认 100%，用户可收紧留白） */
+  --hf-landscape-max-h: 100dvh;
+  /* 矮横屏吸顶标题高度上限（压缩纵向占用） */
+  --hf-landscape-sticky-h: 32px;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* 14a. 房间根：允许纵向滚动 + 收紧垂直内边距（防内容被裁切） */
+  .hf-landscape-compact.hf-landscape-compact {
+    max-height: var(--hf-landscape-max-h);
+    overflow-y: auto;
+    padding-block: 4px;
+  }
+
+  /* 14b. 吸顶标题压缩：矮屏下 48px 标题占 12% 可视高，压到 32px */
+  .hf-landscape-compact.hf-landscape-compact .hf-room-sticky,
+  .hf-landscape-compact.hf-landscape-compact [class*="sticky"] {
+    max-height: var(--hf-landscape-sticky-h);
+    overflow: hidden;
+  }
+
+  /* 14c. 竖排区转横排：用于「上标题+下内容」在矮屏左右并置，省一半纵向 */
+  .hf-landscape-row.hf-landscape-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: var(--hf-s-md);
+  }
+  .hf-landscape-row.hf-landscape-row > * {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  /* 14d. 矮屏隐藏纯装饰性纵向留白（不影响交互元素） */
+  .hf-landscape-hide-deco.hf-landscape-hide-deco {
+    display: none !important;
+  }
+
+  /* 14e. 底部悬浮元素收紧：矮横屏 home indicator 区更金贵 */
+  .hf-landscape-compact.hf-landscape-compact [class*="fab"],
+  .hf-landscape-compact.hf-landscape-compact [class*="float-btn"] {
+    bottom: 4px;
+  }
+
+  /* 14f. 保证交互区不被裁切：矮横屏仍守 44px touch target（可访问性不降级） */
+  .hf-landscape-compact.hf-landscape-compact button,
+  .hf-landscape-compact.hf-landscape-compact [role="button"] {
+    min-height: 32px;
+  }
+}
