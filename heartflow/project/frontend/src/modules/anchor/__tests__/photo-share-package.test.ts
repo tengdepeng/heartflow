@@ -4,8 +4,12 @@ import JSZip from 'jszip'
 import { clearAll, flushStorage } from '../../../engine/storage/core'
 import {
   DEFAULT_SHARE_PACKAGE,
+  DEFAULT_SHARE_PERMISSIONS,
+  LEGACY_SHARE_PERMISSIONS,
+  describeSharePermissions,
   SHARE_ALGORITHM,
   SHARE_KIND,
+  SHARE_MANIFEST_FILE,
   buildSharePackage,
   fingerprintOf,
   loadSharePackage,
@@ -227,5 +231,78 @@ describe('追加不覆盖与指纹去重', () => {
     const enabled = saveSharePackage({ ...DEFAULT_SHARE_PACKAGE, enabled: true })
     expect(enabled.enabled).toBe(true)
     expect(loadSharePackage().enabled).toBe(true)
+  })
+})
+
+describe('F3 · 共享包权限元数据', () => {
+  const CUSTOM = { view: true, edit: false, download: true }
+
+  it('新包默认最小授权（只可查看），显式权限随包往返', async () => {
+    const minimal = await buildSharePackage({
+      title: '默认权限', passphrase: PASSPHRASE, images: [GIF],
+      permissions: DEFAULT_SHARE_PERMISSIONS,
+    })
+    const parsedMinimal = await parseSharePackage(await asFile(minimal), PASSPHRASE)
+    expect(parsedMinimal.ok && parsedMinimal.permissions).toEqual(DEFAULT_SHARE_PERMISSIONS)
+
+    const blob = await buildSharePackage({
+      title: '带权限', passphrase: PASSPHRASE, images: [GIF], permissions: CUSTOM,
+    })
+    const manifest = JSON.parse(await readEntry(blob, SHARE_MANIFEST_FILE))
+    expect(manifest.permissions).toEqual(CUSTOM)
+    const parsed = await parseSharePackage(await asFile(blob), PASSPHRASE)
+    expect(parsed.ok && parsed.permissions).toEqual(CUSTOM)
+    expect(describeSharePermissions(CUSTOM)).toBe('可见 / 可下载')
+  })
+
+  it('旧包无权限元数据仍按历史全权限解释，零行为变化', async () => {
+    const parsed = await parseSharePackage(await asFile(packageBlob), PASSPHRASE)
+    expect(parsed.ok && parsed.permissions).toEqual(LEGACY_SHARE_PERMISSIONS)
+  })
+
+  it('manifest 与 payload 权限不一致 / 单边缺失 / 脏字段一律 BAD_FORMAT', async () => {
+    const blob = await buildSharePackage({
+      title: '带权限', passphrase: PASSPHRASE, images: [GIF], permissions: CUSTOM,
+    })
+    const tampered = await repack(blob, async (zip) => {
+      const m = JSON.parse(await zip.file(SHARE_MANIFEST_FILE)!.async('string') as string)
+      m.permissions.download = false
+      zip.file(SHARE_MANIFEST_FILE, JSON.stringify(m))
+    })
+    expect(await parseSharePackage(await asFile(tampered), PASSPHRASE)).toMatchObject({
+      ok: false, reason: 'BAD_FORMAT',
+    })
+
+    const oneSide = await repack(blob, async (zip) => {
+      const m = JSON.parse(await zip.file(SHARE_MANIFEST_FILE)!.async('string') as string)
+      delete m.permissions
+      zip.file(SHARE_MANIFEST_FILE, JSON.stringify(m))
+    })
+    expect(await parseSharePackage(await asFile(oneSide), PASSPHRASE)).toMatchObject({
+      ok: false, reason: 'BAD_FORMAT',
+    })
+
+    const dirty = await repack(blob, async (zip) => {
+      const m = JSON.parse(await zip.file(SHARE_MANIFEST_FILE)!.async('string') as string)
+      m.permissions = { view: 'yes' }
+      zip.file(SHARE_MANIFEST_FILE, JSON.stringify(m))
+    })
+    expect(await parseSharePackage(await asFile(dirty), PASSPHRASE)).toMatchObject({
+      ok: false, reason: 'BAD_FORMAT',
+    })
+  })
+
+  it('导入账本逐批记录权限；归一化拒绝脏权限且不泄漏图片', async () => {
+    const merged = mergeSharePackage(DEFAULT_SHARE_PACKAGE, {
+      images: [GIF], title: '带权限', permissions: CUSTOM,
+    })
+    expect(merged.imports[0].permissions).toEqual(CUSTOM)
+    expect(normalizeSharePackage({
+      enabled: true,
+      imports: [{
+        id: 'r1', title: '脏权限', importedAt: IMPORTED_AT,
+        fingerprints: ['fp'], permissions: { view: 1 },
+      }],
+    }).imports[0].permissions).toBeUndefined()
   })
 })

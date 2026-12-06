@@ -33,6 +33,52 @@ const BASE64_RE = /^[A-Za-z0-9+/]*={0,2}$/
 
 export type ShareFailReason = 'BAD_FORMAT' | 'BAD_PASSPHRASE_OR_TAMPERED'
 
+/** F3 · 共享包内权限粒度：可见 / 可编辑 / 可下载 */
+export interface SharePermissions {
+  view: boolean
+  edit: boolean
+  download: boolean
+}
+
+/** 新包最小授权：只可查看。旧包无元数据时按历史全权限解释，保证零行为变化 */
+export const DEFAULT_SHARE_PERMISSIONS: SharePermissions = {
+  view: true,
+  edit: false,
+  download: false,
+}
+export const LEGACY_SHARE_PERMISSIONS: SharePermissions = {
+  view: true,
+  edit: true,
+  download: true,
+}
+
+function normalizePermissions(raw: unknown): SharePermissions | undefined {
+  if (raw === undefined || raw === null) return undefined
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+  const p = raw as Partial<SharePermissions>
+  if (typeof p.view !== 'boolean' || typeof p.edit !== 'boolean' || typeof p.download !== 'boolean') {
+    return undefined
+  }
+  return { view: p.view, edit: p.edit, download: p.download }
+}
+
+function permissionsLabel(p: SharePermissions): string {
+  return `view=${p.view ? 1 : 0}|edit=${p.edit ? 1 : 0}|download=${p.download ? 1 : 0}`
+}
+
+/** UI 展示用的权限摘要（单一真源，避免各面板各写一份） */
+export function describeSharePermissions(p: SharePermissions): string {
+  const parts: string[] = ['可见']
+  if (p.edit) parts.push('可编辑')
+  if (p.download) parts.push('可下载')
+  return parts.join(' / ')
+}
+
+/** 缺省视为旧包（合法）；存在但结构不合法一律 BAD_FORMAT */
+function permissionsAreValid(raw: unknown): boolean {
+  return raw === undefined || raw === null || normalizePermissions(raw) !== undefined
+}
+
 /** 每次导入只记元信息与图指纹，不记图片本体 */
 export interface ShareImportRecord {
   id: string
@@ -40,6 +86,8 @@ export interface ShareImportRecord {
   importedAt: string
   fingerprints: string[]
   count: number
+  /** F3：来源包声明的权限；旧账本无此字段，按 LEGACY 解释 */
+  permissions?: SharePermissions
 }
 
 export interface SharePackageData {
@@ -59,6 +107,8 @@ export interface BuildSharePackageOptions {
   passphrase: string
   images: string[]
   captions?: string[]
+  /** F3：不传则保持旧包结构（解析时按历史全权限）；UI 默认传最小授权 */
+  permissions?: SharePermissions
 }
 
 export interface ParsedSharePackage {
@@ -66,6 +116,8 @@ export interface ParsedSharePackage {
   images: string[]
   captions: string[]
   manifest: Record<string, unknown>
+  /** F3：旧包无元数据时返回 LEGACY_SHARE_PERMISSIONS */
+  permissions: SharePermissions
 }
 
 export interface FailedSharePackage {
@@ -82,6 +134,7 @@ interface ShareManifest {
   count: number
   createdAt: string
   algorithm: typeof SHARE_ALGORITHM
+  permissions?: SharePermissions
 }
 
 interface ShareBody {
@@ -91,6 +144,7 @@ interface ShareBody {
   images: string[]
   captions: string[]
   createdAt: string
+  permissions?: SharePermissions
 }
 
 function cleanStr(value: unknown): string {
@@ -129,7 +183,8 @@ function isManifest(raw: unknown): raw is ShareManifest {
     cleanStr(m.title).length > 0 &&
     cleanStr(m.createdAt).length > 0 &&
     m.algorithm === SHARE_ALGORITHM &&
-    Number.isInteger(m.count) && (m.count as number) >= 0
+    Number.isInteger(m.count) && (m.count as number) >= 0 &&
+    permissionsAreValid(m.permissions)
   )
 }
 
@@ -142,7 +197,8 @@ function isShareBody(raw: unknown): raw is ShareBody {
     cleanStr(b.title).length > 0 &&
     cleanStr(b.createdAt).length > 0 &&
     Array.isArray(b.images) && b.images.every(isImageDataUrl) &&
-    Array.isArray(b.captions) && b.captions.every((x): x is string => typeof x === 'string')
+    Array.isArray(b.captions) && b.captions.every((x): x is string => typeof x === 'string') &&
+    permissionsAreValid(b.permissions)
   )
 }
 
@@ -168,6 +224,7 @@ export function normalizeSharePackage(raw: unknown): SharePackageData {
       ? record.fingerprints.filter(isFingerprint).map(fp => fp.trim())
       : []
     if (!id || !title || !importedAt || !fingerprints.length || seen.has(id)) continue
+    const permissions = normalizePermissions(record.permissions)
     seen.add(id)
     imports.push({
       id,
@@ -177,6 +234,7 @@ export function normalizeSharePackage(raw: unknown): SharePackageData {
       count: Number.isInteger(record.count) && (record.count as number) >= 0
         ? record.count as number
         : fingerprints.length,
+      ...(permissions ? { permissions } : {}),
     })
   }
   return { version: 1, enabled: data.enabled === true, imports }
@@ -226,6 +284,8 @@ export async function buildSharePackage(options: BuildSharePackageOptions): Prom
 
   const title = cleanStr(options.title) || '我的照片'
   const createdAt = new Date().toISOString()
+  // 不传权限元数据时保持旧包结构（旧包按全权限解释）；UI 总是显式传值。
+  const permissions = normalizePermissions(options.permissions)
   const body: ShareBody = {
     kind: SHARE_KIND,
     version: SHARE_VERSION,
@@ -233,6 +293,7 @@ export async function buildSharePackage(options: BuildSharePackageOptions): Prom
     images,
     captions,
     createdAt,
+    ...(permissions ? { permissions } : {}),
   }
   const cipher = await encryptWithPassphrase(JSON.stringify(body), passphrase, 2)
   const manifest: ShareManifest = {
@@ -242,6 +303,7 @@ export async function buildSharePackage(options: BuildSharePackageOptions): Prom
     count: images.length,
     createdAt,
     algorithm: SHARE_ALGORITHM,
+    ...(permissions ? { permissions } : {}),
   }
 
   const zip = new JSZip()
@@ -307,11 +369,27 @@ export async function parseSharePackage(file: File, passphrase: string): Promise
       return fail('BAD_FORMAT')
     }
 
+    // F3：权限元数据只在密文 payload 与明文 manifest 同时具备且一致时生效；
+    // 任一缺失视为旧包，统一按历史全权限解释；不一致即判篡改。
+    const manifestPermissions = normalizePermissions(manifestRaw.permissions)
+    const bodyPermissions = normalizePermissions(bodyRaw.permissions)
+    const hasManifestPermissions = manifestRaw.permissions !== undefined && manifestRaw.permissions !== null
+    const hasBodyPermissions = bodyRaw.permissions !== undefined && bodyRaw.permissions !== null
+    if (hasManifestPermissions !== hasBodyPermissions) return fail('BAD_FORMAT')
+    if (
+      manifestPermissions && bodyPermissions &&
+      permissionsLabel(manifestPermissions) !== permissionsLabel(bodyPermissions)
+    ) {
+      return fail('BAD_FORMAT')
+    }
+    const permissions = manifestPermissions ?? { ...LEGACY_SHARE_PERMISSIONS }
+
     return {
       ok: true,
       images: [...body.images],
       captions: [...body.captions],
       manifest: { ...manifestRaw },
+      permissions,
     }
   } catch {
     return fail('BAD_FORMAT')
@@ -324,7 +402,7 @@ export async function parseSharePackage(file: File, passphrase: string): Promise
  */
 export function mergeSharePackage(
   current: SharePackageData,
-  parsed: { images: string[]; title: string },
+  parsed: { images: string[]; title: string; permissions?: SharePermissions },
 ): SharePackageData {
   const data = normalizeSharePackage(current)
   const seen = new Set<string>()
@@ -346,12 +424,14 @@ export function mergeSharePackage(
   const title = cleanStr(parsed?.title) || '导入的照片'
   const importedAt = new Date().toISOString()
   const id = `si_${fingerprintOf(`${title}|${importedAt}|${fresh.join('|')}`)}`
+  const permissions = normalizePermissions(parsed?.permissions)
   const record: ShareImportRecord = {
     id,
     title,
     importedAt,
     fingerprints: fresh,
     count: fresh.length,
+    ...(permissions ? { permissions } : {}),
   }
   return { ...data, imports: [record, ...data.imports] }
 }

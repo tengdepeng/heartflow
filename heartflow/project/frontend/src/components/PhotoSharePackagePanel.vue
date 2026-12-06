@@ -23,6 +23,13 @@
         </div>
 
         <div class="sh-row">
+          <span class="sh-label">接收方权限</span>
+          <label class="sh-perm"><input v-model="permView" type="checkbox" data-test="sh-perm-view" /> 可见</label>
+          <label class="sh-perm"><input v-model="permEdit" type="checkbox" data-test="sh-perm-edit" /> 可编辑</label>
+          <label class="sh-perm"><input v-model="permDownload" type="checkbox" data-test="sh-perm-download" /> 可下载</label>
+        </div>
+
+        <div class="sh-row">
           <button v-for="d in dates" :key="d" class="sh-btn-mini" :data-test="`sh-select-all-date-${d}`"
             @click="addKeys(flat.filter(x => x.date === d).map(x => x.key))">{{ d }} 全选</button>
           <button v-for="a in albums" :key="a.id" class="sh-btn-mini" :data-test="`sh-select-album-${a.id}`"
@@ -80,6 +87,8 @@ import {
 import { downloadBlob } from '../modules/anchor/photo-diary-export'
 import {
   buildSharePackage,
+  DEFAULT_SHARE_PERMISSIONS,
+  describeSharePermissions,
   fingerprintOf,
   loadSharePackage,
   mergeSharePackage,
@@ -96,6 +105,9 @@ const enabled = ref(loadSharePackage().enabled)
 // 选图、标题、口令、导入日期全是会话态，绝不写 KV
 const title = ref('')
 const passphrase = ref('')
+const permView = ref(DEFAULT_SHARE_PERMISSIONS.view)
+const permEdit = ref(DEFAULT_SHARE_PERMISSIONS.edit)
+const permDownload = ref(DEFAULT_SHARE_PERMISSIONS.download)
 const selectedKeys = ref<string[]>([])
 const importPassphrase = ref('')
 const importDate = ref(todayKey())
@@ -185,6 +197,11 @@ async function onBuild(): Promise<void> {
       passphrase: passphrase.value,
       images: picked.map(x => x.image),
       captions: picked.map(x => x.caption),
+      permissions: {
+        view: permView.value,
+        edit: permEdit.value,
+        download: permDownload.value,
+      },
     })
     downloadBlob(blob, `heartflow-share-${todayKey()}.zip`)
     status.value = `已生成 AES-GCM-256 加密共享包（${picked.length} 张）并下载。口令请另行告知接收方。`
@@ -278,12 +295,16 @@ async function onImportApply(): Promise<void> {
     const packageTitle = typeof parsed.manifest.title === 'string' && parsed.manifest.title.trim()
       ? parsed.manifest.title.trim()
       : '导入的照片'
-    saveSharePackage(mergeSharePackage(current, { images: writtenImages, title: packageTitle }))
+    saveSharePackage(mergeSharePackage(current, {
+      images: writtenImages,
+      title: packageTitle,
+      permissions: parsed.permissions,
+    }))
 
     const notice = photoDiaryNotice.value
     const truncated = freshImages.length - written
     importStatus.value =
-      `已追加 ${written} 张到 ${date}` +
+      `已追加 ${written} 张到 ${date}（授权：${describeSharePermissions(parsed.permissions)}）` +
       (truncated > 0 ? `；另有 ${truncated} 张因单日上限未写入` : '') +
       `${notice ? `。${notice}` : '。'}`
   } catch {
@@ -314,6 +335,7 @@ async function onImportApply(): Promise<void> {
 }
 .sh-btn-mini:hover { background: rgba(120, 150, 200, 0.18); color: #dce4f0; }
 .sh-pick-row { display: flex; gap: 6px; align-items: center; font-size: var(--hf-f-xs); color: #aab6c9; }
+.sh-perm { display: inline-flex; gap: 4px; align-items: center; font-size: var(--hf-f-xs); color: #aab6c9; cursor: pointer; }
 .sh-actions { margin-top: var(--hf-s-xs); }
 .sh-status { font-size: var(--hf-f-xs); color: #8fd3a0; margin: 4px 0; }
 .sh-error { font-size: var(--hf-f-xs); color: #e08a8a; margin: 4px 0; }
