@@ -1371,6 +1371,9 @@
       <!-- 专注圆满 · 水墨庆祝层（独立面板，自带 KV 开关；不占 sub-group 配额） -->
       <FocusCelebrationPanel />
 
+      <!-- 迹 · 自我演化记忆（总闸 + 三件打散能力；不占 sub-group 配额） -->
+      <TraceModePanel />
+
       <!-- 性能调试（超级自定义 · 默认关闭：关闭时零 DOM、零采样） -->
       <PerfDebugPanel />
 
@@ -1503,6 +1506,7 @@ import LanguageSettingsPanel from '../components/LanguageSettingsPanel.vue'
 import PositiveFeedbackPanel from '../components/PositiveFeedbackPanel.vue'
 import GardenPlantPanel from '../components/GardenPlantPanel.vue'
 import FocusCelebrationPanel from '../components/FocusCelebrationPanel.vue'
+import TraceModePanel from '../components/TraceModePanel.vue'
 import FontLibraryPanel from '../components/FontLibraryPanel.vue'
 import IconPicker from '../components/IconPicker.vue'
 import DesktopIconWizard from '../components/DesktopIconWizard.vue'

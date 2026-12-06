@@ -469,6 +469,9 @@
     <!-- 照片日记（传入有心锚的日期，用于日期强绑定与快速跳转） -->
     <PhotoDiaryPanel :anchor-dates="anchorDatesWithItems" @send-to-journal="onSendPhotoToJournal" />
 
+    <!-- 迹 · 编织（故事束 + 候捕栏，双开关默认关；复用 PhotoEntry 原子） -->
+    <TraceWeavePanel />
+
     <!-- 智能提醒 -->
     <SmartReminderPanel :anchors="anchor.allAnchors.value" />
 
@@ -526,6 +529,7 @@ import { useCelebration } from '../modules/anchor/celebration'
 import { useAnchorClustering } from '../modules/anchor/anchor-cluster'
 import WishAnchorPanel from '../components/WishAnchorPanel.vue'
 import PhotoDiaryPanel from '../components/PhotoDiaryPanel.vue'
+import TraceWeavePanel from '../components/TraceWeavePanel.vue'
 import { usePhotoDiary } from '../modules/anchor/photo-diary'
 import SmartReminderPanel from '../components/SmartReminderPanel.vue'
 import CalendarExportPanel from '../components/CalendarExportPanel.vue'
