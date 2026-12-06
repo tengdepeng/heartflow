@@ -57,7 +57,7 @@
         title="打开星盘（命令面板搜「星盘」）"
         aria-label="打开星盘"
       >
-        <span class="bar-astro-icon">✦</span>
+        <img class="bar-astro-icon" src="/icons/ink-astrolabe.png" alt="" aria-hidden="true" />
       </button>
 
       <!-- 边缘面板：相邻房间 / 快捷操作 / 风格（常驻左浮岛，与侧栏、星盘同源；App 已 provide edgePanelVisible） -->
@@ -122,18 +122,16 @@
         :title="currentMeta.tip"
         :aria-label="currentMeta.aria"
       >
-        <!-- hall-3d：立体方块 -->
-        <svg v-if="surfaceState === 'hall-3d'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-          <path d="M12 2.5 L20 7 V17 L12 21.5 L4 17 V7 Z" />
-          <path d="M4 7 L12 11.5 L20 7 M12 11.5 V21.5" />
-        </svg>
-        <!-- map-2d：扁平方块 -->
-        <svg v-else-if="surfaceState === 'map-2d'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-          <rect x="4.5" y="4.5" width="15" height="15" rx="2" />
-          <line x1="4.5" y1="12" x2="19.5" y2="12" opacity="0.35" />
-          <line x1="12" y1="4.5" x2="12" y2="19.5" opacity="0.35" />
-        </svg>
-        <!-- screen：全隐藏（收合） -->
+        <!-- hall-3d / map-2d：水墨同心圆（本地静态资源，替代手机上易丢失的字形圆圈） -->
+        <img
+          v-if="surfaceState !== 'screen'"
+          class="bar-mode-icon"
+          :class="{ 'is-dim': surfaceState === 'map-2d' }"
+          src="/icons/ink-surface.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <!-- screen：全隐藏（收合）保留眼形矢量，颜色/形状双重区分 -->
         <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
           <path d="M2 12 C 5 7.5 19 7.5 22 12 C 19 16.5 5 16.5 2 12 Z" opacity="0.45" />
           <path d="M4 4 L20 20" />
@@ -665,7 +663,22 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .bar-nav-cluster .bar-btn { width: 32px; height: 38px; font-size: var(--hf-f-xl); border-radius: var(--hf-r-md); }
 
 /* 星盘 */
-.bar-astro-icon { font-size: var(--hf-icon-sm); animation: bar-astro-glow 3s var(--hf-ease-in-out) infinite; }
+/* 水墨星盘图标：本地 PNG（透明底、暖白/琥珀墨），不依赖手机 emoji 字形；
+   按钮本身已是 44px 命中区，这里只控视觉尺寸，绝不缩小点击区。 */
+.bar-astro-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  animation: bar-astro-glow 3s var(--hf-ease-in-out) infinite;
+}
+.bar-mode-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.bar-mode-icon.is-dim { filter: saturate(0.55) brightness(0.88); }
 @keyframes bar-astro-glow {
   0%, 100% { filter: drop-shadow(0 0 3px rgba(212, 165, 116, 0.25)); }
   50% { filter: drop-shadow(0 0 10px rgba(212, 165, 116, 0.5)); }
