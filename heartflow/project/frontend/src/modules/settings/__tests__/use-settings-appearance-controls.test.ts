@@ -1,18 +1,28 @@
-import { describe, it, expect, vi } from 'vitest'
+import { beforeEach, describe, it, expect, vi } from 'vitest'
 import type { useAppearance } from '../../customization/useAppearance'
 import { useSettingsAppearanceControls, onAlpha } from '../use-settings-appearance-controls'
+import { applyAdvisorFloat, openAdvisorFloatPermission } from '../../customization/android-advisor-float'
+
+vi.mock('../../customization/android-advisor-float', () => ({
+  applyAdvisorFloat: vi.fn(),
+  openAdvisorFloatPermission: vi.fn(),
+}))
 
 type TAppearance = ReturnType<typeof useAppearance>
+
+beforeEach(() => { vi.clearAllMocks() })
 
 function makeAppearance() {
   return {
     autoHideChrome: { value: false },
+    advisorFloatOn: { value: false },
     immersiveHint: { value: false },
     sidebarBgMode: { value: 'glass' },
     sidebarBorderEnabled: { value: true },
     sidebarEdgePeek: { value: false },
     sidebarDefaultCollapsed: { value: false },
     setAutoHideChrome: vi.fn(),
+    setAdvisorFloatOn: vi.fn(),
     setImmersiveHint: vi.fn(),
     setImmersiveHintShown: vi.fn(),
     setAutoHideDelay: vi.fn(),
@@ -89,6 +99,30 @@ describe('useSettingsAppearanceControls · 开关处理器', () => {
     expect(a.setSidebarBorderEnabled).toHaveBeenCalledWith(false)
     expect(a.setSidebarEdgePeek).toHaveBeenCalledWith(true)
     expect(a.setSidebarDefaultCollapsed).toHaveBeenCalledWith(true)
+  })
+})
+
+describe('useSettingsAppearanceControls · 幕僚悬浮球', () => {
+  it('开启且未授权 → 写 KV + 拉起系统授权页', async () => {
+    vi.mocked(applyAdvisorFloat).mockResolvedValue({ ok: true, needPermission: true, running: false })
+    vi.mocked(openAdvisorFloatPermission).mockResolvedValue(true)
+    const a = makeAppearance()
+    const u = useSettingsAppearanceControls(a)
+    await u.toggleAdvisorFloat()
+    expect(a.setAdvisorFloatOn).toHaveBeenCalledWith(true)
+    expect(applyAdvisorFloat).toHaveBeenCalledWith(true)
+    expect(openAdvisorFloatPermission).toHaveBeenCalled()
+  })
+
+  it('关闭 → 只写 KV、不拉授权页、不下发开启', async () => {
+    vi.mocked(applyAdvisorFloat).mockResolvedValue({ ok: true, running: false })
+    const a = makeAppearance()
+    ;(a.advisorFloatOn as { value: boolean }).value = true
+    const u = useSettingsAppearanceControls(a)
+    await u.toggleAdvisorFloat()
+    expect(a.setAdvisorFloatOn).toHaveBeenCalledWith(false)
+    expect(applyAdvisorFloat).not.toHaveBeenCalled()
+    expect(openAdvisorFloatPermission).not.toHaveBeenCalled()
   })
 })
 

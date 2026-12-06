@@ -86,6 +86,43 @@ function actionReceiverBlock() {
   ].join('\n') + '\n'
 }
 
+/**
+ * 幕僚悬浮球：权限 + 前台服务。按「整块字符串是否已存在」幂等判定：
+ *   - 权限写在 <manifest> 内（<application> 之前）；
+ *   - service 写在 <application> 内。
+ * 与 receiver 补丁同样幂等，重复同步不会叠加。
+ */
+const FLOAT_PERMISSIONS = [
+  'android.permission.SYSTEM_ALERT_WINDOW',
+  'android.permission.FOREGROUND_SERVICE',
+  // API 34+ 前台服务必须声明 type；specialUse 需配套权限，否则启动即抛
+  // MissingForegroundServiceTypeException。本地私有应用无需 Play 审核声明。
+  'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
+]
+const FLOAT_SERVICE = '    <service android:name=".AdvisorFloatService" android:exported="false" android:foregroundServiceType="specialUse" />'
+
+function patchFloatCapability(xml, log) {
+  let added = 0
+  for (const perm of FLOAT_PERMISSIONS) {
+    if (xml.includes(`android:name="${perm}"`)) continue
+    const anchor = xml.indexOf('<application')
+    if (anchor < 0) break
+    const block = `    <uses-permission android:name="${perm}" />\n`
+    xml = xml.slice(0, anchor) + block + xml.slice(anchor)
+    added++
+    log.push(`AndroidManifest.xml + permission ${perm}`)
+  }
+  if (!xml.includes('.AdvisorFloatService')) {
+    const anchor = xml.lastIndexOf('</application>')
+    if (anchor >= 0) {
+      xml = xml.slice(0, anchor) + FLOAT_SERVICE + '\n' + xml.slice(anchor)
+      added++
+      log.push('AndroidManifest.xml + service AdvisorFloatService')
+    }
+  }
+  return { xml, added }
+}
+
 function patchManifest(log) {
   const mf = path.join(DEST, 'AndroidManifest.xml')
   if (!fs.existsSync(mf)) {
@@ -94,6 +131,9 @@ function patchManifest(log) {
   }
   let xml = fs.readFileSync(mf, 'utf8')
   let added = 0
+  const float = patchFloatCapability(xml, log)
+  xml = float.xml
+  added += float.added
   for (const [cls, info, label] of RECEIVERS) {
     if (xml.includes(`.${cls}`)) continue
     const anchor = xml.lastIndexOf('</application>')

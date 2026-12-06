@@ -320,6 +320,11 @@ const spaceCustomizerShortcutCtrl = createSimple<boolean>('ui:space-customizer-n
 // 重启后由 App.vue 重放该偏好，零强制。
 const androidStatusBarHiddenCtrl = createSimple<boolean>('ui:android-status-bar-hidden', true)
 
+// ---- 幕僚悬浮球（超级自定义 · 默认关，零行为变化）----
+// 仅 Android WebView 生效：用户手动开启 + 系统「显示在其他应用上层」授权后，
+// 前台服务保活、桌面常驻可拖动小球；关闭即停服务移除。桌面/Web 只读写 KV。
+const advisorFloatCtrl = createSimple<boolean>('ui:advisor-float-on', false)
+
 // ---- 时钟形态（沉浸模式可切换）：bead 玉珠内数字 / minimal 极简数字 / ring 环形进度 / analog 指针模拟钟 ----
 const clockModeCtrl = createSimple<string>('ui:clock-mode', 'bead')
 // ---- 常驻沉浸（专注模式）：常显隐藏全部壳层 chrome，计时器固定居中全屏（可持久化，与 autoHideChrome 独立） ----
@@ -398,6 +403,7 @@ export function useAppearance() {
     navMode: navModeCtrl.state,
     spaceCustomizerShortcut: spaceCustomizerShortcutCtrl.state,
     androidStatusBarHidden: androidStatusBarHiddenCtrl.state,
+    advisorFloatOn: advisorFloatCtrl.state,
     clockMode: clockModeCtrl.state,
     immersiveTimer: immersiveTimerCtrl.state,
     dialogueShape: dialogueShapeCtrl.state,
@@ -451,6 +457,7 @@ export function useAppearance() {
     setNavMode: navModeCtrl.set,
     setSpaceCustomizerShortcut: spaceCustomizerShortcutCtrl.set,
     setAndroidStatusBarHidden: androidStatusBarHiddenCtrl.set,
+    setAdvisorFloatOn: advisorFloatCtrl.set,
     setClockMode: clockModeCtrl.set,
     setImmersiveTimer: immersiveTimerCtrl.set,
     setDialogueShape: dialogueShapeCtrl.set,

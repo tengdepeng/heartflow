@@ -334,6 +334,7 @@ const RoomAppearancePopover = defineAsyncComponent(() => import('./components/Ro
 import type { CommandItem } from './modules/command-palette/types'
 import { useAppearance } from './modules/customization/useAppearance'
 import { applyAndroidStatusBar } from './modules/customization/android-status-bar'
+import { applyAdvisorFloat } from './modules/customization/android-advisor-float'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
 import { showToast } from './modules/toast'
 import { useRoomStyle } from './modules/customization/useRoomStyle'
@@ -596,6 +597,7 @@ const {
   navMode,
   spaceCustomizerShortcut,
   androidStatusBarHidden,
+  advisorFloatOn,
   sidebarCollapsed,
   setSidebarCollapsed,
   sidebarCollapseMode,
@@ -623,6 +625,11 @@ watch(autoHideDelay, () => { if (!chromeHidden.value) poke() })
 // 安卓系统状态栏：偏好变更即时下发原生；首屏在 onMounted 中再重放一次。
 // 非安卓由 applyAndroidStatusBar 内部直接返回，桌面/Web 零副作用。
 watch(androidStatusBarHidden, (hidden) => { void applyAndroidStatusBar(hidden) })
+
+// 幕僚悬浮球：偏好变更即时下发原生（开且已授权才启服务，关即停）；首屏 onMounted 重放。
+// 用户从系统授权页返回时也会重放，保证「授权后无需再切一次开关」。
+// 非安卓由 applyAdvisorFloat 内部直接返回 null，桌面/Web 零副作用。
+watch(advisorFloatOn, (on) => { void applyAdvisorFloat(on) })
 
 // 沉浸首次提示：第一次进入沉浸（含「启动即沉浸」初始态）时，给一次信息性 toast 告知如何唤出导航。
 // - 排除常驻沉浸（immersiveTimer）：那是用户主动进的专注模式，无需提示。
@@ -976,6 +983,9 @@ onMounted(() => {
 
   // 安卓系统状态栏偏好重放（JS 侧 KV → 原生窗口）；非安卓直接跳过
   void applyAndroidStatusBar(androidStatusBarHidden.value)
+
+  // 幕僚悬浮球偏好重放：冷启动 / 用户从系统授权页返回后，按 KV 决定是否启服务。
+  void applyAdvisorFloat(advisorFloatOn.value)
 
   // 超级自定义 · 统一房间壳层外观初始化（内容内边距写入 :root，全局即时生效）
   applyRoomShellAppearance()

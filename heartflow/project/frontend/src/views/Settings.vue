@@ -954,6 +954,24 @@
         <div
           class="toggle-row"
           role="switch"
+          :aria-checked="advisorFloatOn"
+          tabindex="0"
+          @click="toggleAdvisorFloat"
+          @keydown.enter="toggleAdvisorFloat"
+          @keydown.space.prevent="toggleAdvisorFloat"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">安卓幕僚悬浮球</span>
+            <span class="toggle-desc">默认关闭 · 开启后需授权「显示在其他应用上层」，退出应用仍在桌面常驻，点击可唤回</span>
+          </div>
+          <span class="switch" :class="{ on: advisorFloatOn }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
+
+        <div
+          class="toggle-row"
+          role="switch"
           :aria-checked="immersiveHint"
           tabindex="0"
           @click="toggleImmersiveHint"
@@ -1742,6 +1760,7 @@ const {
   autoHideChrome,
   autoHideDelay,
   androidStatusBarHidden,
+  advisorFloatOn,
   immersiveHint,
   sidebarWidth,
   sidebarGlass,
@@ -1835,6 +1854,7 @@ const {
   sidebarBorderRadiusOptions,
   toggleAutoHide,
   toggleAndroidStatusBar,
+  toggleAdvisorFloat,
   toggleImmersiveHint,
   onAutoHideDelay,
   toggleSidebarBgMode,

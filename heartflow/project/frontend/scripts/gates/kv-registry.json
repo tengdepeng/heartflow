@@ -4429,6 +4429,12 @@
       ]
     },
     {
+      "key": "ui:advisor-float-on",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
       "key": "ui:album-custom-order",
       "files": [
         "src/modules/anchor/anchor-feature-flags.ts"

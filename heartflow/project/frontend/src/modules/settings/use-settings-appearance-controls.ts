@@ -1,4 +1,5 @@
 import type { useAppearance } from '../customization/useAppearance'
+import { applyAdvisorFloat, openAdvisorFloatPermission } from '../customization/android-advisor-float'
 
 type TAppearance = ReturnType<typeof useAppearance>
 
@@ -33,6 +34,17 @@ export function useSettingsAppearanceControls(a: TAppearance) {
   // 安卓系统状态栏：开=隐藏（全屏沉浸），关=恢复；App.vue 的 watch 会即时下发原生
   function toggleAndroidStatusBar() {
     a.setAndroidStatusBarHidden(!a.androidStatusBarHidden.value)
+  }
+
+  // 幕僚悬浮球：关→直接落 KV（App.vue watch 停服务）；开→先问原生权限，
+  // 无权限则先写 KV=true 再拉起系统授权页，用户返回后 App.vue onResume 重放时会真正启服务。
+  // 幂等：重复点不会重复拉起授权页之外的副作用。
+  async function toggleAdvisorFloat() {
+    const next = !a.advisorFloatOn.value
+    a.setAdvisorFloatOn(next)
+    if (!next) return
+    const result = await applyAdvisorFloat(true)
+    if (result?.needPermission) await openAdvisorFloatPermission()
   }
 
   // 沉浸首次提示开关：重新开启时重置「已提示」标记，使用户能再看到一次提示
@@ -127,6 +139,7 @@ export function useSettingsAppearanceControls(a: TAppearance) {
     sidebarBorderRadiusOptions,
     toggleAutoHide,
     toggleAndroidStatusBar,
+    toggleAdvisorFloat,
     toggleImmersiveHint,
     onAutoHideDelay,
     toggleSidebarBgMode,

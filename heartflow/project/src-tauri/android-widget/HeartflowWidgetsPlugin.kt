@@ -43,10 +43,15 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         StatusBarBridge.apply(activity, StatusBarBridge.read(activity))
     }
 
-    /** 从后台回前台时重放，防止系统/其他界面把状态栏显示出来后不自动收回。 */
+    /** 从后台回前台时重放：状态栏状态 + 悬浮球启停（用户从系统授权页返回即刻生效，
+     *  权限被撤销也会立即移除悬浮球，无需再切一次开关）。 */
     override fun onResume() {
         super.onResume()
         StatusBarBridge.apply(activity, StatusBarBridge.read(activity))
+        val wantsFloat = AdvisorFloatBridge.read(activity)
+        val permitted = AdvisorFloatBridge.canDrawOverlay(activity)
+        if (wantsFloat && permitted) AdvisorFloatBridge.start(activity)
+        else AdvisorFloatBridge.stop(activity)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -75,6 +80,49 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         StatusBarBridge.apply(activity, hidden)
         val ret = JSObject()
         ret.put("ok", true)
+        invoke.resolve(ret)
+    }
+
+    // ============================================================
+    // 幕僚悬浮球（Android 系统级悬浮窗）：用户手动授权 + 前台服务保活。
+    // 真源在前端 KV，这里只落原生镜像 + 启停服务；权限未授予时返回 needPermission，
+    // 由前端引导到系统设置页，绝不静默申请或绕过用户授权。
+    // ============================================================
+
+    /** 悬浮球当前状态：enabled（偏好）/ permission（已授权）/ running（服务已在跑） */
+    @Command
+    fun getAdvisorFloatState(invoke: Invoke) {
+        val ret = JSObject()
+        ret.put("enabled", AdvisorFloatBridge.read(activity))
+        ret.put("permission", AdvisorFloatBridge.canDrawOverlay(activity))
+        ret.put("running", AdvisorFloatBridge.read(activity) && AdvisorFloatBridge.canDrawOverlay(activity))
+        invoke.resolve(ret)
+    }
+
+    /** 打开系统「显示在其他应用上层」授权页（仅入口，授权与否由用户决定）。 */
+    @Command
+    fun openAdvisorFloatPermission(invoke: Invoke) {
+        AdvisorFloatBridge.openPermissionSettings(activity)
+        val ret = JSObject()
+        ret.put("ok", true)
+        invoke.resolve(ret)
+    }
+
+    /**
+     * 设置悬浮球开关。on=true 且无权限时返回 needPermission=true、不启服务；
+     * on=false 立即停服务移除悬浮球（零强制）。
+     */
+    @Command
+    fun setAdvisorFloat(invoke: Invoke) {
+        val on = invoke.getArgs().getBoolean("on", false)
+        AdvisorFloatBridge.write(activity, on)
+        val permitted = AdvisorFloatBridge.canDrawOverlay(activity)
+        if (on && permitted) AdvisorFloatBridge.start(activity)
+        else AdvisorFloatBridge.stop(activity)
+        val ret = JSObject()
+        ret.put("ok", true)
+        ret.put("needPermission", on && !permitted)
+        ret.put("running", on && permitted)
         invoke.resolve(ret)
     }
 

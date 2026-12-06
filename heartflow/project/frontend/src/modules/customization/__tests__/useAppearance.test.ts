@@ -124,6 +124,10 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     a.setAutoHideChrome(false)
     expect(a.autoHideChrome.value).toBe(false)
     expect(mockSetKV).toHaveBeenCalledWith('ui:auto-hide-chrome', false)
+    // 幕僚悬浮球：默认关（零行为变化），开关持久化到独立 KV
+    expect(a.advisorFloatOn.value).toBe(false)
+    a.setAdvisorFloatOn(true)
+    expect(mockSetKV).toHaveBeenCalledWith('ui:advisor-float-on', true)
   })
 
   it('initAppearance 幂等重放 alpha（防御性）', async () => {
