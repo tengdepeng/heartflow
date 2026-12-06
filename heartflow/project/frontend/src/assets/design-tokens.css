@@ -555,6 +555,31 @@
   /* 暗底宣纸暖墨（面板底纹用）；浅底档见下方 [data-bg="light"] 翻转 */
   --hf-c-paper: #1d1813;
   --hf-c-paper-rgb: 29, 24, 19;
+
+  /* ---- 设计系统别名层（2026-12-06）----
+     来源：6 个复盘/用量面板与 2 个视图引用了 --color-* / --border-radius-* /
+     --hf-f-xxs，但全站无定义（117 处声明整条失效，颜色回落继承值、圆角消失）。
+     这里只做「语义映射」，不复制色值：深/浅底由目标令牌各自的翻转段负责。
+     语义色文字另走 --hf-text-*，深底用亮色、浅底用加深色，避免白底亮字。 */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-faint);
+  --color-text-success: var(--hf-text-success);
+  --color-text-danger: var(--hf-text-danger);
+  --color-text-warning: var(--hf-text-warning);
+  --color-text-info: var(--hf-text-info);
+  --color-border-secondary: var(--border-color);
+  --color-border-tertiary: var(--border-light);
+  --color-background-secondary: var(--bg-secondary);
+  --color-background-tertiary: var(--bg-elevated);
+  --border-radius-md: var(--hf-r-md);
+  --border-radius-lg: var(--hf-r-lg);
+  --hf-f-xxs: var(--hf-f-xs);
+
+  --hf-text-success: var(--success);
+  --hf-text-danger: var(--danger);
+  --hf-text-warning: var(--warning);
+  --hf-text-info: var(--accent-blue);
 }
 
 /* ---- 中式氛围 · 调色板（超级自定义 · 多配色可切换 · 持久化）----
@@ -987,4 +1012,12 @@ button {
   --hf-ink-warm-196-160-96-rgb: 126, 98, 47;
   --hf-ink-warm-168-160-104-rgb: 110, 104, 63;
   --hf-ink-sand-90-184-160-rgb: 52, 121, 104;
+
+  /* 别名层语义色文字的浅底档：深底原色在浅卡上仅 1.6~2.7:1，
+     这里换同色加深版（对 #faf8f5 实测 5.0/6.2/5.6/7.3:1），
+     :root 深底档不动 ⇒ 默认主题零视觉变化。 */
+  --hf-text-success: #1f7a56;
+  --hf-text-danger: #b42318;
+  --hf-text-warning: #8a5a00;
+  --hf-text-info: #24577a;
 }

@@ -1546,7 +1546,7 @@ const { recentLogs } = useBgRecentLogs(logs, searchQuery, filterType)
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background var(--hf-motion-fast, 160ms) ease, border-color var(--hf-motion-fast, 160ms) ease;
+  transition: background var(--hf-motion-fast, 160ms) var(--hf-ease-base), border-color var(--hf-motion-fast, 160ms) var(--hf-ease-base);
 }
 .bh-hub-btn:hover,
 .bh-hub-btn.is-on {

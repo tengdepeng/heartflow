@@ -749,7 +749,7 @@ const srStats = srCtx.stats
 .sr-fold-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sr-fold-icon { font-size: 15px; line-height: 1; }
 .sr-fold-title { flex: 1; }
-.sr-fold-chev { font-size: var(--hf-f-xs, 12px); color: var(--text-secondary); transition: transform var(--hf-motion-sm, 150ms) ease; }
+.sr-fold-chev { font-size: var(--hf-f-xs, 12px); color: var(--text-secondary); transition: transform var(--hf-motion-sm, 150ms) var(--hf-ease-base); }
 .sr-fold.is-open .sr-fold-chev { transform: rotate(180deg); }
 .sr-fold-body { padding: 0 var(--hf-s-md, 12px) var(--hf-s-md, 12px); }
 /* 折叠态：header 保留，body 由 v-show 隐藏；压低视觉权重但保持可点 */
@@ -778,7 +778,7 @@ const srStats = srCtx.stats
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background 0.16s var(--hf-ease-base), color 0.16s var(--hf-ease-base);
 }
 .sr-zone-chip:hover,
 .sr-zone-mode:hover { background: rgba(var(--sr-accent-rgb), 0.08); color: var(--text-primary); }
@@ -812,7 +812,7 @@ const srStats = srCtx.stats
 .sr-glow {
   position: absolute;
   pointer-events: none;
-  transition: opacity 30s ease;
+  transition: opacity 30s var(--hf-ease-base);
 }
 
 .sr-glow--top {
@@ -848,7 +848,7 @@ const srStats = srCtx.stats
 
 /* 岁时环装饰动画 */
 .sr-ring-decor {
-  animation: sr-ring-rotate 60s linear infinite;
+  animation: sr-ring-rotate 60s var(--hf-ease-linear) infinite;
   transform-origin: 300px 300px;
 }
 @keyframes sr-ring-rotate {
@@ -858,7 +858,7 @@ const srStats = srCtx.stats
 
 /* 星辰闪烁 */
 .sr-star {
-  animation: sr-star-twinkle 3s ease-in-out infinite;
+  animation: sr-star-twinkle 3s var(--hf-ease-in-out) infinite;
 }
 .sr-star--1 { animation-delay: 0s; }
 .sr-star--2 { animation-delay: -0.5s; }
@@ -877,7 +877,7 @@ const srStats = srCtx.stats
 
 /* 春枝微动 */
 .sr-season-branch {
-  animation: sr-branch-sway 8s ease-in-out infinite;
+  animation: sr-branch-sway 8s var(--hf-ease-in-out) infinite;
 }
 .sr-branch--autumn {
   animation-delay: -4s;
@@ -890,7 +890,7 @@ const srStats = srCtx.stats
 
 /* 风雪飘落 */
 .sr-snow {
-  animation: sr-snow-fall 10s linear infinite;
+  animation: sr-snow-fall 10s var(--hf-ease-linear) infinite;
 }
 .sr-snow--1 { animation-delay: 0s; }
 .sr-snow--2 { animation-delay: -2s; }
@@ -905,7 +905,7 @@ const srStats = srCtx.stats
 
 /* 夏萤飞舞 */
 .sr-firefly {
-  animation: sr-firefly-dance 6s ease-in-out infinite;
+  animation: sr-firefly-dance 6s var(--hf-ease-in-out) infinite;
 }
 .sr-firefly--1 { animation-delay: 0s; }
 .sr-firefly--2 { animation-delay: -1.5s; }
@@ -1548,7 +1548,7 @@ section {
 
 /* 时段指示器 — 氛围增强 */
 .sr-season-ring {
-  animation: ring-pulse 6s ease-in-out infinite;
+  animation: ring-pulse 6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes ring-pulse {
@@ -1557,7 +1557,7 @@ section {
 }
 
 .sr-stat-card {
-  animation: card-fade-in 0.6s ease-out both;
+  animation: card-fade-in 0.6s var(--hf-ease-out) both;
 }
 
 .sr-stat-card:nth-child(1) { animation-delay: 0.1s; }
@@ -1570,7 +1570,7 @@ section {
 }
 
 .sr-ritual-card {
-  animation: ritual-card-in 0.4s ease-out both;
+  animation: ritual-card-in 0.4s var(--hf-ease-out) both;
 }
 
 @keyframes ritual-card-in {
@@ -1597,7 +1597,7 @@ section {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.25s var(--hf-ease-base);
 }
 
 .sr-sort-btn:hover {
@@ -1615,7 +1615,7 @@ section {
 .sr-sort-arrow {
   font-size: var(--hf-f-micro);
   opacity: 0.7;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s var(--hf-ease-base);
 }
 
 /* ===== 搜索栏 ===== */
@@ -1634,7 +1634,7 @@ section {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s var(--hf-ease-base), box-shadow 0.25s var(--hf-ease-base);
 }
 
 .sr-search-input:focus {
@@ -1681,7 +1681,7 @@ section {
 .sr-dist-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: width 0.6s var(--hf-ease-spring);
   min-width: 4px;
 }
 
@@ -1712,7 +1712,7 @@ section {
 
 /* ===== 增强仪式卡片悬停效果 ===== */
 .sr-ritual-card {
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.3s var(--hf-ease-spring);
 }
 
 .sr-ritual-card:hover {
@@ -1725,7 +1725,7 @@ section {
 
 /* ===== 节气节点动画 ===== */
 .sr-ring-node {
-  animation: node-fade-in 0.6s ease-out both;
+  animation: node-fade-in 0.6s var(--hf-ease-out) both;
 }
 
 @keyframes node-fade-in {
@@ -1734,7 +1734,7 @@ section {
 }
 
 .sr-ring-node.active .sr-rn-dot {
-  animation: node-pulse 2s ease-in-out infinite;
+  animation: node-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes node-pulse {
@@ -1748,21 +1748,21 @@ section {
 
 /* ===== 仪式卡片过渡 ===== */
 .sr-ritual-cards {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s var(--hf-ease-base);
 }
 
 /* ===== 季节统计区域进场动画 ===== */
 .sr-season-stats-section {
-  animation: card-fade-in 0.6s ease-out 0.15s both;
+  animation: card-fade-in 0.6s var(--hf-ease-out) 0.15s both;
 }
 
 /* ===== 排序/搜索栏进场动画 ===== */
 .sr-sort-bar {
-  animation: card-fade-in 0.4s ease-out 0.1s both;
+  animation: card-fade-in 0.4s var(--hf-ease-out) 0.1s both;
 }
 
 .sr-search-bar {
-  animation: card-fade-in 0.4s ease-out 0.15s both;
+  animation: card-fade-in 0.4s var(--hf-ease-out) 0.15s both;
 }
 
 /* ===== 生命仪礼操作按钮 ===== */
@@ -1784,7 +1784,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
+  transition: all 0.25s var(--hf-ease-base);
   padding: 0;
   line-height: 1;
 }
@@ -1816,7 +1816,7 @@ section {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   z-index: calc(var(--hf-z-toast) - 1);
-  animation: cocoon-overlay-in 0.4s ease-out;
+  animation: cocoon-overlay-in 0.4s var(--hf-ease-out);
 }
 
 @keyframes cocoon-overlay-in {
@@ -1839,18 +1839,18 @@ section {
 
 /* === 光晕动画 === */
 .cocoon-glow.cocooning {
-  animation: glow-pulse 1.5s ease-in-out infinite;
+  animation: glow-pulse 1.5s var(--hf-ease-in-out) infinite;
 }
 
 .cocoon-glow.hatching {
   transition: all 0.3s;
   fill: url(#cocoon-hatch);
-  animation: glow-flash 0.6s ease-in-out 3;
+  animation: glow-flash 0.6s var(--hf-ease-in-out) 3;
 }
 
 .cocoon-glow.emerged {
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.5s var(--hf-ease-base);
 }
 
 @keyframes glow-pulse {
@@ -1869,16 +1869,16 @@ section {
 }
 
 .cocoon-pupa.cocooning {
-  animation: cocoon-breathe 1.5s ease-in-out infinite;
+  animation: cocoon-breathe 1.5s var(--hf-ease-in-out) infinite;
 }
 
 .cocoon-pupa.hatching {
-  animation: cocoon-crack 0.8s ease-in-out forwards;
+  animation: cocoon-crack 0.8s var(--hf-ease-in-out) forwards;
 }
 
 .cocoon-pupa.emerged {
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s var(--hf-ease-base);
 }
 
 @keyframes cocoon-breathe {
@@ -1919,7 +1919,7 @@ section {
 
 .cocoon-butterfly.emerged {
   opacity: 1;
-  animation: butterfly-flyaway 1.2s ease-in-out forwards;
+  animation: butterfly-flyaway 1.2s var(--hf-ease-in-out) forwards;
 }
 
 @keyframes butterfly-flyaway {
@@ -1938,19 +1938,19 @@ section {
 }
 
 .cocoon-butterfly.emerged .butterfly-wing-left {
-  animation: wing-flap-l 0.15s ease-in-out infinite alternate;
+  animation: wing-flap-l 0.15s var(--hf-ease-in-out) infinite alternate;
 }
 
 .cocoon-butterfly.emerged .butterfly-wing-right {
-  animation: wing-flap-r 0.15s ease-in-out infinite alternate;
+  animation: wing-flap-r 0.15s var(--hf-ease-in-out) infinite alternate;
 }
 
 .cocoon-butterfly.emerged .butterfly-wing-hl {
-  animation: wing-flap-l 0.15s ease-in-out 0.03s infinite alternate;
+  animation: wing-flap-l 0.15s var(--hf-ease-in-out) 0.03s infinite alternate;
 }
 
 .cocoon-butterfly.emerged .butterfly-wing-hr {
-  animation: wing-flap-r 0.15s ease-in-out 0.03s infinite alternate;
+  animation: wing-flap-r 0.15s var(--hf-ease-in-out) 0.03s infinite alternate;
 }
 
 @keyframes wing-flap-l {
@@ -1980,7 +1980,7 @@ section {
   color: var(--sr-accent-text);
   letter-spacing: 2px;
   text-shadow: 0 0 20px rgba(var(--sr-accent-rgb), 0.3);
-  animation: cocoon-label-in 0.4s ease-out;
+  animation: cocoon-label-in 0.4s var(--hf-ease-out);
 }
 @keyframes cocoon-label-in {
   from { opacity: 0; transform: translateY(8px); }
@@ -1990,7 +1990,7 @@ section {
 /* 丝线光点 */
 .cocoon-thread-spark {
   fill: rgba(var(--sr-glow-rgb), 0.8);
-  animation: thread-sparkle 1s ease-in-out infinite;
+  animation: thread-sparkle 1s var(--hf-ease-in-out) infinite;
 }
 @keyframes thread-sparkle {
   0%, 100% { opacity: 0.3; }
@@ -2003,11 +2003,11 @@ section {
 }
 .cocoon-sparkles.hatching {
   opacity: 1;
-  animation: sparkles-burst 0.8s ease-out forwards;
+  animation: sparkles-burst 0.8s var(--hf-ease-out) forwards;
 }
 .cocoon-sparkles.emerged {
   opacity: 1;
-  animation: sparkles-fade 1s ease-out forwards;
+  animation: sparkles-fade 1s var(--hf-ease-out) forwards;
 }
 @keyframes sparkles-burst {
   0% { opacity: 0; transform: scale(0.3); }
@@ -2021,7 +2021,7 @@ section {
 
 .sparkle {
   fill: rgba(var(--sr-glow-rgb), 0.9);
-  animation: sparkle-twinkle 0.8s ease-in-out infinite;
+  animation: sparkle-twinkle 0.8s var(--hf-ease-in-out) infinite;
 }
 .sparkle--1 { animation-delay: 0s; }
 .sparkle--2 { animation-delay: -0.1s; }

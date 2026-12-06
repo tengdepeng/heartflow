@@ -309,7 +309,7 @@ function clearCustom() {
 }
 
 .glow-particle {
-  animation: float 3s ease-in-out infinite;
+  animation: float 3s var(--hf-ease-in-out) infinite;
 }
 .glow-particle:nth-child(2) { animation-delay: 0.5s; }
 .glow-particle:nth-child(3) { animation-delay: 1s; }
@@ -332,7 +332,7 @@ function clearCustom() {
 .intensity-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.6s ease;
+  transition: width 0.6s var(--hf-ease-base);
 }
 
 .intensity-label {
@@ -419,7 +419,7 @@ function clearCustom() {
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.18s var(--hf-ease-base);
 }
 .custom-cell:hover {
   background: rgba(255, 255, 255, 0.08);
@@ -445,7 +445,7 @@ function clearCustom() {
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.18s var(--hf-ease-base);
 }
 .custom-btn:hover {
   background: rgba(255, 255, 255, 0.16);
@@ -502,10 +502,10 @@ function clearCustom() {
 
 /* 弹窗动画 */
 .modal-enter-active {
-  transition: all 0.3s ease-out;
+  transition: all 0.3s var(--hf-ease-out);
 }
 .modal-leave-active {
-  transition: all 0.2s ease-in;
+  transition: all 0.2s var(--hf-ease-in);
 }
 .modal-enter-from {
   opacity: 0;

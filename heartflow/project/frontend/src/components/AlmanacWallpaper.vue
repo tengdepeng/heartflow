@@ -257,7 +257,7 @@ async function toggleFullscreen() {
               linear-gradient(165deg, #2a2d3a 0%, #191b26 55%, #11131b 100%);
 }
 .wpp-sky { position: absolute; inset: 0; pointer-events: none; }
-.wpp-drop { position: absolute; top: -12%; width: 1px; height: 46px; background: linear-gradient(to bottom, transparent, rgba(210, 225, 245, 0.28)); animation: wpaper-fall 11s linear infinite; }
+.wpp-drop { position: absolute; top: -12%; width: 1px; height: 46px; background: linear-gradient(to bottom, transparent, rgba(210, 225, 245, 0.28)); animation: wpaper-fall 11s var(--hf-ease-linear) infinite; }
 @keyframes wpaper-fall { 0% { transform: translateY(-10%); opacity: 0; } 20% { opacity: 0.7; } 100% { transform: translateY(2400%); opacity: 0; } }
 .wpp-screen.wp-bg--clear .wpp-drop, .wpp-screen.wp-bg--partly-cloudy .wpp-drop { display: none; }
 

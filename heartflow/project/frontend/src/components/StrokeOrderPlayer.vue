@@ -185,7 +185,7 @@ defineExpose({ playing, activeIndex, start, pause, replay })
 /* 中线揭示动画：stroke-dashoffset 1→0，时长由行内 style 控制 */
 .sop-reveal {
   transition-property: stroke-dashoffset;
-  transition-timing-function: linear;
+  transition-timing-function: var(--hf-ease-linear);
 }
 .sop-bar {
   display: flex;

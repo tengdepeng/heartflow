@@ -255,7 +255,7 @@ function maskComments(s) {
 }
 /** 去掉 var(--hf-*) 引用（令牌名里含 'ease' 字样，须先剥离再匹配关键字） */
 function stripVarRefs(s) {
-  return s.replace(/var\(\s*--[a-zA-Z0-9_-]+\s*\)/g, ' ')
+  return s.replace(/var\(\s*--[a-zA-Z0-9_-]+(?:\s*,[^()]*)?\)/g, ' ')
 }
 
 // ---- 检查 E：裸颜色（hex / rgba 字面量）→ 提示级 ----
@@ -346,7 +346,7 @@ for (const file of files) {
     // 覆盖全部自定义属性（不止 --hf-*）：--green/--yellow/--red/--accent2/
     // --text-medium-rgb/--bg-input 等历史遗留名同样会静默失效。
     // 已核实：全站无动态变量名（setProperty 均为静态名+动态值），无误伤风险。
-    for (const m of line.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*\)/g)) {
+    for (const m of (maskedLines[i] || '').matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*\)/g)) {
       const name = m[1]
       if (HF_ANY_DEFS.has(name)) continue
       violations.push({
@@ -361,7 +361,7 @@ for (const file of files) {
     // ---- 检查 A2：--hf-* 契约令牌全局层缺失（警告级） ----
     // --hf-* 是设计系统契约令牌，理应全局可解析；仅局部 shim 覆盖时告警。
     // 其余令牌（组件局部自定义属性）不要求全局定义，不在此列。
-    for (const m of line.matchAll(/var\(\s*(--hf-[a-zA-Z0-9_-]+)\s*\)/g)) {
+    for (const m of (maskedLines[i] || '').matchAll(/var\(\s*(--hf-[a-zA-Z0-9_-]+)\s*\)/g)) {
       const name = m[1]
       if (HF_GLOBAL_DEFS.has(name)) continue
       warnings.push({

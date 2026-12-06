@@ -321,7 +321,7 @@ onUnmounted(() => {
   top: -6px;
   color: var(--hf-primary);
   font-size: var(--hf-f-lg);
-  animation: pf-pop var(--pf-celebrate-ms) ease-out 1;
+  animation: pf-pop var(--pf-celebrate-ms) var(--hf-ease-out) 1;
   pointer-events: none;
 }
 

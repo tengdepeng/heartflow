@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-primary, #e9e0d0);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s var(--hf-ease-base), background 0.2s var(--hf-ease-base);
 }
 .anp-btn:hover:not(:disabled) {
   border-color: rgba(212, 165, 116, 0.35);
@@ -406,7 +406,7 @@ onBeforeUnmount(() => {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s var(--hf-ease-base);
 }
 .anp-card:hover {
   border-color: rgba(212, 165, 116, 0.28);
@@ -472,7 +472,7 @@ onBeforeUnmount(() => {
 
 .anp-fade-enter-active,
 .anp-fade-leave-active {
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s var(--hf-ease-base);
 }
 .anp-fade-enter-from,
 .anp-fade-leave-to {

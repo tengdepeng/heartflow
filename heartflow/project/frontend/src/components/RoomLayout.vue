@@ -562,7 +562,7 @@ function completeQuickStart() {
   letter-spacing: 0.5px;
   margin-top: 8px;
   margin-bottom: 4px;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s var(--hf-ease-base);
 }
 
 .ritual-badge-emoji {

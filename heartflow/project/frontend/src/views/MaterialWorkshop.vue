@@ -2045,7 +2045,7 @@ function doAbsorbAllHandwritten() {
   cursor: pointer;
   border: 1px solid rgba(184, 160, 128, 0.15);
   background: var(--mw-surface, rgba(255, 255, 255, 0.04));
-  transition: all 0.18s ease;
+  transition: all 0.18s var(--hf-ease-base);
 }
 
 .tpl-card:hover {
@@ -2346,14 +2346,14 @@ function doAbsorbAllHandwritten() {
 
 /* ---- transition ---- */
 .fade-enter-active, .fade-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s var(--hf-ease-base), transform 0.2s var(--hf-ease-base);
 }
 .fade-enter-from, .fade-leave-to {
   opacity: 0;
   transform: translateY(-8px);
 }
 .slide-enter-active, .slide-leave-active {
-  transition: max-height 0.25s ease, opacity 0.2s ease;
+  transition: max-height 0.25s var(--hf-ease-base), opacity 0.2s var(--hf-ease-base);
   overflow: hidden;
 }
 .slide-enter-from, .slide-leave-to {
