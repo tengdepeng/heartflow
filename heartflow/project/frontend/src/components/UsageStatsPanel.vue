@@ -23,6 +23,33 @@
 
     <!-- 已授权：当日时长排行（本地私有） -->
     <div v-else class="us-on">
+      <!-- 7 日滚动趋势：默认关，开启后本地累积每日总分钟；只呈现不评判 -->
+      <div v-if="trendOn" class="us-trend" data-testid="us-trend">
+        <div class="us-trend-head">
+          <span class="us-trend-label">7 日日均</span>
+          <template v-if="trend.enough">
+            <b class="us-trend-avg">{{ trend.avg7.toFixed(0) }}′</b>
+            <span
+              v-if="trend.deltaPct !== null"
+              class="us-trend-delta"
+              :class="trend.deltaPct > 0 ? 'us-trend-delta--up' : trend.deltaPct < 0 ? 'us-trend-delta--down' : ''"
+            >{{ trend.deltaPct > 0 ? '↑' : trend.deltaPct < 0 ? '↓' : '→' }} {{ Math.abs(trend.deltaPct).toFixed(0) }}% 较前 7 日</span>
+            <span v-else class="us-trend-hint">首周数据 · 暂无环比</span>
+          </template>
+          <span v-else class="us-trend-hint">累积中 · 满 1 天后显示日均</span>
+        </div>
+        <div class="us-trend-bars" aria-hidden="true">
+          <span
+            v-for="day in trendDays"
+            :key="day.date"
+            class="us-trend-bar"
+            :class="{ 'us-trend-bar--has': day.value > 0 }"
+            :style="{ height: barHeight(day.value) }"
+            :title="day.date"
+          />
+        </div>
+      </div>
+
       <div class="us-summary">
         <span>今日已记录 <b>{{ totalMinutes.toFixed(0) }}</b> 分钟 · {{ items.length }} 个应用</span>
         <button class="us-btn us-btn--ghost us-btn--sm" data-testid="us-refresh" @click="load">刷新</button>
@@ -36,6 +63,16 @@
         </li>
       </ul>
       <p v-else class="us-empty" data-testid="us-empty">今日暂无使用记录（系统刚授权时可能需等一会）。</p>
+
+      <div class="us-trend-toggle">
+        <button
+          class="us-btn us-btn--ghost us-btn--sm"
+          data-testid="us-trend-toggle"
+          :aria-pressed="trendOn ? 'true' : 'false'"
+          @click="onToggleTrend"
+        >{{ trendOn ? '关闭 7 日趋势' : '开启 7 日趋势' }}</button>
+        <span class="us-trend-toggle-hint">仅本机累积每日总分钟，不含应用明细</span>
+      </div>
 
       <p class="us-note">来源：Android 使用情况访问权（系统级）。数据仅存本机，Heartflow 不联网、不上报。</p>
       <button class="us-btn us-btn--ghost" data-testid="us-disable" @click="onDisable">关闭并停止读取</button>
@@ -52,6 +89,13 @@ import {
   readUsageStats,
   toUsageChartItems,
 } from '../modules/customization/android-usage-stats'
+import {
+  useUsageHistory,
+  computeUsageTrend,
+} from '../modules/customization/usage-history'
+import { dateKeysOf } from '../modules/wellness/wellness-trends'
+
+const { enabled: trendOn, days: trendDaysRaw, setEnabled: setTrendOn, recordToday } = useUsageHistory()
 
 const enabled = ref(false)
 const permission = ref(false)
@@ -65,6 +109,21 @@ function barWidth(v: number): string {
   return `${Math.max(2, Math.round((v / maxMinutes.value) * 100))}%`
 }
 
+// ---- 7 日趋势（本地日键，纯呈现） ----
+function todayKey(): string {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+const trend = computed(() => computeUsageTrend(trendDaysRaw.value, todayKey()))
+const trendDays = computed(() => {
+  const map = trendDaysRaw.value
+  return dateKeysOf(7, todayKey()).map((date) => ({ date, value: map[date] ?? 0 }))
+})
+const trendMax = computed(() => Math.max(1, ...trendDays.value.map((d) => d.value)))
+function barHeight(v: number): string {
+  return `${v > 0 ? Math.max(10, Math.round((v / trendMax.value) * 100)) : 4}%`
+}
+
 async function refreshState() {
   const s = await getUsageStatsState()
   enabled.value = !!s?.enabled
@@ -76,6 +135,8 @@ async function load() {
   if (!enabled.value || !permission.value) return
   const data = await readUsageStats()
   rawItems.value = data?.items ?? []
+  // 趋势开启时累积当日总分钟（关闭态 recordToday 内部直接忽略，零落盘）
+  recordToday(totalMinutes.value, todayKey())
 }
 
 async function onEnable() {
@@ -97,11 +158,21 @@ async function onOpenPermission() {
   await load()
 }
 
+async function onToggleTrend() {
+  const next = !trendOn.value
+  setTrendOn(next)
+  // 开启当下立即落一次今日快照（若已授权且有数据），避免用户等刷新
+  if (next && enabled.value && permission.value) {
+    recordToday(totalMinutes.value, todayKey())
+  }
+}
+
 async function onDisable() {
   await setUsageStats(false)
   enabled.value = false
   permission.value = false
   rawItems.value = []
+  // 趋势历史保留（用户数据不因关闭用机读取而被删），仅停止累积
 }
 
 // 包名→中文名映射由外部可选注入（桌面/WebView 若无 PackageManager 则回退短包名）
@@ -198,4 +269,50 @@ onMounted(load)
   text-align: right;
 }
 .us-empty { font-size: var(--hf-f-xs); opacity: 0.7; }
+
+/* ---- 7 日趋势（只读呈现，不评判） ---- */
+.us-trend {
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  border: 1px solid var(--hf-overlay-white-10);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+.us-trend-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+}
+.us-trend-label { color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.66)); }
+.us-trend-avg { color: var(--accent-text, var(--accent)); font-size: var(--hf-f-sm); }
+.us-trend-delta { color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.66)); }
+.us-trend-delta--up { color: var(--accent-text, var(--accent)); }
+.us-trend-hint { color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6)); opacity: 0.8; }
+.us-trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 32px;
+  margin-top: var(--hf-s-xs);
+}
+.us-trend-bar {
+  flex: 1;
+  min-width: 4px;
+  border-radius: 2px 2px 0 0;
+  background: rgba(var(--text-primary-rgb), 0.08);
+}
+.us-trend-bar--has { background: rgba(var(--accent-rgb), 0.55); }
+.us-trend-toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs) var(--hf-s-sm);
+  margin: var(--hf-s-sm) 0;
+}
+.us-trend-toggle-hint {
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
+}
 </style>

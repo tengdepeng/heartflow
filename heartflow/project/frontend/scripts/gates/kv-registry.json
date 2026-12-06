@@ -4101,6 +4101,12 @@
       ]
     },
     {
+      "key": "hf:usage-history-daily",
+      "files": [
+        "src/modules/customization/usage-history.ts"
+      ]
+    },
+    {
       "key": "hf:user_profile",
       "files": [
         "src/modules/safety/privacy-dashboard.ts"
@@ -4851,6 +4857,12 @@
       "key": "ui:tile-lite-mode",
       "files": [
         "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:usage-trends-on",
+      "files": [
+        "src/modules/customization/usage-history.ts"
       ]
     },
     {
@@ -5910,6 +5922,14 @@
     {
       "file": "src/modules/customization/useAppearance.ts",
       "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/usage-history.ts",
+      "expr": "USAGE_TREND_ON_KEY"
+    },
+    {
+      "file": "src/modules/customization/usage-history.ts",
+      "expr": "USAGE_HISTORY_KEY"
     },
     {
       "file": "src/modules/customization/useRoomPalette.ts",
