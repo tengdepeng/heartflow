@@ -436,6 +436,12 @@
       ]
     },
     {
+      "key": "hf:anchor:photo_wallpaper",
+      "files": [
+        "src/modules/anchor/photo-wallpaper.ts"
+      ]
+    },
+    {
       "key": "hf:anchor:photo_year_review",
       "files": [
         "src/modules/anchor/photo-year-review-store.ts"

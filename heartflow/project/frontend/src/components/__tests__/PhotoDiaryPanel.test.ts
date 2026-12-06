@@ -177,6 +177,32 @@ describe('PhotoDiaryPanel P1', () => {
     expect(wrapper.find('.pd-viewer-img').attributes('src')).toBe(B)
   })
 
+  it('I1 查看器可把当前照片设为启动空间壁纸，取消后恢复默认背景', async () => {
+    const A = 'data:image/png;base64,AAA'
+    const B = 'data:image/png;base64,BBB'
+    const wrapper = await mountPanel({
+      'hf:anchor:photo_diary': [entry({ images: [A, B] })],
+    })
+    await wrapper.findAll('.pd-img')[0].trigger('click')
+    await wrapper.find('[data-test="pd-wallpaper-set"]').trigger('click')
+    expect(wrapper.find('[data-test="pd-wallpaper-status"]').text()).toContain('已设为启动空间壁纸')
+
+    await flushPanelDiary()
+    let saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
+    expect(saved.kvStore['hf:anchor:photo_wallpaper']).toMatchObject({
+      enabled: true, image: A, date: '2026-08-20',
+    })
+    expect(saved.kvStore['launcher:space']).toMatchObject({
+      backgroundKind: 'image', backgroundSource: A,
+    })
+
+    await wrapper.find('[data-test="pd-wallpaper-clear"]').trigger('click')
+    await flushPanelDiary()
+    saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
+    expect(saved.kvStore['hf:anchor:photo_wallpaper'].enabled).toBe(false)
+    expect(saved.kvStore['launcher:space'].backgroundKind).toBe('none')
+  })
+
   it('全屏内写单图说明并持久化到 captions 下标位', async () => {
     const wrapper = await mountPanel({
       'hf:anchor:photo_diary': [entry({ images: [A, B] })],

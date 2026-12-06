@@ -732,6 +732,9 @@
           <button class="pd-btn" :disabled="viewer.index >= viewerEntry.images.length - 1" @click="shift(1)">后移</button>
           <button class="pd-btn" data-test="pd-edit-open" @click.stop="openEditor(viewer.date, viewer.index)">✎ 编辑</button>
           <button class="pd-btn" data-test="pd-export-single" @click.stop="onExportSingle(viewer.date, viewer.index)">⬇ 导出此张</button>
+          <button class="pd-btn" data-test="pd-wallpaper-set" @click.stop="applyCurrentAsWallpaper">🖼 设为壁纸</button>
+          <button v-if="wallpaperActive" class="pd-btn" data-test="pd-wallpaper-clear" @click.stop="clearWallpaper">取消壁纸</button>
+          <span v-if="wallpaperStatus" class="pd-viewer-link-count" data-test="pd-wallpaper-status">{{ wallpaperStatus }}</span>
           <button class="pd-btn" data-test="pd-detail-open" @click.stop="viewerDetailOpen = true">ⓘ 详情</button>
           <button
             class="pd-btn"
@@ -865,6 +868,12 @@ import { usePhotoDiaryViewerOps } from '../modules/anchor/use-photo-diary-viewer
 import { usePhotoDiaryEntryCaption } from '../modules/anchor/use-photo-diary-entry-caption'
 import { usePhotoDiaryCaptureIntent } from '../modules/anchor/use-photo-diary-capture-intent'
 import { usePhotoDiaryLists } from '../modules/anchor/use-photo-diary-lists'
+import {
+  clearPhotoWallpaper,
+  loadPhotoWallpaper,
+  setPhotoWallpaper,
+} from '../modules/anchor/photo-wallpaper'
+import { useLauncherSpace } from '../modules/launcher/spaceTheme'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
 import PhotoEditToolbar from './PhotoEditToolbar.vue'
@@ -1224,6 +1233,33 @@ const {
 } = usePhotoDiaryCalendar({ diary, openViewer: (d, i) => openViewer(d, i) })
 
 const viewerEntry = computed(() => (viewer.open ? diary.getByDate(viewer.date) : undefined))
+
+// ---- I1 · 照片设为壁纸：显式点击才写 KV，取消即恢复 launcher 背景 ----
+const launcherSpace = useLauncherSpace()
+const wallpaperActive = ref(loadPhotoWallpaper().enabled)
+const wallpaperStatus = ref('')
+
+function applyCurrentAsWallpaper(): void {
+  const entry = viewerEntry.value
+  if (!entry) return
+  const image = entry.images[viewer.index]
+  if (!image) return
+  const saved = setPhotoWallpaper(image, entry.date)
+  if (!saved) {
+    wallpaperStatus.value = '此图格式不支持设为壁纸，未写入任何数据。'
+    return
+  }
+  launcherSpace.setBackground('image', image)
+  wallpaperActive.value = true
+  wallpaperStatus.value = `已设为启动空间壁纸（${saved.date || '未标日期'}）`
+}
+
+function clearWallpaper(): void {
+  clearPhotoWallpaper()
+  launcherSpace.setBackground('none', null)
+  wallpaperActive.value = false
+  wallpaperStatus.value = '已取消壁纸，恢复默认背景。'
+}
 
 // 卸载兜底：录音进行中离开组件时，计时器本会一直跑到页面关闭。
 // 录音函数自身在 stopRecTimer 之外（用户主动停止）已覆盖，此处只补组件级清理。
