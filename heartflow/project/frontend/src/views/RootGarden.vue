@@ -18,10 +18,11 @@
     <RoomLayout v-else
       title="根脉之庭"
       kicker="追溯「我为什么会变成今天这个样子」"
+      content-first
       data-enter
     >
       <template #meta>
-      <div class="overview-cards">
+      <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
         <div class="overview-card">
           <span class="overview-num">{{ roots.length }}</span>
           <span class="overview-label">总记录</span>
@@ -34,6 +35,7 @@
           <span class="overview-num">{{ roots.filter(r => r.layer === 'branch').length }}</span>
           <span class="overview-label">枝桠</span>
         </div>
+        <span v-if="!hasAnyStats" class="overview-empty">尚无溯源记录 · 从下方写一条开始</span>
       </div>
       </template>
 
@@ -41,7 +43,7 @@
     <DailyAlmanacChip margin="0 auto" />
 
     <!-- 统计概览 -->
-    <div data-enter class="stats-row">
+    <div data-enter class="stats-row" :class="{ 'stats-row--empty': !hasAnyStats }">
       <div class="stat-item"><span class="stat-num">{{ roots.length }}</span><span class="stat-label">总记录</span></div>
       <div class="stat-item"><span class="stat-num">{{ roots.filter(r=>r.layer==='soil').length }}</span><span class="stat-label">根系</span></div>
       <div class="stat-item"><span class="stat-num">{{ roots.filter(r=>r.layer==='era').length }}</span><span class="stat-label">树干</span></div>
@@ -350,6 +352,8 @@ watch(() => route.query?.view, (v) => {
 })
 const rootGarden = useRootGarden()
 const roots = rootGarden.items
+// 手机端把 0 值卡降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => roots.value.length > 0)
 
 const form = reactive({ layer: 'soil' as 'soil' | 'era' | 'branch', text: '', era: '', detail: '' })
 
@@ -622,6 +626,8 @@ header {
   font-weight: var(--hf-fw-semibold);
   color: var(--accent-text);
 }
+.overview-empty { display: none; }
+
 .overview-label {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
@@ -1011,6 +1017,16 @@ header {
 @media (max-width: 639px) {
   .root { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
   .overview-cards { flex-direction: column; }
+  .overview-cards--empty .overview-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+  /* 0 值时重复统计行与引导文案矛盾，手机端一并隐藏（桌面保留原始数据） */
+  .stats-row--empty { display: none; }
   .tree-section h3 { font-size: var(--hf-f-xs); }
 }
 

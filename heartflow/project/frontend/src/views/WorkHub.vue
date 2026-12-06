@@ -20,6 +20,7 @@
       title="工作中心"
       kicker="把工作痕迹也放回自己这里"
       align="center"
+      content-first
       data-enter
     >
       <!-- 自动化工坊（隐藏房间父房内链） -->
@@ -28,7 +29,7 @@
       </template>
 
     <!-- 概览卡片 -->
-    <div class="overview-cards">
+    <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
       <div class="overview-card">
         <span class="overview-num">{{ marks.length }}</span>
         <span class="overview-label">工痕</span>
@@ -41,10 +42,11 @@
         <span class="overview-num">{{ skills.length }}</span>
         <span class="overview-label">技能</span>
       </div>
+      <span v-if="!hasAnyStats" class="overview-empty">尚无工作记录 · 从下方记一笔开始</span>
     </div>
 
     <!-- 统计概览行 -->
-    <div class="stats-bar">
+    <div class="stats-bar" :class="{ 'stats-bar--empty': !hasAnyStats }">
       <div class="stat-item">
         <span class="stat-num">{{ marks.length }}</span>
         <span class="stat-label">工痕</span>
@@ -64,7 +66,7 @@
     </div>
 
     <!-- 摸鱼计算机 · 下班倒计时（INCR-489） -->
-    <SlackingPanel />
+    <SlackingPanel class="wh-slack" />
 
     <div class="tabs">
       <button v-for="t in tabs" :key="t.key" :class="['tab',{active:tab===t.key}]" @click="tab=t.key">{{t.icon}} {{t.label}}</button>
@@ -403,6 +405,10 @@ const {
   skills, skillForm, levelGroups, addSkill, removeSkill,
   breakForm, breakTypeGroups, addBreak, removeBreak,
 } = useWorkHubCrud(wh)
+// 手机端把 0 值卡降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() =>
+  marks.value.length > 0 || values.value.length > 0 || skills.value.length > 0,
+)
 </script>
 
 
@@ -458,6 +464,7 @@ const {
   color: var(--text-medium);
   margin-top: var(--hf-s-xxs);
 }
+.overview-empty { display: none; }
 
 /* ---- 统计概览行 ---- */
 .stats-bar {
@@ -767,6 +774,18 @@ section h3 {
 @media (max-width: 639px) {
   .wh { padding: 0 0 var(--hf-s-5xl); }
   .overview-cards { flex-direction: column; gap: var(--hf-s-xs); }
+  .overview-cards--empty .overview-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+  /* 0 值时重复统计行与引导文案矛盾，手机端一并隐藏（桌面保留原始数据） */
+  .stats-bar--empty { display: none; }
+  /* 手机端把核心行动（摸鱼计算机）提到所有统计卡之前，首屏即可见 */
+  .wh :deep(.wh-slack) { order: -1; }
   .tab { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-sm); }
   .add-row { flex-direction: column; }
   .add-row .wh-btn { width: 100%; }
