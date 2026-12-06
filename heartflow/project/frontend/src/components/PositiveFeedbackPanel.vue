@@ -81,6 +81,7 @@
 import { onUnmounted, ref } from 'vue'
 import { useAppearance, type RewardContract } from '../modules/customization/useAppearance'
 import { showToast } from '../modules/toast'
+import { buildCompletionCopy } from '../modules/customization/positive-feedback-copy'
 
 // Settings.vue 侧已用 v-if="positiveFeedbackEnabled" 门控挂载；此处再做一层
 // 守卫，确保即使被误挂载，关闭时也无 DOM / timer / CSS 副作用。
@@ -167,7 +168,11 @@ function completeContract(c: RewardContract): void {
 
   // 信息性文案：只陈述用户自己的完成次数与自定奖励；
   // 不编造连续天数、不做社交比较、不制造「即将失去」焦虑。
-  showToast(`你已完成第 ${completions} 次「${c.taskLabel}」· 记得兑现奖励：${c.rewardText}`, 'info')
+  showToast(buildCompletionCopy({
+    action: c.taskLabel,
+    completions,
+    reward: c.rewardText,
+  }), 'info')
 }
 
 onUnmounted(() => {
