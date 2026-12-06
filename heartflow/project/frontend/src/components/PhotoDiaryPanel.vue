@@ -735,6 +735,10 @@
           <button class="pd-btn" data-test="pd-wallpaper-set" @click.stop="applyCurrentAsWallpaper">🖼 设为壁纸</button>
           <button v-if="wallpaperActive" class="pd-btn" data-test="pd-wallpaper-clear" @click.stop="clearWallpaper">取消壁纸</button>
           <span v-if="wallpaperStatus" class="pd-viewer-link-count" data-test="pd-wallpaper-status">{{ wallpaperStatus }}</span>
+          <button class="pd-btn" data-test="pd-share-card" :disabled="cardBusy" @click.stop="onShareCard">
+            {{ cardBusy ? '生成中…' : '🖼 生成分享卡' }}
+          </button>
+          <span v-if="cardStatus" class="pd-viewer-link-count" data-test="pd-card-status">{{ cardStatus }}</span>
           <button class="pd-btn" data-test="pd-detail-open" @click.stop="viewerDetailOpen = true">ⓘ 详情</button>
           <button
             class="pd-btn"
@@ -874,6 +878,7 @@ import {
   setPhotoWallpaper,
 } from '../modules/anchor/photo-wallpaper'
 import { useLauncherSpace } from '../modules/launcher/spaceTheme'
+import { renderPhotoShareCard } from '../modules/anchor/photo-share-card-canvas'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
 import PhotoEditToolbar from './PhotoEditToolbar.vue'
@@ -1259,6 +1264,38 @@ function clearWallpaper(): void {
   launcherSpace.setBackground('none', null)
   wallpaperActive.value = false
   wallpaperStatus.value = '已取消壁纸，恢复默认背景。'
+}
+
+// ---- F4 · 本地分享卡：只生成 PNG 供用户自行发送，零上传、零渠道 ---
+const cardBusy = ref(false)
+const cardStatus = ref('')
+
+async function onShareCard(): Promise<void> {
+  if (cardBusy.value) return
+  const entry = viewerEntry.value
+  if (!entry) return
+  const image = entry.images[viewer.index]
+  if (!image) return
+  cardBusy.value = true
+  cardStatus.value = ''
+  try {
+    const dataUrl = await renderPhotoShareCard({
+      image,
+      date: entry.date,
+      caption: entry.captions?.[viewer.index] ?? '',
+    })
+    const a = document.createElement('a')
+    a.href = dataUrl
+    a.download = `heartflow-share-card-${entry.date}.png`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    cardStatus.value = '分享卡已在本机生成并下载，未上传。'
+  } catch (e) {
+    cardStatus.value = e instanceof Error ? e.message : '分享卡生成失败，未写入任何数据。'
+  } finally {
+    cardBusy.value = false
+  }
 }
 
 // 卸载兜底：录音进行中离开组件时，计时器本会一直跑到页面关闭。
