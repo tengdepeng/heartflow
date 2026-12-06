@@ -7,6 +7,17 @@ import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { ref } from 'vue'
 
+// RoomLayout 依赖 useRoute；测试环境无 router provider，补最小桩。
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual<typeof import('vue-router')>('vue-router')
+  return {
+    ...actual,
+    useRoute: () => ({ query: {}, params: {}, path: '/constitution-editor' }),
+    useRouter: () => ({ push: vi.fn() }),
+    RouterLink: { template: '<a><slot /></a>' },
+  }
+})
+
 // ============================================================
 // 测试数据工厂
 // ============================================================
@@ -97,6 +108,24 @@ describe('ConstitutionEditor 宪法编辑器视图', () => {
     // ⚠️ 页头已统一到 RoomLayout → RoomHeader，标题类名统一为 .rh-title（旧 .ce-title 已不存在）
     expect(wrapper.find('.rh-title').text()).toBe('宪法编辑器')
     expect(wrapper.text()).toContain('修改弹性宪法（第3-52条）')
+  })
+
+  it('文学名默认隐藏，开启后按开关显示且不改运行时标题', async () => {
+    const titles = await import('../../modules/constitution/literary-titles')
+    titles.setLiteraryTitlesVisible(false)
+    const rules = createMockMutableRules(2)
+    rules[0].literaryTitle = '无脸人陪伴'
+    mockConstitution.mutableRules.value = rules
+
+    const wrapper = await createWrapper()
+    expect(wrapper.find('.article-literary-title').exists()).toBe(false)
+    expect(wrapper.text()).toContain('第3条')
+
+    await wrapper.find('[data-test="literary-titles-toggle"]').trigger('click')
+    expect(wrapper.text()).toContain('「无脸人陪伴」')
+    expect(titles.areLiteraryTitlesVisible()).toBe(true)
+
+    titles.setLiteraryTitlesVisible(false)
   })
 
   // ------------------------------------------------------------------

@@ -47,6 +47,13 @@
         </div>
         <div class="section-header-actions">
           <button
+            class="stylus-btn stylus-btn-secondary"
+            type="button"
+            data-test="literary-titles-toggle"
+            :aria-pressed="literaryTitlesVisible"
+            @click="toggleLiteraryTitles"
+          >{{ literaryTitlesVisible ? '隐藏文学名' : '显示文学名' }}</button>
+          <button
             class="stylus-btn stylus-btn-primary"
             :disabled="saving"
             @click="handleSave"
@@ -72,6 +79,9 @@
             <label class="article-title-label" :for="`article-${article.id}`">
               {{ article.title }}
             </label>
+            <span v-if="literaryTitlesVisible && article.literaryTitle" class="article-literary-title">
+              「{{ article.literaryTitle }}」
+            </span>
             <span
               class="runtime-badge"
               :class="article.runtimeActive ? 'is-active' : 'is-declarative'"
@@ -141,6 +151,7 @@ import { showToast } from '../modules/toast'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useConstitutionStore } from '../stores/constitution'
 import { ruleHasRuntimeEffect } from '../engine/constitution-effects'
+import { areLiteraryTitlesVisible, setLiteraryTitlesVisible } from '../modules/constitution/literary-titles'
 import ClauseEditorPanel from '../components/ClauseEditorPanel.vue'
 import DesignTokenPanel from '../components/DesignTokenPanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -149,6 +160,12 @@ import EmptyState from '../components/EmptyState.vue'
 const { entranceRef, entranceClass } = useViewEntrance()
 const store = useConstitutionStore()
 const { immutableRules, mutableRules } = storeToRefs(store)
+const literaryTitlesVisible = ref(areLiteraryTitlesVisible())
+
+function toggleLiteraryTitles(): void {
+  literaryTitlesVisible.value = !literaryTitlesVisible.value
+  setLiteraryTitlesVisible(literaryTitlesVisible.value)
+}
 
 // ============================================================
 // 可编辑规则描述（本地副本，用于 textarea 双向绑定）
@@ -190,6 +207,7 @@ const editableArticles = computed(() =>
       id: rule.articleNumber ?? 0,
       ruleId: rule.id,
       title: rule.title,
+      literaryTitle: rule.literaryTitle,
       description: editedDescriptions.value[rule.articleNumber !== undefined ? String(rule.articleNumber) : rule.id] ?? rule.description,
       // 宪法之实：该条款是否接回运行时（效果目标被 complianceOverride / CSS 变量真实消费）。
       // false 表示「声明式」——开关当前不改变产品行为，避免用户误以为所有开关都生效。
@@ -446,6 +464,13 @@ async function handleSave() {
   cursor: default;
 }
 
+.article-literary-title {
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text);
+  font-family: var(--font-heading-zh);
+  white-space: nowrap;
+}
+
 /* ---- 运行时生效徽标 ---- */
 .runtime-badge {
   margin-left: auto;
@@ -571,6 +596,11 @@ async function handleSave() {
   background: rgba(var(--accent-rgb), 0.2);
   color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.stylus-btn-secondary {
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
 }
 
 .stylus-icon {

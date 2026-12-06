@@ -9,6 +9,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import type { ImmutableRule, MutableRule, Constitution } from '../types'
 import { storage } from '../engine/storage'
+import { literaryTitleOf } from '../modules/constitution/literary-titles'
 
 // ---- 宪法前 2 条 · 不可变核心（蓝图原始表述，不可改动） ----
 const CORE_IMMUTABLE_RULES: ImmutableRule[] = [
@@ -37,7 +38,7 @@ const CORE_IMMUTABLE_RULES: ImmutableRule[] = [
 // 第58条「四诊辨证提示」（elastic-four-diagnosis-hint）默认关闭：只给证据→倾向、常驻免责声明。
 // 用户自定义条款自第59条起。已初始化用户沿用本地持久化宪法，经 loadConstitution 的
 // 默认条款补齐迁移获得第56/57/58条默认态（不覆盖用户已有条款）。
-export const DEFAULT_ELASTIC_RULES: MutableRule[] = [
+const RAW_ELASTIC_RULES: MutableRule[] = [
   {
     id: 'elastic-flow-first',
     title: '心流第一',
@@ -608,6 +609,15 @@ export const DEFAULT_ELASTIC_RULES: MutableRule[] = [
   },
 ]
 
+/**
+ * v21.3 双轨命名：运行时 title 一字不动，只补 literaryTitle 叙事字段。
+ * 用映射生成而非逐条手改，避免 56 个对象字面量产生新的漂移源。
+ */
+export const DEFAULT_ELASTIC_RULES: MutableRule[] = RAW_ELASTIC_RULES.map((rule) => ({
+  ...rule,
+  literaryTitle: literaryTitleOf(rule.id) ?? rule.title,
+}))
+
 /** 默认宪法名称 */
 const CONSTITUTION_NAME = '心流宪法'
 const CONSTITUTION_VERSION = '1.0.0'
@@ -667,6 +677,13 @@ export const useConstitutionStore = defineStore('constitution', () => {
       for (const def of DEFAULT_ELASTIC_RULES) {
         if (def.isDefault && !stored.mutableRules.some(r => r.id === def.id)) {
           stored.mutableRules.push({ ...def })
+        }
+      }
+      // 语义层补齐：只写缺失的 literaryTitle，不改用户改过的 title/description/enabled。
+      for (const rule of stored.mutableRules) {
+        if (!rule.literaryTitle) {
+          const literary = literaryTitleOf(rule.id)
+          if (literary) rule.literaryTitle = literary
         }
       }
       return stored

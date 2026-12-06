@@ -157,6 +157,8 @@ export interface ImmutableRule {
 export interface MutableRule {
   id: string
   title: string
+  /** v21.3 文学名（双轨命名）：只作叙事展示，不改 title 与运行时语义 */
+  literaryTitle?: string
   description: string
   type: 'value' | 'behavior' | 'limit' | 'ritual'
   /** 是否启用 */
