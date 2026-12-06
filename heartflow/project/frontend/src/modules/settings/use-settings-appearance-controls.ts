@@ -47,6 +47,12 @@ export function useSettingsAppearanceControls(a: TAppearance) {
     if (result?.needPermission) await openAdvisorFloatPermission()
   }
 
+  // 常驻状态条 HUD：纯本地 KV 切换；sync 层 watch 即时重推快照，桌面窗即时渲染。
+  // 与悬浮球开关独立：未开悬浮球也能开 HUD（桌面 widget 窗同样生效）。
+  function togglePersistentHud() {
+    a.setPersistentHudOn(!a.persistentHudOn.value)
+  }
+
   // 沉浸首次提示开关：重新开启时重置「已提示」标记，使用户能再看到一次提示
   function toggleImmersiveHint() {
     const next = !a.immersiveHint.value
@@ -140,6 +146,7 @@ export function useSettingsAppearanceControls(a: TAppearance) {
     toggleAutoHide,
     toggleAndroidStatusBar,
     toggleAdvisorFloat,
+    togglePersistentHud,
     toggleImmersiveHint,
     onAutoHideDelay,
     toggleSidebarBgMode,

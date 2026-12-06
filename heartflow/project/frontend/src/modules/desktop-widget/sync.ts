@@ -14,7 +14,7 @@ import { useWishAnchor } from '../../modules/wish-anchor'
 import { useHappyBox } from '../../modules/emotion/happy-box'
 import { storage } from '../../engine/storage'
 import { useDesktopWidget } from './index'
-import { composeWidgetSnapshot } from './snapshot'
+import { composeWidgetSnapshot, composeHud } from './snapshot'
 import { resolveNativeWidgetTheme } from './theme'
 import { useTaskManager, buildQuadrantBoard } from '../tasks'
 import { activityMarks, heatmapCells } from '../touchpoints/widget-calendar'
@@ -43,6 +43,7 @@ export function pushWidgetSnapshotNow(throttled = false): void {
   const timer = useTimerStore()
 
   const anchors = wishAnchor.views.value.filter(v => !v.done)
+  const anchorPayload = anchors.map(a => ({ title: a.title, daysLeft: a.daysLeft }))
   const planned = timer.session?.plannedDuration ?? 1
   const elapsed = timer.elapsed ?? timer.session?.elapsed ?? 0
   const status = timer.isRunning
@@ -52,17 +53,25 @@ export function pushWidgetSnapshotNow(throttled = false): void {
       : timer.session?.status === 'interrupted'
         ? '⏸ 已中断'
         : '🔒 等待开始'
+  const timerPayload = {
+    status,
+    clock: formatClock(elapsed),
+    progress: Math.round(Math.min(100, (elapsed / planned) * 100)),
+    running: timer.isRunning,
+  }
+  const emotionPayload = { todayCount: happyBox.todayCount.value, lastMood: '' }
+  // 常驻状态条：默认关时不下发 hud 字段，原生/桌面维持旧行为（零行为变化）
+  const hudOn = useAppearance().persistentHudOn.value
+  const hud = hudOn
+    ? composeHud({ timer: timerPayload, anchors: anchorPayload, emotion: emotionPayload })
+    : undefined
 
   pushSystemWidgetSnapshot(
     composeWidgetSnapshot.build({
-      anchors: anchors.map(a => ({ title: a.title, daysLeft: a.daysLeft })),
-      timer: {
-        status,
-        clock: formatClock(elapsed),
-        progress: Math.round(Math.min(100, (elapsed / planned) * 100)),
-        running: timer.isRunning,
-      },
-      emotion: { todayCount: happyBox.todayCount.value, lastMood: '' },
+      anchors: anchorPayload,
+      timer: timerPayload,
+      emotion: emotionPayload,
+      hud,
       note: readWidgetNote(),
       quadrant: buildQuadrantBoard(useTaskManager().tasks.value)
         .map(c => ({ label: c.label, active: c.stats.active })),
@@ -122,6 +131,8 @@ export function startWidgetSnapshotSync(): void {
       () => timer.elapsed,
       () => timer.session?.status,
       () => useAppearance().widgetPeriodSwap.value,
+      // 常驻状态条开关：开/关即时重推快照（关时 hud 字段消失，原生回落旧行为）
+      () => useAppearance().persistentHudOn.value,
       // 时段轮换开启时，跨时段边界（按小时）需重取文案
       () => (useAppearance().widgetPeriodSwap.value ? new Date().getHours() : 0),
     ],

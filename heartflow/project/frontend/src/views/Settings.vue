@@ -972,6 +972,24 @@
         <div
           class="toggle-row"
           role="switch"
+          :aria-checked="persistentHudOn"
+          tabindex="0"
+          @click="togglePersistentHud"
+          @keydown.enter="togglePersistentHud"
+          @keydown.space.prevent="togglePersistentHud"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">常驻状态条</span>
+            <span class="toggle-desc">默认关闭 · 桌面小组件窗与安卓悬浮球同步显示专注倒计时 / 今日心锚 / 情绪三行状态，仅本地呈现</span>
+          </div>
+          <span class="switch" :class="{ on: persistentHudOn }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
+
+        <div
+          class="toggle-row"
+          role="switch"
           :aria-checked="immersiveHint"
           tabindex="0"
           @click="toggleImmersiveHint"
@@ -1761,6 +1779,7 @@ const {
   autoHideDelay,
   androidStatusBarHidden,
   advisorFloatOn,
+  persistentHudOn,
   immersiveHint,
   sidebarWidth,
   sidebarGlass,
@@ -1855,6 +1874,7 @@ const {
   toggleAutoHide,
   toggleAndroidStatusBar,
   toggleAdvisorFloat,
+  togglePersistentHud,
   toggleImmersiveHint,
   onAutoHideDelay,
   toggleSidebarBgMode,

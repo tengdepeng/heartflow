@@ -13,6 +13,13 @@
       </div>
     </header>
 
+    <!-- 常驻状态条：默认关；开启后三行（专注/心锚/情绪）与 Android 悬浮球同源 -->
+    <div v-if="hud" class="dw-hud" data-tauri-drag-region>
+      <span class="dw-hud-line" data-tauri-drag-region>{{ hud.focus }}</span>
+      <span class="dw-hud-line" data-tauri-drag-region>{{ hud.anchor }}</span>
+      <span class="dw-hud-line" data-tauri-drag-region>{{ hud.emotion }}</span>
+    </div>
+
     <!-- 添加面板：七类与首页画布同源（WidgetCard 唯一实现） -->
     <div v-if="showAdd" class="dw-add">
       <span class="dw-add-label">添加</span>
@@ -49,6 +56,11 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useWidgetManager, WIDGET_META, widgetThemeVars } from '../modules/touchpoints'
 import type { WidgetType, WidgetInstance } from '../modules/touchpoints'
 import { useDesktopWidget } from '../modules/desktop-widget'
+import { composeHud } from '../modules/desktop-widget/snapshot'
+import { useAppearance } from '../modules/customization/useAppearance'
+import { useWishAnchor } from '../modules/wish-anchor'
+import { useHappyBox } from '../modules/emotion/happy-box'
+import { useTimerStore } from '../stores'
 import WidgetCard from '../components/WidgetCard.vue'
 import WidgetThemeControls from '../components/WidgetThemeControls.vue'
 import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
@@ -57,6 +69,29 @@ const manager = useWidgetManager()
 const { dismissWindow } = useDesktopWidget()
 
 const enabledWidgets = computed(() => manager.enabledWidgets.value)
+
+/** 常驻状态条三行：与 Android 快照同源（composeHud），默认关时不渲染。 */
+const hud = computed(() => {
+  if (!useAppearance().persistentHudOn.value) return null
+  const timer = useTimerStore()
+  const anchors = useWishAnchor().views.value.filter(a => !a.done)
+  const emotion = { todayCount: useHappyBox().todayCount.value, lastMood: '' }
+  const status = timer.isRunning
+    ? '⏳ 专注进行中'
+    : timer.session?.status === 'completed'
+      ? '✅ 本轮已完成'
+      : timer.session?.status === 'interrupted'
+        ? '⏸ 已中断'
+        : '🔒 等待开始'
+  const elapsed = timer.elapsed ?? timer.session?.elapsed ?? 0
+  const totalSec = Math.floor(Math.max(0, elapsed) / 1000)
+  const clock = `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`
+  return composeHud({
+    timer: { status, clock, running: timer.isRunning },
+    anchors: anchors.map(a => ({ title: a.title, daysLeft: a.daysLeft })),
+    emotion,
+  })
+})
 
 /** 把实例主题展开为卡片外壳 CSS 变量（accent/radius/alpha/bg 同源生效） */
 function themeVars(w: WidgetInstance) { return widgetThemeVars(w.theme) }
@@ -142,6 +177,26 @@ onUnmounted(() => {
 .dw-act.is-on { background: rgba(90, 120, 220, .3); border-color: #6b86d8; color: var(--hf-white); }
 .dw-act.is-spin { animation: dw-spin var(--hf-motion-3xl) var(--hf-ease-linear); }
 @keyframes dw-spin { to { transform: rotate(360deg); } }
+
+.dw-hud {
+  display: flex; flex-direction: column; gap: var(--hf-s-xxs); flex: none;
+  margin: 0 var(--hf-s-sm) var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(150, 170, 210, .16);
+  border-radius: var(--hf-r-sm);
+  background: rgba(20, 26, 42, .62);
+  backdrop-filter: blur(8px);
+  cursor: move;
+}
+.dw-hud-line {
+  font-size: var(--hf-f-xs);
+  color: var(--text-primary, #e8ecf6);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dw-hud-line:first-child { color: var(--accent, #d8a866); font-weight: var(--hf-fw-semibold); }
 
 .dw-add {
   display: flex; align-items: center; gap: var(--hf-s-xs); flex-wrap: wrap;

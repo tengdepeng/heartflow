@@ -128,6 +128,10 @@ describe('useAppearance · 视觉强度与界面设置', () => {
     expect(a.advisorFloatOn.value).toBe(false)
     a.setAdvisorFloatOn(true)
     expect(mockSetKV).toHaveBeenCalledWith('ui:advisor-float-on', true)
+    // 常驻状态条：默认关（零行为变化），开关持久化到独立 KV
+    expect(a.persistentHudOn.value).toBe(false)
+    a.setPersistentHudOn(true)
+    expect(mockSetKV).toHaveBeenCalledWith('ui:persistent-hud-on', true)
   })
 
   it('initAppearance 幂等重放 alpha（防御性）', async () => {

@@ -325,6 +325,12 @@ const androidStatusBarHiddenCtrl = createSimple<boolean>('ui:android-status-bar-
 // 前台服务保活、桌面常驻可拖动小球；关闭即停服务移除。桌面/Web 只读写 KV。
 const advisorFloatCtrl = createSimple<boolean>('ui:advisor-float-on', false)
 
+// ---- 常驻状态条 HUD（超级自定义 · 默认关，零行为变化）----
+// 开启后 widget_data.json 快照下发 hud 三行（专注/心锚/情绪），
+// 桌面 widget 窗与 Android 悬浮球同源显示；关闭时快照无 hud 字段，
+// 原生侧维持旧版单行状态，桌面窗不渲染状态条。仅本地 KV，不联网。
+const persistentHudCtrl = createSimple<boolean>('ui:persistent-hud-on', false)
+
 // ---- 时钟形态（沉浸模式可切换）：bead 玉珠内数字 / minimal 极简数字 / ring 环形进度 / analog 指针模拟钟 ----
 const clockModeCtrl = createSimple<string>('ui:clock-mode', 'bead')
 // ---- 常驻沉浸（专注模式）：常显隐藏全部壳层 chrome，计时器固定居中全屏（可持久化，与 autoHideChrome 独立） ----
@@ -404,6 +410,7 @@ export function useAppearance() {
     spaceCustomizerShortcut: spaceCustomizerShortcutCtrl.state,
     androidStatusBarHidden: androidStatusBarHiddenCtrl.state,
     advisorFloatOn: advisorFloatCtrl.state,
+    persistentHudOn: persistentHudCtrl.state,
     clockMode: clockModeCtrl.state,
     immersiveTimer: immersiveTimerCtrl.state,
     dialogueShape: dialogueShapeCtrl.state,
@@ -458,6 +465,7 @@ export function useAppearance() {
     setSpaceCustomizerShortcut: spaceCustomizerShortcutCtrl.set,
     setAndroidStatusBarHidden: androidStatusBarHiddenCtrl.set,
     setAdvisorFloatOn: advisorFloatCtrl.set,
+    setPersistentHudOn: persistentHudCtrl.set,
     setClockMode: clockModeCtrl.set,
     setImmersiveTimer: immersiveTimerCtrl.set,
     setDialogueShape: dialogueShapeCtrl.set,

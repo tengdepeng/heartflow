@@ -9,6 +9,7 @@
 
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { createPinia, setActivePinia } from 'pinia'
 
 const { store, mockGetKV, mockSetKV, pushSnapshot } = vi.hoisted(() => {
   const store: Record<string, any> = {}
@@ -22,6 +23,9 @@ vi.mock('@/engine/storage', () => ({
   storage: {
     getKV: (...a: any[]) => (mockGetKV as any)(...a),
     setKV: (...a: any[]) => (mockSetKV as any)(...a),
+    // timer store 初始化读 config.timer.defaultDuration；HUD 测试需要最小配置
+    getConfig: () => ({ timer: { defaultDuration: 25 } }),
+    setConfig: () => {},
   },
 }))
 
@@ -42,9 +46,11 @@ vi.mock('@/components/WidgetCard.vue', () => ({
   },
 }))
 
-async function prepare() {
+async function prepare(seed: Record<string, any> = {}) {
   vi.resetModules()
   Object.keys(store).forEach((k) => delete store[k])
+  Object.assign(store, seed)
+  setActivePinia(createPinia())
   const mod = await import('../DesktopWidgetView.vue')
   return mount(mod.default)
 }
@@ -60,6 +66,21 @@ describe('DesktopWidgetView · 系统桌面小窗', () => {
     expect(w.find('.dw-card').exists()).toBe(false)
     // 自动同步已提升为全局启动（App.vue onMounted），小窗自身不再挂载，
     // 此处仅校验空态引导与外壳编排。
+  })
+
+  it('常驻状态条默认关：小窗不渲染 hud（零行为变化）', async () => {
+    const w = await prepare()
+    expect(w.find('.dw-hud').exists()).toBe(false)
+  })
+
+  it('常驻状态条开启：渲染三行（专注/心锚/情绪）', async () => {
+    const w = await prepare({ 'ui:persistent-hud-on': true })
+    expect(w.find('.dw-hud').exists()).toBe(true)
+    const lines = w.findAll('.dw-hud-line')
+    expect(lines.length).toBe(3)
+    expect(lines[0].text()).toContain('等待开始') // 无 timer → 兜底 status
+    expect(lines[1].text()).toContain('心锚')      // 无心锚 → 静态兜底
+    expect(lines[2].text()).toContain('心情')      // 0 条 → 静态兜底
   })
 
   it('点 ＋ 展开十五类添加面板（与首页画布同源）', async () => {

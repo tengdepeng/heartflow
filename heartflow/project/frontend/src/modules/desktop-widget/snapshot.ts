@@ -82,6 +82,30 @@ function seasonOf(now = new Date()): { label: string; icon: string; tip: string;
   return { label: '冬 · 贮藏', icon: '❄️', tip: '静以养藏，宜休憩与沉淀', range: '12月冬至 → 3月春分' }
 }
 
+/**
+ * 常驻状态条三行文案（桌面 widget 窗 / Android 悬浮球共用同一份）。
+ * 纯函数、只依赖传入数据、不联网、不读写存储：
+ *  - 专注：进行中显示倒计时，否则沿用 timer.status；
+ *  - 心锚：第一条未完成心锚标题，无则静态兜底；
+ *  - 情绪：有最近心情则带上，否则只报今日条数。
+ */
+export function composeHud(input: {
+  timer: { status: string; clock: string; running: boolean }
+  anchors: SystemWidgetAnchor[]
+  emotion: { todayCount: number; lastMood: string }
+}): { focus: string; anchor: string; emotion: string } {
+  const focus = input.timer.running
+    ? `⏳ 专注 ${input.timer.clock}`
+    : (input.timer.status || '🔒 等待开始')
+  const anchor = input.anchors[0]?.title?.trim()
+    ? `✦ ${input.anchors[0].title.trim()}`
+    : '✦ 今日暂无心锚'
+  const count = Math.max(0, Math.floor(input.emotion.todayCount || 0))
+  const mood = input.emotion.lastMood?.trim()
+  const emotion = mood ? `😊 ${mood} · 今日 ${count} 条` : `😊 今日 ${count} 条心情`
+  return { focus, anchor, emotion }
+}
+
 /** 组合系统小组件快照（quote/season 内部取，心锚与专注状态由调用侧注入） */
 function build(input: {
   anchors: SystemWidgetAnchor[]
@@ -98,6 +122,8 @@ function build(input: {
   periodSwap?: boolean
   /** 桌面幕僚悬浮球形象（调用侧由 useCompanionCarrier 同一份 carrier 投射） */
   companion?: SystemWidgetSnapshot['companion']
+  /** 常驻状态条三行（调用侧由 composeHud 生成，缺省时原生维持旧行为） */
+  hud?: SystemWidgetSnapshot['hud']
 }): SystemWidgetSnapshot {
   const quote = resolveQuote({ periodSwap: input.periodSwap ?? false })
   const season = seasonOf()
@@ -127,8 +153,9 @@ function build(input: {
     activityHeatmap: input.activityHeatmap ?? [],
     theme: input.theme,
     companion: input.companion,
+    hud: input.hud,
     updatedAt: Date.now(),
   }
 }
 
-export const composeWidgetSnapshot = { quoteOfDay, seasonOf, build, resolveQuote, periodOf, PERIOD_QUOTES }
+export const composeWidgetSnapshot = { quoteOfDay, seasonOf, build, resolveQuote, periodOf, composeHud, PERIOD_QUOTES }

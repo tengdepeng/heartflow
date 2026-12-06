@@ -145,6 +145,12 @@ export interface SystemWidgetSnapshot {
     size?: number
     glass?: number
   }
+  /**
+   * 常驻状态条三行（超级自定义，默认关；由 ui:persistent-hud-on 门控下发）。
+   * 桌面 widget 窗与 Android 悬浮球共用同一份文案：专注 / 心锚 / 情绪。
+   * 原生 absence 时维持旧版单行 timer.status，零兼容负担。
+   */
+  hud?: { focus: string; anchor: string; emotion: string }
   updatedAt: number
 }
 

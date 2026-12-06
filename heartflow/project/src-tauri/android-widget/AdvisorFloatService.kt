@@ -39,14 +39,25 @@ class AdvisorFloatService : Service() {
     private var orbView: View? = null
     private var orbParams: WindowManager.LayoutParams? = null
     private var statusView: TextView? = null
+    private var hudBoxView: LinearLayout? = null
+    private var hudViews: List<TextView>? = null
     private var glyphView: TextView? = null
     private var formSig: String = ""
+    private var hudSig: String = ""
     private var refreshing = false
 
     private val statusTick = object : Runnable {
         override fun run() {
             if (!refreshing) return
-            statusView?.text = AdvisorFloatBridge.statusText(applicationContext)
+            // 常驻状态条：快照有 hud 三行则显示，且线数变化（开关切换）时热更新；
+            // 否则回退旧版单行 statusText。二者互斥，零行为变化。
+            val hud = AdvisorFloatBridge.hudLines(applicationContext)
+            val hudSigNow = hud?.joinToString("\u0001") ?: ""
+            if (hudSigNow != hudSig) {
+                hudSig = hudSigNow
+                applyHud(hud)
+            }
+            if (hud == null) statusView?.text = AdvisorFloatBridge.statusText(applicationContext)
             // 用户在 App 内换形态/色调/尺寸 → 快照变化 → 桌面球热更新（保住拖拽位置）
             val sig = AdvisorFloatShape.signatureOf(applicationContext)
             if (sig != formSig) {
@@ -74,6 +85,10 @@ class AdvisorFloatService : Service() {
         handler.removeCallbacks(statusTick)
         runCatching { orbView?.let { windowManager?.removeViewImmediate(it) } }
         orbView = null
+        hudBoxView = null
+        hudViews = null
+        statusView = null
+        glyphView = null
         super.onDestroy()
     }
 
@@ -145,6 +160,30 @@ class AdvisorFloatService : Service() {
         }
         statusView = status
 
+        // 常驻状态条：三行 TextView，默认隐藏；快照有 hud 时由 applyHud 显形。
+        val hudLines = (0 until HUD_LINE_COUNT).map { _ ->
+            TextView(ctx).apply {
+                textSize = STATUS_SP
+                setTextColor(Color.WHITE)
+                gravity = Gravity.CENTER
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                visibility = View.GONE
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                )
+            }
+        }
+        hudViews = hudLines
+        val hudBox = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            visibility = View.GONE
+            hudLines.forEach { addView(it) }
+        }
+        hudBoxView = hudBox
+
         val root = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -161,6 +200,7 @@ class AdvisorFloatService : Service() {
             }
             addView(glyph)
             addView(status)
+            addView(hudBox)
         }
 
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -234,8 +274,42 @@ class AdvisorFloatService : Service() {
             wm.addView(root, params)
             orbView = root
             formSig = AdvisorFloatShape.signatureOf(ctx)
+            // 首次建球即应用常驻状态条（若快照已有 hud），避免等待 2s 首帧空窗
+            val hud = AdvisorFloatBridge.hudLines(ctx)
+            hudSig = hud?.joinToString("\u0001") ?: ""
+            applyHud(hud)
             refreshing = true
             handler.post(statusTick)
+        }
+    }
+
+    /**
+     * 常驻状态条热更新：有 hud 则三行显形、隐藏旧单行；无则反之。
+     * 同步调整悬浮窗高度，拖动位置不变（只改 height，x/y 保留）。
+     */
+    private fun applyHud(lines: List<String>?) {
+        val root = orbView as? LinearLayout ?: return
+        val params = orbParams ?: return
+        val density = resources.displayMetrics.density
+        val on = !lines.isNullOrEmpty()
+        runCatching {
+            statusView?.visibility = if (on) View.GONE else View.VISIBLE
+            hudBoxView?.visibility = if (on) View.VISIBLE else View.GONE
+            hudViews?.forEachIndexed { i, tv ->
+                // 显式判空供 Kotlin 智能转换（on 是独立布尔，不能让 lines 自动非空）
+                val line = if (lines != null && i < lines.size) lines[i] else null
+                tv.visibility = if (line != null) View.VISIBLE else View.GONE
+                if (line != null) tv.text = line
+            }
+            val labelH = if (on) {
+                (HUD_LABEL_DP * HUD_LINE_COUNT * density).toInt()
+            } else {
+                (LABEL_DP * density).toInt()
+            }
+            val glyphSize = glyphView?.layoutParams?.height ?: 0
+            // HUD 关闭时高度口径与旧版完全一致（glyph + 单行 LABEL_DP），零行为变化
+            params.height = glyphSize + labelH
+            windowManager?.updateViewLayout(root, params)
         }
     }
 
@@ -264,7 +338,14 @@ class AdvisorFloatService : Service() {
                 layoutParams = LinearLayout.LayoutParams(newSize, newSize)
             }
             params.width = newSize
-            params.height = newSize + (LABEL_DP * density).toInt()
+            // 高度随状态条形态保持：有 hud 时按三行高度，否则旧版单行（避免换形把状态条挤没）
+            val hud = AdvisorFloatBridge.hudLines(applicationContext)
+            val labelH = if (!hud.isNullOrEmpty()) {
+                (HUD_LABEL_DP * HUD_LINE_COUNT * density).toInt()
+            } else {
+                (LABEL_DP * density).toInt()
+            }
+            params.height = newSize + labelH
             windowManager?.updateViewLayout(root, params)
         }
     }
@@ -284,5 +365,8 @@ class AdvisorFloatService : Service() {
         private const val GLYPH_SP = 22f
         private const val STATUS_SP = 9f
         private const val TOUCH_SLOP = 12
+        // 常驻状态条：三行、每行 12dp 高（比旧单行 LABEL_DP 略宽以容下 emoji）
+        private const val HUD_LINE_COUNT = 3
+        private const val HUD_LABEL_DP = 12f
     }
 }

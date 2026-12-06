@@ -4726,6 +4726,12 @@
       ]
     },
     {
+      "key": "ui:persistent-hud-on",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
       "key": "ui:positive-feedback",
       "files": [
         "src/modules/customization/useAppearance.ts"

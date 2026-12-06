@@ -16,6 +16,7 @@ function makeAppearance() {
   return {
     autoHideChrome: { value: false },
     advisorFloatOn: { value: false },
+    persistentHudOn: { value: false },
     immersiveHint: { value: false },
     sidebarBgMode: { value: 'glass' },
     sidebarBorderEnabled: { value: true },
@@ -23,6 +24,7 @@ function makeAppearance() {
     sidebarDefaultCollapsed: { value: false },
     setAutoHideChrome: vi.fn(),
     setAdvisorFloatOn: vi.fn(),
+    setPersistentHudOn: vi.fn(),
     setImmersiveHint: vi.fn(),
     setImmersiveHintShown: vi.fn(),
     setAutoHideDelay: vi.fn(),
@@ -123,6 +125,26 @@ describe('useSettingsAppearanceControls · 幕僚悬浮球', () => {
     expect(a.setAdvisorFloatOn).toHaveBeenCalledWith(false)
     expect(applyAdvisorFloat).not.toHaveBeenCalled()
     expect(openAdvisorFloatPermission).not.toHaveBeenCalled()
+  })
+})
+
+describe('useSettingsAppearanceControls · 常驻状态条', () => {
+  it('默认关 → 开：只写本地 KV，不触碰悬浮球权限链', () => {
+    const a = makeAppearance()
+    const u = useSettingsAppearanceControls(a)
+    u.togglePersistentHud()
+    expect(a.setPersistentHudOn).toHaveBeenCalledWith(true)
+    expect(a.setAdvisorFloatOn).not.toHaveBeenCalled()
+    expect(applyAdvisorFloat).not.toHaveBeenCalled()
+    expect(openAdvisorFloatPermission).not.toHaveBeenCalled()
+  })
+
+  it('已开 → 关：写回 false', () => {
+    const a = makeAppearance()
+    ;(a.persistentHudOn as { value: boolean }).value = true
+    const u = useSettingsAppearanceControls(a)
+    u.togglePersistentHud()
+    expect(a.setPersistentHudOn).toHaveBeenCalledWith(false)
   })
 })
 
