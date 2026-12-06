@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import type { usePhotoDiary, PhotoEntry } from './photo-diary'
+import { visiblePhotoEntries } from './photo-privacy'
 
 type TDiaryApi = ReturnType<typeof usePhotoDiary>
 
@@ -15,15 +16,17 @@ export interface IListsDeps {
  * 从 PhotoDiaryPanel.vue 逐字迁移，零行为变化。
  */
 export function usePhotoDiaryLists({ diary, getFilteredEntries, anchorDates, getDate }: IListsDeps) {
-  const photoCount = computed(() => diary.entries.value.reduce((s, e) => s + e.images.length, 0))
-  const voiceCount = computed(() => diary.entries.value.filter(e => e.audio).length)
+  // H2：隐私总开关关闭时 visiblePhotoEntries 原样返回，既有行为逐字节不变
+  const visibleEntries = computed(() => visiblePhotoEntries(diary.entries.value))
+  const photoCount = computed(() => visibleEntries.value.reduce((s, e) => s + e.images.length, 0))
+  const voiceCount = computed(() => visibleEntries.value.filter(e => e.audio).length)
 
-  const sortedEntries = computed(() => [...diary.entries.value].sort((a, b) => b.date.localeCompare(a.date)))
+  const sortedEntries = computed(() => [...visibleEntries.value].sort((a, b) => b.date.localeCompare(a.date)))
 
   // 长廊：全部照片扁平画廊（相册长廊），点击开灯箱
   const corridorPhotos = computed(() => {
     const out: { date: string; index: number; thumb: string; image: string; caption: string }[] = []
-    for (const e of getFilteredEntries()) {
+    for (const e of visiblePhotoEntries(getFilteredEntries())) {
       for (let i = 0; i < e.images.length; i++) {
         out.push({ date: e.date, index: i, thumb: e.thumbs[i] || e.images[i], image: e.images[i], caption: e.captions[i] || '' })
       }

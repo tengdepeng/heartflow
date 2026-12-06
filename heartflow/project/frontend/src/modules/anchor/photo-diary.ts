@@ -306,6 +306,8 @@ export interface PhotoEntry {
   caption?: string
   /** 可选归属相册（收藏册）。未分类照片无此字段，向后兼容按月/长廊/胶囊/手札/共鸣接线 */
   albumId?: string
+  /** H2：条目级私密标记；缺省/false = 普通照片，默认零行为变化 */
+  private?: boolean
   /** 可选语音记录（dataURL，本地录制，不上云） */
   audio?: string
   /** A4 引用式附件（视频 / GIF / PDF / 手绘）：只存 idb: 引用，本体在 IndexedDB */
@@ -558,6 +560,8 @@ function alignEntry(raw: Partial<PhotoEntry> & { images?: unknown }): PhotoEntry
     dailyPick,
     caption: typeof raw.caption === 'string' && raw.caption ? raw.caption : undefined,
     albumId: typeof raw.albumId === 'string' ? raw.albumId : undefined,
+    // H2：只有 true 落盘，普通条目无新键（零行为变化）
+    private: raw.private === true ? true : undefined,
     audio: typeof raw.audio === 'string' && raw.audio ? raw.audio : undefined,
     // A4：附件是独立引用数组，不参与六数组不变量；非法项丢弃、全空不落空壳
     attachments: (() => {
@@ -1097,6 +1101,16 @@ export function usePhotoDiary() {
     const e = entries.value.find(x => x.date === date)
     if (!e) return false
     e.albumId = albumId || undefined
+    entries.value = [...entries.value]
+    save()
+    return true
+  }
+
+  /** H2：把某日照片标记为私密 / 普通；默认 false，不改变其它字段 */
+  function setEntryPrivate(date: string, value: boolean): boolean {
+    const e = entries.value.find(x => x.date === date)
+    if (!e) return false
+    e.private = value === true ? true : undefined
     entries.value = [...entries.value]
     save()
     return true
@@ -1947,6 +1961,7 @@ export function usePhotoDiary() {
     renameAlbum,
     removeAlbum,
     setEntryAlbum,
+    setEntryPrivate,
     setAlbumCover,
     setAlbumPinned,
     setAlbumHidden,

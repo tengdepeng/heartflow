@@ -66,6 +66,23 @@ describe('PhotoDiaryPanel 照片日记', () => {
     expect(wrapper.text()).toContain('晨光')
   })
 
+  it('私密相册默认关，开启后可限时解锁并复位', async () => {
+    const wrapper = await mountPanel({
+      'hf:anchor:photo_diary': [entry()],
+    })
+    const toggle = wrapper.find('[data-test="pd-privacy-toggle"]')
+    expect(toggle.text()).toContain('关')
+    expect(wrapper.find('[data-test="pd-privacy-unlock"]').exists()).toBe(false)
+
+    await toggle.trigger('click')
+    expect(wrapper.find('[data-test="pd-privacy-unlock"]').exists()).toBe(true)
+    await wrapper.find('[data-test="pd-privacy-unlock"]').trigger('click')
+    expect(wrapper.find('[data-test="pd-privacy-unlock"]').exists()).toBe(false)
+
+    const privacy = await import('../../modules/anchor/photo-privacy')
+    privacy.setPhotoPrivacyEnabled(false)
+  })
+
   it('删除照片并持久化', async () => {
     const wrapper = await mountPanel({
       'hf:anchor:photo_diary': [

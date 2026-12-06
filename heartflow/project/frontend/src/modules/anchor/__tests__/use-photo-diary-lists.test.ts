@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest'
+import { beforeEach, describe, it, expect } from 'vitest'
 import { ref } from 'vue'
 import type { usePhotoDiary } from '../photo-diary'
 import { usePhotoDiaryLists } from '../use-photo-diary-lists'
+import { setPhotoPrivacyEnabled } from '../photo-privacy'
 
 type TDiaryApi = ReturnType<typeof usePhotoDiary>
 
@@ -29,6 +30,10 @@ function setup(entries: any[], filtered: any[] = entries, anchorDates: string[] 
 }
 
 describe('usePhotoDiaryLists', () => {
+  beforeEach(() => {
+    setPhotoPrivacyEnabled(false)
+  })
+
   it('sortedEntries 按日期倒序；photoCount / voiceCount 统计', () => {
     const { api } = setup([entry('2026-12-01', 2), entry('2026-12-03', 1)])
     expect(api.sortedEntries.value.map((e) => e.date)).toEqual(['2026-12-03', '2026-12-01'])
@@ -58,5 +63,15 @@ describe('usePhotoDiaryLists', () => {
     expect(api.recentAnchorDates.value[0]).toBe('2026-12-01')
     date.value = '2026-01-01'
     expect(api.anchorsOnDate.value).toBe(0)
+  })
+
+  it('隐私开启后私密条目不进统计与派生列表', () => {
+    const normal = entry('2026-12-01', 2)
+    const secret = { ...entry('2026-12-02', 1), private: true }
+    setPhotoPrivacyEnabled(true)
+    const { api } = setup([normal, secret])
+    expect(api.photoCount.value).toBe(2)
+    expect(api.sortedEntries.value.map(e => e.date)).toEqual(['2026-12-01'])
+    setPhotoPrivacyEnabled(false)
   })
 })

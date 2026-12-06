@@ -160,6 +160,18 @@
       <button class="pd-btn" @click="exportBackup">导出备份</button>
       <button class="pd-btn" @click="pickImport">导入备份</button>
       <button class="pd-btn" data-test="pd-trash-open" @click="viewMode = 'trash'">🗑 回收站<span v-if="trashCount"> ({{ trashCount }})</span></button>
+      <button
+        class="pd-btn"
+        data-test="pd-privacy-toggle"
+        :aria-pressed="photoPrivacyEnabled"
+        @click="onTogglePrivacy"
+      >{{ photoPrivacyEnabled ? '私密相册：开' : '私密相册：关' }}</button>
+      <button
+        v-if="photoPrivacyEnabled && !privacyUnlocked"
+        class="pd-btn"
+        data-test="pd-privacy-unlock"
+        @click="onUnlockPrivacy"
+      >解锁 5 分钟</button>
       <span class="pd-backup-sep" />
       <button class="pd-btn" data-test="pd-export-zip" @click="onExportZip()">⬇ 导出 zip</button>
       <button class="pd-btn" data-test="pd-export-pdf" @click="onExportPdf()">🖨 导出 PDF</button>
@@ -729,6 +741,13 @@
           >
             {{ viewerFavorite ? '★ 已收藏' : '☆ 收藏' }}
           </button>
+          <button
+            v-if="photoPrivacyEnabled"
+            class="pd-btn"
+            data-test="pd-private-toggle"
+            :aria-pressed="viewerEntry.private === true"
+            @click="toggleViewerPrivate"
+          >{{ viewerEntry.private ? '🔒 取消私密' : '🔓 标为私密' }}</button>
           <button class="pd-btn pd-danger" @click="removeCurrent">删除此图</button>
           <button class="pd-btn pd-journal" data-test="pd-send-journal" @click.stop="sendToJournal(viewer.date, viewer.index)">📔 收入手札</button>
           <button class="pd-btn pd-link" data-test="pd-link-open" @click.stop="openLinkPicker">🔗 关联</button>
@@ -836,6 +855,12 @@ import { usePhotoDiaryEditor } from '../modules/anchor/use-photo-diary-editor'
 import { usePhotoDiaryFilter } from '../modules/anchor/use-photo-diary-filter'
 import { usePhotoDiaryHighlights } from '../modules/anchor/use-photo-diary-highlights'
 import { usePhotoDiaryViewerDetail } from '../modules/anchor/use-photo-diary-viewer-detail'
+import {
+  photoPrivacyEnabled,
+  isPrivateUnlocked,
+  setPhotoPrivacyEnabled,
+  unlockPrivateAlbum,
+} from '../modules/anchor/photo-privacy'
 import { usePhotoDiaryViewerOps } from '../modules/anchor/use-photo-diary-viewer-ops'
 import { usePhotoDiaryEntryCaption } from '../modules/anchor/use-photo-diary-entry-caption'
 import { usePhotoDiaryCaptureIntent } from '../modules/anchor/use-photo-diary-capture-intent'
@@ -1243,6 +1268,25 @@ const {
 const {
   editingCaptionId, editCaptionText, startEditCaption, saveCaption, cancelEditCaption, removeDay,
 } = usePhotoDiaryEntryCaption(diary)
+
+// ---- H2/H3：私密相册开关 + 限时解锁（默认关，关闭时零 DOM 变化）----
+const privacyUnlockTick = ref(0)
+const privacyUnlocked = computed(() => {
+  privacyUnlockTick.value
+  return isPrivateUnlocked()
+})
+function onTogglePrivacy(): void {
+  setPhotoPrivacyEnabled(!photoPrivacyEnabled.value)
+  privacyUnlockTick.value++
+}
+function onUnlockPrivacy(): void {
+  unlockPrivateAlbum()
+  privacyUnlockTick.value++
+}
+function toggleViewerPrivate(): void {
+  const entry = viewerEntry.value
+  if (entry) diary.setEntryPrivate(entry.date, entry.private !== true)
+}
 
 </script>
 
