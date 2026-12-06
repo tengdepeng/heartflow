@@ -29,6 +29,18 @@
 
     <!-- 月下抚琴：极简沉浸式，玉盘占满视野，时间藏入珠内 -->
     <main class="home-focus">
+      <!-- 用机洞察 → 行动：一次性确认条（默认无意图时不渲染，零 DOM） -->
+      <div v-if="focusIntent" class="hf-focus-nudge" role="status" data-testid="hf-focus-nudge">
+        <span class="hf-focus-nudge-text">
+          刚在 <b>{{ focusIntent.label }}</b> 待了 {{ focusIntent.minutes.toFixed(0) }} 分钟。
+          要不要用 {{ focusIntent.suggestedMinutes }} 分钟，安静待一会儿？
+        </span>
+        <span class="hf-focus-nudge-actions">
+          <button class="hf-focus-nudge-accept" data-testid="hf-focus-nudge-accept" @click="acceptFocusIntent">开始 {{ focusIntent.suggestedMinutes }} 分钟</button>
+          <button class="hf-focus-nudge-dismiss" data-testid="hf-focus-nudge-dismiss" @click="dismissFocusIntent">不用了</button>
+        </span>
+      </div>
+
       <p class="focus-kicker">引力场 · 灯一直亮着</p>
       <h1 class="focus-title">让今天先安静落下来。</h1>
 
@@ -147,6 +159,10 @@ import { useConfig } from '../resonance/bridges/config'
 import { useRuntimeState } from '../resonance/bridges/runtime'
 import { storage, trackStorage } from '../engine/storage'
 import { formatTimerClock } from '../engine/timer'
+import {
+  takeFocusIntent,
+  type FocusIntent,
+} from '../modules/customization/usage-focus-intent'
 import { useEmotion } from '../resonance/bridges/emotion'
 import { useAnchorBridge } from '../resonance/bridges/anchor'
 import { useGesture, type GestureEvent } from '../composables/useGesture'
@@ -406,10 +422,26 @@ watch(() => storage.getSessions().length, () => invalidateDashboard())
 watch(() => storage.getAnchors().length, () => invalidateDashboard())
 watch(() => storage.getEmotions().length, () => invalidateDashboard())
 
+// 用机洞察 → 行动：一次性意图（来自「洞察到行动」开关），读后即删。
+// 只呈现确认条；计时器由用户主动点击才开始，绝不在此自动启动。
+const focusIntent = ref<FocusIntent | null>(null)
 onMounted(() => {
   attach()
+  focusIntent.value = takeFocusIntent()
 })
 onUnmounted(() => { detach() })
+
+function acceptFocusIntent(): void {
+  const intent = focusIntent.value
+  if (!intent) return
+  focusIntent.value = null
+  switchMode('countdown', intent.suggestedMinutes)
+  if (!isFocusing.value && !isPaused.value) timer.start()
+}
+
+function dismissFocusIntent(): void {
+  focusIntent.value = null
+}
 
 watch(() => timer.isCompleted, (done) => {
   if (done) {
@@ -477,6 +509,51 @@ watch(() => timer.isCompleted, (done) => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-3xl) var(--hf-s-2xl) 110px;
   text-align: center;
+}
+
+/* 用机洞察 → 行动：一次性确认条（无意图时不渲染） */
+.hf-focus-nudge {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.1);
+  text-align: center;
+}
+.hf-focus-nudge-text {
+  font-size: var(--hf-f-sm);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+.hf-focus-nudge-text b { color: var(--accent-text, var(--accent)); }
+.hf-focus-nudge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hf-s-sm);
+}
+.hf-focus-nudge-accept,
+.hf-focus-nudge-dismiss {
+  min-height: 34px;
+  padding: 0 var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-sm);
+  cursor: pointer;
+}
+.hf-focus-nudge-accept {
+  border: 1px solid rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.24);
+  color: var(--text-primary);
+}
+.hf-focus-nudge-accept:hover { background: rgba(var(--accent-rgb), 0.36); }
+.hf-focus-nudge-dismiss {
+  border: 1px solid var(--hf-overlay-white-10);
+  background: transparent;
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
 }
 
 .home-focus-stats {

@@ -4101,6 +4101,12 @@
       ]
     },
     {
+      "key": "hf:usage-focus-intent",
+      "files": [
+        "src/modules/customization/usage-focus-intent.ts"
+      ]
+    },
+    {
       "key": "hf:usage-history-daily",
       "files": [
         "src/modules/customization/usage-history.ts"
@@ -4857,6 +4863,12 @@
       "key": "ui:tile-lite-mode",
       "files": [
         "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:usage-nudge-on",
+      "files": [
+        "src/modules/customization/usage-focus-intent.ts"
       ]
     },
     {
@@ -5922,6 +5934,14 @@
     {
       "file": "src/modules/customization/useAppearance.ts",
       "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/usage-focus-intent.ts",
+      "expr": "USAGE_NUDGE_ON_KEY"
+    },
+    {
+      "file": "src/modules/customization/usage-focus-intent.ts",
+      "expr": "USAGE_FOCUS_INTENT_KEY"
     },
     {
       "file": "src/modules/customization/usage-history.ts",

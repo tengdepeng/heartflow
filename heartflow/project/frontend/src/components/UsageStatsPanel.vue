@@ -55,11 +55,18 @@
         <button class="us-btn us-btn--ghost us-btn--sm" data-testid="us-refresh" @click="load">刷新</button>
       </div>
 
-      <ul v-if="items.length" class="us-list" data-testid="us-list">
-        <li v-for="it in items" :key="it.pkg" class="us-row">
+      <ul v-if="items.length" class="us-list" :class="{ 'us-list--nudge': nudgeOn }" data-testid="us-list">
+        <li v-for="it in items" :key="it.pkg" class="us-row" :class="{ 'us-row--nudge': nudgeOn }">
           <span class="us-label" :title="it.pkg">{{ it.label }}</span>
           <span class="us-bar-track"><span class="us-bar-fill" :style="{ width: barWidth(it.value) }" /></span>
           <span class="us-min">{{ it.value.toFixed(1) }}′</span>
+          <button
+            v-if="nudgeOn"
+            class="us-nudge-btn"
+            :data-testid="`us-nudge-${it.pkg}`"
+            :title="`以此应用为提醒，开始一次 ${suggestFocusMinutes(it.value)} 分钟专注`"
+            @click="onNudge(it)"
+          >去专注</button>
         </li>
       </ul>
       <p v-else class="us-empty" data-testid="us-empty">今日暂无使用记录（系统刚授权时可能需等一会）。</p>
@@ -74,6 +81,16 @@
         <span class="us-trend-toggle-hint">仅本机累积每日总分钟，不含应用明细</span>
       </div>
 
+      <div class="us-nudge-toggle">
+        <button
+          class="us-btn us-btn--ghost us-btn--sm"
+          data-testid="us-nudge-toggle"
+          :aria-pressed="nudgeOn ? 'true' : 'false'"
+          @click="onToggleNudge"
+        >{{ nudgeOn ? '关闭「洞察到行动」' : '开启「洞察到行动」' }}</button>
+        <span class="us-nudge-toggle-hint">开启后排行可一键发起专注，需你确认才开始</span>
+      </div>
+
       <p class="us-note">来源：Android 使用情况访问权（系统级）。数据仅存本机，Heartflow 不联网、不上报。</p>
       <button class="us-btn us-btn--ghost" data-testid="us-disable" @click="onDisable">关闭并停止读取</button>
     </div>
@@ -82,6 +99,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   getUsageStatsState,
   setUsageStats,
@@ -93,9 +111,16 @@ import {
   useUsageHistory,
   computeUsageTrend,
 } from '../modules/customization/usage-history'
+import {
+  useUsageFocusNudge,
+  saveFocusIntent,
+  suggestFocusMinutes,
+} from '../modules/customization/usage-focus-intent'
 import { dateKeysOf } from '../modules/wellness/wellness-trends'
 
+const router = useRouter()
 const { enabled: trendOn, days: trendDaysRaw, setEnabled: setTrendOn, recordToday } = useUsageHistory()
+const { enabled: nudgeOn, setEnabled: setNudgeOn } = useUsageFocusNudge()
 
 const enabled = ref(false)
 const permission = ref(false)
@@ -167,12 +192,29 @@ async function onToggleTrend() {
   }
 }
 
+/** 洞察到行动：写一次性意图后导航回 Home，由用户主动确认才启动计时器 */
+function onNudge(it: { pkg: string; label: string; value: number }): void {
+  saveFocusIntent({
+    pkg: it.pkg,
+    label: it.label,
+    minutes: it.value,
+    suggestedMinutes: suggestFocusMinutes(it.value),
+    createdAt: new Date().toISOString(),
+  })
+  void router.push('/')
+}
+
+function onToggleNudge(): void {
+  setNudgeOn(!nudgeOn.value)
+}
+
 async function onDisable() {
   await setUsageStats(false)
   enabled.value = false
   permission.value = false
   rawItems.value = []
   // 趋势历史保留（用户数据不因关闭用机读取而被删），仅停止累积
+  // nudge 开关独立保留（超级自定义：用户偏好不因关闭读取而丢失）
 }
 
 // 包名→中文名映射由外部可选注入（桌面/WebView 若无 PackageManager 则回退短包名）
@@ -269,6 +311,32 @@ onMounted(load)
   text-align: right;
 }
 .us-empty { font-size: var(--hf-f-xs); opacity: 0.7; }
+
+/* ---- 洞察到行动（默认关：仅在开启时多一列按钮） ---- */
+.us-row--nudge { grid-template-columns: minmax(64px, 1fr) 1.6fr auto auto; }
+.us-nudge-btn {
+  min-height: 26px;
+  padding: 0 var(--hf-s-sm);
+  border-radius: var(--hf-r-sm, var(--hf-r-md));
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-text, var(--accent));
+  font-size: var(--hf-f-micro);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.us-nudge-btn:hover { background: rgba(var(--accent-rgb), 0.24); }
+.us-nudge-toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs) var(--hf-s-sm);
+  margin: var(--hf-s-sm) 0;
+}
+.us-nudge-toggle-hint {
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
+}
 
 /* ---- 7 日趋势（只读呈现，不评判） ---- */
 .us-trend {
