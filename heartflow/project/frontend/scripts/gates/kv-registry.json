@@ -1,0 +1,4839 @@
+{
+  "schema": 1,
+  "description": "Heartflow 生产源码 hf:/ui: 字面量键注册表；由 check-kv-registry.mjs 生成",
+  "keys": [
+    {
+      "key": "hf:active_space_config",
+      "files": [
+        "src/modules/customization/engine.ts"
+      ]
+    },
+    {
+      "key": "hf:adaptive-tier",
+      "files": [
+        "src/modules/adaptive/useAdaptiveQuality.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor_persona",
+      "files": [
+        "src/modules/template/template-market.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor_tone",
+      "files": [
+        "src/modules/template/template-market.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor-confirm-execute",
+      "files": [
+        "src/modules/operation-mode/gate.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor:activities",
+      "files": [
+        "src/modules/advisor/types.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor:celebrations",
+      "files": [
+        "src/modules/advisor/types.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor:relations",
+      "files": [
+        "src/modules/advisor/types.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor:retirements",
+      "files": [
+        "src/modules/advisor/types.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor:schedules",
+      "files": [
+        "src/modules/advisor/types.ts"
+      ]
+    },
+    {
+      "key": "hf:advisor:witnesses",
+      "files": [
+        "src/modules/advisor/types.ts"
+      ]
+    },
+    {
+      "key": "hf:advisors",
+      "files": [
+        "src/modules/advisor/use-advisor-crud.ts"
+      ]
+    },
+    {
+      "key": "hf:advisors:active-view",
+      "files": [
+        "src/views/AdvisorHub.vue"
+      ]
+    },
+    {
+      "key": "hf:agent:audit",
+      "files": [
+        "src/engine/agent/index.ts"
+      ]
+    },
+    {
+      "key": "hf:aging_marks",
+      "files": [
+        "src/modules/data-sovereignty/sovereignty-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:ai:tag_cache",
+      "files": [
+        "src/engine/classify/index.ts"
+      ]
+    },
+    {
+      "key": "hf:alchemy:ocr-enabled",
+      "files": [
+        "src/modules/knowledge/alchemy/ocr.ts"
+      ]
+    },
+    {
+      "key": "hf:alchemy:ocr-lang",
+      "files": [
+        "src/modules/knowledge/alchemy/ocr.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:bagua-on",
+      "files": [
+        "src/components/DivinationPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:calendar-palette",
+      "files": [
+        "src/modules/almanac/use-seasonal-accent.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:culture-divination-density",
+      "files": [
+        "src/components/DivinationSuitePanel.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:culture-divination-on",
+      "files": [
+        "src/components/DivinationSuitePanel.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:day-card",
+      "files": [
+        "src/modules/almanac/use-almanac-prefs.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:detail-full",
+      "files": [
+        "src/modules/almanac/use-almanac-view.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:gloss-on",
+      "files": [
+        "src/components/AlmanacGlossaryPanel.vue",
+        "src/modules/almanac/use-almanac-prefs.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:liuyao-on",
+      "files": [
+        "src/components/DivinationPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:mansion",
+      "files": [
+        "src/modules/almanac/use-almanac-prefs.ts",
+        "src/modules/almanac/use-almanac-view.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:qimen-on",
+      "files": [
+        "src/components/QimenPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:term-brief",
+      "files": [
+        "src/components/SolarTermPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:term-on",
+      "files": [
+        "src/components/SolarTermPanel.vue",
+        "src/modules/almanac/use-almanac-prefs.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:trad-gold",
+      "files": [
+        "src/modules/almanac/use-almanac-prefs.ts",
+        "src/modules/almanac/use-almanac-view.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:trad-mood",
+      "files": [
+        "src/views/SeasonalRituals.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:trad-on",
+      "files": [
+        "src/modules/almanac/use-seasonal-accent.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:trad-palette",
+      "files": [
+        "src/modules/almanac/use-seasonal-accent.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:trad-seal",
+      "files": [
+        "src/modules/almanac/use-almanac-prefs.ts",
+        "src/modules/almanac/use-almanac-view.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:trad-texture",
+      "files": [
+        "src/modules/almanac/use-almanac-prefs.ts",
+        "src/modules/almanac/use-almanac-view.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:wallpaper-density",
+      "files": [
+        "src/components/AlmanacWallpaper.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:wallpaper-on",
+      "files": [
+        "src/components/AlmanacWallpaper.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:weather-live-on",
+      "files": [
+        "src/modules/almanac/weather-source.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:weather-location",
+      "files": [
+        "src/modules/almanac/weather-source.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:weather-panel-on",
+      "files": [
+        "src/components/WeatherPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:almanac:weather-source",
+      "files": [
+        "src/modules/almanac/weather-source.ts"
+      ]
+    },
+    {
+      "key": "hf:almanac:weather-temp",
+      "files": [
+        "src/modules/almanac/weather-source.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor_journals",
+      "files": [
+        "src/modules/anchor/anchor-journal.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:celebration_history",
+      "files": [
+        "src/modules/anchor/celebration.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_albums",
+      "files": [
+        "src/modules/anchor/photo-diary.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_attachments",
+      "files": [
+        "src/modules/anchor/photo-attachments.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_attrs",
+      "files": [
+        "src/modules/anchor/photo-attributes.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_bestpick",
+      "files": [
+        "src/modules/anchor/photo-bestpick.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_bestpick_undo",
+      "files": [
+        "src/modules/anchor/photo-bestpick.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_budget",
+      "files": [
+        "src/modules/anchor/photo-diary.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_collection",
+      "files": [
+        "src/modules/anchor/photo-collection.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_diary",
+      "files": [
+        "src/modules/anchor/photo-diary.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_enhance",
+      "files": [
+        "src/modules/anchor/photo-enhance-store.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_events",
+      "files": [
+        "src/modules/anchor/photo-events.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_faces",
+      "files": [
+        "src/modules/anchor/photo-faces.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_filter_presets",
+      "files": [
+        "src/modules/anchor/photo-filter-presets.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_import_index",
+      "files": [
+        "src/modules/anchor/photo-import-index.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_memory",
+      "files": [
+        "src/modules/anchor/photo-memory-store.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_privacy",
+      "files": [
+        "src/modules/anchor/photo-privacy.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_route_replay",
+      "files": [
+        "src/modules/anchor/photo-route-replay-store.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_search_index",
+      "files": [
+        "src/modules/anchor/photo-search-index.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_share",
+      "files": [
+        "src/modules/anchor/photo-share-package.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_smart_albums",
+      "files": [
+        "src/modules/anchor/photo-smart-albums.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_story_export",
+      "files": [
+        "src/modules/anchor/photo-story-export-browser.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_trash",
+      "files": [
+        "src/modules/anchor/photo-diary.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_travel",
+      "files": [
+        "src/modules/anchor/photo-travel.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_upload_settings",
+      "files": [
+        "src/modules/anchor/photo-upload-settings.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_view_prefs",
+      "files": [
+        "src/modules/anchor/photo-view-prefs.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_voice_search",
+      "files": [
+        "src/modules/anchor/photo-voice-search.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:photo_year_review",
+      "files": [
+        "src/modules/anchor/photo-year-review-store.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:record_links",
+      "files": [
+        "src/modules/anchor/record-links.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:reminder_records",
+      "files": [
+        "src/modules/anchor/celebration.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:reminder_rules",
+      "files": [
+        "src/modules/anchor/celebration.ts"
+      ]
+    },
+    {
+      "key": "hf:annual_dialogue_year",
+      "files": [
+        "src/stores/advisor.ts"
+      ]
+    },
+    {
+      "key": "hf:applied_advisor_template",
+      "files": [
+        "src/modules/template/index.ts"
+      ]
+    },
+    {
+      "key": "hf:applied_room_template",
+      "files": [
+        "src/modules/template/index.ts"
+      ]
+    },
+    {
+      "key": "hf:aquarium",
+      "files": [
+        "src/modules/aquarium/aquarium.ts"
+      ]
+    },
+    {
+      "key": "hf:archive:active-view",
+      "files": [
+        "src/views/Archive.vue"
+      ]
+    },
+    {
+      "key": "hf:attention:chart-custom-colors",
+      "files": [
+        "src/theme/chart-palette.ts"
+      ]
+    },
+    {
+      "key": "hf:attention:chart-palette",
+      "files": [
+        "src/theme/chart-palette.ts"
+      ]
+    },
+    {
+      "key": "hf:attention:room-usage-on",
+      "files": [
+        "src/components/RoomUsagePanel.vue"
+      ]
+    },
+    {
+      "key": "hf:attention:samples_v1",
+      "files": [
+        "src/modules/attention/attention-model.ts",
+        "src/modules/rest/recovery-loop.ts"
+      ]
+    },
+    {
+      "key": "hf:auto-archive:log",
+      "files": [
+        "src/modules/archive/auto-archive.ts"
+      ]
+    },
+    {
+      "key": "hf:automation",
+      "files": [
+        "src/engine/automation.ts"
+      ]
+    },
+    {
+      "key": "hf:automation_flows",
+      "files": [
+        "src/modules/automation/flows.ts"
+      ]
+    },
+    {
+      "key": "hf:automation_history",
+      "files": [
+        "src/engine/automation.ts"
+      ]
+    },
+    {
+      "key": "hf:backup_",
+      "files": [
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:backup_status",
+      "files": [
+        "src/modules/safety/composables/useDataSecurity.ts"
+      ]
+    },
+    {
+      "key": "hf:bag",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:bag:growth_trend",
+      "files": [
+        "src/modules/bag/bag-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:bag:learning_paths",
+      "files": [
+        "src/modules/bag/bag-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:body_logs",
+      "files": [
+        "src/components/FourDiagnosisRecordForm.vue",
+        "src/modules/mirror/dingyin-engine.ts",
+        "src/stores/advisor.ts",
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body_notes",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body_wisdom_constitution",
+      "files": [
+        "src/modules/body-wisdom/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body_wisdom_four_diagnosis",
+      "files": [
+        "src/modules/body-wisdom/four-diagnosis/export.ts",
+        "src/modules/body-wisdom/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body_wisdom_four_diagnosis_custom_rules",
+      "files": [
+        "src/modules/body-wisdom/four-diagnosis/custom-rules.ts"
+      ]
+    },
+    {
+      "key": "hf:body_wisdom_meridians",
+      "files": [
+        "src/modules/body-wisdom/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body_wisdom_moods",
+      "files": [
+        "src/modules/body-wisdom/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body_wisdom_reading",
+      "files": [
+        "src/modules/body-wisdom/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body_wisdom_sutras",
+      "files": [
+        "src/modules/body-wisdom/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:annotations",
+      "files": [
+        "src/modules/body-wisdom/five-movements.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:check-reports",
+      "files": [
+        "src/modules/body-wisdom/five-movements.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:constitution-change-log",
+      "files": [
+        "src/modules/body-wisdom/constitution-trend.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:constitution-history",
+      "files": [
+        "src/modules/body-wisdom/body-wisdom-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:constitution-trend-history",
+      "files": [
+        "src/modules/body-wisdom/constitution-trend.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:health-analysis",
+      "files": [
+        "src/modules/body-wisdom/health-analysis.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:mood-trend",
+      "files": [
+        "src/modules/body-wisdom/body-wisdom-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:recipe-favorites",
+      "files": [
+        "src/modules/body-wisdom/medicinal-diet.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:solar-term-checkins",
+      "files": [
+        "src/modules/body-wisdom/solar-term.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:wellness-plans",
+      "files": [
+        "src/modules/body-wisdom/five-movements.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:wellness-scores",
+      "files": [
+        "src/modules/body-wisdom/constitution-trend.ts"
+      ]
+    },
+    {
+      "key": "hf:body:active-view",
+      "files": [
+        "src/views/BodyGreenhouse.vue"
+      ]
+    },
+    {
+      "key": "hf:body:exercise:goals",
+      "files": [
+        "src/modules/body/exercise-tracker.ts"
+      ]
+    },
+    {
+      "key": "hf:body:exercise:records",
+      "files": [
+        "src/modules/body/exercise-tracker.ts"
+      ]
+    },
+    {
+      "key": "hf:body:fasting_sessions",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body:goals",
+      "files": [
+        "src/modules/body/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body:medication_doses",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body:medications",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body:metrics",
+      "files": [
+        "src/modules/body/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body:report:templates",
+      "files": [
+        "src/modules/body/health-report.ts"
+      ]
+    },
+    {
+      "key": "hf:body:reports",
+      "files": [
+        "src/modules/body/health-report.ts"
+      ]
+    },
+    {
+      "key": "hf:body:resting_hr",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body:rings",
+      "files": [
+        "src/modules/body/rings.ts"
+      ]
+    },
+    {
+      "key": "hf:body:side_effects",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body:sleep",
+      "files": [
+        "src/modules/body/types.ts",
+        "src/modules/rest/recovery-loop.ts"
+      ]
+    },
+    {
+      "key": "hf:body:sleep_goal",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:body:state",
+      "files": [
+        "src/modules/body/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body:water_goal",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:bookmarks_v2",
+      "files": [
+        "src/modules/bookmarks/bookmarks.ts"
+      ]
+    },
+    {
+      "key": "hf:breathing_logs",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:calendar_prefs",
+      "files": [
+        "src/modules/calendar-prefs/calendar-prefs.ts"
+      ]
+    },
+    {
+      "key": "hf:calendar:events",
+      "files": [
+        "src/engine/calendar/engine.ts"
+      ]
+    },
+    {
+      "key": "hf:calendar:meta",
+      "files": [
+        "src/engine/calendar/engine.ts"
+      ]
+    },
+    {
+      "key": "hf:calendar:sources",
+      "files": [
+        "src/engine/calendar/api.ts"
+      ]
+    },
+    {
+      "key": "hf:calendar:uid_map",
+      "files": [
+        "src/engine/calendar/engine.ts"
+      ]
+    },
+    {
+      "key": "hf:canvas:constellations",
+      "files": [
+        "src/modules/canvas/canvas-gravity.ts"
+      ]
+    },
+    {
+      "key": "hf:canvas:landings",
+      "files": [
+        "src/modules/canvas/canvas-gravity.ts"
+      ]
+    },
+    {
+      "key": "hf:career_influence",
+      "files": [
+        "src/modules/career/skill-path.ts"
+      ]
+    },
+    {
+      "key": "hf:career_learning_paths",
+      "files": [
+        "src/modules/career/skill-path.ts"
+      ]
+    },
+    {
+      "key": "hf:career:growth-loop-on",
+      "files": [
+        "src/modules/career/career-growth-loop.ts"
+      ]
+    },
+    {
+      "key": "hf:career:interactions",
+      "files": [
+        "src/modules/career/skill-map.ts"
+      ]
+    },
+    {
+      "key": "hf:career:milestones",
+      "files": [
+        "src/modules/career/career-growth-loop.ts",
+        "src/modules/career/skill-map.ts"
+      ]
+    },
+    {
+      "key": "hf:career:skills",
+      "files": [
+        "src/modules/career/career-growth-loop.ts",
+        "src/modules/career/skill-map.ts"
+      ]
+    },
+    {
+      "key": "hf:career:transitions",
+      "files": [
+        "src/modules/career/skill-map.ts"
+      ]
+    },
+    {
+      "key": "hf:carrier",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:carriers",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:civilization_mirrors",
+      "files": [
+        "src/modules/traditions/traditions-store.ts"
+      ]
+    },
+    {
+      "key": "hf:clepsydra_countdowns",
+      "files": [
+        "src/modules/clepsydra/countdown.ts"
+      ]
+    },
+    {
+      "key": "hf:clepsydra_focus_goal",
+      "files": [
+        "src/modules/clepsydra/time-block.ts"
+      ]
+    },
+    {
+      "key": "hf:clepsydra_plan_tasks",
+      "files": [
+        "src/modules/clepsydra/time-block.ts"
+      ]
+    },
+    {
+      "key": "hf:clepsydra_records",
+      "files": [
+        "src/modules/clepsydra/clepsydra.ts"
+      ]
+    },
+    {
+      "key": "hf:clepsydra_templates",
+      "files": [
+        "src/modules/clepsydra/time-block.ts"
+      ]
+    },
+    {
+      "key": "hf:clepsydra_time_blocks",
+      "files": [
+        "src/modules/clepsydra/time-block.ts"
+      ]
+    },
+    {
+      "key": "hf:cognition_reflections",
+      "files": [
+        "src/modules/cognition/reflections.ts"
+      ]
+    },
+    {
+      "key": "hf:cognition:insights",
+      "files": [
+        "src/modules/cognition/types.ts"
+      ]
+    },
+    {
+      "key": "hf:cognition:preferences",
+      "files": [
+        "src/modules/cognition/types.ts"
+      ]
+    },
+    {
+      "key": "hf:cognition:sessions",
+      "files": [
+        "src/modules/cognition/types.ts"
+      ]
+    },
+    {
+      "key": "hf:cognition:stats",
+      "files": [
+        "src/modules/cognition/types.ts"
+      ]
+    },
+    {
+      "key": "hf:cognition:streak",
+      "files": [
+        "src/modules/cognition/types.ts"
+      ]
+    },
+    {
+      "key": "hf:command-tasks",
+      "files": [
+        "src/stores/advisor.ts"
+      ]
+    },
+    {
+      "key": "hf:compass",
+      "files": [
+        "src/modules/garden/index.ts"
+      ]
+    },
+    {
+      "key": "hf:config",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:constitution:amendments",
+      "files": [
+        "src/modules/constitution/clause-editor.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:audit_log",
+      "files": [
+        "src/modules/constitution/types.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:checklist",
+      "files": [
+        "src/modules/constitution/compliance-review.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:clauses",
+      "files": [
+        "src/modules/constitution/clause-editor.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:compliance_config",
+      "files": [
+        "src/modules/constitution/types.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:conflicts",
+      "files": [
+        "src/modules/constitution/clause-editor.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:declared_ack",
+      "files": [
+        "src/modules/constitution/use-declared-backlog.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:last_check",
+      "files": [
+        "src/modules/constitution/types.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:review_history",
+      "files": [
+        "src/modules/constitution/compliance-review.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:review_sessions",
+      "files": [
+        "src/modules/constitution/compliance-review.ts"
+      ]
+    },
+    {
+      "key": "hf:constitution:status_snapshot",
+      "files": [
+        "src/modules/constitution/use-constitution-status.ts"
+      ]
+    },
+    {
+      "key": "hf:contacts",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/components/guard-room/HealthPanel.vue",
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:continuity_config",
+      "files": [
+        "src/modules/data-sovereignty/composables/useCrossDevice.ts"
+      ]
+    },
+    {
+      "key": "hf:continuity_devices",
+      "files": [
+        "src/modules/data-sovereignty/composables/useCrossDevice.ts"
+      ]
+    },
+    {
+      "key": "hf:continuity_sessions",
+      "files": [
+        "src/modules/data-sovereignty/composables/useCrossDevice.ts"
+      ]
+    },
+    {
+      "key": "hf:corner_transition",
+      "files": [
+        "src/modules/corner-transition/corner-transition.ts"
+      ]
+    },
+    {
+      "key": "hf:craft",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:craft:active-view",
+      "files": [
+        "src/views/Craft.vue"
+      ]
+    },
+    {
+      "key": "hf:craft:analytics",
+      "files": [
+        "src/modules/craft/craft-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:craft:badges",
+      "files": [
+        "src/modules/craft/craft-badges.ts"
+      ]
+    },
+    {
+      "key": "hf:craft:inspirations",
+      "files": [
+        "src/modules/craft/craft-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:craft:script-on",
+      "files": [
+        "src/modules/craft/inspiration-script.ts"
+      ]
+    },
+    {
+      "key": "hf:craft:script-projects",
+      "files": [
+        "src/modules/craft/inspiration-script.ts"
+      ]
+    },
+    {
+      "key": "hf:craft:versions",
+      "files": [
+        "src/modules/craft/craft-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:craft:works",
+      "files": [
+        "src/modules/career/career-growth-loop.ts",
+        "src/modules/craft/craft-store.ts"
+      ]
+    },
+    {
+      "key": "hf:creation:active-tab",
+      "files": [
+        "src/views/CreationWorkshop.vue"
+      ]
+    },
+    {
+      "key": "hf:crystal_breeding",
+      "files": [
+        "src/components/crystal/GeneBreedingPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:current_device_id",
+      "files": [
+        "src/modules/data-sovereignty/composables/useCrossDevice.ts"
+      ]
+    },
+    {
+      "key": "hf:customization",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:active_layout",
+      "files": [
+        "src/modules/customization/layouts.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:active_theme",
+      "files": [
+        "src/modules/customization/layouts.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:advanced",
+      "files": [
+        "src/modules/customization/workspace-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:batch-ops",
+      "files": [
+        "src/modules/customization/preview-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:env_templates",
+      "files": [
+        "src/modules/customization/environment-template-manager.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:history",
+      "files": [
+        "src/modules/customization/preview-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:layouts",
+      "files": [
+        "src/modules/customization/layouts.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:preview-config",
+      "files": [
+        "src/modules/customization/preview-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:redo-stack",
+      "files": [
+        "src/modules/customization/preview-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:sequences",
+      "files": [
+        "src/modules/customization/scene-sequences.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:snapshots",
+      "files": [
+        "src/modules/customization/customization-advanced.ts",
+        "src/modules/customization/layouts.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:style-migrations",
+      "files": [
+        "src/modules/customization/preview-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:themes",
+      "files": [
+        "src/modules/customization/customization-advanced.ts",
+        "src/modules/customization/layouts.ts"
+      ]
+    },
+    {
+      "key": "hf:customization:undo-stack",
+      "files": [
+        "src/modules/customization/preview-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:cycle_data",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:decision_forks",
+      "files": [
+        "src/modules/parallel-world/parallel-selves.ts"
+      ]
+    },
+    {
+      "key": "hf:decision_journal",
+      "files": [
+        "src/modules/cognition/decision-journal.ts"
+      ]
+    },
+    {
+      "key": "hf:decision_wheel",
+      "files": [
+        "src/modules/decision-wheel/decision-wheel.ts"
+      ]
+    },
+    {
+      "key": "hf:decoration_history",
+      "files": [
+        "src/modules/decoration-history.ts"
+      ]
+    },
+    {
+      "key": "hf:desk:spaces",
+      "files": [
+        "src/modules/desk/types.ts",
+        "src/modules/desk/useDeskSpaces.ts"
+      ]
+    },
+    {
+      "key": "hf:desktop_companion",
+      "files": [
+        "src/modules/desktop-companion/companion.ts"
+      ]
+    },
+    {
+      "key": "hf:device_secret",
+      "files": [
+        "src/modules/safety/device-secret.ts"
+      ]
+    },
+    {
+      "key": "hf:diary_entries",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:dictionary",
+      "files": [
+        "src/stores/dictionary.ts"
+      ]
+    },
+    {
+      "key": "hf:dictionary:active-view",
+      "files": [
+        "src/views/Dictionary.vue"
+      ]
+    },
+    {
+      "key": "hf:dingyin_counts",
+      "files": [
+        "src/stores/advisor.ts"
+      ]
+    },
+    {
+      "key": "hf:dingyin_knock_ts",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline_habits",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:badges",
+      "files": [
+        "src/modules/discipline/workshop-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:bundles",
+      "files": [
+        "src/modules/discipline/workshop-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:challenges",
+      "files": [
+        "src/modules/discipline/types.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:failures",
+      "files": [
+        "src/modules/discipline/workshop-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:growth_toggles",
+      "files": [
+        "src/modules/discipline/growth-toggles.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:habits",
+      "files": [
+        "src/modules/discipline/types.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:interruptions",
+      "files": [
+        "src/modules/discipline/pomodoro-forest.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:rituals",
+      "files": [
+        "src/modules/discipline/types.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:streaks",
+      "files": [
+        "src/modules/discipline/workshop-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:discipline:suggestions",
+      "files": [
+        "src/modules/discipline/workshop-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:dreams",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts",
+        "src/stores/dreamNook.ts",
+        "src/views/ParallelWorld.vue"
+      ]
+    },
+    {
+      "key": "hf:drift_bottle",
+      "files": [
+        "src/modules/drift-bottle/drift-bottle.ts"
+      ]
+    },
+    {
+      "key": "hf:dynamic_island",
+      "files": [
+        "src/modules/dynamic-island/dynamic-island.ts"
+      ]
+    },
+    {
+      "key": "hf:emergency_contacts",
+      "files": [
+        "src/modules/safety/composables/usePersonalSafety.ts"
+      ]
+    },
+    {
+      "key": "hf:emotion",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:emotion_records",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:execution_rituals",
+      "files": [
+        "src/modules/will/testament.ts"
+      ]
+    },
+    {
+      "key": "hf:extradition_history",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:eye_break_last_rest",
+      "files": [
+        "src/modules/eye-shield/scheduler.ts"
+      ]
+    },
+    {
+      "key": "hf:eye_break_logs",
+      "files": [
+        "src/modules/eye-shield/scheduler.ts"
+      ]
+    },
+    {
+      "key": "hf:eye_care",
+      "files": [
+        "src/modules/guard/eye-care.ts"
+      ]
+    },
+    {
+      "key": "hf:eye_care_schedule",
+      "files": [
+        "src/modules/guard/eye-care.ts"
+      ]
+    },
+    {
+      "key": "hf:eye_shield_config",
+      "files": [
+        "src/modules/eye-shield/eye-shield.ts"
+      ]
+    },
+    {
+      "key": "hf:fall_config",
+      "files": [
+        "src/modules/safety/composables/usePersonalSafety.ts"
+      ]
+    },
+    {
+      "key": "hf:fall_events",
+      "files": [
+        "src/modules/safety/composables/usePersonalSafety.ts"
+      ]
+    },
+    {
+      "key": "hf:family_tree",
+      "files": [
+        "src/modules/civilization/family.ts"
+      ]
+    },
+    {
+      "key": "hf:feynman_notes",
+      "files": [
+        "src/modules/study/feynman.ts"
+      ]
+    },
+    {
+      "key": "hf:flip_clock",
+      "files": [
+        "src/modules/flip-clock/flip-clock.ts"
+      ]
+    },
+    {
+      "key": "hf:folklore_entries",
+      "files": [
+        "src/modules/traditions/traditions-store.ts"
+      ]
+    },
+    {
+      "key": "hf:font_library",
+      "files": [
+        "src/modules/font-library/font-library.ts"
+      ]
+    },
+    {
+      "key": "hf:footprint_records",
+      "files": [
+        "src/modules/footprint/footprint.ts"
+      ]
+    },
+    {
+      "key": "hf:forgetting_records",
+      "files": [
+        "src/modules/data-sovereignty/sovereignty-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:garden_handbook",
+      "files": [
+        "src/modules/emotion/garden-handbook.ts"
+      ]
+    },
+    {
+      "key": "hf:garden:wishes",
+      "files": [
+        "src/modules/garden/wish-list.ts"
+      ]
+    },
+    {
+      "key": "hf:geo:location",
+      "files": [
+        "src/modules/solar-time/geo.ts"
+      ]
+    },
+    {
+      "key": "hf:goal",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:goal_deadlines",
+      "files": [
+        "src/modules/goal/goal-deadline.ts"
+      ]
+    },
+    {
+      "key": "hf:goal_milestones",
+      "files": [
+        "src/modules/goal/goal-progress.ts",
+        "src/modules/goal/goal-visualization.ts"
+      ]
+    },
+    {
+      "key": "hf:goal_progress_history",
+      "files": [
+        "src/modules/goal/goal-visualization.ts"
+      ]
+    },
+    {
+      "key": "hf:goal_progress_logs",
+      "files": [
+        "src/modules/goal/goal-progress.ts"
+      ]
+    },
+    {
+      "key": "hf:goal_progress_snapshots",
+      "files": [
+        "src/modules/goal/goal-progress.ts"
+      ]
+    },
+    {
+      "key": "hf:greenhouse_guide",
+      "files": [
+        "src/modules/body/use-bg-guide.ts"
+      ]
+    },
+    {
+      "key": "hf:greeting_floating",
+      "files": [
+        "src/composables/useDesktopTouchpoints.ts"
+      ]
+    },
+    {
+      "key": "hf:growth-garden:active-view",
+      "files": [
+        "src/views/GrowthGarden.vue"
+      ]
+    },
+    {
+      "key": "hf:guard",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:guard_anonymous_mode",
+      "files": [
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:guard_crash_logs",
+      "files": [
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:guard_data_reflux",
+      "files": [
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:guard_external_dictionary",
+      "files": [
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:guard_external_link",
+      "files": [
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:guard_outflow_logs",
+      "files": [
+        "src/engine/data-outflow.ts"
+      ]
+    },
+    {
+      "key": "hf:guard_permission_lights",
+      "files": [
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:guard_visits",
+      "files": [
+        "src/components/guard-room/HealthPanel.vue",
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:guard:active-view",
+      "files": [
+        "src/views/GuardRoom.vue"
+      ]
+    },
+    {
+      "key": "hf:guard:sun_schedule",
+      "files": [
+        "src/modules/guard/sun-schedule.ts",
+        "src/modules/solar-time/geo.ts"
+      ]
+    },
+    {
+      "key": "hf:guide_tour",
+      "files": [
+        "src/modules/guide-tour/guide-tour.ts"
+      ]
+    },
+    {
+      "key": "hf:habits",
+      "files": [
+        "src/modules/garden/index.ts"
+      ]
+    },
+    {
+      "key": "hf:hanzi_custom",
+      "files": [
+        "src/modules/hanzi/hanzi-data.ts"
+      ]
+    },
+    {
+      "key": "hf:happy_box",
+      "files": [
+        "src/modules/emotion/happy-box.ts"
+      ]
+    },
+    {
+      "key": "hf:health_data",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:heart_rate_logs",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:hibernated_data",
+      "files": [
+        "src/modules/data-sovereignty/sovereignty-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:home_replica_assets",
+      "files": [
+        "src/modules/home/useHomeReplica.ts"
+      ]
+    },
+    {
+      "key": "hf:home:activities",
+      "files": [
+        "src/modules/home/home-atmosphere-engine.ts",
+        "src/modules/home/home-interaction-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:home:atmosphere",
+      "files": [
+        "src/modules/home/home-atmosphere-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:home:balcony",
+      "files": [
+        "src/components/home/Balcony.vue"
+      ]
+    },
+    {
+      "key": "hf:home:bath",
+      "files": [
+        "src/components/home/Bathroom.vue"
+      ]
+    },
+    {
+      "key": "hf:home:bedroom:nightLightBrightness",
+      "files": [
+        "src/components/home/Bedroom.vue"
+      ]
+    },
+    {
+      "key": "hf:home:closet:memories",
+      "files": [
+        "src/components/home/ClosetRoom.vue"
+      ]
+    },
+    {
+      "key": "hf:home:custom_states",
+      "files": [
+        "src/modules/home/home-room-interaction.ts"
+      ]
+    },
+    {
+      "key": "hf:home:dashboard",
+      "files": [
+        "src/modules/home/home-atmosphere-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:home:entrance",
+      "files": [
+        "src/components/home/EntranceHall.vue"
+      ]
+    },
+    {
+      "key": "hf:home:interaction_chains",
+      "files": [
+        "src/modules/home/home-interaction-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:home:interactions",
+      "files": [
+        "src/modules/home/home-room-interaction.ts"
+      ]
+    },
+    {
+      "key": "hf:home:kitchen:lingxi",
+      "files": [
+        "src/components/home/KitchenDining.vue"
+      ]
+    },
+    {
+      "key": "hf:home:kitchen:provisions",
+      "files": [
+        "src/components/home/KitchenDining.vue"
+      ]
+    },
+    {
+      "key": "hf:home:livingroom",
+      "files": [
+        "src/components/home/LivingRoom.vue"
+      ]
+    },
+    {
+      "key": "hf:home:meals",
+      "files": [
+        "src/components/home/DiningRoom.vue",
+        "src/components/home/KitchenDining.vue"
+      ]
+    },
+    {
+      "key": "hf:home:mood_snapshots",
+      "files": [
+        "src/modules/home/home-interaction-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:home:scene_editor",
+      "files": [
+        "src/modules/home/home-room-interaction.ts"
+      ]
+    },
+    {
+      "key": "hf:home:storage",
+      "files": [
+        "src/components/home/StorageRoom.vue"
+      ]
+    },
+    {
+      "key": "hf:home:transitions",
+      "files": [
+        "src/modules/home/home-atmosphere-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:import_sources",
+      "files": [
+        "src/modules/knowledge/knowledge-tower.ts"
+      ]
+    },
+    {
+      "key": "hf:interaction_configs",
+      "files": [
+        "src/modules/interaction/interaction.ts"
+      ]
+    },
+    {
+      "key": "hf:journey_config",
+      "files": [
+        "src/modules/journey/journey.ts"
+      ]
+    },
+    {
+      "key": "hf:kb_boards",
+      "files": [
+        "src/modules/knowledge/knowledge-boards.ts",
+        "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:kb_positions",
+      "files": [
+        "src/modules/knowledge/knowledge-boards.ts",
+        "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts",
+        "src/modules/knowledge/knowledge-bridge.ts",
+        "src/modules/knowledge/knowledge-port.ts",
+        "src/modules/knowledge/knowledge-tower.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge_flashcards",
+      "files": [
+        "src/modules/knowledge/knowledge-port.ts",
+        "src/modules/knowledge/spaced-repetition.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge_nodes",
+      "files": [
+        "src/modules/knowledge/knowledge-bridge.ts",
+        "src/modules/knowledge/relation.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge_relations",
+      "files": [
+        "src/modules/knowledge/knowledge-port.ts",
+        "src/modules/knowledge/relation.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge:active-view",
+      "files": [
+        "src/views/KnowledgeTower.vue"
+      ]
+    },
+    {
+      "key": "hf:knowledge:decision_trees",
+      "files": [
+        "src/modules/knowledge/decision-analysis-store.ts",
+        "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge:review_plans",
+      "files": [
+        "src/modules/knowledge/graph-visualization.ts",
+        "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge:scenarios",
+      "files": [
+        "src/modules/knowledge/decision-analysis-store.ts",
+        "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge:strategies",
+      "files": [
+        "src/modules/knowledge/decision-analysis-store.ts",
+        "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:knowledge:versions",
+      "files": [
+        "src/modules/knowledge/graph-visualization.ts",
+        "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:kt_star_positions",
+      "files": [
+        "src/modules/knowledge/knowledge-tower.ts"
+      ]
+    },
+    {
+      "key": "hf:ledger",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts",
+        "src/views/LightPavilion.vue"
+      ]
+    },
+    {
+      "key": "hf:life_epoch_config",
+      "files": [
+        "src/modules/life-epoch/life-epoch.ts"
+      ]
+    },
+    {
+      "key": "hf:life_nodes",
+      "files": [
+        "src/modules/map/map.ts"
+      ]
+    },
+    {
+      "key": "hf:life_rituals",
+      "files": [
+        "src/modules/seasonal/seasonal-store.ts"
+      ]
+    },
+    {
+      "key": "hf:light:clarity",
+      "files": [
+        "src/modules/light/light-practice.ts"
+      ]
+    },
+    {
+      "key": "hf:light:guided_meditations",
+      "files": [
+        "src/modules/light/guided-meditation.ts"
+      ]
+    },
+    {
+      "key": "hf:light:meditations",
+      "files": [
+        "src/modules/light/types.ts"
+      ]
+    },
+    {
+      "key": "hf:light:points",
+      "files": [
+        "src/modules/light/light-practice.ts"
+      ]
+    },
+    {
+      "key": "hf:light:practice",
+      "files": [
+        "src/modules/light/light-practice.ts"
+      ]
+    },
+    {
+      "key": "hf:light:practice_history",
+      "files": [
+        "src/modules/light/light-practice.ts"
+      ]
+    },
+    {
+      "key": "hf:light:practice_today",
+      "files": [
+        "src/modules/light/light-practice.ts"
+      ]
+    },
+    {
+      "key": "hf:light:releases",
+      "files": [
+        "src/modules/light/types.ts"
+      ]
+    },
+    {
+      "key": "hf:light:rituals",
+      "files": [
+        "src/modules/light/guided-meditation.ts"
+      ]
+    },
+    {
+      "key": "hf:light:state",
+      "files": [
+        "src/modules/light/types.ts"
+      ]
+    },
+    {
+      "key": "hf:light:streak-grace",
+      "files": [
+        "src/modules/streak/grace.ts"
+      ]
+    },
+    {
+      "key": "hf:light:timer_pref",
+      "files": [
+        "src/modules/light/light-timer.ts"
+      ]
+    },
+    {
+      "key": "hf:link:manual",
+      "files": [
+        "src/engine/link/index.ts"
+      ]
+    },
+    {
+      "key": "hf:lock_screen_glow",
+      "files": [
+        "src/composables/useDesktopTouchpoints.ts"
+      ]
+    },
+    {
+      "key": "hf:long_press_speed",
+      "files": [
+        "src/modules/long-press-speed/long-press-speed.ts"
+      ]
+    },
+    {
+      "key": "hf:map_places_v2",
+      "files": [
+        "src/modules/map/map.ts"
+      ]
+    },
+    {
+      "key": "hf:mastery_items",
+      "files": [
+        "src/modules/mastery/mastery.ts"
+      ]
+    },
+    {
+      "key": "hf:mathhall:enabled",
+      "files": [
+        "src/views/MathHall.vue"
+      ]
+    },
+    {
+      "key": "hf:meridian_logs",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:merit_wooden_fish",
+      "files": [
+        "src/modules/merit-wooden-fish/wooden-fish.ts"
+      ]
+    },
+    {
+      "key": "hf:mind_map_connections",
+      "files": [
+        "src/modules/note/mind-map.ts"
+      ]
+    },
+    {
+      "key": "hf:mind_maps",
+      "files": [
+        "src/modules/note/mind-map.ts"
+      ]
+    },
+    {
+      "key": "hf:mini_player",
+      "files": [
+        "src/modules/reading/mini-player.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror_intent_feedback",
+      "files": [
+        "src/modules/mirror/dialogue-persistence.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror_learning_model",
+      "files": [
+        "src/modules/mirror/dialogue-persistence.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror_sessions",
+      "files": [
+        "src/modules/mirror/dialogue-persistence.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror_templates",
+      "files": [
+        "src/modules/mirror/dialogue-persistence.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror_tool_cards",
+      "files": [
+        "src/modules/mirror/tool-cards.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror:personality_config",
+      "files": [
+        "src/modules/mirror/personality-model.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror:predictions",
+      "files": [
+        "src/modules/mirror/personality-model.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror:reports",
+      "files": [
+        "src/modules/mirror/personality-model.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror:style_profiles",
+      "files": [
+        "src/modules/mirror/personality-model.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror:trajectories",
+      "files": [
+        "src/modules/mirror/personality-model.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror:value_profiles",
+      "files": [
+        "src/modules/mirror/personality-model.ts"
+      ]
+    },
+    {
+      "key": "hf:mood",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:movement:achievements",
+      "files": [
+        "src/modules/movement/achievements.ts"
+      ]
+    },
+    {
+      "key": "hf:movement:analytics",
+      "files": [
+        "src/modules/movement/movement-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:movement:fitness",
+      "files": [
+        "src/modules/movement/movement-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:movement:plans",
+      "files": [
+        "src/modules/movement/achievements.ts"
+      ]
+    },
+    {
+      "key": "hf:movement:records",
+      "files": [
+        "src/modules/movement/types.ts"
+      ]
+    },
+    {
+      "key": "hf:movement:rhythm",
+      "files": [
+        "src/modules/movement/types.ts"
+      ]
+    },
+    {
+      "key": "hf:moves_v2",
+      "files": [
+        "src/modules/movement/movement-log.ts"
+      ]
+    },
+    {
+      "key": "hf:multi_reminder",
+      "files": [
+        "src/modules/multi-reminder/multi-reminder.ts"
+      ]
+    },
+    {
+      "key": "hf:nav_custom_groups",
+      "files": [
+        "src/modules/room-taxonomy/index.ts"
+      ]
+    },
+    {
+      "key": "hf:nav_group_order_override",
+      "files": [
+        "src/modules/room-taxonomy/index.ts"
+      ]
+    },
+    {
+      "key": "hf:nav_taxonomy",
+      "files": [
+        "src/modules/room-taxonomy/index.ts"
+      ]
+    },
+    {
+      "key": "hf:navigate",
+      "files": [
+        "src/modules/plugin/api.ts"
+      ]
+    },
+    {
+      "key": "hf:note",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:note_knowledge_rings",
+      "files": [
+        "src/modules/note/index.ts"
+      ]
+    },
+    {
+      "key": "hf:note_links",
+      "files": [
+        "src/modules/study/note-links.ts"
+      ]
+    },
+    {
+      "key": "hf:note_sticky_state",
+      "files": [
+        "src/modules/note/index.ts"
+      ]
+    },
+    {
+      "key": "hf:note_version_config",
+      "files": [
+        "src/modules/note/version-history.ts"
+      ]
+    },
+    {
+      "key": "hf:note_versions",
+      "files": [
+        "src/modules/note/version-history.ts"
+      ]
+    },
+    {
+      "key": "hf:note-edit",
+      "files": [
+        "src/modules/note/useNoteEditor.ts"
+      ]
+    },
+    {
+      "key": "hf:note:block-embed",
+      "files": [
+        "src/modules/note/use-note-preview.ts"
+      ]
+    },
+    {
+      "key": "hf:note:character-cards",
+      "files": [
+        "src/modules/note/use-note-character-cards.ts"
+      ]
+    },
+    {
+      "key": "hf:note:character-cards:on",
+      "files": [
+        "src/modules/note/use-note-character-cards.ts"
+      ]
+    },
+    {
+      "key": "hf:note:focus",
+      "files": [
+        "src/components/NoteEditor.vue"
+      ]
+    },
+    {
+      "key": "hf:note:outline",
+      "files": [
+        "src/modules/note/use-note-outline.ts"
+      ]
+    },
+    {
+      "key": "hf:note:status-machine",
+      "files": [
+        "src/modules/study/use-study-filters.ts"
+      ]
+    },
+    {
+      "key": "hf:note:status-map",
+      "files": [
+        "src/modules/study/use-study-filters.ts"
+      ]
+    },
+    {
+      "key": "hf:note:task-check",
+      "files": [
+        "src/modules/note/use-note-preview.ts"
+      ]
+    },
+    {
+      "key": "hf:note:typewriter",
+      "files": [
+        "src/modules/note/use-note-typewriter.ts"
+      ]
+    },
+    {
+      "key": "hf:note:write-goal",
+      "files": [
+        "src/modules/note/use-note-goal.ts"
+      ]
+    },
+    {
+      "key": "hf:note:write-goal:mins",
+      "files": [
+        "src/modules/note/use-note-goal.ts"
+      ]
+    },
+    {
+      "key": "hf:note:write-goal:words",
+      "files": [
+        "src/modules/note/use-note-goal.ts"
+      ]
+    },
+    {
+      "key": "hf:notify",
+      "files": [
+        "src/modules/plugin/api.ts"
+      ]
+    },
+    {
+      "key": "hf:observing_config",
+      "files": [
+        "src/modules/observing/observing.ts"
+      ]
+    },
+    {
+      "key": "hf:observing_history",
+      "files": [
+        "src/modules/observing/observing.ts"
+      ]
+    },
+    {
+      "key": "hf:on_this_day_favs",
+      "files": [
+        "src/modules/on-this-day/on-this-day.ts"
+      ]
+    },
+    {
+      "key": "hf:operation-gate",
+      "files": [
+        "src/components/PendingActionsTray.vue",
+        "src/modules/operation-mode/gate.ts"
+      ]
+    },
+    {
+      "key": "hf:os-notification-audit",
+      "files": [
+        "src/engine/os-notification-audit.ts"
+      ]
+    },
+    {
+      "key": "hf:output",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:output_records",
+      "files": [
+        "src/components/OutputSnapshotsPanel.vue",
+        "src/modules/output/index.ts"
+      ]
+    },
+    {
+      "key": "hf:output_snapshots",
+      "files": [
+        "src/modules/output/snapshot.ts"
+      ]
+    },
+    {
+      "key": "hf:output:clip_policy",
+      "files": [
+        "src/modules/output/clipboard.ts"
+      ]
+    },
+    {
+      "key": "hf:output:clipboard",
+      "files": [
+        "src/modules/output/clipboard.ts"
+      ]
+    },
+    {
+      "key": "hf:output:comments",
+      "files": [
+        "src/modules/output/publish-pipeline.ts"
+      ]
+    },
+    {
+      "key": "hf:output:pipeline_config",
+      "files": [
+        "src/modules/output/publish-pipeline.ts"
+      ]
+    },
+    {
+      "key": "hf:output:pipelines",
+      "files": [
+        "src/modules/output/publish-pipeline.ts"
+      ]
+    },
+    {
+      "key": "hf:output:publish_stats",
+      "files": [
+        "src/modules/output/publish-pipeline.ts"
+      ]
+    },
+    {
+      "key": "hf:output:snippets",
+      "files": [
+        "src/modules/output/clipboard.ts"
+      ]
+    },
+    {
+      "key": "hf:output:versions",
+      "files": [
+        "src/modules/output/publish-pipeline.ts"
+      ]
+    },
+    {
+      "key": "hf:overlay_mode",
+      "files": [
+        "src/composables/useDesktopTouchpoints.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel_alts",
+      "files": [
+        "src/modules/parallel-world/parallel-selves.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:branches",
+      "files": [
+        "src/modules/parallel-world/types.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:checkpoints",
+      "files": [
+        "src/modules/parallel-world/types.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:comparison-reports",
+      "files": [
+        "src/modules/parallel-world/world-comparison.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:comparison-results",
+      "files": [
+        "src/modules/parallel-world/world-comparison.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:comparisons",
+      "files": [
+        "src/modules/parallel-world/branch-timeline.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:decision-trees",
+      "files": [
+        "src/modules/parallel-world/scenario-sim.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:default-strategy",
+      "files": [
+        "src/modules/parallel-world/auto-conflict-resolution.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:outcomes",
+      "files": [
+        "src/modules/parallel-world/scenario-sim.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:replay-markers",
+      "files": [
+        "src/modules/parallel-world/branch-replay.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:replays",
+      "files": [
+        "src/modules/parallel-world/branch-replay.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:resolution-history",
+      "files": [
+        "src/modules/parallel-world/auto-conflict-resolution.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:resolution-rules",
+      "files": [
+        "src/modules/parallel-world/auto-conflict-resolution.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:scenarios",
+      "files": [
+        "src/modules/parallel-world/scenario-sim.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:simulations",
+      "files": [
+        "src/modules/parallel-world/scenario-sim.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:snapshots",
+      "files": [
+        "src/modules/parallel-world/types.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:sync-config",
+      "files": [
+        "src/modules/parallel-world/scene-sync.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:sync-history",
+      "files": [
+        "src/modules/parallel-world/scene-sync.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:timeline-configs",
+      "files": [
+        "src/modules/parallel-world/branch-timeline.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:whatif",
+      "files": [
+        "src/modules/parallel-world/scenario-sim.ts"
+      ]
+    },
+    {
+      "key": "hf:parallel-world:world-comparisons",
+      "files": [
+        "src/modules/parallel-world/world-comparison.ts"
+      ]
+    },
+    {
+      "key": "hf:permission:perception:active-window",
+      "files": [
+        "src/modules/perception/compliance.ts"
+      ]
+    },
+    {
+      "key": "hf:permission:perception:ambient-light",
+      "files": [
+        "src/modules/perception/compliance.ts"
+      ]
+    },
+    {
+      "key": "hf:permission:perception:attention",
+      "files": [
+        "src/modules/perception/compliance.ts"
+      ]
+    },
+    {
+      "key": "hf:permission:perception:battery",
+      "files": [
+        "src/modules/perception/compliance.ts"
+      ]
+    },
+    {
+      "key": "hf:permission:perception:health",
+      "files": [
+        "src/modules/perception/compliance.ts"
+      ]
+    },
+    {
+      "key": "hf:permission:perception:screen-awake",
+      "files": [
+        "src/modules/perception/compliance.ts"
+      ]
+    },
+    {
+      "key": "hf:pet_hatch",
+      "files": [
+        "src/modules/pet-hatch/pet-hatch.ts"
+      ]
+    },
+    {
+      "key": "hf:photo_captures",
+      "files": [
+        "src/modules/photo-guide/photo-guide.ts"
+      ]
+    },
+    {
+      "key": "hf:play",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:play_seeds",
+      "files": [
+        "src/modules/play/seeds.ts"
+      ]
+    },
+    {
+      "key": "hf:play_v2",
+      "files": [
+        "src/modules/play/play-store.ts"
+      ]
+    },
+    {
+      "key": "hf:play:received_seeds",
+      "files": [
+        "src/modules/play/received-seed.ts"
+      ]
+    },
+    {
+      "key": "hf:play:seed_transfer_logs",
+      "files": [
+        "src/modules/play/seed-transfer.ts"
+      ]
+    },
+    {
+      "key": "hf:plugin",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:plugin:policy",
+      "files": [
+        "src/modules/plugin/plugin-marketplace.ts"
+      ]
+    },
+    {
+      "key": "hf:plugin:scheduler:config",
+      "files": [
+        "src/modules/plugin/plugin-scheduler.ts"
+      ]
+    },
+    {
+      "key": "hf:plugin:scheduler:tasks",
+      "files": [
+        "src/modules/plugin/plugin-scheduler.ts"
+      ]
+    },
+    {
+      "key": "hf:plugin:updates",
+      "files": [
+        "src/modules/plugin/plugin-marketplace.ts"
+      ]
+    },
+    {
+      "key": "hf:poetry_favorites",
+      "files": [
+        "src/modules/wisdom/poetry.ts"
+      ]
+    },
+    {
+      "key": "hf:privacy:audits",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:privacy:config",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:privacy:exposures",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:privacy:lock_state",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:privacy:permissions",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:privacy:scores",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:privacy:warnings",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:radial_menu",
+      "files": [
+        "src/modules/radial-menu/radial-menu.ts"
+      ]
+    },
+    {
+      "key": "hf:reading_excerpts",
+      "files": [
+        "src/modules/reading/reading-content.ts"
+      ]
+    },
+    {
+      "key": "hf:reading_logs",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:reading_text",
+      "files": [
+        "src/modules/reading/reading-content.ts"
+      ]
+    },
+    {
+      "key": "hf:reading_voice",
+      "files": [
+        "src/modules/reading/voice-library.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:analytics",
+      "files": [
+        "src/modules/reading/reading-insights.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:books",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts",
+        "src/modules/reading/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:challenges",
+      "files": [
+        "src/modules/reading/challenges.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:classical_books",
+      "files": [
+        "src/modules/reading/classical-vertical.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:goal",
+      "files": [
+        "src/modules/reading/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:habit_insights",
+      "files": [
+        "src/modules/reading/reading-habits.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:habits",
+      "files": [
+        "src/modules/reading/reading-habits.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:inbox",
+      "files": [
+        "src/modules/reading/inbox.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:knowledge_nodes",
+      "files": [
+        "src/modules/reading/reading-insights.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:memos",
+      "files": [
+        "src/modules/reading/reading-memo.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:notes",
+      "files": [
+        "src/modules/reading/challenges.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:plans",
+      "files": [
+        "src/modules/reading/reading-insights.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:preferences",
+      "files": [
+        "src/modules/reading/book-recommendations.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:reader_prefs",
+      "files": [
+        "src/modules/reading/immersive-reader.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:recommendations",
+      "files": [
+        "src/modules/reading/book-recommendations.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:reviews",
+      "files": [
+        "src/modules/reading/challenges.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:sessions",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts",
+        "src/modules/reading/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:shelf_pins",
+      "files": [
+        "src/modules/reading/shelf-organizer.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:shelf_prefs",
+      "files": [
+        "src/modules/reading/shelf-organizer.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:shelf_private",
+      "files": [
+        "src/modules/reading/shelf-organizer.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:speed_goal",
+      "files": [
+        "src/modules/reading/reading-speed.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:speed_records",
+      "files": [
+        "src/modules/reading/reading-speed.ts"
+      ]
+    },
+    {
+      "key": "hf:recite_cards",
+      "files": [
+        "src/modules/recite/recite.ts"
+      ]
+    },
+    {
+      "key": "hf:relation",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:relation_anniversaries",
+      "files": [
+        "src/modules/relation/interaction-journal.ts"
+      ]
+    },
+    {
+      "key": "hf:relation_interactions",
+      "files": [
+        "src/modules/relation/interaction-journal.ts"
+      ]
+    },
+    {
+      "key": "hf:resonance:errors",
+      "files": [
+        "src/resonance/health-monitor.ts"
+      ]
+    },
+    {
+      "key": "hf:resonance:health",
+      "files": [
+        "src/resonance/health-monitor.ts"
+      ]
+    },
+    {
+      "key": "hf:resonance:migrations",
+      "files": [
+        "src/resonance/health-monitor.ts"
+      ]
+    },
+    {
+      "key": "hf:rest_achievements",
+      "files": [
+        "src/modules/rest/rest-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:rest_focus_links",
+      "files": [
+        "src/modules/rest/rest-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:rest_reminders",
+      "files": [
+        "src/modules/rest/rest-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:rest_trend_cache",
+      "files": [
+        "src/modules/rest/rest-advanced.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:alarm_configs",
+      "files": [
+        "src/modules/rest/sleep-quality.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:calendars",
+      "files": [
+        "src/modules/rest/rest-rituals.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:hygiene_checklist",
+      "files": [
+        "src/modules/rest/sleep-quality.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:notification_preference",
+      "files": [
+        "src/modules/rest/notification-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:notification_records",
+      "files": [
+        "src/modules/rest/notification-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:recovery-loop-on",
+      "files": [
+        "src/modules/rest/recovery-loop.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:rituals",
+      "files": [
+        "src/modules/rest/rest-rituals.ts"
+      ]
+    },
+    {
+      "key": "hf:rest:sleep_records",
+      "files": [
+        "src/modules/rest/sleep-quality.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_accounts",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_budget_advance",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_budgets",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_credit_cards",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_currency_config",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_custom_categories",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_daily_reminder",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_encrypted_backup",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_filter_presets",
+      "files": [
+        "src/modules/reward/finance-analysis.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_holdings",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_loans",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_milestones",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_periodic_cache",
+      "files": [
+        "src/modules/reward/finance-analysis.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_privacy_lock",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_recurring",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_saving_plans",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward_transfers",
+      "files": [
+        "src/modules/reward/types.ts"
+      ]
+    },
+    {
+      "key": "hf:reward:active-view",
+      "files": [
+        "src/views/Reward.vue"
+      ]
+    },
+    {
+      "key": "hf:reward:finance-goals",
+      "files": [
+        "src/modules/reward/finance-goals.ts"
+      ]
+    },
+    {
+      "key": "hf:reward:health-scores",
+      "files": [
+        "src/modules/reward/finance-goals.ts"
+      ]
+    },
+    {
+      "key": "hf:reward:investments",
+      "files": [
+        "src/modules/reward/finance-goals.ts"
+      ]
+    },
+    {
+      "key": "hf:reward:worklog-bridge-mappings",
+      "files": [
+        "src/modules/reward/worklog-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:rituals",
+      "files": [
+        "src/modules/seasonal/seasonal-store.ts"
+      ]
+    },
+    {
+      "key": "hf:room_configs",
+      "files": [
+        "src/modules/room-manager/types.ts"
+      ]
+    },
+    {
+      "key": "hf:room_locks",
+      "files": [
+        "src/modules/room-lock/index.ts"
+      ]
+    },
+    {
+      "key": "hf:room_quickstart_done",
+      "files": [
+        "src/engine/room-state/index.ts"
+      ]
+    },
+    {
+      "key": "hf:room_state_v1",
+      "files": [
+        "src/engine/room-state/index.ts"
+      ]
+    },
+    {
+      "key": "hf:room_template_absorbed",
+      "files": [
+        "src/modules/customization/use-mw-room-templates.ts"
+      ]
+    },
+    {
+      "key": "hf:roots_v2",
+      "files": [
+        "src/modules/roots/roots-garden.ts",
+        "src/modules/roots/types.ts"
+      ]
+    },
+    {
+      "key": "hf:roots:active-view",
+      "files": [
+        "src/views/RootGarden.vue"
+      ]
+    },
+    {
+      "key": "hf:roots:visual-trees",
+      "files": [
+        "src/modules/roots/visual-tree.ts"
+      ]
+    },
+    {
+      "key": "hf:rotary_picker",
+      "files": [
+        "src/modules/rotary-picker/rotary-picker.ts"
+      ]
+    },
+    {
+      "key": "hf:safety",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts",
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:safety_alerts",
+      "files": [
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:safety_backups",
+      "files": [
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:safety_checkin",
+      "files": [
+        "src/modules/safety/composables/usePropertySafety.ts"
+      ]
+    },
+    {
+      "key": "hf:safety_config",
+      "files": [
+        "src/components/safety/PropertySecurityPanel.vue",
+        "src/modules/safety/index.ts",
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:safety_reports",
+      "files": [
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:anomalies",
+      "files": [
+        "src/modules/safety/anomaly-detector.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:audit_log",
+      "files": [
+        "src/modules/safety/incident-response.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:baselines",
+      "files": [
+        "src/modules/safety/anomaly-detector.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:crypto_config",
+      "files": [
+        "src/modules/safety/crypto-guard.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:crypto_status",
+      "files": [
+        "src/modules/safety/crypto-guard.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:detection_data",
+      "files": [
+        "src/modules/safety/anomaly-detector.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:detection_rules",
+      "files": [
+        "src/modules/safety/anomaly-detector.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:incidents",
+      "files": [
+        "src/modules/safety/incident-response.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:key_",
+      "files": [
+        "src/modules/safety/crypto-guard.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:key_meta",
+      "files": [
+        "src/modules/safety/crypto-guard.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:threat_rules",
+      "files": [
+        "src/modules/safety/incident-response.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:timeline_config",
+      "files": [
+        "src/modules/safety/audit-timeline.ts"
+      ]
+    },
+    {
+      "key": "hf:safety:window_config",
+      "files": [
+        "src/modules/safety/anomaly-detector.ts"
+      ]
+    },
+    {
+      "key": "hf:sanctuary_logs",
+      "files": [
+        "src/modules/sanctuary/useSanctuary.ts"
+      ]
+    },
+    {
+      "key": "hf:scar_forging",
+      "files": [
+        "src/modules/scar/types.ts"
+      ]
+    },
+    {
+      "key": "hf:scar_growth",
+      "files": [
+        "src/modules/scar/types.ts"
+      ]
+    },
+    {
+      "key": "hf:scar_narrative_drafts",
+      "files": [
+        "src/modules/scar/narrative-template.ts"
+      ]
+    },
+    {
+      "key": "hf:scar_narrative_templates",
+      "files": [
+        "src/modules/scar/narrative-template.ts"
+      ]
+    },
+    {
+      "key": "hf:scar_resonance",
+      "files": [
+        "src/modules/scar/narrative-template.ts"
+      ]
+    },
+    {
+      "key": "hf:scar:echo-loop-on",
+      "files": [
+        "src/modules/scar/scar-echo-loop.ts"
+      ]
+    },
+    {
+      "key": "hf:scar:rituals",
+      "files": [
+        "src/modules/scar/scar-story.ts"
+      ]
+    },
+    {
+      "key": "hf:scar:shares",
+      "files": [
+        "src/modules/scar/scar-story.ts"
+      ]
+    },
+    {
+      "key": "hf:scar:stories",
+      "files": [
+        "src/modules/scar/scar-story.ts"
+      ]
+    },
+    {
+      "key": "hf:scene",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:scene_presets",
+      "files": [
+        "src/modules/scene/scene.ts"
+      ]
+    },
+    {
+      "key": "hf:scene:scent_prefs",
+      "files": [
+        "src/modules/scene/scent.ts"
+      ]
+    },
+    {
+      "key": "hf:scheduled_reminders",
+      "files": [
+        "src/composables/useNotificationScheduler.ts"
+      ]
+    },
+    {
+      "key": "hf:sealed_data",
+      "files": [
+        "src/modules/data-sovereignty/sovereignty-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:seasonal",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:seasonal_cocoons",
+      "files": [
+        "src/modules/seasonal/cocoon-store.ts"
+      ]
+    },
+    {
+      "key": "hf:seasonal_journals",
+      "files": [
+        "src/modules/seasonal/journal-store.ts"
+      ]
+    },
+    {
+      "key": "hf:seasonal_rituals",
+      "files": [
+        "src/modules/seasonal/seasonal-store.ts"
+      ]
+    },
+    {
+      "key": "hf:seasonal:almanac-folds",
+      "files": [
+        "src/views/SeasonalRituals.vue"
+      ]
+    },
+    {
+      "key": "hf:seasonal:compact-layout",
+      "files": [
+        "src/views/SeasonalRituals.vue"
+      ]
+    },
+    {
+      "key": "hf:seeds",
+      "files": [
+        "src/modules/garden/index.ts",
+        "src/modules/unfinished/unfinished-store.ts"
+      ]
+    },
+    {
+      "key": "hf:self_mirror_houses",
+      "files": [
+        "src/modules/self-mirror/houses-store.ts"
+      ]
+    },
+    {
+      "key": "hf:self_rewards",
+      "files": [
+        "src/modules/self-reward/store.ts"
+      ]
+    },
+    {
+      "key": "hf:self_talks_v2",
+      "files": [
+        "src/modules/self/index.ts"
+      ]
+    },
+    {
+      "key": "hf:self-mirror:birth",
+      "files": [
+        "src/stores/selfMirror.ts"
+      ]
+    },
+    {
+      "key": "hf:self-mirror:houses",
+      "files": [
+        "src/stores/selfMirror.ts"
+      ]
+    },
+    {
+      "key": "hf:sense_notes",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:sensor_readings",
+      "files": [
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:sensor_status",
+      "files": [
+        "src/modules/safety/backup-recovery.ts"
+      ]
+    },
+    {
+      "key": "hf:session_activity",
+      "files": [
+        "src/modules/guard/useGuard.ts"
+      ]
+    },
+    {
+      "key": "hf:settings:active-view",
+      "files": [
+        "src/views/Settings.vue"
+      ]
+    },
+    {
+      "key": "hf:slacking",
+      "files": [
+        "src/modules/slacking/slacking.ts"
+      ]
+    },
+    {
+      "key": "hf:sos_config",
+      "files": [
+        "src/modules/safety/composables/usePersonalSafety.ts"
+      ]
+    },
+    {
+      "key": "hf:sos_events",
+      "files": [
+        "src/modules/safety/composables/usePersonalSafety.ts"
+      ]
+    },
+    {
+      "key": "hf:sound_scene_pref",
+      "files": [
+        "src/modules/sound-scene/sound-scene.ts"
+      ]
+    },
+    {
+      "key": "hf:sound-scheduler",
+      "files": [
+        "src/modules/sound-scene/useSoundScheduler.ts"
+      ]
+    },
+    {
+      "key": "hf:sovereignty_config",
+      "files": [
+        "src/modules/data-sovereignty/sovereignty-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:space_configs",
+      "files": [
+        "src/modules/customization/engine.ts"
+      ]
+    },
+    {
+      "key": "hf:special_plans",
+      "files": [
+        "src/modules/light/pavilion-data.ts"
+      ]
+    },
+    {
+      "key": "hf:standby_scene",
+      "files": [
+        "src/modules/standby-scene/standby-scene.ts"
+      ]
+    },
+    {
+      "key": "hf:stargazing_spot",
+      "files": [
+        "src/modules/sky/stargazing-spots.ts"
+      ]
+    },
+    {
+      "key": "hf:storage:sqlite-envelope",
+      "files": [
+        "src/engine/storage/core.ts"
+      ]
+    },
+    {
+      "key": "hf:study",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:study_digests",
+      "files": [
+        "src/modules/study/material-pipeline.ts"
+      ]
+    },
+    {
+      "key": "hf:study_letters",
+      "files": [
+        "src/modules/study/letters.ts"
+      ]
+    },
+    {
+      "key": "hf:study_materials",
+      "files": [
+        "src/modules/study/subjects.ts"
+      ]
+    },
+    {
+      "key": "hf:study_quizzes",
+      "files": [
+        "src/modules/study/material-pipeline.ts"
+      ]
+    },
+    {
+      "key": "hf:study_subjects",
+      "files": [
+        "src/modules/study/subjects.ts"
+      ]
+    },
+    {
+      "key": "hf:study_tapes",
+      "files": [
+        "src/modules/study/tapes.ts"
+      ]
+    },
+    {
+      "key": "hf:style:builtin-edit",
+      "files": [
+        "src/stores/style.ts"
+      ]
+    },
+    {
+      "key": "hf:style:custom-packs",
+      "files": [
+        "src/stores/style.ts"
+      ]
+    },
+    {
+      "key": "hf:style:pack-overrides",
+      "files": [
+        "src/stores/style.ts"
+      ]
+    },
+    {
+      "key": "hf:style:room-partition",
+      "files": [
+        "src/modules/customization/useRoomPalette.ts"
+      ]
+    },
+    {
+      "key": "hf:sutra_notes",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:tag:nested",
+      "files": [
+        "src/modules/study/use-study-filters.ts"
+      ]
+    },
+    {
+      "key": "hf:tagcloud_visible",
+      "files": [
+        "src/modules/study/use-study-cloud.ts"
+      ]
+    },
+    {
+      "key": "hf:tasks",
+      "files": [
+        "src/modules/tasks/task.ts"
+      ]
+    },
+    {
+      "key": "hf:tcm_favorites",
+      "files": [
+        "src/modules/wisdom/tcm.ts"
+      ]
+    },
+    {
+      "key": "hf:template",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:template:builtin-edit",
+      "files": [
+        "src/modules/template/index.ts"
+      ]
+    },
+    {
+      "key": "hf:templates",
+      "files": [
+        "src/modules/template/index.ts"
+      ]
+    },
+    {
+      "key": "hf:templates:overrides",
+      "files": [
+        "src/modules/template/index.ts"
+      ]
+    },
+    {
+      "key": "hf:ten_ten_ten",
+      "files": [
+        "src/modules/cognition/ten-ten-ten.ts"
+      ]
+    },
+    {
+      "key": "hf:testaments",
+      "files": [
+        "src/modules/will/testament.ts"
+      ]
+    },
+    {
+      "key": "hf:time_capsules",
+      "files": [
+        "src/modules/capsule/index.ts"
+      ]
+    },
+    {
+      "key": "hf:time_log",
+      "files": [
+        "src/modules/worklog/time-log.ts"
+      ]
+    },
+    {
+      "key": "hf:timeline_index_migration",
+      "files": [
+        "src/modules/timeline-index/index.ts"
+      ]
+    },
+    {
+      "key": "hf:timeline_index:meta",
+      "files": [
+        "src/modules/timeline-index/types.ts"
+      ]
+    },
+    {
+      "key": "hf:timeline:active-view",
+      "files": [
+        "src/views/Timeline.vue"
+      ]
+    },
+    {
+      "key": "hf:timeline:narrative_reports",
+      "files": [
+        "src/modules/timeline/narrative-generator.ts"
+      ]
+    },
+    {
+      "key": "hf:timeline:saved_searches",
+      "files": [
+        "src/modules/timeline/timeline-filters.ts"
+      ]
+    },
+    {
+      "key": "hf:timeline:search_history",
+      "files": [
+        "src/modules/timeline/timeline-filters.ts"
+      ]
+    },
+    {
+      "key": "hf:timer",
+      "files": [
+        "src/components/guard-room/GovernPanel.vue",
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:ab_assignments",
+      "files": [
+        "src/modules/touchpoints/ab-test-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:ab_experiments",
+      "files": [
+        "src/modules/touchpoints/ab-test-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:ab_reports",
+      "files": [
+        "src/modules/touchpoints/ab-test-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:ab_tests",
+      "files": [
+        "src/modules/touchpoints/notification-strategy.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:adaptive-layouts",
+      "files": [
+        "src/modules/touchpoints/orchestration-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:analytics_data",
+      "files": [
+        "src/modules/touchpoints/touch-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:behavior_profile",
+      "files": [
+        "src/modules/touchpoints/notification-strategy.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:cap:glow",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:cap:greeting",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:cap:in_app_banner",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:cap:in_app_floating",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:cap:os_browser",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:cap:os_desktop",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:cap:widget",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:channel_recommendations",
+      "files": [
+        "src/modules/touchpoints/channel-optimizer.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:channel_suggestions",
+      "files": [
+        "src/modules/touchpoints/channel-optimizer.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:delivery_log",
+      "files": [
+        "src/modules/touchpoints/notification-strategy.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:delivery_queue",
+      "files": [
+        "src/modules/touchpoints/notification-strategy.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:delivery_reports",
+      "files": [
+        "src/modules/touchpoints/touch-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:delivery_strategies",
+      "files": [
+        "src/modules/touchpoints/notification-strategy.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:fallback_log",
+      "files": [
+        "src/modules/touchpoints/push-channel.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:feedback_records",
+      "files": [
+        "src/modules/touchpoints/touch-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:floating",
+      "files": [
+        "src/modules/touchpoints/types.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:glow",
+      "files": [
+        "src/modules/touchpoints/types.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:last_greeting_shown",
+      "files": [
+        "src/modules/touchpoints/greeting-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:linkage-rules",
+      "files": [
+        "src/modules/touchpoints/orchestration-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:newnote",
+      "files": [
+        "src/modules/desktop-widget/sync.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:notification_prefs",
+      "files": [
+        "src/modules/touchpoints/notification-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:notification_rules",
+      "files": [
+        "src/modules/touchpoints/notification-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:notifications",
+      "files": [
+        "src/modules/touchpoints/notification-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:optimization_suggestions",
+      "files": [
+        "src/modules/touchpoints/touch-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:optimizer_state",
+      "files": [
+        "src/modules/touchpoints/channel-optimizer.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:orchestration-config",
+      "files": [
+        "src/modules/touchpoints/orchestration-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:push_channels",
+      "files": [
+        "src/modules/touchpoints/push-channel.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:push_records",
+      "files": [
+        "src/modules/touchpoints/push-channel.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:scene-presets",
+      "files": [
+        "src/modules/touchpoints/orchestration-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:silent_exempt",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:silent_hours",
+      "files": [
+        "src/modules/touchpoints/touch-channels.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:stats",
+      "files": [
+        "src/modules/touchpoints/orchestration-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:text-sense",
+      "files": [
+        "src/modules/text-sense/index.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:theme-packs",
+      "files": [
+        "src/modules/touchpoints/types.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:time_slots",
+      "files": [
+        "src/modules/touchpoints/channel-optimizer.ts"
+      ]
+    },
+    {
+      "key": "hf:touchpoints:widgets",
+      "files": [
+        "src/modules/desktop-widget/theme.ts",
+        "src/modules/touchpoints/types.ts"
+      ]
+    },
+    {
+      "key": "hf:transformations",
+      "files": [
+        "src/modules/transform/gallery.ts"
+      ]
+    },
+    {
+      "key": "hf:unfinished_v2",
+      "files": [
+        "src/modules/unfinished/index.ts",
+        "src/modules/unfinished/unfinished-store.ts"
+      ]
+    },
+    {
+      "key": "hf:user_profile",
+      "files": [
+        "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:vault_archives",
+      "files": [
+        "src/modules/vault/vault.ts"
+      ]
+    },
+    {
+      "key": "hf:vault_assets_v2",
+      "files": [
+        "src/modules/vault/vault.ts"
+      ]
+    },
+    {
+      "key": "hf:vault_auto_lock",
+      "files": [
+        "src/modules/vault/auto-lock.ts"
+      ]
+    },
+    {
+      "key": "hf:vault_cipher",
+      "files": [
+        "src/modules/vault/vault.ts"
+      ]
+    },
+    {
+      "key": "hf:vault_credentials",
+      "files": [
+        "src/components/VaultCredentialPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:vertical_marquee",
+      "files": [
+        "src/modules/vertical-marquee/vertical-marquee.ts"
+      ]
+    },
+    {
+      "key": "hf:visitor_footprints",
+      "files": [
+        "src/modules/visitor/visitor-store.ts"
+      ]
+    },
+    {
+      "key": "hf:visitor_invitations",
+      "files": [
+        "src/modules/visitor/visitor-store.ts"
+      ]
+    },
+    {
+      "key": "hf:visitor_rules",
+      "files": [
+        "src/modules/visitor/visitor-store.ts"
+      ]
+    },
+    {
+      "key": "hf:visitor_sessions",
+      "files": [
+        "src/modules/visitor/visitor-store.ts"
+      ]
+    },
+    {
+      "key": "hf:visualization:materials",
+      "files": [
+        "src/modules/visualization/workshop/index.ts"
+      ]
+    },
+    {
+      "key": "hf:viz_component_market",
+      "files": [
+        "src/modules/visualization/component-market/useComponentMarket.ts"
+      ]
+    },
+    {
+      "key": "hf:viz_studio_config",
+      "files": [
+        "src/modules/visualization/studio-data.ts"
+      ]
+    },
+    {
+      "key": "hf:vocab_books",
+      "files": [
+        "src/modules/wisdom/vocab.ts"
+      ]
+    },
+    {
+      "key": "hf:wallpaper_rotator",
+      "files": [
+        "src/composables/useWallpaperRotator.ts"
+      ]
+    },
+    {
+      "key": "hf:water_drink",
+      "files": [
+        "src/modules/water-drink/water-drink.ts"
+      ]
+    },
+    {
+      "key": "hf:wealth_target",
+      "files": [
+        "src/modules/light/pavilion-data.ts"
+      ]
+    },
+    {
+      "key": "hf:webauthn_credential",
+      "files": [
+        "src/composables/useWebAuthn.ts"
+      ]
+    },
+    {
+      "key": "hf:wheel_of_life",
+      "files": [
+        "src/modules/cognition/wheel-of-life.ts"
+      ]
+    },
+    {
+      "key": "hf:wheel_of_life_snapshots",
+      "files": [
+        "src/modules/cognition/wheel-of-life.ts"
+      ]
+    },
+    {
+      "key": "hf:white_noise",
+      "files": [
+        "src/modules/guard/white-noise.ts"
+      ]
+    },
+    {
+      "key": "hf:white_noise_volume",
+      "files": [
+        "src/modules/guard/white-noise.ts"
+      ]
+    },
+    {
+      "key": "hf:widget_hotzone",
+      "files": [
+        "src/modules/widget-hotzone/widget-hotzone.ts"
+      ]
+    },
+    {
+      "key": "hf:widget_style",
+      "files": [
+        "src/modules/widget-style/widget-style.ts"
+      ]
+    },
+    {
+      "key": "hf:wills",
+      "files": [
+        "src/modules/data-sovereignty/composables/useDataExtradition.ts",
+        "src/modules/will/testament.ts",
+        "src/modules/will/types.ts"
+      ]
+    },
+    {
+      "key": "hf:wisdom_history",
+      "files": [
+        "src/modules/wisdom/history.ts"
+      ]
+    },
+    {
+      "key": "hf:wisdom_items",
+      "files": [
+        "src/modules/wisdom/index.ts"
+      ]
+    },
+    {
+      "key": "hf:wisdom_logs",
+      "files": [
+        "src/stores/health.ts"
+      ]
+    },
+    {
+      "key": "hf:wish_anchor_list",
+      "files": [
+        "src/modules/wish-anchor/wish-anchor.ts"
+      ]
+    },
+    {
+      "key": "hf:wish_anchor_pref",
+      "files": [
+        "src/modules/wish-anchor/wish-anchor.ts"
+      ]
+    },
+    {
+      "key": "hf:word_games",
+      "files": [
+        "src/modules/word-mirror/types.ts"
+      ]
+    },
+    {
+      "key": "hf:word_history",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts",
+        "src/modules/word-mirror/types.ts",
+        "src/modules/word-mirror/word-mirror-store.ts",
+        "src/stores/advisor.ts",
+        "src/views/CognitionHall.vue"
+      ]
+    },
+    {
+      "key": "hf:word_mirror",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts",
+        "src/modules/word-mirror/types.ts",
+        "src/modules/word-mirror/word-mirror-store.ts",
+        "src/stores/advisor.ts",
+        "src/views/CognitionHall.vue"
+      ]
+    },
+    {
+      "key": "hf:word_mirror:daily_recommendation",
+      "files": [
+        "src/modules/word-mirror/daily-recommendation.ts"
+      ]
+    },
+    {
+      "key": "hf:word_mirror:recommendation_history",
+      "files": [
+        "src/modules/word-mirror/daily-recommendation.ts"
+      ]
+    },
+    {
+      "key": "hf:word_mirror:review_sessions",
+      "files": [
+        "src/modules/word-mirror/text-analysis.ts"
+      ]
+    },
+    {
+      "key": "hf:word_mirror:writing_prompts",
+      "files": [
+        "src/modules/word-mirror/text-analysis.ts"
+      ]
+    },
+    {
+      "key": "hf:word_mirror:writing_records",
+      "files": [
+        "src/modules/word-mirror/text-analysis.ts"
+      ]
+    },
+    {
+      "key": "hf:word_networks",
+      "files": [
+        "src/modules/word-mirror/types.ts"
+      ]
+    },
+    {
+      "key": "hf:wordmirror_dim_stale",
+      "files": [
+        "src/views/WordMirror.vue"
+      ]
+    },
+    {
+      "key": "hf:workhub:active-view",
+      "files": [
+        "src/views/WorkHub.vue"
+      ]
+    },
+    {
+      "key": "hf:worklog_records",
+      "files": [
+        "src/modules/mirror/dingyin-engine.ts"
+      ]
+    },
+    {
+      "key": "hf:worklog:analytics",
+      "files": [
+        "src/modules/worklog/worklog-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:worklog:productivity",
+      "files": [
+        "src/modules/worklog/worklog-analytics.ts"
+      ]
+    },
+    {
+      "key": "hf:world_life:day_night_enabled",
+      "files": [
+        "src/modules/world-life/day-night-cycle.ts"
+      ]
+    },
+    {
+      "key": "hf:world_life:day_night_override",
+      "files": [
+        "src/modules/world-life/day-night-cycle.ts"
+      ]
+    },
+    {
+      "key": "hf:world_life:generations",
+      "files": [
+        "src/modules/world-life/world-legacy.ts"
+      ]
+    },
+    {
+      "key": "hf:world_life:seasonal_hint_on",
+      "files": [
+        "src/modules/world-life/use-seasonal-weather-hint.ts"
+      ]
+    },
+    {
+      "key": "hf:world_life:weather",
+      "files": [
+        "src/modules/world-life/weather-system.ts"
+      ]
+    },
+    {
+      "key": "hf:world_life:weather_auto",
+      "files": [
+        "src/modules/world-life/weather-system.ts"
+      ]
+    },
+    {
+      "key": "hf:zeitgeist_last",
+      "files": [
+        "src/modules/zeitgeist/zeitgeist.ts"
+      ]
+    },
+    {
+      "key": "hf:zeitgeist_pref",
+      "files": [
+        "src/modules/zeitgeist/zeitgeist.ts"
+      ]
+    },
+    {
+      "key": "ui:album-custom-order",
+      "files": [
+        "src/modules/anchor/anchor-feature-flags.ts"
+      ]
+    },
+    {
+      "key": "ui:ambient-dust-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:ambient-glow-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:ambient-grain-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:android-status-bar-hidden",
+      "files": [
+        "src/modules/customization/android-status-bar.ts",
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:animate-speed",
+      "files": [
+        "src/engine/constitution-effect.ts",
+        "src/engine/constitution-effects.ts",
+        "src/modules/constitution/effect-consumer-map.ts"
+      ]
+    },
+    {
+      "key": "ui:animate-speed-preset",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:app-bg-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:auto-hide-chrome",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:auto-hide-delay",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:bar-breath-enabled",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:bar-breath-speed",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:bg-video-rate",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:bottom-safe-space",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:breathing-speed",
+      "files": [
+        "src/engine/constitution-effect.ts",
+        "src/engine/constitution-effects.ts",
+        "src/modules/breathing/breathing-core.ts",
+        "src/modules/constitution/effect-consumer-map.ts"
+      ]
+    },
+    {
+      "key": "ui:canvas-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:clock-mode",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:crystal-style",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:daily-review-card",
+      "files": [
+        "src/modules/anchor/anchor-feature-flags.ts"
+      ]
+    },
+    {
+      "key": "ui:desk-enter-anim",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:dialogue-shape",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:edge-bar-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:empty-space",
+      "files": [
+        "src/engine/constitution-effect.ts",
+        "src/engine/constitution-effects.ts",
+        "src/modules/constitution/effect-consumer-map.ts"
+      ]
+    },
+    {
+      "key": "ui:focus-garden-plant-custom",
+      "files": [
+        "src/modules/emotion/use-garden-plant-custom.ts"
+      ]
+    },
+    {
+      "key": "ui:focus-garden-plant-slots",
+      "files": [
+        "src/modules/emotion/use-garden-plant-custom.ts"
+      ]
+    },
+    {
+      "key": "ui:font-scale",
+      "files": [
+        "src/modules/font-library/font-library.ts"
+      ]
+    },
+    {
+      "key": "ui:glass-blur",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:glass-clear-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:glass-mul-chip",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:glass-mul-surface",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:glass-mul-white",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:glass-saturate",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:immersive-hint",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:immersive-hint-shown",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:immersive-timer",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:mobile-ambient-canvas",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:native-widget-theme",
+      "files": [
+        "src/modules/desktop-widget/theme.ts"
+      ]
+    },
+    {
+      "key": "ui:nav-float-pos",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:nav-mode",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:notification",
+      "files": [
+        "src/engine/constitution-effect.ts",
+        "src/engine/constitution-effects.ts",
+        "src/modules/constitution/effect-consumer-map.ts",
+        "src/modules/touchpoints/push-channel.ts"
+      ]
+    },
+    {
+      "key": "ui:particle-density",
+      "files": [
+        "src/engine/constitution-effect.ts",
+        "src/engine/constitution-effects.ts",
+        "src/modules/canvas/CanvasRoom.vue",
+        "src/modules/constitution/effect-consumer-map.ts",
+        "src/modules/constitution/use-effect.ts"
+      ]
+    },
+    {
+      "key": "ui:perf-debug-enabled",
+      "files": [
+        "src/modules/perf/use-perf-debug.ts"
+      ]
+    },
+    {
+      "key": "ui:positive-feedback",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:preset-card-layout",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:reward-contracts",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:room-diary-daily-prompt",
+      "files": [
+        "src/modules/anchor/anchor-feature-flags.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-bg-mode",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-border-enabled",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-border-radius",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-border-tone",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-border-width",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-collapse-mode",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-collapsed",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-default-collapsed",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-density",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-edge-peek",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-float-edge",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-float-pos",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-glass",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:sidebar-width",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:silence",
+      "files": [
+        "src/engine/constitution-effect.ts",
+        "src/engine/constitution-effects.ts",
+        "src/modules/constitution/effect-consumer-map.ts"
+      ]
+    },
+    {
+      "key": "ui:space-customizer-nav-shortcut",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:tile-lite",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:tile-lite-bg-alpha",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:tile-lite-mode",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:wide-content-width",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:widget-period-swap",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    }
+  ]
+}
