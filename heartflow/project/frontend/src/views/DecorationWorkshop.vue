@@ -11,11 +11,12 @@
       title="殿堂装修工坊"
       kicker="雕琢殿堂的每一寸肌理"
       align="center"
+      content-first
       data-enter
     >
 
     <!-- 概览卡片 -->
-    <div class="overview-cards">
+    <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
       <div class="overview-card">
         <span class="overview-num">{{ toolCount }}</span>
         <span class="overview-label">装修工具</span>
@@ -32,6 +33,7 @@
         <span class="overview-num">{{ carrierCount }}</span>
         <span class="overview-label">载体</span>
       </div>
+      <span v-if="!hasAnyStats" class="overview-empty">尚无装修数据 · 从下方挑一件工具开始</span>
     </div>
 
     <!-- 工具分类网格 -->
@@ -263,6 +265,8 @@ const tools: DecorationTool[] = [
 ]
 
 const toolCount = computed(() => tools.length)
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => toolCount.value > 0 || scenePresetCount.value > 0)
 
 // ---- 响应式数据源（共享模块级 ref，编辑器修改后即时反映） ----
 const { scenes, load: loadScenes } = useScenes()
@@ -608,6 +612,21 @@ function navTo(path: string) {
   }
   .overview-cards {
     flex-wrap: wrap;
+  }
+}
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .pm-overview-cards--empty .pm-overview-card,
+  .sr-stats-row--empty .sr-stat-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
   }
 }
 </style>

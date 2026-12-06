@@ -4,11 +4,12 @@
     <RoomLayout :headless="shellProps.embedded"
       title="自动化工坊"
       kicker="自动化工作流编排"
+      content-first
       data-enter
     >
       <template #meta>
     <!-- 概览卡片 -->
-    <div data-enter class="overview-cards">
+    <div data-enter class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
       <div class="overview-card">
         <span class="ov-icon">📜</span>
         <span class="ov-value">{{ savedFlows.length }}</span>
@@ -24,6 +25,7 @@
         <span class="ov-value">{{ templates.length }}</span>
         <span class="ov-label">预置模板</span>
       </div>
+      <span v-if="!hasAnyStats" class="overview-empty">尚无自动化流程 · 从下方建一个开始</span>
     </div>
       </template>
 
@@ -142,7 +144,7 @@
 
 <script setup lang="ts">
 const shellProps = defineProps<{ embedded?: boolean }>()
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { automationEngine, getFlowTemplates, type SavedFlow, type ExecutionRecord, type FlowStep, type FlowTemplate } from '../engine/automation'
 import { useAutomationFlows } from '../modules/automation'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -151,6 +153,8 @@ import EmptyState from '../components/EmptyState.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const { flows: savedFlows, load: loadFlows, save: saveFlows } = useAutomationFlows()
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => savedFlows.value.length > 0 || history.value.length > 0)
 onMounted(loadFlows)
 
 const triggers=[{key:'manual',icon:'👆',label:'手动触发'},{key:'timer',icon:'⏰',label:'定时触发'},{key:'event',icon:'📡',label:'殿堂事件'},{key:'device',icon:'📱',label:'设备状态'}]
@@ -470,4 +474,19 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 
 /* W2 deep tpl-apply: accent-text solid + opacity:1; light theme keeps accent+0.7 (zero change) */
 [data-bg='light'] .tpl-apply { color: var(--accent); opacity: 0.7; }
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .pm-overview-cards--empty .pm-overview-card,
+  .sr-stats-row--empty .sr-stat-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

@@ -1,11 +1,11 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance unfinished">
-    <RoomLayout title="未完成花园" kicker="它们没有结束，只是暂时在这里停一停" size="hero" data-enter>
+    <RoomLayout title="未完成花园" kicker="它们没有结束，只是暂时在这里停一停" size="hero" content-first data-enter>
       <template #meta>
         <p class="uf-summary">🌫 {{ lightDots.length }} 枚光点漂浮 · 共 {{ items.length }} 件未完成 · ✅ {{ completedItems.length }} 件已完成</p>
 
         <!-- 统计概览 -->
-        <div class="stats-row">
+        <div class="stats-row" :class="{ 'stats-row--empty': !hasAnyStats }">
           <div class="stat-card">
             <span class="stat-num">{{ dormantSeeds.length }}</span>
             <span class="stat-label">搁置种子</span>
@@ -22,6 +22,7 @@
             <span class="stat-num">{{ longestDormantDays }}<span class="stat-unit">天</span></span>
             <span class="stat-label">最久未完成</span>
           </div>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无未完成事项 · 从下方添加一条开始</span>
         </div>
       </template>
 
@@ -195,6 +196,8 @@ const lightDots = computed<LightDot[]>(() => collectLightDots())
 // ---- 未完成花园数据层（事项 + 种子） ----
 const uf = useUnfinished()
 const { items, seeds } = uf
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => items.value.length > 0)
 onMounted(uf.load)
 
 // ============== 计算属性 ==============
@@ -912,4 +915,19 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
    浅底文字改暖白；深底 base 不动（值守恒）。 */
 [data-bg="light"] .stat-card.accent .stat-label { color: rgba(255, 246, 230, 0.92); }
 [data-bg="light"] .stat-card.accent .stat-unit { color: rgba(255, 246, 230, 0.92); }
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

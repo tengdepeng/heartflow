@@ -90,7 +90,7 @@
       />
     </div>
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" size="hero" data-enter>
+    <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" size="hero" content-first data-enter>
     <!-- 定音四幕入口：四幕页此前只有路由无入口，挂到房间头 actions 使其可点可达 -->
     <template #actions>
       <button
@@ -139,7 +139,7 @@
 
     <!-- 统计概览 -->
     <section data-enter class="sr-stats-section">
-      <div class="sr-stats-row">
+      <div class="sr-stats-row" :class="{ 'sr-stats-row--empty': !hasAnyStats }">
         <div class="sr-stat-card">
           <span class="sr-stat-label">总仪式</span>
           <strong class="sr-stat-value">{{ srStats.total }}</strong>
@@ -155,6 +155,7 @@
           <strong class="sr-stat-value">{{ srStats.streak }}</strong>
           <span class="sr-stat-note">持续打卡</span>
         </div>
+        <span v-if="!hasAnyStats" class="overview-empty">尚无仪式记录 · 从下方添一条开始</span>
       </div>
     </section>
 
@@ -701,6 +702,8 @@ const {
 
 // 对外暴露统计（兼容模板引用）
 const srStats = srCtx.stats
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => (srStats.value?.total ?? 0) > 0)
 </script>
 
 <style scoped>
@@ -2082,5 +2085,20 @@ section {
    反解 alpha=1 时（opacity 折减后）可达 4.6:1 ⇒ 浅底用实色。 */
 [data-bg='light'] .sr-sort-btn > .sr-sort-arrow {
   opacity: 1;
+}
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .pm-overview-cards--empty .pm-overview-card,
+  .sr-stats-row--empty .sr-stat-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
 }
 </style>

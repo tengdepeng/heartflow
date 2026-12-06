@@ -4,10 +4,11 @@
     <RoomLayout
       title="殿堂辞典"
       kicker="记录你的专属词汇"
+      content-first
       data-enter
     >
       <template #meta>
-        <div class="overview-cards">
+        <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
           <div class="overview-card">
             <span class="ov-label">总词条</span>
             <span class="ov-value">{{ store.entries.length }}</span>
@@ -20,6 +21,7 @@
             <span class="ov-label">最新词条</span>
             <span class="ov-value">{{ store.latestWord }}</span>
           </div>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无词条 · 从下方记一个开始</span>
         </div>
       </template>
 
@@ -213,6 +215,8 @@ import type { WordItem } from '../modules/word-mirror/word-mirror-store'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const store = useDictionaryStore()
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => store.entries.length > 0)
 const router = useRouter(); const route = useRoute()
 
 // D 批：原 /wisdom /morphology 并入本房间为内嵌视图
@@ -1033,4 +1037,19 @@ function importDict(e: Event) {
 .dc-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dc-embedded-title { font-size: var(--hf-f-sm); color: var(--text-secondary); }
 @media (max-width: 639px) { .dc-hub-nav { gap: var(--hf-s-xxs); } .dc-hub-btn { padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-micro); } .dc-embedded-panel { padding: var(--hf-s-sm); } }
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

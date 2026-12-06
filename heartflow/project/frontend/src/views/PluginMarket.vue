@@ -5,12 +5,13 @@
       :headless="shellProps.embedded"
       title="本地插件目录"
       kicker="扩展你的殿堂功能"
+      content-first
       data-enter
     >
       <template #meta>
         <!-- Overview Cards -->
         <section data-enter class="pm-section pm-overview-section">
-      <div class="pm-overview-cards">
+      <div class="pm-overview-cards" :class="{ 'pm-overview-cards--empty': !hasAnyStats }">
         <div class="pm-overview-card">
           <span class="pm-overview-number">{{ plugins.length }}</span>
           <span class="pm-overview-label">已安装插件</span>
@@ -27,6 +28,7 @@
           <span class="pm-overview-number">{{ updateCount }}</span>
           <span class="pm-overview-label">可用更新</span>
         </div>
+        <span v-if="!hasAnyStats" class="overview-empty">尚无已装插件 · 从下方目录挑一个开始</span>
       </div>
     </section>
       </template>
@@ -426,7 +428,7 @@
 <script setup lang="ts">
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
-import { onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import type { SandboxTier } from '../modules/plugin/sandbox/types'
 import { usePlugin } from '../resonance/bridges/plugin'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -439,6 +441,8 @@ import EmptyState from '../components/EmptyState.vue'
 const { entranceRef, entranceClass } = useViewEntrance()
 const pluginBridge = usePlugin()
 const { plugins } = pluginBridge
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => plugins.value.length > 0)
 
 // ---- view logic clusters (modules/plugin/use-pm-*.ts) ----
 const {
@@ -1831,4 +1835,19 @@ onUnmounted(() => {
 [data-bg="light"] .pm-doc-api-desc { --w2-pm-doc-api-desc-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-doc-live-no { --w2-pm-doc-live-no-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-doc-live-desc { --w2-pm-doc-live-desc-fg: rgba(64, 50, 38, 0.9); }
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .pm-overview-cards--empty .pm-overview-card,
+  .sr-stats-row--empty .sr-stat-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

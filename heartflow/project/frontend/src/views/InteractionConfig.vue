@@ -16,7 +16,7 @@
     <h1 class="ic-title">交互配置</h1>
 
     <!-- 概览 -->
-    <div class="overview-cards">
+    <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
       <div class="overview-card">
         <span class="overview-num">{{ configs.length }}</span>
         <span class="overview-label">配置集</span>
@@ -33,6 +33,7 @@
         <span class="overview-num">{{ conflictCount }}</span>
         <span class="overview-label">冲突</span>
       </div>
+      <span v-if="!hasAnyStats" class="overview-empty">尚无交互配置 · 从下方新建一套开始</span>
     </div>
 
     <!-- 顶栏操作 -->
@@ -218,6 +219,8 @@ import EmptyState from '../components/EmptyState.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const { configs, load, save } = useInteractionConfigs()
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => configs.value.length > 0)
 const expandedConfigs = reactive(new Set<string>())
 const editorVisible = ref(false)
 const editingConfig = ref<InteractionConfig | null>(null)
@@ -738,5 +741,20 @@ function saveRule() {
 @media (max-width: 768px) {
   .overview-cards { flex-wrap: wrap; }
   .form-row { flex-direction: column; }
+}
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .pm-overview-cards--empty .pm-overview-card,
+  .sr-stats-row--empty .sr-stat-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
 }
 </style>

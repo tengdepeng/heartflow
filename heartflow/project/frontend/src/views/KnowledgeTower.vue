@@ -125,7 +125,7 @@
     </div>
 
     <!-- 内容层（位于背景之上，承载入场动画 data-enter）；D 批内嵌视图态隐藏主房头 -->
-    <RoomLayout v-else title="经略阁" kicker="知识的高塔，由你亲手搭建" size="hero" data-enter>
+    <RoomLayout v-else title="经略阁" kicker="知识的高塔，由你亲手搭建" size="hero" content-first data-enter>
       <template #actions>
         <button type="button" class="kt-star-map-entry" @click="setEmbedded('star-map')">→ 知识星图</button>
         <button type="button" class="kt-port-entry" data-test="export-knowledge" @click="exportKnowledge">📤 导出知识库</button>
@@ -149,7 +149,7 @@
         </button>
 
         <!-- 概览卡片 -->
-        <div class="overview-cards">
+        <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
           <div class="overview-card">
             <span class="overview-num">{{ nodes.length }}</span>
             <span class="overview-label">知识节点</span>
@@ -166,6 +166,7 @@
             <span class="overview-num">{{ importSources.length }}</span>
             <span class="overview-label">导入来源</span>
           </div>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无知识节点 · 从下方记一条开始</span>
         </div>
 
         <!-- 数学殿堂入口（INCR-566）：112 模型全集索引 -->
@@ -576,6 +577,8 @@ const {
   editingNodeId,
   form,
 } = ui
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => nodes.value.length > 0 || stormItems.value.length > 0)
 
 // 人生周期·呈现（INCR-564，#85/#86/#89 通用科普式）：消费固定数学常量，
 // 仅作中性常识呈现，不绑个人、不引入年龄/生日采集字段。
@@ -737,4 +740,20 @@ const lifeCycle = lifeCyclePerception()
 .kt-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .kt-embedded-title { font-size: var(--hf-f-sm); color: var(--text-secondary); }
 @media (max-width: 639px) { .kt-hub-nav { gap: var(--hf-s-xxs); } .kt-hub-btn { padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-micro); } .kt-embedded-panel { padding: var(--hf-s-sm); } }
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .asm-overview-cards--empty .asm-overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

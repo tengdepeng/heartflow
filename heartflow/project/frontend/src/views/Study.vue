@@ -1,8 +1,8 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance study-room">
-    <RoomLayout title="思绪书房" kicker="把思绪写成书，排在书架上" size="hero" data-enter>
+    <RoomLayout title="思绪书房" kicker="把思绪写成书，排在书架上" size="hero" content-first data-enter>
       <template #meta>
-        <div class="overview-cards">
+        <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
           <div class="overview-card">
             <span class="overview-num">{{ totalNotes }}</span>
             <span class="overview-label">总笔记</span>
@@ -15,6 +15,7 @@
             <span class="overview-num">{{ latestNoteTitle }}</span>
             <span class="overview-label">最新笔记</span>
           </div>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无笔记 · 从下方写一条开始</span>
         </div>
       </template>
 
@@ -370,6 +371,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useStudy } from '../modules/study'
 import { getSpineColor, formatNoteDate } from '../modules/study/types'
 import { useDropImport } from '../modules/study/useDropImport'
@@ -407,6 +409,8 @@ const fragmentGate = useEffect('note:fragment')
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const study = useStudy()
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => study.notes.value.length > 0)
 // 全局文件拖入自动导入监听：进入思绪书房时激活，离开时自动解绑
 useDropImport()
 
@@ -1563,4 +1567,19 @@ const {
 [data-bg="light"] .tag-cloud-empty { --w2-tag-cloud-empty-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .climate-empty { --w2-climate-empty-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .overview-label { color: rgba(62, 52, 40, 0.9); } /* accent α0.35 浅底 2.14→8.66 */
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

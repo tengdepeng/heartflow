@@ -3,7 +3,7 @@
     <!-- ============================================ -->
     <!-- 殿堂触角 · 页面标题 -->
     <!-- ============================================ -->
-    <RoomLayout title="殿堂触角" kicker="殿堂触角 · 设备交互与通知" align="center" size="hero" data-enter>
+    <RoomLayout title="殿堂触角" kicker="殿堂触角 · 设备交互与通知" align="center" size="hero" content-first data-enter>
 
     <!-- ============================================ -->
     <!-- 概览卡片 -->
@@ -1357,4 +1357,20 @@ onMounted(() => {
 
 /* 第63批：lock-date 深墨 α0.6 压浅面 3.57 ⇒ 浅底提至 0.9 */
 [data-bg="light"] .lock-date { color: rgba(62, 52, 40, 0.9); }
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .asm-overview-cards--empty .asm-overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

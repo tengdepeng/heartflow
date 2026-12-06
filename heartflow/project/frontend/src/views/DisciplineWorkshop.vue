@@ -1,10 +1,10 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance dw">
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="自律工坊" kicker="习惯养成 · 挑战自我 · 成就收集" align="center" size="hero" data-enter>
+    <RoomLayout title="自律工坊" kicker="习惯养成 · 挑战自我 · 成就收集" align="center" size="hero" content-first data-enter>
 
     <!-- 概览卡片 -->
-    <div data-enter class="overview-cards">
+    <div data-enter class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
       <div class="overview-card">
         <span class="ov-icon">🔥</span>
         <span class="ov-value">{{ stats?.activeHabits ?? 0 }}</span>
@@ -25,6 +25,7 @@
         <span class="ov-value">{{ healthScore }}</span>
         <span class="ov-label">健康度</span>
       </div>
+      <span v-if="!hasAnyStats" class="overview-empty">尚无习惯记录 · 从下方建一个习惯开始</span>
     </div>
 
     <!-- INCR-563 · 意志力感知（呈现式 · 只呈现不评判） -->
@@ -510,6 +511,8 @@ const quickTemplates = computed(() => getHabitTemplatesByCategory('productivity'
 const challengeTemplates = computed(() => getChallengeTemplatesByDifficulty('easy').slice(0, 3))
 
 const stats = ref(bridge.getStats())
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => (stats.value?.activeHabits ?? 0) > 0 || (stats.value?.unlockedBadges ?? 0) > 0)
 const todayHabits = ref<Habit[]>([])
 const activeChallenges = ref<DisciplineChallenge[]>([])
 const allBadges = ref<any[]>([])
@@ -945,5 +948,21 @@ onMounted(() => {
 
 @media (max-width: 639px) {
   .perception-grid { grid-template-columns: 1fr; }
+}
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .asm-overview-cards--empty .asm-overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
 }
 </style>

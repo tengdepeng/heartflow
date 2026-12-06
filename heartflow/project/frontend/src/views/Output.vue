@@ -4,10 +4,11 @@
     <RoomLayout
       title="输出管理"
       kicker="所有产出的汇集之地"
+      content-first
       data-enter
     >
       <template #meta>
-        <div class="overview-cards">
+        <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
           <div class="overview-card">
             <span class="overview-num">{{ totalRecords }}</span>
             <span class="overview-label">总记录</span>
@@ -24,6 +25,7 @@
             <span class="overview-num">{{ typeStats.anchor }}</span>
             <span class="overview-label">心锚</span>
           </div>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无产出记录 · 从下方汇一条开始</span>
         </div>
       </template>
 
@@ -237,6 +239,8 @@ const selectedIds = ref<string[]>([])
 
 // ---- 原始记录 ----
 const allRecords = ref<OutputRecord[]>([])
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => allRecords.value.length > 0)
 
 onMounted(() => {
   allRecords.value = manager.getAll()
@@ -872,4 +876,20 @@ function truncateContent(text: string, maxLen: number): string {
 [data-bg="light"] .stats-panel .stat-label { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.02→9.90（附带修复） */
 [data-bg="light"] .st-btn-export { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.16→9.90 */
 [data-bg="light"] .overview-num { color: rgba(var(--hf-white-rgb), 0.8); } /* 深卡浅底 1.16→~9.9；深底零变化 */
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .asm-overview-cards--empty .asm-overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

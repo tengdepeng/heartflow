@@ -1,19 +1,20 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance dn">
-    <RoomLayout title="梦乡小筑" kicker="记录、整理、回看你的梦境" size="hero" data-enter>
+    <RoomLayout title="梦乡小筑" kicker="记录、整理、回看你的梦境" size="hero" content-first data-enter>
 
     <transition name="dn-flash">
       <div v-if="flash" class="dn-flash">{{ flash }}</div>
     </transition>
 
     <!-- 梦境统计 -->
-    <section data-enter class="stats-row">
+    <section data-enter class="stats-row" :class="{ 'stats-row--empty': !hasAnyStats }">
       <div class="stat-item"><span class="stat-num">{{ store.dreams.length }}</span><span class="stat-label">总梦境</span></div>
       <div class="stat-item"><span class="stat-num">{{ thisMonth }}</span><span class="stat-label">本月</span></div>
       <div class="stat-item">
         <span class="stat-num">{{ tagRank[0]?.[1] || 0 }}</span>
         <span class="stat-label">最多 · {{ tagRank[0]?.[0] || '—' }}</span>
       </div>
+      <span v-if="!hasAnyStats" class="overview-empty">尚无梦境 · 从下方记一笔开始</span>
     </section>
 
     <!-- 梦境档案（INCR-11：概览/情绪分布/高频主题/温和洞察） -->
@@ -148,6 +149,8 @@ import DreamOmenPanel from '../components/DreamOmenPanel.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const store = useDreamNookStore()
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => store.dreams.length > 0)
 
 const searchQuery = ref('')
 const moodFilter = ref('')
@@ -622,4 +625,19 @@ section h3 {
   .dream-card { padding: var(--hf-s-sm); }
 }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>

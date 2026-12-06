@@ -1,7 +1,7 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance asm">
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
-    <RoomLayout title="众生象" kicker="众生皆我 · 我皆众生" align="center" size="hero" data-enter>
+    <RoomLayout title="众生象" kicker="众生皆我 · 我皆众生" align="center" size="hero" content-first data-enter>
       <template #actions>
         <button type="button" data-test="link-word-mirror" @click="navigateToRoom('word-mirror')">→ 字镜阁</button>
       </template>
@@ -17,7 +17,7 @@
     </div>
 
     <!-- 概览卡片 -->
-    <div data-enter class="asm-overview-cards">
+    <div data-enter class="asm-overview-cards" :class="{ 'asm-overview-cards--empty': !hasAnyStats }">
       <div class="asm-overview-card">
         <span class="asm-overview-num">{{ totalMinutes }}</span>
         <span class="asm-overview-label">总专注时长 (分钟)</span>
@@ -30,6 +30,7 @@
         <span class="asm-overview-num">{{ stats.sessions }}</span>
         <span class="asm-overview-label">专注次数</span>
       </div>
+      <span v-if="!hasAnyStats" class="overview-empty">尚无专注数据 · 去首页开始一次专注</span>
     </div>
 
     <!-- 意图场景卡 -->
@@ -194,6 +195,8 @@ const statsStore = useStatsStore()
 const router = useRouter()
 const { mirrorStats: stats, completedSessions: allSessions, totalFocusMinutes: totalMinutes, todayFocusMinutes: todayMinutes, streakDays, emotionByType, relations } = storeToRefs(statsStore)
 const { talks, loadTalks, addTalk } = useSelfTalks()
+// 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
+const hasAnyStats = computed(() => (stats.value?.sessions ?? 0) > 0)
 const talksAsDialogues = computed<DialogueEntry[]>(() =>
   talks.value.map((t) => ({ id: t.id, role: 'user' as const, text: t.text, timestamp: new Date(t.at).getTime() })),
 )
@@ -1027,4 +1030,20 @@ section h3 {
 [data-bg="light"] .asm-quote { color: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .asm-mirror-label,
 [data-bg="light"] .asm-room-body p { color: rgba(62, 52, 40, 0.9); opacity: 1; }
+
+/* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
+.overview-empty { display: none; }
+@media (max-width: 639px) {
+  .overview-cards--empty .overview-card,
+  .asm-overview-cards--empty .asm-overview-card,
+  .stats-row--empty .stat-card,
+  .stats-row--empty .stat-item { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+}
 </style>
