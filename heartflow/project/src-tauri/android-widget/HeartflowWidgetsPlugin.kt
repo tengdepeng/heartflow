@@ -225,4 +225,63 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
     fun takeWidgetActions(invoke: Invoke) {
         invoke.resolveObject(WidgetActionStore.takeAll(activity))
     }
+
+    // ============================================================
+    // 用机记录（UsageStats · 滕 2026-12-06 授权翻案）
+    // 权限为系统级「使用情况访问权」，只能由用户在系统设置手动授予；
+    // 插件只提供入口与数据读取，默认关、可随时清空，数据仅在本地。
+    // ============================================================
+
+    /** 状态：enabled（偏好）/ permission（系统授权）/ running（二者皆真） */
+    @Command
+    fun getUsageStatsState(invoke: Invoke) {
+        val on = UsageStatsBridge.read(activity)
+        val permitted = UsageStatsBridge.granted(activity)
+        val ret = JSObject()
+        ret.put("enabled", on)
+        ret.put("permission", permitted)
+        ret.put("running", on && permitted)
+        invoke.resolve(ret)
+    }
+
+    /** 拉起系统「使用情况访问权」设置页（仅入口） */
+    @Command
+    fun openUsageStatsPermission(invoke: Invoke) {
+        UsageStatsBridge.openPermissionSettings(activity)
+        val ret = JSObject()
+        ret.put("ok", true)
+        invoke.resolve(ret)
+    }
+
+    /**
+     * 读当日各 App 前台时长。未开偏好或无权限 → 空数组（零强制、不越权预读）。
+     * 返回 JSArray：[{ package, minutes }]（分钟，1 位小数；不含应用名，前端本地映射）。
+     */
+    @Command
+    fun readUsageStats(invoke: Invoke) {
+        val on = UsageStatsBridge.read(activity)
+        val permitted = UsageStatsBridge.granted(activity)
+        val arr = if (on && permitted) {
+            UsageStatsBridge.readDaily(activity, System.currentTimeMillis())
+        } else {
+            org.json.JSONArray()
+        }
+        val ret = JSObject()
+        ret.put("items", arr)
+        ret.put("permission", permitted)
+        invoke.resolve(ret)
+    }
+
+    /** 设置开关；on=true 且无权限返回 needPermission=true 由前端引导授权页。 */
+    @Command
+    fun setUsageStats(invoke: Invoke) {
+        val on = invoke.getArgs().getBoolean("on", false)
+        UsageStatsBridge.write(activity, on)
+        val permitted = UsageStatsBridge.granted(activity)
+        val ret = JSObject()
+        ret.put("ok", true)
+        ret.put("needPermission", on && !permitted)
+        ret.put("running", on && permitted)
+        invoke.resolve(ret)
+    }
 }

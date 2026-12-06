@@ -85,10 +85,15 @@
       </h2>
       <div class="as-attn-card as-attn-card--off">
         <p class="as-attn-off-desc">
-          本地注意力感知默认关闭（沉默的默认）。开启后将在本地估算应用内注意力与数字健康，不读取系统级用量统计。
+          本地注意力感知默认关闭（沉默的默认）。开启后将在本地估算应用内注意力与数字健康；系统级用机记录是下方独立开关，需另行授权。
         </p>
         <button class="as-attn-toggle" @click="toggleAttention(true)">开启本地感知</button>
       </div>
+    </section>
+
+    <!-- 用机记录（系统 UsageStats · 滕授权翻案）：独立开关，默认关、手动授权、本地私有 -->
+    <section data-enter class="as-section">
+      <UsageStatsPanel />
     </section>
 
     <!-- 快捷入口 -->
@@ -246,6 +251,7 @@ import {
 } from '../modules/attention/attention-model'
 import AttentionWeeklyCard from '../components/AttentionWeeklyCard.vue'
 import AttentionChartsPanel from '../components/AttentionChartsPanel.vue'
+import UsageStatsPanel from '../components/UsageStatsPanel.vue'
 import { formatDateTime as formatTime, getLocalDateKey } from '../utils/time'
 
 const { entranceRef, entranceClass } = useViewEntrance()

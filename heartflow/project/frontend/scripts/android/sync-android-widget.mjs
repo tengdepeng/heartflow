@@ -101,6 +101,13 @@ const FLOAT_PERMISSIONS = [
 ]
 const FLOAT_SERVICE = '    <service android:name=".AdvisorFloatService" android:exported="false" android:foregroundServiceType="specialUse" />'
 
+/**
+ * 用机记录（UsageStats）：滕 2026-12-06 授权翻案早期「不采纳」哲学。
+ * PACKAGE_USAGE_STATS 是 signature 级权限——声明即可，运行时由用户在系统设置手动授予，
+ * 无运行时弹窗（与悬浮窗同口径）。幂等补丁，重复同步不叠加。
+ */
+const USAGE_PERMISSIONS = ['android.permission.PACKAGE_USAGE_STATS']
+
 function patchFloatCapability(xml, log) {
   let added = 0
   for (const perm of FLOAT_PERMISSIONS) {
@@ -119,6 +126,14 @@ function patchFloatCapability(xml, log) {
       added++
       log.push('AndroidManifest.xml + service AdvisorFloatService')
     }
+  }
+  for (const perm of USAGE_PERMISSIONS) {
+    if (xml.includes(`android:name="${perm}"`)) continue
+    const anchor = xml.indexOf('<application')
+    if (anchor < 0) break
+    xml = xml.slice(0, anchor) + `    <uses-permission android:name="${perm}" />\n` + xml.slice(anchor)
+    added++
+    log.push(`AndroidManifest.xml + permission ${perm}`)
   }
   return { xml, added }
 }

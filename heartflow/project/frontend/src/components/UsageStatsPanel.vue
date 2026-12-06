@@ -1,0 +1,201 @@
+<template>
+  <section class="us-panel" data-testid="us-panel" data-enter>
+    <h3 class="us-head">
+      <span>📊 用机记录</span>
+      <span class="us-badge">系统授权 · 本地存储</span>
+    </h3>
+
+    <!-- 关闭态：沉默默认，明示隐私与授权来源（不预读、不联网） -->
+    <div v-if="!enabled" class="us-off">
+      <p class="us-desc">
+        开启后读取本机各应用的前台使用时长。数据只存在本机、不联网、不上传；
+        需要你在系统「使用情况访问权」中手动授权，可随时关闭并清空。
+      </p>
+      <button class="us-btn" data-testid="us-enable" @click="onEnable">开启用机记录</button>
+    </div>
+
+    <!-- 开启但系统未授权：引导到系统设置页 -->
+    <div v-else-if="!permission" class="us-perm">
+      <p class="us-desc">应用内开关已开，但系统尚未授权。请到系统设置开启「使用情况访问权」后返回。</p>
+      <button class="us-btn" data-testid="us-open-perm" @click="onOpenPermission">前往系统设置</button>
+      <button class="us-btn us-btn--ghost" data-testid="us-disable" @click="onDisable">关闭</button>
+    </div>
+
+    <!-- 已授权：当日时长排行（本地私有） -->
+    <div v-else class="us-on">
+      <div class="us-summary">
+        <span>今日已记录 <b>{{ totalMinutes.toFixed(0) }}</b> 分钟 · {{ items.length }} 个应用</span>
+        <button class="us-btn us-btn--ghost us-btn--sm" data-testid="us-refresh" @click="load">刷新</button>
+      </div>
+
+      <ul v-if="items.length" class="us-list" data-testid="us-list">
+        <li v-for="it in items" :key="it.pkg" class="us-row">
+          <span class="us-label" :title="it.pkg">{{ it.label }}</span>
+          <span class="us-bar-track"><span class="us-bar-fill" :style="{ width: barWidth(it.value) }" /></span>
+          <span class="us-min">{{ it.value.toFixed(1) }}′</span>
+        </li>
+      </ul>
+      <p v-else class="us-empty" data-testid="us-empty">今日暂无使用记录（系统刚授权时可能需等一会）。</p>
+
+      <p class="us-note">来源：Android 使用情况访问权（系统级）。数据仅存本机，Heartflow 不联网、不上报。</p>
+      <button class="us-btn us-btn--ghost" data-testid="us-disable" @click="onDisable">关闭并停止读取</button>
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import {
+  getUsageStatsState,
+  setUsageStats,
+  openUsageStatsPermission,
+  readUsageStats,
+  toUsageChartItems,
+} from '../modules/customization/android-usage-stats'
+
+const enabled = ref(false)
+const permission = ref(false)
+const rawItems = ref<{ package: string; minutes: number }[]>([])
+const labelMap = ref<Record<string, string>>({})
+
+const items = computed(() => toUsageChartItems(rawItems.value, (pkg) => labelMap.value[pkg] ?? ''))
+const totalMinutes = computed(() => items.value.reduce((s, it) => s + it.value, 0))
+const maxMinutes = computed(() => items.value[0]?.value || 1)
+function barWidth(v: number): string {
+  return `${Math.max(2, Math.round((v / maxMinutes.value) * 100))}%`
+}
+
+async function refreshState() {
+  const s = await getUsageStatsState()
+  enabled.value = !!s?.enabled
+  permission.value = !!s?.permission
+}
+
+async function load() {
+  await refreshState()
+  if (!enabled.value || !permission.value) return
+  const data = await readUsageStats()
+  rawItems.value = data?.items ?? []
+}
+
+async function onEnable() {
+  const res = await setUsageStats(true)
+  if (res?.needPermission) {
+    await openUsageStatsPermission()
+    enabled.value = true
+    permission.value = false
+    return
+  }
+  enabled.value = true
+  permission.value = !!res?.running
+  await load()
+}
+
+async function onOpenPermission() {
+  await openUsageStatsPermission()
+  // 从系统设置返回后重读状态（插件 onResume 也会重放偏好）
+  await load()
+}
+
+async function onDisable() {
+  await setUsageStats(false)
+  enabled.value = false
+  permission.value = false
+  rawItems.value = []
+}
+
+// 包名→中文名映射由外部可选注入（桌面/WebView 若无 PackageManager 则回退短包名）
+function setLabels(map: Record<string, string>) { labelMap.value = map }
+defineExpose({ load, setLabels })
+
+onMounted(load)
+</script>
+
+<style scoped>
+.us-panel {
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
+  border: 1px solid var(--hf-overlay-white-10);
+  background: var(--hf-surface-1, var(--card));
+}
+.us-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-md);
+  font-weight: var(--hf-fw-medium);
+}
+.us-badge {
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
+  padding: 2px 8px;
+  border-radius: var(--hf-r-pill);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+.us-desc,
+.us-note {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.66));
+  line-height: 1.6;
+  margin: 0 0 var(--hf-s-sm);
+}
+.us-btn {
+  min-height: 36px;
+  padding: 0 var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--text-primary);
+  font-size: var(--hf-f-sm);
+  cursor: pointer;
+}
+.us-btn:hover { background: rgba(var(--accent-rgb), 0.26); }
+.us-btn--ghost { background: transparent; border-color: var(--hf-overlay-white-10); }
+.us-btn--sm { min-height: 30px; padding: 0 var(--hf-s-sm); }
+.us-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  margin-bottom: var(--hf-s-sm);
+}
+.us-summary b { color: var(--accent-text, var(--accent)); }
+.us-list { list-style: none; margin: 0 0 var(--hf-s-sm); padding: 0; }
+.us-row {
+  display: grid;
+  grid-template-columns: minmax(72px, 1fr) 2fr auto;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  padding: 4px 0;
+  font-size: var(--hf-f-xs);
+}
+.us-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.us-bar-track {
+  display: block;
+  height: 8px;
+  border-radius: var(--hf-r-pill);
+  background: rgba(var(--text-primary-rgb), 0.08);
+  overflow: hidden;
+}
+.us-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--hf-r-pill);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.55), var(--accent));
+}
+.us-min {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
+  min-width: 42px;
+  text-align: right;
+}
+.us-empty { font-size: var(--hf-f-xs); opacity: 0.7; }
+</style>
