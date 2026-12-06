@@ -212,7 +212,7 @@
       -->
       <SolarClockBar v-if="solarClockOn" :room-name="currentRoomId" />
       <router-view v-slot="{ Component, route }">
-        <transition :name="pageTransition" mode="out-in" @after-enter="onAfterRouteEnter">
+        <transition :name="pageTransition" mode="out-in" appear @after-enter="onAfterRouteEnter" @after-appear="onAfterRouteEnter">
           <component :is="Component" v-if="Component" :key="route.fullPath" />
           <SkeletonLoader v-else :variant="currentSkeletonVariant" />
         </transition>
