@@ -16,6 +16,7 @@ import { useDesignTokensStore } from '../stores/designTokens'
 export function applyGlobalTokens(): void {
   const store = useDesignTokensStore()
   store.applyGlobal()
+  store.applyCustom()
 }
 
 /**
@@ -28,6 +29,11 @@ export function initDesignTokens(): void {
   watch(
     () => store.global,
     () => applyGlobalTokens(),
+    { deep: true },
+  )
+  watch(
+    () => store.custom,
+    () => store.applyCustom(),
     { deep: true },
   )
 }

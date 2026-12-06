@@ -16,6 +16,9 @@ import {
   mapOffScaleToToken,
   isOnScale,
   nearestTokenVar,
+  customVars,
+  normalizeCustomTokenState,
+  validateCustomToken,
   type DesignTokenState,
 } from '../schema'
 
@@ -195,5 +198,37 @@ describe('设计令牌 · 离群值映射', () => {
 
   it('最近刻度可求', () => {
     expect(nearestTokenVar('radius', 15).varName).toBe('--hf-r-lg')
+  })
+})
+
+describe('设计令牌 · 自定义档（默认关闭 / 不覆盖内置）', () => {
+  it('默认状态关闭且无令牌，零行为变化', () => {
+    const state = makeState()
+    expect(state.custom.enabled).toBe(false)
+    expect(state.custom.tokens).toEqual([])
+    expect(customVars(state.custom)).toEqual({})
+  })
+
+  it('校验拒绝内置前缀、非法名和注入字符', () => {
+    expect(validateCustomToken('--hf-my-token', '#fff')).toContain('内置')
+    expect(validateCustomToken('--accent', '#fff')).toContain('内置')
+    expect(validateCustomToken('my-color', '#fff')).toContain('变量名')
+    expect(validateCustomToken('--my-color', 'red; background:url(x)')).toContain('不允许')
+    expect(validateCustomToken('--my-color', '#d4a574')).toBeNull()
+  })
+
+  it('恢复坏数据 fail-soft：丢弃非法/重复项，保留 enabled 开关', () => {
+    const state = normalizeCustomTokenState({
+      enabled: true,
+      tokens: [
+        { varName: '--my-color', value: '#d4a574' },
+        { varName: '--my-color', value: 'red' },
+        { varName: '--hf-r-md', value: '2px' },
+        { varName: 'bad', value: 'x' },
+      ],
+    })
+    expect(state.enabled).toBe(true)
+    expect(state.tokens).toEqual([{ varName: '--my-color', value: '#d4a574' }])
+    expect(customVars(state)).toEqual({ '--my-color': '#d4a574' })
   })
 })

@@ -14,6 +14,7 @@ import {
   radiusPresets, enterPresets, speedPresets,
 } from '../modules/design-tokens/presets'
 import { useTokenOperations } from '../modules/design-tokens/use-token-operations'
+import { showToast } from '../modules/toast'
 
 const store = useDesignTokensStore()
 const { animateSpeedPreset } = useAppearance()
@@ -22,6 +23,29 @@ type Scope = 'global' | 'group' | 'room'
 const scope = ref<Scope>('global')
 const activeGroupId = ref<string>('')
 const activeRoomId = ref<string>('')
+
+/** 第四档「自定义令牌」：独立开关，不接入三层作用域的操作层 */
+const customOpen = ref(false)
+const customName = ref('')
+const customValue = ref('')
+
+function addCustomToken(): void {
+  const error = store.addCustomToken(customName.value, customValue.value)
+  if (error) { showToast(error, 'error'); return }
+  customName.value = ''
+  customValue.value = ''
+  showToast('已保存自定义令牌（需开启开关才生效）', 'info')
+}
+
+function updateCustomToken(varName: string, raw: string): void {
+  const error = store.updateCustomToken(varName, raw)
+  if (error) showToast(error, 'error')
+}
+
+function removeCustomToken(varName: string): void {
+  store.removeCustomToken(varName)
+  showToast(`已删除 ${varName}`, 'info')
+}
 
 const allRooms = computed(() => getAllRooms())
 const roomOptions = computed(() =>
@@ -45,7 +69,7 @@ const {
       <button
         class="dt-scope-tab"
         :class="{ 'is-active': scope === 'global' }"
-        @click="scope = 'global'"
+        @click="customOpen = false; scope = 'global'"
       >
         <span class="dt-scope-icon">◎</span>
         <span class="dt-scope-label">全局</span>
@@ -54,7 +78,7 @@ const {
       <button
         class="dt-scope-tab"
         :class="{ 'is-active': scope === 'group' }"
-        @click="scope = 'group'"
+        @click="customOpen = false; scope = 'group'"
       >
         <span class="dt-scope-icon">▤</span>
         <span class="dt-scope-label">分组</span>
@@ -63,16 +87,64 @@ const {
       <button
         class="dt-scope-tab"
         :class="{ 'is-active': scope === 'room' }"
-        @click="scope = 'room'"
+        @click="customOpen = false; scope = 'room'"
       >
         <span class="dt-scope-icon">◈</span>
         <span class="dt-scope-label">房间</span>
         <span class="dt-scope-hint">每间各不相同</span>
       </button>
+      <button
+        class="dt-scope-tab"
+        :class="{ 'is-active': customOpen }"
+        @click="customOpen = !customOpen"
+      >
+        <span class="dt-scope-icon">✎</span>
+        <span class="dt-scope-label">自定义</span>
+        <span class="dt-scope-hint">本地令牌</span>
+      </button>
     </div>
 
+    <!-- 第四档：用户自定义令牌（默认关闭，不覆盖内置刻度） -->
+    <section v-if="customOpen" class="dt-block dt-custom" data-test="dt-custom">
+      <div class="dt-block-head">
+        <h3 class="dt-block-title">自定义令牌</h3>
+        <span class="dt-block-sub">仅存本机 · 默认关闭 · 不覆盖内置刻度</span>
+      </div>
+
+      <div class="dt-custom-toggle">
+        <span class="dt-custom-label">启用自定义令牌档</span>
+        <button
+          type="button"
+          class="dt-custom-switch"
+          :class="{ 'is-on': store.custom.enabled }"
+          :aria-pressed="store.custom.enabled"
+          data-test="dt-custom-toggle"
+          @click="store.setCustomEnabled(!store.custom.enabled)"
+        >{{ store.custom.enabled ? '已开启' : '已关闭' }}</button>
+      </div>
+      <p v-if="!store.custom.enabled" class="dt-custom-hint">关闭时配置只保存、不注入页面；开启后立即生效。</p>
+
+      <div class="dt-custom-add">
+        <input v-model="customName" class="dt-custom-input" data-test="dt-custom-name" placeholder="变量名，如 --my-accent" />
+        <input v-model="customValue" class="dt-custom-input" data-test="dt-custom-value" placeholder="CSS 值，如 #d4a574" />
+        <button type="button" class="dt-custom-btn" data-test="dt-custom-add" @click="addCustomToken">添加</button>
+      </div>
+
+      <p v-if="!store.custom.tokens.length" class="dt-custom-empty">还没有自定义令牌。添加后可为自己的组件提供本地变量。</p>
+      <div v-for="t in store.custom.tokens" :key="t.varName" class="dt-custom-row" data-test="dt-custom-row">
+        <code class="dt-custom-name">{{ t.varName }}</code>
+        <input
+          class="dt-custom-input"
+          :value="t.value"
+          :aria-label="`${t.varName} 的值`"
+          @change="updateCustomToken(t.varName, ($event.target as HTMLInputElement).value)"
+        />
+        <button type="button" class="dt-custom-btn dt-custom-btn--danger" @click="removeCustomToken(t.varName)">删除</button>
+      </div>
+    </section>
+
     <!-- 零风险一键预设：只写全局层，不动分组 / 房间覆盖 -->
-    <section class="dt-block dt-presets">
+    <section v-if="!customOpen" class="dt-block dt-presets">
       <div class="dt-block-head">
         <h3 class="dt-block-title">一键预设</h3>
         <span class="dt-block-sub">仅写入全局刻度 · 不影响分组 / 房间覆盖 · 选「推荐」即回到现状</span>
@@ -145,7 +217,7 @@ const {
     </section>
 
     <!-- 分组管理（仅分组作用域显示） -->
-    <section v-if="scope === 'group'" class="dt-block">
+    <section v-if="!customOpen && scope === 'group'" class="dt-block">
       <div class="dt-block-head">
         <h3 class="dt-block-title">分组</h3>
         <span class="dt-block-sub">「这几个房间用这套、那几个房间用那套」</span>
@@ -209,7 +281,7 @@ const {
     </section>
 
     <!-- 房间选择（房间作用域显示） -->
-    <section v-if="scope === 'room'" class="dt-block">
+    <section v-if="!customOpen && scope === 'room'" class="dt-block">
       <div class="dt-block-head">
         <h3 class="dt-block-title">选择房间</h3>
         <span class="dt-block-sub">每间房间可以有自己的刻度</span>
@@ -226,7 +298,7 @@ const {
     </section>
 
     <!-- 令牌编辑 -->
-    <section class="dt-block">
+    <section v-if="!customOpen" class="dt-block">
       <div class="dt-block-head">
         <h3 class="dt-block-title">刻度</h3>
         <span class="dt-block-sub">
@@ -327,6 +399,35 @@ const {
 .dt-scope-icon { font-size: var(--hf-icon-sm); }
 .dt-scope-label { font-size: var(--hf-f-sm, 13px); font-weight: var(--hf-fw-semibold); }
 .dt-scope-hint { font-size: var(--hf-f-xs, 12px); color: var(--text-faint); }
+
+/* ---- 自定义令牌档（第四档） ---- */
+.dt-custom-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); }
+.dt-custom-label { font-size: var(--hf-f-sm); color: var(--text-primary); }
+.dt-custom-switch {
+  min-height: 32px; padding: 0 var(--hf-s-md);
+  border: 1px solid var(--border-color); border-radius: var(--hf-r-pill);
+  background: transparent; color: var(--text-secondary); cursor: pointer;
+}
+.dt-custom-switch.is-on {
+  color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.14);
+}
+.dt-custom-hint, .dt-custom-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-faint); }
+.dt-custom-add, .dt-custom-row { display: flex; gap: var(--hf-s-sm); align-items: center; flex-wrap: wrap; }
+.dt-custom-input {
+  flex: 1 1 180px; min-width: 0; min-height: 36px;
+  padding: 0 var(--hf-s-sm);
+  background: var(--bg-input); color: var(--text-primary);
+  border: 1px solid var(--border-color); border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-sm);
+}
+.dt-custom-name { font-size: var(--hf-f-xs); color: var(--accent-text); flex: 1 1 180px; word-break: break-all; }
+.dt-custom-btn {
+  min-height: 36px; padding: 0 var(--hf-s-md);
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent-text);
+  border: 1px solid rgba(var(--accent-rgb), 0.35); border-radius: var(--hf-r-sm); cursor: pointer;
+}
+.dt-custom-btn--danger { background: rgba(var(--danger-rgb), 0.1); color: var(--danger); border-color: rgba(var(--danger-rgb), 0.3); }
 
 /* ---- 区块 ---- */
 .dt-block {

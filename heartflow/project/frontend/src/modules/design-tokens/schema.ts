@@ -186,6 +186,18 @@ export interface DesignTokenGroup {
   overrides: TokenOverrides
 }
 
+/** 用户自定义令牌档：任意 CSS 变量名 → 原始 CSS 值（默认整体关闭） */
+export interface CustomToken {
+  varName: string
+  value: string
+}
+
+export interface CustomTokenState {
+  /** 总开关：默认 false，保证老用户/新装零行为变化 */
+  enabled: boolean
+  tokens: CustomToken[]
+}
+
 export interface DesignTokenState {
   /** 全局默认层：所有房间共用 */
   global: TokenOverrides
@@ -193,6 +205,55 @@ export interface DesignTokenState {
   groups: DesignTokenGroup[]
   /** 房间层：每间房间各自不同 */
   rooms: Record<string, TokenOverrides>
+  /** 自定义令牌档（第四层，默认关闭，不覆盖内置刻度） */
+  custom: CustomTokenState
+}
+
+/** 内置令牌前缀：自定义档不得占用，避免把设计系统令牌体系改坏 */
+const RESERVED_PREFIXES = [
+  '--hf-', '--accent', '--text-', '--bg-', '--border-', '--color-',
+  '--radius-', '--spacing-', '--z-', '--shadow', '--transition',
+  '--font-', '--glass-', '--brand-', '--success', '--danger',
+  '--error', '--warning', '--card-', '--amber-',
+]
+
+/** 校验失败时返回错误文案；通过返回 null */
+export function validateCustomToken(varName: string, value: string): string | null {
+  const name = varName.trim()
+  if (!/^--[a-zA-Z][a-zA-Z0-9-]*$/.test(name)) return '变量名须形如 --my-color（字母开头，仅字母/数字/连字符）'
+  if (RESERVED_PREFIXES.some(p => name.startsWith(p))) return '该前缀属于内置设计令牌，不可覆盖'
+  const v = value.trim()
+  if (!v || v.length > 200) return '值不能为空且不得超过 200 字符'
+  if (/[;{}@\\]/.test(v) || /url\s*\(|expression\s*\(/i.test(v)) return '值含不允许的字符或函数'
+  return null
+}
+
+/** 从持久化数据恢复自定义令牌档：非法条目直接丢弃（fail-soft） */
+export function normalizeCustomTokenState(raw: unknown): CustomTokenState {
+  const obj = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {}
+  const tokens: CustomToken[] = []
+  const seen = new Set<string>()
+  if (Array.isArray(obj.tokens)) {
+    for (const item of obj.tokens) {
+      if (!item || typeof item !== 'object') continue
+      const { varName, value } = item as Record<string, unknown>
+      if (typeof varName !== 'string' || typeof value !== 'string') continue
+      if (validateCustomToken(varName, value)) continue
+      const name = varName.trim()
+      if (seen.has(name)) continue
+      seen.add(name)
+      tokens.push({ varName: name, value: value.trim() })
+    }
+  }
+  return { enabled: obj.enabled === true, tokens }
+}
+
+/** 自定义档 → CSS 变量表；关闭时为空（零行为变化） */
+export function customVars(state: CustomTokenState): Record<string, string> {
+  if (!state.enabled) return {}
+  const out: Record<string, string> = {}
+  for (const t of state.tokens) out[t.varName] = t.value
+  return out
 }
 
 export function defaultGlobalTokens(): TokenOverrides {
@@ -202,7 +263,7 @@ export function defaultGlobalTokens(): TokenOverrides {
 }
 
 export function defaultDesignTokenState(): DesignTokenState {
-  return { global: defaultGlobalTokens(), groups: [], rooms: {} }
+  return { global: defaultGlobalTokens(), groups: [], rooms: {}, custom: { enabled: false, tokens: [] } }
 }
 
 /** 覆盖表 → CSS 变量值表（px） */

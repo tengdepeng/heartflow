@@ -17,10 +17,14 @@ import { ref, computed } from 'vue'
 import { storage } from '../engine/storage'
 import {
   TOKEN_DEFS,
+  customVars,
   defaultGlobalTokens,
   defaultDesignTokenState,
   effectiveVars,
+  normalizeCustomTokenState,
   toCssVars,
+  validateCustomToken,
+  type CustomTokenState,
   type DesignTokenGroup,
   type DesignTokenState,
   type TokenOverrides,
@@ -36,6 +40,7 @@ function loadState(): DesignTokenState {
     global: { ...base.global, ...(raw?.global ?? {}) },
     groups: Array.isArray(raw?.groups) ? raw.groups : [],
     rooms: raw?.rooms && typeof raw.rooms === 'object' ? raw.rooms : {},
+    custom: normalizeCustomTokenState(raw?.custom),
   }
 }
 
@@ -48,12 +53,17 @@ export const useDesignTokensStore = defineStore('designTokens', () => {
   const groups = ref<DesignTokenGroup[]>(initial.groups)
   /** 房间层：每间房间的独立覆盖 */
   const rooms = ref<Record<string, TokenOverrides>>(initial.rooms)
+  /** 自定义令牌档：默认关闭，且不得占用内置令牌前缀 */
+  const custom = ref<CustomTokenState>(initial.custom)
+  /** 上一次真正写到 :root 的自定义变量名，关闭时逐个撤销 */
+  const appliedCustomNames = new Set<string>()
 
   function persist(): void {
     storage.setKV(STORAGE_KEY, {
       global: global.value,
       groups: groups.value,
       rooms: rooms.value,
+      custom: custom.value,
     })
   }
 
@@ -68,6 +78,70 @@ export const useDesignTokensStore = defineStore('designTokens', () => {
     for (const [k, v] of Object.entries(toCssVars(global.value))) {
       root.style.setProperty(k, v)
     }
+  }
+
+  /**
+   * 自定义令牌档写入 :root；关闭时把上次写过的变量逐个撤销，
+   * 保证「默认关闭 = 零行为变化」，也避免关闭后残留旧值。
+   */
+  function applyCustom(): void {
+    if (typeof document === 'undefined') return
+    const root = document.documentElement
+    const next = customVars(custom.value)
+    for (const name of [...appliedCustomNames]) {
+      if (!(name in next)) {
+        root.style.removeProperty(name)
+        appliedCustomNames.delete(name)
+      }
+    }
+    for (const [k, v] of Object.entries(next)) {
+      root.style.setProperty(k, v)
+      appliedCustomNames.add(k)
+    }
+  }
+
+  // ---- 自定义令牌档（默认关闭） ----
+
+  function setCustomEnabled(enabled: boolean): void {
+    custom.value = { ...custom.value, enabled }
+    persist()
+    applyCustom()
+  }
+
+  /** 返回错误文案或 null（调用方直接展示） */
+  function addCustomToken(varName: string, value: string): string | null {
+    const name = varName.trim()
+    const error = validateCustomToken(name, value)
+    if (error) return error
+    if (custom.value.tokens.some(t => t.varName === name)) return '变量名已存在'
+    custom.value = {
+      ...custom.value,
+      tokens: [...custom.value.tokens, { varName: name, value: value.trim() }],
+    }
+    persist()
+    applyCustom()
+    return null
+  }
+
+  function updateCustomToken(varName: string, value: string): string | null {
+    const error = validateCustomToken(varName, value)
+    if (error) return error
+    custom.value = {
+      ...custom.value,
+      tokens: custom.value.tokens.map(t => t.varName === varName ? { ...t, value: value.trim() } : t),
+    }
+    persist()
+    applyCustom()
+    return null
+  }
+
+  function removeCustomToken(varName: string): void {
+    custom.value = {
+      ...custom.value,
+      tokens: custom.value.tokens.filter(t => t.varName !== varName),
+    }
+    persist()
+    applyCustom()
   }
 
   // ---- 全局层 ----
@@ -187,7 +261,7 @@ export const useDesignTokensStore = defineStore('designTokens', () => {
   /** 某房间的最终有效 CSS 变量集（注入 .main-content） */
   function roomVars(roomId: string): Record<string, string> {
     return effectiveVars(
-      { global: global.value, groups: groups.value, rooms: rooms.value },
+      { global: global.value, groups: groups.value, rooms: rooms.value, custom: custom.value },
       { groupIds: groupIdsOfRoom(roomId), roomId },
     )
   }
@@ -199,8 +273,14 @@ export const useDesignTokensStore = defineStore('designTokens', () => {
     global,
     groups,
     rooms,
+    custom,
     defs,
     applyGlobal,
+    applyCustom,
+    setCustomEnabled,
+    addCustomToken,
+    updateCustomToken,
+    removeCustomToken,
     setGlobalToken,
     resetGlobal,
     createGroup,
