@@ -125,4 +125,15 @@ describe('buildPrintLayoutHtml', () => {
     expect(a).not.toContain(evil)
     expect(a).toContain('&lt;script&gt;alert(1)&lt;/script&gt;')
   })
+
+  it('I3 书册封面页：默认无封面，显式传入才插入且转义', () => {
+    expect(buildPrintLayoutHtml([[IMG]], LAYOUT)).not.toContain('<section class="book-cover"')
+    const html = buildPrintLayoutHtml([[IMG]], LAYOUT, [], {
+      title: '<书册>&', subtitle: '逐日心锚', dateRange: '2026-12-01 — 2026-12-06',
+    })
+    expect(html).toContain('class="book-cover"')
+    expect(html).toContain('&lt;书册&gt;&amp;')
+    expect(html).toContain('2026-12-01 — 2026-12-06')
+    expect(html.indexOf('book-cover')).toBeLessThan(html.indexOf('<section class="page">'))
+  })
 })

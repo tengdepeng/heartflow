@@ -139,6 +139,7 @@ export function buildPrintLayoutHtml(
   pages: readonly (readonly string[])[],
   layout: PrintLayout,
   captions: readonly string[] = [],
+  cover?: { title: string; subtitle?: string; dateRange?: string },
 ): string {
   if (!Array.isArray(pages) || !pages.length) return ''
   const n = normalizePrintLayout(layout)
@@ -152,9 +153,25 @@ export function buildPrintLayoutHtml(
     `gap:4mm;padding:8mm;}` +
     '.cell{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}' +
     '.cell img{max-width:100%;max-height:100%;object-fit:contain;}' +
-    'figcaption{font-size:10pt;color:#666;margin-top:2mm;text-align:center;max-width:100%;}'
+    'figcaption{font-size:10pt;color:#666;margin-top:2mm;text-align:center;max-width:100%;}' +
+    '.book-cover{width:' + tpl.cssWidth + ';height:' + tpl.cssHeight + ';page-break-after:always;' +
+    'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10mm;' +
+    'text-align:center;padding:18mm;background:#faf7f0;}' +
+    '.book-cover h1{font-size:26pt;font-weight:600;letter-spacing:0;}' +
+    '.book-cover p{font-size:12pt;color:#6b6056;}' +
+    '.book-cover .rule{width:40mm;height:1px;background:#b8a080;}'
 
-  const body = pages.map((page, pi) => {
+  const coverHtml = cover && typeof cover.title === 'string' && cover.title.trim()
+    ? '<section class="book-cover" aria-label="书册封面">' +
+        '<div class="rule"></div>' +
+        `<h1>${escapeHtml(cover.title.trim().slice(0, 60))}</h1>` +
+        (cover.subtitle?.trim() ? `<p>${escapeHtml(cover.subtitle.trim().slice(0, 80))}</p>` : '') +
+        (cover.dateRange?.trim() ? `<p>${escapeHtml(cover.dateRange.trim().slice(0, 60))}</p>` : '') +
+        '<div class="rule"></div>' +
+      '</section>'
+    : ''
+
+  const body = coverHtml + pages.map((page, pi) => {
     const cells = (Array.isArray(page) ? page : []).map((image, i) => {
       if (!isImageDataUrl(image)) return ''
       const flatIndex = pi * pageCapacity(n) + i

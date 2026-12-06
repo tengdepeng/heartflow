@@ -25,6 +25,16 @@
       </div>
 
       <div class="pl-section">
+        <label class="pl-toggle">
+          <input type="checkbox" data-test="pl-book-cover" v-model="bookCover" />
+          书册封面页（打印 / PDF 生效）
+        </label>
+        <input v-if="bookCover" v-model="bookTitle" class="pl-cover-title" data-test="pl-book-title"
+          placeholder="书册标题，留空为「心流相册」" maxlength="60" />
+        <p v-if="bookCover" class="pl-hint">封面只在打印 HTML 前插入，不改变 PNG 拼版；照片与文字均不离开设备。</p>
+      </div>
+
+      <div class="pl-section">
         <span class="pl-label">按日期批量</span>
         <div class="pl-row">
           <button v-for="d in dates" :key="d" class="pl-filter" :data-test="`pl-date-${d}`"
@@ -94,6 +104,9 @@ const size = ref<PrintSize>('a4')
 const selectedKeys = ref<string[]>([])
 const busy = ref(false)
 const error = ref('')
+// I3 · 书册封面页：仅打印/PDF 生效，默认关闭、不写 KV
+const bookCover = ref(false)
+const bookTitle = ref('')
 let dragIndex = -1
 
 const sizes: Array<{ id: PrintSize; label: string }> = [
@@ -156,7 +169,14 @@ function onDrop(index: number): void {
 }
 function onPrint(): void {
   error.value = ''
-  const html = buildPrintLayoutHtml(pages.value, layout.value, captions.value)
+  const selectedDates = selectedImages.value.map(x => x.date).filter(Boolean).sort()
+  const html = buildPrintLayoutHtml(pages.value, layout.value, captions.value, bookCover.value
+    ? {
+        title: bookTitle.value.trim() || '心流相册',
+        subtitle: '逐日心锚 · 本地生成',
+        dateRange: selectedDates.length ? `${selectedDates[0]} — ${selectedDates[selectedDates.length - 1]}` : '',
+      }
+    : undefined)
   if (!html || !openPrintWindow(html)) error.value = '打印窗口被拦截或没有可打印的照片。'
 }
 async function onExportPng(): Promise<void> {
@@ -181,6 +201,11 @@ async function onExportPng(): Promise<void> {
 .pl { margin-bottom: var(--hf-s-md); }
 .pl-toggle { font-size: var(--hf-f-sm); color: #dce4f0; cursor: pointer; }
 .pl-hint { font-size: var(--hf-f-xs); color: var(--text-secondary, #8a97ad); margin: 4px 0; }
+.pl-cover-title {
+  min-height: 36px; padding: 0 var(--hf-s-sm);
+  border: 1px solid rgba(140, 160, 190, 0.25); border-radius: var(--hf-r-sm);
+  background: var(--bg-input); color: var(--text-primary); font-size: var(--hf-f-sm);
+}
 .pl-section { margin-top: var(--hf-s-sm); display: flex; flex-direction: column; gap: 4px; }
 .pl-label { font-size: var(--hf-f-xs); color: #aab6c9; }
 .pl-row { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
