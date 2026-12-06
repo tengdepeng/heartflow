@@ -348,27 +348,33 @@
 .style-swatch {
   width: 16px;
   height: 16px;
-  border-radius: 50%;
+  /* 不规则轮廓：墨点落在宣纸上的形状，而非规整宝石圆 */
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
   border: 2px solid var(--hf-overlay-white-6);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
   position: relative;
 }
 
-.style-swatch:nth-child(1) {
-  background: linear-gradient(135deg, var(--accent), #c4956a);
+/* 水墨意象色板：按风格包 id 语义上色（不靠 nth-child，用户换顺序/自定义包仍正确） */
+.style-swatch.swatch-ink-default-gravity {
+  background: radial-gradient(circle at 42% 38%, #6f5fb8 0%, #4a3c88 60%, transparent 100%);
 }
-.style-swatch:nth-child(2) {
-  background: linear-gradient(135deg, #a66a24, #523010);
+.style-swatch.swatch-ink-warm-amber {
+  background: radial-gradient(circle at 42% 38%, #e0b98a 0%, #b07a3c 60%, transparent 100%);
 }
-.style-swatch:nth-child(3) {
-  background: linear-gradient(135deg, #b0aea5, #8a541c);
+.style-swatch.swatch-ink-deep-ocean {
+  background: radial-gradient(circle at 42% 38%, #6cc4e8 0%, #2b6f9c 60%, transparent 100%);
+}
+/* 自定义包：跟随自身 accent，避免无着色（宪法第二条：可自定义） */
+.style-swatch:not([class*="swatch-ink-"]) {
+  background: radial-gradient(circle at 42% 38%, rgba(var(--accent-rgb), .9), rgba(var(--accent-rgb), .35) 60%, transparent 100%);
 }
 
 .style-swatch.active {
   border-color: var(--accent);
   transform: scale(1.25);
-  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .08), 0 0 10px rgba(var(--accent-rgb), .22);
 }
 
 .style-swatch:hover {

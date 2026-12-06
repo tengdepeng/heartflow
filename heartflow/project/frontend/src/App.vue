@@ -99,7 +99,7 @@
 
       <div class="style-row">
         <button v-for="p in styleStore.installedPacks" :key="p.id"
-          :class="['style-swatch', 'hf-touch-target', {active: styleStore.activeId === p.id}]"
+          :class="['style-swatch', 'hf-touch-target', 'swatch-ink-' + p.id, {active: styleStore.activeId === p.id}]"
           :title="p.name" @click="styleStore.activate(p.id)" />
         <span class="style-name">{{ styleStore.activePack?.name }}</span>
       </div>
