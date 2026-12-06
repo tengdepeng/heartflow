@@ -4,10 +4,11 @@
     <RoomLayout
       title="书签入口架"
       kicker="收藏网络入口"
+      content-first
       data-enter
     >
       <template #meta>
-        <div class="overview-cards">
+        <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
         <div class="overview-card">
           <span class="overview-num">{{ bookmarks.length }}</span>
           <span class="overview-label">总书签</span>
@@ -24,7 +25,8 @@
           <span class="overview-num">{{ folders.length }}</span>
           <span class="overview-label">分类数</span>
         </div>
-      </div>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无书签 · 从下方「+ 新书签」开始</span>
+        </div>
       </template>
 
     <!-- 视图切换 -->
@@ -208,7 +210,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useBookmarks } from '../modules/bookmarks'
 import type { Bookmark } from '../modules/bookmarks'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -222,6 +224,8 @@ import BookmarkArchivePanel from '../components/BookmarkArchivePanel.vue'
 const { entranceRef, entranceClass } = useViewEntrance()
 const { bookmarks, load, save } = useBookmarks()
 onMounted(load)
+// 手机端把四张 0 值卡降为一行引导；桌面仍显示原始统计，不改变数据口径
+const hasAnyStats = computed(() => bookmarks.value.length > 0)
 
 const searchQuery = ref('')
 const filterFolder = ref('')
@@ -348,6 +352,9 @@ function fmt(iso: string) {
 .overview-label {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
+}
+.overview-empty {
+  display: none;
 }
 
 /* ===== 视图切换 ===== */
@@ -999,8 +1006,18 @@ function fmt(iso: string) {
 @media (max-width: 639px) {
   .bookmarks { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
   .overview-cards { flex-wrap: wrap; }
+  .overview-cards--empty .overview-card { display: none; }
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
   .header-title { font-size: var(--hf-f-xl); }
   .toolbar { flex-direction: column; }
+  /* 手机端主行动前置：+ 新书签排在搜索/筛选之前 */
+  .toolbar > .bm-btn:not(.bm-ghost-btn) { order: -1; }
   .view-toggle { flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
