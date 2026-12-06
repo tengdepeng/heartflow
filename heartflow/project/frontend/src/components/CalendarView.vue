@@ -17,7 +17,23 @@
         title="显示偏好"
         @click="showPrefs = !showPrefs"
       >⚙</button>
+      <button
+        class="sync-toggle-btn"
+        :class="{ 'is-active': showSync }"
+        type="button"
+        :aria-expanded="showSync"
+        aria-label="多日历同步"
+        title="多日历同步"
+        @click="showSync = !showSync"
+      >同步</button>
     </div>
+
+    <!-- 多日历同步面板（默认关闭，零 DOM） -->
+    <Transition name="slide-up">
+      <div v-if="showSync" class="sync-wrap">
+        <CalendarSyncPanel />
+      </div>
+    </Transition>
 
     <!-- 显示偏好面板 -->
     <Transition name="slide-up">
@@ -105,6 +121,7 @@ import { formatDuration, formatClockTime as formatTime } from '../utils/time'
 import { CRYSTAL_COLORS, hexToRgba } from '../utils/colors'
 import { useCalendarPrefs, weekHeadersFor, buildMonthGrid } from '../modules/calendar-prefs/calendar-prefs'
 import CalendarDisplayPrefsPanel from './CalendarDisplayPrefsPanel.vue'
+import CalendarSyncPanel from './CalendarSyncPanel.vue'
 
 // ---- 数据适配：将 FocusSession 转为组件需要的记录格式 ----
 interface RecordItem {
@@ -133,6 +150,7 @@ function sessionsToRecords(sessions: FocusSession[]): RecordItem[] {
 
 const { prefs } = useCalendarPrefs()
 const showPrefs = ref(false)
+const showSync = ref(false)
 
 const weekdays = computed(() => weekHeadersFor(prefs.value.weekStart))
 
@@ -361,6 +379,25 @@ function tagStyle(tag: string) {
   margin-bottom: var(--hf-s-md);
   flex-shrink: 0;
 }
+
+.sync-toggle-btn {
+  min-width: 44px;
+  height: 32px;
+  padding: 0 var(--hf-s-sm);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
+}
+.sync-toggle-btn:hover { color: var(--text-primary); border-color: var(--accent-cyan); }
+.sync-toggle-btn.is-active { color: var(--accent-cyan); border-color: var(--accent-cyan); background: rgba(54, 214, 231, 0.1); }
+.sync-wrap { margin-bottom: var(--hf-s-md); flex-shrink: 0; }
 
 /* ── Weekday Header ── */
 .weekday-header {

@@ -103,6 +103,14 @@ export interface SyncResult {
 /** 冲突解决策略（多源看到同一事件时） */
 export type ConflictStrategy = 'last_write_wins' | 'earliest_start_wins' | 'prefer_priority_source' | 'merge_manual'
 
+/** 单事件写入结果（外部源只出结构化状态，不改变本地池） */
+export interface ICalendarWriteResult {
+  ok: boolean
+  sourceId: string
+  status: 'synced' | 'readonly' | 'unsupported' | 'error'
+  error: string
+}
+
 /** 同步能力探测（前端启动时查一次） */
 export interface CalendarCapabilities {
   /** Tauri 后端 cmd_calendar_* 命令是否可用 */

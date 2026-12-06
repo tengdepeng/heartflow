@@ -25,6 +25,7 @@ import type {
   CalendarSourceKind,
   CalendarCapabilities,
   SyncResult,
+  ICalendarWriteResult,
 } from './types'
 import {
   mergeEvents,
@@ -247,6 +248,99 @@ export function listEvents(range: { start: number; end: number }): CalendarEvent
 
 export function getPoolStats(): { total: number; byStatus: Record<string, number> } {
   return poolStats()
+}
+
+// ============================================================
+// 写入（P0 软件层契约）
+//   本地源 → 直接合并进 KV 事件池
+//   外部源 → 只走 Rust 命令；后端未就绪时返回结构化 unsupported
+//   失败路径一律不触碰本地事件池（写入失败不得改变本地状态）
+// ============================================================
+
+const WRITABLE_EXTERNAL_KINDS: CalendarSourceKind[] = ['caldav', 'google', 'outlook', 'apple']
+
+export function createLocalCalendarEvent(input: {
+  title: string
+  start: number
+  end: number
+  description?: string
+  location?: string
+}): CalendarEvent {
+  const now = Date.now()
+  return {
+    uid: `hf_${now.toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
+    sourceId: 'local',
+    title: input.title.trim(),
+    description: input.description?.trim() ?? '',
+    location: input.location?.trim() || undefined,
+    start: input.start,
+    end: input.end,
+    isAllDay: false,
+    attendees: [],
+    isMine: true,
+    status: 'confirmed',
+    lastSyncedAt: now,
+  }
+}
+
+export async function writeEventToSource(sourceId: string, event: CalendarEvent): Promise<ICalendarWriteResult> {
+  const source = listSources().find((s) => s.id === sourceId)
+  if (!source) {
+    return { ok: false, sourceId, status: 'error', error: '源不存在' }
+  }
+  if (event.end <= event.start || !event.title.trim()) {
+    return { ok: false, sourceId, status: 'error', error: '事件标题或时间无效' }
+  }
+
+  if (source.kind === 'local' || source.kind === 'mock') {
+    const payload: CalendarEvent = { ...event, sourceId, uid: event.uid || `hf_${Date.now().toString(36)}` }
+    const result = mergeEvents([payload], { sourceId, windowDays: source.syncWindowDays || 365 })
+    return {
+      ok: result.ok,
+      sourceId,
+      status: result.ok ? 'synced' : 'error',
+      error: result.error,
+    }
+  }
+  if (source.kind === 'ical') {
+    return { ok: false, sourceId, status: 'readonly', error: 'ical 源只读（无写入端点）' }
+  }
+  if (!WRITABLE_EXTERNAL_KINDS.includes(source.kind)) {
+    return { ok: false, sourceId, status: 'unsupported', error: `源类型 ${source.kind} 不支持写入` }
+  }
+  if (!getCalendarCapabilities().tauriBackend) {
+    return {
+      ok: false,
+      sourceId,
+      status: 'unsupported',
+      error: '当前环境无桌面写入后端；可在浏览器内查看与新增本地事件',
+    }
+  }
+
+  const res = await safeInvoke<string>('cmd_calendar_upsert_event', {
+    source_id: sourceId,
+    kind: source.kind,
+    event_json: JSON.stringify(event),
+    config_json: JSON.stringify(source.config),
+  })
+  if (!res.success) {
+    return { ok: false, sourceId, status: 'error', error: res.error ?? '写入命令不可用' }
+  }
+  try {
+    const parsed = JSON.parse(res.data ?? '{}') as { ok?: boolean; status?: string; error?: string }
+    if (!parsed.ok) {
+      return {
+        ok: false,
+        sourceId,
+        status: 'error',
+        error: parsed.error ?? '外部源未确认写入',
+      }
+    }
+    return { ok: true, sourceId, status: 'synced', error: '' }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err)
+    return { ok: false, sourceId, status: 'error', error: `写入结果解析失败: ${message}` }
+  }
 }
 
 // ============================================================
