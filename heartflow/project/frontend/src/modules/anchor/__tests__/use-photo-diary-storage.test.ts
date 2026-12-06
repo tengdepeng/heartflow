@@ -39,7 +39,7 @@ describe('usePhotoDiaryStorage', () => {
     const { api, trash } = setup()
     expect(api.trashList.value).toBe(trash.value)
     expect(api.trashCount.value).toBe(2)
-    expect(api.retentionDays).toBeGreaterThan(0)
+    expect(api.retentionDays.value).toBeGreaterThan(0)
   })
 
   it('恢复/永久删除/清空均透传 diary', () => {

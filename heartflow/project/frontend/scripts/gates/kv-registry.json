@@ -412,6 +412,12 @@
       ]
     },
     {
+      "key": "hf:anchor:photo_trash_retention",
+      "files": [
+        "src/modules/anchor/photo-diary.ts"
+      ]
+    },
+    {
       "key": "hf:anchor:photo_travel",
       "files": [
         "src/modules/anchor/photo-travel.ts"

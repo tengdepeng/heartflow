@@ -1531,3 +1531,37 @@ describe('photo-diary T06-3 photoStorageDetail', () => {
   })
 })
 
+describe('G5 · 回收站保留期可配置', () => {
+  const item = (id: string, daysAgo: number) => ({
+    id,
+    date: '2026-11-01',
+    images: [IMG],
+    thumbs: [THUMB],
+    deletedAt: new Date(Date.now() - daysAgo * 86_400_000).toISOString(),
+  })
+
+  it('缺省 30 天、脏值回落；设置后落盘并立即清掉过期项', async () => {
+    await setup()
+    const clean = await loadModule()
+    expect(clean.getTrashRetentionDays()).toBe(30)
+
+    await setup({
+      'hf:anchor:photo_trash_retention': 'bad',
+      'hf:anchor:photo_trash': [item('old', 15), item('fresh', 1)],
+    })
+    const m = await loadModule()
+    expect(m.getTrashRetentionDays()).toBe(30)
+    const d = m.usePhotoDiary()
+    d.load()
+    expect(d.trash.value).toHaveLength(2)
+
+    expect(m.setTrashRetentionDays(7)).toBe(7)
+    expect(d.trash.value.map(t => t.id)).toEqual(['fresh'])
+    expect(m.getTrashRetentionDays()).toBe(7)
+    expect(m.setTrashRetentionDays(999)).toBe(365)
+    await flushDiaryStorage()
+    const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
+    expect(saved.kvStore['hf:anchor:photo_trash_retention']).toBe(365)
+  })
+})
+

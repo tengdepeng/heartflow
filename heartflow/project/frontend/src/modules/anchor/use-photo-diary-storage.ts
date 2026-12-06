@@ -1,6 +1,7 @@
 import { computed, ref, watch } from 'vue'
 import {
-  PHOTO_TRASH_RETENTION_DAYS,
+  getTrashRetentionDays,
+  setTrashRetentionDays,
   type usePhotoDiary,
   type PhotoTrashItem,
 } from './photo-diary'
@@ -26,7 +27,10 @@ export function usePhotoDiaryStorage(deps: IStorageDeps) {
   const trash = diary.trash
   const trashList = computed<PhotoTrashItem[]>(() => trash.value)
   const trashCount = computed(() => trash.value.length)
-  const retentionDays = PHOTO_TRASH_RETENTION_DAYS
+  const retentionDays = ref(getTrashRetentionDays())
+  function onRetentionChange(days: number) {
+    retentionDays.value = setTrashRetentionDays(days)
+  }
   function restoreTrash(id: string) {
     diary.restoreTrashItem(id)
   }
@@ -73,6 +77,7 @@ export function usePhotoDiaryStorage(deps: IStorageDeps) {
     trashList,
     trashCount,
     retentionDays,
+    onRetentionChange,
     restoreTrash,
     purgeTrash,
     emptyTrashAll,

@@ -227,6 +227,10 @@
         <div class="pd-album-head">
           <button class="pd-btn pd-mini" data-test="pd-trash-back" @click="viewMode = 'month'">‹ 返回</button>
           <span class="pd-album-title">回收站 · {{ trashCount }} 项 · {{ retentionDays }} 天内可恢复</span>
+          <label class="pd-retention">保留
+            <input type="number" min="1" max="365" step="1" data-test="pd-trash-retention"
+              :value="retentionDays" @change="onRetentionInput" />
+            天</label>
           <button v-if="trashCount" class="pd-btn pd-mini pd-danger" data-test="pd-trash-empty" @click="emptyTrashAll">清空</button>
         </div>
         <div v-if="trashList.length" class="pd-album-grid">
@@ -1166,6 +1170,7 @@ const {
   trashList,
   trashCount,
   retentionDays,
+  onRetentionChange,
   restoreTrash,
   purgeTrash,
   emptyTrashAll,
@@ -1174,6 +1179,10 @@ const {
   storageDetail,
   refreshStorageDetail,
 } = usePhotoDiaryStorage({ diary, getViewMode: () => viewMode.value })
+
+function onRetentionInput(e: Event): void {
+  onRetentionChange(Number((e.target as HTMLInputElement).value))
+}
 
 // ---- 批量操作（多选；长廊视图 → composable，逻辑零变化） ----
 const {

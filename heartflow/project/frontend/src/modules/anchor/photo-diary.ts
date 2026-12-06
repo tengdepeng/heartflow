@@ -95,8 +95,27 @@ export interface PhotoAlbum {
 
 /** 回收站（软删除）存储键 */
 export const PHOTO_TRASH_KEY = 'hf:anchor:photo_trash'
-/** 回收站保留天数（市面主流 30 天），超过自动清理 */
+/** 回收站默认保留天数（市面主流 30 天），超过自动清理 */
 export const PHOTO_TRASH_RETENTION_DAYS = 30
+/** G5：保留期可配置键；缺省或脏值一律回落 30 天，零行为变化 */
+export const PHOTO_TRASH_RETENTION_KEY = 'hf:anchor:photo_trash_retention'
+
+export function getTrashRetentionDays(): number {
+  const raw = storage.getKV<unknown>(PHOTO_TRASH_RETENTION_KEY, null)
+  return typeof raw === 'number' && Number.isInteger(raw) && raw >= 1 && raw <= 365
+    ? raw
+    : PHOTO_TRASH_RETENTION_DAYS
+}
+
+/** 立即生效：落盘新保留期并清掉已经过期的条目 */
+export function setTrashRetentionDays(days: number): number {
+  const next = typeof days === 'number' && Number.isFinite(days)
+    ? Math.min(365, Math.max(1, Math.round(days)))
+    : PHOTO_TRASH_RETENTION_DAYS
+  storage.setKV(PHOTO_TRASH_RETENTION_KEY, next)
+  purgeExpiredTrash()
+  return next
+}
 
 /**
  * 回收站条目（软删除的照片）。
@@ -399,7 +418,7 @@ function saveTrash() {
 }
 /** 清理超过保留期的回收站条目 */
 function purgeExpiredTrash() {
-  const cutoff = Date.now() - PHOTO_TRASH_RETENTION_DAYS * 86_400_000
+  const cutoff = Date.now() - getTrashRetentionDays() * 86_400_000
   const kept = trash.value.filter(t => {
     const d = t.deletedAt ? Date.parse(t.deletedAt) : NaN
     return !Number.isNaN(d) && d >= cutoff
