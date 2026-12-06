@@ -96,6 +96,8 @@ function build(input: {
   theme?: SystemWidgetTheme
   /** 时段智能轮换开关（默认 false；开启后一言卡按时段切换文案） */
   periodSwap?: boolean
+  /** 桌面幕僚悬浮球形象（调用侧由 useCompanionCarrier 同一份 carrier 投射） */
+  companion?: SystemWidgetSnapshot['companion']
 }): SystemWidgetSnapshot {
   const quote = resolveQuote({ periodSwap: input.periodSwap ?? false })
   const season = seasonOf()
@@ -124,6 +126,7 @@ function build(input: {
     },
     activityHeatmap: input.activityHeatmap ?? [],
     theme: input.theme,
+    companion: input.companion,
     updatedAt: Date.now(),
   }
 }

@@ -132,6 +132,19 @@ export interface SystemWidgetSnapshot {
   activityHeatmap: number[]
   /** 原生小组件配色（缺省时 Kotlin 回落到硬编码深底冷灰，保证旧包体兼容） */
   theme?: SystemWidgetTheme
+  /**
+   * 桌面幕僚悬浮球形象（与 App 内镜我球同一份 carrier 投射，默认关不影响任何既有卡）。
+   * form=image 时带 imageData（已降采样 dataURL）；几何形态只带 tint/glow/size/glass。
+   * 原生 absence 时维持旧版「流」字圆球，旧包体零兼容负担。
+   */
+  companion?: {
+    form: 'orb' | 'crystal' | 'flame' | 'seed' | 'image'
+    imageData?: string
+    tint?: string
+    glow?: number
+    size?: number
+    glass?: number
+  }
   updatedAt: number
 }
 

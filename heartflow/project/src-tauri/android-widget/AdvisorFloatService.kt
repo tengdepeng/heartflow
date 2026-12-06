@@ -39,12 +39,20 @@ class AdvisorFloatService : Service() {
     private var orbView: View? = null
     private var orbParams: WindowManager.LayoutParams? = null
     private var statusView: TextView? = null
+    private var glyphView: TextView? = null
+    private var formSig: String = ""
     private var refreshing = false
 
     private val statusTick = object : Runnable {
         override fun run() {
             if (!refreshing) return
             statusView?.text = AdvisorFloatBridge.statusText(applicationContext)
+            // 用户在 App 内换形态/色调/尺寸 → 快照变化 → 桌面球热更新（保住拖拽位置）
+            val sig = AdvisorFloatShape.signatureOf(applicationContext)
+            if (sig != formSig) {
+                formSig = sig
+                applyShape()
+            }
             handler.postDelayed(this, STATUS_REFRESH_MS)
         }
     }
@@ -107,16 +115,22 @@ class AdvisorFloatService : Service() {
 
         val colors = WidgetTheme.from(ctx)
         val density = resources.displayMetrics.density
-        val orbSize = (ORB_DP * density).toInt()
+        // 与 App 内镜我球同一份 carrier：形态 / 色调 / 辉光 / 尺寸 / 通透度。
+        // 快照无 companion（旧包体 / 未设置）→ shape=null → 维持经典「流」字琥珀球。
+        val shape = AdvisorFloatShape.read(ctx)
+        val sizeFactor = shape?.size ?: 1f
+        val orbSize = (ORB_DP * sizeFactor * density).toInt()
         val labelSize = (LABEL_DP * density).toInt()
 
         val glyph = TextView(ctx).apply {
-            text = "流"
+            // 几何/图片形态隐藏文字字形；orb 或无形态时保留「流」字兜底
+            text = if (shape == null || shape.form == "orb") "流" else ""
             textSize = GLYPH_SP
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(orbSize, orbSize)
         }
+        glyphView = glyph
         val status = TextView(ctx).apply {
             text = AdvisorFloatBridge.statusText(ctx)
             textSize = STATUS_SP
@@ -135,9 +149,15 @@ class AdvisorFloatService : Service() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(0, (PAD_DP * density).toInt(), 0, (PAD_DP * density).toInt())
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(colors.accent)
+            // 形象投射：有 companion 用其形态 drawable + 通透度；无则旧版纯色圆
+            if (shape != null && shape.drawable != null) {
+                background = shape.drawable
+                alpha = shape.glass
+            } else {
+                background = GradientDrawable().apply {
+                    this.shape = GradientDrawable.OVAL
+                    setColor(colors.accent)
+                }
             }
             addView(glyph)
             addView(status)
@@ -213,8 +233,39 @@ class AdvisorFloatService : Service() {
         runCatching {
             wm.addView(root, params)
             orbView = root
+            formSig = AdvisorFloatShape.signatureOf(ctx)
             refreshing = true
             handler.post(statusTick)
+        }
+    }
+
+    /** 快照形态变化热更新：只换球背景/字形/尺寸，不重建 window、不动拖拽位置。 */
+    private fun applyShape() {
+        val root = orbView as? LinearLayout ?: return
+        val params = orbParams ?: return
+        val shape = AdvisorFloatShape.read(applicationContext)
+        val colors = WidgetTheme.from(applicationContext)
+        val density = resources.displayMetrics.density
+        val newSize = (ORB_DP * (shape?.size ?: 1f) * density).toInt()
+
+        runCatching {
+            if (shape != null && shape.drawable != null) {
+                root.background = shape.drawable
+                root.alpha = shape.glass
+            } else {
+                root.background = GradientDrawable().apply {
+                    this.shape = GradientDrawable.OVAL
+                    setColor(colors.accent)
+                }
+                root.alpha = 1f
+            }
+            glyphView?.apply {
+                text = if (shape == null || shape.form == "orb") "流" else ""
+                layoutParams = LinearLayout.LayoutParams(newSize, newSize)
+            }
+            params.width = newSize
+            params.height = newSize + (LABEL_DP * density).toInt()
+            windowManager?.updateViewLayout(root, params)
         }
     }
 

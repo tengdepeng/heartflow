@@ -18,6 +18,9 @@ import { composeWidgetSnapshot } from './snapshot'
 import { resolveNativeWidgetTheme } from './theme'
 import { useTaskManager, buildQuadrantBoard } from '../tasks'
 import { activityMarks, heatmapCells } from '../touchpoints/widget-calendar'
+import { useAdvisor } from '../../resonance/bridges/advisor'
+import type { AdvisorProfile } from '../../types/advisor'
+import { companionCarrierOf, companionSignature, projectCompanionForFloat } from './companion'
 import { invoke } from '@tauri-apps/api/core'
 import { startWidgetActionSync, type WidgetActionHandler } from './actions'
 
@@ -70,6 +73,8 @@ export function pushWidgetSnapshotNow(throttled = false): void {
       theme: resolveNativeWidgetTheme(),
       // 时段智能轮换（超级自定义，默认关闭）：开启后一言卡按时段切换文案
       periodSwap: useAppearance().widgetPeriodSwap.value,
+      // 桌面幕僚悬浮球形象：与 App 内镜我球同一份 carrier，换形态即投射到桌面
+      companion: projectCompanionForFloat(companionCarrierOf(useAdvisor().advisors as unknown as AdvisorProfile[])),
     }),
   ).catch((e) => console.error('[sync] 异步操作失败：', e))
   // 写完快照立即触发 Android 原生 widget 即时刷新（桌面/web 端无对应命令，静默容错）
@@ -90,6 +95,7 @@ export function startWidgetSnapshotSync(): void {
   const wishAnchor = useWishAnchor()
   const happyBox = useHappyBox()
   const timer = useTimerStore()
+  const advisor = useAdvisor()
 
   const anchors = computed(() => wishAnchor.views.value.filter(v => !v.done))
   const todayMoodCount = computed(() => happyBox.todayCount.value)
@@ -101,6 +107,8 @@ export function startWidgetSnapshotSync(): void {
       .map(c => `${c.label}:${c.stats.active}`)
       .join('|'),
   )
+  // 幕僚换形态（几何/导入图/色调/辉光/尺寸）即时投射到桌面悬浮球
+  const companionSig = computed(() => companionSignature(companionCarrierOf(advisor.advisors as unknown as AdvisorProfile[])))
 
   watch(
     [
@@ -109,6 +117,7 @@ export function startWidgetSnapshotSync(): void {
       todayMoodCount,
       season,
       quadrantSig,
+      companionSig,
       () => timer.isRunning,
       () => timer.elapsed,
       () => timer.session?.status,
