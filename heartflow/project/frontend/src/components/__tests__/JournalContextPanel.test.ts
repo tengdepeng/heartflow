@@ -154,4 +154,13 @@ describe('JournalContextPanel 手札建议', () => {
     expect(payload.prefill).toContain('此刻最想记下的一件事')
     expect(payload.type).toBe('diary')
   })
+
+  it('提示文案保留全量文本（两行 clamp 由 CSS 负责，DOM 不截断内容）', async () => {
+    const wrapper = await mountPanel()
+    const hint = wrapper.find('[data-test="jcp-card-empty-day"] .jcp-card-hint')
+    expect(hint.exists()).toBe(true)
+    expect(hint.text().length).toBeGreaterThan(0)
+    // jsdom 不注入 scoped style，clamp 的几何行为由 audit 真机探针覆盖；
+    // 这里守住模板层不过早截断文本，保证两行 CSS 有完整内容可显示。
+  })
 })

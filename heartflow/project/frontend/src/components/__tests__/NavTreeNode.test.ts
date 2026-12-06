@@ -259,3 +259,21 @@ describe('NavTreeNode · 真实拖拽落点高亮（共享态）', () => {
     spy.mockRestore()
   })
 })
+
+// ============================================================
+// UI 体检 P1：窄侧栏（1024px）下房间名超宽被 ellipsis 截断 ⇒ 补原生 title，
+// 悬停即显全名。rail-flyout 模式的 JS 浮标只覆盖该模式，展开态截断靠 title 兜底。
+// ============================================================
+describe('NavTreeNode · 标签全名 title 兜底', () => {
+  it('房间标签带 title=完整名（截断时悬停可读）', () => {
+    const node = room('visual-workshop', '数据视觉工坊', '/visual-workshop')
+    const label = mountNode(node).find('.nav-label')
+    expect(label.text()).toBe('数据视觉工坊')
+    expect(label.attributes('title')).toBe('数据视觉工坊')
+  })
+
+  it('分组头标签同样带 title=完整名', () => {
+    const label = mountNode(groupHead('tax-domain-time', '时间 · 记忆'), [], false).find('.nav-label')
+    expect(label.attributes('title')).toBe('时间 · 记忆')
+  })
+})

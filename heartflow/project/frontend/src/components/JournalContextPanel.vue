@@ -192,9 +192,12 @@ function apply(card: SuggestionCard): void {
 .jcp-card-hint {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
-  white-space: nowrap;
+  /* 两行 clamp：手机窄卡（228→131px）单行截断会吞掉提示语义，放两行后仍不撑破卡片。 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .jcp-card-cta {
   flex-shrink: 0;

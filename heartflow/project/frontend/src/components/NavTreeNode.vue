@@ -42,7 +42,7 @@
              优先用户选定的 customIcon；兼容历史把图片直接写在 icon 的节点。 -->
         <span v-if="imageIconSrc" class="nav-icon nav-icon-img"><img :src="imageIconSrc" :alt="node.name" /></span>
         <RoomGlyph v-else class="nav-icon" :room-id="node.id" :custom="node.customIcon" :fallback="node.icon" />
-        <span class="nav-label">{{ node.name }}</span>
+        <span class="nav-label" :title="node.name">{{ node.name }}</span>
         <span v-if="node.id === 'sanctuary'" class="nav-pill pill-silent">静默</span>
         <span v-else-if="node.id === 'constitution'" class="constitution-foundation-seal">基石</span>
         <span v-else-if="hasChildren && !isOpen" class="nav-child-count">{{ node.children.length }}</span>
@@ -59,7 +59,7 @@
       >
         <span v-if="imageIconSrc" class="nav-icon nav-icon-img"><img :src="imageIconSrc" :alt="node.name" /></span>
         <RoomGlyph v-else class="nav-icon" :room-id="node.id" :custom="node.customIcon" :fallback="node.icon" />
-        <span class="nav-label">{{ node.name }}</span>
+        <span class="nav-label" :title="node.name">{{ node.name }}</span>
         <span v-if="hasChildren && !isOpen" class="nav-child-count">{{ node.children.length }}</span>
         <!-- 空分组占位：分组头必须保留可命中的高度，否则房间被全部移走后
              落点消失、再也拖不回去。用弱化虚线态提示「这里可以拖回来」。 -->
