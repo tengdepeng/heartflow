@@ -177,4 +177,23 @@ describe('constitution store', () => {
     expect(typeof mantra.text).toBe('string')
     expect(typeof mantra.source).toBe('string')
   })
+
+  it('老用户数据回填 literaryTitle 时不改用户改过的 title/description', () => {
+    const seed = useConstitutionStore()
+    const legacy = JSON.parse(JSON.stringify(seed.constitution))
+    legacy.mutableRules = legacy.mutableRules.slice(0, 2).map((r: { id: string }) => ({
+      ...r,
+      title: `用户改过-${r.id}`,
+      description: '用户自己写的描述',
+    }))
+    delete legacy.mutableRules[0].literaryTitle
+    delete legacy.mutableRules[1].literaryTitle
+    storage.setConstitution(legacy)
+
+    setActivePinia(createPinia())
+    const fresh = useConstitutionStore()
+    expect(fresh.constitution.mutableRules[0].literaryTitle).toBeTruthy()
+    expect(fresh.constitution.mutableRules[0].title).toBe(`用户改过-${legacy.mutableRules[0].id}`)
+    expect(fresh.constitution.mutableRules[0].description).toBe('用户自己写的描述')
+  })
 })
