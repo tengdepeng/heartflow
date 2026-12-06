@@ -1517,7 +1517,12 @@ export function usePhotoDiary() {
     let added = 0, updated = 0
     for (const e of valid) {
       const i = next.findIndex(x => x.id === e.id)
-      if (i >= 0) { next[i] = { ...next[i], ...e }; updated++ }
+      if (i >= 0) {
+        // G4 同步包刻意不带 idb: 附件引用（本体在 IndexedDB，跨设备会悬空）。
+        // alignEntry 会把缺失字段归一为 undefined，整体 spread 会误删本机已有引用。
+        next[i] = { ...next[i], ...e, attachments: e.attachments ?? next[i].attachments }
+        updated++
+      }
       else { next.push(e); added++ }
     }
     if ((added || updated) && !canWrite(next)) {

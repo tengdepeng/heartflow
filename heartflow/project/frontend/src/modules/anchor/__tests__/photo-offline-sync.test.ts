@@ -6,6 +6,8 @@ import {
 } from '../photo-offline-sync'
 
 const IMG = 'data:image/png;base64,AAAA'
+const THUMB = 'data:image/jpeg;base64,BBBB'
+const AUDIO = 'data:audio/webm;base64,CCCC'
 const entry = (id: string, date: string, updatedAt: string, caption = ''): SyncEntry => ({
   id, date, updatedAt, images: [IMG], captions: [caption], tags: [[]], edits: [null],
 })
@@ -55,5 +57,69 @@ describe('G4 离线同步包', () => {
     expect(merged.kept).toBe(1)
     expect(merged.entries).toHaveLength(1)
     expect(merged.applied).toHaveLength(0)
+  })
+
+  it('往返保留 thumbs / audio / 地点 / dailyPick / createdAt / 扩展编辑参数', () => {
+    const rich: SyncEntry = {
+      id: 'rich',
+      date: '2026-12-05',
+      images: [IMG],
+      thumbs: [THUMB],
+      captions: ['说明'],
+      tags: [['标签']],
+      edits: [{
+        rotateTurns: 1,
+        flipped: false,
+        filter: 'warm',
+        crop: { x: 0, y: 0, w: 1, h: 1 },
+        filterIntensity: 0.5,
+        filterBlend: 0.8,
+        annotations: [],
+      }],
+      favorites: [true],
+      dailyPick: 0,
+      caption: '整条说明',
+      albumId: 'album-1',
+      private: true,
+      audio: AUDIO,
+      locationId: 'loc-1',
+      locationName: '家中',
+      latlng: { lng: 113.1, lat: 23.2 },
+      createdAt: '2026-12-05T08:00:00.000Z',
+      updatedAt: '2026-12-05T09:00:00.000Z',
+    }
+    const parsed = parseSyncPackage(buildSyncPackage([rich]))
+    expect(parsed?.entries[0]).toMatchObject({
+      thumbs: [THUMB],
+      audio: AUDIO,
+      dailyPick: 0,
+      locationId: 'loc-1',
+      locationName: '家中',
+      latlng: { lng: 113.1, lat: 23.2 },
+      createdAt: rich.createdAt,
+      updatedAt: rich.updatedAt,
+    })
+    expect(parsed?.entries[0].edits[0]).toMatchObject({
+      crop: { x: 0, y: 0, w: 1, h: 1 },
+      filterIntensity: 0.5,
+      filterBlend: 0.8,
+    })
+  })
+
+  it('同 id 同日期的多个冲突各留副本，不只保留第一个', () => {
+    const stamp = '2026-12-06T10:00:00.000Z'
+    const base = entry('b', '2026-12-06', stamp, '本地')
+    const incoming = [
+      entry('b', '2026-12-06', stamp, '冲突一'),
+      entry('b', '2026-12-06', stamp, '冲突二'),
+    ]
+    const merged = mergeSyncPackages([base], incoming)
+    expect(merged.conflicts).toBe(2)
+    expect(merged.entries.filter(e => e.id.startsWith('b@conflict-')).map(e => e.id)).toEqual([
+      'b@conflict-2026-12-06',
+      'b@conflict-2026-12-06-2',
+    ])
+    expect(merged.entries.find(e => e.id === 'b@conflict-2026-12-06')?.captions[0]).toBe('冲突一')
+    expect(merged.entries.find(e => e.id === 'b@conflict-2026-12-06-2')?.captions[0]).toBe('冲突二')
   })
 })

@@ -8,26 +8,64 @@
 // 本模块只处理结构化数据，不 import photo-diary.ts（避免环）。
 // ============================================================
 
-import type { IExportEdit } from './photo-diary-export'
+import type { PhotoAnnotation, PhotoFrame, PhotoSticker } from './photo-edit'
 
 export const SYNC_KIND = 'heartflow-photo-sync'
 export const SYNC_VERSION = 1
 const MAX_ENTRIES = 5000
 const MAX_IMAGES = 200
 
+/** 与 IPhotoImageEdit 同形；只在本模块局部定义，避免运行时 import photo-diary.ts 成环 */
+export interface ISyncEdit {
+  rotateTurns: number
+  flipped: boolean
+  filter: string
+  crop?: { x: number; y: number; w: number; h: number }
+  adjust?: {
+    brightness: number
+    contrast: number
+    saturate: number
+    exposure: number
+    temperature: number
+  }
+  filterIntensity?: number
+  filterBlend?: number
+  annotations?: PhotoAnnotation[]
+  stickers?: PhotoSticker[]
+  frame?: PhotoFrame
+}
+
 export interface SyncEntry {
   id: string
   date: string
   images: string[]
+  /** 缩略图 dataURL；与 images 同序，缺失位为空串 */
+  thumbs?: string[]
   captions: string[]
   tags: string[][]
-  edits: (IExportEdit | null)[]
+  edits: (ISyncEdit | null)[]
+  /** 按图收藏；全 false 由数据层省略 */
+  favorites?: boolean[]
+  /** 每日一瞬选中的图序 */
+  dailyPick?: number | null
   caption?: string
   albumId?: string
+  /** H2 条目级私密标记 */
   private?: boolean
-  favorites?: boolean[]
+  /** A4 语音 dataURL（本地生成，随包走；不联网） */
+  audio?: string
+  /** B4 地点三字段 */
+  locationId?: string
+  locationName?: string
+  latlng?: { lng: number; lat: number }
+  /** 条目创建时间；必须随包走，否则导入会覆盖本机 createdAt */
+  createdAt?: string
   /** ISO 时间；老数据无此字段时回落到 date */
   updatedAt?: string
+  /**
+   * 注意：A4 附件只存 idb: 引用，本体在 IndexedDB，离线 JSON 包不带本体，
+   * 因此刻意不打包 attachments，避免跨设备产生悬空引用。
+   */
 }
 
 export interface SyncPackage {
@@ -49,11 +87,16 @@ export interface SyncMergeResult {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const isImageDataUrl = (s: unknown): s is string => typeof s === 'string' && /^data:image\/[^;,]+;base64,[A-Za-z0-9+/=]+$/.test(s)
+const isAudioDataUrl = (s: unknown): s is string => typeof s === 'string' && /^data:audio\/[^;,]+;base64,[A-Za-z0-9+/=]+$/.test(s)
 
-function isEdit(v: unknown): v is IExportEdit {
+function isEdit(v: unknown): v is ISyncEdit {
   if (!v || typeof v !== 'object') return false
   const e = v as Record<string, unknown>
   return Number.isInteger(e.rotateTurns) && typeof e.flipped === 'boolean' && typeof e.filter === 'string'
+}
+
+function validStamp(v: unknown, fallback: string): string {
+  return typeof v === 'string' && v && !Number.isNaN(Date.parse(v)) ? v : fallback
 }
 
 function normalizeEntry(raw: unknown): SyncEntry | null {
@@ -65,22 +108,45 @@ function normalizeEntry(raw: unknown): SyncEntry | null {
   const captions = Array.isArray(e.captions) ? e.captions : []
   const tags = Array.isArray(e.tags) ? e.tags : []
   const edits = Array.isArray(e.edits) ? e.edits : []
+  const thumbs = Array.isArray(e.thumbs) ? e.thumbs : []
+  const lat = e.latlng
+  const latlng = lat && typeof lat === 'object'
+    && typeof (lat as Record<string, unknown>).lng === 'number'
+    && Number.isFinite((lat as Record<string, unknown>).lng as number)
+    && typeof (lat as Record<string, unknown>).lat === 'number'
+    && Number.isFinite((lat as Record<string, unknown>).lat as number)
+    ? { lng: (lat as Record<string, unknown>).lng as number, lat: (lat as Record<string, unknown>).lat as number }
+    : undefined
   const out: SyncEntry = {
     id: e.id,
     date: e.date,
     images: [...e.images] as string[],
+    thumbs: Array.from({ length: n }, (_, i) => {
+      const t = thumbs[i]
+      return typeof t === 'string' && (t === '' || isImageDataUrl(t)) ? t : ''
+    }),
     captions: Array.from({ length: n }, (_, i) => typeof captions[i] === 'string' ? captions[i] as string : ''),
     tags: Array.from({ length: n }, (_, i) => Array.isArray(tags[i]) ? (tags[i] as unknown[]).filter((x): x is string => typeof x === 'string') : []),
-    edits: Array.from({ length: n }, (_, i) => isEdit(edits[i]) ? edits[i] as IExportEdit : null),
+    edits: Array.from({ length: n }, (_, i) => isEdit(edits[i]) ? edits[i] as ISyncEdit : null),
   }
-  if (typeof e.caption === 'string') out.caption = e.caption
-  if (typeof e.albumId === 'string') out.albumId = e.albumId
-  if (typeof e.private === 'boolean') out.private = e.private
   if (Array.isArray(e.favorites)) {
     const favs = e.favorites as unknown[]
     out.favorites = Array.from({ length: n }, (_, i) => favs[i] === true)
   }
-  if (typeof e.updatedAt === 'string' && e.updatedAt) out.updatedAt = e.updatedAt
+  if (e.dailyPick === null) out.dailyPick = null
+  else if (Number.isInteger(e.dailyPick) && (e.dailyPick as number) >= 0 && (e.dailyPick as number) < n) {
+    out.dailyPick = e.dailyPick as number
+  }
+  if (typeof e.caption === 'string') out.caption = e.caption
+  if (typeof e.albumId === 'string') out.albumId = e.albumId
+  if (typeof e.private === 'boolean') out.private = e.private
+  if (isAudioDataUrl(e.audio)) out.audio = e.audio
+  if (typeof e.locationId === 'string') out.locationId = e.locationId
+  if (typeof e.locationName === 'string') out.locationName = e.locationName
+  if (latlng) out.latlng = latlng
+  const fallback = `${e.date}T00:00:00.000Z`
+  out.createdAt = validStamp(e.createdAt, fallback)
+  out.updatedAt = validStamp(e.updatedAt, fallback)
   return out
 }
 
@@ -126,8 +192,32 @@ function stamp(e: SyncEntry): string {
   return e.updatedAt || e.date
 }
 
+/** 显式字段顺序，避免本地对象与解析对象的键序差异造成假冲突 */
+function canonicalOf(e: SyncEntry): string {
+  return JSON.stringify({
+    id: e.id,
+    date: e.date,
+    images: e.images,
+    thumbs: e.thumbs ?? [],
+    captions: e.captions,
+    tags: e.tags,
+    edits: e.edits,
+    favorites: e.favorites,
+    dailyPick: e.dailyPick,
+    caption: e.caption,
+    albumId: e.albumId,
+    private: e.private,
+    audio: e.audio,
+    locationId: e.locationId,
+    locationName: e.locationName,
+    latlng: e.latlng,
+    createdAt: e.createdAt,
+    updatedAt: e.updatedAt,
+  })
+}
+
 function sameContent(a: SyncEntry, b: SyncEntry): boolean {
-  return JSON.stringify(a) === JSON.stringify(b)
+  return canonicalOf(a) === canonicalOf(b)
 }
 
 /** 三方合并：本地为准，较新的对方覆盖；同时间异内容保留冲突副本 */
@@ -156,14 +246,14 @@ export function mergeSyncPackages(local: readonly SyncEntry[], incoming: readonl
     } else if (a > b || sameContent(current, e)) {
       kept++
     } else {
-      const copyId = `${e.id}@conflict-${e.date}`
-      if (!byId.has(copyId)) {
-        const copy = { ...e, id: copyId }
-        result.push(copy)
-        applied.push(copy)
-        byId.set(copyId, copy)
-        conflicts++
-      } else kept++
+      let copyId = `${e.id}@conflict-${e.date}`
+      let suffix = 2
+      while (byId.has(copyId)) copyId = `${e.id}@conflict-${e.date}-${suffix++}`
+      const copy = { ...e, id: copyId }
+      result.push(copy)
+      applied.push(copy)
+      byId.set(copyId, copy)
+      conflicts++
     }
   }
   return { entries: result, applied, added, updated, kept, conflicts }

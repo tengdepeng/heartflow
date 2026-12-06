@@ -1585,9 +1585,53 @@ describe('G4 · 离线同步包落地', () => {
     }])
     expect(r.added).toBe(1)
     expect(d.getByDate('2026-12-06')?.updatedAt).toBe(updatedAt)
+    expect(d.getByDate('2026-12-06')?.createdAt).toBe('2026-12-06T08:00:00.000Z')
+    expect(d.getByDate('2026-12-06')?.thumbs).toEqual([THUMB])
     await flushDiaryStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
     expect(saved.kvStore[PHOTO_DIARY_KEY][0].updatedAt).toBe(updatedAt)
+    expect(saved.kvStore[PHOTO_DIARY_KEY][0].createdAt).toBe('2026-12-06T08:00:00.000Z')
+  })
+
+  it('更新同步条目不误删本机 idb: 附件引用', async () => {
+    const attachment = {
+      id: 'idb:att-1',
+      kind: 'pdf' as const,
+      mime: 'application/pdf',
+      name: 'note.pdf',
+      size: 12,
+      addedAt: '2026-12-06T07:00:00.000Z',
+    }
+    await setup({
+      'hf:anchor:photo_diary': [{
+        id: 'sync-2',
+        date: '2026-12-06',
+        images: [IMG],
+        thumbs: [THUMB],
+        captions: ['旧'],
+        tags: [[]],
+        edits: [null],
+        createdAt: '2026-12-06T08:00:00.000Z',
+        attachments: [attachment],
+      }],
+    })
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    const r = d.mergeSyncEntries([{
+      id: 'sync-2',
+      date: '2026-12-06',
+      images: [IMG],
+      thumbs: [THUMB],
+      captions: ['新'],
+      tags: [[]],
+      edits: [null],
+      createdAt: '2026-12-06T08:00:00.000Z',
+      updatedAt: '2026-12-06T12:00:00.000Z',
+    }])
+    expect(r.updated).toBe(1)
+    expect(d.getByDate('2026-12-06')?.captions[0]).toBe('新')
+    expect(d.getByDate('2026-12-06')?.attachments).toEqual([attachment])
   })
 })
 
