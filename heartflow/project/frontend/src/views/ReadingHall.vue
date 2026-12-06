@@ -1,8 +1,8 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance rh">
-    <RoomLayout title="阅览殿" kicker="在书卷中寻找答案" size="hero" data-enter>
+    <RoomLayout title="阅览殿" kicker="在书卷中寻找答案" size="hero" content-first data-enter>
       <template #meta>
-        <div class="overview-cards">
+        <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
           <div class="overview-card">
             <span class="overview-num">{{ sessions.length }}</span>
             <span class="overview-label">专注次数</span>
@@ -15,6 +15,7 @@
             <span class="overview-num">{{ crystalCount }}</span>
             <span class="overview-label">结晶数</span>
           </div>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无阅读记录 · 从下方粘贴文本开始</span>
         </div>
       </template>
 
@@ -344,7 +345,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -428,6 +429,10 @@ const {
   openExcerptDialog, openAskBook, closeDialog, confirmExcerpt, deleteExcerpt, formatTime,
 } = ex
 const { sessions, totalFocusMinutes, crystalCount, noteCount, emotionCount, readingAnalytics, speedStats } = stats
+// 手机端把三个 0 值卡降为一行引导；桌面仍显示原始统计，不改变数据口径
+const hasAnyStats = computed(() =>
+  (sessions.value?.length ?? 0) > 0 || Number(totalFocusMinutes.value) > 0 || Number(crystalCount.value) > 0,
+)
 const { externalFeed, openInboxItem, roomLabel, emitReadingSignal } = signal
 
 // ---- 初始化 ----
@@ -496,6 +501,11 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   justify-content: center;
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-xl);
+}
+
+/* 桌面恒显三张统计卡，零值引导行只给手机端（下方 media 打开） */
+.overview-empty {
+  display: none;
 }
 
 .overview-card {
@@ -1070,6 +1080,18 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
     margin-bottom: var(--hf-s-lg);
   }
 
+  .overview-cards--empty .overview-card {
+    display: none;
+  }
+
+  .overview-empty {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: var(--hf-f-xs);
+    color: var(--accent-text);
+  }
+
   .overview-card {
     padding: var(--hf-s-sm) var(--hf-s-md);
     min-width: 56px;
@@ -1100,6 +1122,8 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   .rh-textarea {
     padding: var(--hf-s-md);
     font-size: var(--hf-f-sm);
+    /* 手机首屏把「载入」按钮抬到底栏之上；仍可纵向拖拽放大 */
+    height: 200px;
   }
 
   .rh-actions {

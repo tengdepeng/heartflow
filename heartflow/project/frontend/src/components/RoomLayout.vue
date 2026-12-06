@@ -1,5 +1,5 @@
 <template>
-  <div class="room-layout" :class="[`room-layout--${effSize}`, { 'room-layout--bare': bare, 'room-layout--focus': effFocus }]">
+  <div class="room-layout" :class="[`room-layout--${effSize}`, { 'room-layout--bare': bare, 'room-layout--focus': effFocus, 'room-layout--content-first': contentFirst }]">
     <!-- 统一房间头：专注模式下不渲染，只保留内容区 -->
     <RoomHeader
       v-if="!effFocus && !headless"
@@ -240,6 +240,8 @@ const props = withDefaults(
     focus?: boolean
     /** 无头模式：不渲染房间头（嵌入父房间时由父级提供头部），默认 false */
     headless?: boolean
+    /** 手机端把房间正文提到首次引导卡之前（默认 false，零行为变化） */
+    contentFirst?: boolean
   }>(),
   {
     title: '',
@@ -252,6 +254,7 @@ const props = withDefaults(
     bare: false,
     focus: false,
     headless: false,
+    contentFirst: false,
   },
 )
 
@@ -1095,6 +1098,13 @@ function completeQuickStart() {
   .room-layout__body {
     padding: var(--hf-s-lg);
     gap: var(--hf-s-lg);
+  }
+
+  /* 内容优先房间：正文槽位 order 默认 0，首次引导卡后置，避免手机首屏被引导占满 */
+  .room-layout--content-first .quickstart-card,
+  .room-layout--content-first .recent-notes,
+  .room-layout--content-first .empty-state-card {
+    order: 2;
   }
 }
 </style>
