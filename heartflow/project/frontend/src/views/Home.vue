@@ -107,6 +107,9 @@
       <!-- 心流花园：默认关闭零 DOM；开启后三株随本轮专注进度生长 -->
       <FocusGarden :progress="progress * 100" />
 
+      <!-- 种子库闭环：默认关；心情种子播种为花株，专注完成再收成种子 -->
+      <GardenSeedCyclePanel :progress="progress * 100" />
+
       <!-- 专注成功 · 水墨庆祝层：仅 focus 模式完成触发，默认关（宪法第二条） -->
       <FocusCelebration
         :active="timer.isCompleted && session.mode === 'focus'"
@@ -160,6 +163,7 @@ import { useChromeAutoHide } from '../modules/customization/useChromeAutoHide'
 import { useAppearance } from '../modules/customization/useAppearance'
 import FocusStats from '../components/FocusStats.vue'
 import FocusGarden from '../components/FocusGarden.vue'
+import GardenSeedCyclePanel from '../components/GardenSeedCyclePanel.vue'
 import FocusCelebration from '../components/FocusCelebration.vue'
 import DeskSpaces from '../components/DeskSpaces.vue'
 import { useAdvisor } from '../resonance/bridges/advisor'

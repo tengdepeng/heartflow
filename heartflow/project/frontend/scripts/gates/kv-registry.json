@@ -4605,6 +4605,12 @@
       ]
     },
     {
+      "key": "ui:garden-seed-cycle-on",
+      "files": [
+        "src/modules/garden/seed-cycle.ts"
+      ]
+    },
+    {
       "key": "ui:glass-blur",
       "files": [
         "src/modules/customization/useAppearance.ts"
@@ -6224,6 +6230,10 @@
     {
       "file": "src/modules/garden/index.ts",
       "expr": "key"
+    },
+    {
+      "file": "src/modules/garden/seed-cycle.ts",
+      "expr": "GARDEN_SEED_CYCLE_KEY"
     },
     {
       "file": "src/modules/garden/wish-list.ts",
