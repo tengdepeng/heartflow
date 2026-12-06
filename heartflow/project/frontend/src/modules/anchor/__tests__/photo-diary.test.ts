@@ -1565,3 +1565,29 @@ describe('G5 · 回收站保留期可配置', () => {
   })
 })
 
+describe('G4 · 离线同步包落地', () => {
+  it('mergeSyncEntries 保留 updatedAt，二次导出不丢新旧口径', async () => {
+    await setup()
+    const { usePhotoDiary, PHOTO_DIARY_KEY } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    const updatedAt = '2026-12-06T12:00:00.000Z'
+    const r = d.mergeSyncEntries([{
+      id: 'sync-1',
+      date: '2026-12-06',
+      images: [IMG],
+      thumbs: [THUMB],
+      captions: ['同步'],
+      tags: [[]],
+      edits: [null],
+      createdAt: '2026-12-06T08:00:00.000Z',
+      updatedAt,
+    }])
+    expect(r.added).toBe(1)
+    expect(d.getByDate('2026-12-06')?.updatedAt).toBe(updatedAt)
+    await flushDiaryStorage()
+    const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
+    expect(saved.kvStore[PHOTO_DIARY_KEY][0].updatedAt).toBe(updatedAt)
+  })
+})
+

@@ -112,6 +112,11 @@
   margin: 0 var(--hf-s-xxs);
 }
 .pd-backup .pd-file { display: none; }
+.pd-sync-report {
+  align-self: center;
+  color: var(--text-faint);
+  font-size: var(--hf-f-xs);
+}
 .pd-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);

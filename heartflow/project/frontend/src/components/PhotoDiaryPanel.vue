@@ -175,7 +175,12 @@
       <span class="pd-backup-sep" />
       <button class="pd-btn" data-test="pd-export-zip" @click="onExportZip()">⬇ 导出 zip</button>
       <button class="pd-btn" data-test="pd-export-pdf" @click="onExportPdf()">🖨 导出 PDF</button>
+      <span class="pd-backup-sep" />
+      <button class="pd-btn" data-test="pd-sync-export" @click="onSyncExport">导出同步包</button>
+      <button class="pd-btn" data-test="pd-sync-import" @click="pickSyncImport">导入同步包</button>
+      <span v-if="syncReport" class="pd-sync-report" data-test="pd-sync-report">{{ syncReport }}</span>
       <input ref="importInput" type="file" accept="application/json,.json" class="pd-file" aria-label="导入相册数据" @change="onImport" />
+      <input ref="syncInput" type="file" accept="application/json,.json" class="pd-file" aria-label="导入离线同步包" data-test="pd-sync-input" @change="onSyncImport" />
     </div>
 
     <!-- T05 生活的仪式感：四态提示卡（今日未记 / 已记 / 命中里程碑 / 长期未记） -->
@@ -882,6 +887,13 @@ import {
   setPhotoWallpaper,
 } from '../modules/anchor/photo-wallpaper'
 import { useLauncherSpace } from '../modules/launcher/spaceTheme'
+import { downloadBlob } from '../modules/anchor/photo-diary-export'
+import {
+  buildSyncPackage,
+  mergeSyncPackages,
+  parseSyncPackage,
+  type SyncEntry,
+} from '../modules/anchor/photo-offline-sync'
 import { renderPhotoShareCard } from '../modules/anchor/photo-share-card-canvas'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
@@ -993,6 +1005,64 @@ const {
   importInput,
   setError: (msg) => { localError.value = msg },
 })
+
+// ---- G4 离线同步包（显式导出/导入，三方合并，不触网）----
+const syncInput = ref<HTMLInputElement | null>(null)
+const syncReport = ref('')
+
+/** 数据层条目 → 同步包条目：updatedAt 缺失时回落 createdAt，保持跨设备新旧口径 */
+function gatherSyncEntries(): SyncEntry[] {
+  return diary.entries.value.map(e => ({
+    id: e.id,
+    date: e.date,
+    images: e.images,
+    captions: e.captions,
+    tags: e.tags,
+    edits: e.edits,
+    caption: e.caption,
+    albumId: e.albumId,
+    private: e.private,
+    favorites: e.favorites,
+    updatedAt: e.updatedAt || e.createdAt,
+  }))
+}
+
+function onSyncExport(): void {
+  const json = buildSyncPackage(gatherSyncEntries(), '本地设备')
+  downloadBlob(new Blob([json], { type: 'application/json' }), `heartflow-photo-sync-${todayKey()}.json`)
+  syncReport.value = `已导出 ${diary.entries.value.length} 条本地记录`
+}
+
+function pickSyncImport(): void {
+  syncInput.value?.click()
+}
+
+async function onSyncImport(e: Event): Promise<void> {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  syncReport.value = ''
+  localError.value = null
+  try {
+    const text = await file.text()
+    const pkg = parseSyncPackage(text)
+    if (!pkg) {
+      localError.value = '同步包校验失败，文件可能已损坏'
+      return
+    }
+    const merged = mergeSyncPackages(gatherSyncEntries(), pkg.entries)
+    const applied = diary.mergeSyncEntries(merged.applied)
+    if (applied.error) {
+      localError.value = applied.error
+      return
+    }
+    syncReport.value = `同步完成：新增 ${merged.added}，更新 ${merged.updated}，冲突副本 ${merged.conflicts}，保留 ${merged.kept}`
+  } catch {
+    localError.value = '同步包读取失败'
+  } finally {
+    input.value = ''
+  }
+}
 
 // ---- 录音（本地 MediaRecorder，dataURL 存本地，不上云；对标 Day One 语音日记）----
 const {

@@ -349,6 +349,8 @@ export interface PhotoEntry {
    */
   favorite?: boolean
   createdAt: string
+  /** G4：离线同步包的新旧判定时间；缺省回落到 createdAt，老数据零行为变化 */
+  updatedAt?: string
 }
 
 /** 最近一次写入失败原因（容量 / 超限等），阻断性；成功后清空 */
@@ -592,6 +594,8 @@ function alignEntry(raw: Partial<PhotoEntry> & { images?: unknown }): PhotoEntry
     // ⚠️ 不再输出 favorite：迁移后双真相源必须消灭（favorites 是唯一真源）
     favorite: undefined,
     createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
+    // G4：同步回来的条目必须保住 updatedAt，否则二次导出会退回 date 丢失新旧口径
+    updatedAt: typeof raw.updatedAt === 'string' && raw.updatedAt ? raw.updatedAt : undefined,
   }
 }
 
@@ -1500,6 +1504,32 @@ export function usePhotoDiary() {
     }
   }
 
+  /**
+   * G4 离线同步包落地：按 id 合并（存在的更新，不存在的新增），
+   * 与 importJson 的「按日期去重只追加」不同 —— 同步包来自另一台设备，
+   * 较新版本必须能覆盖本机旧版本。容量不足时整批取消，避免半写入。
+   */
+  function mergeSyncEntries(raw: readonly Partial<PhotoEntry>[]): { added: number; updated: number; error?: string } {
+    const valid = raw
+      .map(e => alignEntry(e))
+      .filter(e => e.images.length > 0 || !!e.audio)
+    const next = [...entries.value]
+    let added = 0, updated = 0
+    for (const e of valid) {
+      const i = next.findIndex(x => x.id === e.id)
+      if (i >= 0) { next[i] = { ...next[i], ...e }; updated++ }
+      else { next.push(e); added++ }
+    }
+    if ((added || updated) && !canWrite(next)) {
+      return { added: 0, updated: 0, error: '本地存储空间不足，同步已取消' }
+    }
+    if (added || updated) {
+      entries.value = next
+      save()
+    }
+    return { added, updated }
+  }
+
   /** 切换某图收藏（最爱，按图粒度 A1）；返回切换后的状态；越界返回 null */
   function toggleFavorite(date: string, index: number): boolean | null {
     const e = entries.value.find(x => x.date === date)
@@ -1961,6 +1991,7 @@ export function usePhotoDiary() {
     trash,
     load,
     addImages,
+    mergeSyncEntries,
     getByDate,
     allDates,
     usedSlots,
