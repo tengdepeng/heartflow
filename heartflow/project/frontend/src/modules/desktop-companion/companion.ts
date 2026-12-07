@@ -7,7 +7,8 @@
 import { ref, computed, type Ref } from 'vue'
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
-import { readCare, writeCare, recordCareInteraction } from './identity-bridge'
+import { readCare, writeCare, recordCareInteraction, readAffinity } from './identity-bridge'
+import { deriveCareLevel } from './level'
 import type { AdvisorCareState } from '../../types/advisor'
 
 export type CompanionForm = 'sprite' | 'beast' | 'wisp'
@@ -72,6 +73,10 @@ export function useDesktopCompanion() {
 
   const s = () => state as Ref<CompanionState>
 
+  /** 好感写在 store/存储里，非响应式；登记完成后 +1 触发派生等级重算 */
+  const affinityRevision = ref(0)
+  function bumpAffinity() { affinityRevision.value += 1 }
+
   function persist() {
     // 旧 KV 保留为兼容回退（不删除 = 零丢失）；真源同步到 preset-jingwo
     storage.setKV(STORAGE_KEY, s().value)
@@ -126,7 +131,7 @@ export function useDesktopCompanion() {
     cur.lastFedDate = getLocalDateKey()
     gainXp(10)
     persist()
-    recordCareInteraction()
+    recordCareInteraction(bumpAffinity)
     return true
   }
 
@@ -139,7 +144,7 @@ export function useDesktopCompanion() {
     cur.lastPlayDate = getLocalDateKey()
     gainXp(15)
     persist()
-    recordCareInteraction()
+    recordCareInteraction(bumpAffinity)
     return true
   }
 
@@ -179,15 +184,25 @@ export function useDesktopCompanion() {
     return { key: 'sad', label: '低落', emoji: '😢' }
   })
 
-  /** 升级进度 */
+  /** 等级与进度：优先按 AFFINITY_TIERS 从幕僚好感派生；旧 XP 仅作存储缺失回退 */
+  const derived = computed(() => {
+    void affinityRevision.value // 依赖：照顾互动完成后触发重算
+    const snap = readAffinity()
+    return snap ? deriveCareLevel(snap.affinity, snap.interactions) : null
+  })
+
+  const level = computed(() => derived.value?.level ?? s().value.level)
+  const levelTitle = computed(() => derived.value?.title ?? '')
+  const homeLevel = computed(() => homeLevelFor(level.value))
+
   const progress = computed(() => {
+    if (derived.value) {
+      const d = derived.value
+      return { current: d.current, next: d.next, ratio: d.ratio, title: d.title, nextTitle: d.nextTitle }
+    }
     const cur = s().value
     const next = xpToNext(cur.level)
-    return {
-      current: cur.xp,
-      next,
-      ratio: Math.min(1, cur.xp / next),
-    }
+    return { current: cur.xp, next, ratio: Math.min(1, cur.xp / next), title: '', nextTitle: null }
   })
 
   /** 气质即性格：用户可随时调，写入同一份 care，立绘/桌面球/对话语气同源 */
@@ -212,6 +227,9 @@ export function useDesktopCompanion() {
     isAdopted,
     formMeta,
     mood,
+    level,
+    levelTitle,
+    homeLevel,
     progress,
     adopt,
     feed,

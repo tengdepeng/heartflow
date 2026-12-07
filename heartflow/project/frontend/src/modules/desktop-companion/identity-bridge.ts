@@ -86,15 +86,26 @@ export function writeCare(care: AdvisorCareState): void {
   }
 }
 
+/** 读 preset-jingwo 的好感与互动次数，供等级派生；storage 不完整时返回 null。 */
+export function readAffinity(): { affinity: number; interactions: number } | null {
+  const profile = getProfile()
+  if (!profile) return null
+  return {
+    affinity: profile.affinity ?? 0,
+    interactions: profile.totalInteractions ?? 0,
+  }
+}
+
 /**
  * 把一次照顾互动登记到幕僚好感（同一份 affinity）。
  * 走 store 的 recordInteraction 正规路径，保证 affinityMap 与落库一致；
  * 动态 import 避免顶层循环依赖，非应用上下文（单测）静默跳过。
  */
-export function recordCareInteraction(): void {
+export function recordCareInteraction(onDone?: () => void): void {
   void import('../../stores/advisor')
     .then(({ useAdvisorStore }) => {
       useAdvisorStore().recordInteraction(COMPANION_ID, 'interact')
     })
     .catch(() => { /* 幕僚子系统不可用时静默跳过，不影响照顾玩法 */ })
+    .finally(() => { onDone?.() })
 }

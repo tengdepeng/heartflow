@@ -3,7 +3,7 @@
     <header class="dcp-head">
       <div class="dcp-kicker">家 · 陪伴</div>
       <h3 class="dcp-title">陪伴精灵</h3>
-      <span v-if="companion.isAdopted.value" class="dcp-level">Lv.{{ companion.state.value.level }}</span>
+      <span v-if="companion.isAdopted.value" class="dcp-level">Lv.{{ companion.level.value }} · {{ companion.levelTitle.value }}</span>
     </header>
 
     <!-- 未领养：领养流程 -->
@@ -51,7 +51,7 @@
         <div class="dcp-pet-info">
           <span class="dcp-pet-name">{{ companion.state.value.name }}</span>
           <span class="dcp-pet-sub">
-            {{ companion.formMeta.value.name }} · 小窝 Lv.{{ companion.state.value.homeLevel }} · {{ companion.mood.value.emoji }}{{ companion.mood.value.label }}
+            {{ companion.formMeta.value.name }} · 小窝 Lv.{{ companion.homeLevel.value }} · {{ companion.mood.value.emoji }}{{ companion.mood.value.label }}
           </span>
         </div>
       </div>
@@ -92,7 +92,10 @@
       <div class="dcp-progress">
         <span class="dcp-progress-label">升级进度</span>
         <div class="dcp-bar dcp-bar--xp"><i :style="{ width: (companion.progress.value.ratio * 100) + '%' }" /></div>
-        <span class="dcp-progress-num">{{ companion.progress.value.current }}/{{ companion.progress.value.next }}</span>
+        <span class="dcp-progress-num">
+          {{ companion.progress.value.current }}/{{ companion.progress.value.next }}
+          <template v-if="companion.progress.value.nextTitle"> · {{ companion.progress.value.nextTitle }}</template>
+        </span>
       </div>
 
       <div class="dcp-actions">
