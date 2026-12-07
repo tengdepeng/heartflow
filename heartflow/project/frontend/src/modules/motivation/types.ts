@@ -106,7 +106,8 @@ export interface GoalNode extends GraphNodeBase {
 export interface ActionRefNode extends GraphNodeBase {
   kind: 'action_ref'
   ref: {
-    source: 'discipline.habit' | 'body.exercise' | 'manual'
+    // 与 action-ref.ts 的 ActionUnit['source'] 保持同一封闭联合，新增源须两处同步扩展。
+    source: 'discipline.habit' | 'body.exercise' | 'manual' | 'library.reading' | 'cognition.meditation'
     recordId: string
     occurredAt: string
     /** 归一化投入量（分钟/次数） */

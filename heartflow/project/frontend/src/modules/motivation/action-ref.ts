@@ -10,7 +10,7 @@ import type { ActionRefNode, MotivationGraphData } from './types'
 /** 归一化后的行动单元：适配器只负责「事实 + 口径」汇集，不复制源记录正文 */
 // eslint-disable-next-line @typescript-eslint/naming-convention -- 契约名由架构稿固定，不套用遗留 I 前缀
 export interface ActionUnit {
-  source: 'discipline.habit' | 'body.exercise' | 'manual'
+  source: 'discipline.habit' | 'body.exercise' | 'manual' | 'library.reading' | 'cognition.meditation'
   /** 源记录唯一 id，幂等去重键 */
   recordId: string
   /** ISO 时刻或本地日键（YYYY-MM-DD） */
@@ -36,6 +36,8 @@ const SOURCE_TITLE: Record<ActionUnit['source'], string> = {
   'discipline.habit': 'habit 完成',
   'body.exercise': '运动记录',
   manual: '手动行动',
+  'library.reading': '阅读记录',
+  'cognition.meditation': '冥想记录',
 }
 
 function stampOf(now?: Date): string {
