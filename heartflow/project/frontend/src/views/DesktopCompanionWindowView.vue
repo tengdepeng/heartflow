@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 import CompanionSprite from '../components/companion/CompanionSprite.vue'
 import { useDesktopCompanion } from '../modules/desktop-companion'
 import { moodFromCare } from '../components/companion/companion-moods'
@@ -35,6 +35,14 @@ function onClose() {
 function onTap() {
   try { useAdvisorStore().onTap?.() } catch { /* 幕僚子系统不可用时静默跳过 */ }
 }
+
+/** 独立窗常驻桌面：每次获得焦点时同步外部事件涨的好感。 */
+function onWindowFocus() { companion.refreshAffinity() }
+onMounted(() => {
+  companion.refreshAffinity()
+  window.addEventListener('focus', onWindowFocus)
+})
+onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
 </script>
 
 <style scoped>

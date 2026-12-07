@@ -4,15 +4,17 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 
-const { mockGetKV, mockSetKV } = vi.hoisted(() => ({
+const { mockGetKV, mockSetKV, mockGetAdvisors } = vi.hoisted(() => ({
   mockGetKV: vi.fn(),
   mockSetKV: vi.fn(),
+  mockGetAdvisors: vi.fn(),
 }))
 
 vi.mock('../../../engine/storage', () => ({
   storage: {
     getKV: (key: string, def: any) => mockGetKV(key, def),
     setKV: (key: string, val: any) => mockSetKV(key, val),
+    getAdvisors: () => mockGetAdvisors(),
   },
   storageVersion: { value: 0 },
 }))
@@ -21,6 +23,7 @@ import { useDesktopCompanion } from '../companion'
 
 describe('desktop-companion composable', () => {
   beforeEach(() => {
+    mockGetAdvisors.mockReturnValue(undefined)
     mockGetKV.mockImplementation((_k: string, def: any) => def)
     mockSetKV.mockClear()
     const c = useDesktopCompanion()
@@ -106,6 +109,18 @@ describe('desktop-companion composable', () => {
     expect(c.state.value.affection).toBe(70)
     expect(c.state.value.energy).toBe(90)
     expect(c.state.value.lastFedDate).not.toBe('2000-01-01')
+  })
+
+  it('外部事件涨的好感在 refreshAffinity 后反映到等级进度', () => {
+    const jingwo = { id: 'preset-jingwo', affinity: 0, totalInteractions: 0 }
+    mockGetAdvisors.mockReturnValue([jingwo])
+    const c = useDesktopCompanion()
+    expect(c.progress.value.current).toBe(0)
+
+    jingwo.affinity = 7 // 专注完成等外部事件写入同一份好感
+    expect(c.progress.value.current).toBe(0) // 非响应式存储：不刷新就是旧值
+    c.refreshAffinity()
+    expect(c.progress.value.current).toBe(7)
   })
 
   it('气质可随时调并持久化，缺省温柔', () => {

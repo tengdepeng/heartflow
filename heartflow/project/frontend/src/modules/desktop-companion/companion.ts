@@ -77,6 +77,9 @@ export function useDesktopCompanion() {
   const affinityRevision = ref(0)
   function bumpAffinity() { affinityRevision.value += 1 }
 
+  /** 外部事件（专注完成等）也涨同一份好感；回到应用时调用以刷新派生等级。 */
+  const refreshAffinity = bumpAffinity
+
   function persist() {
     // 旧 KV 保留为兼容回退（不删除 = 零丢失）；真源同步到 preset-jingwo
     storage.setKV(STORAGE_KEY, s().value)
@@ -236,6 +239,7 @@ export function useDesktopCompanion() {
     play,
     rest,
     setTemperament,
+    refreshAffinity,
     tickDaily,
     clearAll,
     reloadCompanionState,

@@ -109,7 +109,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useDesktopCompanion, COMPANION_FORMS, type CompanionForm } from '../modules/desktop-companion'
 import { useAdvisorStore } from '../stores/advisor'
 import CompanionSprite from './companion/CompanionSprite.vue'
@@ -163,7 +163,15 @@ function onRelease() {
   companion.clearAll()
 }
 
-onMounted(() => companion.tickDaily())
+/** 专注完成等外部事件也涨同一份好感：回到应用时重算等级/进度条。 */
+function onWindowFocus() { companion.refreshAffinity() }
+
+onMounted(() => {
+  companion.tickDaily()
+  companion.refreshAffinity()
+  window.addEventListener('focus', onWindowFocus)
+})
+onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
 </script>
 
 <style scoped>
