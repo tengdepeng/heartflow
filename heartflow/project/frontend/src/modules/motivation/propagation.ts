@@ -138,10 +138,18 @@ export function propagateInvestment(
       continue
     }
 
-    let totalWeight = 0
-    for (const edge of outgoing) totalWeight += effectiveWeight(edge)
-    for (const edge of outgoing) {
-      const share = (incoming * effectiveWeight(edge)) / totalWeight
+    // 先按最大权重归一化再算份额：避免「先乘权重再除权重和」在两条路径上溢出
+    // （① 权重和 Σw 溢出为 Infinity ⇒ share=0；② incoming*w 中间乘积溢出为 Infinity）。
+    // effectiveWeight 保证每个权重有限且 > 0，故 maxW 有限且 > 0，norm 每个 ∈ (0,1]，
+    // normSum ≤ 出边数（有限且 ≥ 1），incoming*norm[i] ≤ incoming（不溢出）。数学结果与原来等价。
+    const weights = outgoing.map((edge) => effectiveWeight(edge))
+    const maxW = Math.max(...weights)
+    const norm = weights.map((weight) => weight / maxW)
+    let normSum = 0
+    for (const ratio of norm) normSum += ratio
+    for (let i = 0; i < outgoing.length; i += 1) {
+      const edge = outgoing[i]
+      const share = (incoming * norm[i]) / normSum
       inflow.set(edge.to, (inflow.get(edge.to) ?? 0) + share)
       const remaining = (inDegree.get(edge.to) ?? 0) - 1
       inDegree.set(edge.to, remaining)
