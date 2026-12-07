@@ -46,6 +46,15 @@ class AdvisorFloatService : Service() {
     private var hudSig: String = ""
     private var refreshing = false
 
+    // 划掉任务后的延迟重启钩子（onTaskRemoved / onDestroy 共用）
+    private val restartAfterTaskRemoved = Runnable {
+        runCatching {
+            if (AdvisorFloatBridge.read(this) && AdvisorFloatBridge.canDrawOverlay(this)) {
+                AdvisorFloatBridge.start(this)
+            }
+        }
+    }
+
     private val statusTick = object : Runnable {
         override fun run() {
             if (!refreshing) return
@@ -83,6 +92,7 @@ class AdvisorFloatService : Service() {
     override fun onDestroy() {
         refreshing = false
         handler.removeCallbacks(statusTick)
+        handler.removeCallbacks(restartAfterTaskRemoved)
         runCatching { orbView?.let { windowManager?.removeViewImmediate(it) } }
         orbView = null
         hudBoxView = null
@@ -90,6 +100,18 @@ class AdvisorFloatService : Service() {
         statusView = null
         glyphView = null
         super.onDestroy()
+    }
+
+    /**
+     * 用户从「最近任务」划掉应用时系统会连带杀掉前台服务与悬浮窗。
+     * 只有开关仍开且有悬浮窗权限时才延迟重启，避免用户已关闭又被拉起。
+     * 系统「强制停止」不会回调此处，属 Android 铁律，无法绕过。
+     */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        if (!AdvisorFloatBridge.read(this) || !AdvisorFloatBridge.canDrawOverlay(this)) return
+        handler.removeCallbacks(restartAfterTaskRemoved)
+        handler.postDelayed(restartAfterTaskRemoved, RESTART_DELAY_MS)
     }
 
     private fun startAsForeground() {
@@ -143,7 +165,9 @@ class AdvisorFloatService : Service() {
             textSize = GLYPH_SP
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
-            layoutParams = LinearLayout.LayoutParams(orbSize, orbSize)
+            // 立绘是 2:3 竖图，按等比给高度；几何形态仍为正方形，不拉伸变形
+            val glyphH = if (shape?.form == "portrait") (orbSize * 1.5f).toInt() else orbSize
+            layoutParams = LinearLayout.LayoutParams(orbSize, glyphH)
             // 形象背景只贴球本身：HUD 三行显形时 root 变高，背景若挂 root 会被拉成椭圆
             if (shape != null && shape.drawable != null) {
                 background = shape.drawable
@@ -326,7 +350,8 @@ class AdvisorFloatService : Service() {
         runCatching {
             glyphView?.apply {
                 text = if (shape == null || shape.form == "orb") "流" else ""
-                layoutParams = LinearLayout.LayoutParams(newSize, newSize)
+                val glyphH = if (shape?.form == "portrait") (newSize * 1.5f).toInt() else newSize
+                layoutParams = LinearLayout.LayoutParams(newSize, glyphH)
                 // 背景随球走，不挂 root（HUD 显形时 root 变高，挂 root 会拉成椭圆）
                 if (shape != null && shape.drawable != null) {
                     background = shape.drawable
@@ -360,6 +385,7 @@ class AdvisorFloatService : Service() {
     companion object {
         private const val FOREGROUND_ID = 4271
         private const val STATUS_REFRESH_MS = 2000L
+        private const val RESTART_DELAY_MS = 800L
         private const val ORB_DP = 68f
         private const val LABEL_DP = 16f
         private const val PAD_DP = 8f

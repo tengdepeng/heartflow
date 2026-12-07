@@ -13,7 +13,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.Drawable
-import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.PathShape
 import android.util.Base64
@@ -35,14 +34,14 @@ object AdvisorFloatShape {
     fun read(ctx: android.content.Context): Shape? {
         return try {
             val obj = WidgetSnapshot.read(ctx).optJSONObject("companion") ?: return null
-            parse(obj)
+            parse(obj, ctx)
         } catch (_: Exception) {
             null
         }
     }
 
-    /** 纯解析（单测可直接喂 JSONObject，无需 Android 上下文） */
-    fun parse(obj: JSONObject): Shape? {
+    /** 纯解析（单测可直接喂 JSONObject，无需 Android 上下文；portrait 需传 ctx 才能取资产） */
+    fun parse(obj: JSONObject, ctx: android.content.Context? = null): Shape? {
         val form = obj.optString("form", "")
         if (form.isEmpty()) return null
 
@@ -52,11 +51,14 @@ object AdvisorFloatShape {
         val glass = (obj.optDouble("glass", 1.0).toFloat()).coerceIn(0.15f, 1f)
 
         val drawable = when (form) {
-            "orb" -> orbDrawable(tint)
+            // 净透琉璃：用 Canvas 多层渐变还原 OrbShell.vue 的玻璃质感，而非纯色圆
+            "orb" -> GlassOrbDrawable(tint, glow, glass)
             "crystal" -> pathDrawable(CRYSTAL_PATH, tint)
             "flame" -> pathDrawable(FLAME_PATH, tint)
             "seed" -> pathDrawable(SEED_PATH, tint)
             "image" -> imageDrawable(obj.optString("imageData", ""))
+            // 默认形态：林晓满透明立绘（随前端 public 资源打进 Android assets）
+            "portrait" -> portraitDrawable(ctx)
             else -> return null // 未知形态 → 旧球兜底
         }
         return Shape(drawable, tint, glow, size, glass, form)
@@ -89,14 +91,6 @@ object AdvisorFloatShape {
         null
     }
 
-    /** 玉珠：净透圆 + 主色内芯；无 tint 时用经典琥珀 */
-    private fun orbDrawable(tint: Int?): Drawable = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        val c = tint ?: Color.parseColor("#d4a15a")
-        setColor(c)
-        setStroke(2, Color.argb(90, 255, 255, 255))
-    }
-
     /** 官方几何：SVG viewBox 100×100 的 path 等比映射到 100×100 画布 */
     private fun pathDrawable(pathData: String, tint: Int?): Drawable {
         val c = tint ?: Color.parseColor("#d4a15a")
@@ -105,6 +99,18 @@ object AdvisorFloatShape {
             paint.strokeWidth = 1.6f
             paint.style = android.graphics.Paint.Style.FILL
             paint.isAntiAlias = true
+        }
+    }
+
+    /** 默认立绘：从 Android assets 读前端 public/companion 打进来的 PNG；失败回落旧球 */
+    private fun portraitDrawable(ctx: android.content.Context?): Drawable? {
+        if (ctx == null) return null
+        return try {
+            ctx.assets.open("assets/companion/linxiaoman.png").use { stream ->
+                BitmapFactory.decodeStream(stream)?.let { android.graphics.drawable.BitmapDrawable(it) }
+            }
+        } catch (_: Exception) {
+            null
         }
     }
 

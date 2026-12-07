@@ -48,6 +48,11 @@ export function useSettingsAppearanceControls(a: TAppearance) {
     if (result?.needPermission) await openAdvisorFloatPermission()
   }
 
+  // 安卓悬浮球默认立绘：纯本地 KV；sync 层 watch 即时重推快照，原生球热更新。
+  function toggleAndroidFloatPortrait() {
+    a.setAndroidFloatPortrait(!a.androidFloatPortrait.value)
+  }
+
   // 常驻状态条 HUD：纯本地 KV 切换；sync 层 watch 即时重推快照，桌面窗即时渲染。
   // 与悬浮球开关独立：未开悬浮球也能开 HUD（桌面 widget 窗同样生效）。
   function togglePersistentHud() {
@@ -147,6 +152,7 @@ export function useSettingsAppearanceControls(a: TAppearance) {
     toggleAutoHide,
     toggleAndroidStatusBar,
     toggleAdvisorFloat,
+    toggleAndroidFloatPortrait,
     togglePersistentHud,
     toggleImmersiveHint,
     onAutoHideDelay,

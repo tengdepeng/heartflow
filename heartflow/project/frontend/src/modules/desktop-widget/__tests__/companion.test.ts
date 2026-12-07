@@ -15,9 +15,18 @@ function profileWithCarrier(carrier: AdvisorCarrier | undefined): AdvisorProfile
 }
 
 describe('desktop-widget/companion · 桌面幕僚形象投射', () => {
-  it('缺省 carrier → form=orb，原生回落旧球（零行为变化）', () => {
-    expect(projectCompanionForFloat(undefined)).toEqual({ form: 'orb' })
+  it('缺省 carrier → form=portrait（默认立绘）；显式关闭仍回 orb', () => {
+    expect(projectCompanionForFloat(undefined)).toEqual({ form: 'portrait' })
+    expect(projectCompanionForFloat(undefined, false)).toEqual({ form: 'orb' })
     expect(companionCarrierOf(undefined)).toBeUndefined()
+  })
+
+  it('镜我默认玉珠载体 → 安卓默认立绘；用户改配色/关开关则保留几何', () => {
+    const defaultCarrier: AdvisorCarrier = { kind: 'official-geometry', geometry: 'orb', formLabel: '玉珠' }
+    expect(projectCompanionForFloat(defaultCarrier)).toEqual({ form: 'portrait' })
+    expect(projectCompanionForFloat(defaultCarrier, false)).toEqual({ form: 'orb' })
+    expect(projectCompanionForFloat({ ...defaultCarrier, tint: '#ffffff' })).toEqual({ form: 'orb', tint: '#ffffff' })
+    expect(companionSignature(defaultCarrier)).not.toBe(companionSignature(defaultCarrier, false))
   })
 
   it.each(['orb', 'crystal', 'flame', 'seed'] as const)('官方几何 %s 原样投射', (geometry) => {
@@ -66,7 +75,8 @@ describe('desktop-widget/companion · 桌面幕僚形象投射', () => {
     const s3 = companionSignature({ ...base, glow: 0.9 })
     expect(s1).not.toBe(s2)
     expect(s1).not.toBe(s3)
-    expect(companionSignature(undefined)).toBe('orb')
+    expect(companionSignature(undefined)).toBe('portrait')
+    expect(companionSignature(undefined, false)).toBe('orb')
 
     const prefix = 'data:image/png;base64,'
     const long = prefix + 'A'.repeat(5000)

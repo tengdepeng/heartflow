@@ -326,6 +326,9 @@ const androidStatusBarHiddenCtrl = createSimple<boolean>('ui:android-status-bar-
 // 前台服务保活、桌面常驻可拖动小球；关闭即停服务移除。Web 端只读写 KV。
 const advisorFloatCtrl = createSimple<boolean>('ui:advisor-float-on', false)
 
+// 安卓悬浮球默认用林晓满立绘；关闭则沿用用户自定义载体几何（可换皮肤，非硬编码身份）
+const androidFloatPortraitCtrl = createSimple<boolean>('ui:android-float-portrait', true)
+
 // ---- 常驻状态条 HUD（超级自定义 · 默认关，零行为变化）----
 // 开启后 widget_data.json 快照下发 hud 三行（专注/心锚/情绪），
 // 桌面 widget 窗与 Android 悬浮球同源显示；关闭时快照无 hud 字段，
@@ -411,6 +414,7 @@ export function useAppearance() {
     spaceCustomizerShortcut: spaceCustomizerShortcutCtrl.state,
     androidStatusBarHidden: androidStatusBarHiddenCtrl.state,
     advisorFloatOn: advisorFloatCtrl.state,
+    androidFloatPortrait: androidFloatPortraitCtrl.state,
     persistentHudOn: persistentHudCtrl.state,
     clockMode: clockModeCtrl.state,
     immersiveTimer: immersiveTimerCtrl.state,
@@ -466,6 +470,7 @@ export function useAppearance() {
     setSpaceCustomizerShortcut: spaceCustomizerShortcutCtrl.set,
     setAndroidStatusBarHidden: androidStatusBarHiddenCtrl.set,
     setAdvisorFloatOn: advisorFloatCtrl.set,
+    setAndroidFloatPortrait: androidFloatPortraitCtrl.set,
     setPersistentHudOn: persistentHudCtrl.set,
     setClockMode: clockModeCtrl.set,
     setImmersiveTimer: immersiveTimerCtrl.set,

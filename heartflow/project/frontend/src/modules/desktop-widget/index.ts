@@ -138,7 +138,7 @@ export interface SystemWidgetSnapshot {
    * 原生 absence 时维持旧版「流」字圆球，旧包体零兼容负担。
    */
   companion?: {
-    form: 'orb' | 'crystal' | 'flame' | 'seed' | 'image'
+    form: 'orb' | 'crystal' | 'flame' | 'seed' | 'image' | 'portrait'
     imageData?: string
     tint?: string
     glow?: number

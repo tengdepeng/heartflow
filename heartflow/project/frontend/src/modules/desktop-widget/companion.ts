@@ -20,15 +20,30 @@ export function companionCarrierOf(profiles: AdvisorProfile[] | undefined): Advi
   return profiles.find((a) => a?.id === FLOAT_COMPANION_ID)?.carrier
 }
 
+/**
+ * 是否投射为林晓满立绘：安卓悬浮球默认形态。
+ * 用户自定义导入图 / 明确选了其他几何 / 改过玉珠配色，都优先于默认立绘。
+ */
+function isDefaultJingwoCarrier(carrier: AdvisorCarrier | undefined): boolean {
+  if (!carrier || carrierIsImage(carrier)) return false
+  return (carrier.geometry ?? 'orb') === 'orb'
+    && carrier.formLabel === '玉珠'
+    && carrier.tint === undefined
+    && carrier.glow === undefined
+    && carrier.size === undefined
+    && carrier.glass === undefined
+}
+
 /** 把 carrier 投射为悬浮球可消费的轻量形态描述 */
 export function projectCompanionForFloat(
   carrier: AdvisorCarrier | undefined,
+  usePortrait = true,
 ): SystemWidgetSnapshot['companion'] {
-  if (!carrier) return { form: 'orb' }
+  if (!carrier) return { form: usePortrait ? 'portrait' : 'orb' }
 
-  const form: NonNullable<SystemWidgetSnapshot['companion']>['form'] = carrierIsImage(carrier)
-    ? 'image'
-    : (carrier.geometry ?? 'orb')
+  const form: NonNullable<SystemWidgetSnapshot['companion']>['form'] = usePortrait && isDefaultJingwoCarrier(carrier)
+    ? 'portrait'
+    : carrierIsImage(carrier) ? 'image' : (carrier.geometry ?? 'orb')
 
   return {
     form,
@@ -48,10 +63,12 @@ function imageFingerprint(data: string): string {
 }
 
 /** 形态签名（watch 用；避免 imageData 大字符串每 tick 比较开销） */
-export function companionSignature(carrier: AdvisorCarrier | undefined): string {
-  if (!carrier) return 'orb'
-  const form = carrierIsImage(carrier)
-    ? `image:${imageFingerprint(carrier.imageData ?? '')}`
-    : (carrier.geometry ?? 'orb')
+export function companionSignature(carrier: AdvisorCarrier | undefined, usePortrait = true): string {
+  if (!carrier) return usePortrait ? 'portrait' : 'orb'
+  const form = usePortrait && isDefaultJingwoCarrier(carrier)
+    ? 'portrait'
+    : carrierIsImage(carrier)
+      ? `image:${imageFingerprint(carrier.imageData ?? '')}`
+      : (carrier.geometry ?? 'orb')
   return [form, carrier.tint ?? '', carrier.glow ?? '', carrier.size ?? '', carrier.glass ?? ''].join('|')
 }

@@ -972,6 +972,24 @@
         <div
           class="toggle-row"
           role="switch"
+          :aria-checked="androidFloatPortrait"
+          tabindex="0"
+          @click="toggleAndroidFloatPortrait"
+          @keydown.enter="toggleAndroidFloatPortrait"
+          @keydown.space.prevent="toggleAndroidFloatPortrait"
+        >
+          <div class="toggle-info">
+            <span class="toggle-label">安卓悬浮球默认用林晓满立绘</span>
+            <span class="toggle-desc">默认开启 · 关闭后悬浮球沿用载体几何形态；用户自定义导入图始终优先</span>
+          </div>
+          <span class="switch" :class="{ on: androidFloatPortrait }" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
+        </div>
+
+        <div
+          class="toggle-row"
+          role="switch"
           :aria-checked="persistentHudOn"
           tabindex="0"
           @click="togglePersistentHud"
@@ -1779,6 +1797,7 @@ const {
   autoHideDelay,
   androidStatusBarHidden,
   advisorFloatOn,
+  androidFloatPortrait,
   persistentHudOn,
   immersiveHint,
   sidebarWidth,
@@ -1874,6 +1893,7 @@ const {
   toggleAutoHide,
   toggleAndroidStatusBar,
   toggleAdvisorFloat,
+  toggleAndroidFloatPortrait,
   togglePersistentHud,
   toggleImmersiveHint,
   onAutoHideDelay,
