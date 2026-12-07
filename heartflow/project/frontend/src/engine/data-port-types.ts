@@ -8,6 +8,7 @@ import type { FocusSession, TimeCrystal, Note, EmotionRecord, JadeBeadCarrier, C
 import type { Anchor } from '../modules/anchor/types'
 import type { Goal } from '../modules/goal/types'
 import type { Person } from '../modules/relation/types'
+import type { MotivationGraphData } from '../modules/motivation/types'
 
 export interface DataPortPayload {
   exportedAt?: string
@@ -22,4 +23,6 @@ export interface DataPortPayload {
   ledger?: { id: string; type: string; amount: number; note: string; at: string }[]
   carriers?: JadeBeadCarrier[]
   constitution?: Constitution | null
+  /** 动机图谱（架构 §8.2「导出 JSON 含图」）；单对象整体恢复，不计入 ImportCounts */
+  motivationGraph?: MotivationGraphData
 }

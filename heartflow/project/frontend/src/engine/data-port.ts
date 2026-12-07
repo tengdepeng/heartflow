@@ -69,6 +69,7 @@ export function exportAllJSON(): string {
     ledger: storage.getLedger(),
     carriers: storage.getCarriers(),
     constitution: storage.getConstitution(),
+    motivationGraph: storage.getGraph(),
   }
   return JSON.stringify(data, null, 2)
 }
@@ -183,6 +184,7 @@ export function exportData(format: string): string {
     ledger: storage.getLedger(),
     carriers: storage.getCarriers(),
     constitution: storage.getConstitution(),
+    motivationGraph: storage.getGraph(),
   }
   const converters = findConverterForOutput(format)
   if (converters.length > 0) {
@@ -293,6 +295,17 @@ function importPayload(payload: DataPortPayload, domains?: ImportDomains): Impor
     counts.constitution = 1
   }
 
+  // 动机图：单对象整体恢复，不计入 ImportCounts（避免破坏既有精确断言）。
+  // 仅当当前图为空（无节点）时恢复，遵循「合并不覆盖」口径，不抹掉用户已有图谱。
+  if (pick('motivationGraph') && payload.motivationGraph) {
+    const current = storage.getGraph()
+    const incoming = payload.motivationGraph
+    const hasShape = incoming && Array.isArray(incoming.nodes) && Array.isArray(incoming.edges)
+    if (hasShape && (!current || current.nodes.length === 0)) {
+      storage.setGraph(incoming)
+    }
+  }
+
   return counts
 }
 
@@ -338,6 +351,8 @@ export function exportIncrementalJSON(since?: string): string {
     relations: storage.getRelations().filter(r => (r as any).updatedAt >= (sinceTime ?? '')),
     ledger: storage.getLedger().filter(l => l.at >= (sinceTime ?? '')),
     carriers: storage.getCarriers().filter(c => (c as any).createdAt >= (sinceTime ?? '')),
+    // 动机图是整体对象，无法按时间窗切分；按「导出含图」口径带当前全图。
+    motivationGraph: storage.getGraph(),
   }
   return JSON.stringify(data, null, 2)
 }
@@ -387,6 +402,7 @@ export function exportCommunityShare(meta: CommunityShareMeta, domains?: string[
     ledger: storage.getLedger(),
     carriers: storage.getCarriers(),
     constitution: storage.getConstitution(),
+    motivationGraph: storage.getGraph(),
   }
 
   // 如果有 domains 限制，只保留指定域

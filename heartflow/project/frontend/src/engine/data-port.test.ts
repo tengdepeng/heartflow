@@ -6,10 +6,11 @@ import type { EmotionRecord, FocusSession, Note, TimeCrystal } from '../types'
 const mockData: {
   sessions: FocusSession[]; crystals: TimeCrystal[]; notes: Note[]; emotions: EmotionRecord[]
   anchors: Anchor[]; goals: any[]; relations: any[]; ledger: any[]; carriers: any[]
-  constitution: any; kvStore: Record<string, any>
+  constitution: any; motivationGraph: any; kvStore: Record<string, any>
 } = {
   sessions: [], crystals: [], notes: [], emotions: [], anchors: [],
-  goals: [], relations: [], ledger: [], carriers: [], constitution: null, kvStore: {},
+  goals: [], relations: [], ledger: [], carriers: [], constitution: null,
+  motivationGraph: { nodes: [], edges: [], events: [], snapshots: [], topologyVersion: 0, dormancyDays: 90 }, kvStore: {},
 }
 
 const kvStore: Record<string, any> = {}
@@ -25,6 +26,8 @@ const mockStorage = {
   getLedger: vi.fn(() => mockData.ledger),
   getCarriers: vi.fn(() => mockData.carriers),
   getConstitution: vi.fn(() => mockData.constitution),
+  getGraph: vi.fn(() => mockData.motivationGraph),
+  setGraph: vi.fn((g: any) => { mockData.motivationGraph = g }),
   getConfig: vi.fn(() => ({ display: { statsWindowDays: 30 } })),
   getKV: vi.fn(<T>(key: string, d: T) => { const v = kvStore[key]; return v !== undefined ? v : d }),
   setKV: vi.fn((key: string, val: any) => { kvStore[key] = val }),
@@ -60,6 +63,7 @@ describe('data-port', () => {
     mockData.sessions = []; mockData.crystals = []; mockData.notes = []; mockData.emotions = []
     mockData.anchors = []; mockData.goals = []; mockData.relations = []; mockData.ledger = []
     mockData.carriers = []; mockData.constitution = null
+    mockData.motivationGraph = { nodes: [], edges: [], events: [], snapshots: [], topologyVersion: 0, dormancyDays: 90 }
     mockStorage.addLedgerRecord.mockClear()
     mockStorage.addLedgerRecords.mockClear()
     Object.keys(kvStore).forEach(k => delete kvStore[k])
@@ -329,5 +333,27 @@ describe('data-port', () => {
     expect(mockData.sessions).toHaveLength(1)
     expect(mockData.notes).toHaveLength(0)
     expect(mockData.emotions).toHaveLength(0)
+  })
+
+  it('动机图谱随包导出，导入时空图恢复、非空图不覆盖', async () => {
+    const { exportAllJSON, importJSON } = await import('./data-port')
+    const graph = {
+      nodes: [{ id: 'asp-1', kind: 'aspiration', title: '测试志向', createdAt: today, updatedAt: today, weight: 0.6 }],
+      edges: [], events: [], snapshots: [], topologyVersion: 3, dormancyDays: 90,
+    }
+    mockData.motivationGraph = graph
+    const exported = JSON.parse(exportAllJSON())
+    expect(exported.motivationGraph).toEqual(graph)
+
+    // 空图时恢复
+    mockData.motivationGraph = { nodes: [], edges: [], events: [], snapshots: [], topologyVersion: 0, dormancyDays: 90 }
+    importJSON(JSON.stringify({ motivationGraph: graph }))
+    expect(mockData.motivationGraph).toEqual(graph)
+
+    // 非空图不覆盖（合并不抹掉已有图谱）
+    const existing = { nodes: [{ id: 'keep', kind: 'aspiration', title: '保留', createdAt: today, updatedAt: today, weight: 0.5 }], edges: [], events: [], snapshots: [], topologyVersion: 1, dormancyDays: 90 }
+    mockData.motivationGraph = existing
+    importJSON(JSON.stringify({ motivationGraph: graph }))
+    expect(mockData.motivationGraph).toEqual(existing)
   })
 })
