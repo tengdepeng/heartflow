@@ -98,6 +98,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '留光阁' },
   }),
   withRoomMeta({
+    path: '/motivation',
+    name: 'motivation',
+    component: () => import('../views/MotivationGraph.vue'),
+    meta: { title: '动机图谱' },
+  }),
+  withRoomMeta({
     path: '/streak-grace',
     name: 'streak-grace',
     component: () => import('../views/StreakGraceRoom.vue'),
