@@ -144,6 +144,16 @@ class AdvisorFloatService : Service() {
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(orbSize, orbSize)
+            // 形象背景只贴球本身：HUD 三行显形时 root 变高，背景若挂 root 会被拉成椭圆
+            if (shape != null && shape.drawable != null) {
+                background = shape.drawable
+                alpha = shape.glass
+            } else {
+                background = GradientDrawable().apply {
+                    this.shape = GradientDrawable.OVAL
+                    setColor(colors.accent)
+                }
+            }
         }
         glyphView = glyph
         val status = TextView(ctx).apply {
@@ -171,7 +181,7 @@ class AdvisorFloatService : Service() {
                 visibility = View.GONE
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    (HUD_LABEL_DP * density).toInt(),
                 )
             }
         }
@@ -188,16 +198,7 @@ class AdvisorFloatService : Service() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(0, (PAD_DP * density).toInt(), 0, (PAD_DP * density).toInt())
-            // 形象投射：有 companion 用其形态 drawable + 通透度；无则旧版纯色圆
-            if (shape != null && shape.drawable != null) {
-                background = shape.drawable
-                alpha = shape.glass
-            } else {
-                background = GradientDrawable().apply {
-                    this.shape = GradientDrawable.OVAL
-                    setColor(colors.accent)
-                }
-            }
+            // 形象背景在 glyph 上（见上），root 透明：HUD 三行在球下方独立排布，不拉伸球
             addView(glyph)
             addView(status)
             addView(hudBox)
@@ -301,14 +302,14 @@ class AdvisorFloatService : Service() {
                 tv.visibility = if (line != null) View.VISIBLE else View.GONE
                 if (line != null) tv.text = line
             }
-            val labelH = if (on) {
-                (HUD_LABEL_DP * HUD_LINE_COUNT * density).toInt()
-            } else {
-                (LABEL_DP * density).toInt()
-            }
             val glyphSize = glyphView?.layoutParams?.height ?: 0
             // HUD 关闭时高度口径与旧版完全一致（glyph + 单行 LABEL_DP），零行为变化
-            params.height = glyphSize + labelH
+            params.height = if (on) {
+                glyphSize + (HUD_LABEL_DP * HUD_LINE_COUNT * density).toInt() +
+                    (PAD_DP * density).toInt() * 2
+            } else {
+                glyphSize + (LABEL_DP * density).toInt()
+            }
             windowManager?.updateViewLayout(root, params)
         }
     }
@@ -323,19 +324,20 @@ class AdvisorFloatService : Service() {
         val newSize = (ORB_DP * (shape?.size ?: 1f) * density).toInt()
 
         runCatching {
-            if (shape != null && shape.drawable != null) {
-                root.background = shape.drawable
-                root.alpha = shape.glass
-            } else {
-                root.background = GradientDrawable().apply {
-                    this.shape = GradientDrawable.OVAL
-                    setColor(colors.accent)
-                }
-                root.alpha = 1f
-            }
             glyphView?.apply {
                 text = if (shape == null || shape.form == "orb") "流" else ""
                 layoutParams = LinearLayout.LayoutParams(newSize, newSize)
+                // 背景随球走，不挂 root（HUD 显形时 root 变高，挂 root 会拉成椭圆）
+                if (shape != null && shape.drawable != null) {
+                    background = shape.drawable
+                    alpha = shape.glass
+                } else {
+                    background = GradientDrawable().apply {
+                        this.shape = GradientDrawable.OVAL
+                        setColor(colors.accent)
+                    }
+                    alpha = 1f
+                }
             }
             params.width = newSize
             // 高度随状态条形态保持：有 hud 时按三行高度，否则旧版单行（避免换形把状态条挤没）

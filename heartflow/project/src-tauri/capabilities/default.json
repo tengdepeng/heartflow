@@ -5,6 +5,7 @@
   "windows": ["main", "ar-bubble"],
   "permissions": [
     "core:default",
+    "heartflowWidgets:default",
     "shell:allow-open",
     "notification:default",
     "opener:default",

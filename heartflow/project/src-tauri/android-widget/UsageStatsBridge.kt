@@ -89,7 +89,7 @@ object UsageStatsBridge {
      * 过滤本应用自身（避免把 Heartflow 自己算进"别人偷用"）。
      */
     fun readDaily(ctx: Context, nowMs: Long): JSONArray {
-        val usm = ctx.getSystemService(Context.USAGE_SERVICE) as? UsageStatsManager
+        val usm = ctx.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
             ?: return JSONArray()
         val start = startOfDay(nowMs)
         val stats: List<UsageStats> = try {

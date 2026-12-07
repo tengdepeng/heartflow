@@ -71,16 +71,18 @@ object AdvisorFloatBridge {
      * 快照有 hud 对象且任一非空 → 返回三行；否则返回 null，悬浮球维持旧版单行状态。
      * 纯读本地 widget_data.json，不联网、不写存储。
      */
-    fun hudLines(ctx: Context): List<String>? = try {
-        val hud = WidgetSnapshot.read(ctx).optJSONObject("hud") ?: return null
-        val lines = listOf(
-            hud.optString("focus", "").trim(),
-            hud.optString("anchor", "").trim(),
-            hud.optString("emotion", "").trim(),
-        )
-        if (lines.any { it.isNotEmpty() }) lines else null
-    } catch (_: Exception) {
-        null
+    fun hudLines(ctx: Context): List<String>? {
+        return try {
+            val hud = WidgetSnapshot.read(ctx).optJSONObject("hud") ?: return null
+            val lines = listOf(
+                hud.optString("focus", "").trim(),
+                hud.optString("anchor", "").trim(),
+                hud.optString("emotion", "").trim(),
+            )
+            if (lines.any { it.isNotEmpty() }) lines else null
+        } catch (_: Exception) {
+            null
+        }
     }
 
     fun start(ctx: Context) {

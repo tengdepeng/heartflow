@@ -17,6 +17,7 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.PathShape
 import android.util.Base64
+import androidx.core.graphics.PathParser
 import org.json.JSONObject
 
 object AdvisorFloatShape {
@@ -31,11 +32,13 @@ object AdvisorFloatShape {
     )
 
     /** 从快照读 companion；缺失/异常一律返回 null → 调用方维持旧球。 */
-    fun read(ctx: android.content.Context): Shape? = try {
-        val obj = WidgetSnapshot.read(ctx).optJSONObject("companion") ?: return null
-        parse(obj)
-    } catch (_: Exception) {
-        null
+    fun read(ctx: android.content.Context): Shape? {
+        return try {
+            val obj = WidgetSnapshot.read(ctx).optJSONObject("companion") ?: return null
+            parse(obj)
+        } catch (_: Exception) {
+            null
+        }
     }
 
     /** 纯解析（单测可直接喂 JSONObject，无需 Android 上下文） */
@@ -56,7 +59,7 @@ object AdvisorFloatShape {
             "image" -> imageDrawable(obj.optString("imageData", ""))
             else -> return null // 未知形态 → 旧球兜底
         }
-        Shape(drawable, tint, glow, size, glass, form)
+        return Shape(drawable, tint, glow, size, glass, form)
     }
 
     /** 形态签名（Service tick 检测用户在 App 内换形态 → 桌面球热更新） */
@@ -97,7 +100,7 @@ object AdvisorFloatShape {
     /** 官方几何：SVG viewBox 100×100 的 path 等比映射到 100×100 画布 */
     private fun pathDrawable(pathData: String, tint: Int?): Drawable {
         val c = tint ?: Color.parseColor("#d4a15a")
-        return ShapeDrawable(PathShape(android.graphics.PathParser.createPathFromPathData(pathData), 100f, 100f)).apply {
+        return ShapeDrawable(PathShape(PathParser.createPathFromPathData(pathData), 100f, 100f)).apply {
             paint.color = c
             paint.strokeWidth = 1.6f
             paint.style = android.graphics.Paint.Style.FILL
