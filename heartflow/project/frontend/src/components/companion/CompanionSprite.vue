@@ -23,6 +23,7 @@
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
     @pointercancel="onPointerUp"
+    @click="onClick"
     @keydown.enter="onKeyboardTap"
     @keydown.space.prevent="onKeyboardTap"
   >
@@ -235,6 +236,12 @@ function onPointerUp(e: PointerEvent): void {
 function onKeyboardTap(): void {
   emit('tap')
   showBubble(props.line || COMPANION_MOODS[props.mood].line)
+}
+
+/** 非拖拽态：pointerup 直接返回，靠 click 兜底（真鼠标点击必须能对话）。 */
+function onClick(): void {
+  if (props.draggable) return
+  onKeyboardTap()
 }
 
 watch(() => props.mood, applyFilter)

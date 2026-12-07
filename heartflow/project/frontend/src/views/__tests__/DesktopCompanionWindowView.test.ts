@@ -35,6 +35,9 @@ describe('DesktopCompanionWindowView', () => {
     const w = mount(DesktopCompanionWindowView)
     expect(w.find('.cs-img').attributes('src')).toBe('/companion/linxiaoman.png')
     expect(w.find('.app-shell').exists()).toBe(false)
+    // 整窗拖拽：角色不在窗内位移，避免被 180×270 边界截断
+    expect(w.find('.dcw-shell').attributes('data-tauri-drag-region')).toBe('')
+    expect(w.find('.cs-root').attributes('role')).toBeUndefined()
   })
 
   it('关闭按钮调用原生隐藏', async () => {

@@ -32,6 +32,13 @@ describe('CompanionSprite', () => {
     expect(w.text()).toContain(COMPANION_MOODS.cool.line)
   })
 
+  it('非拖拽态鼠标点击也能对话（真机可达路径）', async () => {
+    const w = mount(CompanionSprite, { props: { mood: 'lively' } })
+    await w.trigger('click')
+    expect(w.emitted('tap')).toHaveLength(1)
+    expect(w.text()).toContain(COMPANION_MOODS.lively.line)
+  })
+
   it('拖动后按水平中心吸附到边缘', async () => {
     const w = mount(CompanionSprite, { props: { draggable: true, width: 100 }, attachTo: document.body })
     // jsdom 的 rect 恒为 0，给宿主一个可判定的宽度

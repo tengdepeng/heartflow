@@ -1,15 +1,15 @@
 <!-- 幕僚球独立置顶窗：只渲染她本人，不加载 SPA 壳 -->
 <template>
-  <div class="dcw-shell">
+  <!-- 拖拽交给窗口层：角色在窗内位移会被 180×270 边界截断 -->
+  <div class="dcw-shell" data-tauri-drag-region>
     <CompanionSprite
       :width="160"
       :mood="mood"
       :attention="true"
-      :draggable="true"
       :line="`${name}，我在呢。`"
       @tap="onTap"
     />
-    <button class="dcw-close" title="隐藏幕僚球" aria-label="隐藏幕僚球" @click="hideDesktopCompanion">✕</button>
+    <button class="dcw-close" data-tauri-drag-region="false" title="隐藏幕僚球" aria-label="隐藏幕僚球" @click="hideDesktopCompanion">✕</button>
   </div>
 </template>
 
