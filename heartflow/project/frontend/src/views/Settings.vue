@@ -961,8 +961,8 @@
           @keydown.space.prevent="toggleAdvisorFloat"
         >
           <div class="toggle-info">
-            <span class="toggle-label">安卓幕僚悬浮球</span>
-            <span class="toggle-desc">默认关闭 · 开启后需授权「显示在其他应用上层」，退出应用仍在桌面常驻，点击可唤回</span>
+            <span class="toggle-label">幕僚悬浮球（桌面 / 安卓）</span>
+            <span class="toggle-desc">默认关闭 · 桌面端在置顶小组件窗显示她；安卓端需授权「显示在其他应用上层」，退出应用仍常驻，点击可唤回</span>
           </div>
           <span class="switch" :class="{ on: advisorFloatOn }" aria-hidden="true">
             <span class="switch-knob"></span>

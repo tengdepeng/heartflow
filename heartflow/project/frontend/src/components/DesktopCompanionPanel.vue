@@ -39,7 +39,15 @@
     <!-- 已领养：养成主界面 -->
     <div v-else class="dcp-main">
       <div class="dcp-pet">
-        <span class="dcp-pet-emoji">{{ companion.formMeta.value.emoji }}</span>
+        <!-- 同一颗球：立绘 + 程序化动画（呼吸/悬浮/注意力跟随），不再用 emoji 占位 -->
+        <CompanionSprite
+          class="dcp-sprite"
+          :width="112"
+          :mood="spriteMood"
+          :attention="true"
+          :line="`${companion.state.value.name}，我在呢。`"
+          @tap="onSpriteTap"
+        />
         <div class="dcp-pet-info">
           <span class="dcp-pet-name">{{ companion.state.value.name }}</span>
           <span class="dcp-pet-sub">
@@ -80,14 +88,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useDesktopCompanion, COMPANION_FORMS, type CompanionForm } from '../modules/desktop-companion'
 import { useAdvisorStore } from '../stores/advisor'
+import CompanionSprite from './companion/CompanionSprite.vue'
+import { moodFromCare } from './companion/companion-moods'
 
 const companion = useDesktopCompanion()
 
 const nameDraft = ref('')
 const selectedForm = ref<CompanionForm>('sprite')
+
+/** 照顾状态只决定视觉气质；性格本身仍是可自由调节的独立参数。 */
+const spriteMood = computed(() => moodFromCare(companion.mood.value.key))
+
+/** 点击立绘 = 摸摸她的头：走既有幕僚感知桥，不新造一套对话。 */
+function onSpriteTap() {
+  try {
+    useAdvisorStore().onTap?.()
+  } catch {
+    /* 幕僚子系统不可用时静默跳过 */
+  }
+}
 
 function doAdopt() {
   if (companion.adopt(nameDraft.value, selectedForm.value)) {
@@ -241,12 +263,9 @@ onMounted(() => companion.tickDaily())
   display: flex;
   align-items: center;
   gap: var(--hf-s-md);
+  min-height: 168px;
 }
-.dcp-pet-emoji {
-  font-size: var(--hf-f-6xl);
-  line-height: 1;
-  filter: drop-shadow(0 4px 12px rgba(212, 165, 116, 0.3));
-}
+.dcp-sprite { flex: none; }
 .dcp-pet-info {
   display: flex;
   flex-direction: column;

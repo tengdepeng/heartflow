@@ -36,8 +36,9 @@ export function useSettingsAppearanceControls(a: TAppearance) {
     a.setAndroidStatusBarHidden(!a.androidStatusBarHidden.value)
   }
 
-  // 幕僚悬浮球：关→直接落 KV（App.vue watch 停服务）；开→先问原生权限，
-  // 无权限则先写 KV=true 再拉起系统授权页，用户返回后 App.vue onResume 重放时会真正启服务。
+  // 幕僚悬浮球（桌面 / 安卓双端总闸）：关→直接落 KV（App.vue watch 停安卓服务、
+  // 桌面置顶窗不再渲染立绘）；开→先写 KV，桌面即时生效；安卓再问原生权限，
+  // 无权限则拉起系统授权页，用户返回后 App.vue onResume 重放时真正启服务。
   // 幂等：重复点不会重复拉起授权页之外的副作用。
   async function toggleAdvisorFloat() {
     const next = !a.advisorFloatOn.value

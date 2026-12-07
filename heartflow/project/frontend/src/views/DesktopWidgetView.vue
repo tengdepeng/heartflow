@@ -13,6 +13,16 @@
       </div>
     </header>
 
+    <!-- 桌面幕僚球：与安卓悬浮球、App 内镜我球同一颗（advisorFloatOn 双端总闸，默认关） -->
+    <div v-if="advisorFloatOn" class="dw-companion">
+      <CompanionSprite
+        :width="128"
+        :mood="companionMood"
+        :attention="true"
+        @tap="onCompanionTap"
+      />
+    </div>
+
     <!-- 常驻状态条：默认关；开启后三行（专注/心锚/情绪）与 Android 悬浮球同源 -->
     <div v-if="hud" class="dw-hud" data-tauri-drag-region>
       <span class="dw-hud-line" data-tauri-drag-region>{{ hud.focus }}</span>
@@ -58,6 +68,10 @@ import type { WidgetType, WidgetInstance } from '../modules/touchpoints'
 import { useDesktopWidget } from '../modules/desktop-widget'
 import { composeHud } from '../modules/desktop-widget/snapshot'
 import { useAppearance } from '../modules/customization/useAppearance'
+import { useDesktopCompanion } from '../modules/desktop-companion'
+import CompanionSprite from '../components/companion/CompanionSprite.vue'
+import { moodFromCare } from '../components/companion/companion-moods'
+import { useAdvisorStore } from '../stores/advisor'
 import { useWishAnchor } from '../modules/wish-anchor'
 import { useHappyBox } from '../modules/emotion/happy-box'
 import { useTimerStore } from '../stores'
@@ -67,12 +81,28 @@ import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
 
 const manager = useWidgetManager()
 const { dismissWindow } = useDesktopWidget()
+const appearance = useAppearance()
+const advisorFloatOn = appearance.advisorFloatOn
+const deskCompanion = useDesktopCompanion()
 
 const enabledWidgets = computed(() => manager.enabledWidgets.value)
 
+/** 桌面球的气质跟随同一份照顾状态；未领养时用温柔兜底，不出现第二套状态。 */
+const companionMood = computed(() =>
+  deskCompanion.isAdopted.value ? moodFromCare(deskCompanion.mood.value.key) : 'gentle',
+)
+
+function onCompanionTap() {
+  try {
+    useAdvisorStore().onTap?.()
+  } catch {
+    /* 幕僚子系统不可用时静默跳过 */
+  }
+}
+
 /** 常驻状态条三行：与 Android 快照同源（composeHud），默认关时不渲染。 */
 const hud = computed(() => {
-  if (!useAppearance().persistentHudOn.value) return null
+  if (!appearance.persistentHudOn.value) return null
   const timer = useTimerStore()
   const anchors = useWishAnchor().views.value.filter(a => !a.done)
   const emotion = { todayCount: useHappyBox().todayCount.value, lastMood: '' }
@@ -177,6 +207,13 @@ onUnmounted(() => {
 .dw-act.is-on { background: rgba(90, 120, 220, .3); border-color: #6b86d8; color: var(--hf-white); }
 .dw-act.is-spin { animation: dw-spin var(--hf-motion-3xl) var(--hf-ease-linear); }
 @keyframes dw-spin { to { transform: rotate(360deg); } }
+
+.dw-companion {
+  display: flex; justify-content: center; flex: none;
+  margin: -8px 0 -4px;
+  pointer-events: none; /* 容器透明区不拦截桌面点击；立绘本体仍可交互 */
+}
+.dw-companion :deep(.cs-root) { pointer-events: auto; }
 
 .dw-hud {
   display: flex; flex-direction: column; gap: var(--hf-s-xxs); flex: none;

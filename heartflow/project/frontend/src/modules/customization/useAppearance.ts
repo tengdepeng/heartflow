@@ -321,8 +321,9 @@ const spaceCustomizerShortcutCtrl = createSimple<boolean>('ui:space-customizer-n
 const androidStatusBarHiddenCtrl = createSimple<boolean>('ui:android-status-bar-hidden', true)
 
 // ---- 幕僚悬浮球（超级自定义 · 默认关，零行为变化）----
-// 仅 Android WebView 生效：用户手动开启 + 系统「显示在其他应用上层」授权后，
-// 前台服务保活、桌面常驻可拖动小球；关闭即停服务移除。桌面/Web 只读写 KV。
+// 桌面 / 安卓双端总闸，与 App 内镜我球、系统 widget 共用 preset-jingwo 身份。
+// 桌面端：置顶小组件窗渲染程序化动画立绘；安卓端：用户授权「显示在其他应用上层」后
+// 前台服务保活、桌面常驻可拖动小球；关闭即停服务移除。Web 端只读写 KV。
 const advisorFloatCtrl = createSimple<boolean>('ui:advisor-float-on', false)
 
 // ---- 常驻状态条 HUD（超级自定义 · 默认关，零行为变化）----
