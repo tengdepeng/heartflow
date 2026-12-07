@@ -20,6 +20,7 @@ import * as plugin from './plugin'
 import * as kv from './kv'
 import * as tagCategory from './tag-category'
 import * as scenePreset from './scene-preset'
+import * as motivationGraph from './motivation-graph'
 
 /** 统一存储 API 对象 */
 export const storage = {
@@ -39,5 +40,6 @@ export const storage = {
   ...kv,
   ...tagCategory,
   ...scenePreset,
+  ...motivationGraph,
   clear: clearAll,
 }

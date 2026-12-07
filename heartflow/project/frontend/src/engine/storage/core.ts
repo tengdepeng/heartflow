@@ -11,6 +11,13 @@ import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 import { getSQLiteEnvelopeBackend, STORAGE_ENVELOPE_KEY } from './sqlite-backend'
 import { DEFAULT_GESTURE_BINDINGS } from '../../modules/gesture/defaultBindings'
 import {
+  createEmptyGraph,
+  GRAPH_EVENT_LIMIT,
+  DEFAULT_DORMANCY_DAYS,
+  type MotivationGraphData,
+  type GraphEvent,
+} from '../../modules/motivation/types'
+import {
   encryptEnvelope,
   decryptWithPassphrase,
   decryptWithDeviceKey,
@@ -786,6 +793,42 @@ function createDefaultSchema(): StorageSchema {
     tagCategories: [],
     scenePresets: [],
     kvStore: {},
+    motivationGraph: createEmptyGraph(),
+  }
+}
+
+/**
+ * 动机图谱嵌套字段归一（无条件，与版本规则无关）
+ *
+ * ⚠️ 为什么不用 ARRAY_FIELDS：那是**顶层数组**清单，归一逻辑会把非数组脏值换成 `[]`。
+ *    motivationGraph 是**嵌套对象**，登记进去会把整个对象归一成数组 ⇒ 图谱数据全丢。
+ *    ⇒ 必须单独写嵌套归一，与 ensureConfigDefaults 同一范式。
+ *
+ * ⚠️ 必须在 migrate() 与 hydrate() 的「版本已匹配」分支**都**调用：
+ *    存量数据 version 可能已等于 SCHEMA_VERSION，但当时还没有 motivationGraph 字段；
+ *    只放 migrate 里 ⇒ 老用户永远补不上，getGraph() 读到 undefined。
+ *
+ * 健壮性：任何非对象脏值（字符串/数组/null）一律回落空图谱，坏数据不让应用起不来。
+ */
+function ensureMotivationGraphDefaults(raw: unknown): MotivationGraphData {
+  const fallback = createEmptyGraph()
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return fallback
+  const g = raw as Partial<MotivationGraphData>
+  const list = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
+
+  return {
+    nodes: list(g.nodes),
+    edges: list(g.edges),
+    events: list<GraphEvent>(g.events).slice(-GRAPH_EVENT_LIMIT),
+    snapshots: list(g.snapshots),
+    topologyVersion:
+      typeof g.topologyVersion === 'number' && Number.isFinite(g.topologyVersion)
+        ? Math.max(0, Math.floor(g.topologyVersion))
+        : 0,
+    dormancyDays:
+      typeof g.dormancyDays === 'number' && Number.isFinite(g.dormancyDays) && g.dormancyDays > 0
+        ? g.dormancyDays
+        : DEFAULT_DORMANCY_DAYS,
   }
 }
 
@@ -945,6 +988,9 @@ export function migrate(data: Partial<StorageSchema>): StorageSchema {
   // 无条件执行，覆盖已等于 SCHEMA_VERSION 但未经历迁移的存量数据。
   ensureConfigDefaults(schema.config)
 
+  // 动机图谱嵌套归一（无条件；存量数据可能没有该字段，或字段被写坏）
+  schema.motivationGraph = ensureMotivationGraphDefaults(schema.motivationGraph)
+
   // ---- 数组类型归一（无条件，与版本规则无关）----
   //
   // ⚠️ 属性测试发现并修复（2026-10-25）：`{...createDefaultSchema(), ...data}` 中
@@ -977,6 +1023,8 @@ export function hydrate(raw: Partial<StorageSchema>): StorageSchema {
   // 版本已匹配但仍需补齐最新嵌套字段（如 allowExternalAI），维持 fail-closed 默认。
   if (!raw.config) raw.config = createDefaultSchema().config
   ensureConfigDefaults(raw.config)
+  // 动机图谱同理：版本匹配不代表字段存在（后加的域），这里补默认并清洗脏值。
+  raw.motivationGraph = ensureMotivationGraphDefaults(raw.motivationGraph)
   return raw as StorageSchema
 }
 

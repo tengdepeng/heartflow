@@ -697,4 +697,10 @@ export interface StorageSchema {
    * 所有数据统一纳入 schema，受版本迁移、导入导出、clear() 管理
    */
   kvStore: Record<string, any>
+  /**
+   * 动机图谱数据（志向 → 目标 → 行动的意念关系网络）
+   * 与知识图谱同源渲染但数据模型独立；走同一 StorageBackend 加密/导出链。
+   * 可选以兼容存量数据（由 hydrate 的嵌套归一补齐）。
+   */
+  motivationGraph?: import('../modules/motivation/types').MotivationGraphData
 }
