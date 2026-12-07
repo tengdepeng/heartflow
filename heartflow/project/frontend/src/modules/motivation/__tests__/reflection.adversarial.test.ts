@@ -91,7 +91,8 @@ function weightEntries(graph: MotivationGraphData): Array<{ id: string; weight: 
 }
 
 function lastReflection(graph: MotivationGraphData): ReflectionNode {
-  return graph.nodes.filter((node): node is ReflectionNode => node.kind === 'reflection').at(-1)!
+  const reflections = graph.nodes.filter((node): node is ReflectionNode => node.kind === 'reflection')
+  return reflections[reflections.length - 1]
 }
 
 /** 结构性快照：用于断言「抛错时图未被部分写入」 */
@@ -103,10 +104,6 @@ function stateOf(graph: MotivationGraphData): string {
     topologyVersion: graph.topologyVersion,
     snapshots: graph.snapshots,
   })
-}
-
-function seeded(anchorWeight = 0.5, anchorId = 'A', extra: MotivationNode[] = []) {
-  return graphWith(aspiration('A', anchorWeight), ...extra)
 }
 
 function seededWithReflection(anchorWeight = 0.5, anchorId = 'A') {
@@ -145,7 +142,7 @@ describe('A · 零权重变更红线', () => {
     expect(graph.edges.some((edge) => edge.kind === 'calibrate')).toBe(false)
     expect(graph.topologyVersion).toBe(topoBefore)
     expect(graph.events.length).toBe(eventsBefore + 1)
-    expect(graph.events.at(-1)?.type).toBe('node_add')
+    expect(graph.events[graph.events.length - 1]?.type).toBe('node_add')
     expect(node.weightBeforeCalibration).toBeUndefined()
     expect(node.calibratedAt).toBeUndefined()
     // 入参不可被原地改写
@@ -324,7 +321,7 @@ describe('C · 精确回滚', () => {
 
     expect(undo.graph.topologyVersion).toBe(topoAfterConfirm + 1)
     expect(undo.graph.edges.filter((e) => e.kind === 'calibrate')).toHaveLength(0)
-    expect(undo.graph.events.at(-2)?.type).toBe('edge_remove')
+    expect(undo.graph.events[undo.graph.events.length - 2]?.type).toBe('edge_remove')
     const restored = refl(undo.graph, node.id)
     expect(restored.tentative).toBe(true)
     expect(restored.confirmedAt).toBeUndefined()
@@ -707,7 +704,7 @@ describe('F · 事件溯源完整性', () => {
       expect(event.seq).toBe(idx + 1)
       if (idx > 0) expect(event.topologyVersion).toBeGreaterThanOrEqual(events[idx - 1].topologyVersion)
     })
-    expect(events.at(0)?.topologyVersion).toBe(0)
+    expect(events[0]?.topologyVersion).toBe(0)
     expect(undone.graph.topologyVersion).toBe(2)
   })
 
