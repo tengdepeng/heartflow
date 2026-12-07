@@ -1,11 +1,11 @@
 // ============================================================
 // 滋养度 · 入边真实流量回归（架构 §6.1 公式的边级口径）
 // ============================================================
-// 守恒传导只给节点级总量；不能按边权比例拆回，否则高权重空转边会
-// 让 Σw²/Σw 掩盖真实的边流量分布。本文件用独立算式锁定正确口径。
+// 节点级总量不能按边权比例拆回，否则高权重空转边会让 Σw²/Σw 掩盖真实的
+// 边流量分布；传导算法现在逐边输出 edgeFlows，本文件用独立算式锁定正确口径。
 
 import { describe, it, expect } from 'vitest'
-import { nourishment, recentInvestmentDeltas } from '../metrics'
+import { nourishment, recentInvestmentDeltas, tension } from '../metrics'
 import { propagateInvestment } from '../propagation'
 import {
   createEmptyGraph,
@@ -35,6 +35,12 @@ function asp(id: string): AspirationNode {
 
 function link(id: string, from: string, to: string, weight?: number): GraphEdge {
   const edge: GraphEdge = { id, from, to, kind: 'support', createdAt: AT }
+  if (weight !== undefined) edge.weight = weight
+  return edge
+}
+
+function migrated(id: string, from: string, to: string, weight?: number): GraphEdge {
+  const edge: GraphEdge = { id, from, to, kind: 'support_migrated', createdAt: AT }
   if (weight !== undefined) edge.weight = weight
   return edge
 }
@@ -113,5 +119,88 @@ describe('滋养度 · 逐边真实流量', () => {
     // r1 的 1/3 全给 A；r2 的 1/3 对半分给 A/B；r3 的 1/3 全给 B
     expect(nourishment(graph, 'A', undefined, NOW).raw).toBeCloseTo(1 / 3 + 1 / 6, 9)
     expect(nourishment(graph, 'B', undefined, NOW).raw).toBeCloseTo(1 / 6 + 1 / 3, 9)
+  })
+})
+
+// ============================================================
+// 同一上游多条重边 · 截断法失真回归（边级流量根治）
+// ============================================================
+// 截断法删除目标其余入边时，会连同一上游的其它出边一起删掉（它们同样 to=A），
+// 于是每条重边都被当成上游全量投入。下面用独立分流算式锁定正确值。
+describe('滋养度 · 同上游重边不失真', () => {
+  it('w=0.01 / 1 重边：raw≈0.990198 / high（截断法曾得 0.505 / mid）', () => {
+    const graph = makeGraph(
+      [ref('u', 1), asp('A')],
+      [link('e1', 'u', 'A', 0.01), link('e2', 'u', 'A', 1)],
+    )
+    // 独立算式：u 的归一投入按 0.01 : 1 分流，各边再乘自身权重
+    const expected = (0.01 / 1.01) * 0.01 + (1 / 1.01) * 1
+    expect(expected).toBeCloseTo(0.99019801980198, 9)
+    const result = nourishment(graph, 'A', undefined, NOW)
+    expect(result.raw).toBeCloseTo(expected, 9)
+    expect(result.band).toBe('high')
+  })
+
+  it('w=1 / 3 重边：raw=2.5（截断法曾得 2.0），且边流量各自守恒', () => {
+    const graph = makeGraph(
+      [ref('u', 1), asp('A')],
+      [link('e1', 'u', 'A', 1), link('e2', 'u', 'A', 3)],
+    )
+    const expected = (1 / 4) * 1 + (3 / 4) * 3
+    expect(expected).toBe(2.5)
+    const basis = recentInvestmentDeltas(graph, NOW)
+    expect(basis.edgeFlows?.e1).toBeCloseTo(1 / 4, 9)
+    expect(basis.edgeFlows?.e2).toBeCloseTo(3 / 4, 9)
+    expect((basis.edgeFlows?.e1 ?? 0) + (basis.edgeFlows?.e2 ?? 0)).toBeCloseTo(1, 9)
+    expect(nourishment(graph, 'A', undefined, NOW).raw).toBeCloseTo(2.5, 9)
+  })
+
+  it('support + support_migrated 混合重边 w=1 / 3：raw=2.5', () => {
+    const graph = makeGraph(
+      [ref('u', 1), asp('A')],
+      [link('e1', 'u', 'A', 1), migrated('e2', 'u', 'A', 3)],
+    )
+    const expected = (1 / 4) * 1 + (3 / 4) * 3
+    expect(expected).toBe(2.5)
+    const result = nourishment(graph, 'A', undefined, NOW)
+    expect(result.raw).toBeCloseTo(2.5, 9)
+    expect(result.band).toBe('high')
+  })
+
+  it('显式 propagationResult(maxDepth=0) 无边流量：回退口径仍为 2.5', () => {
+    const graph = makeGraph(
+      [ref('u', 1), asp('A')],
+      [link('e1', 'u', 'A', 1), link('e2', 'u', 'A', 3)],
+    )
+    const stopped = propagateInvestment(graph, 'u', 1, { maxDepth: 0 })
+    expect(stopped.deltas.u).toBeCloseTo(1, 9)
+    expect(stopped.edgeFlows).toEqual({})
+    // 回退独立算式：u 的 delta=1 按 1:3 份额分摊后各乘自身权重
+    const expected = (1 / 4) * 1 + (3 / 4) * 3
+    expect(nourishment(graph, 'A', stopped, NOW).raw).toBeCloseTo(expected, 9)
+  })
+
+  it('单入边行为不变：边流量等于注入量，raw = 注入 × 边权', () => {
+    const graph = makeGraph([ref('u', 1), asp('A')], [link('solo', 'u', 'A', 2)])
+    const propagated = propagateInvestment(graph, 'u', 1)
+    expect(propagated.edgeFlows?.solo).toBeCloseTo(1, 9)
+    expect(nourishment(graph, 'A', undefined, NOW).raw).toBeCloseTo(2, 9)
+    expect(nourishment(graph, 'A', propagated, NOW).raw).toBeCloseTo(2, 9)
+  })
+
+  it('撕裂用节点级收到量：重边不改变份额，raw 与单入边对照图一致', () => {
+    const nodes = [ref('u1', 1), ref('u2', 1), asp('A'), asp('B')]
+    const heavy = makeGraph(
+      nodes,
+      [link('h1', 'u1', 'A', 0.01), link('h2', 'u1', 'A', 1), link('s2', 'u2', 'B', 1)],
+    )
+    const control = makeGraph(
+      nodes,
+      [link('s1', 'u1', 'A', 1), link('s2', 'u2', 'B', 1)],
+    )
+    // 两条重边仍把 u1 的全部 0.5 送到 A；不按边权乘，故份额仍为 0.5 / 0.5
+    expect(tension(heavy, NOW).raw).toBeCloseTo(0, 9)
+    expect(tension(heavy, NOW).band).toBe('balanced')
+    expect(tension(heavy, NOW).raw).toBeCloseTo(tension(control, NOW).raw ?? 0, 9)
   })
 })

@@ -26,6 +26,12 @@ export interface PropagationResult {
   injected: number
   /** 实际全网增量（Σdeltas）；正常 DAG 下 ≈ injected */
   totalDistributed: number
+  /**
+   * 每条 support / support_migrated 出边实际承载的流量（key = 边 id）。
+   * 可选：旧契约与手工构造的结果可能没有；传导未经过任何边时为空对象。
+   * 同一节点的多条重边各自记录份额，因此不会被合并成节点级总量。
+   */
+  edgeFlows?: Record<string, number>
 }
 
 /**
@@ -116,6 +122,9 @@ export function propagateInvestment(
   const inflow = new Map<string, number>([[sourceNodeId, amount]])
   const processed = new Set<string>()
   const deltas: Record<string, number> = Object.create(null) as Record<string, number>
+  // 逐边真实流量：Kahn 分流时每条出边的 share 即该边承载的流量；重边各记各的，
+  // 不依赖节点级 delta 反推（后者无法区分同一上游的多条重边）。
+  const edgeFlows: Record<string, number> = Object.create(null) as Record<string, number>
   const ready: string[] = []
   for (const id of reachable) {
     if ((inDegree.get(id) ?? 0) === 0) ready.push(id)
@@ -150,6 +159,7 @@ export function propagateInvestment(
     for (let i = 0; i < outgoing.length; i += 1) {
       const edge = outgoing[i]
       const share = (incoming * norm[i]) / normSum
+      edgeFlows[edge.id] = (edgeFlows[edge.id] ?? 0) + share
       inflow.set(edge.to, (inflow.get(edge.to) ?? 0) + share)
       const remaining = (inDegree.get(edge.to) ?? 0) - 1
       inDegree.set(edge.to, remaining)
@@ -165,5 +175,5 @@ export function propagateInvestment(
 
   let totalDistributed = 0
   for (const value of Object.values(deltas)) totalDistributed += value
-  return { deltas, injected: amount, totalDistributed }
+  return { deltas, injected: amount, totalDistributed, edgeFlows }
 }

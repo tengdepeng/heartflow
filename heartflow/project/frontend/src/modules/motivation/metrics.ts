@@ -158,6 +158,7 @@ export function recentInvestmentDeltas(
   if (refs.length === 0) return empty
 
   const deltas: Record<string, number> = Object.create(null) as Record<string, number>
+  const edgeFlows: Record<string, number> = Object.create(null) as Record<string, number>
   const amountOf = (ref: ActionRefNode): number => {
     const amount = ref.ref.amount
     return Number.isFinite(amount) && amount > 0 ? amount : 1
@@ -172,9 +173,13 @@ export function recentInvestmentDeltas(
     for (const [id, delta] of Object.entries(result.deltas)) {
       deltas[id] = (deltas[id] ?? 0) + delta
     }
+    // 边级流量与 deltas 同步按边 id 累加：多条行动引用经同一条边时份额叠加。
+    for (const [id, flow] of Object.entries(result.edgeFlows ?? {})) {
+      edgeFlows[id] = (edgeFlows[id] ?? 0) + flow
+    }
     totalDistributed += result.totalDistributed
   }
-  return { deltas, injected: 1, totalDistributed }
+  return { deltas, injected: 1, totalDistributed, edgeFlows }
 }
 
 /** 某节点实际收到的投入：中间节点先截断其出边，使其成为传导终点 */
@@ -186,71 +191,6 @@ function receivedInvestment(graph: MotivationGraphData, nodeId: string, now: Dat
     edges: graph.edges.filter((edge) => edge.from !== nodeId),
   }
   return recentInvestmentDeltas(truncated, now).deltas[nodeId] ?? 0
-}
-
-/**
- * 逐 support 入边的真实流量：在「只保留当前入边」的截断图上重跑近期守恒传导。
- *
- * 守恒传导按节点出边权重分摊、入边先求和，因此删掉目标的其它入边不会改变
- * 当前入边来源子图的分摊行为；目标此时只有一条入边且自身为汇点，其 delta
- * 即为经该边流入的量。单入边时截断图与原图等价，流量口径保持不变。
- */
-function inboundEdgeFlows(
-  graph: MotivationGraphData,
-  nodeId: string,
-  inbound: GraphEdge[],
-  now: Date,
-): number[] {
-  if (inbound.length === 0) return []
-  if (inbound.length === 1) {
-    return [receivedInvestment(graph, nodeId, now)]
-  }
-  return inbound.map((edge) => {
-    const truncated: MotivationGraphData = {
-      ...graph,
-      edges: graph.edges.filter(
-        (candidate) =>
-          candidate === edge ||
-          ((!isSupportEdge(candidate) || candidate.to !== nodeId) && candidate.from !== nodeId),
-      ),
-    }
-    return recentInvestmentDeltas(truncated, now).deltas[nodeId] ?? 0
-  })
-}
-
-/**
- * Σ(inbound delta × edge weight)：先把节点级总流入按逐边真实流量分摊，再乘边权。
- * 不能直接用上游节点 delta 乘边权，因为上游 delta 是其收到的总量而非本边流量。
- * 单入边时分摊比例为 1，退化为 received × weight。
- */
-function weightedInboundFlow(
-  graph: MotivationGraphData,
-  nodeId: string,
-  inbound: GraphEdge[],
-  received: number,
-  now: Date,
-): number {
-  if (!(received > 0) || inbound.length === 0) return 0
-  const flows = inboundEdgeFlows(graph, nodeId, inbound, now)
-  let flowTotal = 0
-  for (const flow of flows) flowTotal += flow
-  if (flowTotal > 0) {
-    let weighted = 0
-    for (let i = 0; i < inbound.length; i += 1) {
-      weighted += received * (flows[i] / flowTotal) * effectiveWeight(inbound[i])
-    }
-    return weighted
-  }
-  // 图内无可复现的近期流量（例如显式结果来自另一时点/另一图谱）：沿用按边权分摊口径
-  let totalWeight = 0
-  for (const edge of inbound) totalWeight += effectiveWeight(edge)
-  if (!(totalWeight > 0)) return 0
-  let weighted = 0
-  for (const edge of inbound) {
-    const weight = effectiveWeight(edge)
-    weighted += received * (weight / totalWeight) * weight
-  }
-  return weighted
 }
 
 /**
@@ -275,13 +215,16 @@ function upstreamEdgeFlow(
 }
 
 /**
- * 滋养度：Σ(inbound delta × edge weight) × (1 − conflictPenalty × 未解决冲突数)。
+ * 滋养度：Σ(入边真实流量 × edge weight) × (1 − conflictPenalty × 未解决冲突数)。
  * 惩罚系数上限 0.6，避免持续低分；冲突边按两端计数，因此互拉的两个志向各自受损。
  *
- * 未传 propagationResult 时，以近 30 天行动引用为源自行调用守恒传导（总量=1），
- * 入边 delta 取逐边截断传导得到的真实流量。
- * 传入 propagationResult 时，其节点级 delta 作为总流入与分母口径；入边之间的
- * 流量分布仍由图内近期传导按同一口径给出并按总流入归一，不重复计数。
+ * 流量口径：传导算法在 Kahn 分流时逐边记录 edgeFlows；同一上游的多条重边各自
+ * 记录份额，不再用节点级 delta 按边权比例拆回（会在重边场景产生 Σw²/Σw 偏差），
+ * 也不再靠截断图近似（同一上游的其它出边会被误删）。
+ *
+ * 未传 propagationResult 时，以近 30 天行动引用为源自行调用守恒传导（总量=1）。
+ * 显式传入的结果若没有 edgeFlows（旧契约 / 手工构造 / maxDepth=0 未经过任何边），
+ * 回退到按上游节点 delta 与其全部 support 出边份额分摊的口径；单入边时份额为 1。
  * raw 为原始加权投入；band 以 raw / 注入总量 分档。
  */
 export function nourishment(
@@ -297,26 +240,33 @@ export function nourishment(
 
   let deltas: Record<string, number>
   let injected: number
+  let edgeFlows: Record<string, number> | undefined
   if (propagationResult != null) {
     deltas = propagationResult.deltas
     injected = Math.max(propagationResult.injected, propagationResult.totalDistributed, 0)
+    edgeFlows = propagationResult.edgeFlows
   } else {
     const result = recentInvestmentDeltas(graph, now)
     deltas = result.deltas
     injected = result.injected
+    edgeFlows = result.edgeFlows
   }
 
   const inbound = graph.edges.filter((edge) => isSupportEdge(edge) && edge.to === nodeId)
+  const flowByEdgeId = edgeFlows ?? {}
+  const flows = inbound.map((edge) => flowByEdgeId[edge.id] ?? 0)
   let weightedInflow = 0
-  let received = deltas[nodeId] ?? 0
-  if (propagationResult == null && !(received > 0)) {
-    // 中间节点不会成为传导终点：截断其出边再算一次，得到真实流入量
-    received = receivedInvestment(graph, nodeId, now)
-  }
-  if (received > 0) {
-    weightedInflow = weightedInboundFlow(graph, nodeId, inbound, received, now)
+  if (flows.some((flow) => flow > 0)) {
+    // 边级真实流量：直接按「该边流量 × 该边权重」聚合。
+    // 每条边的份额在分流时已逐边记录，重边 / 多路径汇聚 / 深度边界均无需近似。
+    for (let i = 0; i < inbound.length; i += 1) {
+      weightedInflow += flows[i] * effectiveWeight(inbound[i])
+    }
   } else {
-    // 传导停在入边上游节点：按上游节点的出边份额分摊后再乘边权
+    // 回退：结果携带的 edgeFlows 缺失，或本节点入边没有任何流量
+    // （旧契约 / 手工构造 / 显式 maxDepth=0 传导根本未经过这些边）。
+    // 沿用上游节点 delta 按全部 support 出边份额分摊到当前入边的口径：
+    // QA 已验证 maxDepth=0 场景正确；单入边时份额为 1，行为保持不变。
     for (const edge of inbound) {
       weightedInflow += upstreamEdgeFlow(edge, graph, deltas) * effectiveWeight(edge)
     }
