@@ -366,6 +366,26 @@ describe('B · meditation 对抗面', () => {
     }
   })
 
+  it('B2b 伪合法日键边界视为不限：单侧/双侧伪合法均不误伤正常会话，另一侧边界仍生效', () => {
+    storage.setKV(SESSION_KEY, [session('m-bound', '2026-02-19', 9)])
+    const adapter = createMeditationAdapter(() => NOW)
+
+    // 起始伪合法：旧实现会把 '2026-02-99' 当字典序边界且 start > end，整窗返回空。
+    expect(adapter.collect('2026-02-99', '2026-02-20').map((u) => u.recordId)).toEqual([
+      'meditation:m-bound',
+    ])
+    // 上界伪合法：视为不限，正常命中。
+    expect(adapter.collect('2026-02-18', '2026-02-99').map((u) => u.recordId)).toEqual([
+      'meditation:m-bound',
+    ])
+    // 双侧伪合法：整窗不限，仍命中。
+    expect(adapter.collect('2026-02-99', '2026-13-99').map((u) => u.recordId)).toEqual([
+      'meditation:m-bound',
+    ])
+    // 另一侧合法边界仍生效：上界 02-18 早于会话 02-19，不应命中。
+    expect(adapter.collect('2026-02-99', '2026-02-18')).toEqual([])
+  })
+
   const DURATION_CASES: Array<[unknown, boolean]> = [
     [Number.NaN, false],
     [Number.POSITIVE_INFINITY, false],

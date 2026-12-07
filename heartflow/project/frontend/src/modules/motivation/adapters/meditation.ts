@@ -64,10 +64,21 @@ function occurredAtOf(session: MeditationSession, dateKey: string): string {
   return dateKey
 }
 
-/** 与 habit / exercise 一致地支持本地日键、ISO 与 'today' / 'now' 相对写法。 */
-function normalizeBound(value: string, clock: () => Date): string {
+/**
+ * 与 habit / exercise 一致地支持本地日键、ISO 与 'today' / 'now' 相对写法。
+ * 伪合法日键（如 '2026-02-99'，Date 会自动进位）经 getLocalDateKey 反查识别后
+ * 按「不限」处理，与 reading.ts::boundMs 及本文件 dayKeyOf 的容错口径对齐。
+ * 判窗是日键字典序比较，故「不限」用穷尽合法键区间的哨兵表达（合法键年 [1,9999]）。
+ */
+function normalizeBound(value: string, isStart: boolean, clock: () => Date): string {
   if (value === 'now' || value === 'today') return getLocalDateKey(clock())
-  if (DATE_KEY_RE.test(value)) return value
+  if (DATE_KEY_RE.test(value)) {
+    const year = Number(value.slice(0, 4))
+    const month = Number(value.slice(5, 7))
+    const day = Number(value.slice(8, 10))
+    const key = getLocalDateKey(new Date(year, month - 1, day, 12, 0, 0, 0))
+    return key === value ? value : isStart ? '0000-00-00' : '9999-99-99'
+  }
   return getLocalDateKey(new Date(value))
 }
 
@@ -78,8 +89,8 @@ export function createMeditationAdapter(now: () => Date = () => new Date()): Act
     source: 'cognition.meditation',
 
     collect(since: string, until: string): ActionUnit[] {
-      const start = normalizeBound(since, clock)
-      const end = normalizeBound(until, clock)
+      const start = normalizeBound(since, true, clock)
+      const end = normalizeBound(until, false, clock)
       if (start === '' || end === '' || start > end) return []
 
       const units: ActionUnit[] = []
