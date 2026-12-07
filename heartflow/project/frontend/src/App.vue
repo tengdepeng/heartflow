@@ -1,6 +1,6 @@
 <template>
   <UnlockGate v-if="showUnlock" />
-  <div v-else-if="!isAuraWindow && !isDesktopWidgetWindow && !isARBubbleWindow" class="app-shell" :class="{
+  <div v-else-if="!isAuraWindow && !isDesktopWidgetWindow && !isARBubbleWindow && !isDesktopCompanionWindow" class="app-shell" :class="{
         'sidebar-collapsed': appearance === 'hidden',
         'sidebar-rail': appearance === 'rail',
         'rail-flyout': sidebarCollapseMode === 'rail-flyout',
@@ -293,6 +293,9 @@
   <!-- 系统桌面小组件窗内容：desktop-widget 透明窗（Tauri）下仅渲染此视图 -->
   <DesktopWidgetView v-if="isDesktopWidgetWindow" />
 
+  <!-- 幕僚球独立置顶窗：desktop-companion 透明窗下仅渲染她本人 -->
+  <DesktopCompanionWindowView v-if="isDesktopCompanionWindow" />
+
   <!-- R5: AR 悬浮标注球 — ar-bubble 透明 80x80 窗下仅渲染小球（不加载完整 SPA 壳） -->
   <div v-if="isARBubbleWindow" class="ar-bubble-overlay">
     <div class="ar-bubble-core"></div>
@@ -366,7 +369,9 @@ import BreathingLayer from './modules/breathing/BreathingLayer.vue'
 import AuraLayer from './modules/aura/AuraLayer.vue'
 import { useAura } from './modules/aura/auraLayer'
 const DesktopWidgetView = defineAsyncComponent(() => import('./views/DesktopWidgetView.vue'))
+const DesktopCompanionWindowView = defineAsyncComponent(() => import('./views/DesktopCompanionWindowView.vue'))
 import { useDesktopWidget } from './modules/desktop-widget'
+import { useDesktopCompanionWindow } from './modules/desktop-companion/window'
 import { startWidgetSnapshotSync } from './modules/desktop-widget/sync'
 import ToastContainer from './components/ToastContainer.vue'
 import PendingActionsTray from './components/PendingActionsTray.vue'
@@ -429,6 +434,9 @@ const { isAuraWindow } = useAura()
 // 系统桌面小组件窗识别：命中时主壳隐藏，仅渲染 DesktopWidgetView
 const { isDesktopWidgetWindow, detectDesktopWidgetWindow } = useDesktopWidget()
 void detectDesktopWidgetWindow()
+// 幕僚球独立窗识别：命中时主壳隐藏，仅渲染 DesktopCompanionWindowView
+const { isDesktopCompanionWindow, detectDesktopCompanionWindow, showDesktopCompanion, hideDesktopCompanion } = useDesktopCompanionWindow()
+void detectDesktopCompanionWindow()
 
 // R5: AR 悬浮标注球窗识别 — label === 'ar-bubble' 时只渲染小球（和 aura/desktop-widget 同架构）
 const isARBubbleWindow = ref(false)
@@ -629,7 +637,12 @@ watch(androidStatusBarHidden, (hidden) => { void applyAndroidStatusBar(hidden) }
 // 幕僚悬浮球：偏好变更即时下发原生（开且已授权才启服务，关即停）；首屏 onMounted 重放。
 // 用户从系统授权页返回时也会重放，保证「授权后无需再切一次开关」。
 // 非安卓由 applyAdvisorFloat 内部直接返回 null，桌面/Web 零副作用。
-watch(advisorFloatOn, (on) => { void applyAdvisorFloat(on) })
+watch(advisorFloatOn, (on) => {
+  void applyAdvisorFloat(on) // Android 原生悬浮球
+  // 桌面独立窗：辅助窗内部不再重复唤起，避免自触发
+  if (isDesktopWidgetWindow.value || isDesktopCompanionWindow.value) return
+  void (on ? showDesktopCompanion() : hideDesktopCompanion())
+})
 
 // 沉浸首次提示：第一次进入沉浸（含「启动即沉浸」初始态）时，给一次信息性 toast 告知如何唤出导航。
 // - 排除常驻沉浸（immersiveTimer）：那是用户主动进的专注模式，无需提示。
@@ -986,6 +999,11 @@ onMounted(() => {
 
   // 幕僚悬浮球偏好重放：冷启动 / 用户从系统授权页返回后，按 KV 决定是否启服务。
   void applyAdvisorFloat(advisorFloatOn.value)
+
+  // 桌面幕僚球独立窗偏好重放（辅助窗内部不重放）
+  if (!isDesktopWidgetWindow.value && !isDesktopCompanionWindow.value) {
+    void (advisorFloatOn.value ? showDesktopCompanion() : hideDesktopCompanion())
+  }
 
   // 超级自定义 · 统一房间壳层外观初始化（内容内边距写入 :root，全局即时生效）
   applyRoomShellAppearance()

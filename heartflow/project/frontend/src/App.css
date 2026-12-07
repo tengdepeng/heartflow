@@ -893,6 +893,14 @@
   overflow: hidden;
 }
 
+/* 幕僚球独立置顶窗：透出桌面，禁滚动条；窗口刻意贴近立绘本体 */
+:global(html.desktop-companion-window),
+:global(html.desktop-companion-window body) {
+  background: transparent !important;
+  overflow: hidden;
+  margin: 0;
+}
+
 /* R5: AR 悬浮标注球窗 —— 去实底 + 绝对定位让小球居中（80x80 窗） */
 :global(html.ar-bubble-window),
 :global(html.ar-bubble-window body) {

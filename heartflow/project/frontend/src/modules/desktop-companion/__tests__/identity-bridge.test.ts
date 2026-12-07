@@ -18,7 +18,7 @@ vi.mock('../../../engine/storage', () => ({
   storageVersion: { value: 0 },
 }))
 
-import { COMPANION_ID, readCare, writeCare } from '../identity-bridge'
+import { COMPANION_ID, readCare, readAffinity, writeCare } from '../identity-bridge'
 import type { AdvisorProfile } from '../../../types/advisor'
 
 function profile(overrides: Partial<AdvisorProfile> = {}): AdvisorProfile {
@@ -61,6 +61,11 @@ describe('desktop-companion identity-bridge', () => {
     expect(readCare()?.name).toBe('晓满')
     expect(mockGetKV).not.toHaveBeenCalled()
     expect(mockSetAdvisors).not.toHaveBeenCalled()
+  })
+
+  it('readAffinity 读同一份好感与互动次数', () => {
+    mockGetAdvisors.mockReturnValue([profile({ affinity: 37, totalInteractions: 12 })])
+    expect(readAffinity()).toEqual({ affinity: 37, interactions: 12 })
   })
 
   it('写回只同步称呼，不覆盖 carrier（形态真源唯一）', () => {

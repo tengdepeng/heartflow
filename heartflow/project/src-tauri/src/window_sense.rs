@@ -157,7 +157,7 @@ pub fn cmd_list_dropped_files(paths: Vec<String>) -> Result<String, String> {
 // ============================================================
 
 /// 辅助窗口 label 集合（close → hide 保活）
-const AUX_WINDOW_LABELS: [&str; 3] = ["aura", "ar-bubble", "desktop-widget"];
+const AUX_WINDOW_LABELS: [&str; 4] = ["aura", "ar-bubble", "desktop-widget", "desktop-companion"];
 
 /// on_window_event 统一处理入口（lib.rs builder.on_window_event 调此函数）
 ///

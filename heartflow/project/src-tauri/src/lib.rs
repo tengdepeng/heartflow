@@ -153,6 +153,138 @@ fn is_desktop_widget_visible(app: tauri::AppHandle) -> bool {
         .unwrap_or(false)
 }
 
+// ============================================================
+// 幕僚球独立置顶窗（桌面宠物 = 悬浮球 = App 内幕僚球，同一颗）
+// 透明无边框置顶、skip_taskbar；全屏应用在前台时自动隐身，退出全屏自动回来。
+// 窗口尺寸刻意贴近立绘本体：透明留边最小，非角色区域即为桌面点击穿透区。
+// ============================================================
+
+const DESKTOP_COMPANION_LABEL: &str = "desktop-companion";
+static COMPANION_ENABLED: AtomicBool = AtomicBool::new(false);
+static COMPANION_WATCH_STARTED: AtomicBool = AtomicBool::new(false);
+
+/// 前台窗口是否铺满当前显示器（全屏游戏/视频）。仅 Windows 有可靠系统 API。
+#[cfg(target_os = "windows")]
+fn system_foreground_is_fullscreen() -> bool {
+    use windows_sys::Win32::Foundation::RECT;
+    use windows_sys::Win32::Graphics::Gdi::{
+        GetMonitorInfoW, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTONEAREST,
+    };
+    use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowRect};
+
+    unsafe {
+        let hwnd = GetForegroundWindow();
+        if hwnd.is_null() { return false; }
+        let mut wr = RECT::default();
+        if GetWindowRect(hwnd, &mut wr) == 0 { return false; }
+        let monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+        if monitor.is_null() { return false; }
+        let mut mi = MONITORINFO {
+            cbSize: std::mem::size_of::<MONITORINFO>() as u32,
+            ..Default::default()
+        };
+        if GetMonitorInfoW(monitor, &mut mi) == 0 { return false; }
+        let tol = 8;
+        (wr.left - mi.rcMonitor.left).abs() <= tol
+            && (wr.top - mi.rcMonitor.top).abs() <= tol
+            && (wr.right - mi.rcMonitor.right).abs() <= tol
+            && (wr.bottom - mi.rcMonitor.bottom).abs() <= tol
+    }
+}
+
+#[cfg(not(target_os = "windows"))]
+fn system_foreground_is_fullscreen() -> bool { false }
+
+fn start_companion_watch(app: &tauri::AppHandle) {
+    if COMPANION_WATCH_STARTED.swap(true, Ordering::Relaxed) { return; }
+    let app = app.clone();
+    std::thread::Builder::new()
+        .name("hf-companion-fullscreen-watch".into())
+        .spawn(move || loop {
+            std::thread::sleep(std::time::Duration::from_secs(2));
+            if !COMPANION_ENABLED.load(Ordering::Relaxed) { continue; }
+            let Some(w) = app.get_webview_window(DESKTOP_COMPANION_LABEL) else { continue };
+            let full = system_foreground_is_fullscreen();
+            let visible = w.is_visible().unwrap_or(false);
+            if full && visible {
+                let _ = w.hide();
+            } else if !full && !visible {
+                let _ = w.show();
+            }
+        })
+        .ok();
+}
+
+#[cfg(desktop)]
+fn show_desktop_companion_impl(app: &tauri::AppHandle) -> Result<(), String> {
+    if app.get_webview_window(DESKTOP_COMPANION_LABEL).is_none() {
+        tauri::WebviewWindowBuilder::new(
+            app,
+            DESKTOP_COMPANION_LABEL,
+            tauri::WebviewUrl::App("index.html".into()),
+        )
+        .title("心流 · 幕僚球")
+        .transparent(true)
+        .always_on_top(true)
+        .decorations(false)
+        .skip_taskbar(true)
+        .resizable(false)
+        .inner_size(180.0, 270.0)
+        .build()
+        .map_err(|e| e.to_string())?;
+    }
+    if let Some(w) = app.get_webview_window(DESKTOP_COMPANION_LABEL) {
+        w.show().map_err(|e| e.to_string())?;
+    }
+    COMPANION_ENABLED.store(true, Ordering::Relaxed);
+    start_companion_watch(app);
+    Ok(())
+}
+
+#[cfg(not(desktop))]
+fn show_desktop_companion_impl(_app: &tauri::AppHandle) -> Result<(), String> {
+    Err("当前平台不支持桌面宠物窗".into())
+}
+
+#[tauri::command]
+async fn show_desktop_companion(app: tauri::AppHandle) -> Result<(), String> {
+    show_desktop_companion_impl(&app)
+}
+
+#[tauri::command]
+fn hide_desktop_companion(app: tauri::AppHandle) -> Result<(), String> {
+    COMPANION_ENABLED.store(false, Ordering::Relaxed);
+    if let Some(w) = app.get_webview_window(DESKTOP_COMPANION_LABEL) {
+        w.hide().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn toggle_desktop_companion(app: tauri::AppHandle) -> Result<bool, String> {
+    if COMPANION_ENABLED.load(Ordering::Relaxed) {
+        hide_desktop_companion(app)?;
+        Ok(false)
+    } else {
+        show_desktop_companion_impl(&app)?;
+        Ok(true)
+    }
+}
+
+/// 可选：整窗鼠标穿透（用户主动开启时才调用）。默认关，角色本体始终可点。
+#[tauri::command]
+fn set_companion_cursor_passthrough(app: tauri::AppHandle, passthrough: bool) -> Result<(), String> {
+    #[cfg(desktop)]
+    {
+        if let Some(w) = app.get_webview_window(DESKTOP_COMPANION_LABEL) {
+            w.set_ignore_cursor_events(passthrough).map_err(|e| e.to_string())?;
+        }
+    }
+    #[cfg(not(desktop))]
+    let _ = (app, passthrough);
+    Ok(())
+}
+
 /// 系统小组件数据桥：前端把小组件快照（一言/心锚/专注状态等）写入
 /// app_data_dir/widget_data.json。Android 桌面小组件（AppWidgetProvider）
 /// 读取同路径渲染；桌面端写入无害（供后续系统级扩展复用）。
@@ -787,6 +919,10 @@ pub fn run() {
             hide_desktop_widget,
             toggle_desktop_widget,
             is_desktop_widget_visible,
+            show_desktop_companion,
+            hide_desktop_companion,
+            toggle_desktop_companion,
+            set_companion_cursor_passthrough,
             sync_widget_data,
             enum_system_apps,
             cmd_load_storage,

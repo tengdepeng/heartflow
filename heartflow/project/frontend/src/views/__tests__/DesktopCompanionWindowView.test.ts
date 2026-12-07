@@ -1,0 +1,45 @@
+// 幕僚球独立置顶窗：只渲染她本人 + 可隐藏；不加载 SPA 壳
+import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { createPinia, setActivePinia } from 'pinia'
+
+const { mockHide } = vi.hoisted(() => ({ mockHide: vi.fn() }))
+
+vi.mock('../../engine/storage', () => ({
+  storage: {
+    getKV: <T>(_k: string, def: T): T => def,
+    setKV: vi.fn(),
+  },
+  storageVersion: { value: 0 },
+}))
+
+vi.mock('../../stores/advisor', () => ({
+  useAdvisorStore: () => ({ onTap: vi.fn() }),
+}))
+
+vi.mock('../../modules/desktop-companion/window', () => ({
+  hideDesktopCompanion: mockHide,
+}))
+
+import DesktopCompanionWindowView from '../DesktopCompanionWindowView.vue'
+import { useDesktopCompanion } from '../../modules/desktop-companion'
+
+describe('DesktopCompanionWindowView', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    mockHide.mockClear()
+    useDesktopCompanion().reloadCompanionState()
+  })
+
+  it('渲染幕僚球立绘，不渲染房间壳层', () => {
+    const w = mount(DesktopCompanionWindowView)
+    expect(w.find('.cs-img').attributes('src')).toBe('/companion/linxiaoman.png')
+    expect(w.find('.app-shell').exists()).toBe(false)
+  })
+
+  it('关闭按钮调用原生隐藏', async () => {
+    const w = mount(DesktopCompanionWindowView)
+    await w.find('.dcw-close').trigger('click')
+    expect(mockHide).toHaveBeenCalledTimes(1)
+  })
+})
