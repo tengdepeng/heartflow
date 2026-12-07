@@ -189,10 +189,99 @@ function receivedInvestment(graph: MotivationGraphData, nodeId: string, now: Dat
 }
 
 /**
+ * 逐 support 入边的真实流量：在「只保留当前入边」的截断图上重跑近期守恒传导。
+ *
+ * 守恒传导按节点出边权重分摊、入边先求和，因此删掉目标的其它入边不会改变
+ * 当前入边来源子图的分摊行为；目标此时只有一条入边且自身为汇点，其 delta
+ * 即为经该边流入的量。单入边时截断图与原图等价，流量口径保持不变。
+ */
+function inboundEdgeFlows(
+  graph: MotivationGraphData,
+  nodeId: string,
+  inbound: GraphEdge[],
+  now: Date,
+): number[] {
+  if (inbound.length === 0) return []
+  if (inbound.length === 1) {
+    return [receivedInvestment(graph, nodeId, now)]
+  }
+  return inbound.map((edge) => {
+    const truncated: MotivationGraphData = {
+      ...graph,
+      edges: graph.edges.filter(
+        (candidate) =>
+          candidate === edge ||
+          ((!isSupportEdge(candidate) || candidate.to !== nodeId) && candidate.from !== nodeId),
+      ),
+    }
+    return recentInvestmentDeltas(truncated, now).deltas[nodeId] ?? 0
+  })
+}
+
+/**
+ * Σ(inbound delta × edge weight)：先把节点级总流入按逐边真实流量分摊，再乘边权。
+ * 不能直接用上游节点 delta 乘边权，因为上游 delta 是其收到的总量而非本边流量。
+ * 单入边时分摊比例为 1，退化为 received × weight。
+ */
+function weightedInboundFlow(
+  graph: MotivationGraphData,
+  nodeId: string,
+  inbound: GraphEdge[],
+  received: number,
+  now: Date,
+): number {
+  if (!(received > 0) || inbound.length === 0) return 0
+  const flows = inboundEdgeFlows(graph, nodeId, inbound, now)
+  let flowTotal = 0
+  for (const flow of flows) flowTotal += flow
+  if (flowTotal > 0) {
+    let weighted = 0
+    for (let i = 0; i < inbound.length; i += 1) {
+      weighted += received * (flows[i] / flowTotal) * effectiveWeight(inbound[i])
+    }
+    return weighted
+  }
+  // 图内无可复现的近期流量（例如显式结果来自另一时点/另一图谱）：沿用按边权分摊口径
+  let totalWeight = 0
+  for (const edge of inbound) totalWeight += effectiveWeight(edge)
+  if (!(totalWeight > 0)) return 0
+  let weighted = 0
+  for (const edge of inbound) {
+    const weight = effectiveWeight(edge)
+    weighted += received * (weight / totalWeight) * weight
+  }
+  return weighted
+}
+
+/**
+ * 传导停在入边上游节点时（如显式传入 maxDepth=0 的结果），上游 delta 是节点级总量，
+ * 需按该节点全部 support 出边的权重份额分摊到当前入边，避免每条出边重复计同一个总量。
+ */
+function upstreamEdgeFlow(
+  edge: GraphEdge,
+  graph: MotivationGraphData,
+  deltas: Record<string, number>,
+): number {
+  const delta = deltas[edge.from] ?? 0
+  if (!(delta > 0)) return 0
+  const outgoing = graph.edges.filter(
+    (candidate) => isSupportEdge(candidate) && candidate.from === edge.from,
+  )
+  if (outgoing.length <= 1) return delta
+  let totalWeight = 0
+  for (const candidate of outgoing) totalWeight += effectiveWeight(candidate)
+  if (!(totalWeight > 0)) return 0
+  return delta * (effectiveWeight(edge) / totalWeight)
+}
+
+/**
  * 滋养度：Σ(inbound delta × edge weight) × (1 − conflictPenalty × 未解决冲突数)。
  * 惩罚系数上限 0.6，避免持续低分；冲突边按两端计数，因此互拉的两个志向各自受损。
  *
- * 未传 propagationResult 时，以近 30 天行动引用为源自行调用守恒传导（总量=1）。
+ * 未传 propagationResult 时，以近 30 天行动引用为源自行调用守恒传导（总量=1），
+ * 入边 delta 取逐边截断传导得到的真实流量。
+ * 传入 propagationResult 时，其节点级 delta 作为总流入与分母口径；入边之间的
+ * 流量分布仍由图内近期传导按同一口径给出并按总流入归一，不重复计数。
  * raw 为原始加权投入；band 以 raw / 注入总量 分档。
  */
 export function nourishment(
@@ -222,27 +311,14 @@ export function nourishment(
   let received = deltas[nodeId] ?? 0
   if (propagationResult == null && !(received > 0)) {
     // 中间节点不会成为传导终点：截断其出边再算一次，得到真实流入量
-    const truncated: MotivationGraphData = {
-      ...graph,
-      edges: graph.edges.filter((edge) => edge.from !== nodeId),
-    }
-    received = recentInvestmentDeltas(truncated, now).deltas[nodeId] ?? 0
+    received = receivedInvestment(graph, nodeId, now)
   }
   if (received > 0) {
-    // 守恒传导把投入落在终点：按入边权重份额拆回每条入边，再按公式乘边权
-    let totalWeight = 0
-    for (const edge of inbound) totalWeight += effectiveWeight(edge)
-    if (totalWeight > 0) {
-      for (const edge of inbound) {
-        const weight = effectiveWeight(edge)
-        weightedInflow += received * (weight / totalWeight) * weight
-      }
-    }
+    weightedInflow = weightedInboundFlow(graph, nodeId, inbound, received, now)
   } else {
-    // 传入的传导结果若停在入边上游节点（如 maxDepth=0），直接取上游 delta
+    // 传导停在入边上游节点：按上游节点的出边份额分摊后再乘边权
     for (const edge of inbound) {
-      const delta = deltas[edge.from] ?? 0
-      if (delta > 0) weightedInflow += delta * effectiveWeight(edge)
+      weightedInflow += upstreamEdgeFlow(edge, graph, deltas) * effectiveWeight(edge)
     }
   }
 
