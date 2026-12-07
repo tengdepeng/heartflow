@@ -127,6 +127,18 @@ export interface ReflectionNode extends GraphNodeBase {
   confirmedAt?: string
   /** 丢弃：文本保留，不生成校准边 */
   dismissed?: boolean
+  /**
+   * 本次反思相对锚点的倾向：toward = 更靠近，away = 更远离。
+   * ⚠️ 由写入方（UI）显式给出；系统不替用户判方向（R3）。
+   * 未传视为无方向，不计入高频冲突提示（宁可漏报不误报）。
+   */
+  lean?: 'toward' | 'away'
+  /** 确认校准时锁存的变更前权重，供撤销精确回滚（规避浮点加减不可逆） */
+  weightBeforeCalibration?: number
+  /** 校准完成标记（确认后写入），与 edge_add 一起构成可追溯的事件链 */
+  calibratedAt?: string
+  /** 丢弃时附带的用户备注；文本保留，不生成校准边 */
+  note?: string
 }
 
 /** 取舍记录：带着冲突做选择（R12），附着在冲突边上 */
