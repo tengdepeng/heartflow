@@ -13,6 +13,9 @@
 //    按项目铁律（见 modules/goal/goal-compare.ts:11）不新增 barrel 导出，
 //    消费方一律深路径导入，避免触发全仓 vi.mock 的 `No "xxx" export` 报错。
 
+// 仅类型导入（编译期擦除，零运行时依赖）：迁移桥接保留旧 Goal 状态用。
+import type { GoalStatus } from '../goal/types'
+
 // ------------------------------------------------------------
 // 节点白名单（写入 API 校验，防图谱能力过载 R14）
 // ------------------------------------------------------------
@@ -92,6 +95,11 @@ export interface GoalNode extends GraphNodeBase {
   kind: 'goal'
   /** 桥接既有 Goal（只读引用，不复制正文）；undefined = 图谱内独立目标 */
   sourceGoalId?: string
+  /**
+   * 迁移桥接历史：保留原 Goal 的状态，仅 dormant 时写入，不复制正文。
+   * 图谱内状态独立计算；band 属于 aspiration，故不在此引入 band 字段。
+   */
+  migratedFromStatus?: GoalStatus
 }
 
 /** 行动引用：引用不复制，源记录删除时降级为 stale 不崩（R6） */
