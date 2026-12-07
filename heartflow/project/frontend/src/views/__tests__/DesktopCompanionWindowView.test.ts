@@ -3,7 +3,10 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 
-const { mockHide } = vi.hoisted(() => ({ mockHide: vi.fn() }))
+const { mockHide, mockSetAdvisorFloatOn } = vi.hoisted(() => ({
+  mockHide: vi.fn(),
+  mockSetAdvisorFloatOn: vi.fn(),
+}))
 
 vi.mock('../../engine/storage', () => ({
   storage: {
@@ -21,6 +24,10 @@ vi.mock('../../modules/desktop-companion/window', () => ({
   hideDesktopCompanion: mockHide,
 }))
 
+vi.mock('../../modules/customization/useAppearance', () => ({
+  useAppearance: () => ({ setAdvisorFloatOn: mockSetAdvisorFloatOn }),
+}))
+
 import DesktopCompanionWindowView from '../DesktopCompanionWindowView.vue'
 import { useDesktopCompanion } from '../../modules/desktop-companion'
 
@@ -28,6 +35,7 @@ describe('DesktopCompanionWindowView', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     mockHide.mockClear()
+    mockSetAdvisorFloatOn.mockClear()
     useDesktopCompanion().reloadCompanionState()
   })
 
@@ -40,9 +48,10 @@ describe('DesktopCompanionWindowView', () => {
     expect(w.find('.cs-root').attributes('role')).toBeUndefined()
   })
 
-  it('关闭按钮调用原生隐藏', async () => {
+  it('关闭按钮回写总闸并隐藏原生窗（冷启动不复活）', async () => {
     const w = mount(DesktopCompanionWindowView)
     await w.find('.dcw-close').trigger('click')
+    expect(mockSetAdvisorFloatOn).toHaveBeenCalledWith(false)
     expect(mockHide).toHaveBeenCalledTimes(1)
   })
 })

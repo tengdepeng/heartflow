@@ -229,7 +229,8 @@ fn show_desktop_companion_impl(app: &tauri::AppHandle) -> Result<(), String> {
         .decorations(false)
         .skip_taskbar(true)
         .resizable(false)
-        .inner_size(180.0, 270.0)
+        // 顶部留出对话气泡空间（气泡向立绘上方弹出），避免被窗口裁掉
+        .inner_size(180.0, 340.0)
         .build()
         .map_err(|e| e.to_string())?;
     }

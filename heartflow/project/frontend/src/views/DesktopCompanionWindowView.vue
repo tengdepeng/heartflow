@@ -9,7 +9,7 @@
       :line="`${name}，我在呢。`"
       @tap="onTap"
     />
-    <button class="dcw-close" data-tauri-drag-region="false" title="隐藏幕僚球" aria-label="隐藏幕僚球" @click="hideDesktopCompanion">✕</button>
+    <button class="dcw-close" data-tauri-drag-region="false" title="关闭幕僚球（双端总闸一并关闭）" aria-label="关闭幕僚球" @click="onClose">✕</button>
   </div>
 </template>
 
@@ -20,10 +20,17 @@ import { useDesktopCompanion } from '../modules/desktop-companion'
 import { moodFromCare } from '../components/companion/companion-moods'
 import { useAdvisorStore } from '../stores/advisor'
 import { hideDesktopCompanion } from '../modules/desktop-companion/window'
+import { useAppearance } from '../modules/customization/useAppearance'
 
 const companion = useDesktopCompanion()
 const name = computed(() => companion.state.value.name || '镜我')
 const mood = computed(() => companion.state.value.temperament ?? moodFromCare(companion.mood.value.key))
+
+/** ✕ 是关闭而非临时隐藏：总闸回写，否则冷启动会按 KV 又把球弹回来。 */
+function onClose() {
+  useAppearance().setAdvisorFloatOn(false)
+  void hideDesktopCompanion()
+}
 
 function onTap() {
   try { useAdvisorStore().onTap?.() } catch { /* 幕僚子系统不可用时静默跳过 */ }

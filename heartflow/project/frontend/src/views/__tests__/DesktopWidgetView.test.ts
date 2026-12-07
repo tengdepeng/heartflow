@@ -83,6 +83,12 @@ describe('DesktopWidgetView · 系统桌面小窗', () => {
     expect(lines[2].text()).toContain('心情')      // 0 条 → 静态兜底
   })
 
+  it('幕僚球只由独立窗渲染，widget 窗不再重复显示第二颗球', async () => {
+    const w = await prepare({ 'ui:advisor-float-on': true })
+    expect(w.find('.cs-root').exists()).toBe(false)
+    expect(w.find('.dw-companion').exists()).toBe(false)
+  })
+
   it('点 ＋ 展开十五类添加面板（与首页画布同源）', async () => {
     const w = await prepare()
     expect(w.find('.dw-add').exists()).toBe(false)
