@@ -21,11 +21,14 @@ vi.mock('../../stores/advisor', () => ({
 }))
 
 import DesktopCompanionPanel from '../DesktopCompanionPanel.vue'
+import { useDesktopCompanion } from '../../modules/desktop-companion'
 
 describe('DesktopCompanionPanel', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     mockWitnessAll.mockClear()
+    // useDesktopCompanion 是模块级单例，用例间必须重置，避免领养态串味
+    useDesktopCompanion().reloadCompanionState()
   })
 
   it('未领养时显示领养流程与三种形态', () => {
@@ -39,6 +42,17 @@ describe('DesktopCompanionPanel', () => {
     const w = mount(DesktopCompanionPanel)
     const btn = w.find('.dcp-adopt-btn')
     expect((btn.element as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('领养后可选择六种气质并即时生效', async () => {
+    const w = mount(DesktopCompanionPanel)
+    await w.find('.dcp-name-input').setValue('小灯')
+    await w.find('.dcp-adopt-btn').trigger('click')
+    const buttons = w.findAll('.dcp-temper-btn')
+    expect(buttons.length).toBe(6)
+    await buttons[4].trigger('click') // 毒舌
+    expect(buttons[4].classes()).toContain('active')
+    expect(w.find('.dcp-pet .cs-img').attributes('src')).toBe('/companion/linxiaoman.png')
   })
 
   it('领养后展示养成界面，喂食联动幕僚见证', async () => {

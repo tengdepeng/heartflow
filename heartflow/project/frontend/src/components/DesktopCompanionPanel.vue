@@ -56,6 +56,24 @@
         </div>
       </div>
 
+      <!-- 气质即性格：六档随调，立绘动效/台词/桌面球同源 -->
+      <div class="dcp-temper">
+        <span class="dcp-temper-label">气质</span>
+        <div class="dcp-temper-list">
+          <button
+            v-for="t in COMPANION_TEMPERAMENTS"
+            :key="t.id"
+            class="dcp-temper-btn"
+            :class="{ active: spriteMood === t.id }"
+            :aria-pressed="spriteMood === t.id"
+            :title="t.label"
+            @click="companion.setTemperament(t.id)"
+          >
+            <span>{{ t.emoji }}</span>{{ t.label }}
+          </button>
+        </div>
+      </div>
+
       <div class="dcp-stats">
         <div class="dcp-stat">
           <span class="dcp-stat-label">饱食</span>
@@ -92,15 +110,15 @@ import { computed, ref, onMounted } from 'vue'
 import { useDesktopCompanion, COMPANION_FORMS, type CompanionForm } from '../modules/desktop-companion'
 import { useAdvisorStore } from '../stores/advisor'
 import CompanionSprite from './companion/CompanionSprite.vue'
-import { moodFromCare } from './companion/companion-moods'
+import { COMPANION_TEMPERAMENTS, moodFromCare } from './companion/companion-moods'
 
 const companion = useDesktopCompanion()
 
 const nameDraft = ref('')
 const selectedForm = ref<CompanionForm>('sprite')
 
-/** 照顾状态只决定视觉气质；性格本身仍是可自由调节的独立参数。 */
-const spriteMood = computed(() => moodFromCare(companion.mood.value.key))
+/** 用户显式选的气质优先；缺省时按照顾状态兜底（默认温柔）。 */
+const spriteMood = computed(() => companion.state.value.temperament ?? moodFromCare(companion.mood.value.key))
 
 /** 点击立绘 = 摸摸她的头：走既有幕僚感知桥，不新造一套对话。 */
 function onSpriteTap() {
@@ -279,6 +297,44 @@ onMounted(() => companion.tickDaily())
 .dcp-pet-sub {
   font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
+}
+
+.dcp-temper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+}
+.dcp-temper-label {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+}
+.dcp-temper-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xxs);
+}
+.dcp-temper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  border: 1px solid rgba(180, 160, 130, 0.2);
+  background: rgba(255, 252, 245, 0.04);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+}
+.dcp-temper-btn:hover {
+  border-color: rgba(var(--accent-rgb), 0.85);
+  color: var(--text-primary, #e8e0d8);
+}
+.dcp-temper-btn.active {
+  border-color: var(--accent, #d4a574);
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent-text, #d4a574);
 }
 
 .dcp-stats {

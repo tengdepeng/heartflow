@@ -398,10 +398,15 @@ export interface AdvisorProfile {
   care?: AdvisorCareState
 }
 
+/** 气质即性格：用户可随意调，决定立绘动效与回应语气 */
+export type CompanionTemperament = 'gentle' | 'clingy' | 'lively' | 'cool' | 'snarky' | 'sleepy'
+
 /** 陪伴照顾状态：饱食/精力/小窝等纯养成数值，挂在 preset-jingwo 身份下 */
 export interface AdvisorCareState {
   adopted: boolean
   name: string
+  /** 气质（性格）；缺省 gentle，零行为变化 */
+  temperament?: CompanionTemperament
   level: number
   xp: number
   satiety: number

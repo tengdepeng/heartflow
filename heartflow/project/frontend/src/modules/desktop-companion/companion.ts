@@ -32,6 +32,7 @@ function createDefaultState(): CompanionState {
     adopted: false,
     name: '',
     form: 'sprite',
+    temperament: 'gentle',
     level: 1,
     xp: 0,
     satiety: 60,
@@ -189,6 +190,12 @@ export function useDesktopCompanion() {
     }
   })
 
+  /** 气质即性格：用户可随时调，写入同一份 care，立绘/桌面球/对话语气同源 */
+  function setTemperament(temperament: CompanionState['temperament']): void {
+    s().value.temperament = temperament ?? 'gentle'
+    persist()
+  }
+
   /** 放归（清空，回到未领养） */
   function clearAll(): void {
     s().value = createDefaultState()
@@ -210,6 +217,7 @@ export function useDesktopCompanion() {
     feed,
     play,
     rest,
+    setTemperament,
     tickDaily,
     clearAll,
     reloadCompanionState,

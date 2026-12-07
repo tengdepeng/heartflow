@@ -108,6 +108,17 @@ describe('desktop-companion composable', () => {
     expect(c.state.value.lastFedDate).not.toBe('2000-01-01')
   })
 
+  it('气质可随时调并持久化，缺省温柔', () => {
+    // beforeEach 已 reload；此处必须重新取 composable，避免持有 reload 前的旧 ref
+    const c = useDesktopCompanion()
+    expect(c.state.value.temperament).toBe('gentle')
+    c.setTemperament('snarky')
+    expect(c.state.value.temperament).toBe('snarky')
+    expect(mockSetKV).toHaveBeenCalled()
+    c.setTemperament(undefined)
+    expect(c.state.value.temperament).toBe('gentle')
+  })
+
   it('放归清空回到未领养', () => {
     const c = useDesktopCompanion()
     c.adopt('小灯', 'sprite')

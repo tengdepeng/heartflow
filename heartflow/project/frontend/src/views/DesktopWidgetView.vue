@@ -87,9 +87,9 @@ const deskCompanion = useDesktopCompanion()
 
 const enabledWidgets = computed(() => manager.enabledWidgets.value)
 
-/** 桌面球的气质跟随同一份照顾状态；未领养时用温柔兜底，不出现第二套状态。 */
+/** 桌面球与家页面板读同一份气质；未显式设置时按照顾状态兜底。 */
 const companionMood = computed(() =>
-  deskCompanion.isAdopted.value ? moodFromCare(deskCompanion.mood.value.key) : 'gentle',
+  deskCompanion.state.value.temperament ?? moodFromCare(deskCompanion.mood.value.key),
 )
 
 function onCompanionTap() {
