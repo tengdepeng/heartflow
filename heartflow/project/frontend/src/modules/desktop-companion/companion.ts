@@ -1,41 +1,23 @@
 // ============================================================
 // 陪伴精灵 · 桌面宠物养成闭环（INCR-488）
 // 落点：家（HomeSpace）· 桌面端强适配
-// 纯 storage 持久化 composable；幕僚好感联动由面板层懒调用（不在此处耦合）
+// 照顾状态挂 preset-jingwo 的 care 字段；喂食/陪伴经身份桥登记同一份幕僚好感
 // ============================================================
 
 import { ref, computed, type Ref } from 'vue'
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
+import { readCare, writeCare, recordCareInteraction } from './identity-bridge'
+import type { AdvisorCareState } from '../../types/advisor'
 
 export type CompanionForm = 'sprite' | 'beast' | 'wisp'
 
-export interface CompanionState {
-  /** 是否已领养 */
-  adopted: boolean
-  /** 精灵名字（用户命名） */
-  name: string
-  /** 精灵形态 */
-  form: CompanionForm
-  /** 等级（1 起） */
-  level: number
-  /** 当前等级内累计经验 */
-  xp: number
-  /** 饱食度 0-100 */
-  satiety: number
-  /** 亲密度 0-100 */
-  affection: number
-  /** 精力 0-100 */
-  energy: number
-  /** 小窝等级（建屋），由 level 派生 */
-  homeLevel: number
-  /** 最近喂食日期（本地日 key） */
-  lastFedDate: string
-  /** 最近陪伴日期 */
-  lastPlayDate: string
-  /** 领养时间戳 */
-  createdAt: string
-}
+/**
+ * 照顾状态 = preset-jingwo.care + 本地展示形态。
+ * 身份真源在 profile；form 只是面板历史展示字段，形态真源是 profile.carrier，
+ * 故不写回 care（避免两套形态真源）。
+ */
+export type CompanionState = AdvisorCareState & { form: CompanionForm }
 
 export const COMPANION_FORMS: { id: CompanionForm; name: string; emoji: string }[] = [
   { id: 'sprite', name: '光灵', emoji: '🪄' },
@@ -62,8 +44,10 @@ function createDefaultState(): CompanionState {
   }
 }
 
-/** 读取并补全缺省字段（防御存储写入被截断/老版本缺字段） */
+/** 读取并补全缺省字段：优先 preset-jingwo.care，失败回退旧 KV（零丢失） */
 function load(): CompanionState {
+  const cared = readCare()
+  if (cared) return { ...createDefaultState(), ...cared }
   const stored = storage.getKV<Partial<CompanionState>>(STORAGE_KEY, {})
   return { ...createDefaultState(), ...stored }
 }
@@ -88,7 +72,9 @@ export function useDesktopCompanion() {
   const s = () => state as Ref<CompanionState>
 
   function persist() {
+    // 旧 KV 保留为兼容回退（不删除 = 零丢失）；真源同步到 preset-jingwo
     storage.setKV(STORAGE_KEY, s().value)
+    writeCare(s().value)
   }
 
   const isAdopted = computed(() => s().value.adopted)
@@ -131,7 +117,7 @@ export function useDesktopCompanion() {
     cur.homeLevel = homeLevelFor(cur.level)
   }
 
-  /** 喂食：提升饱食度并获取经验 */
+  /** 喂食：提升饱食度并获取经验；同时登记到幕僚好感（同一份 affinity） */
   function feed(): boolean {
     if (!s().value.adopted) return false
     const cur = s().value
@@ -139,10 +125,11 @@ export function useDesktopCompanion() {
     cur.lastFedDate = getLocalDateKey()
     gainXp(10)
     persist()
+    recordCareInteraction()
     return true
   }
 
-  /** 陪伴（玩耍）：提升亲密度、消耗精力、获取经验 */
+  /** 陪伴（玩耍）：提升亲密度、消耗精力、获取经验；同时登记到幕僚好感 */
   function play(): boolean {
     if (!s().value.adopted) return false
     const cur = s().value
@@ -151,6 +138,7 @@ export function useDesktopCompanion() {
     cur.lastPlayDate = getLocalDateKey()
     gainXp(15)
     persist()
+    recordCareInteraction()
     return true
   }
 

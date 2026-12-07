@@ -390,6 +390,27 @@ export interface AdvisorProfile {
   /** 专属知识库范围（蓝图第四部分·三）：默认全殿堂，可在幕僚设置中收窄。
    *  经 knowledge-scope.collectHallKnowledge 消费，注入幕僚回答链路。 */
   knowledgeScope?: KnowledgeScope
+  /**
+   * 陪伴照顾状态（幕僚球 = 桌面宠物 = 悬浮球，唯一身份真源是 preset-jingwo）。
+   * 旧 `hf:desktop_companion` 一次性迁移到此字段；形态不在此处——
+   * 形态只存 carrier（可换皮肤、无边界），避免两套形态真源。
+   */
+  care?: AdvisorCareState
+}
+
+/** 陪伴照顾状态：饱食/精力/小窝等纯养成数值，挂在 preset-jingwo 身份下 */
+export interface AdvisorCareState {
+  adopted: boolean
+  name: string
+  level: number
+  xp: number
+  satiety: number
+  affection: number
+  energy: number
+  homeLevel: number
+  lastFedDate: string
+  lastPlayDate: string
+  createdAt: string
 }
 
 /** 好感度里程碑记录：幕僚好感度跨越 AFFINITY_TIERS 某一层时落库一条 */
