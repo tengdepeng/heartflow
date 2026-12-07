@@ -862,6 +862,12 @@
       ]
     },
     {
+      "key": "hf:capture:queue",
+      "files": [
+        "src/modules/capture-queue/use-capture-queue.ts"
+      ]
+    },
+    {
       "key": "hf:career_influence",
       "files": [
         "src/modules/career/skill-path.ts"
@@ -3642,6 +3648,12 @@
       ]
     },
     {
+      "key": "hf:story:bundles",
+      "files": [
+        "src/modules/story-bundle/use-story-bundle.ts"
+      ]
+    },
+    {
       "key": "hf:study",
       "files": [
         "src/modules/data-sovereignty/composables/useDataExtradition.ts"
@@ -4443,6 +4455,7 @@
     {
       "key": "ui:advisor-float-on",
       "files": [
+        "src/modules/customization/android-advisor-float.ts",
         "src/modules/customization/useAppearance.ts"
       ]
     },
@@ -4549,6 +4562,12 @@
       ]
     },
     {
+      "key": "ui:capture-queue",
+      "files": [
+        "src/modules/capture-queue/use-capture-queue.ts"
+      ]
+    },
+    {
       "key": "ui:clock-mode",
       "files": [
         "src/modules/customization/useAppearance.ts"
@@ -4596,6 +4615,18 @@
         "src/engine/constitution-effect.ts",
         "src/engine/constitution-effects.ts",
         "src/modules/constitution/effect-consumer-map.ts"
+      ]
+    },
+    {
+      "key": "ui:focus-celebration",
+      "files": [
+        "src/modules/focus/use-focus-celebration.ts"
+      ]
+    },
+    {
+      "key": "ui:focus-celebration-intensity",
+      "files": [
+        "src/modules/focus/use-focus-celebration.ts"
       ]
     },
     {
@@ -4854,6 +4885,12 @@
       ]
     },
     {
+      "key": "ui:story-bundle",
+      "files": [
+        "src/modules/story-bundle/use-story-bundle.ts"
+      ]
+    },
+    {
       "key": "ui:tile-lite",
       "files": [
         "src/modules/customization/useAppearance.ts"
@@ -4869,6 +4906,12 @@
       "key": "ui:tile-lite-mode",
       "files": [
         "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:trace-mode",
+      "files": [
+        "src/modules/trace/use-trace-mode.ts"
       ]
     },
     {
@@ -5610,6 +5653,22 @@
       "expr": "CAPSULE_KEY"
     },
     {
+      "file": "src/modules/capture-queue/use-capture-queue.ts",
+      "expr": "CAPTURE_QUEUE_DATA_KEY"
+    },
+    {
+      "file": "src/modules/capture-queue/use-capture-queue.ts",
+      "expr": "CAPTURE_QUEUE_KEY"
+    },
+    {
+      "file": "src/modules/capture-queue/use-capture-queue.ts",
+      "expr": "CAPTURE_QUEUE_KEY"
+    },
+    {
+      "file": "src/modules/capture-queue/use-capture-queue.ts",
+      "expr": "CAPTURE_QUEUE_DATA_KEY"
+    },
+    {
       "file": "src/modules/career/career-growth-loop.ts",
       "expr": "ENABLED_KEY"
     },
@@ -5914,36 +5973,12 @@
       "expr": "SEQUENCE_STORAGE_KEY"
     },
     {
-      "file": "src/modules/customization/use-mw-room-templates.ts",
-      "expr": "ABSORBED_KEY"
-    },
-    {
-      "file": "src/modules/customization/use-mw-room-templates.ts",
-      "expr": "ABSORBED_KEY"
-    },
-    {
-      "file": "src/modules/customization/use-mw-room-templates.ts",
-      "expr": "ABSORBED_KEY"
-    },
-    {
-      "file": "src/modules/customization/useAppearance.ts",
-      "expr": "storageKey"
-    },
-    {
-      "file": "src/modules/customization/useAppearance.ts",
-      "expr": "storageKey"
-    },
-    {
-      "file": "src/modules/customization/useAppearance.ts",
-      "expr": "storageKey"
-    },
-    {
-      "file": "src/modules/customization/useAppearance.ts",
-      "expr": "storageKey"
+      "file": "src/modules/customization/usage-focus-intent.ts",
+      "expr": "USAGE_NUDGE_ON_KEY"
     },
     {
       "file": "src/modules/customization/usage-focus-intent.ts",
-      "expr": "USAGE_NUDGE_ON_KEY"
+      "expr": "USAGE_FOCUS_INTENT_KEY"
     },
     {
       "file": "src/modules/customization/usage-focus-intent.ts",
@@ -5956,6 +5991,38 @@
     {
       "file": "src/modules/customization/usage-history.ts",
       "expr": "USAGE_HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/customization/usage-history.ts",
+      "expr": "USAGE_HISTORY_KEY"
+    },
+    {
+      "file": "src/modules/customization/use-mw-room-templates.ts",
+      "expr": "ABSORBED_KEY"
+    },
+    {
+      "file": "src/modules/customization/use-mw-room-templates.ts",
+      "expr": "ABSORBED_KEY"
+    },
+    {
+      "file": "src/modules/customization/use-mw-room-templates.ts",
+      "expr": "ABSORBED_KEY"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
+    },
+    {
+      "file": "src/modules/customization/useAppearance.ts",
+      "expr": "storageKey"
     },
     {
       "file": "src/modules/customization/useRoomPalette.ts",
@@ -6256,6 +6323,14 @@
     {
       "file": "src/modules/flip-clock/flip-clock.ts",
       "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/focus/use-focus-celebration.ts",
+      "expr": "FOCUS_CELEBRATION_KEY"
+    },
+    {
+      "file": "src/modules/focus/use-focus-celebration.ts",
+      "expr": "FOCUS_CELEBRATION_INTENSITY_KEY"
     },
     {
       "file": "src/modules/font-library/font-library.ts",
@@ -7746,6 +7821,22 @@
       "expr": "STORAGE_KEY"
     },
     {
+      "file": "src/modules/story-bundle/use-story-bundle.ts",
+      "expr": "STORY_BUNDLES_DATA_KEY"
+    },
+    {
+      "file": "src/modules/story-bundle/use-story-bundle.ts",
+      "expr": "STORY_BUNDLE_KEY"
+    },
+    {
+      "file": "src/modules/story-bundle/use-story-bundle.ts",
+      "expr": "STORY_BUNDLE_KEY"
+    },
+    {
+      "file": "src/modules/story-bundle/use-story-bundle.ts",
+      "expr": "STORY_BUNDLES_DATA_KEY"
+    },
+    {
       "file": "src/modules/streak/grace.ts",
       "expr": "STREAK_GRACE_KEY"
     },
@@ -8038,6 +8129,14 @@
       "expr": "TOUCHPOINTS_STORAGE_KEYS.themePacks"
     },
     {
+      "file": "src/modules/trace/use-trace-mode.ts",
+      "expr": "TRACE_MODE_KEY"
+    },
+    {
+      "file": "src/modules/trace/use-trace-mode.ts",
+      "expr": "TRACE_MODE_KEY"
+    },
+    {
       "file": "src/modules/traditions/traditions-store.ts",
       "expr": "ENTRIES_KEY"
     },
@@ -8120,6 +8219,14 @@
     {
       "file": "src/modules/water-drink/water-drink.ts",
       "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/wellness/wellness-trends.ts",
+      "expr": "WELLNESS_ON_KEY"
+    },
+    {
+      "file": "src/modules/wellness/wellness-trends.ts",
+      "expr": "WELLNESS_WINDOW_KEY"
     },
     {
       "file": "src/modules/widget-hotzone/widget-hotzone.ts",
@@ -8212,14 +8319,6 @@
     {
       "file": "src/modules/workhub/workhub.ts",
       "expr": "K(kind"
-    },
-    {
-      "file": "src/modules/wellness/wellness-trends.ts",
-      "expr": "WELLNESS_ON_KEY"
-    },
-    {
-      "file": "src/modules/wellness/wellness-trends.ts",
-      "expr": "WELLNESS_WINDOW_KEY"
     },
     {
       "file": "src/modules/worklog/entries.ts",
