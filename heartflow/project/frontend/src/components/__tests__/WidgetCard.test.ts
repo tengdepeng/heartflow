@@ -31,6 +31,13 @@ const { timer, anchorViewRef, anchorToggle, happy, moodOptions, mockGetKV, mockS
 vi.mock('@/engine/storage', () => ({
   storage: { getKV: (...a: any[]) => (mockGetKV as any)(...a), setKV: (...a: any[]) => (mockSetKV as any)(...a) },
 }))
+// 快照推送依赖 Pinia/tauri 全套 store，本测试只验卡片交互与落盘，按 WidgetBox.test 同口径 stub 掉，
+// 否则心锚/情绪/便签点击写路径会因 useAdvisor() 无 active Pinia 而抛错（既有测试基础设施缺口）。
+vi.mock('@/modules/desktop-widget/sync', () => ({
+  pushWidgetSnapshotNow: vi.fn(),
+  readWidgetNote: () => '',
+  WIDGET_NOTE_KEY: 'hf:touchpoints:newnote',
+}))
 vi.mock('@/stores', () => ({ useTimerStore: () => timer }))
 vi.mock('@/modules/wish-anchor', () => ({ useWishAnchor: () => ({ views: anchorViewRef, toggleDone: anchorToggle }) }))
 vi.mock('@/modules/emotion/happy-box', () => ({ useHappyBox: () => happy }))
