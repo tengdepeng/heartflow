@@ -4,6 +4,7 @@
   <div class="dcw-shell" data-tauri-drag-region>
     <CompanionSprite
       :width="160"
+      :src="carrierSrc"
       :mood="mood"
       :attention="true"
       :line="`${name}，我在呢。`"
@@ -21,10 +22,15 @@ import { moodFromCare } from '../components/companion/companion-moods'
 import { useAdvisorStore } from '../stores/advisor'
 import { hideDesktopCompanion } from '../modules/desktop-companion/window'
 import { useAppearance } from '../modules/customization/useAppearance'
+import { useDesktopCarrierSrc } from '../components/companion/use-desktop-carrier-src'
+import type { AdvisorProfile } from '../types/advisor'
 
 const companion = useDesktopCompanion()
+const advisorStore = useAdvisorStore()
 const name = computed(() => companion.state.value.name || '镜我')
 const mood = computed(() => companion.state.value.temperament ?? moodFromCare(companion.mood.value.key))
+/** 用户在幕僚设置导入的形态图，直接作为桌面立绘（无则默认） */
+const carrierSrc = useDesktopCarrierSrc({ advisors: () => advisorStore.advisors as AdvisorProfile[] })
 
 /** ✕ 是关闭而非临时隐藏：总闸回写，否则冷启动会按 KV 又把球弹回来。 */
 function onClose() {

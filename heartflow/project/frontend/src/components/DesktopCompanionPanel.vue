@@ -43,6 +43,7 @@
         <CompanionSprite
           class="dcp-sprite"
           :width="112"
+          :src="carrierSrc"
           :mood="spriteMood"
           :attention="true"
           :line="`${companion.state.value.name}，我在呢。`"
@@ -115,9 +116,13 @@ import { useAdvisorStore } from '../stores/advisor'
 import CompanionSprite from './companion/CompanionSprite.vue'
 import CompanionFace from './companion/CompanionFace.vue'
 import { formIndexFor } from './companion/face-grid'
+import { useDesktopCarrierSrc } from './companion/use-desktop-carrier-src'
 import { COMPANION_TEMPERAMENTS, moodFromCare } from './companion/companion-moods'
+import type { AdvisorProfile } from '../types/advisor'
 
 const companion = useDesktopCompanion()
+/** 用户在幕僚设置导入的形态图，直接作为桌面立绘（无则默认） */
+const carrierSrc = useDesktopCarrierSrc({ advisors: () => useAdvisorStore().advisors as AdvisorProfile[] })
 
 const nameDraft = ref('')
 const selectedForm = ref<CompanionForm>('sprite')
