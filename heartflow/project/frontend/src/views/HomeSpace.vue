@@ -1359,6 +1359,13 @@ onUnmounted(() => disable3D())
   .mantra-source {
     display: none;
   }
+
+  /* 视图切换钮：移动端场景区被推下后落在 y≈715，恰好撞进全局镜我浮窗的固定带
+     （right:32 / width:54 → x304–358, y691–764）。按钮 z-index 低于浮窗会被盖住
+     抢点；复用 --mirror-self-clear 令牌右移，让出浮窗横向带（右沿 ≤ x288，留 ~16px）。 */
+  .view-mode-toggle {
+    right: calc(var(--mirror-self-clear, 78px) + var(--hf-s-md));
+  }
 }
 
 /* W2 home-space 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。

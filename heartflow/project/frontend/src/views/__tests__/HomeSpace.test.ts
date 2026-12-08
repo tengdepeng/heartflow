@@ -198,3 +198,17 @@ describe('HomeSpace · 640–1023 底栏避让', () => {
     expect(m![1]).toMatch(/\.home-mantra\s*\{[^}]*bottom:\s*calc\(var\(--edge-bar-h,\s*56px\)\s*\+\s*16px\)/s)
   })
 })
+
+// 2026-12-08 真机 DOM 几何复核（390×844）：view-mode-toggle 被推到 y≈715，撞进全局镜我
+// 浮窗固定带（x304–358 / y691–764），重叠 54×44=2376px²；按钮 z-index:3 < 浮窗 20 被抢点。
+// 修复为消费项目已有的 --mirror-self-clear 令牌（此前定义了却没被本按钮使用 = 断链）。
+// 源码断言固化防回退，真机坐标由 frontend-dom-geometry-probe 工作流复核（修复后 overlap=0）。
+describe('HomeSpace · 移动端视图切换钮避让镜我浮窗', () => {
+  const source = readFileSync(resolve(process.cwd(), 'src/views/HomeSpace.vue'), 'utf8')
+
+  it('≤639 断点内 .view-mode-toggle 右移让出 --mirror-self-clear 横向带', () => {
+    const blocks = [...source.matchAll(/@media \(max-width: 639px\)\s*\{([\s\S]*?)\n\}/g)]
+    const avoided = blocks.some((b) => /\.view-mode-toggle\s*\{[^}]*right:\s*calc\(var\(--mirror-self-clear,\s*78px\)\s*\+\s*var\(--hf-s-md\)\)/s.test(b[1]))
+    expect(avoided).toBe(true)
+  })
+})
