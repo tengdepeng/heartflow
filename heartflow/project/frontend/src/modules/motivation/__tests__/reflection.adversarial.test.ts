@@ -450,8 +450,9 @@ describe('C · 精确回滚', () => {
     expect(refl(second.graph, node.id).weightBeforeCalibration).toBe(0.5)
   })
 
-  it('C8 【已知设计边界，记录用】第二次不同反思校准同锚点后，撤销第一次会用自身锁存值覆盖', () => {
-    // 架构未定义的多校准交叉场景：此处仅固化实测行为，不作为 bug 提交。
+  it('C8 【重算基线】同锚点两条校准后撤销第一条：从原始基线重放剩余 delta，不抹掉第二条', () => {
+    // 裁决：乱序可撤。R1 0.5→0.7、R2 0.7→0.8，撤销 R1 后应回到 0.5+0.1=0.6，
+    // 而非旧的"自身锁存覆盖"0.5——R2 的校准效果必须保留。
     const { graph, node: r1 } = seededWithReflection(0.5)
     const c1 = confirmReflectionWithCalibration(graph, r1.id, { weightDelta: 0.2, now: NOW })
     const withR2 = createReflection(c1.graph, {
@@ -466,8 +467,43 @@ describe('C · 精确回滚', () => {
     const undoFirst = undoCalibration(c2.graph, r1.id)
 
     expect(undoFirst.restored).toBe(true)
-    expect(Object.is(asp(undoFirst.graph, 'A').weight, 0.5)).toBe(true)
-    expect(c2.graph.edges.some((e) => e.reflectionId === r2.id)).toBe(true)
+    // 剩余链只含 R2(+0.1)，从原始基线 0.5 重放 → 0.6
+    expect(asp(undoFirst.graph, 'A').weight).toBeCloseTo(0.6, 10)
+    expect(undoFirst.graph.edges.some((e) => e.reflectionId === r2.id)).toBe(true)
+    expect(undoFirst.graph.edges.some((e) => e.reflectionId === r1.id)).toBe(false)
+    // R2 的锁存前值被改写为新链首前值 0.5，保证后续撤销仍有正确基线
+    expect(refl(undoFirst.graph, r2.id).weightBeforeCalibration).toBeCloseTo(0.5, 10)
+
+    // 再撤销 R2：此时只剩一条校准，走精确回滚 → 0.5，整链自洽
+    const undoSecond = undoCalibration(undoFirst.graph, r2.id)
+    expect(Object.is(asp(undoSecond.graph, 'A').weight, 0.5)).toBe(true)
+  })
+
+  it('C8b 【重算基线·乱序】三条校准后撤销中间那条，只移除该条效果', () => {
+    const { graph, node: r1 } = seededWithReflection(0.5)
+    const c1 = confirmReflectionWithCalibration(graph, r1.id, { weightDelta: 0.1, now: NOW })
+    const withR2 = createReflection(c1.graph, { text: 'r2', anchorNodeId: 'A', now: NOW }).graph
+    const r2 = lastReflection(withR2)
+    const c2 = confirmReflectionWithCalibration(withR2, r2.id, { weightDelta: 0.2, now: NOW })
+    const withR3 = createReflection(c2.graph, { text: 'r3', anchorNodeId: 'A', now: NOW }).graph
+    const r3 = lastReflection(withR3)
+    const c3 = confirmReflectionWithCalibration(withR3, r3.id, { weightDelta: 0.1, now: NOW })
+    // 0.5 → 0.6 → 0.8 → 0.9
+    expect(asp(c3.graph, 'A').weight).toBeCloseTo(0.9, 10)
+
+    // 撤销中间的 R2：期望 0.5 + R1(0.1) + R3(0.1) = 0.7
+    const undoMid = undoCalibration(c3.graph, r2.id)
+    expect(asp(undoMid.graph, 'A').weight).toBeCloseTo(0.7, 10)
+    // 剩余两条的锁存链被改写为 0.5、0.6
+    expect(refl(undoMid.graph, r1.id).weightBeforeCalibration).toBeCloseTo(0.5, 10)
+    expect(refl(undoMid.graph, r3.id).weightBeforeCalibration).toBeCloseTo(0.6, 10)
+
+    // 再乱序撤销最早的 R1：期望 0.5 + R3(0.1) = 0.6
+    const undoFirst = undoCalibration(undoMid.graph, r1.id)
+    expect(asp(undoFirst.graph, 'A').weight).toBeCloseTo(0.6, 10)
+    // 最后撤销 R3 → 0.5
+    const undoLast = undoCalibration(undoFirst.graph, r3.id)
+    expect(Object.is(asp(undoLast.graph, 'A').weight, 0.5)).toBe(true)
   })
 })
 

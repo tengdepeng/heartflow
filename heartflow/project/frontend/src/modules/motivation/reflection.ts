@@ -230,9 +230,17 @@ export interface UndoResult {
 }
 
 /**
- * 精确回滚到校准前权重：优先读 weightBeforeCalibration（浮点加减不可逆），
- * 缺失时才退回 currentWeight - edge.weight。移除 calibrate 边（bump 拓扑），
- * 反思恢复 tentative 并清掉确认/校准痕迹。找不到边或已撤销时原图返回（幂等）。
+ * 撤销校准：移除 calibrate 边（bump 拓扑），反思恢复 tentative 并清掉确认/校准痕迹。
+ * 找不到边或已撤销时原图返回（幂等）。
+ *
+ * 权重回滚分两路（多校准交叉撤销 · 重算基线语义）：
+ *  - 该锚点仅有这一条校准边 → 精确回滚到本反思锁存值（浮点加减不可逆，锁存优先），
+ *    手改过的 anchor 也以锁存为准；缺锁存才退回 currentWeight - delta。
+ *    此路径完全保持单条校准的既有行为（C1–C7）。
+ *  - 同一锚点有多条校准边 → 撤销目标边后，从剩余边按 calibratedAt 顺序重放：
+ *    基线取序列最早那条反思的 weightBeforeCalibration，逐条累加各自 delta（clamp01），
+ *    并同步改写每条剩余反思的 weightBeforeCalibration 为新链的前值。
+ *    这样乱序撤销任意一条都不会抹掉其他校准的效果，且链始终自洽。
  */
 export function undoCalibration(
   graph: MotivationGraphData,
@@ -246,16 +254,68 @@ export function undoCalibration(
   if (!edge) return { graph, restored: false }
 
   const anchor = graph.nodes.find((node) => node.id === edge.to)
-  const storedBefore = reflection.weightBeforeCalibration
-  const delta = Number.isFinite(edge.weight ?? 0) ? (edge.weight ?? 0) : 0
-  const fallback = (anchor && anchor.kind === 'aspiration' ? anchor.weight : 0) - delta
-  const targetWeight = clamp01(
-    storedBefore !== undefined && Number.isFinite(storedBefore) ? storedBefore : fallback,
-  )
+  const isAspiration = !!anchor && anchor.kind === 'aspiration'
+
+  // 同一锚点上的全部校准边（含将撤销的这条）。edges 数组顺序 = 校准发生顺序
+  // （addEdge 恒 append），比 calibratedAt 时间戳可靠——多条校准可能同毫秒。
+  const anchorCalibrations = graph.edges
+    .filter((item) => item.kind === 'calibrate' && item.to === edge.to)
+    .map((item) => {
+      const owner = graph.nodes.find((n) => n.id === item.reflectionId)
+      const rb = owner && owner.kind === 'reflection' ? owner : undefined
+      return {
+        edge: item,
+        reflection: rb,
+        delta: Number.isFinite(item.weight ?? 0) ? (item.weight ?? 0) : 0,
+      }
+    })
+
+  const multiCalibration = anchorCalibrations.length > 1
+  let targetWeight: number
+  /** 重算基线时，需同步改写的锁存值：reflectionId → 新前值 */
+  const lockRewrites: Array<{ id: string; before: number }> = []
+
+  if (multiCalibration && isAspiration) {
+    // 去掉被撤销边后的剩余校准链
+    const remaining = anchorCalibrations.filter((c) => c.edge.id !== edge.id)
+    // 原始基线 = 全部校准中最早一条的锁存前值（含被撤销那条，其 lock 正是首校准前的权重）。
+    // 不能用 remaining[0] 的 lock——它已包含被撤销校准的效果，会导致撤销无效。
+    const firstLocked = anchorCalibrations[0]?.reflection?.weightBeforeCalibration
+    const removedLocked = reflection.weightBeforeCalibration
+    let base: number
+    if (firstLocked !== undefined && Number.isFinite(firstLocked)) {
+      base = firstLocked
+    } else if (removedLocked !== undefined && Number.isFinite(removedLocked)) {
+      base = removedLocked
+    } else {
+      // 脏数据回退：当前权重 - 剩余链 delta 之和
+      base = (anchor as AspirationNode).weight - remaining.reduce((sum, c) => sum + c.delta, 0)
+    }
+
+    // 从基线重放剩余 delta；同时把每条反思的锁存值改写为新链的前值。
+    let cumulative = clamp01(base)
+    for (const c of remaining) {
+      if (c.edge.reflectionId) lockRewrites.push({ id: c.edge.reflectionId, before: cumulative })
+      cumulative = clamp01(cumulative + c.delta)
+    }
+    targetWeight = remaining.length ? cumulative : clamp01(base)
+  } else {
+    // 单条校准（或非志向锚点）：沿用精确回滚，锁存优先于当前值与脏边。
+    const storedBefore = reflection.weightBeforeCalibration
+    const delta = anchorCalibrations[0]?.delta ?? 0
+    const fallback = (isAspiration ? (anchor as AspirationNode).weight : 0) - delta
+    targetWeight = clamp01(
+      storedBefore !== undefined && Number.isFinite(storedBefore) ? storedBefore : fallback,
+    )
+  }
 
   let next = graph
-  if (anchor && anchor.kind === 'aspiration') {
-    next = updateNode(next, anchor.id, { weight: targetWeight })
+  if (isAspiration) {
+    next = updateNode(next, anchor!.id, { weight: targetWeight })
+  }
+  // 同步改写剩余反思的锁存值（仅多校准链），使后续乱序撤销仍有正确基线。
+  for (const rw of lockRewrites) {
+    next = updateNode(next, rw.id, { weightBeforeCalibration: rw.before })
   }
   next = removeEdge(next, edge.id)
   next = updateNode(next, reflectionId, {
