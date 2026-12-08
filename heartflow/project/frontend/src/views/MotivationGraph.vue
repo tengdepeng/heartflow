@@ -1,5 +1,5 @@
 <template>
-  <div class="mg-view">
+  <div class="mg-view" :class="[`mg-density--${prefs.density}`, `mg-accent--${prefs.accent}`]" :style="accentStyle">
     <!-- 顶部标题 + 刷新（手动，不轮询） -->
     <header class="mg-head">
       <div class="mg-head-row">
@@ -7,9 +7,13 @@
         <button type="button" class="mg-btn" title="重新读取本地图谱" @click="refresh">刷新</button>
       </div>
       <p class="mg-sub">只读呈现 · 四视图同源 · 拓扑版本 v{{ topologyVersion }}</p>
+
+      <!-- 视图呈现偏好（超级自定义：顺序/显隐/默认/密度/强调色；内容仍只读） -->
+      <MotivationViewPrefs :prefs="prefs" @update="onPrefsUpdate" />
+
       <nav class="mg-tabs" role="tablist" aria-label="动机图谱视图">
         <button
-          v-for="tab in TABS"
+          v-for="tab in visibleTabs"
           :key="tab.id"
           type="button"
           role="tab"
@@ -136,7 +140,17 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue'
+import MotivationViewPrefs from '../components/MotivationViewPrefs.vue'
 import { getGraph } from '../engine/storage/motivation-graph'
+import {
+  loadMotivationViewPrefs,
+  sanitizeMotivationViewPrefs,
+  saveMotivationViewPrefs,
+  visibleMotivationViews,
+  type MotivationViewId,
+  type MotivationViewPrefsState,
+  type ViewAccent,
+} from '../modules/motivation/view-prefs'
 import {
   createMotivationQuery,
   type MotivationQuery,
@@ -159,21 +173,57 @@ import {
   type MotivationGraphData,
 } from '../modules/motivation/types'
 
-type TabId = 'value' | 'plan' | 'growth' | 'conflict'
+type TabId = MotivationViewId
 
 interface TabItem {
   id: TabId
   label: string
 }
 
-const TABS: TabItem[] = [
-  { id: 'value', label: '价值' },
-  { id: 'plan', label: '计划' },
-  { id: 'growth', label: '成长' },
-  { id: 'conflict', label: '冲突' },
-]
+/** label 映射（固定，不含顺序语义；顺序由 prefs.order 决定） */
+const TAB_LABEL: Record<TabId, string> = {
+  value: '价值',
+  plan: '计划',
+  growth: '成长',
+  conflict: '冲突',
+}
 
-const activeTab = ref<TabId>('value')
+/** 视图呈现偏好（超级自定义）；默认零行为变化，改动即时持久化到本机。 */
+const prefs = ref<MotivationViewPrefsState>(loadMotivationViewPrefs())
+
+/** 可见视图按用户顺序渲染；恒至少一个（sanitize 保证）。 */
+const visibleTabs = computed<TabItem[]>(() =>
+  visibleMotivationViews(prefs.value).map((id) => ({ id, label: TAB_LABEL[id] })),
+)
+
+/**
+ * 偏好更新：父组件做 patch 合并 + sanitize + 落库（面板只发 patch，不碰 storage）。
+ * 若当前 activeTab 被隐藏，回落到默认视图，避免落在不可见 tab。
+ */
+function onPrefsUpdate(patch: Partial<MotivationViewPrefsState> | null): void {
+  const merged = patch === null
+    ? sanitizeMotivationViewPrefs(null)
+    : sanitizeMotivationViewPrefs({ ...prefs.value, ...patch })
+  saveMotivationViewPrefs(merged)
+  prefs.value = merged
+  if (!merged.order.includes(activeTab.value) || merged.hidden.includes(activeTab.value)) {
+    activeTab.value = merged.defaultView
+  }
+}
+
+/** 强调色：仅覆盖本机视图内的色彩变量，不触碰全局主题令牌。 */
+const ACCENT_RGB: Record<ViewAccent, string | null> = {
+  accent: null, // 跟随主题，不覆盖
+  mint: '52, 211, 153',
+  rose: '244, 114, 182',
+  violet: '167, 139, 250',
+}
+const accentStyle = computed<Record<string, string>>(() => {
+  const rgb = ACCENT_RGB[prefs.value.accent]
+  return rgb ? { '--mg-accent-rgb': rgb } : ({} as Record<string, string>)
+})
+
+const activeTab = ref<TabId>(prefs.value.defaultView)
 const query = shallowRef<MotivationQuery>(createMotivationQuery(createEmptyGraph(), new Date()))
 const replaySlices = shallowRef<ReplaySlice[]>([])
 const conflictHint = shallowRef<ConflictHint | null>(null)
@@ -441,6 +491,24 @@ function actionLabel(action: ActionRefNode): string {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-text-rgb), 0.9);
+}
+
+/* 视图呈现偏好（超级自定义）：强调色仅重映射本机视图内的 accent 变量，不触碰全局令牌 */
+.mg-accent--mint,
+.mg-accent--rose,
+.mg-accent--violet {
+  --accent-rgb: var(--mg-accent-rgb);
+}
+/* 紧凑密度：压缩卡片内边距与行距，内容语义不变 */
+.mg-density--compact .mg-card {
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  gap: 0;
+}
+.mg-density--compact .mg-panel {
+  gap: var(--hf-s-sm);
+}
+.mg-density--compact .mg-row--card {
+  padding: 2px var(--hf-s-sm);
 }
 
 @media (max-width: 639px) {
