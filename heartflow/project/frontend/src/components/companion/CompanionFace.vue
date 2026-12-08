@@ -14,7 +14,11 @@
     :style="[baseStyle, cellStyle]"
     role="img"
     :aria-label="ariaLabel"
-  />
+  >
+    <!-- 表情图每格底部带英文标签（约 90% 高度起），人物下巴止于 ~85%。
+         渐变遮罩盖掉标签带、不碰人物；形态图无标签，不套遮罩。 -->
+    <span v-if="kind === 'expression'" class="cf-face__veil" aria-hidden="true" />
+  </span>
 </template>
 
 <script setup lang="ts">
@@ -73,13 +77,39 @@ const ariaLabel = computed(() =>
 
 <style scoped>
 .cf-face {
+  position: relative;
   display: inline-block;
   flex: none;
+  overflow: hidden;
   border-radius: 8px;
   background-repeat: no-repeat;
   background-color: rgba(0, 0, 0, 0.18);
   box-shadow: inset 0 0 0 1px rgba(212, 165, 116, 0.28);
   vertical-align: middle;
+}
+/* 盖住底部 ~12% 的英文标签带（标签约 90% 起，下巴止于 ~85%）。
+   用与暖色底融合的渐变，避免硬切边；不影响上方人物。 */
+.cf-face__veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12%;
+  background: linear-gradient(
+    to bottom,
+    rgba(60, 46, 32, 0) 0%,
+    rgba(60, 46, 32, 0.92) 46%,
+    rgba(48, 37, 26, 0.97) 100%
+  );
+  pointer-events: none;
+}
+.cf-face--light .cf-face__veil {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 250, 242, 0) 0%,
+    rgba(255, 250, 242, 0.9) 46%,
+    rgba(255, 250, 242, 0.96) 100%
+  );
 }
 .cf-face--light {
   background-color: rgba(255, 255, 255, 0.4);

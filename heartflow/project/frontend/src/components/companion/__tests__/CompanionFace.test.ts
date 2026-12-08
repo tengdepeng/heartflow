@@ -23,4 +23,13 @@ describe('CompanionFace', () => {
     expect(w.attributes('aria-label')).toBe('我的形象')
     expect(w.classes()).toContain('cf-face--light')
   })
+
+  it('表情态带遮罩盖住底部英文标签；形态态无遮罩；遮罩不拦交互', () => {
+    const expr = mount(CompanionFace, { props: { mood: 'clingy' } })
+    expect(expr.find('.cf-face__veil').exists()).toBe(true)
+    expect(expr.find('.cf-face__veil').attributes('aria-hidden')).toBe('true')
+
+    const form = mount(CompanionFace, { props: { kind: 'form', index: 0 } })
+    expect(form.find('.cf-face__veil').exists()).toBe(false)
+  })
 })
