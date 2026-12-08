@@ -25,11 +25,15 @@ describe('CompanionSprite', () => {
     expect(img.style.filter).toBe(COMPANION_MOODS.lively.filter)
   })
 
-  it('点击立绘发出 tap 并显示情绪台词', async () => {
+  it('点击立绘发出 tap 并显示情绪台词（气泡带当前性格表情头像）', async () => {
     const w = mount(CompanionSprite, { props: { draggable: true, mood: 'cool' } })
     await w.trigger('keydown.enter')
     expect(w.emitted('tap')).toHaveLength(1)
     expect(w.text()).toContain(COMPANION_MOODS.cool.line)
+    const face = w.find('.cs-bubble-face')
+    expect(face.exists()).toBe(true)
+    expect(face.attributes('aria-label')).toBe('高冷表情')
+    expect(face.attributes('style')).toContain('expressions.png')
   })
 
   it('非拖拽态鼠标点击也能对话（真机可达路径）', async () => {

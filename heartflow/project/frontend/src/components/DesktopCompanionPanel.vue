@@ -17,7 +17,7 @@
           :class="{ active: selectedForm === f.id }"
           @click="selectedForm = f.id"
         >
-          <span class="dcp-form-emoji">{{ f.emoji }}</span>
+          <CompanionFace kind="form" :index="formIndexFor(f.id)" :size="36" />
           <span class="dcp-form-name">{{ f.name }}</span>
         </button>
       </div>
@@ -69,7 +69,7 @@
             :title="t.label"
             @click="companion.setTemperament(t.id)"
           >
-            <span>{{ t.emoji }}</span>{{ t.label }}
+            <CompanionFace :mood="t.id" :size="30" />{{ t.label }}
           </button>
         </div>
       </div>
@@ -113,6 +113,8 @@ import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useDesktopCompanion, COMPANION_FORMS, type CompanionForm } from '../modules/desktop-companion'
 import { useAdvisorStore } from '../stores/advisor'
 import CompanionSprite from './companion/CompanionSprite.vue'
+import CompanionFace from './companion/CompanionFace.vue'
+import { formIndexFor } from './companion/face-grid'
 import { COMPANION_TEMPERAMENTS, moodFromCare } from './companion/companion-moods'
 
 const companion = useDesktopCompanion()

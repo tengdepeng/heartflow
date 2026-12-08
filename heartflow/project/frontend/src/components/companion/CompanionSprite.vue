@@ -36,13 +36,17 @@
       class="cs-bubble"
       :class="{ 'cs-bubble--show': bubbleShow }"
       aria-live="polite"
-    >{{ bubbleText }}</div>
+    >
+      <CompanionFace :mood="props.mood" :size="34" class="cs-bubble-face" />
+      <span>{{ bubbleText }}</span>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { COMPANION_MOODS, type CompanionMood } from './companion-moods'
+import CompanionFace from './CompanionFace.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -319,11 +323,11 @@ onBeforeUnmount(() => {
   left: 0;
   bottom: calc(100% - 8px);
   z-index: 2;
-  max-width: min(250px, 90vw);
-  padding: 10px 12px;
+  max-width: min(260px, 90vw);
+  padding: 8px 12px;
   border-radius: 12px;
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), .22);
-  background: rgba(26, 22, 18, .9);
+  background: rgba(26, 22, 18, .94);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
@@ -332,6 +336,13 @@ onBeforeUnmount(() => {
   transform: translateY(6px);
   transition: opacity var(--hf-motion-sm), transform var(--hf-motion-sm);
   pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+}
+.cs-bubble-face {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(212, 165, 116, .4);
 }
 .cs-bubble--show { opacity: 1; transform: translateY(0); }
 </style>
