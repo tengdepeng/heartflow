@@ -346,11 +346,12 @@ class AdvisorFloatService : Service() {
         val colors = WidgetTheme.from(applicationContext)
         val density = resources.displayMetrics.density
         val newSize = (ORB_DP * (shape?.size ?: 1f) * density).toInt()
+        // 立绘 2:3：窗口高度必须跟着 glyph 一起变，否则热更新后底部被裁
+        val glyphH = if (shape?.form == "portrait") (newSize * 1.5f).toInt() else newSize
 
         runCatching {
             glyphView?.apply {
                 text = if (shape == null || shape.form == "orb") "流" else ""
-                val glyphH = if (shape?.form == "portrait") (newSize * 1.5f).toInt() else newSize
                 layoutParams = LinearLayout.LayoutParams(newSize, glyphH)
                 // 背景随球走，不挂 root（HUD 显形时 root 变高，挂 root 会拉成椭圆）
                 if (shape != null && shape.drawable != null) {
@@ -372,7 +373,7 @@ class AdvisorFloatService : Service() {
             } else {
                 (LABEL_DP * density).toInt()
             }
-            params.height = newSize + labelH
+            params.height = glyphH + labelH
             windowManager?.updateViewLayout(root, params)
         }
     }
