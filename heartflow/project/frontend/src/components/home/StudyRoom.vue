@@ -264,6 +264,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { usePersistedView } from '../../modules/customization/room-layout-prefs'
 import { storage } from '../../engine/storage'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 import { getHomeRoom } from '../../modules/home/rooms'
@@ -296,7 +297,7 @@ interface BookshelfCategory {
 }
 
 // ---- 书架分组视图：按标签 / 按房间（R1） ----
-const viewMode = ref<'tag' | 'room'>('tag')
+const viewMode = usePersistedView<'tag' | 'room'>('studyRoom', 'tag')
 
 const bookshelfCategories = computed<BookshelfCategory[]>(() => {
   const items = notes.value

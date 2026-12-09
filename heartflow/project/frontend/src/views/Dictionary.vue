@@ -193,6 +193,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
+import { usePersistedView } from '../modules/customization/room-layout-prefs'
 import { useRouter, useRoute } from 'vue-router'
 import { getKV, setKV } from '../engine/storage/kv'
 import { getLocalDateKey } from '../utils/time'
@@ -256,7 +257,7 @@ const wordItems = computed<WordItem[]>(() =>
 const searchQuery = ref('')
 const filterCategory = ref('')
 const sortMode = ref<'name' | 'time'>('name')
-const viewMode = ref<'list' | 'shelf'>('list')
+const viewMode = usePersistedView<'list' | 'shelf'>('dictionary', 'list')
 const showArchived = ref(false)
 const showEditor = ref(false)
 const editingId = ref('')

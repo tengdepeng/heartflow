@@ -6,17 +6,22 @@
       class="lp-canvas"
       :style="{ aspectRatio: `${canvas.width} / ${canvas.height}` }"
     >
-      <div
+      <component
+        :is="interactive && realRoomId(pos.roomId) ? 'button' : 'div'"
         v-for="pos in positions"
         :key="pos.roomId"
         class="lp-room"
-        :class="{ 'lp-room--active': pos.roomId === activeRoomId }"
+        :class="{ 'lp-room--active': pos.roomId === activeRoomId, 'lp-room--interactive': interactive && realRoomId(pos.roomId) }"
         :style="roomStyle(pos)"
-        :title="`${labelOf(pos.roomId)} · (${pos.x}, ${pos.y})`"
+        :type="interactive && realRoomId(pos.roomId) ? 'button' : undefined"
+        :title="interactive && realRoomId(pos.roomId)
+          ? `进入${labelOf(pos.roomId)}`
+          : `${labelOf(pos.roomId)} · (${pos.x}, ${pos.y})`"
+        @click="onRoomClick(pos.roomId)"
       >
         <span class="lp-room__icon">{{ iconOf(pos.roomId) }}</span>
         <span class="lp-room__label">{{ labelOf(pos.roomId) }}</span>
-      </div>
+      </component>
       <p v-if="positions.length === 0" class="lp-empty">该布局暂无房间坐标</p>
     </div>
     <p class="lp-caption">{{ caption }}</p>
@@ -27,12 +32,38 @@
 import { computed } from 'vue'
 import type { RoomPosition } from '../modules/customization/layouts'
 import { LAYOUT_CANVAS } from '../modules/customization/layout-geometry'
+import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const props = defineProps<{
   positions: RoomPosition[]
   layoutName?: string
   activeRoomId?: string
+  /** 全局布局真正应用：房间块升级为可点击入口，点击进真实房间 */
+  interactive?: boolean
 }>()
+
+// 布局模板用的是旧房间 id（造物工坊早期的 10 房口径），映射到整合后的真实 id。
+// 未知 id 保持原样（realRoomId 会判空，不升级为按钮，零破坏）。
+const LEGACY_ROOM_ID: Record<string, string> = {
+  relation: 'relations',
+  emotion: 'garden',
+  touchpoints: 'touchpoints',
+}
+function realRoomId(layoutRoomId: string): string | null {
+  const id = LEGACY_ROOM_ID[layoutRoomId] ?? layoutRoomId
+  return getRoomExists(id) ? id : null
+}
+function onRoomClick(layoutRoomId: string): void {
+  if (!props.interactive) return
+  const id = realRoomId(layoutRoomId)
+  if (id) navigateToRoom(id)
+}
+
+// 惰性导入避免顶层副作用影响单测；getRoom 返回 undefined 表示该 id 在真实房间图中不存在。
+import { getRoom } from '../engine/room-graph'
+function getRoomExists(id: string): boolean {
+  return !!getRoom(id)
+}
 
 const canvas = LAYOUT_CANVAS
 const ROOM_LABELS: Record<string, string> = {
@@ -91,6 +122,21 @@ function roomStyle(pos: RoomPosition): Record<string, string> {
 .lp-room--active {
   border-color: rgba(var(--accent-rgb), 0.95);
   background: rgba(var(--accent-rgb), 0.28);
+}
+.lp-room--interactive {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.18s, background 0.18s, transform 0.18s;
+}
+.lp-room--interactive:hover {
+  border-color: rgba(var(--accent-rgb), 0.9);
+  background: rgba(var(--accent-rgb), 0.32);
+  transform: translateY(-2px);
+}
+.lp-room--interactive:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .lp-room__icon { font-size: var(--hf-f-sm); line-height: 1; }
 .lp-room__label {

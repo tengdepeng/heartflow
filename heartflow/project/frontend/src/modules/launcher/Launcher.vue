@@ -4,10 +4,10 @@
 // 呈现用户 App 库，按 category 分组；支持增 / 改 / 删 / 启动 / 深链。
 // 不嵌入外部 App 窗口（设计规格 §3.2：原生桌面程序无法嵌 webview）。
 // ============================================================
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { useLauncher } from './useLauncher'
 import type { ExternalAppEntry, EntryInput } from './types'
-import { storage } from '../../engine/storage'
+import { usePersistedView } from '../customization/room-layout-prefs'
 import { isImageIcon } from '../../utils/icon'
 import { useViewEntrance } from '../../composables/useViewEntrance'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
@@ -22,11 +22,9 @@ const { entries, grouped, addEntry, updateEntry, removeEntry, moveEntry, renameC
 // 必须由本 composable 挂上 enter-to 才会转终态。漏掉它整屏永久不可见。
 const { entranceRef, entranceClass } = useViewEntrance()
 
-// ——— 视图模式：3D 空间 / 平面列表（选择持久化，宪法「超级自定义」）———
+// ——— 视图模式：3D 空间 / 平面列表（统一偏好层持久化，旧 launcher:view 值作首次 fallback）———
 type ViewMode = 'space' | 'list'
-const VIEW_KEY = 'launcher:view'
-const viewMode = ref<ViewMode>(storage.getKV<ViewMode>(VIEW_KEY, 'space') === 'list' ? 'list' : 'space')
-watch(viewMode, (v) => storage.setKV(VIEW_KEY, v))
+const viewMode = usePersistedView<ViewMode>('launcher', 'space')
 const showSpaceSettings = ref(false)
 
 /** 3D 空间按 sort 平铺消费（不按分类分组，空间里分类无意义） */

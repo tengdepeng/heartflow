@@ -5,6 +5,7 @@
 // ============================================================
 
 import { ref, computed, type Ref, type ComputedRef } from 'vue'
+import { usePersistedView } from '../customization/room-layout-prefs'
 import type { EmotionRecord, EmotionType } from './types'
 
 export interface IEmotionDisplay {
@@ -21,7 +22,7 @@ export function useEmotionDisplay(recordsOf: () => EmotionRecord[]): IEmotionDis
   const filterType = ref<EmotionType | 'all'>('all')
 
   // 视图模式：网格花海 / 花房布局
-  const viewMode = ref<'grid' | 'layout'>('grid')
+  const viewMode = usePersistedView<'grid' | 'layout'>('emotionGarden', 'grid')
 
   const displayRecords = computed(() => {
     if (filterType.value === 'all') return recordsOf()

@@ -359,6 +359,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
+import { usePersistedView } from '../modules/customization/room-layout-prefs'
 import { storage, trackStorage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useMeditationAnalytics, evaluateFourLights, LIGHT_META, LIGHT_ORDER, type FourLightsInput, useCognitionReflections } from '../modules/cognition'
@@ -505,7 +506,7 @@ function deleteReflection(id: string) {
 }
 
 // ===== 字镜墙 / 素镜墙 双模 =====
-const mirrorMode = ref<'word' | 'plain'>('word')
+const mirrorMode = usePersistedView<'word' | 'plain'>('cognitionHall', 'word')
 
 interface WordMirrorEntry {
   id: string

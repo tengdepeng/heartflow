@@ -250,6 +250,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, onUnmounted, type Component } from 'vue'
+import { usePersistedView } from '../modules/customization/room-layout-prefs'
 import { useRouter, useRoute } from 'vue-router'
 import { useConstitution } from '../resonance/bridges/constitution'
 import { useRoomAtmosphere, ROOM_SCENES } from '../composables/useRoomAtmosphere'
@@ -422,7 +423,7 @@ function refreshMantra() {
 
 // ---- 家 3D 房间壳（M3-一期 · Three.js 动态导入，懒加载不进主包） ----
 const { profile: qualityProfile } = useAdaptiveQuality()
-const viewMode = ref<'2d' | '3d'>('2d')
+const viewMode = usePersistedView<'2d' | '3d'>('homeSpace', '2d')
 const roomCanvas = ref<HTMLCanvasElement | null>(null)
 let scene3d: HomeRoomScene | null = null
 

@@ -3,6 +3,12 @@
   "description": "Heartflow 生产源码 hf:/ui: 字面量键与动态调用点注册表；由 check-kv-registry.mjs 生成",
   "keys": [
     {
+      "key": "hf:room-layout:prefs",
+      "files": [
+        "src/modules/customization/room-layout-prefs.ts"
+      ]
+    },
+    {
       "key": "hf:active_space_config",
       "files": [
         "src/modules/customization/engine.ts"
@@ -4983,6 +4989,14 @@
       "expr": "key"
     },
     {
+      "file": "src/modules/customization/room-layout-prefs.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/customization/room-layout-prefs.ts",
+      "expr": "ROOM_LAYOUT_PREFS_KEY"
+    },
+    {
       "file": "src/components/AlmanacGlossaryPanel.vue",
       "expr": "GLOSS_KEY"
     },
@@ -6609,10 +6623,6 @@
     {
       "file": "src/modules/knowledge/spaced-repetition.ts",
       "expr": "STORAGE_KEY"
-    },
-    {
-      "file": "src/modules/launcher/Launcher.vue",
-      "expr": "VIEW_KEY"
     },
     {
       "file": "src/modules/launcher/spaceTheme.ts",

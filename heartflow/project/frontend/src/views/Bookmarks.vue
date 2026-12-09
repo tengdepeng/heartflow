@@ -211,6 +211,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { usePersistedView } from '../modules/customization/room-layout-prefs'
 import { useBookmarks } from '../modules/bookmarks'
 import type { Bookmark } from '../modules/bookmarks'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -231,7 +232,7 @@ const searchQuery = ref('')
 const filterFolder = ref('')
 const filterStatus = ref<'all' | 'active' | 'archived'>('all')
 const filterTag = ref('')
-const viewMode = ref<'drawer' | 'list' | 'tagcloud'>('drawer')
+const viewMode = usePersistedView<'drawer' | 'list' | 'tagcloud'>('bookmarks', 'drawer')
 const openDrawers = ref<Set<string>>(new Set())
 const flippedCards = ref<Set<string>>(new Set())
 const showArchive = ref(false)

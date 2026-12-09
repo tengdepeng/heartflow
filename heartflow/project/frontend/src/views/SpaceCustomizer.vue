@@ -80,7 +80,34 @@
         :positions="activeLayoutPositions"
         :layout-name="activeLayoutName"
         :active-room-id="activeConfig?.presetId ?? undefined"
+        :interactive="applyGlobalLayout"
       />
+      <!-- 全局布局真正应用：开启后总览房间块升级为可点击入口，点击直接进房 -->
+      <button
+        type="button"
+        class="sc-apply-layout-btn"
+        data-test="apply-global-layout"
+        :aria-pressed="applyGlobalLayout ? 'true' : 'false'"
+        @click="onToggleApplyGlobalLayout"
+      >{{ applyGlobalLayout ? '✓ 已应用到房间入口 · 点总览房间块进房' : '应用为房间入口（总览可点击进房）' }}</button>
+
+      <!-- 房间视图偏好：各房间内部的排版切换（抽屉柜/书架/2D-3D…）也归这一处统一管理 -->
+      <div class="sc-room-views" data-test="room-view-prefs">
+        <p class="sc-room-views__title">房间视图偏好 <span>各房间内的显示方式，切换后全局记住</span></p>
+        <ul class="sc-room-views__list">
+          <li v-for="item in roomViewRegistry" :key="item.key" class="sc-room-views__row">
+            <span class="sc-room-views__name">{{ item.name }}</span>
+            <span class="sc-room-views__mode" :class="{ 'is-custom': isRoomViewCustomized(item) }">{{ roomViewLabel(item) }}</span>
+            <button
+              v-if="isRoomViewCustomized(item)"
+              type="button"
+              class="sc-room-views__reset"
+              :aria-label="`重置${item.name}视图为默认`"
+              @click="onResetRoomView(item)"
+            >重置</button>
+          </li>
+        </ul>
+      </div>
       <!-- 入口收敛：空间布局被并进造物工坊后无独立侧栏项，给一个显式的「加回直达」开关（默认关，零行为变化） -->
       <div class="sc-layout-entry-hint">
         <span class="sc-layout-entry-hint-txt">这里已并入造物工坊，默认不在侧栏单列。想更快找到，可加回侧栏直达入口。</span>
@@ -433,6 +460,7 @@ import WorkspaceAdvancedPanel from '../components/WorkspaceAdvancedPanel.vue'
 import PreviewEnginePanel from '../components/PreviewEnginePanel.vue'
 import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
 import LayoutPreview from '../components/LayoutPreview.vue'
+import { useRoomLayoutPrefs, ROOM_VIEW_REGISTRY } from '../modules/customization/room-layout-prefs'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useWallpaperRotator } from '../composables/useWallpaperRotator'
 import { useAppearance, PRESET_CARD_LAYOUT_OPTIONS, type PresetCardLayout } from '../modules/customization/useAppearance'
@@ -455,6 +483,34 @@ const { presetCardLayout, setPresetCardLayout, spaceCustomizerShortcut, setSpace
 
 // 空间布局模板库（原孤儿：有数据与坐标但无 UI；接可见切换 + 真实预览）
 const layoutTemplates = useLayoutTemplates()
+
+// 统一排版偏好层：全局布局开关决定总览房间块是否升级为可点击入口（默认关=零行为变化）
+const roomLayoutPrefs = useRoomLayoutPrefs()
+const applyGlobalLayout = computed(() => roomLayoutPrefs.applyGlobalLayout.value)
+function onToggleApplyGlobalLayout(): void {
+  const next = !applyGlobalLayout.value
+  roomLayoutPrefs.setApplyGlobalLayout(next)
+  showToast(
+    next ? '已应用 · 总览房间块现在可直接点击进入' : '已撤回 · 总览恢复为只读预览',
+    'info',
+  )
+}
+
+// 房间视图偏好统一展示：列出各房间已保存的视图模式（与房间内切换共享同一偏好层）
+const roomViewRegistry = ROOM_VIEW_REGISTRY
+const prefsSnapshot = computed(() => roomLayoutPrefs.snapshot.value)
+function roomViewLabel(item: typeof ROOM_VIEW_REGISTRY[number]): string {
+  const saved = prefsSnapshot.value.roomViews[item.key]
+  const mode = typeof saved === 'string' && saved.length > 0 ? saved : item.fallback
+  return item.labels[mode] ?? mode
+}
+function isRoomViewCustomized(item: typeof ROOM_VIEW_REGISTRY[number]): boolean {
+  return typeof prefsSnapshot.value.roomViews[item.key] === 'string'
+}
+function onResetRoomView(item: typeof ROOM_VIEW_REGISTRY[number]): void {
+  roomLayoutPrefs.resetRoomView(item.key)
+  showToast(`「${item.name}」视图已恢复默认`, 'info')
+}
 
 const {
   allLayouts, layoutTypeMeta, activeLayoutId,
@@ -609,6 +665,28 @@ function onToggleSpaceCustomizerNav(): void {
 }
 .sc-layout-entry-btn:hover { border-color: rgba(var(--accent-rgb), 0.7); background: rgba(var(--accent-rgb), 0.2); }
 .sc-layout-entry-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-apply-layout-btn {
+  display: block; width: 100%; margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.4); border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text, #d4a574);
+  font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
+}
+.sc-apply-layout-btn[aria-pressed='true'] { background: rgba(var(--accent-rgb), 0.28); border-color: rgba(var(--accent-rgb), 0.85); }
+.sc-apply-layout-btn:hover { border-color: rgba(var(--accent-rgb), 0.75); background: rgba(var(--accent-rgb), 0.2); }
+.sc-apply-layout-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-room-views { margin-top: var(--hf-s-md); }
+.sc-room-views__title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-sm); color: var(--text-medium); }
+.sc-room-views__title span { margin-left: 6px; font-size: var(--hf-f-micro); color: var(--text-low); }
+.sc-room-views__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--hf-s-xxs); }
+.sc-room-views__row { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); border: 1px solid rgba(var(--accent-rgb), 0.14); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.03); }
+.sc-room-views__name { flex: 1 1 auto; font-size: var(--hf-f-xs); color: var(--text-medium); }
+.sc-room-views__mode { flex: none; font-size: var(--hf-f-micro); color: var(--text-low); }
+.sc-room-views__mode.is-custom { color: var(--accent-text, #d4a574); }
+.sc-room-views__reset { flex: none; padding: 1px 6px; border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: var(--hf-r-xs); background: transparent; color: var(--text-low); font-size: var(--hf-f-micro); font-family: inherit; cursor: pointer; }
+.sc-room-views__reset:hover { border-color: rgba(var(--accent-rgb), 0.7); color: var(--accent-text, #d4a574); }
+.sc-room-views__reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Narrow screens keep the fixed two-column vertical layout: no switcher there. */
 @media (max-width: 639px) { .sc-layout-select { display: none; } }
 .sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }
