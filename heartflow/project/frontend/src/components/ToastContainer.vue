@@ -58,7 +58,9 @@ const iconMap: Record<string, string> = {
   border-radius: var(--glass-radius-sm, 10px);
   font-size: var(--hf-f-sm);
   line-height: 1.4;
-  background-color: rgba(26, 24, 30, var(--glass-clear-a-chip));
+  /* 深实底兜底：玻璃 token 不透明度不足，浅色场景下浅字看不清（详见状态色处注释）。
+     保留 sheen 高光维持玻璃质感，仅把底色改为高不透明深墨。 */
+  background-color: rgba(26, 24, 30, 0.93);
   background-image: var(--glass-clear-sheen);
   border: 1px solid var(--glass-clear-rim);
   backdrop-filter: blur(var(--glass-blur)) saturate(1.5) brightness(1.06);
@@ -85,19 +87,22 @@ const iconMap: Record<string, string> = {
    原实现 success 借 --accent-cyan、error 硬编码 #c87864，脱离了
    --success/--danger 语义体系。此处统一接到语义令牌，透明档位压低以延续暖色主题的克制观感。
    不支持 color-mix 时 background 声明失效，自动回退到 .toast-item 的中性玻璃底，无硬编码兜底。 */
+/* 状态色叠到深实底（而非 transparent）：toast 的玻璃底原本不足 0.2 不透明度，
+   压在浅色场景（如首页水墨海报，html 无 data-bg=light）上时浅字直接糊成一片。
+   混到深实底后任何背景都清晰；深底场景观感几乎不变（原本就是深玻璃拟态）。 */
 .toast--success {
-  background-color: color-mix(in srgb, var(--success) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--success) 26%, transparent);
+  background-color: color-mix(in srgb, var(--success) 14%, rgba(26, 24, 30, 0.93));
+  border: 1px solid color-mix(in srgb, var(--success) 34%, transparent);
   color: var(--success);
 }
 .toast--error {
-  background-color: color-mix(in srgb, var(--danger) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--danger) 26%, transparent);
+  background-color: color-mix(in srgb, var(--danger) 14%, rgba(26, 24, 30, 0.93));
+  border: 1px solid color-mix(in srgb, var(--danger) 34%, transparent);
   color: var(--danger);
 }
 .toast--info {
-  background-color: color-mix(in srgb, var(--accent) 15%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 18%, rgba(26, 24, 30, 0.93));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   color: var(--accent-text);
 }
 
