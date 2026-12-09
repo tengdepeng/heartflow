@@ -75,7 +75,10 @@
           <span class="sc-layout-btn__name">{{ l.name }}</span>
         </button>
       </div>
+      <!-- 贴纸墙 + 已应用：切换为可交互画布（拖拽/旋转/换色/便签）；其余仍用只读预览 -->
+      <StickerBoard v-if="activeLayoutType === 'sticker' && applyGlobalLayout" />
       <LayoutPreview
+        v-else
         class="sc-layout-preview"
         :positions="activeLayoutPositions"
         :layout-name="activeLayoutName"
@@ -83,6 +86,7 @@
         :interactive="applyGlobalLayout"
         :sticker="activeLayoutType === 'sticker'"
       />
+      <p v-if="activeLayoutType === 'sticker' && !applyGlobalLayout" class="sc-sticker-tip">点下方「应用为房间入口」即可解锁贴纸墙的拖拽、旋转与便签编辑。</p>
       <!-- 全局布局真正应用：开启后总览房间块升级为可点击入口，点击直接进房 -->
       <button
         type="button"
@@ -461,6 +465,7 @@ import WorkspaceAdvancedPanel from '../components/WorkspaceAdvancedPanel.vue'
 import PreviewEnginePanel from '../components/PreviewEnginePanel.vue'
 import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
 import LayoutPreview from '../components/LayoutPreview.vue'
+import StickerBoard from '../components/StickerBoard.vue'
 import { useRoomLayoutPrefs, ROOM_VIEW_REGISTRY } from '../modules/customization/room-layout-prefs'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useWallpaperRotator } from '../composables/useWallpaperRotator'
@@ -680,6 +685,7 @@ function onToggleSpaceCustomizerNav(): void {
 .sc-apply-layout-btn[aria-pressed='true'] { background: rgba(var(--accent-rgb), 0.28); border-color: rgba(var(--accent-rgb), 0.85); }
 .sc-apply-layout-btn:hover { border-color: rgba(var(--accent-rgb), 0.75); background: rgba(var(--accent-rgb), 0.2); }
 .sc-apply-layout-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-sticker-tip { margin: var(--hf-s-xs) 0 0; font-size: 11px; color: var(--text-low); line-height: 1.5; }
 .sc-room-views { margin-top: var(--hf-s-md); }
 .sc-room-views__title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-sm); color: var(--text-medium); }
 .sc-room-views__title span { margin-left: 6px; font-size: var(--hf-f-micro); color: var(--text-low); }
