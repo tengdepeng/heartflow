@@ -1,4 +1,4 @@
-// 布局坐标生成器 TDD：7 种布局产出真实、确定性、不重叠的房间坐标
+// 布局坐标生成器 TDD：8 种布局产出真实、确定性、不重叠的房间坐标
 import { describe, expect, it } from 'vitest'
 import {
   generateLayoutPositions,
@@ -15,7 +15,7 @@ function overlaps(a: { x: number; y: number; width: number; height: number }, b:
 }
 
 describe('布局坐标生成器', () => {
-  const types: LayoutType[] = ['grid', 'list', 'masonry', 'freeform', 'radial', 'spiral', 'honeycomb']
+  const types: LayoutType[] = ['grid', 'list', 'masonry', 'freeform', 'radial', 'spiral', 'honeycomb', 'sticker']
 
   it.each(types)('%s 产出与房间数一致的坐标', (type) => {
     const pos = generateLayoutPositions(type, ROOMS)
@@ -54,5 +54,23 @@ describe('布局坐标生成器', () => {
 
   it('空房间列表返回空数组', () => {
     expect(generateLayoutPositions('grid', [])).toEqual([])
+  })
+
+  it('sticker 每张房间卡带 ±3°~±9° 倾角，跳过 ±2° 内', () => {
+    const pos = generateLayoutPositions('sticker', ROOMS)
+    expect(pos.length).toBeGreaterThan(0)
+    for (const p of pos) {
+      expect(p.rotation).toBeDefined()
+      const r = p.rotation as number
+      expect(Math.abs(r)).toBeGreaterThanOrEqual(3)
+      expect(Math.abs(r)).toBeLessThanOrEqual(9)
+    }
+  })
+
+  it('sticker 不注入 kind/text（便签由预设数据另行提供）', () => {
+    for (const p of generateLayoutPositions('sticker', ROOMS)) {
+      expect(p.kind).toBeUndefined()
+      expect(p.text).toBeUndefined()
+    }
   })
 })

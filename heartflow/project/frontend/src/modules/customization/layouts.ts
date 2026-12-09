@@ -12,7 +12,28 @@ export { LAYOUT_CANVAS } from './layout-geometry'
 // ---- 类型定义 ----
 
 /** 布局类型 */
-export type LayoutType = 'grid' | 'list' | 'masonry' | 'freeform' | 'radial' | 'spiral' | 'honeycomb'
+export type LayoutType = 'grid' | 'list' | 'masonry' | 'freeform' | 'radial' | 'spiral' | 'honeycomb' | 'sticker'
+
+/**
+ * 贴纸类型（A/B 共用）：
+ * - room：绑定真实房间，可点击进房
+ * - note：自由便签，文字可编辑，不进房
+ */
+export type StickerKind = 'room' | 'note'
+
+/** 贴纸扩展字段（叠加在 RoomPosition 上；缺省即普通房间块，零行为变化） */
+export interface StickerExtras {
+  /** 倾角（度），正顺时针 */
+  rotation?: number
+  /** 缺省视为 room —— 兼容旧的 7 种布局数据 */
+  kind?: StickerKind
+  /** note 的文字内容 */
+  text?: string
+  /** 纸色：--viz-series-N 索引 1..9 */
+  paper?: number
+  /** 胶带色：--viz-series-N 索引 1..9 */
+  tape?: number
+}
 
 /** 布局模板 */
 export interface LayoutTemplate {
@@ -32,8 +53,8 @@ export interface LayoutTemplate {
   thumbnail?: string
 }
 
-/** 房间位置 */
-export interface RoomPosition {
+/** 房间位置（贴纸墙通过 StickerExtras 扩展 rotation/kind/text/paper/tape） */
+export interface RoomPosition extends StickerExtras {
   roomId: string
   x: number
   y: number
@@ -105,6 +126,7 @@ export const LAYOUT_TYPE_META: Record<LayoutType, { label: string; icon: string;
   radial: { label: '放射', icon: '⊙', desc: '以中心为圆心的放射状布局' },
   spiral: { label: '螺旋', icon: '◎', desc: '黄金螺旋布局，优雅的视觉流动' },
   honeycomb: { label: '蜂巢', icon: '⬡', desc: '六边形蜂巢布局，紧密高效' },
+  sticker: { label: '贴纸墙', icon: '✂', desc: '自由拼贴布局，房间卡与便签随手贴、可旋转层叠' },
 }
 
 export const THEME_ACCENT_META: Record<ThemeAccent, { label: string; color: string }> = {
@@ -195,6 +217,21 @@ const PRESET_LAYOUTS: LayoutTemplate[] = [
     gap: 8,
     roomPositions: generateLayoutPositions('list', ['home','garden','study','craft','relation','archive'], { gap: 8 }),
     preset: true,
+  },
+  {
+    // 贴纸墙：房间卡（可进房）+ 示例便签（可编辑文字）混合；便签 id 以 note: 开头，不映射真实房间
+    id: 'layout_sticker_wall',
+    name: '贴纸墙',
+    type: 'sticker',
+    description: '房间卡与便签随手贴，可旋转层叠；开启应用后房间卡可点击进房',
+    gap: 12,
+    preset: true,
+    roomPositions: [
+      ...generateLayoutPositions('sticker', ['home','garden','study','craft','archive'], { gap: 12 }),
+      { roomId: 'note:1', x: 512, y: 372, width: 150, height: 84, zIndex: 9, kind: 'note', text: '把想做的事\n变成一张张小卡', paper: 6, tape: 3, rotation: -7 },
+      { roomId: 'note:2', x: 40, y: 372, width: 138, height: 78, zIndex: 9, kind: 'note', text: '随手记 · 贴哪都行', paper: 1, tape: 6, rotation: 6 },
+      { roomId: 'note:3', x: 300, y: 24, width: 128, height: 72, zIndex: 9, kind: 'note', text: '灵感碎片 ✦', paper: 5, tape: 2, rotation: -4 },
+    ],
   },
 ]
 

@@ -60,7 +60,7 @@
     <!-- 空间布局模板库：8 个预设各有真实房间坐标，切换即在此渲染可见预览（2026-12-02 接上孤儿） -->
     <section data-enter class="sc-section" data-test="layout-templates">
       <h3 class="sc-section-title">空间布局</h3>
-      <p class="sc-section-desc">选择布局查看房间排布预览；坐标由本地算法生成，仅在此预览与空间快照中使用，不改变全局界面。</p>
+      <p class="sc-section-desc">选择布局查看房间排布预览；点「应用为房间入口」后房间块可直接点击进房。「贴纸墙」里的房间卡可进房，便签仅作自由拼贴。</p>
       <div class="sc-layout-grid">
         <button
           v-for="l in allLayouts"
@@ -81,6 +81,7 @@
         :layout-name="activeLayoutName"
         :active-room-id="activeConfig?.presetId ?? undefined"
         :interactive="applyGlobalLayout"
+        :sticker="activeLayoutType === 'sticker'"
       />
       <!-- 全局布局真正应用：开启后总览房间块升级为可点击入口，点击直接进房 -->
       <button
@@ -523,6 +524,9 @@ const {
   recordActivity: (type, detail, id) => { recordActivity(type as any, detail, id) },
   layoutTemplates,
 })
+
+// 当前布局类型：贴纸墙走旋转/纸片视觉，其余布局零影响
+const activeLayoutType = computed(() => layoutTemplates.getLayout(activeLayoutId.value)?.type ?? 'grid')
 
 // 空间布局被造物工坊收编后无独立房间节点（room-manager 的 toggleVisibility 对它无效），
 // 用独立 KV 开关控制侧栏直达项；App.vue 读同一份 state 渲染。默认关 = 零行为变化。

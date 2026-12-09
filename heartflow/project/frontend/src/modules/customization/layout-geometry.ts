@@ -5,9 +5,9 @@
 // ============================================================
 
 /** 布局类型（与 layouts.ts 同构；放此处避免循环依赖） */
-export type GeometryLayoutType = 'grid' | 'list' | 'masonry' | 'freeform' | 'radial' | 'spiral' | 'honeycomb'
+export type GeometryLayoutType = 'grid' | 'list' | 'masonry' | 'freeform' | 'radial' | 'spiral' | 'honeycomb' | 'sticker'
 
-/** 房间位置（与 layouts.ts RoomPosition 同构） */
+/** 房间位置（与 layouts.ts RoomPosition 同构；贴纸字段可选，兼容旧的 7 种布局） */
 export interface GeometryRoomPosition {
   roomId: string
   x: number
@@ -15,6 +15,11 @@ export interface GeometryRoomPosition {
   width: number
   height: number
   zIndex?: number
+  rotation?: number
+  kind?: 'room' | 'note'
+  text?: string
+  paper?: number
+  tape?: number
 }
 
 /** 逻辑画布尺寸（预览渲染按比例缩放） */
@@ -60,6 +65,13 @@ export function generateLayoutPositions(
     height: Math.round(height),
     ...(zIndex !== undefined ? { zIndex } : {}),
   })
+
+  /** 贴纸倾角：hash 生成 −9°~−3° / +3°~+9°，跳过 ±2° 内（每张都"贴歪了"） */
+  const stickerRotation = (id: string): number => {
+    const raw = hashUnit(id + 'rot')
+    const magnitude = 3 + raw * 6
+    return Math.round(raw < 0.5 ? -magnitude : magnitude)
+  }
 
   switch (type) {
     case 'grid': {
@@ -163,6 +175,26 @@ export function generateLayoutPositions(
         const c = i % cols, r = Math.floor(i / cols)
         const offset = r % 2 === 1 ? stepX / 2 : 0
         return make(id, startX + c * stepX + offset, startY + r * stepY, bw, bh)
+      })
+    }
+
+    case 'sticker': {
+      // 贴纸墙：确定性松散散布（在 freeform 扇区基础上加大间隙、缩放不均），每张带倾角。
+      // 房间卡 kind 缺省（room）；便签由预设数据另行注入（见 layouts.ts 的 layout_sticker_wall）。
+      const cols = Math.ceil(Math.sqrt(n * 1.3))
+      const rows = Math.ceil(n / cols)
+      const cellW = W / cols, cellH = H / rows
+      return roomIds.map((id, i) => {
+        const c = i % cols, r = Math.floor(i / cols)
+        const sizeJitter = 0.82 + hashUnit(id + 's') * 0.16
+        const boxW = cellW * 0.74 * sizeJitter
+        const boxH = cellH * 0.7 * sizeJitter
+        const jx = hashUnit(id + 'x') * (cellW - boxW)
+        const jy = hashUnit(id + 'y') * (cellH - boxH)
+        return {
+          ...make(id, c * cellW + jx, r * cellH + jy, boxW, boxH, i + 1),
+          rotation: stickerRotation(id),
+        }
       })
     }
   }

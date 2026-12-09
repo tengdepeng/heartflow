@@ -64,3 +64,45 @@ describe('全局布局真正应用（可点击房间入口）', () => {
     expect(src).toContain('setApplyGlobalLayout')
   })
 })
+
+describe('贴纸墙渲染（A 阶段：静态呈现）', () => {
+  it('sticker 模式：房间块带旋转 transform 与纸片/胶带样式', () => {
+    const positions = generateLayoutPositions('sticker', ROOMS)
+    const w = mount(LayoutPreview, { props: { positions, sticker: true } })
+    const first = w.findAll('.lp-room')[0]
+    expect(first.classes()).toContain('lp-room--sticker')
+    const style = first.attributes('style') || ''
+    expect(style).toContain('transform:')
+    expect(style).toContain('rotate(')
+    expect(first.find('.lp-room__tape').exists()).toBe(true)
+  })
+
+  it('便签 render 为文字 + 胶带，且即使 interactive 开启也保持只读 div（不进房）', () => {
+    const positions = [
+      { roomId: 'note:1', x: 10, y: 10, width: 100, height: 80, zIndex: 9, kind: 'note' as const, text: '灵感碎片', paper: 5, tape: 2, rotation: -6 },
+    ]
+    const w = mount(LayoutPreview, { props: { positions, sticker: true, interactive: true } })
+    const note = w.find('.lp-room')
+    expect(note.element.tagName.toLowerCase()).toBe('div')
+    expect(note.classes()).toContain('lp-room--note')
+    expect(note.text()).toContain('灵感碎片')
+    expect(note.find('.lp-room__tape').exists()).toBe(true)
+  })
+
+  it('非 sticker 布局不受影响：无纸片/胶带 class', () => {
+    const positions = generateLayoutPositions('grid', ROOMS, { columns: 3 })
+    const w = mount(LayoutPreview, { props: { positions } })
+    for (const r of w.findAll('.lp-room')) {
+      expect(r.classes()).not.toContain('lp-room--sticker')
+      expect(r.find('.lp-room__tape').exists()).toBe(false)
+    }
+  })
+
+  it('源码接线：SpaceCustomizer 按布局类型传 sticker', () => {
+    const { readFileSync } = require('node:fs') as typeof import('node:fs')
+    const { join } = require('node:path') as typeof import('node:path')
+    const src = readFileSync(join(__dirname, '../../views/SpaceCustomizer.vue'), 'utf-8')
+    expect(src).toContain(':sticker="activeLayoutType === \'sticker\'"')
+    expect(src).toContain("layoutTemplates.getLayout(activeLayoutId.value)?.type")
+  })
+})
