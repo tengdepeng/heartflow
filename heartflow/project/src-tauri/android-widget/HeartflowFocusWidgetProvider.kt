@@ -57,7 +57,10 @@ class HeartflowFocusWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.focus_action, clickPi)
 
-            WidgetTheme.apply(views, WidgetTheme.from(context), intArrayOf(R.id.focus_status), intArrayOf(R.id.focus_clock, R.id.focus_action))
+            val theme = WidgetTheme.from(context)
+            WidgetTheme.apply(views, theme, intArrayOf(R.id.focus_status), intArrayOf(R.id.focus_clock, R.id.focus_action))
+            // 进度条随主题：已完成段=accent，轨道=accent 低透明，切主题不再半跟随
+            WidgetTheme.applyProgressBar(views, R.id.focus_bar, theme.accent)
             mgr.updateAppWidget(widgetId, views)
         }
     }

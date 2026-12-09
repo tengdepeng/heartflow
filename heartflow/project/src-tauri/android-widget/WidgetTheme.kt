@@ -77,4 +77,20 @@ object WidgetTheme {
             try { views.setTextColor(id, colors.accent) } catch (_: Exception) {}
         }
     }
+
+    /**
+     * 进度条上色：已完成段用 accent，轨道用 accent 的低透明度混色，
+     * 使浅色/深色主题下都与卡片同调。API 31+ 用 setColorStateList 反射上色；
+     * 低版本 / 厂商 ROM 反射受限时保留布局里的默认色（降级安全，小组件不崩）。
+     */
+    fun applyProgressBar(views: RemoteViews, barId: Int, accent: Int) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        try {
+            val track = Color.argb(48, Color.red(accent), Color.green(accent), Color.blue(accent))
+            views.setColorStateList(barId, "setProgressTintList", ColorStateList.valueOf(accent))
+            views.setColorStateList(barId, "setProgressBackgroundTintList", ColorStateList.valueOf(track))
+        } catch (_: Exception) {
+            // 保留 layout 默认进度条色
+        }
+    }
 }
