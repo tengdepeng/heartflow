@@ -988,8 +988,11 @@ watch(() => timer.isCompleted, (done) => {
   z-index: 0;
   pointer-events: none;
   background-image: url('/icons/garden-ink-far.png');
-  background-size: 100% 100%;
-  background-position: top center;
+  /* 原图 1536×330 是宽幅山水横卷（≈4.65:1）；100% 100% 会把它硬拉成竖屏
+     （实测横向压到 25%/纵向拉到 189%，山形塔影全变形）。cover 保持原比例，
+     居中偏上取景，山水不变形；底缘已有 mask 渐隐到宣纸色，衔接自然。 */
+  background-size: cover;
+  background-position: center 38%;
   background-repeat: no-repeat;
   opacity: 0.9;
   filter: saturate(1.08) brightness(1.04);
@@ -1122,15 +1125,25 @@ watch(() => timer.isCompleted, (done) => {
    + 宽度钳制，任意球位/任意视口都完整可见；球本身（计时/拖拽/归位）不受影响。
    祖先链 .view-entrance.enter-to 终态 transform:none、非沉浸 .focus-orb 无
    transform，故 fixed 相对视口（已用真机 DOM 探针验证）。 */
+/* ★ 2026-12-09 重新设计：不再是一堆深色半透明控件散在宣纸/黑底交界（白字在浅底
+   看不清、与场景割裂）。整块收进一张「宣纸笺」——暖白纸面 + 细褐边 + 柔和投影，
+   内部控件全部换成墨褐配色。定位仍 fixed 居中（保留防裁切修复），与球位置解耦。 */
 .garden-poster .orb-controls {
   position: fixed;
   left: 50%;
-  bottom: clamp(88px, 15vh, 150px);
+  bottom: clamp(96px, 16vh, 160px);
   transform: translateX(-50%);
-  width: min(300px, calc(100vw - 24px));
-  max-height: 62dvh;
+  width: min(320px, calc(100vw - 32px));
+  max-height: 64dvh;
   overflow-y: auto;
   z-index: calc(var(--hf-z-raised) + 3);
+  /* 宣纸笺卡面 */
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(122, 74, 19, 0.26);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 252, 244, 0.97), rgba(246, 237, 219, 0.96));
+  box-shadow: 0 18px 50px rgba(66, 42, 18, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1140,6 +1153,81 @@ watch(() => timer.isCompleted, (done) => {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+/* 宣纸笺内部：把 TimerControls 的深底白字整套换肤为墨褐字，浅底可读、与花园同调 */
+.garden-poster .orb-controls :deep(.timer-controls) { gap: 10px; }
+.garden-poster .orb-controls :deep(.timer-status) {
+  background: rgba(122, 74, 19, 0.08);
+  border-color: rgba(122, 74, 19, 0.16);
+  color: #6b4a24;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.garden-poster .orb-controls :deep(.timer-status__label) { color: #5c3d19; }
+.garden-poster .orb-controls :deep(.timer-status__meta) { color: rgba(92, 61, 25, 0.6); }
+.garden-poster .orb-controls :deep(.timer-status--running .timer-status__dot) {
+  background: #4f9d6c;
+  box-shadow: 0 0 0 5px rgba(79, 157, 108, 0.16);
+}
+.garden-poster .orb-controls :deep(.timer-status--paused .timer-status__dot) {
+  background: #c8912f;
+  box-shadow: 0 0 0 5px rgba(200, 145, 47, 0.16);
+}
+.garden-poster .orb-controls :deep(.mode-tabs) {
+  background: rgba(122, 74, 19, 0.07);
+  border-color: rgba(122, 74, 19, 0.16);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.garden-poster .orb-controls :deep(.mode-tab) { color: #7a5630; }
+.garden-poster .orb-controls :deep(.mode-tab:hover) { color: #5c3d19; background: rgba(122, 74, 19, 0.1); }
+.garden-poster .orb-controls :deep(.mode-tab.active) {
+  background: linear-gradient(180deg, #8a5a22, #6b4216);
+  color: #fff6e6;
+  box-shadow: 0 6px 14px rgba(107, 66, 22, 0.3);
+}
+.garden-poster .orb-controls :deep(.mode-tab--more) { background: transparent; color: #7a5630; }
+.garden-poster .orb-controls :deep(.mode-tab--more:hover),
+.garden-poster .orb-controls :deep(.mode-tab--more.open) { background: rgba(122, 74, 19, 0.1); color: #5c3d19; }
+.garden-poster .orb-controls :deep(.overflow-toggle) {
+  background: rgba(122, 74, 19, 0.06);
+  border-color: rgba(122, 74, 19, 0.16);
+  color: #7a5630;
+  backdrop-filter: none;
+}
+.garden-poster .orb-controls :deep(.overflow-toggle:hover) { color: #5c3d19; background: rgba(122, 74, 19, 0.12); }
+.garden-poster .orb-controls :deep(.overflow-toggle.active) {
+  background: linear-gradient(180deg, #8a5a22, #6b4216);
+  border-color: #6b4216;
+  color: #fff6e6;
+  box-shadow: 0 6px 14px rgba(107, 66, 22, 0.26);
+}
+.garden-poster .orb-controls :deep(.countdown-input) {
+  background: rgba(122, 74, 19, 0.06);
+  border-color: rgba(122, 74, 19, 0.18);
+  backdrop-filter: none;
+}
+.garden-poster .orb-controls :deep(.countdown-input__field) { color: #5c3d19; }
+.garden-poster .orb-controls :deep(.countdown-input__unit) { color: rgba(92, 61, 25, 0.7); }
+.garden-poster .orb-controls :deep(.btn-primary) {
+  background: linear-gradient(180deg, #8a5a22, #6b4216);
+  border-color: #5c3812;
+  color: #fff6e6;
+  box-shadow: 0 6px 16px rgba(107, 66, 22, 0.3);
+}
+.garden-poster .orb-controls :deep(.btn-primary:hover) { background: linear-gradient(180deg, #98652a, #77491a); }
+.garden-poster .orb-controls :deep(.btn-secondary) {
+  background: rgba(122, 74, 19, 0.08);
+  border-color: rgba(122, 74, 19, 0.22);
+  color: #6b4216;
+  box-shadow: none;
+}
+.garden-poster .orb-controls :deep(.btn-secondary:hover) { background: rgba(122, 74, 19, 0.15); }
+.garden-poster .orb-controls :deep(.btn-finish) {
+  background: linear-gradient(180deg, #4f9d6c, #3d7d55);
+  border-color: #3d7d55;
+  color: #f2fff7;
+  box-shadow: 0 6px 14px rgba(61, 125, 85, 0.28);
 }
 /* 时钟形态切换：同样固定在视口（顶部安全区），避免随球拖到边缘被裁。
    不再用 bottom，否则与 top 同时存在会把 fixed 元素纵向拉伸。 */
@@ -1294,6 +1382,45 @@ watch(() => timer.isCompleted, (done) => {
   opacity: 1;
   transform: translateY(0);
 }
+/* 种子库卡与沉浸条同为深底组件，浮到宣纸上时白字看不清；统一换浅底墨褐字 */
+.garden-poster :deep(.gsc) {
+  border-color: rgba(122, 74, 19, 0.2);
+  background: rgba(255, 250, 240, 0.96);
+  box-shadow: 0 12px 34px rgba(66, 42, 18, 0.18);
+  color: #5c3d19;
+}
+.garden-poster :deep(.gsc-badge),
+.garden-poster :deep(.gsc-note),
+.garden-poster :deep(.gsc-off),
+.garden-poster :deep(.gsc-desc),
+.garden-poster :deep(.gsc-mood),
+.garden-poster :deep(.gsc-variety),
+.garden-poster :deep(.gsc-content) { color: #5c3d19; }
+.garden-poster :deep(.gsc-card),
+.garden-poster :deep(.gsc-item) { border-color: rgba(122, 74, 19, 0.16); }
+.garden-poster :deep(.gsc-btn--ghost),
+.garden-poster :deep(.gsc-sow),
+.garden-poster :deep(.gsc-harvest) { color: #6b4216; border-color: rgba(122, 74, 19, 0.28); }
+.garden-poster :deep(.gsc-btn) { background: #c8912f; color: #3a2408; border-color: #a9751f; }
+.garden-poster :deep(.gsc-harvest--ready) { color: #8a5a22; border-color: #8a5a22; }
+/* 沉浸条：深底白字 → 宣纸墨字 */
+.garden-poster .immersive-bar {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.garden-poster :deep(.immersive-enter),
+.garden-poster :deep(.immersive-mode) {
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid rgba(122, 74, 19, 0.24);
+  color: #6b4216;
+  box-shadow: 0 6px 16px rgba(66, 42, 18, 0.16);
+}
+.garden-poster :deep(.immersive-mode.active) {
+  background: #8a5a22;
+  color: #fff6e6;
+  border-color: #6b4216;
+}
 
 /* ---- 响应式 ---- */
 @media (max-width: 980px) {
@@ -1337,9 +1464,9 @@ watch(() => timer.isCompleted, (done) => {
   .garden-poster .focus-orb {
     bottom: clamp(56px, 10vh, 96px);
   }
-  /* 面板已改 fixed 视口居中钳制（见主规则），窄屏只需下移一点给球留位；
+  /* 面板已改 fixed 视口居中宣纸笺（见主规则），窄屏保持同一锚点只微调；
      不再用相对球的 right:0，避免拖到边缘被裁 */
-  .garden-poster .orb-controls { bottom: clamp(78px, 13vh, 112px); }
+  .garden-poster .orb-controls { bottom: clamp(84px, 14vh, 120px); }
   .garden-poster :deep(.gsc) { bottom: 330px; }
   .garden-poster .focus-orb :deep(.bead-svg) {
     width: 92px;

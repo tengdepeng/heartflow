@@ -32,7 +32,19 @@
         @pointercancel="onPointerCancel"
         @click="onBeadClick"
       >
+        <!-- 默认载体改为林晓满小人立绘（复刻桌面独立窗形象），不再是玻璃球；
+             拖拽/点击/流星/气泡全在外层 button，立绘只作视觉，pointer-events:none 让手势穿透。
+             用户在幕僚设置导入了自定义载体图，或显式选了几何形态时，仍回落到 OrbShell 尊重自定义。 -->
+        <img
+          v-if="personaMode"
+          class="ms-persona"
+          src="/companion/linxiaoman.png"
+          alt="幕僚"
+          draggable="false"
+          aria-hidden="true"
+        />
         <OrbShell
+          v-else
           :form="form"
           :orb-style="orbStyle"
           :orb-state="orbState"
@@ -228,6 +240,10 @@ const orbBtn = ref<HTMLElement | null>(null)
 const carrier = useCompanionCarrier({ advisors: () => advisor.advisors as AdvisorProfile[] })
 const { carrierImage, form, orbStyle, displayName } = carrier
 
+// 默认幕僚载体 = 小人立绘（与桌面独立窗同源），不再是玻璃球。
+// 尊重超级自定义：用户导入了自定义载体图，或主动选了几何形态（非 orb）时，仍走 OrbShell。
+const personaMode = computed(() => !carrierImage.value && form.value === 'orb')
+
 // ---- 状态 / 面板 / 切房 ----
 const status = useCompanionStatus({
   advisor: advisor as unknown as ICompanionStatusAdvisor,
@@ -342,6 +358,34 @@ function onBeadClick() {
   -webkit-tap-highlight-color: transparent;
 }
 .is-dragging .mirror-self { cursor: grabbing; }
+
+/* 默认载体：林晓满小人立绘（替代玻璃球）。竖版 2:3 全身像，底对齐珠位；
+   pointer-events:none 让拖拽/点击/流星手势穿透到外层 .mirror-self 按钮。 */
+.mirror-self {
+  justify-content: flex-end;
+}
+.ms-persona {
+  display: block;
+  width: 54px;
+  height: 81px;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32));
+  animation: ms-persona-breathe 4.8s var(--hf-ease-in-out) infinite;
+  will-change: transform;
+}
+.mirror-self:hover .ms-persona { transform: scale(1.06); }
+.mirror-self:active .ms-persona { transform: scale(0.96); }
+@keyframes ms-persona-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-persona { animation: none; }
+}
 
 /* 球视觉（.ms-orb / .ms-aura / .ms-glow / .ms-caustic / .ms-spec / .ms-rim /
    .ms-orb-sheen / .ms-img / .ms-shape / .ms-name 及时段态类 + 全部 keyframes）
