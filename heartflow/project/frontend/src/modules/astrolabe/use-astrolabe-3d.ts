@@ -59,23 +59,55 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
   const iconSprites: THREE.Sprite[] = []
   const disposables: Array<THREE.BufferGeometry | THREE.Material | THREE.Texture> = []
 
+  /** 径向渐变光晕精灵：替代半透明实心球，叠出来是柔光而不是灰硬币 */
+  function makeGlow(color: string, opacity: number): THREE.Sprite {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 128
+    const ctx = canvas.getContext('2d')!
+    const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
+    const c = new THREE.Color(color)
+    const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`
+    grad.addColorStop(0, `rgba(${rgb},0.85)`)
+    grad.addColorStop(0.28, `rgba(${rgb},0.32)`)
+    grad.addColorStop(0.62, `rgba(${rgb},0.08)`)
+    grad.addColorStop(1, `rgba(${rgb},0)`)
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, 128, 128)
+    const texture = new THREE.CanvasTexture(canvas)
+    const material = new THREE.SpriteMaterial({ map: texture, transparent: true, opacity, depthTest: false, blending: THREE.AdditiveBlending })
+    const sprite = new THREE.Sprite(material)
+    disposables.push(texture, material)
+    return sprite
+  }
+
   function makeLabel(text: string, color: string): THREE.Sprite {
     const canvas = document.createElement('canvas')
-    canvas.width = 320
-    canvas.height = 72
+    canvas.width = 384
+    canvas.height = 84
     const ctx = canvas.getContext('2d')!
-    ctx.clearRect(0, 0, 320, 72)
-    ctx.font = '600 30px system-ui, sans-serif'
+    ctx.clearRect(0, 0, 384, 84)
+    // 半透明胶囊底：让字在任何背景上都清楚，又不过分抢戏
+    const label = text || '◇'
+    ctx.font = '500 28px system-ui, sans-serif'
+    const tw = ctx.measureText(label).width
+    const pw = Math.min(378, tw + 34)
+    const x = 192 - pw / 2
+    ctx.fillStyle = 'rgba(12,10,9,0.62)'
+    ctx.beginPath()
+    ctx.roundRect(x, 16, pw, 52, 26)
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(212,165,116,0.16)'
+    ctx.lineWidth = 1
+    ctx.stroke()
+    ctx.font = '500 28px system-ui, sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.shadowColor = 'rgba(0,0,0,0.9)'
-    ctx.shadowBlur = 8
     ctx.fillStyle = color
-    ctx.fillText(text, 160, 36)
+    ctx.fillText(label, 192, 43, 360)
     const texture = new THREE.CanvasTexture(canvas)
     const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false })
     const sprite = new THREE.Sprite(material)
-    sprite.scale.set(2.6, 0.58, 1)
+    sprite.scale.set(2.8, 0.61, 1)
     disposables.push(texture, material)
     return sprite
   }
@@ -115,11 +147,11 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     list.forEach((node, i) => {
       const pos = spherePoint(i, list.length)
       const isMain = node.group !== 'world'
-      const size = node.group === 'home' ? 0.26 : isMain ? 0.23 : 0.15
-      const color = node.group === 'home' ? '#8ec5ff' : isMain ? '#e6b980' : '#b9a98d'
+      const size = node.group === 'home' ? 0.3 : isMain ? 0.26 : 0.17
+      const color = node.group === 'home' ? '#7fd4ff' : isMain ? '#ffd08a' : '#e8c9a0'
 
-      const geo = new THREE.SphereGeometry(size, 16, 16)
-      const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.92 })
+      const geo = new THREE.SphereGeometry(size, 20, 20)
+      const mat = new THREE.MeshBasicMaterial({ color })
       const mesh = new THREE.Mesh(geo, mat)
       mesh.position.copy(pos)
       mesh.userData = { id: node.id, baseScale: 1 }
@@ -128,16 +160,17 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
       byId.set(node.id, mesh)
       disposables.push(geo, mat)
 
-      const glowGeo = new THREE.SphereGeometry(size * 2.6, 12, 12)
-      const glowMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.14 })
-      const glow = new THREE.Mesh(glowGeo, glowMat)
+      // 柔光晕：分群强弱有别，家/主链路更亮，世界房间克制
+      const glow = makeGlow(color, node.group === 'world' ? 0.22 : 0.42)
       glow.position.copy(pos)
+      glow.scale.setScalar(size * (node.group === 'world' ? 5.5 : 6.5))
+      glow.renderOrder = -1
       root.add(glow)
-      disposables.push(glowGeo, glowMat)
 
       const iconSprite = makeNodeIcon(node.icon, color)
       iconSprite.position.copy(pos.clone().multiplyScalar(1.012))
       iconSprite.userData = { id: node.id }
+      iconSprite.renderOrder = 2
       root.add(iconSprite)
       iconSprites.push(iconSprite)
 
@@ -153,10 +186,7 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     if (!root || !camera || !controls) return
     if (!id) {
       tween = { from: root.quaternion.clone(), to: new THREE.Quaternion(), start: performance.now() }
-      meshes.forEach(m => {
-        m.scale.setScalar(1)
-        ;(m.material as THREE.MeshBasicMaterial).opacity = 0.92
-      })
+      meshes.forEach(m => m.scale.setScalar(1))
       iconSprites.forEach(s => s.scale.set(0.42, 0.42, 1))
       return
     }
@@ -166,11 +196,7 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     const camDir = camera.position.clone().sub(controls.target).normalize()
     const to = new THREE.Quaternion().setFromUnitVectors(dir, camDir)
     tween = { from: root.quaternion.clone(), to, start: performance.now() }
-    meshes.forEach(m => {
-      const on = m.userData.id === id
-      m.scale.setScalar(on ? 2.4 : 0.5)
-      ;(m.material as THREE.MeshBasicMaterial).opacity = on ? 1 : 0.26
-    })
+    meshes.forEach(m => m.scale.setScalar(m.userData.id === id ? 2.4 : 0.5))
     iconSprites.forEach(s => {
       const on = s.userData.id === id
       s.scale.setScalar(on ? 1.1 : 0.3)
@@ -310,21 +336,69 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     root = new THREE.Group()
     scene.add(root)
 
-    // 经纬网格：淡线勾出球体，强化「三维星球」而非平面图
-    const wireGeo = new THREE.SphereGeometry(SPHERE_RADIUS, 24, 16)
-    const wireMat = new THREE.MeshBasicMaterial({ color: 0xd4a574, wireframe: true, transparent: true, opacity: 0.07 })
-    root.add(new THREE.Mesh(wireGeo, wireMat))
-    disposables.push(wireGeo, wireMat)
+    // 稀疏经纬线：12 经 6 纬，只勾轮廓不织蜘蛛网
+    const gridMat = new THREE.LineBasicMaterial({ color: 0xd4a574, transparent: true, opacity: 0.09 })
+    for (let i = 0; i < 12; i++) {
+      const pts: THREE.Vector3[] = []
+      const lng = (i / 12) * Math.PI * 2
+      for (let j = 0; j <= 48; j++) {
+        const lat = -Math.PI / 2 + (j / 48) * Math.PI
+        pts.push(new THREE.Vector3(
+          SPHERE_RADIUS * Math.cos(lat) * Math.cos(lng),
+          SPHERE_RADIUS * Math.sin(lat),
+          SPHERE_RADIUS * Math.cos(lat) * Math.sin(lng),
+        ))
+      }
+      const g = new THREE.BufferGeometry().setFromPoints(pts)
+      root.add(new THREE.Line(g, gridMat))
+      disposables.push(g)
+    }
+    for (let i = 1; i < 6; i++) {
+      const pts: THREE.Vector3[] = []
+      const lat = -Math.PI / 2 + (i / 6) * Math.PI
+      for (let j = 0; j <= 64; j++) {
+        const lng = (j / 64) * Math.PI * 2
+        pts.push(new THREE.Vector3(
+          SPHERE_RADIUS * Math.cos(lat) * Math.cos(lng),
+          SPHERE_RADIUS * Math.sin(lat),
+          SPHERE_RADIUS * Math.cos(lat) * Math.sin(lng),
+        ))
+      }
+      const g = new THREE.BufferGeometry().setFromPoints(pts)
+      root.add(new THREE.Line(g, gridMat))
+      disposables.push(g)
+    }
+    disposables.push(gridMat)
 
-    // 中心核心：心流
-    const coreGeo = new THREE.SphereGeometry(0.62, 32, 32)
-    const coreMat = new THREE.MeshBasicMaterial({ color: 0xe8d0a6 })
+    // 大气边缘辉光：球体轮廓柔光，强化立体纵深（克制，不洗白节点）
+    const rim = makeGlow('#7fa8d4', 0.18)
+    rim.scale.setScalar(SPHERE_RADIUS * 2.9)
+    scene.add(rim)
+
+    // 中心核心：暖金玉珠 + 柔光（控制在核心附近，勿吞掉周围节点）
+    const core = makeGlow('#ffd9a0', 0.5)
+    core.scale.setScalar(2.2)
+    scene.add(core)
+    const coreGeo = new THREE.SphereGeometry(0.66, 32, 32)
+    const coreMat = new THREE.MeshBasicMaterial({ color: 0xffe4bb })
     scene.add(new THREE.Mesh(coreGeo, coreMat))
     disposables.push(coreGeo, coreMat)
-    const haloGeo = new THREE.SphereGeometry(1.3, 24, 24)
-    const haloMat = new THREE.MeshBasicMaterial({ color: 0xd4a574, transparent: true, opacity: 0.1 })
-    scene.add(new THREE.Mesh(haloGeo, haloMat))
-    disposables.push(haloGeo, haloMat)
+
+    // 背景星尘：近处大星点，营造纵深
+    const dustGeo = new THREE.BufferGeometry()
+    const dust = new Float32Array(240 * 3)
+    for (let i = 0; i < 240; i++) {
+      const r = 22 + Math.random() * 26
+      const theta = Math.random() * Math.PI * 2
+      const phi = Math.acos(2 * Math.random() - 1)
+      dust[i * 3] = r * Math.sin(phi) * Math.cos(theta)
+      dust[i * 3 + 1] = r * Math.cos(phi)
+      dust[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta)
+    }
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3))
+    const dustMat = new THREE.PointsMaterial({ color: 0xd9c9a8, size: 0.09, transparent: true, opacity: 0.5 })
+    scene.add(new THREE.Points(dustGeo, dustMat))
+    disposables.push(dustGeo, dustMat)
 
     buildNodes()
     renderer.domElement.addEventListener('click', onCanvasClick)
