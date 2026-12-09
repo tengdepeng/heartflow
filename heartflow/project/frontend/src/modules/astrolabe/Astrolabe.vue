@@ -1,14 +1,22 @@
 <template>
   <Teleport to="body">
     <Transition name="astrolabe-fade">
-      <div v-if="astrolabe.visibility.value.visible" :class="['astrolabe-overlay', 'theme-' + astrolabeTheme.scheme]" role="dialog" aria-modal="true" aria-label="天星盘" @click.self="astrolabe.close()">
+      <div v-if="astrolabe.visibility.value.visible" :class="['astrolabe-overlay', 'theme-' + astrolabeTheme.scheme]" role="dialog" aria-modal="true" aria-label="天星盘" @click.self="onBackdropClick">
         <!-- 星辰背景 -->
         <div class="star-field" aria-hidden="true">
           <div v-for="n in 80" :key="'star-' + n" class="star" :style="astrolabe.starStyle(n)" />
         </div>
 
         <!-- 星盘舞台：统一居中正方形，罗盘环/节点/连线同坐标系，整体等比缩放 —— 任意屏宽图表完整可见 -->
-        <div class="astrolabe-stage" :class="{ compact: astrolabe.compact.value }" :style="{ '--stage-scale': astrolabe.stageScale.value, '--world-node-scale': astrolabe.worldNodeScale.value }">
+        <div
+          class="astrolabe-stage"
+          :class="{ compact: astrolabe.compact.value, focusing: !!focusedRoomId }"
+          :style="{
+            '--stage-scale': astrolabe.stageScale.value,
+            '--world-node-scale': astrolabe.worldNodeScale.value,
+            '--orbit-angle': orbitAngle + 'deg',
+          }"
+        >
           <!-- 星盘罗盘环（随舞台等比缩放） -->
           <div class="astrolabe-bg" aria-hidden="true">
             <!-- 缓慢自转的星盘刻度环（天体运行纵深感）；方位十字与 N/S/E/W 保持静止 -->
@@ -111,14 +119,14 @@
               v-for="(room, i) in astrolabe.worldRooms.value"
               :key="room.id"
               class="astrolabe-node node-world"
-              :class="{ 'node-active': astrolabe.activeRoomId.value === room.id, 'node-sanctuary': room.id === 'sanctuary' }"
+              :class="{ 'node-active': astrolabe.activeRoomId.value === room.id, 'node-sanctuary': room.id === 'sanctuary', 'node-focused': focusedRoomId === room.id }"
               :style="astrolabe.worldStyle(i)"
               role="button"
               tabindex="0"
-              :aria-label="'前往 ' + room.name"
-              @click="astrolabe.goTo(room.id)"
-              @keydown.enter.prevent="astrolabe.goTo(room.id)"
-              @keydown.space.prevent="astrolabe.goTo(room.id)"
+              :aria-label="focusedRoomId === room.id ? '进入 ' + room.name : '聚焦 ' + room.name"
+              @click="onWorldNodeClick(room, i)"
+              @keydown.enter.prevent="onWorldNodeClick(room, i)"
+              @keydown.space.prevent="onWorldNodeClick(room, i)"
               @mouseenter="astrolabe.setHoveredRoom(room.id)"
               @mouseleave="astrolabe.clearHovered()"
             >
@@ -239,6 +247,17 @@
           </div>
         </div>
 
+        <!-- 聚焦卡：点世界节点后转到面前的大图标 + 房间名；再点一次或按按钮才进房间 -->
+        <div v-if="focusedRoom" class="astrolabe-focus-card" role="dialog" aria-label="房间焦点">
+          <button class="afc-close" @click="clearFocus" aria-label="返回星盘">✕</button>
+          <div class="afc-glyph">
+            <RoomGlyph :room-id="focusedRoom.id" :fallback="focusedRoom.icon" size="2.6rem" />
+          </div>
+          <div class="afc-name">{{ focusedRoom.name }}</div>
+          <div class="afc-hint">这是你点开的房间 · 再点一次图标进入</div>
+          <button class="afc-enter" @click="enterFocused">进入房间 →</button>
+        </div>
+
         <!-- 关闭按钮（覆盖层控件） -->
         <button class="astrolabe-close" @click="astrolabe.close()" aria-label="关闭星盘">
           <span class="close-cross">✕</span>
@@ -249,7 +268,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, inject, onUnmounted } from 'vue'
+import { ref, computed, watch, inject, onMounted, onUnmounted } from 'vue'
 import { useAstrolabe } from './useAstrolabe'
 import { useAstrolabeTheme } from './useAstrolabeTheme'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
@@ -299,6 +318,90 @@ function onHitClick(hit: EncryptedHit) {
 
 // 卸载后不再写回状态，避免闭面板后异步结果造成悬挂更新
 onUnmounted(() => { hitSeq++ })
+
+// ============================================================
+// 天体运行 · 可交互公转
+// 整组角度由 JS 驱动：未被聚焦时匀速公转；点击世界节点后把该节点
+// 平滑转到焦点角并暂停公转，再次点击才进入房间。
+// 图标层用 --orbit-angle 反向自转补偿，放大后依然正立。
+// ============================================================
+const orbitAngle = ref(0)
+const focusedRoomId = ref<string | null>(null)
+const focusedRoom = computed(() => astrolabe.worldRooms.value.find(r => r.id === focusedRoomId.value) ?? null)
+
+const FOCUS_ANGLE = 90 // 焦点位：正下方，不遮中心文案与家节点
+const ORBIT_PERIOD_MS = 160000 // 与旧 CSS 160s 公转同速
+const reduceMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+let rafId = 0
+let lastFrame = 0
+let tween: { from: number; to: number; start: number } | null = null
+
+function shortestDelta(from: number, to: number): number {
+  let d = (to - from) % 360
+  if (d > 180) d -= 360
+  if (d < -180) d += 360
+  return d
+}
+
+function tick(ts: number) {
+  if (!lastFrame) lastFrame = ts
+  const dt = Math.min(64, ts - lastFrame)
+  lastFrame = ts
+  if (tween) {
+    const p = Math.min(1, (ts - tween.start) / 620)
+    const eased = 1 - Math.pow(1 - p, 3)
+    orbitAngle.value = tween.from + (tween.to - tween.from) * eased
+    if (p >= 1) tween = null
+  } else if (!focusedRoomId.value && !reduceMotion) {
+    orbitAngle.value = (orbitAngle.value + (dt * 360) / ORBIT_PERIOD_MS) % 360
+  }
+  rafId = requestAnimationFrame(tick)
+}
+
+onMounted(() => { rafId = requestAnimationFrame(tick) })
+onUnmounted(() => {
+  if (rafId) cancelAnimationFrame(rafId)
+  rafId = 0
+})
+
+function focusWorldRoom(roomId: string, index: number) {
+  const total = astrolabe.worldRooms.value.length
+  if (!total) return
+  // worldCoord 的真实极角 = index/total*360 + 270
+  const nodeAngle = (index / total) * 360 + 270
+  const from = orbitAngle.value
+  const to = from + shortestDelta(from, FOCUS_ANGLE - nodeAngle)
+  tween = { from, to, start: performance.now() }
+  focusedRoomId.value = roomId
+  astrolabe.setHoveredRoom(roomId)
+}
+
+function clearFocus() {
+  tween = null
+  focusedRoomId.value = null
+  astrolabe.clearHovered()
+}
+
+function enterFocused() {
+  const id = focusedRoomId.value
+  if (!id) return
+  clearFocus()
+  astrolabe.goTo(id)
+}
+
+function onWorldNodeClick(room: { id: string }, index: number) {
+  if (focusedRoomId.value === room.id) enterFocused()
+  else focusWorldRoom(room.id, index)
+}
+
+function onBackdropClick() {
+  if (focusedRoomId.value) clearFocus()
+  else astrolabe.close()
+}
+
+// 关闭星盘时一并清掉聚焦态，下次打开回到自由公转
+watch(() => astrolabe.visibility.value.visible, (visible) => { if (!visible) clearFocus() })
 
 // ---- 最近访问：默认收起，避免遮挡星盘符号（用户反馈「不管大小屏都会挡住图标」） ----
 // 罗盘环 / 节点 / 连线的整体缩放由 useAstrolabe 的 stageScale（统一居中正方形舞台）负责，连续自适应。
@@ -883,6 +986,61 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 /* ---- 关闭按钮 ---- */
+/* 聚焦卡：点开房间后的大图标 + 名称 + 明确的进入动作 */
+.astrolabe-focus-card {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  width: 218px;
+  padding: 16px 14px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  background: rgba(var(--hf-bg-elevated-rgb, 24, 20, 16), 0.92);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  z-index: calc(var(--hf-z-local) + 8);
+  animation: afc-in var(--hf-motion-md) var(--hf-ease-out) both;
+}
+@keyframes afc-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.afc-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: 0;
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.7);
+  font-size: 13px;
+  cursor: pointer;
+}
+.afc-glyph {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  background: radial-gradient(circle at 32% 28%, rgba(var(--hf-white-rgb), 0.14), rgba(var(--accent-rgb), 0.06) 70%);
+}
+.afc-name { font-size: 15px; font-weight: 600; color: var(--accent-text); }
+.afc-hint { margin-top: 4px; font-size: 11px; color: rgba(var(--accent-text-rgb), 0.6); line-height: 1.5; }
+.afc-enter {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.afc-enter:hover { background: rgba(var(--accent-rgb), 0.28); }
+
 .astrolabe-close {
   position: absolute;
   top: var(--hf-s-xl);
@@ -1018,12 +1176,12 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   font-family: var(--font-body, inherit);
 }
 
-/* 公转组：承载全部房间节点，整体缓慢绕中心运转（天体运动） */
+/* 公转组：角度由 JS 的 --orbit-angle 驱动（可暂停/可聚焦），不再用不可控的 CSS 动画 */
 .orbit-group {
   position: absolute;
   inset: 0;
   transform-origin: center center;
-  animation: orbit 160s var(--hf-ease-linear) infinite;
+  transform: rotate(var(--orbit-angle, 0deg));
   pointer-events: none;
   will-change: transform;
   z-index: calc(var(--hf-z-local) - 7);
@@ -1050,7 +1208,8 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   /* 图标必须压在玉珠拟态 ::after 之上，否则整圈只剩小球 */
   position: relative;
   z-index: 1;
-  animation: orbit-rev 160s var(--hf-ease-linear) infinite;
+  /* 反向自转补偿公转，图标/文字始终正立；聚焦放大后同样不歪 */
+  transform: rotate(calc(-1 * var(--orbit-angle, 0deg)));
   will-change: transform;
 }
 
@@ -1199,6 +1358,15 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   font-size: calc(22px * var(--inv-scale, 1) * var(--world-node-scale, 1));
 }
 
+/* 聚焦态：目标节点转到焦点位后放大，其余节点弱化；名称交给聚焦卡，不在放大节点上撑爆 */
+.astrolabe-stage.focusing .astrolabe-node:not(.node-focused) { opacity: 0.28; }
+.node-world.node-focused {
+  transform: translate(-50%, -50%) scale(3.4);
+  z-index: calc(var(--hf-z-local) + 5);
+}
+.node-world.node-focused .node-glow { opacity: 0.8; animation: none; }
+.node-world.node-focused .node-label { display: none; }
+
 .node-world:not(.node-sanctuary)::after {
   content: '';
   position: absolute;
@@ -1328,6 +1496,12 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
     line-height: 1.5;
     /* 舞台整体有缩放，必须保留反缩放：固定 11px 会被缩到约 5px 看不清 */
     font-size: calc(10px * var(--inv-scale, 1));
+  }
+  .astrolabe-focus-card {
+    left: 7vw;
+    right: 7vw;
+    bottom: 12px;
+    width: auto;
   }
 }
 
