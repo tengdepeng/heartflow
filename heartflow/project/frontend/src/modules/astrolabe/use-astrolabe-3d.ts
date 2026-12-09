@@ -12,6 +12,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 export interface Astrolabe3DNode {
   id: string
   name: string
+  icon: string
   group: 'main' | 'world' | 'home'
 }
 
@@ -55,6 +56,7 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
   const meshes: THREE.Mesh[] = []
   const byId = new Map<string, THREE.Mesh>()
   const labels: THREE.Sprite[] = []
+  const iconSprites: THREE.Sprite[] = []
   const disposables: Array<THREE.BufferGeometry | THREE.Material | THREE.Texture> = []
 
   function makeLabel(text: string, color: string): THREE.Sprite {
@@ -78,6 +80,26 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     return sprite
   }
 
+  /** 节点图标：把房间 emoji / 字形画到 canvas 贴图，贴在球面上，近看能辨认 */
+  function makeNodeIcon(icon: string, color: string): THREE.Sprite {
+    const canvas = document.createElement('canvas')
+    canvas.width = 128
+    canvas.height = 128
+    const ctx = canvas.getContext('2d')!
+    ctx.clearRect(0, 0, 128, 128)
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.font = '74px system-ui, "Segoe UI Emoji", sans-serif'
+    ctx.fillStyle = color
+    ctx.fillText(icon || '◇', 64, 68)
+    const texture = new THREE.CanvasTexture(canvas)
+    const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false })
+    const sprite = new THREE.Sprite(material)
+    sprite.scale.set(0.42, 0.42, 1)
+    disposables.push(texture, material)
+    return sprite
+  }
+
   function buildNodes() {
     for (const m of meshes) {
       root.remove(m)
@@ -86,6 +108,7 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     }
     meshes.length = 0
     labels.length = 0
+    iconSprites.length = 0
     byId.clear()
 
     const list = nodes()
@@ -112,8 +135,14 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
       root.add(glow)
       disposables.push(glowGeo, glowMat)
 
+      const iconSprite = makeNodeIcon(node.icon, color)
+      iconSprite.position.copy(pos.clone().multiplyScalar(1.012))
+      iconSprite.userData = { id: node.id }
+      root.add(iconSprite)
+      iconSprites.push(iconSprite)
+
       const label = makeLabel(node.name, color)
-      label.position.copy(pos.clone().multiplyScalar(1.22))
+      label.position.copy(pos.clone().multiplyScalar(1.24))
       label.userData = { id: node.id }
       root.add(label)
       labels.push(label)
@@ -128,6 +157,7 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
         m.scale.setScalar(1)
         ;(m.material as THREE.MeshBasicMaterial).opacity = 0.92
       })
+      iconSprites.forEach(s => s.scale.set(0.42, 0.42, 1))
       return
     }
     const mesh = byId.get(id)
@@ -140,6 +170,10 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
       const on = m.userData.id === id
       m.scale.setScalar(on ? 2.4 : 0.5)
       ;(m.material as THREE.MeshBasicMaterial).opacity = on ? 1 : 0.26
+    })
+    iconSprites.forEach(s => {
+      const on = s.userData.id === id
+      s.scale.setScalar(on ? 1.1 : 0.3)
     })
   }
 
@@ -159,6 +193,17 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     else onFocus(id)
   }
 
+  /** 球完整入镜所需相机距离：按窄边视野反推，标签外延算 1.35 倍半径 */
+  function fitDistance(w: number, h: number): number {
+    const vFov = (camera.fov * Math.PI) / 180
+    const need = SPHERE_RADIUS * 1.15
+    const aspect = w / h
+    const distV = need / Math.tan(vFov / 2)
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect)
+    const distH = need / Math.tan(hFov / 2)
+    return Math.min(30, Math.max(11, Math.max(distV, distH)))
+  }
+
   function onResize() {
     const el = containerRef.value
     if (!el || !renderer || !camera) return
@@ -167,6 +212,10 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     renderer.setSize(w, h)
+    // 保持当前视角方向，只把距离调到能完整装下球
+    const dir = camera.position.clone().sub(controls.target).normalize()
+    camera.position.copy(controls.target).add(dir.multiplyScalar(fitDistance(w, h)))
+    controls.update()
   }
 
   function animate() {
@@ -181,17 +230,43 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
       root.rotateY(0.0011)
     }
 
-    // 背面剔除：标签只显示朝向相机的房间；聚焦房间的标签始终显示
+    // 背面剔除 + 屏幕空间避让：先按朝向相机程度排序，近的优先占位，重叠的让位
     const camDir = camera.position.clone().sub(controls.target).normalize()
-    for (const label of labels) {
+    const w = containerRef.value?.clientWidth || 600
+    const h = containerRef.value?.clientHeight || 600
+    const placed: Array<{ x: number; y: number }> = []
+    const labelEntries = labels.map(label => {
       const mesh = byId.get(label.userData.id as string)
-      if (!mesh) continue
+      if (!mesh) return { label, front: -1, x: 0, y: 0 }
       const worldDir = mesh.position.clone().applyQuaternion(root.quaternion).normalize()
-      const front = worldDir.dot(camDir) > 0.15
+      const front = worldDir.dot(camDir)
+      const worldPos = mesh.position.clone().applyQuaternion(root.quaternion).project(camera)
+      return {
+        label,
+        front,
+        x: (worldPos.x * 0.5 + 0.5) * w,
+        y: (-worldPos.y * 0.5 + 0.5) * h,
+      }
+    }).sort((a, b) => b.front - a.front)
+
+    const isIcon = (s: THREE.Sprite) => iconSprites.includes(s)
+    for (const { label, front, x, y } of labelEntries) {
       const focused = label.userData.id === focusedId.value
-      label.visible = front || focused
-      const mat = label.material as THREE.SpriteMaterial
-      mat.opacity = focused ? 1 : front ? 0.82 : 0
+      const visible = front > 0.15 || focused
+      let show = visible
+      if (show && !focused) {
+        const icon = isIcon(label)
+        // 贴边文字会被容器裁掉半个字：整块隐去，不显示残字
+        const edge = icon ? 30 : 96
+        if (x < edge || x > w - edge) show = false
+        else {
+          const minDist = icon ? 20 : 118
+          if (placed.some(p => Math.abs(p.x - x) < minDist * 0.7 && Math.abs(p.y - y) < minDist * 0.45)) show = false
+          else placed.push({ x, y })
+        }
+      }
+      label.visible = show
+      ;(label.material as THREE.SpriteMaterial).opacity = focused ? 1 : show ? (isIcon(label) ? 1 : 0.85) : 0
     }
 
     renderer.render(scene, camera)
@@ -206,7 +281,7 @@ export function useAstrolabe3D(deps: Astrolabe3DDeps) {
 
     scene = new THREE.Scene()
     camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 200)
-    camera.position.set(0, 2.5, 16)
+    camera.position.set(0, 2.5, fitDistance(w, h))
 
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })

@@ -355,9 +355,9 @@ const scene3dRef = ref<HTMLDivElement | undefined>(undefined)
 const webglFailed = ref(false)
 const viewMode = ref<'3d' | '2d'>('3d')
 const nodes3d = computed<Astrolabe3DNode[]>(() => [
-  { id: 'home-space', name: astrolabe.homeSpaceRoom.value?.name ?? '家', group: 'home' },
-  ...astrolabe.mainPathRooms.value.map(r => ({ id: r.id, name: r.name, group: 'main' as const })),
-  ...astrolabe.worldRooms.value.map(r => ({ id: r.id, name: r.name, group: 'world' as const })),
+  { id: 'home-space', name: astrolabe.homeSpaceRoom.value?.name ?? '家', icon: astrolabe.homeSpaceRoom.value?.icon ?? '⌂', group: 'home' },
+  ...astrolabe.mainPathRooms.value.map(r => ({ id: r.id, name: r.name, icon: r.icon ?? '◇', group: 'main' as const })),
+  ...astrolabe.worldRooms.value.map(r => ({ id: r.id, name: r.name, icon: r.icon ?? '◇', group: 'world' as const })),
 ])
 
 // 聚焦卡数据源：优先真实房间（带 icon），再退回 3D 节点
@@ -1047,7 +1047,8 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   padding: 3px;
   border-radius: 999px;
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  background: rgba(var(--hf-bg-elevated-rgb, 20, 17, 14), 0.7);
+  background: rgba(var(--hf-bg-elevated-rgb, 20, 17, 14), 0.96);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
   z-index: calc(var(--hf-z-local) + 6);
 }
 .astrolabe-view-switch button {
@@ -1079,7 +1080,10 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: 11px;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.72);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(var(--hf-bg-elevated-rgb, 20, 17, 14), 0.94);
   pointer-events: none;
   z-index: calc(var(--hf-z-local) + 6);
 }
