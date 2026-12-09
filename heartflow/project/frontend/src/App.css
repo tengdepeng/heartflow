@@ -791,6 +791,14 @@
    超出部分由本容器滚动。 */
 .main-content {
   flex: 1 1 auto;
+  /* 窄屏整页横向溢出的根因修复（真机 390px 实测）：
+     .main-content 是 .app-shell 的 flex 子项（flex:1 1 auto），flex 子项默认
+     min-width:auto ⇒ 被房间视图根 600px 内容撑大到 604px，标题/图标栏/页签栏
+     整页右溢 210px 被裁（overflow-x:clip 只裁后代，不限制自身宽度）。
+     min-width:0 允许 flex 收缩到视口宽；width:100% 显式锁定视口。
+     桌面 1440px 真机注入前后 main 宽度均为 1440px，零行为变化。 */
+  min-width: 0;
+  width: 100%;
   height: 100dvh;
   min-height: 100dvh;
   overflow-y: auto;
