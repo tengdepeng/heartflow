@@ -7,8 +7,29 @@
           <div v-for="n in 80" :key="'star-' + n" class="star" :style="astrolabe.starStyle(n)" />
         </div>
 
+        <!-- 视图切换：真 3D 星球（默认）/ 2D 星盘（WebGL 失败或无 WebGL 时降级） -->
+        <div class="astrolabe-view-switch" role="group" aria-label="星盘视图切换">
+          <button
+            :class="{ active: viewMode === '3d' }"
+            :disabled="webglFailed"
+            @click="viewMode = '3d'"
+            aria-label="三维星球视图"
+          >◉ 3D</button>
+          <button
+            :class="{ active: viewMode === '2d' }"
+            @click="viewMode = '2d'"
+            aria-label="二维星盘视图"
+          >◎ 2D</button>
+        </div>
+
+        <!-- 真 3D 星球：房间分布在球面上，拖拽转动，点节点转到正面放大 -->
+        <div v-if="viewMode === '3d' && !webglFailed" ref="scene3dRef" class="astrolabe-scene-3d" aria-label="三维房间星球">
+          <div class="a3d-tip">拖拽转动星球 · 点房间转到面前 · 再点一次进入</div>
+        </div>
+
         <!-- 星盘舞台：统一居中正方形，罗盘环/节点/连线同坐标系，整体等比缩放 —— 任意屏宽图表完整可见 -->
         <div
+          v-show="viewMode === '2d' || webglFailed"
           class="astrolabe-stage"
           :class="{ compact: astrolabe.compact.value, focusing: !!focusedRoomId }"
           :style="{
@@ -274,6 +295,7 @@ import { useAstrolabeTheme } from './useAstrolabeTheme'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 import { queryEncryptedHits, type EncryptedHit } from '../encrypted-search/encrypted-search'
 import RoomGlyph from '../../components/RoomGlyph.vue'
+import { useAstrolabe3D, type Astrolabe3DNode } from './use-astrolabe-3d'
 
 defineProps<{
   visible: boolean
@@ -327,7 +349,35 @@ onUnmounted(() => { hitSeq++ })
 // ============================================================
 const orbitAngle = ref(0)
 const focusedRoomId = ref<string | null>(null)
-const focusedRoom = computed(() => astrolabe.worldRooms.value.find(r => r.id === focusedRoomId.value) ?? null)
+
+// ---- 真 3D 星球：房间球面分布；WebGL 不可用自动降级 2D ----
+const scene3dRef = ref<HTMLDivElement | undefined>(undefined)
+const webglFailed = ref(false)
+const viewMode = ref<'3d' | '2d'>('3d')
+const nodes3d = computed<Astrolabe3DNode[]>(() => [
+  { id: 'home-space', name: astrolabe.homeSpaceRoom.value?.name ?? '家', group: 'home' },
+  ...astrolabe.mainPathRooms.value.map(r => ({ id: r.id, name: r.name, group: 'main' as const })),
+  ...astrolabe.worldRooms.value.map(r => ({ id: r.id, name: r.name, group: 'world' as const })),
+])
+
+// 聚焦卡数据源：优先真实房间（带 icon），再退回 3D 节点
+const focusedRoom = computed(() =>
+  [...astrolabe.worldRooms.value, ...astrolabe.mainPathRooms.value, ...(astrolabe.homeSpaceRoom.value ? [astrolabe.homeSpaceRoom.value] : [])]
+    .find(r => r.id === focusedRoomId.value) ?? null,
+)
+
+useAstrolabe3D({
+  containerRef: scene3dRef,
+  nodes: () => nodes3d.value,
+  focusedId: focusedRoomId,
+  webglFailed,
+  onFocus: (id) => {
+    focusedRoomId.value = id
+    if (id) astrolabe.setHoveredRoom(id)
+    else astrolabe.clearHovered()
+  },
+  onEnter: (id) => { focusedRoomId.value = null; astrolabe.goTo(id) },
+})
 
 const FOCUS_ANGLE = 90 // 焦点位：正下方，不遮中心文案与家节点
 const ORBIT_PERIOD_MS = 160000 // 与旧 CSS 160s 公转同速
@@ -986,6 +1036,54 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 /* ---- 关闭按钮 ---- */
+/* ---- 视图切换 + 3D 星球容器 ---- */
+.astrolabe-view-switch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--hf-bg-elevated-rgb, 20, 17, 14), 0.7);
+  z-index: calc(var(--hf-z-local) + 6);
+}
+.astrolabe-view-switch button {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.6);
+  font-size: 12px;
+  cursor: pointer;
+}
+.astrolabe-view-switch button.active {
+  background: rgba(var(--accent-rgb), 0.24);
+  color: var(--accent-text);
+}
+.astrolabe-view-switch button:disabled { opacity: 0.35; cursor: not-allowed; }
+.astrolabe-scene-3d {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--hf-z-local) - 7);
+  cursor: grab;
+}
+.astrolabe-scene-3d:active { cursor: grabbing; }
+.astrolabe-scene-3d canvas { display: block; }
+.a3d-tip {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  color: rgba(var(--accent-text-rgb), 0.55);
+  pointer-events: none;
+  z-index: calc(var(--hf-z-local) + 6);
+}
+
 /* 聚焦卡：点开房间后的大图标 + 名称 + 明确的进入动作 */
 .astrolabe-focus-card {
   position: absolute;
