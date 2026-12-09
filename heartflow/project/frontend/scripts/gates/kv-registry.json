@@ -1014,6 +1014,12 @@
       ]
     },
     {
+      "key": "hf:companion_care_migrated",
+      "files": [
+        "src/modules/desktop-companion/identity-bridge.ts"
+      ]
+    },
+    {
       "key": "hf:config",
       "files": [
         "src/components/guard-room/GovernPanel.vue",
@@ -4490,6 +4496,12 @@
       ]
     },
     {
+      "key": "ui:android-float-portrait",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
       "key": "ui:android-status-bar-hidden",
       "files": [
         "src/modules/customization/android-status-bar.ts",
@@ -4958,6 +4970,10 @@
     }
   ],
   "dynamic": [
+    {
+      "file": "src/modules/desktop-companion/identity-bridge.ts",
+      "expr": "MIGRATED_KEY"
+    },
     {
       "file": "src/modules/motivation/view-prefs.ts",
       "expr": "PREFS_KV_KEY"
