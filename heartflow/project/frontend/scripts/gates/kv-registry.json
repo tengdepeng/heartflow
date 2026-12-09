@@ -1216,6 +1216,12 @@
       ]
     },
     {
+      "key": "hf:customization:sticker-board",
+      "files": [
+        "src/modules/customization/sticker-placements.ts"
+      ]
+    },
+    {
       "key": "hf:customization:active_layout",
       "files": [
         "src/modules/customization/layouts.ts"
@@ -4976,6 +4982,10 @@
     }
   ],
   "dynamic": [
+    {
+      "file": "src/modules/customization/sticker-placements.ts",
+      "expr": "STICKER_PLACEMENTS_KEY"
+    },
     {
       "file": "src/modules/desktop-companion/identity-bridge.ts",
       "expr": "MIGRATED_KEY"
