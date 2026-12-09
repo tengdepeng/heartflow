@@ -1053,8 +1053,16 @@ watch(() => timer.isCompleted, (done) => {
 .garden-poster .focus-orb.orb-dragging .gesture-surface { cursor: grabbing; }
 .garden-poster .focus-orb.orb-dragging { transition: none; }
 .garden-poster .orb-start-pill {
+  /* 从「跟随计时球」改为「固定海报底部安全区」：球可拖到任意角落，
+     若胶囊继续贴球走就会压住荷花/植物。改为 fixed 后与展开面板同一视口逻辑，
+     球拖到哪胶囊都稳定待在浅色区底部，点它仍启动计时、展开后仍隐藏。 */
+  position: fixed;
+  left: 50%;
+  bottom: clamp(170px, 27vh, 240px);
+  transform: translateX(-50%);
+  z-index: calc(var(--hf-z-raised) + 2);
   display: block;
-  margin: 14px auto 0;
+  margin: 0;
   padding: 7px 22px;
   border-radius: 999px;
   /* poster 统一暖宣纸底：胶囊用深褐实底 + 暖白字，浅金半透明底在宣纸上会消失 */
@@ -1500,7 +1508,7 @@ watch(() => timer.isCompleted, (done) => {
     text-align: left;
   }
   .garden-poster .orb-start-pill {
-    margin-top: 10px;
+    bottom: clamp(150px, 22vh, 200px);
     padding: 5px 16px;
     font-size: 0.72rem;
   }

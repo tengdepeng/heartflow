@@ -852,11 +852,12 @@ function onBeadClick() {
   font-weight: var(--hf-fw-medium);
   letter-spacing: 0.06em;
   color: var(--text-primary, #e8e0d8);
-  /* 净透琉璃小件：近无色 chip 底 + 上缘反射 + 厚边环（全局「琉璃通透度」主控驱动），
-     取代原先 0.93 暖黑磨砂，与幕僚球同源材质。 */
+  /* 净透琉璃小件 + 深实底兜底：玻璃 token --glass-clear-a-chip 不透明度过低，
+     流星菜单浮到浅色场景（首页水墨海报）时白字发淡看不清。
+     底改高不透明深墨（保留 sheen 高光维持质感），深底场景观感几乎不变。 */
   background:
     var(--glass-clear-sheen),
-    rgba(26, 24, 30, var(--glass-clear-a-chip));
+    rgba(26, 24, 30, 0.92);
   border: 1px solid var(--glass-clear-rim);
   backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
   -webkit-backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
