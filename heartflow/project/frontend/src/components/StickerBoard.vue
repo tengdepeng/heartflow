@@ -2,9 +2,36 @@
   <!-- 可交互贴纸墙：房间卡 + 便签自由拖拽/旋转/置顶/换色/增删。状态来自 sticker-placements 覆盖层 KV。 -->
   <div class="sb-wrap" data-test="sticker-board">
     <div class="sb-toolbar">
+      <button type="button" class="sb-tool" data-test="sb-add-room" @click="onToggleRoomPicker">＋ 添加房间</button>
       <button type="button" class="sb-tool" data-test="sb-add-note" @click="onAddNote">＋ 加便签</button>
       <button type="button" class="sb-tool" data-test="sb-reset" @click="onReset">↺ 重置摆法</button>
       <span class="sb-hint">拖动摆放 · 选中后用工具条旋转/换色/置顶</span>
+    </div>
+
+    <!-- 房间选择器：把任意真实房间贴到画布上 -->
+    <div v-if="showRoomPicker" class="sb-room-picker" data-test="sb-room-picker">
+      <input
+        v-model="roomQuery"
+        type="text"
+        class="sb-room-search"
+        placeholder="搜房间名…"
+        aria-label="搜索房间"
+        data-test="sb-room-search"
+      />
+      <div class="sb-room-list">
+        <button
+          v-for="r in filteredRooms"
+          :key="r.id"
+          type="button"
+          class="sb-room-option"
+          :data-test="`sb-room-option-${r.id}`"
+          @click="onAddRoom(r.id)"
+        >
+          <span class="sb-room-option__icon">{{ r.icon }}</span>
+          <span class="sb-room-option__name">{{ r.name }}</span>
+        </button>
+        <p v-if="filteredRooms.length === 0" class="sb-room-empty">没有匹配的房间（可能都已贴上）</p>
+      </div>
     </div>
 
     <div
@@ -93,25 +120,32 @@ import { computed, ref } from 'vue'
 import { LAYOUT_CANVAS } from '../modules/customization/layout-geometry'
 import { useStickerPlacements, type StickerPlacement } from '../modules/customization/sticker-placements'
 import { navigateToRoom } from '../composables/useRoomNavigation'
-import { getRoom } from '../engine/room-graph'
+import { getAllRooms, getRoom, migrateRoomId } from '../engine/room-graph'
 
-// 便签走原生 input，无需 XSS 风险；点击房间卡进房沿用 LayoutPreview 的旧 id 映射
-const LEGACY_ROOM_ID: Record<string, string> = { relation: 'relations', emotion: 'garden', touchpoints: 'touchpoints' }
-const ROOM_LABELS: Record<string, string> = {
-  home: '家', garden: '花园', study: '书房', craft: '工坊', relation: '关系',
-  archive: '档案', emotion: '情绪', touchpoints: '触点', career: '职业', knowledge: '知识',
-  relations: '关系',
-}
-const ROOM_ICONS: Record<string, string> = {
-  home: '⌂', garden: '❀', study: '▤', craft: '⚒', relation: '♡', relations: '♡',
-  archive: '▣', emotion: '❋', touchpoints: '✧', career: '◈', knowledge: '◇',
-}
-const labelOf = (id: string) => ROOM_LABELS[id] ?? id
-const iconOf = (id: string) => ROOM_ICONS[id] ?? '·'
+// 房间名/图标一律读真实房间图（55 房全量），不再硬编码旧 10 房；便签仍走原生 input 无 XSS 风险。
 function realRoomId(layoutRoomId: string): string | null {
-  const id = LEGACY_ROOM_ID[layoutRoomId] ?? layoutRoomId
+  const id = migrateRoomId(layoutRoomId)
   return getRoom(id) ? id : null
 }
+const labelOf = (id: string) => getRoom(realRoomId(id) ?? '')?.name ?? id
+const iconOf = (id: string) => getRoom(realRoomId(id) ?? '')?.icon ?? '·'
+
+/** 可添加的房间列表（排除便签 id、排除已在画布上的房间），按名字排序 */
+const roomOptions = computed(() =>
+  getAllRooms()
+    .filter((r) => r.defaultNavVisible !== false)
+    .map((r) => ({ id: r.id, name: r.name, icon: r.icon }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN')),
+)
+const roomQuery = ref('')
+const showRoomPicker = ref(false)
+const filteredRooms = computed(() => {
+  const q = roomQuery.value.trim().toLowerCase()
+  return roomOptions.value.filter((r) =>
+    !items.value.some((it) => it.roomId === r.id) &&
+    (!q || r.name.toLowerCase().includes(q) || r.id.includes(q)),
+  )
+})
 
 const canvas = LAYOUT_CANVAS
 const placements = useStickerPlacements()
@@ -211,6 +245,16 @@ function onKeyDown(e: KeyboardEvent, item: StickerPlacement): void {
 }
 
 // —— 工具条 ——
+function onToggleRoomPicker(): void {
+  showRoomPicker.value = !showRoomPicker.value
+  if (showRoomPicker.value) roomQuery.value = ''
+}
+function onAddRoom(roomId: string): void {
+  placements.addRoom(roomId)
+  selectedId.value = roomId
+  showRoomPicker.value = false
+  roomQuery.value = ''
+}
 function onAddNote(): void {
   const id = placements.addNote()
   selectedId.value = id
@@ -220,6 +264,7 @@ function onReset(): void {
   placements.reset()
   selectedId.value = null
   editingId.value = null
+  showRoomPicker.value = false
 }
 
 // 拖拽事件挂在每张卡上（pointer capture 保证移出卡片仍收到 move/up）
@@ -236,6 +281,31 @@ function onReset(): void {
 .sb-tool:hover { background: rgba(var(--accent-rgb), 0.2); }
 .sb-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sb-hint { font-size: 11px; color: var(--text-low); }
+.sb-room-picker {
+  margin-bottom: var(--hf-s-xs); padding: var(--hf-s-xs);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.3); border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+.sb-room-search {
+  width: 100%; box-sizing: border-box; margin-bottom: 6px; padding: 5px 8px;
+  font-size: var(--hf-f-xs); border: 0.5px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: var(--hf-r-xs); background: var(--card-bg, var(--background)); color: var(--text-high, inherit);
+}
+.sb-room-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sb-room-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px; max-height: 168px; overflow-y: auto;
+}
+.sb-room-option {
+  display: flex; align-items: center; gap: 4px; min-width: 0; padding: 5px 6px; cursor: pointer;
+  font-size: 11px; text-align: left; border: 0.5px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: var(--hf-r-xs); background: transparent; color: var(--text-medium);
+}
+.sb-room-option:hover { background: rgba(var(--accent-rgb), 0.16); border-color: rgba(var(--accent-rgb), 0.5); }
+.sb-room-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sb-room-option__icon { flex: 0 0 auto; }
+.sb-room-option__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-room-empty { grid-column: 1 / -1; margin: 0; font-size: 11px; color: var(--text-low); }
 .sb-canvas {
   position: relative; width: 100%; overflow: hidden;
   border: 1px solid rgba(var(--accent-rgb), 0.22); border-radius: var(--hf-r-md);

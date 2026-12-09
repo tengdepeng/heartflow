@@ -11,7 +11,13 @@ vi.mock('../../engine/storage', () => ({
 }))
 const navigateToRoom = vi.fn()
 vi.mock('../../composables/useRoomNavigation', () => ({ navigateToRoom: (id: string) => navigateToRoom(id) }))
-vi.mock('../../engine/room-graph', () => ({ getRoom: (id: string) => (['home', 'garden', 'study', 'relations'].includes(id) ? { id } : undefined) }))
+vi.mock('../../engine/room-graph', () => ({
+  getRoom: (id: string) => (['home', 'garden', 'study', 'relations', 'timeline', 'anchor', 'bookmarks'].includes(id)
+    ? { id, name: `房间${id}`, icon: '⌂' } : undefined),
+  migrateRoomId: (id: string) => id,
+  getAllRooms: () => ['home', 'garden', 'study', 'relations', 'timeline', 'anchor', 'bookmarks']
+    .map((id) => ({ id, name: `房间${id}`, icon: '⌂', defaultNavVisible: true })),
+}))
 
 async function freshMount() {
   vi.resetModules()
@@ -61,6 +67,34 @@ describe('可交互贴纸墙', () => {
     const styleAfter = w.findAll('.sb-sticker')[0].attributes('style') || ''
     expect(styleAfter).not.toBe(styleBefore)
     expect(styleAfter).toContain('left:')
+    w.unmount()
+  })
+
+  it('添加房间：打开选择器，点击把任意真实房间贴到画布', async () => {
+    const w = await freshMount()
+    const before = w.findAll('.sb-sticker').length
+    expect(w.find('[data-test="sb-room-picker"]').exists()).toBe(false)
+    await w.find('[data-test="sb-add-room"]').trigger('click')
+    await w.vm.$nextTick()
+    expect(w.find('[data-test="sb-room-picker"]').exists()).toBe(true)
+    // 已在画布上的房间不出现在列表；选一个未贴的 timeline
+    const option = w.find('[data-test="sb-room-option-timeline"]')
+    expect(option.exists()).toBe(true)
+    await option.trigger('click')
+    await w.vm.$nextTick()
+    expect(w.findAll('.sb-sticker').length).toBe(before + 1)
+    expect(w.find('[data-test="sb-sticker-timeline"]').exists()).toBe(true)
+    expect(w.find('[data-test="sb-room-picker"]').exists()).toBe(false)
+    w.unmount()
+  })
+
+  it('房间搜索框可过滤', async () => {
+    const w = await freshMount()
+    await w.find('[data-test="sb-add-room"]').trigger('click')
+    await w.find('[data-test="sb-room-search"]').setValue('timeline')
+    await w.vm.$nextTick()
+    expect(w.find('[data-test="sb-room-option-timeline"]').exists()).toBe(true)
+    expect(w.find('[data-test="sb-room-option-anchor"]').exists()).toBe(false)
     w.unmount()
   })
 

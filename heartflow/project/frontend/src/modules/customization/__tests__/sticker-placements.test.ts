@@ -60,6 +60,25 @@ describe('贴纸墙覆盖层持久化', () => {
     expect(p.items.value.length).toBe(before)
   })
 
+  it('addRoom 把任意房间加入画布：去重 + 确定性定位 + 持久化', async () => {
+    const first = await fresh()
+    const before = first.items.value.length
+    first.addRoom('timeline')
+    expect(first.items.value.length).toBe(before + 1)
+    const added = first.items.value.find((i) => i.roomId === 'timeline')!
+    expect(added.kind).toBe('room')
+    expect(added.x).toBeGreaterThanOrEqual(0)
+    expect(added.x).toBeLessThanOrEqual(600)
+    expect(added.y).toBeGreaterThanOrEqual(0)
+    expect(added.y).toBeLessThanOrEqual(380)
+    // 重复添加同一房间不产生第二张卡
+    first.addRoom('timeline')
+    expect(first.items.value.length).toBe(before + 1)
+    // 重启读回仍在
+    const second = await fresh()
+    expect(second.items.value.some((i) => i.roomId === 'timeline')).toBe(true)
+  })
+
   it('reset 清空覆盖层回到 preset 出厂摆法', async () => {
     const p = await fresh()
     const origin = JSON.parse(JSON.stringify(p.items.value))

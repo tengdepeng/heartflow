@@ -96,6 +96,31 @@ export function useStickerPlacements() {
     update(roomId, { zIndex: maxZ + 1 })
   }
 
+  /** 新增房间卡：把任意真实房间作为贴纸加入画布，确定性散点定位避免全堆原点 */
+  function addRoom(roomId: string): string {
+    if (!roomId || state.value.items.some((it) => it.roomId === roomId)) return roomId
+    const i = state.value.items.filter((it) => it.kind === 'room').length
+    const maxZ = Math.max(0, ...state.value.items.map((it) => it.zIndex ?? 1))
+    // 黄金角散布 + 画布取模，保证新增卡片分散且不越界
+    const angle = i * 2.399963
+    const radius = 90 + (i % 5) * 34
+    const room: StickerPlacement = {
+      roomId,
+      x: Math.round(Math.max(0, Math.min(555, 340 + Math.cos(angle) * radius))), // 画布 720 - 卡宽 150 - 边距 15
+      y: Math.round(Math.max(0, Math.min(375, 220 + Math.sin(angle) * radius))), // 画布 480 - 卡高 92 - 边距 13
+      width: 150,
+      height: 92,
+      zIndex: maxZ + 1,
+      kind: 'room',
+      rotation: ((i % 5) - 2) * 4,
+      paper: (i % 9) + 1,
+      tape: ((i + 3) % 9) + 1,
+    }
+    state.value = { items: [...state.value.items, room] }
+    persist()
+    return roomId
+  }
+
   /** 新增便签，返回新 id（note:<timestamp>） */
   function addNote(partial?: Partial<StickerPlacement>): string {
     const id = `note:${Date.now()}`
@@ -130,5 +155,5 @@ export function useStickerPlacements() {
     persist()
   }
 
-  return { items, isCustomized, update, bringToFront, addNote, remove, reset }
+  return { items, isCustomized, update, bringToFront, addRoom, addNote, remove, reset }
 }
