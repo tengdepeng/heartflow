@@ -1008,6 +1008,9 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   top: calc(100% + 22px);
   left: 50%;
   transform: translateX(-50%);
+  /* 绝对定位元素 shrink-to-fit 会被 63px 的中心盒压成竖排，必须给显式宽度 */
+  width: max-content;
+  max-width: min(78vw, 320px);
   white-space: nowrap;
   font-size: calc(10px * var(--inv-scale, 1));
   color: rgba(var(--accent-text-rgb), 0.85);
@@ -1044,6 +1047,9 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-xs);
+  /* 图标必须压在玉珠拟态 ::after 之上，否则整圈只剩小球 */
+  position: relative;
+  z-index: 1;
   animation: orbit-rev 160s var(--hf-ease-linear) infinite;
   will-change: transform;
 }
@@ -1144,8 +1150,17 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 .node-world .node-icon {
-  font-size: calc(14px * var(--inv-scale, 1) * var(--world-node-scale, 1));
-  opacity: 0.62;
+  /* 图标是信息主体：比玉珠底座更亮更大，避免整圈看起来像一模一样的黑球 */
+  font-size: calc(26px * var(--inv-scale, 1) * var(--world-node-scale, 1));
+  opacity: 1;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 1)) drop-shadow(0 0 7px rgba(var(--accent-rgb), 0.55));
+}
+
+/* 世界节点光晕收敛，避免 65 颗球连成一串把图标吃掉 */
+.node-world .node-glow {
+  width: calc(24px * var(--glow-inv-scale, 1) * var(--world-node-scale, 1));
+  height: calc(24px * var(--glow-inv-scale, 1) * var(--world-node-scale, 1));
+  opacity: 0.18;
 }
 
 /* 世界节点标签默认隐藏，悬停/选中时浮现——约 65 个房间不再挤成一团，星图呈干净星座 */
@@ -1181,7 +1196,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 .astrolabe-stage.compact .node-world .node-icon {
-  font-size: calc(12px * var(--inv-scale, 1) * var(--world-node-scale, 1));
+  font-size: calc(22px * var(--inv-scale, 1) * var(--world-node-scale, 1));
 }
 
 .node-world:not(.node-sanctuary)::after {
@@ -1189,11 +1204,12 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc(26px * var(--inv-scale, 1) * var(--world-node-scale, 1));
-  height: calc(26px * var(--inv-scale, 1) * var(--world-node-scale, 1));
+  width: calc(28px * var(--inv-scale, 1) * var(--world-node-scale, 1));
+  height: calc(28px * var(--inv-scale, 1) * var(--world-node-scale, 1));
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, rgba(var(--hf-white-rgb), 0.38), rgba(var(--accent-rgb), 0.12) 42%, rgba(var(--accent-rgb), 0.02) 72%);
-  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  /* 玉珠只做衬底：压低高光，别把 17px 图标糊成同一颗球 */
+  background: radial-gradient(circle at 32% 28%, rgba(var(--hf-white-rgb), 0.16), rgba(var(--accent-rgb), 0.07) 42%, rgba(var(--accent-rgb), 0.02) 72%);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: calc(var(--hf-z-base) - 1);
@@ -1307,9 +1323,11 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 @media (max-width: 520px) {
   .astrolabe-caption {
     white-space: normal;
-    max-width: 78vw;
+    width: min(78vw, 320px);
     text-align: center;
-    line-height: 1.4;
+    line-height: 1.5;
+    /* 舞台整体有缩放，必须保留反缩放：固定 11px 会被缩到约 5px 看不清 */
+    font-size: calc(10px * var(--inv-scale, 1));
   }
 }
 
