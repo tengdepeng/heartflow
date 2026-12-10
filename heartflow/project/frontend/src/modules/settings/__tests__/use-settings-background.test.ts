@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { nextTick, reactive } from 'vue'
 import type { AppConfig } from '../../../types'
-import { useSettingsBackground } from '../use-settings-background'
+import { useSettingsBackground, isCustomBackground } from '../use-settings-background'
 
 const { putMedia } = vi.hoisted(() => ({ putMedia: vi.fn(async (f: File) => `idb:m_${f.name}`) }))
 vi.mock('../media-blob-store', () => ({ putMediaBlob: (file: File) => putMedia(file) }))
@@ -56,6 +56,23 @@ describe('useSettingsBackground · 背景摘要与类型', () => {
     expect(grad.backgroundTypeLabel.value).toBe('渐变')
     const preset = useSettingsBackground(() => makeConfig({ type: 'preset' }), makeBridge())
     expect(preset.backgroundTypeLabel.value).toBe('场景')
+  })
+})
+
+describe('isCustomBackground · 自定义背景判定单一真源（守遮挡红线）', () => {
+  it('default → false（默认零行为变化，宣纸底照旧铺满）', () => {
+    expect(isCustomBackground('default')).toBe(false)
+  })
+
+  it('image / video / preset / gradient 四类全部 → true（不再漏判 gradient/preset）', () => {
+    expect(isCustomBackground('image')).toBe(true)
+    expect(isCustomBackground('video')).toBe(true)
+    expect(isCustomBackground('preset')).toBe(true)
+    expect(isCustomBackground('gradient')).toBe(true)
+  })
+
+  it('未来新增类型自动纳入（只用 !== default，不逐个枚举）', () => {
+    expect(isCustomBackground('future-type' as AppConfig['background']['type'])).toBe(true)
   })
 })
 

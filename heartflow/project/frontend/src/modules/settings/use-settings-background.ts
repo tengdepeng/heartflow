@@ -25,6 +25,16 @@ const PRESET_SCENE_LABELS: Record<string, string> = {
 
 export const DEFAULT_GRADIENT: GradientConfig = { angle: 160, stops: [{ color: '#1a1208', at: 0 }, { color: '#0a0a0f', at: 100 }] }
 
+/**
+ * 是否处于「自定义背景」：除 default 外全部算（image/video/preset/gradient）。
+ * 单一真源——App.vue 用它给 <html> 挂 hf-custom-bg 让首页样图透出壁纸，
+ * 守「不允许深度遮挡自定义背景」红线。用 !== 而非枚举，未来新增背景类型自动纳入。
+ * 纯函数、零副作用、可独立测试。
+ */
+export function isCustomBackground(type: AppConfig['background']['type']): boolean {
+  return type !== 'default'
+}
+
 export function useSettingsBackground(config: () => AppConfig, bridge: IBackgroundBridge) {
   const imageInputRef = ref<HTMLInputElement | null>(null)
   const videoInputRef = ref<HTMLInputElement | null>(null)

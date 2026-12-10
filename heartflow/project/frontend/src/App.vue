@@ -381,6 +381,7 @@ import { initConstitutionEffect } from './engine/constitution-effect'
 import { onWindowFocusChange } from './engine/tauri-bridge'
 // 幕僚三形态统一 · 主窗监听桌面窗/养成面板 emit 的跳转类指令
 import { listenCompanionCommand, commandToRoute } from './modules/companion/cross-window'
+import { isCustomBackground } from './modules/settings/use-settings-background'
 import { useRoomAtmosphere } from './composables/useRoomAtmosphere'
 import { useNightDim } from './composables/useNightDim'
 import { useDigitalSabbath } from './composables/useDigitalSabbath'
@@ -1138,15 +1139,17 @@ const effectiveBackground = computed<BackgroundMediaConfig>(() => {
 // ---- 房间数据 ----
 const currentRoomId = computed(() => nav.currentRoomId.value)
 
-// 自定义壁纸激活标记（image/video）：挂到 <html> 供 .garden-poster 透出壁纸。
-// Home 的样图复刻铺了不透明宣纸渐变，会整块盖住 .app-base-bg 的自定义壁纸；
-// 有壁纸时让样图背景透明（远山装饰保留），无壁纸时保持原样、零行为变化。
+// 自定义背景激活标记：挂到 <html> 供 .garden-poster 透出壁纸。
+// Home 的样图复刻铺了不透明宣纸渐变，会整块盖住 .app-base-bg 的自定义背景；
+// 有自定义背景时让样图背景透明（远山装饰保留），default 时保持原样、零行为变化。
+// ★ 守红线：判定走 isCustomBackground 单一真源（type !== 'default'），
+//   一次覆盖 image/video/preset/gradient 四类，避免 gradient/preset 被整块深遮。
 // 零新增 KV：从既有 effectiveBackground 派生，随房间/全局切换自动同步。
 // ⚠️ 必须放在 currentRoomId 之后：effectiveBackground 依赖它，immediate watch 会在
 //    setup 期同步求值；放在定义前会触发 TDZ（真机探针 currentRoomId before initialization）。
 const CUSTOM_BG_HTML_CLASS = 'hf-custom-bg'
 watch(
-  () => effectiveBackground.value.type === 'image' || effectiveBackground.value.type === 'video',
+  () => isCustomBackground(effectiveBackground.value.type),
   (on) => {
     if (on) document.documentElement.classList.add(CUSTOM_BG_HTML_CLASS)
     else document.documentElement.classList.remove(CUSTOM_BG_HTML_CLASS)
