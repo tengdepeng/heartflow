@@ -57,6 +57,19 @@ describe('useSettingsBackground · 背景摘要与类型', () => {
     const preset = useSettingsBackground(() => makeConfig({ type: 'preset' }), makeBridge())
     expect(preset.backgroundTypeLabel.value).toBe('场景')
   })
+
+  it('gradient 摘要标「渐变背景」，不再误标「图片背景 · 未命名文件」', () => {
+    const u = useSettingsBackground(() => makeConfig({ type: 'gradient' }), makeBridge())
+    expect(u.backgroundSummary.value).toBe('当前使用：渐变背景')
+    expect(u.backgroundSummary.value).not.toContain('图片背景')
+    expect(u.backgroundSummary.value).not.toContain('未命名文件')
+  })
+
+  it('preset + scene none 残余态标「未选择」，不再误标图片背景', () => {
+    const u = useSettingsBackground(() => makeConfig({ type: 'preset', presetScene: 'none' }), makeBridge())
+    expect(u.backgroundSummary.value).toBe('当前使用：预设场景 · 未选择')
+    expect(u.backgroundSummary.value).not.toContain('图片背景')
+  })
 })
 
 describe('isCustomBackground · 自定义背景判定单一真源（守遮挡红线）', () => {

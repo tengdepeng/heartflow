@@ -62,9 +62,18 @@ export function useSettingsBackground(config: () => AppConfig, bridge: IBackgrou
     if (background.type === 'default') {
       return '当前正在使用默认背景。'
     }
-    if (background.type === 'preset' && background.presetScene && background.presetScene !== 'none') {
+    if (background.type === 'preset') {
+      // 无效 preset（scene 空 / none）是残余态：渲染层按无背景处理，文案不该落到
+      // 下方 image 分支被误标「图片背景 · 未命名文件」。
+      if (!background.presetScene || background.presetScene === 'none') {
+        return '当前使用：预设场景 · 未选择'
+      }
       const scene = presetSceneLabels[background.presetScene] ?? background.presetScene
       return `当前使用：预设场景 · ${scene}`
+    }
+    // 渐变背景没有 fileName，落到 image 分支会被误标「图片背景 · 未命名文件」。
+    if (background.type === 'gradient') {
+      return '当前使用：渐变背景'
     }
     const typeLabel = background.type === 'video' ? '视频背景' : '图片背景'
     return `当前使用：${typeLabel} · ${background.fileName ?? '未命名文件'}`
