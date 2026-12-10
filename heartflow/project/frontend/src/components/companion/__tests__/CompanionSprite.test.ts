@@ -4,6 +4,7 @@ import { describe, expect, it, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import CompanionSprite from '../CompanionSprite.vue'
 import { COMPANION_MOODS } from '../companion-moods'
+import { pickTapLine } from '../../../modules/companion/tap-feedback'
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -29,7 +30,8 @@ describe('CompanionSprite', () => {
     const w = mount(CompanionSprite, { props: { draggable: true, mood: 'cool' } })
     await w.trigger('keydown.enter')
     expect(w.emitted('tap')).toHaveLength(1)
-    expect(w.text()).toContain(COMPANION_MOODS.cool.line)
+    // P0 起台词统一走共享层 TAP_LINES（首次点击 seq=0），不再用 COMPANION_MOODS.line
+    expect(w.text()).toContain(pickTapLine('cool', 0))
     const face = w.find('.cs-bubble-face')
     expect(face.exists()).toBe(true)
     expect(face.attributes('aria-label')).toBe('高冷表情')
@@ -40,7 +42,7 @@ describe('CompanionSprite', () => {
     const w = mount(CompanionSprite, { props: { mood: 'lively' } })
     await w.trigger('click')
     expect(w.emitted('tap')).toHaveLength(1)
-    expect(w.text()).toContain(COMPANION_MOODS.lively.line)
+    expect(w.text()).toContain(pickTapLine('lively', 0))
   })
 
   it('拖动后按水平中心吸附到边缘', async () => {

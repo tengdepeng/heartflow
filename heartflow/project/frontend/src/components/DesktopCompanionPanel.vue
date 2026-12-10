@@ -46,7 +46,6 @@
           :src="carrierSrc"
           :mood="spriteMood"
           :attention="true"
-          :line="`${companion.state.value.name}，我在呢。`"
           @tap="onSpriteTap"
         />
         <div class="dcp-pet-info">
