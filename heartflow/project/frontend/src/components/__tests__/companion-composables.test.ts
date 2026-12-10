@@ -64,6 +64,25 @@ describe('companion meteor geometry', () => {
     }
   })
 
+  it('P4 图标真源：8 项各带唯一 emoji 图标，文案齐备', () => {
+    const icons = METEOR_FUNCS.map((f) => f.icon)
+    expect(icons.length).toBe(8)
+    expect(new Set(icons).size).toBe(8) // 无重复图标
+    for (const f of METEOR_FUNCS) {
+      expect(f.icon.length).toBeGreaterThan(0)
+      expect(f.name.length).toBeGreaterThan(0)
+      expect(f.desc.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('P4 图标注入：meteorStyleOf 输出 CSS content 可用的带引号 --micon', () => {
+    const m = meteorItemsOf()[0]
+    const style = meteorStyleOf(m)
+    // content: var(--micon) 需要 "💬" 形式；JSON.stringify 正好产出合法 CSS 字符串
+    expect(style['--micon']).toBe(JSON.stringify(m.icon))
+    expect(style['--micon']).toMatch(/^".+"$/)
+  })
+
   it('桌面窗 compact 半径可注入，默认半径不变', () => {
     expect(METEOR_R_COMPACT).toBe(66)
     const compact = meteorItemsOf(METEOR_R_COMPACT)

@@ -3,6 +3,8 @@ export interface IMeteorItem {
   key: string
   name: string
   desc: string
+  /** 菜单项 emoji 图标（三形态共享真源；CSS 变量 --micon 注入 label 伪元素） */
+  icon: string
   i: number
   cx: number
   cy: number
@@ -24,15 +26,17 @@ export interface IMeteorItem {
   bobRot: string
 }
 
+// 文案与图标真源：三形态（应用内球/桌面窗/养成面板）共用，无任何宿主副本。
+// 图标沿用项目 emoji 惯例（Timeline.vue typeFilters 同款语义：对话💬/笔记📝/情绪🌷/专注⏱️）。
 export const METEOR_FUNCS = [
-  { key: 'dialogue', name: '对话', desc: '唤出幕僚对话' },
-  { key: 'status', name: '状态', desc: '今日笔记 / 锚点 / 花房' },
-  { key: 'focus', name: '专注', desc: '心流页·计时器' },
-  { key: 'emotion', name: '情绪', desc: '情绪花房' },
-  { key: 'note', name: '笔记', desc: '思绪书房' },
-  { key: 'echo', name: '回响', desc: '共鸣图谱' },
-  { key: 'room', name: '切房', desc: '切换所在房间' },
-  { key: 'hide', name: '隐藏', desc: '隐藏幕僚' },
+  { key: 'dialogue', name: '对话', desc: '唤出幕僚对话', icon: '💬' },
+  { key: 'status', name: '状态', desc: '今日笔记 / 锚点 / 花房', icon: '📊' },
+  { key: 'focus', name: '专注', desc: '心流页·计时器', icon: '⏱️' },
+  { key: 'emotion', name: '情绪', desc: '情绪花房', icon: '🌷' },
+  { key: 'note', name: '笔记', desc: '思绪书房', icon: '📝' },
+  { key: 'echo', name: '回响', desc: '共鸣图谱', icon: '⌁' },
+  { key: 'room', name: '切房', desc: '切换所在房间', icon: '🚪' },
+  { key: 'hide', name: '隐藏', desc: '隐藏幕僚', icon: '🙈' },
 ]
 export const METEOR_R = 88
 /** 桌面独立窗（180×340）专用半径：88 会贴边，缩到 66 留出命中区余量。 */
@@ -79,6 +83,8 @@ export function meteorStyleOf(m: IMeteorItem): Record<string, string> {
   return {
     '--cx': m.cx.toFixed(1) + 'px',
     '--cy': m.cy.toFixed(1) + 'px',
+    // emoji 作为 CSS content 必须是带引号的字符串：content: var(--micon) → "💬"
+    '--micon': JSON.stringify(m.icon),
     '--i': String(m.i),
     '--bobdur': m.bobDur,
     '--bobdelay': m.bobDelay,

@@ -235,16 +235,17 @@ const styleOf = meteorStyleOf
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 165, 116, 0.16), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.6));
   transition: color var(--hf-motion-lg) var(--hf-ease-base), border-color var(--hf-motion-lg) var(--hf-ease-base), box-shadow var(--hf-motion-lg) var(--hf-ease-base);
 }
+/* 菜单项图标：三形态共享真源 METEOR_FUNCS.icon → CSS 变量 --micon。
+   伪元素 content 不进 DOM text，故 .ms-mlabel.textContent 仍是纯 name，
+   MirrorSelf「四幕入口」等断言不受影响；emoji 不依赖字体文件、随系统渲染。 */
 .ms-mlabel::before {
-  content: "";
+  content: var(--micon, "✦");
   display: inline-block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
   margin-right: var(--hf-s-sm);
   vertical-align: middle;
-  background: #f6e6cf;
-  box-shadow: 0 0 7px rgba(212, 165, 116, 0.85);
+  font-size: 1.05em;
+  line-height: 1;
+  filter: drop-shadow(0 0 5px rgba(212, 165, 116, 0.55));
 }
 .ms-meteor:hover .ms-head,
 .ms-meteor:focus-visible .ms-head {
