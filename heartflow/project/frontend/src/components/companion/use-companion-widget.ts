@@ -71,11 +71,19 @@ export function useCompanionWidget(deps: ICompanionWidgetDeps) {
   function restoreBead() { hidden.value = false; persistWidget() }
 
   // 手势：按住并移动 = 重定位；未移动松手 = 单击（唤对话）
+  // ★ 移动阈值：市面桌宠通行做法（Loomy/DesktopPet 规划）专设阈值区分「轻点抖动」与
+  //   真拖动，避免拖动结束误触/吞掉点击。真机手指轻点常伴随位移，8px 太紧⇒误判拖拽、
+  //   click 被 suppressClick 吞掉，表现为「点了没反应」（滕 12-09 真机反馈）。
+  const DRAG_THRESHOLD = 12
   let pressing = false
   let moved = false
   let startX = 0
   let startY = 0
+  let endX = 0
+  let endY = 0
   let pressId = -1
+  /** 按下前的珠体位置快照：轻点抖动被误判为拖动时用于撤销，避免珠体跳位 */
+  let dragPosBeforePress: ReturnType<typeof pxToFloatPos> | null = null
   const isDragging = ref(false)
   let suppressClick = false
 
@@ -91,14 +99,19 @@ export function useCompanionWidget(deps: ICompanionWidgetDeps) {
     moved = false
     startX = e.clientX ?? 0
     startY = e.clientY ?? 0
+    endX = startX
+    endY = startY
+    dragPosBeforePress = dragPos.value
     pressId = e.pointerId
     try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch { /* noop */ }
   }
   function onPointerMove(e: PointerEvent) {
     if (!pressing || !canDrag()) return
-    const dx = (e.clientX ?? 0) - startX
-    const dy = (e.clientY ?? 0) - startY
-    if (!moved && Math.hypot(dx, dy) < 8) return
+    endX = e.clientX ?? 0
+    endY = e.clientY ?? 0
+    const dx = endX - startX
+    const dy = endY - startY
+    if (!moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return
     moved = true
     isDragging.value = true
     const w = 54
@@ -114,6 +127,17 @@ export function useCompanionWidget(deps: ICompanionWidgetDeps) {
     pressing = false
     try { if (pressId >= 0) (e.currentTarget as HTMLElement).releasePointerCapture?.(pressId) } catch { /* noop */ }
     pressId = -1
+    // 二次判定：中途抖动超阈值、但松手时已回到阈值内 ⇒ 视为轻点，不是拖动。
+    // 撤销珠体位置、不吞 click，保证真机轻点必定触发对话/菜单。
+    const finalDist = Math.hypot((e.clientX ?? 0) - startX, (e.clientY ?? 0) - startY)
+    if (isDragging.value && finalDist < DRAG_THRESHOLD) {
+      isDragging.value = false
+      dragPos.value = dragPosBeforePress
+      dragPosBeforePress = null
+      moved = false
+      return
+    }
+    dragPosBeforePress = null
     if (isDragging.value) {
       isDragging.value = false
       if (moved) {
@@ -131,6 +155,8 @@ export function useCompanionWidget(deps: ICompanionWidgetDeps) {
     pressing = false
     isDragging.value = false
     pressId = -1
+    dragPosBeforePress = null
+    moved = false
   }
   function onBeadClick(): boolean {
     if (suppressClick) { suppressClick = false; return false }

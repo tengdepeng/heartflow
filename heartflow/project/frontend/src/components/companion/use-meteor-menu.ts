@@ -1,6 +1,6 @@
 // 流星径向菜单：展开/跟踪/点击执行，保持原有 RAF 与文档监听时序
 import { computed, ref, type Ref } from 'vue'
-import { navigateToRoom } from '../../composables/useRoomNavigation'
+import { getRoom } from '../../engine/room-graph'
 import { ROOM_SCENES, useRoomAtmosphere } from '../../composables/useRoomAtmosphere'
 import { meteorItemsOf, meteorStyleOf, type IMeteorItem } from './companion-meteor-geometry'
 
@@ -85,6 +85,12 @@ export function useMeteorMenu(deps: IMeteorMenuDeps) {
     const instant = m.key === 'status' || m.key === 'dialogue'
     setTimeout(() => runMeteorAction(m), instant ? 0 : 440)
   }
+  /** 用 setup 期 router 实例跳房间；房间不存在静默不跳（与原 navigateToRoom 同语义）。 */
+  function routeToRoom(roomId: string) {
+    const room = getRoom(roomId)
+    if (room) void deps.router.push(room.path)
+  }
+
   function runMeteorAction(m: IMeteorItem) {
     switch (m.key) {
       case 'dialogue':
@@ -93,14 +99,17 @@ export function useMeteorMenu(deps: IMeteorMenuDeps) {
       case 'status':
         deps.toggleInfoSheet()
         break
+      // 用 setup 期捕获的 router 实例（deps.router），而非 navigateToRoom 内部的
+      // useRouter()——后者是 inject，在流星 440ms 延时回调里上下文已丢失，
+      // 会得到 undefined 并抛 "Cannot read properties of undefined (reading 'push')"。
       case 'focus':
-        navigateToRoom('home')
+        routeToRoom('home')
         break
       case 'note':
-        navigateToRoom('study')
+        routeToRoom('study')
         break
       case 'emotion':
-        navigateToRoom('garden')
+        routeToRoom('garden')
         break
       case 'echo':
         deps.router.push('/association-graph')
