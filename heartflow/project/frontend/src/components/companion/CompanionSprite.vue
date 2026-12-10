@@ -29,7 +29,11 @@
   >
     <div ref="glowEl" class="cs-glow" aria-hidden="true" />
     <div ref="wrapEl" class="cs-wrap">
-      <img ref="imgEl" class="cs-img" :src="src" :alt="alt" draggable="false" />
+      <!-- cs-react 独立层挂一次性点击动作：cs-img 的 transform 由 rAF 每帧写 inline，
+           CSS animation 加同层会被 inline 覆盖；此层无 inline transform，动画叠加在呼吸之上。 -->
+      <div class="cs-react" :class="tapReaction">
+        <img ref="imgEl" class="cs-img" :src="src" :alt="alt" draggable="false" />
+      </div>
     </div>
     <div
       v-if="bubbleText"
@@ -47,6 +51,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { COMPANION_MOODS, type CompanionMood } from './companion-moods'
 import CompanionFace from './CompanionFace.vue'
+import { useCompanionInteraction } from '../../modules/companion/use-companion-interaction'
 
 const props = withDefaults(
   defineProps<{
@@ -90,15 +95,23 @@ const rootStyle = computed(() => ({
 }))
 
 const dragging = ref(false)
-const bubbleText = ref('')
-const bubbleShow = ref(false)
-let bubbleTimer: number | undefined
+
+/* 轻点反馈三形态同源：台词轮换 + 六档动作 + 气泡时长全部走共享能力层。
+   mood 由宿主显式传入（桌面窗按照顾态、面板按选中气质），故 orbState 留空；
+   props.line 若由宿主定制（如桌面窗带名字招呼）则覆盖台词，动作仍同源。 */
+const {
+  tapLine: bubbleText,
+  tapLineShow: bubbleShow,
+  tapReaction,
+  triggerTap,
+} = useCompanionInteraction({
+  preferredMood: () => props.mood,
+  orbState: () => '',
+})
 
 function showBubble(text: string): void {
-  bubbleText.value = text
-  bubbleShow.value = true
-  if (bubbleTimer) window.clearTimeout(bubbleTimer)
-  bubbleTimer = window.setTimeout(() => { bubbleShow.value = false }, 2600)
+  // props.line 是宿主定制 ⇒ 保留原传值优先；否则共享层已按 mood 填好台词，直接用。
+  triggerTap(text || undefined)
 }
 
 let rafId = 0
@@ -239,7 +252,8 @@ function onPointerUp(e: PointerEvent): void {
 
 function onKeyboardTap(): void {
   emit('tap')
-  showBubble(props.line || COMPANION_MOODS[props.mood].line)
+  // 台词由共享层按 mood 轮换产出（原 COMPANION_MOODS.line 含「别走嘛」依赖话术，已弃用）。
+  showBubble(props.line)
 }
 
 /** 非拖拽态：pointerup 直接返回，靠 click 兜底（真鼠标点击必须能对话）。 */
@@ -271,7 +285,6 @@ function onReducedChange(e: MediaQueryListEvent): void {
 
 onBeforeUnmount(() => {
   cancelLoop()
-  if (bubbleTimer) window.clearTimeout(bubbleTimer)
   if (props.attention) window.removeEventListener('pointermove', onPointerAttention)
   mediaQuery?.removeEventListener?.('change', onReducedChange)
 })
@@ -295,6 +308,13 @@ onBeforeUnmount(() => {
   transform-origin: 50% 100%;
   will-change: transform;
   pointer-events: none;
+}
+/* 一次性点击动作层：无 inline transform（rAF 只写 .cs-wrap/.cs-img），故全局
+   .ms-tap-react--<mood> 动画生效，叠加在呼吸/悬浮之上；460ms 后 class 移除。 */
+.cs-react {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
 }
 .cs-img {
   display: block;

@@ -216,11 +216,8 @@ import { useMeteorMenu } from './companion/use-meteor-menu'
 import {
   TAP_FEEDBACK_ARIA,
   TAP_FEEDBACK_HINT,
-  pickTapLine,
-  resolveTapMood,
-  tapReactionClass,
-  type TTapFeedbackMood,
 } from '../modules/companion/tap-feedback'
+import { useCompanionInteraction } from '../modules/companion/use-companion-interaction'
 
 const router = useRouter()
 const route = useRoute()
@@ -302,36 +299,19 @@ const {
   onPointerDown, onPointerMove, onPointerUp, onPointerCancel,
 } = widget
 
-/* 单击即时反馈（市面深调 2026-12-10：Duolingo 常驻态/一次性反应分离 + 桌宠点击三件套）。
+/* 单击即时反馈：编排交给三形态共享能力层（与养成面板/桌面窗同源，消除异形反馈）。
    轻点 → 气质台词气泡（2.6s 淡出）+ 460ms 一次性动作，再展开流星作为「更多功能」；
    连点按会话内序号轮换台词，不写 KV；prefers-reduced-motion 下只留气泡不抖动。 */
-const tapLine = ref('')
-const tapLineShow = ref(false)
-const tapReaction = ref('')
-const tapSeq = ref(0)
-let tapLineTimer: number | undefined
-let tapReactionTimer: number | undefined
-/** 用户显式气质优先，未选时按时段态（晨/昼温柔、黄昏活泼、夜困倦）回落 */
-const tapMood = computed<TTapFeedbackMood>(() =>
-  resolveTapMood(carrier.companion.value?.care?.temperament, orbState.value),
-)
-function showTapLine() {
-  tapLine.value = pickTapLine(tapMood.value, tapSeq.value++)
-  tapLineShow.value = true
-  tapReaction.value = tapReactionClass(tapMood.value)
-  if (tapLineTimer) window.clearTimeout(tapLineTimer)
-  tapLineTimer = window.setTimeout(() => { tapLineShow.value = false }, 2600)
-  if (tapReactionTimer) window.clearTimeout(tapReactionTimer)
-  tapReactionTimer = window.setTimeout(() => { tapReaction.value = '' }, 500)
-}
-onUnmounted(() => {
-  if (tapLineTimer) window.clearTimeout(tapLineTimer)
-  if (tapReactionTimer) window.clearTimeout(tapReactionTimer)
+const {
+  tapLine, tapLineShow, tapReaction, triggerTap,
+} = useCompanionInteraction({
+  preferredMood: () => carrier.companion.value?.care?.temperament,
+  orbState,
 })
 
 function onBeadClick() {
   if (widget.onBeadClick()) {
-    showTapLine()
+    triggerTap()
     toggleMeteors()
   }
 }
@@ -430,17 +410,13 @@ function onBeadClick() {
   50% { transform: translateY(-4px); }
 }
 
-/* 轻点一次性反应：按钮本体 + 立绘视觉主体同时动，结束回到呼吸循环；不阻塞点击/拖拽。
-   根因（真机 computed 实证）：只作用 .mirror-self 按钮时，立绘 .ms-persona 自带
-   translateY(-4px) infinite 呼吸，会盖过按钮上的 2~9px 短动作 ⇒ 体感「点了没动画」。
-   故立绘也挂 tapReaction 并覆盖其呼吸 animation；460ms 后 class 移除，呼吸自动恢复。 */
+/* 轻点一次性反应（关键帧与通用 class 规则已提全局 design-tokens.css 单一事实源，
+   三形态共用）。此处仅保留 scoped 高特异性覆盖：.ms-persona 自带 [data-v] 呼吸
+   animation（0,2,0），全局 .ms-tap-react（0,1,0）压不过，须用本节选择器（0,3,0）
+   覆写 duration/iteration/name；否则点击动作会被 infinite 呼吸盖过（真机实证）。 */
 .mirror-self.ms-tap-react,
 .ms-persona.ms-tap-react {
   animation-duration: 460ms;
-  animation-timing-function: var(--hf-ease-in-out);
-  animation-fill-mode: both;
-  /* .ms-persona 原呼吸 animation 简写带 infinite，须显式覆写为 1 次，
-     否则点击动作会无限循环（真机 computed 实证 animIter=infinite）。 */
   animation-iteration-count: 1;
 }
 .mirror-self.ms-tap-react--gentle,
@@ -455,38 +431,8 @@ function onBeadClick() {
 .ms-persona.ms-tap-react--snarky { animation-name: ms-tap-smirk; }
 .mirror-self.ms-tap-react--sleepy,
 .ms-persona.ms-tap-react--sleepy { animation-name: ms-tap-doze; }
-@keyframes ms-tap-nod {
-  0%, 100% { transform: translateY(0); }
-  45% { transform: translateY(-4px); }
-}
-@keyframes ms-tap-lean {
-  0%, 100% { transform: rotate(0); }
-  40% { transform: rotate(-2deg); }
-  72% { transform: rotate(1.5deg); }
-}
-@keyframes ms-tap-hop {
-  0%, 100% { transform: translateY(0); }
-  35% { transform: translateY(-9px); }
-  65% { transform: translateY(2px); }
-}
-@keyframes ms-tap-still {
-  0%, 100% { transform: scale(1); }
-  45% { transform: scale(1.03); }
-}
-@keyframes ms-tap-smirk {
-  0%, 100% { transform: rotate(0); }
-  40% { transform: rotate(3deg); }
-  72% { transform: rotate(-2deg); }
-}
-@keyframes ms-tap-doze {
-  /* 夜间默认档：原 2px/1deg 太弱，真机看不出「点了有反应」；提到可见幅度，
-     仍是「困倦微顿」气质（下沉+轻歪），不走活泼的大跳。 */
-  0%, 100% { transform: translateY(0) rotate(0); }
-  45% { transform: translateY(6px) rotate(-3deg) scale(0.97); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .ms-persona,
-  .mirror-self.ms-tap-react { animation: none; }
+  .ms-persona { animation: none; }
 }
 
 /* 球视觉（.ms-orb / .ms-aura / .ms-glow / .ms-caustic / .ms-spec / .ms-rim /

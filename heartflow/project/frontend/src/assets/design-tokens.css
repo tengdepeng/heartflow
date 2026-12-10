@@ -698,10 +698,58 @@
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* ---- 幕僚轻点一次性反应（三形态单一事实源；必须全局，scoped 会重命名关键帧）----
+   由 modules/companion/use-companion-interaction.ts 产出 ms-tap-react--<mood> class，
+   应用内球(MirrorSelf) / 养成面板 / 桌面独立窗(CompanionSprite) 同时消费，消除异形反馈。
+   460ms 单次、iteration-count:1、fill both 锁末帧后回常驻呼吸/悬浮；不阻塞点击与拖拽。
+   只动 transform ⇒ 不改布局尺寸，零重叠风险。 */
+.ms-tap-react {
+  animation-duration: 460ms;
+  animation-timing-function: var(--hf-ease-in-out, ease-in-out);
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+}
+.ms-tap-react--gentle { animation-name: ms-tap-nod; }
+.ms-tap-react--clingy { animation-name: ms-tap-lean; }
+.ms-tap-react--lively { animation-name: ms-tap-hop; }
+.ms-tap-react--cool { animation-name: ms-tap-still; }
+.ms-tap-react--snarky { animation-name: ms-tap-smirk; }
+.ms-tap-react--sleepy { animation-name: ms-tap-doze; }
+@keyframes ms-tap-nod {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-4px); }
+}
+@keyframes ms-tap-lean {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(-2deg); }
+  72% { transform: rotate(1.5deg); }
+}
+@keyframes ms-tap-hop {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-9px); }
+  65% { transform: translateY(2px); }
+}
+@keyframes ms-tap-still {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.03); }
+}
+@keyframes ms-tap-smirk {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(3deg); }
+  72% { transform: rotate(-2deg); }
+}
+@keyframes ms-tap-doze {
+  /* 夜间默认档：困倦微顿（下沉+轻歪），幅度可见但克制。 */
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(6px) rotate(-3deg) scale(0.97); }
+}
+
 /* 无障碍：尊重系统「减少动态效果」偏好 */
 @media (prefers-reduced-motion: reduce) {
   .ac-traditional.ac-gold .ac-cell-term,
   .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz { animation: none !important; }
+  /* 幕僚轻点动作关闭（气泡文字保留；关键帧与规则已提全局）。 */
+  .ms-tap-react { animation: none !important; }
   /* 节气意境背景（SeasonMoodBackdrop）的 .sm-* 动效关闭在组件 <style scoped> 内统一处理：
      组件 scoped 选择器带 [data-v] 属性（特异性高于本全局规则），此处设 animation:none
      会被 scoped 动画定义压制而失效；故关闭须随动画定义同处 scoped 作用域。关键帧仍在本文件。 */
