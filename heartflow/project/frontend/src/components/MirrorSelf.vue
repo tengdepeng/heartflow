@@ -14,7 +14,7 @@
     <div
       v-show="!hidden"
       class="mirror-self-wrapper"
-      :class="{ 'mirror-self--embedded': embedded, 'mirror-self--hall': !!hallAnchor, 'mirror-self--home-centered': homeCentered, 'is-dragging': isDragging }"
+      :class="{ 'mirror-self--embedded': embedded, 'mirror-self--hall': !!hallAnchor, 'mirror-self--home-centered': homeCentered, 'is-dragging': isDragging, 'is-active': meteorOpen || showDialogue || tapLineShow }"
       :style="wrapperStyle"
     >
       <!-- 常驻操作钮（ℹ/✕）已并入流星径向菜单 -->
@@ -24,8 +24,8 @@
         ref="orbBtn"
         class="mirror-self"
         type="button"
-        :class="{ 'mirror-self--active': showDialogue }"
-        aria-label="幕僚：点击对话，按住拖动，单击唤对话"
+        :class="[{ 'mirror-self--active': showDialogue }, tapReaction]"
+        :aria-label="TAP_FEEDBACK_ARIA"
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
@@ -38,6 +38,7 @@
         <img
           v-if="personaMode"
           class="ms-persona"
+          :class="tapReaction"
           src="/companion/linxiaoman.png"
           alt="幕僚"
           draggable="false"
@@ -60,6 +61,13 @@
       <Transition name="bubble">
         <div v-if="advisor.currentBubble && !showDialogue" class="ms-bubble">
           <p class="ms-text">{{ advisor.currentBubble }}</p>
+        </div>
+      </Transition>
+
+      <!-- 单击即时反馈气泡：气质短台词，2.6s 淡出（与当前发言气泡互斥，不抢位） -->
+      <Transition name="bubble">
+        <div v-if="tapLineShow && !advisor.currentBubble && !showDialogue" class="ms-bubble ms-tap-line">
+          <p class="ms-text">{{ tapLine }}</p>
         </div>
       </Transition>
 
@@ -133,7 +141,7 @@
           </div>
 
           <!-- 手势提示 -->
-          <p class="ms-swipe-hint">点珠唤起流星 · 按住拖动重定位 · 点流星触发功能</p>
+          <p class="ms-swipe-hint">{{ TAP_FEEDBACK_HINT }}</p>
         </div>
       </Transition>
 
@@ -205,6 +213,14 @@ import type { ICompanionStatusAdvisor } from './companion/use-companion-status'
 import { useCompanionStatus } from './companion/use-companion-status'
 import { useCompanionWidget } from './companion/use-companion-widget'
 import { useMeteorMenu } from './companion/use-meteor-menu'
+import {
+  TAP_FEEDBACK_ARIA,
+  TAP_FEEDBACK_HINT,
+  pickTapLine,
+  resolveTapMood,
+  tapReactionClass,
+  type TTapFeedbackMood,
+} from '../modules/companion/tap-feedback'
 
 const router = useRouter()
 const route = useRoute()
@@ -286,8 +302,38 @@ const {
   onPointerDown, onPointerMove, onPointerUp, onPointerCancel,
 } = widget
 
+/* 单击即时反馈（市面深调 2026-12-10：Duolingo 常驻态/一次性反应分离 + 桌宠点击三件套）。
+   轻点 → 气质台词气泡（2.6s 淡出）+ 460ms 一次性动作，再展开流星作为「更多功能」；
+   连点按会话内序号轮换台词，不写 KV；prefers-reduced-motion 下只留气泡不抖动。 */
+const tapLine = ref('')
+const tapLineShow = ref(false)
+const tapReaction = ref('')
+const tapSeq = ref(0)
+let tapLineTimer: number | undefined
+let tapReactionTimer: number | undefined
+/** 用户显式气质优先，未选时按时段态（晨/昼温柔、黄昏活泼、夜困倦）回落 */
+const tapMood = computed<TTapFeedbackMood>(() =>
+  resolveTapMood(carrier.companion.value?.care?.temperament, orbState.value),
+)
+function showTapLine() {
+  tapLine.value = pickTapLine(tapMood.value, tapSeq.value++)
+  tapLineShow.value = true
+  tapReaction.value = tapReactionClass(tapMood.value)
+  if (tapLineTimer) window.clearTimeout(tapLineTimer)
+  tapLineTimer = window.setTimeout(() => { tapLineShow.value = false }, 2600)
+  if (tapReactionTimer) window.clearTimeout(tapReactionTimer)
+  tapReactionTimer = window.setTimeout(() => { tapReaction.value = '' }, 500)
+}
+onUnmounted(() => {
+  if (tapLineTimer) window.clearTimeout(tapLineTimer)
+  if (tapReactionTimer) window.clearTimeout(tapReactionTimer)
+})
+
 function onBeadClick() {
-  if (widget.onBeadClick()) toggleMeteors()
+  if (widget.onBeadClick()) {
+    showTapLine()
+    toggleMeteors()
+  }
 }
 </script>
 
@@ -383,8 +429,64 @@ function onBeadClick() {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
+
+/* 轻点一次性反应：按钮本体 + 立绘视觉主体同时动，结束回到呼吸循环；不阻塞点击/拖拽。
+   根因（真机 computed 实证）：只作用 .mirror-self 按钮时，立绘 .ms-persona 自带
+   translateY(-4px) infinite 呼吸，会盖过按钮上的 2~9px 短动作 ⇒ 体感「点了没动画」。
+   故立绘也挂 tapReaction 并覆盖其呼吸 animation；460ms 后 class 移除，呼吸自动恢复。 */
+.mirror-self.ms-tap-react,
+.ms-persona.ms-tap-react {
+  animation-duration: 460ms;
+  animation-timing-function: var(--hf-ease-in-out);
+  animation-fill-mode: both;
+  /* .ms-persona 原呼吸 animation 简写带 infinite，须显式覆写为 1 次，
+     否则点击动作会无限循环（真机 computed 实证 animIter=infinite）。 */
+  animation-iteration-count: 1;
+}
+.mirror-self.ms-tap-react--gentle,
+.ms-persona.ms-tap-react--gentle { animation-name: ms-tap-nod; }
+.mirror-self.ms-tap-react--clingy,
+.ms-persona.ms-tap-react--clingy { animation-name: ms-tap-lean; }
+.mirror-self.ms-tap-react--lively,
+.ms-persona.ms-tap-react--lively { animation-name: ms-tap-hop; }
+.mirror-self.ms-tap-react--cool,
+.ms-persona.ms-tap-react--cool { animation-name: ms-tap-still; }
+.mirror-self.ms-tap-react--snarky,
+.ms-persona.ms-tap-react--snarky { animation-name: ms-tap-smirk; }
+.mirror-self.ms-tap-react--sleepy,
+.ms-persona.ms-tap-react--sleepy { animation-name: ms-tap-doze; }
+@keyframes ms-tap-nod {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-4px); }
+}
+@keyframes ms-tap-lean {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(-2deg); }
+  72% { transform: rotate(1.5deg); }
+}
+@keyframes ms-tap-hop {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-9px); }
+  65% { transform: translateY(2px); }
+}
+@keyframes ms-tap-still {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.03); }
+}
+@keyframes ms-tap-smirk {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(3deg); }
+  72% { transform: rotate(-2deg); }
+}
+@keyframes ms-tap-doze {
+  /* 夜间默认档：原 2px/1deg 太弱，真机看不出「点了有反应」；提到可见幅度，
+     仍是「困倦微顿」气质（下沉+轻歪），不走活泼的大跳。 */
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(6px) rotate(-3deg) scale(0.97); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .ms-persona { animation: none; }
+  .ms-persona,
+  .mirror-self.ms-tap-react { animation: none; }
 }
 
 /* 球视觉（.ms-orb / .ms-aura / .ms-glow / .ms-caustic / .ms-spec / .ms-rim /
@@ -471,6 +573,13 @@ function onBeadClick() {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(12px);
 }
+
+/* 单击气质台词：暖琥珀描边，与流星菜单同源色系，视觉上明确「点到了有回应」 */
+.ms-tap-line {
+  border-color: rgba(212, 165, 116, 0.42);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), 0 0 18px rgba(212, 165, 116, 0.2);
+}
+.ms-tap-line .ms-text { color: rgba(255, 236, 205, 0.96); }
 
 .ms-text {
   font-size: var(--hf-f-sm);

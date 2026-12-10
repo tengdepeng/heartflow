@@ -1118,6 +1118,23 @@ const effectiveBackground = computed<BackgroundMediaConfig>(() => {
 // ---- 房间数据 ----
 const currentRoomId = computed(() => nav.currentRoomId.value)
 
+// 自定义壁纸激活标记（image/video）：挂到 <html> 供 .garden-poster 透出壁纸。
+// Home 的样图复刻铺了不透明宣纸渐变，会整块盖住 .app-base-bg 的自定义壁纸；
+// 有壁纸时让样图背景透明（远山装饰保留），无壁纸时保持原样、零行为变化。
+// 零新增 KV：从既有 effectiveBackground 派生，随房间/全局切换自动同步。
+// ⚠️ 必须放在 currentRoomId 之后：effectiveBackground 依赖它，immediate watch 会在
+//    setup 期同步求值；放在定义前会触发 TDZ（真机探针 currentRoomId before initialization）。
+const CUSTOM_BG_HTML_CLASS = 'hf-custom-bg'
+watch(
+  () => effectiveBackground.value.type === 'image' || effectiveBackground.value.type === 'video',
+  (on) => {
+    if (on) document.documentElement.classList.add(CUSTOM_BG_HTML_CLASS)
+    else document.documentElement.classList.remove(CUSTOM_BG_HTML_CLASS)
+  },
+  { immediate: true },
+)
+onUnmounted(() => document.documentElement.classList.remove(CUSTOM_BG_HTML_CLASS))
+
 // ---- 真太阳时 · 共享时钟条门控（形态① · 弹性条款默认关闭）----
 // ⚠️ 这里用 v-if 提前短路：关闭时连组件都不挂载（而非挂载后自我隐藏），
 //    确保「关闭 = 零开销 + 零 DOM」，是弹性条款的正确落法。
@@ -1522,6 +1539,32 @@ watch(() => nav.currentRoomId.value, () => {
    路由（其根 --text-primary 本就是浅绿墨、背景恒深渐变），已在 Rest.vue 根显式设 color 保护。
    此处只加浅底覆写：深底零匹配、渲染逐字节不变；显式设 color 的元素不受继承影响。 */
 [data-bg="light"] body { color: var(--text-primary); }
+
+/* 首页样图复刻（garden-poster）：幕僚球是 App 全局挂载、与 Home 平级的兄弟节点，
+   Home 内的 .garden-poster 选择器命中不了，故由 Home.vue watch 往 <html> 挂
+   .hf-garden-poster 驱动。样图顶部是纯净日出、没有珠子，白玉珠钉在正中很突兀。
+   这里让它在 poster 下静态淡隐为暖墨微光融进晨曦；hover / 键盘聚焦 / 拖动时
+   浮现至常态——点击对话、拖动重定位、hover 面板功能全保留，关 showcase 即复原。
+   注意：wrapperStyle 用 inline transform 定位（置中上移 220px），此处只动 opacity /
+   filter，不碰定位，故不影响拖动坐标换算与 homeCentered 布局。 */
+html.hf-garden-poster .mirror-self-wrapper {
+  /* 0.16 太淡 ⇒ 用户看得到却觉得「点了没反应」（滕 12-09 真机反馈）。
+     提到 0.55：仍融进样图晨曦，但立绘与单击台词气泡清晰可辨。 */
+  opacity: 0.55;
+  filter: sepia(0.35) saturate(0.9) brightness(0.9);
+  transition: opacity 320ms var(--hf-ease-base, ease), filter 320ms var(--hf-ease-base, ease);
+}
+/* 交互态浮现：hover 是桌面路径；触屏没有 hover，单击展开流星菜单 / 台词气泡 /
+   对话面板时若仍停在 0.55，菜单与气泡会发虚（体感「点了没反应」）。
+   MirrorSelf 在 meteorOpen || showDialogue || tapLineShow 时挂 .is-active，
+   此处一并浮现到常态——不碰定位与点击/拖动逻辑，静态仍 0.55、沉浸仍由 App.css 归 0。 */
+html.hf-garden-poster .mirror-self-wrapper:hover,
+html.hf-garden-poster .mirror-self-wrapper:focus-within,
+html.hf-garden-poster .mirror-self-wrapper.is-dragging,
+html.hf-garden-poster .mirror-self-wrapper.is-active {
+  opacity: 1;
+  filter: none;
+}
 </style>
 
 <style scoped src="./App.css"></style>
