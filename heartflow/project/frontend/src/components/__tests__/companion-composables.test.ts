@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import {
   METEOR_FUNCS,
   METEOR_R,
+  METEOR_R_COMPACT,
   meteorItemsOf,
   meteorStyleOf,
 } from '../companion/companion-meteor-geometry'
@@ -61,6 +62,15 @@ describe('companion meteor geometry', () => {
       expect(m.bobDur.endsWith('s')).toBe(true)
       expect(m.bobX.endsWith('px')).toBe(true)
     }
+  })
+
+  it('桌面窗 compact 半径可注入，默认半径不变', () => {
+    expect(METEOR_R_COMPACT).toBe(66)
+    const compact = meteorItemsOf(METEOR_R_COMPACT)
+    expect(compact.length).toBe(8)
+    for (const m of compact) expect(Math.hypot(m.cx, m.cy)).toBeCloseTo(METEOR_R_COMPACT, 5)
+    // 默认调用仍为 88（应用内球零行为变化）
+    expect(Math.hypot(meteorItemsOf()[0].cx, meteorItemsOf()[0].cy)).toBeCloseTo(METEOR_R, 5)
   })
 
   it('样式映射输出带单位的 CSS 变量', () => {
@@ -127,6 +137,34 @@ describe('useCompanionWidget', () => {
     expect(anchored.wrapperStyle.value.left).toBe('11px')
     const embedded = useCompanionWidget({ embedded: () => true, clearPanels: vi.fn(), onDragEnd: vi.fn() })
     expect(embedded.wrapperStyle.value).toEqual({})
+  })
+
+  it('真拖动吞点击：位移超过阈值才算拖拽，不误开菜单', () => {
+    kv.clear()
+    const w = useCompanionWidget({ embedded: () => false, clearPanels: vi.fn(), onDragEnd: vi.fn() })
+    const el = { setPointerCapture: vi.fn(), releasePointerCapture: vi.fn() } as unknown as HTMLElement
+    const pe = (x: number, y: number) => ({ clientX: x, clientY: y, pointerId: 1, currentTarget: el }) as unknown as PointerEvent
+    w.onPointerDown(pe(100, 100))
+    w.onPointerMove(pe(160, 100)) // 60px 真拖动
+    w.onPointerUp(pe(160, 100))
+    expect(w.isDragging.value).toBe(false)
+    // 拖动结束后紧接的 click 应被吞掉，避免拖完误开菜单
+    expect(w.onBeadClick()).toBe(false)
+    expect(w.onBeadClick()).toBe(true) // suppressClick 一次性
+  })
+
+  it('轻点抖动回原位不吞点击（真机手指抖动修复）', () => {
+    kv.clear()
+    const w = useCompanionWidget({ embedded: () => false, clearPanels: vi.fn(), onDragEnd: vi.fn() })
+    const el = { setPointerCapture: vi.fn(), releasePointerCapture: vi.fn() } as unknown as HTMLElement
+    const pe = (x: number, y: number) => ({ clientX: x, clientY: y, pointerId: 1, currentTarget: el }) as unknown as PointerEvent
+    w.onPointerDown(pe(100, 100))
+    w.onPointerMove(pe(114, 103)) // 中途抖动 > 12px 阈值，曾误判为拖拽
+    w.onPointerMove(pe(100, 100)) // 松手前回到原点
+    w.onPointerUp(pe(100, 100))
+    // 二次判定撤销拖拽 ⇒ click 不再被吞，单击必触发对话/菜单
+    expect(w.isDragging.value).toBe(false)
+    expect(w.onBeadClick()).toBe(true)
   })
 })
 

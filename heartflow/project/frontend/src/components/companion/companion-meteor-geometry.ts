@@ -35,14 +35,19 @@ export const METEOR_FUNCS = [
   { key: 'hide', name: '隐藏', desc: '隐藏幕僚' },
 ]
 export const METEOR_R = 88
+/** 桌面独立窗（180×340）专用半径：88 会贴边，缩到 66 留出命中区余量。 */
+export const METEOR_R_COMPACT = 66
 
-export function meteorItemsOf(): IMeteorItem[] {
+/**
+ * @param radius 菜单环半径；缺省 88 保持应用内球行为零变化，桌面窗传 METEOR_R_COMPACT。
+ */
+export function meteorItemsOf(radius: number = METEOR_R): IMeteorItem[] {
   const N = METEOR_FUNCS.length
   const startA = -Math.PI / 2
   return METEOR_FUNCS.map((f, i) => {
     const a = startA + (Math.PI * 2 * i) / N
-    const px = Math.cos(a) * METEOR_R
-    const py = Math.sin(a) * METEOR_R
+    const px = Math.cos(a) * radius
+    const py = Math.sin(a) * radius
     const tx = Math.sin(a)
     const ty = -Math.cos(a)
     const ox = Math.cos(a)

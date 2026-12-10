@@ -379,6 +379,9 @@ import SkeletonLoader from './components/SkeletonLoader.vue'
 import { initConstitutionEffect } from './engine/constitution-effect'
 // INCR-604：监听 Rust 侧窗口焦点变化事件 → blur 时暂停呼吸动画 / focus 时恢复
 import { onWindowFocusChange } from './engine/tauri-bridge'
+// 幕僚三形态统一 · 主窗监听桌面窗/养成面板 emit 的跳转类指令
+import { listenCompanionCommand, commandToRoute } from './modules/companion/cross-window'
+import { ROOM_SCENES, useRoomAtmosphere } from './composables/useRoomAtmosphere'
 import { useNightDim } from './composables/useNightDim'
 import { useDigitalSabbath } from './composables/useDigitalSabbath'
 import { useLongDormancy } from './composables/useLongDormancy'
@@ -756,6 +759,8 @@ const { sanctuaryBreathProgress, startBreathSim, stopBreathSim, disposeBreathSim
 let perceptionUnsub: (() => void) | null = null
 // INCR-604：Rust 侧窗口焦点变化事件订阅取消句柄
 let windowFocusUnsub: (() => void) | null = null
+// 幕僚跨窗指令监听取消句柄（仅主窗注册）
+let companionCmdUnsub: (() => void) | null = null
 
 // 引力场画布：按路由映射背景强度。
 // - 首页（'/'）全强度 1：粒子与连线全开；
@@ -1066,6 +1071,25 @@ onMounted(() => {
       stopBreathSim()
     }
   }).then((unsub) => { windowFocusUnsub = unsub }).catch(() => {})
+
+  // 幕僚三形态统一 · 主窗监听桌面窗/养成面板 emit 的跳转类指令。
+  // 辅助窗（桌面小组件/桌面幕僚窗）不注册，避免自身窗口响应自己的指令。
+  if (!isDesktopWidgetWindow.value && !isDesktopCompanionWindow.value) {
+    void listenCompanionCommand((p) => {
+      const key = p.key
+      // room 缺省 = 切下一间（与 use-meteor-menu 的 room 分支同口径）
+      if (key === 'room' && !p.roomId) {
+        const atmos = useRoomAtmosphere()
+        const ids = ROOM_SCENES.map((s) => s.id)
+        const idx = ids.indexOf(atmos.currentSceneId.value)
+        const next = ids[(idx < 0 ? 0 : idx + 1) % ids.length]
+        if (next) void $router.push({ path: '/home-space', query: { room: next } })
+        return
+      }
+      const target = commandToRoute(key, p.roomId)
+      if (target) void $router.push(target.query ? { path: target.path, query: target.query } : target.path)
+    }).then((fn) => { companionCmdUnsub = fn })
+  }
 })
 
 onUnmounted(() => {
@@ -1080,6 +1104,10 @@ onUnmounted(() => {
     perceptionUnsub = null
   }
   // INCR-604：清理 Rust 窗口焦点事件订阅
+  if (companionCmdUnsub) {
+    companionCmdUnsub()
+    companionCmdUnsub = null
+  }
   if (windowFocusUnsub) {
     windowFocusUnsub()
     windowFocusUnsub = null

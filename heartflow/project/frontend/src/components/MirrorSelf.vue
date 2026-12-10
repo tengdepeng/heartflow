@@ -153,60 +153,25 @@
         <MirrorDialogue :visible="showDialogue" :active-room-id="activeRoomId" @close="showDialogue = false" />
       </Teleport>
 
-      <!-- 流星径向菜单：点珠展开，功能化作流星环向铺开（暖琥珀） -->
-      <Teleport to="body">
-        <div v-if="meteorOpen" class="ms-meteor-layer">
-          <div class="ms-meteor-center" :style="{ left: meteorCenter.x + 'px', top: meteorCenter.y + 'px' }">
-            <div class="ms-meteor-flash" />
-          </div>
-          <div class="ms-meteor-ring" :style="{ left: meteorCenter.x + 'px', top: meteorCenter.y + 'px' }">
-            <div
-              v-for="m in meteorItems"
-              :key="m.key"
-              class="ms-meteor"
-              :class="{ fired: firedKey === m.key }"
-              :style="meteorStyle(m)"
-              @click.stop="onMeteorClick(m)"
-              :title="m.desc"
-            >
-              <div class="ms-hit" />
-              <div class="ms-comet">
-                <svg class="ms-tails" width="200" height="200" viewBox="-100 -100 200 200" aria-hidden="true">
-                  <path :d="`M0 0 Q ${m.ccx.toFixed(1)} ${m.ccy.toFixed(1)} ${m.dx.toFixed(1)} ${m.dy.toFixed(1)}`" fill="none" stroke="url(#msDustGrad)" stroke-width="2.8" stroke-linecap="round" />
-                  <path :d="`M0 0 Q ${m.ccx.toFixed(1)} ${m.ccy.toFixed(1)} ${m.dx.toFixed(1)} ${m.dy.toFixed(1)}`" fill="none" stroke="url(#msIonGrad)" stroke-width="7" stroke-linecap="round" opacity="0.4" />
-                  <path :d="`M0 0 L ${m.ix.toFixed(1)} ${m.iy.toFixed(1)}`" fill="none" stroke="url(#msIonGrad)" stroke-width="3.2" stroke-linecap="round" opacity="0.5" />
-                  <circle class="ms-sp" :cx="m.sx1" :cy="m.sy1" r="1.2" fill="#fff" />
-                  <circle class="ms-sp" :cx="m.sx2" :cy="m.sy2" r="1" fill="#ffe" />
-                </svg>
-                <div class="ms-head" />
-              </div>
-              <div class="ms-mlabel" :style="m.leftSide ? 'right:14px' : 'left:14px'">{{ m.name }}</div>
-            </div>
-          </div>
-          <svg class="ms-meteor-defs" width="0" height="0" aria-hidden="true"><defs>
-            <radialGradient id="msDustGrad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="110">
-              <stop offset="0%" stop-color="#fff6e8" stop-opacity="0.85" />
-              <stop offset="26%" stop-color="#f0d2a6" stop-opacity="0.5" />
-              <stop offset="66%" stop-color="#d4a574" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#d4a574" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="msIonGrad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="86">
-              <stop offset="0%" stop-color="#e8c9a0" stop-opacity="0.42" />
-              <stop offset="100%" stop-color="#d4a574" stop-opacity="0" />
-            </radialGradient>
-          </defs></svg>
-        </div>
-      </Teleport>
+      <!-- 流星径向菜单：点珠展开，功能化作流星环向铺开（暖琥珀）—— 三形态共享表现层 -->
+      <CompanionMeteorMenu
+        :open="meteorOpen"
+        :items="meteorItems"
+        :center="meteorCenter"
+        :fired-key="firedKey"
+        @select="onMeteorClick"
+      />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onUnmounted } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import MirrorDialogue from './MirrorDialogue.vue'
 import OrbShell from './OrbShell.vue'
+import CompanionMeteorMenu from './companion/CompanionMeteorMenu.vue'
 import type { AdvisorProfile } from '../types/advisor'
 import { useCompanionCarrier } from './companion/use-companion-carrier'
 import type { ICompanionStatusAdvisor } from './companion/use-companion-status'
@@ -218,6 +183,7 @@ import {
   TAP_FEEDBACK_HINT,
 } from '../modules/companion/tap-feedback'
 import { useCompanionInteraction } from '../modules/companion/use-companion-interaction'
+import { listenCompanionCommand, type CompanionCommandKey } from '../modules/companion/cross-window'
 
 const router = useRouter()
 const route = useRoute()
@@ -280,10 +246,29 @@ const meteor = useMeteorMenu({
   router,
 })
 const {
-  meteorOpen, orbFlash, firedKey, meteorCenter, meteorItems, meteorStyle,
+  meteorOpen, orbFlash, firedKey, meteorCenter, meteorItems,
   onMeteorClick, closeMeteors, toggleMeteors,
 } = meteor
 onUnmounted(() => meteor.dispose())
+
+// ---- 跨窗指令：桌面窗/养成面板 emit 的面板类命令由主窗 MirrorSelf 就地执行 ----
+// 路由类（focus/emotion/note/echo/room）由 App.vue 监听；此处只处理 dialogue/status。
+// 仅主实例响应（embedded/hall 内嵌实例忽略），避免多实例同时开面板。
+let unlistenCommand: (() => void) | null = null
+onMounted(() => {
+  if (props.embedded || props.hallAnchor) return
+  void listenCompanionCommand((p) => {
+    const key = p.key as CompanionCommandKey
+    if (key === 'dialogue') {
+      showInfoSheet.value = false
+      showDialogue.value = true
+    } else if (key === 'status') {
+      showDialogue.value = false
+      showInfoSheet.value = !showInfoSheet.value
+    }
+  }).then((fn) => { unlistenCommand = fn })
+})
+onUnmounted(() => { unlistenCommand?.() })
 
 // ---- 拖拽 + 隐藏 本地持久化与定位样式 ----
 const widget = useCompanionWidget({
@@ -755,190 +740,6 @@ function onBeadClick() {
   letter-spacing: 0.5px;
 }
 
-/* ========== 流星径向菜单（点珠唤起，暖琥珀） ========== */
-.ms-meteor-layer {
-  position: fixed;
-  inset: 0;
-  z-index: calc(var(--z-jade, 20) + 5);
-  pointer-events: none;
-}
-.ms-meteor-center {
-  position: absolute;
-  width: 0;
-  height: 0;
-  transform: translate(-50%, -50%);
-}
-.ms-meteor-flash {
-  position: absolute;
-  left: -72px;
-  top: -72px;
-  width: 144px;
-  height: 144px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(248, 230, 198, 0.8);
-  box-shadow:
-    0 0 16px 3px rgba(212, 165, 116, 0.38),
-    0 0 38px 10px rgba(212, 165, 116, 0.16),
-    inset 0 0 14px rgba(212, 165, 116, 0.22);
-  opacity: 0.9;
-  animation: ms-flash-out 0.6s var(--hf-ease-smooth) forwards;
-  pointer-events: none;
-}
-@keyframes ms-flash-out {
-  0% { transform: scale(0.35); opacity: 0.95; }
-  100% { transform: scale(4.6); opacity: 0; }
-}
-.ms-meteor-ring {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-.ms-meteor {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: auto;
-  cursor: pointer;
-  opacity: 1;
-  transform: translate(var(--cx), var(--cy)) scale(1);
-  animation: ms-meteor-in 0.7s cubic-bezier(0.25, 0.8, 0.4, 1) backwards;
-  animation-delay: calc(var(--i) * 42ms);
-  will-change: transform, opacity;
-}
-.ms-hit {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 68px;
-  height: 68px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  z-index: calc(var(--hf-z-local) - 7);
-  cursor: pointer;
-}
-@keyframes ms-meteor-in {
-  from { opacity: 0; transform: translate(var(--cx), var(--cy)) scale(0.15) rotate(-14deg); }
-  55% { opacity: 1; transform: translate(var(--cx), var(--cy)) scale(1.2) rotate(5deg); }
-  to { opacity: 1; transform: translate(var(--cx), var(--cy)) scale(1) rotate(0deg); }
-}
-.ms-meteor.fired {
-  opacity: 0;
-  transform: translate(0px, 0px) scale(0.2);
-  transition: transform calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-sine), opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base) 0.08s;
-}
-.ms-comet {
-  position: absolute;
-  left: 0;
-  top: 0;
-  /* 物理浮动：上升减速(ease-out) → 落回加速(ease-in)，模拟重力抛物线轨迹 */
-  animation: ms-bob var(--bobdur, 4s) infinite;
-  animation-delay: var(--bobdelay, 0s);
-  will-change: transform;
-  pointer-events: none; /* 可见光晕/彗尾不拦截点击，全部穿透给 .ms-hit，使整颗流星可点 */
-}
-@keyframes ms-bob {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-    animation-timing-function: var(--hf-ease-smooth); /* 上升：减速至顶点 */
-  }
-  50% {
-    transform: translate(var(--bobx, 3px), calc(-1 * var(--boby, 14px))) rotate(var(--bobrot, 3deg));
-    animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0); /* 下落：自顶点加速 */
-  }
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-}
-.ms-tails {
-  position: absolute;
-  left: -100px;
-  top: -100px;
-  overflow: visible;
-  filter: drop-shadow(0 0 12px rgba(212, 165, 116, 0.85));
-  transition: transform calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
-  transform-origin: 100px 100px;
-  pointer-events: none;
-}
-.ms-meteor.fired .ms-tails { transform: scale(1.18); }
-.ms-sp { animation: ms-spk 3s var(--hf-ease-in-out) infinite; }
-@keyframes ms-spk {
-  0%, 100% { opacity: 0.15; }
-  50% { opacity: 0.95; }
-}
-.ms-head {
-  position: absolute;
-  left: -10px;
-  top: -10px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #fffdf8 0%, #f6e6cf 44%, var(--accent) 100%);
-  box-shadow: 0 0 11px rgba(255, 255, 255, 0.95), 0 0 26px rgba(212, 165, 116, 0.82), 0 0 50px rgba(180, 130, 80, 0.48);
-  animation: ms-head-pulse 3.2s var(--hf-ease-in-out) infinite;
-  transition: transform var(--hf-motion-lg), box-shadow var(--hf-motion-lg);
-}
-.ms-head::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 165, 116, 0.35), transparent 70%);
-  opacity: 0;
-  transform: scale(1);
-  transition: opacity var(--hf-motion-xl) var(--hf-ease-base), transform var(--hf-motion-xl) var(--hf-ease-base);
-  pointer-events: none;
-}
-.ms-meteor:hover .ms-head::after {
-  opacity: 1;
-  transform: scale(1.15);
-}
-@keyframes ms-head-pulse {
-  0%, 100% { box-shadow: 0 0 11px rgba(255, 255, 255, 0.9), 0 0 22px rgba(212, 165, 116, 0.7), 0 0 44px rgba(180, 130, 80, 0.4); }
-  50% { box-shadow: 0 0 15px rgba(255, 255, 255, 1), 0 0 34px rgba(224, 184, 130, 0.95), 0 0 62px rgba(190, 140, 90, 0.6); }
-}
-.ms-mlabel {
-  position: absolute;
-  top: -12px;
-  pointer-events: auto;
-  padding: var(--hf-s-xxs) var(--hf-s-md) var(--hf-s-xxs) var(--hf-s-md);
-  border-radius: var(--hf-r-pill);
-  white-space: nowrap;
-  font-size: var(--hf-f-xs);
-  font-weight: var(--hf-fw-medium);
-  letter-spacing: 0.06em;
-  color: var(--text-primary, #e8e0d8);
-  /* 净透琉璃小件 + 深实底兜底：玻璃 token --glass-clear-a-chip 不透明度过低，
-     流星菜单浮到浅色场景（首页水墨海报）时白字发淡看不清。
-     底改高不透明深墨（保留 sheen 高光维持质感），深底场景观感几乎不变。 */
-  background:
-    var(--glass-clear-sheen),
-    rgba(26, 24, 30, 0.92);
-  border: 1px solid var(--glass-clear-rim);
-  backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
-  -webkit-backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 165, 116, 0.16), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.6));
-  transition: color var(--hf-motion-lg) var(--hf-ease-base), border-color var(--hf-motion-lg) var(--hf-ease-base), box-shadow var(--hf-motion-lg) var(--hf-ease-base);
-}
-.ms-mlabel::before {
-  content: "";
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  margin-right: var(--hf-s-sm);
-  vertical-align: middle;
-  background: #f6e6cf;
-  box-shadow: 0 0 7px rgba(212, 165, 116, 0.85);
-}
-.ms-meteor:hover .ms-head {
-  transform: scale(1.2);
-  box-shadow: 0 0 17px rgba(255, 255, 255, 1), 0 0 40px rgba(224, 184, 130, 1), 0 0 66px rgba(190, 140, 90, 0.65);
-}
-.ms-meteor:hover .ms-mlabel {
-  color: #fff;
-  border-color: rgba(224, 184, 130, 0.5);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(212, 165, 116, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
 
 
 
