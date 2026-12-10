@@ -17,6 +17,7 @@
       :center="meteorCenter"
       :fired-key="firedKey"
       @select="onMeteorSelect"
+      @close="closeMeteors"
     />
     <!-- 就地状态气泡：桌面窗没有 SPA 面板，轻量展示今日专注/好感 -->
     <Transition name="dcw-status">

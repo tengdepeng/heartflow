@@ -5,11 +5,16 @@
      注意：keyframes 放本组件 scoped 内即可——模板与样式同处一组件，Vue 重命名一致，不会跨组件失配。 -->
 <template>
   <Teleport to="body">
-    <div v-if="open" class="ms-meteor-layer">
+    <div v-if="open" class="ms-meteor-layer" @keydown.esc.stop.prevent="$emit('close')">
       <div class="ms-meteor-center" :style="{ left: center.x + 'px', top: center.y + 'px' }">
         <div class="ms-meteor-flash" />
       </div>
-      <div class="ms-meteor-ring" :style="{ left: center.x + 'px', top: center.y + 'px' }">
+      <div
+        class="ms-meteor-ring"
+        role="menu"
+        aria-label="幕僚快捷功能"
+        :style="{ left: center.x + 'px', top: center.y + 'px' }"
+      >
         <div
           v-for="m in items"
           :key="m.key"
@@ -18,7 +23,7 @@
           :style="styleOf(m)"
           :title="m.desc"
           :aria-label="m.name + '：' + m.desc"
-          role="button"
+          role="menuitem"
           tabindex="0"
           @click.stop="$emit('select', m)"
           @keydown.enter.stop.prevent="$emit('select', m)"
@@ -55,17 +60,38 @@
 </template>
 
 <script setup lang="ts">
+import { watch } from 'vue'
 import { meteorStyleOf, type IMeteorItem } from './companion-meteor-geometry'
 
-defineProps<{
+const props = defineProps<{
   open: boolean
   items: IMeteorItem[]
   center: { x: number; y: number }
   firedKey: string | null
+  /** 触发者元素：关闭菜单且焦点仍在菜单内时归还于此（键盘可达，零鼠标交互变化）。 */
+  trigger?: HTMLElement | null
 }>()
-defineEmits<{ (e: 'select', m: IMeteorItem): void }>()
+defineEmits<{
+  (e: 'select', m: IMeteorItem): void
+  (e: 'close'): void
+}>()
 
 const styleOf = meteorStyleOf
+
+// 焦点归还：记录展开前焦点；关闭时若焦点落在菜单内（键盘用户），归还触发者。
+// 不主动抢焦点到首项——保持鼠标点珠展开后原交互零变化，键盘用户仍可 Tab 进入 menu。
+let focusBefore: HTMLElement | null = null
+watch(() => props.open, (now, was) => {
+  if (now && !was) {
+    focusBefore = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  } else if (!now && was) {
+    const active = document.activeElement
+    if (active instanceof HTMLElement && active.closest('.ms-meteor-layer')) {
+      ;(props.trigger ?? focusBefore)?.focus?.()
+    }
+    focusBefore = null
+  }
+})
 </script>
 
 <style scoped>

@@ -1,7 +1,7 @@
 // 流星径向菜单：展开/跟踪/点击执行，保持原有 RAF 与文档监听时序
 import { computed, ref, type Ref } from 'vue'
-import { getRoom } from '../../engine/room-graph'
-import { ROOM_SCENES, useRoomAtmosphere } from '../../composables/useRoomAtmosphere'
+import { useRoomAtmosphere } from '../../composables/useRoomAtmosphere'
+import { commandToRoute, type CompanionCommandKey } from '../../modules/companion/cross-window'
 import { meteorItemsOf, meteorStyleOf, type IMeteorItem } from './companion-meteor-geometry'
 
 export interface IMeteorMenuDeps {
@@ -85,50 +85,18 @@ export function useMeteorMenu(deps: IMeteorMenuDeps) {
     const instant = m.key === 'status' || m.key === 'dialogue'
     setTimeout(() => runMeteorAction(m), instant ? 0 : 440)
   }
-  /** 用 setup 期 router 实例跳房间；房间不存在静默不跳（与原 navigateToRoom 同语义）。 */
-  function routeToRoom(roomId: string) {
-    const room = getRoom(roomId)
-    if (room) void deps.router.push(room.path)
-  }
-
+  /** 跳转类统一走 commandToRoute 单一真源：应用内球就地执行与跨窗主窗执行同一份映射。
+   *  用 setup 期捕获的 deps.router（非 inject 的 useRouter），避免 440ms 延时回调里 inject 丢失。 */
   function runMeteorAction(m: IMeteorItem) {
-    switch (m.key) {
-      case 'dialogue':
-        deps.toggleDialogue()
-        break
-      case 'status':
-        deps.toggleInfoSheet()
-        break
-      // 用 setup 期捕获的 router 实例（deps.router），而非 navigateToRoom 内部的
-      // useRouter()——后者是 inject，在流星 440ms 延时回调里上下文已丢失，
-      // 会得到 undefined 并抛 "Cannot read properties of undefined (reading 'push')"。
-      case 'focus':
-        routeToRoom('home')
-        break
-      case 'note':
-        routeToRoom('study')
-        break
-      case 'emotion':
-        routeToRoom('garden')
-        break
-      case 'echo':
-        deps.router.push('/association-graph')
-        break
-      case 'room': {
-        // 切家内部房间：心流页看不到场景切换，直接跳到家视图并带 ?room= 下一间
-        const atmos = useRoomAtmosphere()
-        const ids = ROOM_SCENES.map((s) => s.id)
-        const cur = atmos.currentSceneId.value
-        const idx = ids.indexOf(cur)
-        const base = idx < 0 ? 0 : idx
-        const next = ids[(base + 1) % ids.length]
-        if (next) deps.router.push({ path: '/home-space', query: { room: next } })
-        break
-      }
-      case 'hide':
-        deps.hideBead()
-        break
-    }
+    // dialogue/status/hide 是宿主就地动作，无路由目标
+    if (m.key === 'dialogue') { deps.toggleDialogue(); closeMeteors(); return }
+    if (m.key === 'status') { deps.toggleInfoSheet(); closeMeteors(); return }
+    if (m.key === 'hide') { deps.hideBead(); closeMeteors(); return }
+
+    // room 缺省切下一间：读模块级 currentSceneId（纯 ref，无 inject），交给真源算目标
+    const currentRoomId = m.key === 'room' ? useRoomAtmosphere().currentSceneId.value : undefined
+    const target = commandToRoute(m.key as CompanionCommandKey, undefined, currentRoomId)
+    if (target) void deps.router.push(target.query ? { path: target.path, query: target.query } : target.path)
     closeMeteors()
   }
 

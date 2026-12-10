@@ -5,6 +5,7 @@
 // 非 Tauri（Web 预览）全程 fail-soft：emit 静默失败、listen 注册空操作，不报错不白屏。
 
 import { getRoom } from '../../engine/room-graph'
+import { ROOM_SCENES } from '../../composables/useRoomAtmosphere'
 
 /** 跨窗事件名：主窗 listen 与桌面窗 emit 共用，避免两处硬编码漂移。 */
 export const COMPANION_COMMAND_EVENT = 'companion:command'
@@ -32,12 +33,27 @@ export const CROSS_WINDOW_ROUTABLE: readonly CompanionCommandKey[] = [
   'focus', 'emotion', 'note', 'echo', 'room',
 ]
 
+/** room 项「切下一间」的路由目标——单一真源（原 use-meteor-menu 与 App.vue 各写一份，口径还漂移）。
+ *  currentRoomId 找不到时从第 0 间开始。纯函数：只读 ROOM_SCENES 常量，不碰 composable/DOM/router。 */
+export function nextRoomRouteOf(currentRoomId: string | null | undefined): { path: string; query: Record<string, string> } {
+  const ids = ROOM_SCENES.map((s) => s.id)
+  const idx = currentRoomId ? ids.indexOf(currentRoomId) : -1
+  const base = idx < 0 ? 0 : idx
+  const next = ids[(base + 1) % ids.length]
+  return { path: '/home-space', query: { room: next } }
+}
+
 /**
- * 跳转类指令 → 路由目标（房间 id 经 room-graph 解析，与 use-meteor-menu 同口径）。
+ * 跳转类指令 → 路由目标（单一真源：应用内球就地执行与跨窗主窗执行共用本函数）。
  * 返回 null 表示该项不走路由（dialogue/status/hide）或房间不存在（静默不跳）。
- * 纯函数：不碰 DOM / router，可独立测试。
+ * 纯函数：不碰 DOM / router / composable，可独立测试。
+ * @param currentRoomId 仅 room 项缺省（切下一间）时使用；有 roomId 时忽略。
  */
-export function commandToRoute(key: CompanionCommandKey, roomId?: string): { path: string; query?: Record<string, string> } | null {
+export function commandToRoute(
+  key: CompanionCommandKey,
+  roomId?: string,
+  currentRoomId?: string | null,
+): { path: string; query?: Record<string, string> } | null {
   switch (key) {
     case 'focus': {
       const room = getRoom('home')
@@ -54,7 +70,7 @@ export function commandToRoute(key: CompanionCommandKey, roomId?: string): { pat
     case 'echo':
       return { path: '/association-graph' }
     case 'room':
-      return roomId ? { path: '/home-space', query: { room: roomId } } : null
+      return roomId ? { path: '/home-space', query: { room: roomId } } : nextRoomRouteOf(currentRoomId)
     default:
       return null
   }

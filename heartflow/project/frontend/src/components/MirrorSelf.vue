@@ -160,6 +160,7 @@
         :center="meteorCenter"
         :fired-key="firedKey"
         @select="onMeteorClick"
+        @close="closeMeteors"
       />
     </div>
   </div>

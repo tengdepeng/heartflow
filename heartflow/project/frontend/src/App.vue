@@ -381,7 +381,7 @@ import { initConstitutionEffect } from './engine/constitution-effect'
 import { onWindowFocusChange } from './engine/tauri-bridge'
 // 幕僚三形态统一 · 主窗监听桌面窗/养成面板 emit 的跳转类指令
 import { listenCompanionCommand, commandToRoute } from './modules/companion/cross-window'
-import { ROOM_SCENES, useRoomAtmosphere } from './composables/useRoomAtmosphere'
+import { useRoomAtmosphere } from './composables/useRoomAtmosphere'
 import { useNightDim } from './composables/useNightDim'
 import { useDigitalSabbath } from './composables/useDigitalSabbath'
 import { useLongDormancy } from './composables/useLongDormancy'
@@ -1076,17 +1076,9 @@ onMounted(() => {
   // 辅助窗（桌面小组件/桌面幕僚窗）不注册，避免自身窗口响应自己的指令。
   if (!isDesktopWidgetWindow.value && !isDesktopCompanionWindow.value) {
     void listenCompanionCommand((p) => {
-      const key = p.key
-      // room 缺省 = 切下一间（与 use-meteor-menu 的 room 分支同口径）
-      if (key === 'room' && !p.roomId) {
-        const atmos = useRoomAtmosphere()
-        const ids = ROOM_SCENES.map((s) => s.id)
-        const idx = ids.indexOf(atmos.currentSceneId.value)
-        const next = ids[(idx < 0 ? 0 : idx + 1) % ids.length]
-        if (next) void $router.push({ path: '/home-space', query: { room: next } })
-        return
-      }
-      const target = commandToRoute(key, p.roomId)
+      // 路由目标统一走 commandToRoute 真源：room 缺省时由真源读模块级 currentSceneId 算下一间
+      const currentRoomId = p.key === 'room' ? useRoomAtmosphere().currentSceneId.value : undefined
+      const target = commandToRoute(p.key, p.roomId, currentRoomId)
       if (target) void $router.push(target.query ? { path: target.path, query: target.query } : target.path)
     }).then((fn) => { companionCmdUnsub = fn })
   }

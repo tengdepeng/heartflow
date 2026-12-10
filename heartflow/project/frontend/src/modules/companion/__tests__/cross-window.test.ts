@@ -20,6 +20,7 @@ import {
   COMPANION_COMMAND_EVENT,
   CROSS_WINDOW_ROUTABLE,
   commandToRoute,
+  nextRoomRouteOf,
   emitCompanionCommand,
   listenCompanionCommand,
   type CompanionCommandKey,
@@ -48,10 +49,26 @@ describe('幕僚跨窗指令通道', () => {
     expect(commandToRoute('note')).toEqual({ path: '/study' })
     expect(commandToRoute('echo')).toEqual({ path: '/association-graph' })
     expect(commandToRoute('room', 'kitchen')).toEqual({ path: '/home-space', query: { room: 'kitchen' } })
-    expect(commandToRoute('room')).toBeNull()
+    // room 缺省 = 切下一间（真源统一，原 use-meteor-menu 与 App.vue 各写一份）
+    expect(commandToRoute('room')).toEqual(nextRoomRouteOf(undefined))
     expect(commandToRoute('dialogue')).toBeNull()
     expect(commandToRoute('status')).toBeNull()
     expect(commandToRoute('hide')).toBeNull()
+  })
+
+  it('nextRoomRouteOf：切下一间且末尾回绕，当前房间不存在时从第 0 间起', () => {
+    const first = nextRoomRouteOf(null).query.room
+    const second = nextRoomRouteOf(first).query.room
+    expect(second).not.toBe(first)
+    expect(nextRoomRouteOf('不存在的房间')).toEqual(nextRoomRouteOf(null))
+    // 末尾房间回绕到首间
+    const all = [null, first]
+    let cur = first
+    for (let i = 0; i < 40; i++) {
+      cur = nextRoomRouteOf(cur).query.room
+      all.push(cur)
+    }
+    expect(all).toContain(first) // 回绕发生
   })
 
   it('emit 先拉起聚焦主窗，再发事件（payload 带 key/at）', async () => {
