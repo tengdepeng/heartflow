@@ -8,8 +8,9 @@
 //   2. 柔光斑（App 内跟随指针；桌面无指针事件 → 静态 50%/30% 默认位）
 //   3. 操作脉冲（点击按钮后提亮一瞬，随下次快照刷新体现）
 //
-// 对比度纪律：只做 screen 加光（PorterDuff.Mode.SCREEN），不刷实底、
-// 不叠暗色，文字保持原样可读——与 CSS 侧 mix-blend-mode:screen 同语义。
+// 对比度纪律：覆盖层是独立半透明 bitmap（Launcher 以 SRC_OVER 贴到卡片），
+// 因此直接画「带 alpha 的可见高光色」而非 SCREEN 到透明底（后者提亮透明=不可见，
+// 真机实测坑）。不刷实底、不叠暗色，文字保持原样可读。
 // 纯函数：输入 tint/sheen/pulse/尺寸 → 输出 Bitmap，不依赖任何 Android View，
 // 便于 JVM 层单测；任何异常由调用方 catch 后跳过覆盖层（零行为变化）。
 // ============================================================
@@ -20,8 +21,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.Shader
 import kotlin.math.max
@@ -29,7 +28,7 @@ import kotlin.math.max
 object SoftGlassLayer {
     /** 与 CSS soft-glass.css 一致的兜底色（暖琥珀）与 sheen 区间 */
     private val FALLBACK_TINT = intArrayOf(212, 165, 116)
-    private const val SHEEN_ALPHA_FACTOR = 0.42f
+    private const val SHEEN_ALPHA_FACTOR = 0.62f
     private const val MIN_SHEEN = 0.25f
     private const val MAX_SHEEN = 0.75f
 
@@ -57,14 +56,17 @@ object SoftGlassLayer {
         val safeSheen = sheen.coerceIn(MIN_SHEEN, MAX_SHEEN)
         val safePulse = pulse.coerceIn(0f, 1f)
 
-        // screen 加光：只提亮不压暗。先用透明底建层，再以 SCREEN 叠两道渐变。
-        val lightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN)
-        }
+        // 关键（真机实测修正）：RemoteViews 覆盖层是「独立透明 bitmap」，最终由
+        // Launcher 以 SRC_OVER 贴到卡片上——不在卡片背景图层内部。若这里再用
+        // SCREEN 混合到透明底，等于「提亮透明」⇒ 输出几乎全透明，真机完全看不到柔光。
+        // 正解：直接用普通 SRC_OVER 画「带 alpha 的可见高光色」，让暖色光晕本身
+        // 浮现在卡片上；透明度由 sheen 控制，仍不刷实底、文字依旧可读。
+        val lightPaint = Paint(Paint.ANTI_ALIAS_FLAG)
         val cx = w / 2f
         val radius = max(w, h) * 0.62f
 
         // 层1：顶缘环境色高光（radial-gradient 120% 60% at 50% 0%）
+        // 真机把系数从 0.42 提到 0.62——覆盖层是半透叠加，太淡在深底上不可见。
         val topAlpha = (safeSheen * SHEEN_ALPHA_FACTOR * 255).toInt().coerceIn(0, 255)
         val topColors = intArrayOf(
             Color.argb(topAlpha, rgb[0], rgb[1], rgb[2]),
