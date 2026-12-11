@@ -128,7 +128,7 @@
               :pomodoro-phase="pomodoroPhase"
               :overflow="overflowEnabled"
               :isOverflowing="isOverflowing"
-              :force-reveal="noHover"
+              :force-reveal="noHover || orbExpanded"
               @toggle="toggle"
               @reset="reset"
               @switchMode="switchMode"

@@ -1644,15 +1644,28 @@ html.hf-garden-poster .home.orb-expanded .fg {
 html.hf-garden-poster .home .gsc {
   z-index: calc(var(--hf-z-raised) + 3) !important;
 }
+/* ★ 2026-12-12 回归修复：原实现用 transform:scale(0.48) 把球缩成收起钮，
+   但 transform 会创建包含块，令内部 .orb-controls 的 position:fixed 从「相对视口」
+   变成「相对缩小后的球」⇒ 宣纸笺控件面板被压进 91px 小盒、只剩 6px 高且跑出屏幕。
+   Home.vue 原防裁切注释的前提（球无 transform）被本规则打破。改为直接缩尺寸，
+   不使用 transform，fixed 重新相对视口，面板恢复居中完整显示。 */
 html.hf-garden-poster .home.orb-expanded .focus-orb {
   position: fixed !important;
   right: calc(env(safe-area-inset-right, 0px) + 12px) !important;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
   top: auto !important;
   left: auto !important;
-  transform: scale(0.48) !important;
-  transform-origin: bottom right !important;
+  width: 91px !important;
+  height: 91px !important;
+  transform: none !important;
   z-index: calc(var(--hf-z-raised) + 5) !important;
+}
+html.hf-garden-poster .home.orb-expanded .focus-orb .bead-svg {
+  width: 91px !important;
+  height: 91px !important;
+}
+html.hf-garden-poster .home.orb-expanded .focus-orb .bead-time {
+  font-size: 13px !important;
 }
 </style>
 
