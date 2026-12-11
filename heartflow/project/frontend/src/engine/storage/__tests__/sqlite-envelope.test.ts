@@ -290,4 +290,32 @@ describe('enableSqliteEnvelopeMode 端到端搬运', () => {
     expect(h.sqliteSetKv).not.toHaveBeenCalled()
     expect(coreB.isSqliteEnvelopeMode()).toBe(false)
   })
+
+  it('⑪ 切换前先 flush：cmd_save_storage 必在 migrate 之前调用（防抖脏写不丢）', async () => {
+    // 明文后端有未落盘脏写：saveSchema 只更新内存+排防抖定时器，磁盘尚未写
+    h.invoke.mockImplementation(async (cmd: string) => {
+      if (cmd === 'cmd_load_storage') return JSON.stringify({ version: 10, config: {}, sessions: [], kvStore: {} })
+      if (cmd === 'cmd_sqlite_migrate_storage') return '{"status":"empty"}'
+      return ''
+    })
+    const core = await freshCore()
+    await core.initStorage()
+    const order: string[] = []
+    h.invoke.mockImplementation(async (cmd: string) => {
+      order.push(cmd)
+      if (cmd === 'cmd_load_storage') return JSON.stringify({ version: 10, config: {}, sessions: [], kvStore: {} })
+      if (cmd === 'cmd_sqlite_migrate_storage') return '{"status":"empty"}'
+      return ''
+    })
+    core.saveSchema({ version: 10, config: {}, sessions: [{ id: 'dirty' }], kvStore: {} } as any)
+
+    const result = await core.enableSqliteEnvelopeMode()
+    expect(result.ok).toBe(true)
+    const saveIdx = order.indexOf('cmd_save_storage')
+    const migrateIdx = order.indexOf('cmd_sqlite_migrate_storage')
+    expect(saveIdx).toBeGreaterThanOrEqual(0)
+    expect(migrateIdx).toBeGreaterThanOrEqual(0)
+    // 落盘必须先于迁移，否则防抖窗口内的脏写会被旧磁盘态覆盖
+    expect(saveIdx).toBeLessThan(migrateIdx)
+  })
 })

@@ -34,12 +34,13 @@ import {
   clearUnlockedState,
   setEncryptionActive,
 } from './unlock-state'
+import { clearBypassSnapshot, SQLITE_ENVELOPE_KEY } from './bypass-keys'
 
 export type { StorageSchema }
 
 const STORAGE_KEY = 'heartflow:storage'
-/** 方案 B 显式开关：只有该键为 '1' 且运行在 Tauri 下才改用单键信封后端 */
-const SQLITE_ENVELOPE_FLAG = 'hf:storage:sqlite-envelope'
+/** 方案 B 显式开关：只有该键为 '1' 且运行在 Tauri 下才改用单键信封后端（键名与备份注册表共用） */
+const SQLITE_ENVELOPE_FLAG = SQLITE_ENVELOPE_KEY
 /** 方案 C 开关：空闲期落盘（KV，默认开；设 false 回归交互帧内同步落盘） */
 const IDLE_FLUSH_KV = 'perf:idle-flush'
 
@@ -770,6 +771,10 @@ const ARRAY_FIELDS = [
   'notes',
   'anchors',
   'goals',
+  'relations',
+  'advisorMessages',
+  'ledger',
+  'tagCategories',
   'scenePresets',
 ] as const
 
@@ -1185,13 +1190,23 @@ export async function migrateToSqliteEnvelope(): Promise<{ ok: boolean; status?:
 
 /**
  * 开启 SQLite 信封模式的端到端搬运（顺序不可颠倒）：
- *   1. 先迁移 kv_store 里的旧 schema:* 域（默认主存储是 JSON 文件，Rust 迁移不覆盖它）；
+ *   0. 先强制落盘：存储为防抖写，未落盘的写入若被 loadSchema()/peekRaw() 读到旧磁盘态会静默丢失
+ *      （加密已解锁态走 peekRaw() 直读磁盘信封原文，风险尤其真实）；fail-soft 失败则拒绝切换。
+ *   1. 再迁移 kv_store 里的旧 schema:* 域（默认主存储是 JSON 文件，Rust 迁移不覆盖它）；
  *   2. 读 SQLite 单键现状；已有值（Rust 刚迁移写入）则不覆盖，只记 status；
  *   3. 单键为空才取当前数据写入：明文态用 loadSchema()，加密且已解锁用 peekRaw() 信封原文；
  *   4. 全部成功后才打开开关（重启生效）。
  * 全程 fail-soft：不抛异常，任一步失败都不打开开关。
  */
 export async function enableSqliteEnvelopeMode(): Promise<{ ok: boolean; error?: string; status?: string }> {
+  // 0. 切换前强制落盘：避免防抖窗口内的写入被旧磁盘态覆盖（数据模型普查 P1）
+  //    § 加密未解锁态 backend.flush() 无 dirty ⇒ 无副作用，可安全调用。
+  try {
+    await flushStorage()
+  } catch (e) {
+    return { ok: false, error: `切换前落盘失败：${e instanceof Error ? e.message : String(e)}` }
+  }
+
   // 1. 迁移旧 schema:*；失败不继续、不写 flag
   const migrated = await migrateToSqliteEnvelope()
   if (!migrated.ok) return { ok: false, error: migrated.error, status: migrated.status }
@@ -1267,6 +1282,8 @@ export async function initStorage(): Promise<void> {
 export function clearAll(): void {
   _schemaCache = null
   getBackend().clear()
+  // 旁路键不在主 Schema 内，须显式清除（数据模型普查 P1）
+  clearBypassSnapshot()
   storageVersion.value++
 }
 

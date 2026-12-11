@@ -172,6 +172,7 @@ import {
   isSqliteEnvelopeMode,
   enableSqliteEnvelopeMode,
   setSqliteEnvelopeMode,
+  flushStorage,
 } from '../../engine/storage/core'
 
 useViewEntrance()
@@ -197,6 +198,11 @@ async function toggleSqliteEnvelope(e: Event) {
   sqliteError.value = ''
   sqliteNotice.value = ''
   if (!checked) {
+    // 关闭后重启会切回旧后端；先把防抖窗口内的写入落盘，避免旧后端读到过期磁盘态。
+    // fail-soft：flush 失败不阻止关闭（开关本身只是重启生效的开关，无数据搬运）。
+    try {
+      await flushStorage()
+    } catch { /* 关闭路径无搬运，落盘失败仅记录、不阻断 */ }
     setSqliteEnvelopeMode(false)
     sqliteEnvelopeOn.value = false
     sqliteNotice.value = '已关闭 SQLite 信封主存储，请重启应用后生效。'

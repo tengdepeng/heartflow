@@ -1,4 +1,5 @@
 import { loadSchema, saveSchema } from './core'
+import { readBypassSnapshot, writeBypassSnapshot, type BypassSnapshot } from './bypass-keys'
 /**
  * 读取 KV。
  * 单向类型守卫：仅当「调用方明确期望数组（默认值为 []）而存储被写脏成非数组」
@@ -81,13 +82,19 @@ export function listKVKeys(): string[] {
  * 用于跨端接续的「本地快照」回路：把当前设备的全部用户数据（kvStore + 结构化域）
  * 序列化为可迁移的快照，绝不触网，符合宪法第1条「本地私有·默认关闭」。
  */
-export function exportAllData(): ReturnType<typeof loadSchema> {
+export type StorageSnapshot = ReturnType<typeof loadSchema> & { __bypass?: BypassSnapshot }
+
+export function exportAllData(): StorageSnapshot {
   // ★ 用 JSON round-trip 而非 structuredClone：
   //   写后读放大治理后明文态也保留 _schemaCache，而部分消费方（如 stores/config.ts
   //   的 watch）会把 Vue reactive Proxy 传回 setter ⇒ 缓存里可能持有 Proxy。
   //   structuredClone(Proxy) 会抛 DataCloneError（实测），而 schema 本就是 JSON 落盘的，
   //   JSON round-trip 语义等价且能穿透 Proxy（stringify 走 get trap 取到unwrap后的值）。
-  return JSON.parse(JSON.stringify(loadSchema()))
+  // ★ __bypass 独立字段：四个原生 localStorage 键不进 kvStore，显式随快照走。
+  return {
+    ...JSON.parse(JSON.stringify(loadSchema())),
+    __bypass: readBypassSnapshot(),
+  }
 }
 
 /**
@@ -99,5 +106,8 @@ export function importAllData(data: unknown): void {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     throw new Error('importAllData: 快照数据非法（需为对象）')
   }
-  saveSchema(structuredClone(data) as ReturnType<typeof loadSchema>)
+  // 旁路键必须先剥离：写进 Schema 会被逐次落盘固化，污染主数据模型。
+  const { __bypass, ...schema } = data as Record<string, unknown>
+  saveSchema(structuredClone(schema) as unknown as ReturnType<typeof loadSchema>)
+  if (__bypass !== undefined) writeBypassSnapshot(__bypass)
 }
