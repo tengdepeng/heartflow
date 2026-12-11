@@ -10,6 +10,7 @@ import { useTimerStore } from '../../stores'
 import { useStyleStore } from '../../stores/style'
 import { useConfigStore } from '../../stores/config'
 import { useAppearance } from '../customization/useAppearance'
+import { useSoftGlass } from '../customization/soft-glass'
 import { useWishAnchor } from '../../modules/wish-anchor'
 import { useHappyBox } from '../../modules/emotion/happy-box'
 import { storage } from '../../engine/storage'
@@ -139,6 +140,9 @@ export function startWidgetSnapshotSync(): void {
       () => useAppearance().widgetPeriodSwap.value,
       // 常驻状态条开关：开/关即时重推快照（关时 hud 字段消失，原生回落旧行为）
       () => useAppearance().persistentHudOn.value,
+      // 柔光玻璃开关：开/关即时重推快照，桌面卡片柔光层随之立即出现/消失，
+      // 不必等番茄钟 tick 或切主题才顺带刷新（theme.ts 读同一 KV 下发 softGlass）
+      () => useSoftGlass().softGlassEnabled.value,
       // 时段轮换开启时，跨时段边界（按小时）需重取文案
       () => (useAppearance().widgetPeriodSwap.value ? new Date().getHours() : 0),
     ],
