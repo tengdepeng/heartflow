@@ -281,6 +281,7 @@
           <span class="section-label-icon">🏆</span>
           职业里程碑
         </h2>
+        <span class="career-milestone-progress">已达成 {{ achievedMilestoneCount }}/{{ milestoneAll.length }}</span>
       </div>
       <div class="career-timeline-simple">
         <div v-for="m in milestoneList" :key="m.id" class="career-milestone-item">
@@ -491,6 +492,8 @@ import { getRoom } from '../engine/room-graph'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useCareer } from '../modules/career/career'
+// 复用桥接层的真实达成判定（目标日期已过才算达成，不臆造 achieved 字段）
+import { isMilestoneAchieved } from '../modules/career/career-bridge'
 import { MILESTONE_TYPE_META } from '../modules/career/skill-map'
 import { NODE_TYPE_DEFS, STATUS_OPTIONS, TIER_DEFS, CONNECTION_TYPES } from '../modules/career/career-view-data'
 import { useCareerFilters } from '../modules/career/use-career-filters'
@@ -538,6 +541,8 @@ const {
   handleCanvasHover, handleCanvasLeave,
 } = useCareerNetwork(contacts, connections)
 const { skillList, milestoneAll, milestoneList, skillSummary } = useCareerSkillMap()
+// 真实达成统计：只陈述「目标日期已过」这一事实，不做比较/催促/内疚
+const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isMilestoneAchieved(m)).length)
 </script>
 
 <style scoped>
@@ -815,6 +820,12 @@ const { skillList, milestoneAll, milestoneList, skillSummary } = useCareerSkillM
 
 .section-label-row .section-label {
   margin-bottom: 0;
+}
+/* 里程碑真实达成统计：纯事实陈述，视觉上从属于标题 */
+.career-milestone-progress {
+  font-size: var(--hf-f-sm);
+  color: var(--text-muted, rgba(var(--accent-text-rgb), 0.7));
+  white-space: nowrap;
 }
 
 .section-label {

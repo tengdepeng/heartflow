@@ -65,14 +65,14 @@
             <button
               class="pm-btn-toggle"
               :class="{ active: p.enabled }"
-              @click="togglePlugin(p)"
+              @click="onToggle(p)"
             >
               {{ p.enabled ? '禁用' : '启用' }}
             </button>
             <button
               v-if="p.manifest.meta.tier !== 'official'"
               class="pm-btn-uninstall"
-              @click="uninstall(p.manifest.meta.id)"
+              @click="onUninstall(p.manifest.meta.id)"
               title="卸载"
             >✕</button>
           </div>
@@ -207,7 +207,14 @@
 
     <!-- 可安装插件 -->
     <section class="pm-section pm-community-section">
-      <h2 class="pm-section-title">可安装插件</h2>
+      <div class="pm-local-header">
+        <h2 class="pm-section-title">可安装插件</h2>
+        <label class="pm-local-import">
+          <input type="file" accept=".js,text/javascript,application/javascript" @change="onImportFile" />
+          <span>导入本地插件</span>
+        </label>
+      </div>
+      <p v-if="importMessage" class="pm-local-message" role="status">{{ importMessage }}</p>
 
       <!-- 市场工具栏：搜索 + 分类筛选 -->
       <div class="pm-market-toolbar">
@@ -258,10 +265,6 @@
             </div>
             <div class="pm-plugin-desc">{{ plugin.manifest.meta.description }}</div>
             <div class="pm-plugin-author">by {{ plugin.manifest.meta.author }}</div>
-            <div class="pm-market-meta">
-              <span class="pm-market-stat" title="下载量">⬇ {{ formatDownload(plugin.downloads) }}</span>
-              <span class="pm-market-stat" title="社区评分">★ {{ plugin.rating.toFixed(1) }}</span>
-            </div>
             <div class="pm-plugin-perms">
               <span
                 v-for="perm in plugin.manifest.permissions"
@@ -435,6 +438,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { usePmDocs } from '../modules/plugin/use-pm-docs'
 import { usePmSandbox } from '../modules/plugin/use-pm-sandbox'
 import { usePmMarket } from '../modules/plugin/use-pm-market'
+import { usePmLocal } from '../modules/plugin/use-pm-local'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 
@@ -454,18 +458,31 @@ const {
 } = usePmSandbox(pluginBridge, plugins, refreshDocs)
 const {
   catalogTotal, categories, searchQuery, selectedCategory, availablePlugins,
-  formatDownload, isInstalled, updates, updateCount,
+  isInstalled, updates, updateCount,
   depsOf, depName,
-  install, togglePlugin, updatePlugin, updateAll, uninstall, tierLabel,
+  install, togglePlugin, updatePlugin, updateAll, tierLabel,
 } = usePmMarket(pluginBridge, { refreshSandbox, refreshDocs })
+const {
+  importMessage, importFile: importLocalFile, installResolver,
+  onToggle, onUninstall, stopAllPlugins,
+} = usePmLocal(pluginBridge as any, plugins as any, togglePlugin as any)
+
+async function onImportFile(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (file) await importLocalFile(file)
+  input.value = ''
+}
 
 onMounted(() => {
   pluginBridge.init()
   startGuard()
+  installResolver()
 })
 
 onUnmounted(() => {
   stopGuard()
+  stopAllPlugins()
 })
 </script>
 
@@ -587,6 +604,44 @@ onUnmounted(() => {
   z-index: var(--hf-z-raised);
 }
 
+.pm-local-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-md);
+  flex-wrap: wrap;
+}
+
+.pm-local-import {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text, var(--accent));
+  border: 1px solid var(--accent);
+  border-radius: var(--hf-radius-sm, 6px);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+}
+
+.pm-local-import input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.pm-local-import:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pm-local-message {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
+  margin: var(--hf-s-xs) 0 0;
+}
+
 .pm-section-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
@@ -690,13 +745,6 @@ onUnmounted(() => {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-xs);
 }
-
-.pm-market-stat {
-  font-size: var(--hf-f-xs);
-  color: var(--w2-pm-market-stat-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.6));
-  font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
-}
-
 
 /* ---- Plugin Grid ---- */
 /* ② 自适应整改：由单列 flex 改为 auto-fit 多列网格，
@@ -1278,10 +1326,6 @@ onUnmounted(() => {
     padding: var(--hf-s-xxs) var(--hf-s-sm);
   }
 
-  .pm-market-stat {
-    font-size: var(--hf-f-micro);
-  }
-
   .pm-plugin-card {
     padding: var(--hf-s-md) var(--hf-s-md);
     gap: var(--hf-s-sm);
@@ -1823,7 +1867,6 @@ onUnmounted(() => {
 [data-bg="light"] .pm-sandbox-stat-label { --w2-pm-sandbox-stat-label-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-sandbox-desc { --w2-pm-sandbox-desc-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-chip-count { --w2-pm-chip-count-fg: rgba(64, 50, 38, 0.9); }
-[data-bg="light"] .pm-market-stat { --w2-pm-market-stat-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-perm-badge { --w2-pm-perm-badge-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-dep-badge { --w2-pm-dep-badge-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-docs-toggle { --w2-pm-docs-toggle-fg: rgba(64, 50, 38, 0.9); }

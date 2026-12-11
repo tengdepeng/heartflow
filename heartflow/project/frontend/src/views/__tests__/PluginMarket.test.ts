@@ -218,12 +218,12 @@ describe('PluginMarket 插件市场', () => {
     expect(wrapper.text()).toContain('笔记')
   })
 
-  it('市场卡片展示下载量与评分', async () => {
+  it('市场卡片不展示无来源的下载量与评分', async () => {
     const wrapper = await getWrapper()
     const text = wrapper.text()
-    expect(text).toContain('1.2w') // 12000 下载格式化
-    expect(text).toContain('4.8')
-    expect(text).toContain('8.0k') // 8000 下载格式化
+    expect(text).not.toContain('1.2w')
+    expect(text).not.toContain('8.0k')
+    expect(wrapper.findAll('.pm-market-stat')).toHaveLength(0)
   })
 
   it('按分类筛选市场插件', async () => {

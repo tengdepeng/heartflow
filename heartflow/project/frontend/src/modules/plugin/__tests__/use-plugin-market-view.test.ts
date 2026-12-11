@@ -81,9 +81,6 @@ describe('usePmMarket', () => {
     m.searchQuery.value = '插件B'
     b.marketplace.search = vi.fn(() => [{ meta: { id: 'b' } }])
     expect(m.availablePlugins.value.map(e => e.manifest.meta.id)).toEqual(['b'])
-    expect(m.formatDownload(999)).toBe('999')
-    expect(m.formatDownload(1500)).toBe('1.5k')
-    expect(m.formatDownload(20000)).toBe('2.0w')
     expect(m.isInstalled('a')).toBe(true)
     expect(m.missingDeps(m.availablePlugins.value[0])).toHaveLength(0)
     expect(m.depName('a')).toBe('插件A')

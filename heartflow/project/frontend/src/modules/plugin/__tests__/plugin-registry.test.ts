@@ -10,15 +10,12 @@ import {
 import type { PluginManifest } from '../types'
 
 describe('pluginMarketplaceRegistry 市场源注册表', () => {
-  it('注册表非空且目录按下载量降序', () => {
+  it('注册表非空且目录顺序与声明一致', () => {
     const catalog = pluginMarketplaceRegistry.getCatalog()
     expect(catalog.length).toBeGreaterThan(0)
-    const downloads = catalog.map(m => {
-      return pluginMarketplaceRegistry
-        .getAll()
-        .find(e => e.manifest.meta.id === m.meta.id)?.downloads ?? 0
-    })
-    expect(downloads).toEqual([...downloads].sort((a, b) => b - a))
+    expect(catalog.map(m => m.meta.id)).toEqual(
+      pluginMarketplaceRegistry.getAll().map(e => e.manifest.meta.id),
+    )
   })
 
   it('所有市场条目均为合法社区插件 manifest', () => {

@@ -77,7 +77,11 @@
           </div>
         </div>
       </div>
-      <p v-else class="amp-empty">没有匹配的应用。</p>
+      <p v-else class="amp-empty">
+        没有匹配的应用。
+        <button v-if="searchQuery.trim()" class="amp-btn--small amp-empty-clear" @click="searchQuery = ''">清除搜索</button>
+        <span v-else>试试更换类型或筛选条件。</span>
+      </p>
     </template>
 
     <!-- 已安装 -->
@@ -489,6 +493,9 @@ function formatTime(ts: string): string {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   padding: var(--hf-s-lg) 0;
   text-align: center;
+}
+.amp-empty-clear {
+  margin-left: var(--hf-s-sm);
 }
 .amp-history {
   display: flex;

@@ -64,7 +64,10 @@
           </div>
         </div>
       </div>
-      <p v-else class="rtp-empty">暂无模板。新建一份试试。</p>
+      <p v-else class="rtp-empty">
+        <template v-if="query.trim()">没有匹配的模板。<button class="rtp-btn--small" @click="query = ''">清除搜索</button></template>
+        <template v-else>暂无模板。新建一份试试。</template>
+      </p>
     </template>
 
     <!-- 布局 -->

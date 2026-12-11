@@ -1,7 +1,7 @@
 // 插件市场 · 市场筛选 + 安装/启停/更新/卸载簇
 // 依赖 sandbox 簇的 refreshSandbox 与 docs 簇的 refreshDocs 以参数注入，保留原调用序。
 import { computed, ref } from 'vue'
-import type { PluginTier } from './types'
+import type { PluginManifest, PluginTier } from './types'
 import type { MarketplaceEntry, PluginCategoryId } from './plugin-registry'
 import type { MarketplaceUpdate } from '../../resonance/bridges/plugin'
 import type { PluginDependency } from './plugin-marketplace'
@@ -17,21 +17,18 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
   const selectedCategory = ref<PluginCategoryId | null>(null)
 
   const availablePlugins = computed<MarketplaceEntry[]>(() => {
-    const kw = searchQuery.value.trim().toLowerCase()
-    const matchIds = kw ? new Set(marketplace.search(searchQuery.value).map((m: any) => m.meta.id)) : null
-    return marketplace.getAll().filter((e: MarketplaceEntry) => {
-      const m = e.manifest
-      if (selectedCategory.value && m.meta.category !== selectedCategory.value) return false
-      if (matchIds && !matchIds.has(m.meta.id)) return false
-      return true
-    })
+    const allEntries = marketplace.getAll() as MarketplaceEntry[]
+    const kw = searchQuery.value.trim()
+    // 有关键词时按 marketplace.search() 的相关性顺序映射（不再用 Set 丢序）；无关键词保持原序
+    const ordered = kw
+      ? (marketplace.search(searchQuery.value) as PluginManifest[])
+          .map(m => allEntries.find(e => e.manifest.meta.id === m.meta.id))
+          .filter((e): e is MarketplaceEntry => Boolean(e))
+      : allEntries
+    return ordered.filter(e =>
+      !selectedCategory.value || e.manifest.meta.category === selectedCategory.value,
+    )
   })
-
-  function formatDownload(n: number): string {
-    if (n >= 10000) return `${(n / 10000).toFixed(1)}w`
-    if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
-    return String(n)
-  }
 
   function isInstalled(id: string): boolean {
     return plugins.value.some((p: any) => p.manifest.meta.id === id)
@@ -146,7 +143,7 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
 
   return {
     marketplace, catalogTotal, categories, searchQuery, selectedCategory, availablePlugins,
-    formatDownload, isInstalled, updates, updateCount,
+    isInstalled, updates, updateCount,
     depsOf, missingDeps, depName, animateInstalled,
     install, togglePlugin, updatePlugin, updateAll, uninstall, tierLabel,
   }

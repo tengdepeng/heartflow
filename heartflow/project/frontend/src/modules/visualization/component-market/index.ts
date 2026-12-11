@@ -3,6 +3,8 @@
 // 注册、查找、安装/卸载可视化组件
 // ============================================================
 
+import { searchMarket } from '../../../utils/market-search'
+
 // ============================================================
 // 类型定义
 // ============================================================
@@ -290,16 +292,13 @@ export function getCategoryDisplay(): Record<string, { icon: string; label: stri
  * @returns 匹配的组件列表
  */
 export function searchComponents(query: string): ComponentMarketItem[] {
-  const q = query.toLowerCase().trim()
-  if (!q) return getAllComponents()
-
-  return [...registry.values()].filter(c =>
-    c.name.toLowerCase().includes(q) ||
-    c.description.toLowerCase().includes(q) ||
-    c.id.toLowerCase().includes(q) ||
-    c.tags?.some(t => t.toLowerCase().includes(q)) ||
-    c.category.toLowerCase().includes(q)
-  )
+  return searchMarket([...registry.values()], query, [
+    { weight: 10, get: c => c.name },
+    { weight: 6, get: c => c.tags },
+    { weight: 4, get: c => c.category },
+    { weight: 3, get: c => c.id },
+    { weight: 2, get: c => c.description },
+  ])
 }
 
 /**

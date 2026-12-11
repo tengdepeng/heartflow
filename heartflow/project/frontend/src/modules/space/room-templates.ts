@@ -7,6 +7,7 @@
 import { ref, computed } from 'vue'
 import { storage } from '../../engine/storage'
 import { getAllRooms, type RoomNode } from '../../engine/room-graph'
+import { searchMarket } from '../../utils/market-search'
 
 // ============================================================
 // 类型定义
@@ -524,13 +525,11 @@ export function useRoomTemplates() {
 
   /** 搜索模板 */
   function searchTemplates(query: string): SpaceTemplate[] {
-    if (!query.trim()) return templates.value
-    const lower = query.toLowerCase()
-    return templates.value.filter(t =>
-      t.name.toLowerCase().includes(lower) ||
-      t.description.toLowerCase().includes(lower) ||
-      t.tags.some(tag => tag.toLowerCase().includes(lower)),
-    )
+    return searchMarket(templates.value, query, [
+      { weight: 10, get: t => t.name },
+      { weight: 6, get: t => t.tags },
+      { weight: 2, get: t => t.description },
+    ])
   }
 
   /** 按分类筛选 */

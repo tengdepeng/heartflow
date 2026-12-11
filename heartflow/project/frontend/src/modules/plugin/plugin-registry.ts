@@ -6,6 +6,7 @@
 
 import type { PluginMeta, PluginManifest } from './types'
 import type { PluginDependency } from './plugin-marketplace'
+import { searchMarket } from '../../utils/market-search'
 
 /** 依赖声明的快捷构造（可选演化为具名常量） */
 function dep(pluginId: string, minVersion: string, optional = false, description = ''): PluginDependency {
@@ -29,10 +30,6 @@ export interface MarketplaceCategory {
 export interface MarketplaceEntry {
   /** 插件声明（可直接交给 installPlugin 安装） */
   manifest: PluginManifest
-  /** 统计下载量（供市场排名/热度展示；占位真实数据源） */
-  downloads: number
-  /** 社区评分 1-5 */
-  rating: number
   /** 检索标签（搜索命中用） */
   tags: string[]
   /** 依赖声明（依赖解析引擎消费；缺省为无依赖） */
@@ -79,8 +76,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       entry: 'community:pomodoro-stats',
       hooks: [],
     },
-    downloads: 12830,
-    rating: 4.8,
     tags: ['番茄钟', '统计', '报告', '图表'],
   },
   {
@@ -116,8 +111,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       },
     },
     dependencies: [dep('community-pomodoro-stats', '1.0.0', false, '汇总专注时长与番茄统计')],
-    downloads: 9560,
-    rating: 4.6,
     tags: ['回顾', '日记', '情绪', '每日'],
   },
   {
@@ -137,8 +130,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       entry: 'community:white-noise',
       hooks: [],
     },
-    downloads: 15200,
-    rating: 4.7,
     tags: ['白噪音', '专注', '音效', '声景'],
   },
   {
@@ -158,8 +149,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       entry: 'community:diary-export',
       hooks: [],
     },
-    downloads: 7430,
-    rating: 4.4,
     tags: ['导出', 'Markdown', 'PDF', '备份'],
   },
   {
@@ -180,8 +169,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       hooks: [],
     },
     dependencies: [dep('community-pomodoro-stats', '1.0.0', false, '关联专注数据以识别情绪波动')],
-    downloads: 11800,
-    rating: 4.5,
     tags: ['情绪', '日记', '趋势', '记录'],
   },
   {
@@ -201,8 +188,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       entry: 'community:breath-health',
       hooks: [],
     },
-    downloads: 8720,
-    rating: 4.6,
     tags: ['呼吸', '放松', '健康', '冥想'],
   },
   {
@@ -226,8 +211,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       dep('community-daily-review', '0.8.0', false, '提取每日回顾作为知识素材'),
       dep('community-emotion-journal', '1.0.0', true, '可选：关联情绪上下文'),
     ],
-    downloads: 6390,
-    rating: 4.3,
     tags: ['知识', '卡片', '复习', '笔记'],
   },
   {
@@ -247,8 +230,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       entry: 'community:theme-switcher',
       hooks: [],
     },
-    downloads: 20410,
-    rating: 4.9,
     tags: ['主题', '外观', '风格', '切换'],
   },
   {
@@ -268,8 +249,6 @@ const MARKETPLACE_SOURCE: MarketplaceEntry[] = [
       entry: 'community:automation-flow',
       hooks: [],
     },
-    downloads: 5120,
-    rating: 4.2,
     tags: ['自动化', '工作流', '触发', '规则'],
   },
 ]
@@ -284,11 +263,9 @@ export const pluginMarketplaceRegistry = {
     return MARKETPLACE_SOURCE
   },
 
-  /** 可安装插件声明列表（按下载量降序） */
+  /** 可安装插件声明列表（保持注册表声明顺序） */
   getCatalog(): PluginManifest[] {
-    return [...MARKETPLACE_SOURCE]
-      .sort((a, b) => b.downloads - a.downloads)
-      .map(e => e.manifest)
+    return MARKETPLACE_SOURCE.map(e => e.manifest)
   },
 
   /** 市场总数 */
@@ -315,21 +292,16 @@ export const pluginMarketplaceRegistry = {
     return catalog.filter(m => m.meta.category === category)
   },
 
-  /** 关键词搜索（匹配 id/名称/描述/作者/标签，忽略大小写） */
+  /** 关键词搜索（匹配 id/名称/描述/作者/标签，多关键词 AND + 相关性排序） */
   search(keyword: string): PluginManifest[] {
-    const kw = keyword.trim().toLowerCase()
-    if (!kw) return this.getCatalog()
-    return this.getCatalog().filter(m => {
-      const entry = MARKETPLACE_SOURCE.find(e => e.manifest.meta.id === m.meta.id)
-      const haystack = [
-        m.meta.id,
-        m.meta.name,
-        m.meta.description,
-        m.meta.author ?? '',
-        ...(entry?.tags ?? []),
-      ].join(' ').toLowerCase()
-      return haystack.includes(kw)
-    })
+    const catalog = this.getCatalog()
+    return searchMarket(catalog, keyword, [
+      { weight: 10, get: m => m.meta.name },
+      { weight: 6, get: m => MARKETPLACE_SOURCE.find(e => e.manifest.meta.id === m.meta.id)?.tags ?? [] },
+      { weight: 4, get: m => m.meta.author ?? '' },
+      { weight: 3, get: m => m.meta.id },
+      { weight: 2, get: m => m.meta.description },
+    ])
   },
 
   /** 在注册表中查找插件声明 */

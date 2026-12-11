@@ -38,6 +38,7 @@ export function useSettingsNavigation<T extends readonly ISettingsNavItem[]>(
     widget: false,
     cfgbackup: false,
     feedback: false,
+    onboarding: false,
   })
   function toggleSection(key: string) {
     openSections[key] = !openSections[key]

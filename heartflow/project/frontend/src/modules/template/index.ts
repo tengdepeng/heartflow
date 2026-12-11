@@ -9,6 +9,15 @@ import type { RoomTemplate } from './types'
 export type { RoomTemplate }
 import { exportTemplate as toShareFormat, downloadTemplate } from './types'
 import { getKV, setKV } from '../../engine/storage/kv'
+import { searchMarket, type MarketSearchField } from '../../utils/market-search'
+
+/** 模板搜索字段权重（名称 > 标签 > 作者 > 描述） */
+const TEMPLATE_SEARCH_FIELDS: MarketSearchField<RoomTemplate>[] = [
+  { weight: 10, get: t => t.name },
+  { weight: 6, get: t => t.tags },
+  { weight: 4, get: t => t.author },
+  { weight: 2, get: t => t.description },
+]
 
 const TEMPLATE_STORAGE_KEY = 'hf:templates'
 const APPLIED_ROOM_KEY = 'hf:applied_room_template'
@@ -319,6 +328,10 @@ export const useTemplateStore = defineStore('template', () => {
   }
 
   // ---- 计算属性 ----
+  function matchesSearch(t: RoomTemplate): boolean {
+    return searchMarket([t], searchQuery.value, TEMPLATE_SEARCH_FIELDS).length > 0
+  }
+
   const roomTemplates = computed(() =>
     templates.value.filter(t => t.type === 'room' && matchesSearch(t))
   )
@@ -330,19 +343,8 @@ export const useTemplateStore = defineStore('template', () => {
   const advisorCount = computed(() => templates.value.filter(t => t.type === 'advisor').length)
   const userTemplates = computed(() => templates.value.filter(t => !isBuiltin(t.id)))
 
-  function matchesSearch(t: RoomTemplate): boolean {
-    if (!searchQuery.value) return true
-    const q = searchQuery.value.toLowerCase()
-    return (
-      t.name.toLowerCase().includes(q) ||
-      t.description.toLowerCase().includes(q) ||
-      t.tags.some(tag => tag.toLowerCase().includes(q)) ||
-      t.author.toLowerCase().includes(q)
-    )
-  }
-
   const filteredTemplates = computed(() =>
-    templates.value.filter(matchesSearch)
+    searchMarket(templates.value, searchQuery.value, TEMPLATE_SEARCH_FIELDS)
   )
 
   // ---- 操作 ----

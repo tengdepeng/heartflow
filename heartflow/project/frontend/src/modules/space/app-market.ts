@@ -8,6 +8,7 @@ import { ref, computed } from 'vue'
 import { storage } from '../../engine/storage'
 import { usePluginStore } from '../../stores/plugin'
 import type { PluginManifest } from '../plugin/types'
+import { searchMarket } from '../../utils/market-search'
 
 // ============================================================
 // 类型定义
@@ -444,16 +445,12 @@ export function useAppMarket() {
       result = result.filter(i => i.type === filter.value.type)
     }
 
-    // 搜索
-    if (filter.value.query) {
-      const q = filter.value.query.toLowerCase()
-      result = result.filter(
-        i =>
-          i.name.toLowerCase().includes(q) ||
-          i.description.toLowerCase().includes(q) ||
-          i.tags.some(t => t.toLowerCase().includes(q)),
-      )
-    }
+    // 搜索（多关键词 AND + 字段权重相关性排序；无关键词时原样返回）
+    result = searchMarket(result, filter.value.query, [
+      { weight: 10, get: i => i.name },
+      { weight: 6, get: i => i.tags },
+      { weight: 2, get: i => i.description },
+    ])
 
     // 已安装筛选
     if (filter.value.installedOnly) {
@@ -465,8 +462,9 @@ export function useAppMarket() {
       result = result.filter(i => i.isFree)
     }
 
-    // 排序：仅按最近更新（最新上架），不做排行/评分
-    if (filter.value.sortBy === 'newest') {
+    // 排序：有关键词时保持 searchMarket 的相关性序；无关键词时按最近更新（零行为变化）
+    // 不做排行/评分 —— 权重只反映「命中哪个字段」，不是热度
+    if (filter.value.sortBy === 'newest' && !filter.value.query.trim()) {
       result.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
     }
 

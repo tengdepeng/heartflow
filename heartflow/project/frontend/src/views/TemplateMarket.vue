@@ -86,7 +86,7 @@
     <!-- 房间模板 -->
     <section data-enter class="tm-room-section">
       <h2 class="tm-section-title">房间模板</h2>
-      <EmptyState v-if="roomTemplates.length === 0" icon="🏠" title="暂无房间模板" :glow="false" cta-label="" />
+      <EmptyState v-if="roomTemplates.length === 0" icon="🏠" :title="searchQuery.trim() ? '没有匹配的房间模板' : '暂无房间模板'" :hint="searchQuery.trim() ? '试试更换关键词' : ''" :glow="false" cta-label="" />
       <div v-else class="tm-template-grid">
         <article
           v-for="tmpl in roomTemplates"
@@ -137,7 +137,7 @@
     <!-- 幕僚性格模板 -->
     <section data-enter class="tm-personality-section">
       <h2 class="tm-section-title">幕僚性格模板</h2>
-      <EmptyState v-if="advisorTemplates.length === 0" icon="🎭" title="暂无幕僚性格模板" :glow="false" cta-label="" />
+      <EmptyState v-if="advisorTemplates.length === 0" icon="🎭" :title="searchQuery.trim() ? '没有匹配的幕僚性格模板' : '暂无幕僚性格模板'" :hint="searchQuery.trim() ? '试试更换关键词' : ''" :glow="false" cta-label="" />
       <div v-else class="tm-template-grid">
         <article
           v-for="tmpl in advisorTemplates"
