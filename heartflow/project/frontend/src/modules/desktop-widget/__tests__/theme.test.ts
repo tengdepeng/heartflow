@@ -113,4 +113,35 @@ describe('系统小组件配色三级级联', () => {
     clearNativeWidgetPatch()
     expect(resolveNativeWidgetTheme().accent).toBe('#5ab8a0')
   })
+
+  describe('柔光玻璃下发（ui:soft-glass-on）', () => {
+    const SG_KEY = 'ui:soft-glass-on'
+    beforeEach(() => storage.setKV(SG_KEY, false))
+
+    it('默认关时不下发 softGlass（旧包体零行为变化）', () => {
+      expect(resolveNativeWidgetTheme().softGlass).toBeUndefined()
+    })
+
+    it('开启后 tint 取三级级联后的实际 accent，sheen 按明度自适应', () => {
+      storage.setKV(SG_KEY, true)
+      writeNativeWidgetPatch({ accent: '#d4a15a' })
+      const sg = resolveNativeWidgetTheme().softGlass!
+      expect(sg.enabled).toBe(true)
+      expect(sg.tint).toEqual([0xd4, 0xa1, 0x5a])
+      // lum≈0.674 → sheen=0.75-0.674*0.5≈0.413
+      expect(sg.sheen).toBeGreaterThan(0.25)
+      expect(sg.sheen).toBeLessThan(0.75)
+    })
+
+    it('亮环境 sheen 更低、暗环境更高（压反射/提反射）', () => {
+      storage.setKV(SG_KEY, true)
+      writeNativeWidgetPatch({ accent: '#ffffff' })
+      const bright = resolveNativeWidgetTheme().softGlass!.sheen
+      writeNativeWidgetPatch({ accent: '#222222' })
+      const dark = resolveNativeWidgetTheme().softGlass!.sheen
+      expect(bright).toBeLessThan(dark)
+      expect(bright).toBeGreaterThanOrEqual(0.25)
+      expect(dark).toBeLessThanOrEqual(0.75)
+    })
+  })
 })

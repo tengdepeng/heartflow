@@ -11,6 +11,8 @@ import { storage } from '../../engine/storage'
 import type { SystemWidgetTheme } from './index'
 
 export const NATIVE_WIDGET_THEME_KEY = 'ui:native-widget-theme'
+/** 与 soft-glass.ts 同一开关：App 内柔光玻璃开时，桌面小组件同步获得柔光层 */
+const SOFT_GLASS_KEY = 'ui:soft-glass-on'
 const WIDGETS_KEY = 'hf:touchpoints:widgets'
 
 const DEFAULT_ACCENT = '#d4a15a'
@@ -108,6 +110,24 @@ function widgetLevel(): { accent?: string; bg?: string; alpha?: number } {
   return {}
 }
 
+/**
+ * 柔光玻璃下发（对齐 soft-glass.ts 的环境感知语义）：
+ * - 开关关 / 旧包体 → 返回 undefined，原生侧零行为变化；
+ * - tint 取最终 accent 的 RGB（全局/部件/独立级联后的实际色）；
+ * - sheen 按 BT.709 感知明度自适应：亮色压反射、暗色提反射，范围 0.25..0.75，
+ *   与 soft-glass.ts 的 `0.75 - lum*0.5` 完全一致。
+ */
+function resolveSoftGlass(accent: string): SystemWidgetTheme['softGlass'] {
+  if (!storage.getKV<boolean>(SOFT_GLASS_KEY, false)) return undefined
+  const m = /^#([0-9a-f]{6})$/i.exec(accent)
+  if (!m) return undefined
+  const n = parseInt(m[1], 16)
+  const rgb: [number, number, number] = [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+  const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255
+  const sheen = Math.min(0.75, Math.max(0.25, 0.75 - lum * 0.5))
+  return { enabled: true, tint: rgb, sheen: Number(sheen.toFixed(3)) }
+}
+
 /** 三级级联：全局 → 部件 → 独立 */
 export function resolveNativeWidgetTheme(): SystemWidgetTheme {
   const rootAccent = cssVar('--accent')
@@ -127,5 +147,5 @@ export function resolveNativeWidgetTheme(): SystemWidgetTheme {
   const text = l3.text ? l3.text.trim() : textOn(bg)
   // 透明度：默认透出壁纸；L2 显式透明或 L3 独立设置可覆盖（L3 允许 1.0 不透明）
   const alpha = l3.alpha ?? l2.alpha ?? DEFAULT_ALPHA
-  return { bg, text, accent, alpha }
+  return { bg, text, accent, alpha, softGlass: resolveSoftGlass(accent) }
 }

@@ -106,6 +106,12 @@ export interface SystemWidgetTheme {
   accent: string
   /** 卡片背景透明度 0..1；缺省 0.74，透出桌面壁纸（原生 Kotlin 侧合成 alpha） */
   alpha?: number
+  /**
+   * 柔光玻璃（超级自定义 ui:soft-glass-on，默认关）。对齐 App 内 soft-glass.ts：
+   * 环境色=房间 accent 的 RGB，自适应通透度=按环境明度算出的 sheen（0.25..0.75）。
+   * 原生侧据此渲染环境色径向高光覆盖层；absence/enabled=false 时旧包体零行为变化。
+   */
+  softGlass?: { enabled: boolean; tint: [number, number, number]; sheen: number }
 }
 
 /** 同步给 Android 系统小组件的快照结构（与各 HeartflowWidgetProvider 读取字段一一对应） */
