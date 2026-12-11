@@ -14,27 +14,39 @@ const fixture = vi.hoisted(() => ({
     { id: 'a', title: '知识A', desc: 'A 的描述', cat: 'concept', tags: ['标签甲'], createdAt: '', updatedAt: '' },
     { id: 'b', title: '知识B', desc: 'B 的描述', cat: 'rule', tags: [], createdAt: '', updatedAt: '' },
   ],
+  relations: [
+    { id: 'r1', sourceId: 'a', targetId: 'b', type: 'related', label: '', createdAt: '' },
+  ],
   push: vi.fn(),
+  buildGraph: vi.fn(),
 }))
 
-// 接上此前悬空的 useKnowledgeBridge(knowledge 侧)：验证视图确实消费它并渲染数据
+// 只 mock bridge，storage 走真实（测试环境隔离 localStorage），
+// 否则 RoomLayout→note 模块链会拿到残缺 storage（stickyNotes.value.filter is not a function）。
 vi.mock('../../modules/knowledge/knowledge-bridge', () => ({
   useKnowledgeBridge: () => ({
     graphData: { value: { nodes: fixture.nodes, edges: fixture.edges } },
     applyLayout: () => ({ nodes: [], edges: [], iterations: 0, converged: true, finalDisplacement: 0, convergenceHistory: [] }),
     getNodes: () => fixture.knowledgeNodes,
+    getRelations: () => fixture.relations,
+    graphVis: {
+      buildGraph: (...args: unknown[]) => fixture.buildGraph(...args) ?? { nodes: fixture.nodes, edges: fixture.edges },
+    },
   }),
 }))
 
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: fixture.push }),
+  useRoute: () => ({ path: '/knowledge', name: 'knowledge', query: {}, params: {} }),
 }))
 
 beforeEach(() => {
   fixture.push.mockClear()
+  fixture.buildGraph.mockClear()
+  fixture.buildGraph.mockImplementation(() => ({ nodes: fixture.nodes, edges: fixture.edges }))
 })
 
-describe('KnowledgeGraph（经略阁关系图谱 · 上盘孤儿链路）', () => {
+describe('KnowledgeGraph（经略阁关系图谱 · 全量工作台）', () => {
   it('渲染：消费 bridge 数据画出节点与关系边', () => {
     const wrapper = mount(KnowledgeGraph)
     expect(wrapper.findComponent({ name: 'EmptyState' }).exists()).toBe(false)
@@ -42,11 +54,56 @@ describe('KnowledgeGraph（经略阁关系图谱 · 上盘孤儿链路）', () =
     expect(wrapper.findAll('line').length).toBe(1)
   })
 
+  it('接线：onMounted 用 graphVis.buildGraph 重建布局（力导向默认）', () => {
+    mount(KnowledgeGraph)
+    expect(fixture.buildGraph).toHaveBeenCalled()
+    const args = fixture.buildGraph.mock.calls[0] as unknown[]
+    expect(args[0]).toBe(fixture.knowledgeNodes)
+    expect(args[1]).toBe(fixture.relations)
+    expect(args[2]).toBe('force')
+  })
+
+  it('布局切换：五种布局按钮均可点击并触发 buildGraph', async () => {
+    const wrapper = mount(KnowledgeGraph)
+    for (const t of ['radial', 'hierarchical', 'grid', 'circular', 'force']) {
+      const btn = wrapper.find(`[data-test="layout-${t}"]`)
+      expect(btn.exists()).toBe(true)
+      await btn.trigger('click')
+    }
+    expect(fixture.buildGraph).toHaveBeenCalledTimes(6) // onMounted + 5
+    const last = fixture.buildGraph.mock.calls[fixture.buildGraph.mock.calls.length - 1] as unknown[]
+    expect(last[2]).toBe('force')
+  })
+
+  it('分类筛选：点击概念 chip 触发带 categories 的 buildGraph', async () => {
+    const wrapper = mount(KnowledgeGraph)
+    await wrapper.find('[data-test="cat-concept"]').trigger('click')
+    const last = fixture.buildGraph.mock.calls[fixture.buildGraph.mock.calls.length - 1] as unknown[]
+    expect((last[4] as { categories?: string[] }).categories).toEqual(['concept'])
+    await wrapper.find('[data-test="cat-concept"]').trigger('click')
+    const last2 = fixture.buildGraph.mock.calls[fixture.buildGraph.mock.calls.length - 1] as unknown[]
+    expect((last2[4] as { categories?: string[] }).categories).toBeUndefined()
+  })
+
+  it('统计条：节点/边/密度/孤立/最大簇渲染', () => {
+    const wrapper = mount(KnowledgeGraph)
+    expect(wrapper.find('.kg-stat-inline').text()).toContain('密度 1.00')
+    expect(wrapper.find('.kg-stat-inline').text()).toContain('孤立 0')
+    expect(wrapper.find('.kg-stat-inline').text()).toContain('最大簇 2')
+  })
+
+  it('连线：关系标签与箭头 marker 渲染', () => {
+    const wrapper = mount(KnowledgeGraph)
+    expect(wrapper.find('.kg-edge-label').exists()).toBe(true)
+    expect(wrapper.findAll('marker').length).toBeGreaterThan(0)
+    expect(wrapper.find('line').attributes('marker-end')).toContain('kg-arrow-')
+  })
+
   it('交互：重新布局按钮可点击且不报错', async () => {
     const wrapper = mount(KnowledgeGraph)
-    const btn = wrapper.findAll('button').find((b) => b.text() === '重新布局')
-    expect(btn).toBeTruthy()
-    await btn!.trigger('click')
+    const btn = wrapper.find('[data-test="relayout"]')
+    expect(btn.exists()).toBe(true)
+    await btn.trigger('click')
   })
 
   it('未选中节点时不渲染详情面板', () => {
@@ -59,7 +116,7 @@ describe('KnowledgeGraph（经略阁关系图谱 · 上盘孤儿链路）', () =
     await wrapper.findAll('.kg-node')[0].trigger('click')
 
     expect(wrapper.find('.kg-detail').exists()).toBe(true)
-    expect(wrapper.find('.kg-detail-title').text()).toBe('知识A')
+    expect(wrapper.find('.kg-detail-title').text()).toContain('知识A')
     expect(wrapper.find('.kg-detail-cat').text()).toBe('概念')
     expect(wrapper.find('.kg-detail-tag').text()).toBe('标签甲')
     expect(wrapper.find('.kg-detail-desc').text()).toBe('A 的描述')

@@ -1,17 +1,42 @@
 <script setup lang="ts">
 const shellProps = defineProps<{ embedded?: boolean }>()
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useKnowledgeBridge } from '../modules/knowledge/knowledge-bridge'
-import type { GraphNode, GraphEdge } from '../modules/knowledge/graph-visualization'
+import { storage } from '../engine/storage'
+import type { GraphNode, GraphEdge, GraphLayout } from '../modules/knowledge/graph-visualization'
+import { RELATION_TYPE_META } from '../modules/knowledge/types'
+import { CATEGORY_PALETTE } from '../theme/categoryColors'
 import { addNodeToFirstBoard } from '../modules/knowledge/knowledge-boards'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 
-// 经略阁关系图谱：消费 knowledge-bridge（及其底层的 graph-visualization 成熟引擎）
-// 接上此前悬空的 useKnowledgeBridge(knowledge 侧) 孤儿链路。
+// 经略阁关系图谱：消费 knowledge-bridge（真源 hf:knowledge / hf:knowledge_relations），
+// 复用 graph-visualization 引擎的 5 布局 + 筛选 + 统计；不新造引擎逻辑。
 const bridge = useKnowledgeBridge()
 const router = useRouter()
+
+const LAYOUT_KEY = 'hf:kg:layout'
+const LAYOUTS: { id: GraphLayout['type']; label: string; icon: string }[] = [
+  { id: 'force', label: '力导向', icon: '✥' },
+  { id: 'radial', label: '放射', icon: '✺' },
+  { id: 'hierarchical', label: '层级', icon: '⋔' },
+  { id: 'grid', label: '网格', icon: '▦' },
+  { id: 'circular', label: '环形', icon: '◎' },
+]
+const CAT_LABELS: Record<string, string> = {
+  concept: '概念', rule: '规律', frame: '框架',
+  insight: '洞见', pitfall: '陷阱', metaphor: '隐喻',
+}
+// 与引擎 CATEGORY_COLORS 同映射（暖琥珀同温层，暗底可读）
+const CAT_COLORS: Record<string, string> = {
+  concept: CATEGORY_PALETTE[12], rule: CATEGORY_PALETTE[11], frame: CATEGORY_PALETTE[8],
+  insight: CATEGORY_PALETTE[10], pitfall: CATEGORY_PALETTE[14], metaphor: CATEGORY_PALETTE[5],
+}
+
+const layoutType = ref<GraphLayout['type']>('force')
+const catFilter = ref<string[]>([])
+const searchQuery = ref('')
 
 const base = bridge.graphData
 const layout = ref<{ nodes: GraphNode[]; edges: GraphEdge[] } | null>(null)
@@ -21,18 +46,51 @@ const nodeMap = computed(() => new Map(display.value.nodes.map((n) => [n.id, n])
 const selectedId = ref<string | null>(null)
 const hoveredId = ref<string | null>(null)
 
-// 分类中文标签（本地映射，不新增依赖）
-const CAT_LABELS: Record<string, string> = {
-  concept: '概念',
-  rule: '规律',
-  frame: '框架',
-  insight: '洞见',
-  pitfall: '陷阱',
-  metaphor: '隐喻',
+/** 用引擎重建布局：5 布局 / 分类筛选 / 搜索过滤，全部走 bridge 直通的 graphVis */
+function renderLayout() {
+  const nodes = bridge.getNodes()
+  const relations = bridge.getRelations()
+  const res = bridge.graphVis.buildGraph(nodes, relations, layoutType.value, {
+    // 引擎默认 repulsion=5000/spacing=100 对中小图偏挤，标签会互相压；
+    // 这里只调布局参数（不改引擎逻辑），让节点散开、连线可读。
+    repulsion: 12000,
+    spacing: 150,
+    springLength: 200,
+    iterations: 160,
+    width: 900,
+    height: 560,
+  }, {
+    categories: catFilter.value.length ? [...catFilter.value] : undefined,
+    searchQuery: searchQuery.value || undefined,
+  })
+  layout.value = { nodes: res.nodes, edges: res.edges }
 }
-function catLabel(cat: string): string {
-  return CAT_LABELS[cat] ?? cat
+function setLayout(t: GraphLayout['type']) {
+  layoutType.value = t
+  try { storage.setKV(LAYOUT_KEY, t) } catch { /* 存储不可用时仅内存生效 */ }
+  renderLayout()
 }
+function toggleCat(c: string) {
+  catFilter.value = catFilter.value.includes(c)
+    ? catFilter.value.filter((x) => x !== c)
+    : [...catFilter.value, c]
+  renderLayout()
+}
+function clearFilter() {
+  catFilter.value = []
+  searchQuery.value = ''
+  renderLayout()
+}
+watch(searchQuery, () => renderLayout())
+
+onMounted(() => {
+  let saved: GraphLayout['type'] = 'force'
+  try { saved = storage.getKV<GraphLayout['type']>(LAYOUT_KEY, 'force') } catch { /* 内存兜底 */ }
+  if (LAYOUTS.some((l) => l.id === saved)) layoutType.value = saved
+  renderLayout()
+})
+
+function catLabel(cat: string): string { return CAT_LABELS[cat] ?? cat }
 
 // 图节点 → 真源知识节点（GraphNode.knowledgeId 指向 KnowledgeNode.id）
 const selectedGraphNode = computed(() => display.value.nodes.find((n) => n.id === selectedId.value) ?? null)
@@ -49,11 +107,12 @@ function addToBoard() {
   router.push(boardId ? { path: '/knowledge-boards', query: { board: boardId, card: id } } : '/knowledge-boards')
 }
 
-function relayout() {
-  const res = bridge.applyLayout()
-  layout.value = { nodes: res.nodes, edges: base.value.edges }
-}
+function relayout() { renderLayout() }
 function resetLayout() {
+  layoutType.value = 'force'
+  catFilter.value = []
+  searchQuery.value = ''
+  try { storage.setKV(LAYOUT_KEY, 'force') } catch { /* 同上 */ }
   layout.value = null
 }
 
@@ -77,14 +136,63 @@ function active(id: string): boolean {
   const f = focusId()
   return f === id || (f != null && neighborsOf(f).has(id))
 }
+function edgeLabel(label: string, type: string): string {
+  return label || RELATION_TYPE_META[type as keyof typeof RELATION_TYPE_META]?.label || '关联'
+}
 
-const viewBox = computed(() => {
+// ---- 统计概览（引擎 graphStats 口径，本地派生便于展示） ----
+const stats = computed(() => {
   const ns = display.value.nodes
-  if (!ns.length) return '0 0 800 600'
-  let minX = Infinity
-  let minY = Infinity
-  let maxX = -Infinity
-  let maxY = -Infinity
+  const es = display.value.edges
+  const maxEdges = ns.length > 1 ? (ns.length * (ns.length - 1)) / 2 : 0
+  const degree = new Map<string, number>(ns.map((n) => [n.id, 0]))
+  es.forEach((e) => {
+    degree.set(e.source, (degree.get(e.source) ?? 0) + 1)
+    degree.set(e.target, (degree.get(e.target) ?? 0) + 1)
+  })
+  const dist: Record<string, number> = {}
+  ns.forEach((n) => { dist[n.category] = (dist[n.category] ?? 0) + 1 })
+  // 最大连通分量（邻接表 + BFS）
+  const adj = new Map<string, string[]>(ns.map((n) => [n.id, []]))
+  es.forEach((e) => {
+    adj.get(e.source)?.push(e.target)
+    adj.get(e.target)?.push(e.source)
+  })
+  const seen = new Set<string>()
+  let largest = 0
+  for (const n of ns) {
+    if (seen.has(n.id)) continue
+    let size = 0
+    const queue = [n.id]
+    seen.add(n.id)
+    while (queue.length) {
+      const cur = queue.shift()!
+      size++
+      for (const nb of adj.get(cur) ?? []) {
+        if (!seen.has(nb)) { seen.add(nb); queue.push(nb) }
+      }
+    }
+    largest = Math.max(largest, size)
+  }
+  return {
+    nodes: ns.length,
+    edges: es.length,
+    density: maxEdges ? es.length / maxEdges : 0,
+    isolated: ns.filter((n) => !degree.get(n.id)).length,
+    largest,
+    categories: dist,
+  }
+})
+const hasFilter = computed(() => catFilter.value.length > 0 || searchQuery.value.trim().length > 0)
+
+// ---- 视图缩放 / 平移（改 viewBox，不碰节点坐标） ----
+const svgEl = ref<SVGSVGElement | null>(null)
+const zoom = ref(1)
+const pan = ref({ x: 0, y: 0 })
+const baseViewBox = computed(() => {
+  const ns = display.value.nodes
+  if (!ns.length) return { x: 0, y: 0, w: 800, h: 600 }
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
   for (const n of ns) {
     minX = Math.min(minX, n.x - n.radius)
     minY = Math.min(minY, n.y - n.radius)
@@ -92,14 +200,39 @@ const viewBox = computed(() => {
     maxY = Math.max(maxY, n.y + n.radius)
   }
   const pad = 48
-  return `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}`
+  return { x: minX - pad, y: minY - pad, w: maxX - minX + pad * 2, h: maxY - minY + pad * 2 }
 })
+const viewBox = computed(() => {
+  const b = baseViewBox.value
+  const w = b.w / zoom.value
+  const h = b.h / zoom.value
+  const cx = b.x + b.w / 2 + pan.value.x
+  const cy = b.y + b.h / 2 + pan.value.y
+  return `${cx - w / 2} ${cy - h / 2} ${w} ${h}`
+})
+function onWheel(e: WheelEvent) {
+  e.preventDefault()
+  zoom.value = Math.min(4, Math.max(0.5, zoom.value * (e.deltaY < 0 ? 1.12 : 0.89)))
+}
+let panStart: { x: number; y: number; px: number; py: number } | null = null
+function onCanvasDown(e: PointerEvent) {
+  panStart = { x: e.clientX, y: e.clientY, px: pan.value.x, py: pan.value.y }
+}
+function onCanvasMove(e: PointerEvent) {
+  if (!panStart || !svgEl.value) return
+  const rect = svgEl.value.getBoundingClientRect()
+  const scale = baseViewBox.value.w / Math.max(rect.width, 1)
+  pan.value = {
+    x: panStart.px - (e.clientX - panStart.x) * scale,
+    y: panStart.py - (e.clientY - panStart.y) * scale,
+  }
+}
+function onCanvasUp() { panStart = null }
+function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 </script>
 
 <template>
-  <div class="kg-view">
-    <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标），
-         取代原 bespoke .kg-bar（操作钮入 #actions、节点统计入 #meta） -->
+  <div class="kg-view" :class="{ 'kg-embedded': shellProps.embedded }">
     <RoomLayout
       :headless="shellProps.embedded"
       title="经略阁 · 关系图谱"
@@ -108,12 +241,39 @@ const viewBox = computed(() => {
       :ornament="true"
     >
       <template #actions>
-        <button type="button" class="kg-btn" @click="relayout">重新布局</button>
-        <button type="button" class="kg-btn" @click="resetLayout">复位</button>
+        <button type="button" class="kg-btn" data-test="relayout" @click="relayout">重新布局</button>
+        <button type="button" class="kg-btn" data-test="reset" @click="resetLayout">复位</button>
       </template>
       <template #meta>
         <p class="kg-meta">节点 {{ display.nodes.length }} · 关系 {{ display.edges.length }}</p>
       </template>
+
+      <div v-if="display.nodes.length > 0" class="kg-toolbar">
+        <div class="kg-layouts" role="group" aria-label="布局方式">
+          <button
+            v-for="l in LAYOUTS" :key="l.id" type="button" class="kg-layout"
+            :class="{ active: layoutType === l.id }" :data-test="`layout-${l.id}`"
+            :aria-pressed="layoutType === l.id" @click="setLayout(l.id)"
+          ><span class="kg-layout-icon">{{ l.icon }}</span>{{ l.label }}</button>
+        </div>
+        <label class="kg-search">
+          <span aria-hidden="true">⌕</span>
+          <input v-model="searchQuery" type="search" placeholder="搜索节点 / 标签 / 分类" data-test="kg-search" />
+        </label>
+      </div>
+
+      <div v-if="display.nodes.length > 0" class="kg-filterbar">
+        <span class="kg-filter-label">分类</span>
+        <button
+          v-for="c in Object.keys(CAT_LABELS)" :key="c" type="button" class="kg-cat"
+          :class="{ active: catFilter.includes(c) }" :data-test="`cat-${c}`"
+          :style="{ '--kg-cat': CAT_COLORS[c] }" :aria-pressed="catFilter.includes(c)"
+          @click="toggleCat(c)"
+        ><span class="kg-cat-dot" />{{ CAT_LABELS[c] }}<span class="kg-cat-n">{{ stats.categories[c] ?? 0 }}</span></button>
+        <button v-if="hasFilter" type="button" class="kg-clear" data-test="kg-clear" @click="clearFilter">清除筛选</button>
+        <span class="kg-filter-spacer" />
+        <span class="kg-stat-inline">密度 {{ stats.density.toFixed(2) }} · 孤立 {{ stats.isolated }} · 最大簇 {{ stats.largest }}</span>
+      </div>
 
       <EmptyState
         v-if="display.nodes.length === 0"
@@ -126,38 +286,81 @@ const viewBox = computed(() => {
 
       <svg
         v-else
+        ref="svgEl"
         class="kg-canvas"
         :viewBox="viewBox"
         preserveAspectRatio="xMidYMid meet"
+        @wheel="onWheel"
+        @pointerdown="onCanvasDown"
+        @pointermove="onCanvasMove"
+        @pointerup="onCanvasUp"
+        @pointercancel="onCanvasUp"
       >
-      <line
+      <defs>
+        <marker
+          v-for="(m, type) in RELATION_TYPE_META" :key="type"
+          :id="`kg-arrow-${type}`" viewBox="0 0 10 10" refX="9" refY="5"
+          markerWidth="6" markerHeight="6" orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" :fill="m.color" />
+        </marker>
+      </defs>
+      <g
         v-for="e in display.edges"
         :key="e.id"
-        :x1="nodeMap.get(e.source)?.x ?? 0"
-        :y1="nodeMap.get(e.source)?.y ?? 0"
-        :x2="nodeMap.get(e.target)?.x ?? 0"
-        :y2="nodeMap.get(e.target)?.y ?? 0"
-        :stroke="e.color"
-        :stroke-opacity="dim(e.source) || dim(e.target) ? 0.1 : 0.45"
-        stroke-width="1.2"
-      />
+        class="kg-edge"
+        :class="{ dim: dim(e.source) || dim(e.target) }"
+      >
+        <line
+          :x1="nodeMap.get(e.source)?.x ?? 0"
+          :y1="nodeMap.get(e.source)?.y ?? 0"
+          :x2="nodeMap.get(e.target)?.x ?? 0"
+          :y2="nodeMap.get(e.target)?.y ?? 0"
+          :stroke="e.color"
+          :stroke-opacity="dim(e.source) || dim(e.target) ? 0.1 : 0.5"
+          :stroke-width="1 + e.strength"
+          :marker-end="`url(#kg-arrow-${e.relationType})`"
+        />
+        <text
+          class="kg-edge-label"
+          :class="{ 'is-focused': !!(focusId() && (e.source === focusId() || e.target === focusId())) }"
+          :x="((nodeMap.get(e.source)?.x ?? 0) + (nodeMap.get(e.target)?.x ?? 0)) / 2"
+          :y="((nodeMap.get(e.source)?.y ?? 0) + (nodeMap.get(e.target)?.y ?? 0)) / 2 - 4"
+          text-anchor="middle"
+        >{{ edgeLabel(e.label, e.relationType) }}</text>
+      </g>
       <g
         v-for="n in display.nodes"
         :key="n.id"
-        :transform="`translate(${n.x},${n.y})`"
         class="kg-node"
-        :class="{ active: active(n.id), dim: dim(n.id) }"
+        :class="{ active: active(n.id), dim: dim(n.id), selected: selectedId === n.id }"
+        :style="{ transform: `translate(${n.x}px, ${n.y}px)` }"
+        @pointerdown.stop
         @mouseenter="hoveredId = n.id"
         @mouseleave="hoveredId = null"
         @click="selectedId = selectedId === n.id ? null : n.id"
       >
-        <circle :r="n.radius" :fill="n.color" />
-        <text class="kg-label" :y="n.radius + 13" text-anchor="middle">{{ n.label }}</text>
+        <circle v-if="selectedId === n.id" class="kg-halo" :r="n.radius + 10" :stroke="n.color" />
+        <circle class="kg-node-imp" :r="n.radius + 3" :stroke="n.color" :style="{ opacity: 0.15 + n.importance * 0.45 }" />
+        <circle class="kg-node-core" :r="n.radius" :fill="n.color" />
+        <text class="kg-label" :y="n.radius + 14" text-anchor="middle">{{ n.label }}</text>
       </g>
       </svg>
 
+      <div v-if="display.nodes.length > 0" class="kg-legend">
+        <span class="kg-legend-title">关系</span>
+        <span v-for="(m, type) in RELATION_TYPE_META" :key="type" class="kg-legend-item">
+          <span class="kg-legend-line" :style="{ background: m.color }" />{{ m.label }}
+        </span>
+        <span class="kg-legend-sep" />
+        <span class="kg-legend-hint">滚轮缩放 · 拖拽平移 · 点节点看详情</span>
+        <button type="button" class="kg-view-reset" @click="resetView">视图复位</button>
+      </div>
+
       <aside v-if="selectedNode" class="kg-detail">
-        <h2 class="kg-detail-title">{{ selectedNode.title }}</h2>
+        <h2 class="kg-detail-title">
+          <span class="kg-detail-dot" :style="{ background: CAT_COLORS[selectedNode.cat] }" />{{ selectedNode.title }}
+        </h2>
         <p class="kg-detail-cat">{{ catLabel(selectedNode.cat) }}</p>
         <div v-if="selectedNode.tags.length" class="kg-detail-tags">
           <span v-for="t in selectedNode.tags" :key="t" class="kg-detail-tag">{{ t }}</span>
@@ -175,110 +378,129 @@ const viewBox = computed(() => {
 </template>
 
 <style scoped>
-.kg-view {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-}
-/* 统一房间壳层接入：保持「定高链」——.kg-view 高 100%，
-   .room-layout / .room-layout__body 必须可收缩（flex:1 1 0 + min-height:0），
-   否则内容驱动增高、svg 画布（flex:1）拿不到剩余空间。
-   特异性：.kg-view :deep(x) = (0,3,0) 稳赢 RoomLayout scoped (0,2,0) */
+.kg-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+/* 定高链：RoomLayout/body 必须可收缩，svg 画布才能拿到剩余空间 */
 .kg-view :deep(.room-layout),
-.kg-view :deep(.room-layout__body) {
-  flex: 1 1 0;
-  min-height: 0;
-}
-/* 页头操作钮（现居 RoomHeader #actions 位，保留原玻璃质感） */
+.kg-view :deep(.room-layout__body) { flex: 1 1 0; min-height: 0; }
+/* 内嵌模式：父级 .kt-embedded-panel 是内容驱动高度（min-height:320px），
+   没有定高基准 ⇒ height:100% 失效、svg 会溢出卡片外。改为显式定高 + 固定画布高度。 */
+.kg-view.kg-embedded { height: auto; min-height: 0; }
+.kg-view.kg-embedded :deep(.room-layout),
+.kg-view.kg-embedded :deep(.room-layout__body) { flex: none; }
+.kg-view.kg-embedded .kg-canvas { flex: none; height: clamp(320px, 46vh, 520px); }
 .kg-btn {
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.18));
   background: var(--glass-fill, var(--hf-overlay-white-4));
-  color: var(--text, #e8e3da);
-  border-radius: var(--hf-r-sm);
-  padding: var(--hf-s-xs) var(--hf-s-md);
-  font-size: var(--hf-f-xs);
-  cursor: pointer;
+  color: var(--text, #e8e3da); border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer;
 }
-.kg-btn:hover {
-  background: var(--glass-fill-hover, var(--hf-overlay-white-8));
+.kg-btn:hover { background: var(--glass-fill-hover, var(--hf-overlay-white-8)); }
+.kg-meta { margin: 0; opacity: 0.6; font-size: var(--hf-f-xs); }
+
+/* ---- 工具栏：布局 / 搜索 ---- */
+.kg-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
+.kg-layouts { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
+.kg-layout {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.14));
+  background: var(--hf-overlay-white-2); color: var(--text-muted, var(--text, #e8e3da));
+  border-radius: var(--hf-r-sm); padding: 4px var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer;
+  transition: background var(--hf-motion-sm, 180ms) var(--hf-ease-base), color var(--hf-motion-sm, 180ms) var(--hf-ease-base);
 }
-/* 节点/关系统计（现居 RoomHeader #meta 子头位） */
-.kg-meta {
-  margin: 0;
-  opacity: 0.6;
-  font-size: var(--hf-f-xs);
+.kg-layout-icon { font-size: 1.05em; line-height: 1; }
+.kg-layout:hover { background: var(--hf-overlay-white-6); }
+.kg-layout.active {
+  color: var(--accent-text, var(--accent, #d4a574));
+  border-color: var(--accent, #d4a574);
+  background: var(--hf-overlay-accent-10, var(--hf-overlay-white-8));
+  font-weight: var(--hf-fw-semibold, 600);
 }
-/* ---- Empty（已迁共享 EmptyState，原 .kg-empty 死 CSS 删除） ---- */
+.kg-search {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: auto;
+  border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.14));
+  border-radius: var(--hf-r-sm); background: var(--hf-overlay-white-2);
+  padding: 3px var(--hf-s-sm); color: var(--text-muted, #aaa);
+}
+.kg-search input {
+  border: 0; outline: 0; background: transparent; color: var(--text, #e8e3da);
+  font-size: var(--hf-f-xs); width: 168px;
+}
+.kg-search input::placeholder { color: var(--text-muted, #888); opacity: 0.7; }
+
+/* ---- 筛选条：分类 chips + 统计 ---- */
+.kg-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
+.kg-filter-label { font-size: var(--hf-f-xs); color: var(--text-muted, #aaa); opacity: 0.8; }
+.kg-cat {
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.14));
+  background: var(--hf-overlay-white-2); color: var(--text-muted, var(--text, #e8e3da));
+  border-radius: 999px; padding: 3px var(--hf-s-sm); font-size: var(--hf-f-xs);
+}
+.kg-cat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kg-cat); flex: none; }
+.kg-cat-n { opacity: 0.55; font-variant-numeric: tabular-nums; }
+.kg-cat.active { color: var(--text, #e8e3da); border-color: var(--kg-cat); background: var(--hf-overlay-white-8); }
+.kg-clear {
+  border: 0; background: transparent; color: var(--accent-text, var(--accent, #d4a574));
+  font-size: var(--hf-f-xs); cursor: pointer; text-decoration: underline;
+}
+.kg-filter-spacer { flex: 1 1 auto; }
+.kg-stat-inline { font-size: var(--hf-f-xs); color: var(--text-muted, #aaa); opacity: 0.72; font-variant-numeric: tabular-nums; }
+
+/* ---- 画布 ---- */
 .kg-canvas {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
+  flex: 1; width: 100%; min-height: 240px; touch-action: none;
+  border-radius: var(--hf-r-md, 10px);
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--hf-overlay-white-3, rgba(255,255,255,0.03)), transparent 70%);
 }
+.kg-node { cursor: pointer; }
+.kg-edge { transition: opacity var(--hf-motion-sm, 180ms) var(--hf-ease-base); }
+.kg-edge.dim { opacity: 0.16; }
 .kg-node {
-  cursor: pointer;
-  transition: opacity calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
+  transition: transform var(--hf-motion-lg, 420ms) var(--hf-ease-base), opacity var(--hf-motion-sm, 180ms) var(--hf-ease-base);
 }
-.kg-node.active circle {
-  stroke: var(--hf-white);
-  stroke-width: 2;
-}
-.kg-node.dim {
-  opacity: 0.22;
+.kg-node.dim { opacity: 0.2; }
+.kg-node-core { stroke: rgba(var(--hf-black-rgb), 0.28); stroke-width: 1; }
+.kg-node.active .kg-node-core { stroke: var(--hf-white, #fff); stroke-width: 2; }
+.kg-node-imp { fill: none; stroke-width: 1; pointer-events: none; }
+.kg-halo {
+  fill: none; stroke-width: 1.5; stroke-dasharray: 3 4; pointer-events: none;
+  opacity: 0.75;
 }
 .kg-label {
-  font-size: var(--hf-f-xs);
-  fill: var(--text, #e8e3da);
-  paint-order: stroke;
-  stroke: rgba(var(--hf-black-rgb), 0.45);
-  stroke-width: 2.5px;
-  pointer-events: none;
+  font-size: var(--hf-f-xs); fill: var(--text, #e8e3da);
+  paint-order: stroke; stroke: rgba(var(--hf-black-rgb), 0.55); stroke-width: 2.6px;
+  pointer-events: none; user-select: none;
 }
-/* ---- 节点详情卡（选中图节点后显示在 SVG 下方） ---- */
+.kg-edge-label {
+  font-size: 9px; fill: var(--text-muted, #b9b3a8); opacity: 0.32;
+  paint-order: stroke; stroke: rgba(var(--hf-black-rgb), 0.7); stroke-width: 2.4px;
+  pointer-events: none; user-select: none;
+  transition: opacity var(--hf-motion-sm, 180ms) var(--hf-ease-base);
+}
+.kg-edge-label.is-focused { opacity: 0.95; fill: var(--accent-text, var(--accent, #d4a574)); font-weight: 600; }
+
+/* ---- 图例 ---- */
+.kg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-muted, #aaa); }
+.kg-legend-title { opacity: 0.8; }
+.kg-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.kg-legend-line { width: 14px; height: 2px; border-radius: 2px; }
+.kg-legend-sep { width: 1px; height: 12px; background: var(--hf-overlay-white-10, rgba(255,255,255,0.1)); }
+.kg-legend-hint { opacity: 0.62; }
+.kg-view-reset { margin-left: auto; border: 0; background: transparent; color: var(--accent-text, var(--accent, #d4a574)); font-size: var(--hf-f-xs); cursor: pointer; }
+
+/* ---- 详情卡 ---- */
 .kg-detail {
-  flex: 0 0 auto;
-  margin-top: var(--hf-s-lg);
-  padding: var(--hf-s-lg);
-  border-radius: var(--hf-r-lg);
-  background: var(--hf-overlay-white-2);
+  flex: 0 0 auto; margin-top: var(--hf-s-lg); padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg); background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
 }
-.kg-detail-title {
-  margin: 0 0 var(--hf-s-xs);
-  font-size: var(--hf-f-md);
-  font-weight: var(--hf-fw-semibold);
-}
-.kg-detail-cat {
-  margin: 0 0 var(--hf-s-sm);
-  font-size: var(--hf-f-xs);
-  opacity: 0.6;
-}
-.kg-detail-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--hf-s-xs);
-  margin-bottom: var(--hf-s-sm);
-}
-.kg-detail-tag {
-  padding: 2px var(--hf-s-sm);
-  border-radius: var(--hf-r-sm);
-  background: var(--hf-overlay-white-4);
-  font-size: var(--hf-f-xs);
-}
-.kg-detail-desc {
-  margin: 0 0 var(--hf-s-sm);
-  font-size: var(--hf-f-sm);
-  line-height: 1.6;
-  opacity: 0.82;
-}
-.kg-detail-neighbors {
-  margin: 0 0 var(--hf-s-sm);
-  font-size: var(--hf-f-xs);
-  opacity: 0.6;
-}
-.kg-detail-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--hf-s-sm);
-}
+.kg-detail-title { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold, 600); }
+.kg-detail-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.kg-detail-cat { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.6; }
+.kg-detail-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
+.kg-detail-tag { padding: 2px var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--hf-overlay-white-4); font-size: var(--hf-f-xs); }
+.kg-detail-desc { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); line-height: 1.6; opacity: 0.82; }
+.kg-detail-neighbors { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.6; }
+.kg-detail-actions { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
 </style>

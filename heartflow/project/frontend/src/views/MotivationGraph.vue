@@ -30,7 +30,7 @@
       <p v-if="statisticsVisible" class="mg-note">tension 为图级投影，各志向对共享同一结果；这里只呈现温和分档描述。</p>
       <p v-else class="mg-note">当前图为稀疏数据，仅保留清单与分档描述。</p>
 
-      <div v-if="valueViewData.aspirations.length === 0" class="mg-empty">暂无志向记录</div>
+      <EmptyState v-if="valueViewData.aspirations.length === 0" title="暂无志向记录" :glow="false" cta-label="" compact />
       <article v-for="aspiration in valueViewData.aspirations" :key="aspiration.id" class="mg-card">
         <div class="mg-card-head">
           <strong class="mg-card-title">{{ titleOf(aspiration.id) }}</strong>
@@ -53,7 +53,7 @@
 
     <!-- 计划视图 -->
     <section v-else-if="activeTab === 'plan'" class="mg-panel" role="tabpanel">
-      <div v-if="planViewData.chains.length === 0" class="mg-empty">暂无志向记录</div>
+      <EmptyState v-if="planViewData.chains.length === 0" title="暂无志向记录" :glow="false" cta-label="" compact />
       <article v-for="chain in planViewData.chains" :key="chain.aspirationId" class="mg-card">
         <div class="mg-card-head">
           <strong class="mg-card-title">{{ titleOf(chain.aspirationId) }}</strong>
@@ -86,7 +86,7 @@
     <!-- 成长视图 -->
     <section v-else-if="activeTab === 'growth'" class="mg-panel" role="tabpanel">
       <p v-if="!statisticsVisible" class="mg-note">当前图为稀疏数据，分档与数值已隐藏，仅留节点清单。</p>
-      <div v-if="growthViewData.metrics.length === 0" class="mg-empty">暂无节点记录</div>
+      <EmptyState v-if="growthViewData.metrics.length === 0" title="暂无节点记录" :glow="false" cta-label="" compact />
       <div v-for="metric in growthViewData.metrics" :key="metric.id" class="mg-row mg-row--card">
         <span class="mg-kind">{{ metric.kind }}</span>
         <span class="mg-row-main">{{ titleOf(metric.id) }}</span>
@@ -96,7 +96,7 @@
 
     <!-- 冲突视图 -->
     <section v-else class="mg-panel" role="tabpanel">
-      <div v-if="conflictViewData.conflicts.length === 0 && conflictViewData.potentialConflicts.length === 0" class="mg-empty">暂无冲突记录</div>
+      <EmptyState v-if="conflictViewData.conflicts.length === 0 && conflictViewData.potentialConflicts.length === 0" title="暂无冲突记录" :glow="false" cta-label="" compact />
       <article v-for="conflict in conflictViewData.conflicts" :key="conflict.edge.id" class="mg-card">
         <div class="mg-card-head">
           <strong class="mg-card-title">{{ titleOf(conflict.from) }} ↔ {{ titleOf(conflict.to) }}</strong>
@@ -140,6 +140,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue'
+import EmptyState from '../components/EmptyState.vue'
 import MotivationViewPrefs from '../components/MotivationViewPrefs.vue'
 import { getGraph } from '../engine/storage/motivation-graph'
 import {
