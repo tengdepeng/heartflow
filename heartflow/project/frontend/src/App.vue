@@ -1688,6 +1688,22 @@ html.hf-garden-poster .home.orb-expanded .focus-orb {
 html.hf-garden-poster .bar-cluster {
   bottom: calc(clamp(14px, 2.4vh, 22px) + env(safe-area-inset-bottom, 0px) + 18px) !important;
 }
+/* 海报内容稀疏，不需要滚动条；安卓 WebView 右侧那条细暗线就是它。 */
+html.hf-garden-poster .main-content {
+  scrollbar-width: none;
+}
+html.hf-garden-poster .main-content::-webkit-scrollbar {
+  display: none;
+}
+/* 移动端状态栏是叠在 WebView 上的（edge-to-edge），原来 top:18~20px 的三件套
+   被时间/信号压住；整体下让到状态栏之下。桌面宽屏不受影响。 */
+@media (max-width: 639px) {
+  html.hf-garden-poster .poster-brand,
+  html.hf-garden-poster .poster-bloom-count,
+  html.hf-garden-poster .poster-stats-slot {
+    top: calc(34px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
 </style>
 
 <style scoped src="./App.css"></style>
