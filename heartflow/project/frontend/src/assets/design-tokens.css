@@ -114,6 +114,9 @@
   --hf-overlay-white-10: rgba(255, 255, 255, 0.4);
   --hf-overlay-white-11: rgba(255, 255, 255, 0.55);
   --hf-overlay-white-12: rgba(255, 255, 255, 0.7);
+  /* 14 号：体环/种子周期/健康趋势面板引用的虚线边框档，原缺号 ⇒ 补入系列。
+     浅底档见 [data-bg="light"] 段同名覆写（深墨 0.14），避免白边在浅底不可见。 */
+  --hf-overlay-white-14: rgba(255, 255, 255, 0.14);
   --hf-overlay-black-1: rgba(0, 0, 0, 0.06);
   --hf-overlay-black-2: rgba(0, 0, 0, 0.08);
   --hf-overlay-black-3: rgba(0, 0, 0, 0.12);
@@ -580,6 +583,18 @@
   --hf-text-danger: var(--danger);
   --hf-text-warning: var(--warning);
   --hf-text-info: var(--accent-blue);
+
+  /* shadcn 风格语义令牌别名（2026-12-11）：迹/印记/健康趋势等面板引用了
+     --foreground/--card 等无 fallback 的 shadcn 命名，全站零定义 ⇒ 声明静默失效、
+     深色下文字回落继承色对比度掉。这里只做语义映射，深/浅底由目标令牌自身翻转段
+     （CSS [data-bg="light"] + stores/style.ts deriveVars）负责，无需在此复制色值。 */
+  --foreground: var(--text-primary);
+  --muted-foreground: var(--text-muted);
+  --secondary-foreground: var(--text-secondary);
+  --card: var(--bg-elevated);
+  --background: var(--bg-secondary);
+  --status-danger: var(--danger);
+  --font-serif: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
 }
 
 /* ---- 中式氛围 · 调色板（超级自定义 · 多配色可切换 · 持久化）----
@@ -990,6 +1005,7 @@ button {
   --hf-overlay-white-7: rgba(31, 27, 22, 0.1);
   --hf-overlay-white-8: rgba(31, 27, 22, 0.12);
   --hf-overlay-white-9: rgba(31, 27, 22, 0.14);
+  --hf-overlay-white-14: rgba(31, 27, 22, 0.14);
 
   /* ---- 墨色通道浅底翻转（W1）----
      深底为浅色（232,221,208 等），浅底翻转为同色相深墨（62,52,40 等）：
