@@ -4979,6 +4979,12 @@
       "files": [
         "src/modules/customization/useAppearance.ts"
       ]
+    },
+    {
+      "key": "ui:soft-glass-on",
+      "files": [
+        "src/modules/customization/soft-glass.ts"
+      ]
     }
   ],
   "dynamic": [
@@ -8601,6 +8607,10 @@
     {
       "file": "src/views/WorkHub.vue",
       "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/modules/customization/soft-glass.ts",
+      "expr": "KEY"
     }
   ]
 }

@@ -14,6 +14,8 @@ import './assets/room-adaptive.css'
 import './assets/glass-fallback.css'
 // 瓦片减负：仅 .tile-lite（ui:tile-lite 开关）生效，默认关闭零影响
 import './assets/tile-lite.css'
+// 柔光玻璃：仅 html.hf-soft-glass（ui:soft-glass-on 开关）生效，默认关闭零影响
+import './assets/soft-glass.css'
 // 全局交互状态基线层（焦点环兜底 / 语义态反馈原语 / reduced-motion 守卫）；
 // 置末位以作为最终基线覆盖，样式内用 :where() 保持零特异性，不抢组件规则
 import './assets/states.css'
@@ -27,6 +29,7 @@ import { useResonance } from './resonance'
 import { setRouteSource } from './modules/advisor/featureDictionary'
 import { reloadFontLibrary } from './modules/font-library/font-library'
 import { syncRemoteFonts } from './modules/guard/useRemoteFonts'
+import { initSoftGlass } from './modules/customization/soft-glass'
 // 移动端键盘弹起监听（模块级自动挂载：visualViewport + resize → --keyboard-height CSS 变量）
 import './composables/useKeyboardInset'
 
@@ -45,6 +48,9 @@ async function bootstrap() {
 
   // 2. 初始化存储引擎（Tauri FS 或 localStorage）
   await safe('initStorage', initStorage)
+
+  // 2.0.1 柔光玻璃：默认关；开启时挂环境色采样与跟随光效监听（关闭零残留）
+  await safe('softGlass', initSoftGlass)
 
   // 2.1 注册关闭/隐藏前 flush，确保异步持久化落盘，避免数据丢失
   const flush = () => { void flushStorage() }

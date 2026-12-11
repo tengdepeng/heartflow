@@ -577,6 +577,26 @@
       </div>
       <p class="field-desc seg-desc">统管镜我对话框、状态面板、流星标签、侧边栏与悬浮浮岛的玻璃透明度（与幕僚球同源材质）；各面旧滑块降级为其叠加倍率。</p>
 
+      <!-- 柔光玻璃（超级自定义 · 默认关闭）：环境色染色 + 自适应通透度 + 跟随操作光效，关闭零监听残留 -->
+      <div
+        class="toggle-row"
+        role="switch"
+        :aria-checked="softGlassEnabled"
+        tabindex="0"
+        data-testid="settings-soft-glass-toggle"
+        @click="setSoftGlass(!softGlassEnabled)"
+        @keydown.enter="setSoftGlass(!softGlassEnabled)"
+        @keydown.space.prevent="setSoftGlass(!softGlassEnabled)"
+      >
+        <div class="toggle-info">
+          <span class="toggle-label">柔光玻璃材质</span>
+          <span class="toggle-desc">{{ softGlassEnabled ? '已开启：玻璃高光感知房间环境色，光感跟随指针' : '默认关闭：维持现状材质，不注册任何监听' }}</span>
+        </div>
+        <span class="switch" :class="{ on: softGlassEnabled }" aria-hidden="true">
+          <span class="switch-knob"></span>
+        </span>
+      </div>
+
       <!-- 玻璃材质细项（超级自定义 · 默认 = 现状硬编码，零行为变化） -->
       <div class="slider-group">
         <label class="slider-label">
@@ -1636,6 +1656,7 @@ import RoomSettingsPanel from '../components/RoomSettingsPanel.vue'
 import LanguageSettingsPanel from '../components/LanguageSettingsPanel.vue'
 import PositiveFeedbackPanel from '../components/PositiveFeedbackPanel.vue'
 import { useHomeOnboarding } from '../modules/customization/home-onboarding'
+import { useSoftGlass } from '../modules/customization/soft-glass'
 import GardenPlantPanel from '../components/GardenPlantPanel.vue'
 import FocusCelebrationPanel from '../components/FocusCelebrationPanel.vue'
 import TraceModePanel from '../components/TraceModePanel.vue'
@@ -1936,6 +1957,7 @@ const {
 
 // 首次体验引导（超级自定义 · 默认关）：toggle 写 KV 持久化，resetShown 供「重新看一次」
 const onboarding = useHomeOnboarding()
+const { softGlassEnabled, setSoftGlass } = useSoftGlass()
 const onboardingEnabled = onboarding.enabled
 
 // 背景音频互斥 + 视频预览同步（逻辑见 modules/settings/use-settings-video-preview.ts）

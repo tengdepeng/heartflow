@@ -1,0 +1,79 @@
+/* ============================================================
+   柔光玻璃（soft glass）· 超级自定义增强层（默认关 · 零行为变化）
+   ------------------------------------------------------------
+   仅在 html.hf-soft-glass 下生效：由 modules/customization/soft-glass.ts
+   的开关挂载/卸载；关闭时本文件所有规则不命中，玻璃面与现状像素一致。
+
+   三层增强（CSS 侧消费 JS 写入的变量）：
+   - 环境色：--hf-sg-tint-r/g/b 来自当前房间 --accent-rgb，给高光染色
+   - 自适应通透度：--hf-sg-sheen 由环境明度算出，控制反射强度
+   - 跟随操作：--hf-sg-px/py 是指针视口百分比，径向高光随之移动；
+               --hf-sg-pulse 在操作瞬间提亮一档
+
+   功耗纪律：只用 background（静态渐变）与 opacity，不动画 backdrop-filter、
+   不刷实底（记忆高危坑）。伪元素 pointer-events:none 不挡交互。
+   ============================================================ */
+
+html.hf-soft-glass {
+  /* 变量兜底：JS 未写/首帧前也有合理值，避免 var() 空值整层失效 */
+  --hf-sg-tint-r: 212;
+  --hf-sg-tint-g: 165;
+  --hf-sg-tint-b: 116;
+  --hf-sg-sheen: 0.45;
+  --hf-sg-px: 50%;
+  --hf-sg-py: 30%;
+  --hf-sg-pulse: 0;
+  --hf-sg-fade: 0.18s;
+}
+
+/* 面板柔光层：环境色径向高光 + 指针跟随光斑 + 操作脉冲。
+   只加在明确的玻璃面板上；.bar-cluster 的 ::after 被呼吸辉光占用，不碰。 */
+html.hf-soft-glass .ms-tooltip,
+html.hf-soft-glass .mirror-dialogue-panel,
+html.hf-soft-glass .hf-glass-clear {
+  position: relative;
+  isolation: isolate;
+}
+
+html.hf-soft-glass .ms-tooltip::after,
+html.hf-soft-glass .mirror-dialogue-panel::after,
+html.hf-soft-glass .hf-glass-clear::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  /* 三层叠加：顶部环境色反射（随 sheen 自适应） + 指针跟随柔光斑 + 脉冲提亮 */
+  background:
+    radial-gradient(
+      120% 60% at var(--hf-sg-px) 0%,
+      rgba(var(--hf-sg-tint-r), var(--hf-sg-tint-g), var(--hf-sg-tint-b), calc(var(--hf-sg-sheen) * 0.42)) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      42% 42% at var(--hf-sg-px) var(--hf-sg-py),
+      rgba(255, 255, 255, calc(0.10 + var(--hf-sg-pulse) * 0.12)) 0%,
+      transparent 72%
+    );
+  opacity: 1;
+  transition: background var(--hf-sg-fade) linear;
+}
+
+/* 面板内容抬到柔光层之上，避免文字被 screen 高光洗白（对比度保护） */
+html.hf-soft-glass .ms-tooltip > *,
+html.hf-soft-glass .mirror-dialogue-panel > *,
+html.hf-soft-glass .hf-glass-clear > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 尊重减弱动效：去过渡，光效仍静态可见（不改变功能） */
+@media (prefers-reduced-motion: reduce) {
+  html.hf-soft-glass .ms-tooltip::after,
+  html.hf-soft-glass .mirror-dialogue-panel::after,
+  html.hf-soft-glass .hf-glass-clear::after {
+    transition: none;
+  }
+}
