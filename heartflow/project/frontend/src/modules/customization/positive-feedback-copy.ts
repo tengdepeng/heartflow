@@ -33,10 +33,10 @@ export interface CompletionCopyInput {
 export function buildCompletionCopy(input: CompletionCopyInput): string {
   const n = Number.isInteger(input?.completions) && input.completions > 0 ? input.completions : 1
   const action = clean(input?.action, 40)
-  const reward = clean(input?.reward, 60)
+  // 留存方案 R3：reward 字段保留以兼容调用方，但不再生成兑现文案
+  // （有形奖励会侵蚀内在动机，Deci 1999）；只输出次数与用户自定动作的纯事实摘要。
   const parts: string[] = []
   if (action && isFactOnlyCopy(action)) parts.push(`已完成第 ${n} 次「${action}」`)
-  if (reward && isFactOnlyCopy(reward)) parts.push(`记得兑现：${reward}`)
   const copy = parts.length ? parts.join(' · ') : `已完成第 ${n} 次`
   return isFactOnlyCopy(copy) ? copy : `已完成第 ${n} 次`
 }

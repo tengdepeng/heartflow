@@ -12,6 +12,8 @@ interface Props {
   glow?: boolean
   /** 主行动按钮禁用态（默认 false，对既有调用零行为变更） */
   ctaDisabled?: boolean
+  /** 紧凑变体：用于 tab 内小区域空态，去视觉锚点/光晕（默认 false，零行为变更） */
+  compact?: boolean
 }
 const props = withDefaults(defineProps<Props>(), {
   icon: '✿',
@@ -20,6 +22,7 @@ const props = withDefaults(defineProps<Props>(), {
   ctaLabel: '新建',
   glow: true,
   ctaDisabled: false,
+  compact: false,
 })
 const emit = defineEmits<{ (e: 'cta'): void }>()
 
@@ -31,7 +34,7 @@ function onCta() {
 </script>
 
 <template>
-  <div class="hf-empty" :class="{ 'hf-empty--flat': !glow }" data-enter>
+  <div class="hf-empty" :class="{ 'hf-empty--flat': !glow, 'hf-empty--compact': compact }" data-enter>
     <!-- 视觉锚点：双环轨道 + 图标。icon 插槽允许插画替换，未传则回落字符串 icon（向后兼容 180 处调用） -->
     <div v-if="icon || $slots.icon" class="hf-empty__visual">
       <span class="hf-empty__orbit" aria-hidden="true" />
@@ -57,7 +60,22 @@ function onCta() {
 </template>
 
 <style scoped>
+/* 紧凑变体：与小区域（tab 内空列表）对齐原有虚线框视觉，不引入大号轨道/光晕 */
+.hf-empty--compact {
+  padding: var(--spacing-md);
+  border-style: dashed;
+  border-color: rgba(var(--accent-rgb), 0.2);
+  background: none;
+}
+.hf-empty--compact .hf-empty__visual {
+  display: none;
+}
+.hf-empty--compact .hf-empty__title {
+  font-size: var(--hf-f-sm);
+  color: rgba(var(--accent-text-rgb), 0.8);
+}
 .hf-empty {
+
   display: flex;
   flex-direction: column;
   align-items: center;

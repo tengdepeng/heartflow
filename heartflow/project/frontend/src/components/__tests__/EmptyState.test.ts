@@ -26,6 +26,14 @@ describe('EmptyState · 共用空态', () => {
     expect(w.find('.hf-empty__icon').exists()).toBe(false)
   })
 
+  it('compact 变体默认关；开启后加 compact class（零行为变更）', () => {
+    const normal = mount(EmptyState, { props: { title: '空' } })
+    expect(normal.find('.hf-empty--compact').exists()).toBe(false)
+    const compact = mount(EmptyState, { props: { title: '空', compact: true, ctaLabel: '' } })
+    expect(compact.find('.hf-empty--compact').exists()).toBe(true)
+    expect(compact.find('.hf-empty__title').text()).toBe('空')
+  })
+
   it('纯说明型 glow=false：加 flat class 去轨道微光，无 CTA', () => {
     const w = mount(EmptyState, { props: { glow: false, ctaLabel: '', title: '说明' } })
     expect(w.find('.hf-empty--flat').exists()).toBe(true)

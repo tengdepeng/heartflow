@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { buildCompletionCopy, isFactOnlyCopy } from '../positive-feedback-copy'
 
 describe('positive-feedback-copy · L1', () => {
-  it('正常完成文案包含真实次数与用户自定动作/奖励', () => {
+  it('正常完成文案只含真实次数与自定动作，不再生成兑现承诺（R3）', () => {
     const copy = buildCompletionCopy({ action: '晨间整理桌面', completions: 2, reward: '泡一杯茶' })
-    expect(copy).toBe('已完成第 2 次「晨间整理桌面」 · 记得兑现：泡一杯茶')
+    expect(copy).toBe('已完成第 2 次「晨间整理桌面」')
+    expect(copy).not.toContain('记得兑现')
     expect(isFactOnlyCopy(copy)).toBe(true)
   })
 

@@ -166,8 +166,8 @@ function completeContract(c: RewardContract): void {
     celebrateTimer = null
   }, 200)
 
-  // 信息性文案：只陈述用户自己的完成次数与自定奖励；
-  // 不编造连续天数、不做社交比较、不制造「即将失去」焦虑。
+  // 信息性文案：只陈述用户自己的完成次数与自定动作；
+  // 不生成兑现承诺、不编造连续天数、不做社交比较、不制造「即将失去」焦虑。
   showToast(buildCompletionCopy({
     action: c.taskLabel,
     completions,
