@@ -2,6 +2,10 @@
 import { computed, watch } from 'vue'
 import { useConfigStore } from '../stores/config'
 import { setTtsPreferences } from '../modules/tts'
+import { useSettingsPanelFold } from '../modules/settings/use-settings-panel-fold'
+
+// 与黄历显示项面板同款收纳：默认收起、开合持久化，v-show 保住既有 DOM 契约
+const { collapsed, toggleFold } = useSettingsPanelFold('tts')
 
 const configStore = useConfigStore()
 const tts = computed(() => configStore.config.tts)
@@ -38,11 +42,21 @@ function onCfg(e: Event) {
     <div class="tts-head">
       <div>
         <h3 class="tts-title">语音合成（TTS）</h3>
-        <p class="tts-desc">字典朗读与幕僚发声共用的语音引擎。默认使用系统内置语音；可选接入本地大模型语音以获得更自然的角色化音色。</p>
+        <p class="tts-desc" v-show="!collapsed">字典朗读与幕僚发声共用的语音引擎。默认使用系统内置语音；可选接入本地大模型语音以获得更自然的角色化音色。</p>
+        <p class="tts-summary" v-show="collapsed">语音引擎设置 · 点开查看</p>
       </div>
       <span class="tts-badge">{{ breezeReady ? 'Breeze TTS 2 · 本地' : '系统语音' }}</span>
+      <button
+        class="tts-fold"
+        type="button"
+        data-test="tts-fold"
+        :aria-expanded="!collapsed"
+        aria-label="展开或收起语音合成设置"
+        @click="toggleFold"
+      >{{ collapsed ? '▸' : '▾' }}</button>
     </div>
 
+    <div v-show="!collapsed" class="tts-body">
     <label class="tts-toggle">
       <span class="tts-toggle__label">
         启用 Breeze TTS 2（本地大模型语音）
@@ -73,6 +87,7 @@ function onCfg(e: Event) {
       </label>
       <p class="tts-hint">本地运行 <code>python -m breeze_infer.api &lt;模型目录&gt; --port 7860</code> 后，字典与幕僚朗读将自动经此服务提供语音。</p>
     </div>
+    </div>
   </div>
 </template>
 
@@ -100,6 +115,25 @@ function onCfg(e: Event) {
   margin: 6px 0 0;
   font-size: 12.5px;
   line-height: 1.6;
+  color: var(--hf-text-secondary, #a8a8a8);
+}
+.tts-fold {
+  flex: none;
+  appearance: none;
+  border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--hf-radius-sm, 8px);
+  background: transparent;
+  color: var(--hf-text, #f0f0f0);
+  font-size: 15px;
+  line-height: 1;
+  min-width: 32px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.tts-fold:focus-visible { outline: 2px solid var(--hf-accent, #9cc4ff); outline-offset: 2px; }
+.tts-summary {
+  margin: 4px 0 0;
+  font-size: 12px;
   color: var(--hf-text-secondary, #a8a8a8);
 }
 .tts-badge {
@@ -130,7 +164,8 @@ function onCfg(e: Event) {
   font-size: 11.5px;
   color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 on deep -> #898989; light override below */
 }
-[data-bg="light"] .tts-desc { color: rgba(62, 52, 40, 0.9); } /* 浅灰 2.07→7.96 */
+[data-bg="light"] .tts-desc,
+[data-bg="light"] .tts-summary { color: rgba(62, 52, 40, 0.9); } /* 浅灰 2.07→7.96 */
 [data-bg="light"] .tts-badge { color: rgba(62, 52, 40, 0.9); } /* 浅蓝徽章 1.36→7.11 */
 [data-bg="light"] .tts-toggle__hint { color: rgba(62, 52, 40, 0.9); } /* 灰 3.64→7.96 */
 .tts-toggle input {

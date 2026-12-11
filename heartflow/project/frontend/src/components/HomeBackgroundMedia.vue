@@ -328,23 +328,30 @@ const snowParticles = computed(() =>
 
 /* ---- 通用资源样式 ---- */
 
+/* 背景遮罩透出度（超级自定义）：--bg-veil-transparency 0..1。
+   0（默认）= 原 filter 完全不变，零行为变化；1 = 取消压暗，壁纸原图透出（相册效果）。
+   brightness 从 0.55/0.48 线性升到 1；saturate/contrast 保留，避免原图过艳失真。 */
 .home-background-media__asset {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.02);
-  filter: saturate(0.94) brightness(0.55);
+  filter: saturate(0.94) brightness(calc(0.55 + 0.45 * var(--bg-veil-transparency, 0)));
   opacity: 0;
   animation: background-fade-in var(--hf-motion-3xl) var(--hf-ease-base) forwards;
 }
 
 .home-background-media__asset--video {
-  filter: saturate(0.96) brightness(0.48) contrast(1.04);
+  filter: saturate(0.96) brightness(calc(0.48 + 0.52 * var(--bg-veil-transparency, 0))) contrast(1.04);
 }
 
+/* 通用遮罩层：背景遮罩透出度 0（默认）= opacity 1 现状不变；
+   1 = 遮罩完全消失，壁纸原图透出。所有背景类型（preset/gradient/image/video）共用此入口。 */
 .home-background-media__veil {
   position: absolute;
   inset: 0;
+  opacity: calc(1 - var(--bg-veil-transparency, 0));
+  transition: opacity calc(var(--hf-motion-3xl) + 100ms) var(--hf-ease-base);
   background:
     radial-gradient(circle at 20% 18%, rgba(124, 108, 240, 0.16), transparent 36%),
     radial-gradient(circle at 80% 12%, rgba(54, 214, 231, 0.08), transparent 30%),

@@ -251,6 +251,29 @@
         </span>
       </div>
 
+      <!-- 背景遮罩透出度（超级自定义）：图1 样图底与图4 自定义壁纸蒙版统一为一层。
+           0 = 现状不动；100 = 遮罩全透、壁纸原图透出（像看相册）。仅自定义背景有意义。 -->
+      <div class="slider-group" style="margin-top: var(--hf-s-md)">
+        <label class="slider-label">
+          <span>背景遮罩透出度</span>
+          <span class="slider-value">{{ bgVeilTransparency }}%</span>
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          class="slider-input"
+          :value="bgVeilTransparency"
+          @input="onAlpha(setBgVeilTransparency, $event)"
+         aria-label="背景遮罩透出度"/>
+        <div class="slider-hints">
+          <span>原样遮罩</span>
+          <span>壁纸原图透出</span>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">默认 0% 与现状完全一致。调高会逐渐减弱壁纸上方的暗色遮罩与压暗，到 100% 时自定义壁纸原样透出，如同看相册；对「回到默认」的暖宣纸背景不生效。</p>
+
       <div class="bg-presets">
         <h3 class="preset-title">预设场景</h3>
         <div class="preset-grid">
@@ -1782,6 +1805,7 @@ const {
   ambientGrainAlpha,
   ambientDustAlpha,
   appBgAlpha,
+  bgVeilTransparency,
   glassClearAlpha,
   glassBlur,
   glassSaturate,
@@ -1823,6 +1847,7 @@ const {
   setAmbientGrainAlpha,
   setAmbientDustAlpha,
   setAppBgAlpha,
+  setBgVeilTransparency,
   setGlassClearAlpha,
   setGlassBlur,
   setGlassSaturate,

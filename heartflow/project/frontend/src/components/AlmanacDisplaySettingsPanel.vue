@@ -16,8 +16,11 @@ import {
   setAlmanacDisplayPref,
   type TAlmanacDisplayKey,
 } from '../modules/almanac/use-almanac-prefs'
+import { useSettingsPanelFold } from '../modules/settings/use-settings-panel-fold'
 
 const prefs = useAlmanacDisplayPrefs()
+// 收纳：默认收起、可展开、开合状态持久化；v-show 保住 6 项 DOM（既有测试契约不变）
+const { collapsed, toggleFold } = useSettingsPanelFold('almanac-display')
 
 const ITEMS: { key: TAlmanacDisplayKey; label: string; hint: string }[] = [
   { key: 'mansion', label: '值宿（二十八宿）', hint: '黄历日历中的值宿列；关闭后只隐去该列，干支/七曜等照常' },
@@ -38,12 +41,22 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
     <div class="almanac-display-head">
       <div>
         <h3 class="almanac-display-title">岁时阁 · 黄历显示项</h3>
-        <p class="almanac-display-desc">
+        <p class="almanac-display-desc" v-show="!collapsed">
           集中开关黄历各显示项，一处改动全局一致。全部默认开启，可随时关闭；关闭只是不显示，不影响任何数据与其它功能。
         </p>
+        <p class="almanac-display-summary" v-show="collapsed">6 项显示开关 · 点开查看</p>
       </div>
+      <button
+        class="almanac-display-fold"
+        type="button"
+        data-test="almanac-display-fold"
+        :aria-expanded="!collapsed"
+        aria-label="展开或收起黄历显示项"
+        @click="toggleFold"
+      >{{ collapsed ? '▸' : '▾' }}</button>
     </div>
 
+    <div v-show="!collapsed" class="almanac-display-body">
     <label v-for="it in ITEMS" :key="it.key" class="almanac-display-toggle">
       <span class="almanac-display-toggle__label">
         {{ it.label }}
@@ -60,6 +73,7 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
     <p class="almanac-display-hint">
       说明：这些项由各房间在打开时读取，因此改动会在<strong>下一次进入对应房间</strong>时生效；设置本身立即保存。
     </p>
+    </div>
   </div>
 </template>
 
@@ -83,6 +97,29 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
   font-weight: 600;
   color: var(--hf-text, #f0f0f0);
 }
+.almanac-display-fold {
+  flex: none;
+  appearance: none;
+  border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--hf-radius-sm, 8px);
+  background: transparent;
+  color: var(--hf-text, #f0f0f0);
+  font-size: 15px;
+  line-height: 1;
+  min-width: 32px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.almanac-display-fold:focus-visible { outline: 2px solid var(--hf-accent, #9cc4ff); outline-offset: 2px; }
+.almanac-display-summary {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--hf-text-secondary, #d0d0d0);
+}
+/* 展开态紧凑化：六行说明改小一号、行距收紧，减少设置页上下滑动 */
+.almanac-display-body .almanac-display-toggle { margin-top: 9px; }
+.almanac-display-body .almanac-display-toggle__hint { line-height: 1.4; }
+.almanac-display-body .almanac-display-hint { margin-top: 9px; }
 .almanac-display-desc {
   margin: 6px 0 0;
   font-size: 12.5px;
@@ -90,7 +127,8 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
   color: var(--hf-text-secondary, #d0d0d0);
 }
 [data-bg="light"] .almanac-display-desc,
-[data-bg="light"] .almanac-display-desc strong { color: rgba(62, 52, 40, 0.9); } /* 浅灰 2.07/灰 3.64→7.96 */
+[data-bg="light"] .almanac-display-desc strong,
+[data-bg="light"] .almanac-display-summary { color: rgba(62, 52, 40, 0.9); } /* 浅灰 2.07/灰 3.64→7.96 */
 .almanac-display-toggle {
   display: flex;
   justify-content: space-between;

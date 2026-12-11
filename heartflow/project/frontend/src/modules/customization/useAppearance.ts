@@ -118,6 +118,10 @@ const ambientGlowAlphaCtrl = createAlphaControl('ui:ambient-glow-alpha', '--ambi
 const ambientGrainAlphaCtrl = createAlphaControl('ui:ambient-grain-alpha', '--ambient-grain-alpha', 50)
 const ambientDustAlphaCtrl = createAlphaControl('ui:ambient-dust-alpha', '--ambient-dust-alpha', 30)
 const appBgAlphaCtrl = createAlphaControl('ui:app-bg-alpha', '--app-bg-alpha', 100)
+// 背景遮罩透出度（超级自定义 · 图1 样图底与图4 自定义壁纸蒙版统一为一层）：
+// 0 = 现状（veil 满强度 + 图片 brightness 0.55 压暗），零行为变化；
+// 100 = 遮罩完全透明，壁纸原图透出（像看相册）。writes --bg-veil-transparency 0..1。
+const bgVeilTransparencyCtrl = createAlphaControl('ui:bg-veil-transparency', '--bg-veil-transparency', 0)
 
 // ---- 琉璃通透度（净透琉璃材质主控 · 统管全部玻璃面） ----
 // 一个滑块统管：镜我对话框 / 状态面板 / 流星标签 / 侧边栏 / 悬浮浮岛。
@@ -373,6 +377,7 @@ export function useAppearance() {
     ambientGrainAlpha: ambientGrainAlphaCtrl.state,
     ambientDustAlpha: ambientDustAlphaCtrl.state,
     appBgAlpha: appBgAlphaCtrl.state,
+    bgVeilTransparency: bgVeilTransparencyCtrl.state,
     glassClearAlpha: glassClearAlphaCtrl.state,
     glassBlur: glassBlurCtrl.state,
     glassSaturate: glassSaturateCtrl.state,
@@ -429,6 +434,7 @@ export function useAppearance() {
     setAmbientGrainAlpha: ambientGrainAlphaCtrl.set,
     setAmbientDustAlpha: ambientDustAlphaCtrl.set,
     setAppBgAlpha: appBgAlphaCtrl.set,
+    setBgVeilTransparency: bgVeilTransparencyCtrl.set,
     setGlassClearAlpha: glassClearAlphaCtrl.set,
     setGlassBlur: glassBlurCtrl.set,
     setGlassSaturate: glassSaturateCtrl.set,
@@ -490,6 +496,7 @@ export function initAppearance(): void {
   ambientGrainAlphaCtrl.set(ambientGrainAlphaCtrl.state.value)
   ambientDustAlphaCtrl.set(ambientDustAlphaCtrl.state.value)
   appBgAlphaCtrl.set(appBgAlphaCtrl.state.value)
+  bgVeilTransparencyCtrl.set(bgVeilTransparencyCtrl.state.value)
   glassClearAlphaCtrl.set(glassClearAlphaCtrl.state.value)
   glassBlurCtrl.set(glassBlurCtrl.state.value)
   glassSaturateCtrl.set(glassSaturateCtrl.state.value)

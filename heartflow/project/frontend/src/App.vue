@@ -1588,6 +1588,51 @@ html.hf-garden-poster .mirror-self-wrapper.is-active {
   opacity: 1;
   filter: none;
 }
+
+/* 种子库闭环面板窄屏布局修复（滕 12-11 图2 反馈）：
+   根因在 Home.vue 的 .garden-poster :deep(.gsc) 给了 width:min(280px,34vw)，390px 屏仅 133px，
+   而 Panel 的 .gsc-grid 用 minmax(240px,1fr) ⇒ 240px 卡片从 254 溢出到 494（视口 390）104px，
+   面板顶被推到 -338 截断。Home.vue 有并发脏不碰，此处在全局层用更高特异性覆盖：
+   展开态改为贴视口底部的全宽浮层、两卡单列满宽，避免横向溢出；沉浸条移到统计卡下方避让。
+   收起态（visibility:hidden）不变，非 poster 页面零影响。 */
+@media (max-width: 639px) {
+  html.hf-garden-poster .home .gsc,
+  html.hf-garden-poster .home.orb-expanded .gsc,
+  html.hf-garden-poster .home .gsc:focus-within {
+    /* absolute 的包含块是 .home（实测高约 563px），bottom 会锚到该容器而非视口，
+       面板被推到 t48 压住统计卡/沉浸条 ⇒ 改 fixed 锚视口底部。 */
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: clamp(96px, 16vh, 140px) !important;
+    width: auto !important;
+    max-height: min(58vh, 480px) !important;
+    overflow-y: auto !important;
+    transform: none !important;
+  }
+  html.hf-garden-poster .home .gsc .gsc-grid {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+  /* 紧凑化：实测窄屏展开态 scrollHeight 478 > clientHeight 378，需滚一次才看全。
+     收紧卡片/条目内边距与行距，把整张浮层压进一屏，减少上下滑动次数。 */
+  html.hf-garden-poster .home .gsc { padding: 8px 10px !important; }
+  html.hf-garden-poster .home .gsc .gsc-card { padding: 6px 8px !important; }
+  html.hf-garden-poster .home .gsc .gsc-card-title { margin-bottom: 3px !important; }
+  html.hf-garden-poster .home .gsc .gsc-list { gap: 3px !important; }
+  html.hf-garden-poster .home .gsc .gsc-item { padding: 3px 0 !important; }
+  html.hf-garden-poster .home .gsc .gsc-note,
+  html.hf-garden-poster .home .gsc .gsc-off { margin: 4px 0 !important; }
+  /* 沉浸条从 top:14px（压住统计卡 t18-b122）下移到统计卡下方 */
+  html.hf-garden-poster .home .immersive-bar {
+    top: max(132px, calc(env(safe-area-inset-top, 0px) + 130px)) !important;
+  }
+  html.hf-garden-poster .home .immersive-bar .immersive-enter,
+  html.hf-garden-poster .home .immersive-bar .immersive-mode {
+    padding: 6px 14px !important;
+  }
+}
 </style>
 
 <style scoped src="./App.css"></style>
