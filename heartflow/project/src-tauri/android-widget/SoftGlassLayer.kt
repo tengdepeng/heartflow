@@ -28,7 +28,7 @@ import kotlin.math.max
 object SoftGlassLayer {
     /** 与 CSS soft-glass.css 一致的兜底色（暖琥珀）与 sheen 区间 */
     private val FALLBACK_TINT = intArrayOf(212, 165, 116)
-    private const val SHEEN_ALPHA_FACTOR = 0.62f
+    private const val SHEEN_ALPHA_FACTOR = 0.75f
     private const val MIN_SHEEN = 0.25f
     private const val MAX_SHEEN = 0.75f
 
@@ -66,7 +66,7 @@ object SoftGlassLayer {
         val radius = max(w, h) * 0.62f
 
         // 层1：顶缘环境色高光（radial-gradient 120% 60% at 50% 0%）
-        // 真机把系数从 0.42 提到 0.62——覆盖层是半透叠加，太淡在深底上不可见。
+        // 真机系数：0.42 → 0.62 → 0.75（按滕要求再提一档）——半透叠加太淡在深底上不可见。
         val topAlpha = (safeSheen * SHEEN_ALPHA_FACTOR * 255).toInt().coerceIn(0, 255)
         val topColors = intArrayOf(
             Color.argb(topAlpha, rgb[0], rgb[1], rgb[2]),
