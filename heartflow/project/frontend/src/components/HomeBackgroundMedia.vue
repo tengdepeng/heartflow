@@ -384,10 +384,13 @@ const snowParticles = computed(() =>
   animation: background-fade-in calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base) forwards;
 }
 
+/* 色相走 --accent-rgb：默认主题下第一层与原硬编码紫青一致，换主题时 veil 跟随
+   accent，用户调朱砂/月白渐变不再被固定紫青盖一层灰（方案坑 2）。
+   深色 linear-gradient 是文字可读对比层，保留不动；image/video veil 也不动。 */
 .home-background-media__veil--gradient {
   background:
-    radial-gradient(circle at 22% 16%, rgba(124, 108, 240, 0.14), transparent 34%),
-    radial-gradient(circle at 82% 14%, rgba(54, 214, 231, 0.07), transparent 28%),
+    radial-gradient(circle at 22% 16%, rgba(var(--accent-rgb), 0.14), transparent 34%),
+    radial-gradient(circle at 82% 14%, rgba(var(--accent-rgb), 0.07), transparent 28%),
     linear-gradient(180deg, rgba(8, 10, 18, 0.12), rgba(8, 10, 18, 0.5));
 }
 
