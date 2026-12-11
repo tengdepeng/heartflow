@@ -12,7 +12,7 @@ import {
 
 const WIDGETS_KEY = 'hf:touchpoints:widgets'
 
-function seedWidgetTheme(theme: { accent?: string; bg?: string }): void {
+function seedWidgetTheme(theme: { accent?: string; bg?: string; alpha?: number }): void {
   storage.setKV(WIDGETS_KEY, JSON.stringify([{ id: 'w1', type: 'quote', theme }]))
 }
 
@@ -84,6 +84,20 @@ describe('系统小组件配色三级级联', () => {
 
     storage.setKV(WIDGETS_KEY, '{bad json')
     expect(resolveNativeWidgetTheme().bg).toMatch(/^#[0-9a-f]{6}$/i)
+  })
+
+  it('原生卡片默认半透明，L2 显式透明与 L3 独立覆盖依次生效', () => {
+    expect(resolveNativeWidgetTheme().alpha).toBe(0.74)
+
+    seedWidgetTheme({ alpha: 0.5 })
+    expect(resolveNativeWidgetTheme().alpha).toBe(0.5)
+
+    writeNativeWidgetPatch({ alpha: 1 })
+    expect(resolveNativeWidgetTheme().alpha).toBe(1)
+
+    // 非法 alpha 不污染：回到 L2
+    storage.setKV(NATIVE_WIDGET_THEME_KEY, { alpha: -3 })
+    expect(resolveNativeWidgetTheme().alpha).toBe(0.5)
   })
 
   it('textOn 深/浅背景推导稳定', () => {

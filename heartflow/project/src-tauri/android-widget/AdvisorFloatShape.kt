@@ -102,16 +102,24 @@ object AdvisorFloatShape {
         }
     }
 
-    /** 默认立绘：从 Android assets 读前端 public/companion 打进来的 PNG；失败回落旧球 */
+    /**
+     * 默认立绘：从 Android assets 读前端 public/companion 打进来的 PNG。
+     * Tauri 把 Vite 产物放进 assets/assets/，故真实路径是 assets/assets/companion/linxiaoman.png；
+     * 保留单层路径兼容旧打包布局。两者都取不到才回落旧球。
+     */
     private fun portraitDrawable(ctx: android.content.Context?): Drawable? {
         if (ctx == null) return null
-        return try {
-            ctx.assets.open("assets/companion/linxiaoman.png").use { stream ->
-                BitmapFactory.decodeStream(stream)?.let { android.graphics.drawable.BitmapDrawable(it) }
+        // APK 内 zip 路径 assets/companion/linxiaoman.png 的 asset name 是 companion/linxiaoman.png
+        // （assets/ 是 zip 前缀，不属于 asset 路径）。三种写法都试，兼容历史打包布局。
+        for (path in arrayOf("companion/linxiaoman.png", "assets/companion/linxiaoman.png", "assets/assets/companion/linxiaoman.png")) {
+            val bmp = try {
+                ctx.assets.open(path).use { BitmapFactory.decodeStream(it) }
+            } catch (_: Exception) {
+                null
             }
-        } catch (_: Exception) {
-            null
+            if (bmp != null) return android.graphics.drawable.BitmapDrawable(bmp)
         }
+        return null
     }
 
     /** 用户导入图：dataURL 去头后 Base64 解码；失败返回 null → Service 回落旧球 */

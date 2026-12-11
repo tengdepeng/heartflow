@@ -932,6 +932,20 @@
   justify-content: flex-end;
 }
 
+/* 桌面小组件卡片透明度（L3 独立配色）：沿用 seg 行的排版，滑块占满剩余宽度 */
+.seg-range {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--accent, #d4a15a);
+}
+.seg-value {
+  flex-shrink: 0;
+  min-width: 38px;
+  text-align: right;
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+}
+
 .seg-btn {
   min-width: 44px;
   padding: var(--hf-s-sm) var(--hf-s-md);

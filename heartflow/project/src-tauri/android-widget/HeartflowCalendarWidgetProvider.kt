@@ -71,7 +71,7 @@ class HeartflowCalendarWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pi)
 
-            WidgetTheme.applyBackground(views, theme.bg)
+            WidgetTheme.applyBackground(views, theme.bg, theme.bgAlpha)
             mgr.updateAppWidget(widgetId, views)
         }
     }

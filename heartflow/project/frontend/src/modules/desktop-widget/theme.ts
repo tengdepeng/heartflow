@@ -21,6 +21,15 @@ export interface NativeWidgetThemePatch {
   bg?: string
   text?: string
   accent?: string
+  /** 卡片背景透明度 0.4..1；原生 Kotlin 合成 #AARRGGBB 后 tint 到 widget_root */
+  alpha?: number
+}
+
+/** 原生小组件默认透出桌面壁纸（历史 1.0 会把 widget_bg.xml 的 #F2 冲成全不透明） */
+const DEFAULT_ALPHA = 0.74
+
+function isAlpha(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0.4 && value <= 1
 }
 
 function isHex(value: unknown): value is string {
@@ -58,6 +67,7 @@ export function readNativeWidgetPatch(): NativeWidgetThemePatch {
     bg: isHex(p.bg) ? p.bg : undefined,
     text: isHex(p.text) ? p.text : undefined,
     accent: isHex(p.accent) ? p.accent : undefined,
+    alpha: isAlpha(p.alpha) ? p.alpha : undefined,
   }
 }
 
@@ -67,6 +77,7 @@ export function writeNativeWidgetPatch(patch: NativeWidgetThemePatch): void {
   if (isHex(patch.bg)) clean.bg = patch.bg.trim()
   if (isHex(patch.text)) clean.text = patch.text.trim()
   if (isHex(patch.accent)) clean.accent = patch.accent.trim()
+  if (isAlpha(patch.alpha)) clean.alpha = patch.alpha
   storage.setKV(NATIVE_WIDGET_THEME_KEY, clean)
 }
 
@@ -76,17 +87,20 @@ export function clearNativeWidgetPatch(): void {
 }
 
 /** L2：取第一个被用户自定义过的部件主题（accent 或 bg 非默认） */
-function widgetLevel(): { accent?: string; bg?: string } {
+function widgetLevel(): { accent?: string; bg?: string; alpha?: number } {
   try {
     const raw = storage.getKV<string>(WIDGETS_KEY, '[]')
     const list: unknown = JSON.parse(raw)
     if (!Array.isArray(list)) return {}
     for (const w of list) {
-      const t = (w as { theme?: { accent?: unknown; bg?: unknown } })?.theme
+      const t = (w as { theme?: { accent?: unknown; bg?: unknown; alpha?: unknown } })?.theme
       if (!t) continue
       const accent = isHex(t.accent) ? t.accent : undefined
       const bg = isHex(t.bg) ? t.bg : undefined
-      if (accent || bg) return { accent, bg }
+      // 内置预设默认 alpha=1，视为「没调过」；只有 <1 的显式透明才下推原生，
+      // 否则老用户升级后小组件仍会整块不透明、壁纸继续被盖（12-10 反馈）。
+      const alpha = isAlpha(t.alpha) && t.alpha < 1 ? t.alpha : undefined
+      if (accent || bg || alpha) return { accent, bg, alpha }
     }
   } catch {
     /* 脏数据忽略 */
@@ -111,5 +125,7 @@ export function resolveNativeWidgetTheme(): SystemWidgetTheme {
 
   // 正文色：独立指定优先，否则始终按最终背景推导（换背景不会留下不可读的旧文字色）
   const text = l3.text ? l3.text.trim() : textOn(bg)
-  return { bg, text, accent }
+  // 透明度：默认透出壁纸；L2 显式透明或 L3 独立设置可覆盖（L3 允许 1.0 不透明）
+  const alpha = l3.alpha ?? l2.alpha ?? DEFAULT_ALPHA
+  return { bg, text, accent, alpha }
 }

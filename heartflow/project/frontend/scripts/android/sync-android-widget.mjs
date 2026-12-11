@@ -100,6 +100,8 @@ const FLOAT_PERMISSIONS = [
   'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
 ]
 const FLOAT_SERVICE = '    <service android:name=".AdvisorFloatService" android:exported="false" android:foregroundServiceType="specialUse" />'
+// 划掉任务后的系统级重启接收器：exported=false，仅本应用 PendingIntent 可达
+const FLOAT_RESTART_RECEIVER = '    <receiver android:name=".AdvisorFloatRestartReceiver" android:exported="false" />'
 
 /**
  * 用机记录（UsageStats）：滕 2026-12-06 授权翻案早期「不采纳」哲学。
@@ -125,6 +127,14 @@ function patchFloatCapability(xml, log) {
       xml = xml.slice(0, anchor) + FLOAT_SERVICE + '\n' + xml.slice(anchor)
       added++
       log.push('AndroidManifest.xml + service AdvisorFloatService')
+    }
+  }
+  if (!xml.includes('.AdvisorFloatRestartReceiver')) {
+    const anchor = xml.lastIndexOf('</application>')
+    if (anchor >= 0) {
+      xml = xml.slice(0, anchor) + FLOAT_RESTART_RECEIVER + '\n' + xml.slice(anchor)
+      added++
+      log.push('AndroidManifest.xml + receiver AdvisorFloatRestartReceiver')
     }
   }
   for (const perm of USAGE_PERMISSIONS) {
@@ -196,6 +206,16 @@ for (const n of DRAWABLES) {
 }
 for (const n of LAYOUTS) {
   bump(copyIfChanged(path.join(SRC, `${n}_info.xml`), path.join(DEST, 'res', 'xml', `${n}_info.xml`), log))
+}
+
+// 幕僚悬浮球 portrait 形态的立绘：Tauri android build 重建 gen 时不会带前端 public
+// 里的 companion 图（只有 tauri 首次生成时拷过一次，重跑 tauri build 会丢），
+// 导致桌面球加载立绘失败回退纯色。这里把 dist/companion 的 PNG 幂等同步进 assets。
+const COMPANION_SRC = path.resolve(projectRoot, 'frontend', 'dist', 'companion')
+if (fs.existsSync(COMPANION_SRC)) {
+  for (const f of fs.readdirSync(COMPANION_SRC).filter(x => x.endsWith('.png'))) {
+    bump(copyIfChanged(path.join(COMPANION_SRC, f), path.join(DEST, 'assets', 'companion', f), log))
+  }
 }
 
 const mf = patchManifest(log)

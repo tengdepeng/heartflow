@@ -45,12 +45,33 @@ class AdvisorFloatService : Service() {
     private var formSig: String = ""
     private var hudSig: String = ""
     private var refreshing = false
+    // 桌面轻点即时反馈：先给可见回应再回 App，避免用户觉得「点了没反应」。
+    // 只影响本次轻点；2 秒状态轮询在反馈窗口内不覆盖台词，窗口结束自动恢复 HUD。
+    private var tapFeedbackUntil = 0L
+    private var tapLineIndex = 0
+    private var tapLaunchPending = false
+    private var hudHiddenForTap = false
+    private var tapBaseHeight = 0
 
-    // 划掉任务后的延迟重启钩子（onTaskRemoved / onDestroy 共用）
-    private val restartAfterTaskRemoved = Runnable {
+    /**
+     * 用系统级 AlarmManager 拉起：MIUI 划掉任务会立即冻结进程，Handler.postDelayed
+     * 及同步 startForegroundService 都会随进程死亡丢失/被后台限制拦截（真机实测）。
+     * 闹钟由 system_server 持有，进程死了仍会触发 Receiver 重建悬浮窗。
+     */
+    private fun restartFloatIfEnabled() {
+        if (!AdvisorFloatBridge.read(this) || !AdvisorFloatBridge.canDrawOverlay(this)) return
         runCatching {
-            if (AdvisorFloatBridge.read(this) && AdvisorFloatBridge.canDrawOverlay(this)) {
-                AdvisorFloatBridge.start(this)
+            val pi = PendingIntent.getBroadcast(
+                this, 4272,
+                Intent(this, AdvisorFloatRestartReceiver::class.java).setAction(AdvisorFloatRestartReceiver.ACTION),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            val am = getSystemService(ALARM_SERVICE) as android.app.AlarmManager
+            val whenMs = System.currentTimeMillis() + 1200L
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                am.setExactAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, whenMs, pi)
+            } else {
+                am.set(android.app.AlarmManager.RTC_WAKEUP, whenMs, pi)
             }
         }
     }
@@ -63,10 +84,15 @@ class AdvisorFloatService : Service() {
             val hud = AdvisorFloatBridge.hudLines(applicationContext)
             val hudSigNow = hud?.joinToString("\u0001") ?: ""
             if (hudSigNow != hudSig) {
+                // 轻点反馈窗口内不改窗口高度，避免把刚撑开的台词气泡挤掉；
+                // 反馈结束时 restoreAfterTap 会用最新 hud 重算一次。
                 hudSig = hudSigNow
-                applyHud(hud)
+                if (System.currentTimeMillis() >= tapFeedbackUntil) applyHud(hud)
             }
-            if (hud == null) statusView?.text = AdvisorFloatBridge.statusText(applicationContext)
+            // 轻点反馈窗口内保留台词，不让 2 秒轮询把「我在」冲成普通状态字
+            if (hud == null && System.currentTimeMillis() >= tapFeedbackUntil) {
+                statusView?.text = AdvisorFloatBridge.statusText(applicationContext)
+            }
             // 用户在 App 内换形态/色调/尺寸 → 快照变化 → 桌面球热更新（保住拖拽位置）
             val sig = AdvisorFloatShape.signatureOf(applicationContext)
             if (sig != formSig) {
@@ -91,8 +117,8 @@ class AdvisorFloatService : Service() {
 
     override fun onDestroy() {
         refreshing = false
-        handler.removeCallbacks(statusTick)
-        handler.removeCallbacks(restartAfterTaskRemoved)
+        // 连轻点的延时启动/复原一并撤掉，避免服务销毁后还拉起 App
+        handler.removeCallbacksAndMessages(null)
         runCatching { orbView?.let { windowManager?.removeViewImmediate(it) } }
         orbView = null
         hudBoxView = null
@@ -109,9 +135,10 @@ class AdvisorFloatService : Service() {
      */
     override fun onTaskRemoved(rootIntent: Intent?) {
         super.onTaskRemoved(rootIntent)
-        if (!AdvisorFloatBridge.read(this) || !AdvisorFloatBridge.canDrawOverlay(this)) return
-        handler.removeCallbacks(restartAfterTaskRemoved)
-        handler.postDelayed(restartAfterTaskRemoved, RESTART_DELAY_MS)
+        // 必须同步拉起：MIUI 划掉任务会立即冻结进程，Handler.postDelayed(800ms)
+        // 的回调随进程死亡丢失，球再也起不来（真机实测）。同步 start 让系统
+        // 在当前进程死前拉起新服务进程，前台服务随之恢复、悬浮窗重建。
+        restartFloatIfEnabled()
     }
 
     private fun startAsForeground() {
@@ -234,6 +261,14 @@ class AdvisorFloatService : Service() {
             @Suppress("DEPRECATION")
             WindowManager.LayoutParams.TYPE_PHONE
         }
+        // 默认落屏幕右侧中上方；用户拖过则从 SharedPreferences 恢复上次位置。
+        // 视口取 WindowManager 真实边界，不用 resources.displayMetrics——后者在
+        // Service 的 application context 下可能滞后于屏幕方向（旋转后仍报旧宽），
+        // 会把球钳到屏外（例如竖屏 1440 却按横屏 3200 算 maxX，x=1409 只剩 31px 可见）。
+        val vp = viewportOf(wm)
+        val maxX = (vp.first - orbSize - (MARGIN_DP * density).toInt()).coerceAtLeast(0)
+        val maxY = (vp.second - (orbSize + labelSize)).coerceAtLeast(0)
+        val saved = AdvisorFloatBridge.savedPosition(ctx)
         val params = WindowManager.LayoutParams(
             orbSize,
             orbSize + labelSize,
@@ -243,14 +278,8 @@ class AdvisorFloatService : Service() {
             android.graphics.PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            // 默认落屏幕右侧中上方；用户拖过则从 SharedPreferences 恢复上次位置。
-            // 恢复值做视口钳制（旋转屏 / 分辨率变化后不至于把球丢到屏幕外）。
-            val saved = AdvisorFloatBridge.savedPosition(ctx)
-            val maxX = (resources.displayMetrics.widthPixels - orbSize - (MARGIN_DP * density).toInt())
-                .coerceAtLeast(0)
-            val maxY = (resources.displayMetrics.heightPixels - (orbSize + labelSize)).coerceAtLeast(0)
             x = (saved?.first ?: maxX).coerceIn(0, maxX)
-            y = (saved?.second ?: (resources.displayMetrics.heightPixels * 0.32f).toInt()).coerceIn(0, maxY)
+            y = (saved?.second ?: (vp.second * 0.32f).toInt()).coerceIn(0, maxY)
         }
         orbParams = params
 
@@ -273,21 +302,14 @@ class AdvisorFloatService : Service() {
                     val dx = (e.rawX - downX).toInt()
                     val dy = (e.rawY - downY).toInt()
                     if (kotlin.math.abs(dx) + kotlin.math.abs(dy) > TOUCH_SLOP) moved = true
-                    params.x = startX + dx
-                    params.y = startY + dy
+                    // 拖到真实视口内，避免再次把球拖出屏幕
+                    params.x = (startX + dx).coerceIn(0, maxX)
+                    params.y = (startY + dy).coerceIn(0, maxY)
                     runCatching { wm.updateViewLayout(v, params) }
                     true
                 }
                 MotionEvent.ACTION_UP -> {
-                    if (!moved) {
-                        val launch = packageManager.getLaunchIntentForPackage(packageName)
-                        if (launch != null) {
-                            launch.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                            startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                        }
-                    } else {
-                        savePosition(params.x, params.y)
-                    }
+                    if (!moved) onTap() else savePosition(params.x, params.y)
                     v.performClick()
                     true
                 }
@@ -305,6 +327,103 @@ class AdvisorFloatService : Service() {
             applyHud(hud)
             refreshing = true
             handler.post(statusTick)
+        }
+    }
+
+    /**
+     * 桌面轻点：借鉴市面陪伴角色的「常驻态 → 一次性反应 → 回到原态」，
+     * 先给 620ms 可见反馈（立绘回弹 + 短句台词），再回 App。
+     * 原实现直接 startActivity，桌面看不到任何即时变化 ⇒ 用户以为点了没反应。
+     * 拖动不上报轻点；连点只排一次启动，避免多实例与重复反馈。
+     */
+    private fun onTap() {
+        if (tapLaunchPending) return
+        tapLaunchPending = true
+        val glyph = glyphView
+        glyph?.animate()?.cancel()
+        glyph?.animate()
+            ?.scaleX(0.9f)?.scaleY(0.9f)
+            ?.setDuration(90)
+            ?.withEndAction {
+                glyph.animate().scaleX(1f).scaleY(1f).setDuration(180).start()
+            }?.start()
+
+        val line = TAP_LINES[tapLineIndex % TAP_LINES.size]
+        tapLineIndex++
+        tapFeedbackUntil = System.currentTimeMillis() + TAP_FEEDBACK_MS
+        val hudOn = !AdvisorFloatBridge.hudLines(applicationContext).isNullOrEmpty()
+        hudHiddenForTap = hudOn
+        val density = resources.displayMetrics.density
+        // 原窗口高度 = 立绘 + 16dp 单行，root 上下各 8dp padding 已吃满；
+        // 台词气泡必须额外撑高，否则被裁在窗口外。反馈结束原样收回。
+        (orbView as? LinearLayout)?.let { root ->
+            orbParams?.let { params ->
+                tapBaseHeight = params.height
+                params.height = tapBaseHeight + (30f * density).toInt()
+                runCatching { windowManager?.updateViewLayout(root, params) }
+            }
+        }
+        statusView?.apply {
+            text = line
+            textSize = 11f
+            setTextColor(Color.WHITE)
+            background = tapBubble(density)
+            setPadding(
+                (7f * density).toInt(), (3f * density).toInt(),
+                (7f * density).toInt(), (3f * density).toInt(),
+            )
+            visibility = View.VISIBLE
+        }
+        if (hudOn) hudBoxView?.visibility = View.GONE
+
+        handler.postDelayed({
+            val launch = packageManager.getLaunchIntentForPackage(packageName)
+            if (launch != null) {
+                launch.addFlags(
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_NEW_TASK,
+                )
+                startActivity(launch)
+            }
+        }, TAP_LAUNCH_DELAY_MS)
+
+        handler.postDelayed({ restoreAfterTap() }, TAP_FEEDBACK_MS)
+    }
+
+    /** 轻点台词底衬：深墨半透明圆角，白字压在浅壁纸上也看得见。 */
+    private fun tapBubble(density: Float): GradientDrawable = GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = 10f * density
+        setColor(Color.argb(218, 20, 26, 44))
+        setStroke(1, Color.argb(120, 150, 175, 215))
+    }
+
+    /** 反馈窗口结束：HUD 开则恢复三行，否则恢复普通状态字；窗口高度原样收回。 */
+    private fun restoreAfterTap() {
+        tapFeedbackUntil = 0L
+        tapLaunchPending = false
+        statusView?.apply {
+            background = null
+            textSize = STATUS_SP
+            setTextColor(Color.WHITE)
+            setPadding(0, 0, 0, 0)
+        }
+        (orbView as? LinearLayout)?.let { root ->
+            orbParams?.let { params ->
+                if (tapBaseHeight > 0) {
+                    params.height = tapBaseHeight
+                    tapBaseHeight = 0
+                    runCatching { windowManager?.updateViewLayout(root, params) }
+                }
+            }
+        }
+        if (hudHiddenForTap) {
+            hudHiddenForTap = false
+            hudSig = ""
+            applyHud(AdvisorFloatBridge.hudLines(applicationContext))
+        } else {
+            statusView?.text = AdvisorFloatBridge.statusText(applicationContext)
         }
     }
 
@@ -378,6 +497,27 @@ class AdvisorFloatService : Service() {
         }
     }
 
+    /**
+     * 物理屏幕视口（宽,高）。必须用 Display.getRealSize 而非 resources.displayMetrics /
+     * currentWindowMetrics：后者反映「应用配置方向」，MIUI 上 Activity 锁横屏时返回
+     * 3200x1440，而悬浮窗 overlay 坐标系是物理竖屏 1440x3200，按横屏算 maxX 会把球
+     * 钳到屏外（x=1409 只剩 31px）。getRealSize 拿物理像素，不受应用方向影响。
+     */
+    private fun viewportOf(wm: WindowManager): Pair<Int, Int> {
+        @Suppress("DEPRECATION")
+        val p = android.graphics.Point()
+        @Suppress("DEPRECATION")
+        wm.defaultDisplay.getRealSize(p)
+        if (p.x > 0 && p.y > 0) return p.x to p.y
+        // 极端兜底：getRealSize 取不到时退回 currentWindowMetrics / displayMetrics
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val b = wm.currentWindowMetrics.bounds
+            return b.width() to b.height()
+        }
+        @Suppress("DEPRECATION")
+        return resources.displayMetrics.widthPixels to resources.displayMetrics.heightPixels
+    }
+
     private fun savePosition(x: Int, y: Int) {
         getSharedPreferences(AdvisorFloatBridge.PREFS_NAME, Context.MODE_PRIVATE)
             .edit().putInt(AdvisorFloatBridge.KEY_X, x).putInt(AdvisorFloatBridge.KEY_Y, y).apply()
@@ -386,7 +526,6 @@ class AdvisorFloatService : Service() {
     companion object {
         private const val FOREGROUND_ID = 4271
         private const val STATUS_REFRESH_MS = 2000L
-        private const val RESTART_DELAY_MS = 800L
         private const val ORB_DP = 68f
         private const val LABEL_DP = 16f
         private const val PAD_DP = 8f
@@ -394,6 +533,10 @@ class AdvisorFloatService : Service() {
         private const val GLYPH_SP = 22f
         private const val STATUS_SP = 9f
         private const val TOUCH_SLOP = 12
+        // 桌面轻点反馈：先可见回应，再回 App。台词只说「我在 / 这就回」，不催不依赖。
+        private const val TAP_LAUNCH_DELAY_MS = 360L
+        private const val TAP_FEEDBACK_MS = 620L
+        private val TAP_LINES = arrayOf("我在", "收到", "回来啦")
         // 常驻状态条：三行、每行 12dp 高（比旧单行 LABEL_DP 略宽以容下 emoji）
         private const val HUD_LINE_COUNT = 3
         private const val HUD_LABEL_DP = 12f

@@ -1438,6 +1438,21 @@
               ><span class="native-swatch" :style="{ background: a.value }"></span>{{ a.label }}</button>
             </div>
           </div>
+          <div class="seg-row">
+            <span class="seg-label">卡片透明</span>
+            <input
+              class="seg-range"
+              type="range"
+              min="0.4"
+              max="1"
+              step="0.02"
+              :value="nativeWidgetPatch.alpha ?? 0.74"
+              aria-label="桌面小组件卡片不透明度"
+              @input="onNativeWidgetAlpha"
+            />
+            <span class="seg-value">{{ Math.round((nativeWidgetPatch.alpha ?? 0.74) * 100) }}%</span>
+          </div>
+          <p class="sub-desc">默认 74%：让自定义壁纸透出，又保住文字对比度；拉到 100% 即恢复实底。</p>
           <button class="bg-btn" type="button" @click="resetNativeWidgetTheme">重置为跟随主题</button>
         </div>
       </div>
@@ -1519,6 +1534,44 @@
           <PositiveFeedbackPanel v-if="positiveFeedbackEnabled" />
         </div>
       </div>
+
+      <!-- 首次体验引导（超级自定义 · 默认关闭）：开启后首次进首页弹一次，可跳过/可勾选增强；跳过不开任何东西 -->
+      <div class="sub-group" :class="{ 'is-collapsed': !openSections.onboarding }" :data-section="'onboarding'">
+        <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('onboarding')" @keydown.enter="toggleSection('onboarding')" @keydown.space.prevent="toggleSection('onboarding')">
+          <span class="sub-group__chevron">{{ openSections.onboarding ? '▾' : '▸' }}</span>
+          <div class="sub-group__heading">
+            <h3 class="sub-title">首次引导</h3>
+            <p class="sub-desc">开启后首次进首页弹一次轻引导，可勾选想用的增强；跳过不开任何东西，只看一次不打扰。</p>
+          </div>
+        </div>
+        <div class="sub-group__body">
+          <div
+            class="toggle-row"
+            role="switch"
+            :aria-checked="onboardingEnabled"
+            tabindex="0"
+            data-testid="settings-onboarding-toggle"
+            @click="onboarding.setEnabled(!onboardingEnabled)"
+            @keydown.enter="onboarding.setEnabled(!onboardingEnabled)"
+            @keydown.space.prevent="onboarding.setEnabled(!onboardingEnabled)"
+          >
+            <div class="toggle-info">
+              <span class="toggle-label">开启首次体验引导</span>
+              <span class="toggle-desc">{{ onboardingEnabled ? '已开启：下次进首页弹一次；重新开启可再看一次' : '默认关闭：首页不弹任何引导' }}</span>
+            </div>
+            <span class="switch" :class="{ on: onboardingEnabled }" aria-hidden="true">
+              <span class="switch-knob"></span>
+            </span>
+          </div>
+          <button
+            v-if="onboardingEnabled"
+            class="btn btn--ghost"
+            type="button"
+            data-testid="settings-onboarding-reset"
+            @click="onboarding.resetShown()"
+          >重新看一次引导</button>
+        </div>
+      </div>
     </div>
     </div>
     </div>
@@ -1552,6 +1605,7 @@ export const SETTINGS_NAV_ITEMS = [
   { key: 'widget', label: '桌面小组件' },
   { key: 'cfgbackup', label: '配置备份' },
   { key: 'feedback', label: '正向反馈' },
+  { key: 'onboarding', label: '首次引导' },
 ] as const
 </script>
 
@@ -1581,6 +1635,7 @@ import AuraThemePicker from '../modules/aura/AuraThemePicker.vue'
 import RoomSettingsPanel from '../components/RoomSettingsPanel.vue'
 import LanguageSettingsPanel from '../components/LanguageSettingsPanel.vue'
 import PositiveFeedbackPanel from '../components/PositiveFeedbackPanel.vue'
+import { useHomeOnboarding } from '../modules/customization/home-onboarding'
 import GardenPlantPanel from '../components/GardenPlantPanel.vue'
 import FocusCelebrationPanel from '../components/FocusCelebrationPanel.vue'
 import TraceModePanel from '../components/TraceModePanel.vue'
@@ -1689,6 +1744,11 @@ const {
   clearPatch: clearNativeWidgetPatch,
   pushSnapshot: pushWidgetSnapshotNow,
 })
+
+function onNativeWidgetAlpha(e: Event) {
+  const v = Number((e.target as HTMLInputElement).value)
+  if (Number.isFinite(v)) setNativeWidgetTheme({ alpha: v })
+}
 
 let io: IntersectionObserver | null = null
 
@@ -1873,6 +1933,10 @@ const {
   positiveFeedbackEnabled,
   setPositiveFeedbackEnabled,
 } = appearance
+
+// 首次体验引导（超级自定义 · 默认关）：toggle 写 KV 持久化，resetShown 供「重新看一次」
+const onboarding = useHomeOnboarding()
+const onboardingEnabled = onboarding.enabled
 
 // 背景音频互斥 + 视频预览同步（逻辑见 modules/settings/use-settings-video-preview.ts）
 const {

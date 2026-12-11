@@ -104,6 +104,8 @@ export interface SystemWidgetTheme {
   text: string
   /** 强调色 #RRGGBB */
   accent: string
+  /** 卡片背景透明度 0..1；缺省 0.74，透出桌面壁纸（原生 Kotlin 侧合成 alpha） */
+  alpha?: number
 }
 
 /** 同步给 Android 系统小组件的快照结构（与各 HeartflowWidgetProvider 读取字段一一对应） */
