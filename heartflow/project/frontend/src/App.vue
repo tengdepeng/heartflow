@@ -1667,6 +1667,27 @@ html.hf-garden-poster .home.orb-expanded .focus-orb .bead-svg {
 html.hf-garden-poster .home.orb-expanded .focus-orb .bead-time {
   font-size: 13px !important;
 }
+
+/* ★ 2026-12-12 安卓真机复测：海报下方露出 200+px 深色壳层。
+   根因（360×800 移动视口 DOM 实测）：.main-content 高 680px 且带 96px padding-bottom，
+   .garden-poster 的 min-height:100% 只算内容盒 ⇒ 只填到 584px，剩余 216px 漏出
+   .app-shell 的 --bg-primary 深色。海报模式内容稀疏，不需要给固定底栏预留 padding。 */
+html.hf-garden-poster .main-content {
+  height: auto !important;
+  min-height: 100dvh !important;
+  padding-bottom: 0 !important;
+}
+html.hf-garden-poster .home.garden-poster {
+  min-height: 100dvh !important;
+}
+/* 展开态收起钮上抬，避免被 Android 三键导航栏切底；非海报页面零影响。 */
+html.hf-garden-poster .home.orb-expanded .focus-orb {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 68px) !important;
+}
+/* 同理抬升两枚悬浮岛，避免底缘压在系统导航栏上。 */
+html.hf-garden-poster .bar-cluster {
+  bottom: calc(clamp(14px, 2.4vh, 22px) + env(safe-area-inset-bottom, 0px) + 18px) !important;
+}
 </style>
 
 <style scoped src="./App.css"></style>
