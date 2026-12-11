@@ -26,6 +26,15 @@ object WidgetTheme {
         val text: Int,
         val accent: Int,
         val bgAlpha: Int = DEFAULT_BG_ALPHA,
+        /** 柔光玻璃：环境色 RGB + 自适应 sheen；null=关（缺省/旧快照零行为变化） */
+        val softGlass: SoftGlass? = null,
+    )
+
+    /** 柔光玻璃配置（由前端 ui:soft-glass-on + 房间 accent 明度下发） */
+    data class SoftGlass(
+        val tint: IntArray,
+        val sheen: Float,
+        val pulse: Float = 0f,
     )
 
     /** 与改版前布局里的硬编码值一致：深蓝黑底 + 冷灰蓝正文 + 品牌琥珀 */
@@ -66,11 +75,43 @@ object WidgetTheme {
             return scaled.toInt().coerceIn(64, 255)
         }
 
+        // 柔光玻璃：缺省 / enabled=false / 脏数据 → null，覆盖层保持空（零行为变化）
+        val softGlass = try {
+            val sg = obj.optJSONObject("softGlass")
+            if (sg != null && sg.optBoolean("enabled", false)) {
+                val arr = sg.optJSONArray("tint")
+                val tint = if (arr != null && arr.length() >= 3) {
+                    IntArray(3) { i -> arr.optInt(i, 0).coerceIn(0, 255) }
+                } else intArrayOf(212, 165, 116)
+                val rawSheen = when (val s = sg.opt("sheen")) {
+                    is Number -> s.toFloat()
+                    is String -> s.toFloatOrNull() ?: 0.45f
+                    else -> 0.45f
+                }
+                val rawPulse = when (val p = sg.opt("pulse")) {
+                    is Number -> p.toFloat()
+                    is String -> p.toFloatOrNull() ?: 0f
+                    else -> 0f
+                }
+                // pulse 取「前端下发值」与「本地操作脉冲」的较大者：
+                // 桌面按钮点击经 WidgetActionReceiver.markPulse 记录，下次刷新提亮一瞬。
+                val actionPulse = WidgetActionStore.pulseLevel(context)
+                SoftGlass(
+                    tint,
+                    rawSheen.coerceIn(0.25f, 0.75f),
+                    maxOf(rawPulse.coerceIn(0f, 1f), actionPulse),
+                )
+            } else null
+        } catch (_: Exception) {
+            null
+        }
+
         return Colors(
             bg = parse("bg", DEFAULT.bg),
             text = parse("text", DEFAULT.text),
             accent = parse("accent", DEFAULT.accent),
             bgAlpha = alphaOf("alpha") ?: alphaOf("bgAlpha") ?: DEFAULT_BG_ALPHA,
+            softGlass = softGlass,
         )
     }
 
@@ -111,6 +152,8 @@ object WidgetTheme {
         for (id in accentIds) {
             try { views.setTextColor(id, colors.accent) } catch (_: Exception) {}
         }
+        // 柔光玻璃覆盖层：集中应用，9 个 Provider 无需各自改动
+        applySoftGlass(views, colors.softGlass)
     }
 
     /**
@@ -126,6 +169,25 @@ object WidgetTheme {
             views.setColorStateList(barId, "setProgressBackgroundTintList", ColorStateList.valueOf(track))
         } catch (_: Exception) {
             // 保留 layout 默认进度条色
+        }
+    }
+
+    /**
+     * 柔光玻璃覆盖层：把环境色高光图塞进 widget_glass ImageView。
+     * 前端 softGlass 缺省/关闭时清掉覆盖层（透明），与旧包体像素一致。
+     * 尺寸用固定 320×180，布局侧 scaleType=fitXY 拉伸到实际卡片——
+     * RemoteViews 拿不到 ImageView 实测宽高，固定画布 + 拉伸足够表现柔光渐变。
+     */
+    fun applySoftGlass(views: RemoteViews, glass: SoftGlass?) {
+        try {
+            if (glass == null) {
+                views.setImageViewBitmap(R.id.widget_glass, null)
+                return
+            }
+            val bmp = SoftGlassLayer.render(glass.tint, glass.sheen, glass.pulse, 320, 180)
+            views.setImageViewBitmap(R.id.widget_glass, bmp)
+        } catch (_: Exception) {
+            // 某些 ROM 反射受限：覆盖层保持空，不影响卡片主体
         }
     }
 }

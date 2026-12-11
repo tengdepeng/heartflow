@@ -24,8 +24,38 @@ object WidgetActionStore {
 
     private const val QUEUE_FILE = "widget_actions.json"
     private const val MAX_QUEUE = 50
+    /** 柔光玻璃操作脉冲：最近一次点击的时间戳（本地文件，供光效提亮一瞬） */
+    private const val PULSE_FILE = "widget_glass_pulse.txt"
 
     private fun file(context: Context) = File(context.filesDir, QUEUE_FILE)
+    private fun pulseFile(context: Context) = File(context.filesDir, PULSE_FILE)
+
+    /**
+     * 记录一次操作脉冲（点击任意 widget 按钮时调用）。
+     * 与动作队列分离，纯本地时间戳，失败静默。
+     */
+    fun markPulse(context: Context) {
+        try {
+            pulseFile(context).writeText(System.currentTimeMillis().toString())
+        } catch (_: Exception) {
+        }
+    }
+
+    /**
+     * 操作脉冲强度 0..1：点击后 1.8s 内从 1 线性衰减到 0，之后恒 0。
+     * 供柔光玻璃层在下次刷新时提亮一瞬，体现「光感跟随操作」。
+     */
+    fun pulseLevel(context: Context, durationMs: Long = 1800L): Float {
+        return try {
+            val f = pulseFile(context)
+            if (!f.exists()) return 0f
+            val ts = f.readText().trim().toLongOrNull() ?: return 0f
+            val age = System.currentTimeMillis() - ts
+            if (age < 0 || age >= durationMs) 0f else (1f - age.toFloat() / durationMs)
+        } catch (_: Exception) {
+            0f
+        }
+    }
 
     /** 入队一个动作；非法 action 直接丢弃。同一 action+arg 5 秒内去重（防连点刷屏）。 */
     fun enqueue(context: Context, action: String, arg: String = "") {

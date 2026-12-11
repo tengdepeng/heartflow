@@ -16,6 +16,8 @@ class WidgetActionReceiver : BroadcastReceiver() {
         val action = intent.getStringExtra(WidgetActionStore.EXTRA_ACTION) ?: return
         val arg = intent.getStringExtra(WidgetActionStore.EXTRA_ARG) ?: ""
         WidgetActionStore.enqueue(context, action, arg)
+        // 柔光玻璃：记录操作脉冲，本次刷新即提亮一瞬（光感跟随操作）
+        WidgetActionStore.markPulse(context)
         // 按钮点完立即刷一次 widget（前端消费后还会再刷一次，保证状态收敛）
         runCatching { WidgetBridge.refreshAll(context) }
     }
