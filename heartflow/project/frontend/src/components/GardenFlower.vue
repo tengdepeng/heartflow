@@ -32,15 +32,30 @@
           />
         </g>
 
-        <!-- form 辨识骨架：竹节/兰叶/松针/藤蔓，描边不填充；放花瓣之后保持 path[0] 仍是花瓣 -->
-        <g v-if="customMode && formSkeleton.length" class="form-skeleton" :transform="stageTransform">
+        <!-- 叶片水墨块面：低透明度填充，给线稿骨架加墨色体量（对应参考图的墨叶）。
+           放在描边骨架之前，描边压在填充上才有「墨勾轮廓」的水墨感。 -->
+        <g v-if="customMode && leafFill.length" class="leaf-fill">
+          <path
+            v-for="(s, i) in leafFill"
+            :key="`lf${i}`"
+            :d="s"
+            :fill="activeLeafColor"
+            :opacity="leafFillOpacity"
+          />
+        </g>
+
+        <!-- form 辨识骨架：竹节/兰叶/松针/藤蔓，描边不填充；放花瓣之后保持 path[0] 仍是花瓣。
+             骨架不随档位缩放——参考图（generated-images 水墨图谱）里芽档已有可辨的
+             荷/兰/竹茎叶轮廓；只有花朵随进度开合。早期版本把骨架一起缩到 0.34，
+             导致 0% 首页只剩一根线，完全看不出品种。 -->
+        <g v-if="customMode && formSkeleton.length" class="form-skeleton">
           <path
             v-for="(s, i) in formSkeleton"
             :key="`sk${i}`"
             :d="s"
             fill="none"
             :stroke="activeCoreColor"
-            stroke-width="2.4"
+            stroke-width="2.6"
             stroke-linecap="round"
             :opacity="inkOpacity"
           />
@@ -90,7 +105,7 @@ import { computed } from 'vue'
 import type { EmotionType } from '../modules/emotion/types'
 import { EMOTION_FLOWERS, INTENSITY_LEVELS, normalizeIntensity } from '../modules/emotion/types'
 import {
-  FORM_SKELETON, GARDEN_PALETTES, PLANT_VARIETIES, geometryOf, inkOpacityOf,
+  FORM_SKELETON, GARDEN_PALETTES, LEAF_FILL, PLANT_VARIETIES, geometryOf, inkOpacityOf,
   normalizePalette, normalizeVariety, petalCountOf, skeletonCountOf, stageOf,
   type TGardenPalette, type TPlantVariety,
 } from '../modules/emotion/garden-plants'
@@ -139,6 +154,8 @@ const varietyConfig = computed(() =>
 const activeColor = computed(() => customMode.value ? activePalette.value.color : config.value.color)
 const activePetalColor = computed(() => customMode.value ? activePalette.value.petalColor : config.value.petalColor)
 const activeCoreColor = computed(() => customMode.value ? activePalette.value.coreColor : coreColor.value)
+/** 叶片独立墨色通道：画风切换时叶色跟着变，但始终比花色深、不发黄 */
+const activeLeafColor = computed(() => activePalette.value.leafColor)
 const activeLabel = computed(() => varietyConfig.value?.label ?? config.value.label)
 const activePetals = computed(() =>
   customMode.value && activeVariety.value
@@ -165,6 +182,14 @@ const formSkeleton = computed(() => {
   const n = Math.min(skeletonCountOf(activeStage.value), paths.length)
   return paths.slice(0, n)
 })
+
+/** 叶片墨色块面：与骨架同形态的闭合 path，旧模式恒空，零行为变化 */
+const leafFill = computed(() => {
+  if (!customMode.value || !varietyConfig.value) return []
+  return LEAF_FILL[varietyConfig.value.form] ?? []
+})
+/** 填充比描边更淡，避免块面盖过水墨线条；随墨色浓淡一起变化 */
+const leafFillOpacity = computed(() => Number((inkOpacity.value * 0.32).toFixed(3)))
 
 function petalOpacity(i: number): number {
   const base = 0.7 + (i % 3) * 0.1
@@ -206,6 +231,10 @@ const intensityLabel = computed(
 const flowerStyle = computed(() => ({
   width: `${props.size}px`,
   height: `${props.size * 1.3}px`,
+  // SVG 跟随 size 等比放大：旧版写死 80×100，导致首页传 size=150 时
+  // 容器变大但植株本身仍是 80px 的小苗（水墨图谱里三株应是主视觉）。
+  '--gf-svg-w': `${props.size}px`,
+  '--gf-svg-h': `${Math.round(props.size * 1.3)}px`,
 }))
 
 const flowerState = computed(() => {
@@ -251,8 +280,8 @@ function petalPath(): string {
 }
 
 .flower-svg {
-  width: 80px;
-  height: 100px;
+  width: var(--gf-svg-w, 80px);
+  height: var(--gf-svg-h, 100px);
   filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
   transition: filter calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }

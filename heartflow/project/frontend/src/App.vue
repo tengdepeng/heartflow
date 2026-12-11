@@ -1633,6 +1633,27 @@ html.hf-garden-poster .mirror-self-wrapper.is-active {
     padding: 6px 14px !important;
   }
 }
+/* 种子库展开态：面板作为唯一焦点（滕 12-11 真机反馈 A+B）。
+   A=三株淡出、计时器从大玉盘缩为右下角收起钮（点击热区随 transform 同步缩小，仍能收起面板）；
+   B=面板层级抬升盖住其它浮层，收起钮层级更高保证可点。收起后全部恢复，非展开态零影响。
+   Home.vue 并发脏不碰，此处用全局层更高特异性 + !important 覆盖。 */
+html.hf-garden-poster .home.orb-expanded .fg {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html.hf-garden-poster .home .gsc {
+  z-index: calc(var(--hf-z-raised) + 3) !important;
+}
+html.hf-garden-poster .home.orb-expanded .focus-orb {
+  position: fixed !important;
+  right: calc(env(safe-area-inset-right, 0px) + 12px) !important;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+  top: auto !important;
+  left: auto !important;
+  transform: scale(0.48) !important;
+  transform-origin: bottom right !important;
+  z-index: calc(var(--hf-z-raised) + 5) !important;
+}
 </style>
 
 <style scoped src="./App.css"></style>

@@ -18,6 +18,12 @@ import {
 export const GARDEN_PLANT_CUSTOM_KEY = 'ui:focus-garden-plant-custom'
 /** 三株配置 KV：按 slot 索引 */
 export const GARDEN_PLANT_SLOTS_KEY = 'ui:focus-garden-plant-slots'
+/**
+ * 首页三株展示开关：默认开（宪法第二条内核「可自定/默认开/可关/持久化」）。
+ * 与「品种自定义」解耦：三株是首页核心视觉（对应产品库参考图），默认可见；
+ * 换品种/画风仍是默认关的弹性能力。用户可关掉展示，回到无花园的旧首页。
+ */
+export const GARDEN_SHOWCASE_KEY = 'ui:home-garden-showcase'
 
 export interface IGardenPlantSlot {
   variety: TPlantVariety
@@ -69,7 +75,27 @@ function readSlots(): Record<string, IGardenPlantSlot> {
 }
 
 const enabledState = ref<boolean>(readEnabled())
+
+/** 展示开关：默认开，fail-soft（脏数据回落 true，保证核心视觉不丢） */
+function readShowcase(): boolean {
+  try {
+    return storage.getKV<boolean>(GARDEN_SHOWCASE_KEY, true) !== false
+  } catch {
+    return true
+  }
+}
+const showcaseState = ref<boolean>(readShowcase())
 const slotsState = ref<Record<string, IGardenPlantSlot>>(readSlots())
+
+/** 首页三株展示开关：默认开、可关、持久化 */
+export function setGardenShowcase(value: boolean): void {
+  showcaseState.value = value === true
+  try {
+    storage.setKV(GARDEN_SHOWCASE_KEY, showcaseState.value)
+  } catch {
+    // fail-soft
+  }
+}
 
 function persistSlots(): void {
   try {
@@ -111,13 +137,16 @@ export function resetPlantSlots(): void {
 /** 从 KV 重读（跨视图同步用） */
 export function reloadGardenPlantCustom(): void {
   enabledState.value = readEnabled()
+  showcaseState.value = readShowcase()
   slotsState.value = readSlots()
 }
 
 export interface IGardenPlantCustomControls {
   enabled: Ref<boolean>
+  showcase: Ref<boolean>
   slots: Ref<Record<string, IGardenPlantSlot>>
   setEnabled: (value: boolean) => void
+  setShowcase: (value: boolean) => void
   setSlot: (slotId: string, patch: Partial<IGardenPlantSlot>) => void
   reset: () => void
   reload: () => void
@@ -126,8 +155,10 @@ export interface IGardenPlantCustomControls {
 export function useGardenPlantCustom(): IGardenPlantCustomControls {
   return {
     enabled: enabledState,
+    showcase: showcaseState,
     slots: slotsState,
     setEnabled: setGardenPlantCustom,
+    setShowcase: setGardenShowcase,
     setSlot: setPlantSlot,
     reset: resetPlantSlots,
     reload: reloadGardenPlantCustom,

@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import GardenFlower from '../GardenFlower.vue'
-import { FORM_SKELETON } from '../../modules/emotion/garden-plants'
+import { FORM_SKELETON, LEAF_FILL } from '../../modules/emotion/garden-plants'
 import { PLANT_VARIETIES } from '../../modules/emotion/garden-plants'
 
 describe('GardenFlower', () => {
@@ -205,11 +205,27 @@ describe('GardenFlower · 自定义品种模式（B 路线）', () => {
     const bamboo = mount(GardenFlower, { props: { type: 'calm', variety: 'bamboo', progress: 75 } })
     const lotus = mount(GardenFlower, { props: { type: 'calm', variety: 'lotus', progress: 75 } })
     expect(bamboo.find('.form-skeleton').exists()).toBe(true)
-    expect(bamboo.find('.form-skeleton path').attributes('d')).toBe(FORM_SKELETON.grass[0])
+    expect(bamboo.find('.form-skeleton path').attributes('d')).toBe(FORM_SKELETON.bamboo[0])
     expect(lotus.find('.form-skeleton path').attributes('d')).toBe(FORM_SKELETON.flower[0])
     expect(bamboo.findAll('.form-skeleton path').length).toBeGreaterThan(
       lotus.findAll('.form-skeleton path').length,
     )
+  })
+
+  it('叶片墨色块面：旧模式零渲染，自定义模式按形态填充且画风正交', () => {
+    const old = mount(GardenFlower, { props: { type: 'calm' } })
+    expect(old.find('.leaf-fill').exists()).toBe(false)
+
+    const bamboo = mount(GardenFlower, { props: { type: 'calm', variety: 'bamboo', progress: 60 } })
+    const lotus = mount(GardenFlower, { props: { type: 'calm', variety: 'lotus', progress: 60 } })
+    expect(bamboo.find('.leaf-fill path').attributes('d')).toBe(LEAF_FILL.bamboo?.[0])
+    expect(lotus.find('.leaf-fill path').attributes('d')).toBe(LEAF_FILL.flower?.[0])
+    // 填充层用画风色，换 palette 只改颜色不改 path
+    const jade = mount(GardenFlower, { props: { type: 'calm', variety: 'orchid', progress: 60, palette: 'jade' } })
+    const gold = mount(GardenFlower, { props: { type: 'calm', variety: 'orchid', progress: 60, palette: 'gold' } })
+    expect(jade.find('.leaf-fill path').attributes('fill')).toBe('#2f4038')
+    expect(gold.find('.leaf-fill path').attributes('fill')).toBe('#3d4a3c')
+    expect(jade.find('.leaf-fill path').attributes('d')).toBe(gold.find('.leaf-fill path').attributes('d'))
   })
 
   it('form 骨架数随档位递进，且 path[0] 仍是主花瓣', () => {

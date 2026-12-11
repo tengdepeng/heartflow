@@ -57,11 +57,11 @@
               <button
                 type="button"
                 class="gsc-harvest"
-                :class="{ 'gsc-harvest--ready': ready && !harvested }"
-                :disabled="!ready || harvested"
+                :class="{ 'gsc-harvest--ready': ready && !slotHarvested(row.id) }"
+                :disabled="!ready || slotHarvested(row.id)"
                 :data-testid="`gsc-harvest-${row.id}`"
                 @click="harvest(row.id)"
-              >{{ harvested ? '本轮已收获' : (ready ? '收成种子' : `还差 ${Math.max(0, 100 - progressValue)}%`) }}</button>
+              >{{ slotHarvested(row.id) ? '本轮已收获' : (ready ? '收成种子' : `还差 ${Math.max(0, 100 - progressValue)}%`) }}</button>
             </li>
           </ul>
           <p class="gsc-note">同一轮专注只可收获一次；进度回落后再开启新一轮。</p>
@@ -75,15 +75,21 @@
 import { computed, ref, watch } from 'vue'
 import {
   makeHarvestSeed,
+  markHarvested,
   MOOD_TO_VARIETY,
+  readHarvestLog,
   seedReadyAt,
+  wasHarvested,
   useGardenSeedCycle,
 } from '../modules/garden/seed-cycle'
 import { usePlaySeeds, type TimeSeed } from '../modules/play/seeds'
 import { PLANT_SLOT_IDS, useGardenPlantCustom } from '../modules/emotion/use-garden-plant-custom'
 import { PLANT_VARIETIES } from '../modules/emotion/garden-plants'
 
-const props = withDefaults(defineProps<{ progress?: number }>(), { progress: 0 })
+const props = withDefaults(defineProps<{ progress?: number; roundId?: string }>(), {
+  progress: 0,
+  roundId: '',
+})
 
 const { enabled, setEnabled } = useGardenSeedCycle()
 const playSeeds = usePlaySeeds()
@@ -95,8 +101,25 @@ const progressValue = computed(() => {
   return Number.isFinite(p) ? Math.min(100, Math.max(0, Math.round(p))) : 0
 })
 const ready = computed(() => seedReadyAt(progressValue.value))
-const harvested = ref(false)
-watch(progressValue, (v) => { if (v < 100) harvested.value = false })
+/**
+ * 轮次 id：由真实「今日完成序号」驱动（完成一次专注 → 新一轮）。
+ * 未传 roundId 时回落到纯 progress（兼容旧调用与单测）：回落轮以进度归零作为新轮边界。
+ */
+const fallbackRound = ref('round-progress')
+const currentRound = computed(() =>
+  props.roundId ? String(props.roundId) : fallbackRound.value,
+)
+watch(progressValue, (v) => {
+  if (!props.roundId && v < 100) {
+    // 进度回落 ⇒ 新一轮（仅在没有真实完成序号时使用的兜底）
+    fallbackRound.value = `round-progress-${Date.now()}`
+  }
+})
+
+// 收获记录持久化：切走路由 / 重启 App / 刷新都不丢，同一轮同槽位只收一次
+const harvestLog = ref(readHarvestLog())
+const slotHarvested = (slotId: string): boolean =>
+  wasHarvested(harvestLog.value, currentRound.value, slotId)
 
 const slotIds = PLANT_SLOT_IDS
 const slotLabels: Record<string, string> = {
@@ -116,15 +139,18 @@ const rows = computed(() => slotIds.map(id => {
 function sow(seed: TimeSeed, slotId: string): void {
   const variety = MOOD_TO_VARIETY[seed.mood]
   if (!variety || !slotIds.includes(slotId)) return
+  // 真闭环：播种即消耗这颗种子（从种子库移除），而非只改花型
   garden.setSlot(slotId, { variety })
+  playSeeds.save(seeds.value.filter(s => s.id !== seed.id))
 }
 
 function harvest(slotId: string): void {
-  if (!ready.value || harvested.value) return
+  if (!ready.value || slotHarvested(slotId)) return
   const row = rows.value.find(r => r.id === slotId)
   if (!row) return
   playSeeds.save([makeHarvestSeed(row.variety, row.varietyLabel), ...seeds.value])
-  harvested.value = true
+  // 持久化收成标记：切走 / 重启都不丢，同轮同槽位不可重复
+  harvestLog.value = markHarvested(currentRound.value, slotId)
 }
 </script>
 

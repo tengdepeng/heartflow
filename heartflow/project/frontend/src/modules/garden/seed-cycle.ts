@@ -15,6 +15,42 @@ import type { TPlantVariety } from '../emotion/garden-plants'
 
 export const GARDEN_SEED_CYCLE_KEY = 'ui:garden-seed-cycle-on'
 
+/** 收获记录 KV：记录每一轮专注（按完成序号）已收成过哪些槽位，切走/重启都不丢。
+ *  结构 { [roundId: string]: string[] }，roundId = 当日完成序号。 */
+export const GARDEN_HARVEST_LOG_KEY = 'ui:garden-harvest-log'
+
+/** 收获日志：key=轮次 id，value=已收获槽位 id 列表 */
+export type HarvestLog = Record<string, string[]>
+
+/** 读取收获日志（fail-soft：脏数据回落空） */
+export function readHarvestLog(): HarvestLog {
+  try {
+    const raw = storage.getKV<unknown>(GARDEN_HARVEST_LOG_KEY, {})
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+    const out: HarvestLog = {}
+    for (const [round, slots] of Object.entries(raw as Record<string, unknown>)) {
+      if (Array.isArray(slots)) out[round] = slots.filter((s): s is string => typeof s === 'string')
+    }
+    return out
+  } catch {
+    return {}
+  }
+}
+
+/** 某轮某槽位是否已收成过 */
+export function wasHarvested(log: HarvestLog, roundId: string, slotId: string): boolean {
+  return Array.isArray(log[roundId]) && log[roundId].includes(slotId)
+}
+
+/** 标记某轮某槽位已收成，并持久化（只增不删，保历史） */
+export function markHarvested(roundId: string, slotId: string): HarvestLog {
+  const log = readHarvestLog()
+  const slots = log[roundId] ?? []
+  if (!slots.includes(slotId)) log[roundId] = [...slots, slotId]
+  storage.setKV(GARDEN_HARVEST_LOG_KEY, log)
+  return log
+}
+
 /** 心情 → 花型（5 种心情映射到现有 12 品种，不新增品种） */
 export const MOOD_TO_VARIETY: Record<TimeSeed['mood'], TPlantVariety> = {
   happy: 'peach',

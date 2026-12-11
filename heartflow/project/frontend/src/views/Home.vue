@@ -7,6 +7,20 @@
     @pointerup="onAstrolabeLongPressEnd"
     @pointerleave="onAstrolabeLongPressCancel"
   >
+    <!-- 样图复刻·顶部三件套：品牌标识 / 莲花计数 / 真实统计卡。
+         只在 garden-poster 下渲染，关 showcase 即零 DOM；数字全部来自本地真实数据。 -->
+    <template v-if="gardenPoster">
+      <div class="poster-brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18 L8 8 L12 14 L16 6 L22 18 Z" /></svg>
+        <span>山间晨景</span>
+      </div>
+      <div class="poster-bloom-count" aria-label="今日开花进度">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 6 3 6 8 0 4-3 7-6 7s-6-3-6-7c0-5 4-5 6-8z" /><circle cx="12" cy="12" r="2.5" /></svg>
+        <span>{{ timer.todayCompletedCount }}/10</span>
+      </div>
+      <PosterStatsCard class="poster-stats-slot" :bloom-count="timer.todayCompletedCount" />
+    </template>
+
     <!-- 家 · 房间氛围层 -->
     <HomeRoomAtmosphere :room="currentRoom" :showParticles="true" />
 
@@ -221,6 +235,7 @@ import { useChromeAutoHide } from '../modules/customization/useChromeAutoHide'
 import { useAppearance } from '../modules/customization/useAppearance'
 import FocusStats from '../components/FocusStats.vue'
 import FocusGarden from '../components/FocusGarden.vue'
+import PosterStatsCard from '../components/PosterStatsCard.vue'
 import { useGardenPlantCustom } from '../modules/emotion/use-garden-plant-custom'
 import HarvestFeedback from '../components/HarvestFeedback.vue'
 import GardenSeedCyclePanel from '../components/GardenSeedCyclePanel.vue'
@@ -346,6 +361,21 @@ const { clockMode, setClockMode } = useAppearance()
    沉浸模式（全屏只留计时器）优先，避免两套构图打架。 */
 const { showcase: gardenShowcase } = useGardenPlantCustom()
 const gardenPoster = computed(() => gardenShowcase.value && !immersiveTimer.value)
+
+/* 幕僚球在 App.vue 全局挂载（与 Home 是兄弟节点，不在本组件 DOM 子树内），
+   .garden-poster 作用域选择器命中不了它。故往 <html> 挂全局 class，由 App.vue
+   全局样式消费：poster 下让顶部白玉珠静态淡隐，融进样图日出；hover/focus/拖动
+   浮现、点击对话与拖动功能全部保留。关 showcase/组件卸载即删 class，零残留。 */
+const POSTER_HTML_CLASS = 'hf-garden-poster'
+watch(
+  gardenPoster,
+  (on) => {
+    if (on) document.documentElement.classList.add(POSTER_HTML_CLASS)
+    else document.documentElement.classList.remove(POSTER_HTML_CLASS)
+  },
+  { immediate: true },
+)
+onUnmounted(() => document.documentElement.classList.remove(POSTER_HTML_CLASS))
 
 /** 样图构图：点击珠子 = 计时 toggle + 展开功能面板；默认收起，无需 hover（触屏可点）。
  *  展开态只在 garden-poster 下有意义，关 showcase 后该类不挂，零行为变化。 */
@@ -973,6 +1003,62 @@ watch(() => timer.isCompleted, (done) => {
 .garden-poster {
   background: linear-gradient(180deg, #ecdcbd 0%, #e6d4b0 42%, #dcc6a0 100%) !important;
 }
+/* 用户设了自定义壁纸（App.vue 派生 hf-custom-bg）时，样图的不透明宣纸底整块盖住
+   全局壁纸 ⇒ 透出壁纸，让「自定义背景」真正可见（滕 12-09 真机截图反馈）。
+   无壁纸时保持上面的宣纸渐变原样，零行为变化。 */
+html.hf-custom-bg .garden-poster {
+  background: transparent !important;
+}
+
+/* 样图顶部三件套：品牌标识（左上）/ 莲花计数（正中）/ 真实统计卡（右上）。
+   fixed 贴视口顶部，z-index 高于远山铺底、低于三株主体；关 showcase 零 DOM。 */
+.poster-brand {
+  position: fixed;
+  top: 20px;
+  left: 28px;
+  z-index: var(--hf-z-raised, 3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: #6b4a24;
+  text-shadow: 0 1px 0 rgba(255, 250, 235, 0.5);
+}
+.poster-brand svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #8a6636;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.poster-bloom-count {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--hf-z-raised, 3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: #6b4a24;
+}
+.poster-bloom-count svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #9a7440;
+  stroke-width: 1.2;
+}
+.poster-stats-slot {
+  position: fixed;
+  top: 18px;
+  right: 28px;
+  z-index: var(--hf-z-raised, 3);
+}
 .garden-poster .home-atmosphere,
 .garden-poster .moonlight-hills {
   opacity: 0 !important;
@@ -1002,6 +1088,13 @@ watch(() => timer.isCompleted, (done) => {
 [data-bg="light"] .garden-poster::before {
   opacity: 0.86;
   filter: saturate(0.95) brightness(1.02);
+}
+/* 有自定义壁纸时远山收敛为极淡意象，避免 74vh 水墨图盖住用户选的背景 */
+html.hf-custom-bg .garden-poster::before {
+  opacity: 0.28;
+}
+html.hf-custom-bg[data-bg="light"] .garden-poster::before {
+  opacity: 0.24;
 }
 .garden-poster .home-atmosphere,
 .garden-poster .moonlight-hills,

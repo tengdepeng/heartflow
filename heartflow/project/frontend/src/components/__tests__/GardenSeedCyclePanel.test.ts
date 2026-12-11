@@ -67,4 +67,41 @@ describe('GardenSeedCyclePanel', () => {
     expect(seeds[0].content).toContain('专注花园收获')
     expect(wrapper.find('[data-testid="gsc-harvest-novel"]').attributes('disabled')).toBeDefined()
   })
+
+  it('播种真消耗：播掉的种子从种子库移除，不再出现在列表', async () => {
+    await writeSeed(happySeed)
+    const wrapper = await mountPanel()
+    await wrapper.find('[data-testid="gsc-enable"]').trigger('click')
+    await wrapper.find('[data-testid="gsc-sow-s1-novel"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-testid="gsc-seed-s1"]').exists()).toBe(false)
+    const { storage } = await import('../../engine/storage')
+    expect(storage.getKV<TimeSeed[]>('hf:play_seeds', [])).toHaveLength(0)
+  })
+
+  it('收获持久化：同一 roundId 重新挂载仍显示已收获（切走/重启不丢）', async () => {
+    const mod = await import('../GardenSeedCyclePanel.vue')
+    const first = mount(mod.default, { props: { progress: 100, roundId: '2026-12-08-#3' } })
+    await first.find('[data-testid="gsc-enable"]').trigger('click')
+    await first.find('[data-testid="gsc-harvest-novel"]').trigger('click')
+    await first.unmount()
+
+    // 重新挂载（模拟切走路由回来 / App 重启），同一轮
+    const second = mount(mod.default, { props: { progress: 100, roundId: '2026-12-08-#3' } })
+    expect(second.find('[data-testid="gsc-harvest-novel"]').attributes('disabled')).toBeDefined()
+    expect(second.find('[data-testid="gsc-harvest-novel"]').text()).toContain('本轮已收获')
+    // 同一轮其他槽位仍可收（逐槽位独立）
+    expect(second.find('[data-testid="gsc-harvest-reading"]').attributes('disabled')).toBeUndefined()
+  })
+
+  it('完成新一轮：roundId 变化后同槽位可再次收成', async () => {
+    const mod = await import('../GardenSeedCyclePanel.vue')
+    const first = mount(mod.default, { props: { progress: 100, roundId: '2026-12-08-#3' } })
+    await first.find('[data-testid="gsc-enable"]').trigger('click')
+    await first.find('[data-testid="gsc-harvest-novel"]').trigger('click')
+    await first.unmount()
+
+    const second = mount(mod.default, { props: { progress: 100, roundId: '2026-12-08-#4' } })
+    expect(second.find('[data-testid="gsc-harvest-novel"]').attributes('disabled')).toBeUndefined()
+  })
 })

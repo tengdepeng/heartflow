@@ -20,6 +20,11 @@ describe('garden-plants 资产层', () => {
     expect(GARDEN_PALETTES.jade.color).toBe('#6e9c8e')
     expect(GARDEN_PALETTES.gold.color).toBe('#b07a3c')
     expect(GARDEN_PALETTES.moon.color).toBe('#5c84a0')
+    // 叶墨色独立通道：每包都有，且比花色深（避免水墨叶发黄）
+    for (const p of GARDEN_PALETTE_IDS) {
+      expect(GARDEN_PALETTES[p].leafColor).toBeTruthy()
+    }
+    expect(GARDEN_PALETTES.gold.leafColor).toBe('#3d4a3c')
   })
 
   it('五档映射：原图 60/40/75 反推验证', () => {
@@ -63,13 +68,14 @@ describe('garden-plants 资产层', () => {
     expect(normalizePalette(undefined)).toBe('theme')
   })
 
-  it('form 辨识骨架：四种形态都有 path，草/木/藤多于花类', () => {
-    expect(Object.keys(FORM_SKELETON).sort()).toEqual(['flower', 'grass', 'tree', 'vine'])
+  it('form 辨识骨架：五种形态都有 path，兰/竹/木/藤多于花类', () => {
+    expect(Object.keys(FORM_SKELETON).sort()).toEqual(['bamboo', 'flower', 'grass', 'tree', 'vine'])
     for (const paths of Object.values(FORM_SKELETON)) {
       expect(paths.length).toBeGreaterThan(0)
       for (const d of paths) expect(d).toMatch(/^M[0-9]/)
     }
     expect(FORM_SKELETON.grass.length).toBeGreaterThan(FORM_SKELETON.flower.length)
+    expect(FORM_SKELETON.bamboo.length).toBeGreaterThan(FORM_SKELETON.flower.length)
     expect(FORM_SKELETON.tree.length).toBeGreaterThan(FORM_SKELETON.flower.length)
     expect(FORM_SKELETON.vine.length).toBeGreaterThan(FORM_SKELETON.flower.length)
   })

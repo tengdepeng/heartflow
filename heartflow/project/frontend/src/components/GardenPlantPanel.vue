@@ -1,9 +1,31 @@
 <template>
   <div class="gpp-panel" data-test="garden-plant-panel">
+    <!-- 首页三株展示开关：默认开、可关、持久化（宪法第二条内核）。
+         与下方「品种自定义」解耦：关掉只是回到无花园的旧首页，不影响品种配置。 -->
+    <div
+      class="toggle-row"
+      role="switch"
+      :aria-checked="showcase"
+      tabindex="0"
+      data-test="garden-showcase-toggle"
+      @click="setShowcase(!showcase)"
+      @keydown.enter="setShowcase(!showcase)"
+      @keydown.space.prevent="setShowcase(!showcase)"
+    >
+      <div class="toggle-info">
+        <span class="toggle-label">首页展示三株花园</span>
+        <span class="toggle-desc">{{ showcase ? '已显示：首页计时器下方展示荷/兰/竹三株，随专注进度生长' : '已隐藏：首页回到无花园的布局，品种配置仍保留' }}</span>
+      </div>
+      <span class="switch" :class="{ on: showcase }" aria-hidden="true">
+        <span class="switch-knob"></span>
+      </span>
+    </div>
+
     <!-- 总开关：关闭时零 DOM，专注花园配置不生效（宪法第二条：默认关 = 零行为变化） -->
     <div
       class="toggle-row"
       role="switch"
+      data-test="garden-custom-toggle"
       :aria-checked="enabled"
       tabindex="0"
       @click="setEnabled(!enabled)"
@@ -143,7 +165,7 @@ import {
 } from '../modules/emotion/use-garden-plant-custom'
 import type { TPlantVariety, TGardenPalette } from '../modules/emotion/garden-plants'
 
-const { enabled, slots, setEnabled, setSlot, reset } = useGardenPlantCustom()
+const { enabled, showcase, slots, setEnabled, setShowcase, setSlot, reset } = useGardenPlantCustom()
 
 /** 三株对应原图的三项任务；演示进度沿用原图 60/40/75，不写 KV */
 const SLOT_LABELS: Record<string, string> = {

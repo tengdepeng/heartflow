@@ -5,7 +5,7 @@ import { nextTick } from 'vue'
 import FocusGarden from '../FocusGarden.vue'
 import GardenFlower from '../GardenFlower.vue'
 import {
-  resetPlantSlots, setGardenPlantCustom, setPlantSlot,
+  resetPlantSlots, setGardenPlantCustom, setGardenShowcase, setPlantSlot,
 } from '../../modules/emotion/use-garden-plant-custom'
 
 vi.mock('../../engine/storage', () => {
@@ -20,17 +20,12 @@ vi.mock('../../engine/storage', () => {
 
 describe('FocusGarden · 心流页三株', () => {
   beforeEach(() => {
+    setGardenShowcase(true)
     setGardenPlantCustom(false)
     resetPlantSlots()
   })
 
-  it('默认关闭时零 DOM（宪法第二条）', () => {
-    const wrapper = mount(FocusGarden, { props: { progress: 60 } })
-    expect(wrapper.find('[data-test="focus-garden"]').exists()).toBe(false)
-  })
-
-  it('开启后渲染三株，标签为写小说/读论文/练字', async () => {
-    setGardenPlantCustom(true)
+  it('默认可见：三株是首页核心视觉，标签为写小说/读论文/练字', async () => {
     const wrapper = mount(FocusGarden, { props: { progress: 60 } })
     await nextTick()
     expect(wrapper.find('[data-test="focus-garden"]').exists()).toBe(true)
@@ -41,19 +36,33 @@ describe('FocusGarden · 心流页三株', () => {
     expect(text).toContain('练字')
   })
 
+  it('可关：关掉展示开关后零 DOM（零强制）', async () => {
+    setGardenShowcase(false)
+    const wrapper = mount(FocusGarden, { props: { progress: 60 } })
+    await nextTick()
+    expect(wrapper.find('[data-test="focus-garden"]').exists()).toBe(false)
+  })
+
+  it('默认荷兰竹，不依赖品种自定义开关', async () => {
+    setGardenPlantCustom(false)
+    const wrapper = mount(FocusGarden, { props: { progress: 60 } })
+    await nextTick()
+    const flowers = wrapper.findAllComponents(GardenFlower)
+    expect(flowers.length).toBe(3)
+    expect(flowers.map(f => f.props('variety'))).toEqual(['lotus', 'orchid', 'bamboo'])
+  })
+
   it('三株进度接真实专注进度，五档形态同步', async () => {
-    setGardenPlantCustom(true)
     const wrapper = mount(FocusGarden, { props: { progress: 80 } })
     await nextTick()
     const flowers = wrapper.findAllComponents(GardenFlower)
     expect(flowers.length).toBe(3)
     flowers.forEach(f => expect(f.props('progress')).toBe(80))
     expect(wrapper.text()).toContain('盛放')
-    expect(wrapper.text()).toContain('80%')
+    expect(wrapper.text()).toContain('繁花渐盛')
   })
 
-  it('品种/画风/墨色来自自定义配置', async () => {
-    setGardenPlantCustom(true)
+  it('品种/画风/墨色自定义仍生效（播种或面板改过则尊重）', async () => {
     setPlantSlot('novel', { variety: 'ginkgo', palette: 'gold', inkDensity: 0.5 })
     const wrapper = mount(FocusGarden, { props: { progress: 60 } })
     await nextTick()
@@ -64,9 +73,9 @@ describe('FocusGarden · 心流页三株', () => {
   })
 
   it('非法 progress 不崩，回落 0', async () => {
-    setGardenPlantCustom(true)
     const wrapper = mount(FocusGarden, { props: { progress: Number.NaN } })
     await nextTick()
-    expect(wrapper.text()).toContain('0%')
+    expect(wrapper.text()).toContain('静待落笔')
+    expect(wrapper.findAllComponents(GardenFlower).length).toBe(3)
   })
 })
