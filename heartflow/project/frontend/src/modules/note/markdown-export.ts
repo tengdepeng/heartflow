@@ -5,6 +5,7 @@
 
 import type { Note } from '../../types'
 import { getLocalDateKey } from '../../utils/time'
+import { buildPdfBlob } from './pdf-writer'
 
 // ---- 导出类型 ----
 
@@ -183,18 +184,22 @@ export function useMarkdownExport() {
   }
 
   /**
-   * 导出单篇笔记为 PDF（通过 HTML 转换）
+   * 导出单篇笔记为 PDF（Canvas 图像页 → 标准 PDF Blob，零第三方依赖）
    */
   function exportToPDF(note: Note, options?: Partial<MarkdownExportOptions>): ExportResult {
     const opts = { ...DEFAULT_OPTIONS, ...options }
-    // PDF 导出实际返回 HTML 内容，由调用方通过浏览器打印功能转换
+    const mdResult = exportToMarkdown(note, { ...opts, format: 'markdown' })
     const htmlResult = exportToHTML(note, { ...opts, format: 'html' })
     const filename = generateFilename(note.title, 'pdf', opts.filenamePrefix)
+    // 有 Canvas（浏览器/WebView）⇒ 真 PDF Blob；无 Canvas（Node/SSR）⇒ 回落 HTML，
+    // 内容与预览仍可用，不骗成 pdf MIME。
+    const pdfBlob = buildPdfBlob(mdResult.content)
 
     return {
       ...htmlResult,
       filename,
       format: 'pdf',
+      blob: pdfBlob ?? htmlResult.blob,
     }
   }
 

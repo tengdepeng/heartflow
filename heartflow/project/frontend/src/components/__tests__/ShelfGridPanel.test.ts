@@ -62,12 +62,15 @@ describe('ShelfGridPanel 封面网格', () => {
     expect(w.emitted('toggle-private')?.[0]).toEqual(['a'])
   })
 
-  it('点击封面向上 emit open-reading', async () => {
+  it('点击封面：有正文 emit open-reading，无正文 emit compose（任意书都能读）', async () => {
     const w = mount(ShelfGridPanel, {
-      props: { books: [mkBook('a', '三体')] },
+      props: { books: [mkBook('with-content', '有正文'), mkBook('meta-only', '仅元数据')] },
     })
-    await w.find('.sgp-cover').trigger('click')
-    expect(w.emitted('open-reading')?.[0]).toEqual(['a'])
+    const covers = w.findAll('.sgp-cover')
+    await covers[0].trigger('click')
+    expect(w.emitted('open-reading')?.[0]).toEqual(['with-content'])
+    await covers[1].trigger('click')
+    expect(w.emitted('compose')?.[0]).toEqual(['meta-only'])
   })
 
   it('私密藏书默认隐藏并提示隐藏数量', () => {
@@ -94,13 +97,14 @@ describe('ShelfGridPanel 封面网格', () => {
     expect(w.find('.sgp-hidden-note').exists()).toBe(false)
   })
 
-  it('仅对存在正文的书显示「阅读」按钮', () => {
+  it('有正文显示「阅读」，无正文显示「补正文」（任意书都能读）', () => {
     const w = mount(ShelfGridPanel, {
       props: { books: [mkBook('with-content', '有正文'), mkBook('meta-only', '仅元数据')] },
     })
     const reads = w.findAll('.sgp-read')
-    expect(reads).toHaveLength(1)
+    expect(reads).toHaveLength(2)
     expect(reads[0].text()).toContain('阅读')
+    expect(reads[1].text()).toContain('补正文')
   })
 
   it('无标签书也能点＋打开输入框并回车 emit update-tags', async () => {

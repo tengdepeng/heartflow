@@ -14,11 +14,7 @@
 
     <div class="usp-body">
       <BookShelfPanel v-if="active === 'books'" @open-reading="onOpenReading" />
-      <ArticleShelfPanel v-else-if="active === 'articles' && isTauriRuntime()" />
-      <div v-else-if="active === 'articles'" class="usp-fallback">
-        <p class="usp-fallback-title">文章书架需要桌面端本地书库</p>
-        <p class="usp-fallback-hint">在 Tauri 桌面端打开阅览殿，即可使用文集、采集与拖拽排序；网页端其余书架不受影响。</p>
-      </div>
+      <ArticleShelfPanel v-else-if="active === 'articles'" />
       <div v-else-if="active === 'knowledge'" class="usp-knowledge">
         <BookshelfMode />
         <button class="usp-go" data-test="shelf-go-knowledge" @click="goKnowledge">去经略阁添书</button>
@@ -36,7 +32,6 @@ import ArticleShelfPanel from './library/ArticleShelfPanel.vue'
 import BookshelfMode from './knowledge-tower/BookshelfMode.vue'
 import LifeBookPanel from './LifeBookPanel.vue'
 import FeatureBookShelf from './FeatureBookShelf.vue'
-import { isTauriRuntime } from '../utils/platform'
 import './knowledge-tower/knowledge-shared.css'
 
 const emit = defineEmits<{ (e: 'open-reading', id: string): void }>()

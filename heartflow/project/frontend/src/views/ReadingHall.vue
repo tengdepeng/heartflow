@@ -211,6 +211,9 @@
         </div>
       </div>
 
+      <!-- 单书进度曲线：按阅读会话聚合的页数/时长趋势 + 会话清单（本地真实数据） -->
+      <ReadingProgressPanel />
+
       <!-- 记忆回廊 · 每日回顾 + 随机漫游（P2 市面对标 flomo） -->
       <RecallPanel />
     </div>
@@ -381,6 +384,7 @@ import RecallPanel from '../components/RecallPanel.vue'
 import ReadingSpeedInsightPanel from '../components/ReadingSpeedInsightPanel.vue'
 import AskBookPanel from '../components/AskBookPanel.vue'
 import FlipBookPanel from '../components/FlipBookPanel.vue'
+import ReadingProgressPanel from '../components/ReadingProgressPanel.vue'
 import ArticleShelfPanel from '../components/library/ArticleShelfPanel.vue'
 import AlchemyPanel from '../components/library/AlchemyPanel.vue'
 

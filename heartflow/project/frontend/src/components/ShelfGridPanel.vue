@@ -20,7 +20,7 @@
           class="sgp-card is-pinned"
           :class="{ 'is-private': isPrivate(b.id) }"
         >
-          <button class="sgp-cover" type="button" :title="`打开《${b.title}》`" @click="openReading(b)">
+          <button class="sgp-cover" type="button" :title="`打开《${b.title}》`" @click="openOrCompose(b)">
             <img v-if="b.cover" class="sgp-cover-img" :src="b.cover" :alt="b.title" />
             <span v-else class="sgp-cover-ph" :style="coverStyle(b.title)">{{ initials(b.title) }}</span>
             <svg class="sgp-ring" viewBox="0 0 36 36" aria-hidden="true">
@@ -83,6 +83,7 @@
               @click="emit('toggle-private', b.id)"
             >{{ isPrivate(b.id) ? '🔒' : '🔓' }}</button>
             <button v-if="hasBookContent(b.id)" class="sgp-read" type="button" @click="openReading(b)">阅读</button>
+            <button v-else class="sgp-read sgp-compose" type="button" :data-test="`compose-${b.id}`" @click="openCompose(b)">补正文</button>
           </div>
         </article>
       </div>
@@ -101,7 +102,7 @@
           class="sgp-card"
           :class="{ 'is-private': isPrivate(b.id) }"
         >
-          <button class="sgp-cover" type="button" :title="`打开《${b.title}》`" @click="openReading(b)">
+          <button class="sgp-cover" type="button" :title="`打开《${b.title}》`" @click="openOrCompose(b)">
             <img v-if="b.cover" class="sgp-cover-img" :src="b.cover" :alt="b.title" />
             <span v-else class="sgp-cover-ph" :style="coverStyle(b.title)">{{ initials(b.title) }}</span>
             <svg class="sgp-ring" viewBox="0 0 36 36" aria-hidden="true">
@@ -164,6 +165,7 @@
               @click="emit('toggle-private', b.id)"
             >{{ isPrivate(b.id) ? '🔒' : '🔓' }}</button>
             <button v-if="hasBookContent(b.id)" class="sgp-read" type="button" @click="openReading(b)">阅读</button>
+            <button v-else class="sgp-read sgp-compose" type="button" :data-test="`compose-${b.id}`" @click="openCompose(b)">补正文</button>
           </div>
         </article>
       </div>
@@ -200,6 +202,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'open-reading', id: string): void
+  (e: 'compose', id: string): void
   (e: 'toggle-pin', id: string): void
   (e: 'toggle-private', id: string): void
   (e: 'update-tags', id: string, tags: string[]): void
@@ -270,6 +273,15 @@ function initials(title: string): string {
 
 function openReading(b: Book): void {
   emit('open-reading', b.id)
+}
+
+/** 封面点击：有正文直接读，无正文进补正文（任意书都能读，不再静默失败） */
+function openOrCompose(b: Book): void {
+  if (hasBookContent(b.id)) emit('open-reading', b.id)
+  else emit('compose', b.id)
+}
+function openCompose(b: Book): void {
+  emit('compose', b.id)
 }
 </script>
 
@@ -566,6 +578,7 @@ function openReading(b: Book): void {
   filter: none;
 }
 
+.sgp-compose { border-style: dashed; }
 .sgp-read {
   margin-left: auto;
   border: 1px solid rgba(var(--accent-rgb), 0.3);

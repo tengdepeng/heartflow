@@ -77,7 +77,7 @@ const {
   doCapture,
   clipMsg,
   pasteFromClipboard,
-} = useArticleShelfCapture({ refreshCollections })
+} = useArticleShelfCapture({ refreshCollections, refreshAllArticles: loadAllArticles })
 
 const {
   searchKeyword,

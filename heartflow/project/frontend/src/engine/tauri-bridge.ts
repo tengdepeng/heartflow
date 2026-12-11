@@ -5,7 +5,7 @@
 
 // 平台抽象：复用项目统一平台检测。hasCapability('tauriApi') 在非 Tauri 环境（Web/移动端）
 // 恒为 false，用于桌面专属命令的降级（不发起 invoke，返回安全默认值或明确错误）。
-import { hasCapability, getPlatform } from '../utils/platform'
+import { hasCapability, getPlatform, isTauriRuntime } from '../utils/platform'
 
 // ---- 类型定义 ----
 
@@ -67,9 +67,16 @@ type TauriInvoke = <T>(cmd: string, args?: Record<string, unknown>) => Promise<T
 let _invokePromise: Promise<TauriInvoke | null> | null = null
 
 function getInvoke(): Promise<TauriInvoke | null> {
+  // Web / 移动端无 Tauri runtime：@tauri-apps/api/core 虽可 import，但其 invoke
+  // 内部访问 window.__TAURI_INTERNALS__.invoke 会抛「reading 'invoke'」。
+  // 用统一能力检测提前判定，避免误判为「有 invoke」而绕过本地降级分支。
+  if (!isTauriRuntime()) return Promise.resolve(null)
   if (!_invokePromise) {
     _invokePromise = import('@tauri-apps/api/core')
-      .then((mod) => mod.invoke as TauriInvoke)
+      // Web 端 @tauri-apps/api/core 已安装但无 Tauri runtime ⇒ mod.invoke 为 undefined。
+      // 必须校验函数类型，否则返回 undefined 会被当成「有 invoke」调用后抛
+      // Cannot read properties of undefined (reading 'invoke')，且绕过本地降级分支。
+      .then((mod) => (mod && typeof mod.invoke === 'function' ? (mod.invoke as TauriInvoke) : null))
       .catch(() => null)
   }
   return _invokePromise
@@ -82,6 +89,18 @@ export async function safeInvoke<T>(cmd: string, args?: Record<string, unknown>)
   try {
     const invoke = await getInvoke()
     if (!invoke) {
+      // 文章库（书架式公众号/网页链接收藏）在无 Tauri 的 Web 端走本地存储降级，
+      // 让网页端也能采集/阅读；数据仍本地私有（localStorage KV），零云端。
+      // 动态 import：避免把 local-backend 塞进首页关键包。
+      if (cmd.startsWith('cmd_lib_')) {
+        const { handleLibCommand } = await import('./library/local-backend')
+        const local = handleLibCommand(cmd, args)
+        if (local) {
+          return (local.success
+            ? { success: true, data: local.data as T }
+            : { success: false, error: local.error }) as CommandResult<T>
+        }
+      }
       return { success: false, error: 'Not running in Tauri environment' }
     }
     const data = args

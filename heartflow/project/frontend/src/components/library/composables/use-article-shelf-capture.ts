@@ -3,6 +3,8 @@ import * as api from '../../../engine/library/api'
 
 interface IArticleShelfCaptureCtx {
   refreshCollections: () => Promise<void>
+  /** 采集后同步刷新文章列表，让新收藏立即出现在书架计数/标签页（桌面端同理） */
+  refreshAllArticles?: () => Promise<void>
 }
 
 export function useArticleShelfCapture(ctx: IArticleShelfCaptureCtx) {
@@ -27,6 +29,7 @@ export function useArticleShelfCapture(ctx: IArticleShelfCaptureCtx) {
     captureUrl.value = ''
     captureMsg.value = r.data?.duplicated ? '已收藏过这篇，正文已更新' : '已存入收件箱'
     await ctx.refreshCollections()
+    if (ctx.refreshAllArticles) await ctx.refreshAllArticles()
   }
 
   // ───────────────── 剪贴板一键采集（对标浏览器扩展的本地替代） ─────────────────
