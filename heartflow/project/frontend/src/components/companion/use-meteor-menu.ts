@@ -21,21 +21,34 @@ export function useMeteorMenu(deps: IMeteorMenuDeps) {
   const meteorCenter = ref({ x: 0, y: 0 })
   let meteorDocHandler: ((e: MouseEvent) => void) | null = null
   let meteorRAF: number | null = null
+  let trackTimer: ReturnType<typeof setTimeout> | null = null
+  let resizeHandler: (() => void) | null = null
 
-  // 流星展开时持续把中心同步到珠体实时位置（覆盖 resize / 拖拽 / 0.3s 定位过渡）
+  // 渲染功耗优化：展开后仅在定位过渡窗口（CSS 0.3s + 余量）内逐帧跟随珠体，
+  // 之后停 RAF，改由 resize 事件兜底。旧实现无限 requestAnimationFrame 每帧调用
+  // getBoundingClientRect()（强制同步布局），即使珠体静止也永不停止 = 常驻功耗。
+  // 拖拽期间流星菜单已由 onDragEnd 关闭，无需跟踪；窗口尺寸变化才需重算中心。
+  const TRACK_WINDOW_MS = 380
+  function readCenter() {
+    const r = deps.orbBtn.value?.getBoundingClientRect()
+    if (!r) return
+    const nx = r.left + r.width / 2
+    const ny = r.top + r.height / 2
+    const cur = meteorCenter.value
+    // 珠体静止时不改写 ref → 不触发重渲染 → 流星空闲浮动动画不受影响
+    if (Math.abs(nx - cur.x) > 0.5 || Math.abs(ny - cur.y) > 0.5) {
+      meteorCenter.value = { x: nx, y: ny }
+    }
+  }
   function trackMeteorCenter() {
     if (!meteorOpen.value) { meteorRAF = null; return }
-    const r = deps.orbBtn.value?.getBoundingClientRect()
-    if (r) {
-      const nx = r.left + r.width / 2
-      const ny = r.top + r.height / 2
-      const cur = meteorCenter.value
-      // 珠体静止时不改写 ref → 不触发重渲染 → 流星空闲浮动动画不受影响
-      if (Math.abs(nx - cur.x) > 0.5 || Math.abs(ny - cur.y) > 0.5) {
-        meteorCenter.value = { x: nx, y: ny }
-      }
-    }
+    readCenter()
     meteorRAF = requestAnimationFrame(trackMeteorCenter)
+  }
+  function stopTracking() {
+    if (meteorRAF !== null) { cancelAnimationFrame(meteorRAF); meteorRAF = null }
+    if (trackTimer !== null) { clearTimeout(trackTimer); trackTimer = null }
+    if (resizeHandler) { window.removeEventListener('resize', resizeHandler); resizeHandler = null }
   }
 
   const meteorItems = computed<IMeteorItem[]>(() => meteorItemsOf())
@@ -47,7 +60,7 @@ export function useMeteorMenu(deps: IMeteorMenuDeps) {
   function closeMeteors() {
     meteorOpen.value = false
     firedKey.value = null
-    if (meteorRAF !== null) { cancelAnimationFrame(meteorRAF); meteorRAF = null }
+    stopTracking()
     if (meteorDocHandler) {
       document.removeEventListener('click', meteorDocHandler, false)
       meteorDocHandler = null
@@ -63,7 +76,13 @@ export function useMeteorMenu(deps: IMeteorMenuDeps) {
     deps.showInfoSheet.value = false
     deps.showDialogue.value = false
     meteorOpen.value = true
+    // 有限窗口跟踪：覆盖 0.3s 定位过渡后停 RAF；resize 时再算一次中心。
     if (meteorRAF === null) meteorRAF = requestAnimationFrame(trackMeteorCenter)
+    trackTimer = setTimeout(() => {
+      if (meteorRAF !== null) { cancelAnimationFrame(meteorRAF); meteorRAF = null }
+    }, TRACK_WINDOW_MS)
+    resizeHandler = () => { if (meteorOpen.value) readCenter() }
+    window.addEventListener('resize', resizeHandler, { passive: true })
     setTimeout(() => {
       meteorDocHandler = (e: MouseEvent) => {
         const t = e.target as HTMLElement | null
@@ -102,7 +121,7 @@ export function useMeteorMenu(deps: IMeteorMenuDeps) {
 
   function dispose() {
     if (meteorDocHandler) document.removeEventListener('click', meteorDocHandler, false)
-    if (meteorRAF !== null) cancelAnimationFrame(meteorRAF)
+    stopTracking()
   }
 
   return {
