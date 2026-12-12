@@ -116,6 +116,15 @@ describe('queryKnowledgeNodes', () => {
     expect(queryKnowledgeNodes(NODES, { dueTo: '2026-12-19' }).map((n) => n.id)).toEqual([])
     expect(queryKnowledgeNodes(NODES, { dueFrom: '2026-12-01' }).map((n) => n.id)).toEqual(['n1'])
   })
+
+  it('due 带时间时按日历日比较，同日上界仍命中（不被字符串比较误排除）', () => {
+    const withTime: KnowledgeNode[] = [
+      node({ id: 'n4', title: '带时间截止', due: '2026-12-20T23:30:00' }),
+    ]
+    expect(queryKnowledgeNodes(withTime, { dueTo: '2026-12-20' }).map((n) => n.id)).toEqual(['n4'])
+    expect(queryKnowledgeNodes(withTime, { dueFrom: '2026-12-20' }).map((n) => n.id)).toEqual(['n4'])
+    expect(queryKnowledgeNodes(withTime, { dueTo: '2026-12-19' }).map((n) => n.id)).toEqual([])
+  })
 })
 
 describe('四视图投影', () => {

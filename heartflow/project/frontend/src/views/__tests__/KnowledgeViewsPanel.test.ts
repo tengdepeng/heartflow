@@ -13,21 +13,22 @@ vi.mock('../../components/RoomLayout.vue', () => ({
   },
 }))
 
-const MOCK_NODES = [
+// 真源 KNode（links 即标签），带扩展字段；组件应经统一适配器读取。
+const MOCK_KNODES = [
   {
     id: 'n1', title: '费曼技巧', desc: '以教促学', cat: 'rule',
-    tags: ['学习', '认知'], priority: 'high', due: '2026-12-20', roomId: 'study',
+    links: ['学习', '认知'], priority: 'high', due: '2026-12-20', roomId: 'study',
     createdAt: '2026-12-01T10:00:00Z', updatedAt: '2026-12-05T10:00:00Z',
   },
   {
     id: 'n2', title: '沉默的默认值', desc: '克制即设计', cat: 'insight',
-    tags: ['设计'], priority: 'normal', roomId: 'knowledge',
+    links: ['设计'], priority: 'normal', roomId: 'knowledge',
     createdAt: '2026-12-03T10:00:00Z', updatedAt: '2026-12-06T10:00:00Z',
   },
 ]
 
-vi.mock('../../modules/knowledge/knowledge-bridge', () => ({
-  useKnowledgeBridge: () => ({ getNodes: () => MOCK_NODES }),
+vi.mock('../../engine/storage', () => ({
+  storage: { getKV: () => MOCK_KNODES },
 }))
 
 async function getWrapper(props: Record<string, unknown> = {}) {
@@ -66,16 +67,16 @@ describe('经略阁知识多视图视图层', () => {
   })
 
   it('全部无 due 时日历为空，明确说明不用创建时间冒充', async () => {
-    const saved = MOCK_NODES.map((n) => n.due)
+    const saved = MOCK_KNODES.map((n) => n.due)
     try {
-      MOCK_NODES.forEach((n) => { n.due = undefined })
+      MOCK_KNODES.forEach((n) => { n.due = undefined })
       const w = await getWrapper()
       await flushPromises()
       await w.find('[data-test="view-calendar"]').trigger('click')
       expect(w.text()).toContain('不会用创建时间冒充')
       expect(w.text()).not.toContain('费曼技巧')
     } finally {
-      MOCK_NODES.forEach((n, i) => { n.due = saved[i] })
+      MOCK_KNODES.forEach((n, i) => { n.due = saved[i] })
     }
   })
 

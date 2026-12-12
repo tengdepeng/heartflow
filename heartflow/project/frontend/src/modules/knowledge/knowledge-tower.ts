@@ -22,6 +22,16 @@ export interface KNode {
   desc: string
   cat: string
   links: string[]
+  /** 截止时间（YYYY-MM-DD 或带时间）；旧节点无此字段，不编造 */
+  due?: string | null
+  /** 优先级；旧节点无此字段 */
+  priority?: 'low' | 'normal' | 'high'
+  /** 关联房间 id；旧节点无此字段 */
+  roomId?: string
+  /** 创建时间（ISO）；旧节点无此字段，展示时不伪造 */
+  createdAt?: string
+  /** 更新时间（ISO）；旧节点无此字段，展示时不伪造 */
+  updatedAt?: string
 }
 
 export type StarPositions = Record<string, { x: number; y: number }>

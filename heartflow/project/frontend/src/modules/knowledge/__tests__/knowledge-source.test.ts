@@ -53,6 +53,30 @@ describe('knowledge-source 真源门面', () => {
     vi.restoreAllMocks()
   })
 
+  it('KNode 扩展字段经适配器透传；旧节点缺字段保持空值，不编造时间', () => {
+    const full: KNode = {
+      ...makeNode('n-full', '完整节点'),
+      due: '2026-12-20T10:00:00',
+      priority: 'high',
+      roomId: 'study',
+      createdAt: '2026-12-01T00:00:00Z',
+      updatedAt: '2026-12-05T00:00:00Z',
+    }
+    const adapted = toKnowledgeNode(full)
+    expect(adapted.due).toBe('2026-12-20T10:00:00')
+    expect(adapted.priority).toBe('high')
+    expect(adapted.roomId).toBe('study')
+    expect(adapted.createdAt).toBe('2026-12-01T00:00:00Z')
+    expect(adapted.updatedAt).toBe('2026-12-05T00:00:00Z')
+
+    const legacy = toKnowledgeNode(makeNode('n-old', '旧节点'))
+    expect(legacy.due).toBeNull()
+    expect(legacy.priority).toBeUndefined()
+    expect(legacy.roomId).toBeUndefined()
+    expect(legacy.createdAt).toBe('')
+    expect(legacy.updatedAt).toBe('')
+  })
+
   it('toKnowledgeNode 适配 KNode：links→tags（真源标签字段），createdAt/updatedAt 用占位值', () => {
     const adapted = toKnowledgeNode(makeNode('n1', '心流'))
     expect(adapted).toEqual({
@@ -61,6 +85,9 @@ describe('knowledge-source 真源门面', () => {
       desc: '心流 描述',
       cat: 'concept',
       tags: ['tag-a'],
+      due: null,
+      priority: undefined,
+      roomId: undefined,
       createdAt: '',
       updatedAt: '',
     })

@@ -38,6 +38,11 @@ export interface KNode {
   desc: string
   cat: string
   links: string[]
+  due?: string | null
+  priority?: 'low' | 'normal' | 'high'
+  roomId?: string
+  createdAt?: string
+  updatedAt?: string
 }
 
 interface StarNodeData {
@@ -61,19 +66,31 @@ export function useKnowledgeTowerUi() {
   // 间状态隔离（与原视图 onMounted(tower.load) 行为一致）。
   onMounted(tower.load)
 
-  const form = reactive({ title: '', desc: '', cat: 'concept' })
+  const form = reactive({
+    title: '', desc: '', cat: 'concept',
+    due: '', priority: '' as '' | 'low' | 'normal' | 'high', roomId: '',
+  })
   function addNode() {
     if (!form.title.trim()) return
+    const now = new Date().toISOString()
     nodes.value.unshift({
       id: `kn${Date.now()}`,
       title: form.title,
       desc: form.desc,
       cat: form.cat,
       links: [],
+      due: form.due || null,
+      priority: form.priority || undefined,
+      roomId: form.roomId || undefined,
+      createdAt: now,
+      updatedAt: now,
     })
     s()
     form.title = ''
     form.desc = ''
+    form.due = ''
+    form.priority = ''
+    form.roomId = ''
   }
 
   const mode = ref('list')
@@ -652,6 +669,9 @@ export function useKnowledgeTowerUi() {
     form.title = n.title
     form.desc = n.desc
     form.cat = n.cat
+    form.due = n.due ?? ''
+    form.priority = n.priority ?? ''
+    form.roomId = n.roomId ?? ''
     showModal.value = true
   }
   function openRelationEditor() {
@@ -674,6 +694,10 @@ export function useKnowledgeTowerUi() {
         n.title = form.title
         n.desc = form.desc
         n.cat = form.cat
+        n.due = form.due || null
+        n.priority = form.priority || undefined
+        n.roomId = form.roomId || undefined
+        n.updatedAt = new Date().toISOString()
         activeNode.value = n
       }
     } else {

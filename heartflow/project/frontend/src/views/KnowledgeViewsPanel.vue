@@ -101,7 +101,10 @@
 import { computed, onMounted, ref } from 'vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useKnowledgeBridge } from '../modules/knowledge/knowledge-bridge'
+import { storage } from '../engine/storage'
+import { toKnowledgeNode } from '../modules/knowledge/knowledge-source'
+import { KNOWLEDGE_NODES_KEY } from '../modules/knowledge/knowledge-tower'
+import type { KNode } from '../modules/knowledge/knowledge-tower'
 import {
   buildAllKnowledgeViews, queryKnowledgeNodes,
   KNOWLEDGE_CATEGORY_LABELS,
@@ -119,7 +122,6 @@ const VIEW_TABS: Array<{ value: KnowledgeViewMode; label: string }> = [
 ]
 const CATS: KnowledgeCategory[] = ['concept', 'rule', 'frame', 'insight', 'pitfall', 'metaphor']
 const CATEGORY_LABELS = KNOWLEDGE_CATEGORY_LABELS
-const { getNodes } = useKnowledgeBridge()
 
 const mode = ref<KnowledgeViewMode>('table')
 const nodes = ref<KnowledgeNode[]>([])
@@ -132,8 +134,10 @@ const room = ref('')
 const dueFrom = ref('')
 const dueTo = ref('')
 
+// 直读真源 + 统一适配器：不初始化 useKnowledgeBridge 的 19 个子模块，
+// 与 knowledge-bridge.getNodes() 同口径，且不依赖经略阁挂载顺序。
 function refresh() {
-  nodes.value = getNodes()
+  nodes.value = storage.getKV<KNode[]>(KNOWLEDGE_NODES_KEY, []).map(toKnowledgeNode)
 }
 
 onMounted(refresh)

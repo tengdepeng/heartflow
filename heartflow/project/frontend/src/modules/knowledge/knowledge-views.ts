@@ -129,9 +129,12 @@ export function queryKnowledgeNodes(
     if (prioritySet && node.priority && !prioritySet.has(node.priority)) return false
     if (roomSet && !roomSet.has(node.roomId ?? '')) return false
 
-    if ((query.dueFrom || query.dueTo) && !node.due) return false
-    if (query.dueFrom && node.due && node.due < query.dueFrom) return false
-    if (query.dueTo && node.due && node.due > query.dueTo) return false
+    // 按日历日比较：UI 的 <input type="date"> 给 YYYY-MM-DD，而真源 due 可带时间。
+    // 直接比字符串会把当天带时间的节点误排除，故两端统一截到日粒度。
+    const dueDay = node.due?.slice(0, 10)
+    if ((query.dueFrom || query.dueTo) && !dueDay) return false
+    if (query.dueFrom && dueDay && dueDay < query.dueFrom.slice(0, 10)) return false
+    if (query.dueTo && dueDay && dueDay > query.dueTo.slice(0, 10)) return false
 
     return true
   })

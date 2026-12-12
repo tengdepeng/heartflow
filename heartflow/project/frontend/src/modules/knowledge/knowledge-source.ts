@@ -30,8 +30,12 @@ export function toKnowledgeNode(k: KNode): KnowledgeNode {
     // 映射到 KnowledgeNode.tags，供间隔复习难度计算/版本快照等下游消费。
     // 兼容历史/外部导入节点可能携带的 tags 字段；两者皆无则 fail-soft 回退空数组。
     tags: [...(k.links ?? (k as unknown as { tags?: string[] }).tags ?? [])],
-    createdAt: '',
-    updatedAt: '',
+    // 扩展属性透传：旧节点缺字段时保持 undefined/null，绝不编造时间或默认值。
+    due: k.due ?? null,
+    priority: k.priority,
+    roomId: k.roomId,
+    createdAt: k.createdAt ?? '',
+    updatedAt: k.updatedAt ?? '',
   }
 }
 
