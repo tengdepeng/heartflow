@@ -497,6 +497,7 @@ const embeddedViews = [
   { id: 'star-map', label: '知识星图', icon: '✦', comp: defineAsyncComponent(() => import('./StarMapView.vue')) },
   { id: 'boards', label: '知识白板', icon: '▦', comp: defineAsyncComponent(() => import('./KnowledgeBoards.vue')) },
   { id: 'association', label: '共鸣图谱', icon: '⌁', comp: defineAsyncComponent(() => import('./AssociationGraph.vue')) },
+  { id: 'multi-view', label: '知识多视图', icon: '▤', comp: defineAsyncComponent(() => import('./KnowledgeViewsPanel.vue')) },
 ] as const
 const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
 const initEmbedded = route.query.view ?? getKV<string>(EMBEDDED_KEY, '')
