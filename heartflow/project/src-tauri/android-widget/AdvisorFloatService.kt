@@ -64,6 +64,31 @@ class AdvisorFloatService : Service() {
     private var tapAnimator: ValueAnimator? = null
     private var lastTapAt = 0L
     private val tapRestore = Runnable { restoreAfterTap() }
+    // 气质参数（HANDOFF.md §2）：驱动 amp/speed/tilt/breath 与立绘色彩滤镜。
+    private var moodSpec: CompanionMoodSpec = CompanionMoodSpec.of(null)
+    // 注意力跟随（HANDOFF.md §3）：触摸 rawX 归一化 → 平滑转头。移动端无鼠标
+    // hover，用触点位置等价；cur += (target-cur)*(1-exp(-dt/180)) 帧率无关平滑。
+    private var lookTarget = 0f      // 目标 curX ∈ [-1,1]
+    private var lookCur = 0f         // 当前平滑值
+    private var lookLastMs = 0L      // 上次平滑时刻
+    private val lookTick = object : Runnable {
+        override fun run() {
+            val now = System.currentTimeMillis()
+            val dt = if (lookLastMs > 0) (now - lookLastMs).toFloat() else 16f
+            lookLastMs = now
+            // 文档帧率无关公式：1-exp(-dt/180)，dt ms 越大步长越大，60/120Hz 一致
+            val alpha = 1f - Math.exp((-dt / 180.0).toDouble()).toFloat()
+            lookCur += (lookTarget - lookCur) * alpha
+            applyLook()
+            // 只在仍有差值或触点按住时继续跑，收敛后自停省电
+            if (Math.abs(lookTarget - lookCur) > 0.002f || lookHeld) {
+                handler.postDelayed(this, 16L)
+            } else {
+                lookLastMs = 0L
+            }
+        }
+    }
+    private var lookHeld = false
 
     /**
      * 用系统级 AlarmManager 拉起：MIUI 划掉任务会立即冻结进程，Handler.postDelayed
@@ -129,9 +154,9 @@ class AdvisorFloatService : Service() {
 
     override fun onDestroy() {
         refreshing = false
-        stopIdleAnimations() // idle 三件套随服务销毁，避免动画师泄漏
+        stopIdleAnimations() // idle 动画随服务销毁，避免动画师泄漏
         idleDrawable = null
-        // 连轻点的延时启动/复原一并撤掉，避免服务销毁后还拉起 App
+        // 连轻点的延时启动/复原、注意力平滑 tick 一并撤掉
         handler.removeCallbacksAndMessages(null)
         runCatching { orbView?.let { windowManager?.removeViewImmediate(it) } }
         orbView = null
@@ -213,14 +238,20 @@ class AdvisorFloatService : Service() {
             if (shape != null && shape.drawable != null) {
                 background = shape.drawable
                 alpha = shape.glass
+                // 气质色彩滤镜（前端 CSS filter 的 Android 近似：saturate/brightness/sepia）
+                background.colorFilter = CompanionMoodSpec.of(shape.mood).colorFilter()
             } else {
                 background = GradientDrawable().apply {
                     this.shape = GradientDrawable.OVAL
                     setColor(colors.accent)
                 }
             }
+            // 注意力跟随的 rotationY 需要足够 cameraDistance 才有 3D 转头效果
+            cameraDistance = 12f * density
         }
         glyphView = glyph
+        // 气质参数初始化（缺省 gentle，旧快照零行为变化）
+        moodSpec = CompanionMoodSpec.of(shape?.mood)
         // idle 三件套：暖光晕 + 45° 扫光作为前景叠加，不碰背景立绘/几何
         val decor = FloatIdleDrawable(if (shape != null) shape.tint ?: Color.argb(255, 212, 165, 102) else Color.argb(255, 212, 165, 102))
         idleDrawable = decor
@@ -314,12 +345,21 @@ class AdvisorFloatService : Service() {
                     startX = params.x
                     startY = params.y
                     moved = false
+                    // 注意力跟随：触点相对「球中心」归一化到 [-1,1]（点左半看左、右半看右）。
+                    // 移动端悬浮窗只覆盖球本身，触摸屏幕别处事件不达本 View ⇒ 用球内相对
+                    // 位置而非屏幕绝对位置，否则永远只收到球区域那几个坐标。
+                    lookHeld = true
+                    lookTarget = relativeLookX(e.rawX, params.x, v.width)
+                    kickLook()
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
                     val dx = (e.rawX - downX).toInt()
                     val dy = (e.rawY - downY).toInt()
                     if (kotlin.math.abs(dx) + kotlin.math.abs(dy) > TOUCH_SLOP) moved = true
+                    // 拖动时视线跟着手指在球内的相对位置
+                    lookTarget = relativeLookX(e.rawX, params.x, v.width)
+                    kickLook()
                     // 拖到真实视口内，避免再次把球拖出屏幕
                     params.x = (startX + dx).coerceIn(0, maxX)
                     params.y = (startY + dy).coerceIn(0, maxY)
@@ -327,6 +367,10 @@ class AdvisorFloatService : Service() {
                     true
                 }
                 MotionEvent.ACTION_UP -> {
+                    // 松手后视线回正（平滑归零），不瞬移
+                    lookHeld = false
+                    lookTarget = 0f
+                    kickLook()
                     if (!moved) onTap() else savePosition(params.x, params.y)
                     v.performClick()
                     true
@@ -371,12 +415,16 @@ class AdvisorFloatService : Service() {
         val glyph = glyphView ?: return
         val decor = idleDrawable ?: return
         val density = resources.displayMetrics.density
+        // 气质参数：周期 ÷ speed，幅度 × amp/breath，摇摆中心 = tilt
+        val mood = moodSpec
+        val speed = mood.speed.coerceIn(0.3f, 2f)
 
-        // ① 呼吸：scaleY 1→1.035→1，完整周期 1.25s（单程 625ms）
+        // ① 呼吸：scaleY 1→1+0.035*breath→1，完整周期 1.25s ÷ speed
         //    文档 ±0.012 是给 1024px 立绘；68dp 上放大到 3.5% 才看得见
         breathScale = 1f
-        val breathAnim = ValueAnimator.ofFloat(1f, 1.035f).apply {
-            duration = (625 / scale).toLong()
+        val breathPeak = 1f + 0.035f * mood.breath
+        val breathAnim = ValueAnimator.ofFloat(1f, breathPeak).apply {
+            duration = (625 / scale / speed).toLong()
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE
             interpolator = LinearInterpolator()
@@ -386,19 +434,20 @@ class AdvisorFloatService : Service() {
             }
         }
 
-        // ② 悬浮：±6dp（文档 6px），完整周期 2.22s（单程 1111ms）
-        val floatAmp = 6f * density
+        // ② 悬浮：±6dp × amp（文档 6px），完整周期 2.22s ÷ speed
+        val floatAmp = 6f * density * mood.amp
         val floatAnim = ValueAnimator.ofFloat(-floatAmp, floatAmp).apply {
-            duration = (1111 / scale).toLong()
+            duration = (1111 / scale / speed).toLong()
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE
             interpolator = LinearInterpolator()
             addUpdateListener { glyph.translationY = it.animatedValue as Float }
         }
 
-        // ③ 摇摆：±2.2°（文档 ±0.8°，小屏放大），完整周期 3.64s（单程 1818ms）
-        val swayAnim = ValueAnimator.ofFloat(-2.2f, 2.2f).apply {
-            duration = (1818 / scale).toLong()
+        // ③ 摇摆：±2.2° × amp（文档 ±0.8°，小屏放大），中心 = tilt，周期 3.64s ÷ speed
+        val swayAmp = 2.2f * mood.amp
+        val swayAnim = ValueAnimator.ofFloat(mood.tilt - swayAmp, mood.tilt + swayAmp).apply {
+            duration = (1818 / scale / speed).toLong()
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE
             interpolator = LinearInterpolator()
@@ -431,6 +480,33 @@ class AdvisorFloatService : Service() {
         glyphView?.scaleY = breathScale * tapScale
     }
 
+    /**
+     * 注意力跟随输出（HANDOFF.md §3）：curX∈[-1,1] → rotateY=curX*7、
+     * translateX=curX*10*amp。rotationY 作用于 View 需设 cameraDistance，
+     * 否则 3D 效果不明显；translateX 与悬浮 translationY 各占一轴，互不冲突。
+     */
+    private fun applyLook() {
+        val glyph = glyphView ?: return
+        val density = resources.displayMetrics.density
+        glyph.rotationY = lookCur * 7f
+        glyph.translationX = lookCur * 10f * moodSpec.amp * density
+    }
+
+    /** 触点相对球中心的横向位置 → curX∈[-1,1]（点左半看左、右半看右）。 */
+    private fun relativeLookX(rawX: Float, winX: Int, winWidth: Int): Float {
+        if (winWidth <= 0) return 0f
+        val center = winX.toFloat() + winWidth / 2f
+        return ((rawX - center) / (winWidth / 2f)).coerceIn(-1f, 1f)
+    }
+
+    /** 启动注意力平滑循环（幂等：已在跑则不重复 post）。 */
+    private fun kickLook() {
+        if (lookLastMs == 0L) {
+            lookLastMs = System.currentTimeMillis()
+            handler.postDelayed(lookTick, 16L)
+        }
+    }
+
     private fun stopIdleAnimations() {
         idleAnimators.forEach { it.cancel() }
         idleAnimators.clear()
@@ -440,10 +516,16 @@ class AdvisorFloatService : Service() {
         breathScale = 1f
         glyphView?.apply {
             translationY = 0f
+            translationX = 0f
             rotation = 0f
+            rotationY = 0f
             scaleX = 1f
             scaleY = 1f
         }
+        lookHeld = false
+        lookTarget = 0f
+        lookCur = 0f
+        lookLastMs = 0L
     }
 
     /**
@@ -609,6 +691,13 @@ class AdvisorFloatService : Service() {
                     alpha = 1f
                 }
             }
+            // 气质变化：更新参数表 + 立绘色彩滤镜 + 重启动画（周期/幅度随 mood）
+            val newMood = CompanionMoodSpec.of(shape?.mood)
+            if (newMood.id != moodSpec.id) {
+                moodSpec = newMood
+                startIdleAnimations()
+            }
+            glyphView?.background?.colorFilter = newMood.colorFilter()
             // 光晕色跟随新形态色调（无 tint 时回暖琥珀）
             idleDrawable?.setGlowColor(shape?.tint ?: Color.argb(255, 212, 165, 102))
             params.width = newSize

@@ -152,6 +152,12 @@ export interface SystemWidgetSnapshot {
     glow?: number
     size?: number
     glass?: number
+    /**
+     * 气质（性格）：gentle/clingy/lively/cool/snarky/sleepy，源自 preset-jingwo
+     * 的 care.temperament。原生悬浮球据此套用 HANDOFF.md 的 amp/speed/tilt/breath
+     * 动效参数与色彩滤镜；缺省时原生维持默认 gentle，旧包体零兼容负担。
+     */
+    mood?: string
   }
   /**
    * 常驻状态条三行（超级自定义，默认关；由 ui:persistent-hud-on 门控下发）。

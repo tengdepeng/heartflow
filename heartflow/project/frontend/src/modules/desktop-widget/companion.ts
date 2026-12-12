@@ -14,10 +14,20 @@ import type { SystemWidgetSnapshot } from './index'
 /** 幕僚载体 id（单一真源，与 use-companion-carrier 的 COMPANION_ID 一致） */
 export const FLOAT_COMPANION_ID = 'preset-jingwo'
 
+/** 合法气质（与 CompanionTemperament 同源；原生按此表套动效参数） */
+const MOODS = ['gentle', 'clingy', 'lively', 'cool', 'snarky', 'sleepy'] as const
+
 /** 从 advisor 列表取主陪伴幕僚的 carrier（缺省 undefined） */
 export function companionCarrierOf(profiles: AdvisorProfile[] | undefined): AdvisorCarrier | undefined {
   if (!Array.isArray(profiles)) return undefined
   return profiles.find((a) => a?.id === FLOAT_COMPANION_ID)?.carrier
+}
+
+/** 从主陪伴幕僚的 care.temperament 取气质（缺省 undefined → 原生按 gentle 处理） */
+export function companionMoodOf(profiles: AdvisorProfile[] | undefined): string | undefined {
+  if (!Array.isArray(profiles)) return undefined
+  const mood = profiles.find((a) => a?.id === FLOAT_COMPANION_ID)?.care?.temperament
+  return mood && (MOODS as readonly string[]).includes(mood) ? mood : undefined
 }
 
 /**
@@ -38,8 +48,10 @@ function isDefaultJingwoCarrier(carrier: AdvisorCarrier | undefined): boolean {
 export function projectCompanionForFloat(
   carrier: AdvisorCarrier | undefined,
   usePortrait = true,
+  mood?: string,
 ): SystemWidgetSnapshot['companion'] {
-  if (!carrier) return { form: usePortrait ? 'portrait' : 'orb' }
+  const moodField = mood && (MOODS as readonly string[]).includes(mood) ? { mood } : {}
+  if (!carrier) return { form: usePortrait ? 'portrait' : 'orb', ...moodField }
 
   const form: NonNullable<SystemWidgetSnapshot['companion']>['form'] = usePortrait && isDefaultJingwoCarrier(carrier)
     ? 'portrait'
@@ -52,6 +64,7 @@ export function projectCompanionForFloat(
     ...(typeof carrier.glow === 'number' ? { glow: carrier.glow } : {}),
     ...(typeof carrier.size === 'number' ? { size: carrier.size } : {}),
     ...(typeof carrier.glass === 'number' ? { glass: carrier.glass } : {}),
+    ...moodField,
   }
 }
 
@@ -63,12 +76,14 @@ function imageFingerprint(data: string): string {
 }
 
 /** 形态签名（watch 用；避免 imageData 大字符串每 tick 比较开销） */
-export function companionSignature(carrier: AdvisorCarrier | undefined, usePortrait = true): string {
-  if (!carrier) return usePortrait ? 'portrait' : 'orb'
+export function companionSignature(carrier: AdvisorCarrier | undefined, usePortrait = true, mood?: string): string {
+  // mood 缺省时保持旧格式（兼容既有断言与旧包体）；显式传入才追加，触发气质热更新。
+  const moodPart = mood ? `|${mood}` : ''
+  if (!carrier) return `${usePortrait ? 'portrait' : 'orb'}${moodPart}`
   const form = usePortrait && isDefaultJingwoCarrier(carrier)
     ? 'portrait'
     : carrierIsImage(carrier)
       ? `image:${imageFingerprint(carrier.imageData ?? '')}`
       : (carrier.geometry ?? 'orb')
-  return [form, carrier.tint ?? '', carrier.glow ?? '', carrier.size ?? '', carrier.glass ?? ''].join('|')
+  return [form, carrier.tint ?? '', carrier.glow ?? '', carrier.size ?? '', carrier.glass ?? ''].join('|') + moodPart
 }

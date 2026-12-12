@@ -28,6 +28,8 @@ object AdvisorFloatShape {
         val size: Float,
         val glass: Float,
         val form: String,
+        /** 气质（六档），缺省 gentle；Service 据此套动效参数与色彩滤镜。 */
+        val mood: String = CompanionMoodSpec.GENTLE,
     )
 
     /** 从快照读 companion；缺失/异常一律返回 null → 调用方维持旧球。 */
@@ -61,7 +63,7 @@ object AdvisorFloatShape {
             "portrait" -> portraitDrawable(ctx)
             else -> return null // 未知形态 → 旧球兜底
         }
-        return Shape(drawable, tint, glow, size, glass, form)
+        return Shape(drawable, tint, glow, size, glass, form, obj.optString("mood", "").ifEmpty { CompanionMoodSpec.GENTLE })
     }
 
     /** 形态签名（Service tick 检测用户在 App 内换形态 → 桌面球热更新） */
@@ -74,6 +76,7 @@ object AdvisorFloatShape {
             obj.optString("glow", ""),
             obj.optString("size", ""),
             obj.optString("glass", ""),
+            obj.optString("mood", ""),
             if (form == "image") imageFingerprint(obj.optString("imageData", "")) else "",
         ).joinToString("|")
     }
