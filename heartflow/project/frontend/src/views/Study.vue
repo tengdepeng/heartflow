@@ -51,6 +51,7 @@
         </div>
         <button class="st-btn-new" @click="openCreate">+ 新笔记</button>
         <button class="st-btn-random" @click="randomRecall">🎲 随机回顾</button>
+        <RouterLink class="filter-chip" to="/entry-views" title="同一批条目，四种看法 + 属性查询">📊 多视图</RouterLink>
         <button
           :class="['filter-chip', 'archive-toggle', { active: showArchived }]"
           @click="showArchived = !showArchived"

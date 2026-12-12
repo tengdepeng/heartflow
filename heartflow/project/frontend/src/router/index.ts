@@ -412,6 +412,13 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/KnowledgeBoards.vue'),
     meta: { title: '知识白板' },
   }),
+  // G4：条目多视图（同一数据四看法 + 本地属性查询；对标 Notion 多维数据库 / Dataview）
+  withRoomMeta({
+    path: '/entry-views',
+    name: 'entry-views',
+    component: () => import('../views/EntryViews.vue'),
+    meta: { title: '条目多视图' },
+  }),
 
   // ================================================================
   // 补充空间：未注册视图
