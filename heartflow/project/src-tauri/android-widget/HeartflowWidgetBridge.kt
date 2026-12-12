@@ -27,6 +27,7 @@ object WidgetBridge {
         HeartflowNoteWidgetProvider::class.java,
         HeartflowHeatmapWidgetProvider::class.java,
         HeartflowQuadrantWidgetProvider::class.java,
+        HeartflowOverviewWidgetProvider::class.java,
     )
 
     /**
