@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- heartflow 卡专属缩略图：主题色 #D4A15A + 独特图标剪影，用于系统小组件选择器区分 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 深色圆角底 -->
+    <path android:fillColor="#F2181E30" android:pathData="M14,4 H94 A10,10 0 0 1 104,14 V94 A10,10 0 0 1 94,104 H14 A10,10 0 0 1 4,94 V14 A10,10 0 0 1 14,4 Z" />
+    <!-- 主题色描边 -->
+    <path android:fillColor="@null" android:strokeColor="#D4A15A" android:strokeWidth="2" android:pathData="M14,5 H94 A9,9 0 0 1 103,14 V94 A9,9 0 0 1 94,103 H14 A9,9 0 0 1 5,94 V14 A9,9 0 0 1 14,5 Z" />
+    <!-- 中心图标 -->
+    <path android:fillColor="#D4A15A" android:pathData="M32,38 H46 V50 H38 L33,56 V50 H32 Z" />
+    <path android:fillColor="#D4A15A" android:pathData="M60,38 H74 V50 H66 L61,56 V50 H60 Z" />
+    <path android:fillColor="@null" android:strokeColor="#D4A15A" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M36,72 H72" />
+</vector>

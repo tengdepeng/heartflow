@@ -6,6 +6,7 @@
     android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
+    android:previewImage="@drawable/widget_preview_countdown"
     android:initialLayout="@layout/widget_countdown"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />

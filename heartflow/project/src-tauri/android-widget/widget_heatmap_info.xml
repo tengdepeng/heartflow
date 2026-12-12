@@ -6,6 +6,7 @@
     android:targetCellWidth="4"
     android:targetCellHeight="3"
     android:updatePeriodMillis="1800000"
+    android:previewImage="@drawable/widget_preview_heatmap"
     android:initialLayout="@layout/widget_heatmap"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />

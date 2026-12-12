@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- quadrant 卡专属缩略图：主题色 #7A9CB8 + 独特图标剪影，用于系统小组件选择器区分 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 深色圆角底 -->
+    <path android:fillColor="#F2181E30" android:pathData="M14,4 H94 A10,10 0 0 1 104,14 V94 A10,10 0 0 1 94,104 H14 A10,10 0 0 1 4,94 V14 A10,10 0 0 1 14,4 Z" />
+    <!-- 主题色描边 -->
+    <path android:fillColor="@null" android:strokeColor="#7A9CB8" android:strokeWidth="2" android:pathData="M14,5 H94 A9,9 0 0 1 103,14 V94 A9,9 0 0 1 94,103 H14 A9,9 0 0 1 5,94 V14 A9,9 0 0 1 14,5 Z" />
+    <!-- 中心图标 -->
+    <path android:fillColor="@null" android:strokeColor="#7A9CB8" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30,30 H78 V78 H30 Z" />
+    <path android:fillColor="@null" android:strokeColor="#7A9CB8" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,30 V78" />
+    <path android:fillColor="@null" android:strokeColor="#7A9CB8" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30,54 H78" />
+    <path android:fillColor="#7A9CB8" android:pathData="M40,40 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#7A9CB8" android:pathData="M68,40 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#7A9CB8" android:pathData="M40,68 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#7A9CB8" android:pathData="M68,68 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>

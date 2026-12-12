@@ -6,6 +6,7 @@
     android:targetCellWidth="3"
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
+    android:previewImage="@drawable/widget_preview_heartflow"
     android:initialLayout="@layout/widget_heartflow"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />

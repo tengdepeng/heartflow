@@ -29,7 +29,14 @@ const LAYOUTS = [
   'widget_calendar', 'widget_emotion', 'widget_note', 'widget_quadrant',
   'widget_heatmap', 'widget_overview',
 ]
-const DRAWABLES = ['widget_bg', 'widget_today_bg']
+const DRAWABLES = [
+  'widget_bg', 'widget_today_bg',
+  // 10 张卡专属缩略图（系统小组件选择器靠 previewImage 区分，见需求文档 2026-12-12）
+  'widget_preview_heartflow', 'widget_preview_anchors', 'widget_preview_countdown',
+  'widget_preview_focus', 'widget_preview_calendar', 'widget_preview_emotion',
+  'widget_preview_note', 'widget_preview_quadrant', 'widget_preview_heatmap',
+  'widget_preview_overview',
+]
 
 /** Provider 类名 → widget 元数据 → 桌面显示名 */
 const RECEIVERS = [

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- focus 卡专属缩略图：主题色 #6C8FE0 + 独特图标剪影，用于系统小组件选择器区分 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 深色圆角底 -->
+    <path android:fillColor="#F2181E30" android:pathData="M14,4 H94 A10,10 0 0 1 104,14 V94 A10,10 0 0 1 94,104 H14 A10,10 0 0 1 4,94 V14 A10,10 0 0 1 14,4 Z" />
+    <!-- 主题色描边 -->
+    <path android:fillColor="@null" android:strokeColor="#6C8FE0" android:strokeWidth="2" android:pathData="M14,5 H94 A9,9 0 0 1 103,14 V94 A9,9 0 0 1 94,103 H14 A9,9 0 0 1 5,94 V14 A9,9 0 0 1 14,5 Z" />
+    <!-- 中心图标 -->
+    <path android:fillColor="@null" android:strokeColor="#6C8FE0" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,30 m-24,0 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0" />
+    <path android:fillColor="#6C8FE0" android:pathData="M48,42 L70,54 L48,66 Z" />
+</vector>
