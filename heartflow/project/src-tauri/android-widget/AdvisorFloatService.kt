@@ -31,6 +31,9 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
+import android.animation.ValueAnimator
+import android.view.animation.LinearInterpolator
+import android.provider.Settings
 
 class AdvisorFloatService : Service() {
 
@@ -52,6 +55,10 @@ class AdvisorFloatService : Service() {
     private var tapLaunchPending = false
     private var hudHiddenForTap = false
     private var tapBaseHeight = 0
+    // idle 三件套：浮动（整个球 translationY）+ 光晕呼吸 + 45° 扫光（前景 Drawable 相位）。
+    // 点击回弹仍作用于 glyph.scaleX/Y，与浮动的 translationY 互不冲突。
+    private var idleAnimators: MutableList<ValueAnimator> = mutableListOf()
+    private var idleDrawable: FloatIdleDrawable? = null
 
     /**
      * 用系统级 AlarmManager 拉起：MIUI 划掉任务会立即冻结进程，Handler.postDelayed
@@ -117,6 +124,8 @@ class AdvisorFloatService : Service() {
 
     override fun onDestroy() {
         refreshing = false
+        stopIdleAnimations() // idle 三件套随服务销毁，避免动画师泄漏
+        idleDrawable = null
         // 连轻点的延时启动/复原一并撤掉，避免服务销毁后还拉起 App
         handler.removeCallbacksAndMessages(null)
         runCatching { orbView?.let { windowManager?.removeViewImmediate(it) } }
@@ -207,6 +216,10 @@ class AdvisorFloatService : Service() {
             }
         }
         glyphView = glyph
+        // idle 三件套：暖光晕 + 45° 扫光作为前景叠加，不碰背景立绘/几何
+        val decor = FloatIdleDrawable(if (shape != null) shape.tint ?: Color.argb(255, 212, 165, 102) else Color.argb(255, 212, 165, 102))
+        idleDrawable = decor
+        glyph.foreground = decor
         val status = TextView(ctx).apply {
             text = AdvisorFloatBridge.statusText(ctx)
             textSize = STATUS_SP
@@ -328,6 +341,60 @@ class AdvisorFloatService : Service() {
             refreshing = true
             handler.post(statusTick)
         }
+        startIdleAnimations()
+    }
+
+    /**
+     * idle 三件套：暖光晕明灭 + 轻微涨缩 + 45° 扫光 + 整个人轻微上下浮动。
+     * 全部用 ValueAnimator 在主线程驱动 View/Drawable 属性，无额外线程与定时器。
+     * 尊重系统「动画时长」设置：被用户调成 0（无障碍/省电）时不启动，纯静态。
+     * 周期/幅度对齐前端 OrbShell.vue：呼吸 7s、扫光 9s、浮动 ~4.8s。
+     */
+    private fun startIdleAnimations() {
+        stopIdleAnimations()
+        val scale = runCatching {
+            Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        }.getOrDefault(1f)
+        if (scale <= 0.01f) return // 系统关闭动画 → 保持静态，不占用 CPU
+
+        val glyph = glyphView ?: return
+        val decor = idleDrawable ?: return
+        val density = resources.displayMetrics.density
+
+        // ① 浮动：整个人轻微上下，±2.2dp，4.8s 一个来回（打断点击回弹时自动让位）
+        val floatAmp = 2.2f * density
+        val floatAnim = ValueAnimator.ofFloat(-floatAmp, floatAmp).apply {
+            duration = (4800 / scale).toLong()
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            interpolator = LinearInterpolator()
+            addUpdateListener { glyph.translationY = it.animatedValue as Float }
+        }
+
+        // ② 光晕：相位 0→1 驱动明灭+涨缩（cos 首尾平滑），5.4s
+        val auraAnim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = (5400 / scale).toLong()
+            repeatCount = ValueAnimator.INFINITE
+            interpolator = LinearInterpolator()
+            addUpdateListener { decor.auraPhase = it.animatedValue as Float }
+        }
+
+        // ③ 扫光：相位 0→1 让亮带从 -32% 扫到 +32%，9s 缓扫
+        val sheenAnim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = (9000 / scale).toLong()
+            repeatCount = ValueAnimator.INFINITE
+            interpolator = LinearInterpolator()
+            addUpdateListener { decor.sheenPhase = it.animatedValue as Float }
+        }
+
+        idleAnimators.addAll(listOf(floatAnim, auraAnim, sheenAnim))
+        idleAnimators.forEach { it.start() }
+    }
+
+    private fun stopIdleAnimations() {
+        idleAnimators.forEach { it.cancel() }
+        idleAnimators.clear()
+        glyphView?.translationY = 0f
     }
 
     /**
@@ -484,6 +551,8 @@ class AdvisorFloatService : Service() {
                     alpha = 1f
                 }
             }
+            // 光晕色跟随新形态色调（无 tint 时回暖琥珀）
+            idleDrawable?.setGlowColor(shape?.tint ?: Color.argb(255, 212, 165, 102))
             params.width = newSize
             // 高度随状态条形态保持：有 hud 时按三行高度，否则旧版单行（避免换形把状态条挤没）
             val hud = AdvisorFloatBridge.hudLines(applicationContext)
