@@ -59,6 +59,10 @@ class AdvisorFloatService : Service() {
     // 呼吸与点击回弹都改 scale ⇒ 用两字段相乘，避免 ViewPropertyAnimator 互相覆盖。
     private var idleAnimators: MutableList<ValueAnimator> = mutableListOf()
     private var idleDrawable: FloatIdleDrawable? = null
+    // 精灵逐帧动画层（form=portrait 时启用）：让立绘做真正的肢体动作，而非纸片飘
+    private var spriteDrawable: FloatSpriteDrawable? = null
+    private var spriteClock: ValueAnimator? = null
+    private var spriteLastMs = 0L
     private var breathScale = 1f
     private var tapScale = 1f
     private var tapAnimator: ValueAnimator? = null
@@ -155,7 +159,9 @@ class AdvisorFloatService : Service() {
     override fun onDestroy() {
         refreshing = false
         stopIdleAnimations() // idle 动画随服务销毁，避免动画师泄漏
+        stopSpriteAnimation()
         idleDrawable = null
+        spriteDrawable = null
         // 连轻点的延时启动/复原、注意力平滑 tick 一并撤掉
         handler.removeCallbacksAndMessages(null)
         runCatching { orbView?.let { windowManager?.removeViewImmediate(it) } }
@@ -236,7 +242,12 @@ class AdvisorFloatService : Service() {
             layoutParams = LinearLayout.LayoutParams(orbSize, glyphH)
             // 形象背景只贴球本身：HUD 三行显形时 root 变高，背景若挂 root 会被拉成椭圆
             if (shape != null && shape.drawable != null) {
-                background = shape.drawable
+                // portrait 默认立绘 → 精灵逐帧动画层（真·肢体动作）；其余形态维持静态图
+                val sprite = if (shape.form == "portrait") {
+                    FloatSpriteDrawable(ctx).takeIf { it.isReady() }
+                } else null
+                spriteDrawable = sprite
+                background = sprite ?: shape.drawable
                 alpha = shape.glass
                 // 气质色彩滤镜（前端 CSS filter 的 Android 近似：saturate/brightness/sepia）
                 background.colorFilter = CompanionMoodSpec.of(shape.mood).colorFilter()
@@ -391,6 +402,34 @@ class AdvisorFloatService : Service() {
             handler.post(statusTick)
         }
         startIdleAnimations()
+        startSpriteAnimation()
+    }
+
+    /**
+     * 精灵逐帧动画时钟：单一 ValueAnimator 无限推进，每帧把 dt 喂给 Drawable，
+     * 由 Drawable 内部动作表驱动帧切换 + 交叉淡化。不新开线程，走主线程 Choreographer。
+     */
+    private fun startSpriteAnimation() {
+        stopSpriteAnimation()
+        val sprite = spriteDrawable ?: return
+        sprite.mood = moodSpec.id
+        spriteLastMs = 0L
+        spriteClock = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 1000L
+            repeatCount = ValueAnimator.INFINITE
+            addUpdateListener {
+                val now = System.currentTimeMillis()
+                val dt = if (spriteLastMs > 0) (now - spriteLastMs).toInt() else 16
+                spriteLastMs = now
+                sprite.tick(dt)
+            }
+        }.also { it.start() }
+    }
+
+    private fun stopSpriteAnimation() {
+        spriteClock?.cancel()
+        spriteClock = null
+        spriteLastMs = 0L
     }
 
     /**
@@ -557,6 +596,9 @@ class AdvisorFloatService : Service() {
             return
         }
 
+        // 单击：让小人挥手回应（精灵动作），与台词气泡同步，强化「活的陪伴感」
+        spriteDrawable?.play("wave", manual = true)
+
         val line = TAP_LINES[tapLineIndex % TAP_LINES.size]
         tapLineIndex++
         tapFeedbackUntil = now + TAP_FEEDBACK_MS
@@ -681,9 +723,14 @@ class AdvisorFloatService : Service() {
                 layoutParams = LinearLayout.LayoutParams(newSize, glyphH)
                 // 背景随球走，不挂 root（HUD 显形时 root 变高，挂 root 会拉成椭圆）
                 if (shape != null && shape.drawable != null) {
-                    background = shape.drawable
+                    val sprite = if (shape.form == "portrait") {
+                        FloatSpriteDrawable(this@AdvisorFloatService).takeIf { it.isReady() }
+                    } else null
+                    spriteDrawable = sprite
+                    background = sprite ?: shape.drawable
                     alpha = shape.glass
                 } else {
+                    spriteDrawable = null
                     background = GradientDrawable().apply {
                         this.shape = GradientDrawable.OVAL
                         setColor(colors.accent)
@@ -697,6 +744,10 @@ class AdvisorFloatService : Service() {
                 moodSpec = newMood
                 startIdleAnimations()
             }
+            // 精灵层气质同步 + 形态切换后重启时钟（默认立绘 ↔ 其他形态）
+            spriteDrawable?.mood = newMood.id
+            spriteDrawable?.playMood(newMood.id)
+            startSpriteAnimation()
             glyphView?.background?.colorFilter = newMood.colorFilter()
             // 光晕色跟随新形态色调（无 tint 时回暖琥珀）
             idleDrawable?.setGlowColor(shape?.tint ?: Color.argb(255, 212, 165, 102))
