@@ -1,16 +1,17 @@
 // ============================================================
-// 幕僚悬浮球 · idle 装饰层（暖光晕呼吸 + 游走扫光）
+// 幕僚悬浮球 · idle 装饰层（脚下光晕呼吸 + 游走扫光）
 //
-// 设计口径对齐前端 OrbShell.vue：
-//   - ms-glow-pulse  5.4s  opacity 0.62↔1   暖光晕明灭
-//   - ms-aura-breathe 7s   scale  1↔1.04    光晕轻微涨缩
-//   - ms-orb-sheen-sweep 9s translateX ±32% 45° 亮带缓扫
-// 安卓悬浮窗是 WindowManager 里的透明 View，不能直接用前端 CSS，
-// 故做成 glyph TextView 的 foreground Drawable：叠加在立绘之上、
-// 不碰 background（立绘/几何/流字），形态热更新 applyShape 零冲突。
+// 设计口径对齐《幕僚球桌面宠物 · 设计交接规格》HANDOFF.md：
+//   - 脚下光晕  scale = 1 + breath*0.03, opacity = 0.75 ± 0.18（独立层）
+//   - 暖光晕明灭：0.57 → 0.93 → 0.57（文档 0.75±0.18 的中心化写法）
+//   - 游走扫光：45° 亮带缓扫（保留，作为玻璃质感补充）
 //
-// 动画相位由外部 ValueAnimator 驱动（auraPhase/sheenPhase ∈ [0,1]），
-// 本类只按相位重绘、不持有 animator，生命周期由 Service 统一管理。
+// 【幅度重定标】文档参数是为 1024×1536 立绘给的，缩到 68dp 悬浮窗后
+// 不到 1px 肉眼不可见 ⇒ 本层把光晕 alpha/半径按屏幕尺度放大到可辨。
+// 立绘本体的悬浮/呼吸/摇摆由 AdvisorFloatService 的 ValueAnimator 驱动。
+//
+// 前景 Drawable 叠加在立绘之上、不碰 background，形态热更新零冲突。
+// 动画相位外部驱动（auraPhase/sheenPhase ∈ [0,1]），本类只按相位重绘。
 // ============================================================
 
 package com.heartflow.app
@@ -41,6 +42,7 @@ class FloatIdleDrawable(
         set(value) { field = value; invalidateSelf() }
 
     private val auraPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val footPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     override fun draw(canvas: Canvas) {
@@ -48,30 +50,48 @@ class FloatIdleDrawable(
         val h = bounds.height().toFloat()
         if (w <= 0f || h <= 0f) return
 
-        // ---- 暖光晕：中心偏下（对齐前端 at 52% 63%），半径随呼吸 1.00→1.04 ----
-        // wave: 0→1→0，用 cos 保证首尾平滑（避免 linear 在 0/1 接缝处跳变）
+        // wave: 0→1→0，cos 首尾平滑（避免 linear 在 0/1 接缝处跳变）
         val wave = ((1.0 - Math.cos(auraPhase.toDouble() * 2.0 * Math.PI)) / 2.0).toFloat()
-        val breath = 1f + 0.04f * wave
-        val cx = w * 0.52f
-        val cy = h * 0.63f
-        val radius = (w * 0.46f * breath).coerceAtLeast(1f)
-        // alpha 0.62→1，对齐 ms-glow-pulse；光晕色本身取 26% 环境强度，只加光不糊立绘
-        val strength = 0.62f + 0.38f * wave
-        val baseAlpha = (Color.alpha(glowArgb) * 0.26f * strength).toInt().coerceIn(0, 255)
         val r = Color.red(glowArgb)
         val g = Color.green(glowArgb)
         val b = Color.blue(glowArgb)
+        // 文档 opacity = 0.75 ± 0.18 → 0.57~0.93。乘 0.5 抑制糊住立绘。
+        val strength = 0.57f + 0.36f * wave
+
+        // ---- ① 主暖光晕：中心偏下，半径随呼吸 1→1.06（放大到可辨）----
+        val cy = h * 0.63f
+        val radius = (w * 0.52f * (1f + 0.06f * wave)).coerceAtLeast(1f)
+        val baseAlpha = (Color.alpha(glowArgb) * strength * 0.5f).toInt().coerceIn(0, 255)
         auraPaint.shader = RadialGradient(
-            cx, cy, radius,
+            w * 0.52f, cy, radius,
             Color.argb(baseAlpha, r, g, b),
             Color.argb(0, r, g, b),
             Shader.TileMode.CLAMP,
         )
         canvas.drawRect(0f, 0f, w, h, auraPaint)
 
-        // ---- 游走扫光：45° 线性亮带，横向 -32%→+32%，克制（对齐 --hf-overlay-white-9）----
+        // ---- ② 脚下光晕（文档独立层）：底部椭圆，opacity 随呼吸 ----
+        // scale = 1 + breath*0.03；opacity = 0.75 ± 0.18
+        val footCy = h * 0.95f
+        val footRx = (w * 0.40f * (1f + 0.03f * wave)).coerceAtLeast(1f)
+        val footRy = (h * 0.16f * (1f + 0.03f * wave)).coerceAtLeast(1f)
+        val footAlpha = (Color.alpha(glowArgb) * strength * 0.72f).toInt().coerceIn(0, 255)
+        footPaint.shader = RadialGradient(
+            w * 0.5f, footCy, footRx,
+            Color.argb(footAlpha, r, g, b),
+            Color.argb(0, r, g, b),
+            Shader.TileMode.CLAMP,
+        )
+        // 椭圆：先平移到脚下中心、纵向压缩，再画圆，恢复
+        canvas.save()
+        canvas.translate(w * 0.5f, footCy)
+        canvas.scale(1f, footRy / footRx)
+        canvas.drawCircle(0f, 0f, footRx, footPaint)
+        canvas.restore()
+
+        // ---- ③ 游走扫光：45° 线性亮带，横向 -32%→+32%（玻璃质感）----
         val offset = (-0.32f + 0.64f * sheenPhase) * w
-        val sheenAlpha = 24 // ≈9% 白，仅玻璃水头，不盖住立绘
+        val sheenAlpha = 28 // ≈11% 白，可见但不盖住立绘
         sheenPaint.shader = LinearGradient(
             offset - w * 0.22f, 0f,
             offset + w * 0.22f, h,

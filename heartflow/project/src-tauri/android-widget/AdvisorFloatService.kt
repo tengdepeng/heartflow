@@ -52,13 +52,18 @@ class AdvisorFloatService : Service() {
     // 只影响本次轻点；2 秒状态轮询在反馈窗口内不覆盖台词，窗口结束自动恢复 HUD。
     private var tapFeedbackUntil = 0L
     private var tapLineIndex = 0
-    private var tapLaunchPending = false
     private var hudHiddenForTap = false
     private var tapBaseHeight = 0
-    // idle 三件套：浮动（整个球 translationY）+ 光晕呼吸 + 45° 扫光（前景 Drawable 相位）。
-    // 点击回弹仍作用于 glyph.scaleX/Y，与浮动的 translationY 互不冲突。
+    // idle 动画（对齐 HANDOFF.md 桌面宠物四件套的「呼吸/悬浮/摇摆」）：
+    // 悬浮走 translationY、摇摆走 rotation、呼吸走 scaleY；点击回弹也走 scale。
+    // 呼吸与点击回弹都改 scale ⇒ 用两字段相乘，避免 ViewPropertyAnimator 互相覆盖。
     private var idleAnimators: MutableList<ValueAnimator> = mutableListOf()
     private var idleDrawable: FloatIdleDrawable? = null
+    private var breathScale = 1f
+    private var tapScale = 1f
+    private var tapAnimator: ValueAnimator? = null
+    private var lastTapAt = 0L
+    private val tapRestore = Runnable { restoreAfterTap() }
 
     /**
      * 用系统级 AlarmManager 拉起：MIUI 划掉任务会立即冻结进程，Handler.postDelayed
@@ -345,10 +350,16 @@ class AdvisorFloatService : Service() {
     }
 
     /**
-     * idle 三件套：暖光晕明灭 + 轻微涨缩 + 45° 扫光 + 整个人轻微上下浮动。
-     * 全部用 ValueAnimator 在主线程驱动 View/Drawable 属性，无额外线程与定时器。
-     * 尊重系统「动画时长」设置：被用户调成 0（无障碍/省电）时不启动，纯静态。
-     * 周期/幅度对齐前端 OrbShell.vue：呼吸 7s、扫光 9s、浮动 ~4.8s。
+     * idle 五件套（对齐《幕僚球桌面宠物 · 设计交接规格》HANDOFF.md §2）：
+     * 呼吸 scaleY、悬浮 translationY、摇摆 rotation、脚下光晕明灭、45° 扫光。
+     *
+     * 【周期/幅度重定标】文档参数 sin(t*ω) 的 ω=1.6π/0.9π/0.55π 对应
+     * 完整周期 1.25s / 2.22s / 3.64s。ValueAnimator REVERSE 的 duration 是
+     * 「单程」，故单程 = 完整周期 / 2。原实现误把完整周期当单程 ⇒ 浮动被拉成
+     * 9.6s 一帧难辨；幅度 2.2dp 也小于文档 6px。按文档重设，并把缩放/摇摆
+     * 幅度按 68dp 小屏放大到肉眼可辨（文档 0.012/0.8° 是给 1024px 立绘的）。
+     *
+     * 尊重系统「动画时长」设置：调成 0（无障碍/省电）时不启动，纯静态。
      */
     private fun startIdleAnimations() {
         stopIdleAnimations()
@@ -361,17 +372,40 @@ class AdvisorFloatService : Service() {
         val decor = idleDrawable ?: return
         val density = resources.displayMetrics.density
 
-        // ① 浮动：整个人轻微上下，±2.2dp，4.8s 一个来回（打断点击回弹时自动让位）
-        val floatAmp = 2.2f * density
+        // ① 呼吸：scaleY 1→1.035→1，完整周期 1.25s（单程 625ms）
+        //    文档 ±0.012 是给 1024px 立绘；68dp 上放大到 3.5% 才看得见
+        breathScale = 1f
+        val breathAnim = ValueAnimator.ofFloat(1f, 1.035f).apply {
+            duration = (625 / scale).toLong()
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            interpolator = LinearInterpolator()
+            addUpdateListener {
+                breathScale = it.animatedValue as Float
+                applyScale()
+            }
+        }
+
+        // ② 悬浮：±6dp（文档 6px），完整周期 2.22s（单程 1111ms）
+        val floatAmp = 6f * density
         val floatAnim = ValueAnimator.ofFloat(-floatAmp, floatAmp).apply {
-            duration = (4800 / scale).toLong()
+            duration = (1111 / scale).toLong()
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE
             interpolator = LinearInterpolator()
             addUpdateListener { glyph.translationY = it.animatedValue as Float }
         }
 
-        // ② 光晕：相位 0→1 驱动明灭+涨缩（cos 首尾平滑），5.4s
+        // ③ 摇摆：±2.2°（文档 ±0.8°，小屏放大），完整周期 3.64s（单程 1818ms）
+        val swayAnim = ValueAnimator.ofFloat(-2.2f, 2.2f).apply {
+            duration = (1818 / scale).toLong()
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            interpolator = LinearInterpolator()
+            addUpdateListener { glyph.rotation = it.animatedValue as Float }
+        }
+
+        // ④ 脚下光晕：相位 0→1 驱动明灭+涨缩（cos 首尾平滑），5.4s
         val auraAnim = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = (5400 / scale).toLong()
             repeatCount = ValueAnimator.INFINITE
@@ -379,7 +413,7 @@ class AdvisorFloatService : Service() {
             addUpdateListener { decor.auraPhase = it.animatedValue as Float }
         }
 
-        // ③ 扫光：相位 0→1 让亮带从 -32% 扫到 +32%，9s 缓扫
+        // ⑤ 扫光：相位 0→1 让亮带从 -32% 扫到 +32%，9s 缓扫
         val sheenAnim = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = (9000 / scale).toLong()
             repeatCount = ValueAnimator.INFINITE
@@ -387,42 +421,67 @@ class AdvisorFloatService : Service() {
             addUpdateListener { decor.sheenPhase = it.animatedValue as Float }
         }
 
-        idleAnimators.addAll(listOf(floatAnim, auraAnim, sheenAnim))
+        idleAnimators.addAll(listOf(breathAnim, floatAnim, swayAnim, auraAnim, sheenAnim))
         idleAnimators.forEach { it.start() }
+    }
+
+    /** 呼吸 scale 与点击回弹 scale 相乘写入，避免两套动画互相 cancel。 */
+    private fun applyScale() {
+        glyphView?.scaleX = tapScale
+        glyphView?.scaleY = breathScale * tapScale
     }
 
     private fun stopIdleAnimations() {
         idleAnimators.forEach { it.cancel() }
         idleAnimators.clear()
-        glyphView?.translationY = 0f
+        tapAnimator?.cancel()
+        tapAnimator = null
+        tapScale = 1f
+        breathScale = 1f
+        glyphView?.apply {
+            translationY = 0f
+            rotation = 0f
+            scaleX = 1f
+            scaleY = 1f
+        }
     }
 
     /**
-     * 桌面轻点：借鉴市面陪伴角色的「常驻态 → 一次性反应 → 回到原态」，
-     * 先给 620ms 可见反馈（立绘回弹 + 短句台词），再回 App。
-     * 原实现直接 startActivity，桌面看不到任何即时变化 ⇒ 用户以为点了没反应。
-     * 拖动不上报轻点；连点只排一次启动，避免多实例与重复反馈。
+     * 桌面轻点（对齐 HANDOFF.md §3「点击对话」）：单击只弹对话气泡，不进 App；
+     * 双击（TAP_DOUBLE_MS 内第二次）才唤回 App。
+     * 原实现 360ms 就 startActivity ⇒ 一点直接跳走，桌面宠物「陪伴感」全无。
+     * 拖动不上报轻点；台词轮播、中性不催促（宪法中性呈现 / 沉默默认）。
      */
     private fun onTap() {
-        if (tapLaunchPending) return
-        tapLaunchPending = true
-        val glyph = glyphView
-        glyph?.animate()?.cancel()
-        glyph?.animate()
-            ?.scaleX(0.9f)?.scaleY(0.9f)
-            ?.setDuration(90)
-            ?.withEndAction {
-                glyph.animate().scaleX(1f).scaleY(1f).setDuration(180).start()
-            }?.start()
+        val now = System.currentTimeMillis()
+        val isDouble = now - lastTapAt < TAP_DOUBLE_MS
+        lastTapAt = now
+
+        // 回弹：tapScale 与呼吸 breathScale 相乘写入，不打断常驻动画
+        tapAnimator?.cancel()
+        tapAnimator = ValueAnimator.ofFloat(1f, 0.9f, 1f).apply {
+            duration = 270L
+            addUpdateListener {
+                tapScale = it.animatedValue as Float
+                applyScale()
+            }
+        }.also { it.start() }
+
+        if (isDouble) {
+            // 双击：撤掉单击的收尾，立刻唤回 App
+            handler.removeCallbacks(tapRestore)
+            restoreAfterTap()
+            launchApp()
+            return
+        }
 
         val line = TAP_LINES[tapLineIndex % TAP_LINES.size]
         tapLineIndex++
-        tapFeedbackUntil = System.currentTimeMillis() + TAP_FEEDBACK_MS
+        tapFeedbackUntil = now + TAP_FEEDBACK_MS
         val hudOn = !AdvisorFloatBridge.hudLines(applicationContext).isNullOrEmpty()
         hudHiddenForTap = hudOn
         val density = resources.displayMetrics.density
-        // 原窗口高度 = 立绘 + 16dp 单行，root 上下各 8dp padding 已吃满；
-        // 台词气泡必须额外撑高，否则被裁在窗口外。反馈结束原样收回。
+        // 台词气泡额外撑高窗口，否则被裁；TAP_FEEDBACK_MS 到点原样收回。
         (orbView as? LinearLayout)?.let { root ->
             orbParams?.let { params ->
                 tapBaseHeight = params.height
@@ -443,19 +502,19 @@ class AdvisorFloatService : Service() {
         }
         if (hudOn) hudBoxView?.visibility = View.GONE
 
-        handler.postDelayed({
-            val launch = packageManager.getLaunchIntentForPackage(packageName)
-            if (launch != null) {
-                launch.addFlags(
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                        Intent.FLAG_ACTIVITY_NEW_TASK,
-                )
-                startActivity(launch)
-            }
-        }, TAP_LAUNCH_DELAY_MS)
+        handler.removeCallbacks(tapRestore)
+        handler.postDelayed(tapRestore, TAP_FEEDBACK_MS)
+    }
 
-        handler.postDelayed({ restoreAfterTap() }, TAP_FEEDBACK_MS)
+    /** 唤回 App（单实例，不新开栈）。仅双击调用。 */
+    private fun launchApp() {
+        val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return
+        launch.addFlags(
+            Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_NEW_TASK,
+        )
+        startActivity(launch)
     }
 
     /** 轻点台词底衬：深墨半透明圆角，白字压在浅壁纸上也看得见。 */
@@ -469,7 +528,6 @@ class AdvisorFloatService : Service() {
     /** 反馈窗口结束：HUD 开则恢复三行，否则恢复普通状态字；窗口高度原样收回。 */
     private fun restoreAfterTap() {
         tapFeedbackUntil = 0L
-        tapLaunchPending = false
         statusView?.apply {
             background = null
             textSize = STATUS_SP
@@ -602,10 +660,14 @@ class AdvisorFloatService : Service() {
         private const val GLYPH_SP = 22f
         private const val STATUS_SP = 9f
         private const val TOUCH_SLOP = 12
-        // 桌面轻点反馈：先可见回应，再回 App。台词只说「我在 / 这就回」，不催不依赖。
-        private const val TAP_LAUNCH_DELAY_MS = 360L
-        private const val TAP_FEEDBACK_MS = 620L
-        private val TAP_LINES = arrayOf("我在", "收到", "回来啦")
+        // 桌面轻点（HANDOFF.md §3 点击对话）：单击只出气泡、留 2.6s 供阅读；
+        // 双击（窗口 340ms）才唤回 App。台词中性陪伴，不催不评判。
+        private const val TAP_DOUBLE_MS = 340L
+        private const val TAP_FEEDBACK_MS = 2600L
+        private val TAP_LINES = arrayOf(
+            "我在。", "今天也辛苦了。", "慢慢来，不着急。",
+            "想说就说，我听着。", "陪你待会儿。", "嗯，我在这里。",
+        )
         // 常驻状态条：三行、每行 12dp 高（比旧单行 LABEL_DP 略宽以容下 emoji）
         private const val HUD_LINE_COUNT = 3
         private const val HUD_LABEL_DP = 12f
