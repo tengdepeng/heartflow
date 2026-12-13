@@ -32,14 +32,28 @@ object AdvisorFloatShape {
         val mood: String = CompanionMoodSpec.GENTLE,
     )
 
-    /** 从快照读 companion；缺失/异常一律返回 null → 调用方维持旧球。 */
+    /**
+     * 从快照读 companion。
+     * 关键：快照缺 companion（App 从未打开 / JS 尚未写入 widget_data.json）时，
+     * 不再回落旧「流」字球——前端默认形态就是 portrait，原生必须对齐，
+     * 否则用户装包后不开 App 直接开悬浮窗只会看到一个球（实测反馈）。
+     * 只有立绘资产本身读不到时才退回 null → Service 画旧球兜底。
+     */
     fun read(ctx: android.content.Context): Shape? {
+        val fallback = defaultPortrait(ctx)
         return try {
-            val obj = WidgetSnapshot.read(ctx).optJSONObject("companion") ?: return null
-            parse(obj, ctx)
+            val obj = WidgetSnapshot.read(ctx).optJSONObject("companion")
+                ?: return fallback
+            parse(obj, ctx) ?: fallback
         } catch (_: Exception) {
-            null
+            fallback
         }
+    }
+
+    /** 默认林晓满立绘形态（与前端 useAppearance.androidFloatPortrait=true 对齐） */
+    fun defaultPortrait(ctx: android.content.Context): Shape? {
+        val drawable = portraitDrawable(ctx) ?: return null
+        return Shape(drawable, null, 0.6f, 1f, 1f, "portrait", CompanionMoodSpec.GENTLE)
     }
 
     /** 纯解析（单测可直接喂 JSONObject，无需 Android 上下文；portrait 需传 ctx 才能取资产） */
