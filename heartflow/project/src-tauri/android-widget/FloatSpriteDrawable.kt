@@ -59,6 +59,9 @@ class FloatSpriteDrawable(ctx: Context) : Drawable() {
     /** 气质（HANDOFF 六态）：影响自动编排节奏；由外部气质快照写入 */
     var mood: String = CompanionMoodSpec.GENTLE
 
+    /** 单击轮播游标：-1 表示尚未点过，首次单击落到 wave（保持原行为） */
+    private var tapCycleIdx = -1
+
     init {
         // 首帧
         stepIdx = 0
@@ -85,6 +88,18 @@ class FloatSpriteDrawable(ctx: Context) : Drawable() {
         stepElapsed = 0f
         fade = 0f
         invalidateSelf()
+    }
+
+    /**
+     * 单击轮播：挥手 → 伸懒腰 → 走路 →（有专属姿态的气质再加招牌姿态）循环。
+     * 让每次轻点都能得到不同回应，而不是永远挥同一只手；双击仍由 Service 走唤 App。
+     */
+    fun playNext() {
+        val cycle = mutableListOf("wave", "stretch", "walk")
+        // cool/snarky/sleepy 有专属绿幕姿态，把它纳入轮播；其余气质靠前三个通用动作
+        if (mood == "cool" || mood == "snarky" || mood == "sleepy") cycle.add(mood)
+        tapCycleIdx = (tapCycleIdx + 1) % cycle.size
+        play(cycle[tapCycleIdx], manual = true)
     }
 
     /** 单一时钟推进（ms）。由 Service 的 ValueAnimator 每帧调用。 */

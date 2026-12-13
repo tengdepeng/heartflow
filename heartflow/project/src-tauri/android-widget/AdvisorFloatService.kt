@@ -596,8 +596,8 @@ class AdvisorFloatService : Service() {
             return
         }
 
-        // 单击：让小人挥手回应（精灵动作），与台词气泡同步，强化「活的陪伴感」
-        spriteDrawable?.play("wave", manual = true)
+        // 单击：轮播回应（挥手→伸懒腰→走路→气质姿态），与台词气泡同步，强化「活的陪伴感」
+        spriteDrawable?.playNext()
 
         val line = TAP_LINES[tapLineIndex % TAP_LINES.size]
         tapLineIndex++
