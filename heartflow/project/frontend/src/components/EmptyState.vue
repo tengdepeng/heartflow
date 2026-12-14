@@ -85,11 +85,18 @@ function onCta() {
   /* 留白条款（--hf-empty-space=1）激活时加大纵向留白，呼应「克制」宪法 */
   padding: calc(var(--spacing-xl) * (1 + var(--hf-empty-space, 0) * 0.6)) var(--spacing-md);
   /* 虚线框升级为柔和实线 + 极淡强调色晕：空态是「邀请」而非「缺失占位」 */
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--hf-empty-border, var(--border-light));
   border-radius: var(--radius-lg);
+  /* 第一条：不支持 color-mix 的旧 WebView 保留原实底，行为守恒 */
   background:
     radial-gradient(120% 80% at 50% 0%, var(--accent-glow) 0%, transparent 70%),
     var(--bg-surface);
+  /* 第二条：现代浏览器走组件级令牌，与房间壁纸融为一体（深底近透明无框） */
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--accent-glow) 0%, transparent 70%),
+    var(--hf-empty-surface, var(--bg-surface));
+  -webkit-backdrop-filter: var(--hf-empty-blur, blur(12px));
+  backdrop-filter: var(--hf-empty-blur, blur(12px));
 }
 /* 视觉锚点容器：双环轨道围绕图标，给空态一个明确的视线落点 */
 .hf-empty__visual {
@@ -217,4 +224,27 @@ function onCta() {
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .hf-empty__title { --w2-hf-empty-title-fg: rgba(31, 27, 22, 1.00); }
+
+
+/* 2026-12-14：房间空态黑块修复 —— 全局统一为「融入壁纸的透明层」。
+   根因：深底主题 --bg-surface=#141218 是近黑实底，压在房间浅色壁纸上像一块补丁
+   （真机实测 .hf-empty computed backgroundColor=rgb(20,18,24)，祖先全透明）。
+   修法：深底走极淡 scrim（α0.14）+ 去边框 + 去模糊，与房间其他区块（标题/引导语
+   直接压壁纸）视觉一致；文字加 text-shadow 兜底可读性（浅色壁纸上的白字仍清晰）。
+   浅底 [data-bg="light"] 保持原 --bg-surface + 原边框（白色半透），零行为变化。
+   compact 变体（tab 内小空态）不参与，保持原虚线框。
+   不碰全局 --bg-surface（全站 221 处消费，会破坏 W2 对比度收口）。 */
+:root:not([data-bg="light"]) .hf-empty:not(.hf-empty--compact) {
+  --hf-empty-surface: color-mix(in srgb, var(--bg-surface) 14%, transparent);
+  --hf-empty-border: transparent;
+  --hf-empty-blur: none;
+}
+/* 透明层上的文字兜底：白色文字压任意浅/深壁纸均保轮廓，不用 background-clip（已知高风险） */
+:root:not([data-bg="light"]) .hf-empty:not(.hf-empty--compact) .hf-empty__title,
+:root:not([data-bg="light"]) .hf-empty:not(.hf-empty--compact) .hf-empty__hint {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.55);
+}
+[data-bg="light"] .hf-empty:not(.hf-empty--compact) {
+  --hf-empty-surface: var(--bg-surface);
+}
 </style>

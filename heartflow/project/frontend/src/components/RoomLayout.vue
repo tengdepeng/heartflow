@@ -540,6 +540,17 @@ function completeQuickStart() {
   min-width: 0;
 }
 
+/* 2026-12-14：房间卡片去「黑补丁」——全站统一为融入壁纸的半透明层。
+   根因：深底 --bg-surface 是近黑实底（#141218），压在用户浅色房间壁纸上像一块补丁。
+   281 处面板 via var(--bg-surface) 取色，逐点改风险高；改在房间容器一处令牌即覆盖全站。
+   取色源用同源 --bg-secondary（deriveVars 深底 = colors.bgSecondary = 原 --bg-surface），
+   不用自引用 var(--bg-surface)（会触发循环变量被浏览器丢弃）。
+   半透明 scrim 保留面板可辨识边界与密集文字对比；浅底主题 [data-bg="light"] 门控排除，零行为变化。
+   App.vue 全局浮层等非 .room-layout 作用域不受影响。 */
+html:not([data-bg="light"]) .room-layout {
+  --bg-surface: color-mix(in srgb, var(--bg-secondary) 55%, transparent);
+}
+
 .room-layout--bare .room-layout__body {
   padding: 0;
 }
@@ -582,10 +593,15 @@ function completeQuickStart() {
   margin-bottom: var(--hf-s-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
+  /* 2026-12-14 统一：深底走 --bg-surface 半透明 scrim（随房间令牌覆写），
+     浅底回落原 rgba(--bg-primary-rgb,0.85) 保持零行为变化 */
   background: rgba(var(--bg-primary-rgb, 20, 16, 12), 0.85);
   border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+html:not([data-bg="light"]) .quickstart-card {
+  background: var(--bg-surface);
 }
 
 .qs-header {
