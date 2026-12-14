@@ -13,3 +13,5 @@ export const MEDICATION_DOSES_KEY = 'hf:body:medication_doses'
 export const SIDE_EFFECTS_KEY = 'hf:body:side_effects'
 export const RESTING_HR_KEY = 'hf:body:resting_hr'
 export const FASTING_KEY = 'hf:body:fasting_sessions'
+/** 今日决策动作打卡（#116） */
+export const ACTION_LOG_KEY = 'hf:body:action_logs'

@@ -40,6 +40,15 @@ export type {
   DecideOptions,
 } from './today-decision'
 
+// ---- 行动打卡与复盘（#116） ----
+export {
+  logAction,
+  listActions,
+  removeAction,
+  buildActionReview,
+} from './action-log'
+export type { ActionLogEntry, ActionReview } from './action-log'
+
 // ---- 睡眠分析（INCR-586） ----
 export {
   sleepStageBreakdown,

@@ -2,19 +2,22 @@
 // ============================================================
 // 今日决策面板（#115）
 // 只读时间轴 → 决策引擎 → 一个结论 + 可追溯驱动 + 两个动作。
-// 本步只负责展示与选择；打卡落盘在 #116 接线。
+// #116 起：点动作即落本地打卡，刷新页面后仍能从当日打卡恢复选中态。
 // ============================================================
 
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { readHealthTimeline } from '../modules/body/health-timeline'
 import { decideFromTimeline } from '../modules/body/today-decision'
-import type { DecisionAction, TodayDecision } from '../modules/body/today-decision'
+import type { DecisionAction, TodayDecision, TodayVerdict } from '../modules/body/today-decision'
+import { buildActionReview, listActions } from '../modules/body/action-log'
+import type { ActionReview } from '../modules/body/action-log'
 import { getLocalDateKey } from '../utils/time'
 
-const emit = defineEmits<{ act: [action: DecisionAction] }>()
+const emit = defineEmits<{ act: [action: DecisionAction, verdict: TodayVerdict | null] }>()
 
 const decision = ref<TodayDecision | null>(null)
-const picked = ref<string | null>(null)
+const review = ref<ActionReview | null>(null)
+const checkedIds = ref<string[]>([])
 
 const CONFIDENCE_LABEL = {
   high: '依据充分',
@@ -23,14 +26,19 @@ const CONFIDENCE_LABEL = {
 } as const
 
 function refresh() {
-  decision.value = decideFromTimeline(readHealthTimeline(), {
-    refDate: getLocalDateKey(),
-  })
+  const date = getLocalDateKey()
+  const events = readHealthTimeline()
+  decision.value = decideFromTimeline(events, { refDate: date })
+  review.value = buildActionReview(events, date)
+  // 打卡态从本地 KV 恢复，刷新页面也不丢。
+  checkedIds.value = listActions(date).map((e) => e.actionId)
 }
 
 function pick(action: DecisionAction) {
-  picked.value = action.id
-  emit('act', action)
+  if (!checkedIds.value.includes(action.id)) {
+    checkedIds.value = [...checkedIds.value, action.id]
+  }
+  emit('act', action, decision.value?.verdict ?? null)
 }
 
 onMounted(() => {
@@ -63,6 +71,10 @@ defineExpose({ refresh })
     <h3 class="td-headline" data-test="td-headline">{{ decision.headline }}</h3>
     <p class="td-summary">{{ decision.summary }}</p>
 
+    <p v-if="review && review.actions.length" class="td-review" data-test="td-review">
+      {{ review.text }}
+    </p>
+
     <div v-if="decision.drivers.length" class="td-drivers" data-test="td-drivers">
       <div
         v-for="d in decision.drivers"
@@ -81,9 +93,9 @@ defineExpose({ refresh })
         :key="a.id"
         type="button"
         class="td-action"
-        :class="{ 'is-picked': picked === a.id }"
+        :class="{ 'is-picked': checkedIds.includes(a.id) }"
         :data-test="`td-action-${a.id}`"
-        :aria-pressed="picked === a.id"
+        :aria-pressed="checkedIds.includes(a.id)"
         @click="pick(a)"
       >
         <span class="td-action-label">{{ a.label }}</span>
@@ -158,6 +170,17 @@ defineExpose({ refresh })
   font-size: 14px;
   line-height: 1.6;
   color: var(--hf-text-dim, #b8c2d2);
+}
+
+.td-review {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--td-accent) 8%, transparent);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--hf-text-dim, #b8c2d2);
+  overflow-wrap: anywhere;
 }
 
 .td-drivers {

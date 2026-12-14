@@ -717,6 +717,12 @@
       ]
     },
     {
+      "key": "hf:body:action_logs",
+      "files": [
+        "src/modules/body/storage-keys.ts"
+      ]
+    },
+    {
       "key": "hf:body:active-view",
       "files": [
         "src/views/BodyGreenhouse.vue"
@@ -5757,6 +5763,10 @@
     {
       "file": "src/modules/bag/organize.ts",
       "expr": "ORGANIZE_STORAGE_KEYS.BATCH_OPS"
+    },
+    {
+      "file": "src/modules/body/action-log.ts",
+      "expr": "ACTION_LOG_KEY"
     },
     {
       "file": "src/modules/body/exercise-tracker.ts",

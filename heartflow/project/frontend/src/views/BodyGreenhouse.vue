@@ -59,7 +59,7 @@
       </template>
 
     <!-- 今日决策（#115）：只读时间轴 → 一个结论 + 可追溯驱动 + 两个动作 -->
-    <TodayDecisionPanel />
+    <TodayDecisionPanel @act="onDecisionAction" />
 
     <!-- 健康仪表盘（来自 body 模块） -->
     <section data-enter class="gh-dashboard-section" v-if="dashboardSummary.overallScore > 0">
@@ -488,6 +488,8 @@ import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
 import HealthReportPanel from '../components/HealthReportPanel.vue'
 import WellnessPlanPanel from '../components/WellnessPlanPanel.vue'
 import TodayDecisionPanel from '../components/TodayDecisionPanel.vue'
+import { logAction } from '../modules/body/action-log'
+import type { DecisionAction, TodayVerdict } from '../modules/body/today-decision'
 import { usePerceptionStore } from '../stores/perception'
 import { setFourDiagnosisFocus } from '../composables/useFourDiagnosis'
 import { useRouter, useRoute } from 'vue-router'
@@ -495,6 +497,11 @@ import { getRoom } from '../engine/room-graph'
 import { getKV, setKV } from '../engine/storage/kv'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+
+/** 今日决策卡动作 → 本地打卡（同日同动作幂等，不弹窗不打扰） */
+function onDecisionAction(action: DecisionAction, verdict: TodayVerdict | null) {
+  logAction(action, verdict)
+}
 
 const { breathGuideVisible } = useBgGuide(storage)
 

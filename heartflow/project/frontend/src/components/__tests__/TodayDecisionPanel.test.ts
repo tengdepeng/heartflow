@@ -2,14 +2,15 @@
 // 今日决策面板组件测试（#115）
 // ============================================================
 
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import TodayDecisionPanel from '../TodayDecisionPanel.vue'
 import type { TodayDecision } from '../../modules/body/today-decision'
 
 // vi.mock 会被提升到文件顶部，fixture 必须用 vi.hoisted 定义
-const { DECISION } = vi.hoisted(() => ({
+const { DECISION, ACTION_LOG_STATE } = vi.hoisted(() => ({
+  ACTION_LOG_STATE: { checkedIds: [] as string[] },
   DECISION: {
     date: '2026-03-15',
     verdict: 'rest',
@@ -37,6 +38,12 @@ vi.mock('../../modules/body/today-decision', () => ({
   decideFromTimeline: () => DECISION,
   TODAY_DECISION_DISCLAIMER: DECISION.disclaimer,
 }))
+vi.mock('../../modules/body/action-log', () => ({
+  buildActionReview: () => null,
+  listActions: () => ACTION_LOG_STATE.checkedIds.map((actionId) => ({ actionId })),
+}))
+
+beforeEach(() => { ACTION_LOG_STATE.checkedIds = [] })
 
 describe('TodayDecisionPanel', () => {
   it('渲染结论、驱动、动作、缺口与免责声明', async () => {
@@ -65,7 +72,16 @@ describe('TodayDecisionPanel', () => {
     const emitted = w.emitted('act')!
     expect(emitted).toHaveLength(1)
     expect((emitted[0][0] as { id: string }).id).toBe('sleep-earlier')
+    expect(emitted[0][1]).toBe('rest')
     expect(w.get('[data-test="td-action-sleep-earlier"]').classes()).toContain('is-picked')
     expect(w.get('[data-test="td-action-sleep-earlier"]').attributes('aria-pressed')).toBe('true')
+  })
+
+  it('刷新后从当日打卡恢复选中态', async () => {
+    ACTION_LOG_STATE.checkedIds = ['gentle-move']
+    const w = mount(TodayDecisionPanel)
+    await nextTick()
+    expect(w.get('[data-test="td-action-gentle-move"]').attributes('aria-pressed')).toBe('true')
+    expect(w.get('[data-test="td-action-sleep-earlier"]').attributes('aria-pressed')).toBe('false')
   })
 })
