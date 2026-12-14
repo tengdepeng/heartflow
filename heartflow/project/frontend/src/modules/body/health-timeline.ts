@@ -14,6 +14,7 @@
 
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
+// 键从独立常量模块取，不依赖会被 vi.mock 整体替换的 Pinia store
 import {
   BODY_LOGS_KEY,
   CYCLE_KEY,
@@ -22,7 +23,7 @@ import {
   MERIDIAN_KEY,
   RESTING_HR_KEY,
   SIDE_EFFECTS_KEY,
-} from '../../stores/health'
+} from './storage-keys'
 import { BODY_METRIC_META, BODY_STORAGE_KEYS } from './types'
 import { BODY_WISDOM_STORAGE_KEYS } from '../body-wisdom/types'
 import type {

@@ -58,6 +58,9 @@
     </section>
       </template>
 
+    <!-- 今日决策（#115）：只读时间轴 → 一个结论 + 可追溯驱动 + 两个动作 -->
+    <TodayDecisionPanel />
+
     <!-- 健康仪表盘（来自 body 模块） -->
     <section data-enter class="gh-dashboard-section" v-if="dashboardSummary.overallScore > 0">
       <h3 class="section-title">📊 健康仪表盘</h3>
@@ -484,6 +487,7 @@ import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
 import HealthReportPanel from '../components/HealthReportPanel.vue'
 import WellnessPlanPanel from '../components/WellnessPlanPanel.vue'
+import TodayDecisionPanel from '../components/TodayDecisionPanel.vue'
 import { usePerceptionStore } from '../stores/perception'
 import { setFourDiagnosisFocus } from '../composables/useFourDiagnosis'
 import { useRouter, useRoute } from 'vue-router'

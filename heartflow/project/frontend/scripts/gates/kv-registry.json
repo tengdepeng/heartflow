@@ -3,12 +3,6 @@
   "description": "Heartflow 生产源码 hf:/ui: 字面量键与动态调用点注册表；由 check-kv-registry.mjs 生成",
   "keys": [
     {
-      "key": "hf:room-layout:prefs",
-      "files": [
-        "src/modules/customization/room-layout-prefs.ts"
-      ]
-    },
-    {
       "key": "hf:active_space_config",
       "files": [
         "src/modules/customization/engine.ts"
@@ -592,7 +586,7 @@
         "src/components/FourDiagnosisRecordForm.vue",
         "src/modules/mirror/dingyin-engine.ts",
         "src/stores/advisor.ts",
-        "src/stores/health.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -675,6 +669,12 @@
       ]
     },
     {
+      "key": "hf:body-wisdom:five-movements-on",
+      "files": [
+        "src/components/body-wisdom/FiveMovementsPanel.vue"
+      ]
+    },
+    {
       "key": "hf:body-wisdom:health-analysis",
       "files": [
         "src/modules/body-wisdom/health-analysis.ts"
@@ -696,6 +696,12 @@
       "key": "hf:body-wisdom:solar-term-checkins",
       "files": [
         "src/modules/body-wisdom/solar-term.ts"
+      ]
+    },
+    {
+      "key": "hf:body-wisdom:tcm-kb",
+      "files": [
+        "src/modules/body-wisdom/tcm-knowledge-base.ts"
       ]
     },
     {
@@ -725,13 +731,14 @@
     {
       "key": "hf:body:exercise:records",
       "files": [
-        "src/modules/body/exercise-tracker.ts"
+        "src/modules/body/exercise-tracker.ts",
+        "src/modules/motivation/adapters/exercise.ts"
       ]
     },
     {
       "key": "hf:body:fasting_sessions",
       "files": [
-        "src/stores/health.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -743,7 +750,7 @@
     {
       "key": "hf:body:medication_doses",
       "files": [
-        "src/stores/health.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -773,7 +780,7 @@
     {
       "key": "hf:body:resting_hr",
       "files": [
-        "src/stores/health.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -785,7 +792,7 @@
     {
       "key": "hf:body:side_effects",
       "files": [
-        "src/stores/health.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -1014,15 +1021,15 @@
       ]
     },
     {
-      "key": "hf:compass",
-      "files": [
-        "src/modules/garden/index.ts"
-      ]
-    },
-    {
       "key": "hf:companion_care_migrated",
       "files": [
         "src/modules/desktop-companion/identity-bridge.ts"
+      ]
+    },
+    {
+      "key": "hf:compass",
+      "files": [
+        "src/modules/garden/index.ts"
       ]
     },
     {
@@ -1216,12 +1223,6 @@
       ]
     },
     {
-      "key": "hf:customization:sticker-board",
-      "files": [
-        "src/modules/customization/sticker-placements.ts"
-      ]
-    },
-    {
       "key": "hf:customization:active_layout",
       "files": [
         "src/modules/customization/layouts.ts"
@@ -1289,6 +1290,12 @@
       ]
     },
     {
+      "key": "hf:customization:sticker-board",
+      "files": [
+        "src/modules/customization/sticker-placements.ts"
+      ]
+    },
+    {
       "key": "hf:customization:style-migrations",
       "files": [
         "src/modules/customization/preview-engine.ts"
@@ -1310,7 +1317,7 @@
     {
       "key": "hf:cycle_data",
       "files": [
-        "src/stores/health.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -1347,7 +1354,9 @@
     {
       "key": "hf:desktop_companion",
       "files": [
-        "src/modules/desktop-companion/companion.ts"
+        "src/modules/desktop-companion/companion.ts",
+        "src/modules/desktop-companion/identity-bridge.ts",
+        "src/types/advisor.ts"
       ]
     },
     {
@@ -1489,6 +1498,12 @@
       "key": "hf:emotion_records",
       "files": [
         "src/modules/safety/privacy-dashboard.ts"
+      ]
+    },
+    {
+      "key": "hf:entry:store",
+      "files": [
+        "src/engine/storage/entry.ts"
       ]
     },
     {
@@ -1906,6 +1921,18 @@
       ]
     },
     {
+      "key": "hf:introspection:cbt_records",
+      "files": [
+        "src/modules/introspection/cbt-record.ts"
+      ]
+    },
+    {
+      "key": "hf:introspection:clinging_records",
+      "files": [
+        "src/modules/introspection/clinging-inquiry.ts"
+      ]
+    },
+    {
       "key": "hf:journey_config",
       "files": [
         "src/modules/journey/journey.ts"
@@ -1923,6 +1950,12 @@
       "files": [
         "src/modules/knowledge/knowledge-boards.ts",
         "src/modules/knowledge/knowledge-port.ts"
+      ]
+    },
+    {
+      "key": "hf:kg:layout",
+      "files": [
+        "src/views/KnowledgeGraph.vue"
       ]
     },
     {
@@ -2008,6 +2041,12 @@
       "files": [
         "src/modules/mirror/dingyin-engine.ts",
         "src/views/LightPavilion.vue"
+      ]
+    },
+    {
+      "key": "hf:library:web-db",
+      "files": [
+        "src/engine/library/local-backend.ts"
       ]
     },
     {
@@ -2119,6 +2158,12 @@
       ]
     },
     {
+      "key": "hf:map_coord_ignore_v2",
+      "files": [
+        "src/modules/map/coord-ignore.ts"
+      ]
+    },
+    {
       "key": "hf:map_places_v2",
       "files": [
         "src/modules/map/map.ts"
@@ -2139,7 +2184,7 @@
     {
       "key": "hf:meridian_logs",
       "files": [
-        "src/stores/health.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -2236,6 +2281,12 @@
       "key": "hf:mood",
       "files": [
         "src/components/guard-room/GovernPanel.vue"
+      ]
+    },
+    {
+      "key": "hf:motivation:migration-backup",
+      "files": [
+        "src/modules/motivation/migration.ts"
       ]
     },
     {
@@ -3271,6 +3322,12 @@
       ]
     },
     {
+      "key": "hf:room-layout:prefs",
+      "files": [
+        "src/modules/customization/room-layout-prefs.ts"
+      ]
+    },
+    {
       "key": "hf:roots_v2",
       "files": [
         "src/modules/roots/roots-garden.ts",
@@ -3493,7 +3550,8 @@
     {
       "key": "hf:scheduled_reminders",
       "files": [
-        "src/composables/useNotificationScheduler.ts"
+        "src/composables/useNotificationScheduler.ts",
+        "src/engine/storage/bypass-keys.ts"
       ]
     },
     {
@@ -3536,6 +3594,12 @@
       "key": "hf:seasonal:compact-layout",
       "files": [
         "src/views/SeasonalRituals.vue"
+      ]
+    },
+    {
+      "key": "hf:seasonal:endangered-ring-on",
+      "files": [
+        "src/components/EndangeredRing.vue"
       ]
     },
     {
@@ -3654,6 +3718,12 @@
       ]
     },
     {
+      "key": "hf:srs:algorithm",
+      "files": [
+        "src/modules/knowledge/spaced-repetition.ts"
+      ]
+    },
+    {
       "key": "hf:standby_scene",
       "files": [
         "src/modules/standby-scene/standby-scene.ts"
@@ -3668,7 +3738,7 @@
     {
       "key": "hf:storage:sqlite-envelope",
       "files": [
-        "src/engine/storage/core.ts"
+        "src/engine/storage/bypass-keys.ts"
       ]
     },
     {
@@ -3862,6 +3932,12 @@
       "files": [
         "src/components/guard-room/GovernPanel.vue",
         "src/modules/data-sovereignty/composables/useDataExtradition.ts"
+      ]
+    },
+    {
+      "key": "hf:timer:today-completed",
+      "files": [
+        "src/components/PosterStatsCard.vue"
       ]
     },
     {
@@ -4124,6 +4200,12 @@
       ]
     },
     {
+      "key": "hf:traditions:lineage_threads_on",
+      "files": [
+        "src/components/LineageThreads.vue"
+      ]
+    },
+    {
       "key": "hf:transformations",
       "files": [
         "src/modules/transform/gallery.ts"
@@ -4241,7 +4323,8 @@
     {
       "key": "hf:wallpaper_rotator",
       "files": [
-        "src/composables/useWallpaperRotator.ts"
+        "src/composables/useWallpaperRotator.ts",
+        "src/engine/storage/bypass-keys.ts"
       ]
     },
     {
@@ -4259,7 +4342,8 @@
     {
       "key": "hf:webauthn_credential",
       "files": [
-        "src/composables/useWebAuthn.ts"
+        "src/composables/useWebAuthn.ts",
+        "src/engine/storage/bypass-keys.ts"
       ]
     },
     {
@@ -4447,6 +4531,12 @@
       ]
     },
     {
+      "key": "hf:world_life:legacy_threads_on",
+      "files": [
+        "src/components/LegacyThreads.vue"
+      ]
+    },
+    {
       "key": "hf:world_life:seasonal_hint_on",
       "files": [
         "src/modules/world-life/use-seasonal-weather-hint.ts"
@@ -4571,6 +4661,12 @@
       ]
     },
     {
+      "key": "ui:bg-veil-transparency",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
       "key": "ui:bg-video-rate",
       "files": [
         "src/modules/customization/useAppearance.ts"
@@ -4654,6 +4750,24 @@
       ]
     },
     {
+      "key": "ui:entry:auto-tag-enabled",
+      "files": [
+        "src/modules/entry/types.ts"
+      ]
+    },
+    {
+      "key": "ui:entry:read-projection",
+      "files": [
+        "src/engine/storage/entry.ts"
+      ]
+    },
+    {
+      "key": "ui:entry:shadow-write-enabled",
+      "files": [
+        "src/engine/storage/entry.ts"
+      ]
+    },
+    {
       "key": "ui:focus-celebration",
       "files": [
         "src/modules/focus/use-focus-celebration.ts"
@@ -4668,6 +4782,7 @@
     {
       "key": "ui:focus-garden-plant-custom",
       "files": [
+        "src/modules/customization/home-onboarding.ts",
         "src/modules/emotion/use-garden-plant-custom.ts"
       ]
     },
@@ -4684,8 +4799,15 @@
       ]
     },
     {
+      "key": "ui:garden-harvest-log",
+      "files": [
+        "src/modules/garden/seed-cycle.ts"
+      ]
+    },
+    {
       "key": "ui:garden-seed-cycle-on",
       "files": [
+        "src/modules/customization/home-onboarding.ts",
         "src/modules/garden/seed-cycle.ts"
       ]
     },
@@ -4723,6 +4845,30 @@
       "key": "ui:glass-saturate",
       "files": [
         "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
+      "key": "ui:home-garden-showcase",
+      "files": [
+        "src/modules/emotion/use-garden-plant-custom.ts"
+      ]
+    },
+    {
+      "key": "ui:home-onboarding-on",
+      "files": [
+        "src/modules/customization/home-onboarding.ts"
+      ]
+    },
+    {
+      "key": "ui:home-onboarding-shown",
+      "files": [
+        "src/modules/customization/home-onboarding.ts"
+      ]
+    },
+    {
+      "key": "ui:home-orb-pos",
+      "files": [
+        "src/views/Home.vue"
       ]
     },
     {
@@ -4801,6 +4947,7 @@
     {
       "key": "ui:positive-feedback",
       "files": [
+        "src/modules/customization/home-onboarding.ts",
         "src/modules/customization/useAppearance.ts"
       ]
     },
@@ -4820,6 +4967,18 @@
       "key": "ui:room-diary-daily-prompt",
       "files": [
         "src/modules/anchor/anchor-feature-flags.ts"
+      ]
+    },
+    {
+      "key": "ui:scene-skeleton-hold",
+      "files": [
+        "src/modules/customization/scene-skeleton-hold.ts"
+      ]
+    },
+    {
+      "key": "ui:settings-panel-folds",
+      "files": [
+        "src/modules/settings/use-settings-panel-fold.ts"
       ]
     },
     {
@@ -4915,6 +5074,13 @@
       ]
     },
     {
+      "key": "ui:soft-glass-on",
+      "files": [
+        "src/modules/customization/soft-glass.ts",
+        "src/modules/desktop-widget/theme.ts"
+      ]
+    },
+    {
       "key": "ui:space-customizer-nav-shortcut",
       "files": [
         "src/modules/customization/useAppearance.ts"
@@ -4985,38 +5151,12 @@
       "files": [
         "src/modules/customization/useAppearance.ts"
       ]
-    },
-    {
-      "key": "ui:soft-glass-on",
-      "files": [
-        "src/modules/customization/soft-glass.ts"
-      ]
     }
   ],
   "dynamic": [
     {
-      "file": "src/modules/customization/sticker-placements.ts",
-      "expr": "STICKER_PLACEMENTS_KEY"
-    },
-    {
-      "file": "src/modules/desktop-companion/identity-bridge.ts",
-      "expr": "MIGRATED_KEY"
-    },
-    {
-      "file": "src/modules/motivation/view-prefs.ts",
-      "expr": "PREFS_KV_KEY"
-    },
-    {
-      "file": "src/modules/motivation/view-prefs.ts",
-      "expr": "key"
-    },
-    {
-      "file": "src/modules/customization/room-layout-prefs.ts",
-      "expr": "key"
-    },
-    {
-      "file": "src/modules/customization/room-layout-prefs.ts",
-      "expr": "ROOM_LAYOUT_PREFS_KEY"
+      "file": "src/modules/background/background-slideshow.ts",
+      "expr": "SLIDESHOW_KV"
     },
     {
       "file": "src/components/AlmanacGlossaryPanel.vue",
@@ -5031,8 +5171,8 @@
       "expr": "DENSITY_KEY"
     },
     {
-      "file": "src/modules/background/background-slideshow.ts",
-      "expr": "SLIDESHOW_KV"
+      "file": "src/components/body-wisdom/FiveMovementsPanel.vue",
+      "expr": "KEY"
     },
     {
       "file": "src/components/BudgetAlertPanel.vue",
@@ -5071,12 +5211,24 @@
       "expr": "DENSITY_KEY"
     },
     {
+      "file": "src/components/EndangeredRing.vue",
+      "expr": "ON_KEY"
+    },
+    {
       "file": "src/components/home/EntranceHall.vue",
       "expr": "MOOD_KEY"
     },
     {
       "file": "src/components/home/LivingRoom.vue",
       "expr": "VISITOR_MODE_KEY"
+    },
+    {
+      "file": "src/components/LegacyThreads.vue",
+      "expr": "ON_KEY"
+    },
+    {
+      "file": "src/components/LineageThreads.vue",
+      "expr": "ON_KEY"
     },
     {
       "file": "src/components/NoteEditor.vue",
@@ -5227,6 +5379,10 @@
       "expr": "LAST_EXPORT_TIME_KEY"
     },
     {
+      "file": "src/engine/library/local-backend.ts",
+      "expr": "DB_KEY"
+    },
+    {
       "file": "src/engine/link/index.ts",
       "expr": "KV_MANUAL_LINKS"
     },
@@ -5249,6 +5405,10 @@
     {
       "file": "src/engine/room-state/index.ts",
       "expr": "QUICKSTART_DONE_KEY"
+    },
+    {
+      "file": "src/engine/storage/entry.ts",
+      "expr": "ENTRY_STORE_KEY"
     },
     {
       "file": "src/engine/storage/kv.ts",
@@ -5703,6 +5863,14 @@
       "expr": "STORAGE_KEY"
     },
     {
+      "file": "src/modules/body-wisdom/tcm-knowledge-base.ts",
+      "expr": "KB_KEY"
+    },
+    {
+      "file": "src/modules/body-wisdom/tcm-knowledge-base.ts",
+      "expr": "KB_KEY"
+    },
+    {
       "file": "src/modules/bookmarks/bookmarks.ts",
       "expr": "KEY"
     },
@@ -5995,6 +6163,26 @@
       "expr": "TEMPLATE_STORAGE_KEY"
     },
     {
+      "file": "src/modules/customization/home-onboarding.ts",
+      "expr": "HOME_ONBOARDING_ON_KEY"
+    },
+    {
+      "file": "src/modules/customization/home-onboarding.ts",
+      "expr": "HOME_ONBOARDING_SHOWN_KEY"
+    },
+    {
+      "file": "src/modules/customization/home-onboarding.ts",
+      "expr": "HOME_ONBOARDING_SHOWN_KEY"
+    },
+    {
+      "file": "src/modules/customization/home-onboarding.ts",
+      "expr": "HOME_ONBOARDING_SHOWN_KEY"
+    },
+    {
+      "file": "src/modules/customization/home-onboarding.ts",
+      "expr": "item.kv.key"
+    },
+    {
       "file": "src/modules/customization/layouts.ts",
       "expr": "LAYOUTS_KEY"
     },
@@ -6039,8 +6227,28 @@
       "expr": "PREVIEW_CONFIG_KEY"
     },
     {
+      "file": "src/modules/customization/room-layout-prefs.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/customization/room-layout-prefs.ts",
+      "expr": "ROOM_LAYOUT_PREFS_KEY"
+    },
+    {
       "file": "src/modules/customization/scene-sequences.ts",
       "expr": "SEQUENCE_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/customization/scene-skeleton-hold.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/customization/soft-glass.ts",
+      "expr": "KEY"
+    },
+    {
+      "file": "src/modules/customization/sticker-placements.ts",
+      "expr": "STICKER_PLACEMENTS_KEY"
     },
     {
       "file": "src/modules/customization/usage-focus-intent.ts",
@@ -6163,6 +6371,10 @@
       "expr": "STORAGE_KEY"
     },
     {
+      "file": "src/modules/desktop-companion/identity-bridge.ts",
+      "expr": "MIGRATED_KEY"
+    },
+    {
       "file": "src/modules/desktop-widget/index.ts",
       "expr": "PINNED_KEY"
     },
@@ -6237,6 +6449,10 @@
     {
       "file": "src/modules/emotion/happy-box.ts",
       "expr": "HAPPY_BOX_KEY"
+    },
+    {
+      "file": "src/modules/emotion/use-garden-plant-custom.ts",
+      "expr": "GARDEN_SHOWCASE_KEY"
     },
     {
       "file": "src/modules/emotion/use-garden-plant-custom.ts",
@@ -6424,6 +6640,10 @@
     },
     {
       "file": "src/modules/garden/seed-cycle.ts",
+      "expr": "GARDEN_HARVEST_LOG_KEY"
+    },
+    {
+      "file": "src/modules/garden/seed-cycle.ts",
       "expr": "GARDEN_SEED_CYCLE_KEY"
     },
     {
@@ -6583,6 +6803,14 @@
       "expr": "CONFIGS_KEY"
     },
     {
+      "file": "src/modules/introspection/cbt-record.ts",
+      "expr": "CBT_RECORDS_KEY"
+    },
+    {
+      "file": "src/modules/introspection/clinging-inquiry.ts",
+      "expr": "CLINGING_RECORDS_KEY"
+    },
+    {
       "file": "src/modules/journey/journey.ts",
       "expr": "STORAGE_KEY"
     },
@@ -6645,6 +6873,10 @@
     {
       "file": "src/modules/knowledge/relation.ts",
       "expr": "RELATIONS_KEY"
+    },
+    {
+      "file": "src/modules/knowledge/spaced-repetition.ts",
+      "expr": "SRS_ALGORITHM_KEY"
     },
     {
       "file": "src/modules/knowledge/spaced-repetition.ts",
@@ -6733,6 +6965,10 @@
     {
       "file": "src/modules/long-press-speed/long-press-speed.ts",
       "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/map/coord-ignore.ts",
+      "expr": "KEY"
     },
     {
       "file": "src/modules/map/map.ts",
@@ -6829,6 +7065,34 @@
     {
       "file": "src/modules/morphology-vocab.ts",
       "expr": "VOCAB_KEY"
+    },
+    {
+      "file": "src/modules/motivation/adapters/meditation.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/motivation/migration.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/motivation/migration.ts",
+      "expr": "MIGRATION_BACKUP_KEY"
+    },
+    {
+      "file": "src/modules/motivation/migration.ts",
+      "expr": "MIGRATION_BACKUP_KEY"
+    },
+    {
+      "file": "src/modules/motivation/view-prefs.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/motivation/view-prefs.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/motivation/view-prefs.ts",
+      "expr": "PREFS_KV_KEY"
     },
     {
       "file": "src/modules/movement/achievements.ts",
@@ -7137,6 +7401,22 @@
     {
       "file": "src/modules/plugin/plugin-scheduler.ts",
       "expr": "SCHEDULE_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/plugin/runtime/api-broker.ts",
+      "expr": "scopedKey(deps.pluginId"
+    },
+    {
+      "file": "src/modules/plugin/runtime/api-broker.ts",
+      "expr": "scopedKey(deps.pluginId"
+    },
+    {
+      "file": "src/modules/plugin/runtime/local-import.ts",
+      "expr": "pluginKeyPrefix(pluginId"
+    },
+    {
+      "file": "src/modules/plugin/runtime/local-import.ts",
+      "expr": "pluginKeyPrefix(pluginId"
     },
     {
       "file": "src/modules/radial-menu/radial-menu.ts",
@@ -7781,6 +8061,10 @@
     {
       "file": "src/modules/self-reward/store.ts",
       "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/settings/use-settings-panel-fold.ts",
+      "expr": "FOLDS_KEY"
     },
     {
       "file": "src/modules/sky/stargazing-spots.ts",
@@ -8567,6 +8851,22 @@
       "expr": "EMBEDDED_KEY"
     },
     {
+      "file": "src/views/Home.vue",
+      "expr": "ORB_POS_KEY"
+    },
+    {
+      "file": "src/views/Home.vue",
+      "expr": "ORB_POS_KEY"
+    },
+    {
+      "file": "src/views/KnowledgeGraph.vue",
+      "expr": "LAYOUT_KEY"
+    },
+    {
+      "file": "src/views/KnowledgeGraph.vue",
+      "expr": "LAYOUT_KEY"
+    },
+    {
       "file": "src/views/KnowledgeTower.vue",
       "expr": "EMBEDDED_KEY"
     },
@@ -8617,10 +8917,6 @@
     {
       "file": "src/views/WorkHub.vue",
       "expr": "EMBEDDED_KEY"
-    },
-    {
-      "file": "src/modules/customization/soft-glass.ts",
-      "expr": "KEY"
     }
   ]
 }

@@ -94,25 +94,27 @@ export interface GuardHeartRateLog {
 
 // ---- 存储键 ----
 
-export const BODY_LOGS_KEY = 'hf:body_logs'
+// KV 键真源在 body/storage-keys.ts；此处 re-export 保持既有调用方 API 不变
+export {
+  BODY_LOGS_KEY, CYCLE_KEY, MERIDIAN_KEY, MEDICATION_DOSES_KEY,
+  SIDE_EFFECTS_KEY, RESTING_HR_KEY, FASTING_KEY,
+} from '../modules/body/storage-keys'
+import {
+  BODY_LOGS_KEY, CYCLE_KEY, MERIDIAN_KEY, MEDICATION_DOSES_KEY,
+  SIDE_EFFECTS_KEY, RESTING_HR_KEY, FASTING_KEY,
+} from '../modules/body/storage-keys'
 const SLEEP_GOAL_KEY = 'hf:body:sleep_goal'
 const WATER_GOAL_KEY = 'hf:body:water_goal'
-export const CYCLE_KEY = 'hf:cycle_data'
 const BODY_NOTES_KEY = 'hf:body_notes'
 const SENSE_NOTES_KEY = 'hf:sense_notes'
 const SUTRA_NOTES_KEY = 'hf:sutra_notes'
-export const MERIDIAN_KEY = 'hf:meridian_logs'
 const WISDOM_KEY = 'hf:wisdom_logs'
 const READING_KEY = 'hf:reading_logs'
 const GUARD_HR_KEY = 'hf:heart_rate_logs'
 // 用药 / 补剂（INCR-591）：条目为可编辑配置，服药与副作用为事件流，均本地私有
 const MEDICATIONS_KEY = 'hf:body:medications'
-export const MEDICATION_DOSES_KEY = 'hf:body:medication_doses'
-export const SIDE_EFFECTS_KEY = 'hf:body:side_effects'
 // 恢复分 · 静息心率（INCR-587）：按本地日历日每天一条，本地私有
-export const RESTING_HR_KEY = 'hf:body:resting_hr'
 // 禁食追踪（INCR-589）：禁食会话（含进行中与 Journal 反思），本地私有
-export const FASTING_KEY = 'hf:body:fasting_sessions'
 
 // ---- 加载辅助函数 ----
 
