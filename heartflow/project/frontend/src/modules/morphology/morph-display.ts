@@ -16,7 +16,10 @@ import {
 } from '../morphology-sanskrit'
 import { speakClassical } from '../morphology-speech'
 
-export const examples = ['esti', 'ἐστι', 'asmyasti', 'eimi', 'āsa']
+// 快捷示例覆盖四种已接入语言：拉丁 / 希腊 / 梵语 / 阿拉伯语。
+// 阿拉伯语用词库 seed 中的 كَتَبَ「写」（过去式 3sg，可被 analyzeArabicVerbs 命中），
+// 让用户一眼看到「可以输入阿拉伯语」，避免引擎接入了却无引导（借鉴台账 A4 缺口）。
+export const examples = ['esti', 'ἐστι', 'asmyasti', 'eimi', 'āsa', 'كَتَبَ']
 
 export function speakForm(f: string, lang?: ClassicalLanguage): void {
   speakClassical(f, lang)

@@ -8,6 +8,7 @@ import {
   type ClassicalLanguage,
   type ClassicalVerbResolution,
 } from '../morphology-langs'
+import { examples } from '../morphology/morph-display'
 
 describe('古典语引 多语言判别（波次②脚手架）', () => {
   it('希腊字母 → greek（含扩展区块 εἰμί / ἐστί）', () => {
@@ -50,6 +51,16 @@ describe('古典语引 多语言判别（波次②脚手架）', () => {
     expect(detectClassicalLanguage('ἐστί')).toBe('greek')
     expect(detectClassicalLanguage('क')).toBe('sanskrit')
     expect(detectClassicalLanguage('asti')).toBeNull() // 罗马化仍需 hint
+  })
+
+  it('快捷示例含阿拉伯语原生字形，且可被真实解析（引导不是死按钮）', () => {
+    // 原生文字示例：希腊（ἐστί）/ 阿拉伯（كَتَبَ）可被 detect 判别；
+    // 拉丁 / 梵语示例是罗马化转写，按设计 detect 返回 null（走 hint 路由），故不断言。
+    expect(examples.some(e => detectClassicalLanguage(e) === 'greek')).toBe(true)
+    const arabicExample = examples.find(e => detectClassicalLanguage(e) === 'arabic')
+    expect(arabicExample).toBe('كَتَبَ')
+    // 该示例必须能被统一入口真实还原，避免点了没结果
+    expect(resolveClassicalVerbs(arabicExample!).length).toBeGreaterThan(0)
   })
 })
 
