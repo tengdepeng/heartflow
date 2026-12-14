@@ -6,6 +6,14 @@
 /** 身体指标类型 */
 export type BodyMetricType = 'sleep' | 'weight' | 'heart_rate' | 'energy' | 'mood' | 'exercise' | 'water' | 'nutrition' | 'custom'
 
+/** 外部导入指标的可追溯引用（#118）；手工录入的记录不带该字段 */
+export interface BodyMetricRawRef {
+  source: string
+  externalId: string
+  row?: number
+  template?: string
+}
+
 /** 身体指标记录 */
 export interface BodyMetric {
   id: string
@@ -15,6 +23,9 @@ export interface BodyMetric {
   note?: string
   timestamp: string
   date: string
+  /** 导入去重键的一部分；与 rawRef 一起保留来源证据 */
+  externalId?: string
+  rawRef?: BodyMetricRawRef
 }
 
 /** 睡眠分期键：深睡 / 浅睡 / REM / 清醒 */

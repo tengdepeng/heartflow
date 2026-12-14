@@ -7,6 +7,7 @@
 // ============================================================
 
 import { storage } from '../../engine/storage'
+import { storageVersion } from '../../engine/storage/core'
 import { PRIVACY_CONSENT_KEY } from './storage-keys'
 
 export type SensitiveField =
@@ -76,6 +77,9 @@ export function normalizeConsent(raw: unknown): ConsentState {
 }
 
 export function readConsent(): ConsentState {
+  // 建立 Vue 响应式依赖：授权面板勾选后 setKV 会递增 storageVersion，
+  // 导入面板的 computed 才能立刻解锁按钮，而不是等到页面刷新。
+  void storageVersion.value
   return normalizeConsent(storage.getKV<unknown>(PRIVACY_CONSENT_KEY, null))
 }
 

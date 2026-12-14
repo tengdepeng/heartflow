@@ -5801,6 +5801,10 @@
       "expr": "BODY_STORAGE_KEYS.goals"
     },
     {
+      "file": "src/modules/body/health-import.ts",
+      "expr": "BODY_STORAGE_KEYS.metrics"
+    },
+    {
       "file": "src/modules/body/health-report.ts",
       "expr": "REPORT_STORAGE_KEY"
     },

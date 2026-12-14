@@ -78,6 +78,33 @@ export type {
   RevokeResult,
 } from './import-audit'
 
+// ---- CSV 健康数据导入（#118） ----
+export {
+  HEALTH_IMPORT_TEMPLATES,
+  HEALTH_IMPORT_TEMPLATE_LIST,
+  detectDelimiter,
+  parseCsv,
+  autoMap,
+  fieldsForTemplate,
+  previewHealthCsv,
+  importHealthCsv,
+} from './health-import'
+export type {
+  HealthImportTemplate,
+  MappingKey,
+  ColumnMapping,
+  TemplateFieldSpec,
+  HealthImportTemplateSpec,
+  CsvTable,
+  CsvRowIssue,
+  HealthImportRow,
+  HealthImportPreview,
+  HealthImportOptions,
+  ImportedBodyMetric,
+  HealthImportResult,
+} from './health-import'
+export type { BodyMetricRawRef } from './types'
+
 // ---- 睡眠分析（INCR-586） ----
 export {
   sleepStageBreakdown,
