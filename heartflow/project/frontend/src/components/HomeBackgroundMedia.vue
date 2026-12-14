@@ -239,7 +239,7 @@ function onSlideVideoEnded() {
 }
 
 watch(
-  () => [slideshow.active.value, slideshow.currentIndex.value, slideshow.config.value.intervalMs, slideshow.config.value.shuffle] as const,
+  () => [slideshow.active.value, slideshow.currentIndex.value, slideshow.config.value.intervalMs, slideshow.config.value.mode] as const,
   () => { void applyCurrentSlide() },
   // 刷新后轮播已是开启态时，只有首次立刻应用才会启动播放（否则要等下一次切换）
   { immediate: true },

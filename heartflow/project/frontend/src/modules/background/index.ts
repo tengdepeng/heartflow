@@ -21,6 +21,7 @@ export {
   DEFAULT_SLIDESHOW,
   type BackgroundSlide,
   type BackgroundSlideshowConfig,
+  type BackgroundPlaybackMode,
 } from './background-slideshow'
 
 export function useBackgroundPreviewAudio() {

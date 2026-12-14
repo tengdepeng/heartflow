@@ -1,8 +1,8 @@
 <template>
-  <section class="bss" aria-label="背景随机轮播">
+  <section class="bss" aria-label="背景轮播">
     <div class="bss-head">
       <div class="bss-title-wrap">
-        <span class="bss-title">🎞️ 背景随机轮播</span>
+        <span class="bss-title">🎞️ 背景轮播</span>
         <span class="bss-badge" :class="slideshow.active.value ? 'bss-badge-on' : ''">
           {{ slideshow.active.value ? '轮播中' : `${slideshow.count.value} 项` }}
         </span>
@@ -19,13 +19,30 @@
       </button>
     </div>
 
-    <p class="bss-desc">导入多张图片 / 视频，随机顺序轮播作首页背景。媒体只存本机，不上传。</p>
+    <p class="bss-desc">导入多张图片 / 视频作首页背景，可选随机、顺序或自定义顺序。媒体只存本机，不上传。</p>
 
     <!-- 缩略图清单 -->
     <div v-if="slideshow.count.value" class="bss-list">
-      <div v-for="(s, i) in slideshow.config.value.slides" :key="`${s.ref}-${i}`" class="bss-item">
+      <div
+        v-for="(s, i) in slideshow.config.value.slides" :key="`${s.ref}-${i}`"
+        class="bss-item" :class="{ 'bss-item--playing': slideshow.active.value && isCurrent(i) }"
+      >
+        <span class="bss-item-index" :title="isCurrent(i) ? '正在播放' : `第 ${i + 1} 项`">
+          {{ slideshow.active.value && isCurrent(i) ? '●' : i + 1 }}
+        </span>
         <span class="bss-item-icon" :class="`bss-item-icon--${s.type}`">{{ s.type === 'video' ? '▶' : '▣' }}</span>
         <span class="bss-item-name" :title="s.fileName">{{ s.fileName }}</span>
+        <template v-if="mode === 'custom'">
+          <button
+            type="button" class="bss-item-move" data-test="bss-move-up"
+            :disabled="i === 0" :aria-label="`上移 ${s.fileName}`" @click="slideshow.moveUp(i)"
+          >↑</button>
+          <button
+            type="button" class="bss-item-move" data-test="bss-move-down"
+            :disabled="i === slideshow.count.value - 1" :aria-label="`下移 ${s.fileName}`"
+            @click="slideshow.moveDown(i)"
+          >↓</button>
+        </template>
         <button type="button" class="bss-item-del" :aria-label="`移除 ${s.fileName}`" @click="slideshow.removeAt(i)">✕</button>
       </div>
     </div>
@@ -40,10 +57,13 @@
     </div>
 
     <div class="bss-options">
-      <label class="bss-opt">
-        <input type="checkbox" :checked="slideshow.config.value.shuffle" @change="slideshow.setShuffle(!slideshow.config.value.shuffle)" />
-        随机顺序
-      </label>
+      <div class="bss-modes" role="group" aria-label="播放模式">
+        <button
+          v-for="m in MODES" :key="m.id" type="button" class="bss-mode"
+          :class="{ active: mode === m.id }" :data-test="`bss-mode-${m.id}`"
+          :aria-pressed="mode === m.id" @click="slideshow.setMode(m.id)"
+        >{{ m.label }}</button>
+      </div>
       <label class="bss-opt">
         <input type="checkbox" :checked="slideshow.config.value.muted" @change="slideshow.setMuted(!slideshow.config.value.muted)" />
         视频静音
@@ -73,13 +93,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useBackgroundSlideshow } from '../modules/background'
+import { computed, ref } from 'vue'
+import { useBackgroundSlideshow, type BackgroundPlaybackMode } from '../modules/background'
 
 const slideshow = useBackgroundSlideshow()
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const busy = ref(false)
 const message = ref('')
+
+const MODES: { id: BackgroundPlaybackMode; label: string }[] = [
+  { id: 'shuffle', label: '随机播放' },
+  { id: 'sequential', label: '顺序播放' },
+  { id: 'custom', label: '自定义顺序' },
+]
+const mode = computed(() => slideshow.config.value.mode)
+function isCurrent(i: number) { return slideshow.currentIndex.value === i }
 
 function pickFiles() { fileInputRef.value?.click() }
 
@@ -135,6 +163,12 @@ async function onFiles(event: Event) {
   padding: 5px 8px; border-radius: 9px;
   background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
+.bss-item--playing { border-color: rgba(var(--accent-rgb), 0.48); background: rgba(var(--accent-rgb), 0.1); }
+.bss-item-index {
+  flex: none; width: 16px; text-align: center; font-size: 11px;
+  color: rgba(var(--accent-text-rgb), 0.45); font-variant-numeric: tabular-nums;
+}
+.bss-item--playing .bss-item-index { color: var(--accent, #d4a574); }
 .bss-item-icon {
   flex: none; width: 24px; height: 24px; border-radius: 7px;
   display: flex; align-items: center; justify-content: center; font-size: 12px;
@@ -145,10 +179,13 @@ async function onFiles(event: Event) {
   flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-size: 12px; color: var(--text-primary, #e8e0d8);
 }
+.bss-item-move,
 .bss-item-del {
   flex: none; width: 28px; height: 28px; border: 0; border-radius: 7px; cursor: pointer;
   background: transparent; color: rgba(var(--accent-text-rgb), 0.55); font-size: 12px;
 }
+.bss-item-move:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); color: var(--accent-text, #e8d0a6); }
+.bss-item-move:disabled { opacity: 0.25; cursor: not-allowed; }
 .bss-item-del:hover { background: rgba(255, 90, 90, 0.14); color: #ff8a8a; }
 .bss-empty { margin: 0 0 12px; font-size: 12px; color: rgba(var(--text-muted-rgb, 180, 175, 165), 0.7); }
 .bss-controls { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -160,7 +197,14 @@ async function onFiles(event: Event) {
 .bss-btn--primary { background: rgba(var(--accent-rgb), 0.18); }
 .bss-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.28); }
 .bss-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.bss-options { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.bss-options { display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.bss-modes { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(0, 0, 0, 0.2); }
+.bss-mode {
+  min-height: 28px; padding: 4px 10px; border: 0; border-radius: 7px; cursor: pointer;
+  background: transparent; color: rgba(var(--accent-text-rgb), 0.68); font-size: 12px;
+}
+.bss-mode:hover { color: var(--accent-text, #e8d0a6); }
+.bss-mode.active { background: rgba(var(--accent-rgb), 0.24); color: var(--accent-text, #e8d0a6); font-weight: 600; }
 .bss-opt { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(var(--accent-text-rgb), 0.85); }
 .bss-opt--range input { width: 96px; }
 .bss-msg { margin: 10px 0 0; font-size: 12px; color: var(--accent, #d4a574); }

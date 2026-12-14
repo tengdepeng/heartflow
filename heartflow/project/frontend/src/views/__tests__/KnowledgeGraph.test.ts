@@ -13,12 +13,15 @@ const fixture = vi.hoisted(() => ({
   knowledgeNodes: [
     { id: 'a', title: '知识A', desc: 'A 的描述', cat: 'concept', tags: ['标签甲'], createdAt: '', updatedAt: '' },
     { id: 'b', title: '知识B', desc: 'B 的描述', cat: 'rule', tags: [], createdAt: '', updatedAt: '' },
+    { id: 'c', title: '知识C', desc: 'C 的描述', cat: 'insight', tags: [], createdAt: '', updatedAt: '' },
   ],
   relations: [
     { id: 'r1', sourceId: 'a', targetId: 'b', type: 'related', label: '', createdAt: '' },
   ],
   push: vi.fn(),
   buildGraph: vi.fn(),
+  addRelationSpy: vi.fn(),
+  removeRelationSpy: vi.fn(),
 }))
 
 // 只 mock bridge，storage 走真实（测试环境隔离 localStorage），
@@ -29,6 +32,22 @@ vi.mock('../../modules/knowledge/knowledge-bridge', () => ({
     applyLayout: () => ({ nodes: [], edges: [], iterations: 0, converged: true, finalDisplacement: 0, convergenceHistory: [] }),
     getNodes: () => fixture.knowledgeNodes,
     getRelations: () => fixture.relations,
+    getNodeRelations: (id: string) => fixture.relations.filter((r) => r.sourceId === id || r.targetId === id),
+    addRelation: (sourceId: string, targetId: string, type: string, label: string) => {
+      fixture.addRelationSpy(sourceId, targetId, type, label)
+      const relation = {
+        id: `r${fixture.relations.length + 1}-test`,
+        sourceId, targetId, type, label, createdAt: '',
+      }
+      fixture.relations.push(relation)
+      return relation
+    },
+    removeRelation: (id: string) => {
+      fixture.removeRelationSpy(id)
+      const before = fixture.relations.length
+      fixture.relations = fixture.relations.filter((r) => r.id !== id)
+      return fixture.relations.length < before
+    },
     graphVis: {
       buildGraph: (...args: unknown[]) => fixture.buildGraph(...args) ?? { nodes: fixture.nodes, edges: fixture.edges },
     },
@@ -43,6 +62,11 @@ vi.mock('vue-router', () => ({
 beforeEach(() => {
   fixture.push.mockClear()
   fixture.buildGraph.mockClear()
+  fixture.addRelationSpy.mockClear()
+  fixture.removeRelationSpy.mockClear()
+  fixture.relations.splice(0, fixture.relations.length, {
+    id: 'r1', sourceId: 'a', targetId: 'b', type: 'related', label: '', createdAt: '',
+  })
   fixture.buildGraph.mockImplementation(() => ({ nodes: fixture.nodes, edges: fixture.edges }))
 })
 
@@ -136,5 +160,28 @@ describe('KnowledgeGraph（经略阁关系图谱 · 全量工作台）', () => {
     expect(fixture.push).toHaveBeenCalledWith('/knowledge')
     await star!.trigger('click')
     expect(fixture.push).toHaveBeenCalledWith('/star-map')
+  })
+
+  it('关系编辑：选中节点后可新建关系并删除现有关系', async () => {
+    const wrapper = mount(KnowledgeGraph)
+    await wrapper.findAll('.kg-node')[0].trigger('click')
+
+    expect(wrapper.find('[data-test="kg-relation-editor"]').exists()).toBe(true)
+    expect(wrapper.find('.kg-rel-row').text()).toContain('知识B')
+
+    await wrapper.find('[data-test="kg-link-toggle"]').trigger('click')
+    await wrapper.find('[data-test="kg-link-target"]').setValue('c')
+    await wrapper.find('[data-test="kg-link-type"]').setValue('causal')
+    await wrapper.find('[data-test="kg-link-label"]').setValue('促成')
+    await wrapper.find('[data-test="kg-link-submit"]').trigger('click')
+    await wrapper.vm.$nextTick()
+
+    expect(fixture.addRelationSpy).toHaveBeenCalledWith('a', 'c', 'causal', '促成')
+    expect(wrapper.findAll('.kg-rel-row').length).toBe(2)
+    expect(wrapper.findAll('.kg-rel-label').some((el) => el.text() === '促成')).toBe(true)
+
+    await wrapper.findAll('[data-test="kg-rel-delete"]')[1].trigger('click')
+    expect(fixture.removeRelationSpy).toHaveBeenCalled()
+    expect(wrapper.findAll('.kg-rel-row').length).toBe(1)
   })
 })

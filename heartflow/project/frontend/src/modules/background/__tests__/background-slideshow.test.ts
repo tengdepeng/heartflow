@@ -90,6 +90,42 @@ describe('background-slideshow · 背景随机轮播数据层', () => {
     expect(seen.size).toBe(3)
   })
 
+  it('自定义模式按清单顺序播放，移动后当前项不跳片', async () => {
+    const s = useBackgroundSlideshow()
+    await s.addFiles([
+      fakeFile('1.png', 'image/png'),
+      fakeFile('2.png', 'image/png'),
+      fakeFile('3.png', 'image/png'),
+    ])
+    s.setMode('custom')
+    s.setEnabled(true)
+    expect(s.config.value.mode).toBe('custom')
+    expect(s.config.value.shuffle).toBe(false)
+    s.next()
+    expect(s.currentIndex.value).toBe(1)
+    const current = s.currentSlide.value
+    s.moveUp(2) // [1,3,2]，当前项 2 从索引 1 移到 2
+    expect(s.currentIndex.value).toBe(2)
+    expect(s.currentSlide.value).toBe(current)
+    s.next()
+    expect(s.currentIndex.value).toBe(0)
+    expect(s.currentSlide.value?.fileName).toBe('1.png')
+  })
+
+  it('旧 KV 的 shuffle 字段迁移为新 mode', () => {
+    store.data.set(SLIDESHOW_KV, {
+      enabled: true,
+      slides: [],
+      intervalMs: 8000,
+      shuffle: false,
+      muted: true,
+    })
+    resetBackgroundSlideshowForTest()
+    const s = useBackgroundSlideshow()
+    expect(s.config.value.mode).toBe('sequential')
+    expect(s.config.value.shuffle).toBe(false)
+  })
+
   it('间隔钳制 2s~60s；移除最后一项自动关闭轮播', async () => {
     const s = useBackgroundSlideshow()
     await s.addFiles([fakeFile('a.png', 'image/png')])

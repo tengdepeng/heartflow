@@ -5,7 +5,7 @@ import { useRouter } from 'vue-router'
 import { useKnowledgeBridge } from '../modules/knowledge/knowledge-bridge'
 import { storage } from '../engine/storage'
 import type { GraphNode, GraphEdge, GraphLayout } from '../modules/knowledge/graph-visualization'
-import { RELATION_TYPE_META } from '../modules/knowledge/types'
+import { RELATION_TYPE_META, type RelationType } from '../modules/knowledge/types'
 import { CATEGORY_PALETTE } from '../theme/categoryColors'
 import { addNodeToFirstBoard } from '../modules/knowledge/knowledge-boards'
 import EmptyState from '../components/EmptyState.vue'
@@ -28,6 +28,7 @@ const CAT_LABELS: Record<string, string> = {
   concept: '概念', rule: '规律', frame: '框架',
   insight: '洞见', pitfall: '陷阱', metaphor: '隐喻',
 }
+const RELATION_TYPES = Object.keys(RELATION_TYPE_META) as RelationType[]
 // 与引擎 CATEGORY_COLORS 同映射（暖琥珀同温层，暗底可读）
 const CAT_COLORS: Record<string, string> = {
   concept: CATEGORY_PALETTE[12], rule: CATEGORY_PALETTE[11], frame: CATEGORY_PALETTE[8],
@@ -40,6 +41,8 @@ const searchQuery = ref('')
 
 const base = bridge.graphData
 const layout = ref<{ nodes: GraphNode[]; edges: GraphEdge[] } | null>(null)
+// 关系增删后节点/边对象身份可能不变，用显式版本号驱动派生数据刷新
+const graphRevision = ref(0)
 const display = computed(() => layout.value ?? base.value)
 const nodeMap = computed(() => new Map(display.value.nodes.map((n) => [n.id, n])))
 
@@ -64,6 +67,7 @@ function renderLayout() {
     searchQuery: searchQuery.value || undefined,
   })
   layout.value = { nodes: res.nodes, edges: res.edges }
+  graphRevision.value++
 }
 function setLayout(t: GraphLayout['type']) {
   layoutType.value = t
@@ -97,7 +101,73 @@ const selectedGraphNode = computed(() => display.value.nodes.find((n) => n.id ==
 const selectedNode = computed(() =>
   bridge.getNodes().find((n) => n.id === (selectedGraphNode.value?.knowledgeId ?? selectedId.value)),
 )
-const neighborCount = computed(() => (selectedId.value ? neighborsOf(selectedId.value).size : 0))
+const neighborCount = computed(() => {
+  void graphRevision.value
+  return selectedId.value ? neighborsOf(selectedId.value).size : 0
+})
+
+// ---- 关系编辑：在图上选中节点后直接建/删关系，写入 knowledge-bridge 真源 ----
+const linkMode = ref(false)
+const linkTargetId = ref<string | null>(null)
+const linkType = ref<RelationType>('related')
+const linkLabel = ref('')
+const linkMessage = ref('')
+
+const selectedRelationRows = computed(() => {
+  void graphRevision.value
+  const id = selectedNode.value?.id
+  if (!id) return []
+  const titles = new Map(bridge.getNodes().map((n) => [n.id, n.title]))
+  return bridge.getNodeRelations(id).map((r) => {
+    const otherId = r.sourceId === id ? r.targetId : r.sourceId
+    return {
+      ...r,
+      otherTitle: titles.get(otherId) ?? otherId,
+      outgoing: r.sourceId === id,
+    }
+  })
+})
+
+/** 只列未连接、非自身的节点，避免重复边 */
+const linkCandidates = computed(() => {
+  void graphRevision.value
+  const id = selectedNode.value?.id
+  if (!id) return []
+  const used = new Set<string>([id])
+  for (const r of bridge.getNodeRelations(id)) { used.add(r.sourceId); used.add(r.targetId) }
+  return bridge.getNodes().filter((n) => !used.has(n.id))
+})
+
+watch(selectedId, () => {
+  linkMode.value = false
+  linkTargetId.value = null
+  linkMessage.value = ''
+})
+
+function toggleLinkMode() {
+  linkMode.value = !linkMode.value
+  linkTargetId.value = null
+  linkType.value = 'related'
+  linkLabel.value = ''
+  linkMessage.value = ''
+}
+
+function submitLink() {
+  const sourceId = selectedNode.value?.id
+  if (!sourceId || !linkTargetId.value) return
+  bridge.addRelation(sourceId, linkTargetId.value, linkType.value, linkLabel.value.trim())
+  linkMode.value = false
+  linkTargetId.value = null
+  linkLabel.value = ''
+  renderLayout()
+  linkMessage.value = '关系已建立'
+}
+
+function removeLink(id: string) {
+  if (!bridge.removeRelation(id)) return
+  renderLayout()
+  linkMessage.value = '关系已移除'
+}
 
 /** G3：把当前选中节点加入第一块白板；无板则到白板页引导建板 */
 function addToBoard() {
@@ -367,6 +437,48 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
         </div>
         <p class="kg-detail-desc">{{ selectedNode.desc || '（暂无描述）' }}</p>
         <p class="kg-detail-neighbors">邻居节点 {{ neighborCount }}</p>
+
+        <div class="kg-rel-editor" data-test="kg-relation-editor">
+          <div class="kg-rel-head">
+            <span>关联关系 <em>{{ selectedRelationRows.length }}</em></span>
+            <button
+              type="button" class="kg-btn kg-btn--tiny" data-test="kg-link-toggle"
+              :disabled="!linkCandidates.length && !linkMode" @click="toggleLinkMode"
+            >{{ linkMode ? '取消' : '＋ 新建关系' }}</button>
+          </div>
+
+          <div v-if="linkMode" class="kg-link-form">
+            <select v-model="linkTargetId" data-test="kg-link-target" aria-label="选择目标节点">
+              <option value="" disabled>选择目标节点</option>
+              <option v-for="n in linkCandidates" :key="n.id" :value="n.id">{{ n.title }}</option>
+            </select>
+            <select v-model="linkType" data-test="kg-link-type" aria-label="关系类型">
+              <option v-for="t in RELATION_TYPES" :key="t" :value="t">{{ RELATION_TYPE_META[t].icon }} {{ RELATION_TYPE_META[t].label }}</option>
+            </select>
+            <input v-model="linkLabel" type="text" maxlength="24" placeholder="关系备注（可选）" data-test="kg-link-label" />
+            <button
+              type="button" class="kg-btn kg-btn--tiny" data-test="kg-link-submit"
+              :disabled="!linkTargetId" @click="submitLink"
+            >连接</button>
+          </div>
+          <p v-if="linkMessage" class="kg-rel-msg">{{ linkMessage }}</p>
+
+          <div v-if="selectedRelationRows.length" class="kg-rel-list">
+            <div v-for="r in selectedRelationRows" :key="r.id" class="kg-rel-row">
+              <span class="kg-rel-chip" :style="{ '--rel-color': RELATION_TYPE_META[r.type].color }">
+                {{ RELATION_TYPE_META[r.type].icon }} {{ RELATION_TYPE_META[r.type].label }}
+              </span>
+              <span class="kg-rel-other">{{ r.outgoing ? '→' : '←' }} {{ r.otherTitle }}</span>
+              <span v-if="r.label" class="kg-rel-label">{{ r.label }}</span>
+              <button
+                type="button" class="kg-rel-del" data-test="kg-rel-delete"
+                :aria-label="`删除与 ${r.otherTitle} 的关系`" @click="removeLink(r.id)"
+              >✕</button>
+            </div>
+          </div>
+          <p v-else class="kg-rel-empty">暂无关系。选择目标节点即可连线。</p>
+        </div>
+
         <div class="kg-detail-actions">
           <button type="button" class="kg-btn" @click="router.push('/knowledge')">在经略阁编辑</button>
           <button type="button" class="kg-btn" @click="router.push('/star-map')">查看知识星图</button>
@@ -503,4 +615,41 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-detail-desc { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); line-height: 1.6; opacity: 0.82; }
 .kg-detail-neighbors { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.6; }
 .kg-detail-actions { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
+
+/* ---- 关系编辑 ---- */
+.kg-btn--tiny { padding: 3px var(--hf-s-sm); font-size: var(--hf-f-xs); }
+.kg-btn--tiny:disabled { opacity: 0.45; cursor: not-allowed; }
+.kg-rel-editor {
+  margin: 0 0 var(--hf-s-sm); padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm); border: 1px solid var(--hf-overlay-white-6);
+  background: var(--hf-overlay-white-2);
+}
+.kg-rel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-muted, #aaa); }
+.kg-rel-head em { font-style: normal; opacity: 0.66; font-variant-numeric: tabular-nums; }
+.kg-link-form { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
+.kg-link-form select,
+.kg-link-form input {
+  min-width: 0; max-width: 100%; min-height: 30px; padding: 3px var(--hf-s-sm);
+  border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.16)); border-radius: var(--hf-r-sm);
+  background: var(--hf-overlay-white-2); color: var(--text, #e8e3da); font-size: var(--hf-f-xs);
+}
+.kg-link-form select { flex: 1 1 120px; }
+.kg-link-form input { flex: 1 1 160px; }
+.kg-rel-msg { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--accent-text, var(--accent, #d4a574)); }
+.kg-rel-list { display: grid; gap: 5px; margin-top: var(--hf-s-sm); }
+.kg-rel-row { display: flex; align-items: center; gap: var(--hf-s-xs); min-width: 0; }
+.kg-rel-chip {
+  flex: none; padding: 2px var(--hf-s-sm); border-radius: 999px; font-size: 11px;
+  color: var(--rel-color, #9aa7b5); border: 1px solid var(--rel-color, #9aa7b5);
+  background: color-mix(in srgb, var(--rel-color, #9aa7b5) 12%, transparent);
+}
+.kg-rel-other { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--hf-f-xs); color: var(--text, #e8e3da); }
+.kg-rel-label { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; opacity: 0.55; }
+.kg-rel-del {
+  flex: none; width: 26px; height: 26px; border: 0; border-radius: var(--hf-r-sm); cursor: pointer;
+  background: transparent; color: var(--text-muted, #aaa); font-size: 11px;
+}
+.kg-rel-del:hover { background: rgba(255, 90, 90, 0.14); color: #ff8a8a; }
+.kg-rel-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: var(--text-muted, #aaa); opacity: 0.68; }
+
 </style>

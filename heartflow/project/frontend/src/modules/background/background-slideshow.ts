@@ -15,6 +15,9 @@ import { IDB_PREFIX, resolveMediaSrc, setMediaBlobBackend, putMediaBlob, deleteM
 
 export const SLIDESHOW_KV = 'ui:background-slideshow'
 
+/** 播放模式：随机洗牌 / 按清单顺序 / 按用户自定义顺序（顺序存在 slides 数组里） */
+export type BackgroundPlaybackMode = 'shuffle' | 'sequential' | 'custom'
+
 export interface BackgroundSlide {
   /** IndexedDB 媒体引用 `idb:<key>`（或旧 dataUrl 直通） */
   ref: string
@@ -29,7 +32,9 @@ export interface BackgroundSlideshowConfig {
   slides: BackgroundSlide[]
   /** 图片停留时长（ms） */
   intervalMs: number
-  /** 随机顺序；关闭则按清单顺序 */
+  /** 当前播放模式 */
+  mode: BackgroundPlaybackMode
+  /** @deprecated 兼容旧 KV；始终由 mode 派生，供历史调用方读取 */
   shuffle: boolean
   /** 视频是否静音 */
   muted: boolean
@@ -39,6 +44,7 @@ export const DEFAULT_SLIDESHOW: BackgroundSlideshowConfig = {
   enabled: false,
   slides: [],
   intervalMs: 8000,
+  mode: 'shuffle',
   shuffle: true,
   muted: true,
 }
@@ -50,11 +56,17 @@ function normalize(raw: unknown): BackgroundSlideshowConfig {
     ? c.slides.filter((s): s is BackgroundSlide =>
         !!s && typeof s.ref === 'string' && (s.type === 'image' || s.type === 'video'))
     : []
+  // 旧配置只有 shuffle：false→顺序，true→随机；新配置以 mode 为准。
+  const mode: BackgroundPlaybackMode =
+    c.mode === 'shuffle' || c.mode === 'sequential' || c.mode === 'custom'
+      ? c.mode
+      : (c.shuffle === false ? 'sequential' : 'shuffle')
   return {
     enabled: c.enabled === true,
     slides,
     intervalMs: typeof c.intervalMs === 'number' && c.intervalMs >= 2000 ? c.intervalMs : DEFAULT_SLIDESHOW.intervalMs,
-    shuffle: c.shuffle !== false,
+    mode,
+    shuffle: mode === 'shuffle',
     muted: c.muted !== false,
   }
 }
@@ -74,10 +86,10 @@ function createSlideshow() {
   const count = computed(() => config.value.slides.length)
   const active = computed(() => config.value.enabled && count.value > 0)
 
-  /** 当前应播放的清单下标；洗牌顺序优先 */
+  /** 当前应播放的清单下标；仅 shuffle 模式走洗牌顺序 */
   const currentIndex = computed(() => {
     if (!count.value) return -1
-    if (!config.value.shuffle) return index.value % count.value
+    if (config.value.mode !== 'shuffle') return index.value % count.value
     if (order.value.length !== count.value) rebuildOrder()
     return order.value[index.value % count.value] ?? index.value % count.value
   })
@@ -97,19 +109,46 @@ function createSlideshow() {
     order.value = arr
   }
 
+  /** 非随机模式清空洗牌缓存，避免旧顺序残留 */
+  function syncOrder() {
+    if (config.value.mode === 'shuffle') rebuildOrder()
+    else order.value = []
+  }
+
   function next() {
     if (!count.value) return
     index.value += 1
     // 一轮播完：重新洗牌，避免上一轮末尾与下一轮开头相邻重复
-    if (config.value.shuffle && index.value % count.value === 0) rebuildOrder()
+    if (config.value.mode === 'shuffle' && index.value % count.value === 0) rebuildOrder()
   }
 
-  function setEnabled(v: boolean) { config.value.enabled = v; if (v) rebuildOrder() }
-  function setShuffle(v: boolean) { config.value.shuffle = v; rebuildOrder(); index.value = 0 }
+  function setEnabled(v: boolean) { config.value.enabled = v; syncOrder() }
+  function setMode(mode: BackgroundPlaybackMode) {
+    config.value.mode = mode
+    config.value.shuffle = mode === 'shuffle'
+    index.value = 0
+    syncOrder()
+  }
+  /** 兼容旧调用：true→随机，false→顺序 */
+  function setShuffle(v: boolean) { setMode(v ? 'shuffle' : 'sequential') }
   function setMuted(v: boolean) { config.value.muted = v }
   function setInterval(ms: number) {
     config.value.intervalMs = Math.max(2000, Math.min(60000, Math.round(ms)))
   }
+
+  /** 自定义排序：移动清单项；当前正在播放的项移动后仍保持播放，不跳片 */
+  function moveItem(from: number, to: number) {
+    const slides = config.value.slides
+    if (from < 0 || from >= slides.length || to < 0 || to >= slides.length || from === to) return
+    const currentRef = currentSlide.value?.ref ?? null
+    const [item] = slides.splice(from, 1)
+    slides.splice(to, 0, item)
+    const nextIdx = currentRef ? slides.findIndex((s) => s.ref === currentRef) : -1
+    index.value = nextIdx >= 0 ? nextIdx : 0
+    syncOrder()
+  }
+  function moveUp(i: number) { moveItem(i, i - 1) }
+  function moveDown(i: number) { moveItem(i, i + 1) }
 
   async function addFiles(files: File[]): Promise<number> {
     let added = 0
@@ -127,7 +166,7 @@ function createSlideshow() {
       added++
     }
     if (added) {
-      rebuildOrder()
+      syncOrder()
       index.value = 0
     }
     return added
@@ -140,7 +179,7 @@ function createSlideshow() {
     if (slide.ref.startsWith(IDB_PREFIX)) {
       try { await deleteMediaBlob(slide.ref) } catch { /* 删除失败不影响清单一致性 */ }
     }
-    rebuildOrder()
+    syncOrder()
     index.value = 0
     if (!count.value) config.value.enabled = false
   }
@@ -167,8 +206,8 @@ function createSlideshow() {
 
   return {
     config, count, active, currentIndex, currentSlide, index,
-    next, setEnabled, setShuffle, setMuted, setInterval,
-    addFiles, removeAt, clear, resolveCurrent, rebuildOrder,
+    next, setEnabled, setMode, setShuffle, setMuted, setInterval,
+    addFiles, removeAt, clear, resolveCurrent, moveItem, moveUp, moveDown, rebuildOrder,
     /** 测试用：注入内存后端 */
     _setBackend: setMediaBlobBackend,
     _isPersisted: () => persisted,
