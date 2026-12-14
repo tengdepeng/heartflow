@@ -12,6 +12,8 @@ import './assets/popover-unify.css'
 import './assets/layout-contract.css'
 import './assets/room-adaptive.css'
 import './assets/glass-fallback.css'
+// 深底硬编码面板去黑补丁：仅 html:not([data-bg="light"]) 生效，浅底零变化
+import './assets/panel-scrim-unify.css'
 // 瓦片减负：仅 .tile-lite（ui:tile-lite 开关）生效，默认关闭零影响
 import './assets/tile-lite.css'
 // 柔光玻璃：仅 html.hf-soft-glass（ui:soft-glass-on 开关）生效，默认关闭零影响

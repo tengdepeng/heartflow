@@ -1,0 +1,46 @@
+/* 深底功能面板去黑补丁（2026-12-14）
+ * 问题：走查 23 页命中 ~66 个 a=1 硬编码深实底面板（#20241f/#1a1612/#141218/#1b1b21…），
+ *      上一轮 RoomLayout 的 --bg-surface 令牌覆写只覆盖 var(--bg-surface) 消费者，够不到硬编码色。
+ * 方案：按实测色族把这些面板背景统一降为 55% scrim（与房间卡片/快捷面板同款），壁纸透出、密集文字仍清晰。
+ * 门控：仅 html:not([data-bg="light"]) 生效 ⇒ 浅底逐字节零变化。
+ * 回退：整文件从 main.ts 去掉 import 即可全量还原；旧 WebView 不支持 color-mix 时声明无效、回落组件原实底。
+ * 边界：
+ *   - 只列实测 a=1 硬编码的独特面板类；跨房间复用且本就半透明/数据卡（.overview-card/.stats-panel）不纳入，避免误伤。
+ *   - 内层功能格（日历格/卡片内格）保留深色做层次，不在本文件范围。
+ *   - 用 !important 抢过组件 scoped 的 .x[data-v-xxx]（特异性 0,2,0）；仅改 background-color，不动 border/image/hover。
+ */
+html:not([data-bg="light"]) {
+  /* 绿灰族 #20241f —— reward 系面板 + 羁绊/守护等 */
+  :is(.amp-panel, .ba-panel, .ba2-panel, .bap-panel, .bc-panel, .ccd-panel,
+      .ccp-panel, .cu-panel, .en-panel, .ex-panel, .hr-panel, .imp-panel,
+      .iv-panel, .lnp-panel, .msp-panel, .na-panel, .pl-panel, .qep-panel,
+      .rcp-panel, .rmp-panel, .rv-panel, .sv-panel) {
+    background-color: color-mix(in srgb, #20241f 55%, transparent) !important;
+  }
+  /* 棕族 #1a1612 —— 触碰点/习惯/背包/字镜/设置/情绪花房等 */
+  :is(.abp, .ajp, .bep, .cbp, .cop, .gwp, .lcp, .ncp, .ocp, .scp,
+      .shp, .syc-card, .vfp, .wnp, .zgp) {
+    background-color: color-mix(in srgb, #1a1612 55%, transparent) !important;
+  }
+  /* 紫黑族 #141218 —— 职业/幕僚/伤痕/装饰/视觉工坊/访客等 */
+  :is(.cgl-panel, .csp-panel, .etp, .fs, .gcp, .lsp-panel, .rrl-panel,
+      .sel-panel, .snw-panel, .ssp, .vip-panel, .vs-ov-card, .rmp, .syc-panel) {
+    background-color: color-mix(in srgb, #141218 55%, transparent) !important;
+  }
+  /* output 产出室数据卡 #1a1d27（同名 .overview-card 在别房间本就半透明，故限定 .output-vault 作用域） */
+  .output-vault :is(.overview-card, .stats-panel) {
+    background-color: color-mix(in srgb, #1a1d27 55%, transparent) !important;
+  }
+  /* 蓝灰族 #1b1b21 —— 戒律工坊 */
+  :is(.gsp, .hbp, .hfa, .hsp) {
+    background-color: color-mix(in srgb, #1b1b21 55%, transparent) !important;
+  }
+  /* 玻璃族 rgba(36,30,23,0.86) —— 灯光练习室各 panel（与快捷面板同族） */
+  :is(.garden-panel, .checkin-panel, .audio-panel, .body-sync-panel) {
+    background-color: color-mix(in srgb, #24201a 55%, transparent) !important;
+  }
+  /* 玻璃族 rgba(35,30,24,0.8) —— 身体温室/设置追踪模式 */
+  :is(.trace-mode-panel, .wt-panel) {
+    background-color: color-mix(in srgb, #231e18 55%, transparent) !important;
+  }
+}

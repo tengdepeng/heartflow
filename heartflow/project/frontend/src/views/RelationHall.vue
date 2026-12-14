@@ -25,6 +25,10 @@
             <span class="ov-note">最近活跃的关系</span>
           </div>
         </div>
+        <!-- 众生象：room-graph 中 branchFrom=relations 的派生房间，补可见入口（2026-12-14 可达性走查） -->
+        <RouterLink class="rh-subroom-link" to="/all-selves" title="多重自我 · 镜像观察（羁绊的深处房间）">
+          <span aria-hidden="true">🪞</span> 众生象 <span class="rh-subroom-arrow" aria-hidden="true">→</span>
+        </RouterLink>
       </template>
 
     <!-- 羁绊档案（INCR-13）档案概览/健康/类型/节律/洞察 -->
