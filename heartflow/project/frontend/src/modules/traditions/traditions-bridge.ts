@@ -125,6 +125,15 @@ export function useTraditionsBridge() {
     return traditions.unlinkEntryFromMirror(mirrorId, entryId)
   }
 
+  // ---- 师徒传承关系（透传，本地存储，零网络）----
+
+  function addLineage(entryId: string, fromName: string, toName: string) {
+    return traditions.addLineage(entryId, fromName, toName)
+  }
+  function removeLineage(entryId: string, linkId: string): boolean {
+    return traditions.removeLineage(entryId, linkId)
+  }
+
   return {
     // 状态
     entries: traditions.entries,
@@ -153,6 +162,8 @@ export function useTraditionsBridge() {
     removeMirror,
     linkEntryToMirror,
     unlinkEntryFromMirror,
+    addLineage,
+    removeLineage,
     // 子模块直通
     traditions,
   }

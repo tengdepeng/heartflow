@@ -22,6 +22,7 @@ export type {
   FolkloreStats,
   CraftCategory,
   RitualType,
+  LineageLink,
 } from './types'
 export { CRAFT_CATEGORY_LABELS, RITUAL_TYPE_LABELS } from './types'
 
@@ -63,3 +64,7 @@ export {
 export type { GrowthStage, CultivationBoard } from './root-vitality'
 
 export { useTraditions } from './traditions-store'
+
+// ---- 师徒传承图（纯函数派生，供可视化/单测共用）----
+export { buildLineageGraph, lineageSummary } from './lineage-graph'
+export type { LineagePerson, LineageEdge, LineageGraph } from './lineage-graph'

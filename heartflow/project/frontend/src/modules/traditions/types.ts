@@ -82,8 +82,10 @@ export interface FolkloreEntry {
   materials: string[]
   /** 寓意/象征 */
   meanings: string[]
-  /** 传承人 */
+  /** 传承人（旧单字段，保留兼容） */
   inheritor?: string
+  /** 师徒传承关系：师傅→徒弟的多条边（可选，缺省等同空数组） */
+  lineage?: LineageLink[]
   /** 标签 */
   tags: string[]
   /** 是否濒危 */
@@ -98,6 +100,17 @@ export interface FolkloreEntry {
   source: 'personal' | 'family' | 'community' | 'public'
   /** 图片/视频 URL */
   mediaUrls: string[]
+}
+
+/** 师徒关系边：师傅 → 徒弟（挂在某条民俗根系上） */
+export interface LineageLink {
+  id: string
+  /** 师傅（师承来源）姓名 */
+  fromName: string
+  /** 徒弟（继承者）姓名 */
+  toName: string
+  /** 记录时间 */
+  recordedAt: string
 }
 
 /** 文明镜像 */

@@ -12,6 +12,7 @@ import type {
   FolkloreStats,
   CraftCategory,
   RitualType,
+  LineageLink,
 } from './types'
 import { CRAFT_CATEGORY_LABELS, RITUAL_TYPE_LABELS } from './types'
 
@@ -103,6 +104,44 @@ export function useTraditions() {
     entry.endangered = endangered
     persistEntries(entries.value)
     return true
+  }
+
+  // ---- 师徒传承关系（挂在条目上，removeEntry 自动级联清理，无悬空 id）----
+
+  /** 为一条根系添加师徒边（师傅→徒弟）；姓名去空白，空姓名拒绝 */
+  function addLineage(entryId: string, fromName: string, toName: string): LineageLink | null {
+    const entry = entries.value.find(e => e.id === entryId)
+    const from = fromName.trim()
+    const to = toName.trim()
+    if (!entry || !from || !to) return null
+    const link: LineageLink = {
+      id: `lineage_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      fromName: from,
+      toName: to,
+      recordedAt: new Date().toISOString(),
+    }
+    // fail-soft 迁移：旧数据无 lineage 字段时按空数组起算
+    if (!Array.isArray(entry.lineage)) entry.lineage = []
+    entry.lineage.push(link)
+    persistEntries(entries.value)
+    return link
+  }
+
+  /** 删除一条根系上的师徒边 */
+  function removeLineage(entryId: string, linkId: string): boolean {
+    const entry = entries.value.find(e => e.id === entryId)
+    if (!entry || !Array.isArray(entry.lineage)) return false
+    const next = entry.lineage.filter(l => l.id !== linkId)
+    if (next.length === entry.lineage.length) return false
+    entry.lineage = next
+    persistEntries(entries.value)
+    return true
+  }
+
+  /** 读取某条根系的师徒边（缺省空数组，不改原数据） */
+  function getLineage(entryId: string): LineageLink[] {
+    const entry = entries.value.find(e => e.id === entryId)
+    return entry && Array.isArray(entry.lineage) ? entry.lineage : []
   }
 
   // ---- 查询 ----
@@ -290,6 +329,9 @@ export function useTraditions() {
     removeEntry,
     practiceEntry,
     markEndangered,
+    addLineage,
+    removeLineage,
+    getLineage,
     searchEntries,
     // 镜像
     mirrors,

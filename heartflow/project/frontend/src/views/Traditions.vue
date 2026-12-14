@@ -104,10 +104,28 @@
               {{ entry.endangered ? '取消濒危' : '标记濒危' }}
             </button>
             <button class="trad-btn trad-btn--sm" @click="editEntry(entry)">编辑</button>
+            <button class="trad-btn trad-btn--sm" data-test="toggle-lineage" @click="toggleLineage(entry.id)">
+              {{ lineageEntryId === entry.id ? '收起师承' : '师承' }}
+            </button>
             <button class="trad-btn trad-btn--sm" @click="toggleLinkEntry(entry.id)">
               {{ linkingEntryId === entry.id ? '收起' : '收入收藏' }}
             </button>
             <button class="trad-btn trad-btn--sm trad-btn--danger" @click="removeEntryAction(entry.id)">删除</button>
+          </div>
+          <!-- 师徒传承录入：师傅→徒弟，仅本地，removeEntry 级联清理 -->
+          <div v-if="lineageEntryId === entry.id" class="trad-lineage-picker" data-test="lineage-picker">
+            <div v-if="entryLineage(entry).length" class="trad-lineage-list">
+              <span v-for="link in entryLineage(entry)" :key="link.id" class="trad-lineage-item">
+                {{ link.fromName }} → {{ link.toName }}
+                <button type="button" class="trad-lineage-del" :aria-label="`删除师承 ${link.fromName} 到 ${link.toName}`" @click="removeLineageAction(entry.id, link.id)">×</button>
+              </span>
+            </div>
+            <div class="trad-lineage-form">
+              <input v-model="lineageForm.fromName" class="trad-input" type="text" placeholder="师傅" data-test="lineage-from" />
+              <span class="trad-lineage-arrow">→</span>
+              <input v-model="lineageForm.toName" class="trad-input" type="text" placeholder="徒弟" data-test="lineage-to" />
+              <button type="button" class="trad-btn trad-btn--sm trad-btn--primary" data-test="lineage-add" @click="addLineageAction(entry.id)">记下师承</button>
+            </div>
           </div>
           <!-- 收录目标选择：仅本地收藏，公开标记不可改、零上传 -->
           <div v-if="linkingEntryId === entry.id" class="trad-link-picker">
@@ -133,6 +151,9 @@
         </li>
       </ul>
       <EmptyState v-else icon="🌱" title="文明根系还是空的。把家中代代相传的技艺、节令仪式或民俗记下来，它们会在这里生根。" :glow="false" cta-label="" />
+
+      <!-- 师徒光丝：从条目 lineage 派生，纯装饰、可关闭、零强制 -->
+      <LineageThreads :entries="entries" />
     </section>
 
     <!-- 文明档案（INCR-16）档案概览/技艺/仪式/来源/地域/实践/文明健康/标签/洞察 -->
@@ -219,6 +240,8 @@ import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import TraditionsArchivePanel from '../components/TraditionsArchivePanel.vue'
 import RootVitalityPanel from '../components/RootVitalityPanel.vue'
+import LineageThreads from '../components/LineageThreads.vue'
+import type { LineageLink } from '../modules/traditions'
 
 const {
   entries,
@@ -235,6 +258,8 @@ const {
   removeMirror,
   linkEntryToMirror,
   unlinkEntryFromMirror,
+  addLineage,
+  removeLineage,
   initialize,
 } = useTraditionsBridge()
 
@@ -369,6 +394,31 @@ function practiceAction(id: string): void {
 
 function toggleEndangeredAction(entry: FolkloreEntry): void {
   toggleEndangered(entry.id, !entry.endangered)
+}
+
+// ---- 师徒传承录入（师傅→徒弟，仅本地；删除条目时级联清理）----
+const lineageEntryId = ref<string | null>(null)
+const lineageForm = reactive({ fromName: '', toName: '' })
+
+function toggleLineage(id: string): void {
+  lineageEntryId.value = lineageEntryId.value === id ? null : id
+  lineageForm.fromName = ''
+  lineageForm.toName = ''
+}
+
+function entryLineage(entry: FolkloreEntry): LineageLink[] {
+  return Array.isArray(entry.lineage) ? entry.lineage : []
+}
+
+function addLineageAction(entryId: string): void {
+  if (!lineageForm.fromName.trim() || !lineageForm.toName.trim()) return
+  addLineage(entryId, lineageForm.fromName, lineageForm.toName)
+  lineageForm.fromName = ''
+  lineageForm.toName = ''
+}
+
+function removeLineageAction(entryId: string, linkId: string): void {
+  removeLineage(entryId, linkId)
 }
 
 // ---- 收藏 表单 ----
@@ -697,6 +747,48 @@ onMounted(async () => {
 .trad-mirror-add {
   align-self: flex-start;
 }
+
+/* 师徒传承录入：师傅→徒弟，纯本地 */
+.trad-lineage-picker {
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border: 1px dashed rgba(var(--accent-rgb), 0.28);
+  border-radius: var(--radius-md, 10px);
+}
+.trad-lineage-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
+}
+.trad-lineage-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--hf-s-sm);
+  border-radius: var(--radius-sm, 6px);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text, #d4a574);
+  font-size: var(--hf-f-xs);
+}
+.trad-lineage-del {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  font-size: var(--hf-f-sm);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.trad-lineage-del:hover { color: #e08a7a; }
+.trad-lineage-form {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+}
+.trad-lineage-form .trad-input { flex: 1 1 110px; min-width: 0; }
+.trad-lineage-arrow { color: var(--accent-text, #d4a574); font-size: var(--hf-f-sm); }
 
 /* 根系收录进本地收藏：内联目标选择 */
 .trad-link-picker {
