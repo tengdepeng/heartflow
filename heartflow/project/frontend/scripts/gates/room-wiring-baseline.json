@@ -64,6 +64,7 @@
     "DataAsset.vue",
     "DataOutflowView.vue",
     "DecorationWorkshop.vue",
+    "DesktopCompanionWindowView.vue",
     "DesktopWidgetView.vue",
     "EnvironmentEditor.vue",
     "ExternalRoom.vue",
@@ -96,6 +97,7 @@
     "WisdomPavilion.vue"
   ],
   "$viewsNote": {
+    "DesktopCompanionWindowView.vue": "Tauri 桌面幕僚球独立窗，App.vue 以 v-if=isDesktopCompanionWindow 渲染，非路由页面",
     "DesktopWidgetView.vue": "Tauri 桌面小组件专用浮窗，App.vue 以 v-if=isDesktopWidgetWindow 渲染，非路由页面",
     "ExternalRoom.vue": "A 批内外厅合并前的旧外链房视图，功能已并入 Visitor.vue；/external 改重定向兼容书签，本文件暂留待统一清理孤儿时删除",
     "PluginDemoRoom.vue": "插件 demo-room 的动态加载目标（modules/plugin/room-registrar.ts）",
