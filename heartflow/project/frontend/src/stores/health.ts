@@ -94,25 +94,25 @@ export interface GuardHeartRateLog {
 
 // ---- 存储键 ----
 
-const BODY_LOGS_KEY = 'hf:body_logs'
+export const BODY_LOGS_KEY = 'hf:body_logs'
 const SLEEP_GOAL_KEY = 'hf:body:sleep_goal'
 const WATER_GOAL_KEY = 'hf:body:water_goal'
-const CYCLE_KEY = 'hf:cycle_data'
+export const CYCLE_KEY = 'hf:cycle_data'
 const BODY_NOTES_KEY = 'hf:body_notes'
 const SENSE_NOTES_KEY = 'hf:sense_notes'
 const SUTRA_NOTES_KEY = 'hf:sutra_notes'
-const MERIDIAN_KEY = 'hf:meridian_logs'
+export const MERIDIAN_KEY = 'hf:meridian_logs'
 const WISDOM_KEY = 'hf:wisdom_logs'
 const READING_KEY = 'hf:reading_logs'
 const GUARD_HR_KEY = 'hf:heart_rate_logs'
 // 用药 / 补剂（INCR-591）：条目为可编辑配置，服药与副作用为事件流，均本地私有
 const MEDICATIONS_KEY = 'hf:body:medications'
-const MEDICATION_DOSES_KEY = 'hf:body:medication_doses'
-const SIDE_EFFECTS_KEY = 'hf:body:side_effects'
+export const MEDICATION_DOSES_KEY = 'hf:body:medication_doses'
+export const SIDE_EFFECTS_KEY = 'hf:body:side_effects'
 // 恢复分 · 静息心率（INCR-587）：按本地日历日每天一条，本地私有
-const RESTING_HR_KEY = 'hf:body:resting_hr'
+export const RESTING_HR_KEY = 'hf:body:resting_hr'
 // 禁食追踪（INCR-589）：禁食会话（含进行中与 Journal 反思），本地私有
-const FASTING_KEY = 'hf:body:fasting_sessions'
+export const FASTING_KEY = 'hf:body:fasting_sessions'
 
 // ---- 加载辅助函数 ----
 

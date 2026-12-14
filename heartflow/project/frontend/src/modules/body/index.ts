@@ -7,6 +7,21 @@ export { useBodyBridge } from './body-bridge'
 export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES, DEFAULT_WATER_GOAL_ML } from './types'
 export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord, HrZoneKey, HrZoneMinutes, FastingPresetKey, FastingSession } from './types'
 
+// ---- 只读健康时间轴（#113） ----
+export {
+  buildHealthTimeline,
+  readHealthTimeline,
+  groupByLocalDate,
+  eventsOfKind,
+} from './health-timeline'
+export type {
+  HealthEvent,
+  HealthEventKind,
+  HealthEventSource,
+  HealthEventRawRef,
+  HealthTimelineInput,
+} from './health-timeline'
+
 // ---- 睡眠分析（INCR-586） ----
 export {
   sleepStageBreakdown,
