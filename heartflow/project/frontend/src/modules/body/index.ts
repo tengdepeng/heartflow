@@ -22,6 +22,24 @@ export type {
   HealthTimelineInput,
 } from './health-timeline'
 
+// ---- 今日决策引擎（#114） ----
+export {
+  buildTodayDecision,
+  decideFromTimeline,
+  TODAY_DECISION_DISCLAIMER,
+} from './today-decision'
+export type {
+  TodayVerdict,
+  DriverDirection,
+  DecisionDriver,
+  DecisionActionKind,
+  DecisionAction,
+  DecisionConfidence,
+  TodayDecision,
+  TodayDecisionInput,
+  DecideOptions,
+} from './today-decision'
+
 // ---- 睡眠分析（INCR-586） ----
 export {
   sleepStageBreakdown,
