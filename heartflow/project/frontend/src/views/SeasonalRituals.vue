@@ -174,6 +174,9 @@
     </section>
 
     <!-- 岁时档案（INCR-15）档案概览/季节分布/岁时健康/温和洞察 -->
+    <!-- 濒危仪式岁环：文明根系濒危条目按真实节日映射农历月，暗点落位；岁时未定如实标注 -->
+    <EndangeredRing />
+
     <SeasonalArchivePanel :rituals="srCtx.rituals.value" />
 
     <!-- 岁时桥（INCR-374 补挂载孤儿引擎 seasonal/seasonal-bridge：季节进度/仪式节律/光茧蜕变/季节情绪/转换仪式/时节建议/年度回顾） -->
@@ -539,6 +542,7 @@ import CivilizationPanel from '../components/CivilizationPanel.vue'
 import DiaryAutoMeta from '../components/DiaryAutoMeta.vue'
 import SeasonalArchivePanel from '../components/SeasonalArchivePanel.vue'
 import SeasonalYearOverviewPanel from '../components/SeasonalYearOverviewPanel.vue'
+import EndangeredRing from '../components/EndangeredRing.vue'
 import SeasonalHealthPanel from '../components/SeasonalHealthPanel.vue'
 import SeasonalBridgePanel from '../components/SeasonalBridgePanel.vue'
 import EmptyState from '../components/EmptyState.vue'
