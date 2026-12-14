@@ -4553,6 +4553,12 @@
       ]
     },
     {
+      "key": "ui:background-slideshow",
+      "files": [
+        "src/modules/background/background-slideshow.ts"
+      ]
+    },
+    {
       "key": "ui:bar-breath-enabled",
       "files": [
         "src/modules/customization/useAppearance.ts"
@@ -5023,6 +5029,10 @@
     {
       "file": "src/components/AlmanacWallpaper.vue",
       "expr": "DENSITY_KEY"
+    },
+    {
+      "file": "src/modules/background/background-slideshow.ts",
+      "expr": "SLIDESHOW_KV"
     },
     {
       "file": "src/components/BudgetAlertPanel.vue",

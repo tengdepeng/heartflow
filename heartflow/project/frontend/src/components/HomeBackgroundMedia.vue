@@ -123,9 +123,10 @@
         :src="mediaSlot.dataUrl"
         autoplay
         :muted="videoMuted"
-        loop
+        :loop="!slideshow.active.value"
         playsinline
         preload="metadata"
+        @ended="onSlideVideoEnded"
         @error="$emit('loadError')"
       />
 
@@ -138,7 +139,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import type { BackgroundMediaConfig } from '../types'
-import { useBackgroundPreviewAudio, useBackgroundVideoSync, useVideoRateGuard } from '../modules/background'
+import { useBackgroundPreviewAudio, useBackgroundVideoSync, useVideoRateGuard, useBackgroundSlideshow } from '../modules/background'
 import { useAppearance } from '../modules/customization/useAppearance'
 import { IDB_PREFIX, resolveMediaSrc } from '../modules/settings/media-blob-store'
 
@@ -156,18 +157,22 @@ defineEmits<{
 const { previewOwnsAudio } = useBackgroundPreviewAudio()
 const { registerGlobalVideo, globalDecodingSuppressed } = useBackgroundVideoSync()
 const { bgVideoRate } = useAppearance()
-const videoMuted = computed(() => previewOwnsAudio.value || props.background.muted !== false)
+const slideshow = useBackgroundSlideshow()
+const videoMuted = computed(() =>
+  previewOwnsAudio.value || (slideshow.active.value ? slideshow.config.value.muted : props.background.muted !== false),
+)
 
 // 是否为有效的预设场景
 const isPreset = computed(
   () =>
+    !slideshow.active.value &&
     props.background.type === 'preset' &&
     !!props.background.presetScene &&
     props.background.presetScene !== 'none',
 )
 
 // 是否为渐变背景（宪法第二条超级自定义 · 纯本地、无外部资源）
-const isGradient = computed(() => props.background.type === 'gradient')
+const isGradient = computed(() => !slideshow.active.value && props.background.type === 'gradient')
 
 // 渐变层内联样式：线性渐变角度 + 有序色标；缺省兜底为双向暖暗渐变，避免空配置白屏
 const gradientStyle = computed(() => {
@@ -184,27 +189,70 @@ const gradientStyle = computed(() => {
 // 反复销毁重建 <video> 造成重新播放、甚至多路音频叠加；仅用 v-show 隐藏/恢复。
 const mediaSlot = ref<{ type: 'image' | 'video'; dataUrl: string } | null>(null)
 let resolveSeq = 0
+
+/** 单张背景 → mediaSlot。轮播激活时不覆盖（由轮播 watch 驱动） */
+async function applySingleBackground(type: string, dataUrl: string | null) {
+  if ((type !== 'image' && type !== 'video') || !dataUrl) return
+  if (slideshow.active.value) return
+  // 旧 dataUrl / blob 链接同步直通（零行为变化：首帧即有画面）；
+  // 大文件的 idb: 引用才异步还原为 objectURL。seq 防快速切换时旧结果覆盖新背景。
+  if (!dataUrl.startsWith(IDB_PREFIX)) {
+    mediaSlot.value = { type: type as 'image' | 'video', dataUrl }
+    return
+  }
+  const seq = ++resolveSeq
+  const src = await resolveMediaSrc(dataUrl)
+  if (seq !== resolveSeq || !src) return
+  mediaSlot.value = { type: type as 'image' | 'video', dataUrl: src }
+}
+
 watch(
   () => [props.background.type, props.background.dataUrl] as const,
-  async ([type, dataUrl]) => {
-    if ((type !== 'image' && type !== 'video') || !dataUrl) return
-    // 旧 dataUrl / blob 链接同步直通（零行为变化：首帧即有画面）；
-    // 大文件的 idb: 引用才异步还原为 objectURL。seq 防快速切换时旧结果覆盖新背景。
-    if (!dataUrl.startsWith(IDB_PREFIX)) {
-      mediaSlot.value = { type, dataUrl }
-      return
-    }
-    const seq = ++resolveSeq
-    const src = await resolveMediaSrc(dataUrl)
-    if (seq !== resolveSeq || !src) return
-    mediaSlot.value = { type, dataUrl: src }
-  },
+  ([type, dataUrl]) => { void applySingleBackground(type, dataUrl) },
   { immediate: true },
 )
 
-// 当前是否应显示媒体层（预设/默认时隐藏）
+// ---- 随机轮播：激活时接管 mediaSlot；图片按间隔切换，视频播完切下一张 ----
+let slideTimer: ReturnType<typeof setTimeout> | null = null
+
+async function applyCurrentSlide() {
+  if (!slideshow.active.value) return
+  const seq = ++resolveSeq
+  const resolved = await slideshow.resolveCurrent()
+  if (seq !== resolveSeq || !resolved || !slideshow.active.value) return
+  mediaSlot.value = { type: resolved.type, dataUrl: resolved.src }
+  if (slideTimer) { clearTimeout(slideTimer); slideTimer = null }
+  // 图片定时切；视频由 @ended 驱动，但加 1.5×间隔的兜底防止卡死
+  if (resolved.type === 'image') {
+    slideTimer = setTimeout(() => { slideshow.next(); void applyCurrentSlide() }, slideshow.config.value.intervalMs)
+  } else {
+    slideTimer = setTimeout(() => { slideshow.next(); void applyCurrentSlide() }, Math.max(15000, slideshow.config.value.intervalMs * 2))
+  }
+}
+
+// 轮播时模板关闭 loop：带 loop 的 video 到达结尾不会派发 ended，
+// 会导致轮播退化到 15s 兜底定时器而不是“播完即切”。
+function onSlideVideoEnded() {
+  if (!slideshow.active.value) return
+  slideshow.next()
+  void applyCurrentSlide()
+}
+
+watch(
+  () => [slideshow.active.value, slideshow.currentIndex.value, slideshow.config.value.intervalMs, slideshow.config.value.shuffle] as const,
+  () => { void applyCurrentSlide() },
+  // 刷新后轮播已是开启态时，只有首次立刻应用才会启动播放（否则要等下一次切换）
+  { immediate: true },
+)
+watch(() => slideshow.active.value, (active) => {
+  if (active) return
+  if (slideTimer) { clearTimeout(slideTimer); slideTimer = null }
+  void applySingleBackground(props.background.type, props.background.dataUrl)
+})
+
+// 当前是否应显示媒体层（预设/默认时隐藏；轮播激活时强制显示）
 const mediaVisible = computed(
-  () => props.background.type === 'image' || props.background.type === 'video',
+  () => slideshow.active.value || props.background.type === 'image' || props.background.type === 'video',
 )
 
 const videoEl = ref<HTMLVideoElement | null>(null)
@@ -253,6 +301,7 @@ watch(bgVideoRate, syncVideoPlayback)
 watch(globalDecodingSuppressed, syncVideoPlayback)
 onMounted(syncVideoPlayback)
 onBeforeUnmount(() => {
+  if (slideTimer) { clearTimeout(slideTimer); slideTimer = null }
   videoEl.value?.pause()
   registerGlobalVideo(null)
 })

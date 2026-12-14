@@ -14,6 +14,14 @@ import { ref, shallowRef } from 'vue'
 const previewOwnsAudio = ref(false)
 
 export { useVideoRateGuard } from './useVideoRateGuard'
+export {
+  useBackgroundSlideshow,
+  resetBackgroundSlideshowForTest,
+  SLIDESHOW_KV,
+  DEFAULT_SLIDESHOW,
+  type BackgroundSlide,
+  type BackgroundSlideshowConfig,
+} from './background-slideshow'
 
 export function useBackgroundPreviewAudio() {
   return {

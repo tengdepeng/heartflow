@@ -297,6 +297,9 @@
         <GradientEditor :model-value="currentGradient" @update:model-value="onGradientEdit" />
       </div>
 
+      <!-- 背景随机轮播：导入多张图片/视频，随机切换作首页背景（复用 IndexedDB 媒体仓） -->
+      <BackgroundSlideshowPanel />
+
       <p class="bg-summary">{{ backgroundSummary }}</p>
       <p class="bg-meta">{{ backgroundMeta }}</p>
       <p v-if="backgroundAppliedMessage" class="bg-success">{{ backgroundAppliedMessage }}</p>
@@ -1637,6 +1640,7 @@ import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useAppearance, PRESET_CARD_LAYOUT_OPTIONS } from '../modules/customization/useAppearance'
 import { useSettingsBackground } from '../modules/settings/use-settings-background'
+import BackgroundSlideshowPanel from '../components/BackgroundSlideshowPanel.vue'
 import { useSettingsRoomBackground } from '../modules/settings/use-settings-room-background'
 import { useSettingsTaxonomy } from '../modules/settings/use-settings-taxonomy'
 import { useSettingsNavigation } from '../modules/settings/use-settings-navigation'

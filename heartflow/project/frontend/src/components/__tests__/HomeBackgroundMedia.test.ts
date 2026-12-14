@@ -4,14 +4,21 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import HomeBackgroundMedia from '../HomeBackgroundMedia.vue'
-import { useBackgroundPreviewAudio } from '../../modules/background'
+import { useBackgroundPreviewAudio, useBackgroundSlideshow, resetBackgroundSlideshowForTest } from '../../modules/background'
 import type { BackgroundMediaConfig } from '../../types'
 import { flushPromises } from '@vue/test-utils'
 
 const { resolveSrc } = vi.hoisted(() => ({
   resolveSrc: vi.fn(async (ref: string) => ref.startsWith('idb:') ? 'blob:mock-bg' : ref),
 }))
-vi.mock('../../modules/settings/media-blob-store', () => ({ IDB_PREFIX: 'idb:', resolveMediaSrc: (ref: string) => resolveSrc(ref) }))
+vi.mock('../../modules/settings/media-blob-store', () => ({
+  IDB_PREFIX: 'idb:',
+  resolveMediaSrc: (ref: string) => resolveSrc(ref),
+  // 背景轮播的数据层在组件 setup 时就会读取这些 API；保留可注入桩，避免局部 mock 缺导出。
+  setMediaBlobBackend: vi.fn(),
+  putMediaBlob: vi.fn(async () => 'idb:mock-slide'),
+  deleteMediaBlob: vi.fn(async () => {}),
+}))
 
 const basePreset: BackgroundMediaConfig = {
   type: 'preset',
@@ -50,9 +57,12 @@ const baseDefault: BackgroundMediaConfig = {
 }
 
 describe('HomeBackgroundMedia', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     // 隔离模块级音频路由单例，避免测试间泄漏
     useBackgroundPreviewAudio().setPreviewOwnsAudio(false)
+    // 隔离背景轮播单例与持久化清单，避免用例间串台
+    await useBackgroundSlideshow().clear()
+    resetBackgroundSlideshowForTest()
   })
 
   // ---- preset 场景 ----
@@ -163,6 +173,19 @@ describe('HomeBackgroundMedia', () => {
     })
     const video = wrapper.find('video')
     expect((video.element as HTMLVideoElement).muted).toBe(false)
+  })
+
+  it('轮播激活时 video 关闭 loop，播完才能触发 ended 切下一张', async () => {
+    const slideshow = useBackgroundSlideshow()
+    await slideshow.addFiles([new File([new Uint8Array([1, 2, 3])], 'clip.webm', { type: 'video/webm' })])
+    slideshow.setEnabled(true)
+    const wrapper = mount(HomeBackgroundMedia, {
+      props: { background: baseDefault },
+    })
+    await flushPromises()
+    const video = wrapper.find('video')
+    expect(video.exists()).toBe(true)
+    expect((video.element as HTMLVideoElement).loop).toBe(false)
   })
 
   it('video 类型应用默认播放速度 playbackRate=1', () => {
