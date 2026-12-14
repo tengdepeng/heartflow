@@ -15,3 +15,7 @@ export const RESTING_HR_KEY = 'hf:body:resting_hr'
 export const FASTING_KEY = 'hf:body:fasting_sessions'
 /** 今日决策动作打卡（#116） */
 export const ACTION_LOG_KEY = 'hf:body:action_logs'
+/** 敏感字段显式授权（#117）：默认全关，导入/导出前逐字段打开 */
+export const PRIVACY_CONSENT_KEY = 'hf:body:privacy_consent'
+/** 身体数据导入/导出审计批次（#117） */
+export const IMPORT_AUDIT_KEY = 'hf:body:import_audit'

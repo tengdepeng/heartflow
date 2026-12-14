@@ -61,6 +61,9 @@
     <!-- 今日决策（#115）：只读时间轴 → 一个结论 + 可追溯驱动 + 两个动作 -->
     <TodayDecisionPanel @act="onDecisionAction" />
 
+    <!-- 数据边界（#117）：默认全关的字段授权 + 导入/导出审计 -->
+    <BodyDataPrivacyPanel />
+
     <!-- 健康仪表盘（来自 body 模块） -->
     <section data-enter class="gh-dashboard-section" v-if="dashboardSummary.overallScore > 0">
       <h3 class="section-title">📊 健康仪表盘</h3>
@@ -488,6 +491,7 @@ import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
 import HealthReportPanel from '../components/HealthReportPanel.vue'
 import WellnessPlanPanel from '../components/WellnessPlanPanel.vue'
 import TodayDecisionPanel from '../components/TodayDecisionPanel.vue'
+import BodyDataPrivacyPanel from '../components/BodyDataPrivacyPanel.vue'
 import { logAction } from '../modules/body/action-log'
 import type { DecisionAction, TodayVerdict } from '../modules/body/today-decision'
 import { usePerceptionStore } from '../stores/perception'

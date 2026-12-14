@@ -754,6 +754,12 @@
       ]
     },
     {
+      "key": "hf:body:import_audit",
+      "files": [
+        "src/modules/body/import-audit.ts"
+      ]
+    },
+    {
       "key": "hf:body:medication_doses",
       "files": [
         "src/modules/body/storage-keys.ts"
@@ -769,6 +775,12 @@
       "key": "hf:body:metrics",
       "files": [
         "src/modules/body/types.ts"
+      ]
+    },
+    {
+      "key": "hf:body:privacy_consent",
+      "files": [
+        "src/modules/body/privacy-consent.ts"
       ]
     },
     {
@@ -5795,6 +5807,18 @@
     {
       "file": "src/modules/body/health-report.ts",
       "expr": "REPORT_TEMPLATES_KEY"
+    },
+    {
+      "file": "src/modules/body/import-audit.ts",
+      "expr": "IMPORT_AUDIT_KEY"
+    },
+    {
+      "file": "src/modules/body/import-audit.ts",
+      "expr": "key"
+    },
+    {
+      "file": "src/modules/body/privacy-consent.ts",
+      "expr": "PRIVACY_CONSENT_KEY"
     },
     {
       "file": "src/modules/body/rings.ts",

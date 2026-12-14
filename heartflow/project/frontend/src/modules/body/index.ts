@@ -49,6 +49,35 @@ export {
 } from './action-log'
 export type { ActionLogEntry, ActionReview } from './action-log'
 
+// ---- 敏感字段授权与导入/导出审计（#117） ----
+export {
+  SENSITIVE_FIELDS,
+  SENSITIVE_FIELD_META,
+  normalizeConsent,
+  readConsent,
+  setFieldConsent,
+  revokeAllConsent,
+  hasConsent,
+  requireConsent,
+  ConsentRequiredError,
+} from './privacy-consent'
+export type { SensitiveField, DataAction, ConsentState } from './privacy-consent'
+export {
+  listAuditBatches,
+  recordBatch,
+  recordImportBatch,
+  recordExportBatch,
+  revokeImportBatch,
+} from './import-audit'
+export type {
+  AuditDirection,
+  AuditStatus,
+  AuditRecordRef,
+  DataAuditBatch,
+  RecordBatchInput,
+  RevokeResult,
+} from './import-audit'
+
 // ---- 睡眠分析（INCR-586） ----
 export {
   sleepStageBreakdown,
