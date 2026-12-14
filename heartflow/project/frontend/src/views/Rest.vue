@@ -366,6 +366,13 @@
     <!-- ===== H12 定时桌面提醒 ===== -->
     <section data-enter class="rest-section">
       <h3 class="section-label">🔔 定时提醒</h3>
+      <!-- P0-3：通知被宪法门控默认拦住时给出可见引导（零强制：只告知去哪开，不擅自放行）。
+           默认关是宪法第5条要求，保留；用户此前加了提醒却不响、不知原因，此处补「为什么 + 去哪开」。 -->
+      <div v-if="osNotificationBlocked" class="notification-gate-hint" role="status">
+        <span class="ngh-icon">🔕</span>
+        <span class="ngh-text">系统通知默认关闭（本地私有·零推送），提醒暂时不会弹出。想开启请到宪法页自主决定。</span>
+        <button type="button" class="ngh-link hf-touch-target" @click="goConstitutionForNotification">去宪法页 →</button>
+      </div>
       <div class="reminder-list">
         <div
           v-for="r in hfReminders"
@@ -496,6 +503,12 @@ async function handleExportRest() {
 
 const configBridge = useConfig()
 const { config: configRef } = configBridge
+
+// P0-3：通知门控状态（宪法第5条默认关）。只在被拦时显示引导，不擅自放行。
+const osNotificationBlocked = computed(() => !!configRef?.complianceOverride?.notificationBlocked)
+function goConstitutionForNotification() {
+  window.location.hash = '/constitution'
+}
 
 // ---- 搜索筛选 ----
 const searchQuery = ref('')
@@ -683,6 +696,35 @@ const restTips: RestTip[] = [
 /* =============================================================
    息壤视图 — 青绿自然主题 (#7ab87a)
    ============================================================= */
+
+/* P0-3：系统通知门控引导条（默认关时可见，零强制只引导） */
+.notification-gate-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid rgba(122, 184, 122, 0.32);
+  border-radius: var(--hf-radius-md, 10px);
+  background: rgba(122, 184, 122, 0.08);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ngh-icon { font-size: 18px; flex: none; }
+.ngh-text { flex: 1 1 240px; color: var(--text-secondary, #6a7a6a); }
+.ngh-link {
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--accent, #5a9a5a);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ngh-link:focus-visible { outline: 2px solid var(--accent, #5a9a5a); outline-offset: 2px; }
 
 /* ---- 根容器 ---- */
 .rest {

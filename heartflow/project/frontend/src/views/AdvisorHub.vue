@@ -352,6 +352,10 @@ const EMBEDDED_KEY = 'hf:advisors:active-view'
 const embeddedViews = [
   { id: 'advisor-affinity', label: '好感', icon: '💝', comp: defineAsyncComponent(() => import('./AdvisorAffinity.vue')) },
   { id: 'advisor-archive', label: '荣休录', icon: '🗂', comp: defineAsyncComponent(() => import('./AdvisorArchive.vue')) },
+  // P0-1：AI 设置入口。原仅挂在外链房/访客厅，镜我球点进幕僚阁找不到；
+  // 并入内嵌视图后，用户点镜我→幕僚阁即可达。AIModelSettings 自带「引导去宪法页开启」，
+  // 引擎默认关不变（宪法零强制），只是让用户看得见「有这个能力 + 去哪开」。
+  { id: 'ai-settings', label: 'AI 设置', icon: '⚙', comp: defineAsyncComponent(() => import('../components/external-room/AIModelSettings.vue')) },
 ] as const
 const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
 const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))
