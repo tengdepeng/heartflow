@@ -173,6 +173,7 @@
           <span>传承遗志</span>
         </div>
       </div>
+      <LegacyThreads v-if="legacyNodes.length" :generations="legacyNodes" />
       <div v-if="legacy.currentGeneration.value" class="wl-gen-current">
         <span class="wl-gen-icon">🌱</span>
         <div class="wl-gen-body">
@@ -196,8 +197,22 @@
       <div v-if="narrative.length" class="wl-narrative">
         <p v-for="(line, i) in narrative" :key="i">{{ line }}</p>
       </div>
+      <!-- 开启新世代：真实数据驱动，用户主动点击才生成（零强制） -->
+      <div class="wl-newgen" data-test="wl-newgen">
+        <div class="wl-newgen-title">🌱 开启新世代</div>
+        <div class="wl-newgen-row">
+          <select v-model="legacyCarrierId" class="wl-newgen-select" data-test="wl-newgen-carrier">
+            <option value="">选择一位真实载体…</option>
+            <option v-for="c in availableCarriers" :key="c.id" :value="c.id">{{ c.name }} · {{ c.beadCount }} 珠</option>
+          </select>
+          <button class="wl-btn" data-test="wl-newgen-btn" :disabled="needsCarrierGuide || !legacyCarrierId" @click="openNewGeneration">诞生新世代</button>
+        </div>
+        <p v-if="needsCarrierGuide" class="wl-newgen-guide">尚未有载体。请先在念珠载体页创建一位真实载体，再来开启传承。</p>
+        <p v-else class="wl-newgen-note">新世代会继承当前未传承的遗志（只读引用做快照，不改原数据）。</p>
+        <p v-if="legacyHint" class="wl-newgen-hint" data-test="wl-newgen-hint">{{ legacyHint }}</p>
+      </div>
       <EmptyState
-        v-else
+        v-if="!legacyNodes.length"
         icon="🌱"
         title="世界尚未开启传承"
         hint="当第一位载体退休、新载体诞生时，世代将在此记录。"
@@ -211,14 +226,17 @@
 
 <script setup lang="ts">
 import RoomGlyph from '../components/RoomGlyph.vue'
-import { computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
+import LegacyThreads from '../components/LegacyThreads.vue'
 import { useDayNightCycle, useWeather, useWorldLegacy, useSeasonalWeatherHint } from '../modules/world-life'
 import type { DayPhase } from '../modules/world-life'
 import type { WeatherType } from '../modules/world-life'
+import { useCarrier } from '../modules/carrier'
+import { useWill } from '../modules/will'
 import { getRoom } from '../engine/room-graph'
 
 const { entranceClass, entranceRef } = useViewEntrance()
@@ -229,8 +247,35 @@ const day = useDayNightCycle()
 const weather = useWeather()
 const legacy = useWorldLegacy()
 const hint = useSeasonalWeatherHint()
+const carrierStore = useCarrier()
+const willStore = useWill()
 
 const narrative = computed(() => legacy.generateLegacyNarrative())
+
+/**
+ * 开启新世代：补 beginNewGeneration 零 UI 调用者的孤儿。
+ * 载体与遗志 id 全部来自用户真实数据；只读引用做快照，不改其他模块数据。
+ * 时间种子继承是独立系统（TimeSeed ≠ 情绪种子），此处不混用、不造假，世代 seedCount 从 0 起算。
+ * 用户主动点击才生成，零强制。
+ */
+const legacyCarrierId = ref('')
+const legacyHint = ref('')
+const availableCarriers = computed(() => carrierStore.carriers.value)
+function openNewGeneration(): void {
+  const c = availableCarriers.value.find(x => x.id === legacyCarrierId.value)
+  if (!c) { legacyHint.value = '请先选择一个真实载体'; return }
+  const willIds = willStore.uninheritedWills.value.map(w => w.id)
+  legacy.beginNewGeneration(c, [], willIds)
+  legacyHint.value = `第 ${legacy.legacy.value.totalGenerations} 代已开启 · 传承 ${willIds.length} 份遗志`
+  legacyCarrierId.value = ''
+}
+const needsCarrierGuide = computed(() => availableCarriers.value.length === 0)
+/** 传承光丝数据：从真实世代派生（推导边不落库），按代序升序 */
+const legacyNodes = computed(() =>
+  [...legacy.generations.value]
+    .sort((a, b) => a.number - b.number)
+    .map(g => ({ id: g.id, label: `第${g.number}代 · ${g.carrierName}`, endedAt: g.endedAt, seedCount: g.inheritedSeedCount, willCount: g.willIds.length })),
+)
 /** 节气建议随当前日期计算（只读，非实时观测） */
 const seasonalSuggestion = computed(() => hint.suggestionOf())
 
@@ -274,6 +319,8 @@ onMounted(() => {
   weather.load()
   legacy.load()
   hint.load()
+  carrierStore.load()
+  willStore.load()
   if (day.enabled.value) day.start()
 })
 onUnmounted(() => {
@@ -361,6 +408,18 @@ onUnmounted(() => {
 .wl-narrative { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(240,192,64,0.05); border: 1px dashed rgba(240,192,64,0.2); }
 .wl-narrative p { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.65); margin: 0 0 var(--hf-s-xs); line-height: 1.6; }
 .wl-narrative p:last-child { margin-bottom: 0; }
+
+/* 开启新世代 */
+.wl-newgen { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--accent-rgb), 0.18); }
+.wl-newgen-title { font-size: var(--hf-f-sm); color: var(--accent-text, #d4a574); margin-bottom: var(--hf-s-sm); }
+.wl-newgen-row { display: flex; gap: var(--hf-s-sm); align-items: center; flex-wrap: wrap; }
+.wl-newgen-select { flex: 1; min-width: 160px; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
+.wl-newgen-select:focus { border-color: rgba(var(--accent-rgb), 0.85); }
+.wl-newgen-note, .wl-newgen-guide, .wl-newgen-hint { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); line-height: 1.6; }
+.wl-newgen-note { color: var(--text-low, rgba(232, 221, 208, 0.4)); }
+.wl-newgen-guide { color: #c46a5a; }
+.wl-newgen-hint { color: var(--accent-text, #d4a574); }
+.wl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* 已迁共享 EmptyState */
 

@@ -93,6 +93,7 @@
         <input v-model.number="sessionForm.duration" class="vs-input vs-num" type="number" min="1" max="720" placeholder="时长(时)" />
         <button class="vs-btn" :disabled="!sessionForm.name.trim()" @click="createSession">创建会话</button>
       </div>
+      <VisitorRoomPicker v-model="sessionForm.allowedRooms" />
       <div v-if="visitor.sessions.value.length" class="vs-list">
         <div v-for="s in visitor.sessions.value" :key="s.id" class="vs-item" :class="{ inactive: !s.active }">
           <div class="vs-item-head">
@@ -126,6 +127,7 @@
         <label class="vs-check"><input v-model="inviteForm.oneTime" type="checkbox" /> 一次性</label>
         <button class="vs-btn" @click="createInvite">生成邀请码</button>
       </div>
+      <VisitorRoomPicker v-model="inviteForm.allowedRooms" />
       <div v-if="visitor.invitations.value.length" class="vs-list">
         <div v-for="i in visitor.invitations.value" :key="i.id" class="vs-item" :class="{ inactive: !i.valid }">
           <div class="vs-item-head">
@@ -226,6 +228,7 @@ import { VISITOR_ROLE_LABELS } from '../modules/visitor'
 import type { VisitorRole } from '../modules/visitor'
 import VisitorBridgePanel from '../components/VisitorBridgePanel.vue'
 import EmptyState from '../components/EmptyState.vue'
+import VisitorRoomPicker from '../components/VisitorRoomPicker.vue'
 import { getAllRooms, getRoom } from '../engine/room-graph'
 // 内外厅 = 访客视角 + 外部能力（A 批合并：原 visitor + external 两房）
 import { storage } from '../engine/storage'
@@ -274,8 +277,9 @@ const rooms = computed(() => getAllRooms())
 
 const stats = computed(() => visitor.visitorStats.value)
 
-const sessionForm = ref({ name: '', role: 'guest' as VisitorRole, duration: 24 })
-const inviteForm = ref({ role: 'friend' as VisitorRole, oneTime: false })
+const DEFAULT_VISITOR_ROOMS = ['garden', 'home-space']
+const sessionForm = ref({ name: '', role: 'guest' as VisitorRole, duration: 24, allowedRooms: [...DEFAULT_VISITOR_ROOMS] })
+const inviteForm = ref({ role: 'friend' as VisitorRole, oneTime: false, allowedRooms: [...DEFAULT_VISITOR_ROOMS] })
 const ruleForm = ref({ name: '', targetRoom: 'garden', minRole: 'guest' as VisitorRole })
 
 const ROLE_ICONS: Record<VisitorRole, string> = {
@@ -317,8 +321,9 @@ function fmtTime(iso: string) {
 
 function createSession() {
   if (!sessionForm.value.name.trim()) return
-  visitor.createSession(sessionForm.value.name.trim(), sessionForm.value.role, ['garden', 'home-space'], sessionForm.value.duration)
+  visitor.createSession(sessionForm.value.name.trim(), sessionForm.value.role, [...sessionForm.value.allowedRooms], sessionForm.value.duration)
   sessionForm.value.name = ''
+  sessionForm.value.allowedRooms = [...DEFAULT_VISITOR_ROOMS]
 }
 function deactivate(id: string) {
   visitor.deactivateSession(id)
@@ -327,7 +332,7 @@ function remove(id: string) {
   visitor.removeSession(id)
 }
 function createInvite() {
-  visitor.createInvitation(inviteForm.value.role, ['garden', 'home-space'], {
+  visitor.createInvitation(inviteForm.value.role, [...inviteForm.value.allowedRooms], {
     oneTime: inviteForm.value.oneTime,
     maxUses: inviteForm.value.oneTime ? 1 : 5,
     expiresInHours: 72,

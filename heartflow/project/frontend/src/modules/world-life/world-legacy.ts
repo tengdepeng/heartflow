@@ -185,14 +185,23 @@ export function useWorldLegacy() {
   }
 
   /**
-   * 获取世代传承树（用于可视化）。
+   * 获取世代传承树（用于光丝可视化）。
+   * 父子边由 inheritedFromCarrierId → 上一代 carrierId 派生（推导边不落库）。
+   * children 存的是「下一代的 id」——继承本代载体的那些世代。
    */
   function getLegacyTree(): { id: string; label: string; children: string[] }[] {
-    return generations.value.map(g => ({
-      id: g.id,
-      label: `第${g.number}代 · ${g.carrierName}`,
-      children: g.endedAt === null ? [] : [],
-    }))
+    const gens = [...generations.value].sort((a, b) => a.number - b.number)
+    return gens.map(g => {
+      // 本代作为父：找出所有 carrierId 继承自本代 carrierId 的下一代
+      const childIds = gens
+        .filter(other => other.inheritedFromCarrierId === g.carrierId)
+        .map(other => other.id)
+      return {
+        id: g.id,
+        label: `第${g.number}代 · ${g.carrierName}`,
+        children: childIds,
+      }
+    })
   }
 
   /** 重置模块级状态（仅用于测试隔离） */

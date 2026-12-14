@@ -151,4 +151,20 @@ describe('world-legacy 世界传承', () => {
     expect(tree.length).toBe(1)
     expect(tree[0].label).toContain('初代')
   })
+
+  it('getLegacyTree 派生真实光丝父子边（推导边不落库）', () => {
+    const api = useWorldLegacy()
+    api._reset()
+    const gen1 = api.beginNewGeneration(makeCarrier({ id: 'c1', name: '初代' }))
+    const gen2 = api.beginNewGeneration(makeCarrier({ id: 'c2', name: '二代' }))
+    const gen3 = api.beginNewGeneration(makeCarrier({ id: 'c3', name: '三代' }))
+
+    const tree = api.getLegacyTree()
+    const t1 = tree.find(n => n.id === gen1.id)!
+    const t2 = tree.find(n => n.id === gen2.id)!
+    const t3 = tree.find(n => n.id === gen3.id)!
+    expect(t1.children).toEqual([gen2.id])
+    expect(t2.children).toEqual([gen3.id])
+    expect(t3.children).toEqual([])
+  })
 })
