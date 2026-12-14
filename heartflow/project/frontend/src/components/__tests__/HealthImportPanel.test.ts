@@ -76,3 +76,62 @@ describe('HealthImportPanel', () => {
     expect((w.get('[data-test="map-secondary"]').element as HTMLSelectElement).value).toBe('diastolic')
   })
 })
+
+describe('HealthImportPanel 多格式（#119 / #120）', () => {
+  const APPLE = '<Record type="HKQuantityTypeIdentifierBodyMass" sourceName="秤" unit="kg" value="70.5" startDate="2026-03-15 08:00:00 +0800" UUID="aw1"/>'
+  const CONNECT = JSON.stringify({ records: [
+    { recordType: 'BloodPressureRecord', time: '2026-03-15T09:00:00+08:00', systolic: { inMillimetersOfMercury: 120 }, diastolic: { inMillimetersOfMercury: 80 }, metadata: { id: 'cbp1' } },
+  ] })
+
+  it('切到 Apple Health 后隐藏 CSV 列映射，按文件实际类型提示授权', async () => {
+    const w = mount(HealthImportPanel)
+    await nextTick()
+    await w.get('[data-test="import-format"]').setValue('apple-health')
+    await w.get('[data-test="import-text"]').setValue(APPLE)
+    await nextTick()
+
+    expect(w.find('[data-test="import-mapping"]').exists()).toBe(false)
+    expect(w.get('[data-test="import-preview"]').text()).toContain('1 行有效记录')
+    expect(w.get('[data-test="import-lock"]').text()).toContain('体重 / 体成分')
+    expect(w.get('[data-test="import-submit"]').attributes('disabled')).toBeDefined()
+  })
+
+  it('Apple Health 授权后导入，指标带 apple-health 来源', async () => {
+    setFieldConsent('import', 'weight', true, NOW)
+    const w = mount(HealthImportPanel)
+    await nextTick()
+    await w.get('[data-test="import-format"]').setValue('apple-health')
+    await w.get('[data-test="import-text"]').setValue(APPLE)
+    await nextTick()
+
+    const btn = w.get('[data-test="import-submit"]')
+    expect(btn.attributes('disabled')).toBeUndefined()
+    await btn.trigger('click')
+
+    const rows = storage.getKV<Array<{ value: number; rawRef?: { source: string } }>>(BODY_STORAGE_KEYS.metrics, [])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ value: 70.5, rawRef: { source: 'manual-apple-health' } })
+    expect(w.get('[data-test="import-result"]').text()).toContain('已导入 1 条')
+  })
+
+  it('Health Connect 多字段文件时只授权其中一项仍锁定', async () => {
+    setFieldConsent('import', 'weight', true, NOW)
+    const w = mount(HealthImportPanel)
+    await nextTick()
+    await w.get('[data-test="import-format"]').setValue('health-connect')
+    await w.get('[data-test="import-text"]').setValue(CONNECT)
+    await nextTick()
+
+    expect(w.get('[data-test="import-lock"]').text()).toContain('血压')
+    expect(w.get('[data-test="import-submit"]').attributes('disabled')).toBeDefined()
+
+    setFieldConsent('import', 'bloodPressure', true, NOW)
+    await nextTick()
+    expect(w.get('[data-test="import-submit"]').attributes('disabled')).toBeUndefined()
+    await w.get('[data-test="import-submit"]').trigger('click')
+
+    const rows = storage.getKV<Array<{ value: number; rawRef?: { source: string } }>>(BODY_STORAGE_KEYS.metrics, [])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ value: 120, rawRef: { source: 'manual-health-connect' } })
+  })
+})

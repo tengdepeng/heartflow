@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // ============================================================
-// CSV 健康数据导入面板（#118）
-// 粘贴或选择 CSV → 自动映射列 → 手动校正 → 授权校验 → 导入并留审计。
-// Apple Health XML / Health Connect JSON 暂未支持，不假装能读。
+// 健康数据多格式导入面板（#118 / #119 / #120）
+// CSV / Apple Health XML / Health Connect JSON：
+// 本机解析 → 预览 → 按实际字段授权校验 → 导入并留审计。
 // ============================================================
 
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
@@ -11,19 +11,48 @@ import {
   HEALTH_IMPORT_TEMPLATE_LIST,
   autoMap,
   fieldsForTemplate,
+  importAppleHealthXml,
   importHealthCsv,
+  importHealthConnectJson,
   parseCsv,
+  previewAppleHealthXml,
   previewHealthCsv,
+  previewHealthConnectJson,
 } from '../modules/body/health-import'
 import type {
   ColumnMapping,
+  HealthImportFormat,
   HealthImportPreview,
   HealthImportResult,
   HealthImportTemplate,
   MappingKey,
 } from '../modules/body/health-import'
 import { hasConsent } from '../modules/body/privacy-consent'
+import { SENSITIVE_FIELD_META } from '../modules/body/privacy-consent'
+import type { SensitiveField } from '../modules/body/privacy-consent'
 
+const FORMAT_LABELS: Record<HealthImportFormat, string> = {
+  csv: 'CSV 表格',
+  'apple-health': 'Apple Health XML',
+  'health-connect': 'Health Connect JSON',
+}
+const FORMAT_HINTS: Record<HealthImportFormat, string> = {
+  csv: '选择模板后自动映射列，可手动校正。',
+  'apple-health': '读取 export.xml 中的体重 / 血压 / 血糖；血压按同刻配对。',
+  'health-connect': '读取 WeightRecord / BloodPressureRecord / BloodGlucoseRecord。',
+}
+const FORMAT_ACCEPT: Record<HealthImportFormat, string> = {
+  csv: '.csv,text/csv',
+  'apple-health': '.xml,text/xml,application/xml',
+  'health-connect': '.json,application/json',
+}
+const FORMAT_SAMPLE: Record<HealthImportFormat, string> = {
+  csv: 'date,weight,bodyFat,id\n2026-03-15,70.2,22.1,w1',
+  'apple-health': '<Record type="HKQuantityTypeIdentifierBodyMass" value="70.2" unit="kg" startDate="2026-03-15 08:00:00 +0800" sourceName="体重秤" UUID="w1"/>',
+  'health-connect': '{"records":[{"recordType":"WeightRecord","time":"2026-03-15T08:00:00+08:00","weight":{"inKilograms":70.2},"metadata":{"id":"w1"}}]}',
+}
+
+const format = ref<HealthImportFormat>('csv')
 const template = ref<HealthImportTemplate>('weight')
 const csvText = ref('')
 const fileName = ref('')
@@ -36,8 +65,22 @@ const message = ref('')
 const spec = computed(() => HEALTH_IMPORT_TEMPLATES[template.value])
 const fields = computed(() => spec.value.fields)
 const headers = computed(() => preview.value?.table.headers ?? [])
-const source = computed(() => fileName.value || 'manual-csv')
-const granted = computed(() => hasConsent('import', fieldsForTemplate(template.value)))
+const source = computed(() => fileName.value || `manual-${format.value}`)
+const isCsv = computed(() => format.value === 'csv')
+
+/** 非 CSV 格式一行可能有不同模板，授权按预览里实际出现的类型算。 */
+const requiredFields = computed<SensitiveField[]>(() => {
+  if (isCsv.value) return fieldsForTemplate(template.value)
+  const seen = new Set<SensitiveField>()
+  for (const row of preview.value?.rows ?? []) {
+    for (const field of fieldsForTemplate(row.template)) seen.add(field)
+  }
+  return [...seen]
+})
+const requiredLabels = computed(() =>
+  requiredFields.value.map((f) => SENSITIVE_FIELD_META[f].label).join('、'),
+)
+const granted = computed(() => hasConsent('import', requiredFields.value))
 const canImport = computed(() => granted.value && !!preview.value?.rows.length)
 
 function rebuild() {
@@ -49,11 +92,17 @@ function rebuild() {
     return
   }
   try {
-    preview.value = previewHealthCsv(csvText.value, {
-      template: template.value,
-      mapping: mapping.value,
-      source: source.value,
-    })
+    if (format.value === 'apple-health') {
+      preview.value = previewAppleHealthXml(csvText.value, { source: source.value })
+    } else if (format.value === 'health-connect') {
+      preview.value = previewHealthConnectJson(csvText.value, { source: source.value })
+    } else {
+      preview.value = previewHealthCsv(csvText.value, {
+        template: template.value,
+        mapping: mapping.value,
+        source: source.value,
+      })
+    }
     error.value = ''
   } catch (e) {
     preview.value = null
@@ -63,14 +112,25 @@ function rebuild() {
 
 onMounted(rebuild)
 
-watch(csvText, () => {
-  mapping.value = autoMap(parseCsv(csvText.value).headers, template.value)
+watch([csvText, format], () => {
+  if (isCsv.value) mapping.value = autoMap(parseCsv(csvText.value).headers, template.value)
+  else mapping.value = {}
   rebuild()
 })
 
+function onFormatChange(event: Event) {
+  format.value = (event.target as HTMLSelectElement).value as HealthImportFormat
+  fileName.value = ''
+  onTemplateChangeValue(template.value)
+}
+
 function onTemplateChange(event: Event) {
-  template.value = (event.target as HTMLSelectElement).value as HealthImportTemplate
-  mapping.value = autoMap(headers.value, template.value)
+  onTemplateChangeValue((event.target as HTMLSelectElement).value as HealthImportTemplate)
+}
+
+function onTemplateChangeValue(value: HealthImportTemplate) {
+  template.value = value
+  mapping.value = isCsv.value ? autoMap(headers.value, value) : {}
   rebuild()
 }
 
@@ -86,23 +146,30 @@ async function onFileChange(event: Event) {
   if (!file) return
   fileName.value = file.name
   csvText.value = await file.text()
+  rebuild()
 }
 
 function doImport() {
   if (!granted.value) {
-    error.value = `请先在「身体数据授权与导入审计」面板打开「${spec.value.label}」的导入授权`
+    error.value = `请先在「身体数据授权与导入审计」面板打开「${requiredLabels.value}」的导入授权`
     return
   }
   if (!csvText.value.trim()) {
-    error.value = '请先粘贴 CSV 内容或选择文件'
+    error.value = `请先粘贴 ${FORMAT_LABELS[format.value]} 内容或选择文件`
     return
   }
   try {
-    result.value = importHealthCsv(csvText.value, {
-      template: template.value,
-      mapping: mapping.value,
-      source: source.value,
-    })
+    if (format.value === 'apple-health') {
+      result.value = importAppleHealthXml(csvText.value, { source: source.value })
+    } else if (format.value === 'health-connect') {
+      result.value = importHealthConnectJson(csvText.value, { source: source.value })
+    } else {
+      result.value = importHealthCsv(csvText.value, {
+        template: template.value,
+        mapping: mapping.value,
+        source: source.value,
+      })
+    }
     error.value = ''
     message.value = `已导入 ${result.value.imported.length} 条，跳过重复 ${result.value.duplicates.length} 条，批次 ${result.value.batch.id}`
   } catch (e) {
@@ -116,43 +183,49 @@ function doImport() {
     <header class="hi-head">
       <div>
         <span class="hi-kicker">数据入口</span>
-        <h3>CSV 健康数据导入</h3>
+        <h3>健康数据导入</h3>
       </div>
       <span class="hi-badge">本地解析</span>
     </header>
 
     <p class="hi-note">
-      CSV 只在本机解析后写入身体温室，不外发。体重 / 血压 / CGM 之外的格式请先选「自定义列映射」。
-      Apple Health XML 与 Health Connect JSON 暂未支持。
+      三种格式只在本机解析后写入身体温室，不外发。Apple Health / Health Connect
+      按文件里实际出现的类型逐行授权，缺任一字段就整批拒绝。
     </p>
 
     <div class="hi-controls">
       <label class="hi-field">
-        <span>模板</span>
-        <select :value="template" data-test="import-template" @change="onTemplateChange">
+        <span>导入格式</span>
+        <select :value="format" data-test="import-format" @change="onFormatChange">
+          <option v-for="(label, key) in FORMAT_LABELS" :key="key" :value="key">{{ label }}</option>
+        </select>
+      </label>
+      <label class="hi-field">
+        <span>模板（仅 CSV）</span>
+        <select :value="template" data-test="import-template" :disabled="!isCsv" @change="onTemplateChange">
           <option v-for="item in HEALTH_IMPORT_TEMPLATE_LIST" :key="item.id" :value="item.id">
             {{ item.label }}
           </option>
         </select>
       </label>
       <label class="hi-field">
-        <span>选择 CSV 文件</span>
-        <input type="file" accept=".csv,text/csv" data-test="import-file" @change="onFileChange" />
+        <span>选择文件</span>
+        <input type="file" :accept="FORMAT_ACCEPT[format]" data-test="import-file" @change="onFileChange" />
       </label>
     </div>
-    <p class="hi-hint">{{ spec.hint }}</p>
+    <p class="hi-hint">{{ FORMAT_HINTS[format] }}</p>
 
     <label class="hi-textarea-label">
-      <span>或直接粘贴 CSV 内容</span>
+      <span>或直接粘贴内容</span>
       <textarea
         v-model="csvText"
         rows="5"
-        placeholder="date,weight,bodyFat,id&#10;2026-03-15,70.2,22.1,w1"
+        :placeholder="FORMAT_SAMPLE[format]"
         data-test="import-text"
       ></textarea>
     </label>
 
-    <div v-if="headers.length" class="hi-mapping" data-test="import-mapping">
+    <div v-if="isCsv && headers.length" class="hi-mapping" data-test="import-mapping">
       <h4>列映射</h4>
       <div v-for="f in fields" :key="f.key" class="hi-map-row">
         <label>
@@ -178,7 +251,7 @@ function doImport() {
     </ul>
 
     <p v-if="!granted" class="hi-lock" data-test="import-lock">
-      当前未授权导入「{{ spec.label }}」数据。请先在上方「身体数据授权与导入审计」面板开启对应导入授权。
+      当前未授权导入「{{ requiredLabels }}」数据。请先在上方「身体数据授权与导入审计」面板开启对应导入授权。
     </p>
 
     <div class="hi-actions">

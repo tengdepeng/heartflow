@@ -1,10 +1,9 @@
 // ============================================================
-// 身体温室 · CSV 健康数据导入（#118）
+// 身体温室 · 健康数据多格式导入（#118 / #119 / #120）
 // ------------------------------------------------------------
-// 通用 CSV 列映射 + 体重 / 血压 / CGM 三个模板。
-// 去重键 = (source, externalId, measuredAt)；每条记录保留 rawRef。
-// 导入前过硬授权门禁（#117），成功后落批次审计，可按批次整批撤销。
-// Apple Health XML / Health Connect JSON 留到下一刀。
+// CSV 列映射 + Apple Health XML + Health Connect JSON 三种来源。
+// 统一走 #117 授权门禁、去重键 (source, externalId, measuredAt)、
+// rawRef 证据链与批次审计，不另起一套数据口径。
 // ============================================================
 
 import { storage } from '../../engine/storage'
@@ -17,6 +16,7 @@ import { recordImportBatch } from './import-audit'
 import type { DataAuditBatch } from './import-audit'
 
 export type HealthImportTemplate = 'weight' | 'bloodPressure' | 'cgm' | 'custom'
+export type HealthImportFormat = 'csv' | 'apple-health' | 'health-connect'
 export type MappingKey = 'measuredAt' | 'primary' | 'secondary' | 'unit' | 'note' | 'externalId'
 
 export interface ColumnMapping {
@@ -139,6 +139,8 @@ export interface HealthImportRow {
   externalId: string
   measuredAt: string
   localDate: string
+  /** 每行的模板，非 CSV 格式可一行一个类型 */
+  template: HealthImportTemplate
   primary: number
   secondary?: number
   unit: string
@@ -155,6 +157,7 @@ export interface HealthImportPreview {
 
 export interface HealthImportOptions {
   template: HealthImportTemplate
+  format?: HealthImportFormat
   mapping?: ColumnMapping
   source?: string
   delimiter?: string
@@ -171,6 +174,7 @@ export interface ImportedBodyMetric extends BodyMetric {
 }
 
 export interface HealthImportResult extends HealthImportPreview {
+  format: HealthImportFormat
   source: string
   imported: ImportedBodyMetric[]
   duplicates: string[]
@@ -275,7 +279,13 @@ function parseMeasuredAt(raw: string): { measuredAt: string; localDate: string }
     const [y, m, day] = s.split(/[-/]/).map(Number)
     d = new Date(y, m - 1, day)
   } else {
-    const normalized = s.replace('/', '-').replace(' ', 'T')
+    // Apple Health 导出常见 "2026-03-15 10:00:00 +0800"：
+    // 把日期与时间之间的空格换 T，去掉时区前的空格，再把 +0800 补成 +08:00。
+    const normalized = s
+      .replace(/^(\d{4}-\d{1,2}-\d{1,2})\s+/, '$1T')
+      .replace(/\s+([+-]\d{2})(\d{2})$/, '$1:$2')
+      .replace(/([+-]\d{2})(\d{2})$/, '$1:$2')
+      .replace('/', '-')
     d = new Date(normalized)
   }
   if (Number.isNaN(d.getTime())) return null
@@ -339,6 +349,7 @@ export function previewHealthCsv(text: string, options: HealthImportOptions): He
       externalId: mappedExternalId || `${source}:${rowNumber}`,
       measuredAt: at.measuredAt,
       localDate: at.localDate,
+      template: options.template,
       primary,
       unit: cell(cells, table.headers, mapping.unit) || spec.defaultUnit,
       raw,
@@ -350,6 +361,194 @@ export function previewHealthCsv(text: string, options: HealthImportOptions): He
   })
 
   return { table, mapping, rows, issues }
+}
+
+// ── Apple Health XML（#119） ──────────────────────────────────
+// Apple Health 导出的 export.xml 体积可达数百 MB；这里用流式正则逐条抽 <Record>，
+// 不做整棵 DOM 构建。每类记录单独成行，按 UUID 去重，血压按 (来源, 时刻) 配对。
+
+const APPLE_HEALTH_TYPE_MAP: Record<string, { template: HealthImportTemplate; defaultUnit: string }> = {
+  HKQuantityTypeIdentifierBodyMass: { template: 'weight', defaultUnit: 'kg' },
+  HKQuantityTypeIdentifierBloodPressureSystolic: { template: 'bloodPressure', defaultUnit: 'mmHg' },
+  HKQuantityTypeIdentifierBloodPressureDiastolic: { template: 'bloodPressure', defaultUnit: 'mmHg' },
+  HKQuantityTypeIdentifierBloodGlucose: { template: 'cgm', defaultUnit: 'mmol/L' },
+}
+
+/** 从属性值里取字符串；兼容单双引号与 HTML 实体。 */
+function attr(tag: string, name: string): string {
+  // 不用动态 RegExp：模板字符串里的 \s 转义容易在编译链里变成字面反斜杠。
+  // 直接找 `name="` 或 `name='`，再往前确认是标签起始或空白即可。
+  let raw = ''
+  for (const quote of ['"', "'"] as const) {
+    const needle = `${name}=${quote}`
+    let from = 0
+    while (true) {
+      const index = tag.indexOf(needle, from)
+      if (index < 0) break
+      const before = index === 0 ? ' ' : tag[index - 1]
+      if (before === ' ' || before === '\t' || before === '\n' || before === '\r') {
+        const end = tag.indexOf(quote, index + needle.length)
+        if (end >= 0) { raw = tag.slice(index + needle.length, end); break }
+      }
+      from = index + needle.length
+    }
+    if (raw) break
+  }
+  return raw
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+}
+
+interface AppleRecord {
+  type: string
+  value: number
+  unit: string
+  startDate: string
+  sourceName: string
+  uuid: string
+  line: number
+}
+
+/** 只解析 <Record .../> 自闭合标签，忽略 Header / Metadata / Correlation 容器。 */
+function parseAppleRecords(xml: string): { records: AppleRecord[]; total: number } {
+  const records: AppleRecord[] = []
+  const re = /<Record\b([^>]*?)\/>/g
+  let match: RegExpExecArray | null
+  let total = 0
+  let lastIndex = 0
+  let line = 1
+  while ((match = re.exec(xml)) !== null) {
+    total++
+    line += xml.slice(lastIndex, match.index).split('\n').length - 1
+    lastIndex = match.index
+    const tag = match[1]
+    const type = attr(tag, 'type')
+    const spec = APPLE_HEALTH_TYPE_MAP[type]
+    if (!spec) continue
+    const value = parseNumber(attr(tag, 'value'))
+    if (value === undefined) continue
+    const at = parseMeasuredAt(attr(tag, 'startDate'))
+    if (!at) continue
+    records.push({
+      type,
+      value,
+      unit: attr(tag, 'unit') || spec.defaultUnit,
+      startDate: attr(tag, 'startDate'),
+      sourceName: attr(tag, 'sourceName') || 'Apple Health',
+      uuid: attr(tag, 'UUID'),
+      line,
+    })
+    line += tag.split('\n').length - 1
+  }
+  return { records, total }
+}
+
+/** Apple Health 单位归一：磅转 kg；mg/dL 血糖转 mmol/L，并把原值写进备注。 */
+function normalizeAppleValue(value: number, unit: string): { value: number; unit: string; note?: string } {
+  const u = unit.trim().toLowerCase()
+  if (u === 'lb' || u === 'lbs' || u === 'pound' || u === 'pounds') {
+    return { value: Math.round(value * 0.45359237 * 1000) / 1000, unit: 'kg', note: `原始 ${value} lb` }
+  }
+  if (u === 'mg/dl' && value > 0) {
+    return { value: Math.round((value / 18) * 100) / 100, unit: 'mmol/L', note: `原始 ${value} mg/dL` }
+  }
+  return { value, unit }
+}
+
+// source 只在落库时生效；预览阶段保留同名 options 是为了三种格式调用签名一致。
+export function previewAppleHealthXml(xml: string, _options: { source?: string } = {}): HealthImportPreview {
+  const { records, total } = parseAppleRecords(xml)
+  const issues: CsvRowIssue[] = []
+  const rows: HealthImportRow[] = []
+
+  const sysByKey = new Map<string, AppleRecord>()
+  const diaByKey = new Map<string, AppleRecord>()
+  for (const r of records) {
+    if (r.type.endsWith('Systolic')) sysByKey.set(`${r.sourceName}|${r.startDate}`, r)
+    else if (r.type.endsWith('Diastolic')) diaByKey.set(`${r.sourceName}|${r.startDate}`, r)
+  }
+
+  let line = 0
+  for (const r of records) {
+    if (r.type.endsWith('Diastolic')) continue // 与收缩压合并成一行
+    const spec = APPLE_HEALTH_TYPE_MAP[r.type]
+    if (!spec) continue
+    const externalId = r.uuid || `${r.sourceName}:${r.line}`
+    const norm = normalizeAppleValue(r.value, r.unit)
+    const at = parseMeasuredAt(r.startDate)
+    if (!at) {
+      issues.push({ row: r.line, message: '测量时间无法识别' })
+      continue
+    }
+
+    let primary = norm.value
+    let secondary: number | undefined
+    const noteParts: string[] = []
+    if (norm.note) noteParts.push(norm.note)
+
+    if (spec.template === 'bloodPressure') {
+      if (!r.type.endsWith('Systolic')) continue
+      const dia = diaByKey.get(`${r.sourceName}|${r.startDate}`)
+      if (!dia) {
+        issues.push({ row: r.line, message: '收缩压缺少同刻舒张压，跳过' })
+        continue
+      }
+      const diaNorm = normalizeAppleValue(dia.value, dia.unit)
+      secondary = diaNorm.unit === 'mmHg' ? diaNorm.value : undefined
+      if (diaNorm.note) noteParts.push(diaNorm.note)
+    }
+
+    const row: HealthImportRow = {
+      sourceRow: ++line,
+      externalId,
+      measuredAt: at.measuredAt,
+      localDate: at.localDate,
+      template: spec.template,
+      primary,
+      secondary,
+      unit: norm.unit,
+      note: noteParts.join(' · ') || undefined,
+      raw: {
+        type: r.type,
+        value: String(r.value),
+        unit: r.unit,
+        startDate: r.startDate,
+        sourceName: r.sourceName,
+        UUID: r.uuid,
+      },
+    }
+    rows.push(row)
+  }
+
+  if (!rows.length && !issues.length) {
+    issues.push({ row: 0, message: `未识别到可导入的 Apple Health 记录（共扫描 ${total} 条）` })
+  }
+
+  return {
+    table: { headers: ['type', 'value', 'unit', 'startDate', 'sourceName', 'UUID'], rows: rows.map((r) => [r.raw.type, r.raw.value, r.raw.unit, r.raw.startDate, r.raw.sourceName, r.raw.UUID]) },
+    mapping: {},
+    rows,
+    issues,
+  }
+}
+
+/** 预览后落库；授权覆盖文件里实际出现的全部字段类型。 */
+export function importAppleHealthXml(
+  xml: string,
+  options: { source?: string } = {},
+): HealthImportResult {
+  const source = options.source?.trim() || 'apple-health'
+  const preview = previewAppleHealthXml(xml, { source })
+  const fields = Array.from(new Set(preview.rows.map((r) => fieldsForTemplate(r.template)[0])))
+  return runHealthImport(preview, {
+    format: 'apple-health',
+    source,
+    fields,
+    note: 'Apple Health 导出',
+  })
 }
 
 function fnv1a(input: string, seed: number): number {
@@ -389,11 +588,8 @@ function composeNote(template: HealthImportTemplate, row: HealthImportRow): stri
   return parts.length ? parts.join(' · ') : undefined
 }
 
-function toMetric(
-  template: HealthImportTemplate,
-  source: string,
-  row: HealthImportRow,
-): ImportedBodyMetric {
+function toMetric(source: string, row: HealthImportRow): ImportedBodyMetric {
+  const template = row.template
   const spec = HEALTH_IMPORT_TEMPLATES[template]
   const metric: ImportedBodyMetric = {
     id: stableId(source, row.externalId, row.measuredAt),
@@ -420,11 +616,221 @@ function toMetric(
  * 去重键 (source, externalId, measuredAt) 与稳定 id 一一对应，重复导入不产生新行。
  */
 export function importHealthCsv(text: string, options: HealthImportOptions): HealthImportResult {
-  const source = options.source?.trim() || 'csv'
-  const fields = fieldsForTemplate(options.template)
-  requireConsent('import', fields)
+  return runHealthImport(
+    previewHealthCsv(text, { ...options, source: options.source?.trim() || 'csv' }),
+    {
+      format: 'csv',
+      source: options.source?.trim() || 'csv',
+      fields: fieldsForTemplate(options.template),
+      note: `${HEALTH_IMPORT_TEMPLATES[options.template].label}模板`,
+    },
+  )
+}
 
-  const preview = previewHealthCsv(text, { ...options, source })
+// ── Health Connect JSON（#120） ────────────────────────────────
+// 同时兼容三种常见导出形态：
+//   1) 官方对象：{ recordType: "WeightRecord", time, weight: { inKilograms }, metadata: { id } }
+//   2) 扁平字段：{ type: "Weight", Time, weightKg, id }
+//   3) 第三方 metrics 数组：{ metrics: [{ name: "blood_pressure", units, data: [...] }] }
+// 不认识的记录跳过并计数，不臆造数值。
+
+type JsonObject = Record<string, unknown>
+
+function asObject(value: unknown): JsonObject | null {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as JsonObject
+    : null
+}
+
+function pick(obj: JsonObject, ...keys: string[]): unknown {
+  for (const key of keys) {
+    if (obj[key] !== undefined && obj[key] !== null) return obj[key]
+  }
+  return undefined
+}
+
+/** 从数值包装对象里取数：{ inKilograms: 70.2 } / { inMillimetersOfMercury: 120 } / 70.2 */
+function pickNumber(value: unknown): number | undefined {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : undefined
+  const obj = asObject(value)
+  if (!obj) return undefined
+  const nested = Object.values(obj).find((v) => typeof v === 'number' && Number.isFinite(v))
+  return typeof nested === 'number' ? nested : undefined
+}
+
+function pickTime(value: unknown): { measuredAt: string; localDate: string } | null {
+  if (typeof value !== 'string') return null
+  return parseMeasuredAt(value)
+}
+
+function jsonRow(
+  sourceRow: number,
+  externalId: string,
+  template: HealthImportTemplate,
+  at: { measuredAt: string; localDate: string },
+  primary: number,
+  unit: string,
+  secondary?: number,
+  note?: string,
+  raw: JsonObject = {},
+): HealthImportRow {
+  const strings: Record<string, string> = {}
+  for (const [key, value] of Object.entries(raw)) {
+    strings[key] = typeof value === 'string' ? value : JSON.stringify(value)
+  }
+  const row: HealthImportRow = {
+    sourceRow,
+    externalId,
+    template,
+    measuredAt: at.measuredAt,
+    localDate: at.localDate,
+    primary,
+    secondary,
+    unit,
+    note,
+    raw: strings,
+  }
+  return row
+}
+
+interface HealthConnectRecord {
+  row: HealthImportRow | null
+  issue?: string
+}
+
+function parseHealthConnectEntry(entry: unknown, sourceRow: number): HealthConnectRecord {
+  const obj = asObject(entry)
+  if (!obj) return { row: null, issue: '记录不是对象' }
+
+  const type = String(pick(obj, 'recordType', 'type', 'name', 'record') ?? '')
+  const lower = type.toLowerCase().replace(/record$/, '')
+  const metadata = asObject(pick(obj, 'metadata'))
+  const id = String(pick(obj, 'id', 'externalId') ?? pick(metadata ?? {}, 'id') ?? `row-${sourceRow}`)
+  const timeValue = pick(obj, 'time', 'Time', 'startTime', 'StartTime', 'date', 'start')
+  const at = pickTime(timeValue)
+  if (!at) return { row: null, issue: '测量时间无法识别' }
+
+  // 官方对象：WeightRecord.weight.inKilograms
+  // 扁平字段：weightKg / weight / value
+  if (lower.includes('weight') || lower.includes('mass') || lower === 'weight') {
+    const weight = pick(obj, 'weightKg', 'weight', 'value', 'qty')
+    const primary = pickNumber(weight)
+    if (primary === undefined) return { row: null, issue: '体重数值缺失' }
+    const unit = String(pick(obj, 'unit') ?? 'kg')
+    return { row: jsonRow(sourceRow, id, 'weight', at, primary, unit, undefined, undefined, obj) }
+  }
+
+  if (lower.includes('bloodpressure') || lower === 'blood_pressure') {
+    const bp = asObject(pick(obj, 'bloodPressure')) ?? obj
+    const systolic = pickNumber(pick(bp, 'systolic'))
+    const diastolic = pickNumber(pick(bp, 'diastolic'))
+    if (systolic === undefined || diastolic === undefined) {
+      return { row: null, issue: '收缩压 / 舒张压不完整' }
+    }
+    const note = typeof pick(obj, 'note') === 'string' ? String(pick(obj, 'note')) : undefined
+    return { row: jsonRow(sourceRow, id, 'bloodPressure', at, systolic, 'mmHg', diastolic, note, obj) }
+  }
+
+  if (lower.includes('glucose') || lower === 'blood_glucose') {
+    const glucose = pick(obj, 'level', 'glucose', 'value', 'qty')
+    const primary = pickNumber(glucose)
+    if (primary === undefined) return { row: null, issue: '血糖数值缺失' }
+    const unit = String(pick(obj, 'unit', 'units') ?? 'mmol/L')
+    return { row: jsonRow(sourceRow, id, 'cgm', at, primary, unit, undefined, undefined, obj) }
+  }
+
+  return { row: null, issue: `暂不支持的记录类型：${type || '(空)'}` }
+}
+
+export function previewHealthConnectJson(
+  json: string,
+  _options: { source?: string } = {},
+): HealthImportPreview {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(json)
+  } catch {
+    return { table: { headers: [], rows: [] }, mapping: {}, rows: [], issues: [{ row: 0, message: 'JSON 解析失败' }] }
+  }
+
+  // 既可以给单条记录，也可以给记录数组，还可以给 { records: [...] } / { metrics: [...] }
+  const root = asObject(parsed)
+  let entries: unknown[] = []
+  if (Array.isArray(parsed)) entries = parsed
+  else if (root) {
+    const list = pick(root, 'records', 'data', 'metrics', 'items')
+    entries = Array.isArray(list) ? list : [parsed]
+  }
+
+  const rows: HealthImportRow[] = []
+  const issues: CsvRowIssue[] = []
+  entries.forEach((entry, index) => {
+    // metrics 数组形态：每项含 name / units / data[]，需要拆到每个数据点
+    const obj = asObject(entry)
+    if (obj && Array.isArray(obj.data) && typeof obj.name === 'string') {
+      obj.data.forEach((point, pointIndex) => {
+        const nested: JsonObject = {
+          ...asObject(point),
+          type: obj.name,
+          units: obj.units,
+          sourceRow: index + 1,
+        }
+        const result = parseHealthConnectEntry(nested, rows.length + 1)
+        if (result.row) rows.push(result.row)
+        else issues.push({ row: pointIndex + 1, message: result.issue ?? '无法解析' })
+      })
+      return
+    }
+    const result = parseHealthConnectEntry(entry, index + 1)
+    if (result.row) rows.push(result.row)
+    else issues.push({ row: index + 1, message: result.issue ?? '无法解析' })
+  })
+
+  if (!rows.length && !issues.length) {
+    issues.push({ row: 0, message: '未识别到可导入的 Health Connect 记录' })
+  }
+
+  return {
+    table: {
+      headers: ['type', 'time', 'primary', 'unit', 'id'],
+      rows: rows.map((r) => [r.template, r.measuredAt, String(r.primary), r.unit, r.externalId]),
+    },
+    mapping: {},
+    rows,
+    issues,
+  }
+}
+
+export function importHealthConnectJson(
+  json: string,
+  options: { source?: string } = {},
+): HealthImportResult {
+  const source = options.source?.trim() || 'health-connect'
+  const preview = previewHealthConnectJson(json, { source })
+  const fields = Array.from(new Set(preview.rows.map((r) => fieldsForTemplate(r.template)[0])))
+  return runHealthImport(preview, {
+    format: 'health-connect',
+    source,
+    fields,
+    note: 'Health Connect 导出',
+  })
+}
+
+/**
+ * 多格式共用的落库管线：授权 → 去重 → 写指标 → 记审计。
+ * 授权在调用方已经检查过一次，这里再检查一遍，避免绕过预览直接调用 runHealthImport。
+ */
+function runHealthImport(
+  preview: HealthImportPreview,
+  params: {
+    format: HealthImportFormat
+    source: string
+    fields: SensitiveField[]
+    note?: string
+  },
+): HealthImportResult {
+  requireConsent('import', params.fields)
+
   const existing = readMetrics()
   const seen = new Set<string>()
   for (const m of existing) {
@@ -436,24 +842,32 @@ export function importHealthCsv(text: string, options: HealthImportOptions): Hea
   const imported: ImportedBodyMetric[] = []
   const duplicates: string[] = []
   for (const row of preview.rows) {
-    const key = dedupeKey(source, row.externalId, row.measuredAt)
+    const key = dedupeKey(params.source, row.externalId, row.measuredAt)
     if (seen.has(key)) {
       duplicates.push(row.externalId)
       continue
     }
-    const metric = toMetric(options.template, source, row)
+    const metric = toMetric(params.source, row)
     seen.add(key)
     imported.push(metric)
   }
 
   storage.setKV(BODY_STORAGE_KEYS.metrics, [...existing, ...imported])
+  const skipped = preview.issues.length ? ` · ${preview.issues.length} 行跳过` : ''
   const batch = recordImportBatch({
-    source,
-    fields,
+    source: params.source,
+    fields: params.fields,
     count: imported.length,
     records: imported.map((m) => ({ key: BODY_STORAGE_KEYS.metrics, id: m.id })),
-    note: `${HEALTH_IMPORT_TEMPLATES[options.template].label}模板${preview.issues.length ? ` · ${preview.issues.length} 行跳过` : ''}`,
+    note: `${params.format} · ${params.note ?? '导入'}${skipped}`,
   })
 
-  return { ...preview, source, imported, duplicates, batch }
+  return {
+    ...preview,
+    format: params.format,
+    source: params.source,
+    imported,
+    duplicates,
+    batch,
+  }
 }

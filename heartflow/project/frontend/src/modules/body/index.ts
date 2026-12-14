@@ -78,7 +78,7 @@ export type {
   RevokeResult,
 } from './import-audit'
 
-// ---- CSV 健康数据导入（#118） ----
+// ---- 健康数据多格式导入（#118 / #119 / #120） ----
 export {
   HEALTH_IMPORT_TEMPLATES,
   HEALTH_IMPORT_TEMPLATE_LIST,
@@ -88,9 +88,14 @@ export {
   fieldsForTemplate,
   previewHealthCsv,
   importHealthCsv,
+  previewAppleHealthXml,
+  importAppleHealthXml,
+  previewHealthConnectJson,
+  importHealthConnectJson,
 } from './health-import'
 export type {
   HealthImportTemplate,
+  HealthImportFormat,
   MappingKey,
   ColumnMapping,
   TemplateFieldSpec,
