@@ -75,6 +75,15 @@ async function getWrapper() {
   })
 }
 
+// 花海/花房布局的 viewMode 走 usePersistedView → 房间偏好单例（模块级 state）。
+// 「花房空间布局」用例点了布局切换后会把 'layout' 留在单例里，污染后续所有用例
+// （花海网格不再渲染，.flower-item / .flower-intensity 一类断言整片失败）。
+// 每条用例前把本房间的偏好清回默认。
+beforeEach(async () => {
+  const { useRoomLayoutPrefs } = await import('../../modules/customization/room-layout-prefs')
+  useRoomLayoutPrefs().resetRoomView('emotionGarden')
+})
+
 describe('EmotionGarden LOD 降级系统', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
@@ -497,7 +506,7 @@ describe('集成：情绪趋势深度分析面板', () => {
     expect(wrapper.text()).toContain('情绪趋势')
     // 概览 6 指标
     expect(wrapper.findAll('.etp-metric').length).toBe(6)
-    expect(wrapper.text()).toContain('近30天记录')
+    expect(wrapper.text()).toContain('近 30 天记录')
     expect(wrapper.text()).toContain('主导情绪')
     expect(wrapper.text()).toContain('稳定度')
     expect(wrapper.text()).toContain('积极占比')

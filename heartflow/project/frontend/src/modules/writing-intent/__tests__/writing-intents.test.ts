@@ -23,7 +23,7 @@ describe('writing-intents · 四路平权真源', () => {
       expect(Object.keys(intent)).not.toContain('score')
       expect(Object.keys(intent)).not.toContain('priority')
       expect(Object.isFrozen(intent)).toBe(true)
-      expect(intent.kicker).toMatch(/^意图 [ABCD]$/)
+      expect(intent.kicker).toMatch(/^[ABCD] \/ [A-Z]+$/)
     }
   })
 
