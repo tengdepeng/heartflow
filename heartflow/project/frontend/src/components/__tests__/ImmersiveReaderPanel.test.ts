@@ -282,3 +282,56 @@ describe('ImmersiveReaderPanel · 护眼增强（默认关）', () => {
     expect(toggle.classes()).not.toContain('ird-step-on')
   })
 })
+
+describe('翻页增强设置区（效果 / 速度 / 音量键）', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    vi.clearAllMocks()
+    for (const k of Object.keys(store)) delete store[k]
+    mockGetKV.mockImplementation((key: string, fallback: unknown) =>
+      key in store ? store[key] : fallback,
+    )
+  })
+
+  it('默认渲染为现状 slide 效果与系统默认外观（零行为变化）', async () => {
+    const wrapper = await getWrapper()
+    const surface = wrapper.find('.ird-surface')
+    expect(surface.classes()).toContain('ird-effect-slide')
+    expect(surface.classes()).not.toContain('ird-turn-noanim')
+    const cfg = wrapper.find('[data-test="ird-turn-config"]')
+    expect(cfg.exists()).toBe(true)
+    expect(cfg.find('[data-test="ird-effect-select"]').exists()).toBe(true)
+    expect(cfg.find('[data-test="ird-speed-select"]').exists()).toBe(true)
+    expect(cfg.find('[data-test="ird-hardware-toggle"]').text()).toContain('音量键')
+  })
+
+  it('选无动画档：阅读面加 noanim 类并清掉动画变量', async () => {
+    const wrapper = await getWrapper()
+    await wrapper.find('[data-test="ird-effect-select"]').setValue('none')
+    await wrapper.vm.$nextTick()
+    const surface = wrapper.find('.ird-surface')
+    expect(surface.classes()).toContain('ird-effect-none')
+    expect(surface.classes()).toContain('ird-turn-noanim')
+    expect(surface.attributes('style')).not.toContain('--ird-turn-duration')
+  })
+
+  it('选仿真档 + 自定义速度：写入 CSS 变量并切到 curl 效果类', async () => {
+    const wrapper = await getWrapper()
+    await wrapper.find('[data-test="ird-effect-select"]').setValue('curl')
+    await wrapper.find('[data-test="ird-speed-select"]').setValue('520')
+    await wrapper.vm.$nextTick()
+    const surface = wrapper.find('.ird-surface')
+    expect(surface.classes()).toContain('ird-effect-curl')
+    expect(surface.attributes('style')).toContain('--ird-turn-duration: 520ms')
+    expect(surface.attributes('style')).toContain('--ird-turn-effect: curl')
+  })
+
+  it('音量键开关默认关，点击后可开启（Web 环境不注册仍不抛错）', async () => {
+    const wrapper = await getWrapper()
+    const toggle = wrapper.find('[data-test="ird-hardware-toggle"]')
+    expect(toggle.classes()).not.toContain('ird-step-on')
+    await toggle.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="ird-hardware-toggle"]').classes()).toContain('ird-step-on')
+  })
+})

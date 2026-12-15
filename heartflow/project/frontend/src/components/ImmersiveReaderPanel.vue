@@ -212,6 +212,37 @@
           @click="setPref('paperTurn', !prefs.paperTurn)"
         >纸页</button>
       </div>
+      <!-- 翻页增强：效果 / 速度 / 音量键（默认 slide/220ms/关，零行为变化） -->
+      <div class="ird-turn-config" data-test="ird-turn-config">
+        <span class="ird-config-label">翻页</span>
+        <select
+          class="ird-gesture-select"
+          :value="prefs.turnEffect"
+          title="翻页效果"
+          data-test="ird-effect-select"
+          @change="setPref('turnEffect', ($event.target as HTMLSelectElement).value as typeof prefs.turnEffect)"
+        >
+          <option v-for="e in TURN_EFFECTS" :key="e.id" :value="e.id" :title="e.hint">{{ e.label }}</option>
+        </select>
+        <select
+          class="ird-gesture-select"
+          :value="prefs.turnSpeed"
+          title="翻页动画速度"
+          data-test="ird-speed-select"
+          @change="setPref('turnSpeed', Number(($event.target as HTMLSelectElement).value) as typeof prefs.turnSpeed)"
+        >
+          <option v-for="sp in TURN_SPEEDS" :key="sp" :value="sp">{{ sp === 0 ? '系统默认' : sp + 'ms' }}</option>
+        </select>
+        <button
+          class="ird-step"
+          :class="{ 'ird-step-on': prefs.hardwareKeysOn }"
+          :title="prefs.hardwareKeysOn
+            ? (hardwareKeysActive ? '音量键翻页：已启用 · 点按关闭' : '音量键翻页：已开但未注册成功（环境不支持）· 点按关闭')
+            : '音量键翻页：关（桌面 Tauri 可用）'"
+          data-test="ird-hardware-toggle"
+          @click="setPref('hardwareKeysOn', !prefs.hardwareKeysOn)"
+        >音量键</button>
+      </div>
       <div class="ird-toolbar-config">
         <span class="ird-config-label">工具条显示</span>
         <label v-for="t in READER_TOOLBAR_ITEMS" :key="t.id" class="ird-config-item" :title="t.hint">
@@ -236,8 +267,8 @@
     <div
       ref="scrollerRef"
       class="ird-surface"
-      :class="surfaceClass"
-      :style="surfaceStyle"
+      :class="[surfaceClass, `ird-effect-${prefs.turnEffect}`, { 'ird-turn-noanim': turnNoAnim }]"
+      :style="{ ...surfaceStyle, ...turnVars }"
       :lang="prefs.textLang"
       tabindex="0"
       @mouseup="onSurfaceMouseUp"
@@ -434,6 +465,10 @@ import {
 import {
   blueLightOverlay, rulerMask, eyeRestCopy, shouldRemindEyeRest, paperTurnStyle,
 } from '../modules/reading/reader-eye-care'
+import {
+  turnEffectVars, turnAnimationDisabled, TURN_EFFECTS, TURN_SPEEDS,
+} from '../modules/reading/reader-page-turn'
+import { useReaderHardwareKeys } from '../modules/reading/use-reader-hardware-keys'
 import ReaderWordPopup from './ReaderWordPopup.vue'
 import type {
   ReaderMode,
@@ -513,6 +548,9 @@ const surfaceStyle = computed<CSSProperties>(() => ({
 const blueOverlay = computed(() => blueLightOverlay(prefs.value.blueLight))
 const rulerOverlay = computed(() => rulerMask(prefs.value.rulerStyle))
 const paperTurn = computed(() => paperTurnStyle(prefs.value.paperTurn))
+/** 翻页增强：效果 + 速度 → CSS 变量（默认 slide/220ms = 现状），none 档零变量 */
+const turnVars = computed(() => turnEffectVars(prefs.value.turnEffect, prefs.value.turnSpeed))
+const turnNoAnim = computed(() => turnAnimationDisabled(prefs.value.turnEffect))
 const eyeRestNotice = ref(false)
 const eyeRestCopyText = eyeRestCopy()
 let eyeRestMinutesElapsed = 0
@@ -579,6 +617,16 @@ const {
   handleGesture, setGesture, hotzoneDisabled,
   onWheel, onTouchStart, onTouchEnd,
 } = handsfree
+
+// 硬件键翻页（默认关；goPage 用闭包延迟求值避免 TDZ）
+const hardwareKeys = useReaderHardwareKeys({
+  enabled: computed(() => prefs.value.hardwareKeysOn),
+  keys: computed(() => prefs.value.hardwareKeys),
+  mode: computed(() => prefs.value.mode),
+  goPage: (delta) => goPage(delta),
+})
+const hardwareKeysActive = hardwareKeys.active
+
 // ---- 书内搜索（P0-②：注入式，命中跳页 + 段落高亮，纯函数无 IO） ----
 const searchOpen = ref(false)
 const searchQuery = ref('')
@@ -1189,6 +1237,14 @@ onBeforeUnmount(() => {
 }
 .ird-ruler-overlay { z-index: 3; }
 
+.ird-turn-config {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xxs, 6px);
+  flex-wrap: wrap;
+  margin-top: var(--hf-s-xxs, 6px);
+}
+
 .ird-eye-config {
   display: flex;
   align-items: center;
@@ -1375,7 +1431,8 @@ onBeforeUnmount(() => {
 
 /* ---- 仿真翻页动画（方向感知 slide + 轻微翻卷） ---- */
 .ird-page {
-  animation-duration: calc(var(--hf-motion-xl) + 20ms);
+  /* 默认沿用现状动效；设置区通过 --ird-turn-duration 覆盖 */
+  animation-duration: var(--ird-turn-duration, calc(var(--hf-motion-xl) + 20ms));
   animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   animation-fill-mode: both;
 }
@@ -1386,6 +1443,40 @@ onBeforeUnmount(() => {
 
 .ird-page.ird-turn-prev {
   animation-name: ird-turn-prev;
+}
+
+/* 淡入档：位移归零，只保留透明度 */
+.ird-surface.ird-effect-fade .ird-page.ird-turn-next,
+.ird-surface.ird-effect-fade .ird-page.ird-turn-prev {
+  animation-name: ird-fade-in;
+}
+
+/* 仿真档：加大纵深与位移，配合纸页阴影更像翻书 */
+.ird-surface.ird-effect-curl .ird-page.ird-turn-next {
+  animation-name: ird-curl-next;
+}
+.ird-surface.ird-effect-curl .ird-page.ird-turn-prev {
+  animation-name: ird-curl-prev;
+}
+
+/* 无动画档：直接关掉，等价于 prefers-reduced-motion */
+.ird-turn-noanim .ird-page {
+  animation: none;
+}
+
+@keyframes ird-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ird-curl-next {
+  from { opacity: 0; transform: perspective(900px) translateX(42px) rotateY(-14deg); }
+  to { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0); }
+}
+
+@keyframes ird-curl-prev {
+  from { opacity: 0; transform: perspective(900px) translateX(-42px) rotateY(14deg); }
+  to { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0); }
 }
 
 @keyframes ird-turn-next {

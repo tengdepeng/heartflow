@@ -102,6 +102,15 @@ export type { SearchOptions, SearchHit, TextSegment } from './book-search'
 export { wildcardMatch, filterBooksByQuery } from './book-filter'
 export type { IShelfSearchable } from './book-filter'
 
+// ---- 翻页增强（效果档位 / 动画速度 / 音量键位，默认零行为变化） ----
+export {
+  TURN_EFFECTS, TURN_SPEEDS, normalizeTurnEffect, normalizeTurnSpeed,
+  turnEffectVars, turnAnimationDisabled, DEFAULT_HARDWARE_KEYS,
+  normalizeHardwareKeys, hardwareKeyBindings,
+} from './reader-page-turn'
+export type { TTurnEffect, TTurnSpeed, THardwareKeyAction, IHardwareKeyMap } from './reader-page-turn'
+export { useReaderHardwareKeys } from './use-reader-hardware-keys'
+
 // ---- 简繁显示转换（P1-①：auto/繁/简 三态，只作用于显示层、可逆） ----
 export { convertForDisplay, normalizeZhVariant } from './zh-convert'
 export type { ZhVariant } from './zh-convert'

@@ -17,6 +17,12 @@ import {
   clampBlueLight, normalizeRulerStyle, normalizeEyeRest,
   type RulerStyle, type EyeRestMinutes,
 } from './reader-eye-care'
+import {
+  normalizeTurnEffect, normalizeTurnSpeed, normalizeHardwareKeys,
+  type TTurnEffect, type TTurnSpeed, type IHardwareKeyMap,
+} from './reader-page-turn'
+
+export type { TTurnEffect, TTurnSpeed, IHardwareKeyMap }
 
 export type { ZhVariant }
 
@@ -231,6 +237,14 @@ export interface ReaderPrefs {
   eyeRestMinutes: EyeRestMinutes
   /** 纸张翻页仿真，默认关 */
   paperTurn: boolean
+  /** 翻页效果档位：仿真/滑动/淡入/无（默认 slide = 现状） */
+  turnEffect: TTurnEffect
+  /** 翻页动画时长档位 ms，0 = 系统默认（默认 220 = 现状） */
+  turnSpeed: TTurnSpeed
+  /** 硬件键位（音量上/下）映射，仅 hardwareKeys 开启时生效 */
+  hardwareKeys: IHardwareKeyMap
+  /** 音量键翻页开关，默认关（需 Tauri global-shortcut，无插件环境 fail-soft） */
+  hardwareKeysOn: boolean
 }
 
 export const FONT_SIZE_MIN = 14
@@ -258,6 +272,10 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   rulerStyle: 0,
   eyeRestMinutes: 0,
   paperTurn: false,
+  turnEffect: 'slide',
+  turnSpeed: 220,
+  hardwareKeys: { volumeUp: 'prev', volumeDown: 'next' },
+  hardwareKeysOn: false,
 }
 
 export function clampFontSize(v: number): number {
@@ -410,6 +428,10 @@ function normalize(raw: Partial<ReaderPrefs> | null | undefined): ReaderPrefs {
     rulerStyle: normalizeRulerStyle(raw.rulerStyle),
     eyeRestMinutes: normalizeEyeRest(raw.eyeRestMinutes),
     paperTurn: raw.paperTurn === true,
+    turnEffect: normalizeTurnEffect(raw.turnEffect),
+    turnSpeed: normalizeTurnSpeed(raw.turnSpeed),
+    hardwareKeys: normalizeHardwareKeys(raw.hardwareKeys),
+    hardwareKeysOn: raw.hardwareKeysOn === true,
   }
 }
 

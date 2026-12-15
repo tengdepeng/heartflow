@@ -378,3 +378,52 @@ describe('欧路① 工具条可勾选（toolbarItems）', () => {
     expect(prefs.value.toolbarItems.progress).toBe(true)
   })
 })
+
+describe('翻页增强偏好（turnEffect / turnSpeed / hardwareKeys）', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    vi.clearAllMocks()
+    for (const k of Object.keys(store)) delete store[k]
+    mockGetKV.mockImplementation((key: string, fallback: unknown) =>
+      key in store ? store[key] : fallback,
+    )
+  })
+
+  it('默认零行为变化：slide / 220ms / 音量键关', async () => {
+    const m = await loadEngine()
+    expect(m.DEFAULT_READER_PREFS.turnEffect).toBe('slide')
+    expect(m.DEFAULT_READER_PREFS.turnSpeed).toBe(220)
+    expect(m.DEFAULT_READER_PREFS.hardwareKeysOn).toBe(false)
+    expect(m.DEFAULT_READER_PREFS.hardwareKeys).toEqual({ volumeUp: 'prev', volumeDown: 'next' })
+  })
+
+  it('normalize 保留合法翻页字段', async () => {
+    store['hf:reading:reader_prefs'] = {
+      turnEffect: 'curl',
+      turnSpeed: 520,
+      hardwareKeysOn: true,
+      hardwareKeys: { volumeUp: 'next', volumeDown: 'none' },
+    }
+    const m = await loadEngine()
+    const { prefs } = m.useImmersiveReader()
+    expect(prefs.value.turnEffect).toBe('curl')
+    expect(prefs.value.turnSpeed).toBe(520)
+    expect(prefs.value.hardwareKeysOn).toBe(true)
+    expect(prefs.value.hardwareKeys).toEqual({ volumeUp: 'next', volumeDown: 'none' })
+  })
+
+  it('normalize 非法翻页字段回落默认，老存储缺项也补默认', async () => {
+    store['hf:reading:reader_prefs'] = {
+      turnEffect: 'bogus',
+      turnSpeed: 999,
+      hardwareKeysOn: 'yes',
+      hardwareKeys: { volumeUp: 'bogus' },
+    }
+    const m = await loadEngine()
+    const { prefs } = m.useImmersiveReader()
+    expect(prefs.value.turnEffect).toBe('slide')
+    expect(prefs.value.turnSpeed).toBe(220)
+    expect(prefs.value.hardwareKeysOn).toBe(false)
+    expect(prefs.value.hardwareKeys).toEqual({ volumeUp: 'prev', volumeDown: 'next' })
+  })
+})
