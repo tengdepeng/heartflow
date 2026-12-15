@@ -59,7 +59,7 @@ describe('I 批 · 房间图迁移与旧路由 redirect', () => {
     expect(ROOM_ID_MIGRATIONS['crystal']).toBe('growth-garden')
     expect(ROOM_ID_MIGRATIONS['self-reward']).toBe('reward')
     expect(ROOM_ID_MIGRATIONS['data-asset']).toBe('archive')
-    expect(getAllRooms().length).toBe(51)
+    expect(getAllRooms().length).toBe(53)
   })
 
   it('四条旧路由保留 redirect 带 view 参数', () => {

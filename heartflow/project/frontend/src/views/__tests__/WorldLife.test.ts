@@ -7,10 +7,9 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
-// 模拟 useRoomNavigation 避免路由依赖
-vi.mock('../../composables/useRoomNavigation', () => ({
-  useRoomNavigation: () => ({ enterRoom: vi.fn() }),
-}))
+// useRoomNavigation 不再 mock：它在 setup 期被 RoomLayout 用到 previousOnMainPath /
+// adjacentRooms / currentRoomId 等多个字段，逐字枚举 mock 只会不断漏。
+// 全局 setup.ts 已给 vue-router 提供默认桩，真实 composable 在测试环境可直接跑。
 
 function generation(overrides: Record<string, any> = {}) {
   return {

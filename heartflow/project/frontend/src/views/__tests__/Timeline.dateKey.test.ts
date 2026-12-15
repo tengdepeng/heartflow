@@ -40,7 +40,7 @@ vi.mock('../../engine/storage', () => ({
   trackStorage: () => {},
   storage: {
     getSessions: () => [],
-    getKV: () => '[]',
+    getKV: () => [],
     setKV: vi.fn(),
   },
   storageVersion: mockStorageVersion,

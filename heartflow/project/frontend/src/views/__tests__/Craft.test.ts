@@ -116,25 +116,33 @@ vi.mock('../../stores/config', () => ({
   }),
 }))
 
-// 3. Mock useRoomNavigation
+// 3. Mock useRoomNavigation：只替换 enterRoom，其余字段沿用真实现
+//    （RoomLayout 在 setup 期要读 currentRoomId 等 computed，手写桩会漏字段）
 const mockEnterRoom = vi.fn()
-vi.mock('../../composables/useRoomNavigation', () => ({
-  useRoomNavigation: () => ({
-    enterRoom: mockEnterRoom,
-  }),
-}))
+vi.mock('../../composables/useRoomNavigation', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../composables/useRoomNavigation')>()
+  return {
+    ...actual,
+    useRoomNavigation: () => ({ ...actual.useRoomNavigation(), enterRoom: mockEnterRoom }),
+  }
+})
 
 // 4. Mock getRoom
-vi.mock('../../engine/room-graph', () => ({
-  // loadAllRoomConfigs 消费全量列表；本测试只需 getRoom，返回空列表
-  getAllRooms: () => [],
-  getRoom: vi.fn(() => ({
-    id: 'craft',
-    name: '匠庐',
-    icon: '🔧',
-    description: '工作成果与作品集',
-  })),
-}))
+vi.mock('../../engine/room-graph', async (importOriginal) => {
+  // getAllRooms 收紧为空列表；其余导出（getRoomByPath 等）沿用真实现，
+  // 否则 useRoomNavigation / 面包屑一类消费方会报「缺导出」整片挂掉。
+  const actual = await importOriginal<typeof import('../../engine/room-graph')>()
+  return {
+    ...actual,
+    getAllRooms: () => [],
+    getRoom: vi.fn(() => ({
+      id: 'craft',
+      name: '匠庐',
+      icon: '🔧',
+      description: '工作成果与作品集',
+    })),
+  }
+})
 
 // 5. Mock storage（CraftMaterialsPanel 直引 @/engine/storage，补隔离返回空材料库，INCR-209）
 vi.mock('../../engine/storage', () => ({

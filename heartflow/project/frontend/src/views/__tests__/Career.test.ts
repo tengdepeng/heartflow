@@ -21,29 +21,29 @@ vi.mock('../../engine/storage', () => ({
 // ============================================================
 // 模拟 room-graph
 // ============================================================
-vi.mock('../../engine/room-graph', () => ({
-  // loadAllRoomConfigs 经 room-manager 消费全量列表；本测试只关心 getRoom 的业脉节点，
-  // 返回空列表即可（后续如用到其它导出再按最小语义补，避免级联缺导出）。
-  getAllRooms: () => [],
-  getRoom: (id: string) => {
-    if (id === 'career') {
-      return {
-        id: 'career',
-        path: '/career',
-        name: '业脉',
-        icon: '🌐',
-        color: '#8a9a7a',
-        group: 'world',
-        description: '工作关系网络',
-        adjacentTo: ['worklog', 'scar', 'reward', 'craft', 'goals', 'roots', 'home-space'],
-        isMainPath: false,
-        mainPathOrder: -1,
-        branchFrom: 'worklog',
-      }
-    }
-    return undefined
-  },
-}))
+// 只钉住 getRoom 的业脉节点，其余导出（getRoomByPath / adjacent 等）沿用真实现，
+// 避免 useRoomNavigation、面包屑等消费方因缺导出整片挂掉。
+const careerRoom = {
+  id: 'career',
+  path: '/career',
+  name: '业脉',
+  icon: '🌐',
+  color: '#8a9a7a',
+  group: 'world',
+  description: '工作关系网络',
+  adjacentTo: ['worklog', 'scar', 'reward', 'craft', 'goals', 'roots', 'home-space'],
+  isMainPath: false,
+  mainPathOrder: -1,
+  branchFrom: 'worklog',
+}
+vi.mock('../../engine/room-graph', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../engine/room-graph')>()
+  return {
+    ...actual,
+    getAllRooms: () => [],
+    getRoom: (id: string) => (id === 'career' ? { ...careerRoom } : undefined),
+  }
+})
 
 // ============================================================
 // 模拟 vue-router
@@ -54,13 +54,17 @@ vi.mock('vue-router', () => ({
 }))
 
 // ============================================================
-// 模拟 useRoomNavigation
+// 模拟 useRoomNavigation：只替换 enterRoom，其余字段沿用真实现
+// （RoomLayout 在 setup 期读 currentRoomId / previousOnMainPath 等多个 computed，
+//  手写桩会随产品演进不断漏字段；vue-router 已由 setup.ts 提供默认桩）
 // ============================================================
-vi.mock('../../composables/useRoomNavigation', () => ({
-  useRoomNavigation: () => ({
-    enterRoom: vi.fn(),
-  }),
-}))
+vi.mock('../../composables/useRoomNavigation', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../composables/useRoomNavigation')>()
+  return {
+    ...actual,
+    useRoomNavigation: () => ({ ...actual.useRoomNavigation(), enterRoom: vi.fn() }),
+  }
+})
 
 // ============================================================
 // 挂载辅助

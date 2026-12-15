@@ -4,6 +4,7 @@ const dataPort = vi.hoisted(() => ({
   downloadJSON: vi.fn(),
   downloadMarkdown: vi.fn(),
   downloadData: vi.fn(),
+  downloadBytes: vi.fn(),
   exportAllJSON: vi.fn(() => '{"sessions":[]}'),
   exportTimelineMarkdown: vi.fn(() => '# 时间线'),
   exportData: vi.fn(() => ({ sessions: [] })),
@@ -40,6 +41,10 @@ describe('useDataPort', () => {
 
   it('将 downloadData 原样转发', () => {
     expect(useDataPort().downloadData).toBe(dataPort.downloadData)
+  })
+
+  it('将 downloadBytes 原样转发', () => {
+    expect(useDataPort().downloadBytes).toBe(dataPort.downloadBytes)
   })
 
   it('exportAllJSON 转发并返回结果', () => {

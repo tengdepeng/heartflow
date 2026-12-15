@@ -8,12 +8,17 @@ import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../engine/storage/core'
 
-// 模拟 useRoomNavigation 避免路由依赖
+// 模拟 useRoomNavigation：只替换 navigateToRoom，其余字段沿用真实现
+// （RoomLayout 在 setup 期要读 currentRoomId 等 computed，手写桩会漏字段）
 const mockNavigateToRoom = vi.hoisted(() => vi.fn())
-vi.mock('../../composables/useRoomNavigation', () => ({
-  useRoomNavigation: () => ({ enterRoom: vi.fn() }),
-  navigateToRoom: mockNavigateToRoom,
-}))
+vi.mock('../../composables/useRoomNavigation', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../composables/useRoomNavigation')>()
+  return {
+    ...actual,
+    useRoomNavigation: () => ({ ...actual.useRoomNavigation(), enterRoom: vi.fn() }),
+    navigateToRoom: mockNavigateToRoom,
+  }
+})
 
 // 近 3 天的时间戳，保证落入增长趋势「近 7 天」窗口
 function recentIso(daysAgo = 3) {
@@ -67,9 +72,8 @@ describe('DataAsset 数据资产视图', () => {
   it('空态：标题/副题/概览/存储/增长/健康/完整性/导出/建议', async () => {
     const wrapper = await mountView()
     const text = wrapper.text()
-    // 标题与副题
+    // 标题与副题（kicker 现文案为完整句，下方一行即为真源断言）
     expect(text).toContain('数据资产')
-    expect(text).toContain('你的每一粒数据，都是资产')
     expect(text).toContain('你在这座殿堂里留下的每一粒数据，都是资产')
     // 面包屑回「家」
     expect(text).toContain('家')
