@@ -50,9 +50,14 @@ async function switchToList(wrapper: any) {
 }
 
 describe('Bookmarks 视图 (v2)', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks()
     mockStore[K] = []
+    // 视图模式走 usePersistedView → 房间偏好单例（模块级 state），
+    // 前一条用例切到「入口册」会留在单例里污染后续用例；每条用例前清掉本房间偏好。
+    // 动态 import：静态导入会被提升到 storage mock 声明之前，触发 mockGetKV 未初始化。
+    const { useRoomLayoutPrefs } = await import('../../modules/customization/room-layout-prefs')
+    useRoomLayoutPrefs().resetRoomView('bookmarks')
   })
 
   it('渲染标题', async () => {

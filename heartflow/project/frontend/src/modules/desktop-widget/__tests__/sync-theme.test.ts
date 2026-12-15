@@ -1,7 +1,8 @@
 // 全局主题（L1）变更必须即时重推小组件快照：证明 watch 真的接上了 style/config store
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { nextTick } from 'vue'
 import { flushPromises } from '@vue/test-utils'
+import { createPinia, setActivePinia } from 'pinia'
 
 const state = vi.hoisted(() => ({
   style: null as any,
@@ -42,9 +43,19 @@ vi.mock('../snapshot', () => ({
     build: (input: any) => ({ ...input }), seasonOf: () => '', quoteOfDay: () => ({}),
   },
 }))
-vi.mock('@/engine/storage', () => ({
-  storage: { getKV: (key: string, d: unknown) => { void key; return d }, setKV: () => {} },
-}))
+vi.mock('@/engine/storage', async (importOriginal) => {
+  // 只改写 getKV/setKV；其余存储 API（getAdvisorMessages 等）沿用真实现，
+  // 否则 useAdvisor store 初始化时会在 storage.getAdvisorMessages 上直接抛错。
+  const actual = await importOriginal<any>()
+  return {
+    ...actual,
+    storage: {
+      ...actual.storage,
+      getKV: (key: string, d: unknown) => { void key; return d },
+      setKV: () => {},
+    },
+  }
+})
 vi.mock('@tauri-apps/api/core', () => ({ invoke: async () => undefined }))
 vi.mock('../index', () => ({
   useDesktopWidget: () => ({
@@ -53,6 +64,11 @@ vi.mock('../index', () => ({
 }))
 
 describe('小组件快照 · L1 全局主题联动', () => {
+  // startWidgetSnapshotSync 现在会经 useAdvisor() 取幕僚快照，需要 active pinia；
+  // 不装 pinia 会在 useStore 处直接抛 "no active Pinia"。
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
   it('环境编辑器改主色后立即重推快照，且 theme.accent 跟着变', async () => {
     const root = document.documentElement
     const prev = root.style.getPropertyValue('--accent')

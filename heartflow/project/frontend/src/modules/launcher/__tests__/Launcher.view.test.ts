@@ -100,6 +100,10 @@ describe('Launcher.vue 主组件', () => {
     expect(listBtn).toBeTruthy()
     await listBtn.trigger('click')
     await flushPromises()
-    expect(mockSetKV).toHaveBeenCalledWith('launcher:view', 'list')
+    // 视图模式已统一走「房间布局偏好层」（usePersistedView），
+    // 旧的裸键 launcher:view 只作首次读取的 fallback，不再写入。
+    const prefsCall = mockSetKV.mock.calls.find(([k]) => k === 'hf:room-layout:prefs')
+    expect(prefsCall).toBeTruthy()
+    expect(prefsCall![1].roomViews.launcher).toBe('list')
   })
 })
