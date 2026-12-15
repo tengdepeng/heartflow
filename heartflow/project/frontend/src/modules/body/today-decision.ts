@@ -339,14 +339,19 @@ function sleepRecordsFromEvents(events: ReadonlyArray<HealthEvent>): SleepRecord
   return out
 }
 
-/**
- * 组装层：从只读时间轴事件重建各引擎输入，再交给纯函数核心。
- * 运动强度 / 心率区间缺失时不判断负荷（不臆测）。
- */
-export function decideFromTimeline(
+/** 组装结果：既给决策核心，也给展示层复用，避免两处重复算分量。 */
+export interface TodayDecisionAssembly {
+  decision: TodayDecision
+  recovery: RecoveryResult
+  sleepDebt: SleepDebtResult
+  loadStatus: TrainingStatusResult | null
+}
+
+/** 从时间轴重建各引擎输入；运动强度 / 心率区间缺失时不判断负荷（不臆测）。 */
+export function assembleTodayDecision(
   events: ReadonlyArray<HealthEvent>,
   options: DecideOptions = {},
-): TodayDecision {
+): TodayDecisionAssembly {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(options.refDate ?? '')
     ? (options.refDate as string)
     : getLocalDateKey()
@@ -381,11 +386,20 @@ export function decideFromTimeline(
       ? detectHealthAnomalies(metrics, sleepRecords)
       : null
 
-  return buildTodayDecision({
-    date,
+  return {
+    decision: buildTodayDecision({ date, recovery, sleepDebt, loadStatus, anomalyReport }),
     recovery,
     sleepDebt,
     loadStatus,
-    anomalyReport,
-  })
+  }
+}
+
+/**
+ * 组装层：从只读时间轴事件重建各引擎输入，再交给纯函数核心。
+ */
+export function decideFromTimeline(
+  events: ReadonlyArray<HealthEvent>,
+  options: DecideOptions = {},
+): TodayDecision {
+  return assembleTodayDecision(events, options).decision
 }

@@ -38,7 +38,13 @@ export type {
   TodayDecision,
   TodayDecisionInput,
   DecideOptions,
+  TodayDecisionAssembly,
 } from './today-decision'
+export { assembleTodayDecision } from './today-decision'
+
+// ---- 今日决策台展示聚合 ----
+export { buildTodayDashboard } from './today-dashboard'
+export type { TodayDashboardData, DialValue } from './today-dashboard'
 
 // ---- 行动打卡与复盘（#116） ----
 export {
