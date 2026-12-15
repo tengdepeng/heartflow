@@ -213,6 +213,7 @@ import { getRoom } from '../engine/room-graph'
 import { getRoomActivityCard } from '../engine/dashboard'
 import { notes } from '../engine/storage/notes-state'
 import { showToast } from '../modules/toast'
+import { getLocalDateKey } from '../utils/time'
 import { useNoteEditor } from '../modules/note/useNoteEditor'
 
 const router = useRouter()
@@ -452,7 +453,7 @@ function timeAgo(iso: string): string {
   const days = Math.floor(hrs / 24)
   if (days < 2) return '昨天'
   if (days < 7) return `${days}天前`
-  return new Date(iso).toISOString().slice(0, 10)
+  return getLocalDateKey(new Date(iso))
 }
 
 // ============================================================

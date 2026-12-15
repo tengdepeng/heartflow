@@ -10,6 +10,7 @@
 // ============================================================
 
 import type { KnowledgeCategory, KnowledgeNode } from './types'
+import { getLocalDateKey } from '../../utils/time'
 
 // ------------------------------------------------------------
 // 类型
@@ -188,7 +189,7 @@ export function buildKnowledgeTimelineView(nodes: readonly KnowledgeNode[]): Kno
   return nodes
     .map((node) => ({
       node: toKnowledgeRow(node),
-      date: node.createdAt.slice(0, 10),
+      date: getLocalDateKey(new Date(node.createdAt)),
     }))
     .sort((a, b) => b.date.localeCompare(a.date))
 }

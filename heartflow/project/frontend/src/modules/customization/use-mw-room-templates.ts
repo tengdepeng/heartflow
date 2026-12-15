@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import { storage } from '../../engine/storage'
 import { notes, persistNotesState } from '../../engine/storage/notes-state'
 import { syncLinksForNote } from '../study/note-links'
+import { getLocalDateKey } from '../../utils/time'
 import type { Note } from '../../types'
 import {
   getAllRoomTemplates,
@@ -67,7 +68,7 @@ function tplNoteId(roomId: string, title: string): string {
  *  注：{room} 已在 room-template 引擎层替换过，不再处理 */
 function resolveSkeletonPlaceholders(skeleton: string): string {
   const now = new Date()
-  const dateStr = now.toISOString().slice(0, 10) // YYYY-MM-DD
+  const dateStr = getLocalDateKey(now) // YYYY-MM-DD（本地日历日）
   const year = String(now.getFullYear())
   const month = now.getMonth() + 1
   const quarter = `Q${Math.ceil(month / 3)}`
