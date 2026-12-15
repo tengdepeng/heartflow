@@ -121,7 +121,15 @@ const knowledgeRings = ref<KnowledgeRing[]>(loadRings())
 
 function loadStickyState(): StickyNote[] {
   try {
-    return storage.getKV(STICKY_KV_KEY, [])
+    const raw = storage.getKV<StickyNote[] | string>(STICKY_KV_KEY, [])
+    // 存量兼容 + 硬防御：早期版本有把便签写成 JSON 字符串的路径，
+    // KV 也可能被导入/手工改动成非数组。这里兜住，避免 syncStickyWithNotes 里
+    // stickyNotes.value.filter 抛错把整个房间的 setup 打断。
+    if (typeof raw === 'string') {
+      const parsed = raw ? JSON.parse(raw) : []
+      return Array.isArray(parsed) ? parsed : []
+    }
+    return Array.isArray(raw) ? raw : []
   } catch {
     return []
   }

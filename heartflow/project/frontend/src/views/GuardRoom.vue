@@ -20,8 +20,10 @@
       <div class="atmos-warm-glow"></div>
     </div>
 
-    <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题） -->
-    <RoomLayout v-else
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题）
+         注意：这里必须是 v-if，不能写成 v-else —— 否则它会与上面的 guard-atmos 互斥，
+         导致默认（未进内嵌视图）时顶层「守护室」标题与全部面板都不渲染，只剩三个导航按钮。 -->
+    <RoomLayout v-if="!activeEmbedded"
       title="守护室"
       subtitle="你的安全与隐私控制中心"
       data-enter

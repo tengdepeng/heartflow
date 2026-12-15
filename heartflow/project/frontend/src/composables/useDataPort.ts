@@ -6,6 +6,7 @@ import {
   downloadJSON,
   downloadMarkdown,
   downloadData,
+  downloadBytes,
   exportAllJSON,
   exportTimelineMarkdown,
   exportData,
@@ -21,6 +22,7 @@ export function useDataPort() {
     downloadJSON,
     downloadMarkdown,
     downloadData,
+    downloadBytes,
     importJSON,
     importData,
   }
