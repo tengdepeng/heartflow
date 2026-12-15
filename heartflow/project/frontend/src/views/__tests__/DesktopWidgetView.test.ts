@@ -73,14 +73,16 @@ describe('DesktopWidgetView · 系统桌面小窗', () => {
     expect(w.find('.dw-hud').exists()).toBe(false)
   })
 
-  it('常驻状态条开启：渲染三行（专注/心锚/情绪）', async () => {
+  it('常驻状态条开启：渲染三行基础 + 今日态第四行（无数据走 ◇ 空态）', async () => {
     const w = await prepare({ 'ui:persistent-hud-on': true })
     expect(w.find('.dw-hud').exists()).toBe(true)
     const lines = w.findAll('.dw-hud-line')
-    expect(lines.length).toBe(3)
+    expect(lines.length).toBe(4)
     expect(lines[0].text()).toContain('等待开始') // 无 timer → 兜底 status
     expect(lines[1].text()).toContain('心锚')      // 无心锚 → 静态兜底
     expect(lines[2].text()).toContain('心情')      // 0 条 → 静态兜底
+    expect(lines[3].text()).toContain('◇ 今日：')  // 无身体数据 → unknown 决策
+    expect(lines[3].classes()).toContain('dw-hud-verdict')
   })
 
   it('幕僚球只由独立窗渲染，widget 窗不再重复显示第二颗球', async () => {

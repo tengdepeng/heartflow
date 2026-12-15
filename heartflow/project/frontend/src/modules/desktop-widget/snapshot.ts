@@ -93,7 +93,9 @@ export function composeHud(input: {
   timer: { status: string; clock: string; running: boolean }
   anchors: SystemWidgetAnchor[]
   emotion: { todayCount: number; lastMood: string }
-}): { focus: string; anchor: string; emotion: string } {
+  /** 今日决策结论；缺省时不下发 verdict 字段，原生维持三行旧行为 */
+  verdict?: string
+}): { focus: string; anchor: string; emotion: string; verdict?: string } {
   const focus = input.timer.running
     ? `⏳ 专注 ${input.timer.clock}`
     : (input.timer.status || '🔒 等待开始')
@@ -103,7 +105,8 @@ export function composeHud(input: {
   const count = Math.max(0, Math.floor(input.emotion.todayCount || 0))
   const mood = input.emotion.lastMood?.trim()
   const emotion = mood ? `😊 ${mood} · 今日 ${count} 条` : `😊 今日 ${count} 条心情`
-  return { focus, anchor, emotion }
+  const verdict = input.verdict?.trim()
+  return { focus, anchor, emotion, ...(verdict ? { verdict } : {}) }
 }
 
 /** 组合系统小组件快照（quote/season 内部取，心锚与专注状态由调用侧注入） */

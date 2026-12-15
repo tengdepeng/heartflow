@@ -24,6 +24,9 @@ import type { AdvisorProfile } from '../../types/advisor'
 import { companionCarrierOf, companionMoodOf, companionSignature, projectCompanionForFloat } from './companion'
 import { invoke } from '@tauri-apps/api/core'
 import { startWidgetActionSync, type WidgetActionHandler } from './actions'
+import { readHealthTimeline } from '../body/health-timeline'
+import { decideFromTimeline } from '../body/today-decision'
+import { verdictForHud } from '../body/today-dashboard'
 
 /** 便签存储键（与 WidgetBox 原实现同键，迁移不改数据结构） */
 export const WIDGET_NOTE_KEY = 'hf:touchpoints:newnote'
@@ -64,7 +67,12 @@ export function pushWidgetSnapshotNow(throttled = false): void {
   // 常驻状态条：默认关时不下发 hud 字段，原生/桌面维持旧行为（零行为变化）
   const hudOn = useAppearance().persistentHudOn.value
   const hud = hudOn
-    ? composeHud({ timer: timerPayload, anchors: anchorPayload, emotion: emotionPayload })
+    ? composeHud({
+        timer: timerPayload,
+        anchors: anchorPayload,
+        emotion: emotionPayload,
+        verdict: verdictForHud(decideFromTimeline(readHealthTimeline())),
+      })
     : undefined
 
   pushSystemWidgetSnapshot(

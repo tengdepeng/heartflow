@@ -18,6 +18,7 @@
       <span class="dw-hud-line" data-tauri-drag-region>{{ hud.focus }}</span>
       <span class="dw-hud-line" data-tauri-drag-region>{{ hud.anchor }}</span>
       <span class="dw-hud-line" data-tauri-drag-region>{{ hud.emotion }}</span>
+      <span v-if="hud.verdict" class="dw-hud-line dw-hud-verdict" data-tauri-drag-region>{{ hud.verdict }}</span>
     </div>
 
     <!-- 添加面板：七类与首页画布同源（WidgetCard 唯一实现） -->
@@ -64,6 +65,9 @@ import { useTimerStore } from '../stores'
 import WidgetCard from '../components/WidgetCard.vue'
 import WidgetThemeControls from '../components/WidgetThemeControls.vue'
 import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
+import { readHealthTimeline } from '../modules/body/health-timeline'
+import { decideFromTimeline } from '../modules/body/today-decision'
+import { verdictForHud } from '../modules/body/today-dashboard'
 
 const manager = useWidgetManager()
 const { dismissWindow } = useDesktopWidget()
@@ -91,6 +95,7 @@ const hud = computed(() => {
     timer: { status, clock, running: timer.isRunning },
     anchors: anchors.map(a => ({ title: a.title, daysLeft: a.daysLeft })),
     emotion,
+    verdict: verdictForHud(decideFromTimeline(readHealthTimeline())),
   })
 })
 
@@ -198,6 +203,13 @@ onUnmounted(() => {
   text-overflow: ellipsis;
 }
 .dw-hud-line:first-child { color: var(--accent, #d8a866); font-weight: var(--hf-fw-semibold); }
+/* 第四行「今日态」：弱化一档，作为结论补充而非主要状态 */
+.dw-hud-verdict {
+  padding-top: var(--hf-s-xxs);
+  border-top: 1px solid rgba(150, 170, 210, .12);
+  color: var(--accent, #d8a866);
+  opacity: .82;
+}
 
 .dw-add {
   display: flex; align-items: center; gap: var(--hf-s-xs); flex-wrap: wrap;

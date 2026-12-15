@@ -1,6 +1,6 @@
 // ============================================================
 // 常驻状态条 HUD（超级自定义 · 默认关）
-// 覆盖：composeHud 三行文案口径（专注/心锚/情绪）+ 空值兜底 + 快照透传
+// 覆盖：composeHud 三行文案口径（专注/心锚/情绪）+ 空值兜底 + 快照透传 + 今日态第四行可选下发
 // ============================================================
 
 import { describe, it, expect } from 'vitest'
@@ -53,6 +53,41 @@ describe('composeHud 常驻状态条三行', () => {
 
   it('build 透传 hud 三行供原生读取', () => {
     const hud = { focus: '⏳ 专注 10:00', anchor: '✦ 冥想', emotion: '😊 今日 1 条心情' }
+    const snap = composeWidgetSnapshot.build({
+      anchors: [],
+      timer: { status: 'x', clock: '10:00', progress: 0, running: true },
+      hud,
+    })
+    expect(snap.hud).toEqual(hud)
+  })
+
+  it('缺省 verdict 时不下发第四行，老包体保持三行行为', () => {
+    const hud = composeHud({
+      timer: { status: '🔒 等待开始', clock: '00:00', running: false },
+      anchors: [],
+      emotion: { todayCount: 0, lastMood: '' },
+    })
+    expect(hud).not.toHaveProperty('verdict')
+  })
+
+  it('有 verdict 时第四行透传，空白 verdict 视为未提供', () => {
+    const base = {
+      timer: { status: '🔒 等待开始', clock: '00:00', running: false },
+      anchors: [],
+      emotion: { todayCount: 0, lastMood: '' },
+    }
+    expect(composeHud({ ...base, verdict: '○ 今日：按平常节奏就好' }).verdict)
+      .toBe('○ 今日：按平常节奏就好')
+    expect(composeHud({ ...base, verdict: '   ' })).not.toHaveProperty('verdict')
+  })
+
+  it('build 透传带 verdict 的 hud 给原生快照', () => {
+    const hud = {
+      focus: '⏳ 专注 10:00',
+      anchor: '✦ 冥想',
+      emotion: '😊 今日 1 条心情',
+      verdict: '◐ 今日：今天更适合收一收',
+    }
     const snap = composeWidgetSnapshot.build({
       anchors: [],
       timer: { status: 'x', clock: '10:00', progress: 0, running: true },

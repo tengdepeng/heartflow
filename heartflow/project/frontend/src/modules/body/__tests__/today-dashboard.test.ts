@@ -4,7 +4,7 @@
 // ============================================================
 
 import { describe, expect, it } from 'vitest'
-import { buildTodayDashboard } from '../today-dashboard'
+import { buildTodayDashboard, verdictForHud } from '../today-dashboard'
 import type { TodayDecision } from '../today-decision'
 import type { RecoveryLevel } from '../recovery-score'
 import type { SleepDebtResult } from '../sleep-analysis'
@@ -127,5 +127,25 @@ describe('今日决策台 · 结论透传', () => {
     expect(out.recovery.percent).toBeNull()
     expect(out.load.percent).toBeNull()
     expect(out.sleep.percent).toBeNull()
+  })
+})
+
+describe('今日决策台 · HUD 第四行文案', () => {
+  it('四态各有标识，且带今日态前缀', () => {
+    const cases: Array<[TodayDecision['verdict'], string]> = [
+      ['unknown', '◇'],
+      ['rest', '◐'],
+      ['steady', '○'],
+      ['push', '●'],
+    ]
+    for (const [verdict, mark] of cases) {
+      expect(verdictForHud(decision({ verdict, headline: '按平常节奏就好' })))
+        .toBe(`${mark} 今日：按平常节奏就好`)
+    }
+  })
+
+  it('HUD 专用文案去掉正文里的多余空白', () => {
+    expect(verdictForHud(decision({ verdict: 'rest', headline: '  今天更适合收一收  ' })))
+      .toBe('◐ 今日：今天更适合收一收')
   })
 })

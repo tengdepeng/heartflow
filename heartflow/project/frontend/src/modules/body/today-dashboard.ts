@@ -112,6 +112,17 @@ export function buildTodayDashboard(
   }
 }
 
+/** HUD 单行结论：给桌面小组件/状态条用，长度受控、带中性前缀。 */
+export function verdictForHud(decision: TodayDecision): string {
+  const mark: Record<TodayDecision['verdict'], string> = {
+    unknown: '◇',
+    rest: '◐',
+    steady: '○',
+    push: '●',
+  }
+  return `${mark[decision.verdict]} 今日：${decision.headline.trim()}`
+}
+
 function formatMinutes(minutes: number): string {
   const h = Math.floor(minutes / 60)
   const m = Math.round(minutes % 60)

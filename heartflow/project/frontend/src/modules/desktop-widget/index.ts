@@ -164,7 +164,8 @@ export interface SystemWidgetSnapshot {
    * 桌面 widget 窗与 Android 悬浮球共用同一份文案：专注 / 心锚 / 情绪。
    * 原生 absence 时维持旧版单行 timer.status，零兼容负担。
    */
-  hud?: { focus: string; anchor: string; emotion: string }
+  /** verdict 为可选第四行；老包体只读前三行，忽略该字段 */
+  hud?: { focus: string; anchor: string; emotion: string; verdict?: string }
   updatedAt: number
 }
 
