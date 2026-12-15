@@ -8,6 +8,16 @@
       <span class="bsf-count">{{ books.length }} 本</span>
     </div>
 
+    <!-- 继续阅读：从在读/有续读位置的书中取最近一本，一键回到上次位置 -->
+    <div v-if="continueBook" class="bsf-continue" data-test="continue-reading">
+      <div class="bsf-continue-main">
+        <span class="bsf-continue-label">继续阅读</span>
+        <span class="bsf-continue-title">{{ continueBook.title }}</span>
+        <span class="bsf-continue-progress">{{ continuePercent }}%</span>
+      </div>
+      <button type="button" class="bsf-btn" data-test="continue-reading-go" @click="openReading(continueBook)">接着读</button>
+    </div>
+
     <!-- 年度目标 -->
     <div class="bsf-goal">
       <div class="bsf-goal-row">
@@ -41,8 +51,58 @@
     </form>
 
     <!-- 导入电子书（本地解析 .txt/.epub/.pdf → 按书正文） -->
-    <button type="button" class="bsf-btn bsf-import-btn" @click="importInput?.click()">导入电子书 (.txt/.epub/.pdf)</button>
-    <input ref="importInput" type="file" accept=".txt,.epub,.pdf" hidden @change="onImportBook" />
+    <div class="bsf-import-row">
+      <button type="button" class="bsf-btn bsf-import-btn" @click="importInput?.click()">导入电子书 (.txt/.epub/.pdf)</button>
+      <button type="button" class="bsf-btn bsf-merge-btn" data-test="merge-import-open" @click="openMerge">合并分章导入</button>
+    </div>
+    <input ref="importInput" type="file" :accept="BOOK_ACCEPT" hidden @change="onImportBook" />
+
+    <!-- 合并分章导入：多个分章文件 → 自然排序预览 → 调序/移除 → 合成一本 -->
+    <div v-if="mergeOpen" class="bsf-merge" data-test="merge-import-panel">
+      <div class="bsf-composer-head">
+        <span class="bsf-composer-title">合并分章导入</span>
+        <button type="button" class="bsf-link" @click="closeMerge">收起</button>
+      </div>
+      <p class="bsf-composer-hint">
+        选多个分章文件（如 001.txt ~ 100.txt），按文件名自然排序后拼成一本连续正文。每章前会插入章名；单文件导入请点上面的按钮。
+      </p>
+      <label class="bsf-btn bsf-upload-label">
+        选择分章文件（可多选）
+        <input ref="mergeInput" type="file" :accept="BOOK_ACCEPT" multiple hidden @change="onMergeFiles" />
+      </label>
+
+      <template v-if="mergeParts.length">
+        <div class="bsf-merge-title-row">
+          <label class="bsf-field">
+            <span>合成书名</span>
+            <input v-model="mergeTitle" class="bsf-input" aria-label="合成书名" placeholder="留空自动从文件名推断" />
+          </label>
+          <label class="bsf-private-toggle">
+            <input v-model="mergeWithHeadings" type="checkbox" />
+            <span>每章插入章名</span>
+          </label>
+        </div>
+        <p class="bsf-merge-count">共 {{ mergeParts.length }} 章 · {{ mergeCharCount }} 字</p>
+        <ul class="bsf-merge-list">
+          <li v-for="(part, i) in mergeParts" :key="`${part.name}-${i}`" class="bsf-merge-item">
+            <span class="bsf-merge-idx">{{ i + 1 }}</span>
+            <span class="bsf-merge-name" :title="part.name">{{ part.name }}</span>
+            <span class="bsf-merge-len">{{ part.text.length }} 字</span>
+            <button type="button" class="bsf-merge-mv" :disabled="i === 0" title="上移" @click="moveMergePart(i, -1)">↑</button>
+            <button type="button" class="bsf-merge-mv" :disabled="i === mergeParts.length - 1" title="下移" @click="moveMergePart(i, 1)">↓</button>
+            <button type="button" class="bsf-merge-mv" title="移除" @click="removeMergePart(i)">✕</button>
+          </li>
+        </ul>
+        <p v-if="mergeErrors.length" class="bsf-merge-errors">
+          {{ mergeErrors.length }} 个文件未能解析：{{ mergeErrors.map(e => e.name).join('、') }}（已跳过，不影响其余分章）
+        </p>
+        <div class="bsf-composer-actions">
+          <button type="button" class="bsf-btn" data-test="merge-import-confirm" :disabled="!mergeParts.length" @click="confirmMerge">合并并加入书架</button>
+          <span v-if="mergeMsg" class="bsf-composer-msg">{{ mergeMsg }}</span>
+        </div>
+      </template>
+      <p v-else-if="mergePicked" class="bsf-composer-msg">没有可用的正文，请换一批文件重试。</p>
+    </div>
 
     <!-- 书架工具条：视图切换 · 排序 · 显示私密（INCR-522） -->
     <div class="bsf-tools">
@@ -110,7 +170,20 @@
 
     <!-- 列表分区视图 -->
     <template v-else>
-      <p v-if="visibleBooks.length === 0" class="bsf-empty">书架还空着，先加入一本想读的书吧。</p>
+      <div v-if="visibleBooks.length === 0" class="bsf-empty" data-test="shelf-empty">
+        <template v-if="books.length === 0">
+          <p class="bsf-empty-title">这里放你正在读和想读的书</p>
+          <p class="bsf-empty-hint">导入一本，就能开始阅读、记进度、摘录。</p>
+          <div class="bsf-empty-actions">
+            <button type="button" class="bsf-btn" data-test="shelf-empty-import" @click="importInput?.click()">导入第一本书</button>
+            <button type="button" class="bsf-link" @click="openMerge">或多份分章合并</button>
+          </div>
+        </template>
+        <template v-else>
+          <p class="bsf-empty-title">没有符合条件的书</p>
+          <p class="bsf-empty-hint">试试切换标签，或打开「显示私密」。</p>
+        </template>
+      </div>
       <div v-for="st in STATUS_ORDER" :key="st" class="bsf-shelf">
         <div class="bsf-shelf-head">
           <span class="bsf-shelf-icon">{{ READING_STATUS_META[st].icon }}</span>
@@ -246,7 +319,7 @@
         <button type="button" class="bsf-btn" :disabled="!composerText.trim()" @click="saveComposer">保存到书架</button>
         <label class="bsf-btn bsf-upload-label">
           或上传文件补正文
-          <input type="file" accept=".txt,.epub,.pdf" hidden @change="onComposerFile" />
+          <input type="file" :accept="BOOK_ACCEPT" hidden @change="onComposerFile" />
         </label>
         <span v-if="composerMsg" class="bsf-composer-msg">{{ composerMsg }}</span>
       </div>
@@ -258,15 +331,23 @@
 import { computed, reactive, ref } from 'vue'
 import { useReadingBridge } from '../modules/reading/reading-bridge'
 import { READING_STATUS_META } from '../modules/reading/types'
-import { hasBookContent, parseBookFile } from '../modules/reading'
+import { hasBookContent, parseBookFile, BOOK_ACCEPT } from '../modules/reading'
 import { saveBookContent } from '../modules/reading/book-content'
 import {
   useShelfOrganizer,
   orderBooks,
+  progressPercent,
   SHELF_SORT_META,
   allTags,
   booksWithTag,
 } from '../modules/reading/shelf-organizer'
+import {
+  parseMergeParts,
+  deriveMergeTitle,
+  composeMergedText,
+  type MergePart,
+  type MergeParseError,
+} from '../modules/reading/book-merge'
 import type { ShelfSort, ShelfView } from '../modules/reading/shelf-organizer'
 import type { Book, ReadingStatus } from '../modules/reading/types'
 import ShelfGridPanel from './ShelfGridPanel.vue'
@@ -351,6 +432,30 @@ const goalPct = computed(() =>
   Math.max(0, Math.min(100, Math.round((goal.value.finished / (goal.value.yearlyTarget || 1)) * 100))),
 )
 
+/** 继续阅读候选：在读或有续读位置的书；优先最近有阅读会话的，其次有续读位置的 */
+const continueBook = computed<Book | null>(() => {
+  const candidates = books.value.filter(
+    (b) => b.status === 'reading' || (b.lastPosition ?? 0) > 0,
+  )
+  if (!candidates.length) return null
+  const lastSessionByBook = new Map<string, string>()
+  for (const s of bridge.sessions.value) {
+    const prev = lastSessionByBook.get(s.bookId)
+    if (!prev || s.timestamp > prev) lastSessionByBook.set(s.bookId, s.timestamp)
+  }
+  const sorted = [...candidates].sort((a, b) => {
+    const ta = lastSessionByBook.get(a.id) ?? ''
+    const tb = lastSessionByBook.get(b.id) ?? ''
+    if (ta !== tb) return tb.localeCompare(ta)
+    return (b.lastPosition ?? 0) - (a.lastPosition ?? 0)
+  })
+  return sorted[0]
+})
+const continuePercent = computed(() => {
+  const b = continueBook.value
+  return b ? progressPercent(b) : 0
+})
+
 // ---- 新增书籍 ----
 const newBook = reactive({ title: '', author: '', totalPages: 200 as number | null, tags: '' })
 const importInput = ref<HTMLInputElement | null>(null)
@@ -384,6 +489,63 @@ async function onImportBook(e: Event) {
   } catch (err) {
     console.error('[BookShelfPanel] 导入电子书失败', err)
   }
+}
+
+// ---- 合并分章导入（P0）----
+const mergeOpen = ref(false)
+const mergeInput = ref<HTMLInputElement | null>(null)
+const mergeParts = ref<MergePart[]>([])
+const mergeErrors = ref<MergeParseError[]>([])
+const mergeTitle = ref('')
+const mergeWithHeadings = ref(true)
+const mergePicked = ref(false)
+const mergeMsg = ref('')
+const mergeCharCount = computed(() => mergeParts.value.reduce((n, p) => n + p.text.length, 0))
+
+function openMerge(): void {
+  mergeOpen.value = true
+  mergeMsg.value = ''
+}
+function closeMerge(): void {
+  mergeOpen.value = false
+}
+
+async function onMergeFiles(e: Event): Promise<void> {
+  const input = e.target as HTMLInputElement
+  const files = Array.from(input?.files ?? [])
+  input.value = '' // 允许重复选择同一批文件
+  if (!files.length) return
+  mergeMsg.value = ''
+  mergePicked.value = true
+  const { parts, errors } = await parseMergeParts(files)
+  mergeParts.value = parts
+  mergeErrors.value = errors
+  if (parts.length) mergeTitle.value = deriveMergeTitle(parts)
+}
+
+function moveMergePart(i: number, delta: number): void {
+  const j = i + delta
+  if (j < 0 || j >= mergeParts.value.length) return
+  const next = [...mergeParts.value]
+  ;[next[i], next[j]] = [next[j], next[i]]
+  mergeParts.value = next
+}
+
+function removeMergePart(i: number): void {
+  mergeParts.value = mergeParts.value.filter((_, idx) => idx !== i)
+}
+
+function confirmMerge(): void {
+  if (!mergeParts.value.length) return
+  const title = mergeTitle.value.trim() || deriveMergeTitle(mergeParts.value)
+  const text = composeMergedText(mergeParts.value, { withHeadings: mergeWithHeadings.value })
+  if (!text.trim()) { mergeMsg.value = '合并后的正文为空'; return }
+  const pages = Math.max(1, text.split(/\n+/).filter((p) => p.trim()).length)
+  const book = bridge.addBookFromText(title, '', pages, text)
+  mergeMsg.value = `已合并 ${mergeParts.value.length} 章 →《${book.title}》，点书卡「打开阅读」即可续读`
+  mergeParts.value = []
+  mergeErrors.value = []
+  mergePicked.value = false
 }
 
 // ---- 状态 / 评分 / 移除 ----
@@ -563,6 +725,19 @@ void openGoalEditor
 .bsf-pin.on, .bsf-priv.on { filter: none; }
 .bsf-hidden-note { margin: 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.4); text-align: center; padding-top: var(--hf-s-xs); }
 
+/* 继续阅读 */
+.bsf-continue { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; padding: var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.25); background: rgba(var(--accent-rgb), 0.08); }
+.bsf-continue-main { display: flex; align-items: baseline; gap: var(--hf-s-sm); flex-wrap: wrap; }
+.bsf-continue-label { font-size: var(--hf-f-micro); color: var(--accent); letter-spacing: 1px; }
+.bsf-continue-title { font-size: var(--hf-f-sm); color: var(--text-high); font-weight: var(--hf-fw-medium); }
+.bsf-continue-progress { font-size: var(--hf-f-xs); color: var(--text-secondary); }
+
+/* 空态引导 */
+.bsf-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xl) 0; }
+.bsf-empty-title { margin: 0; font-size: var(--hf-f-sm); color: var(--text-high); }
+.bsf-empty-hint { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); }
+.bsf-empty-actions { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-top: var(--hf-s-xs); }
+
 /* 年度目标 */
 .bsf-goal { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--bg-card-rgb), 0.5); border: 1px solid rgba(var(--accent-rgb), 0.06); }
 .bsf-goal-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
@@ -605,6 +780,21 @@ void openGoalEditor
 .bsf-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }
 .bsf-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
+/* 合并分章导入 */
+.bsf-import-row { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
+.bsf-merge-btn { border-style: dashed; }
+.bsf-merge { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.2); border-radius: var(--hf-r-md); background: var(--card-bg); }
+.bsf-merge-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hf-s-md); }
+.bsf-merge-count { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); }
+.bsf-merge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); max-height: 220px; overflow-y: auto; }
+.bsf-merge-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--bg-card-rgb), 0.45); font-size: var(--hf-f-xs); }
+.bsf-merge-idx { color: var(--text-low); min-width: 20px; text-align: right; }
+.bsf-merge-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-high); }
+.bsf-merge-len { color: var(--text-secondary); font-size: var(--hf-f-micro); white-space: nowrap; }
+.bsf-merge-mv { border: 1px solid rgba(var(--accent-rgb), 0.2); background: transparent; color: var(--accent); border-radius: var(--hf-r-xs); cursor: pointer; font-size: var(--hf-f-xs); min-width: 24px; }
+.bsf-merge-mv:disabled { opacity: 0.35; cursor: not-allowed; }
+.bsf-merge-errors { margin: 0; font-size: var(--hf-f-xs); color: var(--warning); line-height: 1.6; }
+
 /* 书架分区 */
 .bsf-shelf { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.06); }
 .bsf-shelf-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
@@ -613,7 +803,6 @@ void openGoalEditor
 .bsf-shelf-count { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .bsf-shelf-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-low); padding-left: var(--hf-s-xs); }
 
-.bsf-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); text-align: center; padding: var(--hf-s-lg) 0; }
 
 .bsf-book { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--bg-card-rgb), 0.45); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .bsf-book-main { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -679,7 +868,8 @@ void openGoalEditor
   .bsf-input { min-width: 0; flex: 1 1 100%; }
   .bsf-input--num { width: 100%; flex: 1 1 100%; }
   .bsf-add .bsf-btn { flex: 1 1 100%; }
-.bsf-import-btn { width: 100%; }
+  .bsf-import-row { flex-direction: column; }
+  .bsf-import-row .bsf-btn { width: 100%; }
   .bsf-book-main { min-width: 0; flex-basis: 100%; }
 }
 </style>

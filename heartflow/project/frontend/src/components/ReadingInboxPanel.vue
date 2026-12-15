@@ -22,12 +22,16 @@
       <div class="rin-actions">
         <button type="submit" class="rin-btn" :disabled="!form.content.trim()">收入待读箱</button>
         <button type="button" class="rin-btn rin-import" @click="importInput?.click()">导入文件 (.txt/.epub/.pdf)</button>
-        <input ref="importInput" type="file" accept=".txt,.epub,.pdf" hidden @change="onImport" />
+        <input ref="importInput" type="file" :accept="BOOK_ACCEPT" hidden @change="onImport" />
       </div>
     </form>
 
     <!-- 列表 -->
-    <p v-if="inbox.length === 0" class="rin-empty">待读箱空空如也，收点想读的内容吧。</p>
+    <div v-if="inbox.length === 0" class="rin-empty" data-test="inbox-empty">
+      <p class="rin-empty-title">先把想读的内容收进来</p>
+      <p class="rin-empty-hint">粘贴文字或导入文件，随时打开阅读、转正书架。</p>
+      <button type="button" class="rin-btn" data-test="inbox-empty-import" @click="importInput?.click()">导入文件</button>
+    </div>
     <div v-else class="rin-list">
       <div
         v-for="it in inbox"
@@ -57,7 +61,7 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { useReadingInbox, parseBookFile } from '../modules/reading'
+import { useReadingInbox, parseBookFile, BOOK_ACCEPT } from '../modules/reading'
 import type { InboxItem } from '../modules/reading'
 
 defineEmits<{ (e: 'open-item', id: string): void }>()
@@ -181,7 +185,10 @@ function formatTime(iso: string): string {
 .rin-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* 列表 */
-.rin-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); text-align: center; padding: var(--hf-s-lg) 0; }
+.rin-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-lg) 0; text-align: center; }
+.rin-empty-title { margin: 0; font-size: var(--hf-f-sm); color: var(--text-high); }
+.rin-empty-hint { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); }
+.rin-empty .rin-btn { margin-top: var(--hf-s-xs); }
 .rin-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .rin-item {
   display: flex;

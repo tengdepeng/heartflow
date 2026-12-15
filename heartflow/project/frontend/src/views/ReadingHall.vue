@@ -42,8 +42,8 @@
         <div class="rh-actions">
           <button class="rh-btn" :disabled="!pastedText.trim()" @click="loadPastedText">载入</button>
           <label class="rh-btn rh-upload-label">
-            上传 .txt / .epub / .pdf
-            <input type="file" accept=".txt,.epub,.pdf" hidden @change="handleFileUpload" />
+            上传 TXT / ePub / PDF / MD / HTML / DOCX / FB2 / ZIP
+            <input type="file" :accept="BOOK_ACCEPT" hidden @change="handleFileUpload" />
           </label>
         </div>
       </div>
@@ -56,6 +56,7 @@
           :annotations="annotationLayer"
           :resume-index="resumeParagraph"
           :resume-token="resumeToken"
+          :book-id="activeBookId"
           :title="activeBookTitle || '阅读'"
           @paragraph-click="onParagraphClick"
           @text-select="onTextSelect"
@@ -94,6 +95,11 @@
           @close="showAskBook = false"
         />
       </div>
+    </div>
+
+    <!-- ========== 著书 · 块编辑工作台（书内编辑/续编，切回阅读关闭） ========== -->
+    <div data-enter v-if="activeTab === 'compose'" class="rh-panel rh-compose-panel">
+      <ComposePanel @switch-to-read="activeTab = 'book'" />
     </div>
 
     <!-- ========== 摘录集 ========== -->
@@ -354,7 +360,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import {
   useReadingInsights, useReadingSpeed, useReading, useReadingHall, useReadingInbox,
-  useReadingExport, EXCERPT_MARK_COLORS, excerptMarkColor,
+  useReadingExport, EXCERPT_MARK_COLORS, excerptMarkColor, BOOK_ACCEPT,
 } from '../modules/reading'
 import { useRoomResonance } from '../modules/room-resonance'
 import { useReadingText } from '../modules/reading/use-reading-text'
@@ -387,13 +393,14 @@ import FlipBookPanel from '../components/FlipBookPanel.vue'
 import ReadingProgressPanel from '../components/ReadingProgressPanel.vue'
 import ArticleShelfPanel from '../components/library/ArticleShelfPanel.vue'
 import AlchemyPanel from '../components/library/AlchemyPanel.vue'
+import ComposePanel from '../components/ComposePanel.vue'
 
 // ---- 选项卡 ----
 const { entranceRef, entranceClass } = useViewEntrance()
 const readingInsights = useReadingInsights()
 const readingSpeed = useReadingSpeed()
 const tabs = [
-  { key: 'book', label: '书卷' }, { key: 'excerpts', label: '摘录集' },
+  { key: 'book', label: '书卷' }, { key: 'compose', label: '著书' }, { key: 'excerpts', label: '摘录集' },
   { key: 'review', label: '回顾' }, { key: 'inbox', label: '待读箱' },
   { key: 'lifebook', label: '人生之书' }, { key: 'shelf', label: '书架' },
   { key: 'library', label: '藏书阁' }, { key: 'alchemy', label: '知识炼化' },

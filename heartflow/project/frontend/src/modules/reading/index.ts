@@ -83,8 +83,51 @@ export {
 export { flowHighlightToStudy } from './highlight-flow'
 
 // ---- 电子书本地解析（乙-2：epub/pdf/txt → 纯文本，不触云） ----
-export { parseBookFile, stripHtmlToText, readFileAsText } from './book-import'
+export {
+  parseBookFile, stripHtmlToText, readFileAsText, decodeBookBytes,
+  parseHtml, parseDocx, parseFb2, parseZipBooks,
+  SUPPORTED_BOOK_EXTENSIONS, BOOK_ACCEPT,
+} from './book-import'
 export type { ParsedBook } from './book-import'
+
+// ---- 书内搜索（P0-②：段落命中 + 高亮区间，字面量/正则） ----
+export { searchInBook, segmentParagraph, hitParagraphIndices } from './book-search'
+export type { SearchOptions, SearchHit, TextSegment } from './book-search'
+
+// ---- 简繁显示转换（P1-①：auto/繁/简 三态，只作用于显示层、可逆） ----
+export { convertForDisplay, normalizeZhVariant } from './zh-convert'
+export type { ZhVariant } from './zh-convert'
+
+// ---- 位置书签（记住读到第几段，一键回跳；与划线批注互补，纯本地单键） ----
+export {
+  loadBookmarks,
+  saveBookmarks,
+  normalizeBookmarks,
+  bookmarksFor,
+  hasBookmarkAt,
+  labelFromParagraph,
+  makeBookmarkId,
+  addBookmark,
+  removeBookmark,
+  removeBookmarksFor,
+  BOOK_BOOKMARKS_KEY,
+  MAX_BOOKMARKS_PER_BOOK,
+} from './book-bookmarks'
+export type { BookBookmark } from './book-bookmarks'
+export { useReaderBookmarks } from './use-reader-bookmarks'
+export type { ReaderBookmarksDeps } from './use-reader-bookmarks'
+
+// ---- 多文件合并导入（P0：分章 txt 按文件名排序合成一本，复用单文件解析链路） ----
+export {
+  naturalCompare,
+  sortMergeParts,
+  stripNumbering,
+  chapterTitleFromName,
+  deriveMergeTitle,
+  composeMergedText,
+  parseMergeParts,
+} from './book-merge'
+export type { MergePart, MergeOptions, MergeParseError, ParseMergeResult } from './book-merge'
 
 // ---- 待读箱（乙-3：本地 content_snapshot + content_hash 去重，转正书架） ----
 export { useReadingInbox, computeContentHash, addInboxItem, getInboxContent, removeInboxItem, markInboxRead, promoteToBook } from './inbox'
