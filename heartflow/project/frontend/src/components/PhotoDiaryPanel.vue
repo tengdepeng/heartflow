@@ -118,6 +118,9 @@
       <p v-if="errorMsg" class="pd-error">{{ errorMsg }}</p>
     </div>
 
+    <!-- 叙事合集：只读聚合已有派生能力，点开复用放映组件 -->
+    <PhotoStoryCollection :entries="diary.entries.value" @open="openStory" />
+
     <!-- B3：端侧相似照片分组（默认关、零网络） -->
     <FacialGroupPanel :photos="corridorPhotos" />
 
@@ -842,6 +845,7 @@
 
     <!-- T05 幻灯片放映覆盖层（Teleport 到 body，零定时器泄漏） -->
     <PhotoSlideshowOverlay v-if="slideshowOpen" :open="slideshowOpen" :slides="slideshowSlides" @close="slideshowOpen = false" />
+    <PhotoSlideshowOverlay v-if="storyOpen" :open="storyOpen" :slides="storySlides" @close="storyOpen = false" />
   </section>
 </template>
 
@@ -895,6 +899,9 @@ import {
   type SyncEntry,
 } from '../modules/anchor/photo-offline-sync'
 import { renderPhotoShareCard } from '../modules/anchor/photo-share-card-canvas'
+import PhotoStoryCollection from './PhotoStoryCollection.vue'
+import { buildPhotoSlides } from '../modules/anchor/photo-diary-analytics'
+import type { PhotoStoryCard } from '../modules/anchor/photo-story-collection'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
 import PhotoEditToolbar from './PhotoEditToolbar.vue'
@@ -912,7 +919,7 @@ import PhotoTravelPanel from './PhotoTravelPanel.vue'
 import PhotoEventPanel from './PhotoEventPanel.vue'
 import PhotoBestPickPanel from './PhotoBestPickPanel.vue'
 import SmartAlbumPanel from './SmartAlbumPanel.vue'
-import type { IPhotoFilter } from '../modules/anchor/photo-diary-analytics'
+import type { IPhotoFilter, IPhotoSlide } from '../modules/anchor/photo-diary-analytics'
 import PhotoViewPrefsPanel from './PhotoViewPrefsPanel.vue'
 import PhotoAttachmentsPanel from './PhotoAttachmentsPanel.vue'
 import PhotoCollectionPanel from './PhotoCollectionPanel.vue'
@@ -1092,6 +1099,16 @@ const { drag, onDragStart, onDragOver, onDrop, onDragEnd } = usePhotoDiaryDrag(d
 
 // ---- 编辑工具条（T03；composable）----
 const { editor, editorEdit, editorImage, openEditor, onEdit, onEditPatch } = usePhotoDiaryEditor(diary)
+
+/** 叙事合集 → 放映：独立状态，复用同一放映组件，不覆盖当前视图的幻灯片来源 */
+const storySlides = ref<IPhotoSlide[]>([])
+const storyOpen = ref(false)
+function openStory(card: PhotoStoryCard): void {
+  const slides = buildPhotoSlides(card.entries)
+  if (!slides.length) return
+  storySlides.value = slides
+  storyOpen.value = true
+}
 
 /** B4 旅行相册封面 → 灯箱（模板里不放 TS 类型标注，交由脚本层收口） */
 function openTravel(payload: { date: string; index: number }): void {
