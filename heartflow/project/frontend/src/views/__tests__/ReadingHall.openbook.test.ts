@@ -37,6 +37,14 @@ const SEED_BOOK = {
   status: 'reading', tags: [], quotes: [], totalReadingTime: 0, lastPosition: 1,
 }
 
+/** 按标签文案找入口，避免新增「著书」等 tab 后索引漂移造成假挂 */
+async function clickHallTab(wrapper: any, label: string): Promise<void> {
+  const tab = wrapper.findAll('.rh-tab').find((t: any) => t.text().includes(label))
+  expect(tab, `阅览殿应有「${label}」标签`).toBeTruthy()
+  await tab!.trigger('click')
+  await wrapper.vm.$nextTick()
+}
+
 async function getWrapper() {
   const { default: ReadingHall } = await import('../ReadingHall.vue')
   return mount(ReadingHall, {
@@ -79,12 +87,9 @@ describe('ReadingHall · 书架打开阅读（乙-1b）', () => {
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
 
-    // 切到书架 tab（顺序：书卷[0]/摘录集[1]/回顾[2]/待读箱[3]/人生之书[4]/书架[5]/藏书阁[6]/日历[7]/金句[8]/报告[9]/叙事[10]/成书[11]/读书便签[12]/速度·洞察[13]；藏书阁及之后均追加在书架之后，书架仍居 index 5）
-    const tabs = wrapper.findAll('.rh-tab')
-    // 2026-12-02：d4b17a11 新增「知识炼化」tab（ReadingHall.vue），书架仍在 index 5。
-    expect(tabs.length).toBe(15)
-    await tabs[5].trigger('click')
-    await wrapper.vm.$nextTick()
+    // 著书知识炼化等 tab 会改变索引，按文案找「书架」更稳。
+    expect(wrapper.findAll('.rh-tab').length).toBe(17)
+    await clickHallTab(wrapper, '书架')
 
     // 2026-12-03：书架内新增五分区，切到「藏书」再验证原打开阅读链路
     await wrapper.get('[data-test="shelf-section-books"]').trigger('click')
@@ -118,8 +123,8 @@ describe('ReadingHall · 书架打开阅读（乙-1b）', () => {
     vi.resetModules()
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[3].trigger('click')
+    await clickHallTab(wrapper, '书架')
+    await wrapper.get('[data-test="shelf-section-books"]').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.bsf-read').exists()).toBe(false)
   })

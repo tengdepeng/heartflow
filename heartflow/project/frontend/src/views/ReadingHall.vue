@@ -29,6 +29,16 @@
       >{{ t.label }}</button>
     </div>
 
+    <!-- ========== 今日台：一屏收束所有阅读入口（读 / 记 / 沉淀 / 回顾） ========== -->
+    <div v-if="activeTab === 'today'" class="rh-panel rh-today-panel">
+      <ReadingTodayPanel
+        :tabs="tabs"
+        :active="activeTab"
+        @goto="activeTab = $event"
+        @open-book="openBookForReading"
+      />
+    </div>
+
     <!-- ========== 书卷 ========== -->
     <div data-enter v-if="activeTab === 'book'" class="rh-panel rh-book-panel">
       <!-- 无文本时：来源输入 -->
@@ -371,6 +381,7 @@ import ReadingSrsPanel from '../components/ReadingSrsPanel.vue'
 import ClassicalVerticalPanel from '../components/ClassicalVerticalPanel.vue'
 import ReadingHabitsPanel from '../components/ReadingHabitsPanel.vue'
 import ReadingDashboardPanel from '../components/ReadingDashboardPanel.vue'
+import ReadingTodayPanel from '../components/ReadingTodayPanel.vue'
 import BookRecommendationsPanel from '../components/BookRecommendationsPanel.vue'
 import ReadingChallengesPanel from '../components/ReadingChallengesPanel.vue'
 import BookReviewsPanel from '../components/BookReviewsPanel.vue'
@@ -400,6 +411,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
 const readingInsights = useReadingInsights()
 const readingSpeed = useReadingSpeed()
 const tabs = [
+  { key: 'today', label: '今日' },
   { key: 'book', label: '书卷' }, { key: 'compose', label: '著书' }, { key: 'excerpts', label: '摘录集' },
   { key: 'review', label: '回顾' }, { key: 'inbox', label: '待读箱' },
   { key: 'lifebook', label: '人生之书' }, { key: 'shelf', label: '书架' },
