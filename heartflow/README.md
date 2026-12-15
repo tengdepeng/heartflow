@@ -1,6 +1,6 @@
 # 心流工坊 · Heartflow
 
-> 住在自己数据里的第二大脑——把记忆、情绪、时间与知识，安放在 51 间可自定的房间里。
+> 住在自己数据里的第二大脑——把记忆、情绪、时间与知识，安放在 53 间可自定的房间里。
 
 信任状：**本地私有 + 超级自定义**。数据不出本机、零云端上报；规则、界面、交互用户可自定，开关默认开、可关、持久化。空间是隐喻，宪法是信任状，本地私有是底线。以上定位为假设，待外部反馈校准。
 
@@ -10,7 +10,7 @@
 - 不承诺公众号原生订阅：公众号无官方 RSS，仅支持通过用户自备桥接服务生成的标准 RSS/Atom 地址，或手动粘贴单篇。
 - 不做 L2 微信服务号。
 
-当前项目使用 `Vue 3 + Vite + TypeScript + Pinia + Tauri 2`，蓝图已进入成熟期，现有 94 个 view、51 个房间。核心主链路房间包括：
+当前项目使用 `Vue 3 + Vite + TypeScript + Pinia + Tauri 2`，蓝图已进入成熟期，现有 96 条路由、53 个房间（口径见 `蓝图23-真码冻结版.md` §二）。核心主链路房间包括：
 
 - 引力场主入口
 - 时间长廊
@@ -65,6 +65,8 @@ npm run tauri:dev
   - `eslint . --quiet`（静态检查）
   - `check-circular-deps`（循环依赖）
   - `check-room-wiring`（房间接线）
+  - `check-kv-registry`（KV 键注册）
+  - `check-truth-source`（单一真源：房间/路由/宪法/借鉴计数与 v23 §二对齐）
   - `check-no-bare-utcdates`（裸 UTC 日期）
   - `check-constitution-targets`（宪法目标）
   - `check-doc-sql-executable`（文档 SQL 可执行性）
@@ -74,3 +76,8 @@ npm run tauri:dev
   - 环境要求：Node >= 22（`package.json` 已配置 `engines`）；另需 python3（Windows 上可为 `python`，SQL 闸门依赖其标准库 `sqlite3`，缺失即红灯不放行）。
 - 提交约定：按特性逐文件 `git add`，不使用 `git add -A`；遵循「本地私有 / 超级自定义」的项目宪法。
 - 前端代码真源位于 `project/frontend/`，Tauri 桌面端 `frontendDist` 指向其 `dist`。
+
+## 借鉴落地
+
+- 已从市面产品借鉴并在本地落地 **44 项**（43 项已上盘 + 1 项引擎就绪，口径见 `蓝图23-真码冻结版.md` §七）：明细与取证见 [`借鉴落地台账.md`](../借鉴分析/借鉴落地台账.md)。
+- 所有借鉴件保持本地私有、零云端上报；外部 App 仅作机制参考，不引入其账号体系或数据上传。
