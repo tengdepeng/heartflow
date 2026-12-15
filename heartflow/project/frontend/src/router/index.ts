@@ -76,6 +76,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '逐日心锚' },
   }),
   withRoomMeta({
+    path: '/introspection',
+    name: 'introspection',
+    component: () => import('../views/Introspection.vue'),
+    meta: { title: '省察室' },
+  }),
+  withRoomMeta({
     path: '/garden',
     name: 'garden',
     component: () => import('../views/EmotionGarden.vue'),
