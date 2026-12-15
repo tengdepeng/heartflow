@@ -27,6 +27,7 @@ vi.mock('../../modules/space/app-space-manager', async () => {
         activeDays7d: 0,
       }),
       quickSuggestions: vue.ref([]),
+      hotEntries: vue.ref([]),
       recentActivities: vue.ref([]),
       getSpaceComparisons: () => [],
       recordEntryAccess: vi.fn(),

@@ -403,7 +403,9 @@ describe('room-graph 房间图引擎', () => {
       expect(ROOM_ID_MIGRATIONS['crystal']).toBe('growth-garden')
       expect(ROOM_ID_MIGRATIONS['self-reward']).toBe('reward')
       expect(ROOM_ID_MIGRATIONS['data-asset']).toBe('archive')
-      expect(getAllRooms().length).toBe(51)
+      // 53 = 51（I 批收口后）+ motivation（动机图谱 T5）+ introspection（省察室）；
+      // 口径与 `蓝图23-真码冻结版.md` §二 room_nodes 一致
+      expect(getAllRooms().length).toBe(53)
     })
 
     it('世界生命 world-life 从家分支且邻接正确', () => {

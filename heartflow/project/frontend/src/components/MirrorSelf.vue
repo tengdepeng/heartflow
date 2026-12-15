@@ -39,7 +39,7 @@
           v-if="personaMode"
           class="ms-persona"
           :class="tapReaction"
-          src="/companion/linxiaoman.png"
+          :src="PERSONA_IMAGE"
           alt="幕僚"
           draggable="false"
           aria-hidden="true"
@@ -189,6 +189,12 @@ import { listenCompanionCommand, type CompanionCommandKey } from '../modules/com
 const router = useRouter()
 const route = useRoute()
 const advisor = useAdvisor()
+
+/** 幕僚默认立绘：public/companion 下的静态资源，用运行时字符串引用。
+ *  写成静态 src 属性会被 Vue 编译器当资源导入处理，Vitest 4 会把 /companion/... 
+ *  解析成 file:/// 模块 URL 并在 createRequire 处崩（工具链边界，非产品行为差异）；
+ *  运行时字符串走的是同一份 public 资源，真机表现不变。 */
+const PERSONA_IMAGE = '/companion/linxiaoman.png'
 
 // embedded：作为幕僚坞内的内嵌面板，取消 fixed 定位、随父容器布局
 // hallAnchor：门厅态（屏风契约）下，玉珠光球定位到的屏侧坐标（逻辑像素，相对视口）。
