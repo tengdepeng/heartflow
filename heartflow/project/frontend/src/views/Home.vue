@@ -159,6 +159,10 @@
       <!-- 今日决策台：复用现有引擎的一屏聚合；沉浸模式下由 .immersive-timer 规则自动隐藏 -->
       <TodayDashboard />
 
+      <!-- 今日陪伴两条：不惩罚引导 + 弱社交认可；均为紧凑横条，沉浸模式自动隐藏 -->
+      <GentleNudgeBar />
+      <QuietRecognitionBar />
+
       <!-- 收成反馈：专注完成后一条信息性提示（门控种子闭环默认关，仅陈述事实，可关闭） -->
       <HarvestFeedback
         :active="timer.isCompleted && session.mode === 'focus'"
@@ -245,6 +249,8 @@ import GardenSeedCyclePanel from '../components/GardenSeedCyclePanel.vue'
 import FocusCelebration from '../components/FocusCelebration.vue'
 import HomeOnboarding from '../components/HomeOnboarding.vue'
 import TodayDashboard from '../components/TodayDashboard.vue'
+import GentleNudgeBar from '../components/GentleNudgeBar.vue'
+import QuietRecognitionBar from '../components/QuietRecognitionBar.vue'
 import DeskSpaces from '../components/DeskSpaces.vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { useViewEntrance } from '../composables/useViewEntrance'
