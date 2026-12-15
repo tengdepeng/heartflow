@@ -45,7 +45,10 @@ describe('G 批 · 守护室内嵌接线', () => {
     expect(guard).toContain("const EMBEDDED_KEY = 'hf:guard:active-view'")
     expect(guard).toContain('route.query?.view ?? getKV<string>(EMBEDDED_KEY')
     expect(guard).toContain(':embedded="true"')
-    expect(guard).toContain('<RoomLayout v-else')
+    // 真 bug 修复（66ded74b）：原 v-else 与上面的 guard-atmos 互斥，默认态整个主界面不渲染；
+    // 已改为独立的 v-if，这里跟着钉住「仍在 embedded 下才让位给子面板」的语义。
+    expect(guard).toContain('<RoomLayout v-if="!activeEmbedded"')
+    expect(guard).not.toContain('<RoomLayout v-else')
   })
 })
 
