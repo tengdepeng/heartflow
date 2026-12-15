@@ -27,6 +27,7 @@ const PD_KEY = 'hf:anchor:photo_diary'
 // ---- vue-router 桩（Dock 用 useRouter().push(...).catch()，必须返回 Promise）----
 const { mockPush } = vi.hoisted(() => ({ mockPush: vi.fn(() => Promise.resolve()) }))
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({ push: mockPush }),
 }))
 

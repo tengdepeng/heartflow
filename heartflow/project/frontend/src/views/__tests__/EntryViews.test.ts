@@ -8,6 +8,7 @@ import { mount, flushPromises } from '@vue/test-utils'
 
 const push = vi.fn()
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({ push }),
   RouterLink: { template: '<a><slot /></a>', props: ['to'] },
 }))

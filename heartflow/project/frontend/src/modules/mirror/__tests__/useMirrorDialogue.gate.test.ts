@@ -11,6 +11,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 // 路由 mock：返回单例，便于断言 composable 是否真正调用 navigate
 const { routerPush } = vi.hoisted(() => ({ routerPush: vi.fn() }))
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({ push: routerPush }),
 }))
 

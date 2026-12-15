@@ -8,6 +8,7 @@ import { nextTick } from 'vue'
 
 const push = vi.fn()
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({ push }),
 }))
 vi.mock('../../components/RoomLayout.vue', () => ({

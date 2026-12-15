@@ -4,7 +4,10 @@ import FeatureBookShelf from '../FeatureBookShelf.vue'
 import { chaptersOf } from '../../modules/reading/feature-books'
 
 const { push } = vi.hoisted(() => ({ push: vi.fn() }))
-vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }))
+vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
+  useRouter: () => ({ push }),
+}))
 
 describe('FeatureBookShelf', () => {
   it('默认展示 19 本书脊', () => {

@@ -8,6 +8,7 @@ import { describe, expect, it, beforeEach, vi } from 'vitest'
 // 镜我对话依赖 vue-router（navigate 步骤用到），单元测试中桩掉
 const { mockPush } = vi.hoisted(() => ({ mockPush: vi.fn() }))
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({ push: mockPush }),
 }))
 

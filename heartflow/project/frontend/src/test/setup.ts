@@ -3,6 +3,8 @@
 // 就抛 "ctx.rect is not a function"。这里提供一个最小 stub，让渲染型测试在 node 环境跑通，
 // 不掩盖真实逻辑错误（仅补齐环境缺失）。
 import { vi } from 'vitest'
+import { config } from '@vue/test-utils'
+import { RouterLinkStub, RouterViewStub } from './router-stubs'
 
 const noop = () => {}
 
@@ -190,4 +192,52 @@ if (typeof globalThis.localStorage === 'undefined') {
       } as unknown as Storage,
     })
   }
+}
+
+// 全局 vue-router 默认 mock：
+// 大量房间视图在 setup 期经 useRoomNavigation 调用 useRouter()/useRoute()，
+// happy-dom 无 App router injection ⇒ "injection Symbol(router) not found" ⇒
+// watch getter 抛错 ⇒ 整文件 beforeEach 崩溃（表现为整文件用例全挂）。
+// 这里提供最小可用的默认 router；各测试文件自带的 vi.mock('vue-router') 优先级更高，
+// 会覆盖此默认，不影响其特定断言（push 追踪、path 定制等）。
+// 组件替身走渲染函数（见 ./router-stubs.ts）：template 字符串在 runtime-only 构建下不可用。
+vi.mock('vue-router', async (importOriginal) => {
+  const actual: Record<string, unknown> = await importOriginal()
+  const { RouterLinkStub, RouterViewStub } = await import('./router-stubs')
+  const stubRoute = {
+    path: '/', fullPath: '/', query: {}, params: {}, hash: '',
+    name: undefined, matched: [], meta: {}, redirectedFrom: undefined,
+  }
+  const stubRouter = {
+    push: vi.fn(() => Promise.resolve()),
+    replace: vi.fn(() => Promise.resolve()),
+    back: vi.fn(), forward: vi.fn(), go: vi.fn(),
+    currentRoute: { value: stubRoute },
+    beforeEach: vi.fn(() => () => {}),
+    afterEach: vi.fn(() => () => {}),
+    beforeResolve: vi.fn(() => () => {}),
+    onError: vi.fn(() => () => {}),
+    resolve: vi.fn((to: unknown) => ({
+      href: typeof to === 'string' ? to : ((to as { path?: string })?.path ?? '/'),
+      matched: [], meta: {}, name: undefined, path: '/', fullPath: '/', query: {}, params: {}, hash: '',
+    })),
+    isReady: vi.fn(() => Promise.resolve()),
+    install: vi.fn(),
+  }
+  return {
+    ...actual,
+    useRouter: () => stubRouter,
+    useRoute: () => stubRoute,
+    RouterLink: RouterLinkStub,
+    RouterView: RouterViewStub,
+  }
+})
+
+// 模块 mock 只覆盖「显式 import 了 RouterLink」的文件；SFC 模板里的 <router-link>
+// 走的是组件名解析，必须在 global components 里注册，否则满屏
+// "Failed to resolve component: router-link"。
+config.global.components = {
+  ...(config.global.components ?? {}),
+  RouterLink: RouterLinkStub,
+  RouterView: RouterViewStub,
 }

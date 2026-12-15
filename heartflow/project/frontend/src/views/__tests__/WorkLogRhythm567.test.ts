@@ -51,7 +51,10 @@ vi.mock('../../modules/worklog', () => ({
   }),
 }))
 
-vi.mock('vue-router', () => ({ useRouter: () => ({ push: mockRouterPush }) }))
+vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
+  useRouter: () => ({ push: mockRouterPush }),
+}))
 
 import WorkLog from '../WorkLog.vue'
 

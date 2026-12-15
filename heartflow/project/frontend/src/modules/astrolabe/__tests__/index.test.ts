@@ -47,6 +47,7 @@ vi.mock('../../../engine/storage', () => ({
 
 // ---- 模拟 vue-router ----
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({
     push: vi.fn(),
     currentRoute: { value: { path: '/' } },

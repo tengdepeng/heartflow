@@ -12,6 +12,7 @@ import { mount } from '@vue/test-utils'
 const { mockRouter } = vi.hoisted(() => ({ mockRouter: { push: vi.fn() } }))
 
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => mockRouter,
 }))
 

@@ -20,6 +20,7 @@ const { mockPush, mockRequestPhotoCapture, mockCreate, mockGetByRoom, mockRoomNo
 }))
 
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({ push: mockPush }),
 }))
 

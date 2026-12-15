@@ -10,6 +10,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ path: '/', fullPath: '/', query: {}, params: {}, hash: '', name: undefined, matched: [], meta: {} }),
   useRouter: () => ({ push: vi.fn() }),
 }))
 
