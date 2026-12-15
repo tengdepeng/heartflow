@@ -124,6 +124,11 @@
       <p v-if="lastError" class="doc-error">{{ lastError }}</p>
     </section>
 
+    <!-- 从「想写点什么」走了放下这条路：复述边界，不替用户保存 -->
+    <div class="sanctuary-intent-hint">
+      <IntentBoundaryHint :intent="writingIntent" />
+    </div>
+
     <!-- ============ 1. 统计概览行 ============ -->
     <section class="stats-overview" data-enter aria-label="安全岛统计概览">
       <div class="stat-item">
@@ -212,6 +217,7 @@
         </div>
       </div>
     </Transition>
+    <p class="hf-sr-only" role="status" aria-live="polite" data-test="release-announce">{{ releaseAnnounce }}</p>
 
     <!-- ============ 7. 已留便签（原有） ============ -->
     <TransitionGroup
@@ -278,12 +284,14 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useRuntimeState } from '../resonance/bridges/runtime'
 import { useSanctuary } from '../modules/sanctuary'
 import { useSanctuaryOverlayControls } from '../modules/sanctuary/use-sanctuary-overlay-controls'
 import SanctuaryArchivePanel from '../components/SanctuaryArchivePanel.vue'
 import SanctuaryBridgePanel from '../components/SanctuaryBridgePanel.vue'
+import IntentBoundaryHint from '../components/IntentBoundaryHint.vue'
+import { readIntentFromQuery } from '../modules/writing-intent'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { navigateToRoom } from '../composables/useRoomNavigation'
@@ -291,7 +299,14 @@ import { navigateToRoom } from '../composables/useRoomNavigation'
 const { entranceClass } = useViewEntrance()
 
 const router = useRouter()
+const route = useRoute()
 const runtime = useRuntimeState()
+
+// 只有从「想写点什么」选了放下这条路才出现；无参 / 非法参数不出现、不展开便签。
+const writingIntent = computed(() => {
+  const id = readIntentFromQuery(route.query)
+  return id === 'release' ? id : null
+})
 
 // 安全岛便签与访问记录：持久化已下沉至 useSanctuary()
 const { notes, logs, loadNotes, addNote, clearNotes: clearAllNotes, loadLogs, createLog, updateLog, removeLog } = useSanctuary()
@@ -358,7 +373,20 @@ function formatNoteTime(iso: string) {
   return `${date.getMonth() + 1}月${date.getDate()}日 ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
 }
 
+const releaseAnnounce = ref('')
+
 async function dissolveNote() {
+  const finish = (announce: string) => {
+    showNote.value = false
+    releaseText.value = ''
+    releaseAnnounce.value = announce
+  }
+  // 减少动效：跳过淡出，立即销毁并播报（设计稿 reduced-motion 验收点落地）。
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (reduceMotion) {
+    finish('已放下，内容已立即销毁，未保存。')
+    return
+  }
   const el = document.querySelector('.release-note') as HTMLElement | null
   if (el) {
     el.style.transition = 'all 1.5s ease-out'
@@ -366,10 +394,7 @@ async function dissolveNote() {
     el.style.filter = 'blur(12px)'
     el.style.transform = 'translateY(40px)'
   }
-  setTimeout(() => {
-    showNote.value = false
-    releaseText.value = ''
-  }, 1500)
+  setTimeout(() => finish('已放下，内容已销毁，未保存。'), 1500)
 }
 
 function keepNote() {
@@ -491,6 +516,11 @@ onMounted(() => {
   loadNotes()
   loadLogs()
   createSessionLog()
+  // 选了「写完就放下」的用户：直接展开释放便签，但仍由他决定消散还是留下。
+  if (writingIntent.value === 'release') {
+    releaseAnnounce.value = ''
+    showNote.value = true
+  }
 
   sessionStartTime.value = Date.now()
   sessionTimerInterval = setInterval(() => {
@@ -870,6 +900,23 @@ onUnmounted(() => {
   font-size: var(--hf-f-micro);
   color: rgba(var(--hf-ink-warm-200-120-100-rgb), 0.6);
   margin: 0;
+}
+
+/* 从分流器来时的边界提示：浮在统计行上方，不挤动呼吸球 */
+.sanctuary-intent-hint {
+  position: fixed;
+  top: calc(var(--hf-s-3xl) + 58px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(720px, calc(100vw - 48px));
+  z-index: calc(var(--hf-z-local) + 10);
+}
+
+@media (max-width: 639px) {
+  .sanctuary-intent-hint {
+    top: calc(var(--hf-s-5xl) + 76px);
+    width: calc(100vw - 24px);
+  }
 }
 
 /* ================================================================

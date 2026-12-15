@@ -162,8 +162,12 @@
         <!-- 添加弹层：真实可建项 -->
         <Transition name="add-pop">
           <div v-if="showAdd" class="bar-add-pop" @click.stop>
-            <button class="add-item" @click="quickNote">
+            <button class="add-item" data-test="quick-writing-intent" @click="openWritingChooser">
               <span class="add-item-ic">✎</span>
+              <span class="add-item-label">写点什么</span>
+            </button>
+            <button class="add-item" @click="quickNote">
+              <span class="add-item-ic">▤</span>
               <span class="add-item-label">便签</span>
             </button>
             <button class="add-item" @click="go('/anchor')">
@@ -183,6 +187,13 @@
       </div>
     </div>
     </div>
+
+    <!-- 四路自选分流器：点「写点什么」才出现，四条路同权，不替用户选 -->
+    <WritingIntentChooser
+      :open="showWritingChooser"
+      @close="showWritingChooser = false"
+      @choose="onWritingIntentChosen"
+    />
   </div>
 </template>
 
@@ -197,6 +208,8 @@ import { useCanvasRoom } from '../modules/canvas'
 import { useAppearance } from '../modules/customization/useAppearance'
 import { clampNavFloat } from '../modules/customization/floatReanchor'
 import { useConfigStore } from '../stores/config'
+import WritingIntentChooser from './WritingIntentChooser.vue'
+import { intentPath, type WritingIntentId } from '../modules/writing-intent'
 
 defineEmits<{ (e: 'toggle-sidebar'): void }>()
 
@@ -405,6 +418,18 @@ function quickNote() {
 function go(path: string) {
   router.push(path)
   showAdd.value = false
+}
+
+// ---- 四路自选：只有用户点了自己的那条路才导航，B 留在分流器内写给自己 ----
+const showWritingChooser = ref(false)
+function openWritingChooser() {
+  showAdd.value = false
+  showWritingChooser.value = true
+}
+function onWritingIntentChosen(id: WritingIntentId) {
+  showWritingChooser.value = false
+  const path = intentPath(id)
+  if (path) router.push(path)
 }
 
 // 点击外部关闭弹层

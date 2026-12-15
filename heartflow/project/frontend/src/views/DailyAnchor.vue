@@ -2,6 +2,8 @@
   <div class="anchor-page view-entrance" :class="entranceClass">
     <AnchorCelebration :effect="celebration.activeEffect.value" />
 
+    <IntentBoundaryHint :intent="writingIntent" />
+
     <div class="anchor-ambient">
       <div class="anchor-glow-left" />
       <div class="anchor-glow-right" />
@@ -502,7 +504,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useNow } from '../utils/clock'
 import { useMap } from '../modules/map'
@@ -539,9 +541,17 @@ import AnchorJournalRetroPanel from '../components/AnchorJournalRetroPanel.vue'
 import AnchorThreadsPanel from '../components/AnchorThreadsPanel.vue'
 import ZeitgeistPanel from '../components/ZeitgeistPanel.vue'
 import PrivacyLockPanel from '../components/PrivacyLockPanel.vue'
+import IntentBoundaryHint from '../components/IntentBoundaryHint.vue'
+import { readIntentFromQuery } from '../modules/writing-intent'
 
 const { entranceClass } = useViewEntrance()
 const route = useRoute()
+
+// 只有从「想写点什么」选了记录一路才显示边界；无参 / 非法参数一律不显示。
+const writingIntent = computed(() => {
+  const id = readIntentFromQuery(route.query)
+  return id === 'record' ? id : null
+})
 const { places: journalPlaces, load: loadJournalPlaces } = useMap()
 
 const anchor = useAnchor()
