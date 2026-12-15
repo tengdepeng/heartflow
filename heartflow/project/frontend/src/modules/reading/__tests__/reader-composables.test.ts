@@ -4,28 +4,20 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { ref, computed, type Ref } from 'vue'
-import type { ReaderPrefs } from '../immersive-reader'
+import { DEFAULT_READER_PREFS, type ReaderPrefs } from '../immersive-reader'
 import type { ParagraphAnnotation } from '../annotation-layer'
 
 type TDictionaryCtxSetPref = <K extends keyof ReaderPrefs>(key: K, value: ReaderPrefs[K]) => void
 
 function makePrefs(overrides: Partial<ReaderPrefs> = {}): Ref<ReaderPrefs> {
   const prefs: ReaderPrefs = {
-    mode: 'scroll',
+    ...DEFAULT_READER_PREFS,
     fontSize: 16,
-    lineHeight: 1.8,
-    themeId: 'paper',
     charsPerMinute: 500,
-    layout: 'horizontal',
     verticalDir: 'rl',
     autoScrollSpeed: 40,
     gestures: { tapLeft: 'prev', tapRight: 'next', swipeUp: 'next', swipeDown: 'prev' },
     autoFlipIntervalSec: 8,
-    hyphenate: false,
-    textLang: 'zh-CN',
-    toolbarItems: {
-      progress: true, pageIndicator: true, prevNext: true, dictionary: true, hint: true,
-    },
     ...overrides,
   }
   return ref(prefs)

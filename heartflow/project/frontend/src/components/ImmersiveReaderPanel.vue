@@ -58,6 +58,36 @@
           title="手势自定义（点按 / 滑动动作可配）"
           @click="gestureOpen = !gestureOpen"
         >手势</button>
+        <button
+          v-if="bookId"
+          class="ird-icon-btn ird-bookmark-btn"
+          :class="{ active: bookmarkOpen || currentBookmarked }"
+          data-test="bookmark-toggle"
+          :title="bookmarkHint"
+          @click="toggleBookmarkPanel"
+        >书签</button>
+      </div>
+    </div>
+
+    <!-- 位置书签面板：当前书书签列表 + 回跳 + 删除 + 在当前段加书签 -->
+    <div v-if="bookmarkOpen && bookId" class="ird-bookmark-pop" data-test="bookmark-panel">
+      <div class="ird-bookmark-pop-title">
+        <span>位置书签</span>
+        <button class="ird-bm-add" type="button" data-test="bookmark-add" @click="addBookmarkHere">
+          {{ currentBookmarked ? '取消当前段' : '+ 当前段' }}
+        </button>
+      </div>
+      <div v-if="!bookmarks.bookmarks.value.length" class="ird-bm-empty" data-test="bookmark-empty">
+        还没有书签。读到想记住的地方，点「+ 当前段」。
+      </div>
+      <div v-else class="ird-bm-list">
+        <div v-for="b in bookmarks.bookmarks.value" :key="b.id" class="ird-bm-row" data-test="bookmark-row">
+          <button class="ird-bm-jump" type="button" :title="`跳到第 ${b.paragraphIndex + 1} 段`" @click="jumpToBookmark(b.paragraphIndex)">
+            <span class="ird-bm-label">{{ b.label }}</span>
+            <span class="ird-bm-pos">第 {{ b.paragraphIndex + 1 }} 段</span>
+          </button>
+          <button class="ird-bm-del" type="button" title="删除书签" :data-test="`bookmark-del-${b.paragraphIndex}`" @click="removeBookmarkById(b.id)">×</button>
+        </div>
       </div>
     </div>
 
@@ -146,6 +176,42 @@
         </select>
         <button class="ird-reset" title="恢复默认" @click="doReset">重置</button>
       </div>
+      <!-- 护眼增强：全部默认关，用户主动开才生效 -->
+      <div class="ird-eye-config" data-test="ird-eye-config">
+        <button
+          class="ird-step"
+          :class="{ 'ird-step-on': prefs.blueLight > 0 }"
+          :title="prefs.blueLight > 0 ? `蓝光过滤 ${prefs.blueLight}% · 点按关闭` : '蓝光过滤：关'"
+          data-test="ird-blue-toggle"
+          @click="setPref('blueLight', prefs.blueLight > 0 ? 0 : 40)"
+        >暖光</button>
+        <button
+          class="ird-step"
+          :class="{ 'ird-step-on': prefs.rulerStyle > 0 }"
+          :title="prefs.rulerStyle > 0 ? `阅读尺 ${prefs.rulerStyle} 型 · 点按切换` : '阅读尺：关'"
+          data-test="ird-ruler-toggle"
+          @click="setPref('rulerStyle', (prefs.rulerStyle + 1) % 7 as 0|1|2|3|4|5|6)"
+        >尺{{ prefs.rulerStyle || '' }}</button>
+        <select
+          class="ird-gesture-select"
+          :value="prefs.eyeRestMinutes"
+          title="视力保护提醒间隔"
+          data-test="ird-rest-select"
+          @change="setPref('eyeRestMinutes', Number(($event.target as HTMLSelectElement).value) as 0|20|30|45)"
+        >
+          <option :value="0">休息提醒：关</option>
+          <option :value="20">20 分钟</option>
+          <option :value="30">30 分钟</option>
+          <option :value="45">45 分钟</option>
+        </select>
+        <button
+          class="ird-step"
+          :class="{ 'ird-step-on': prefs.paperTurn }"
+          :title="prefs.paperTurn ? '纸张翻页：开' : '纸张翻页：关'"
+          data-test="ird-paper-toggle"
+          @click="setPref('paperTurn', !prefs.paperTurn)"
+        >纸页</button>
+      </div>
       <div class="ird-toolbar-config">
         <span class="ird-config-label">工具条显示</span>
         <label v-for="t in READER_TOOLBAR_ITEMS" :key="t.id" class="ird-config-item" :title="t.hint">
@@ -158,6 +224,12 @@
           <span>{{ t.label }}</span>
         </label>
       </div>
+    </div>
+
+    <!-- 视力保护提醒：温和一句，可关掉，不打断阅读 -->
+    <div v-if="eyeRestNotice" class="ird-eye-rest" role="status" data-test="ird-eye-rest">
+      <span>{{ eyeRestCopyText.title }}</span>
+      <button class="ird-step" data-test="ird-eye-rest-ok" @click="eyeRestNotice = false">{{ eyeRestCopyText.action }}</button>
     </div>
 
     <!-- 阅读面 -->
@@ -175,14 +247,30 @@
       @touchend.passive="onTouchEnd"
     >
       <!-- 翻页动画容器：翻页模式下按页重建以触发方向动画 -->
-      <div class="ird-page" :class="turnClass" :key="pageKey">
+      <div
+        v-if="blueOverlay"
+        class="ird-blue-overlay"
+        :style="{ background: blueOverlay.background, opacity: blueOverlay.opacity }"
+        aria-hidden="true"
+      />
+      <div
+        v-if="rulerOverlay"
+        class="ird-ruler-overlay"
+        :style="rulerOverlay"
+        aria-hidden="true"
+      />
+      <div class="ird-page" :class="turnClass" :key="pageKey" :style="paperTurn || undefined">
         <div v-for="item in visibleParagraphs" :key="item.idx" class="ird-para-block">
           <p
             class="ird-paragraph"
             :class="{ highlighted: marks.has(item.idx) }"
             :style="marks.has(item.idx) ? { '--ird-mark': marks.get(item.idx) } : undefined"
             @click="onParagraphClick(item.idx, item.text)"
-          >{{ item.text }}</p>
+          ><template v-for="(seg, si) in paragraphSegments(item.idx, item.text)" :key="si"><mark
+              v-if="seg.hit"
+              class="ird-search-mark"
+              :class="{ 'is-current': seg.hitIndex === searchCursor }"
+            >{{ seg.text }}</mark><template v-else>{{ seg.text }}</template></template></p>
           <!-- 段末批注角标 + 边距想法气泡（INCR-523） -->
           <div v-if="annotFor(item.idx)" class="ird-annot">
             <button
@@ -264,6 +352,19 @@
           title="查词（本地谷子典）"
           @click="openDictFromToolbar"
         >查词</button>
+        <button
+          class="ird-nav ird-search-btn"
+          type="button"
+          title="书内搜索（段落命中，支持正则）"
+          @click="toggleSearch"
+        >搜索</button>
+        <button
+          class="ird-nav ird-zh-btn"
+          type="button"
+          data-test="zh-variant-btn"
+          :title="zhVariantTitle"
+          @click="cycleZhVariant"
+        >{{ zhVariantLabel }}</button>
       </div>
       <input
         v-if="dictInputOpen && prefs.toolbarItems.dictionary"
@@ -275,6 +376,26 @@
         @keyup.enter="openDictFromToolbar"
         @blur="onDictInputBlur"
       />
+      <!-- 书内搜索行（P0-②）：命中数 + 上一个/下一个 + 正则开关 -->
+      <div v-if="searchOpen" class="ird-search-row" data-test="search-row">
+        <input
+          ref="searchInputRef"
+          v-model="searchQuery"
+          class="ird-search-input"
+          type="text"
+          data-test="search-input"
+          placeholder="搜索正文…"
+          @keyup.enter="searchNext"
+          @input="onSearchInput"
+        />
+        <span class="ird-search-count" data-test="search-count">{{ searchCountLabel }}</span>
+        <label class="ird-search-regex" title="按正则匹配">
+          <input v-model="searchRegex" type="checkbox" data-test="search-regex" @change="onSearchInput" />正则
+        </label>
+        <button class="ird-nav" type="button" data-test="search-prev" :disabled="!searchHits.length" @click="searchPrev">上一个</button>
+        <button class="ird-nav" type="button" data-test="search-next" :disabled="!searchHits.length" @click="searchNext">下一个</button>
+        <button class="ird-nav" type="button" @click="closeSearch">关闭</button>
+      </div>
       <p v-if="prefs.toolbarItems.hint && prefs.mode === 'paged'" class="ird-hint">两侧点击或 ← → 翻页 · 空格下一页</p>
     </div>
 
@@ -310,6 +431,9 @@ import {
   clampFontSize,
   clampLineHeight,
 } from '../modules/reading/immersive-reader'
+import {
+  blueLightOverlay, rulerMask, eyeRestCopy, shouldRemindEyeRest, paperTurnStyle,
+} from '../modules/reading/reader-eye-care'
 import ReaderWordPopup from './ReaderWordPopup.vue'
 import type {
   ReaderMode,
@@ -322,6 +446,14 @@ import { useReaderStatus } from '../modules/reading/use-reader-status'
 import { useReaderAnnotations } from '../modules/reading/use-reader-annotations'
 import { useReaderDictionary } from '../modules/reading/use-reader-dictionary'
 import { useReaderHandsfree } from '../modules/reading/use-reader-handsfree'
+import {
+  searchInBook,
+  segmentParagraph,
+  hitParagraphIndices,
+  type SearchHit,
+} from '../modules/reading/book-search'
+import { convertForDisplay, type ZhVariant } from '../modules/reading/zh-convert'
+import { useReaderBookmarks } from '../modules/reading/use-reader-bookmarks'
 
 const props = withDefaults(
   defineProps<{
@@ -334,6 +466,8 @@ const props = withDefaults(
     resumeIndex?: number
     /** 续读触发令牌：每次打开书籍自增，用于强制重新定位（同一书重复打开也生效） */
     resumeToken?: number
+    /** 当前书 id（位置书签按书聚合；空则不显示书签入口） */
+    bookId?: string
     title?: string
   }>(),
   {
@@ -341,6 +475,7 @@ const props = withDefaults(
     annotations: () => new Map<number, ParagraphAnnotation>(),
     resumeIndex: 0,
     resumeToken: 0,
+    bookId: '',
     title: '阅读',
   },
 )
@@ -374,6 +509,24 @@ const surfaceStyle = computed<CSSProperties>(() => ({
   hyphens: prefs.value.hyphenate ? 'auto' : 'manual',
   overflowWrap: prefs.value.hyphenate ? 'anywhere' : 'normal',
 }))
+/** 护眼视觉层：全部由纯函数派生，默认关时不渲染任何遮罩 */
+const blueOverlay = computed(() => blueLightOverlay(prefs.value.blueLight))
+const rulerOverlay = computed(() => rulerMask(prefs.value.rulerStyle))
+const paperTurn = computed(() => paperTurnStyle(prefs.value.paperTurn))
+const eyeRestNotice = ref(false)
+const eyeRestCopyText = eyeRestCopy()
+let eyeRestMinutesElapsed = 0
+let eyeRestTimer: ReturnType<typeof setInterval> | null = null
+
+function tickEyeRest(): void {
+  if (prefs.value.eyeRestMinutes <= 0) { eyeRestMinutesElapsed = 0; return }
+  eyeRestMinutesElapsed += 0.5 // 每 30 秒一次
+  if (shouldRemindEyeRest(eyeRestMinutesElapsed, prefs.value.eyeRestMinutes)) {
+    eyeRestNotice.value = true
+    eyeRestMinutesElapsed = 0
+  }
+}
+
 const verticalDirEntries = computed(() =>
   (Object.keys(READER_VERTICAL_DIRS) as ReaderVerticalDir[]).map((id) => ({
     id,
@@ -426,6 +579,148 @@ const {
   handleGesture, setGesture, hotzoneDisabled,
   onWheel, onTouchStart, onTouchEnd,
 } = handsfree
+// ---- 书内搜索（P0-②：注入式，命中跳页 + 段落高亮，纯函数无 IO） ----
+const searchOpen = ref(false)
+const searchQuery = ref('')
+const searchRegex = ref(false)
+const searchInputRef = ref<HTMLInputElement | null>(null)
+const searchCursor = ref(0)
+const searchHits = computed<SearchHit[]>(() =>
+  searchInBook(props.paragraphs, searchQuery.value, { regex: searchRegex.value }),
+)
+const searchHitParas = computed(() => hitParagraphIndices(searchHits.value))
+const searchCountLabel = computed(() => {
+  if (!searchQuery.value.trim()) return '输入关键词'
+  if (!searchHits.value.length) return '无命中'
+  return `${Math.min(searchCursor.value + 1, searchHits.value.length)} / ${searchHits.value.length}`
+})
+
+// ---- 位置书签（注入式：bookId 由宿主传入；记住读到第几段，一键回跳） ----
+const bookmarks = useReaderBookmarks({
+  getBookId: () => props.bookId,
+  getParagraphText: (index) => props.paragraphs[index] ?? '',
+})
+const bookmarkOpen = ref(false)
+/** 当前段落下标：滚动模式由 onScroll 更新，翻页模式取当前页首段 */
+const currentParaIndex = ref(0)
+const currentBookmarked = computed(() => bookmarks.isMarked(currentParaIndex.value))
+const bookmarkHint = computed(() =>
+  currentBookmarked.value ? '取消此段书签' : '在此段加书签（记住位置）',
+)
+
+function toggleBookmarkPanel(): void {
+  bookmarkOpen.value = !bookmarkOpen.value
+}
+
+function addBookmarkHere(): void {
+  const idx = currentParaIndex.value
+  if (currentBookmarked.value) {
+    const existing = bookmarks.bookmarks.value.find((b) => b.paragraphIndex === idx)
+    if (existing) bookmarks.remove(existing.id)
+  } else {
+    bookmarks.addAt(idx)
+  }
+}
+
+/** 回跳到书签所在段落，复用搜索命中/续读的定位机制 */
+function jumpToBookmark(paragraphIndex: number): void {
+  if (prefs.value.mode === 'paged') {
+    currentPage.value = pageForParagraph(pages.value, paragraphIndex)
+    scrollSurfaceTop()
+  } else {
+    nextTick(() => scrollToParagraph(paragraphIndex))
+  }
+  currentParaIndex.value = paragraphIndex
+  bookmarkOpen.value = false
+}
+
+function removeBookmarkById(id: string): void {
+  bookmarks.remove(id)
+}
+
+/** 段落显示文本：简繁转换只作用于显示层，原文与命中 index 不变（字数守门保证对齐） */
+function displayPara(text: string): string {
+  return convertForDisplay(text, prefs.value.zhVariant)
+}
+
+/** 简繁按钮：auto → 繁 → 简 → auto 循环，写入 prefs 持久化 */
+const zhVariantLabel = computed(() =>
+  prefs.value.zhVariant === 'traditional' ? '简' : prefs.value.zhVariant === 'simplified' ? '原' : '繁',
+)
+const zhVariantTitle = computed(() => ({
+  auto: '当前：原文显示。点按切繁体',
+  traditional: '当前：繁体显示。点按切简体',
+  simplified: '当前：简体显示。点按回原文',
+}[prefs.value.zhVariant]))
+function cycleZhVariant(): void {
+  const next: ZhVariant = { auto: 'traditional', traditional: 'simplified', simplified: 'auto' }[prefs.value.zhVariant] as ZhVariant
+  setPref('zhVariant', next)
+}
+
+/** 段落文本 → 高亮分段（带全局命中序号，用于 is-current）；无搜索时单段普通文本 */
+function paragraphSegments(idx: number, text: string): Array<{ text: string; hit: boolean; hitIndex: number }> {
+  const shown = displayPara(text)
+  if (!searchHits.value.length || !searchHitParas.value.has(idx)) {
+    return [{ text: shown, hit: false, hitIndex: -1 }]
+  }
+  // 搜索命中基于原文 index；转换守门保证字数一致，segmentParagraph 用显示文本切分区间仍对齐
+  const segs = segmentParagraph(shown, searchHits.value, idx)
+  // 段内 hit 段按出现顺序对应到全局命中序号
+  const globalIdx = searchHits.value
+    .map((h, i) => ({ h, i }))
+    .filter(x => x.h.paraIndex === idx)
+    .map(x => x.i)
+  let k = 0
+  return segs.map(seg => {
+    if (!seg.hit) return { ...seg, hitIndex: -1 }
+    return { ...seg, hitIndex: globalIdx[k++] ?? -1 }
+  })
+}
+
+function onSearchInput(): void {
+  searchCursor.value = 0
+  revealSearchHit()
+}
+
+function toggleSearch(): void {
+  searchOpen.value = !searchOpen.value
+  if (searchOpen.value) nextTick(() => searchInputRef.value?.focus())
+  else {
+    searchQuery.value = ''
+    searchCursor.value = 0
+  }
+}
+
+function closeSearch(): void {
+  searchOpen.value = false
+  searchQuery.value = ''
+  searchCursor.value = 0
+}
+
+/** 把当前命中段落滚到可视区：翻页模式跳到对应页，滚动模式直接定位段落 */
+function revealSearchHit(): void {
+  const hit = searchHits.value[searchCursor.value]
+  if (!hit) return
+  if (prefs.value.mode === 'paged') {
+    currentPage.value = pageForParagraph(pages.value, hit.paraIndex)
+    scrollSurfaceTop()
+  } else {
+    nextTick(() => scrollToParagraph(hit.paraIndex))
+  }
+}
+
+function searchNext(): void {
+  if (!searchHits.value.length) return
+  searchCursor.value = (searchCursor.value + 1) % searchHits.value.length
+  revealSearchHit()
+}
+
+function searchPrev(): void {
+  if (!searchHits.value.length) return
+  searchCursor.value = (searchCursor.value - 1 + searchHits.value.length) % searchHits.value.length
+  revealSearchHit()
+}
+
 const progress = computed(() => pageProgress(currentPage.value, totalPages.value))
 const pageInfo = computed(() => pages.value[currentPage.value] ?? null)
 
@@ -548,7 +843,8 @@ function goPage(delta: number, fromAuto = false): void {
   currentPage.value = next
   openAnnot.value = null
   scrollSurfaceTop()
-  emit('progress', pageInfo.value?.paraStart ?? 0)
+  currentParaIndex.value = pageInfo.value?.paraStart ?? 0
+  emit('progress', currentParaIndex.value)
 }
 
 function setMode(mode: ReaderMode): void {
@@ -590,6 +886,7 @@ function onScroll(): void {
     else break
   }
   currentPage.value = pageForParagraph(pages.value, idx)
+  currentParaIndex.value = idx
   emit('progress', idx)
 }
 
@@ -608,6 +905,7 @@ function doReset(): void {
 function applyResume(): void {
   const idx = props.resumeIndex
   if (!idx || idx <= 0) return
+  currentParaIndex.value = idx
   if (prefs.value.mode === 'paged') {
     currentPage.value = pageForParagraph(pages.value, idx)
     scrollSurfaceTop()
@@ -630,11 +928,13 @@ onMounted(() => {
   applyResume()
   status.startClock()
   status.loadBattery()
+  eyeRestTimer = setInterval(tickEyeRest, 30_000)
   window.addEventListener('mousedown', onDocMouseDown)
 })
 onBeforeUnmount(() => {
   status.stopClock()
   handsfree.dispose()
+  if (eyeRestTimer) { clearInterval(eyeRestTimer); eyeRestTimer = null }
   window.removeEventListener('mousedown', onDocMouseDown)
 })
 </script>
@@ -879,6 +1179,38 @@ onBeforeUnmount(() => {
   perspective: 1400px;
 }
 
+/* 护眼遮罩：不拦截指针，纯视觉层 */
+.ird-blue-overlay,
+.ird-ruler-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.ird-ruler-overlay { z-index: 3; }
+
+.ird-eye-config {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xxs, 6px);
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.ird-eye-rest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 var(--hf-s-xs, 10px);
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--ird-accent) 30%, transparent);
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--ird-text);
+  background: color-mix(in srgb, var(--ird-accent) 8%, transparent);
+}
+
 /* 竖排：滚动模式改为横向滚动；翻页模式栏高撑满、超出裁切为「一页之宽」 */
 .ird-surface.layout-vertical.mode-scroll {
   overflow-x: auto;
@@ -934,6 +1266,102 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--ird-text, #2f2a24);
   cursor: pointer;
+}
+
+/* ---- 位置书签面板 ---- */
+.ird-bookmark-pop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-bottom: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 8%, transparent);
+  background: color-mix(in srgb, var(--ird-accent, #c46a5a) 5%, transparent);
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.ird-bookmark-pop-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--hf-f-xs);
+  font-weight: var(--hf-fw-semibold);
+  color: var(--ird-text, #2f2a24);
+}
+.ird-bm-add {
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  border: 1px solid var(--ird-accent, #c46a5a);
+  background: transparent;
+  color: var(--ird-accent, #c46a5a);
+  cursor: pointer;
+}
+.ird-bm-add:hover {
+  background: color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent);
+}
+.ird-bm-empty {
+  font-size: var(--hf-f-xs);
+  color: var(--ird-muted, #8a8375);
+  line-height: 1.6;
+}
+.ird-bm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+}
+.ird-bm-row {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+}
+.ird-bm-jump {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 12%, transparent);
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: var(--ird-text, #2f2a24);
+  cursor: pointer;
+  text-align: left;
+}
+.ird-bm-jump:hover {
+  border-color: var(--ird-accent, #c46a5a);
+}
+.ird-bm-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ird-bm-pos {
+  flex: none;
+  color: var(--ird-muted, #8a8375);
+}
+.ird-bm-del {
+  flex: none;
+  font-family: inherit;
+  font-size: var(--hf-f-md);
+  line-height: 1;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: none;
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: var(--ird-muted, #8a8375);
+  cursor: pointer;
+}
+.ird-bm-del:hover {
+  color: var(--ird-accent, #c46a5a);
+  background: color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent);
 }
 
 .ird-surface:focus {
@@ -1270,6 +1698,76 @@ onBeforeUnmount(() => {
 .ird-dict-input:focus {
   outline: none;
   border-color: var(--ird-accent, #c46a5a);
+}
+
+/* ---- P0-② 书内搜索行 + 命中高亮 ---- */
+.ird-search-btn {
+  border-color: color-mix(in srgb, var(--ird-accent, #c46a5a) 40%, transparent);
+  color: var(--ird-accent, #c46a5a);
+}
+
+.ird-zh-btn {
+  min-width: 2em;
+  border-color: color-mix(in srgb, var(--ird-accent, #c46a5a) 28%, transparent);
+}
+
+.ird-search-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
+  border-top: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 10%, transparent);
+}
+
+.ird-search-input {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
+  border-radius: var(--hf-r-sm);
+  background: transparent;
+  color: var(--ird-text, #2f2a24);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+}
+
+.ird-search-input:focus {
+  outline: none;
+  border-color: var(--ird-accent, #c46a5a);
+}
+
+.ird-search-count {
+  font-size: var(--hf-f-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--ird-muted, #8a8375);
+  white-space: nowrap;
+}
+
+.ird-search-regex {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--hf-f-xs);
+  color: var(--ird-text, #2f2a24);
+  cursor: pointer;
+}
+
+.ird-search-regex input {
+  accent-color: var(--ird-accent, #c46a5a);
+}
+
+.ird-search-mark {
+  background: color-mix(in srgb, var(--ird-accent, #c46a5a) 30%, transparent);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.ird-search-mark.is-current {
+  background: var(--ird-accent, #c46a5a);
+  color: var(--ird-bg, #f7f5ef);
 }
 
 @media (max-width: 639px) {

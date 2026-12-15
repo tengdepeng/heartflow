@@ -12,6 +12,13 @@
 
 import { ref, computed } from 'vue'
 import { storage } from '../../engine/storage'
+import { normalizeZhVariant, type ZhVariant } from './zh-convert'
+import {
+  clampBlueLight, normalizeRulerStyle, normalizeEyeRest,
+  type RulerStyle, type EyeRestMinutes,
+} from './reader-eye-care'
+
+export type { ZhVariant }
 
 export const READER_PREFS_KEY = 'hf:reading:reader_prefs'
 
@@ -212,8 +219,18 @@ export interface ReaderPrefs {
   hyphenate: boolean
   /** 正文语言（用于断词连字符规则，如 zh-CN / en / ja） */
   textLang: string
+  /** 简繁显示：auto 原文 / simplified 强制简体 / traditional 强制繁体（只作用于显示层） */
+  zhVariant: ZhVariant
   /** 底部工具条可勾选显示项（欧路①：用户自定工具条内容） */
   toolbarItems: ReaderToolbarItems
+  /** 蓝光过滤强度 0~95，0 = 关（静读天下护眼借鉴，默认关） */
+  blueLight: number
+  /** 阅读尺样式 0~6，0 = 关（默认关） */
+  rulerStyle: RulerStyle
+  /** 视力保护提醒间隔分钟 0/20/30/45，0 = 关（默认关） */
+  eyeRestMinutes: EyeRestMinutes
+  /** 纸张翻页仿真，默认关 */
+  paperTurn: boolean
 }
 
 export const FONT_SIZE_MIN = 14
@@ -235,7 +252,12 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   autoFlipIntervalSec: DEFAULT_AUTO_FLIP_INTERVAL,
   hyphenate: false,
   textLang: 'zh-CN',
+  zhVariant: 'auto',
   toolbarItems: { ...DEFAULT_TOOLBAR_ITEMS },
+  blueLight: 0,
+  rulerStyle: 0,
+  eyeRestMinutes: 0,
+  paperTurn: false,
 }
 
 export function clampFontSize(v: number): number {
@@ -382,7 +404,12 @@ function normalize(raw: Partial<ReaderPrefs> | null | undefined): ReaderPrefs {
     hyphenate: raw.hyphenate === true,
     textLang:
       typeof raw.textLang === 'string' && raw.textLang.trim() ? raw.textLang.trim() : d.textLang,
+    zhVariant: normalizeZhVariant(raw.zhVariant),
     toolbarItems: normalizeToolbarItems(raw.toolbarItems),
+    blueLight: clampBlueLight(typeof raw.blueLight === 'number' ? raw.blueLight : d.blueLight),
+    rulerStyle: normalizeRulerStyle(raw.rulerStyle),
+    eyeRestMinutes: normalizeEyeRest(raw.eyeRestMinutes),
+    paperTurn: raw.paperTurn === true,
   }
 }
 

@@ -247,3 +247,38 @@ describe('ImmersiveReaderPanel · 段落批注', () => {
     expect(wrapper.find('.ird-export-btn').exists()).toBe(false)
   })
 })
+
+describe('ImmersiveReaderPanel · 护眼增强（默认关）', () => {
+  it('默认不渲染任何护眼遮罩与提醒', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.ird-blue-overlay').exists()).toBe(false)
+    expect(wrapper.find('.ird-ruler-overlay').exists()).toBe(false)
+    expect(wrapper.find('[data-test="ird-eye-rest"]').exists()).toBe(false)
+  })
+
+  it('点「暖光」开蓝光过滤，遮罩出现；再点点关闭', async () => {
+    const wrapper = await getWrapper()
+    await wrapper.find('[data-test="ird-blue-toggle"]').trigger('click')
+    expect(wrapper.find('.ird-blue-overlay').exists()).toBe(true)
+    await wrapper.find('[data-test="ird-blue-toggle"]').trigger('click')
+    expect(wrapper.find('.ird-blue-overlay').exists()).toBe(false)
+  })
+
+  it('点「尺」循环阅读尺样式，遮罩随开关出现/消失', async () => {
+    const wrapper = await getWrapper()
+    const toggle = wrapper.find('[data-test="ird-ruler-toggle"]')
+    await toggle.trigger('click')
+    expect(wrapper.find('.ird-ruler-overlay').exists()).toBe(true)
+    for (let i = 0; i < 6; i++) await toggle.trigger('click')
+    expect(wrapper.find('.ird-ruler-overlay').exists()).toBe(false)
+  })
+
+  it('纸页开关切换纸张翻页仿真', async () => {
+    const wrapper = await getWrapper()
+    const toggle = wrapper.find('[data-test="ird-paper-toggle"]')
+    await toggle.trigger('click')
+    expect(toggle.classes()).toContain('ird-step-on')
+    await toggle.trigger('click')
+    expect(toggle.classes()).not.toContain('ird-step-on')
+  })
+})

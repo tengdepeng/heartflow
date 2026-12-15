@@ -84,6 +84,10 @@ export { flowHighlightToStudy } from './highlight-flow'
 
 // ---- 电子书本地解析（乙-2：epub/pdf/txt → 纯文本，不触云） ----
 export {
+  clampBlueLight, normalizeRulerStyle, normalizeEyeRest,
+  blueLightOverlay, rulerMask, eyeRestCopy, shouldRemindEyeRest, paperTurnStyle,
+} from './reader-eye-care'
+export {
   parseBookFile, stripHtmlToText, readFileAsText, decodeBookBytes,
   parseHtml, parseDocx, parseFb2, parseZipBooks,
   SUPPORTED_BOOK_EXTENSIONS, BOOK_ACCEPT,
