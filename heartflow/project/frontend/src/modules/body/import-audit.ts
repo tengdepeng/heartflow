@@ -7,6 +7,7 @@
 // ============================================================
 
 import { storage } from '../../engine/storage'
+import { storageVersion } from '../../engine/storage/core'
 import { IMPORT_AUDIT_KEY } from './storage-keys'
 import { readConsent, requireConsent } from './privacy-consent'
 import type { DataAction, SensitiveField } from './privacy-consent'
@@ -167,6 +168,9 @@ function removeRecords(refs: readonly AuditRecordRef[]): { removed: number; fail
 
 /** 按日倒序返回审计批次；传 direction 可只看该方向。 */
 export function listAuditBatches(direction?: AuditDirection): DataAuditBatch[] {
+  // 建立 Vue 响应式依赖：导入面板写入批次会递增 storageVersion，
+  // 审计面板的 computed 需要立刻看到新批次，而不是等页面刷新。
+  void storageVersion.value
   const batches = readBatches()
   return (direction ? batches.filter((b) => b.direction === direction) : batches)
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))

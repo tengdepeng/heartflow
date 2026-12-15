@@ -76,4 +76,24 @@ describe('BodyDataPrivacyPanel', () => {
     expect(w.text()).toContain('已移除 2 条导入记录')
     expect(w.text()).toContain('已撤销')
   })
+
+  it('外部导入写入批次后无需刷新页面即可看到（跨组件响应式）', async () => {
+    const w = mount(BodyDataPrivacyPanel)
+    await nextTick()
+    expect(w.find('[data-test="bdp-empty"]').exists()).toBe(true)
+
+    // 模拟导入面板在另一个组件里写 KV（审计落库同样过硬授权门禁）
+    setFieldConsent('import', 'weight', true, NOW)
+    recordImportBatch({
+      source: 'apple-health',
+      fields: ['weight'],
+      count: 1,
+      records: [{ key: METRICS_KEY, id: 'external-1' }],
+    }, NOW)
+    await nextTick()
+
+    expect(w.find('[data-test="bdp-empty"]').exists()).toBe(false)
+    expect(w.findAll('[data-test="audit-batch"]')).toHaveLength(1)
+    expect(w.text()).toContain('apple-health')
+  })
 })

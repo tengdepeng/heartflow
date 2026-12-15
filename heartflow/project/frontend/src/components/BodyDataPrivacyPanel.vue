@@ -5,7 +5,7 @@
 // 导出文件一旦离设备无法召回，UI 只留审计，不给虚假撤回按钮。
 // ============================================================
 
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import {
   readConsent,
   revokeAllConsent,
@@ -18,13 +18,14 @@ import { listAuditBatches, revokeImportBatch } from '../modules/body/import-audi
 import type { DataAuditBatch } from '../modules/body/import-audit'
 
 const consent = ref<ConsentState>(readConsent())
-const batches = ref<DataAuditBatch[]>([])
+// 导入/撤销在别的组件里写 KV；listAuditBatches() 依赖 storageVersion，
+// 这里用 computed 才能让批次列表跨组件即时刷新。
+const batches = computed<DataAuditBatch[]>(() => listAuditBatches())
 const message = ref('')
 const confirmingRevokeAll = ref(false)
 
 function refresh() {
   consent.value = readConsent()
-  batches.value = listAuditBatches()
 }
 onMounted(refresh)
 
