@@ -18,7 +18,7 @@ describe('BookShelfPanel 书架录入（接 hall 引擎）', () => {
 
   it('挂载后空书架显示提示', () => {
     const w = mount(BookShelfPanel)
-    expect(w.text()).toContain('书架还空着')
+    expect(w.text()).toContain('这里放你正在读和想读的书')
     expect(bridge.books.value).toHaveLength(0)
   })
 
@@ -207,5 +207,76 @@ describe('BookShelfPanel 书架录入（接 hall 引擎）', () => {
     await input.trigger('keyup', { key: 'Enter' })
     await w.vm.$nextTick()
     expect(bridge.books.value.find((b) => b.id === book.id)!.tags).toEqual(['经典'])
+  })
+
+  it('书架搜索：普通词按书名/作者/标签包含匹配', async () => {
+    bridge.addBook('三体', '刘慈欣', 300, ['科幻'])
+    bridge.addBook('活着', '余华', 200, ['现实'])
+    const w = mount(BookShelfPanel)
+    const search = w.find('input[data-test="shelf-search"]')
+
+    await search.setValue('刘慈欣')
+    expect(w.text()).toContain('三体')
+    expect(w.text()).not.toContain('活着')
+
+    await search.setValue('现实')
+    expect(w.text()).toContain('活着')
+    expect(w.text()).not.toContain('三体')
+  })
+
+  it('书架搜索：* ? 通配符按整串匹配书名（导入书书名即文件名）', async () => {
+    bridge.addBook('三体.txt', '', 300, [])
+    bridge.addBook('活着', '', 200, [])
+    const w = mount(BookShelfPanel)
+    const search = w.find('input[data-test="shelf-search"]')
+
+    await search.setValue('*.txt')
+    expect(w.text()).toContain('三体.txt')
+    expect(w.text()).not.toContain('活着')
+
+    await search.setValue('活?')
+    expect(w.text()).toContain('活着')
+    expect(w.text()).not.toContain('三体.txt')
+  })
+
+  it('书架搜索：多词 AND，清空按钮恢复全部', async () => {
+    bridge.addBook('三体', '刘慈欣', 300, ['科幻'])
+    bridge.addBook('活着', '余华', 200, ['现实'])
+    const w = mount(BookShelfPanel)
+    const search = w.find('input[data-test="shelf-search"]')
+
+    await search.setValue('三体 现实')
+    expect(w.find('[data-test="shelf-empty"]').exists()).toBe(true)
+    expect(w.text()).toContain('没有匹配')
+
+    await w.find('button[data-test="shelf-search-clear"]').trigger('click')
+    await w.vm.$nextTick()
+    expect(w.text()).toContain('三体')
+    expect(w.text()).toContain('活着')
+  })
+
+  it('书架搜索无结果时给出提示且可一键清空', async () => {
+    bridge.addBook('三体', '刘慈欣', 300, [])
+    const w = mount(BookShelfPanel)
+    await w.find('input[data-test="shelf-search"]').setValue('不存在的书')
+
+    expect(w.find('[data-test="shelf-empty"]').text()).toContain('没有匹配')
+    await w.find('[data-test="shelf-search-clear-empty"]').trigger('click')
+    await w.vm.$nextTick()
+    expect(w.text()).toContain('三体')
+  })
+
+  it('网格视图下搜索同样生效', async () => {
+    bridge.addBook('三体', '刘慈欣', 300, [])
+    bridge.addBook('活着', '余华', 200, [])
+    const w = mount(BookShelfPanel)
+    await w.findAll('.bsf-view-btn')[1].trigger('click')
+    await w.vm.$nextTick()
+    await w.find('input[data-test="shelf-search"]').setValue('三体')
+    await w.vm.$nextTick()
+
+    const grid = w.find('.sgp')
+    expect(grid.text()).toContain('三体')
+    expect(grid.text()).not.toContain('活着')
   })
 })

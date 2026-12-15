@@ -21,7 +21,7 @@
       </div>
       <div class="rin-actions">
         <button type="submit" class="rin-btn" :disabled="!form.content.trim()">收入待读箱</button>
-        <button type="button" class="rin-btn rin-import" @click="importInput?.click()">导入文件 (.txt/.epub/.pdf)</button>
+        <button type="button" class="rin-btn rin-import" :title="`支持 ${BOOK_ACCEPT.split(',').join(' / ')}`" @click="importInput?.click()">导入文件</button>
         <input ref="importInput" type="file" :accept="BOOK_ACCEPT" hidden @change="onImport" />
       </div>
     </form>

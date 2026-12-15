@@ -98,6 +98,10 @@ export type { ParsedBook } from './book-import'
 export { searchInBook, segmentParagraph, hitParagraphIndices } from './book-search'
 export type { SearchOptions, SearchHit, TextSegment } from './book-search'
 
+// ---- 书架检索（通配符文件名/书名 * ?，多词 AND，线性匹配无回溯） ----
+export { wildcardMatch, filterBooksByQuery } from './book-filter'
+export type { IShelfSearchable } from './book-filter'
+
 // ---- 简繁显示转换（P1-①：auto/繁/简 三态，只作用于显示层、可逆） ----
 export { convertForDisplay, normalizeZhVariant } from './zh-convert'
 export type { ZhVariant } from './zh-convert'

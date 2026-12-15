@@ -50,9 +50,9 @@
       <button type="submit" class="bsf-btn" :disabled="!newBook.title.trim()">加入书架</button>
     </form>
 
-    <!-- 导入电子书（本地解析 .txt/.epub/.pdf → 按书正文） -->
+    <!-- 导入电子书（本地解析支持格式见 BOOK_ACCEPT → 按书正文） -->
     <div class="bsf-import-row">
-      <button type="button" class="bsf-btn bsf-import-btn" @click="importInput?.click()">导入电子书 (.txt/.epub/.pdf)</button>
+      <button type="button" class="bsf-btn bsf-import-btn" :title="`支持 ${BOOK_ACCEPT.split(',').join(' / ')}`" @click="importInput?.click()">导入电子书</button>
       <button type="button" class="bsf-btn bsf-merge-btn" data-test="merge-import-open" @click="openMerge">合并分章导入</button>
     </div>
     <input ref="importInput" type="file" :accept="BOOK_ACCEPT" hidden @change="onImportBook" />
@@ -122,6 +122,25 @@
           @click="setView('grid')"
         >网格</button>
       </div>
+      <div class="bsf-search-field">
+        <span class="bsf-search-icon" aria-hidden="true">⌕</span>
+        <input
+          v-model="shelfQuery"
+          type="search"
+          class="bsf-search"
+          data-test="shelf-search"
+          placeholder="找书：书名/作者/标签，支持 * ?"
+          aria-label="搜索书架"
+        />
+        <button
+          v-if="shelfQuery"
+          type="button"
+          class="bsf-search-clear"
+          data-test="shelf-search-clear"
+          aria-label="清空搜索"
+          @click="shelfQuery = ''"
+        >✕</button>
+      </div>
       <label class="bsf-sort-field">
         <span>排序</span>
         <select class="bsf-sort" :value="shelfPrefs.sort" @change="onSortChange">
@@ -141,7 +160,7 @@
         class="bsf-tagchip"
         :class="{ active: activeTag === '' }"
         @click="activeTag = ''"
-      >全部 {{ visibleBooks.length }}</button>
+      >全部 {{ queryFilteredBooks.length }}</button>
       <button
         v-for="t in allTagList"
         :key="t.tag"
@@ -170,13 +189,20 @@
 
     <!-- 列表分区视图 -->
     <template v-else>
-      <div v-if="visibleBooks.length === 0" class="bsf-empty" data-test="shelf-empty">
+      <div v-if="queryFilteredBooks.length === 0" class="bsf-empty" data-test="shelf-empty">
         <template v-if="books.length === 0">
           <p class="bsf-empty-title">这里放你正在读和想读的书</p>
           <p class="bsf-empty-hint">导入一本，就能开始阅读、记进度、摘录。</p>
           <div class="bsf-empty-actions">
             <button type="button" class="bsf-btn" data-test="shelf-empty-import" @click="importInput?.click()">导入第一本书</button>
             <button type="button" class="bsf-link" @click="openMerge">或多份分章合并</button>
+          </div>
+        </template>
+        <template v-else-if="shelfQuery.trim()">
+          <p class="bsf-empty-title">没有匹配「{{ shelfQuery.trim() }}」的书</p>
+          <p class="bsf-empty-hint">书名、作者、标签都能找；* 表示任意字符，? 表示一个字符。</p>
+          <div class="bsf-empty-actions">
+            <button type="button" class="bsf-link" data-test="shelf-search-clear-empty" @click="shelfQuery = ''">清空搜索</button>
           </div>
         </template>
         <template v-else>
@@ -331,7 +357,7 @@
 import { computed, reactive, ref } from 'vue'
 import { useReadingBridge } from '../modules/reading/reading-bridge'
 import { READING_STATUS_META } from '../modules/reading/types'
-import { hasBookContent, parseBookFile, BOOK_ACCEPT } from '../modules/reading'
+import { hasBookContent, parseBookFile, BOOK_ACCEPT, filterBooksByQuery } from '../modules/reading'
 import { saveBookContent } from '../modules/reading/book-content'
 import {
   useShelfOrganizer,
@@ -393,12 +419,17 @@ const visibleBooks = computed(() => {
   return books.value.filter((b) => !priv.has(b.id))
 })
 
+// ---- 书名/文件名检索（静读天下式通配符 * ?，普通词按包含匹配） ----
+const shelfQuery = ref('')
+/** 检索过滤后的书目：私密过滤之后、标签过滤之前 */
+const queryFilteredBooks = computed(() => filterBooksByQuery(visibleBooks.value, shelfQuery.value))
+
 // ---- 标签筛选（静读天下式灵活标签） ----
 const activeTag = ref('')
 const tagFilteredBooks = computed(() =>
-  activeTag.value ? booksWithTag(visibleBooks.value, activeTag.value) : visibleBooks.value,
+  activeTag.value ? booksWithTag(queryFilteredBooks.value, activeTag.value) : queryFilteredBooks.value,
 )
-const allTagList = computed(() => allTags(visibleBooks.value))
+const allTagList = computed(() => allTags(queryFilteredBooks.value))
 
 /** 被隐藏的私密藏书数量（供提示文案） */
 const hiddenPrivate = computed(() => {
@@ -712,6 +743,14 @@ void openGoalEditor
 .bsf-view-btn { border: none; background: transparent; color: var(--text-secondary); font-size: var(--hf-f-xs); font-family: inherit; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); cursor: pointer; transition: all var(--hf-motion-md); }
 .bsf-view-btn:hover { color: rgba(var(--text-primary-rgb), 0.75); }
 .bsf-view-btn.active { background: rgba(var(--accent-rgb), 0.12); color: var(--accent); }
+.bsf-search-field { display: inline-flex; align-items: center; gap: var(--hf-s-xxs); min-width: 220px; padding: 0 var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.15); border-radius: var(--hf-r-sm); background: var(--hf-overlay-black-8); transition: border-color var(--hf-motion-md); }
+.bsf-search-field:focus-within { border-color: rgba(var(--accent-rgb), 0.85); }
+.bsf-search-icon { font-size: var(--hf-f-md); line-height: 1; color: rgba(var(--accent-rgb), 0.85); }
+.bsf-search { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; padding: var(--hf-s-xs) 0; }
+.bsf-search::placeholder { color: rgba(var(--text-primary-rgb), 0.45); }
+.bsf-search::-webkit-search-cancel-button { display: none; }
+.bsf-search-clear { border: 0; background: transparent; color: var(--text-secondary); font-size: var(--hf-f-xs); cursor: pointer; padding: 2px 4px; }
+.bsf-search-clear:hover { color: var(--accent); }
 .bsf-sort-field { display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bsf-sort { background: var(--hf-overlay-black-8); border: 1px solid rgba(var(--accent-rgb), 0.15); border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .bsf-sort:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.85); }
