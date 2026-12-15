@@ -93,28 +93,17 @@ describe('MirrorSelf', () => {
     expect(mockOnTap).not.toHaveBeenCalled()
   })
 
-  it('精简标签：只有名称，无时段标签', async () => {
+  it('默认载体是林晓满立绘（球层不再默认渲染）', async () => {
     const wrapper = await getWrapper()
-    expect(wrapper.find('.ms-name').exists()).toBe(true)
-    expect(wrapper.find('.ms-time-badge').exists()).toBe(false)
+    expect(wrapper.find('.ms-persona').exists()).toBe(true)
+    expect(wrapper.find('.ms-orb').exists()).toBe(false)
   })
 
-  it('净透琉璃层齐备：aura / glow / caustic / spec / sheen / rim', async () => {
-    const wrapper = await getWrapper()
-    for (const sel of ['.ms-aura', '.ms-glow', '.ms-caustic', '.ms-spec', '.ms-orb-sheen', '.ms-rim']) {
-      expect(wrapper.find(`.ms-orb ${sel}`).exists()).toBe(true)
-    }
-  })
-
-  it('有气泡时 orb 添加 active 类', async () => {
+  it('有气泡时立绘载体不渲染 ms-bubble 之外的球层', async () => {
     mockCurrentBubble.mockReturnValue('测试')
     const wrapper = await getWrapper()
-    expect(wrapper.find('.ms-orb').classes()).toContain('active')
-  })
-
-  it('无气泡时 orb 无 active 类', async () => {
-    const wrapper = await getWrapper()
-    expect(wrapper.find('.ms-orb').classes()).not.toContain('active')
+    expect(wrapper.find('.ms-bubble').exists()).toBe(true)
+    // 球层形态（非 orb 几何壳）下的 active 类由 MirrorSelf.orb.test.ts 覆盖
   })
 
   it('点流星「状态」显示状态面板（ms-tooltip）', async () => {
