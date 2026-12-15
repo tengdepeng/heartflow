@@ -224,10 +224,16 @@ vi.mock('vue-router', async (importOriginal) => {
     isReady: vi.fn(() => Promise.resolve()),
     install: vi.fn(),
   }
+  // 真注入优先、无注入才回落桩：测试文件用 global.plugins=[router] 挂真 router 时
+  // 必须拿到那个真 router，否则对 router.push 的 spy 永远看不到调用（曾让
+  // NaturalLanguageCreate 的 3 条跳转断言假红）。无注入时真 useRouter 返回 undefined，
+  // 因此这里用 ?? 回落，而不是无条件返回桩。
+  const realUseRouter = (actual as { useRouter?: () => unknown }).useRouter
+  const realUseRoute = (actual as { useRoute?: () => unknown }).useRoute
   return {
     ...actual,
-    useRouter: () => stubRouter,
-    useRoute: () => stubRoute,
+    useRouter: () => (realUseRouter?.() ?? stubRouter),
+    useRoute: () => (realUseRoute?.() ?? stubRoute),
     RouterLink: RouterLinkStub,
     RouterView: RouterViewStub,
   }
