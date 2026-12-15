@@ -64,7 +64,7 @@
               >{{ slotHarvested(row.id) ? '本轮已收获' : (ready ? '收成种子' : `还差 ${Math.max(0, 100 - progressValue)}%`) }}</button>
             </li>
           </ul>
-          <p class="gsc-note">同一轮专注只可收获一次；进度回落后再开启新一轮。</p>
+          <p class="gsc-note">同一轮专注只可收获一次；收获后进度归零，再开启新一轮。</p>
         </div>
       </div>
     </template>

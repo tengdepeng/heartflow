@@ -92,6 +92,7 @@ import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRecoveryLoop, type SuggestionKind } from '../modules/rest/recovery-loop'
 import { renderRecoveryCard, dataUrlToBytes } from '../modules/rest/recovery-share-card'
 import { getLocalDateKey } from '../utils/time'
+import { readLocalBlob } from '../utils/local-blob'
 import { grantFsPath } from '../utils/platform'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
@@ -181,7 +182,7 @@ async function onSaveCard(): Promise<void> {
 async function onSystemShare(): Promise<void> {
   if (!cardDataUrl.value || !canSystemShare.value) return
   try {
-    const blob = await (await fetch(cardDataUrl.value)).blob()
+    const blob = await readLocalBlob(cardDataUrl.value)
     const file = new File([blob], `heartflow-recovery-${getLocalDateKey()}.png`, { type: 'image/png' })
     if (!navigator.canShare({ files: [file] })) {
       cardMessage.value = '当前系统不支持分享图片，请长按图片保存后再发送'

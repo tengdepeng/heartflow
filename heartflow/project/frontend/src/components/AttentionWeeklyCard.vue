@@ -31,6 +31,7 @@ import type { AttentionWeeklyReport, AttentionTrend } from '../modules/attention
 import type { RoomUsageRanking } from '../modules/attention/room-usage'
 import { renderAttentionWeeklyCard, weeklyCardBytes } from '../modules/attention/attention-share-card'
 import { getLocalDateKey } from '../utils/time'
+import { readLocalBlob } from '../utils/local-blob'
 import { grantFsPath } from '../utils/platform'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
@@ -109,7 +110,7 @@ async function onSave(): Promise<void> {
 async function onShare(): Promise<void> {
   if (!dataUrl.value || !canShare.value) return
   try {
-    const blob = await (await fetch(dataUrl.value)).blob()
+    const blob = await readLocalBlob(dataUrl.value)
     const file = new File([blob], `heartflow-weekly-${getLocalDateKey()}.png`, { type: 'image/png' })
     if (!navigator.canShare({ files: [file] })) {
       message.value = '当前系统不支持分享图片，请长按图片保存后再发送'

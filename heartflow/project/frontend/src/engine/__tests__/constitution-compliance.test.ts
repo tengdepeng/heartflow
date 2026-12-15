@@ -370,6 +370,12 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
       // 2026-12-02：该逻辑从 VisualChartPanel.vue 原样抽到本 composable（见文件首行），
       // 守卫不变；路径随拆分更新。下方另有守卫语义断言校验三重前置仍在，非无条件放行。
       'components/visual-chart/use-visual-chart-data.ts',
+      // 本地内联资源读取的唯一出口：readLocalBlob 的入参先经 isLocalObjectUrl
+      // （/^(data|blob):/）硬前置校验，非 data:/blob: 直接抛错 ⇒ fail-closed by construction，
+      // 不存在外联路径。界面里的图片 blob 恒来自本地画布/本地文件/IndexedDB。
+      // 把 fetch 收敛到这一处，是为了不让各调用点各自持有 fetch(url) 的入口。
+      // 纯文本扫描看不穿该前置校验，属误伤；下方另有守卫语义断言盯着前置仍在。
+      'utils/local-blob.ts',
     ]
 
     const violations: string[] = []
@@ -401,6 +407,9 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
         if (line.includes('vi.fn') || line.includes('mock')) return
         // 函数名/标识符里的 prefetch( 子串豁免（如 prefetchRooms、useRoutePrefetch）
         if (/(?:prefetch|refetch)\s*\(/i.test(line)) return
+        // 能力遮蔽豁免：`window.X = undefined` 是在关闭网络能力（CSP 之外的显式双保险），
+        // 不是发起请求。plugin runtime 的 iframe-host 正是这种写法，旧版扫描把它当外联误报。
+        if (/=\s*undefined\s*;?\s*$/.test(line)) return
         const hit = NETWORK_CALL_RE.some(re => re.test(line))
         if (!hit) return
 
@@ -428,6 +437,12 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
     expect(devFallbackSrc, '去重守卫必须存在（已 fetch 过不重复请求）').toMatch(/devFetched/)
     expect(devFallbackSrc, '真实数据优先守卫必须存在（有 items 不兜底）').toMatch(/items\(\)\.length\s*>\s*0/)
     expect(devFallbackSrc, '请求目标必须为同源本地路径').toMatch(/fetch\(['"]\/data\/sample\.json['"]\)/)
+
+    // 守卫语义校验：utils/local-blob.ts 在白名单内，是因为读取前有 data:/blob: 硬前置。
+    // 防止「只加白名单、删掉前置校验」退化成无条件 fetch(url) —— 守卫一旦被移除本断言即失败。
+    const localBlobSrc = readFileSync('src/utils/local-blob.ts', 'utf-8')
+    expect(localBlobSrc, '本地资源硬前置必须存在（只放行 data:/blob:）').toMatch(/\^\(data\|blob\):/i)
+    expect(localBlobSrc, '非本地地址必须抛错（fail-closed）').toMatch(/throw new Error/)
   }, SCAN_TIMEOUT)
 })
 
