@@ -329,7 +329,7 @@
 
     <!-- ========== 摘录对话框 ========== -->
     <div data-enter v-if="showDialog" class="rh-dialog-overlay" @click.self="closeDialog">
-      <div class="rh-dialog-card">
+      <div class="rh-dialog-card" role="dialog" aria-modal="true" aria-label="摘录">
         <div class="dialog-original">"{{ pendingText }}"</div>
         <!-- 标记色选择（INCR-477） -->
         <div class="dialog-mark-row">

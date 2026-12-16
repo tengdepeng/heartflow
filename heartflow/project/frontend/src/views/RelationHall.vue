@@ -448,7 +448,7 @@
     <!-- 编辑弹窗 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="showModal" class="modal-overlay" @click.self="showModal=false">
-        <div class="modal-card">
+        <div class="modal-card" role="dialog" aria-modal="true" :aria-label="editing ? '编辑联系人' : '添加联系人'">
           <h3>{{ editing ? '编辑' : '添加' }}</h3>
           <input v-model="form.name" class="form-input" placeholder="姓名" />
           <div class="rel-pick">
@@ -547,7 +547,7 @@
 
     <Teleport to="body"><Transition name="modal">
       <div v-if="showQuickLog" class="modal-overlay" data-test="quicklog-overlay" @click.self="closeQuickLog">
-        <div class="modal-card ql-card">
+        <div class="modal-card ql-card" role="dialog" aria-modal="true" aria-label="快速记录">
           <h3>快速记录</h3>
           <p class="ql-sub">选人 · 选类型 · 一句话，十秒记完</p>
 
@@ -625,7 +625,7 @@
     <!-- 合并确认（INCR-549）：先展示保留方与并入方，用户确认后再迁移 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="mergeTarget && mergePlan" class="modal-overlay" data-test="merge-overlay" @click.self="mergeTarget = null">
-        <div class="modal-card rd-merge-card">
+        <div class="modal-card rd-merge-card" role="dialog" aria-modal="true" aria-label="合并联系人">
           <h3>合并联系人</h3>
           <p class="rd-merge-sub">将「{{ mergePlan.drop.name }}」并入「{{ mergePlan.keep.name }}」，互动与纪念日一并迁移。</p>
           <div class="rd-merge-row">
@@ -674,6 +674,7 @@ import { useRelationHallReachOut } from '../modules/relation/use-relation-hall-r
 import { useRelationHallNetwork } from '../modules/relation/use-relation-hall-network'
 import { useRelationHallMemorial } from '../modules/relation/use-relation-hall-memorial'
 import { useRelationHallProfileForm } from '../modules/relation/use-relation-hall-profile-form'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import BondArchivePanel from '../components/BondArchivePanel.vue'
 import AnniversaryHealthPanel from '../components/AnniversaryHealthPanel.vue'
 import RelationInsightPanel from '../components/RelationInsightPanel.vue'
@@ -796,6 +797,16 @@ const {
   create: (name, relation) => { rel.create(name, relation) },
   update: (id, data) => { rel.update(id, data) },
 })
+
+// Esc 关闭：全站浮层统一契约（合并确认 → 快速记录 → 编辑弹窗，同一时刻只会开一张）
+useEscapeDismiss(
+  () => !!mergeTarget.value || showQuickLog.value || showModal.value,
+  () => {
+    if (mergeTarget.value) mergeTarget.value = null
+    else if (showQuickLog.value) closeQuickLog()
+    else if (showModal.value) showModal.value = false
+  },
+)
 
 // 今日触达（点击后打开该人档案）
 const { reachOutBoard, reachOutChips, focusReachOut } = useRelationHallReachOut(

@@ -103,7 +103,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="editorVisible" class="modal-overlay" @click.self="closeEditor">
-          <div class="modal-card">
+          <div class="modal-card" role="dialog" aria-modal="true" :aria-label="editingConfig ? '编辑配置' : '新建配置'">
             <h3 class="modal-title">{{ editingConfig ? '编辑配置' : '新建配置' }}</h3>
             <div class="modal-body">
               <label class="form-group">
@@ -128,7 +128,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="ruleEditorVisible" class="modal-overlay" @click.self="closeRuleEditor">
-          <div class="modal-card modal-wide">
+          <div class="modal-card modal-wide" role="dialog" aria-modal="true" :aria-label="editingRule ? '编辑规则' : '添加规则'">
             <h3 class="modal-title">{{ editingRule ? '编辑规则' : '添加规则' }}</h3>
             <div class="modal-body">
               <div class="form-row">
@@ -178,7 +178,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="deleteTarget" class="modal-overlay" @click.self="deleteTarget = null">
-          <div class="modal-card modal-sm">
+          <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-label="确认删除">
             <p class="confirm-text">删除配置「{{ deleteTarget.name }}」？此操作不可撤销。</p>
             <div class="modal-actions">
               <button class="ic-btn-cancel" @click="deleteTarget = null">取消</button>
@@ -196,6 +196,7 @@ defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import {
   createConfig,
   createRule,
@@ -397,6 +398,16 @@ function closeRuleEditor() {
   editingRule.value = null
   activeConfigId.value = null
 }
+
+// Esc 关闭：删除确认优先，其次规则编辑、配置编辑（全站浮层统一契约）
+useEscapeDismiss(
+  () => !!deleteTarget.value || ruleEditorVisible.value || editorVisible.value,
+  () => {
+    if (deleteTarget.value) deleteTarget.value = null
+    else if (ruleEditorVisible.value) closeRuleEditor()
+    else if (editorVisible.value) closeEditor()
+  },
+)
 
 function saveRule() {
   const configId = editingRule.value?.configId || activeConfigId.value
