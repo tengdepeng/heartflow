@@ -12,7 +12,7 @@
     <div class="bar-cluster bar-cluster--left" :class="{ 'no-breath': !barBreathEnabled, 'bar--focus': isFocus }" :style="barStyle">
       <span class="bar-sheen-mask" aria-hidden="true"><span class="bar-sheen"></span></span>
       <!-- 拖拽手柄：拖动=自由摆放；单击=切换 docked/floating -->
-      <button class="bar-grip" @pointerdown.stop.prevent="startDrag" title="拖动以自由摆放（单击切换贴边/悬浮）" aria-label="拖动导航栏">⠿</button>
+      <button class="bar-grip" @pointerdown.stop.prevent="startDrag" title="拖动以自由摆放（单击切换贴边/悬浮）" aria-label="拖动导航栏"><UiIcon name="grip" size="15px" /></button>
 
       <!-- 汉堡：开/合侧栏（侧栏含全部房间树） -->
       <button class="bar-btn bar-menu" @click="$emit('toggle-sidebar')" title="空间导航" aria-label="空间导航">
@@ -150,36 +150,36 @@
 
       <!-- 返回 -->
       <button class="bar-btn bar-back" @click="nav.goBack()" title="返回上一间" aria-label="返回">
-        <span class="bar-back-icon">↩</span>
+        <span class="bar-back-icon" aria-hidden="true"><UiIcon name="back" /></span>
       </button>
 
       <!-- 添加：仅非心流页出现（心流页右岛仅留返回，遵循不打断沉浸） -->
       <div v-if="!isFocus" class="bar-add-wrap">
         <button class="bar-btn bar-add" :class="{ 'is-on': showAdd }" @click="showAdd = !showAdd" title="快速新建" aria-label="快速新建">
-          <span class="bar-add-icon">＋</span>
+          <span class="bar-add-icon" aria-hidden="true"><UiIcon name="plus" /></span>
         </button>
 
         <!-- 添加弹层：真实可建项 -->
         <Transition name="add-pop">
           <div v-if="showAdd" class="bar-add-pop" @click.stop>
             <button class="add-item" data-test="quick-writing-intent" @click="openWritingChooser">
-              <span class="add-item-ic">✎</span>
+              <span class="add-item-ic" aria-hidden="true"><UiIcon name="edit" /></span>
               <span class="add-item-label">写点什么</span>
             </button>
             <button class="add-item" @click="quickNote">
-              <span class="add-item-ic">▤</span>
+              <span class="add-item-ic" aria-hidden="true"><UiIcon name="note" /></span>
               <span class="add-item-label">便签</span>
             </button>
             <button class="add-item" @click="go('/anchor')">
-              <span class="add-item-ic">⚓</span>
+              <span class="add-item-ic" aria-hidden="true"><UiIcon name="anchor" /></span>
               <span class="add-item-label">锚点</span>
             </button>
             <button class="add-item" @click="go('/garden')">
-              <span class="add-item-ic">❋</span>
+              <span class="add-item-ic" aria-hidden="true"><UiIcon name="crystal" /></span>
               <span class="add-item-label">结晶</span>
             </button>
             <button class="add-item" @click="go('/room-manager')">
-              <span class="add-item-ic">⬡</span>
+              <span class="add-item-ic" aria-hidden="true"><UiIcon name="room" /></span>
               <span class="add-item-label">房间</span>
             </button>
           </div>
@@ -201,6 +201,7 @@
 import { ref, computed, inject, onMounted, onUnmounted, type Ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import RoomGlyph from './RoomGlyph.vue'
+import UiIcon from './ui/UiIcon.vue'
 import { isImageIcon } from '../utils/icon'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { useRoomManager } from '../modules/room-manager'

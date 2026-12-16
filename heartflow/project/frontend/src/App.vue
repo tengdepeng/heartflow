@@ -77,7 +77,7 @@
         @click="setSidebarCollapsed(true); setSidebarPinned(false)"
         aria-label="收起导航"
         title="收起导航"
-      >✕</button>
+      ><UiIcon name="close" /></button>
 
       <div class="nav-brand drag-handle" title="拖动可移动侧栏 · 松手自动吸附最近边">
         <div class="brand-emblem">
@@ -91,10 +91,10 @@
       </div>
 
       <div class="sidebar-pos" v-if="!isMobileOrTablet" role="group" aria-label="侧边栏位置">
-        <button type="button" class="pos-btn hf-press" :class="{ active: sidebarEdgeActive('left') }" title="贴左" aria-label="贴左" @click="setSidebarEdge('left')">◧</button>
-        <button type="button" class="pos-btn hf-press" :class="{ active: sidebarEdgeActive('right') }" title="贴右" aria-label="贴右" @click="setSidebarEdge('right')">◨</button>
-        <button type="button" class="pos-btn hf-press" :class="{ active: sidebarEdgeActive('free') }" title="自由摆放" aria-label="自由摆放" @click="setSidebarFree()">⤢</button>
-        <button type="button" class="pos-btn hf-press" title="复位" aria-label="复位" @click="resetSidebarPos()">⟲</button>
+        <button type="button" class="pos-btn hf-press" :class="{ active: sidebarEdgeActive('left') }" title="贴左" aria-label="贴左" @click="setSidebarEdge('left')"><UiIcon name="pin-left" /></button>
+        <button type="button" class="pos-btn hf-press" :class="{ active: sidebarEdgeActive('right') }" title="贴右" aria-label="贴右" @click="setSidebarEdge('right')"><UiIcon name="pin-right" /></button>
+        <button type="button" class="pos-btn hf-press" :class="{ active: sidebarEdgeActive('free') }" title="自由摆放" aria-label="自由摆放" @click="setSidebarFree()"><UiIcon name="free" /></button>
+        <button type="button" class="pos-btn hf-press" title="复位" aria-label="复位" @click="resetSidebarPos()"><UiIcon name="reset" /></button>
       </div>
 
       <div class="style-row">
@@ -112,18 +112,18 @@
       <!-- 空间面包屑导航 -->
       <div class="spatial-breadcrumb" v-if="currentRoom && currentRoomId !== 'home'">
         <div class="breadcrumb-path">
-          <button class="breadcrumb-home hf-touch-target" @click="nav.goHome" title="返回引力场">⊙</button>
+          <button class="breadcrumb-home hf-touch-target" @click="nav.goHome" title="返回引力场" aria-label="返回引力场"><UiIcon name="home" /></button>
           <span class="breadcrumb-arrow">›</span>
           <span class="breadcrumb-current">{{ currentRoom.name }}</span>
         </div>
         <div class="breadcrumb-nav">
           <button v-if="nav.previousOnMainPath.value"
             class="breadcrumb-btn hf-touch-target" @click="nav.goPreviousOnMainPath()"
-            :title="'← ' + nav.previousOnMainPath.value.name">←</button>
+            :title="'← ' + nav.previousOnMainPath.value.name" :aria-label="'上一间：' + nav.previousOnMainPath.value.name"><UiIcon name="previous" /></button>
           <button v-if="nav.nextOnMainPath.value"
             class="breadcrumb-btn hf-touch-target" @click="nav.goNextOnMainPath()"
-            :title="nav.nextOnMainPath.value.name + ' →'">→</button>
-          <button class="breadcrumb-btn hf-touch-target" @click="nav.goBack()" title="返回上一间">↩</button>
+            :title="nav.nextOnMainPath.value.name + ' →'" :aria-label="'下一间：' + nav.nextOnMainPath.value.name"><UiIcon name="next" /></button>
+          <button class="breadcrumb-btn hf-touch-target" @click="nav.goBack()" title="返回上一间" aria-label="返回上一间"><UiIcon name="back" /></button>
         </div>
       </div>
 
@@ -324,6 +324,7 @@ import { useRoomNavigation } from './composables/useRoomNavigation'
 import { getAllRooms, getRoomByPath, type RoomNode, type RoomGroup, type RoomSlot, type RoomDomain } from './engine/room-graph'
 import { getRoomTemplate } from './engine/room-template'
 import NavTreeNode from './components/NavTreeNode.vue'
+import UiIcon from './components/ui/UiIcon.vue'
 import { useRoomManager } from './modules/room-manager'
 import { useRoomTaxonomy, DOMAIN_LABELS, GROUP_LABELS, SLOT_LABELS, UNGROUPED_KEY, collectTaxonomyKeys } from './modules/room-taxonomy'
 import type { BackgroundMediaConfig } from './types'

@@ -25,7 +25,7 @@
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
       @pointercancel="onPointerCancel"
-    >⠿</button>
+    ><UiIcon name="grip" size="14px" /></button>
     <button
       v-if="hasChildren"
       type="button"
@@ -34,7 +34,7 @@
       :aria-label="isOpen ? '收起' : '展开'"
       :title="isOpen ? '收起' : '展开'"
       @click.stop="toggle"
-    >▾</button>
+    ><UiIcon name="caret-down" size="14px" /></button>
     <span v-else class="nav-caret-spacer" aria-hidden="true" />
 
       <router-link v-if="node.path" :to="node.path" class="nav-link-row" @click="onNavClick">
@@ -92,6 +92,7 @@ import { computed } from 'vue'
 import { navReorder, navDrag } from '../modules/nav/navReorderState'
 import { isImageIcon } from '../utils/icon'
 import RoomGlyph from './RoomGlyph.vue'
+import UiIcon from './ui/UiIcon.vue'
 
 export interface NavTreeNodeData {
   id: string
