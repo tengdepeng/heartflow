@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 
 const props = withDefaults(
   defineProps<{
@@ -19,6 +20,8 @@ function close() {
 // 修掉了原实现的缺陷：此前无论浮层开合都会在 Esc 时 emit('update:modelValue', false)，
 // 关闭态也在劫持全局 Esc；现由契约层判定「仅打开时响应」。
 useEscapeDismiss(() => props.modelValue, close)
+// 打开期间锁住背景滚动，关闭/卸载自动还原
+useBodyScrollLock(() => props.modelValue)
 </script>
 
 <template>

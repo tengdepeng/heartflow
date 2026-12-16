@@ -329,7 +329,7 @@
 
     <!-- ========== 摘录对话框 ========== -->
     <div data-enter v-if="showDialog" class="rh-dialog-overlay" @click.self="closeDialog">
-      <div class="rh-dialog-card">
+      <div class="rh-dialog-card" role="dialog" aria-modal="true" aria-label="摘录">
         <div class="dialog-original">"{{ pendingText }}"</div>
         <!-- 标记色选择（INCR-477） -->
         <div class="dialog-mark-row">
@@ -366,6 +366,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import {
@@ -451,6 +452,8 @@ const {
   flowHighlight, onExportAnnotations, setExcerptMark, onParagraphClick, onTextSelect,
   openExcerptDialog, openAskBook, closeDialog, confirmExcerpt, deleteExcerpt, formatTime,
 } = ex
+// 摘录对话框 / 问书面板打开期间锁住背景滚动（Esc 关闭分别由 use-reading-excerpts / AskBookPanel 负责）
+useBodyScrollLock(computed(() => showDialog.value || (showAskBook.value && !!pendingText.value)))
 const { sessions, totalFocusMinutes, crystalCount, noteCount, emotionCount, readingAnalytics, speedStats } = stats
 // 手机端把三个 0 值卡降为一行引导；桌面仍显示原始统计，不改变数据口径
 const hasAnyStats = computed(() =>

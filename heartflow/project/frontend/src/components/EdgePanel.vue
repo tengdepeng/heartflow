@@ -80,6 +80,7 @@
 import RoomGlyph from './RoomGlyph.vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoomNavigation, navigateToRoom } from '../composables/useRoomNavigation'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useTimer } from '../resonance/bridges/timer'
 import { useStyle } from '../resonance/bridges/style'
 import { showToast } from '../modules/toast'
@@ -117,31 +118,8 @@ const FOCUSABLE_SELECTOR = [
 
 let lastFocused: HTMLElement | null = null
 
-// ---- 全局 body 滚动锁（模块级计数保护） ----
-// 同一时刻可能有多个面板实例（或多个模态组件）同时锁定滚动：
-// 用计数方式共享一把锁，只在第一个实例加锁时保存原始值、
-// 最后一个实例解锁时还原，避免实例之间互相覆盖导致解锁后滚动状态错乱。
-let scrollLockCount = 0
-let lockedOverflow: string | null = null
-
-function lockBodyScroll() {
-  scrollLockCount += 1
-  if (scrollLockCount === 1) {
-    lockedOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-  }
-}
-
-function unlockBodyScroll() {
-  scrollLockCount = Math.max(0, scrollLockCount - 1)
-  if (scrollLockCount === 0 && lockedOverflow !== null) {
-    document.body.style.overflow = lockedOverflow
-    lockedOverflow = null
-  }
-}
-
-// 本实例是否持有滚动锁（卸载时兜底释放）
-let ownsScrollLock = false
+// ---- 全局 body 滚动锁：走全站共享引用计数 composable（与其它浮层共用一把锁） ----
+useBodyScrollLock(() => props.visible)
 
 function getFocusable(): HTMLElement[] {
   if (!rootRef.value) return []
@@ -196,16 +174,10 @@ watch(
   (visible) => {
     if (visible) {
       lastFocused = document.activeElement as HTMLElement | null
-      lockBodyScroll()
-      ownsScrollLock = true
       window.addEventListener('keydown', handleKeydown, true)
       trapFocus()
     } else {
       window.removeEventListener('keydown', handleKeydown, true)
-      if (ownsScrollLock) {
-        unlockBodyScroll()
-        ownsScrollLock = false
-      }
       lastFocused?.focus?.()
       lastFocused = null
     }
@@ -215,11 +187,7 @@ watch(
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown, true)
-  // 卸载兜底：若面板在可见状态下被销毁，确保释放滚动锁
-  if (ownsScrollLock) {
-    unlockBodyScroll()
-    ownsScrollLock = false
-  }
+  // 滚动锁由 useBodyScrollLock 在作用域销毁时自动释放
 })
 
 const actions = [

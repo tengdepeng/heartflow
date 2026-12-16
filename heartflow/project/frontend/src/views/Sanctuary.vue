@@ -294,6 +294,7 @@ import IntentBoundaryHint from '../components/IntentBoundaryHint.vue'
 import { readIntentFromQuery } from '../modules/writing-intent'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceClass } = useViewEntrance()
@@ -301,6 +302,9 @@ const { entranceClass } = useViewEntrance()
 const router = useRouter()
 const route = useRoute()
 const runtime = useRuntimeState()
+const sanctuaryScrollLocked = ref(false)
+// 背景滚动锁：走全站共享引用计数 composable（替代直接改写 body.style）
+useBodyScrollLock(sanctuaryScrollLocked)
 
 // 只有从「想写点什么」选了放下这条路才出现；无参 / 非法参数不出现、不展开便签。
 const writingIntent = computed(() => {
@@ -527,7 +531,7 @@ onMounted(() => {
     sessionDuration.value = Math.floor((Date.now() - sessionStartTime.value) / 1000)
   }, 1000)
 
-  document.body.style.overflow = 'hidden'
+  sanctuaryScrollLocked.value = true
   window.addEventListener('keydown', handleKeydown)
 })
 
@@ -535,7 +539,7 @@ onUnmounted(() => {
   cancelHold()
   updateSessionLog()
   runtime.exitSanctuary()
-  document.body.style.overflow = ''
+  sanctuaryScrollLocked.value = false
   window.removeEventListener('keydown', handleKeydown)
   if (sessionTimerInterval) {
     clearInterval(sessionTimerInterval)
