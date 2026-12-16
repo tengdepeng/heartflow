@@ -110,4 +110,13 @@ function goAlbum() {
   gap: var(--hf-s-xxs);
   padding-right: var(--hf-s-xxs);
 }
+
+/* ≤1023px：FloatingNavBar 在紧凑/docked 态把两岛整体居中贴底（约 52~60px 高 + clamp(14px,2.4vh,22px) 边距），
+   底边中间不再是空档。Dock 的 z-index(100) 高于导航栏(90)，原位不动会反过来盖住导航按钮；
+   抬到导航条上方（与 MirrorSelf 的 80px 避让同口径）。 */
+@media (max-width: 1023px) {
+  .pd-dock {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
 </style>
