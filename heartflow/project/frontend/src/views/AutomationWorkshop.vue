@@ -45,7 +45,7 @@
             <span class="step-label">{{step.label}}</span>
             <span v-if="step.type==='condition'" class="cond-badge">if/else</span>
             <span v-if="i<flowSteps.length-1" class="step-connector">→</span>
-            <button class="step-del" @click="flowSteps.splice(i,1)">×</button>
+            <button aria-label="删除步骤" class="step-del" @click="flowSteps.splice(i,1)">×</button>
           </div>
         </div>
         <div class="canvas-toolbar">
@@ -97,7 +97,7 @@
           <span class="rf-actor">{{rf.actor}}</span>
           <span class="rf-name">{{rf.name}}</span>
           <span class="rf-status">● 运行中</span>
-          <button @click="stopFlow(rf.id)" class="aw-del">×</button>
+          <button aria-label="停止流程" @click="stopFlow(rf.id)" class="aw-del">×</button>
         </div>
       </div>
     </section>
@@ -108,7 +108,7 @@
         <div v-for="f in savedFlows" :key="f.id" class="aw-flow-card" role="button" tabindex="0" :aria-label="'载入流程 ' + f.name" @click="loadFlow(f)" @keydown.enter.prevent="loadFlow(f)" @keydown.space.prevent="loadFlow(f)">
           <span class="sf-icon">{{f.actor}}</span>
           <div class="sf-info"><span class="aw-flow-name">{{f.name}}</span><span class="aw-flow-meta">{{f.steps.length}} 步 · {{f.description || ''}}</span></div>
-          <button class="aw-del" @click.stop="deleteFlow(f.id)">×</button>
+          <button aria-label="删除流程" class="aw-del" @click.stop="deleteFlow(f.id)">×</button>
         </div>
       </div>
       <EmptyState v-else icon="" title="还没有保存的流程" :glow="false" cta-label="" />

@@ -53,7 +53,7 @@
           <span class="item-text">{{ s.text }}</span>
           <span class="item-dormant-badge">搁置{{ daysSince(s.dormantSince || s.at) }}天</span>
           <button class="item-revive" @click="confirmRevive(s)">重新激活</button>
-          <button class="uf-del" @click="removeSeed(s.id)">×</button>
+          <button aria-label="删除种子" class="uf-del" @click="removeSeed(s.id)">×</button>
         </div>
       </div>
       <EmptyState v-else icon="" title="这里暂时没有搁置的种子" :glow="false" cta-label="" />
@@ -63,7 +63,7 @@
     <section data-enter><h3>📖 开了头的书</h3>
       <div class="add-row">
         <input v-model="bookText" placeholder="留下一本书的名字…" @keyup.enter="addBook" class="uf-input" />
-        <button @click="addBook" class="uf-btn">+</button>
+        <button aria-label="添加书" @click="addBook" class="uf-btn">+</button>
       </div>
       <div v-if="sortedBooks.length" class="item-list">
         <div v-for="b in sortedBooks" :key="b.id" class="item-card">
@@ -90,7 +90,7 @@
             @keydown.enter.prevent="cycleBookStatus(b)"
             @keydown.space.prevent="cycleBookStatus(b)"
           >{{ statusLabel(b.status) }}</span>
-          <button class="uf-del" @click="removeBook(b.id)">×</button>
+          <button aria-label="删除书" class="uf-del" @click="removeBook(b.id)">×</button>
         </div>
       </div>
       <EmptyState v-else icon="" title="还没有开了头的书……" :glow="false" cta-label="" />
@@ -125,12 +125,12 @@
           <button class="status-toggle" :class="{ done: d.completed }" @click="toggleDraftComplete(d)" :title="d.completed ? '标记为未完成' : '标记为已完成'">
             {{ d.completed ? '✓' : '○' }}
           </button>
-          <button class="uf-del" @click="removeDraft(d.id)">×</button>
+          <button aria-label="删除草稿" class="uf-del" @click="removeDraft(d.id)">×</button>
         </div>
       </div>
       <div class="add-row">
         <input v-model="draftText" placeholder="留下一点片段…" @keyup.enter="addDraft" class="uf-input" />
-        <button @click="addDraft" class="uf-btn">+</button>
+        <button aria-label="添加草稿" @click="addDraft" class="uf-btn">+</button>
       </div>
     </section>
 

@@ -127,7 +127,7 @@
           <span>{{ s.sprouted ? '🌿' : '🌰' }}</span>
           <span>{{ s.text }}</span>
           <span class="gw-seed-date">{{ fmt(s.at) }}</span>
-          <button class="gw-del" @click.stop="removeSeed(s.id)">×</button>
+          <button aria-label="删除种子" class="gw-del" @click.stop="removeSeed(s.id)">×</button>
         </div>
       </div>
       <EmptyState v-else icon="" title="还没有种下种子" :glow="false" cta-label="" />
@@ -147,7 +147,7 @@
           </div>
           <span class="gw-habit-name">{{ h.text }}</span>
           <span class="gw-habit-streak">{{ h.streak }}天</span>
-          <button class="gw-del" @click.stop="removeHabit(h.id)">×</button>
+          <button aria-label="删除习惯" class="gw-del" @click.stop="removeHabit(h.id)">×</button>
         </div>
       </div>
       <EmptyState v-else icon="" title="还没有追踪的习惯" :glow="false" cta-label="" />
@@ -162,7 +162,7 @@
       </div>
       <div class="gw-seed-row">
         <input v-model="compassText" placeholder="例如：自由、创造、家庭…" @keyup.enter="addCompass" class="gw-input" />
-        <button @click="addCompass" class="hf-btn">+</button>
+        <button aria-label="添加罗盘方向" @click="addCompass" class="hf-btn">+</button>
       </div>
     </section>
 

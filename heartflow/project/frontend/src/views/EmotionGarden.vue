@@ -345,7 +345,7 @@
         <div v-else class="self-check" data-enter>
           <header class="sc-head">
             <strong>过去两周的感受</strong>
-            <button class="sc-close" @click="selfCheckOpen = false">×</button>
+            <button aria-label="关闭自检" class="sc-close" @click="selfCheckOpen = false">×</button>
           </header>
 
           <!-- 表单 -->
@@ -429,21 +429,21 @@
       <div class="env-controls">
         <div class="env-item">
           <span class="env-label">🌡️ 温度</span>
-          <button class="hf-btn" @click="adjustParam('temperature', -1)">−</button>
+          <button aria-label="降低温度" class="hf-btn" @click="adjustParam('temperature', -1)">−</button>
           <span class="env-value">{{ greenhouseParams.temperature }}°C</span>
-          <button class="hf-btn" @click="adjustParam('temperature', 1)">+</button>
+          <button aria-label="提高温度" class="hf-btn" @click="adjustParam('temperature', 1)">+</button>
         </div>
         <div class="env-item">
           <span class="env-label">💧 湿度</span>
-          <button class="hf-btn" @click="adjustParam('humidity', -5)">−</button>
+          <button aria-label="降低湿度" class="hf-btn" @click="adjustParam('humidity', -5)">−</button>
           <span class="env-value">{{ greenhouseParams.humidity }}%</span>
-          <button class="hf-btn" @click="adjustParam('humidity', 5)">+</button>
+          <button aria-label="提高湿度" class="hf-btn" @click="adjustParam('humidity', 5)">+</button>
         </div>
         <div class="env-item">
           <span class="env-label">☀️ 光照</span>
-          <button class="hf-btn" @click="adjustParam('light', -10)">−</button>
+          <button aria-label="降低光照" class="hf-btn" @click="adjustParam('light', -10)">−</button>
           <span class="env-value">{{ greenhouseParams.light }}%</span>
-          <button class="hf-btn" @click="adjustParam('light', 10)">+</button>
+          <button aria-label="提高光照" class="hf-btn" @click="adjustParam('light', 10)">+</button>
         </div>
       </div>
 
@@ -508,9 +508,9 @@
       <section class="calendar-section" v-if="emotionViz.active.value">
         <h3 class="section-title">月度情绪日历</h3>
         <div class="calendar-nav">
-          <button class="cal-nav-btn" @click="prevMonth">‹</button>
+          <button aria-label="上个月" class="cal-nav-btn" @click="prevMonth">‹</button>
           <span class="cal-nav-title">{{ currentYear }} 年 {{ currentMonth }} 月</span>
-          <button class="cal-nav-btn" @click="nextMonth">›</button>
+          <button aria-label="下个月" class="cal-nav-btn" @click="nextMonth">›</button>
         </div>
         <div class="calendar-grid">
           <span v-for="w in weekDays" :key="w" class="cal-weekday">{{ w }}</span>

@@ -88,7 +88,7 @@
           class="rest-search-input"
           placeholder="搜索休憩方式或记录..."
         />
-        <button
+        <button aria-label="清空搜索"
           v-if="searchQuery"
           class="rest-search-clear"
           @click="searchQuery = ''"
@@ -388,7 +388,7 @@
           <button class="reminder-toggle hf-touch-target" @click="hfToggleReminder(r.id)">
             {{ r.enabled ? '🟢' : '⚪' }}
           </button>
-          <button class="reminder-del hf-touch-target" @click="hfRemoveReminder(r.id)">✕</button>
+          <button aria-label="删除提醒" class="reminder-del hf-touch-target" @click="hfRemoveReminder(r.id)">✕</button>
         </div>
         <div v-if="hfReminders.length === 0" class="reminder-empty">暂无定时提醒 · 宪法门控默认静默</div>
       </div>

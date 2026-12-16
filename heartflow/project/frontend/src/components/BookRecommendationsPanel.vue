@@ -111,11 +111,11 @@
         <div class="brp-exclusions">
           <span v-for="t in preferences.excludedTags" :key="'t' + t" class="brp-exclusion">
             {{ t }}
-            <button type="button" class="brp-exclusion-x" @click="unexclude('tag', t)">✕</button>
+            <button aria-label="取消排除标签" type="button" class="brp-exclusion-x" @click="unexclude('tag', t)">✕</button>
           </span>
           <span v-for="a in preferences.excludedAuthors" :key="'a' + a" class="brp-exclusion">
             {{ a }}
-            <button type="button" class="brp-exclusion-x" @click="unexclude('author', a)">✕</button>
+            <button aria-label="取消排除作者" type="button" class="brp-exclusion-x" @click="unexclude('author', a)">✕</button>
           </span>
         </div>
       </div>

@@ -84,8 +84,8 @@
               <span class="lcp-item-name">{{ entry.name }}</span>
               <span class="lcp-item-meta">启动 {{ entry.launchCount }} 次{{ entry.lastLaunchedAt ? ' · ' + shortTime(entry.lastLaunchedAt) : '' }}</span>
             </div>
-            <button class="hf-btn hf-btn--sm lcp-btn--up" :disabled="idx === 0" @click="moveUp(cat, entry.id, idx)">↑</button>
-            <button class="hf-btn hf-btn--sm lcp-btn--down" :disabled="idx === list.length - 1" @click="moveDown(cat, entry.id, idx)">↓</button>
+            <button aria-label="上移" class="hf-btn hf-btn--sm lcp-btn--up" :disabled="idx === 0" @click="moveUp(cat, entry.id, idx)">↑</button>
+            <button aria-label="下移" class="hf-btn hf-btn--sm lcp-btn--down" :disabled="idx === list.length - 1" @click="moveDown(cat, entry.id, idx)">↓</button>
             <button class="hf-btn hf-btn--sm" @click="startEdit(entry, cat)">编辑</button>
             <button class="hf-btn hf-btn--danger" @click="doDelete(entry.id)">删除</button>
             <button class="hf-btn hf-btn--sm lcp-btn--launch" @click="doLaunch(entry)">启动</button>

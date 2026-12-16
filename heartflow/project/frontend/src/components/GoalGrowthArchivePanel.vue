@@ -108,7 +108,7 @@
                 placeholder="添加里程碑…"
                 @keyup.enter="handleAddMilestone"
               />
-              <button class="ggap-ms-add-btn" @click="handleAddMilestone">+</button>
+              <button aria-label="添加里程碑" class="ggap-ms-add-btn" @click="handleAddMilestone">+</button>
             </div>
           </div>
         </div>

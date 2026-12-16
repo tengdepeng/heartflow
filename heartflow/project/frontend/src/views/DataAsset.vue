@@ -166,7 +166,7 @@
             <div class="bi-preview-head">
               <span class="bi-preview-title">{{ biPreview.name }}</span>
               <span class="bi-preview-meta">{{ biPreview.kind }} · {{ biPreview.size }} bytes</span>
-              <button class="bi-preview-close" @click="biClosePreview">✕</button>
+              <button aria-label="关闭预览" class="bi-preview-close" @click="biClosePreview">✕</button>
             </div>
             <div class="bi-preview-body">
               <img v-if="biPreview.kind === 'image'" :src="biPreview.content" class="bi-preview-img" :alt="biPreview.name" />

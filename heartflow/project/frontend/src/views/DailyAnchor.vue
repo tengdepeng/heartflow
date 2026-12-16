@@ -343,7 +343,7 @@
                 <button class="anchor-action anchor-action--secondary" @click.stop="anchor.returnToPool(a.id)">放回池子</button>
                 <button class="anchor-action anchor-action--journal" @click.stop="toggleJournal(a.id)">手札</button>
               </div>
-              <button class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
+              <button aria-label="删除心锚" class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
             </div>
           </TransitionGroup>
         </template>
@@ -370,7 +370,7 @@
                 <button class="anchor-action anchor-action--secondary" @click.stop="anchor.returnToPool(a.id)">放回池子</button>
                 <button class="anchor-action anchor-action--journal" @click.stop="toggleJournal(a.id)">手札</button>
               </div>
-                <button class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
+                <button aria-label="删除心锚" class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
               </div>
             </TransitionGroup>
           </div>
@@ -399,7 +399,7 @@
               <button class="anchor-action anchor-action--secondary" @click="anchor.returnToPool(a.id)">放回池子</button>
               <button class="anchor-action anchor-action--journal" @click.stop="toggleJournal(a.id)">手札</button>
             </div>
-            <button class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
+            <button aria-label="删除心锚" class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
           </div>
         </template>
         <template v-else>
@@ -422,7 +422,7 @@
               <button class="anchor-action anchor-action--secondary" @click="anchor.returnToPool(a.id)">放回池子</button>
               <button class="anchor-action anchor-action--journal" @click.stop="toggleJournal(a.id)">手札</button>
             </div>
-              <button class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
+              <button aria-label="删除心锚" class="anchor-del" @click.stop="anchor.remove(a.id)">×</button>
             </div>
           </div>
         </template>

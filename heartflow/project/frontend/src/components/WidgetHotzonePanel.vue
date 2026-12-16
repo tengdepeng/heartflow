@@ -112,10 +112,10 @@ function onCanvasUp() {
       </label>
       <div class="whz-nudge">
         <span class="whz-field-label">移动</span>
-        <button class="whz-up" type="button" @click="nudge(0, -4)">↑</button>
-        <button class="whz-down" type="button" @click="nudge(0, 4)">↓</button>
-        <button class="whz-left" type="button" @click="nudge(-4, 0)">←</button>
-        <button class="whz-right" type="button" @click="nudge(4, 0)">→</button>
+        <button aria-label="上移位置" class="whz-up" type="button" @click="nudge(0, -4)">↑</button>
+        <button aria-label="下移位置" class="whz-down" type="button" @click="nudge(0, 4)">↓</button>
+        <button aria-label="左移位置" class="whz-left" type="button" @click="nudge(-4, 0)">←</button>
+        <button aria-label="右移位置" class="whz-right" type="button" @click="nudge(4, 0)">→</button>
       </div>
       <div class="whz-grow">
         <span class="whz-field-label">尺寸</span>

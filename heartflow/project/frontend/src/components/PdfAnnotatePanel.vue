@@ -61,7 +61,7 @@ const {
           <button :class="{ on: tool === 'note' }" @click="tool = 'note'">便签</button>
         </div>
         <div class="pdf-colors">
-          <button
+          <button :aria-label="'批注颜色 ' + c"
             v-for="c in COLORS"
             :key="c"
             class="pdf-swatch"
@@ -71,14 +71,14 @@ const {
           />
         </div>
         <div class="pdf-zoom">
-          <button @click="setScale(-0.2)">－</button>
+          <button aria-label="缩小" @click="setScale(-0.2)">－</button>
           <span>{{ Math.round(scale * 100) }}%</span>
-          <button @click="setScale(0.2)">＋</button>
+          <button aria-label="放大" @click="setScale(0.2)">＋</button>
         </div>
         <div class="pdf-pager">
-          <button :disabled="!canPrev" @click="setPage(-1)">‹</button>
+          <button aria-label="上一页" :disabled="!canPrev" @click="setPage(-1)">‹</button>
           <span>第 {{ page }} / {{ numPages }} 页</span>
-          <button :disabled="!canNext" @click="setPage(1)">›</button>
+          <button aria-label="下一页" :disabled="!canNext" @click="setPage(1)">›</button>
         </div>
       </div>
 

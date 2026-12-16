@@ -92,7 +92,7 @@
           <option value="digital">💻 数字</option><option value="physical">📦 实物</option>
           <option value="intangible">✨ 无形</option><option value="other">📋 其他</option>
         </select>
-        <button @click="addAsset" class="hf-btn" :disabled="!form.name">+</button>
+        <button aria-label="添加资产" @click="addAsset" class="hf-btn" :disabled="!form.name">+</button>
       </div>
       <input v-model="form.note" placeholder="备注（可选）" class="vt-input" style="margin-top:var(--hf-s-sm);width:100%" />
     </section>
@@ -121,14 +121,14 @@
           <div class="vt-archive-header">
             <span class="vt-archive-icon">📄</span>
             <strong>{{ a.name }}</strong>
-            <button class="vt-del" @click="removeArchive(a.id)">×</button>
+            <button aria-label="删除归档" class="vt-del" @click="removeArchive(a.id)">×</button>
           </div>
           <p v-if="a.detail">{{ a.detail }}</p>
           <span class="vt-archive-date">{{ a.at }}</span>
         </div>
         <div class="vt-add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="archiveForm.name" placeholder="档案名称" class="vt-input" />
-          <button @click="addArchive" class="hf-btn" :disabled="!archiveForm.name">+</button>
+          <button aria-label="添加归档" @click="addArchive" class="hf-btn" :disabled="!archiveForm.name">+</button>
         </div>
         <input v-model="archiveForm.detail" placeholder="备注（存放位置、密码提示等）" class="vt-input" style="margin-top:var(--hf-s-xs);width:100%" />
       </div>
@@ -146,7 +146,7 @@
               <span class="vt-asset-cat">{{ a.category }}</span>
             </div>
             <span class="vt-asset-value">{{ a.value }}</span>
-            <button class="vt-del" @click.stop="removeAsset(a.id)">×</button>
+            <button aria-label="删除资产" class="vt-del" @click.stop="removeAsset(a.id)">×</button>
           </div>
           <div v-if="a._expanded && a.note" class="vt-asset-detail"><p>{{ a.note }}</p><span class="vt-asset-date">{{ fmt(a.at) }}</span></div>
         </div>

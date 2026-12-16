@@ -207,7 +207,7 @@
 
     <!-- 穹顶星光（愿景） -->
     <section data-enter class="dome-section">
-      <div class="tier-header vision-header"><span>✨ 愿景 · 穹顶星光</span><button class="btn-add-sm" @click="openCreate('vision')">+</button></div>
+      <div class="tier-header vision-header"><span>✨ 愿景 · 穹顶星光</span><button aria-label="添加愿景" class="btn-add-sm" @click="openCreate('vision')">+</button></div>
       <div class="dome-stars" v-if="goal.visions.value.length">
         <!-- SVG 光晕背景 -->
         <svg class="dome-glow-bg" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
@@ -244,7 +244,7 @@
 
     <!-- 目标层 -->
     <section data-enter class="goal-tier">
-      <div class="tier-header target-header"><span>🎯 目标</span><button class="btn-add-sm" @click="openCreate('target')">+</button></div>
+      <div class="tier-header target-header"><span>🎯 目标</span><button aria-label="添加目标" class="btn-add-sm" @click="openCreate('target')">+</button></div>
       <div class="goal-cards target-cards" v-if="filteredTargets.length">
         <div v-for="t in filteredTargets" :key="t.id" class="goal-card target-card hf-lift" :class="`status-${t.status}`"
           :style="{borderColor:domainColor(t.domain)+'44'}">
@@ -266,7 +266,7 @@
           <span class="child-count" v-if="goal.childrenOf(t.id).length">{{ goal.childrenOf(t.id).length }} 计划</span>
           <div class="card-actions">
             <button class="act-btn" @click="goal.toggleDormant(t.id)">{{t.status==='dormant'?'🌱':'💤'}}</button>
-            <button class="act-btn del" @click="requestDelete(t)">×</button>
+            <button aria-label="删除此条目" class="act-btn del" @click="requestDelete(t)">×</button>
           </div>
         </div>
       </div>
@@ -282,13 +282,13 @@
     </div>
 
     <!-- 计划层 -->
-    <section data-enter class="goal-tier"><div class="tier-header plan-header"><span>📋 计划</span><button class="btn-add-sm" @click="openCreate('plan')">+</button></div>
+    <section data-enter class="goal-tier"><div class="tier-header plan-header"><span>📋 计划</span><button aria-label="添加计划" class="btn-add-sm" @click="openCreate('plan')">+</button></div>
       <div class="goal-cards plan-list" v-if="goal.plans.value.length">
         <div v-for="p in goal.plans.value" :key="p.id" class="goal-card plan-card hf-lift" :class="{done:p.status==='bloom'}">
           <span class="plan-check" role="checkbox" tabindex="0" :aria-checked="p.status==='bloom'" :aria-label="'标记计划 ' + p.title + (p.status==='bloom' ? ' 为未完成' : ' 完成')" @click="goal.markPlanDone(p.id)" @keydown.enter.prevent="goal.markPlanDone(p.id)" @keydown.space.prevent="goal.markPlanDone(p.id)">{{p.status==='bloom'?'⚓':'○'}}</span>
           <span class="card-title" :class="{'line-through':p.status==='bloom'}">{{p.title}}</span>
           <span class="plan-progress">{{p.anchorDone}}/{{p.anchorCount||'?'}}</span>
-          <button class="lp-del" @click="goal.remove(p.id)">×</button>
+          <button aria-label="删除计划" class="lp-del" @click="goal.remove(p.id)">×</button>
         </div>
       </div>
       <EmptyState v-else icon="" title="具体的下一步…" :glow="false" cta-label="" />
@@ -351,7 +351,7 @@
               </div>
               <div class="milestone-add-row">
                 <input v-model="newMilestoneLabel" class="ms-input" placeholder="添加里程碑…" @keyup.enter="addMilestone(plan.id, newMilestoneLabel); newMilestoneLabel = ''" />
-                <button class="ms-add-btn" @click="addMilestone(plan.id, newMilestoneLabel); newMilestoneLabel = ''">+</button>
+                <button aria-label="添加里程碑" class="ms-add-btn" @click="addMilestone(plan.id, newMilestoneLabel); newMilestoneLabel = ''">+</button>
               </div>
               <div class="plan-card-actions">
                 <span class="plan-card-date">创建于 {{ formatDate(plan.createdAt) }}</span>

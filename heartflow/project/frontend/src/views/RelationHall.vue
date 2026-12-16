@@ -350,7 +350,7 @@
             <span v-for="(t, i) in card.topics" :key="'t' + i" class="cp-chip" data-test="prompt-topic">{{ t.text }}</span>
           </div>
         </div>
-        <button class="card-del" @click.stop="rel.remove(card.person.id)">×</button>
+        <button aria-label="删除联系人" class="card-del" @click.stop="rel.remove(card.person.id)">×</button>
       </div>
     </div>
 

@@ -29,7 +29,7 @@
         placeholder="搜索房间名称..."
         @input="onSearchInput"
       />
-      <button v-if="searchQuery" class="rm-search-clear" @click="searchQuery = ''" type="button">
+      <button aria-label="清空搜索" v-if="searchQuery" class="rm-search-clear" @click="searchQuery = ''" type="button">
         ✕
       </button>
     </div>

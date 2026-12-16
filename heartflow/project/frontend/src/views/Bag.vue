@@ -87,7 +87,7 @@
           class="bag-search-input"
           placeholder="搜索物品或标签..."
         />
-        <button v-if="searchQuery" class="bag-search-clear" @click="searchQuery = ''">✕</button>
+        <button aria-label="清空搜索" v-if="searchQuery" class="bag-search-clear" @click="searchQuery = ''">✕</button>
       </div>
     </section>
 

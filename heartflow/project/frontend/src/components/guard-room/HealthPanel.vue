@@ -16,8 +16,8 @@
             <span>{{ c.name }}</span>
             <span class="contact-phone">{{ c.phone }}</span>
             <span class="contact-tag">{{ c.priority === 'primary' ? '主要' : '备用' }}</span>
-            <button class="guard-del" @click="editContact(c)">✎</button>
-            <button class="guard-del" @click="removeContact(c.id)">×</button>
+            <button aria-label="编辑联系人" class="guard-del" @click="editContact(c)">✎</button>
+            <button aria-label="删除联系人" class="guard-del" @click="removeContact(c.id)">×</button>
           </template>
         </div>
       </div>
@@ -181,7 +181,7 @@
             <span class="hd-crash-time">{{ log.at.slice(0, 16).replace('T', ' ') }}</span>
             <span class="hd-crash-level-badge" :class="log.level">{{ log.level === 'recovered' ? '已恢复' : log.level === 'warning' ? '警告' : '错误' }}</span>
             <span class="hd-crash-msg">{{ log.message }}</span>
-            <button class="guard-del hd-crash-del" @click="removeCrashLog(log.id)">×</button>
+            <button aria-label="删除崩溃日志" class="guard-del hd-crash-del" @click="removeCrashLog(log.id)">×</button>
           </div>
         </div>
         <p v-else class="setting-hint">暂无崩溃恢复记录。系统运行正常。</p>

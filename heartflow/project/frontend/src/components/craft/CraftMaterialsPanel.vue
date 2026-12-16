@@ -111,7 +111,7 @@
         <div class="mat-quantity">
           <span class="mat-qty-label">库存</span>
           <div class="mat-qty-control">
-            <button
+            <button aria-label="减少数量"
               class="mat-qty-btn"
               type="button"
               :disabled="m.quantity <= 0"
@@ -120,7 +120,7 @@
               −
             </button>
             <span class="mat-qty-value">{{ m.quantity }} / {{ m.maxQuantity }} {{ m.unit }}</span>
-            <button
+            <button aria-label="增加数量"
               class="mat-qty-btn"
               type="button"
               :disabled="m.quantity >= m.maxQuantity"

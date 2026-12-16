@@ -271,6 +271,7 @@
                 class="bsf-star"
                 :class="{ on: (b.rating || 0) >= n }"
                 :aria-pressed="(b.rating || 0) >= n"
+                :aria-label="`评分 ${n} 星`"
                 @click="onRate(b, n)"
               >★</button>
             </div>

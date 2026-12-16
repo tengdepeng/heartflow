@@ -130,7 +130,7 @@
           <div class="a-actions">
             <button v-if="isPreset(a.id)" @click.stop="deriveFromPreset(a)" title="基于该预设派生自定义幕僚">⧉ 派生</button>
             <button @click.stop="toggleDormant(a.id)" :title="a.state === 'slumber' ? '唤醒' : '沉睡'">{{ a.state === 'slumber' ? '🌱' : '💤' }}</button>
-            <button v-if="!isPreset(a.id)" @click.stop="removeAdvisor(a.id)">×</button>
+            <button aria-label="移除幕僚" v-if="!isPreset(a.id)" @click.stop="removeAdvisor(a.id)">×</button>
           </div>
         </div>
       </div>

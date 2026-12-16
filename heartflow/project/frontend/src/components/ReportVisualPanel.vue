@@ -133,7 +133,7 @@
         <div class="rv-year-nav">
           <button class="rv-year-btn" @click="shiftYear(-1)" aria-label="上一年">‹</button>
           <span class="rv-year-val">{{ heatYear }} 年</span>
-          <button class="rv-year-btn" @click="shiftYear(1)" :disabled="heatYear >= currentYear">›</button>
+          <button aria-label="下一个" class="rv-year-btn" @click="shiftYear(1)" :disabled="heatYear >= currentYear">›</button>
         </div>
       </div>
       <div v-if="heatMap.weeks.length" class="rv-heat">

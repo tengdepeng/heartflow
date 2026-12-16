@@ -39,16 +39,16 @@
 
     <!-- 日期导航（日模式） -->
     <div v-if="viewMode === 'day'" class="tbp-datebar">
-      <button type="button" class="tbp-nav" @click="shiftDate(-1)">‹</button>
+      <button aria-label="前一天" type="button" class="tbp-nav" @click="shiftDate(-1)">‹</button>
       <button type="button" class="tbp-today" @click="goToday">{{ dateLabel }}</button>
-      <button type="button" class="tbp-nav" @click="shiftDate(1)">›</button>
+      <button aria-label="后一天" type="button" class="tbp-nav" @click="shiftDate(1)">›</button>
     </div>
 
     <!-- 周导航（周模式） -->
     <div v-else class="tbp-datebar">
-      <button type="button" class="tbp-nav" @click="shiftWeek(-1)">‹</button>
+      <button aria-label="上一周" type="button" class="tbp-nav" @click="shiftWeek(-1)">‹</button>
       <button type="button" class="tbp-today" @click="goThisWeek">本周 · {{ weekRangeLabel }}</button>
-      <button type="button" class="tbp-nav" @click="shiftWeek(1)">›</button>
+      <button aria-label="下一周" type="button" class="tbp-nav" @click="shiftWeek(1)">›</button>
     </div>
 
     <!-- 新增待办 -->

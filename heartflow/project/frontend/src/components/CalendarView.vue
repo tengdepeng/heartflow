@@ -89,7 +89,7 @@
             📋 {{ formatDateFull(selectedDate) }}
             <span class="day-total">共 {{ formatDuration(selectedDayTotal) }}</span>
           </span>
-          <button class="close-btn" @click="selectedDate = null">✕</button>
+          <button aria-label="关闭日期详情" class="close-btn" @click="selectedDate = null">✕</button>
         </div>
         <div class="day-record-list">
           <div

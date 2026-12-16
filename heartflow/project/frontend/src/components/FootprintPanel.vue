@@ -59,7 +59,7 @@
             <span class="fp-item-name">{{ r.name }}</span>
             <span class="fp-item-meta">{{ r.region }} · {{ r.date }}<template v-if="r.mood"> · {{ r.mood }}</template><template v-if="r.companion"> · 与 {{ r.companion }}</template></span>
           </span>
-          <button class="fp-del" @click="remove(r.id)">×</button>
+          <button aria-label="删除足迹" class="fp-del" @click="remove(r.id)">×</button>
         </li>
       </ul>
       <p v-else class="fp-empty">暂无足迹记录。</p>

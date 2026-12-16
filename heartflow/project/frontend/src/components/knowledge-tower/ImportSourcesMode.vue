@@ -19,7 +19,7 @@
             <span class="kt-import-date">{{ formatImportDate(s.importedAt) }}</span>
           </div>
           <p class="kt-import-content">{{ s.content.slice(0, 80) }}{{ s.content.length > 80 ? '…' : '' }}</p>
-          <button class="kt-del" @click.stop="deleteImportSource(s.id)">×</button>
+          <button aria-label="删除导入源" class="kt-del" @click.stop="deleteImportSource(s.id)">×</button>
         </div>
       </div>
       <div v-else class="kt-empty"><span>📥</span><p>还没有导入的内容，点击上方按钮开始导入</p></div>

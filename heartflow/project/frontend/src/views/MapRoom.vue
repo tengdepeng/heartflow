@@ -73,7 +73,7 @@
         </select>
         <input v-model.number="form.lng" type="number" step="0.01" placeholder="经度" class="mr-input mr-coord" />
         <input v-model.number="form.lat" type="number" step="0.01" placeholder="纬度" class="mr-input mr-coord" />
-        <button @click="addPlace" class="mr-btn" :disabled="!form.name">+</button>
+        <button aria-label="添加地点" @click="addPlace" class="mr-btn" :disabled="!form.name">+</button>
       </div>
       <textarea v-model="form.note" placeholder="备注（选填）" class="mr-input mr-note" rows="2"></textarea>
       <datalist id="cityList">
@@ -133,7 +133,7 @@
             </button>
             <span class="place-date">{{ fmt(p.at) }}</span>
             <button v-if="p._expanded && editingId !== p.id" class="mr-btn mr-edit" @click.stop="startEdit(p)">编辑</button>
-            <button class="mr-del" @click.stop="removePlace(p.id)">×</button>
+            <button aria-label="删除地点" class="mr-del" @click.stop="removePlace(p.id)">×</button>
           </div>
           <div v-if="p._expanded && editingId !== p.id && p.note" class="place-detail"><p>{{ p.note }}</p></div>
           <div v-if="p._expanded && editingId !== p.id && journalsAt(p.id).length" class="place-journals">
@@ -175,12 +175,12 @@
             <strong>{{ n.text }}</strong>
             <p v-if="n.detail">{{ n.detail }}</p>
           </div>
-          <button class="mr-del" @click.stop="removeNode(n.id)">×</button>
+          <button aria-label="删除节点" class="mr-del" @click.stop="removeNode(n.id)">×</button>
         </div>
         <div class="add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
           <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
-          <button @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
+          <button aria-label="添加节点" @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
         </div>
       </div>
       <div v-else class="empty-hint">
@@ -188,7 +188,7 @@
         <div class="add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
           <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
-          <button @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
+          <button aria-label="添加节点" @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
         </div>
       </div>
     </section>

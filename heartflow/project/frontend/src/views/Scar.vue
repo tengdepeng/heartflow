@@ -281,8 +281,8 @@
               <div class="sc-heal-bar" :style="{ width: healProgress(m.at) + '%' }"></div>
             </div>
             <div class="sc-timeline-actions">
-              <button class="sc-timeline-btn" @click="editMark(m)">✏</button>
-              <button class="sc-timeline-btn sc-timeline-btn--del" @click="deleteMark(m.id)">✕</button>
+              <button aria-label="编辑标记" class="sc-timeline-btn" @click="editMark(m)">✏</button>
+              <button aria-label="删除标记" class="sc-timeline-btn sc-timeline-btn--del" @click="deleteMark(m.id)">✕</button>
             </div>
           </div>
         </div>

@@ -142,7 +142,7 @@
         <input v-model="pg.gameForm.name" placeholder="游戏名称" class="pg-input" />
         <input v-model="pg.gameForm.platform" placeholder="平台" class="pg-input" style="width: 80px" />
         <input v-model.number="pg.gameForm.hours" type="number" min="0" placeholder="小时" class="pg-input" style="width: 70px" />
-        <button @click="pg.addGame" class="pg-btn">+</button>
+        <button aria-label="添加游戏" @click="pg.addGame" class="pg-btn">+</button>
       </div>
 
       <!-- 月度统计柱状图 -->
@@ -237,7 +237,7 @@
           <option value="used">常用</option>
           <option value="display">展示</option>
         </select>
-        <button @click="pg.addToy" class="pg-btn">+</button>
+        <button aria-label="添加玩具" @click="pg.addToy" class="pg-btn">+</button>
       </div>
 
       <!-- 收藏状态筛选 -->
@@ -277,7 +277,7 @@
           <option value="display">展示</option>
           <option value="opened">拆盒</option>
         </select>
-        <button @click="pg.addModel" class="pg-btn">+</button>
+        <button aria-label="添加模型" @click="pg.addModel" class="pg-btn">+</button>
       </div>
 
       <!-- 系列分组显示 -->
@@ -309,7 +309,7 @@
       <div class="add-row">
         <input v-model="pg.otherForm.name" placeholder="藏品名称" class="pg-input" />
         <input v-model="pg.otherForm.cat" placeholder="类别" class="pg-input" style="width: 80px" />
-        <button @click="pg.addOther" class="pg-btn">+</button>
+        <button aria-label="添加其他" @click="pg.addOther" class="pg-btn">+</button>
       </div>
 
       <!-- 搜索 -->

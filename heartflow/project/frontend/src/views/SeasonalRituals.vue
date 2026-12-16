@@ -336,7 +336,7 @@
           <div class="sr-life-actions">
             <button v-if="!r.done" class="sr-life-complete-btn" @click="handleCompleteLifeRitual(r.id)" title="完成仪礼">🦋</button>
             <span v-else class="sr-life-done-badge">✓ 已蜕变</span>
-            <button class="sr-del" @click="prCtx.removeLifeRitual(r.id)">×</button>
+            <button aria-label="删除生活仪式" class="sr-del" @click="prCtx.removeLifeRitual(r.id)">×</button>
           </div>
         </div>
       </div>
@@ -344,7 +344,7 @@
         <select v-model="lform.type" class="sr-select"><option value="诞生">👶 诞生</option><option value="成人礼">🎓 成人礼</option><option value="毕业">📜 毕业</option><option value="婚礼">💒 婚礼</option><option value="葬礼">🕊 葬礼</option><option value="other">✨ 其他</option></select>
         <input v-model="lform.date" type="date" class="sr-input" style="width:130px"/>
         <input v-model="lform.note" placeholder="备注" class="sr-input"/>
-        <button @click="handleAddLifeRitual" class="hf-btn" :disabled="!lform.date">+</button>
+        <button aria-label="添加生活仪式" @click="handleAddLifeRitual" class="hf-btn" :disabled="!lform.date">+</button>
       </div>
     </section>
 
@@ -432,13 +432,13 @@
         <div v-for="r in prCtx.rituals.value" :key="r.id" class="sr-ritual-card" role="button" tabindex="0" :aria-label="'编辑仪式 ' + r.name" @click="handleEditRitual(r)" @keydown.enter.prevent="handleEditRitual(r)" @keydown.space.prevent="handleEditRitual(r)">
           <span>{{r.icon||'🕯'}}</span>
           <div class="sr-ritual-info"><span class="sr-ritual-name">{{r.name}}</span><span class="sr-ritual-date">{{r.date}} · {{r.note||'待记录'}}</span></div>
-          <button class="sr-del" @click.stop="prCtx.removeRitual(r.id)">×</button>
+          <button aria-label="删除仪式" class="sr-del" @click.stop="prCtx.removeRitual(r.id)">×</button>
         </div>
       </div>
       <div class="sr-add-row">
         <input v-model="rform.name" placeholder="仪式名称" class="sr-input"/>
         <input v-model="rform.date" type="date" class="sr-input" style="width:130px"/>
-        <button @click="handleAddRitualLegacy" class="hf-btn" :disabled="!rform.name">+</button>
+        <button aria-label="添加仪式" @click="handleAddRitualLegacy" class="hf-btn" :disabled="!rform.name">+</button>
       </div>
     </section>
 

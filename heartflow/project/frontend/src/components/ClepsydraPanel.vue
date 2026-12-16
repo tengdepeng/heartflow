@@ -382,10 +382,10 @@
             <span class="clp-cd-meta">{{ countdownRepeatLabel(t.repeat) }} · {{ formatSeconds(t.totalSeconds) }}</span>
           </div>
           <div class="clp-cd-actions">
-            <button v-if="t.status === 'idle' || t.status === 'paused'" type="button" class="hf-btn" @click="cdStart(t.id)">▶</button>
-            <button v-else-if="t.status === 'running'" type="button" class="hf-btn" @click="cdPause(t.id)">⏸</button>
-            <button v-if="t.status !== 'idle'" type="button" class="hf-btn" @click="cdReset(t.id)">↺</button>
-            <button type="button" class="hf-btn hf-btn--danger" @click="cdRemove(t.id)">✕</button>
+            <button aria-label="开始或继续计时" v-if="t.status === 'idle' || t.status === 'paused'" type="button" class="hf-btn" @click="cdStart(t.id)">▶</button>
+            <button aria-label="暂停计时" v-else-if="t.status === 'running'" type="button" class="hf-btn" @click="cdPause(t.id)">⏸</button>
+            <button aria-label="重置计时" v-if="t.status !== 'idle'" type="button" class="hf-btn" @click="cdReset(t.id)">↺</button>
+            <button aria-label="删除计时记录" type="button" class="hf-btn hf-btn--danger" @click="cdRemove(t.id)">✕</button>
           </div>
         </div>
       </div>
@@ -407,7 +407,7 @@
               </div>
               <span v-if="r.note" class="clp-record-note">{{ r.note }}</span>
             </div>
-            <button type="button" class="hf-btn hf-btn--danger" @click="removeRecord(r.id)">✕</button>
+            <button aria-label="删除记录" type="button" class="hf-btn hf-btn--danger" @click="removeRecord(r.id)">✕</button>
           </div>
         </div>
       </div>

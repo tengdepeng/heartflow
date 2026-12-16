@@ -193,7 +193,7 @@
               <span class="root-text">{{ r.text }}</span>
               <span class="root-date">{{ r.era || '' }}</span>
             </div>
-            <button class="root-del" @click.stop="removeRoot(r.id)">×</button>
+            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)">×</button>
           </div>
           <div v-if="r._expanded && r.detail" class="root-detail">
             <p>{{ r.detail }}</p>
@@ -214,7 +214,7 @@
               <span class="root-text">{{ r.text }}</span>
               <span class="root-date">{{ r.era || '' }}</span>
             </div>
-            <button class="root-del" @click.stop="removeRoot(r.id)">×</button>
+            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)">×</button>
           </div>
           <div v-if="r._expanded && r.detail" class="root-detail">
             <p>{{ r.detail }}</p>
@@ -235,7 +235,7 @@
               <span class="root-text">{{ r.text }}</span>
               <span class="root-date">{{ r.era || '' }}</span>
             </div>
-            <button class="root-del" @click.stop="removeRoot(r.id)">×</button>
+            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)">×</button>
           </div>
           <div v-if="r._expanded && r.detail" class="root-detail">
             <p>{{ r.detail }}</p>
@@ -289,7 +289,7 @@
       </select>
       <input v-model="form.text" placeholder="一句话描述…" class="rt-input" />
       <input v-model="form.era" placeholder="时期（如「小时候」「大学」）" class="rt-input" style="width:140px" />
-      <button @click="addRoot" class="rt-btn" :disabled="!form.text">+</button>
+      <button aria-label="添加溯源条目" @click="addRoot" class="rt-btn" :disabled="!form.text">+</button>
     </div>
     <textarea v-model="form.detail" placeholder="展开详情（可选）——一个片段、一段回忆、一句话…" class="rt-textarea" rows="2" />
 

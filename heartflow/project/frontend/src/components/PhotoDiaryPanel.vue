@@ -428,9 +428,9 @@
 
         <!-- 月历 -->
         <div class="pd-cal-head">
-          <button class="hf-btn pd-mini" data-test="pd-cal-prev" @click="shiftMonth(-1)">‹</button>
+          <button aria-label="上个月" class="hf-btn pd-mini" data-test="pd-cal-prev" @click="shiftMonth(-1)">‹</button>
           <span class="pd-cal-title" data-test="pd-cal-title">{{ monthGrid.label }}</span>
-          <button class="hf-btn pd-mini" data-test="pd-cal-next" @click="shiftMonth(1)">›</button>
+          <button aria-label="下个月" class="hf-btn pd-mini" data-test="pd-cal-next" @click="shiftMonth(1)">›</button>
           <button class="hf-btn pd-mini pd-ghost" data-test="pd-cal-today" @click="gotoThisMonth">本月</button>
         </div>
         <div class="pd-cal-weekdays">
@@ -615,7 +615,7 @@
                 @click="openViewer(entry.date, i)"
               />
               <span class="pd-img-order">{{ i + 1 }}</span>
-              <button class="pd-img-remove" @click="removeImage(entry.date, i)">×</button>
+              <button aria-label="移除图片" class="pd-img-remove" @click="removeImage(entry.date, i)">×</button>
               <p v-if="entry.captions[i]" class="pd-img-caption">{{ entry.captions[i] }}</p>
             </div>
           </div>

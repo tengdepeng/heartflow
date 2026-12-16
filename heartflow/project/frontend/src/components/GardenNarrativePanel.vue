@@ -160,7 +160,7 @@
               @blur="onTextBlur(el, $event)"
               @pointerdown.stop="startDrag($event, el)"
             >{{ el.text }}</div>
-            <button class="gnp-hb-del" @pointerdown.stop @click.stop="hb.remove(el.id)">×</button>
+            <button aria-label="删除习惯记录" class="gnp-hb-del" @pointerdown.stop @click.stop="hb.remove(el.id)">×</button>
           </div>
           <p v-if="!hb.elements.value.length" class="gnp-hb-placeholder">
             点「＋ 文字」落一句心情，或挑一枚贴纸摆进画布。每朵心事都值得被慢慢排布。

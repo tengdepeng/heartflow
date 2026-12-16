@@ -79,9 +79,9 @@
 
             <!-- 回看控件 -->
             <div v-if="replayMode" class="replay-bar">
-              <button @click="replaySlower">⏪</button>
+              <button aria-label="减速回放" @click="replaySlower">⏪</button>
               <button @click="toggleReplayPause">{{replayPaused?'▶':'⏸'}}</button>
-              <button @click="replayFaster">⏩</button>
+              <button aria-label="加速回放" @click="replayFaster">⏩</button>
               <span class="replay-speed">×{{replaySpeed}}x</span>
               <span class="replay-date">{{replayCurrentDate}}</span>
               <div class="replay-progress"><div class="replay-progress-fill" :style="{width:replayProgress+'%'}"/></div>

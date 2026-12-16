@@ -359,7 +359,7 @@
         placeholder="搜索知识节点…"
         type="text"
       />
-      <button
+      <button aria-label="清空搜索"
         v-if="searchQuery"
         class="kt-search-clear"
         @click="searchQuery = ''"

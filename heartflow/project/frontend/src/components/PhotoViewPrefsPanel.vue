@@ -12,14 +12,14 @@
       <div class="vp-order" data-test="vp-order">
         <div v-for="(mode, index) in settings.order" :key="mode" class="vp-row">
           <span class="vp-name">{{ labelOf(mode) }}</span>
-          <button
+          <button aria-label="上移"
             type="button"
             class="pd-btn pd-mini"
             :data-test="`vp-move-up-${mode}`"
             :disabled="index === 0"
             @click="move(mode, -1)"
           >↑</button>
-          <button
+          <button aria-label="下移"
             type="button"
             class="pd-btn pd-mini"
             :data-test="`vp-move-down-${mode}`"

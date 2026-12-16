@@ -43,7 +43,7 @@
           <div class="kb-library-list">
             <div v-for="n in libraryNodes" :key="n.id" :class="['kb-lib-item', { placed: placedIds.has(n.id) }]">
               <span class="kb-lib-title">{{ n.title }}</span>
-              <button type="button" class="kb-lib-add" :data-test="'add-card-' + n.id"
+              <button aria-label="添加卡片" type="button" class="kb-lib-add" :data-test="'add-card-' + n.id"
                 :disabled="!currentBoardId || placedIds.has(n.id)"
                 @click="addCard(n.id)">＋</button>
             </div>
