@@ -252,7 +252,7 @@ function onRemove(id: string): void {
   border: 1px solid #333a33; background: transparent; color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer;
 }
-.sv-tab.on { background: #2b3129; color: rgb(var(--hf-ink-warm-232-192-96-rgb)); border-color: #4a5243; }
+.sv-tab.on { background: #2c312b; color: rgb(var(--hf-ink-warm-232-192-96-rgb)); border-color: #4a5243; }
 .sv-add { margin-left: auto; background: rgb(var(--hf-ink-moss-138-154-122-rgb)); color: rgb(var(--hf-ink-moss-23-26-21-rgb)); border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-weight: var(--hf-fw-semibold); cursor: pointer; font-size: var(--hf-f-xs); }
 
 .sv-create { background: rgb(var(--hf-ink-moss-22-26-21-rgb)); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -288,7 +288,7 @@ function onRemove(id: string): void {
 }
 .sv-week {
   aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-  background: #101310; border: 1px solid #2b3129; border-radius: var(--hf-r-xs);
+  background: #101310; border: 1px solid #2c312b; border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-micro); color: rgb(var(--hf-ink-moss-107-117-99-rgb)); cursor: pointer;
 }
 .sv-week.on { background: var(--accent-blue); color: #0d1216; border-color: var(--accent-blue); }

@@ -439,5 +439,5 @@ function domainLabel(domain: string): string {
 [data-bg="light"] .gv-hint { color: rgba(43, 38, 32, 0.82); }
 
 /* active 规则须在 .gv-tab 之后：同特异性下靠源码顺序取胜，保住 active 深墨强调。 */
-[data-bg="light"] .gv-tab--active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22); color: #2b2620; }
+[data-bg="light"] .gv-tab--active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22); color: #2a2420; }
 </style>

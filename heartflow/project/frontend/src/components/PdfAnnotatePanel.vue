@@ -144,7 +144,7 @@ const {
 .pdf-privacy {
   margin-left: auto;
   font-size: 12px;
-  color: var(--hf-text-muted, #9aa0a6);
+  color: var(--hf-text-muted, #9a9aa6);
 }
 [data-bg="light"] .pdf-privacy,
 [data-bg="light"] .pdf-empty { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* muted α0.6 浅底 4.35→8.19 */
@@ -163,7 +163,7 @@ const {
 }
 .pdf-meta {
   font-size: 12px;
-  color: var(--hf-text-muted, #9aa0a6);
+  color: var(--hf-text-muted, #9a9aa6);
 }
 .pdf-docselect {
   margin-left: auto;
@@ -175,8 +175,8 @@ const {
   align-items: center;
   gap: 10px;
   padding: 6px 0;
-  border-top: 1px solid var(--hf-border, #2a2f3a);
-  border-bottom: 1px solid var(--hf-border, #2a2f3a);
+  border-top: 1px solid var(--hf-border, #2a2d37);
+  border-bottom: 1px solid var(--hf-border, #2a2d37);
 }
 .pdf-tools button,
 .pdf-zoom button,
@@ -184,7 +184,7 @@ const {
   min-width: 30px;
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid var(--hf-border, #2a2f3a);
+  border: 1px solid var(--hf-border, #2a2d37);
   background: var(--hf-bg-elevated, #1c212b);
   color: var(--hf-text, #e8ece4);
   cursor: pointer;
@@ -285,7 +285,7 @@ const {
 .pdf-empty,
 .pdf-busy {
   font-size: 13px;
-  color: var(--hf-text-muted, #9aa0a6);
+  color: var(--hf-text-muted, #9a9aa6);
 }
 .pdf-error {
   color: #ff8a80;

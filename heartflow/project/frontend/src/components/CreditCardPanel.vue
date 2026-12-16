@@ -291,7 +291,7 @@ function savePlan(id: string): void {
 
 .ccd-repay, .ccd-plan-form {
   display: flex; gap: var(--hf-s-xs); align-items: center; width: 100%;
-  background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-top: var(--hf-s-xs);
+  background: #1a1a1a; border: 1px solid #3a4434; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-top: var(--hf-s-xs);
 }
 .ccd-plan-label { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 

@@ -682,6 +682,6 @@ function threatLabel(l: string): string {
 }
 /* W2 guard 路由浅底对比度收编：在既有浅底块内追加，深底 base 逐字节不动。 */
 [data-bg="light"] .pdp-badge-positive { color: #144a2d; }
-[data-bg="light"] .pdp-btn { color: #5c410c; }
-[data-bg="light"] .pdp-insight-mark { color: #5c410c; }
+[data-bg="light"] .pdp-btn { color: #5a4209; }
+[data-bg="light"] .pdp-insight-mark { color: #5a4209; }
 </style>

@@ -249,7 +249,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  color: var(--text-primary, #e9e0d0);
+  color: var(--text-primary, #e8e0d4);
 }
 .anp-head {
   display: flex;
@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
   font-size: 13px;
   cursor: pointer;
   background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
-  color: var(--text-primary, #e9e0d0);
+  color: var(--text-primary, #e8e0d4);
   border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   transition: border-color 0.2s var(--hf-ease-base), background 0.2s var(--hf-ease-base);
 }
@@ -361,7 +361,7 @@ onBeforeUnmount(() => {
   font-family: inherit;
   background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
-  color: var(--text-primary, #e9e0d0);
+  color: var(--text-primary, #e8e0d4);
 }
 .anp-input::placeholder {
   opacity: 0.4;
@@ -387,7 +387,7 @@ onBeforeUnmount(() => {
 .anp-mark--btn {
   cursor: pointer;
   border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
-  color: var(--text-primary, #e9e0d0);
+  color: var(--text-primary, #e8e0d4);
 }
 .anp-mark--btn:hover {
   border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.4);
@@ -460,7 +460,7 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   font-size: 13px;
   z-index: 210;
-  background: #211b15;
+  background: #1f1b16;
   border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.35);
 }
 .anp-notice--ok {

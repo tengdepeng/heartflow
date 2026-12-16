@@ -419,7 +419,7 @@ watch(() => route.query.desk, (id) => {
   background: #1b2132;
   border: 1px solid color-mix(in srgb, var(--ds-accent, #c49a6a) 38%, transparent);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
-  color: var(--text-primary, #e8ecf6);
+  color: var(--text-primary, #e8edf5);
   display: flex; flex-direction: column; gap: var(--hf-s-md);
 }
 /* 全屏：空间主色氛围（游戏空间式） */
@@ -461,7 +461,7 @@ watch(() => route.query.desk, (id) => {
   margin: 0 var(--hf-s-lg) var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md); border: 1px solid rgba(150, 170, 210, .26);
   background: rgba(24, 30, 48, .82); backdrop-filter: blur(8px);
-  font-size: var(--hf-f-xs); color: var(--text-primary, #e8ecf6);
+  font-size: var(--hf-f-xs); color: var(--text-primary, #e8edf5);
 }
 .ds-undo-btn {
   padding: 1px var(--hf-s-sm); border-radius: var(--hf-r-xs); cursor: pointer;
@@ -610,7 +610,7 @@ watch(() => route.query.desk, (id) => {
 .ds-wallpaper {
   width: 44px; height: 26px; border-radius: var(--hf-r-xs); cursor: pointer;
   border: 1px solid rgba(150, 170, 210, .22); background-size: cover; background-position: center;
-  font-size: var(--hf-f-micro); color: #e8ecf6; text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  font-size: var(--hf-f-micro); color: #e8edf5; text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
 }
 .ds-wallpaper.is-on { border-color: var(--ds-accent, #c49a6a); box-shadow: 0 0 0 1px var(--ds-accent, #c49a6a); }
 .ds-seg {

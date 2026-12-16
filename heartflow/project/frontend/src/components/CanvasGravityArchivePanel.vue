@@ -131,7 +131,7 @@ function fmtTime(iso: string): string {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
-  color: #e7e2d6;
+  color: #e8e0d8;
   font-size: var(--hf-f-sm);
   line-height: 1.5;
 }
@@ -148,7 +148,7 @@ function fmtTime(iso: string): string {
 }
 .cga-sub {
   font-size: var(--hf-f-xs);
-  color: #8f8a7d;
+  color: #8a8a80;
 }
 
 .cga-block {
@@ -181,11 +181,11 @@ function fmtTime(iso: string): string {
 }
 .cga-cell b {
   font-size: var(--hf-f-lg);
-  color: #e7e2d6;
+  color: #e8e0d8;
 }
 .cga-cell span {
   font-size: var(--hf-f-xs);
-  color: #8f8a7d;
+  color: #8a8a80;
 }
 
 .cga-btn {
@@ -194,7 +194,7 @@ function fmtTime(iso: string): string {
   border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-3);
-  color: #e7e2d6;
+  color: #e8e0d8;
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background var(--hf-motion-md);
@@ -210,7 +210,7 @@ function fmtTime(iso: string): string {
 .cga-empty {
   margin: 0;
   padding: var(--hf-s-xs) var(--hf-s-xxs);
-  color: #8f8a7d;
+  color: #8a8a80;
   font-size: var(--hf-f-xs);
 }
 
@@ -241,7 +241,7 @@ function fmtTime(iso: string): string {
 }
 .cga-row-name {
   font-weight: var(--hf-fw-medium);
-  color: #e7e2d6;
+  color: #e8e0d8;
 }
 .cga-badge {
   margin-left: auto;
@@ -255,7 +255,7 @@ function fmtTime(iso: string): string {
 }
 .cga-badge.off {
   background: var(--hf-overlay-white-6);
-  color: #8f8a7d;
+  color: #8a8a80;
 }
 .cga-row-desc {
   margin: 0;
@@ -264,7 +264,7 @@ function fmtTime(iso: string): string {
 }
 .cga-row-meta {
   font-size: var(--hf-f-xs);
-  color: #8f8a7d;
+  color: #8a8a80;
 }
 .cga-row-ops {
   display: flex;

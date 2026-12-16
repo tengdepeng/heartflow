@@ -152,7 +152,7 @@ function collectAll(): void {
 .cdp-preview-label { font-size: 0.76rem; font-weight: var(--hf-fw-semibold); color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); }
 .cdp-cross { font-size: 0.72rem; font-weight: var(--hf-fw-semibold); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
 .cdp-cross.yes { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); color: #5f7a52; }
-.cdp-cross.no { background: rgba(155, 155, 175, 0.16); color: #8a8a9a; }
+.cdp-cross.no { background: rgba(155, 155, 175, 0.16); color: #8b8d9a; }
 .cdp-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
 .cdp-chip { font-size: 0.76rem; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14); color: #5f7a52; }
 .cdp-preview-empty { font-size: 0.76rem; color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); margin-top: var(--hf-s-sm); }

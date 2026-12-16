@@ -993,7 +993,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  background: var(--ird-bg, #f7f5ef);
+  background: var(--ird-bg, #f7f4ec);
   color: var(--ird-text, #2f2a24);
   overflow: hidden;
   transition: background var(--hf-motion-lg), color var(--hf-motion-lg);
@@ -1085,7 +1085,7 @@ onBeforeUnmount(() => {
 }
 
 .ird-mode.active {
-  background: var(--ird-bg, #f7f5ef);
+  background: var(--ird-bg, #f7f4ec);
   color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
@@ -1858,7 +1858,7 @@ onBeforeUnmount(() => {
 
 .ird-search-mark.is-current {
   background: var(--ird-accent, #c46a5a);
-  color: var(--ird-bg, #f7f5ef);
+  color: var(--ird-bg, #f7f4ec);
 }
 
 @media (max-width: 639px) {

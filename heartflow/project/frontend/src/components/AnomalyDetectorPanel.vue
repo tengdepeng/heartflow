@@ -309,7 +309,7 @@ onMounted(() => {
   border: 1px solid rgba(230, 230, 220, 0.16);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-black-8);
-  color: #e6e6dc;
+  color: #e8e4dc;
   font-size: var(--hf-f-xs);
 }
 .adp-input-sm {
@@ -336,7 +336,7 @@ onMounted(() => {
 }
 .adp-cell b {
   font-size: var(--hf-f-lg);
-  color: #e6e6dc;
+  color: #e8e4dc;
 }
 .adp-cell span {
   font-size: var(--hf-f-xs);
@@ -361,7 +361,7 @@ onMounted(() => {
 }
 .adp-section-title {
   font-size: var(--hf-f-sm);
-  color: #e6e6dc;
+  color: #e8e4dc;
   margin: var(--hf-s-xs) 0 0;
 }
 .adp-hint {
@@ -390,7 +390,7 @@ onMounted(() => {
   opacity: 0.55;
 }
 .adp-item-type {
-  color: #e6e6dc;
+  color: #e8e4dc;
   font-weight: var(--hf-fw-semibold);
 }
 .adp-item-desc {
@@ -465,5 +465,5 @@ onMounted(() => {
 [data-bg="light"] .adp-cell span,
 [data-bg="light"] .adp-hint { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .adp-tab.active,
-[data-bg="light"] .adp-btn-primary { color: #5c410c; }
+[data-bg="light"] .adp-btn-primary { color: #5a4209; }
 </style>

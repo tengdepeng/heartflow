@@ -587,7 +587,7 @@ function cancel(): void {
   background: var(--hf-surface-soft, rgba(255, 255, 255, 0.04));
 }
 .fdform-head { display: flex; align-items: center; justify-content: space-between; }
-.fdform-title { margin: 0; font-size: 0.95rem; color: var(--hf-text-primary, #e8e8ee); }
+.fdform-title { margin: 0; font-size: 0.95rem; color: var(--hf-text-primary, #e4e6ed); }
 .fdform-mode { font-size: 0.72rem; color: var(--hf-text-muted, #757888); }
 .fdform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
 .fdform-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--hf-text-secondary, #a9abb8); }
@@ -597,7 +597,7 @@ function cancel(): void {
   border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.16));
   border-radius: 8px;
   background: var(--hf-surface, rgba(0, 0, 0, 0.2));
-  color: var(--hf-text-primary, #e8e8ee);
+  color: var(--hf-text-primary, #e4e6ed);
   padding: 6px 8px;
   font-size: 0.82rem;
   width: 100%;

@@ -729,7 +729,7 @@ onMounted(() => {
 .habit-auto {
   display: inline-flex; align-items: center; gap: 0.35rem;
   margin-top: 0.5rem; padding: 0.25rem 0.5rem; border-radius: var(--hf-r-xs);
-  font-size: 0.7rem; color: var(--color-text-soft, #9aa0a6);
+  font-size: 0.7rem; color: var(--color-text-soft, #9a9aa6);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
   cursor: pointer; user-select: none; white-space: nowrap;
 }
@@ -868,7 +868,7 @@ onMounted(() => {
 .dw-streak-meta b { color: var(--text-primary); font-weight: var(--hf-fw-semibold); }
 .dw-streak-days {
   flex: 0 0 auto; font-size: 1.35rem; font-weight: var(--hf-fw-bold);
-  color: var(--accent, #d9a05b);
+  color: var(--accent, #d4a15a);
 }
 .dw-streak-ladder { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
 .dw-ladder-step {

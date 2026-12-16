@@ -129,7 +129,7 @@ function addToGuzidian(): void {
   flex-direction: column;
   border-radius: var(--hf-r-md);
   border: 1px solid color-mix(in srgb, var(--ird-accent, #c46a5a) 36%, transparent);
-  background: var(--ird-bg, #f7f5ef);
+  background: var(--ird-bg, #f7f4ec);
   color: var(--ird-text, #2f2a24);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
   overflow: hidden;

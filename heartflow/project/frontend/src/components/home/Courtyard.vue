@@ -69,7 +69,7 @@
                 class="tree-trunk"
                 d="M60 140 Q58 120 56 100 Q54 80 55 60 Q56 45 58 35"
                 fill="none"
-                stroke="#a0845c"
+                stroke="#a08060"
                 stroke-width="5"
                 stroke-linecap="round"
               />
@@ -77,7 +77,7 @@
                 class="tree-trunk"
                 d="M60 140 Q62 120 64 100 Q66 80 65 60 Q64 45 62 35"
                 fill="none"
-                stroke="#a0845c"
+                stroke="#a08060"
                 stroke-width="4"
                 stroke-linecap="round"
               />
@@ -139,9 +139,9 @@
               <ellipse class="tree-canopy canopy-6" cx="48" cy="14" rx="12" ry="8" fill="#d8e8c8" opacity="0.15" />
               <ellipse class="tree-canopy canopy-7" cx="72" cy="14" rx="12" ry="8" fill="#d8e8c8" opacity="0.15" />
               <!-- 光点 -->
-              <circle class="tree-glow-dot" cx="60" cy="12" r="2" fill="#f0d5b0" opacity="0.6" />
-              <circle class="tree-glow-dot" cx="50" cy="16" r="1.5" fill="#f0d5b0" opacity="0.4" />
-              <circle class="tree-glow-dot" cx="70" cy="16" r="1.5" fill="#f0d5b0" opacity="0.4" />
+              <circle class="tree-glow-dot" cx="60" cy="12" r="2" fill="#f0d6b0" opacity="0.6" />
+              <circle class="tree-glow-dot" cx="50" cy="16" r="1.5" fill="#f0d6b0" opacity="0.4" />
+              <circle class="tree-glow-dot" cx="70" cy="16" r="1.5" fill="#f0d6b0" opacity="0.4" />
             </svg>
           </div>
           <div class="origin-tree-info">
@@ -160,7 +160,7 @@
           <div class="feature-card-header" role="link" tabindex="0" aria-label="习惯树：自律工坊" @click="goToHabitTree" @keydown.enter.prevent="goToHabitTree">
             <div class="feature-icon-wrapper">
               <svg class="feature-icon-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 28 L20 36 L36 16" fill="none" stroke="#f0d5b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 28 L20 36 L36 16" fill="none" stroke="#f0d6b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                 <circle cx="24" cy="24" r="20" fill="none" stroke="#d4a574" stroke-width="1.5" opacity="0.3" />
               </svg>
             </div>
@@ -235,10 +235,10 @@
                 <circle cx="24" cy="24" r="20" fill="none" stroke="#d4a574" stroke-width="1.5" opacity="0.3" />
                 <circle cx="24" cy="24" r="14" fill="none" stroke="#d8e8c8" stroke-width="1.5" opacity="0.5" />
                 <circle cx="24" cy="24" r="4" fill="#d8e8c8" opacity="0.4" />
-                <line x1="24" y1="24" x2="24" y2="10" stroke="#f0d5b0" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="24" y1="24" x2="24" y2="10" stroke="#f0d6b0" stroke-width="1.5" stroke-linecap="round" />
                 <line x1="24" y1="24" x2="38" y2="24" stroke="#d4a574" stroke-width="1.5" stroke-linecap="round" />
                 <line x1="24" y1="24" x2="14" y2="34" stroke="#8b7355" stroke-width="1.5" stroke-linecap="round" />
-                <line x1="24" y1="24" x2="32" y2="14" stroke="#a0845c" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="24" y1="24" x2="32" y2="14" stroke="#a08060" stroke-width="1.5" stroke-linecap="round" />
               </svg>
             </div>
             <div class="feature-info">
@@ -378,7 +378,7 @@ function loadEmotionStats() {
     .slice(-5)
     .reverse()
     .map((e: any) => {
-      const mood = emotionMoodMap[e.type] ?? { label: e.type, color: '#a0845c' }
+      const mood = emotionMoodMap[e.type] ?? { label: e.type, color: '#a08060' }
       return { label: mood.label, color: mood.color }
     })
 

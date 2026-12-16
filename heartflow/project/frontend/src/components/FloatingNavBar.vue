@@ -506,8 +506,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   transition: transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth),
     background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
-.bar-grip:active { cursor: grabbing; color: #f0d6b8; transform: scale(0.93); }
-.bar-grip:hover { color: #f0d6b8; border-color: rgba(var(--accent-rgb), 0.85); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
+.bar-grip:active { cursor: grabbing; color: #ecd6b5; transform: scale(0.93); }
+.bar-grip:hover { color: #ecd6b5; border-color: rgba(var(--accent-rgb), 0.85); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
 .floating-nav__drag.is-floating .bar-grip { color: var(--hf-ink-strong-3); }
 
 /* 自动收缩：空闲收成半透明小条（仅降 opacity，不做 transform: scale，
@@ -641,7 +641,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
   /* W2：glyph 按钮常态色。原 var(--hf-ink-strong-3) 深底 = 白 0.7（W1 值守恒值，不可动），
      探针实测深底 2.52:1（glyph fs20 need 3）。改走 --text-primary（深底 #e8e0d8 暖白 /
-     浅底由 deriveVars 翻墨 #1f1b16），深底 13.8:1、浅底维持达标；与 hover 的 #f0d6b8
+     浅底由 deriveVars 翻墨 #1f1b16），深底 13.8:1、浅底维持达标；与 hover 的 #ecd6b5
      仍有色相差，hover 反馈不丢失。 */
   color: var(--text-primary);
   font-size: var(--hf-f-md);
@@ -653,7 +653,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   padding: 0;
 }
 .bar-btn:hover:not(:disabled) {
-  color: #f0d6b8;
+  color: #ecd6b5;
   border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1)));
   /* 触感微抬升 + 暖琥珀投影，hover 更「立得住」 */
@@ -672,7 +672,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   background: currentColor;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
-.bar-menu:hover .bar-menu-line { background: #f0d6b8; }
+.bar-menu:hover .bar-menu-line { background: #ecd6b5; }
 
 /* 当前房间 */
 .bar-room {
@@ -746,7 +746,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 
 /* 2D/3D 形态切换：3D 激活时描金提示（与栏悬停同色系，区分当前态） */
 .bar-mode.is-3d {
-  color: #f0d6b8;
+  color: #ecd6b5;
   border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.14);
   box-shadow: 0 0 14px rgba(212, 165, 116, 0.14);
@@ -756,14 +756,14 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .bar-add-wrap { position: relative; }
 .bar-add .bar-add-icon { font-size: var(--hf-icon-md); font-weight: var(--hf-fw-light); }
 .bar-add.is-on {
-  color: #f0d6b8;
+  color: #ecd6b5;
   border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.16);
 }
 
 /* 边缘面板开关：激活态描金（与 .bar-add.is-on / .bar-mode.is-3d 同源） */
 .bar-edge.is-on {
-  color: #f0d6b8;
+  color: #ecd6b5;
   border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.16);
   box-shadow: 0 0 14px rgba(212, 165, 116, 0.14);
@@ -802,7 +802,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
     background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .add-item:hover {
-  color: #f0d6b8;
+  color: #ecd6b5;
   border-color: rgba(var(--accent-rgb), 0.34);
   background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1)));
   transform: translateY(-2px);

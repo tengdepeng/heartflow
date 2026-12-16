@@ -186,5 +186,5 @@ refresh()
 [data-bg="light"] .guardarch-perm-label,
 [data-bg="light"] .guardarch-insights li { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .guardarch-perm-status.authorized { color: #144a2d; }
-[data-bg="light"] .guardarch-perm-status.unauthorized { color: #5c410c; }
+[data-bg="light"] .guardarch-perm-status.unauthorized { color: #5a4209; }
 </style>

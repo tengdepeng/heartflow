@@ -194,7 +194,7 @@ function onRemove(id: string): void {
 .rcp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e0d4;
+  color: #e8e0d8;
 }
 
 .rcp-sub {
@@ -252,7 +252,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(6, 182, 212, 0.25);
   background: rgba(6, 182, 212, 0.08);
-  color: #e8e0d4;
+  color: #e8e0d8;
   font-size: var(--hf-f-xs);
   outline: none;
   width: 100%;
@@ -308,7 +308,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(6, 182, 212, 0.25);
   background: rgba(6, 182, 212, 0.08);
-  color: #e8e0d4;
+  color: #e8e0d8;
   font-size: var(--hf-f-xs);
   outline: none;
 }
@@ -357,7 +357,7 @@ function onRemove(id: string): void {
 .rcp-challenge-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e0d4;
+  color: #e8e0d8;
 }
 
 .rcp-challenge-status {

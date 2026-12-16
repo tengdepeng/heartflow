@@ -282,14 +282,14 @@ function pct(v: number): string {
 .nhap-badge-fair { background: var(--warning); color: #4a4234; }
 .nhap-badge-poor { background: #e08a4a; color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 .nhap-badge-critical { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
-.nhap-badge-neutral { background: #e6ddca; color: #4a4234; }
+.nhap-badge-neutral { background: #e8dcc8; color: #4a4234; }
 .nhap-head-title {
   font-weight: var(--hf-fw-bold);
   color: #4a4234;
 }
 .nhap-head-sub {
   font-size: var(--hf-f-xs);
-  color: #8a8170;
+  color: #8a8375;
 }
 
 /* 健康度摘要 */
@@ -320,7 +320,7 @@ function pct(v: number): string {
 }
 .nhap-health-unit {
   font-size: var(--hf-f-xs);
-  color: #8a8170;
+  color: #8a8375;
 }
 .nhap-health-right {
   flex: 1;
@@ -371,14 +371,14 @@ function pct(v: number): string {
 /* 区块 */
 .nhap-block {
   background: #fffdf7;
-  border: 1px solid #e6ddca;
+  border: 1px solid #e8dcc8;
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-md) var(--hf-s-md);
 }
 .nhap-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-bold);
-  color: #8a8170;
+  color: #8a8375;
   letter-spacing: 0.5px;
 }
 
@@ -408,7 +408,7 @@ function pct(v: number): string {
 }
 .nhap-stat-label {
   font-size: var(--hf-f-micro);
-  color: #8a8170;
+  color: #8a8375;
 }
 
 /* 字数分布 */
@@ -443,7 +443,7 @@ function pct(v: number): string {
 .nhap-dist-count {
   width: 24px;
   text-align: right;
-  color: #8a8170;
+  color: #8a8375;
 }
 
 /* 标签 chips */
@@ -500,7 +500,7 @@ function pct(v: number): string {
 .sc-poor { color: #e08a4a; }
 .sc-critical { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .nhap-attention-tip {
-  color: #8a8170;
+  color: #8a8375;
   max-width: 200px;
   overflow: hidden;
   text-overflow: ellipsis;

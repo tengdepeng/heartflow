@@ -168,7 +168,7 @@ function submit(): void {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.14);
-  color: #e8c97a;
+  color: #e6c878;
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
@@ -187,7 +187,7 @@ function submit(): void {
 .rlg-err {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #ef8a8a;
+  color: #ee8888;
 }
 
 .rlg-hint {

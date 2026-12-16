@@ -347,7 +347,7 @@ function onSnippetInsert(content: string): void {
 .nl-create__title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e6f0;
+  color: #e4e6ed;
 }
 
 .nl-create__sub {
@@ -367,7 +367,7 @@ function onSnippetInsert(content: string): void {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-black-8);
-  color: #e8e6f0;
+  color: #e4e6ed;
   font-size: var(--hf-f-base);
   outline: none;
   transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);

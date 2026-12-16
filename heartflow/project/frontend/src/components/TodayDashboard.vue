@@ -171,7 +171,7 @@ defineExpose({ refresh })
 }
 .tdb[data-verdict='rest'] { --tdb-accent: #c8a24a; }
 .tdb[data-verdict='push'] { --tdb-accent: #5ab8a0; }
-.tdb[data-verdict='unknown'] { --tdb-accent: #8b95a7; }
+.tdb[data-verdict='unknown'] { --tdb-accent: #8792a4; }
 
 .tdb-head {
   display: flex;
@@ -235,9 +235,9 @@ defineExpose({ refresh })
 .tdb-dial[data-tone='info'] { --dial-color: #6b9fc4; }
 .tdb-dial[data-tone='success'] { --dial-color: #5ab8a0; }
 .tdb-dial[data-tone='warning'] { --dial-color: #c8a24a; }
-.tdb-dial[data-tone='muted'] { --dial-color: #8b95a7; }
+.tdb-dial[data-tone='muted'] { --dial-color: #8792a4; }
 .tdb-dial svg { display: block; width: min(88px, 100%); height: auto; margin: 0 auto; }
-.tdb-track { fill: none; stroke: color-mix(in srgb, var(--hf-text-dim, #8b95a7) 18%, transparent); stroke-width: 8; }
+.tdb-track { fill: none; stroke: color-mix(in srgb, var(--hf-text-dim, #8792a4) 18%, transparent); stroke-width: 8; }
 .tdb-value {
   fill: none;
   stroke: var(--dial-color);

@@ -265,7 +265,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text, #e8e4dc);
+  color: var(--text, #e8e0d8);
   font-family: inherit;
   resize: vertical;
 }
@@ -273,7 +273,7 @@ function onRemove(id: string): void {
 .fyn-error {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #d98a7a;
+  color: #d98c7a;
 }
 
 .fyn-actions {

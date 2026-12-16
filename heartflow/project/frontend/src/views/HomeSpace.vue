@@ -542,20 +542,20 @@ onUnmounted(() => disable3D())
 
 .amb-sig-name {
   font-weight: var(--hf-fw-semibold);
-  color: #e8ddcf; /* W2: inherit #6b5d49 was 3.09 on deep; warm ink 14.75. light overrides below. */
+  color: #e8e0d4; /* W2: inherit #6b5d49 was 3.09 on deep; warm ink 14.75. light overrides below. */
 }
 
 .amb-sig-mood {
   opacity: 0.6;
   font-size: var(--hf-f-xs);
-  color: #e8ddcf; /* W2: 0.6 warm ink on deep 5.69; light override keeps deep-ink 0.9. */
+  color: #e8e0d4; /* W2: 0.6 warm ink on deep 5.69; light override keeps deep-ink 0.9. */
 }
 
 .amb-sig-hint {
   margin-left: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
   opacity: 0.55;
-  color: #e8ddcf; /* W2: 0.55 warm ink on deep ~4.9; light override keeps deep-ink 0.9. */
+  color: #e8e0d4; /* W2: 0.55 warm ink on deep ~4.9; light override keeps deep-ink 0.9. */
 }
 
 .amb-sig-off {

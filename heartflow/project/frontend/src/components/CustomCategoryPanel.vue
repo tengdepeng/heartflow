@@ -230,7 +230,7 @@ function cancelEdit(): void {
 .ccp-del:hover:not(:disabled) { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .ccp-del:disabled { opacity: 0.3; cursor: not-allowed; }
 
-.ccp-edit { background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
+.ccp-edit { background: #1a1a1a; border: 1px solid #3a4434; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .ccp-edit-h { font-size: var(--hf-f-xs); color: var(--warning); font-weight: var(--hf-fw-semibold); margin-bottom: var(--hf-s-sm); }
 .ccp-edit-actions { display: flex; justify-content: flex-end; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
 

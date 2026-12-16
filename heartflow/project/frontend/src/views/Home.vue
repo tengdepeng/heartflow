@@ -1290,7 +1290,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 }
 .garden-poster .orb-start-pill:hover,
 .garden-poster .orb-start-pill:focus-visible {
-  outline: 2px solid var(--accent, #d4a35c);
+  outline: 2px solid var(--accent, #d4a15a);
   outline-offset: 2px;
 }
 .garden-poster .orb-reset-pos {
@@ -1301,7 +1301,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   border-radius: 999px;
   border: 1px solid rgba(var(--hf-ink-warm-224-169-109-rgb), 0.55);
   background: rgba(24, 18, 14, 0.86);
-  color: #f0d6b8;
+  color: #ecd6b5;
   font-size: 0.68rem;
   letter-spacing: 0.04em;
   line-height: 1.5;
@@ -1316,7 +1316,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 }
 .garden-poster .orb-reset-pos:hover,
 .garden-poster .orb-reset-pos:focus-visible {
-  outline: 2px solid var(--accent, #d4a35c);
+  outline: 2px solid var(--accent, #d4a15a);
   outline-offset: 2px;
 }
 .garden-poster .focus-orb :deep(.bead-svg) {

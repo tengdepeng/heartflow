@@ -610,7 +610,7 @@ onMounted(async () => {
 .trad-btn--primary {
   background: rgba(196, 160, 96, 0.18);
   border-color: rgba(196, 160, 96, 0.5);
-  color: #e8d8b8;
+  color: #ecd6b5;
 }
 
 .trad-btn--primary:hover {
@@ -704,7 +704,7 @@ onMounted(async () => {
   border-radius: var(--hf-r-pill);
   background: rgba(196, 160, 96, 0.16);
   border: 1px solid rgba(196, 160, 96, 0.4);
-  color: #e8d8b8;
+  color: #ecd6b5;
 }
 
 .trad-badge--warn {

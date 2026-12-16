@@ -669,7 +669,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-sm);
   z-index: calc(var(--hf-z-panel) + 110);
-  background: #211b15;
+  background: #1f1b16;
   border: 1px solid rgba(var(--accent-rgb), 0.35);
 }
 .ai-notice--ok {

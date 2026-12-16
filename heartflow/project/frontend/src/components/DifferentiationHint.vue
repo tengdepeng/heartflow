@@ -72,7 +72,7 @@ defineExpose({ refresh })
 .dh-title {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--hf-text-primary, #e8e8ee);
+  color: var(--hf-text-primary, #e4e6ed);
 }
 
 .dh-toggle {
@@ -129,7 +129,7 @@ defineExpose({ refresh })
 }
 
 .dh-tendency {
-  color: var(--hf-text-primary, #e8e8ee);
+  color: var(--hf-text-primary, #e4e6ed);
   font-weight: 600;
   font-size: 0.9rem;
 }

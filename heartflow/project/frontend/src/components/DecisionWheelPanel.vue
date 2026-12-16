@@ -200,7 +200,7 @@ function onRemove(opt: WheelOption) {
 .dw-kicker {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.12em;
-  color: #d4a35a;
+  color: #d4a15a;
   opacity: 0.9;
 }
 
@@ -239,7 +239,7 @@ function onRemove(opt: WheelOption) {
   height: 0;
   border-left: 11px solid transparent;
   border-right: 11px solid transparent;
-  border-top: 18px solid #d4a35a;
+  border-top: 18px solid #d4a15a;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
   z-index: calc(var(--hf-z-raised) + 2);
 }
@@ -393,7 +393,7 @@ function onRemove(opt: WheelOption) {
 
 .dw-history-head { display: flex; align-items: center; justify-content: space-between; }
 
-.dw-history-title { font-size: var(--hf-f-xs); letter-spacing: 0.1em; color: #d4a35a; opacity: 0.85; }
+.dw-history-title { font-size: var(--hf-f-xs); letter-spacing: 0.1em; color: #d4a15a; opacity: 0.85; }
 
 .dw-history-clear {
   border: none;

@@ -375,7 +375,7 @@ function branchName(id: string): string {
 .acp-input {
   flex: 1; min-width: 110px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(20, 24, 20, 0.45);
-  color: #e8ddc8; font-size: var(--hf-f-xs);
+  color: #e8dcc8; font-size: var(--hf-f-xs);
 }
 .acp-strategy { flex: 1.2; }
 .acp-priority { flex: 0.5; min-width: 80px;
@@ -429,7 +429,7 @@ function branchName(id: string): string {
 .acp-rule.disabled { opacity: 0.55; }
 .acp-rule-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .acp-rule-top { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.acp-rule-name { color: #e8ddc8; }
+.acp-rule-name { color: #e8dcc8; }
 .acp-rule-priority { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.14); color: rgb(var(--hf-ink-warm-224-169-109-rgb)); font-size: var(--hf-f-xs); white-space: nowrap; }
 .acp-rule-strategy { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); color: #a9c08a; font-size: var(--hf-f-xs); white-space: nowrap; }
 .acp-rule-hit { font-size: var(--hf-f-xs); color: #8a8a80; white-space: nowrap; }

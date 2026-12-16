@@ -202,7 +202,7 @@ const searched = computed(() =>
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-bold);
   letter-spacing: 0.04em;
-  color: var(--text-strong, #e8e6e1);
+  color: var(--text-strong, #e8e4dc);
 }
 .ajr-badge {
   font-size: var(--hf-f-xs);
@@ -303,7 +303,7 @@ const searched = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-9);
   background: var(--hf-overlay-white-3);
-  color: var(--text-strong, #e8e6e1);
+  color: var(--text-strong, #e8e4dc);
 }
 .ajr-select {
   max-width: 110px;

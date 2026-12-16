@@ -194,7 +194,7 @@ function formatDate(iso: string | null | undefined): string {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
-  color: #e8d8b8;
+  color: #ecd6b5;
 }
 .trp-sub {
   font-size: var(--hf-f-xs);
@@ -244,7 +244,7 @@ function formatDate(iso: string | null | undefined): string {
 .trp-ov-cell b {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: #e8d8b8;
+  color: #ecd6b5;
   line-height: 1.1;
 }
 .trp-ov-last {
@@ -325,7 +325,7 @@ function formatDate(iso: string | null | undefined): string {
   color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 .trp-bucket b {
-  color: #e8d8b8;
+  color: #ecd6b5;
   font-size: var(--hf-f-base);
 }
 .trp-bucket-pct {
@@ -341,7 +341,7 @@ function formatDate(iso: string | null | undefined): string {
 .trp-health-score {
   font-size: var(--hf-f-4xl);
   font-weight: var(--hf-fw-bold);
-  color: #e8d8b8;
+  color: #ecd6b5;
   line-height: 1;
 }
 .trp-health-label {

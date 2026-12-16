@@ -595,7 +595,7 @@ function trendArrow(t: string): string {
 /* W2 第24批：--text 令牌此前从未定义 ⇒ var(--text, #e8ece4) fallback 恒生效、浅底不翻转。
    根类补定义（深底值与 fallback 一致，值守恒），浅底翻深墨。 */
 [data-bg="light"] .mvp {
-  --text: #2b2723;
+  --text: #2a2420;
 }
 /* W2 第24批：实色绿 #8a9a7a 双主题均不达标（深 3.61 / 浅 2.16）；
    深底提亮 #9fb38c、浅底加深 #5e6b40。 */

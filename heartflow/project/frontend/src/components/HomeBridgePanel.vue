@@ -149,15 +149,15 @@ function tlPct(count: number): string {
 
 <style scoped>
 .hbp {
-  /* W2 第十九批：原代码 color: var(--ink, #2b2f36)，但 --ink 全仓从未定义，
-     故两主题均回落 #2b2f36；深底下继承文字成「深底深字」（实测 rgb(43,47,54)，
+  /* W2 第十九批：原代码 color: var(--ink, #2a2d37)，但 --ink 全仓从未定义，
+     故两主题均回落 #2a2d37；深底下继承文字成「深底深字」（实测 rgb(43,47,54)，
      对深卡底仅 1.3~2.5:1）。修复策略（值守恒优先）：
-     ① 根保留原字面量 #2b2f36 ⇒ 浅底逐字节不变（仍是原 #2b2f36）；
+     ① 根保留原字面量 #2a2d37 ⇒ 浅底逐字节不变（仍是原 #2a2d37）；
      ② 仅深底下由 html:not([data-bg="light"]) .hbp 覆写为 --text-primary（亮暖白），
         浅底不匹配 ⇒ 浅底零影响。
-     ★ 不能写成 var(--text-primary, #2b2f36)：浅底 --text-primary 解析为 #1f1b16，
-        会偏离原 #2b2f36 ⇒ 违反值守恒。 */
-  color: #2b2f36;
+     ★ 不能写成 var(--text-primary, #2a2d37)：浅底 --text-primary 解析为 #1f1b16，
+        会偏离原 #2a2d37 ⇒ 违反值守恒。 */
+  color: #2a2d37;
   font-family: var(--hf-font, inherit);
 }
 .hbp-head {

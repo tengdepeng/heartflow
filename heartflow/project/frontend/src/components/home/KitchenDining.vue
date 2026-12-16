@@ -485,7 +485,7 @@ onUnmounted(() => {
 :root {
   --amber-50: var(--amber-50);
   --amber-100: #f5d5a0;
-  --amber-200: #e8c078;
+  --amber-200: #e5c07b;
   --amber-300: #dbaa58;
   --amber-400: #cf9640;
   --amber-500: #c28130;

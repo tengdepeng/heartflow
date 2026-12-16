@@ -235,6 +235,6 @@ function healthLabel(level: string): string {
 /* 第67批补漏：.gbp-sum background rgba(10,12,10,0.5) 浅底叠 rgb(110,111,109) 深卡，
    其无 class 的标签 span（探针前缀抓不到）仍 1.6:1；b 为硬编码暖白 #e8e4d8，翻浅面后须一并翻深墨防新回归。 */
 [data-bg="light"] .gbp-sum { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
-[data-bg="light"] .gbp-sum b { color: #2b2620; }
+[data-bg="light"] .gbp-sum b { color: #2a2420; }
 [data-bg="light"] .gbp-sum span { color: rgba(43, 38, 32, 0.82); }
 </style>

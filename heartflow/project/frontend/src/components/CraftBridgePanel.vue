@@ -149,8 +149,8 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 <style scoped>
 .crbp { display: flex; flex-direction: column; gap: var(--hf-s-md); padding: var(--hf-s-lg) var(--hf-s-lg); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); border-radius: var(--hf-r-lg); background: rgba(22, 22, 26, 0.5); }
 .crbp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; }
-.crbp-title { margin: 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #e8e4dc; }
-.crbp-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: #8b877a; }
+.crbp-title { margin: 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #e8e0d8; }
+.crbp-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: #8a8a7a; }
 .crbp-health { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .crbp-health--flourish { background: rgba(112, 168, 110, 0.18); color: #8fcf8a; }
 .crbp-health--stable { background: rgba(160, 150, 100, 0.18); color: #d8c978; }
@@ -165,24 +165,24 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 .crbp-dim-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07); overflow: hidden; }
 .crbp-dim-fill { height: 100%; border-radius: var(--hf-r-pill); }
 .crbp-dim-value { text-align: right; color: #dfd9cb; font-weight: var(--hf-fw-semibold); font-size: var(--hf-f-xs); }
-.crbp-dim-value i { font-style: normal; font-size: var(--hf-f-micro); color: #8b877a; }
+.crbp-dim-value i { font-style: normal; font-size: var(--hf-f-micro); color: #8a8a7a; }
 .crbp-sug-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin: 0; padding: 0; list-style: none; }
 .crbp-sug-item { font-size: var(--hf-f-xs); color: #b6b0a2; }
 .crbp-metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--hf-s-sm); }
 .crbp-metric { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); }
-.crbp-metric-value { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #e8e4dc; }
-.crbp-metric-label { font-size: var(--hf-f-xs); color: #8b877a; }
+.crbp-metric-value { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #e8e0d8; }
+.crbp-metric-label { font-size: var(--hf-f-xs); color: #8a8a7a; }
 .crbp-synth-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .crbp-synth { padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); }
 .crbp-synth-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .crbp-synth-name { font-weight: var(--hf-fw-semibold); color: #e0dacb; font-size: var(--hf-f-sm); }
-.crbp-synth-cat { font-size: var(--hf-f-xs); color: #8b877a; }
+.crbp-synth-cat { font-size: var(--hf-f-xs); color: #8a8a7a; }
 .crbp-synth-rate { margin-left: auto; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); color: #d8c978; }
 .crbp-synth-bar { height: 5px; margin-top: var(--hf-s-xs); border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07); overflow: hidden; }
 .crbp-synth-fill { height: 100%; border-radius: var(--hf-r-pill); background: #d8c978; }
-.crbp-synth-meta { font-size: var(--hf-f-xs); color: #8b877a; }
+.crbp-synth-meta { font-size: var(--hf-f-xs); color: #8a8a7a; }
 .crbp-recs-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin: 0; padding: 0; list-style: none; }
-.crbp-recs-item { display: flex; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); border-left: 3px solid #8b877a; }
+.crbp-recs-item { display: flex; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); border-left: 3px solid #8a8a7a; }
 .crbp-recs-item.crbp-prio-high { border-left-color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .crbp-recs-item.crbp-prio-medium { border-left-color: #d0b269; }
 .crbp-recs-item.crbp-prio-low { border-left-color: var(--accent-blue); }
@@ -192,14 +192,14 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 .crbp-recs-tag.tag-low { background: rgba(107, 159, 196, 0.2); color: #9db9e0; }
 .crbp-recs-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .crbp-recs-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #e0dacb; }
-.crbp-recs-desc, .crbp-recs-benefit { font-size: var(--hf-f-xs); color: #8b877a; }
-.crbp-empty { margin: 0; padding: var(--hf-s-md); border-radius: var(--hf-r-md); text-align: center; font-size: var(--hf-f-sm); color: #8b877a; background: var(--bg-surface); }
+.crbp-recs-desc, .crbp-recs-benefit { font-size: var(--hf-f-xs); color: #8a8a7a; }
+.crbp-empty { margin: 0; padding: var(--hf-s-md); border-radius: var(--hf-r-md); text-align: center; font-size: var(--hf-f-sm); color: #8a8a7a; background: var(--bg-surface); }
 
 /* W2 A4：本卡 base 用 rgba(22,22,26,0.5) 半透明深卡，浅底下叠出 rgb(134,133,132) 中灰块，
    卡上暖白文字与中灰底双向失败。浅底翻卡底为浅面并把卡上文字全部翻深墨（含当前未失败元素，
    避免翻底后浅色文字压浅面产生新回归）；深底 base 保持原样。 */
 [data-bg="light"] .crbp { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.85); border-color: rgba(43, 38, 32, 0.16); }
-[data-bg="light"] .crbp-title { color: #2b2620; }
+[data-bg="light"] .crbp-title { color: #2a2420; }
 [data-bg="light"] .crbp-sub,
 [data-bg="light"] .crbp-dim-value i,
 [data-bg="light"] .crbp-metric-label,
@@ -214,7 +214,7 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 [data-bg="light"] .crbp-dim-value,
 [data-bg="light"] .crbp-metric-value,
 [data-bg="light"] .crbp-synth-name,
-[data-bg="light"] .crbp-recs-title { color: #2b2620; }
+[data-bg="light"] .crbp-recs-title { color: #2a2420; }
 [data-bg="light"] .crbp-health--flourish { color: #2f6b32; }
 [data-bg="light"] .crbp-health--stable,
 [data-bg="light"] .crbp-synth-rate,

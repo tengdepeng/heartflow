@@ -115,7 +115,7 @@ function onCfg(e: Event) {
   margin: 6px 0 0;
   font-size: 12.5px;
   line-height: 1.6;
-  color: var(--hf-text-secondary, #a8a8a8);
+  color: var(--hf-text-secondary, #aaaaaa);
 }
 .tts-fold {
   flex: none;
@@ -134,7 +134,7 @@ function onCfg(e: Event) {
 .tts-summary {
   margin: 4px 0 0;
   font-size: 12px;
-  color: var(--hf-text-secondary, #a8a8a8);
+  color: var(--hf-text-secondary, #aaaaaa);
 }
 .tts-badge {
   flex: none;
@@ -162,7 +162,7 @@ function onCfg(e: Event) {
 }
 .tts-toggle__hint {
   font-size: 11.5px;
-  color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 on deep -> #898989; light override below */
+  color: var(--hf-text-tertiary, #888888); /* W2: fallback #7a7a7a 4.32 on deep -> #888888; light override below */
 }
 [data-bg="light"] .tts-desc,
 [data-bg="light"] .tts-summary { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅灰 2.07→7.96 */
@@ -233,7 +233,7 @@ function onCfg(e: Event) {
   margin: 2px 0 0;
   font-size: 11.5px;
   line-height: 1.6;
-  color: var(--hf-text-tertiary, #7c7c7c);
+  color: var(--hf-text-tertiary, #7a7a7a);
 }
 .tts-hint code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

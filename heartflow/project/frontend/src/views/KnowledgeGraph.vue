@@ -503,7 +503,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-btn {
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.18));
   background: var(--glass-fill, var(--hf-overlay-white-4));
-  color: var(--text, #e8e3da); border-radius: var(--hf-r-sm);
+  color: var(--text, #e8e0d8); border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer;
 }
 .kg-btn:hover { background: var(--glass-fill-hover, var(--hf-overlay-white-8)); }
@@ -515,7 +515,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-layout {
   display: inline-flex; align-items: center; gap: 4px;
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.14));
-  background: var(--hf-overlay-white-2); color: var(--text-muted, var(--text, #e8e3da));
+  background: var(--hf-overlay-white-2); color: var(--text-muted, var(--text, #e8e0d8));
   border-radius: var(--hf-r-sm); padding: 4px var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer;
   transition: background var(--hf-motion-sm, 180ms) var(--hf-ease-base), color var(--hf-motion-sm, 180ms) var(--hf-ease-base);
 }
@@ -534,7 +534,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
   padding: 3px var(--hf-s-sm); color: var(--text-muted, #aaa);
 }
 .kg-search input {
-  border: 0; outline: 0; background: transparent; color: var(--text, #e8e3da);
+  border: 0; outline: 0; background: transparent; color: var(--text, #e8e0d8);
   font-size: var(--hf-f-xs); width: 168px;
 }
 .kg-search input::placeholder { color: var(--text-muted, #888); opacity: 0.7; }
@@ -545,12 +545,12 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-cat {
   display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.14));
-  background: var(--hf-overlay-white-2); color: var(--text-muted, var(--text, #e8e3da));
+  background: var(--hf-overlay-white-2); color: var(--text-muted, var(--text, #e8e0d8));
   border-radius: 999px; padding: 3px var(--hf-s-sm); font-size: var(--hf-f-xs);
 }
 .kg-cat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kg-cat); flex: none; }
 .kg-cat-n { opacity: 0.55; font-variant-numeric: tabular-nums; }
-.kg-cat.active { color: var(--text, #e8e3da); border-color: var(--kg-cat); background: var(--hf-overlay-white-8); }
+.kg-cat.active { color: var(--text, #e8e0d8); border-color: var(--kg-cat); background: var(--hf-overlay-white-8); }
 .kg-clear {
   border: 0; background: transparent; color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs); cursor: pointer; text-decoration: underline;
@@ -580,7 +580,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
   opacity: 0.75;
 }
 .kg-label {
-  font-size: var(--hf-f-xs); fill: var(--text, #e8e3da);
+  font-size: var(--hf-f-xs); fill: var(--text, #e8e0d8);
   paint-order: stroke; stroke: rgba(var(--hf-black-rgb), 0.55); stroke-width: 2.6px;
   pointer-events: none; user-select: none;
 }
@@ -631,7 +631,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-link-form input {
   min-width: 0; max-width: 100%; min-height: 30px; padding: 3px var(--hf-s-sm);
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.16)); border-radius: var(--hf-r-sm);
-  background: var(--hf-overlay-white-2); color: var(--text, #e8e3da); font-size: var(--hf-f-xs);
+  background: var(--hf-overlay-white-2); color: var(--text, #e8e0d8); font-size: var(--hf-f-xs);
 }
 .kg-link-form select { flex: 1 1 120px; }
 .kg-link-form input { flex: 1 1 160px; }
@@ -643,7 +643,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
   color: var(--rel-color, #9aa7b5); border: 1px solid var(--rel-color, #9aa7b5);
   background: color-mix(in srgb, var(--rel-color, #9aa7b5) 12%, transparent);
 }
-.kg-rel-other { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--hf-f-xs); color: var(--text, #e8e3da); }
+.kg-rel-other { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--hf-f-xs); color: var(--text, #e8e0d8); }
 .kg-rel-label { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; opacity: 0.55; }
 .kg-rel-del {
   flex: none; width: 26px; height: 26px; border: 0; border-radius: var(--hf-r-sm); cursor: pointer;

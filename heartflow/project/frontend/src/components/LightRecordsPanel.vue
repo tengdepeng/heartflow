@@ -185,5 +185,5 @@ const { activeMeditations, archivedMeditations, activeReleases, archivedReleases
    浅底翻浅面 + 文字翻深墨；深底 base 一字不改（值守恒）。 */
 [data-bg="light"] .lr-section { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 [data-bg="light"] .lr-count,
-[data-bg="light"] .lr-empty { color: #2b2620; }
+[data-bg="light"] .lr-empty { color: #2a2420; }
 </style>

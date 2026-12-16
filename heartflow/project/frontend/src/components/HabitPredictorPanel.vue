@@ -236,7 +236,7 @@ function pct(v: number): string {
 }
 .hpp-sub {
   font-size: var(--hf-f-xs);
-  color: #6e6656; /* W2: hardcoded light-card component, #8a8170 3.5 both themes -> deeper brown 5.17 */
+  color: #6e6656; /* W2: hardcoded light-card component, #8a8375 3.5 both themes -> deeper brown 5.17 */
 }
 .hpp-health-score {
   display: flex;
@@ -310,7 +310,7 @@ function pct(v: number): string {
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-2xl);
   text-align: center;
-  color: #8a8170;
+  color: #8a8375;
   font-size: var(--hf-f-sm);
 }
 
@@ -322,7 +322,7 @@ function pct(v: number): string {
 }
 .hpp-card {
   background: #fffdf7;
-  border: 1px solid #e6ddca;
+  border: 1px solid #e8dcc8;
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-md) var(--hf-s-lg);
 }
@@ -359,14 +359,14 @@ function pct(v: number): string {
 .risk-critical { background: #f2d4cc; color: #a03a2a; }
 
 .hpp-block {
-  border-top: 1px dashed #e8e0d0;
+  border-top: 1px dashed #e8e0d4;
   padding-top: var(--hf-s-sm);
   margin-top: var(--hf-s-sm);
 }
 .hpp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-bold);
-  color: #8a8170;
+  color: #8a8375;
   letter-spacing: 0.5px;
 }
 .hpp-streak,
@@ -394,7 +394,7 @@ function pct(v: number): string {
 small {
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-regular);
-  color: #8a8170;
+  color: #8a8375;
 }
 .hpp-streak-meta,
 .hpp-rate-meta,
@@ -440,7 +440,7 @@ small {
 .urg-soon { background: #f7e0d8; color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .urg-immediate { background: #f2d4cc; color: #a03a2a; }
 .hpp-warn-date {
-  color: #8a8170;
+  color: #8a8375;
 }
 .hpp-factors {
   display: flex;
@@ -492,7 +492,7 @@ small {
 }
 .hpp-trend-key {
   width: 32px;
-  color: #8a8170;
+  color: #8a8375;
 }
 .hpp-trend-dir {
   width: 64px;

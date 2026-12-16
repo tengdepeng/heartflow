@@ -130,7 +130,7 @@ function onAdd() {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #eaf5fb;
+  color: #eaf6f7;
 }
 
 .aq-count {
@@ -257,7 +257,7 @@ function onAdd() {
 
 .aq-species-btn.is-active {
   border-color: var(--aq-body);
-  color: #eaf5fb;
+  color: #eaf6f7;
   box-shadow: 0 0 0 1px var(--aq-body) inset;
 }
 
@@ -297,7 +297,7 @@ function onAdd() {
 .aq-stat-num {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-bold);
-  color: #eaf5fb;
+  color: #eaf6f7;
   font-variant-numeric: tabular-nums;
 }
 

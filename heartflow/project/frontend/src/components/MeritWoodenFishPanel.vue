@@ -66,7 +66,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 .mwf-kicker {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.12em;
-  color: #d4a35a;
+  color: #d4a15a;
   opacity: 0.85;
 }
 

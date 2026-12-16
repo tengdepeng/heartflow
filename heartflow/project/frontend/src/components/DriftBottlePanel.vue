@@ -292,7 +292,7 @@ function onPick() {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
-.db-picked-tag { font-size: var(--hf-f-xs); letter-spacing: 0.08em; color: #d4a35a; }
+.db-picked-tag { font-size: var(--hf-f-xs); letter-spacing: 0.08em; color: #d4a15a; }
 .db-picked-text { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-base); line-height: 1.6; color: #f3e9d6; white-space: pre-wrap; }
 .db-picked-from { font-size: var(--hf-f-xs); color: #b39a78; }
 

@@ -179,7 +179,7 @@ function add(): void {
 .fdr-list { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .fdr-rule { border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.08)); border-radius: 8px; padding: 8px; }
 .fdr-conditions { font-size: 0.74rem; color: var(--hf-text-muted, #757888); }
-.fdr-input { border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.16)); border-radius: 6px; background: var(--hf-surface, rgba(0, 0, 0, 0.2)); color: var(--hf-text-primary, #e8e8ee); padding: 4px 6px; font-size: 0.76rem; }
+.fdr-input { border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.16)); border-radius: 6px; background: var(--hf-surface, rgba(0, 0, 0, 0.2)); color: var(--hf-text-primary, #e4e6ed); padding: 4px 6px; font-size: 0.76rem; }
 .fdr-btn { border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.16)); background: transparent; color: var(--hf-text-secondary, #a9abb8); border-radius: 6px; padding: 4px 10px; font-size: 0.74rem; cursor: pointer; }
 .fdr-primary { border-color: var(--hf-accent, #7dd3c0); color: var(--hf-accent, #7dd3c0); }
 .fdr-remove { margin-left: auto; }

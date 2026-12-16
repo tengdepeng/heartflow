@@ -185,7 +185,7 @@ function sevClass(sev: number): string {
 .wcp-input {
   flex: 1; min-width: 110px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(20, 24, 20, 0.45);
-  color: #e8ddc8; font-size: var(--hf-f-xs);
+  color: #e8dcc8; font-size: var(--hf-f-xs);
 }
 .wcp-arrow { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .wcp-btn {
@@ -210,7 +210,7 @@ function sevClass(sev: number): string {
 
 .wcp-dim { margin-bottom: var(--hf-s-xs); }
 .wcp-dim-head { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); margin-bottom: var(--hf-s-xxs); }
-.wcp-dim-label { color: #e8ddc8; }
+.wcp-dim-label { color: #e8dcc8; }
 .wcp-dim-value { color: rgb(var(--hf-ink-warm-240-217-168-rgb)); font-weight: var(--hf-fw-semibold); }
 .wcp-dim-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(195, 159, 106, 0.12); overflow: hidden; }
 .wcp-dim-fill { height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #c4956a, rgb(var(--hf-ink-moss-138-154-122-rgb))); }

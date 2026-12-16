@@ -129,7 +129,7 @@
           </div>
           <div class="nightlight-footer">
             <span class="nightlight-temp">柔和琥珀 2200K</span>
-            <span class="nightlight-color-swatch" :style="{ background: '#f0d5b0' }"></span>
+            <span class="nightlight-color-swatch" :style="{ background: '#f0d6b0' }"></span>
           </div>
         </div>
       </section>
@@ -254,7 +254,7 @@ function onBrightnessChange() {
 
 // ---- 氛围光色计算 ----
 const nightLightStyle = computed(() => ({
-  '--ambient-color': '#f0d5b0',
+  '--ambient-color': '#f0d6b0',
   '--ambient-opacity': brightness.value / 100,
 }))
 

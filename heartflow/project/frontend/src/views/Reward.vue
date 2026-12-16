@@ -671,7 +671,7 @@ const {
    Treasure Hall / Scales of Value Theme — 劳酬 (Reward)
    Color: rgb(var(--hf-ink-warm-232-192-96-rgb)) | Golden amber
    ========================================================= */
-:root { --rw-accent: rgb(var(--hf-ink-warm-232-192-96-rgb)); --rw-bg: #0a0906; }
+:root { --rw-accent: rgb(var(--hf-ink-warm-232-192-96-rgb)); --rw-bg: #0d0b09; }
 
 /* ---- Root ---- */
 .rw {
@@ -814,7 +814,7 @@ const {
 .rw-input--date { flex: none; width: 150px; color-scheme: dark; }
 .rw-date-hint { font-size: var(--hf-f-xs); color: var(--w2-rw-date-hint-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.9)); white-space: nowrap; }
 .rw-select { appearance: none; cursor: pointer; }
-.rw-select option { background: #0a0906; color: rgba(var(--text-primary-rgb), 0.85); }
+.rw-select option { background: #0d0b09; color: rgba(var(--text-primary-rgb), 0.85); }
 
 .rw-type-group {
   display: flex; gap: var(--hf-s-xs);
@@ -939,7 +939,7 @@ const {
   font-family: inherit; outline: none; cursor: pointer; appearance: none;
 }
 .rw-filter-select:focus { border-color: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.25); }
-.rw-filter-select option { background: #0a0906; color: rgba(var(--text-primary-rgb), 0.85); }
+.rw-filter-select option { background: #0d0b09; color: rgba(var(--text-primary-rgb), 0.85); }
 
 /* ---- Budget Optimization ---- */
 .rw-budget-section {

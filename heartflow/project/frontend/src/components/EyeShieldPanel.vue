@@ -205,6 +205,6 @@ function warmthColor(w: number): string {
 }
 
 /* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
-[data-bg="light"] .es-chip { --w2-es-chip-fg: #5c410c; }
-[data-bg="light"] .es-slider-row em { color: #5c410c; }
+[data-bg="light"] .es-chip { --w2-es-chip-fg: #5a4209; }
+[data-bg="light"] .es-slider-row em { color: #5a4209; }
 </style>

@@ -851,5 +851,5 @@ function conflictSeverityLabel(s: string): string {
 
 [data-bg="light"] .cep-btn-sm { color: rgba(43, 38, 32, 0.85); }
 /* cep-btn-primary 底是 rgba(--accent-rgb,0.12) 叠浅面成 rgb(153,150,165) 中灰，深金不够深 ⇒ 翻深墨 */
-[data-bg="light"] .cep-btn-primary { color: #2b2620; }
+[data-bg="light"] .cep-btn-primary { color: #2a2420; }
 </style>

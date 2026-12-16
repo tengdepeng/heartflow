@@ -1192,7 +1192,7 @@ const restTips: RestTip[] = [
 }
 
 .rff-select option {
-  background: #0a0e0a;
+  background: #0d0b09;
   color: var(--text-primary);
 }
 
@@ -1492,7 +1492,7 @@ const restTips: RestTip[] = [
 .rest-modal {
   width: 90%;
   max-width: 420px;
-  background: linear-gradient(170deg, #0a0e0a 0%, #0c100c 50%, #0a0e0a 100%);
+  background: linear-gradient(170deg, #0d0b09 0%, #0c100c 50%, #0d0b09 100%);
   border: 1px solid rgba(122, 184, 122, 0.15);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-2xl) var(--hf-s-2xl);

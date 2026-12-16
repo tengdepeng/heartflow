@@ -370,7 +370,7 @@ function fmtTime(iso: string): string {
   border: 1px solid rgba(230, 230, 220, 0.16);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-black-8);
-  color: #e6e6dc;
+  color: #e8e4dc;
   font-size: var(--hf-f-xs);
 }
 .sip-form {
@@ -427,7 +427,7 @@ function fmtTime(iso: string): string {
 }
 .sip-dash-cell b {
   font-size: var(--hf-f-lg);
-  color: #e6e6dc;
+  color: #e8e4dc;
 }
 .sip-dash-cell span {
   font-size: var(--hf-f-xs);
@@ -490,7 +490,7 @@ function fmtTime(iso: string): string {
   opacity: 0.55;
 }
 .sip-item-type {
-  color: #e6e6dc;
+  color: #e8e4dc;
   font-weight: var(--hf-fw-semibold);
 }
 .sip-item-desc {
@@ -532,7 +532,7 @@ function fmtTime(iso: string): string {
 }
 .sip-detect-title {
   font-size: var(--hf-f-sm);
-  color: #e6e6dc;
+  color: #e8e4dc;
   margin: 0;
 }
 
@@ -546,5 +546,5 @@ function fmtTime(iso: string): string {
 [data-bg="light"] .sip-title,
 [data-bg="light"] .sip-tab.active,
 [data-bg="light"] .sip-btn-primary,
-[data-bg="light"] .sip-score-num { color: #5c410c; }
+[data-bg="light"] .sip-score-num { color: #5a4209; }
 </style>

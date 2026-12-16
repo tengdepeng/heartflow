@@ -592,7 +592,7 @@ function formatTime(ts: string): string {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #e8e6e1;
+  background: #e8e4dc;
   transition: transform var(--hf-motion-md);
 }
 .ocp-toggle input:checked + .ocp-toggle-track .ocp-toggle-thumb {

@@ -333,7 +333,7 @@ function strengthTone(password: string): string {
 .vcp-strength { font-size: 0.68rem; padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-pill); }
 .vcp-strength--ok { background: #3aa06a22; color: #2f8a58; }
 .vcp-strength--weak { background: #c46a5a22; color: #b55544; }
-.vcp-strength--empty { background: #9a9aab22; color: #8a8a9a; }
+.vcp-strength--empty { background: #9a9aab22; color: #8b8d9a; }
 .vcp-pwd { display: flex; align-items: center; gap: var(--hf-s-xs); font-size: 0.8rem; color: var(--text, #2b2b35); margin-top: var(--hf-s-xxs); flex-wrap: wrap; }
 .vcp-cr-ops { display: flex; gap: var(--hf-s-xs); }
 .vcp-editing-hint { margin: var(--hf-s-sm) 0 0; font-size: 0.76rem; color: var(--accent); }

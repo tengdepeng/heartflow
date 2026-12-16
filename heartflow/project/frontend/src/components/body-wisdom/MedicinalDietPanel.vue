@@ -348,7 +348,7 @@ function toggleExpand(id: string) {
 /* W2 第24批：--text 令牌此前从未定义 ⇒ var(--text, #e8ece4) fallback 恒生效、浅底不翻转。
    根类补定义（深底值与 fallback 一致，值守恒），浅底翻深墨。 */
 [data-bg="light"] .mdp {
-  --text: #2b2723;
+  --text: #2a2420;
 }
 /* W2 第24批：浅底金色 #d4a574 压白底仅 ~2.0:1 ⇒ 翻深金；深底保留原值（值守恒） */
 [data-bg="light"] .mdp-fav-btn,

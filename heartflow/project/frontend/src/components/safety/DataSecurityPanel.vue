@@ -627,7 +627,7 @@ async function handleClear() {
 .modal-err {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #ef8a8a;
+  color: #ee8888;
 }
 
 .modal-actions {

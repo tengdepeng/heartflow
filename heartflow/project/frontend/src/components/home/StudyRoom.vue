@@ -883,7 +883,7 @@ onMounted(() => {
   z-index: var(--hf-z-raised);
   font-size: var(--hf-f-2xl);
   line-height: 1;
-  color: var(--crystal-color, #f0d5b0);
+  color: var(--crystal-color, #f0d6b0);
   filter: brightness(1.2);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
@@ -925,7 +925,7 @@ onMounted(() => {
 .crystal-inten {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--crystal-color, #f0d5b0);
+  color: var(--crystal-color, #f0d6b0);
   font-variant-numeric: tabular-nums;
 }
 

@@ -237,7 +237,7 @@ onMounted(() => {
 .ahp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e0d4;
+  color: #e8e0d8;
 }
 
 .ahp-sub {
@@ -296,7 +296,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25);
   background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
-  color: #e8e0d4;
+  color: #e8e0d8;
   font-size: var(--hf-f-xs);
   outline: none;
   width: 100%;
@@ -304,7 +304,7 @@ onMounted(() => {
 
 .ahp-select option {
   background: #1c1814;
-  color: #e8e0d4;
+  color: #e8e0d8;
 }
 
 .ahp-type-picker {
@@ -356,7 +356,7 @@ onMounted(() => {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25);
   background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
-  color: #e8e0d4;
+  color: #e8e0d8;
   font-size: var(--hf-f-xs);
   outline: none;
 }
@@ -394,7 +394,7 @@ onMounted(() => {
 .ahp-ann-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: #e8e0d4;
+  color: #e8e0d8;
 }
 
 .ahp-ann-person {
@@ -463,7 +463,7 @@ onMounted(() => {
 .ahp-health-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e0d4;
+  color: #e8e0d8;
 }
 
 .ahp-health-score {
@@ -497,5 +497,5 @@ onMounted(() => {
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .ahp-sub { --w2-ahp-sub-fg: #6b6256; }
+[data-bg="light"] .ahp-sub { --w2-ahp-sub-fg: #6b6353; }
 </style>

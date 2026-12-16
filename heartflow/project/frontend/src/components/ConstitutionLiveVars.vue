@@ -112,7 +112,7 @@ watch(
   display: block;
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  color: var(--text-muted-alt, #8a8a8a);
+  color: var(--text-muted-alt, #888888);
 }
 .lv-grid {
   display: grid;
@@ -140,10 +140,10 @@ watch(
 }
 .lv-label {
   font-size: var(--hf-f-sm);
-  color: var(--text, #e8e0d4);
+  color: var(--text, #e8e0d8);
   font-weight: var(--hf-fw-medium);
 }
-/* 浅底：fallback #e8e0d4 是深底暖墨，在浅底仅 1.09 ⇒ 改走已翻转的全局令牌 */
+/* 浅底：fallback #e8e0d8 是深底暖墨，在浅底仅 1.09 ⇒ 改走已翻转的全局令牌 */
 [data-bg="light"] .lv-label { color: var(--text-primary); }
 .lv-var {
   font-size: var(--hf-f-xs);
@@ -161,7 +161,7 @@ watch(
 .lv-desc {
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-muted-alt, #8a8a8a);
+  color: var(--text-muted-alt, #888888);
   line-height: 1.4;
 }
 </style>

@@ -211,7 +211,7 @@ function branchName(id: string): string {
 .ssy-input {
   flex: 1; min-width: 110px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(20, 24, 20, 0.45);
-  color: #e8ddc8; font-size: var(--hf-f-xs);
+  color: #e8dcc8; font-size: var(--hf-f-xs);
 }
 .ssy-arrow { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ssy-btn {

@@ -80,11 +80,11 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
    （深底主题下令牌是浅色，落在这张浅卡片上只有 2.2:1）。
    原先这套 Tailwind 灰虽是按浅底选的，但选得过浅：#9ca3af 仅 1.34:1、
    #6b7280 2.56:1、#4b5563 3.98:1，全都不达正文 4.5:1。
-   收敛为在该底色上实测达标的两档：#1f2937 主文字（7.73:1）、#374151 次要（5.42:1）。
+   收敛为在该底色上实测达标的两档：#1f2937 主文字（7.73:1）、#334155 次要（5.42:1）。
    注意：只有 .snapshot-card 内部是浅底；.panel-subtitle / .btn-ghost 在卡片之外的
    深色玻璃上，是另一套口径（见 MeditationCheckinPanel.vue），勿混用。 */
 .snapshot-form .field { margin-top: var(--hf-s-md); }
-.field-label { font-size: var(--hf-f-xs); color: #374151; display: block; margin-bottom: var(--hf-s-xs); }
+.field-label { font-size: var(--hf-f-xs); color: #334155; display: block; margin-bottom: var(--hf-s-xs); }
 
 .slider-row {
   display: flex;
@@ -92,7 +92,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-sm);
 }
-.slider-label { font-size: var(--hf-f-xs); color: #374151; width: 32px; flex-shrink: 0; }
+.slider-label { font-size: var(--hf-f-xs); color: #334155; width: 32px; flex-shrink: 0; }
 .slider-track { display: flex; gap: var(--hf-s-xs); flex: 1; }
 .slider-dot {
   width: 24px; height: 24px;
@@ -100,7 +100,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   border: 1px solid rgba(var(--hf-black-rgb), 0.1);
   background: rgba(var(--hf-white-rgb), 0.6);
   font-size: var(--hf-f-xs);
-  color: #374151;
+  color: #334155;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: all var(--hf-motion-sm);
@@ -118,7 +118,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   font-size: var(--hf-f-xs);
   border: 1px solid var(--hf-overlay-black-2);
   background: var(--hf-overlay-white-12);
-  color: #374151;
+  color: #334155;
   cursor: pointer;
 }
 .emo-chip.active {
@@ -134,7 +134,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   font-size: var(--hf-f-xs);
   border: 1px solid var(--hf-overlay-black-1);
   background: rgba(var(--hf-white-rgb), 0.6);
-  color: #374151;
+  color: #334155;
   cursor: pointer;
 }
 /* .active 底为 rgba(16,185,129,.15) 叠加（约 rgb(196,222,212)），#047857 仅 3.85:1；

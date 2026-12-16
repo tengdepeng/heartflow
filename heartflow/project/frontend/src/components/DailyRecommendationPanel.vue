@@ -142,14 +142,14 @@ function complete(): void {
   margin-bottom: var(--hf-s-sm);
 }
 .drp-title { font-weight: var(--hf-fw-semibold); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
-.drp-stats { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #a8b0a4; }
+.drp-stats { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #a8b0a0; }
 .drp-empty { display: flex; flex-direction: column; gap: var(--hf-s-sm); align-items: flex-start; }
-.drp-empty p { margin: 0; color: #a8b0a4; font-size: var(--hf-f-sm); }
+.drp-empty p { margin: 0; color: #a8b0a0; font-size: var(--hf-f-sm); }
 .drp-card { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .drp-card-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .drp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs);
-  background: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 20%, transparent); color: #dfe7da;
+  background: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 20%, transparent); color: #dce6dc;
 }
 .drp-reason { font-size: var(--hf-f-sm); color: #cdd5c6; }
 .drp-word { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -157,13 +157,13 @@ function complete(): void {
 .drp-word-char {
   font-size: var(--hf-f-4xl); font-weight: var(--hf-fw-bold); color: var(--warning); line-height: 1;
 }
-.drp-word-def { color: #dfe7da; }
-.drp-meta { margin: 0; font-size: var(--hf-f-sm); color: #a8b0a4; }
+.drp-word-def { color: #dce6dc; }
+.drp-meta { margin: 0; font-size: var(--hf-f-sm); color: #a8b0a0; }
 .drp-list { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); align-items: center; }
-.drp-list-label { color: #a8b0a4; font-size: var(--hf-f-sm); }
+.drp-list-label { color: #a8b0a0; font-size: var(--hf-f-sm); }
 .drp-chip {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); font-size: var(--hf-f-sm);
-  background: color-mix(in srgb, var(--accent-blue) 18%, transparent); color: #dfe7da;
+  background: color-mix(in srgb, var(--accent-blue) 18%, transparent); color: #dce6dc;
 }
 .drp-tip { margin: 0; font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-warm-224-169-109-rgb)); }
 .drp-done { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); }

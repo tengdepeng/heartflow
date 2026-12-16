@@ -373,21 +373,21 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-card + .ms-card { margin-top: var(--hf-s-xxs); }
 
 .ms-head { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
-.ms-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #e8ecf6; letter-spacing: 1px; }
+.ms-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #e8edf5; letter-spacing: 1px; }
 .ms-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .ms-clarity { margin-left: auto; display: flex; align-items: center; gap: var(--hf-s-xs); background: rgba(120, 140, 200, 0.14); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); color: #cfd8ef; }
 .ms-clarity-icon { font-size: var(--hf-icon-micro); }
 .ms-clarity-label { font-weight: var(--hf-fw-semibold); }
 
 .ms-tabs { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.ms-tab { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab4cd; font-size: var(--hf-f-sm); cursor: pointer; transition: all calc(var(--hf-motion-md) - 20ms); }
+.ms-tab { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab6c9; font-size: var(--hf-f-sm); cursor: pointer; transition: all calc(var(--hf-motion-md) - 20ms); }
 .ms-tab:hover { background: rgba(120, 140, 200, 0.12); }
 .ms-tab.active { background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: var(--hf-white); border-color: transparent; }
 
 .ms-filters { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .ms-fgroup { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .ms-fglabel { font-size: var(--hf-f-xs); color: #7c86a0; width: 34px; flex: none; }
-.ms-chip { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab4cd; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-sm); }
+.ms-chip { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab6c9; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-sm); }
 .ms-chip:hover { background: rgba(120, 140, 200, 0.1); }
 .ms-chip.active { background: rgba(90, 120, 220, 0.22); border-color: #6b86d8; color: #dbe3f7; }
 
@@ -450,7 +450,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-stat span { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .ms-block-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); color: #9dabc9; font-weight: var(--hf-fw-semibold); }
 .ms-bar { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.ms-bar-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #aab4cd; }
+.ms-bar-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #aab6c9; }
 .ms-bar-label { flex: none; width: 110px; }
 .ms-bar-track { flex: 1; height: 8px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.14); overflow: hidden; }
 .ms-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-xl); }

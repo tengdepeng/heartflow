@@ -79,7 +79,7 @@ const CHANNEL_COLORS: Record<OutflowChannel, string> = {
 }
 
 function channelColor(ch: OutflowChannel): string {
-  return CHANNEL_COLORS[ch] ?? '#8a8a8a'
+  return CHANNEL_COLORS[ch] ?? '#888888'
 }
 
 function formatTime(iso: string): string {

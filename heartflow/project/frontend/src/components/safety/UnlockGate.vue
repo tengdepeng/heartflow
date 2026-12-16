@@ -184,7 +184,7 @@ async function useDevice() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.4);
   background: rgba(var(--hf-accent-rgb, 212,165,116), 0.14);
-  color: #e8c97a;
+  color: #e6c878;
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
@@ -203,7 +203,7 @@ async function useDevice() {
 .unlock-error {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #ef8a8a;
+  color: #ee8888;
 }
 
 .unlock-device {
@@ -219,7 +219,7 @@ async function useDevice() {
 }
 
 .unlock-device:hover:not(:disabled) {
-  color: #e8c97a;
+  color: #e6c878;
 }
 
 .unlock-device:disabled {

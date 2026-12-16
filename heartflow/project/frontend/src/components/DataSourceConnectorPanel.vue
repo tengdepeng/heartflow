@@ -402,7 +402,7 @@ function clearErrors(): void {
 
 .dscp-badge--error {
   background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25);
-  color: #e09b8a;
+  color: #e0a08a;
 }
 
 .dscp-src-meta {
@@ -553,7 +553,7 @@ function clearErrors(): void {
 
 .dscp-btn--danger {
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.45);
-  color: #e09b8a;
+  color: #e0a08a;
 }
 
 .dscp-btn--sm {
@@ -595,13 +595,13 @@ function clearErrors(): void {
 
 /* W2 visualization-studio 浅底对比度：稀释型提 opacity，深底 base 不动。
    .dscp-muted 覆盖 .dscp-block-body 的 0.75 ⇒ 须用复合选择器提到 0.9。
-   金 var(--warning) 压中灰 rgb(201,192,168) 仅 1.06 → 深棕金 #5c3f10（5.33）。 */
+   金 var(--warning) 压中灰 rgb(201,192,168) 仅 1.06 → 深棕金 #5c410c（5.33）。 */
 [data-bg="light"] .dscp-sub,
 [data-bg="light"] .dscp-empty,
 [data-bg="light"] .dscp-form-label,
 [data-bg="light"] .dscp-block-label,
 [data-bg="light"] .dscp-block-body.dscp-muted { opacity: 0.9; }
-[data-bg="light"] .dscp-btn--primary { color: #5c3f10; }
+[data-bg="light"] .dscp-btn--primary { color: #5c410c; }
 
 .dscp-errors {
   list-style: none;
@@ -623,7 +623,7 @@ function clearErrors(): void {
 }
 
 .dscp-error-code {
-  color: #e09b8a;
+  color: #e0a08a;
   font-family: ui-monospace, monospace;
   white-space: nowrap;
 }

@@ -122,7 +122,7 @@ const methodInfo = computed(() =>
 const glowColor = computed(() => {
   switch (props.method) {
     case 'natural-aging': return '#a8d5ba'
-    case 'seal': return '#a0c4e8'
+    case 'seal': return '#9fc4e8'
     case 'release': return '#e8a0a0'
     case 'hibernate': return '#c8a0e8'
     case 'forgetting-ritual': return '#f0c040'

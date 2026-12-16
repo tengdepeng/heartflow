@@ -251,7 +251,7 @@ function doSettle(id: string): void {
 
 .lnp-settle {
   display: flex; gap: var(--hf-s-xs); align-items: center; width: 100%;
-  background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-top: var(--hf-s-xs);
+  background: #1a1a1a; border: 1px solid #3a4434; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-top: var(--hf-s-xs);
 }
 .lnp-empty { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 

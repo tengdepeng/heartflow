@@ -86,7 +86,7 @@ const handAngle = computed(() => frac.value * 360)
   font-weight: var(--hf-fw-thin);
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
-  color: #eef3fb;
+  color: #eaf5fb;
   text-shadow: 0 0 40px rgba(160, 190, 235, 0.28);
 }
 .is-paused { opacity: 0.5; }
@@ -99,7 +99,7 @@ const handAngle = computed(() => frac.value * 360)
 .cf-ring-time {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font-size: clamp(40px, 10vw, 72px); font-weight: var(--hf-fw-light); letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums; color: #eef3fb;
+  font-variant-numeric: tabular-nums; color: #eaf5fb;
 }
 
 /* 指针模拟钟 */

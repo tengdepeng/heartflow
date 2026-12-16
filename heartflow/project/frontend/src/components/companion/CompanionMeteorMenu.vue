@@ -216,7 +216,7 @@ watch(() => props.open, (now, was) => {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #fffdf8 0%, #f6e6cf 44%, var(--accent) 100%);
+  background: radial-gradient(circle at 38% 34%, #fffdf7 0%, #f6e6cf 44%, var(--accent) 100%);
   box-shadow: 0 0 11px rgba(255, 255, 255, 0.95), 0 0 26px rgba(212, 165, 116, 0.82), 0 0 50px rgba(180, 130, 80, 0.48);
   animation: ms-head-pulse 3.2s var(--hf-ease-in-out) infinite;
   transition: transform var(--hf-motion-lg), box-shadow var(--hf-motion-lg);

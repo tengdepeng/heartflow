@@ -446,7 +446,7 @@ watch(adaptedRecords, () => {
   cursor: pointer;
 }
 .fap-select:focus { outline: none; border-color: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.35); }
-.fap-select option { background: #0a0906; color: rgba(255, 246, 224, 0.85); }
+.fap-select option { background: #0d0b09; color: rgba(255, 246, 224, 0.85); }
 .fap-select--multi { min-height: 64px;
 }
 
@@ -630,5 +630,5 @@ watch(adaptedRecords, () => {
 [data-bg="light"] .fap-input,
 [data-bg="light"] .fap-select { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7); color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
 [data-bg="light"] .fap-input::placeholder { color: rgba(var(--hf-ink-warm-255-246-224-rgb), 0.85); }
-[data-bg="light"] .fap-select option { background: #fffdf8; color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
+[data-bg="light"] .fap-select option { background: #fffdf7; color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
 </style>

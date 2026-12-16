@@ -152,7 +152,7 @@ function onEdit(record: FourDiagnosisRecord): void {
 .fdp-sub-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
 .fdp-same-screen { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
 .fdp-column { min-width: 0; }
-.fdp-column-title { font-size: 0.9rem; color: var(--hf-text-primary, #e8e8ee); margin: 0 0 8px; }
+.fdp-column-title { font-size: 0.9rem; color: var(--hf-text-primary, #e4e6ed); margin: 0 0 8px; }
 .fdp-meridian { display: flex; flex-direction: column; gap: 3px; margin-bottom: 14px; }
 .fdp-mer-row {
   display: grid;

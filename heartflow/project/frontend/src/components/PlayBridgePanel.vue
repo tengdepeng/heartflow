@@ -159,7 +159,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-bold);
   letter-spacing: 0.04em;
-  color: var(--text-strong, #e8e6e1);
+  color: var(--text-strong, #e8e4dc);
 }
 .pbp-badge {
   font-size: var(--hf-f-xs);

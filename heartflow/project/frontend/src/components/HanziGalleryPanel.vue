@@ -288,7 +288,7 @@ function rowPct(count: number): string {
 [data-bg="light"] .hgp { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.85); border-color: rgba(43, 38, 32, 0.14); }
 [data-bg="light"] .hgp-sub { color: rgba(43, 38, 32, 0.85); }
 [data-bg="light"] .hgp-tab { color: rgba(43, 38, 32, 0.85); }
-[data-bg="light"] .hgp-tab.active { color: #2b2620; }
+[data-bg="light"] .hgp-tab.active { color: #2a2420; }
 [data-bg="light"] .hgp-arch-label,
 [data-bg="light"] .hgp-arch-n,
 [data-bg="light"] .hgp-insights li { color: rgba(43, 38, 32, 0.85); }

@@ -335,7 +335,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-xs);
-  color: var(--text, #e8e4dc);
+  color: var(--text, #e8e0d8);
 }
 
 .wol-range {
@@ -365,14 +365,14 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text, #e8e4dc);
+  color: var(--text, #e8e0d8);
   font-family: inherit;
 }
 
 .wol-error {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
-  color: #d98a7a;
+  color: #d98c7a;
 }
 
 .wol-empty {

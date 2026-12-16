@@ -66,7 +66,7 @@ function onToggle(e: Event) {
   margin: 6px 0 0;
   font-size: 12.5px;
   line-height: 1.6;
-  color: var(--hf-text-secondary, #a8a8a8);
+  color: var(--hf-text-secondary, #aaaaaa);
 }
 .almanac-day-badge {
   flex: none;
@@ -94,7 +94,7 @@ function onToggle(e: Event) {
 }
 .almanac-day-toggle__hint {
   font-size: 11.5px;
-  color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 on deep -> #898989; light override below */
+  color: var(--hf-text-tertiary, #888888); /* W2: fallback #7a7a7a 4.32 on deep -> #888888; light override below */
 }
 .almanac-day-toggle input {
   width: 18px;
@@ -107,7 +107,7 @@ function onToggle(e: Event) {
   margin: 12px 0 0;
   font-size: 11.5px;
   line-height: 1.6;
-  color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 -> #898989; light override below */
+  color: var(--hf-text-tertiary, #888888); /* W2: fallback #7a7a7a 4.32 -> #888888; light override below */
 }
 [data-bg="light"] .almanac-day-badge { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅蓝徽章 1.36→7.11 */
 [data-bg="light"] .almanac-day-toggle__hint,

@@ -170,7 +170,7 @@ function fmtSigned(n: number): string {
 .ba2-row { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); margin-bottom: var(--hf-s-xs); }
 .ba2-row b { color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
 .ba2-muted { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
-.ba2-bar { background: #11140f; border-radius: var(--hf-r-xs); height: 10px; overflow: hidden; margin-bottom: var(--hf-s-xs); }
+.ba2-bar { background: #101310; border-radius: var(--hf-r-xs); height: 10px; overflow: hidden; margin-bottom: var(--hf-s-xs); }
 .ba2-fill { display: block; height: 100%; border-radius: var(--hf-r-xs); }
 .ba2-fill.ok { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ba2-fill.warn { background: var(--warning); }
@@ -178,13 +178,13 @@ function fmtSigned(n: number): string {
 .ba2-hint { font-size: var(--hf-f-xs); color: var(--warning); margin-bottom: var(--hf-s-sm); }
 .ba2-hint b { color: var(--warning); }
 .ba2-daily { display: flex; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
-.ba2-daily-item { flex: 1; background: #11140f; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm) var(--hf-s-sm); }
+.ba2-daily-item { flex: 1; background: #101310; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm) var(--hf-s-sm); }
 .ba2-daily-label { display: block; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ba2-daily-val { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
 .ba2-daily-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ba2-form { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .ba2-input {
-  background: #11140f; border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb)); border-radius: var(--hf-r-sm);
+  background: #101310; border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb)); border-radius: var(--hf-r-sm);
   color: rgb(var(--hf-ink-moss-217-222-207-rgb)); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-sm); flex: 1; min-width: 0;
 }
 .ba2-btn {

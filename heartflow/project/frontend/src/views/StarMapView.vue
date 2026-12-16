@@ -261,7 +261,7 @@ onMounted(load)
 .smv-btn {
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.18));
   background: var(--glass-fill, var(--hf-overlay-white-4));
-  color: var(--text, #e8e3da);
+  color: var(--text, #e8e0d8);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -301,7 +301,7 @@ onMounted(load)
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.18));
   background: var(--glass-fill, var(--hf-overlay-white-4));
-  color: var(--text, #e8e3da);
+  color: var(--text, #e8e0d8);
   font-family: inherit;
   font-size: var(--hf-f-xs);
 }

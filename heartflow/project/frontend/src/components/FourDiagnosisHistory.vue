@@ -255,13 +255,13 @@ defineExpose({ refresh })
   background: var(--hf-surface-soft, rgba(255, 255, 255, 0.04));
 }
 .fdhist-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.fdhist-title { margin: 0; font-size: 0.95rem; color: var(--hf-text-primary, #e8e8ee); }
+.fdhist-title { margin: 0; font-size: 0.95rem; color: var(--hf-text-primary, #e4e6ed); }
 .fdhist-tools { display: flex; align-items: center; gap: 8px; }
 .fdhist-select {
   border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.16));
   border-radius: 8px;
   background: var(--hf-surface, rgba(0, 0, 0, 0.2));
-  color: var(--hf-text-primary, #e8e8ee);
+  color: var(--hf-text-primary, #e4e6ed);
   padding: 4px 8px;
   font-size: 0.78rem;
 }
@@ -288,7 +288,7 @@ defineExpose({ refresh })
   border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.1));
   border-radius: 8px;
   background: transparent;
-  color: var(--hf-text-primary, #e8e8ee);
+  color: var(--hf-text-primary, #e4e6ed);
   padding: 8px 10px;
   cursor: pointer;
   font-size: 0.82rem;

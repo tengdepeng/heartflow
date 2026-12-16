@@ -165,7 +165,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text, #e8e4dc);
+  color: var(--text, #e8e0d8);
 }
 
 .lgrid-summary {

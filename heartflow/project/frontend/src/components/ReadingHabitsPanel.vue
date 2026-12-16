@@ -229,7 +229,7 @@ function priorityLabel(p: string) {
    padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); 
   min-height: var(--hf-ctrl-mini);
 }
-.rhp-btn-del:hover { border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35); color: var(--w2-rhp-btn-fg, #e0a090); }
+.rhp-btn-del:hover { border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35); color: var(--w2-rhp-btn-fg, #e0a08a); }
 .rhp-list {
   list-style: none;
   margin: 0;

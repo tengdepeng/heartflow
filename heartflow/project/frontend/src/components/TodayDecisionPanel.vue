@@ -133,7 +133,7 @@ defineExpose({ refresh })
 
 .td-panel[data-verdict='rest'] { --td-accent: #c8a24a; }
 .td-panel[data-verdict='push'] { --td-accent: #5ab8a0; }
-.td-panel[data-verdict='unknown'] { --td-accent: #8b95a7; }
+.td-panel[data-verdict='unknown'] { --td-accent: #8792a4; }
 
 .td-head {
   display: flex;
@@ -195,7 +195,7 @@ defineExpose({ refresh })
   padding: 8px 10px;
   border-radius: 10px;
   background: color-mix(in srgb, var(--hf-panel-2, #232c3d) 70%, transparent);
-  border-left: 3px solid var(--hf-text-dim, #8b95a7);
+  border-left: 3px solid var(--hf-text-dim, #8792a4);
 }
 .td-driver[data-direction='support'] { border-left-color: #5ab8a0; }
 .td-driver[data-direction='caution'] { border-left-color: #c8a24a; }

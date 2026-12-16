@@ -189,7 +189,7 @@ onUnmounted(() => {
 <style scoped>
 .widget-box { display: flex; flex-direction: column; gap: var(--hf-s-md); }
 .wb-head { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; }
-.wb-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #e8ecf6; letter-spacing: 1px; }
+.wb-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #e8edf5; letter-spacing: 1px; }
 .wb-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wb-head-actions { margin-left: auto; }
 .wb-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: transparent; color: #b6c0d8; font-size: var(--hf-f-xs); cursor: pointer; }

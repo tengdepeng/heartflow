@@ -192,7 +192,7 @@ onUnmounted(() => { window.removeEventListener('keydown', onKey) })
 }
 .hf-onboard__check {
   margin-top: 2px;
-  accent-color: var(--accent, #d4a35c);
+  accent-color: var(--accent, #d4a15a);
   width: 16px;
   height: 16px;
   flex: none;
@@ -224,14 +224,14 @@ onUnmounted(() => { window.removeEventListener('keydown', onKey) })
   color: rgba(var(--text-primary-rgb), 0.72);
 }
 .hf-onboard__btn--primary {
-  border: 1px solid var(--accent, #d4a35c);
+  border: 1px solid var(--accent, #d4a15a);
   background: rgba(var(--accent-rgb), 0.2);
   color: var(--accent-text, var(--accent));
   font-weight: var(--hf-fw-semibold);
 }
 .hf-onboard__btn:focus-visible,
 .hf-onboard__check:focus-visible {
-  outline: 2px solid var(--accent, #d4a35c);
+  outline: 2px solid var(--accent, #d4a15a);
   outline-offset: 2px;
 }
 </style>

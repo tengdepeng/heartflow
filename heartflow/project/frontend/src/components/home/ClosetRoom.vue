@@ -249,7 +249,7 @@ onMounted(() => {
         animationDelay: `${randomBetween(0, 4)}s`,
         size: `${randomBetween(6, 14)}px`,
       },
-      color: '#e8c078',
+      color: '#e5c07b',
     })
   }
 
@@ -297,7 +297,7 @@ function addMemory() {
         animationDelay: `${randomBetween(0, 4)}s`,
         size: `${randomBetween(6, 14)}px`,
       },
-      color: '#e8c078',
+      color: '#e5c07b',
     },
   ]
   memoryForm.value = { title: '', content: '' }

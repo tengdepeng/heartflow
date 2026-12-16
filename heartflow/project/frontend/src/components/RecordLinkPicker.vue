@@ -86,7 +86,7 @@ function pick(target: IRecordRef): void {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-black-8);
-  color: #e8e6f0;
+  color: #e4e6ed;
   font-size: var(--hf-f-xs);
 }
 .rlp-head {
@@ -123,7 +123,7 @@ function pick(target: IRecordRef): void {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: #e8e6f0;
+  color: #e4e6ed;
   font-size: var(--hf-f-xs);
   text-align: left;
   cursor: pointer;

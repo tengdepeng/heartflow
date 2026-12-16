@@ -189,7 +189,7 @@ function statusIcon(s: GoalStatus): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid color-mix(in srgb, var(--line, #4a463d) 60%, transparent);
   border-radius: var(--hf-r-sm);
-  background: color-mix(in srgb, var(--bg-soft, #26241e) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-soft, #2a2420) 80%, transparent);
   color: var(--text-strong, #d8d3c8);
   font-size: var(--hf-f-xs);
   outline: none;
@@ -226,7 +226,7 @@ function statusIcon(s: GoalStatus): string {
   gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: color-mix(in srgb, var(--bg-soft, #26241e) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-soft, #2a2420) 60%, transparent);
 }
 
 .odp-stat {
@@ -292,7 +292,7 @@ function statusIcon(s: GoalStatus): string {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid var(--line, #4a463d);
   border-radius: var(--hf-r-md);
-  background: color-mix(in srgb, var(--bg-soft, #26241e) 70%, transparent);
+  background: color-mix(in srgb, var(--bg-soft, #2a2420) 70%, transparent);
 }
 
 .odp-card-icon {

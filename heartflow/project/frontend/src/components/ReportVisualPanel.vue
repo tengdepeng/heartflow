@@ -306,7 +306,7 @@ const view = ref('compare')
   align-items: center;
   justify-content: center;
   
-  background: rgb(var(--hf-ink-moss-22-26-21-rgb)); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); border: 1px solid #2f352d; border-radius: var(--hf-r-xs);
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb)); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); border: 1px solid #2c312b; border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -337,7 +337,7 @@ const view = ref('compare')
   align-items: center;
   justify-content: center;
   
-  background: rgb(var(--hf-ink-moss-22-26-21-rgb)); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); border: 1px solid #2f352d; border-radius: var(--hf-r-xs);
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb)); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); border: 1px solid #2c312b; border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -380,7 +380,7 @@ const view = ref('compare')
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   background: rgb(var(--hf-ink-moss-22-26-21-rgb)); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); border: 1px solid #2f352d; border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); cursor: pointer; 
+   background: rgb(var(--hf-ink-moss-22-26-21-rgb)); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); border: 1px solid #2c312b; border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); cursor: pointer; 
   min-height: var(--hf-ctrl-mini);
 }
 .rv-year-btn:disabled { opacity: 0.4; cursor: not-allowed; }

@@ -544,7 +544,7 @@ const filteredMarks = computed(() => {
    Forge / Workshop Theme — 工痕 (Scar)
    Color: #c48a6a | Warm copper
    ========================================================= */
-:root { --sc-accent: #c48a6a; --sc-bg: #0a0807; }
+:root { --sc-accent: #c48a6a; --sc-bg: #0d0b09; }
 
 /* ---- Root ---- */
 .sc {
@@ -800,7 +800,7 @@ const filteredMarks = computed(() => {
 .sc-input:focus { border-color: rgba(196,138,106,0.3); }
 .sc-input::placeholder { color: rgba(196,138,106,0.2); }
 .sc-select { appearance: none; cursor: pointer; }
-.sc-select option { background: #0a0807; color: rgba(var(--text-primary-rgb), 0.85); }
+.sc-select option { background: #0d0b09; color: rgba(var(--text-primary-rgb), 0.85); }
 
 .sc-severity-group {
   display: flex; align-items: center; gap: var(--hf-s-xs);
@@ -989,7 +989,7 @@ const filteredMarks = computed(() => {
   font-family: inherit; outline: none; cursor: pointer; appearance: none;
 }
 .sc-filter-select:focus { border-color: rgba(196,138,106,0.25); }
-.sc-filter-select option { background: #0a0807; color: rgba(var(--text-primary-rgb), 0.85); }
+.sc-filter-select option { background: #0d0b09; color: rgba(var(--text-primary-rgb), 0.85); }
 .sc-severity-filter {
   display: flex; align-items: center; gap: var(--hf-s-xs);
 }

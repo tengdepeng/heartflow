@@ -146,7 +146,7 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
 }
 .almanac-display-toggle__hint {
   font-size: 11.5px;
-  /* W2 第46批：--hf-text-tertiary 全站未定义 ⇒ 恒用回退灰 #7c7c7c，
+  /* W2 第46批：--hf-text-tertiary 全站未定义 ⇒ 恒用回退灰 #7a7a7a，
      该灰深底 4.32（差 0.18）、浅底 3.62，两主题皆不达标。改为显式令牌。 */
   color: var(--w2-almanac-toggle-hint-fg, rgb(165, 165, 165));
 }
@@ -161,7 +161,7 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
   margin: 12px 0 0;
   font-size: 11.5px;
   line-height: 1.6;
-  color: var(--hf-text-tertiary, #7c7c7c);
+  color: var(--hf-text-tertiary, #7a7a7a);
 }
 .almanac-display-hint strong { color: #d0d0d0; } /* W2: deep 4.32 -> 10.78; light override below wins */
 [data-bg="light"] .almanac-display-hint,

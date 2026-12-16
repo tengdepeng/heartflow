@@ -426,7 +426,7 @@ function formatTime(ts: number): string {
 
 .psp-type-emergency {
   background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
-  color: #d98a7a;
+  color: #d98c7a;
 }
 
 .psp-safe {

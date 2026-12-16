@@ -607,7 +607,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 /* W2 growth-garden 路由浅底对比度收编（深底 base 逐字节不变）。
    .gp-panel 是硬编码深蓝玻璃渐变，浅底下合成 rgb(220~245) 浅底；
-   原 #aab6c9/#8a97ad/#7a879c 浅字仅 1.03~3.28 ⇒ 浅底翻深墨。 */
+   原 #aab6c9/#8a97ad/#7a8a9a 浅字仅 1.03~3.28 ⇒ 浅底翻深墨。 */
 [data-bg="light"] .gp-panel-sub,
 [data-bg="light"] .gp-hint,
 [data-bg="light"] .gp-tab,

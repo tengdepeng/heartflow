@@ -164,7 +164,7 @@ onUnmounted(() => {
 <style scoped>
 .dw-shell {
   display: flex; flex-direction: column; height: 100dvh;
-  color: var(--text-primary, #e8ecf6);
+  color: var(--text-primary, #e8edf5);
   font-family: inherit;
   user-select: none;
 }
@@ -196,7 +196,7 @@ onUnmounted(() => {
 }
 .dw-hud-line {
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8ecf6);
+  color: var(--text-primary, #e8edf5);
   line-height: 1.5;
   white-space: nowrap;
   overflow: hidden;

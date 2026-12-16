@@ -240,7 +240,7 @@ function fmtTime(ts: number) {
 .ps-btn-sos {
   background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
-  color: #e0a090;
+  color: #e0a08a;
 }
 .ps-btn-cancel {
   background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
@@ -255,7 +255,7 @@ function fmtTime(ts: number) {
   background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   color: var(--text-medium);
 }
-.ps-status-sent { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a090; }
+.ps-status-sent { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a08a; }
 .ps-status-counting { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18); color: var(--warning); }
 .ps-config {
   display: flex;

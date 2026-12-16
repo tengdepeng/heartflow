@@ -208,13 +208,13 @@ function clearHistory(): void {
   justify-content: space-between;
 }
 .tep-head-titles { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.tep-title { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #3a4a3a; }
+.tep-title { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #3a443a; }
 .tep-sub { font-size: var(--hf-f-xs); color: #8a9a8a; }
 .tep-year-chip {
-  font-size: var(--hf-f-xs); color: #6b7a6b; background: #eef3ee; border: 1px solid #dce6dc;
+  font-size: var(--hf-f-xs); color: #6b7a6b; background: #eef3ee; border: 1px solid #d8e8d8;
   padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill);
 }
-.tep-empty { padding: var(--hf-s-2xl); text-align: center; color: #8a9a8a; font-size: var(--hf-f-sm); background: #f7faf7; border: 1px dashed #dce6dc; border-radius: var(--hf-r-md); }
+.tep-empty { padding: var(--hf-s-2xl); text-align: center; color: #8a9a8a; font-size: var(--hf-f-sm); background: #f7faf7; border: 1px dashed #d8e8d8; border-radius: var(--hf-r-md); }
 .tep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--hf-s-md); }
 .tep-card {
   background: var(--hf-white);
@@ -229,12 +229,12 @@ function clearHistory(): void {
 .tep-card--active { border-color: rgb(var(--hf-ink-moss-138-154-122-rgb)); box-shadow: 0 2px 10px rgba(120, 140, 110, .12); }
 .tep-card-head { display: flex; gap: var(--hf-s-sm); align-items: flex-start; }
 .tep-card-icon { font-size: var(--hf-icon-md); }
-.tep-card-title { font-size: var(--hf-f-base); color: #3a4a3a; }
+.tep-card-title { font-size: var(--hf-f-base); color: #3a443a; }
 .tep-card-desc { font-size: var(--hf-f-xs); color: #8a9a8a; margin: var(--hf-s-xxs) 0 0; }
 .tep-card-actions { display: flex; gap: var(--hf-s-sm); align-items: center; }
 .tep-select {
   flex: 1; min-width: 0; font-size: var(--hf-f-xs); color: #4a5a4a; background: #f7faf7;
-  border: 1px solid #dce6dc; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid #d8e8d8; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm);
 }
 .tep-btn {
   font-size: var(--hf-f-xs); color: var(--hf-white); background: #7c8c6c; border: none; border-radius: var(--hf-r-sm);
@@ -242,13 +242,13 @@ function clearHistory(): void {
 }
 .tep-btn:hover { background: #6b7b5b; }
 .tep-result {
-  border: 1px solid #dce6dc; border-radius: var(--hf-r-md); background: #fbfcfb; overflow: hidden;
+  border: 1px solid #d8e8d8; border-radius: var(--hf-r-md); background: #fbfcfb; overflow: hidden;
 }
 .tep-result-head {
   display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md);
-  background: #eef3ee; border-bottom: 1px solid #dce6dc; flex-wrap: wrap;
+  background: #eef3ee; border-bottom: 1px solid #d8e8d8; flex-wrap: wrap;
 }
-.tep-result-head strong { font-size: var(--hf-f-sm); color: #3a4a3a; }
+.tep-result-head strong { font-size: var(--hf-f-sm); color: #3a443a; }
 .tep-result-meta { font-size: var(--hf-f-xs); color: #7c8c6c; flex: 1; }
 .tep-preview {
   max-height: 260px; overflow: auto; margin: 0; padding: var(--hf-s-md);
@@ -256,13 +256,13 @@ function clearHistory(): void {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .tep-mini {
-  font-size: var(--hf-f-xs); color: #6b7b5b; background: var(--hf-white); border: 1px solid #dce6dc;
+  font-size: var(--hf-f-xs); color: #6b7b5b; background: var(--hf-white); border: 1px solid #d8e8d8;
   border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer;
 }
 .tep-mini:hover { background: #f2f6f2; }
 .tep-history { border-top: 1px solid #e5ece5; padding-top: var(--hf-s-md); }
 .tep-history-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); }
-.tep-history-title { font-size: var(--hf-f-sm); color: #3a4a3a; margin: 0; }
+.tep-history-title { font-size: var(--hf-f-sm); color: #3a443a; margin: 0; }
 .tep-history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .tep-history-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #6b7a6b;

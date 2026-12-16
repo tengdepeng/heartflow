@@ -363,10 +363,10 @@ watch(recommendedId, (id) => {
 .sound-body { flex: 1; min-width: 0; }
 /* W2：.sound-item 是恒浅卡（--hf-overlay-white-12 覆盖，探针实测深底 rgb(188,187,185)/
    浅底 rgb(198,196,194) 双态皆浅），同卡 .sound-name 用固定深墨 #1f2937 亦循此范式。
-   原 #9ca3af 实测双底 1.32 / 1.47（探针 v3）→ 收敛为 gray-700 #374151（双态 ≥5.7）。
+   原 #9ca3af 实测双底 1.32 / 1.47（探针 v3）→ 收敛为 gray-700 #334155（双态 ≥5.7）。
    注意：此处不可用主题令牌（--text-muted 等在深底会翻亮），浅卡必须固定深字。 */
 .sound-name { font-size: var(--hf-f-sm); color: #1f2937; display: block; }
-.sound-note { font-size: var(--hf-f-micro); color: #374151; display: block; margin-top: var(--hf-s-xxs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sound-note { font-size: var(--hf-f-micro); color: #334155; display: block; margin-top: var(--hf-s-xxs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .sound-rec-badge {
   font-size: var(--hf-f-micro);

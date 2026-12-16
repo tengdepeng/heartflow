@@ -296,7 +296,7 @@ function bestOf(analysisId: string) {
 .ssp-input {
   flex: 1; min-width: 110px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(20, 24, 20, 0.45);
-  color: #e8ddc8; font-size: var(--hf-f-xs);
+  color: #e8dcc8; font-size: var(--hf-f-xs);
 }
 .ssp-narrow { flex: 0.5; min-width: 80px;
 }
@@ -329,7 +329,7 @@ function bestOf(analysisId: string) {
 
 .ssp-outcomes { display: flex; flex-direction: column; gap: var(--hf-s-xxs); margin-top: var(--hf-s-xs); }
 .ssp-outcome { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
-.ssp-outcome-label { flex: 1; color: #e8ddc8; }
+.ssp-outcome-label { flex: 1; color: #e8dcc8; }
 .ssp-outcome-impact { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); white-space: nowrap; }
 .ssp-outcome-impact.impact-very-high, .ssp-outcome-impact.risk-critical { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a08a; }
 .ssp-outcome-impact.impact-high, .ssp-outcome-impact.risk-high { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14); color: #e0b08a; }
@@ -362,7 +362,7 @@ function bestOf(analysisId: string) {
 .ssp-block { border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(195, 159, 106, 0.06); }
 .ssp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); margin-bottom: var(--hf-s-xs); }
 .ssp-row { display: flex; align-items: center; justify-content: space-between; padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
-.ssp-row-label { color: #e8ddc8; }
+.ssp-row-label { color: #e8dcc8; }
 .ssp-row-count { color: #8a8a80; }
 
 /* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。

@@ -138,7 +138,7 @@ const correlation = computed(() =>
   display: flex;
   gap: var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: #d1d5db;
+  color: #cbd5e1;
 }
 
 .metric-grid {
@@ -208,7 +208,7 @@ const correlation = computed(() =>
 
 .disclaimer {
   font-size: var(--hf-f-micro);
-  color: #d1d5db;
+  color: #cbd5e1;
   margin: 0;
   text-align: center;
 }

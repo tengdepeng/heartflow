@@ -156,7 +156,7 @@ function scrollToForm(): void {
 .hr-week { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
 .hr-day { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); }
 .hr-day-date { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
-.hr-day-dot { width: 10px; height: 10px; border-radius: 50%; background: #2b3129; }
+.hr-day-dot { width: 10px; height: 10px; border-radius: 50%; background: #2c312b; }
 .hr-day.has .hr-day-dot { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .hr-day.today .hr-day-dot { outline: 2px solid rgb(var(--hf-ink-warm-232-192-96-rgb)); }
 

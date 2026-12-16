@@ -349,12 +349,12 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 }
 
 /* W2 visualization-studio 浅底对比度：稀释型（opTotal 0.55/0.6）光换色无效 → 提 opacity。
-   深底 base 不动；中灰卡上的金 var(--warning) → 深棕金 #5c3f10（1.06 → 5.32）。 */
+   深底 base 不动；中灰卡上的金 var(--warning) → 深棕金 #5c410c（1.06 → 5.32）。 */
 [data-bg="light"] .dmp-sub,
 [data-bg="light"] .dmp-item-desc,
 [data-bg="light"] .dmp-demo-label,
 [data-bg="light"] .dmp-demo-value { opacity: 0.9; }
-[data-bg="light"] .dmp-demo-dim { color: #5c3f10; }
+[data-bg="light"] .dmp-demo-dim { color: #5c410c; }
 
 .dmp-stage {
   display: flex;

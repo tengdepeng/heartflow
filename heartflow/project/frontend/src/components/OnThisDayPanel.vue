@@ -172,7 +172,7 @@ function rollRandom(): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: var(--hf-overlay-black-7);
-  color: var(--text, #e8e4dc);
+  color: var(--text, #e8e0d8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
 }
@@ -211,7 +211,7 @@ function rollRandom(): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--hf-overlay-black-7);
-  color: var(--text, #e8e4dc);
+  color: var(--text, #e8e0d8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   box-sizing: border-box;
