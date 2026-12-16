@@ -69,17 +69,17 @@
           </div>
           <div class="amp-item-actions">
             <span class="amp-item-installs">{{ item.installCount }} 次安装</span>
-            <button class="hf-btn" @click="handleToggleFav(item.id)">
+            <button class="hf-btn hf-btn--sm" @click="handleToggleFav(item.id)">
               {{ isFav(item.id) ? '★ 已收藏' : '☆ 收藏' }}
             </button>
-            <button v-if="isInstalled(item.id)" class="hf-btn" @click="handleUninstall(item.id)">卸载</button>
-            <button v-else class="hf-btn hf-btn--primary" @click="handleInstall(item.id)">安装</button>
+            <button v-if="isInstalled(item.id)" class="hf-btn hf-btn--sm" @click="handleUninstall(item.id)">卸载</button>
+            <button v-else class="hf-btn hf-btn--sm" @click="handleInstall(item.id)">安装</button>
           </div>
         </div>
       </div>
       <p v-else class="amp-empty">
         没有匹配的应用。
-        <button v-if="searchQuery.trim()" class="hf-btn amp-empty-clear" @click="searchQuery = ''">清除搜索</button>
+        <button v-if="searchQuery.trim()" class="hf-btn hf-btn--sm amp-empty-clear" @click="searchQuery = ''">清除搜索</button>
         <span v-else>试试更换类型或筛选条件。</span>
       </p>
     </template>
@@ -98,8 +98,8 @@
           <p class="amp-item-desc">{{ item.description }}</p>
           <div class="amp-item-actions">
             <span class="amp-item-installs">{{ item.installCount }} 次安装</span>
-            <button class="amp-btn--small" @click="handleUpdate(item.id)">更新</button>
-            <button class="amp-btn--small" @click="handleUninstall(item.id)">卸载</button>
+            <button class="hf-btn hf-btn--sm" @click="handleUpdate(item.id)">更新</button>
+            <button class="hf-btn hf-btn--sm" @click="handleUninstall(item.id)">卸载</button>
           </div>
         </div>
       </div>
@@ -120,8 +120,8 @@
           <p class="amp-item-desc">{{ item.description }}</p>
           <div class="amp-item-actions">
             <span class="amp-item-installs">{{ item.installCount }} 次安装</span>
-            <button class="amp-btn--small" @click="handleToggleFav(item.id)">取消收藏</button>
-            <button v-if="!isInstalled(item.id)" class="amp-btn--small amp-btn--primary" @click="handleInstall(item.id)">安装</button>
+            <button class="hf-btn hf-btn--sm" @click="handleToggleFav(item.id)">取消收藏</button>
+            <button v-if="!isInstalled(item.id)" class="hf-btn hf-btn--sm" @click="handleInstall(item.id)">安装</button>
           </div>
         </div>
       </div>

@@ -50,10 +50,10 @@
 
     <!-- 控制 -->
     <div class="bss-controls">
-      <button type="button" class="bss-btn bss-btn--primary" :disabled="busy" @click="pickFiles">
+      <button type="button" class="hf-btn hf-btn--primary" :disabled="busy" @click="pickFiles">
         {{ busy ? '导入中…' : '＋ 导入图片 / 视频' }}
       </button>
-      <button v-if="slideshow.count.value" type="button" class="bss-btn" @click="slideshow.clear()">清空</button>
+      <button v-if="slideshow.count.value" type="button" class="hf-btn" @click="slideshow.clear()">清空</button>
     </div>
 
     <div class="bss-options">

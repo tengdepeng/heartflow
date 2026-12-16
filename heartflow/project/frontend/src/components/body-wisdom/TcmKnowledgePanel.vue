@@ -31,9 +31,9 @@
     </div>
 
     <div class="tkp-actions">
-      <button type="button" class="tkp-btn" data-test="tkp-import" @click="triggerImport">导入 JSON</button>
+      <button type="button" class="hf-btn" data-test="tkp-import" @click="triggerImport">导入 JSON</button>
       <input ref="fileInput" type="file" accept=".json" style="display:none" data-test="tkp-file" @change="onImport" />
-      <button v-if="total" type="button" class="tkp-btn tkp-ghost" data-test="tkp-clear" @click="onClear">清空知识库</button>
+      <button v-if="total" type="button" class="hf-btn tkp-ghost" data-test="tkp-clear" @click="onClear">清空知识库</button>
       <span v-if="feedback" class="tkp-feedback" data-test="tkp-feedback">{{ feedback }}</span>
     </div>
     <p class="tkp-disclaimer">仅收录原文摘录与出处；不构成医疗诊断、处方或治疗承诺。</p>

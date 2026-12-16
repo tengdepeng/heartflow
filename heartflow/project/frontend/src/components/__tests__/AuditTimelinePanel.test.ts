@@ -104,7 +104,7 @@ describe('AuditTimelinePanel 审计时间线', () => {
     ])
     await wrapper.findAll('.atp-tab')[3].trigger('click')
     await wrapper.vm.$nextTick()
-    await wrapper.find('.atp-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.atp-export-result').exists()).toBe(true)
     expect(wrapper.text()).toContain('audit_timeline_')

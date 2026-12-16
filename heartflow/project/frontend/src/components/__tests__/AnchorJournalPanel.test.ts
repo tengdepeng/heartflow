@@ -126,7 +126,7 @@ describe('AnchorJournalPanel · 手札档案接线', () => {
     // 输入内容
     const textarea = wrapper.find('.ajp-textarea')
     await textarea.setValue('今天完成了重要任务')
-    const saveBtn = wrapper.findAll('.ajp-btn').find(b => b.text().includes('保存手札'))
+    const saveBtn = wrapper.findAll('.hf-btn').find(b => b.text().includes('保存手札'))
     await saveBtn!.trigger('click')
     expect(create).toHaveBeenCalledWith({
       anchorId: 'a1',
@@ -143,7 +143,7 @@ describe('AnchorJournalPanel · 手札档案接线', () => {
     const anchors = [makeAnchor({ id: 'a1', text: '读书' })]
     const wrapper = mount(AnchorJournalPanel, { props: { anchors } })
     await nextTick()
-    const saveBtn = wrapper.findAll('.ajp-btn').find(b => b.text().includes('保存手札'))
+    const saveBtn = wrapper.findAll('.hf-btn').find(b => b.text().includes('保存手札'))
     expect((saveBtn!.element as HTMLButtonElement).disabled).toBe(true)
     // 选锚点但内容为空
     const select = wrapper.find('.ajp-select')
@@ -177,7 +177,7 @@ describe('AnchorJournalPanel · 手札档案接线', () => {
     journals.value = [makeJournal({ id: 'j1', anchorId: 'a1', title: '待删除', content: '内容' })]
     const wrapper = mount(AnchorJournalPanel, { props: { anchors: [makeAnchor({ id: 'a1', text: '读书' })] } })
     await nextTick()
-    const delBtn = wrapper.findAll('.ajp-btn').find(b => b.text().includes('删除'))
+    const delBtn = wrapper.findAll('.hf-btn').find(b => b.text().includes('删除'))
     await delBtn!.trigger('click')
     expect(remove).toHaveBeenCalledWith('j1')
   })

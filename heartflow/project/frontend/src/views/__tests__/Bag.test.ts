@@ -455,13 +455,13 @@ describe('集成：物品进化面板', () => {
     expect(wrapper.text()).toContain('暂无进化路径')
     // 添加输入
     expect(wrapper.find('.bep-input').exists()).toBe(true)
-    expect(wrapper.find('.bep-btn--primary').exists()).toBe(true)
+    expect(wrapper.find('.hf-btn.hf-btn--primary').exists()).toBe(true)
   })
 
   it('添加进化路径后出现在列表并统计更新', async () => {
     const wrapper = await getWrapper()
     await wrapper.find('.bep-input').setValue('吉他')
-    await wrapper.find('.bep-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('吉他')
     expect(wrapper.find('.bep-path').exists()).toBe(true)
     expect(wrapper.find('.bep-stage-track').exists()).toBe(true)
@@ -474,9 +474,9 @@ describe('集成：物品进化面板', () => {
   it('删除进化路径', async () => {
     const wrapper = await getWrapper()
     await wrapper.find('.bep-input').setValue('吉他')
-    await wrapper.find('.bep-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.findAll('.bep-path').length).toBe(1)
-    await wrapper.find('.bep-btn--danger').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--danger').trigger('click')
     expect(wrapper.findAll('.bep-path').length).toBe(0)
     expect(wrapper.find('.bep-empty').exists()).toBe(true)
   })

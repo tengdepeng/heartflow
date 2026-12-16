@@ -70,11 +70,11 @@
           </div>
           <div v-if="exp.resultSummary" class="abp-exp-result">{{ exp.resultSummary }}</div>
           <div class="abp-exp-actions">
-            <button v-if="exp.status === 'draft'" class="hf-btn hf-touch-target" @click="handleStart(exp.id)">开始</button>
-            <button v-if="exp.status === 'running'" class="hf-btn hf-touch-target" @click="handleStop(exp.id)">停止</button>
-            <button v-if="exp.status === 'running' || exp.status === 'stopped'" class="hf-btn hf-touch-target" @click="handleComplete(exp.id)">完成</button>
-            <button v-if="exp.status === 'completed'" class="hf-btn hf-touch-target" @click="handleArchive(exp.id)">归档</button>
-            <button class="hf-btn hf-touch-target" @click="handleDelete(exp.id)">删除</button>
+            <button v-if="exp.status === 'draft'" class="hf-btn hf-btn--sm hf-touch-target" @click="handleStart(exp.id)">开始</button>
+            <button v-if="exp.status === 'running'" class="hf-btn hf-btn--sm hf-touch-target" @click="handleStop(exp.id)">停止</button>
+            <button v-if="exp.status === 'running' || exp.status === 'stopped'" class="hf-btn hf-btn--sm hf-touch-target" @click="handleComplete(exp.id)">完成</button>
+            <button v-if="exp.status === 'completed'" class="hf-btn hf-btn--sm hf-touch-target" @click="handleArchive(exp.id)">归档</button>
+            <button class="hf-btn hf-btn--sm hf-touch-target" @click="handleDelete(exp.id)">删除</button>
           </div>
         </div>
       </div>
@@ -87,9 +87,9 @@
         <select v-model="selectedId" class="abp-select" aria-label="选择要分析的实验">
           <option v-for="exp in experiments" :key="exp.id" :value="exp.id">{{ exp.name }}</option>
         </select>
-        <button class="abp-btn" @click="handleAnalyze">显著性检验</button>
-        <button class="abp-btn" @click="handleDetermineWinner">判定胜者</button>
-        <button class="abp-btn" @click="handleGenerateReport">生成报告</button>
+        <button class="hf-btn" @click="handleAnalyze">显著性检验</button>
+        <button class="hf-btn" @click="handleDetermineWinner">判定胜者</button>
+        <button class="hf-btn" @click="handleGenerateReport">生成报告</button>
       </div>
 
       <template v-if="selectedExp">

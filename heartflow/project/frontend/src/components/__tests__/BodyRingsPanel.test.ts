@@ -37,7 +37,7 @@ describe('BodyRingsPanel', () => {
     const wrapper = await mountPanel()
     const input = wrapper.find('.act-input')
     await input.setValue(90)
-    await wrapper.find('.ring-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     const text = wrapper.text()
     expect(text).toContain('90 分钟')
     // 90 分钟 >= 60 阈值 → 档位 3「充盈」

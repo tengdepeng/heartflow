@@ -725,7 +725,7 @@ describe('集成：庆祝与退休', () => {
     expect(wrapper.find('.acp-ritual').exists()).toBe(true)
     expect(wrapper.text()).toContain('授勋仪式')
     expect(wrapper.find('.acp-done').exists()).toBe(false)
-    expect(wrapper.find('.acp-item .acp-btn--small').text()).toBe('完成')
+    expect(wrapper.find('.acp-item .hf-btn.hf-btn--sm').text()).toBe('完成')
     const saved = JSON.parse(mockStore['hf:advisor:celebrations'])
     expect(saved.length).toBe(1)
     expect(saved[0].advisorId).toBe('a_c1')
@@ -741,7 +741,7 @@ describe('集成：庆祝与退休', () => {
     await wrapper.find('.acp-add-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.acp-done').exists()).toBe(false)
-    await wrapper.find('.acp-item .acp-btn--small').trigger('click')
+    await wrapper.find('.acp-item .hf-btn.hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.acp-done').exists()).toBe(true)
     expect(wrapper.text()).toContain('已庆祝')
@@ -762,7 +762,7 @@ describe('集成：庆祝与退休', () => {
     expect(wrapper.text()).toContain('共同走过一百天')
     expect(wrapper.findAll('.acp-done').length).toBe(1)
     expect(wrapper.find('.acp-item.done').text()).toContain('入幕满百日')
-    expect(wrapper.findAll('.acp-item .acp-btn--small').length).toBe(1)
+    expect(wrapper.findAll('.acp-item .hf-btn.hf-btn--sm').length).toBe(1)
   })
 
   it('已有退休仪式时展示阶段、推进与遗产', async () => {
@@ -792,7 +792,7 @@ describe('集成：庆祝与退休', () => {
     expect(wrapper.text()).toContain('慢即是快')
     expect(wrapper.text()).toContain('可继承')
     // 推进阶段：contemplation → farewell
-    await wrapper.find('.acp-retire-item .acp-btn--small').trigger('click')
+    await wrapper.find('.acp-retire-item .hf-btn.hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('告别')
     const saved = JSON.parse(mockStore['hf:advisor:retirements'])
@@ -861,7 +861,7 @@ describe('集成：作息与场景', () => {
     const wrapper = await getWrapper()
     // 初始无场景活动 → 各场景空
     expect(wrapper.findAll('.adp-scene-empty').length).toBe(6)
-    await wrapper.find('.adp-item .adp-btn').trigger('click')
+    await wrapper.find('.adp-item .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     // 默认进入第一个场景（书房），occ 1/3，active 高亮
     expect(wrapper.find('.adp-scene.active .adp-scene-occ').text()).toBe('1/3')
@@ -874,11 +874,11 @@ describe('集成：作息与场景', () => {
   it('点击结束终止活动，场景恢复空', async () => {
     mockAdvisors.push(sampleProfile({ id: 'a_d1', name: '墨染' }))
     const wrapper = await getWrapper()
-    await wrapper.find('.adp-item .adp-btn').trigger('click')
+    await wrapper.find('.adp-item .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.adp-scene-empty').length).toBe(5)
     // 结束按钮（ghost 变体）
-    await wrapper.find('.adp-btn--ghost').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--ghost').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.adp-scene-empty').length).toBe(6)
     expect(wrapper.find('.adp-scene.active').exists()).toBe(false)
@@ -911,10 +911,10 @@ describe('集成：作息与场景', () => {
     expect(saved.a_d1.isActive).toBe(true)
     expect(saved.a_d2.isActive).toBe(true)
     // 只启动第一位幕僚 → 书房仅占 1 席
-    await wrapper.findAll('.adp-item')[0].find('.adp-btn').trigger('click')
+    await wrapper.findAll('.adp-item')[0].find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.adp-scene.active .adp-scene-occ').text()).toBe('1/3')
-    expect(wrapper.findAll('.adp-item')[1].find('.adp-btn--ghost').exists()).toBe(true)
+    expect(wrapper.findAll('.adp-item')[1].find('.hf-btn.hf-btn--ghost').exists()).toBe(true)
   })
 })
 

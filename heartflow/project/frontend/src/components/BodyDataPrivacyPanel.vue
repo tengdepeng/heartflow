@@ -118,8 +118,8 @@ function fieldLabels(batch: DataAuditBatch): string {
       </template>
       <template v-else>
         <span class="bdp-confirm">确认撤销全部授权？</span>
-        <button type="button" class="bdp-btn bdp-btn--ghost" @click="confirmingRevokeAll = false">取消</button>
-        <button type="button" class="bdp-btn bdp-btn--danger" data-test="revoke-all-confirm" @click="revokeAll">
+        <button type="button" class="hf-btn hf-btn--ghost" @click="confirmingRevokeAll = false">取消</button>
+        <button type="button" class="hf-btn hf-btn--danger" data-test="revoke-all-confirm" @click="revokeAll">
           确认撤销
         </button>
       </template>
@@ -137,17 +137,17 @@ function fieldLabels(batch: DataAuditBatch): string {
           <small>{{ fieldLabels(batch) }} · {{ batch.count }} 条</small>
           <small>{{ formatTime(batch.createdAt) }} · {{ batch.id }}</small>
         </div>
-        <span v-if="batch.status === 'revoked'" class="bdp-status">已撤销</span>
+        <span v-if="batch.status === 'revoked'" class="hf-panel-status bdp-status">已撤销</span>
         <button
           v-else-if="batch.direction === 'import'"
           type="button"
-          class="bdp-btn bdp-btn--danger"
+          class="hf-btn hf-btn--danger"
           data-test="revoke-batch"
           @click="revoke(batch)"
         >
           移除整批
         </button>
-        <span v-else class="bdp-status">仅留审计</span>
+        <span v-else class="hf-panel-status bdp-status">仅留审计</span>
       </div>
     </div>
     <p v-else class="bdp-empty" data-test="bdp-empty">还没有导入或导出记录。</p>

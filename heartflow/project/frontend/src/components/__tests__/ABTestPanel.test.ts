@@ -138,7 +138,7 @@ describe('ABTestPanel A/B 测试', () => {
   it('创建实验：调用 createFromTemplate', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.abp-input').setValue('我的实验')
-    await wrapper.find('.abp-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     expect(mockCreateFromTemplate).toHaveBeenCalledWith('template_timing', '我的实验')
   })
 
@@ -158,7 +158,7 @@ describe('ABTestPanel A/B 测试', () => {
   it('运行中实验可停止', async () => {
     mockExperiments.value = [{ ...sampleExperiment, status: 'running' }]
     const wrapper = await mountPanel()
-    const stopBtn = wrapper.findAll('.abp-btn--small').find(b => b.text() === '停止')
+    const stopBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '停止')
     expect(stopBtn).toBeTruthy()
     await stopBtn!.trigger('click')
     expect(mockStopExperiment).toHaveBeenCalledWith('exp_1')
@@ -167,7 +167,7 @@ describe('ABTestPanel A/B 测试', () => {
   it('草稿实验可开始', async () => {
     mockExperiments.value = [{ ...sampleExperiment, status: 'draft' }]
     const wrapper = await mountPanel()
-    const startBtn = wrapper.findAll('.abp-btn--small').find(b => b.text() === '开始')
+    const startBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '开始')
     expect(startBtn).toBeTruthy()
     await startBtn!.trigger('click')
     expect(mockStartExperiment).toHaveBeenCalledWith('exp_1')
@@ -176,7 +176,7 @@ describe('ABTestPanel A/B 测试', () => {
   it('已完成实验可归档', async () => {
     mockExperiments.value = [{ ...sampleExperiment, status: 'completed' }]
     const wrapper = await mountPanel()
-    const archiveBtn = wrapper.findAll('.abp-btn--small').find(b => b.text() === '归档')
+    const archiveBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '归档')
     expect(archiveBtn).toBeTruthy()
     await archiveBtn!.trigger('click')
     expect(mockArchiveExperiment).toHaveBeenCalledWith('exp_1')
@@ -204,7 +204,7 @@ describe('ABTestPanel A/B 测试', () => {
     await nextTick()
     await wrapper.find('.abp-select-row .abp-select').setValue('exp_1')
     await nextTick()
-    const buttons = wrapper.findAll('.abp-select-row .abp-btn')
+    const buttons = wrapper.findAll('.abp-select-row .hf-btn')
     expect(buttons.length).toBe(3)
     await buttons[0].trigger('click')
     expect(mockTestSignificance).toHaveBeenCalledWith('exp_1')

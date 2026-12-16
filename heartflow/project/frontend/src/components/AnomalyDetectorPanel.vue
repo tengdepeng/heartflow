@@ -47,7 +47,7 @@
           <span class="adp-chip" :style="severityChip(a.severity)">{{ severityLabel(a.severity) }}</span>
           <span class="adp-item-type">{{ dimLabel(a.dimension) }}</span>
           <span class="adp-item-desc">{{ a.description }}</span>
-          <button class="hf-btn" @click="resolve(a.id)">解决</button>
+          <button class="hf-btn hf-btn--sm" @click="resolve(a.id)">解决</button>
         </li>
       </ul>
       <p v-if="!criticalList.length" class="adp-hint">暂无严重未解决异常</p>
@@ -72,7 +72,7 @@
           <span class="adp-item-type">{{ dimLabel(a.dimension) }}</span>
           <span class="adp-item-desc">{{ a.description }}</span>
           <span class="adp-item-src">{{ a.zScore }}σ</span>
-          <button v-if="!a.isResolved" class="hf-btn" @click="resolve(a.id)">解决</button>
+          <button v-if="!a.isResolved" class="hf-btn hf-btn--sm" @click="resolve(a.id)">解决</button>
           <span v-else class="adp-item-res">已解决</span>
         </li>
       </ul>

@@ -39,7 +39,7 @@
             <span class="acp-item-type">{{ celLabel(e.type) }}</span>
             <span class="acp-item-date">{{ e.date }}</span>
             <span v-if="e.celebrated" class="acp-done">已庆祝</span>
-            <button v-else class="hf-btn" @click="complete(e.id)">完成</button>
+            <button v-else class="hf-btn hf-btn--sm" @click="complete(e.id)">完成</button>
           </div>
           <p class="acp-item-title">{{ e.title }}</p>
           <p v-if="e.description" class="acp-item-desc">{{ e.description }}</p>
@@ -66,8 +66,8 @@
           </div>
           <p class="acp-retire-reason">{{ r.reason }}</p>
           <div class="acp-retire-ctrl">
-            <button class="hf-btn" @click="advance(r.id)">推进阶段</button>
-            <button class="hf-btn hf-btn--ghost" @click="startRetire(r.advisorId)">新退休仪式</button>
+            <button class="hf-btn hf-btn--sm" @click="advance(r.id)">推进阶段</button>
+            <button class="hf-btn hf-btn--sm" @click="startRetire(r.advisorId)">新退休仪式</button>
           </div>
         </div>
         <div v-if="legacies.length" class="acp-legacies">
