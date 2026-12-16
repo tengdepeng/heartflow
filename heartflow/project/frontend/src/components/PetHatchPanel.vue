@@ -451,7 +451,7 @@ onUnmounted(() => {
 [data-bg="light"] .ph-egg-btn-time,
 [data-bg="light"] .ph-sec-title,
 [data-bg="light"] .ph-mat-num em,
-[data-bg="light"] .ph-reward-desc { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .ph-reward-desc { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 /* 按钮内 span 未声明 color，浅底取 UA ButtonText 白字 ⇒ 显式深墨。 */
 [data-bg="light"] .ph-egg-btn-emoji { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
 </style>

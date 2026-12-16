@@ -281,7 +281,7 @@ function suggestText(s: MergeSuggestion): string {
 
 /* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
    --text-soft 浅字 → 暖墨；#a8b898 绿 → #1f6b42 保色相压明度。 */
-[data-bg="light"] .pwb-badge { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .pwb-badge { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 /* 该徽章底为 rgba(138,154,122,.18) 压出的中灰绿(188,189,180)，#1f6b42 仅 3.43 ⇒ 再压明度到 #0d4025。 */
 [data-bg="light"] .pwb-branch-active { color: #0d4025; }
 </style>

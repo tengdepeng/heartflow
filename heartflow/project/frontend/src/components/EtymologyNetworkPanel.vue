@@ -200,5 +200,5 @@ onMounted(() => {
 /* W2 dictionary 路由浅底对比度收编（深底 base 逐字节不变）。
    rgba(232,221,208,.6/.5) 压浅白卡仅 1.16/1.13 → 深墨 0.9 保层级。 */
 [data-bg="light"] .enp-lang-name,
-[data-bg="light"] .enp-lang-count { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .enp-lang-count { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

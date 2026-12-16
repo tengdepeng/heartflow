@@ -246,5 +246,5 @@ function roomLabel(room: string): string {
 [data-bg="light"] .el-block-label,
 [data-bg="light"] .el-hint,
 [data-bg="light"] .el-tab,
-[data-bg="light"] .el-tab--active { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .el-tab--active { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); }
 </style>

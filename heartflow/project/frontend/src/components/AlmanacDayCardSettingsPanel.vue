@@ -109,7 +109,7 @@ function onToggle(e: Event) {
   line-height: 1.6;
   color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 -> #898989; light override below */
 }
-[data-bg="light"] .almanac-day-badge { color: rgba(62, 52, 40, 0.9); } /* 浅蓝徽章 1.36→7.11 */
+[data-bg="light"] .almanac-day-badge { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅蓝徽章 1.36→7.11 */
 [data-bg="light"] .almanac-day-toggle__hint,
-[data-bg="light"] .almanac-day-hint { color: rgba(62, 52, 40, 0.9); } /* 灰 3.64→7.96 */
+[data-bg="light"] .almanac-day-hint { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 灰 3.64→7.96 */
 </style>

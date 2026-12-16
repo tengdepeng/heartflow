@@ -674,7 +674,7 @@ const filteredMarks = computed(() => {
   white-space: nowrap; letter-spacing: 1px;
   transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
-[data-bg="light"] .sc-anvil-hint { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .sc-anvil-hint { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 .sc-hint--hidden { opacity: 0; }
 
 /* ---- Floating ember particles ---- */
@@ -1167,10 +1167,10 @@ const filteredMarks = computed(() => {
 
 /* W2: sc-stat-label clay alpha 0.62 fails on both themes (deep 3.19/light 1.73).
    Deep alpha raised to 0.85; light keeps deep-ink 0.9 (zero regression on other classes). */
-[data-bg='light'] .sc-stat-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg='light'] .sc-stat-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 
 /* W2: sc-severity-btn base clay alpha 0.3 failed both themes (1.62/1.29); base to 0.85, light deep-ink 0.9. Active uses --sc-accent, untouched. */
-[data-bg="light"] .sc-severity-btn:not(.active) { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .sc-severity-btn:not(.active) { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .sc-severity-label,
-[data-bg="light"] .sc-type-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .sc-type-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

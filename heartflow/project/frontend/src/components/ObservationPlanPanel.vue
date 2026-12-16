@@ -227,7 +227,7 @@ onMounted(refresh)
 [data-bg="light"] .opp-block-title { --w2-opp-block-title-fg: rgba(64, 55, 38, 0.9); }
 [data-bg="light"] .opp-phase-tip { --w2-opp-phase-tip-fg: rgba(64, 55, 38, 0.9); }
 [data-bg="light"] .opp-best-meta { --w2-opp-best-meta-fg: rgba(64, 55, 38, 0.9); }
-[data-bg="light"] .opp-cell span:last-child { color: rgba(62, 52, 40, 0.9); } /* α0.4→0.9，2.18→8.6 */
-[data-bg="light"] .opp-best-name em { color: rgba(62, 52, 40, 0.9); } /* α0.4→0.9 */
-[data-bg="light"] .opp-insights li { color: rgba(62, 52, 40, 0.9); } /* α0.6→0.9，3.52→8.6 */
+[data-bg="light"] .opp-cell span:last-child { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* α0.4→0.9，2.18→8.6 */
+[data-bg="light"] .opp-best-name em { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* α0.4→0.9 */
+[data-bg="light"] .opp-insights li { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* α0.6→0.9，3.52→8.6 */
 </style>

@@ -106,6 +106,6 @@ function toggle() {
   margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs);
   color: var(--text-secondary); opacity: 0.85;
 }
-[data-bg="light"] .fmp { border-color: rgba(32, 20, 123, 0.16); background: linear-gradient(135deg, rgba(32, 20, 123, 0.04), transparent 70%); }
-[data-bg="light"] .fmp-item { background: rgba(32, 20, 123, 0.05); }
+[data-bg="light"] .fmp { border-color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.16); background: linear-gradient(135deg, rgba(var(--hf-ink-azure-32-20-123-rgb), 0.04), transparent 70%); }
+[data-bg="light"] .fmp-item { background: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.05); }
 </style>

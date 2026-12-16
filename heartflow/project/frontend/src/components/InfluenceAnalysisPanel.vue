@@ -309,7 +309,7 @@ const healthRing = computed(() => {
 /* 浅底：暖墨 0.4/0.45 压白卡仅 1.11/1.13 ⇒ 深墨 0.9 抬到 8.79；深底 base 不动 */
 [data-bg="light"] .iap-rank-meta,
 [data-bg="light"] .iap-health-item span,
-[data-bg="light"] .iap-health-ring span { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .iap-health-ring span { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 /* 浅底：内联三态色 2.29 不达标；数字本身已表达健康度，色相非唯一载体 ⇒ 统一深墨 */
 [data-bg="light"] .iap-tag { --w2-iap-tag-fg: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .iap-rank-idx.top { color: #8a6200; }

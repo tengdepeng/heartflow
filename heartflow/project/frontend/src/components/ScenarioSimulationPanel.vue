@@ -371,5 +371,5 @@ function bestOf(analysisId: string) {
 [data-bg="light"] .ssp-badge,
 [data-bg="light"] .ssp-tab.active { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .ssp-tab,
-[data-bg="light"] .ssp-empty { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .ssp-empty { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

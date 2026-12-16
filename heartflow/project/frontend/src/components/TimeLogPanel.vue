@@ -435,7 +435,7 @@ function onAddCat(): void {
 [data-bg="light"] .tlp-ghost { --w2-tlp-ghost-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .tlp-empty { --w2-tlp-empty-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .tlp-chip-x { --w2-tlp-chip-x-fg: #624ecb; color: #624ecb; } /* direct 深紫 5.85；探针在 transition:color 中间态读到浅紫属假阳性 */
-[data-bg="light"] .tlp-ghost { color: rgba(32, 20, 123, 0.9); } /* 同上，×/+ 字形浅底稳定态深紫 10.9 */
+[data-bg="light"] .tlp-ghost { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); } /* 同上，×/+ 字形浅底稳定态深紫 10.9 */
 /* 标题深底走 --w2-tlp-title-fg fallback 不透明强调紫；浅底精确回置探针实测原值 rgba(32,20,123,0.7)，像素不变 */
 [data-bg="light"] .tlp-title { --w2-tlp-title-fg: rgba(32, 20, 123, 0.7); }
 </style>

@@ -453,5 +453,5 @@ onMounted(() => {
   .vs-num { max-width: none; }
 }
 /* W2 E�vs-ov-label �� �0.45 �E� 1.13 � � */
-[data-bg="light"] .vs-ov-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .vs-ov-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

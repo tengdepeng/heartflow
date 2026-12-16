@@ -293,7 +293,7 @@ function typeIcon(t: MeditationType): string {
   border: 1px solid transparent;
   white-space: nowrap;
 }
-[data-bg="light"] .cstp-badge { color: rgba(62, 52, 40, 0.9); } /* 浅底 2.79→8.02 */
+[data-bg="light"] .cstp-badge { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅底 2.79→8.02 */
 
 .cstp-badge-positive {
   color: var(--warning);

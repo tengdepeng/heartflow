@@ -416,5 +416,5 @@ function changeRateText(rate: number): string {
 [data-bg="light"] .tcl-badge,
 [data-bg="light"] .tcl-stat-value { color: #14532d; }
 [data-bg="light"] .tcl-stat-label,
-[data-bg="light"] .tcl-empty { color: rgba(62, 52, 40, 0.9); opacity: 1; }
+[data-bg="light"] .tcl-empty { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); opacity: 1; }
 </style>

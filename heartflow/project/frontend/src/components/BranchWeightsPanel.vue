@@ -164,5 +164,5 @@ function branchName(id: string): string {
 [data-bg="light"] .bwp-block-title,
 [data-bg="light"] .bwp-row-value { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .bwp-badge { color: #b91c1c; }
-[data-bg="light"] .bwp-row-priority { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .bwp-row-priority { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

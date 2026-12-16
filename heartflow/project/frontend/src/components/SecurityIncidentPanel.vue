@@ -542,7 +542,7 @@ function fmtTime(iso: string): string {
 [data-bg="light"] .sip-tab,
 [data-bg="light"] .sip-btn,
 [data-bg="light"] .sip-score-label,
-[data-bg="light"] .sip-dash-cell span { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .sip-dash-cell span { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .sip-title,
 [data-bg="light"] .sip-tab.active,
 [data-bg="light"] .sip-btn-primary,

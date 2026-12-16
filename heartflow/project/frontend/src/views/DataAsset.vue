@@ -445,12 +445,12 @@ onMounted(() => {
    不碰既有 L336 `[data-bg="light"] .da-ov-label` 覆写。 */
 [data-bg="light"] .da-storage-meta,
 [data-bg="light"] .da-rec-desc,
-[data-bg="light"] .da-export-meta span { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .da-health--empty .da-health-state { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .da-export-meta span { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
+[data-bg="light"] .da-health--empty .da-health-state { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .da-health--healthy .da-health-state,
 [data-bg="light"] .da-ok-icon { color: #1f6b42; }
-[data-bg="light"] .da-ok { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .da-ok { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .da-btn { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
-[data-bg="light"] .da-btn--ghost { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .da-btn--ghost { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .da-rec--medium .da-rec-pri { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 </style>

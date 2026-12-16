@@ -254,7 +254,7 @@ function alwaysOnLabel(item: string): string {
   color: var(--warning);
   flex-shrink: 0;
 }
-[data-bg="light"] .pcm-badge { color: rgba(62, 52, 40, 0.9); } /* 浅底 2.6→7.92 */
+[data-bg="light"] .pcm-badge { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅底 2.6→7.92 */
 [data-bg="light"] .pcm-rule-mark { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); } /* 金字形 1.64→5.76 保色相 */
 [data-bg="light"] .pcm-btn { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); } /* 浅底 1.53→5.76 保金语义 */
 

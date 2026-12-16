@@ -267,6 +267,6 @@ function gotoToday() {
 [data-bg="light"] .acld-showers-meta { opacity: 0.8; } /* 0.55 稀释 3.78→8.73 */
 [data-bg="light"] .acld-nav-btn,
 [data-bg="light"] .acld-nav-value,
-[data-bg="light"] .acld-showers-name { color: rgba(62, 52, 40, 0.9); } /* 浅沙 1.31→8.66 */
+[data-bg="light"] .acld-showers-name { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅沙 1.31→8.66 */
 [data-bg="light"] .acld-day-num { opacity: 1; } /* 0.65 累乘致 day-mark「今」4.06，提到 1 → 达标 */
 </style>

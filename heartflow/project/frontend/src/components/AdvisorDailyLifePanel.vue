@@ -141,9 +141,9 @@ onMounted(() => {
 /* 浅底：item-state 灰绿 / btn 金 在浅底不达标 ⇒ 深墨 0.9（solver 8.79）；深底 base 不动 */
 [data-bg="light"] .adp-item-state,
 [data-bg="light"] .adp-btn:not(.adp-btn--ghost),
-[data-bg="light"] .adp-btn--ghost { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .adp-btn--ghost { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 /* .adp-item-state.off 与本段同特异性且定义更靠后 ⇒ 需 3 类特异性压过（休眠态 solver 8.12） */
-[data-bg="light"] .adp-item-state.off { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .adp-item-state.off { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 
 .adp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .adp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); }

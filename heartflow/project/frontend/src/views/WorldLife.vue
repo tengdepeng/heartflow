@@ -447,14 +447,14 @@ onUnmounted(() => {
 [data-bg="light"] .wl-progress-label,
 [data-bg="light"] .wl-intensity-label,
 [data-bg="light"] .wl-intensity-value,
-[data-bg="light"] .wl-seasonal-note { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .wl-seasonal-value { color: rgba(62, 52, 40, 0.92); }
+[data-bg="light"] .wl-seasonal-note { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
+[data-bg="light"] .wl-seasonal-value { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.92); }
 [data-bg="light"] .wl-btn { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
-[data-bg="light"] .wl-btn--ghost { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wl-btn--ghost { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 /* 8 条 icon（☀️🌤️☁️🌧️⛈️❄️🌫️）在 gate 探针下另报：.wl-phase/.wl-weather 是 <button>
    且无 color 声明 ⇒ 取 UA ButtonText（本机实测 rgb(255,255,255)）压浅底 1.04:1。
    注入 `*{transition:none;animation:none}` 后仍是白 ⇒ 非过渡/动画中间态，是真失败。
    浅底给按钮显式深墨，icon span 继承即达标；label 自有 color 不受影响。深底 base 不动。 */
 [data-bg="light"] .wl-phase,
-[data-bg="light"] .wl-weather { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wl-weather { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

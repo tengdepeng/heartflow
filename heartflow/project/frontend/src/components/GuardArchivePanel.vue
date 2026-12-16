@@ -180,11 +180,11 @@ refresh()
 .guardarch-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.85); }
 
 /* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
-[data-bg="light"] .guardarch-tag { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .guardarch-tag { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); }
 [data-bg="light"] .guardarch-axis-label,
 [data-bg="light"] .guardarch-metric span,
 [data-bg="light"] .guardarch-perm-label,
-[data-bg="light"] .guardarch-insights li { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .guardarch-insights li { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .guardarch-perm-status.authorized { color: #144a2d; }
 [data-bg="light"] .guardarch-perm-status.unauthorized { color: #5c410c; }
 </style>

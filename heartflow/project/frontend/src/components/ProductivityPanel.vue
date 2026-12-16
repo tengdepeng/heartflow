@@ -192,8 +192,8 @@ onMounted(() => worklog.load())
   font-size: var(--hf-f-xs);
   color: rgba(232, 182, 76, 0.75); /* W2: 0.5 deep 3.29 -> 0.75; light override below */
 }
-[data-bg="light"] .pp-sub { color: rgba(62, 52, 40, 0.9); } /* 金 α0.5 浅底 1.34→8.66 */
-[data-bg="light"] .pp-empty p { color: rgba(62, 52, 40, 0.9); } /* 金 α0.35 浅底 1.22→8.66 */
+[data-bg="light"] .pp-sub { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 金 α0.5 浅底 1.34→8.66 */
+[data-bg="light"] .pp-empty p { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 金 α0.35 浅底 1.22→8.66 */
 
 .pp-empty {
   text-align: center;

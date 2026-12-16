@@ -1356,7 +1356,7 @@ onMounted(() => {
 
 
 /* 第63批：lock-date 深墨 α0.6 压浅面 3.57 ⇒ 浅底提至 0.9 */
-[data-bg="light"] .lock-date { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .lock-date { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 
 /* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
 .overview-empty { display: none; }

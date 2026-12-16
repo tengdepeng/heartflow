@@ -212,7 +212,7 @@ function gapTitle(g: SkillGapDetail): string {
 .trp-run:disabled { opacity: 0.35; cursor: not-allowed; }
 /* 浅底：绿字 2.42/2.55 ⇒ 深墨 0.9 抬到 8.71/7.78；sub 的 op0.5→0.85(5.05)；深底 base 不动 */
 [data-bg="light"] .trp-title,
-[data-bg="light"] .trp-run { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .trp-run { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .trp-sub { opacity: 0.85; }
 
 .trp-summary {

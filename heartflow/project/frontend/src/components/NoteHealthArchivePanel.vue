@@ -261,7 +261,7 @@ function pct(v: number): string {
 .nhap-empty-desc {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(62, 52, 40, 0.9);
+  color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9);
   line-height: 1.7;
 }
 

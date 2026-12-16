@@ -238,5 +238,5 @@ const healthDims: { key: 'breadth' | 'depth' | 'continuity'; label: string }[] =
 [data-bg="light"] .pwap-block-title { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .pwap-stat-label,
 [data-bg="light"] .pwap-rhythm-label,
-[data-bg="light"] .pwap-dim-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .pwap-dim-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

@@ -1027,9 +1027,9 @@ section h3 {
    深靛 α0.35/0.3 压浅底 2.14/1.88 ⇒ 深紫 0.9（10.93）；asm-mirror-label opacity 0.45、
    .asm-room-body p opacity 0.5 为稀释型（换色无效）⇒ 深墨 0.9 + opacity:1。深底 base 不动。 */
 [data-bg="light"] .asm-overview-label,
-[data-bg="light"] .asm-quote { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .asm-quote { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); }
 [data-bg="light"] .asm-mirror-label,
-[data-bg="light"] .asm-room-body p { color: rgba(62, 52, 40, 0.9); opacity: 1; }
+[data-bg="light"] .asm-room-body p { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); opacity: 1; }
 
 /* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
 .overview-empty { display: none; }

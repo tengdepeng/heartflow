@@ -666,7 +666,7 @@ onMounted(() => {
   letter-spacing: 1px;
   white-space: nowrap;
 }
-[data-bg="light"] .ce-preview-label { color: rgba(32, 20, 123, 0.9); } /* W2: light 0.3 1.88 -> 0.9 */
+[data-bg="light"] .ce-preview-label { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); } /* W2: light 0.3 1.88 -> 0.9 */
 
 .ce-preview-shape-label {
   font-size: var(--hf-f-xs);
@@ -1219,7 +1219,7 @@ onMounted(() => {
   color: rgba(var(--accent-text-rgb), 0.85); /* W2: deep 0.35 1.84 -> 0.85; light override added below */
   font-weight: var(--hf-fw-regular);
 }
-[data-bg="light"] .ce-carriers-count { color: rgba(32, 20, 123, 0.9); } /* W2: light 0.35 2.13 -> 0.9 */
+[data-bg="light"] .ce-carriers-count { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); } /* W2: light 0.35 2.13 -> 0.9 */
 
 
 .ce-carriers-grid {

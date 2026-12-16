@@ -1567,7 +1567,7 @@ const {
 [data-bg="light"] .tag-cloud-hide { --w2-tag-cloud-hide-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .tag-cloud-empty { --w2-tag-cloud-empty-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .climate-empty { --w2-climate-empty-fg: rgba(32, 20, 123, 0.9); }
-[data-bg="light"] .overview-label { color: rgba(62, 52, 40, 0.9); } /* accent α0.35 浅底 2.14→8.66 */
+[data-bg="light"] .overview-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* accent α0.35 浅底 2.14→8.66 */
 
 /* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
 .overview-empty { display: none; }

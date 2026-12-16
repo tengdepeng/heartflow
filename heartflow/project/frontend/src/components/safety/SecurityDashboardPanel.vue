@@ -414,5 +414,5 @@ function fmtTime(iso: string) {
 }
 
 /* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
-[data-bg="light"] .sdp-block-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .sdp-block-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

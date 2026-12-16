@@ -247,5 +247,5 @@ function branchName(id: string): string {
 /* W2 parallel 路由浅底对比度收编（深底 base 逐字节不变）。
    #d9c390 金 → #7a5916；#a6a096 浅灰 → 暖墨。 */
 [data-bg="light"] .ssy-badge { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
-[data-bg="light"] .ssy-empty { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .ssy-empty { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

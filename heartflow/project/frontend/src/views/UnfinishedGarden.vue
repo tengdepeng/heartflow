@@ -772,7 +772,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   color: rgba(255, 120, 90, 0.9) !important;
   font-size: var(--hf-f-xs) !important;
 }
-[data-bg="light"] .cleanup-btn { color: rgba(62, 52, 40, 0.9) !important; }
+[data-bg="light"] .cleanup-btn { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9) !important; }
 .cleanup-btn:hover { background: rgba(255, 120, 90, 0.1) !important; color: #ff785a !important; }
 
 /* ========== 空状态 ========== */

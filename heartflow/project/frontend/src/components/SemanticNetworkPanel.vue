@@ -257,5 +257,5 @@ function save() {
 }
 /* W2 dictionary 路由浅底对比度收编（深底 base 逐字节不变）。
    无类名 p 靠 .snp-empty p 父选择器定位：rgba(62,52,40,.5) 压浅白 2.78 → 深墨 0.9。 */
-[data-bg="light"] .snp-empty p { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .snp-empty p { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

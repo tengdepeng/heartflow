@@ -463,7 +463,7 @@ onMounted(() => {
 [data-bg="light"] .adp-tab,
 [data-bg="light"] .adp-btn,
 [data-bg="light"] .adp-cell span,
-[data-bg="light"] .adp-hint { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .adp-hint { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .adp-tab.active,
 [data-bg="light"] .adp-btn-primary { color: #5c410c; }
 </style>

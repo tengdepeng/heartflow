@@ -348,13 +348,13 @@ function snapGrowth() {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .bap-block-title { --w2-bap-block-title-fg: rgba(32, 20, 123, 0.9); }
-[data-bg="light"] .bap-radar-label { color: rgba(32, 20, 123, 0.9); }
-[data-bg="light"] .bap-radar-val { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-radar-label { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); }
+[data-bg="light"] .bap-radar-val { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); }
 [data-bg="light"] .bap-snap-btn { --w2-bap-snap-btn-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .bap-empty { --w2-bap-empty-fg: rgba(32, 20, 123, 0.9); }
-[data-bg="light"] .bap-pred-label { color: rgba(32, 20, 123, 0.9); }
-[data-bg="light"] .bap-pred-val { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-pred-label { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); }
+[data-bg="light"] .bap-pred-val { color: rgba(var(--hf-ink-azure-32-20-123-rgb), 0.9); }
 [data-bg="light"] .bap-tag { --w2-bap-tag-fg: #7a5916; } /* 内联金 rgb(208,160,90)=1.98 → 深金 5.35 保语义 */
 [data-bg="light"] .bap-ring-inner span,
-[data-bg="light"] .bap-metric span { color: rgba(62, 52, 40, 0.9); } /* α0.85 淡紫 2.6 → 深墨 8.6 */
+[data-bg="light"] .bap-metric span { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* α0.85 淡紫 2.6 → 深墨 8.6 */
 </style>

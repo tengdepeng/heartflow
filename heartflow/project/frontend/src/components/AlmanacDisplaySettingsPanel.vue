@@ -128,7 +128,7 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
 }
 [data-bg="light"] .almanac-display-desc,
 [data-bg="light"] .almanac-display-desc strong,
-[data-bg="light"] .almanac-display-summary { color: rgba(62, 52, 40, 0.9); } /* 浅灰 2.07/灰 3.64→7.96 */
+[data-bg="light"] .almanac-display-summary { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅灰 2.07/灰 3.64→7.96 */
 .almanac-display-toggle {
   display: flex;
   justify-content: space-between;
@@ -165,7 +165,7 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
 }
 .almanac-display-hint strong { color: #d0d0d0; } /* W2: deep 4.32 -> 10.78; light override below wins */
 [data-bg="light"] .almanac-display-hint,
-[data-bg="light"] .almanac-display-hint strong { color: rgba(62, 52, 40, 0.9); } /* 灰 3.64→7.96（含 strong 内嵌） */
+[data-bg="light"] .almanac-display-hint strong { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 灰 3.64→7.96（含 strong 内嵌） */
 /* W2 第46批：.almanac-display-toggle__hint 浅底改用深灰 rgb(90,90,90)（实测 6.00）；
    深底 rgb(165,165,165)（实测 7.32）由基础规则控制 ⇒ 深浅互不影响。 */
 [data-bg="light"] .almanac-display-toggle__hint {

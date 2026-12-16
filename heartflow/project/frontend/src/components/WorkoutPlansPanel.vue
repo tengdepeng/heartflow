@@ -205,10 +205,10 @@ function difficultyLabel(d: string) {
 
 /* W2 movement 浅底对比度：深底 base 原样不动，仅浅底覆写压深
    暖墨低 α(0.4~0.5) → 0.9；金色 #e3c08a → 深金 #7a5916（保色相） */
-[data-bg="light"] .wpp-plan-meta { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .wpp-plan-desc { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .wpp-block-label { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .wpp-hint { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .wpp-plan-meta { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
+[data-bg="light"] .wpp-plan-desc { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
+[data-bg="light"] .wpp-block-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
+[data-bg="light"] .wpp-hint { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .wpp-tag { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .wpp-btn { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 </style>

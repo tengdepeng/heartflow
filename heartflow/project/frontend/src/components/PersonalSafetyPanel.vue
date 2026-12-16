@@ -305,7 +305,7 @@ function fmtTime(ts: number) {
 [data-bg="light"] .ps-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 [data-bg="light"] .ps-panel-title { color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92); }
 /* W2 guard 路由：上批登记的 ps-btn 彩色原色本批实测真失败，深底 base 照旧不动。 */
-[data-bg="light"] .ps-btn { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .ps-btn { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .ps-btn-primary { color: #144a2d; }
 [data-bg="light"] .ps-btn-sos { color: #991515; }
 </style>

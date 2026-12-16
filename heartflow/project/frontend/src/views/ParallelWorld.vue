@@ -1594,6 +1594,6 @@ section {
    --text-dim 在浅底解析为 rgba(232,213,192,.45) ⇒ 1.05~1.09，改暖墨；
    pw-hint 叠加 opacity:.78 属稀释型，浅底给深墨色 + opacity:.8。 */
 [data-bg="light"] .pw-branch-stat-label,
-[data-bg="light"] .pw-overview-label { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .pw-overview-label { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .pw-hint { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); opacity: 0.8; }
 </style>

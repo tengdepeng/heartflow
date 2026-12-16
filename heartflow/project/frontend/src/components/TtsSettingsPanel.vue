@@ -165,9 +165,9 @@ function onCfg(e: Event) {
   color: var(--hf-text-tertiary, #898989); /* W2: fallback #7c7c7c 4.32 on deep -> #898989; light override below */
 }
 [data-bg="light"] .tts-desc,
-[data-bg="light"] .tts-summary { color: rgba(62, 52, 40, 0.9); } /* 浅灰 2.07→7.96 */
-[data-bg="light"] .tts-badge { color: rgba(62, 52, 40, 0.9); } /* 浅蓝徽章 1.36→7.11 */
-[data-bg="light"] .tts-toggle__hint { color: rgba(62, 52, 40, 0.9); } /* 灰 3.64→7.96 */
+[data-bg="light"] .tts-summary { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅灰 2.07→7.96 */
+[data-bg="light"] .tts-badge { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅蓝徽章 1.36→7.11 */
+[data-bg="light"] .tts-toggle__hint { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 灰 3.64→7.96 */
 .tts-toggle input {
   width: 18px;
   height: 18px;

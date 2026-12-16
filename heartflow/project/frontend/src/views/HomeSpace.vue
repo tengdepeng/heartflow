@@ -1378,6 +1378,6 @@ onUnmounted(() => disable3D())
 [data-bg="light"] .view-mode-toggle { color: rgba(240, 235, 228, 0.95); }
 [data-bg="light"] .amb-sig-name { color: #6b5d49; } /* W2: keep original light tone (5.76) */
 [data-bg="light"] .amb-sig-mood,
-[data-bg="light"] .amb-sig-hint { color: rgba(62, 52, 40, 1); opacity: 0.9; }
+[data-bg="light"] .amb-sig-hint { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 1); opacity: 0.9; }
 [data-bg="light"] .mantra-icon { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); opacity: 0.85; }
 </style>

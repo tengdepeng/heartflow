@@ -579,7 +579,7 @@ onMounted(() => {
   to   { opacity: 1; transform: translateY(0); }
 }
 /* W2 E�dingyin-act-summary �� �0.45 �E� � � */
-[data-bg="light"] .dingyin-act-summary { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .dingyin-act-summary { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 [data-bg="light"] .dingyin-back-btn,
 [data-bg="light"] .dfa-knock-time { color: rgba(59, 51, 43, 0.9); }
 </style>

@@ -213,7 +213,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-head { margin-bottom: var(--hf-s-sm); }
 .hrp-title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-base); color: #1a1a2e; }
 .hrp-sub { margin: 0; font-size: var(--hf-f-xs); color: #7a8a9a; }
-[data-bg="light"] .hrp-sub { color: rgba(62, 52, 40, 0.9); } /* 浅底 3.19→8.19 */
+[data-bg="light"] .hrp-sub { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅底 3.19→8.19 */
 .hrp-insights { margin: var(--hf-s-sm) 0; }
 .hrp-insight {
   margin: var(--hf-s-xs) 0; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--w2-hrp-insight-fg, #7a8a9a);
@@ -233,7 +233,7 @@ function formatRange(range: { start: string; end: string }): string {
 }
 .hrp-gen-btn:hover { filter: brightness(1.05); }
 .hrp-empty { padding: var(--hf-s-xl); text-align: center; color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); }
-[data-bg="light"] .hrp-empty { color: rgba(62, 52, 40, 0.9); } /* 浅底 2.71→8.12 */
+[data-bg="light"] .hrp-empty { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 浅底 2.71→8.12 */
 .hrp-empty span { display: block; font-size: var(--hf-f-3xl); margin-bottom: var(--hf-s-xs); }
 .hrp-empty p { margin: 0; line-height: 1.6; }
 .hrp-card {

@@ -269,7 +269,7 @@ onMounted(() => {
 [data-bg="light"] .dwp-history-label,
 [data-bg="light"] .dwp-history-date,
 [data-bg="light"] .dwp-history-type,
-[data-bg="light"] .dwp-history-dot:not(.done) { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .dwp-history-dot:not(.done) { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 /* dwp-pack-type 原为内联 :style color，改传 --dwp-pack-src；深底 fallback 取 typeColor 原值。 */
 [data-bg="light"] .dwp-pack-type { --w2-dwp-pack-type-fg: #1a4fb0; }
 [data-bg="light"] .dwp-theme-desc,
@@ -281,5 +281,5 @@ onMounted(() => {
 [data-bg="light"] .dwp-personal-def,
 [data-bg="light"] .dwp-personal-reason,
 [data-bg="light"] .dwp-empty p,
-[data-bg="light"] .dwp-history-item { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .dwp-history-item { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

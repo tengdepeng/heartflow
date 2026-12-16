@@ -1968,5 +1968,5 @@ onUnmounted(() => {
 /* W2 sanctuary：scope map 把 visit-record-duration 误挂 SanctuaryBridgePanel.vue；
    grep 唯一真源在此文件，模板 text="0秒" 正对失败项。深底 base 不动，
    浅底暖墨 0.45 → 0.9（实测 bg rgb(239,236,235)：2.41 → 7.81） */
-[data-bg="light"] .visit-record-duration { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .visit-record-duration { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>

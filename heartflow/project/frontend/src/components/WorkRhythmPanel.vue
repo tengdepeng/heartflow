@@ -173,8 +173,8 @@ onMounted(() => worklog.load())
 .wrh-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .wrh-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: rgb(var(--hf-ink-warm-232-182-76-rgb)); letter-spacing: 1px; }
 .wrh-sub { font-size: var(--hf-f-xs); color: rgba(232, 182, 76, 0.75); } /* W2: 0.5 deep 3.29 -> 0.75; light override below */
-[data-bg="light"] .wrh-sub { color: rgba(62, 52, 40, 0.9); } /* 金 α0.5 浅底 1.34→8.66 */
-[data-bg="light"] .wrh-empty p { color: rgba(62, 52, 40, 0.9); } /* 金 α0.35 浅底 1.22→8.66 */
+[data-bg="light"] .wrh-sub { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 金 α0.5 浅底 1.34→8.66 */
+[data-bg="light"] .wrh-empty p { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); } /* 金 α0.35 浅底 1.22→8.66 */
 
 .wrh-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(232, 182, 76, 0.75); }
 .wrh-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }

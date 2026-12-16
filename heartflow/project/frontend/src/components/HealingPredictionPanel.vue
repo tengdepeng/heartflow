@@ -203,5 +203,5 @@ function dirLabel(d: string) {
 .hpp-factor-bar { flex: 1; height: 5px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; min-width: 60px; }
 .hpp-factor-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(168 55% 55%), hsl(34 60% 60%)); }
 .hpp-factor-desc { width: 100%; font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); padding-left: 120px; }
-[data-bg="light"] .hpp-empty-text { color: rgba(62, 52, 40, 0.9); }
+[data-bg="light"] .hpp-empty-text { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 </style>
