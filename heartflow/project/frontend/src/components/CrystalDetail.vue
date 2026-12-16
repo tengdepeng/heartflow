@@ -297,7 +297,7 @@ function clearCustom() {
   padding: var(--hf-s-3xl);
   max-height: 86vh;
   overflow-y: auto;
-  backdrop-filter: blur(24px);
+  backdrop-filter: blur(16px);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
 }
 

@@ -75,8 +75,8 @@ function onRemove(layer: FloatingLayerState) {
   max-width: calc(100vw - 32px);
   pointer-events: auto;
   background: rgba(26, 22, 17, 0.72);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid rgba(212, 175, 116, 0.4);
   border-radius: var(--hf-r-lg);
   box-shadow:

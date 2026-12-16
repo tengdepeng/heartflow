@@ -598,7 +598,7 @@ useBodyScrollLock(() => showCreateScene.value)
   display: grid;
   place-items: center;
   background: var(--hf-overlay-black-12);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
 }
 
 .rtp-modal {

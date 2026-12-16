@@ -94,7 +94,7 @@ watch(
   align-items: center;
   justify-content: center;
   background: rgba(6, 10, 18, 0.55);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
 }
 
 .cgm-panel {

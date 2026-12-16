@@ -53,8 +53,8 @@ withDefaults(
     radial-gradient(ellipse 80% 32% at 50% 97%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.26), rgba(var(--hf-ink-gray-255-255-255-rgb), 0) 74%),
     radial-gradient(circle at 74% 66%, rgba(150, 176, 216, 0.15), rgba(150, 176, 216, 0) 58%),
     radial-gradient(circle at 40% 34%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.09), rgba(var(--hf-ink-gray-255-255-255-rgb), 0.025) 56%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.008) 100%);
-  backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
-  -webkit-backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
+  backdrop-filter: blur(2px) saturate(1.5) brightness(1.08);
+  -webkit-backdrop-filter: blur(2px) saturate(1.5) brightness(1.08);
   box-shadow:
     inset 0 1px 1.5px rgba(255, 255, 255, 0.78),
     inset 2px 3px 7px rgba(255, 255, 255, 0.28),

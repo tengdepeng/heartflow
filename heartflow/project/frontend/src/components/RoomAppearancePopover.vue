@@ -275,8 +275,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   background:
     linear-gradient(180deg, var(--hf-overlay-white-4), var(--hf-overlay-white-1)),
     rgba(18, 16, 22, 0.72);
-  backdrop-filter: blur(22px) saturate(1.3);
-  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.18);
   border-radius: var(--hf-r-lg);
   box-shadow:

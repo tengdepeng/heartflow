@@ -411,7 +411,7 @@ watch(() => route.query.desk, (id) => {
 /* ---- 打开的空间 ---- */
 .ds-mask {
   position: fixed; inset: 0; z-index: calc(var(--hf-z-panel) + 20); display: grid; place-items: center;
-  background: rgba(8, 10, 18, .55); backdrop-filter: blur(3px);
+  background: rgba(8, 10, 18, .55); backdrop-filter: blur(2px);
 }
 .ds-panel {
   width: min(560px, 92vw); max-height: 82vh; overflow-y: auto;

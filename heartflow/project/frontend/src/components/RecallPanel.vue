@@ -228,8 +228,8 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: linear-gradient(178deg, var(--hf-overlay-white-3), rgba(var(--hf-white-rgb), 0.015));
-  backdrop-filter: blur(3px) saturate(1.4);
-  -webkit-backdrop-filter: blur(3px) saturate(1.4);
+  backdrop-filter: blur(2px) saturate(1.4);
+  -webkit-backdrop-filter: blur(2px) saturate(1.4);
 }
 
 .rcl-card--roam {

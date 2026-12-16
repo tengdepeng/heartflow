@@ -477,7 +477,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 
 .ln-mask {
   position: fixed; inset: 0; z-index: calc(var(--hf-z-panel) + 100); display: grid; place-items: center;
-  background: rgba(var(--bg-deepest-rgb), 0.55); backdrop-filter: blur(3px);
+  background: rgba(var(--bg-deepest-rgb), 0.55); backdrop-filter: blur(2px);
 }
 .ln-modal {
   width: min(440px, 92vw); border-radius: var(--hf-r-lg); padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
