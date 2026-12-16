@@ -28,6 +28,7 @@
     "check:motivation-copy": "node scripts/gates/check-motivation-copy.mjs",
     "check:motivation-whitelist": "node scripts/gates/check-motivation-whitelist.mjs",
     "check:search": "node scripts/gates/check-search-regression.mjs",
+    "check:decor-budget": "node scripts/gates/check-decor-budget.mjs",
     "check:search:wire": "node scripts/gates/check-search-regression.mjs --wire",
     "check:search:ui": "node scripts/audit/check-astrolabe-ui.mjs",
     "check:page-data": "node scripts/audit/check-page-data.mjs",
@@ -36,7 +37,7 @@
     "check:perf-flash": "node scripts/audit/check-perf-flash.mjs",
     "check:tile-lite": "node scripts/audit/check-tile-lite.mjs",
     "check:apk-assets": "python scripts/android/check-apk-assets.py",
-    "guard": "npm run typecheck && eslint . --quiet && node scripts/gates/check-circular-deps.mjs && node scripts/gates/check-room-wiring.mjs && node scripts/gates/check-kv-registry.mjs && node scripts/gates/check-truth-source.mjs && node scripts/gates/check-no-bare-utcdates.mjs && node scripts/gates/check-constitution-targets.mjs && node scripts/gates/check-doc-sql-executable.mjs && node scripts/gates/check-motivation-query.mjs && node scripts/gates/check-motivation-copy.mjs && node scripts/gates/check-motivation-whitelist.mjs && node audit/model_check.mjs && vitest run --no-file-parallelism && node --max-old-space-size=6144 node_modules/vite/bin/vite.js build --outDir node_modules/.hf-guard-dist",
+    "guard": "npm run typecheck && eslint . --quiet && node scripts/gates/check-circular-deps.mjs && node scripts/gates/check-room-wiring.mjs && node scripts/gates/check-kv-registry.mjs && node scripts/gates/check-truth-source.mjs && node scripts/gates/check-no-bare-utcdates.mjs && node scripts/gates/check-constitution-targets.mjs && node scripts/gates/check-doc-sql-executable.mjs && node scripts/gates/check-motivation-query.mjs && node scripts/gates/check-motivation-copy.mjs && node scripts/gates/check-motivation-whitelist.mjs && node scripts/gates/check-decor-budget.mjs && node audit/model_check.mjs && vitest run --no-file-parallelism && node --max-old-space-size=6144 node_modules/vite/bin/vite.js build --outDir node_modules/.hf-guard-dist",
     "tauri": "cd ../ && tauri",
     "tauri:dev": "node ../scripts/tauri-dev.mjs",
     "tauri:build": "cd ../ && tauri build"
