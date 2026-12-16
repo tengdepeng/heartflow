@@ -22,20 +22,20 @@
           <router-link
             v-if="nav.previousOnMainPath.value"
             :to="`/${nav.previousOnMainPath.value.id}`"
-            class="hf-btn"
+            class="adj-btn adj-btn--prev"
             :title="`回到 ${nav.previousOnMainPath.value.name}`"
           >‹ {{ nav.previousOnMainPath.value.name }}</router-link>
           <router-link
             v-for="room in nav.adjacentRooms.value"
             :key="room.id"
             :to="`/${room.id}`"
-            class="hf-btn"
+            class="adj-btn adj-btn--adj"
             :title="room.description"
           >{{ room.icon }}</router-link>
           <router-link
             v-if="nav.nextOnMainPath.value"
             :to="`/${nav.nextOnMainPath.value.id}`"
-            class="hf-btn"
+            class="adj-btn adj-btn--next"
             :title="`前往 ${nav.nextOnMainPath.value.name}`"
           >{{ nav.nextOnMainPath.value.name }} ›</router-link>
           <!-- 模板推荐邻接房：room-template.adjacentHints，去重后追加 -->
@@ -43,11 +43,11 @@
             v-for="room in effAdjacentHints"
             :key="'hint-' + room.id"
             :to="`/${room.id}`"
-            class="hf-btn"
+            class="adj-btn adj-btn--hint"
             :title="`模板推荐：前往 ${room.name}`"
           >{{ room.icon }}</router-link>
           <button
-            class="hf-btn"
+            class="adj-btn adj-btn--focus"
             title="进入专注模式"
             aria-label="进入专注模式"
             @click="toggleFocus"
@@ -207,8 +207,8 @@
         v-if="showEmptyState"
         class="empty-state-card"
       >
-        <div class="hf-panel-head es-head">
-          <div class="hf-panel-title es-title">🌟 欢迎来到 {{ getRoomTemplate(nav.currentRoomId.value)?.displayName ?? '这个房间' }}</div>
+        <div class="es-head">
+          <div class="es-title">🌟 欢迎来到 {{ getRoomTemplate(nav.currentRoomId.value)?.displayName ?? '这个房间' }}</div>
           <button
             type="button"
             class="es-close"
@@ -984,7 +984,7 @@ html:not([data-bg="light"]) .quickstart-card {
 }
 
 .path-emoji {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
 }
 
@@ -1012,7 +1012,7 @@ html:not([data-bg="light"]) .quickstart-card {
 .rv-tab {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.5px;
   border: none;
   background: transparent;
@@ -1053,7 +1053,7 @@ html:not([data-bg="light"]) .quickstart-card {
 }
 
 .rv-icon {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
 }
 

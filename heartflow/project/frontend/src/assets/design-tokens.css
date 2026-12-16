@@ -344,7 +344,9 @@
      全档统一乘 --hf-font-scale（无单位，默认 1）：默认态计算值与原字面量
      逐字相等；「设置 · 字体库」把倍率写入 :root 即全局放大/缩小文字阶梯。 */
   --hf-font-scale: 1;
-  --hf-f-micro: calc(8px * var(--hf-font-scale, 1));
+  /* 可读性下限 11px：微标档不再是 8px（8–10px 中文在 1080p 下糊成灰点）。
+     xs=12 保持常规小字档，micro 只做图注/轴标等次要信息，仍可经缩放倍率放大。 */
+  --hf-f-micro: calc(11px * var(--hf-font-scale, 1));
   --hf-f-xs: calc(12px * var(--hf-font-scale, 1));
   --hf-f-sm: calc(13px * var(--hf-font-scale, 1));
   --hf-f-base: calc(14px * var(--hf-font-scale, 1));
@@ -631,7 +633,7 @@
   --card: var(--bg-elevated);
   --background: var(--bg-secondary);
   --status-danger: var(--danger);
-  --font-serif: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
 }
 
 /* ---- 中式氛围 · 调色板（超级自定义 · 多配色可切换 · 持久化）----

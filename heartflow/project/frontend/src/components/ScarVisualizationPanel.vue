@@ -1,8 +1,8 @@
 <template>
   <section class="svp" aria-label="伤痕可视化">
-    <div class="hf-panel-head svp-head">
-      <span class="hf-panel-title svp-title">🗺️ 伤痕可视化</span>
-      <span class="hf-panel-sub svp-sub">身体分布 · 愈合时间线 · 成长曲线 · 严重度雷达</span>
+    <div class="svp-head">
+      <span class="svp-title">🗺️ 伤痕可视化</span>
+      <span class="svp-sub">身体分布 · 愈合时间线 · 成长曲线 · 严重度雷达</span>
     </div>
 
     <div v-if="marks.length === 0" class="svp-empty">
@@ -249,7 +249,7 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-body-svg { width: 180px; height: 180px; flex: 0 0 180px; }
 .svp-body-silhouette { fill: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.05); stroke: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25); stroke-width: 0.6; }
 .svp-body-node { cursor: pointer; }
-.svp-body-text { font-size: 3.4px; }
+.svp-body-text { font-size: 11px; }
 .svp-body-side { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 150px; }
 .svp-body-row { display: grid; grid-template-columns: 22px 1fr 34px 34px; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); cursor: pointer; }
 .svp-body-row:hover, .svp-body-row--sel { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08); }

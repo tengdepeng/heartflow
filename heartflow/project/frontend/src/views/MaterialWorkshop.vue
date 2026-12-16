@@ -185,7 +185,7 @@
             <label class="form-label">模式</label>
             <div class="mode-toggle">
               <button
-                class="hf-btn"
+                class="mode-btn"
                 :class="{ active: createForm.mode === 'dark' }"
                 @click="createForm.mode = 'dark'"
               >
@@ -195,7 +195,7 @@
                 暗色
               </button>
               <button
-                class="hf-btn"
+                class="mode-btn"
                 :class="{ active: createForm.mode === 'light' }"
                 @click="createForm.mode = 'light'"
               >
@@ -214,7 +214,7 @@
           <span class="preview-mode">{{ createForm.mode === 'dark' ? '暗色' : '亮色' }}</span>
         </div>
         <button
-          class="hf-btn hf-btn--primary"
+          class="mw-btn mw-btn--primary"
           type="button"
           :disabled="!createForm.name.trim() || !createForm.color"
           @click="handleCreatePack"
@@ -419,7 +419,7 @@
         </div>
         <div class="palette-actions">
           <button
-            class="hf-btn"
+            class="mw-btn"
             type="button"
             @click="handleResetPalette"
           >
@@ -430,7 +430,7 @@
             重置为默认
           </button>
           <button
-            class="hf-btn hf-btn--primary"
+            class="mw-btn mw-btn--primary"
             type="button"
             :disabled="!hasPaletteChanges"
             @click="handleApplyPalette"
@@ -580,7 +580,7 @@
           placeholder="搜索模板..."
         />
         <button
-          class="hf-btn hf-btn--primary"
+          class="mw-btn mw-btn--primary"
           type="button"
           @click="doAbsorbAllHandwritten"
         >
@@ -648,7 +648,7 @@
               <div class="tpl-detail-actions">
                 <button
                   v-if="!mwTpl.isAbsorbed(mwTpl.selectedTemplate.value.roomId)"
-                  class="hf-btn hf-btn--primary"
+                  class="mw-btn mw-btn--primary"
                   type="button"
                   @click="doAbsorbOne(mwTpl.selectedTemplate.value.roomId)"
                 >
@@ -659,7 +659,7 @@
                 </button>
                 <button
                   v-else
-                  class="hf-btn"
+                  class="mw-btn"
                   type="button"
                   disabled
                 >
@@ -669,7 +669,7 @@
                   已吸取
                 </button>
                 <button
-                  class="hf-btn"
+                  class="mw-btn"
                   type="button"
                   @click="mwTpl.selectRoom(null)"
                 >
@@ -759,7 +759,7 @@
 
       <div class="import-export-row">
         <button
-          class="hf-btn"
+          class="mw-btn"
           type="button"
           @click="handleExportPack"
         >
@@ -768,7 +768,7 @@
           </svg>
           导出当前包
         </button>
-        <label class="hf-btn">
+        <label class="mw-btn mw-btn--file">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
           </svg>
@@ -2112,7 +2112,7 @@ function doAbsorbAllHandwritten() {
 }
 
 .tpl-tag {
-  font-size: 10px;
+  font-size: 11px;
   padding: 1px 6px;
   border-radius: 8px;
   background: rgba(184, 160, 128, 0.15);
@@ -2156,7 +2156,7 @@ function doAbsorbAllHandwritten() {
 .tpl-card-meta {
   display: flex;
   gap: 8px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--mw-muted, #888);
 }
 

@@ -154,7 +154,7 @@ describe('font-library · 字号缩放 ui:font-scale', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/assets/design-tokens.css'), 'utf8')
     expect(css).toContain('syntax: \'<number>\';')
     const ladder: Array<[string, number]> = [
-      ['micro', 8], ['xs', 12], ['sm', 13], ['base', 14], ['md', 16], ['lg', 18],
+      ['micro', 11], ['xs', 12], ['sm', 13], ['base', 14], ['md', 16], ['lg', 18],
       ['xl', 20], ['2xl', 24], ['3xl', 28], ['4xl', 32], ['5xl', 36], ['6xl', 40], ['7xl', 48],
     ]
     for (const [name, px] of ladder) {

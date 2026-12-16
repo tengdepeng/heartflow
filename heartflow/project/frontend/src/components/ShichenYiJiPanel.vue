@@ -75,9 +75,9 @@ function sameLocalDay(a: Date, b: Date): boolean {
 
 <template>
   <section class="sx" data-test="shichen-panel">
-    <header class="hf-panel-head sx-head">
-      <h5 class="hf-panel-title sx-title">时辰宜忌</h5>
-      <p class="hf-panel-sub sx-sub">
+    <header class="sx-head">
+      <h5 class="sx-title">时辰宜忌</h5>
+      <p class="sx-sub">
         十二时辰值神 · 黄道 {{ luckyCount }} / 黑道 {{ list.length - luckyCount }} ·
         时柱用五鼠遁推得
       </p>
@@ -274,7 +274,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   white-space: nowrap;
   padding: 0 5px;
   border-radius: var(--hf-r-pill);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 16px;
 }
 .sx-track.is-lucky { color: var(--text-primary); background: rgba(var(--sr-gold-rgb), 0.28); }
@@ -288,7 +288,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
 
 .sx-note {
   margin: var(--hf-s-sm) 0 0;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.7;
   color: var(--sx-dim);
   opacity: 0.8;

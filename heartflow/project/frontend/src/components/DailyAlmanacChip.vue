@@ -121,7 +121,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
   gap: 6px;
 }
 .dl-mansion-label {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--dl-dim);
 }
 .dl-mansion-val {
@@ -135,7 +135,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
   border: 1px solid var(--dl-line);
   background: transparent;
   color: var(--dl-dim);
-  font-size: 10px;
+  font-size: 11px;
   font-family: inherit;
   cursor: pointer;
 }
@@ -155,7 +155,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
   font-size: var(--hf-f-xs, 11px);
 }
 .dl-dual-tag {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--dl-dim);
   border: 1px solid rgba(var(--hf-ink-warm-232-224-216-rgb), 0.16);
   border-radius: var(--hf-r-hair);
@@ -165,7 +165,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
 .dl-dual-val { color: var(--dl-ink); }
 .dl-dual-note {
   margin: 2px 0 0;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
   color: var(--dl-dim);
   opacity: 0.85;

@@ -70,9 +70,10 @@ describe('设计令牌 · 刻度定义', () => {
     expect(r).toContain(999) // 药丸
   })
 
-  it('字号含微标档 8px（图表轴标签，归 12px 会撑破布局）', () => {
+  it('字号含微标档 11px（可读性下限，不再下探 8px）', () => {
     const f = TOKEN_DEFS.filter((d) => d.group === 'font').map((d) => d.default)
-    expect(f).toContain(8)
+    expect(f).toContain(11)
+    expect(f).not.toContain(8)
   })
 
   it('控件含小控件档 26px（图标钮/chip，归 40px 会撑破紧凑排布）', () => {
@@ -170,7 +171,8 @@ describe('设计令牌 · 离群值映射', () => {
   it('离群值就近归位到最近刻度', () => {
     // 9 距 8 与 10 均为 1，取刻度表中先出现者（8）
     expect(mapOffScaleToToken('radius', 9)?.varName).toBe('--hf-r-sm')
-    expect(mapOffScaleToToken('fontsize', 11)?.varName).toBe('--hf-f-xs')
+    // 15 距 14 与 16 均为 1，取刻度表中先出现者（14）
+    expect(mapOffScaleToToken('fontsize', 15)?.varName).toBe('--hf-f-base')
     // 14 距 12 与 16 均为 2，取刻度表中先出现者（12）
     expect(mapOffScaleToToken('spacing', 14)?.varName).toBe('--hf-s-md')
   })
@@ -181,19 +183,19 @@ describe('设计令牌 · 离群值映射', () => {
   })
 
   it('语义档在刻度上、不会被强行归位（映射时原样指向自身）', () => {
-    // 20/32/999/8 都已列入刻度 ⇒ isOnScale 为真、mapOffScaleToToken 返回 null（不重映射）
+    // 20/32/999/11 都已列入刻度 ⇒ isOnScale 为真、mapOffScaleToToken 返回 null（不重映射）
     expect(isOnScale('radius', 20)).toBe(true)
     expect(isOnScale('radius', 32)).toBe(true)
     expect(isOnScale('radius', 999)).toBe(true)
-    expect(isOnScale('fontsize', 8)).toBe(true)
+    expect(isOnScale('fontsize', 11)).toBe(true)
     expect(mapOffScaleToToken('radius', 20)).toBeNull()
     expect(mapOffScaleToToken('radius', 999)).toBeNull()
-    expect(mapOffScaleToToken('fontsize', 8)).toBeNull()
+    expect(mapOffScaleToToken('fontsize', 11)).toBeNull()
     // 而它们各自的令牌名确实是语义档
     expect(nearestTokenVar('radius', 20).varName).toBe('--hf-r-badge')
     expect(nearestTokenVar('radius', 32).varName).toBe('--hf-r-device')
     expect(nearestTokenVar('radius', 999).varName).toBe('--hf-r-pill')
-    expect(nearestTokenVar('fontsize', 8).varName).toBe('--hf-f-micro')
+    expect(nearestTokenVar('fontsize', 11).varName).toBe('--hf-f-micro')
   })
 
   it('最近刻度可求', () => {

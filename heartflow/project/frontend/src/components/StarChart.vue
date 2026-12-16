@@ -150,9 +150,9 @@ const enclosures = THREE_ENCLOSURES
 
 <template>
   <section class="sc" data-test="star-chart">
-    <header class="hf-panel-head sc-head">
-      <h4 class="hf-panel-title sc-title">星盘 · 二十八宿天区</h4>
-      <p class="hf-panel-sub sc-sub">
+    <header class="sc-head">
+      <h4 class="sc-title">星盘 · 二十八宿天区</h4>
+      <p class="sc-sub">
         本地静态星官数据（{{ showIndividualStars ? `逐星 ${totalIndividual} 颗` : `${XINGGUAN.length} 条星官，含三垣 ${enclosures.join(' / ')}` }}）· 拖动旋转
       </p>
     </header>
@@ -537,7 +537,7 @@ const enclosures = THREE_ENCLOSURES
 }
 .sc-asteroid-label {
   fill: rgba(200, 240, 210, 0.95);
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 500;
   paint-order: stroke;
   stroke: rgba(8, 12, 20, 0.85);

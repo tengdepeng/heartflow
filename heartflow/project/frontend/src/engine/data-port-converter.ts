@@ -544,7 +544,7 @@ export const htmlConverter: DataConverter = {
       '  .bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin-bottom: 24px; }\n' +
       '  .bar { flex: 1; min-width: 12px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #a07c8c, #4a3fa0); position: relative; transition: opacity 0.3s; }\n' +
       '  .bar:hover { opacity: 0.8; }\n' +
-      '  .bar-label { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #666; white-space: nowrap; }\n' +
+      '  .bar-label { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #666; white-space: nowrap; }\n' +
       '  .emotion-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }\n' +
       '  .emotion-tag { padding: 6px 14px; border-radius: 20px; font-size: 13px; }\n' +
       '  .session-list { max-height: 300px; overflow-y: auto; }\n' +

@@ -74,11 +74,10 @@ export const TOKEN_DEFS: TokenDef[] = [
   { group: 'space', key: '5xl', varName: '--hf-s-5xl', label: '间距 · 5xl', default: 48 },
   { group: 'space', key: '6xl', varName: '--hf-s-6xl', label: '间距 · 6xl', default: 64 },
 
-  // ---- 字号 12 / 13 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 36 / 40 / 48 ----
-  // 微标档（6/7/8px）用于图表轴标签、微标注：这类元素嵌在密集布局里
-  // （如 .cal-day-header / .trend-label），直接放大到 12px 会撑破布局，
-  // 故单列一档保留现值，同时仍纳入令牌体系（用户可在模块统一调整）。
-  { group: 'font', key: 'micro', varName: '--hf-f-micro', label: '字号 · 微标', default: 8 },
+  // ---- 字号 11 / 12 / 13 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 36 / 40 / 48 ----
+  // 微标档：图注/图表轴标签等次要信息。原为 8px，中文在 1080p 屏上几乎不可读，
+  // 2026-12 审美审查定为「可读性下限 11px」；xs=12 作为常规小字档保留层级。
+  { group: 'font', key: 'micro', varName: '--hf-f-micro', label: '字号 · 微标', default: 11 },
   { group: 'font', key: 'xs', varName: '--hf-f-xs', label: '字号 · 极小', default: 12 },
   { group: 'font', key: 'sm', varName: '--hf-f-sm', label: '字号 · 小', default: 13 },
   { group: 'font', key: 'base', varName: '--hf-f-base', label: '字号 · 基准', default: 14 },

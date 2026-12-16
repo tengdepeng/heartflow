@@ -1,8 +1,8 @@
 <template>
   <section class="acld-panel" aria-label="月相历 · 逐月观星">
-    <header class="hf-panel-head acld-head">
-      <span class="hf-panel-title acld-title">☾ 月相历 · 逐月观星</span>
-      <span class="hf-panel-sub acld-sub">逐日月相 · 流星雨峰值，均本地计算</span>
+    <header class="acld-head">
+      <span class="acld-title">☾ 月相历 · 逐月观星</span>
+      <span class="acld-sub">逐日月相 · 流星雨峰值，均本地计算</span>
     </header>
 
     <!-- 月份切换 -->
@@ -228,7 +228,7 @@ function gotoToday() {
   opacity: 0.45;
 }
 .acld-week-luminary { font-weight: 600; font-size: var(--hf-f-xs); line-height: 1.25; }
-.acld-week-weekday { font-style: normal; font-size: 9px; line-height: 1.2; opacity: 0.72; white-space: nowrap; }
+.acld-week-weekday { font-style: normal; font-size: 11px; line-height: 1.2; opacity: 0.72; white-space: nowrap; }
 
 .acld-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--hf-s-xs); }
 .acld-day {

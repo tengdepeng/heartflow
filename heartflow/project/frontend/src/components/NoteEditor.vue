@@ -11,7 +11,7 @@
               placeholder="笔记标题…"
               autofocus
             />
-            <button class="hf-btn" @click="cancel" aria-label="关闭笔记编辑器">✕</button>
+            <button class="close-btn" @click="cancel" aria-label="关闭笔记编辑器">✕</button>
           </div>
 
           <!-- 标签 -->
@@ -44,12 +44,12 @@
               :title="form.isAtomic ? '已是原子笔记：每篇只装一个想法，便于整体复用' : '标记为原子笔记'"
             >⚛ 原子笔记</button>
             <button
-              class="hf-btn"
+              class="tool-btn"
               @click="insertBlockAnchor"
               title="在光标所在行尾插入块锚点，便于被 [[笔记#锚点]] 引用"
             >🔗 插入块锚点</button>
             <button
-              class="hf-btn"
+              class="tool-btn"
               @click="openLinkPicker"
               title="插入 [[笔记]] 双链：选择目标笔记后于光标处插入引用"
             >📎 插入双链</button>
@@ -137,8 +137,8 @@
             <!-- G3 文档大纲侧栏（可收起） -->
             <Transition name="outline">
               <aside v-if="outlineOn" class="outline-sidebar" aria-label="文档大纲">
-                <div class="hf-panel-head outline-head">
-                  <span class="hf-panel-title outline-title">大纲</span>
+                <div class="outline-head">
+                  <span class="outline-title">大纲</span>
                   <button class="outline-close" @click="outlineOn = false" aria-label="关闭大纲">✕</button>
                 </div>
                 <div class="outline-list" v-if="visibleOutline.length">
@@ -168,8 +168,8 @@
             <!-- G10 角色/场景卡侧栏（可收起） -->
             <Transition name="outline">
               <aside v-if="characterCardsOn" class="outline-sidebar character-cards-sidebar" aria-label="角色/场景卡">
-                <div class="hf-panel-head outline-head">
-                  <span class="hf-panel-title outline-title">角色/场景卡</span>
+                <div class="outline-head">
+                  <span class="outline-title">角色/场景卡</span>
                   <button class="outline-close" @click="characterCardsOn = false" aria-label="关闭角色卡">✕</button>
                 </div>
                 <div class="cc-body">
@@ -216,7 +216,7 @@
           <Transition name="modal">
             <div v-if="showLinkPicker" class="link-picker-overlay" @click.self="closeLinkPicker">
               <div class="link-picker" role="dialog" aria-modal="true" aria-label="插入双链 · 选择目标笔记">
-                <div class="hf-panel-head lp-head">
+                <div class="lp-head">
                   <span>插入双链 · 选择目标笔记</span>
                   <button class="lp-close" @click="closeLinkPicker" aria-label="关闭">✕</button>
                 </div>
@@ -234,7 +234,7 @@
                     class="lp-item"
                     @click="insertLink(n.id)"
                   >
-                    <span class="hf-panel-title lp-title">{{ n.title || '未命名笔记' }}</span>
+                    <span class="lp-title">{{ n.title || '未命名笔记' }}</span>
                     <span class="lp-id">{{ n.id }}</span>
                   </li>
                   <li v-if="!linkCandidates.length" class="lp-empty">没有匹配的笔记</li>
@@ -1146,7 +1146,7 @@ function chipStyle(tag: string) {
   background: transparent;
   color: rgba(var(--hf-ink-white-rgb), 0.5);
   cursor: pointer;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
   padding: 0;
   transition: transform var(--hf-motion-sm);

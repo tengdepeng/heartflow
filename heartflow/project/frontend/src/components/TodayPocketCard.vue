@@ -401,7 +401,7 @@ function pick(key: PocketTab) { emit('update:tab', key) }
 }
 .pocket-card__body :deep(.tdb-dial svg) { width: min(44px, 100%); height: auto; }
 .pocket-card__body :deep(.tdb-num) { font-size: 13px; fill: #3d2b18; }
-.pocket-card__body :deep(.tdb-dial-label) { font-size: 8px; fill: #6b5638; }
+.pocket-card__body :deep(.tdb-dial-label) { font-size: 11px; fill: #6b5638; }
 .pocket-card__body :deep(.tdb-dial-state) { display: none; }
 .pocket-card__body :deep(.tdb-actions) {
   display: grid;

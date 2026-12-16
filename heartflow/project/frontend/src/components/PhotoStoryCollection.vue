@@ -1,8 +1,8 @@
 <template>
   <section v-if="entries && entries.length" class="psc" aria-label="照片智能叙事合集">
-    <header class="hf-panel-head psc-head">
-      <span class="hf-panel-title psc-title">叙事合集</span>
-      <span class="hf-panel-sub psc-sub">从已有照片汇成可回看的片段 · 点开即放映</span>
+    <header class="psc-head">
+      <span class="psc-title">叙事合集</span>
+      <span class="psc-sub">从已有照片汇成可回看的片段 · 点开即放映</span>
     </header>
 
     <p v-if="!cards.length" class="psc-empty" data-test="psc-empty">
@@ -213,7 +213,7 @@ const disabledLabels = computed(() => {
   border-radius: 999px;
   background: rgba(8, 12, 20, .66);
   color: var(--psc-accent);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .06em;
 }
 
@@ -245,7 +245,7 @@ const disabledLabels = computed(() => {
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--hf-text-dim, #9aa7ba);
 }
 
@@ -262,7 +262,7 @@ const disabledLabels = computed(() => {
 
 .psc-hint {
   margin: 8px 0 0;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--hf-text-dim, #9aa7ba);
   opacity: .72;
 }

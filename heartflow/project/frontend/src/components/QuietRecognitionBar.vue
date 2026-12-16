@@ -1,7 +1,7 @@
 <template>
   <section class="qrb" data-test="quiet-recognition-bar" aria-label="今日被看见">
-    <header class="hf-panel-head qrb-head">
-      <span class="hf-panel-title qrb-title">今日被看见</span>
+    <header class="qrb-head">
+      <span class="qrb-title">今日被看见</span>
       <span v-if="data.todayCount" class="qrb-today" data-test="qrb-today">今天 +{{ data.todayCount }}</span>
       <span class="qrb-stance">{{ data.stance }}</span>
     </header>
@@ -87,11 +87,11 @@ const data = computed(() => {
   border-radius: 999px;
   background: color-mix(in srgb, var(--qrb-accent) 14%, transparent);
   color: var(--qrb-accent);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .qrb-stance {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--hf-text-dim, #9aa7ba);
   opacity: .8;
 }
@@ -116,7 +116,7 @@ const data = computed(() => {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.qrb-m-when { flex: 0 0 auto; color: var(--hf-text-dim, #9aa7ba); font-size: 10px; }
+.qrb-m-when { flex: 0 0 auto; color: var(--hf-text-dim, #9aa7ba); font-size: 11px; }
 
 .qrb-empty, .qrb-harvest, .qrb-reward {
   margin: 6px 0 0;

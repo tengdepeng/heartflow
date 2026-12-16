@@ -57,11 +57,11 @@ const tradStyle = computed(() =>
     :style="tradStyle"
   >
     <!-- 顶部：年月切换 + 显示开关 -->
-    <header class="hf-panel-head ac-head">
+    <header class="ac-head">
       <div class="ac-nav">
         <button class="ac-nav-btn" type="button" aria-label="上一年" data-test="ac-prev-year" @click="prevYear">«</button>
         <button class="ac-nav-btn" type="button" aria-label="上一月" @click="prev">‹</button>
-        <span class="hf-panel-title ac-title" data-test="ac-title">{{ year }} 年 {{ month }} 月</span>
+        <span class="ac-title" data-test="ac-title">{{ year }} 年 {{ month }} 月</span>
         <button class="ac-nav-btn" type="button" aria-label="下一月" @click="next">›</button>
         <button class="ac-nav-btn" type="button" aria-label="下一年" data-test="ac-next-year" @click="nextYear">»</button>
         <select
@@ -535,7 +535,7 @@ const tradStyle = computed(() =>
    「（星期三）」在 10px 下正好 50px（零余量），9px 为 45px 留 5px 余量。 */
 .ac-week-weekday {
   font-style: normal;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.2;
   opacity: 0.72;
   white-space: nowrap;
@@ -582,7 +582,7 @@ const tradStyle = computed(() =>
   position: absolute;
   top: 2px;
   left: 3px;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1;
   color: var(--sr-gold, var(--accent));
   white-space: nowrap;
@@ -594,7 +594,7 @@ const tradStyle = computed(() =>
   position: absolute;
   top: 1px;
   right: 2px;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
   opacity: 0.7;
   pointer-events: none;
@@ -606,7 +606,7 @@ const tradStyle = computed(() =>
   margin-left: 4px;
 }
 .ac-d-alt {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ac-dim);
   margin-left: 6px;
   opacity: 0.8;
@@ -632,7 +632,7 @@ const tradStyle = computed(() =>
   font-size: 12px;
 }
 .ac-d-dual-tag {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ac-dim);
   border: 1px solid rgba(var(--ac-ink-rgb), 0.16);
   border-radius: var(--hf-r-hair);
@@ -648,7 +648,7 @@ const tradStyle = computed(() =>
 }
 .ac-d-dual-note {
   margin: 4px 0 0;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
   color: var(--ac-dim);
   opacity: 0.85;
@@ -664,7 +664,7 @@ const tradStyle = computed(() =>
   position: absolute;
   bottom: 1px;
   left: 3px;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1;
   color: rgba(var(--ac-ink-rgb), 0.55);
   white-space: nowrap;
@@ -692,7 +692,7 @@ const tradStyle = computed(() =>
 }
 .ac-d-fes-name.is-major { color: var(--ac-gold, var(--accent)); }
 .ac-d-fes-meta {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ac-dim, rgba(var(--ac-ink-rgb), 0.6));
 }
 .ac-d-fes-desc {
@@ -719,7 +719,7 @@ const tradStyle = computed(() =>
 .ac-d-ss-group:last-child { margin-bottom: 0; }
 .ac-d-ss-label {
   margin: 0 0 4px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ac-dim);
 }
 .ac-d-ss-tags {
@@ -738,11 +738,11 @@ const tradStyle = computed(() =>
 }
 
 .ac-cell-day { font-size: var(--hf-f-base); font-weight: 500; line-height: 1.2; white-space: nowrap; }
-.ac-cell-lunar { font-size: 10px; color: var(--ac-dim); line-height: 1.2; white-space: nowrap; }
-.ac-cell-gz { font-size: 10px; color: rgba(var(--ac-ink-rgb), 0.65); line-height: 1.2; white-space: nowrap; }
+.ac-cell-lunar { font-size: 11px; color: var(--ac-dim); line-height: 1.2; white-space: nowrap; }
+.ac-cell-gz { font-size: 11px; color: rgba(var(--ac-ink-rgb), 0.65); line-height: 1.2; white-space: nowrap; }
 /* 值宿（二十八宿值日）：月格速览行，9px 小字与干支同列；点击前即可见，完整双体系在详情。
    窄屏（<719px）干支已隐，此处随同为第 3 行，不影响底部节日角标预留位（12px）⇒ 零重叠。 */
-.ac-cell-mansion { font-size: 9px; color: rgba(var(--ac-ink-rgb), 0.65); line-height: 1.2; white-space: nowrap; }
+.ac-cell-mansion { font-size: 11px; color: rgba(var(--ac-ink-rgb), 0.65); line-height: 1.2; white-space: nowrap; }
 /* 黄道标记：仅一枚淡点，不写吉凶字样。
    淡点显隐另受弹性条款 almanac:neutral 门控（默认关闭→保留淡点，与改造前一致零变化；
    用户在宪法面板开启→隐去淡点，只呈现不评判）。 */
@@ -819,7 +819,7 @@ const tradStyle = computed(() =>
 
 .ac-d-note {
   margin: 0;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.7;
   color: rgba(var(--ac-ink-rgb), 0.6); /* W2: 0.4 deep 3.13 -> 0.6; light override below unchanged */
 }
