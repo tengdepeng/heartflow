@@ -1,12 +1,12 @@
 <template>
   <section class="tdp-panel" aria-label="任务拆解">
     <!-- 面板头 -->
-    <div class="tdp-head">
+    <div class="hf-panel-head tdp-head">
       <div class="tdp-head-left">
-        <span class="tdp-title">🧩 任务拆解</span>
-        <span class="tdp-sub">{{ plans.length }} 份计划</span>
+        <span class="hf-panel-title tdp-title">🧩 任务拆解</span>
+        <span class="hf-panel-sub tdp-sub">{{ plans.length }} 份计划</span>
       </div>
-      <span class="tdp-badge">本地启发式</span>
+      <span class="hf-panel-status tdp-badge">本地启发式</span>
     </div>
 
     <!-- 拆解输入 -->
@@ -21,7 +21,7 @@
           class="tdp-input"
           @keyup.enter="handleDecompose"
         />
-        <button class="tdp-btn tdp-btn--primary" :disabled="!canDecompose" @click="handleDecompose">
+        <button class="hf-btn hf-btn--primary" :disabled="!canDecompose" @click="handleDecompose">
           拆解
         </button>
       </div>
@@ -38,7 +38,7 @@
             <span v-if="s.estimateMinutes" class="tdp-step-est">约 {{ s.estimateMinutes }} 分钟</span>
           </li>
         </ol>
-        <button class="tdp-btn" @click="savePreview">保存计划</button>
+        <button class="hf-btn" @click="savePreview">保存计划</button>
       </div>
     </div>
 
