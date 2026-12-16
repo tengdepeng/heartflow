@@ -378,6 +378,8 @@ import { getSpineColor, formatNoteDate } from '../modules/study/types'
 import { useDropImport } from '../modules/study/useDropImport'
 import { useStudyImport } from '../modules/study/use-study-import'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useEffect } from '../modules/constitution/use-effect'
 import { useStudyResonance } from '../modules/study/use-study-resonance'
 import { useStudyFilters } from '../modules/study/use-study-filters'
@@ -457,6 +459,14 @@ const {
   toggleTagExpanded,
   getOpenEdit: () => openEdit,
 })
+
+// 删除确认 / 随机回顾两处 Teleport 浮层：共用 Esc 关闭（删除确认优先）+ 背景滚动锁
+const overlayOpen = computed(() => !!deleteTarget.value || !!recallNote.value)
+useEscapeDismiss(overlayOpen, () => {
+  if (deleteTarget.value) deleteTarget.value = null
+  else if (recallNote.value) recallNote.value = null
+})
+useBodyScrollLock(overlayOpen)
 </script>
 
 <style scoped>

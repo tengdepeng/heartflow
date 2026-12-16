@@ -96,6 +96,7 @@ import { readLocalBlob } from '../utils/local-blob'
 import { grantFsPath } from '../utils/platform'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 const loop = useRecoveryLoop()
 const cardBusy = ref(false)
 const cardDataUrl = ref<string | null>(null)
@@ -205,6 +206,7 @@ function closeCard(): void {
 }
 
 useEscapeDismiss(() => !!cardDataUrl.value, closeCard)
+useBodyScrollLock(() => !!cardDataUrl.value)
 
 onMounted(() => {
   if (loop.enabled.value) loop.refresh()

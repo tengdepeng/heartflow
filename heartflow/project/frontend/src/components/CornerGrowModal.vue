@@ -9,6 +9,7 @@ import { cornerOrigin } from '../modules/corner-transition'
 import type { CornerMode } from '../modules/corner-transition'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 const props = withDefaults(
   defineProps<{
     open: boolean
@@ -25,6 +26,7 @@ const emit = defineEmits<{ close: [] }>()
 
 // Esc 关闭（浮层统一契约：仅打开时响应；嵌套时只关最上层）
 useEscapeDismiss(() => props.open, () => emit('close'))
+useBodyScrollLock(() => props.open)
 
 const panelRef = ref<HTMLElement | null>(null)
 const origin = ref('center center')

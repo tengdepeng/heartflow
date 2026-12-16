@@ -9,6 +9,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { getNoteStore } from '../modules/note'
 import { useSanctuary } from '../modules/sanctuary'
 import { WRITING_INTENTS, type WritingIntent, type WritingIntentId } from '../modules/writing-intent'
@@ -59,6 +60,7 @@ function close() {
 }
 
 useEscapeDismiss(() => props.open, close)
+useBodyScrollLock(() => props.open)
 
 function toggleDetail(id: WritingIntentId) {
   expanded.value = expanded.value === id ? null : id

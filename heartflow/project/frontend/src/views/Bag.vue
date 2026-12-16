@@ -349,6 +349,7 @@
 import { useBagStore } from '../modules/bag'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import BagAnalyticsPanel from '../components/BagAnalyticsPanel.vue'
 import BagBridgePanel from '../components/BagBridgePanel.vue'
 import BagOrganizePanel from '../components/bag/BagOrganizePanel.vue'
@@ -400,7 +401,9 @@ const {
 // ⚠️ 这里必须用 store.xxx 而非解构出来的同名变量：Pinia setup store 经 reactive
 // 代理，解构会**丢掉响应性**（只剩 setup 时刻的快照），读不到后续开合变化。
 useEscapeDismiss(() => !!store.editingCategory, closeModal)
+useBodyScrollLock(() => !!store.editingCategory)
 useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = false })
+useBodyScrollLock(() => store.showAddEvolution)
 </script>
 
 <style scoped>

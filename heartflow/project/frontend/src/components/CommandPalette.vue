@@ -9,6 +9,7 @@ import type { CommandItem, CommandKind } from '../modules/command-palette/types'
 import { globalSearch, invalidateIndex } from '../engine/search'
 import RoomGlyph from './RoomGlyph.vue'
 import { isImageIcon } from '../utils/icon'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 const props = defineProps<{
   visible: boolean
@@ -19,6 +20,9 @@ const emit = defineEmits<{
   (e: 'close'): void
   (e: 'select', item: CommandItem): void
 }>()
+
+// 面板可见期间锁住背景滚动（Esc / 焦点陷阱由下方 window 捕获阶段的键盘处理负责）
+useBodyScrollLock(() => props.visible)
 
 const query = ref('')
 const selectedIndex = ref(0)

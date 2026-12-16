@@ -296,6 +296,7 @@ import { countWords, countChars } from '../utils/markdown'
 import { useStudy } from '../modules/study'
 import { useNoteLinks } from '../modules/study/note-links'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import BacklinksPanel from './BacklinksPanel.vue'
 import { storage } from '../engine/storage'
 import { useNoteTypewriter, getLineHeightPx } from '../modules/note/use-note-typewriter'
@@ -524,8 +525,11 @@ function cancel() {
 
 // Esc 关闭契约：编辑器先入栈，双链浮层后入栈 ⇒ 一次 Esc 只关最上层（浮层优先）。
 useEscapeDismiss(() => props.visible, cancel)
+useBodyScrollLock(() => props.visible)
 useEscapeDismiss(() => showLinkPicker.value, closeLinkPicker)
+useBodyScrollLock(() => showLinkPicker.value)
 useEscapeDismiss(() => focus.value, exitFocus)
+useBodyScrollLock(() => focus.value)
 
 function chipStyle(tag: string) {
   const hash = tag.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)

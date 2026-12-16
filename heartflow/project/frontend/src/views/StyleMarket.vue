@@ -209,6 +209,8 @@
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive } from 'vue'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useStyle } from '../resonance/bridges/style'
 import { importStylePack } from '../modules/style'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -286,6 +288,9 @@ const COLOR_KEYS: Array<{ key: keyof StylePack['theme']['colors']; label: string
 ]
 
 const editingPack = ref<StylePack | null>(null)
+// 编辑内置风格包浮层：Esc 关闭 + 背景滚动锁
+useEscapeDismiss(() => !!editingPack.value, () => { editingPack.value = null })
+useBodyScrollLock(() => !!editingPack.value)
 const editPackName = ref('')
 const editColors = reactive<Record<string, string>>({})
 const editBreathing = ref(1)

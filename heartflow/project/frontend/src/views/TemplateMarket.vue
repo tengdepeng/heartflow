@@ -297,6 +297,8 @@
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, onMounted } from 'vue'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { storeToRefs } from 'pinia'
 import { storage } from '../engine/storage'
 import { exportTemplate as exportTemplateToFile, downloadTemplate, importTemplate } from '../modules/template/types'
@@ -354,6 +356,9 @@ function handleRemoveTemplate(tmpl: RoomTemplate) {
 
 // ---- 弹性条款：编辑内置模板（结构化表单，白名单字段） ----
 const editingTmpl = ref<RoomTemplate | null>(null)
+// 编辑内置模板浮层：Esc 关闭 + 背景滚动锁
+useEscapeDismiss(() => !!editingTmpl.value, () => { editingTmpl.value = null })
+useBodyScrollLock(() => !!editingTmpl.value)
 const editName = ref('')
 const editDesc = ref('')
 const editTags = ref('')

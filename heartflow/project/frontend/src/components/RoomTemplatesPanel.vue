@@ -205,6 +205,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useRoomTemplates, CATEGORY_LABELS } from '../modules/space/room-templates'
 import type { SpaceTemplate, TemplateCategory } from '../modules/space/room-templates'
 
@@ -329,8 +330,11 @@ function removeScene(id: string): void {
 // Esc 关闭契约：三个新建弹窗各自独立，同一时刻最多一个打开
 // （三者互斥，栈顺序不影响栈顶判定：只有 isOpen() 为真的那个响应）
 useEscapeDismiss(() => showCreate.value, () => { showCreate.value = false })
+useBodyScrollLock(() => showCreate.value)
 useEscapeDismiss(() => showCreateLayout.value, () => { showCreateLayout.value = false })
+useBodyScrollLock(() => showCreateLayout.value)
 useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = false })
+useBodyScrollLock(() => showCreateScene.value)
 </script>
 
 <style scoped>

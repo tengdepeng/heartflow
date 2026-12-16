@@ -459,6 +459,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRestSeasonTheme, VEGETATION_MAP } from '../modules/rest/use-rest-season-theme'
 import { useRestReminders } from '../modules/rest/use-rest-reminders'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useRest } from '../modules/rest'
 import { saveWithDialog } from '../composables/useDataBackup'
 import { getLocalDateKey } from '../utils/time'
@@ -531,6 +532,7 @@ const editingPractice = ref<RestPractice | null>(null)
 
 // Esc 关闭契约：实践编辑浮层（Esc = 放弃未保存改动）
 useEscapeDismiss(() => !!editingPractice.value, () => { editingPractice.value = null })
+useBodyScrollLock(() => !!editingPractice.value)
 
 // ---- 过滤后的休憩方式 ----
 const practices = computed<RestPractice[]>(() => {

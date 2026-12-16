@@ -164,6 +164,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 import { useViewEntrance } from '../../composables/useViewEntrance'
 import { useDataSecurity } from '../../modules/safety/composables/useDataSecurity'
 import { getSafetyConfig, updateDataSecurity } from '../../modules/safety'
@@ -248,8 +249,11 @@ const disableConfirmOpen = ref(false)
 
 // Esc 关闭契约：三个模态互斥，Esc 一律按「取消」处理（不落任何破坏性操作）
 useEscapeDismiss(() => setModalOpen.value, () => { setModalOpen.value = false })
+useBodyScrollLock(() => setModalOpen.value)
 useEscapeDismiss(() => changeModalOpen.value, () => { changeModalOpen.value = false })
+useBodyScrollLock(() => changeModalOpen.value)
 useEscapeDismiss(() => disableConfirmOpen.value, () => { disableConfirmOpen.value = false })
+useBodyScrollLock(() => disableConfirmOpen.value)
 
 function toggleEncryption(e: Event) {
   const checked = (e.target as HTMLInputElement).checked

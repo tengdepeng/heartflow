@@ -9,6 +9,7 @@ import {
 } from '../modules/standby-scene'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 const { scene, idleSeconds, enabled, setScene, setIdleSeconds, toggleEnabled, reset } =
   useStandbyScene()
 
@@ -43,6 +44,7 @@ function onActivity() {
 // Esc 关闭契约：待机场景全屏遮罩（与「轻触任意处返回」同一出口）
 // 本组件挂载早于页面内弹窗 ⇒ 弹窗在栈顶，Esc 不会被待机层抢走
 useEscapeDismiss(() => overlay.value, onActivity)
+useBodyScrollLock(() => overlay.value)
 
 function preview() {
   idleTicks.value = 0

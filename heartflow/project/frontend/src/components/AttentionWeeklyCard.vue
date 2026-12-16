@@ -35,6 +35,7 @@ import { readLocalBlob } from '../utils/local-blob'
 import { grantFsPath } from '../utils/platform'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 const props = defineProps<{
   report: AttentionWeeklyReport
   trend: AttentionTrend
@@ -132,6 +133,7 @@ function close(): void {
 }
 
 useEscapeDismiss(() => !!dataUrl.value, close)
+useBodyScrollLock(() => !!dataUrl.value)
 </script>
 
 <style scoped>

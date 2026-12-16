@@ -32,6 +32,7 @@ async function pingProvider(providerId: string): Promise<boolean> {
 import type { AIProviderConfig, AIProviderType } from '../../engine/ai/types'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 interface ProviderRow {
   id: string
   cfg: AIProviderConfig
@@ -175,6 +176,7 @@ function closeForm(): void {
 
 // Esc 关闭契约：表单浮层打开时才响应
 useEscapeDismiss(() => showForm.value, closeForm)
+useBodyScrollLock(() => showForm.value)
 
 function activate(row: ProviderRow): void {
   if (switchActiveProvider(row.id)) {

@@ -305,6 +305,7 @@ const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, computed } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useComponentMarket, type ComponentMarketItem } from '../modules/visualization'
@@ -333,6 +334,7 @@ const configComp = ref<ComponentMarketItem | null>(null)
 
 // Esc 关闭契约：配置弹窗打开时才响应（Esc = 放弃未保存的快照）
 useEscapeDismiss(() => !!configComp.value, () => { configComp.value = null })
+useBodyScrollLock(() => !!configComp.value)
 
 function openConfig(id: string) {
   // 取快照副本编辑，未保存前不污染注册表

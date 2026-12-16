@@ -217,6 +217,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { getLocalMonthKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useTransformGallery } from '../modules/transform'
@@ -395,6 +396,7 @@ function openCreate() {
 
 // Esc 关闭契约：记录蜕变表单（Esc = 放弃未保存草稿）
 useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
+useBodyScrollLock(() => showModal.value)
 
 function saveRecord() {
   if (!form.description.trim()) return

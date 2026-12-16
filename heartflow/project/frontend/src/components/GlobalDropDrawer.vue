@@ -56,6 +56,7 @@
 
 <script setup lang="ts">
 import { nextTick, onUnmounted, ref, watch } from 'vue'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 type Side = 'left' | 'right'
 const SIDES: readonly Side[] = ['left', 'right']
@@ -75,6 +76,8 @@ const emit = defineEmits<{ (e: 'open'): void; (e: 'close'): void }>()
 
 const open = ref(false)
 const openSide = ref<Side>('left')
+// 展开期间锁住背景滚动（Esc / 焦点由下方 onKey + panelRef.focus 负责）
+useBodyScrollLock(open)
 const panelRef = ref<HTMLElement | null>(null)
 
 // ---- 拖拽状态（非响应式：每帧变化不放进 ref，避免无谓的组件更新） ----

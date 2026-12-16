@@ -215,6 +215,7 @@ import type { DeskItem, DeskSpace, DeskSpaceLook } from '../modules/desk'
 import { launchExec } from '../modules/launcher/open'
 import { refreshShortcutList } from '../modules/desktop-shortcut'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useAppearance } from '../modules/customization'
 import { useDeskShortcut } from '../modules/desk/use-desk-shortcut'
 import { useDeskShare } from '../modules/desk/use-desk-share'
@@ -288,6 +289,7 @@ useEscapeDismiss(() => !!current.value, () => {
   if (configItem.value) { configItem.value = null; return }
   close()
 })
+useBodyScrollLock(() => !!current.value)
 
 const filtered = computed<DeskItem[]>(() => {
   const k = q.value.trim().toLowerCase()

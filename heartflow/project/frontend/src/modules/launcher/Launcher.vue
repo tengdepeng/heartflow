@@ -11,6 +11,7 @@ import { usePersistedView } from '../customization/room-layout-prefs'
 import { isImageIcon } from '../../utils/icon'
 import { useViewEntrance } from '../../composables/useViewEntrance'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 import LauncherSpace from './LauncherSpace.vue'
 import LauncherSpaceSettings from './LauncherSpaceSettings.vue'
 import IconPicker from '../../components/IconPicker.vue'
@@ -121,6 +122,7 @@ function closeForm(): void {
 
 // Esc 关闭契约：表单浮层打开时才响应
 useEscapeDismiss(() => showForm.value, closeForm)
+useBodyScrollLock(() => showForm.value)
 
 async function launch(entry: ExternalAppEntry): Promise<void> {
   const res = await launchEntry(entry)

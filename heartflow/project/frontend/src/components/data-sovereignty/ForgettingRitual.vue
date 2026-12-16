@@ -82,6 +82,7 @@ import type { RitualPhase } from '../../modules/data-sovereignty/types'
 import { FORGET_METHODS } from '../../modules/data-sovereignty'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 const props = defineProps<{
   visible: boolean
   moduleName: string
@@ -97,6 +98,7 @@ const emit = defineEmits<{
 
 // Esc 关闭：与遮罩点击同动作（handleCancel 内部已重置仪式状态）
 useEscapeDismiss(() => props.visible, () => handleCancel())
+useBodyScrollLock(() => props.visible)
 
 // ---- 仪式阶段 ----
 const phases = [

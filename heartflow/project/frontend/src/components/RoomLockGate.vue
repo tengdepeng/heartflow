@@ -34,6 +34,7 @@
 // ============================================================
 import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { useRoomLock } from '../modules/room-lock'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { getAllRooms } from '../engine/room-graph'
 
 const props = defineProps<{ roomId: string }>()
@@ -44,6 +45,8 @@ const err = ref(false)
 const pwInput = ref<HTMLInputElement | null>(null)
 
 const locked = computed(() => lock.isLocked(props.roomId))
+// 房间锁遮罩期间锁住背景滚动（不可 Esc 跳过，需先输入密码）
+useBodyScrollLock(locked)
 const hint = computed(() => lock.getHint(props.roomId))
 const roomName = computed(
   () => getAllRooms().find((r) => r.id === props.roomId)?.name ?? '房间',

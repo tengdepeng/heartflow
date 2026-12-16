@@ -293,6 +293,7 @@ import { ref, computed, watch, inject, onMounted, onUnmounted } from 'vue'
 import { useAstrolabe } from './useAstrolabe'
 import { useAstrolabeTheme } from './useAstrolabeTheme'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 import { queryEncryptedHits, type EncryptedHit } from '../encrypted-search/encrypted-search'
 import RoomGlyph from '../../components/RoomGlyph.vue'
 import { useAstrolabe3D, type Astrolabe3DNode } from './use-astrolabe-3d'
@@ -472,6 +473,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 
 // Esc 关闭契约：星盘全屏浮层（与遮罩点击同一出口 astrolabe.close()）
 useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close())
+useBodyScrollLock(() => astrolabe.visibility.value.visible)
 </script>
 
 <style scoped>

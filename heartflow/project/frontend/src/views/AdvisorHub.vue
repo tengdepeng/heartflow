@@ -314,6 +314,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { getKV, setKV } from '../engine/storage/kv'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import type { AdvisorProfile } from '../types'
 import { advisorCarrierStageOf, carrierIsImage } from '../types'
@@ -399,6 +400,7 @@ const {
 } = notes
 
 useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
+useBodyScrollLock(() => showModal.value)
 onMounted(() => crud.migrateLegacyAdvisors())
 </script>
 

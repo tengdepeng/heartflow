@@ -267,6 +267,7 @@ import { ref, computed, onMounted } from 'vue'
 import { usePersistedView } from '../../modules/customization/room-layout-prefs'
 import { storage } from '../../engine/storage'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 import { getHomeRoom } from '../../modules/home/rooms'
 import type { Note, TimeCrystal } from '../../types'
 import NaturalLanguageCreate from '../NaturalLanguageCreate.vue'
@@ -368,6 +369,7 @@ function closeDetail() {
 
 // Esc 关闭契约：时光结晶 / 笔记详情浮层
 useEscapeDismiss(() => !!selectedCrystal.value || !!selectedBook.value, closeDetail)
+useBodyScrollLock(() => !!selectedCrystal.value || !!selectedBook.value)
 
 // ---- 工具函数 ----
 function formatDate(dateStr: string): string {

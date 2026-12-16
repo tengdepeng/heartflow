@@ -67,6 +67,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { usePrivacyLock } from '../modules/reward/privacy-lock'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 const props = defineProps<{ moduleLabel?: string }>()
 /** 锁定的内容名称（默认「账本」，逐日心锚传「心锚日记」等）——向后兼容 Reward 现用法 */
@@ -75,6 +76,8 @@ const label = props.moduleLabel ?? '账本'
 const store = usePrivacyLock()
 const locked = computed(() => store.locked.value)
 const config = computed(() => store.config.value)
+// 隐私锁遮罩覆盖全屏期间锁住背景滚动（不可 Esc 关闭，需先解锁）
+useBodyScrollLock(() => locked.value && store.isConfigured())
 
 function blurNow(e: Event): void {
   ;(e.target as HTMLInputElement).blur()

@@ -203,6 +203,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import HanziLookupPanel from '../components/HanziLookupPanel.vue'
 import HandwritingPanel from '../components/HandwritingPanel.vue'
 import CustomHanziPanel from '../components/CustomHanziPanel.vue'
@@ -356,6 +357,7 @@ function closeEditor() {
 
 // Esc 关闭契约：词条编辑浮层（Esc 与「取消」同义，不落库）
 useEscapeDismiss(() => showEditor.value, closeEditor)
+useBodyScrollLock(() => showEditor.value)
 
 function onCollectHanzi(entry: HanziEntry) {
   store.addEntry(
