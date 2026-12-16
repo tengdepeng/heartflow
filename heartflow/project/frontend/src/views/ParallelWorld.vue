@@ -1201,14 +1201,8 @@ section {
 }
 
 @keyframes orb-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.15);
-  }
-  50% {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
-  }
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
 }
 
 @keyframes orb-glow {

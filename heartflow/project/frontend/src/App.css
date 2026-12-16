@@ -126,8 +126,7 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
-  /* 由 steps 跳变改为连续缓移：颗粒如有机纹理般「活着」流动，去除电视雪花式硬闪 */
-  animation: grain 7s var(--hf-ease-linear) infinite;
+  /* 装饰预算：颗粒层保持静态纸面质感，不再无限流动（去一层持续重绘） */
   /* 超级自定义：环境颗粒强度，默认 0.5 与现状一致 */
   opacity: var(--ambient-grain-alpha, 0.5);
   transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) var(--hf-ease-base);
@@ -303,7 +302,6 @@
   color: var(--accent-text);
   opacity: var(--w2-brand-emblem-op, 0.65);
   margin-top: var(--hf-s-xxs);
-  animation: float 6s var(--hf-ease-in-out) infinite;
   display: grid;
   place-items: center;
 }
@@ -709,9 +707,8 @@
   white-space: nowrap;
 }
 @keyframes nav-task-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.5); }
-  70% { box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 @keyframes nav-task-light {
   0%, 100% { opacity: 0.35; }
@@ -737,14 +734,9 @@
     rgba(var(--accent-rgb), 0.08),
     transparent
   );
-  /* 底部光痕极缓呼吸，让侧栏收尾「活」着而非死线 */
-  animation: nav-footer-breathe 6s var(--hf-ease-in-out) infinite;
+  /* 底部光痕静态收尾（装饰预算：不再呼吸） */
 }
 
-@keyframes nav-footer-breathe {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
 
 /* 宅院壳 3D 切换按钮已移除（改由全局 V 键触发），相关样式一并删除 */
 

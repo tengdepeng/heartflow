@@ -694,8 +694,8 @@ onMounted(() => {
 }
 
 @keyframes orb-ring-pulse {
-  0%, 100% { opacity: 0.1; r: 90px; }
-  50% { opacity: 0.25; r: 95px; }
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.25; }
 }
 
 .orb-pulse {

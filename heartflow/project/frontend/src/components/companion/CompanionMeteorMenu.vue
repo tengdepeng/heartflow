@@ -238,8 +238,8 @@ watch(() => props.open, (now, was) => {
   transform: scale(1.15);
 }
 @keyframes ms-head-pulse {
-  0%, 100% { box-shadow: 0 0 11px rgba(255, 255, 255, 0.9), 0 0 22px rgba(212, 165, 116, 0.7), 0 0 44px rgba(180, 130, 80, 0.4); }
-  50% { box-shadow: 0 0 15px rgba(255, 255, 255, 1), 0 0 34px rgba(224, 184, 130, 0.95), 0 0 62px rgba(190, 140, 90, 0.6); }
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
 }
 .ms-mlabel {
   position: absolute;

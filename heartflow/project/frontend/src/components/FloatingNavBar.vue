@@ -723,7 +723,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   width: 22px;
   height: 22px;
   object-fit: contain;
-  animation: bar-astro-glow 3s var(--hf-ease-in-out) infinite;
+  /* 装饰预算：星盘图标改为静态柔光，不再 filter 无限呼吸 */
+  filter: drop-shadow(0 0 5px rgba(212, 165, 116, 0.3));
 }
 .bar-mode-icon {
   display: block;
@@ -732,10 +733,6 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   object-fit: contain;
 }
 .bar-mode-icon.is-dim { filter: saturate(0.55) brightness(0.88); }
-@keyframes bar-astro-glow {
-  0%, 100% { filter: drop-shadow(0 0 3px rgba(212, 165, 116, 0.25)); }
-  50% { filter: drop-shadow(0 0 10px rgba(212, 165, 116, 0.5)); }
-}
 
 /* 画布控制（桌面专属，<1024 隐藏） */
 .bar-canvas-controls { display: flex; gap: var(--hf-s-xxs); }

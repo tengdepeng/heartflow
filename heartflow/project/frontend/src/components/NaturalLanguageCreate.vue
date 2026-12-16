@@ -412,8 +412,8 @@ function onSnippetInsert(content: string): void {
 }
 
 @keyframes mic-pulse {
-  0%, 100% { box-shadow: 0 0 0 rgba(255, 120, 120, 0); }
-  50% { box-shadow: 0 0 10px rgba(255, 120, 120, 0.5); }
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
 }
 
 .nl-create__btn {

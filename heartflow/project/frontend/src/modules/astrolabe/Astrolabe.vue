@@ -1216,8 +1216,8 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 @keyframes core-breathe {
-  0%, 100% { box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.18); }
-  50% { box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.4); }
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
 }
 
 .center-icon {

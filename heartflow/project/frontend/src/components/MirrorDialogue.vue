@@ -1252,8 +1252,8 @@ function getActionLabel(action: ExecutionAction): string {
   line-height: 1;
 }
 @keyframes md-mic-pulse {
-  0%, 100% { box-shadow: 0 0 0 rgba(255, 120, 120, 0); }
-  50% { box-shadow: 0 0 14px rgba(255, 120, 120, 0.65); }
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
 }
 
 /* 结构化抽取预览 chips（M2） */

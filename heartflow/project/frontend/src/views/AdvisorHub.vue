@@ -1072,8 +1072,8 @@ onMounted(() => crud.migrateLegacyAdvisors())
   animation: cmd-light-breathe 2.4s var(--hf-ease-in-out) infinite;
 }
 @keyframes cmd-light-breathe {
-  0%, 100% { opacity: 0.55; box-shadow: 0 0 6px 1px rgba(var(--accent-rgb), 0.35); }
-  50% { opacity: 1; box-shadow: 0 0 12px 3px rgba(var(--accent-rgb), 0.6); }
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
 }
 .ah-cmd-body {
   flex: 1;

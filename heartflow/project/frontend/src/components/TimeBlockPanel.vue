@@ -656,8 +656,8 @@ const categoryOptions = (Object.keys(WORK_CATEGORY_META) as WorkCategory[]).map(
   animation: tbp-focus-pulse 1.6s var(--hf-ease-in-out) infinite;
 }
 @keyframes tbp-focus-pulse {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.55), 0 0 10px rgba(var(--accent-rgb), 0.3); }
-  50% { box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.95), 0 0 18px rgba(var(--accent-rgb), 0.6); }
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
 }
 
 .tbp-manual { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -804,8 +804,8 @@ const categoryOptions = (Object.keys(WORK_CATEGORY_META) as WorkCategory[]).map(
   animation: tbp-focus-dot-pulse 1.4s var(--hf-ease-in-out) infinite;
 }
 @keyframes tbp-focus-dot-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6); }
-  50% { box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0); }
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.25); opacity: 1; }
 }
 .tbp-focus-info { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; flex: 1; }
 .tbp-focus-kicker { font-size: var(--hf-f-micro); letter-spacing: 2px; color: var(--accent); font-weight: var(--hf-fw-semibold); }

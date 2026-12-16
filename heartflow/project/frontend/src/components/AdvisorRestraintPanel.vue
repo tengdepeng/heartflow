@@ -120,8 +120,8 @@ onUnmounted(() => {
   animation: arp-breathe 2.4s var(--hf-ease-in-out) infinite;
 }
 @keyframes arp-breathe {
-  0%, 100% { opacity: 0.5; box-shadow: 0 0 5px 0px currentColor; }
-  50% { opacity: 1; box-shadow: 0 0 10px 2px currentColor; }
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 .arp-status-text {
   font-weight: var(--hf-fw-medium);

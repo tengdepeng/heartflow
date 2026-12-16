@@ -966,12 +966,12 @@ function navigateToRoom(key: string) {
   animation: coreRingPulse 3s var(--hf-ease-in-out) infinite;
 }
 @keyframes sundial-breathe {
-  0%, 100% { opacity: 0.4; r: 5; }
-  50% { opacity: 0.8; r: 8; }
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
 }
 @keyframes coreRingPulse {
-  0%, 100% { opacity: 0.3; r: 14; stroke-width: 0.5; }
-  50% { opacity: 0.7; r: 18; stroke-width: 1.5; }
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
 }
 
 /* ===== 周度呼吸 (Weekly Breath) ===== */

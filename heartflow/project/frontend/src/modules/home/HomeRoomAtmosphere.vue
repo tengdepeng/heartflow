@@ -215,14 +215,8 @@ function particleStyle(_i: number) {
       transparent 100%
     );
   background-size: 200% 200%;
-  animation: glass-shimmer 10s var(--hf-ease-in-out) infinite;
 }
 
-@keyframes glass-shimmer {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
-}
 
 /* 纸张 */
 .texture--paper {
@@ -264,13 +258,8 @@ function particleStyle(_i: number) {
       rgba(var(--hf-white-rgb), 0.015) 100%
     );
   background-size: 60px 100%;
-  animation: metal-sweep 6s var(--hf-ease-linear) infinite;
 }
 
-@keyframes metal-sweep {
-  0% { background-position: 0 0; }
-  100% { background-position: 60px 0; }
-}
 
 /* 植物 */
 .texture--plant {

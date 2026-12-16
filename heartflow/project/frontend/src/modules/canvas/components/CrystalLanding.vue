@@ -435,23 +435,13 @@ onMounted(() => {
 }
 
 @keyframes crystal-glow {
-  0% {
+  0%, 100% {
     transform: translate(-50%, -50%) scale(1);
-    filter: drop-shadow(0 0 calc(var(--glow-radius) * 0.4) var(--glow-color))
-            drop-shadow(0 0 calc(var(--glow-radius) * 0.8) var(--glow-color));
     opacity: 1;
   }
   50% {
     transform: translate(-50%, -50%) scale(1.06);
-    filter: drop-shadow(0 0 calc(var(--glow-radius) * 0.8) var(--glow-color))
-            drop-shadow(0 0 calc(var(--glow-radius) * 1.6) color-mix(in srgb, var(--glow-color) 60%, transparent));
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1.02);
-    filter: drop-shadow(0 0 calc(var(--glow-radius) * 0.6) var(--glow-color))
-            drop-shadow(0 0 calc(var(--glow-radius) * 1.2) color-mix(in srgb, var(--glow-color) 50%, transparent));
-    opacity: 1;
+    opacity: 0.92;
   }
 }
 

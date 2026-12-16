@@ -699,8 +699,8 @@
    辉光呼吸只在既有文字上加光晕 ⇒ 不改字号/字宽/布局 ⇒ 零重叠风险。
    周期带单位（--ac-trad-shine 默认 5s），避免无单位值退回 0s 引发高频频闪 + CPU 打满。 */
 @keyframes ac-gold-breathe {
-  0%, 100% { text-shadow: 0 0 3px rgba(var(--ac-trad-gold-rgb), 0.18); }
-  50% { text-shadow: 0 0 9px rgba(var(--ac-trad-gold-rgb), 0.45); }
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
 }
 /* 节气意境墨晕：随节气主色缓慢晕染扩散（seasonal-mood 注入的 --sm-accent-rgb）。
    周期 ≥1000ms 属「氛围动效」，按第二十一波治理结论保留裸值（不进 --hf-motion-* 刻度）。

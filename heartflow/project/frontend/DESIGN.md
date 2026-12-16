@@ -357,3 +357,22 @@ Heartflow 是**可换肤**系统，不是单一主色产品。两套事实来源
 - 间距走 `--hf-s-*`、圆角走 `--hf-r-*`、z 轴走 `--hf-z-*`、阴影走 `--hf-shadow-*`、`--hf-ease-*` 管缓动；动效时长走 `--hf-motion-*` 并受 `--hf-animate-speed` 调速。
 - 缺语义名时补 `design-tokens.css` 的别名映射（如 `--color-text-*` → `--text-*`），由 lint 的 undefined-token 闸门兜底；禁止在组件里写无定义、无 fallback 的 `var()`。
 - 动画只动 `transform` / `opacity` / `background-color`；CSS 自定义属性当 `<time>` 必须带单位（`${n}ms`），否则回退 `0s` + `infinite` 致整屏高频闪。
+
+
+---
+
+## 12. 装饰预算（2026-12 审美治理）
+
+把「暖黑底 + 克制的琥珀」落到可执行的数字上；守卫脚本 `scripts/gates/check-decor-budget.mjs` 按只降不升的阈值卡住回潮。
+
+| 项 | 预算（必须 ≤） | 说明 |
+| --- | --- | --- |
+| `infinite` 动画声明总数 | **315** | 现为 315。新增常驻循环一律先抵掉旧的 |
+| `backdrop-filter` 声明总数 | **281** | 现为 281。毛玻璃只留给顶/底常驻 chrome 与模态，内容卡片优先半透明纯色 |
+| 常驻无限动画可动属性 | transform / opacity / color / background-color / fill / stroke / stroke-opacity / stroke-dash* / visibility | 覆盖 `box-shadow`、`filter`、`text-shadow`、`background-position`、`width/height`、SVG `r`、`top/left` 的无限循环属于违规 |
+| 高开销 infinite 例外 | 4 条白名单 | 骨架屏 `hf-shimmer-move`、路由进度 `rp-shimmer`、扫码线 `lqs-scan`、庆祝事件 `celebRipple`；不新增常驻氛围例外 |
+
+- **默认安静**：背景纹理（颗粒/玻璃/金属/水面/时间河流光）保持静态；呼吸、浮动只保留在核心主体上，且只动 `opacity` / `transform`。
+- **全局壳层**：侧栏品牌徽记、侧栏底部光痕、侧栏任务点、全局颗粒层均已去掉无限循环或改为 opacity 脉冲；全屏常驻脉冲仅保留 `.ambient-glow` 一盏。
+- **豁免路径**：系统 `prefers-reduced-motion: reduce` 由 `states.css` 统一兜底，无需组件各自实现。
+- **新增装饰流程**：先减后加 —— 新加一处常驻循环必须删掉一处旧循环，且不得使用高开销属性；守卫闸门会在超预算时报错。

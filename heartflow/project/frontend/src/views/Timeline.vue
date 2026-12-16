@@ -333,20 +333,12 @@ onUnmounted(stopReplay)
   50% { opacity: 0.8; }
 }
 
-@keyframes flowDown {
-  0% { background-position-y: 0; }
-  100% { background-position-y: 60px; }
-}
 
 @keyframes nodeGlow {
-  0%, 100% { box-shadow: 0 0 4px var(--accent, #d4a574), 0 0 10px rgba(var(--accent-rgb), 0.2); }
-  50% { box-shadow: 0 0 8px var(--accent, #d4a574), 0 0 20px rgba(var(--accent-rgb), 0.4); }
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
 }
 
-@keyframes cardGlow {
-  0%, 100% { box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04); }
-  50% { box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.08); }
-}
 
 @keyframes staggerIn {
   from { opacity: 0; transform: translateY(8px); }
@@ -756,7 +748,6 @@ onUnmounted(stopReplay)
     transparent 56px
   );
   background-size: 3px 56px;
-  animation: flowDown 2.5s var(--hf-ease-linear) infinite;
   pointer-events: none;
   z-index: var(--hf-z-base);
   opacity: 0.5;
@@ -831,7 +822,6 @@ onUnmounted(stopReplay)
   position: relative;
   border-radius: var(--hf-r-sm);
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04);
-  animation: cardGlow 4s var(--hf-ease-in-out) infinite;
   transition: box-shadow var(--hf-motion-2xl) var(--hf-ease-base), background var(--hf-motion-xl) var(--hf-ease-base), transform var(--hf-motion-xl) var(--hf-ease-base);
   z-index: var(--hf-z-raised);
 }

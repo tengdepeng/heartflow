@@ -308,14 +308,8 @@ const activeMarker = computed<{ cx: number; cy: number }>(() => {
 }
 
 @keyframes kc-pulse {
-  0%, 100% {
-    opacity: 0.6;
-    r: 36;
-  }
-  50% {
-    opacity: 1;
-    r: 44;
-  }
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
 }
 
 /* ---- 入场动画 ---- */

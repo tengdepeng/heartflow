@@ -910,12 +910,12 @@ const filteredMarks = computed(() => {
   box-shadow: 0 0 8px rgba(200,80,60,0.3);
 }
 @keyframes state-fresh-pulse {
-  0%, 100% { box-shadow: 0 0 0 rgba(200,80,60,0); }
-  50% { box-shadow: 0 0 12px rgba(200,80,60,0.06); }
+  0%, 100% { opacity: 0.94; }
+  50% { opacity: 1; }
 }
 @keyframes dot-fresh-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 6px rgba(200,80,60,0.3); }
-  50% { transform: scale(1.15); box-shadow: 0 0 14px rgba(200,80,60,0.5); }
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
 }
 
 /* 愈合状态：暖色呼吸 */
@@ -927,8 +927,8 @@ const filteredMarks = computed(() => {
   animation: dot-healing-breathe 3s var(--hf-ease-in-out) infinite;
 }
 @keyframes state-healing-breathe {
-  0%, 100% { box-shadow: 0 0 0 rgba(196,138,106,0); }
-  50% { box-shadow: 0 0 8px rgba(196,138,106,0.04); }
+  0%, 100% { opacity: 0.94; }
+  50% { opacity: 1; }
 }
 @keyframes dot-healing-breathe {
   0%, 100% { transform: scale(1); opacity: 0.8; }

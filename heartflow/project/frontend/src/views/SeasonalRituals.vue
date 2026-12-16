@@ -1559,8 +1559,8 @@ section {
 }
 
 @keyframes ring-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--sr-accent-rgb), 0.05); }
-  50% { box-shadow: 0 0 20px 4px rgba(var(--sr-accent-rgb), 0.08); }
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
 }
 
 .sr-stat-card {
@@ -1745,8 +1745,8 @@ section {
 }
 
 @keyframes node-pulse {
-  0%, 100% { box-shadow: 0 0 4px rgba(var(--sr-accent-rgb), 0.4); }
-  50% { box-shadow: 0 0 12px rgba(var(--sr-accent-rgb), 0.7); }
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
 }
 
 .sr-ring-node:hover .sr-rn-dot {
