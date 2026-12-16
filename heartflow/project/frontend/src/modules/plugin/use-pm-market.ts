@@ -1,6 +1,7 @@
 // 插件市场 · 市场筛选 + 安装/启停/更新/卸载簇
 // 依赖 sandbox 簇的 refreshSandbox 与 docs 簇的 refreshDocs 以参数注入，保留原调用序。
 import { computed, ref } from 'vue'
+import { askConfirm } from '../../composables/useConfirm'
 import type { PluginManifest, PluginTier } from './types'
 import type { MarketplaceEntry, PluginCategoryId } from './plugin-registry'
 import type { MarketplaceUpdate } from '../../resonance/bridges/plugin'
@@ -56,7 +57,7 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
     }
   }
 
-  function install(entry: MarketplaceEntry) {
+  async function install(entry: MarketplaceEntry) {
     const id = entry.manifest.meta.id
     const resolution = marketplace.resolveDependencies(id)
     const missing = missingDeps(entry)
@@ -78,7 +79,7 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
         const isSelf = p === id
         return ` · ${depName(p)}${isSelf ? '（本次安装）' : ''}`
       }).join('\n')
-      if (!confirm(`将按顺序安装依赖并安装「${entry.manifest.meta.name}」：\n${plan}\n\n是否继续？`)) return
+      if (!(await askConfirm(`将按顺序安装依赖并安装「${entry.manifest.meta.name}」：\n${plan}\n\n是否继续？`))) return
     }
 
     for (const pid of toInstall) {
@@ -112,10 +113,10 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
     }
   }
 
-  function updateAll() {
+  async function updateAll() {
     const n = updates.value.length
     if (n === 0) return
-    if (!confirm(`将安装 ${n} 个可用更新，是否继续？`)) return
+    if (!(await askConfirm(`将安装 ${n} 个可用更新，是否继续？`))) return
     let ok = 0
     for (const u of updates.value) {
       const entry = marketplace.getAll().find((e: MarketplaceEntry) => e.manifest.meta.id === u.pluginId)
@@ -128,8 +129,8 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
     if (ok > 0) alert(`已更新 ${ok} 个插件`)
   }
 
-  function uninstall(id: string) {
-    if (confirm('确定要卸载此插件吗？卸载后数据不受影响。')) {
+  async function uninstall(id: string) {
+    if (await askConfirm('确定要卸载此插件吗？卸载后数据不受影响。', { danger: true })) {
       pluginBridge.uninstallPlugin(id)
       pluginBridge.sandboxRuntime.uninstall(id)
       refreshSandbox()

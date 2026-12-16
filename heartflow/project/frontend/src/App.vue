@@ -229,6 +229,8 @@
 
     <!-- 全局 Toast 消息 -->
     <ToastContainer />
+    <!-- 全局统一确认框（askConfirm）：替代原生 window.confirm -->
+    <ConfirmDialog />
 
     <!-- 三层空间 · 切换面板（键盘/长按空白触发） -->
     <SwitchPanel />
@@ -375,6 +377,7 @@ import { useDesktopWidget } from './modules/desktop-widget'
 import { useDesktopCompanionWindow } from './modules/desktop-companion/window'
 import { startWidgetSnapshotSync } from './modules/desktop-widget/sync'
 import ToastContainer from './components/ToastContainer.vue'
+import ConfirmDialog from './components/ui/ConfirmDialog.vue'
 import PendingActionsTray from './components/PendingActionsTray.vue'
 import SkeletonLoader from './components/SkeletonLoader.vue'
 import { initConstitutionEffect } from './engine/constitution-effect'

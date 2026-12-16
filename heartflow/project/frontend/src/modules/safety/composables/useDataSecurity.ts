@@ -4,6 +4,7 @@
 // ============================================================
 
 import { ref } from 'vue'
+import { askConfirm } from '../../../composables/useConfirm'
 import { storage } from '../../../engine/storage'
 import { getLocalDateKey } from '../../../utils/time'
 
@@ -111,8 +112,8 @@ export function getBackupStatus(): BackupStatus {
  * 清除所有数据（用户确认后）
  * @returns 是否执行了清除
  */
-export function clearData(): boolean {
-  const confirmed = confirm('确定要清除所有本地数据吗？此操作不可撤销。')
+export async function clearData(): Promise<boolean> {
+  const confirmed = await askConfirm('确定要清除所有本地数据吗？此操作不可撤销。', { danger: true })
   if (!confirmed) return false
 
   try {

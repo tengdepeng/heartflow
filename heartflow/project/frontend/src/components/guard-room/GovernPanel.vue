@@ -327,6 +327,7 @@
 <script setup lang="ts">
 import { getLocalDateKey } from '../../utils/time'
 import { ref, computed } from 'vue'
+import { askConfirm } from '../../composables/useConfirm'
 import { useConfig } from '../../resonance/bridges/config'
 import { useGuard } from '../../modules/guard'
 import { useForgetting } from '../../modules/data-sovereignty/composables/useForgetting'
@@ -515,8 +516,8 @@ async function confirmForgetModule() {
   forgetTarget.value = null
 }
 
-function recoverSealedData(sealId: string) {
-  if (confirm('确定要恢复此封存数据吗？')) {
+async function recoverSealedData(sealId: string) {
+  if (await askConfirm('确定要恢复此封存数据吗？')) {
     const success = forgetCtrl.recoverSealed(sealId)
     if (success) {
       alert('数据已恢复！')
@@ -526,8 +527,8 @@ function recoverSealedData(sealId: string) {
   }
 }
 
-function recoverHibernatedData(hibernateId: string) {
-  if (confirm('确定要恢复此休眠数据吗？')) {
+async function recoverHibernatedData(hibernateId: string) {
+  if (await askConfirm('确定要恢复此休眠数据吗？')) {
     const success = forgetCtrl.recoverHibernated(hibernateId)
     if (success) {
       alert('数据已恢复！')
@@ -571,8 +572,8 @@ function exportBackup() {
   a.download = `heartflow-backup-${getLocalDateKey()}.json`; a.click()
 }
 
-function clearAllData() {
-  if (confirm('确定要清除所有本地数据吗？此操作不可撤销。')) {
+async function clearAllData() {
+  if (await askConfirm('确定要清除所有本地数据吗？此操作不可撤销。', { danger: true })) {
     localStorage.clear()
     anonymousMode.value = false
     dataReflux.value = false

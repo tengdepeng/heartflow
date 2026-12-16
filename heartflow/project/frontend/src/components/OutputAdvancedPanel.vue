@@ -117,6 +117,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { askConfirm } from '../composables/useConfirm'
 import { useSearchFilter, useBatchOperations, useExport } from '../modules/output/advanced'
 import type { OutputRecord, OutputRecordType, OutputRecordStatus } from '../modules/output'
 import type { ExportFormat } from '../modules/output/advanced'
@@ -238,11 +239,11 @@ function toggleSelect(id: string) {
   batch.toggleSelect(id)
 }
 
-function runBatch(kind: 'archive' | 'delete' | 'status') {
+async function runBatch(kind: 'archive' | 'delete' | 'status') {
   const ids = [...batch.selectedIds.value]
   if (kind === 'archive') batch.batchArchive(ids)
   else if (kind === 'delete') {
-    if (!confirm(`确定删除选中的 ${ids.length} 条记录？此操作不可撤销。`)) return
+    if (!(await askConfirm(`确定删除选中的 ${ids.length} 条记录？此操作不可撤销。`, { danger: true }))) return
     batch.batchDelete(ids)
   } else {
     batch.batchChangeStatus(ids, batchStatus.value)

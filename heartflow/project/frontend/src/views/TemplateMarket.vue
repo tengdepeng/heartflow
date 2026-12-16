@@ -299,6 +299,7 @@ const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, onMounted } from 'vue'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
+import { askConfirm } from '../composables/useConfirm'
 import { storeToRefs } from 'pinia'
 import { storage } from '../engine/storage'
 import { exportTemplate as exportTemplateToFile, downloadTemplate, importTemplate } from '../modules/template/types'
@@ -432,11 +433,11 @@ function handleExport(tmpl: RoomTemplate) {
   downloadTemplate(share)
 }
 
-function applyTemplate(tmpl: RoomTemplate) {
+async function applyTemplate(tmpl: RoomTemplate) {
   const confirmMsg = tmpl.type === 'room'
     ? `应用房间模板「${tmpl.name}」？当前全局主题与背景将被覆盖。`
     : `应用幕僚性格模板「${tmpl.name}」？当前幕僚设置将被覆盖。`
-  if (!confirm(confirmMsg)) return
+  if (!(await askConfirm(confirmMsg, { danger: true }))) return
 
   try {
     if (tmpl.type === 'room') {

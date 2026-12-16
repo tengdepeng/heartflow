@@ -212,6 +212,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { askConfirm } from '../composables/useConfirm'
 import { getLocalDateKey } from '../utils/time'
 import { useOutputManager } from '../modules/output'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -391,8 +392,8 @@ function batchArchive() {
   selectedIds.value = []
 }
 
-function batchDelete() {
-  if (!confirm(`确定删除选中的 ${selectedIds.value.length} 条记录？此操作不可撤销。`)) return
+async function batchDelete() {
+  if (!(await askConfirm(`确定删除选中的 ${selectedIds.value.length} 条记录？此操作不可撤销。`, { danger: true }))) return
   for (const id of selectedIds.value) {
     manager.delete(id)
   }

@@ -100,7 +100,7 @@ describe('usePmMarket', () => {
     alertSpy.mockRestore()
   })
 
-  it('启停/卸载同步沙箱，tier 标签', () => {
+  it('启停/卸载同步沙箱，tier 标签', async () => {
     const b = pluginBridgeFixture()
     const refreshSandbox = vi.fn()
     const refreshDocs = vi.fn()
@@ -109,7 +109,8 @@ describe('usePmMarket', () => {
     expect(b.sandboxRuntime.disable).toHaveBeenCalledWith('a')
     expect(refreshDocs).toHaveBeenCalled()
     ;(globalThis as any).confirm = vi.fn(() => true)
-    m.uninstall('a')
+    // 确认框已异步化（askConfirm），卸载需 await 后再断言
+    await m.uninstall('a')
     expect(b.sandboxRuntime.uninstall).toHaveBeenCalledWith('a')
     expect(refreshSandbox).toHaveBeenCalled()
     expect(m.tierLabel('official')).toBe('官方')

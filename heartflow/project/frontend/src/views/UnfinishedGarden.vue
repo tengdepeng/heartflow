@@ -172,6 +172,7 @@
 
 <script setup lang="ts">
 import { ref, computed, nextTick, onMounted } from 'vue'
+import { askConfirm } from '../composables/useConfirm'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useGoal } from '../modules/goal'
@@ -287,8 +288,8 @@ function reviveDreamFromDot(dot: LightDot) {
 
 // ============== 种子操作 ==============
 
-function confirmRevive(s: UItem) {
-  if (confirm(`重新激活「${s.text}」？它将回到成长庭院。`)) {
+async function confirmRevive(s: UItem) {
+  if (await askConfirm(`重新激活「${s.text}」？它将回到成长庭院。`)) {
     reviveSeed(s)
   }
 }
@@ -433,7 +434,7 @@ function uncompleteItem(id: string) {
 
 // ============== 清理操作 ==============
 
-function confirmCleanup() {
+async function confirmCleanup() {
   const targets = items.value.filter(
     i => i.type === 'seed' && !i.completed && daysSince(i.dormantSince || i.at) > 30
   )
@@ -442,7 +443,7 @@ function confirmCleanup() {
     return
   }
   const names = targets.map(t => `「${t.text}」`).join('、')
-  if (confirm(`确定要删除以下 ${targets.length} 个搁置超过 30 天的种子吗？此操作不可撤销。\n${names}`)) {
+  if (await askConfirm(`确定要删除以下 ${targets.length} 个搁置超过 30 天的种子吗？此操作不可撤销。\n${names}`, { danger: true })) {
     const targetIds = new Set(targets.map(t => t.id))
     items.value = items.value.filter(i => !targetIds.has(i.id))
     uf.save()

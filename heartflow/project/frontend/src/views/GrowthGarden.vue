@@ -211,6 +211,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
+import { askConfirm } from '../composables/useConfirm'
 import { getLocalDateKey } from '../utils/time'
 import { useGoal, DOMAIN_LABELS, STATUS_LABELS } from '../modules/goal'
 import { useGardenFlourish } from '../modules/garden'
@@ -331,8 +332,8 @@ function toggleSleep(g: { id: string }) { goal.toggleDormant(g.id) }
 function finishPlan(p: { id: string }) { goal.markPlanDone(p.id) }
 
 /** 放弃：移入未完成花园（蓝图附录E / 蓝图14+） */
-function abandon(g: { id: string; title: string }) {
-  if (confirm(`将「${g.title}」移入未完成花园？此操作会从成长庭院移除它。`)) {
+async function abandon(g: { id: string; title: string }) {
+  if (await askConfirm(`将「${g.title}」移入未完成花园？此操作会从成长庭院移除它。`)) {
     placeInUnfinishedGarden(g.title, 'seed')
     goal.remove(g.id)
   }

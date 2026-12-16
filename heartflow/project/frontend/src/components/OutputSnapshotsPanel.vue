@@ -52,6 +52,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { askConfirm } from '../composables/useConfirm'
 import { storage } from '../engine/storage'
 import { useOutputSnapshots } from '../modules/output/snapshot'
 import type { OutputRecord } from '../modules/output'
@@ -74,10 +75,10 @@ function doCreate() {
   label.value = ''
 }
 
-function restoreSnapshot(id: string) {
+async function restoreSnapshot(id: string) {
   const records = snapshotsApi.getSnapshotRecords(id)
   if (!records) return
-  if (!confirm(`确定恢复到快照「${snapshots.value.find(s => s.id === id)?.label || ''}」？当前 ${props.records.length} 条记录将被替换。`)) return
+  if (!(await askConfirm(`确定恢复到快照「${snapshots.value.find(s => s.id === id)?.label || ''}」？当前 ${props.records.length} 条记录将被替换。`, { danger: true }))) return
   storage.setKV('hf:output_records', records)
   emit('restored')
 }
@@ -86,8 +87,8 @@ function removeSnapshot(id: string) {
   snapshotsApi.deleteSnapshot(id)
 }
 
-function clearAll() {
-  if (!confirm('确定清空全部快照？此操作不可撤销。')) return
+async function clearAll() {
+  if (!(await askConfirm('确定清空全部快照？此操作不可撤销。', { danger: true }))) return
   snapshotsApi.clearSnapshots()
 }
 

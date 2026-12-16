@@ -339,8 +339,8 @@ function handleBackup() {
   updateDataSecurity({ lastBackupTime: Date.now() })
 }
 
-function handleClear() {
-  const cleared = clearData()
+async function handleClear() {
+  const cleared = await clearData()
   if (cleared) {
     updateDataSecurity({
       encryptionEnabled: false,

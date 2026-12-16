@@ -183,6 +183,7 @@
 <script setup lang="ts">
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, onMounted } from 'vue'
+import { askConfirm } from '../composables/useConfirm'
 import { usePlugin } from '../resonance/bridges/plugin'
 import type {
   PluginTier,
@@ -256,8 +257,8 @@ function capStateLabel(s: CapState): string {
   return s === 'ready' ? '就绪' : s === 'unauthorized' ? '未授权' : '已禁用'
 }
 
-function uninstall(id: string) {
-  if (confirm('确定要卸载此插件吗？卸载后数据不受影响。')) {
+async function uninstall(id: string) {
+  if (await askConfirm('确定要卸载此插件吗？卸载后数据不受影响。', { danger: true })) {
     pluginBridge.uninstallPlugin(id)
   }
 }
