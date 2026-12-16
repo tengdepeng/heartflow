@@ -64,8 +64,24 @@ describe('buildPracticeSeed 书+视频聚合', () => {
     expect(seed.safety.length).toBeGreaterThan(0)
     expect(seed.safety[0].source).toContain('通用')
     expect(seed.safety.every(s => s.source)).toBe(true)
-    expect(seed.deferred.some(d => d.includes('未逐条核实'))).toBe(true)
-    expect(seed.deferred.some(d => d.includes('不代医嘱'))).toBe(true)
+    expect(seed.deferred.some(d => d.text.includes('未逐条核实'))).toBe(true)
+    expect(seed.deferred.some(d => d.text.includes('不代医嘱'))).toBe(true)
+  })
+
+  it('DEFER 项带权威来源与可点击链接，不为空', () => {
+    const seed = buildPracticeSeed([book('八段锦')], [video('站桩')])!
+    expect(seed.deferred).toHaveLength(2)
+    expect(seed.deferred.every(d => d.source.trim().length > 0)).toBe(true)
+    expect(seed.deferred.some(d => d.url?.includes('people.cn'))).toBe(true)
+    expect(seed.deferred.some(d => d.url?.includes('sport.gov.cn'))).toBe(true)
+    expect(seed.deferred[0].source).toContain('人民日报/人民网')
+  })
+
+  it('不同主题不串用来源', () => {
+    const stretch = buildPracticeSeed([book('拉伸入门')], [])!
+    expect(stretch.deferred.every(d => !d.source.includes('八段锦'))).toBe(true)
+    const breathing = buildPracticeSeed([book('呼吸练习')], [])!
+    expect(breathing.deferred.every(d => !d.source.includes('八段锦'))).toBe(true)
   })
 })
 

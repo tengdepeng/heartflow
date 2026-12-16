@@ -79,6 +79,13 @@ export const PRACTICE_TOPICS: IPracticeTopic[] = [
   },
 ]
 
+/** DEFER 项：提醒 + 可核对来源；不把没核实的口径写成事实 */
+export interface IPracticeDeferredItem {
+  text: string
+  source: string
+  url?: string
+}
+
 export interface IPracticeSeed {
   topicId: string
   topicLabel: string
@@ -89,8 +96,63 @@ export interface IPracticeSeed {
   /** 通用安全提示（带来源标注） */
   safety: { text: string; source?: string }[]
   /** 无法给出具体口径时进入的待定项（DEFER，不臆造） */
-  deferred: string[]
+  deferred: IPracticeDeferredItem[]
 }
+
+/**
+ * DEFER 来源按主题配置，避免把八段锦来源误挂到拉伸/呼吸主题。
+ * 只摘取已核对的公开口径；个体化剂量仍保留 DEFER，不代医嘱。
+ */
+const DEFERRED_BY_TOPIC: Record<string, IPracticeDeferredItem[]> = {
+  baduanjin: [
+    {
+      text: '具体时长与频率需按个人身体情况确定，此处不代医嘱。',
+      source: '人民日报/人民网《动静相宜，八段锦这样练》（2026-10-15，链接《八段锦》团体标准）：初学者每日先 1 遍，适应后增至 2 遍；有基础者每天 2 遍、时长不少于 30 分钟；每周不少于 3 天。',
+      url: 'https://app.people.cn/h5/detail/normal/7049417451357184',
+    },
+    {
+      text: '视频内的具体口径未逐条核实，链接仅作线索，不作为依据。',
+      source: '国家体育总局《八段锦有了团体标准》（2026-06-03，转自《中国体育报》）：慢性病群体切勿把健身气功视为药物和临床治疗的替代品；人民日报/人民网（2026-10-15）：运动负荷按自身具体情况确定。',
+      url: 'https://www.sport.gov.cn/n20001280/n20001265/n20066978/c29671881/content.html',
+    },
+  ],
+  stretch: [
+    {
+      text: '具体时长与频率需按个人身体情况确定，此处不代医嘱。',
+      source: '国家体育总局《全民健身指南》：初期每次 10–20 分钟逐渐增至 30–40 分钟、3 天/周逐渐增至 5 天/周；牵拉练习有利于提高柔韧性。',
+      url: 'https://www.sport.gov.cn/n315/n20067006/c20324479/content.html',
+    },
+    {
+      text: '视频内的具体口径未逐条核实，链接仅作线索，不作为依据。',
+      source: '国家体育总局《全民健身指南》解读：强度过小没有明显效果，强度过大可能造成运动伤害；可根据自身情况科学调整运动强度。',
+      url: 'https://www.sport.gov.cn/n10503/c819330/content.html',
+    },
+  ],
+  breathing: [
+    {
+      text: '具体时长与频率需按个人身体情况确定，此处不代医嘱。',
+      source: '国家体育总局《健身气功的呼吸方法及习练要领》：吸气呼气要轻松缓慢、留有余地，不可强吸硬呼；屏气止气不可过于用力或拖长时间。',
+      url: 'https://www.sport.gov.cn/qgzx/n5407/c862470/content.html',
+    },
+    {
+      text: '视频内的具体口径未逐条核实，链接仅作线索，不作为依据。',
+      source: '国家卫生健康委员会在线访谈：深呼吸等方式可帮助平静；焦虑、紧张等超过两周建议咨询专业机构。',
+      url: 'https://www.nhc.gov.cn/wjw/zxft/hdjl_zxft_detail.shtml?id=b7c3088e59c74498863ae98df0e672a1',
+    },
+  ],
+}
+
+const DEFAULT_DEFERRED: IPracticeDeferredItem[] = [
+  {
+    text: '具体时长与频率需按个人身体情况确定，此处不代医嘱。',
+    source: '国家体育总局《全民健身指南》解读：运动强度可根据自身情况科学调整。',
+    url: 'https://www.sport.gov.cn/n10503/c819330/content.html',
+  },
+  {
+    text: '视频内的具体口径未逐条核实，链接仅作线索，不作为依据。',
+    source: 'Heartflow 项目纪律：权威口径无把握一律 DEFER，不臆造。',
+  },
+]
 
 /** 判断标题/标签是否命中主题关键词 */
 export function matchesTopic(topic: IPracticeTopic, text: string): boolean {
@@ -137,10 +199,7 @@ export function buildPracticeSeed(
       id: v.id, title: v.title, when: (v.created_at ?? '').slice(0, 10),
     })),
     safety: best.safety,
-    deferred: [
-      '具体时长与频率需按个人身体情况确定，此处不代医嘱。',
-      '视频内的具体口径未逐条核实，链接仅作线索，不作为依据。',
-    ],
+    deferred: DEFERRED_BY_TOPIC[best.id] ?? DEFAULT_DEFERRED,
   }
 }
 

@@ -40,7 +40,12 @@
     <!-- 待定口径：DEFER，不臆造 -->
     <div v-if="seed.deferred.length" class="psp-deferred" data-test="psp-deferred">
       <span class="psp-deferred-title">还需你自己核对的部分</span>
-      <p v-for="(d, i) in seed.deferred" :key="i">· {{ d }}</p>
+      <div v-for="(d, i) in seed.deferred" :key="i" class="psp-deferred-item">
+        <p>· {{ d.text }}</p>
+        <p class="psp-deferred-source">
+          来源：<a v-if="d.url" :href="d.url" target="_blank" rel="noopener noreferrer">{{ d.source }}</a><span v-else>{{ d.source }}</span>
+        </p>
+      </div>
     </div>
 
     <footer class="psp-foot">
@@ -134,6 +139,9 @@ function createRitual(): void {
 .psp-deferred { padding: var(--hf-s-xs) var(--hf-s-sm); border-left: 2px solid rgba(var(--accent-rgb), 0.4); }
 .psp-deferred-title { font-size: var(--hf-f-xs); color: var(--accent-text); }
 .psp-deferred p { margin: 4px 0 0; font-size: var(--hf-f-xs); color: var(--text-low); line-height: 1.5; }
+.psp-deferred-item + .psp-deferred-item { margin-top: var(--hf-s-xs); }
+.psp-deferred-source { padding-left: var(--hf-s-sm); }
+.psp-deferred-source a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
 .psp-foot { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .psp-cta { min-height: 44px; border: 1px solid rgba(var(--accent-rgb), 0.45); background: rgba(var(--accent-rgb), 0.14); color: var(--accent-text); border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .psp-cta:disabled { opacity: 0.6; cursor: default; }

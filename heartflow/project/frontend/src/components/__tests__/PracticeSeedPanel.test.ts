@@ -81,7 +81,12 @@ describe('PracticeSeedPanel 读后成习', () => {
     expect(w.find('[data-test="psp-books"]').text()).toContain('八段锦养生')
     expect(w.find('[data-test="psp-videos"]').text()).toContain('站桩教学')
     expect(w.findAll('.psp-step')).toHaveLength(3)
-    expect(w.find('[data-test="psp-deferred"]').text()).toContain('未逐条核实')
+    const deferred = w.find('[data-test="psp-deferred"]')
+    expect(deferred.text()).toContain('未逐条核实')
+    expect(deferred.text()).toContain('来源：')
+    expect(deferred.findAll('a').length).toBeGreaterThan(0)
+    expect(deferred.find('a').attributes('href')).toContain('https://')
+    expect(deferred.find('a').attributes('target')).toBe('_blank')
     expect(w.text()).toContain('非个体医嘱')
   })
 
