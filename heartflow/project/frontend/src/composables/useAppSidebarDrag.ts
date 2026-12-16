@@ -108,7 +108,10 @@ export function useAppSidebarDrag(navBarEl: Ref<HTMLElement | null>, deps: IDrag
   function onNavBarPointerDown(e: PointerEvent): void {
     if (deps.isCollapsed()) return
     const t = e.target as HTMLElement
-    if (t.closest('a, button, input, textarea, .nav-drawer-close, .brand-text, .nav-group-head')) return
+    // 可交互元素一律不起拖：除原生 a/button/input/textarea 外，
+    // 侧栏里还有非原生可点控件（.nav-tasks 是 div[role=button]、「传统房间配色」是 label>input）。
+    // 漏掉它们会让 beginSidebarDrag 的 setPointerCapture + preventDefault 把点击吞成侧栏拖拽。
+    if (t.closest('a, button, input, textarea, label, [role="button"], .nav-drawer-close, .brand-text, .nav-group-head')) return
     if (e.pointerType === 'touch') {
       pendingDragStart = { x: e.clientX, y: e.clientY }
       const onEarlyMove = (me: PointerEvent) => {
