@@ -77,11 +77,20 @@ describe('buildPracticeSeed 书+视频聚合', () => {
     expect(seed.deferred[0].source).toContain('人民日报/人民网')
   })
 
-  it('不同主题不串用来源', () => {
-    const stretch = buildPracticeSeed([book('拉伸入门')], [])!
-    expect(stretch.deferred.every(d => !d.source.includes('八段锦'))).toBe(true)
-    const breathing = buildPracticeSeed([book('呼吸练习')], [])!
-    expect(breathing.deferred.every(d => !d.source.includes('八段锦'))).toBe(true)
+  it('拉伸与呼吸主题各自带权威来源和链接，不串用八段锦来源', () => {
+    const cases = [
+      { title: '拉伸入门', domains: ['sport.gov.cn'] },
+      { title: '呼吸练习', domains: ['sport.gov.cn', 'nhc.gov.cn'] },
+    ]
+    for (const c of cases) {
+      const seed = buildPracticeSeed([book(c.title)], [])!
+      expect(seed.deferred).toHaveLength(2)
+      expect(seed.deferred.every(d => d.source.trim().length > 0)).toBe(true)
+      for (const domain of c.domains) {
+        expect(seed.deferred.some(d => d.url?.includes(domain))).toBe(true)
+      }
+      expect(seed.deferred.every(d => !d.source.includes('八段锦'))).toBe(true)
+    }
   })
 })
 
