@@ -1,9 +1,9 @@
 <template>
   <section class="brp" aria-label="荐书">
-    <div class="brp-head">
+    <div class="hf-panel-head brp-head">
       <div class="brp-title-wrap">
-        <span class="brp-title">荐书</span>
-        <span class="brp-sub">从阅读历史析出偏好，为你挑下一本</span>
+        <span class="hf-panel-title brp-title">荐书</span>
+        <span class="hf-panel-sub brp-sub">从阅读历史析出偏好，为你挑下一本</span>
       </div>
     </div>
 
@@ -25,7 +25,7 @@
     <!-- ============ 荐书 ============ -->
     <div v-show="tab === 'recs'" class="brp-body">
       <div class="brp-actions">
-        <button type="button" class="brp-btn" :disabled="!books.length" @click="runRecommend">
+        <button type="button" class="hf-btn" :disabled="!books.length" @click="runRecommend">
           {{ recommendations.length ? '重新生成推荐' : '从阅读历史生成推荐' }}
         </button>
         <span v-if="!books.length" class="brp-hint">先添加几本书，才能生成推荐</span>
@@ -68,7 +68,7 @@
     <!-- ============ 偏好 ============ -->
     <div v-show="tab === 'prefs'" class="brp-body">
       <div class="brp-actions">
-        <button type="button" class="brp-btn" :disabled="!books.length" @click="runAutoPrefs">从阅读历史更新偏好</button>
+        <button type="button" class="hf-btn" :disabled="!books.length" @click="runAutoPrefs">从阅读历史更新偏好</button>
       </div>
 
       <div class="brp-pref-block">

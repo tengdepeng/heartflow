@@ -1,8 +1,8 @@
 <template>
   <section class="br-panel" aria-label="备份恢复与安全报告">
-    <div class="br-panel-head">
-      <span class="br-panel-title">🛟 备份恢复</span>
-      <span class="br-panel-sub">加密快照 · 安全报告</span>
+    <div class="hf-panel-head br-panel-head">
+      <span class="hf-panel-title br-panel-title">🛟 备份恢复</span>
+      <span class="hf-panel-sub br-panel-sub">加密快照 · 安全报告</span>
     </div>
 
     <!-- 概览 -->
@@ -26,7 +26,7 @@
           <option value="config-only">仅配置</option>
         </select>
         <input v-model="backupName" class="br-input" placeholder="备份名称（可选）" />
-        <button class="br-btn br-btn-primary" @click="doBackup" :disabled="isBackingUp || !passphrase">
+        <button class="hf-btn hf-btn--primary" @click="doBackup" :disabled="isBackingUp || !passphrase">
           {{ isBackingUp ? '备份中…' : '创建备份' }}
         </button>
       </div>
@@ -49,8 +49,8 @@
             <span>{{ b.keyCount }} 键</span>
           </div>
           <div class="br-item-actions">
-            <button class="br-btn br-btn-sm" @click="doRestore(b.id)" :disabled="isRestoring || !passphrase">恢复</button>
-            <button class="br-btn br-btn-sm br-danger" @click="doDelete(b.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="doRestore(b.id)" :disabled="isRestoring || !passphrase">恢复</button>
+            <button class="hf-btn hf-btn--sm br-danger" @click="doDelete(b.id)">删除</button>
           </div>
         </li>
       </ul>
@@ -66,7 +66,7 @@
           <option value="weekly">周报</option>
           <option value="monthly">月报</option>
         </select>
-        <button class="br-btn" @click="genReport">生成报告</button>
+        <button class="hf-btn" @click="genReport">生成报告</button>
       </div>
       <div v-if="latestReport" class="br-report">
         <div class="br-report-score">

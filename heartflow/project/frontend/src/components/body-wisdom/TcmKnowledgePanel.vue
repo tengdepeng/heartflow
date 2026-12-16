@@ -1,9 +1,9 @@
 <template>
   <!-- T5 中医知识库：内置 0 条，用户自备有来源的条目导入；不编造药效/处方 -->
   <section class="tkp" aria-label="中医知识库">
-    <div class="tkp-head">
-      <span class="tkp-title">📚 中医知识库</span>
-      <span class="tkp-sub">本地导入 · 有来源才收录 · 不输出诊断/处方</span>
+    <div class="hf-panel-head tkp-head">
+      <span class="hf-panel-title tkp-title">📚 中医知识库</span>
+      <span class="hf-panel-sub tkp-sub">本地导入 · 有来源才收录 · 不输出诊断/处方</span>
     </div>
 
     <div class="tkp-tabs" role="tablist">

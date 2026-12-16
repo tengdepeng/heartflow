@@ -6,7 +6,7 @@
     <div class="rings-grid">
       <!-- 活动环 -->
       <article class="ring-card">
-        <div class="ring-head">
+        <div class="hf-panel-head ring-head">
           <span class="ring-name">🏃 活动</span>
           <span class="ring-label">{{ activityRing.label }}</span>
         </div>
@@ -25,10 +25,10 @@
         </div>
         <div class="ring-control">
           <input v-model.number="activityMinutes" type="number" min="0" class="ring-input act-input" placeholder="分钟" />
-          <button class="ring-btn" @click="onLogActivity">记录活动</button>
+          <button class="hf-btn" @click="onLogActivity">记录活动</button>
           <button
             v-if="todayExerciseMin > 0"
-            class="ring-btn ring-btn--auto"
+            class="hf-btn"
             data-testid="ring-auto-activity"
             :title="`今日运动手记合计 ${todayExerciseMin} 分钟，一键带入避免重复手填`"
             @click="activityMinutes = todayExerciseMin"
@@ -38,7 +38,7 @@
 
       <!-- 休息环 -->
       <article class="ring-card">
-        <div class="ring-head">
+        <div class="hf-panel-head ring-head">
           <span class="ring-name">🌙 休息</span>
           <span class="ring-label">{{ restRing.label }}</span>
         </div>
@@ -57,13 +57,13 @@
         </div>
         <div class="ring-control">
           <input v-model.number="restMinutes" type="number" min="0" class="ring-input rest-input" placeholder="分钟" />
-          <button class="ring-btn" @click="onLogRest">记录休息</button>
+          <button class="hf-btn" @click="onLogRest">记录休息</button>
         </div>
       </article>
 
       <!-- 感受环 -->
       <article class="ring-card">
-        <div class="ring-head">
+        <div class="hf-panel-head ring-head">
           <span class="ring-name">💗 感受</span>
           <span class="ring-label">{{ feelingRing.label }}</span>
         </div>

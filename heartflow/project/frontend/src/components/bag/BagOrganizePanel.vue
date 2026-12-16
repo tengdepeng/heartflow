@@ -1,8 +1,8 @@
 <template>
   <section class="bop" aria-label="背包整理">
-    <div class="bop-head">
-      <span class="bop-title">🎒 背包整理</span>
-      <span class="bop-sub">排序策略 · 整理规则 · 清理建议 · 整理记录</span>
+    <div class="hf-panel-head bop-head">
+      <span class="hf-panel-title bop-title">🎒 背包整理</span>
+      <span class="hf-panel-sub bop-sub">排序策略 · 整理规则 · 清理建议 · 整理记录</span>
     </div>
 
     <!-- 整理概览 -->
@@ -24,7 +24,7 @@
         <select v-model="sortStrategy" class="bop-select" @change="applySort">
           <option v-for="s in SORT_OPTIONS" :key="s.value" :value="s.value">{{ s.label }}</option>
         </select>
-        <button class="bop-btn" @click="toggleReverse">{{ sortConfig.reverse ? '↕ 正序' : '↕ 倒序' }}</button>
+        <button class="hf-btn" @click="toggleReverse">{{ sortConfig.reverse ? '↕ 正序' : '↕ 倒序' }}</button>
       </div>
     </div>
 
@@ -37,8 +37,8 @@
             <span class="bop-rule-toggle" role="button" tabindex="0" :aria-pressed="r.enabled" :aria-label="'切换规则启用：' + r.name" @click="toggleRule(r.id)" @keydown.enter.prevent="toggleRule(r.id)" @keydown.space.prevent="toggleRule(r.id)">{{ r.enabled ? '✅' : '⬜' }}</span>
             <strong class="bop-rule-name">{{ r.name }}</strong>
             <span class="bop-rule-action">{{ ACTION_LABEL[r.action] }}</span>
-            <button class="bop-btn" @click="runRule(r.id)">执行</button>
-            <button class="bop-btn danger" @click="removeRule(r.id)">删除</button>
+            <button class="hf-btn" @click="runRule(r.id)">执行</button>
+            <button class="hf-btn danger" @click="removeRule(r.id)">删除</button>
           </div>
           <p class="bop-rule-desc">{{ r.description }}</p>
         </div>
@@ -48,9 +48,9 @@
         <select v-model="newRuleAction" class="bop-select">
           <option v-for="(label, val) in ACTION_LABEL" :key="val" :value="val">{{ label }}</option>
         </select>
-        <button class="bop-btn" @click="addRule">添加</button>
+        <button class="hf-btn" @click="addRule">添加</button>
       </div>
-      <button class="bop-btn primary" @click="runAll">▶ 执行全部启用规则</button>
+      <button class="hf-btn primary" @click="runAll">▶ 执行全部启用规则</button>
     </div>
 
     <!-- 清理建议 -->

@@ -1,8 +1,8 @@
 <template>
   <section class="ajr" data-test="anchor-journal-retro-panel" aria-label="逐日心锚·手札回溯">
-    <header class="ajr-head">
-      <span class="ajr-title">📔 手札回溯</span>
-      <span class="ajr-badge" data-test="ajr-badge">共 {{ journals.length }} 篇</span>
+    <header class="hf-panel-head ajr-head">
+      <span class="hf-panel-title ajr-title">📔 手札回溯</span>
+      <span class="hf-panel-status ajr-badge" data-test="ajr-badge">共 {{ journals.length }} 篇</span>
     </header>
 
     <!-- 那年今日 -->

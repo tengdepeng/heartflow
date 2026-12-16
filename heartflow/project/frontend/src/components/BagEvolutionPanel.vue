@@ -1,8 +1,8 @@
 <template>
   <section class="bep" aria-label="物品进化">
-    <div class="bep-head">
-      <span class="bep-title">🌱 物品进化</span>
-      <span class="bep-sub">种子 · 萌芽 · 绽放 · 硕果 · 丰收</span>
+    <div class="hf-panel-head bep-head">
+      <span class="hf-panel-title bep-title">🌱 物品进化</span>
+      <span class="hf-panel-sub bep-sub">种子 · 萌芽 · 绽放 · 硕果 · 丰收</span>
     </div>
 
     <!-- 进化统计 -->
@@ -52,7 +52,7 @@
           placeholder="物品名称，如：吉他"
           @keyup.enter="addPath"
         />
-        <button class="bep-btn bep-btn--primary" :disabled="!newItemName.trim()" @click="addPath">
+        <button class="hf-btn hf-btn--primary" :disabled="!newItemName.trim()" @click="addPath">
           添加
         </button>
       </div>
@@ -66,7 +66,7 @@
           <span class="bep-avail-icon">{{ stageMeta(p.currentStage).icon }}</span>
           <span class="bep-avail-name">{{ p.itemName }}</span>
           <span class="bep-avail-stage">{{ stageMeta(p.currentStage).label }} → {{ stageMeta(nextOf(p.currentStage)).label }}</span>
-          <button class="bep-btn bep-btn--primary" @click="evolve(p)">进化</button>
+          <button class="hf-btn hf-btn--primary" @click="evolve(p)">进化</button>
         </div>
       </div>
     </div>
@@ -82,7 +82,7 @@
               <span class="bep-path-name">{{ p.itemName }}</span>
               <span class="bep-path-meta">{{ stageMeta(p.currentStage).label }} · 始于 {{ dateLabel(p.startedAt) }}</span>
             </div>
-            <button class="bep-btn bep-btn--danger" @click="remove(p)">删除</button>
+            <button class="hf-btn hf-btn--danger" @click="remove(p)">删除</button>
           </div>
           <div class="bep-stage-track">
             <div
@@ -114,7 +114,7 @@
             </div>
             <div v-if="progressOf(p)!.canEvolve" class="bep-can-evolve">
               <span class="bep-can-evolve-badge">✓ 可进化</span>
-              <button class="bep-btn bep-btn--primary" @click="evolve(p)">进化至{{ stageMeta(progressOf(p)!.nextStage!).label }}</button>
+              <button class="hf-btn hf-btn--primary" @click="evolve(p)">进化至{{ stageMeta(progressOf(p)!.nextStage!).label }}</button>
             </div>
             <div v-else-if="progressOf(p)!.nextStage" class="bep-cannot-evolve">
               尚未满足{{ stageMeta(progressOf(p)!.nextStage!).label }}条件

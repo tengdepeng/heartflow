@@ -1,8 +1,8 @@
 <template>
   <section class="bc-panel" aria-label="日历跨天补账">
-    <header class="bc-head">
-      <span class="bc-title">📅 日历补账</span>
-      <span class="bc-sub">逐日回填 · 跨天补记 · 点击日期查看/补录</span>
+    <header class="hf-panel-head bc-head">
+      <span class="hf-panel-title bc-title">📅 日历补账</span>
+      <span class="hf-panel-sub bc-sub">逐日回填 · 跨天补记 · 点击日期查看/补录</span>
     </header>
 
     <div class="bc-toolbar">

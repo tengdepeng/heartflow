@@ -1,9 +1,9 @@
 <template>
   <section class="bbe" aria-label="书籍块编辑器" data-test="book-block-editor">
-    <header class="bbe-head">
+    <header class="hf-panel-head bbe-head">
       <div class="bbe-head-main">
-        <span class="bbe-title">✎ 编辑《{{ title || '未命名' }}》</span>
-        <span class="bbe-status" data-test="bbe-status">{{ saveHint }}</span>
+        <span class="hf-panel-title bbe-title">✎ 编辑《{{ title || '未命名' }}》</span>
+        <span class="hf-panel-status bbe-status" data-test="bbe-status">{{ saveHint }}</span>
       </div>
       <div class="bbe-tools" role="toolbar" aria-label="插入块">
         <button

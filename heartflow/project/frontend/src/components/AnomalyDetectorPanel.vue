@@ -1,10 +1,10 @@
 <template>
   <section class="adp-panel" aria-label="实时异常检测">
-    <div class="adp-head">
-      <span class="adp-title">📡 实时异常检测</span>
-      <span class="adp-sub">行为基线 · 滑动窗口 · 自适应阈值</span>
+    <div class="hf-panel-head adp-head">
+      <span class="hf-panel-title adp-title">📡 实时异常检测</span>
+      <span class="hf-panel-sub adp-sub">行为基线 · 滑动窗口 · 自适应阈值</span>
     </div>
-    <div class="adp-badge">
+    <div class="hf-panel-status adp-badge">
       <span>{{ anomalies.length }} 异常</span>
       <span>{{ stats.unresolvedCount }} 未解决</span>
       <span>{{ dataPoints.length }} 数据点</span>
@@ -26,8 +26,8 @@
     <!-- 概览 Tab -->
     <div v-if="activeTab === 'overview'" class="adp-body">
       <div class="adp-actions">
-        <button class="adp-btn" @click="runFull">运行全维度检测</button>
-        <button class="adp-btn" @click="calcAll">计算全基线</button>
+        <button class="hf-btn" @click="runFull">运行全维度检测</button>
+        <button class="hf-btn" @click="calcAll">计算全基线</button>
       </div>
       <div class="adp-grid">
         <div class="adp-cell"><b>{{ stats.totalDetections }}</b><span>检测次数</span></div>
@@ -47,7 +47,7 @@
           <span class="adp-chip" :style="severityChip(a.severity)">{{ severityLabel(a.severity) }}</span>
           <span class="adp-item-type">{{ dimLabel(a.dimension) }}</span>
           <span class="adp-item-desc">{{ a.description }}</span>
-          <button class="adp-btn adp-btn-small" @click="resolve(a.id)">解决</button>
+          <button class="hf-btn" @click="resolve(a.id)">解决</button>
         </li>
       </ul>
       <p v-if="!criticalList.length" class="adp-hint">暂无严重未解决异常</p>
@@ -56,14 +56,14 @@
     <!-- 检测 Tab -->
     <div v-if="activeTab === 'detect'" class="adp-body">
       <div class="adp-actions">
-        <button class="adp-btn" @click="runFull">运行全维度检测</button>
+        <button class="hf-btn" @click="runFull">运行全维度检测</button>
       </div>
       <form class="adp-form" @submit.prevent="recordPoint">
         <select v-model="form.dimension" class="adp-input">
           <option v-for="(m, d) in ANOMALY_DIMENSION_META" :key="d" :value="d">{{ m.label }}</option>
         </select>
         <input v-model.number="form.value" type="number" class="adp-input" placeholder="数值" />
-        <button type="submit" class="adp-btn adp-btn-primary">记录数据点</button>
+        <button type="submit" class="hf-btn hf-btn--primary">记录数据点</button>
       </form>
       <p class="adp-section-title">最近异常</p>
       <ul v-if="recentAnomalies.length" class="adp-list">
@@ -72,7 +72,7 @@
           <span class="adp-item-type">{{ dimLabel(a.dimension) }}</span>
           <span class="adp-item-desc">{{ a.description }}</span>
           <span class="adp-item-src">{{ a.zScore }}σ</span>
-          <button v-if="!a.isResolved" class="adp-btn adp-btn-small" @click="resolve(a.id)">解决</button>
+          <button v-if="!a.isResolved" class="hf-btn" @click="resolve(a.id)">解决</button>
           <span v-else class="adp-item-res">已解决</span>
         </li>
       </ul>
@@ -83,7 +83,7 @@
     <div v-if="activeTab === 'baseline'" class="adp-body">
       <div class="adp-actions">
         <input v-model.number="windowHours" type="number" class="adp-input adp-input-sm" placeholder="窗口小时" />
-        <button class="adp-btn" @click="calcAll">计算全基线</button>
+        <button class="hf-btn" @click="calcAll">计算全基线</button>
       </div>
       <div v-if="baselineList.length" class="adp-baseline-grid">
         <div v-for="b in baselineList" :key="b.dimension" class="adp-baseline-card">
@@ -99,7 +99,7 @@
     <!-- 规则 Tab -->
     <div v-if="activeTab === 'rules'" class="adp-body">
       <div class="adp-actions">
-        <button class="adp-btn" @click="resetRules">重置默认</button>
+        <button class="hf-btn" @click="resetRules">重置默认</button>
       </div>
       <div class="adp-config">
         <label class="adp-field">灵敏度 <input v-model.number="config.sensitivity" type="number" step="0.1" min="0" max="1" class="adp-input adp-input-sm" @change="saveConfig" /></label>

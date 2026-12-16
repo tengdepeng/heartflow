@@ -31,10 +31,10 @@ function onAdd() {
 
 <template>
   <section class="aq-panel">
-    <header class="aq-head">
+    <header class="hf-panel-head aq-head">
       <div class="aq-head-text">
         <span class="aq-kicker">情绪花房 · 水族</span>
-        <h3 class="aq-title">电子水族箱</h3>
+        <h3 class="hf-panel-title aq-title">电子水族箱</h3>
       </div>
       <span class="aq-count">{{ fishCount }} / {{ MAX_FISH }} 尾</span>
     </header>
@@ -76,8 +76,8 @@ function onAdd() {
         >{{ sp.name }}</button>
       </div>
       <div class="aq-actions">
-        <button class="aq-btn aq-btn--add" type="button" :disabled="isFull" @click="onAdd">放养一尾</button>
-        <button class="aq-btn aq-btn--feed" type="button" :disabled="isEmpty" @click="feed">投食</button>
+        <button class="hf-btn" type="button" :disabled="isFull" @click="onAdd">放养一尾</button>
+        <button class="hf-btn" type="button" :disabled="isEmpty" @click="feed">投食</button>
       </div>
     </div>
 

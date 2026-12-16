@@ -1,8 +1,8 @@
 <template>
   <section class="ajp" aria-label="手札档案">
-    <div class="ajp-head">
-      <span class="ajp-title">📖 手札档案</span>
-      <span class="ajp-sub">日记 · 复盘 · 洞见 · 感恩</span>
+    <div class="hf-panel-head ajp-head">
+      <span class="hf-panel-title ajp-title">📖 手札档案</span>
+      <span class="hf-panel-sub ajp-sub">日记 · 复盘 · 洞见 · 感恩</span>
     </div>
 
     <!-- 手札统计 -->
@@ -67,7 +67,7 @@
         <textarea v-model="form.content" class="ajp-textarea" placeholder="写下与这个锚点相关的思绪…" rows="3"></textarea>
         <div class="ajp-row">
           <input v-model="form.moodText" type="text" class="ajp-input" placeholder="或自定义情绪（可选）" @input="onMoodTextInput" />
-          <button class="ajp-btn ajp-btn--primary hf-touch-target" :disabled="!canCreate" @click="createJournal">
+          <button class="hf-btn hf-btn--primary hf-touch-target" :disabled="!canCreate" @click="createJournal">
             保存手札
           </button>
         </div>
@@ -89,8 +89,8 @@
             </div>
             <span class="ajp-item-actions">
               <span class="ajp-item-link-count" :data-test="'ajp-link-count-' + j.id">相关记录 {{ linkCount(j.id) }}</span>
-              <button class="ajp-btn ajp-btn--link hf-touch-target" :data-test="'ajp-link-' + j.id" @click="openLink(j)">🔗 引用</button>
-              <button class="ajp-btn ajp-btn--danger hf-touch-target" @click="removeJournal(j)">删除</button>
+              <button class="hf-btn hf-touch-target" :data-test="'ajp-link-' + j.id" @click="openLink(j)">🔗 引用</button>
+              <button class="hf-btn hf-btn--danger hf-touch-target" @click="removeJournal(j)">删除</button>
             </span>
           </div>
           <p class="ajp-item-content">{{ j.content }}</p>

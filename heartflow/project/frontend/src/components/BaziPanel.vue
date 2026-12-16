@@ -40,9 +40,9 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 
 <template>
   <div class="bz" data-test="bazi-panel">
-    <div class="bz-head">
-      <p class="bz-title">四柱排盘</p>
-      <p class="bz-sub">{{ chart.hour.range ? `时柱取${chart.hour.branch}时（${chart.hour.range}）` : '' }}</p>
+    <div class="hf-panel-head bz-head">
+      <p class="hf-panel-title bz-title">四柱排盘</p>
+      <p class="hf-panel-sub bz-sub">{{ chart.hour.range ? `时柱取${chart.hour.branch}时（${chart.hour.range}）` : '' }}</p>
     </div>
 
     <div class="bz-pillars">

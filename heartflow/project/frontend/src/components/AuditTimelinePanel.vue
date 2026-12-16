@@ -1,10 +1,10 @@
 <template>
   <section class="atp-panel" aria-label="审计时间线">
-    <div class="atp-head">
-      <span class="atp-title">🕐 审计时间线</span>
-      <span class="atp-sub">时间线 · 聚合分析 · 趋势检测 · 导出</span>
+    <div class="hf-panel-head atp-head">
+      <span class="hf-panel-title atp-title">🕐 审计时间线</span>
+      <span class="hf-panel-sub atp-sub">时间线 · 聚合分析 · 趋势检测 · 导出</span>
     </div>
-    <div class="atp-badge">
+    <div class="hf-panel-status atp-badge">
       <span>{{ totalEvents }} 事件</span>
       <span>{{ anomalySummary.totalAnomalies }} 异常</span>
       <span>{{ segments.length }} 分段</span>
@@ -154,7 +154,7 @@
               <option value="markdown">Markdown</option>
             </select>
           </label>
-          <button class="atp-btn" @click="doExport">导出时间线</button>
+          <button class="hf-btn" @click="doExport">导出时间线</button>
         </div>
         <div v-if="exportResult" class="atp-export-result">
           <span class="atp-export-ok">✓ {{ exportResult.filename }} · {{ exportResult.sizeBytes }} 字节</span>

@@ -1,7 +1,7 @@
 <template>
   <section v-if="profile" class="dap-panel">
-    <header class="dap-head">
-      <span class="dap-title">🪞 对话分身档案</span>
+    <header class="hf-panel-head dap-head">
+      <span class="hf-panel-title dap-title">🪞 对话分身档案</span>
       <span class="dap-tier" :style="{ color: tierColor }">{{ archive?.tier }}</span>
     </header>
 

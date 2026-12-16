@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="baseline-panel">
-    <header class="bln-head">
-      <span class="bln-title">📏 个人基线</span>
+    <header class="hf-panel-head bln-head">
+      <span class="hf-panel-title bln-title">📏 个人基线</span>
       <span class="bln-hint">参考区间 · 非医疗</span>
     </header>
     <p class="bln-note">{{ disclaimer }} 记录仅存本机，可随时删除。</p>

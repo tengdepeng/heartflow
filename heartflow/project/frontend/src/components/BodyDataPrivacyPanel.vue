@@ -65,12 +65,12 @@ function fieldLabels(batch: DataAuditBatch): string {
 
 <template>
   <section class="bdp" data-test="body-data-privacy">
-    <header class="bdp-head">
+    <header class="hf-panel-head bdp-head">
       <div class="bdp-head-text">
         <span class="bdp-kicker">数据边界</span>
         <h3>身体数据授权与导入审计</h3>
       </div>
-      <span class="bdp-badge">默认全关</span>
+      <span class="hf-panel-status bdp-badge">默认全关</span>
     </header>
 
     <p class="bdp-note">
@@ -112,7 +112,7 @@ function fieldLabels(batch: DataAuditBatch): string {
 
     <div class="bdp-actions">
       <template v-if="!confirmingRevokeAll">
-        <button type="button" class="bdp-btn" data-test="revoke-all" @click="confirmingRevokeAll = true">
+        <button type="button" class="hf-btn" data-test="revoke-all" @click="confirmingRevokeAll = true">
           撤销全部授权
         </button>
       </template>

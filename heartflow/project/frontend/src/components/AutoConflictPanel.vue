@@ -1,12 +1,12 @@
 <template>
   <section class="acp-panel" aria-label="冲突仲裁">
     <!-- 面板头 -->
-    <div class="acp-head">
+    <div class="hf-panel-head acp-head">
       <div class="acp-head-left">
-        <span class="acp-title">⚖️ 冲突仲裁</span>
-        <span class="acp-sub">自动解决 · 规则引擎 · 模式分析</span>
+        <span class="hf-panel-title acp-title">⚖️ 冲突仲裁</span>
+        <span class="hf-panel-sub acp-sub">自动解决 · 规则引擎 · 模式分析</span>
       </div>
-      <span class="acp-badge">{{ resolutionCount }} 次解决 · {{ rules.length }} 条规则</span>
+      <span class="hf-panel-status acp-badge">{{ resolutionCount }} 次解决 · {{ rules.length }} 条规则</span>
     </div>
 
     <!-- 空态 -->
@@ -33,7 +33,7 @@
             <option value="">选择目标检查点</option>
             <option v-for="c in allCheckpoints" :key="'t-' + c.id" :value="c.id">{{ branchName(c.branchId) }} · {{ c.label }}</option>
           </select>
-          <button class="acp-btn acp-detect" :disabled="!canDetect" @click="detect">检测冲突</button>
+          <button class="hf-btn acp-detect" :disabled="!canDetect" @click="detect">检测冲突</button>
         </div>
 
         <!-- 冲突列表 -->
@@ -50,7 +50,7 @@
             <select v-model="strategy" class="acp-input acp-strategy" aria-label="解决策略">
               <option v-for="s in strategies" :key="s.value" :value="s.value">{{ s.label }}</option>
             </select>
-            <button class="acp-btn acp-run" @click="resolve">一键解决</button>
+            <button class="hf-btn acp-run" @click="resolve">一键解决</button>
           </div>
         </div>
 
@@ -98,7 +98,7 @@
       <div v-else-if="tab === 'rules'" class="acp-page">
         <div class="acp-rules-head">
           <span class="acp-block-title">解决规则（{{ rules.length }}）</span>
-          <button class="acp-btn acp-mini" @click="resetRules">重置默认</button>
+          <button class="hf-btn acp-mini" @click="resetRules">重置默认</button>
         </div>
         <EmptyState v-if="!rules.length" icon="⚙️" title="还没有规则。添加一条规则，让冲突自动裁决。" :glow="false" cta-label="" />
         <div v-else class="acp-rules">
@@ -116,8 +116,8 @@
               </div>
             </div>
             <div class="acp-rule-ops">
-              <button class="acp-btn acp-mini" :class="{ on: r.enabled }" @click="toggleRule(r.id)">{{ r.enabled ? '启用' : '停用' }}</button>
-              <button class="acp-btn acp-mini acp-del" @click="deleteRule(r.id)">删除</button>
+              <button class="hf-btn acp-mini" :class="{ on: r.enabled }" @click="toggleRule(r.id)">{{ r.enabled ? '启用' : '停用' }}</button>
+              <button class="hf-btn acp-mini acp-del" @click="deleteRule(r.id)">删除</button>
             </div>
           </div>
         </div>
@@ -143,7 +143,7 @@
               </label>
             </div>
             <EmptyState v-if="!ruleForm.conflictTypes.length" icon="" title="至少选择一种冲突类型" :glow="false" cta-label="" />
-            <button class="acp-btn acp-add acp-rule-save" :disabled="!ruleForm.name.trim() || ruleForm.conflictTypes.length === 0" @click="addRule">添加规则</button>
+            <button class="hf-btn acp-add acp-rule-save" :disabled="!ruleForm.name.trim() || ruleForm.conflictTypes.length === 0" @click="addRule">添加规则</button>
           </div>
         </div>
       </div>

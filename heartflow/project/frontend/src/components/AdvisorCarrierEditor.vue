@@ -2,13 +2,13 @@
   <div class="carrier-editor">
     <!-- 根形态（默认形态，应用于未被覆盖的生命阶段） -->
     <section class="ce-section">
-      <h4 class="ce-title">载体形态</h4>
+      <h4 class="hf-panel-title ce-title">载体形态</h4>
       <CarrierFormPiece v-model="draft" />
     </section>
 
     <!-- 各生命阶段形态覆盖（蓝图16:444 / 585：为每个阶段分别设形态） -->
     <section class="ce-section">
-      <h4 class="ce-title">生命阶段形态 <span class="ce-opt">（可选覆盖）</span></h4>
+      <h4 class="hf-panel-title ce-title">生命阶段形态 <span class="ce-opt">（可选覆盖）</span></h4>
       <p class="ce-hint">蓝图：可为「诞生 / 成长 / 成熟 / 衰老 / 传承」各阶段分别设不同形态；留空则沿用上方形态。</p>
       <div v-for="s in CARRIER_STAGE_ORDER" :key="s" class="ce-stage">
         <label class="ce-stage-toggle">
@@ -23,10 +23,10 @@
 
     <!-- 分享：本地 .carrier 文件（社区下载 = 本地文件，不触云） -->
     <section class="ce-section ce-share">
-      <h4 class="ce-title">分享载体</h4>
+      <h4 class="hf-panel-title ce-title">分享载体</h4>
       <div class="ce-share-actions">
-        <button type="button" class="ce-btn" @click="doExport">导出 .carrier 文件</button>
-        <label class="ce-btn ce-btn--import">
+        <button type="button" class="hf-btn" @click="doExport">导出 .carrier 文件</button>
+        <label class="hf-btn">
           导入 .carrier 文件
           <input type="file" accept=".carrier,application/json" hidden @change="onImport" />
         </label>

@@ -1,9 +1,9 @@
 <template>
   <section class="awp">
-    <div class="awp-head">
+    <div class="hf-panel-head awp-head">
       <div class="awp-title-wrap">
-        <span class="awp-title">📜 见证收件箱</span>
-        <span class="awp-sub">幕僚见证你的每一次成长</span>
+        <span class="hf-panel-title awp-title">📜 见证收件箱</span>
+        <span class="hf-panel-sub awp-sub">幕僚见证你的每一次成长</span>
       </div>
       <span v-if="stats.totalWitnessed" class="awp-count">{{ stats.totalWitnessed }} 次见证</span>
     </div>

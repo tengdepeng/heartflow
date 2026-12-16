@@ -1,9 +1,9 @@
 <template>
   <section class="adp">
-    <div class="adp-head">
+    <div class="hf-panel-head adp-head">
       <div class="adp-title-wrap">
-        <span class="adp-title">🌗 作息与场景</span>
-        <span class="adp-sub">幕僚此刻在做什么</span>
+        <span class="hf-panel-title adp-title">🌗 作息与场景</span>
+        <span class="hf-panel-sub adp-sub">幕僚此刻在做什么</span>
       </div>
       <span class="adp-slot">🌗 {{ TIME_SLOT_META[life.currentTimeSlot.value]?.label ?? '' }} · {{ TIME_SLOT_META[life.currentTimeSlot.value]?.vibe ?? '' }}</span>
     </div>
@@ -45,8 +45,8 @@
             <select v-model="form[a.id]" class="adp-select">
               <option v-for="(meta, type) in ACTIVITY_META" :key="type" :value="type">{{ meta.icon }} {{ meta.label }}</option>
             </select>
-            <button class="adp-btn" @click="start(a.id)">开始</button>
-            <button class="adp-btn adp-btn--ghost" @click="end(a.id)">结束</button>
+            <button class="hf-btn" @click="start(a.id)">开始</button>
+            <button class="hf-btn hf-btn--ghost" @click="end(a.id)">结束</button>
           </div>
         </div>
       </div>

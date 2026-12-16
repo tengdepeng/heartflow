@@ -1,9 +1,9 @@
 <template>
   <section class="atl-panel" data-enter>
-    <div class="atl-head">
+    <div class="hf-panel-head atl-head">
       <div class="atl-title-wrap">
-        <span class="atl-title">光丝串联</span>
-        <span class="atl-sub">锚点↔锚点 · 锚点↔留光阁（共享标签 / 同分类 / 同日 / 目标联动）</span>
+        <span class="hf-panel-title atl-title">光丝串联</span>
+        <span class="hf-panel-sub atl-sub">锚点↔锚点 · 锚点↔留光阁（共享标签 / 同分类 / 同日 / 目标联动）</span>
       </div>
       <span class="atl-tag">本地启发式</span>
     </div>

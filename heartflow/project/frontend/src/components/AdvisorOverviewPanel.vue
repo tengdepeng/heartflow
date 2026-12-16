@@ -1,9 +1,9 @@
 <template>
   <section class="aop" data-test="advisor-overview-panel" aria-label="幕僚总览">
-    <header class="aop-head">
+    <header class="hf-panel-head aop-head">
       <div class="aop-head-text">
-        <h3 class="aop-title">🧭 幕僚总览</h3>
-        <p class="aop-sub">关系网络 · 场景 · 仪式 · 见证 — 四面聚合，一屏尽览幕僚体制</p>
+        <h3 class="hf-panel-title aop-title">🧭 幕僚总览</h3>
+        <p class="hf-panel-sub aop-sub">关系网络 · 场景 · 仪式 · 见证 — 四面聚合，一屏尽览幕僚体制</p>
       </div>
     </header>
 

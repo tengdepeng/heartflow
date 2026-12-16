@@ -1,6 +1,6 @@
 <template>
   <section class="awc-wrap" aria-label="数字健康周报">
-    <button class="awc-btn" :disabled="busy || !report.hasData" @click="onGenerate">
+    <button class="hf-btn" :disabled="busy || !report.hasData" @click="onGenerate">
       {{ busy ? '生成中…' : '生成周报长图' }}
     </button>
     <span v-if="!report.hasData" class="awc-hint">开启感知并积累样本后可生成</span>
@@ -8,16 +8,16 @@
     <Teleport to="body">
       <div v-if="dataUrl" class="awc-overlay" @click.self="close">
         <div class="awc-dialog" role="dialog" aria-modal="true" aria-label="数字健康周报长图">
-          <div class="awc-head">
-            <span class="awc-title">数字健康周报</span>
+          <div class="hf-panel-head awc-head">
+            <span class="hf-panel-title awc-title">数字健康周报</span>
             <button ref="closeRef" class="awc-close hf-touch-target" aria-label="关闭周报长图" @click="close">✕</button>
           </div>
           <img class="awc-img" :src="dataUrl" alt="数字健康周报长图，可长按保存或分享" />
           <p class="awc-note">手机端长按图片可保存到相册或直接发给朋友</p>
           <p v-if="message" class="awc-msg" role="status">{{ message }}</p>
           <div class="awc-actions">
-            <button class="awc-btn" @click="onSave">保存到设备</button>
-            <button v-if="canShare" class="awc-btn awc-btn--primary" @click="onShare">系统分享</button>
+            <button class="hf-btn" @click="onSave">保存到设备</button>
+            <button v-if="canShare" class="hf-btn hf-btn--primary" @click="onShare">系统分享</button>
           </div>
         </div>
       </div>

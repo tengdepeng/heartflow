@@ -1,8 +1,8 @@
 <template>
   <section class="acld-panel" aria-label="月相历 · 逐月观星">
-    <header class="acld-head">
-      <span class="acld-title">☾ 月相历 · 逐月观星</span>
-      <span class="acld-sub">逐日月相 · 流星雨峰值，均本地计算</span>
+    <header class="hf-panel-head acld-head">
+      <span class="hf-panel-title acld-title">☾ 月相历 · 逐月观星</span>
+      <span class="hf-panel-sub acld-sub">逐日月相 · 流星雨峰值，均本地计算</span>
     </header>
 
     <!-- 月份切换 -->

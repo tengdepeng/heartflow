@@ -1,9 +1,9 @@
 <template>
   <section class="aap">
-    <div class="aap-head">
+    <div class="hf-panel-head aap-head">
       <div class="aap-title-wrap">
-        <span class="aap-title">🕸 关联档案</span>
-        <span class="aap-sub">记录彼此相连的这张网，拢成一册安放</span>
+        <span class="hf-panel-title aap-title">🕸 关联档案</span>
+        <span class="hf-panel-sub aap-sub">记录彼此相连的这张网，拢成一册安放</span>
       </div>
       <span class="aap-tag">{{ health.label }}</span>
     </div>

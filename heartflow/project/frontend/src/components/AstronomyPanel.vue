@@ -1,7 +1,7 @@
 <template>
   <section class="astro-panel">
-    <header class="astro-head">
-      <h4 class="astro-title">🌌 天文日历 · 观星时节</h4>
+    <header class="hf-panel-head astro-head">
+      <h4 class="hf-panel-title astro-title">🌌 天文日历 · 观星时节</h4>
       <p class="astro-hint">月相与天象皆由本地计算，无网络依赖</p>
     </header>
 

@@ -94,15 +94,15 @@ async function toggleFullscreen() {
 
 <template>
   <section class="wallpaper-wrap" data-test="wallpaper-panel">
-    <header class="wpp-head">
-      <h3 class="wpp-title">黄历壁纸</h3>
+    <header class="hf-panel-head wpp-head">
+      <h3 class="hf-panel-title wpp-title">黄历壁纸</h3>
       <div class="wpp-actions">
         <label class="wpp-toggle">
           <input v-model="on" type="checkbox" data-test="wpaper-toggle" />
           <span>启用</span>
         </label>
-        <button v-if="on" type="button" class="wpp-btn" data-test="wpaper-density" @click="cycleDensity" :title="'信息密度：' + DENSITY_LABEL[density] + '（点击切换）'">密度·{{ DENSITY_LABEL[density] }}</button>
-        <button v-if="on" type="button" class="wpp-btn" data-test="wpaper-full" @click="toggleFullscreen">全屏</button>
+        <button v-if="on" type="button" class="hf-btn" data-test="wpaper-density" @click="cycleDensity" :title="'信息密度：' + DENSITY_LABEL[density] + '（点击切换）'">密度·{{ DENSITY_LABEL[density] }}</button>
+        <button v-if="on" type="button" class="hf-btn" data-test="wpaper-full" @click="toggleFullscreen">全屏</button>
       </div>
     </header>
 

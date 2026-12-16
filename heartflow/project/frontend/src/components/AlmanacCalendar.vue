@@ -57,11 +57,11 @@ const tradStyle = computed(() =>
     :style="tradStyle"
   >
     <!-- 顶部：年月切换 + 显示开关 -->
-    <header class="ac-head">
+    <header class="hf-panel-head ac-head">
       <div class="ac-nav">
         <button class="ac-nav-btn" type="button" aria-label="上一年" data-test="ac-prev-year" @click="prevYear">«</button>
         <button class="ac-nav-btn" type="button" aria-label="上一月" @click="prev">‹</button>
-        <span class="ac-title" data-test="ac-title">{{ year }} 年 {{ month }} 月</span>
+        <span class="hf-panel-title ac-title" data-test="ac-title">{{ year }} 年 {{ month }} 月</span>
         <button class="ac-nav-btn" type="button" aria-label="下一月" @click="next">›</button>
         <button class="ac-nav-btn" type="button" aria-label="下一年" data-test="ac-next-year" @click="nextYear">»</button>
         <select

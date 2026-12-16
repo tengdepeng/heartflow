@@ -1,8 +1,8 @@
 <template>
   <section class="abp" aria-label="A/B 测试">
-    <div class="abp-head">
-      <span class="abp-title">🧪 A/B 测试</span>
-      <span class="abp-sub">实验 · 分析 · 报告</span>
+    <div class="hf-panel-head abp-head">
+      <span class="hf-panel-title abp-title">🧪 A/B 测试</span>
+      <span class="hf-panel-sub abp-sub">实验 · 分析 · 报告</span>
     </div>
 
     <div class="abp-tabs">
@@ -39,7 +39,7 @@
           <option v-for="t in EXPERIMENT_TEMPLATES" :key="t.id" :value="t.id">{{ t.name }}</option>
         </select>
         <input v-model="newName" class="abp-input" placeholder="实验名称…" />
-        <button class="abp-btn" @click="handleCreate">创建实验</button>
+        <button class="hf-btn" @click="handleCreate">创建实验</button>
       </div>
 
       <div v-if="experiments.length" class="abp-list">
@@ -70,11 +70,11 @@
           </div>
           <div v-if="exp.resultSummary" class="abp-exp-result">{{ exp.resultSummary }}</div>
           <div class="abp-exp-actions">
-            <button v-if="exp.status === 'draft'" class="abp-btn--small hf-touch-target" @click="handleStart(exp.id)">开始</button>
-            <button v-if="exp.status === 'running'" class="abp-btn--small hf-touch-target" @click="handleStop(exp.id)">停止</button>
-            <button v-if="exp.status === 'running' || exp.status === 'stopped'" class="abp-btn--small hf-touch-target" @click="handleComplete(exp.id)">完成</button>
-            <button v-if="exp.status === 'completed'" class="abp-btn--small hf-touch-target" @click="handleArchive(exp.id)">归档</button>
-            <button class="abp-btn--small hf-touch-target" @click="handleDelete(exp.id)">删除</button>
+            <button v-if="exp.status === 'draft'" class="hf-btn hf-touch-target" @click="handleStart(exp.id)">开始</button>
+            <button v-if="exp.status === 'running'" class="hf-btn hf-touch-target" @click="handleStop(exp.id)">停止</button>
+            <button v-if="exp.status === 'running' || exp.status === 'stopped'" class="hf-btn hf-touch-target" @click="handleComplete(exp.id)">完成</button>
+            <button v-if="exp.status === 'completed'" class="hf-btn hf-touch-target" @click="handleArchive(exp.id)">归档</button>
+            <button class="hf-btn hf-touch-target" @click="handleDelete(exp.id)">删除</button>
           </div>
         </div>
       </div>

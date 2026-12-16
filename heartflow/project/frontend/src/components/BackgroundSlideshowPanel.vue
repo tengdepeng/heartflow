@@ -1,9 +1,9 @@
 <template>
   <section class="bss" aria-label="背景轮播">
-    <div class="bss-head">
+    <div class="hf-panel-head bss-head">
       <div class="bss-title-wrap">
-        <span class="bss-title">🎞️ 背景轮播</span>
-        <span class="bss-badge" :class="slideshow.active.value ? 'bss-badge-on' : ''">
+        <span class="hf-panel-title bss-title">🎞️ 背景轮播</span>
+        <span class="hf-panel-status bss-badge" :class="slideshow.active.value ? 'bss-badge-on' : ''">
           {{ slideshow.active.value ? '轮播中' : `${slideshow.count.value} 项` }}
         </span>
       </div>

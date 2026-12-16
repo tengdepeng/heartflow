@@ -144,8 +144,8 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="anp">
-    <div class="anp-head">
-      <span class="anp-title">录音笔记</span>
+    <div class="hf-panel-head anp-head">
+      <span class="hf-panel-title anp-title">录音笔记</span>
       <span class="anp-privacy">本地采集 · 仅存本机 · 零出网</span>
     </div>
 
@@ -162,11 +162,11 @@ onBeforeUnmount(() => {
       </div>
       <input v-model="titleInput" class="anp-input" placeholder="给这段录音起个名（可选）" />
       <div class="anp-actions">
-        <button v-if="rec.status.value === 'recording'" class="anp-btn" @click="rec.pause()">暂停</button>
-        <button v-else class="anp-btn" @click="rec.resume()">继续</button>
-        <button class="anp-btn" :disabled="rec.status.value === 'paused'" @click="rec.mark('')">打点</button>
-        <button class="anp-btn anp-btn--primary" @click="onStop">停止并保存</button>
-        <button class="anp-btn anp-btn--ghost" @click="onCancel">放弃</button>
+        <button v-if="rec.status.value === 'recording'" class="hf-btn" @click="rec.pause()">暂停</button>
+        <button v-else class="hf-btn" @click="rec.resume()">继续</button>
+        <button class="hf-btn" :disabled="rec.status.value === 'paused'" @click="rec.mark('')">打点</button>
+        <button class="hf-btn hf-btn--primary" @click="onStop">停止并保存</button>
+        <button class="hf-btn hf-btn--ghost" @click="onCancel">放弃</button>
       </div>
       <div v-if="rec.marks.value.length" class="anp-marks">
         <span v-for="(m, i) in rec.marks.value" :key="i" class="anp-mark">
@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
 
     <!-- 空闲 -->
     <div v-else class="anp-actions">
-      <button class="anp-btn anp-btn--primary" :disabled="!rec.supported.value" @click="onStart">
+      <button class="hf-btn hf-btn--primary" :disabled="!rec.supported.value" @click="onStart">
         开始录音
       </button>
       <span class="anp-hint">
@@ -221,11 +221,11 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="anp-card-actions">
-          <button class="anp-btn anp-btn--sm" @click="play(n)">
+          <button class="hf-btn hf-btn--sm" @click="play(n)">
             {{ playingId === n.id ? '收起' : '播放' }}
           </button>
-          <button class="anp-btn anp-btn--sm anp-btn--ghost" @click="startEdit(n)">重命名</button>
-          <button class="anp-btn anp-btn--sm anp-btn--danger" @click="del(n)">删除</button>
+          <button class="hf-btn hf-btn--sm" @click="startEdit(n)">重命名</button>
+          <button class="hf-btn hf-btn--sm" @click="del(n)">删除</button>
         </div>
       </div>
       <div class="anp-foot">共 {{ notes.length }} 条 · 合计 {{ totalSize }}</div>

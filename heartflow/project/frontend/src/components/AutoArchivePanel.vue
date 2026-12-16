@@ -1,9 +1,9 @@
 <template>
   <section class="aap">
-    <div class="aap-head">
+    <div class="hf-panel-head aap-head">
       <div class="aap-title-wrap">
-        <span class="aap-title">⚙️ 自动归档台</span>
-        <span class="aap-sub">允许遗忘，归档而非删除 · 默认不静默动数据</span>
+        <span class="hf-panel-title aap-title">⚙️ 自动归档台</span>
+        <span class="hf-panel-sub aap-sub">允许遗忘，归档而非删除 · 默认不静默动数据</span>
       </div>
       <span class="aap-gate" :class="gate.enabled ? 'is-on' : 'is-off'">{{ gate.icon }} {{ gate.label }}</span>
     </div>

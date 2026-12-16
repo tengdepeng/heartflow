@@ -1,13 +1,13 @@
 <template>
   <section class="abk-panel" aria-label="AI 问书">
-    <header class="abk-head">
+    <header class="hf-panel-head abk-head">
       <div class="abk-title-wrap">
-        <span class="abk-title">AI 问书</span>
-        <span class="abk-sub">{{ bookTitle ? `《${bookTitle}》` : '当前读物' }}</span>
+        <span class="hf-panel-title abk-title">AI 问书</span>
+        <span class="hf-panel-sub abk-sub">{{ bookTitle ? `《${bookTitle}》` : '当前读物' }}</span>
       </div>
       <div class="abk-head-tools">
-        <span v-if="available" class="abk-badge on">本地推理 · 不外发</span>
-        <span v-else class="abk-badge off">本地模型未就绪</span>
+        <span v-if="available" class="hf-panel-status abk-badge on">本地推理 · 不外发</span>
+        <span v-else class="hf-panel-status abk-badge off">本地模型未就绪</span>
         <button class="abk-close" type="button" title="关闭" @click="emit('close')">×</button>
       </div>
     </header>

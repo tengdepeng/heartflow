@@ -1,8 +1,8 @@
 <template>
   <section class="bap-panel" aria-label="羁绊档案">
-    <header class="bap-head">
-      <span class="bap-title">🧶 羁绊档案</span>
-      <span class="bap-sub">档案概览 · 羁绊健康 · 类型分布 · 互动节律 · 温和洞察</span>
+    <header class="hf-panel-head bap-head">
+      <span class="hf-panel-title bap-title">🧶 羁绊档案</span>
+      <span class="hf-panel-sub bap-sub">档案概览 · 羁绊健康 · 类型分布 · 互动节律 · 温和洞察</span>
     </header>
 
     <!-- 档案概览 -->

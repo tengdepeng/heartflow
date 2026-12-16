@@ -1,8 +1,8 @@
 <template>
   <section class="amp" aria-label="应用市场">
-    <div class="amp-head">
-      <span class="amp-title">🛒 应用市场</span>
-      <span class="amp-sub">浏览 · 安装 · 收藏 · 历史</span>
+    <div class="hf-panel-head amp-head">
+      <span class="hf-panel-title amp-title">🛒 应用市场</span>
+      <span class="hf-panel-sub amp-sub">浏览 · 安装 · 收藏 · 历史</span>
     </div>
 
     <div class="amp-tabs">
@@ -69,17 +69,17 @@
           </div>
           <div class="amp-item-actions">
             <span class="amp-item-installs">{{ item.installCount }} 次安装</span>
-            <button class="amp-btn--small" @click="handleToggleFav(item.id)">
+            <button class="hf-btn" @click="handleToggleFav(item.id)">
               {{ isFav(item.id) ? '★ 已收藏' : '☆ 收藏' }}
             </button>
-            <button v-if="isInstalled(item.id)" class="amp-btn--small" @click="handleUninstall(item.id)">卸载</button>
-            <button v-else class="amp-btn--small amp-btn--primary" @click="handleInstall(item.id)">安装</button>
+            <button v-if="isInstalled(item.id)" class="hf-btn" @click="handleUninstall(item.id)">卸载</button>
+            <button v-else class="hf-btn hf-btn--primary" @click="handleInstall(item.id)">安装</button>
           </div>
         </div>
       </div>
       <p v-else class="amp-empty">
         没有匹配的应用。
-        <button v-if="searchQuery.trim()" class="amp-btn--small amp-empty-clear" @click="searchQuery = ''">清除搜索</button>
+        <button v-if="searchQuery.trim()" class="hf-btn amp-empty-clear" @click="searchQuery = ''">清除搜索</button>
         <span v-else>试试更换类型或筛选条件。</span>
       </p>
     </template>

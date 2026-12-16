@@ -1,8 +1,8 @@
 <template>
   <section class="amp-panel" aria-label="多账户">
-    <header class="amp-head">
-      <span class="amp-title">👛 多账户</span>
-      <span class="amp-sub">分账本记账 · 账户间自由流转</span>
+    <header class="hf-panel-head amp-head">
+      <span class="hf-panel-title amp-title">👛 多账户</span>
+      <span class="hf-panel-sub amp-sub">分账本记账 · 账户间自由流转</span>
     </header>
 
     <div class="amp-form">
@@ -15,7 +15,7 @@
         type="number" min="0" class="amp-input amp-input-num"
         placeholder="初始余额"
       />
-      <button class="amp-btn amp-btn-primary hf-touch-target" :disabled="!form.name.trim()" @click="addAccount">新建</button>
+      <button class="hf-btn hf-btn--primary hf-touch-target" :disabled="!form.name.trim()" @click="addAccount">新建</button>
     </div>
 
     <ul v-if="summaries.length" class="amp-list">
@@ -43,7 +43,7 @@
           <option v-for="a in accounts" :key="a.id" :value="a.id">{{ a.name }}</option>
         </select>
         <input v-model.number="tForm.amount" type="number" min="0" class="amp-input amp-input-num" placeholder="金额" />
-        <button class="amp-btn amp-btn-transfer hf-touch-target" :disabled="!validTransfer" @click="doTransfer">转账</button>
+        <button class="hf-btn hf-touch-target" :disabled="!validTransfer" @click="doTransfer">转账</button>
       </div>
       <p v-if="tForm.from === tForm.to" class="amp-warn">转出与转入不能是同一账户</p>
     </div>
