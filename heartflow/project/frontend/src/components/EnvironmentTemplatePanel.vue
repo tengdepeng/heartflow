@@ -6,8 +6,8 @@ const { templates, builtinCount, customCount } = useEnvironmentTemplates()
 
 <template>
   <section class="etp">
-    <h3 class="hf-panel-title etp-title">◈ 环境模板</h3>
-    <p class="hf-panel-sub etp-sub">环境模板 · 内置 {{ builtinCount }} / 自定义 {{ customCount }}</p>
+    <h3 class="etp-title">◈ 环境模板</h3>
+    <p class="etp-sub">环境模板 · 内置 {{ builtinCount }} / 自定义 {{ customCount }}</p>
 
     <div class="etp-section">
       <h4 class="etp-section__title">全部模板</h4>

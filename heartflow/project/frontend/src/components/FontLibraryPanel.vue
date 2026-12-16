@@ -75,10 +75,10 @@ const SAMPLE_EN = 'Mind in flow'
 
 <template>
   <section class="flp-panel">
-    <header class="hf-panel-head flp-head">
+    <header class="flp-head">
       <span class="flp-kicker">外观 · 字体</span>
-      <h4 class="hf-panel-title flp-title">字体库</h4>
-      <p class="hf-panel-sub flp-sub">正文与标题分别选字族，选中即全局生效</p>
+      <h4 class="flp-title">字体库</h4>
+      <p class="flp-sub">正文与标题分别选字族，选中即全局生效</p>
     </header>
 
     <div class="flp-group">

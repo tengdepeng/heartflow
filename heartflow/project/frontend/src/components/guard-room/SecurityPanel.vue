@@ -111,7 +111,7 @@
             </div>
           </div>
           <p v-else class="setting-hint" style="margin-top:var(--hf-s-md)">还没有活动记录</p>
-          <button class="hf-btn" @click="clearSessionActivity" style="margin-top:var(--hf-s-sm)">清除记录</button>
+          <button class="guard-btn" @click="clearSessionActivity" style="margin-top:var(--hf-s-sm)">清除记录</button>
         </div>
       </div>
     </div>
@@ -218,16 +218,16 @@
           <div class="sub-card-section">
             <h5 class="sub-card-section-title">反诈骗核验</h5>
             <textarea v-model="verifyText" placeholder="粘贴可疑短信/链接/电话…" class="verify-input" rows="2" />
-            <button class="hf-btn" @click="verifyText=''; verified='已提交至本地核验（模拟）'" style="margin-top:var(--hf-s-sm)">核验</button>
+            <button class="guard-btn" @click="verifyText=''; verified='已提交至本地核验（模拟）'" style="margin-top:var(--hf-s-sm)">核验</button>
             <p v-if="verified" class="verify-result">{{ verified }}</p>
           </div>
           <!-- 紧急操作 -->
           <div class="sub-card-section">
             <h5 class="sub-card-section-title">紧急操作</h5>
             <div class="emer-grid">
-              <button class="hf-btn sos" @click="triggerSOS">SOS</button>
-              <button class="hf-btn fake" @click="triggerFakeCall">假来电</button>
-              <button class="hf-btn safe" @click="triggerCheckin">报平安</button>
+              <button class="emer-btn sos" @click="triggerSOS">SOS</button>
+              <button class="emer-btn fake" @click="triggerFakeCall">假来电</button>
+              <button class="emer-btn safe" @click="triggerCheckin">报平安</button>
             </div>
             <p class="emer-hint">SOS 将向紧急联系人发送位置和求救消息</p>
           </div>

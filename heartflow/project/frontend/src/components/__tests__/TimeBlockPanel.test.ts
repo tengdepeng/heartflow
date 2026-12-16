@@ -42,7 +42,7 @@ describe('TimeBlockPanel 时间块日规划', () => {
   it('新增待办出现在待规划池', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.tbp-input').setValue('写周报')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const tasks = wrapper.findAll('.tbp-task')
     expect(tasks.length).toBe(1)
@@ -55,11 +55,11 @@ describe('TimeBlockPanel 时间块日规划', () => {
   it('自动排程把待办放入时间轴并刷新覆盖率', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.tbp-input').setValue('深度工作')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
 
     // 自动排程按钮应可用
-    const autoBtn = wrapper.find('.hf-btn')
+    const autoBtn = wrapper.find('.tbp-btn--auto')
     expect((autoBtn.element as HTMLButtonElement).disabled).toBe(false)
     await autoBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -84,7 +84,7 @@ describe('TimeBlockPanel 时间块日规划', () => {
     await manual.find('.tbp-input--num').setValue(45)
     const titleInput = manual.findAll('.tbp-input').find(i => !i.classes('tbp-input--time') && !i.classes('tbp-input--num'))
     await titleInput!.setValue('晨间复盘')
-    await manual.find('.hf-btn.hf-btn--primary').trigger('click')
+    await manual.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const blocks = wrapper.findAll('.tbp-block')
     expect(blocks.length).toBe(1)
@@ -99,7 +99,7 @@ describe('TimeBlockPanel 时间块日规划', () => {
     await manual.find('.tbp-input--time').setValue('99:99')
     const titleInput = manual.findAll('.tbp-input').find(i => !i.classes('tbp-input--time') && !i.classes('tbp-input--num'))
     await titleInput!.setValue('坏时间')
-    await manual.find('.hf-btn.hf-btn--primary').trigger('click')
+    await manual.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.tbp-form-error').exists()).toBe(true)
     expect(wrapper.find('.tbp-form-error').text()).toContain('HH:MM')
@@ -109,7 +109,7 @@ describe('TimeBlockPanel 时间块日规划', () => {
   it('排入按钮把单个待办放入下一空档', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.tbp-input').setValue('读书')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const placeBtn = wrapper.find('.tbp-task-place')
     expect(placeBtn.exists()).toBe(true)
@@ -123,7 +123,7 @@ describe('TimeBlockPanel 时间块日规划', () => {
     const wrapper = await mountPanel()
     // 先排入一个块
     await wrapper.find('.tbp-input').setValue('运动')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.find('.tbp-task-place').trigger('click')
     await wrapper.vm.$nextTick()
@@ -360,7 +360,7 @@ describe('TimeBlockPanel 时间块模板（INCR-418）', () => {
     ]
     const wrapper = await mountPanel()
     // 保存按钮初始 disabled（名称为空）
-    const saveBtn = wrapper.find('.tbp-template-save .hf-btn.hf-btn--primary')
+    const saveBtn = wrapper.find('.tbp-template-save .hf-btn--primary')
     expect((saveBtn.element as HTMLButtonElement).disabled).toBe(true)
     await wrapper.find('.tbp-input--tpl').setValue('工作日')
     await wrapper.vm.$nextTick()
@@ -385,7 +385,7 @@ describe('TimeBlockPanel 时间块模板（INCR-418）', () => {
     await wrapper.find('.tbp-input--tpl').setValue('空模板')
     await wrapper.vm.$nextTick()
     // 当前日无 tasks/blocks → 按钮 disabled
-    const saveBtn = wrapper.find('.tbp-template-save .hf-btn.hf-btn--primary')
+    const saveBtn = wrapper.find('.tbp-template-save .hf-btn--primary')
     expect((saveBtn.element as HTMLButtonElement).disabled).toBe(true)
     expect(mockStore['hf:clepsydra_templates']).toHaveLength(0)
   })
@@ -687,7 +687,7 @@ describe('TimeBlockPanel 冲突智能避让/重排（INCR-421）', () => {
     const wrapper = await mountPanel()
     // 初始重叠 → 头部提示 + 消除冲突按钮可见
     expect(wrapper.find('.tbp-overlap-note').exists()).toBe(true)
-    const resolveBtn = wrapper.find('.tbp-timeline-head .hf-btn')
+    const resolveBtn = wrapper.find('.tbp-timeline-head .tbp-btn--auto')
     expect(resolveBtn.exists()).toBe(true)
     await resolveBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -778,7 +778,7 @@ describe('TimeBlockPanel 专注会话绑定（INCR-423）', () => {
 
   async function makeTodayBlock(wrapper: any): Promise<string> {
     await wrapper.find('.tbp-input').setValue('专注任务')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.find('.tbp-task-place').trigger('click')
     await wrapper.vm.$nextTick()

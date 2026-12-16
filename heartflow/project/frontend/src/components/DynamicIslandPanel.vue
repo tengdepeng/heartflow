@@ -68,10 +68,10 @@ function onPick(m: IslandMode) {
 
 <template>
   <section class="dyl-panel">
-    <header class="hf-panel-head dyl-head">
+    <header class="dyl-head">
       <div class="dyl-head-text">
         <span class="dyl-kicker">触角 · 状态展示</span>
-        <h3 class="hf-panel-title dyl-title">动态岛 · 状态胶囊</h3>
+        <h3 class="dyl-title">动态岛 · 状态胶囊</h3>
       </div>
       <button
         class="dyl-cycle"

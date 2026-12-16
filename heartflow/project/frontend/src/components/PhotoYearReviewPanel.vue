@@ -51,7 +51,7 @@
       </div>
 
       <div class="yr-section yr-actions">
-        <button class="hf-btn" data-test="yr-export-html" :disabled="!slides.length" @click="onExport">导出「年度一页」HTML</button>
+        <button class="pd-btn" data-test="yr-export-html" :disabled="!slides.length" @click="onExport">导出「年度一页」HTML</button>
       </div>
       <p v-if="error" class="yr-error" data-test="yr-error">{{ error }}</p>
     </template>

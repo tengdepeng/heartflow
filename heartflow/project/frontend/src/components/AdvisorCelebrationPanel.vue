@@ -67,7 +67,7 @@
           <p class="acp-retire-reason">{{ r.reason }}</p>
           <div class="acp-retire-ctrl">
             <button class="hf-btn hf-btn--sm" @click="advance(r.id)">推进阶段</button>
-            <button class="hf-btn hf-btn--sm" @click="startRetire(r.advisorId)">新退休仪式</button>
+            <button class="hf-btn hf-btn--ghost" @click="startRetire(r.advisorId)">新退休仪式</button>
           </div>
         </div>
         <div v-if="legacies.length" class="acp-legacies">

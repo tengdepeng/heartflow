@@ -1,8 +1,8 @@
 <template>
   <!-- 五运六气 · 精确层（默认关：只呈现传统历法推算事实，非医疗诊断/处方） -->
   <section class="fmp" aria-label="五运六气精确推算">
-    <div class="hf-panel-head fmp-head">
-      <span class="hf-panel-title fmp-title">🜀 五运六气 · 历法推算</span>
+    <div class="fmp-head">
+      <span class="fmp-title">🜀 五运六气 · 历法推算</span>
       <button
         type="button"
         class="fmp-toggle"

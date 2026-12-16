@@ -65,7 +65,7 @@ describe('WorkspaceAdvancedPanel 布局与快照', () => {
   it('从预设色板创建深度主题并持久化', async () => {
     const wrapper = await mountPanel({})
     await wrapper.find('input.wa-input').setValue('暖阳主题')
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     const themes = JSON.parse(kv[THEMES_KEY])
@@ -77,7 +77,7 @@ describe('WorkspaceAdvancedPanel 布局与快照', () => {
   it('创建快照并持久化', async () => {
     const wrapper = await mountPanel({})
     await wrapper.findAll('input.wa-input')[1].setValue('里程碑快照')
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '存档')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '存档')!.trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     const snaps = JSON.parse(kv[SNAPSHOTS_KEY])
@@ -106,7 +106,7 @@ describe('WorkspaceAdvancedPanel 布局与快照', () => {
     const selects = wrapper.findAll('select.wa-select')
     await selects[1].setValue('snap_a')
     await selects[2].setValue('snap_b')
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '对比')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '对比')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('处差异')
   })

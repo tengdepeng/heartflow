@@ -6,8 +6,8 @@
   ============================================================ -->
 <template>
   <section class="slg" data-testid="slg-panel">
-    <header class="hf-panel-head slg-header">
-      <h3 class="hf-panel-title slg-title">
+    <header class="slg-header">
+      <h3 class="slg-title">
         <svg class="slg-title-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="12" cy="5" r="2.4" />
           <circle cx="4.5" cy="18" r="2.4" />
@@ -16,7 +16,7 @@
         </svg>
         遗传种子图谱
       </h3>
-      <p class="hf-panel-sub slg-sub">{{ seedCount }} 枚收藏种子 · 共享标签自动连成血脉网络</p>
+      <p class="slg-sub">{{ seedCount }} 枚收藏种子 · 共享标签自动连成血脉网络</p>
     </header>
 
     <!-- 图摘要指标 -->

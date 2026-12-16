@@ -57,7 +57,7 @@
         </div>
         <div class="ccd-row-ops">
           <button v-if="!cleared(c)" class="hf-btn hf-btn--ghost" @click="toggleRepay(c.id)">💰 还款</button>
-          <button class="hf-btn hf-btn--ghost" @click="togglePlan(c.id)">📅 计划</button>
+          <button class="hf-btn hf-btn--ghost ccd-btn--plan" @click="togglePlan(c.id)">📅 计划</button>
           <button class="ccd-del" :title="'删除' + c.name" @click="emit('remove', c.id)">✕</button>
         </div>
 

@@ -21,7 +21,7 @@
           图序（从 0 开始）
           <input v-model.number="selectedIndex" type="number" min="0" step="1" data-test="at-index" />
         </label>
-        <button type="button" class="hf-btn pd-mini" data-test="at-save" @click="onSave">保存属性</button>
+        <button type="button" class="pd-btn pd-mini" data-test="at-save" @click="onSave">保存属性</button>
       </div>
 
       <div class="pa-chips">
@@ -47,7 +47,7 @@
         <span>候选：{{ suggestions.length ? suggestions.join('、') : '暂无（点击图片重新分析）' }}</span>
         <button
           type="button"
-          class="hf-btn pd-mini"
+          class="pd-btn pd-mini"
           data-test="at-apply-suggest"
           :disabled="!suggestions.length"
           @click="onApplySuggest"

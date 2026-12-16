@@ -26,7 +26,7 @@
       <h4 class="hf-panel-title ce-title">分享载体</h4>
       <div class="ce-share-actions">
         <button type="button" class="hf-btn" @click="doExport">导出 .carrier 文件</button>
-        <label class="hf-btn">
+        <label class="hf-btn ce-btn--import">
           导入 .carrier 文件
           <input type="file" accept=".carrier,application/json" hidden @change="onImport" />
         </label>

@@ -20,9 +20,9 @@ const empty = computed(() => props.nodes.length === 0)
 
 <template>
   <section class="kap-panel" data-enter aria-label="知识档案">
-    <header class="hf-panel-head kap-head">
-      <span class="hf-panel-title kap-title">📚 知识档案</span>
-      <span class="hf-panel-sub kap-sub">档案概览 · 图谱形状 · 导入来源 · 温和洞察</span>
+    <header class="kap-head">
+      <span class="kap-title">📚 知识档案</span>
+      <span class="kap-sub">档案概览 · 图谱形状 · 导入来源 · 温和洞察</span>
     </header>
 
     <div v-if="empty" class="kap-empty">

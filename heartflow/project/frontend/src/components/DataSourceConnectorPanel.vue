@@ -37,7 +37,7 @@
             <div class="dscp-src-actions">
               <button
                 type="button"
-                class="hf-btn"
+                class="hf-btn dscp-btn--connect"
                 :disabled="isConnectingOrConnected(s)"
                 @click="connect(s.id)"
               >连接</button>

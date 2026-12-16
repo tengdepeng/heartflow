@@ -1,8 +1,8 @@
 <template>
   <section class="dcp-panel">
-    <header class="hf-panel-head dcp-head">
+    <header class="dcp-head">
       <div class="dcp-kicker">家 · 陪伴</div>
-      <h3 class="hf-panel-title dcp-title">陪伴精灵</h3>
+      <h3 class="dcp-title">陪伴精灵</h3>
       <span v-if="companion.isAdopted.value" class="dcp-level">Lv.{{ companion.level.value }} · {{ companion.levelTitle.value }}</span>
     </header>
 

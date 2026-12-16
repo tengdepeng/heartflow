@@ -204,7 +204,7 @@ describe('RoomTemplatesPanel 房间模板', () => {
     await wrapper.find('.rtp-actions .hf-btn').trigger('click')
     expect(wrapper.find('.rtp-mask').exists()).toBe(true)
     await wrapper.find('.rtp-field input').setValue('晚间专注')
-    await wrapper.find('.rtp-modal-foot .hf-btn:not(.hf-btn.hf-btn--ghost)').trigger('click')
+    await wrapper.find('.rtp-modal-foot .hf-btn:not(.hf-btn--ghost)').trigger('click')
     expect(mockCreateTemplate).toHaveBeenCalledWith('晚间专注', {
       category: 'custom',
       icon: '📦',
@@ -214,14 +214,14 @@ describe('RoomTemplatesPanel 房间模板', () => {
 
   it('应用模板调用 applyTemplate', async () => {
     const wrapper = await mountPanel()
-    const applyBtn = wrapper.findAll('.rtp-tpl-actions .hf-btn.hf-btn--sm')[0]
+    const applyBtn = wrapper.findAll('.rtp-tpl-actions .hf-btn--sm')[0]
     await applyBtn.trigger('click')
     expect(mockApplyTemplate).toHaveBeenCalledWith('tmpl-deep-work')
   })
 
   it('克隆内置模板调用 cloneBuiltInTemplate', async () => {
     const wrapper = await mountPanel()
-    const cloneBtn = wrapper.findAll('.rtp-tpl-actions .hf-btn.hf-btn--sm')[1]
+    const cloneBtn = wrapper.findAll('.rtp-tpl-actions .hf-btn--sm')[1]
     await cloneBtn.trigger('click')
     expect(mockCloneBuiltInTemplate).toHaveBeenCalledWith('tmpl-deep-work')
   })
@@ -230,9 +230,9 @@ describe('RoomTemplatesPanel 房间模板', () => {
     const wrapper = await mountPanel()
     const tpls = wrapper.findAll('.rtp-tpl')
     // 内置模板删除按钮禁用
-    expect(tpls[0].find('.hf-btn.hf-btn--danger').attributes('disabled')).toBeDefined()
+    expect(tpls[0].find('.hf-btn--danger').attributes('disabled')).toBeDefined()
     // 自定义模板可删除
-    const delBtn = tpls[1].find('.hf-btn.hf-btn--danger')
+    const delBtn = tpls[1].find('.hf-btn--danger')
     expect(delBtn.attributes('disabled')).toBeUndefined()
     await delBtn.trigger('click')
     expect(mockDeleteTemplate).toHaveBeenCalledWith('tmpl_custom_1')
@@ -240,7 +240,7 @@ describe('RoomTemplatesPanel 房间模板', () => {
 
   it('导出模板调用 exportTemplate', async () => {
     const wrapper = await mountPanel()
-    const exportBtn = wrapper.findAll('.rtp-tpl-actions .hf-btn.hf-btn--sm')[2]
+    const exportBtn = wrapper.findAll('.rtp-tpl-actions .hf-btn--sm')[2]
     await exportBtn.trigger('click')
     expect(mockExportTemplate).toHaveBeenCalledWith('tmpl-deep-work')
   })
@@ -255,7 +255,7 @@ describe('RoomTemplatesPanel 房间模板', () => {
 
     await wrapper.find('.rtp-actions .hf-btn').trigger('click')
     await wrapper.find('.rtp-field input').setValue('三列网格')
-    await wrapper.find('.rtp-modal-foot .hf-btn:not(.hf-btn.hf-btn--ghost)').trigger('click')
+    await wrapper.find('.rtp-modal-foot .hf-btn:not(.hf-btn--ghost)').trigger('click')
     expect(mockCreateLayout).toHaveBeenCalledWith('三列网格', { type: 'grid', columns: 3 })
   })
 
@@ -268,7 +268,7 @@ describe('RoomTemplatesPanel 房间模板', () => {
 
     await wrapper.find('.rtp-actions .hf-btn').trigger('click')
     await wrapper.find('.rtp-field input').setValue('深夜书房')
-    await wrapper.find('.rtp-modal-foot .hf-btn:not(.hf-btn.hf-btn--ghost)').trigger('click')
+    await wrapper.find('.rtp-modal-foot .hf-btn:not(.hf-btn--ghost)').trigger('click')
     expect(mockCreateScene).toHaveBeenCalledWith('深夜书房', { description: '' })
   })
 

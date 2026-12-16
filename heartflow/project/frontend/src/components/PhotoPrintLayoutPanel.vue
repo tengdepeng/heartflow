@@ -74,8 +74,8 @@
       </div>
 
       <div class="pl-section pl-actions">
-        <button class="hf-btn" data-test="pl-print" :disabled="!pages.length" @click="onPrint">打印 / 另存 PDF</button>
-        <button class="hf-btn" data-test="pl-export-png" :disabled="!pages.length || busy" @click="onExportPng">导出 PNG 拼版</button>
+        <button class="pd-btn" data-test="pl-print" :disabled="!pages.length" @click="onPrint">打印 / 另存 PDF</button>
+        <button class="pd-btn" data-test="pl-export-png" :disabled="!pages.length || busy" @click="onExportPng">导出 PNG 拼版</button>
       </div>
       <p v-if="busy" class="pl-hint" data-test="pl-status">正在生成 PNG…</p>
       <p v-if="error" class="pl-error" data-test="pl-error">{{ error }}</p>

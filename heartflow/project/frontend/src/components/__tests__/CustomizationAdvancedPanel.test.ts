@@ -92,7 +92,7 @@ describe('CustomizationAdvancedPanel 高级定制', () => {
   it('创建主题并持久化', async () => {
     const wrapper = await mountPanel({})
     await wrapper.find('input.ca-input').setValue('苔绿')
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     const themes = JSON.parse(kv[THEMES_KEY])
@@ -106,7 +106,7 @@ describe('CustomizationAdvancedPanel 高级定制', () => {
       [THEMES_KEY]: JSON.stringify([theme({ name: '青瓷' })]),
     })
     await wrapper.findAll('input.ca-input')[1].setValue('定稿快照')
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '存档')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '存档')!.trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     const snaps = JSON.parse(kv[SNAPSHOTS_KEY])

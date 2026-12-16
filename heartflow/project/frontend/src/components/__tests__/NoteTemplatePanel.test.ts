@@ -215,7 +215,7 @@ describe('NoteTemplatePanel 笔记模板', () => {
     await wrapper.find('.ntp-card .hf-btn').trigger('click')
     await nextTick()
     await wrapper.find('.ntp-input').setValue('产品评审')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await nextTick()
     expect(mockCreateFromTemplate).toHaveBeenCalled()
     const emitted = wrapper.emitted('create-note')
@@ -260,7 +260,7 @@ describe('NoteTemplatePanel 笔记模板', () => {
     await nextTick()
     expect(wrapper.text()).toContain('我的模板')
     expect(wrapper.text()).toContain('自定义模板')
-    await wrapper.find('.ntp-card .hf-btn.hf-btn--danger').trigger('click')
+    await wrapper.find('.ntp-card .hf-btn--danger').trigger('click')
     expect(mockDeleteTemplate).toHaveBeenCalledWith('custom:abc')
   })
 

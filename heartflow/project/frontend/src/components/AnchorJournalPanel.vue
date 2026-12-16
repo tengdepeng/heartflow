@@ -89,7 +89,7 @@
             </div>
             <span class="ajp-item-actions">
               <span class="ajp-item-link-count" :data-test="'ajp-link-count-' + j.id">相关记录 {{ linkCount(j.id) }}</span>
-              <button class="hf-btn hf-touch-target" :data-test="'ajp-link-' + j.id" @click="openLink(j)">🔗 引用</button>
+              <button class="hf-btn ajp-btn--link hf-touch-target" :data-test="'ajp-link-' + j.id" @click="openLink(j)">🔗 引用</button>
               <button class="hf-btn hf-btn--danger hf-touch-target" @click="removeJournal(j)">删除</button>
             </span>
           </div>

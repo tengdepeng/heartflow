@@ -87,7 +87,7 @@
           </template>
           <button
             v-if="timer.state.value !== 'idle' && timer.state.value !== 'completed'"
-            class="hf-btn"
+            class="hf-btn mt-btn-skip"
             @click="timer.skipToEnd()"
           >结束</button>
         </div>

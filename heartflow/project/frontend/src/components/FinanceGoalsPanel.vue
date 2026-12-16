@@ -1,8 +1,8 @@
 <template>
   <section class="fg-panel" aria-label="财务目标与投资追踪">
-    <div class="hf-panel-head fg-panel-head">
-      <span class="hf-panel-title fg-panel-title">🏦 财务目标</span>
-      <span class="hf-panel-sub fg-panel-sub">目标 · 投资 · 健康 · 时间线</span>
+    <div class="fg-panel-head">
+      <span class="fg-panel-title">🏦 财务目标</span>
+      <span class="fg-panel-sub">目标 · 投资 · 健康 · 时间线</span>
     </div>
 
     <!-- 财务目标 -->
@@ -18,7 +18,7 @@
           <option v-for="(meta, key) in GOAL_TERM_META" :key="key" :value="key">{{ meta.label }}</option>
         </select>
         <input v-model="goalForm.monthly" type="number" min="0" class="fg-input fg-input-sm" placeholder="月存" />
-        <button class="hf-btn hf-btn--primary" @click="createGoal">创建</button>
+        <button class="fg-btn fg-btn-primary" @click="createGoal">创建</button>
       </div>
       <ul v-if="goals.length" class="fg-list">
         <li v-for="g in goals" :key="g.id" class="fg-goal">
@@ -34,8 +34,8 @@
             <span v-if="g.achieved" class="fg-goal-done">✅ 已完成</span>
             <div class="fg-goal-actions" v-else>
               <input :value="progressInputs[g.id] ?? ''" @input="progressInputs[g.id] = ($event.target as HTMLInputElement).value" type="number" min="0" class="fg-input fg-input-xs" placeholder="进度" />
-              <button class="hf-btn hf-btn--sm" @click="updateProgress(g.id)">更新</button>
-              <button v-if="g.monthlyContribution > 0" class="hf-btn hf-btn--sm" @click="addMonthly(g.id)">+{{ g.monthlyContribution }}</button>
+              <button class="fg-btn fg-btn-sm" @click="updateProgress(g.id)">更新</button>
+              <button v-if="g.monthlyContribution > 0" class="fg-btn fg-btn-sm" @click="addMonthly(g.id)">+{{ g.monthlyContribution }}</button>
             </div>
           </div>
         </li>
@@ -53,7 +53,7 @@
         <input v-model="invForm.name" class="fg-input" placeholder="名称" />
         <input v-model="invForm.principal" type="number" min="0" class="fg-input fg-input-sm" placeholder="本金" />
         <input v-model="invForm.value" type="number" min="0" class="fg-input fg-input-sm" placeholder="市值" />
-        <button class="hf-btn hf-btn--primary" @click="addInv">添加</button>
+        <button class="fg-btn fg-btn-primary" @click="addInv">添加</button>
       </div>
       <div v-if="portfolio.investmentCount" class="fg-ov">
         <span>总市值 ¥{{ portfolio.totalValue.toLocaleString() }}</span>
@@ -70,7 +70,7 @@
             <span class="fg-goal-term">本金 ¥{{ inv.principal.toLocaleString() }} → 市值 ¥{{ inv.currentValue.toLocaleString() }}</span>
             <div class="fg-goal-actions">
               <input :value="valueInputs[inv.id] ?? ''" @input="valueInputs[inv.id] = ($event.target as HTMLInputElement).value" type="number" min="0" class="fg-input fg-input-xs" placeholder="新市值" />
-              <button class="hf-btn hf-btn--sm" @click="updateInv(inv.id)">更新</button>
+              <button class="fg-btn fg-btn-sm" @click="updateInv(inv.id)">更新</button>
             </div>
           </div>
         </li>
@@ -85,7 +85,7 @@
         <input v-model="healthForm.savings" type="number" min="0" class="fg-input fg-input-sm" placeholder="总储蓄" />
         <input v-model="healthForm.debt" type="number" min="0" class="fg-input fg-input-sm" placeholder="总负债" />
         <input v-model="healthForm.expenses" type="number" min="0" class="fg-input fg-input-sm" placeholder="月支出" />
-        <button class="hf-btn hf-btn--primary" @click="assessHealth">评估</button>
+        <button class="fg-btn fg-btn-primary" @click="assessHealth">评估</button>
       </div>
       <div v-if="latestScore" class="fg-health">
         <div class="fg-goal-head">
@@ -102,7 +102,7 @@
     <!-- 财务时间线 -->
     <div class="fg-block">
       <span class="fg-block-label">🗓 财务时间线 · {{ timeline.length }}</span>
-      <button class="hf-btn hf-btn--sm" @click="rebuildTimeline">刷新</button>
+      <button class="fg-btn fg-btn-sm" @click="rebuildTimeline">刷新</button>
       <ul v-if="timeline.length" class="fg-list">
         <li v-for="ev in timeline" :key="ev.id" class="fg-event">
           <span class="fg-event-icon">{{ tlIcon(ev.type) }}</span>

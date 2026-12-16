@@ -1,8 +1,8 @@
 <template>
   <section class="rop" aria-label="恢复优化">
-    <div class="hf-panel-head rop-head">
-      <span class="hf-panel-title rop-title">🧘 恢复优化</span>
-      <span class="hf-panel-sub rop-sub">恢复评分 · 过度训练 · 恢复计划 · 周期化训练</span>
+    <div class="rop-head">
+      <span class="rop-title">🧘 恢复优化</span>
+      <span class="rop-sub">恢复评分 · 过度训练 · 恢复计划 · 周期化训练</span>
     </div>
 
     <div v-if="records.length === 0" class="rop-empty">

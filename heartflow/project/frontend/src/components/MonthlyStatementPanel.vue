@@ -39,7 +39,7 @@
 
     <div v-if="hasData" class="msp-actions">
       <button class="hf-btn" @click="exportMd">导出 Markdown</button>
-      <button class="hf-btn" @click="exportCsv">导出 CSV</button>
+      <button class="hf-btn msp-btn--alt" @click="exportCsv">导出 CSV</button>
     </div>
   </section>
 </template>

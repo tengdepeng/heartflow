@@ -1,8 +1,8 @@
 <template>
   <section class="ta-panel" aria-label="足迹分析">
-    <div class="hf-panel-head ta-panel-head">
-      <span class="hf-panel-title ta-panel-title">🧭 足迹分析</span>
-      <span class="hf-panel-sub ta-panel-sub">探索气象 · 走过多远</span>
+    <div class="ta-panel-head">
+      <span class="ta-panel-title">🧭 足迹分析</span>
+      <span class="ta-panel-sub">探索气象 · 走过多远</span>
     </div>
 
     <!-- 探索势能 -->

@@ -1,8 +1,8 @@
 <template>
   <section class="na-panel" aria-label="资产负债净资产">
-    <header class="hf-panel-head na-head">
-      <span class="hf-panel-title na-title">🏠 资产负债净资产</span>
-      <span class="hf-panel-sub na-sub">资产 − 负债 = 净资产 · 仪表盘 + 趋势</span>
+    <header class="na-head">
+      <span class="na-title">🏠 资产负债净资产</span>
+      <span class="na-sub">资产 − 负债 = 净资产 · 仪表盘 + 趋势</span>
     </header>
 
     <!-- 净资产仪表盘 -->

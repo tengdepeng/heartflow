@@ -6,14 +6,14 @@
       <div class="atmos-door-light"></div>
     </div>
 
-    <header data-enter class="hf-panel-head home-header">
+    <header data-enter class="home-header">
       <div class="home-header-ornament">
         <span class="orn-line"></span>
         <span class="orn-diamond">✦</span>
         <span class="orn-line"></span>
       </div>
-      <h1 class="hf-panel-title home-title">家</h1>
-      <p class="hf-panel-sub home-subtitle">原点 · 从这里走向所有房间</p>
+      <h1 class="home-title">家</h1>
+      <p class="home-subtitle">原点 · 从这里走向所有房间</p>
       <div class="home-header-ornament">
         <span class="orn-line"></span>
         <span class="orn-diamond">✦</span>
@@ -216,7 +216,7 @@
       <h3 class="section-label">访客模式</h3>
       <div class="guest-toggle">
         <button
-          class="hf-btn"
+          class="guest-btn"
           :class="{ active: visitorMode }"
           @click="toggleVisitorMode"
         >

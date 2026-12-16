@@ -32,7 +32,7 @@
           </div>
           <div v-if="s.summary" class="dsl-summary">{{ s.summary }}</div>
         </div>
-        <button class="hf-btn" @click="dlg.restoreSession(s.id)">恢复</button>
+        <button class="hf-btn dsl-btn-restore" @click="dlg.restoreSession(s.id)">恢复</button>
       </div>
     </div>
   </div>

@@ -1,9 +1,9 @@
 <template>
   <section class="hcarch">
-    <div class="hf-panel-head hcarch-head">
+    <div class="hcarch-head">
       <div class="hcarch-title-wrap">
-        <span class="hf-panel-title hcarch-title">🌿 健康档案</span>
-        <span class="hf-panel-sub hcarch-sub">把经络 / 情绪 / 体质的碎记，拢成一册安放</span>
+        <span class="hcarch-title">🌿 健康档案</span>
+        <span class="hcarch-sub">把经络 / 情绪 / 体质的碎记，拢成一册安放</span>
       </div>
       <button class="hcarch-gen" :disabled="!canGenerate" @click="generate">
         {{ generating ? '生成中…' : isSealed ? '⊥ 重新生成' : '+ 生成健康档案' }}

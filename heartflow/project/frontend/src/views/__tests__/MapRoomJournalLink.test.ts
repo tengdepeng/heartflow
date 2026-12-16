@@ -25,7 +25,7 @@ async function addPlace(wrapper: any, name: string) {
   await wrapper.find('input[placeholder="地点名称"]').setValue(name)
   await wrapper.find('input[placeholder="城市（可联想）"]').setValue('北京')
   await nextTick()
-  await wrapper.find('.add-row button.hf-btn').trigger('click')
+  await wrapper.find('.add-row button.mr-btn').trigger('click')
   await flushPromises()
 }
 

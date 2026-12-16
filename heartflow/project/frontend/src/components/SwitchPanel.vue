@@ -55,8 +55,8 @@ function pickSurface(v: SurfaceState) {
   <transition name="sp-fade">
     <div v-if="isOpen" class="sp-backdrop" @click.self="close">
       <div class="switch-panel" role="dialog" aria-modal="true" aria-label="三层空间切换面板">
-        <header class="hf-panel-head sp-head">
-          <span class="hf-panel-title sp-title">空间切换</span>
+        <header class="sp-head">
+          <span class="sp-title">空间切换</span>
           <button class="sp-close" type="button" aria-label="关闭" @click="close">✕</button>
         </header>
 

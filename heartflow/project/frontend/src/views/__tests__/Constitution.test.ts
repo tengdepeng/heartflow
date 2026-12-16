@@ -452,7 +452,7 @@ describe('Constitution 心流宪法视图', () => {
     expect(wrapper.text()).toContain('确认删除')
 
     // 点击确认删除按钮（stylus-btn-danger）
-    const confirmBtn = wrapper.find('.hf-btn.hf-btn--danger')
+    const confirmBtn = wrapper.find('.stylus-btn-danger')
     await confirmBtn.trigger('click')
     await wrapper.vm.$nextTick()
 

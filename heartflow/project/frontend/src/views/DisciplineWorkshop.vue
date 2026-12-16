@@ -36,13 +36,13 @@
       <div v-if="hasWillpowerData" class="perception-grid">
         <!-- #82 习惯自动化：强度等级分布 + 已自动化占比 -->
         <div class="perception-card">
-          <div class="hf-panel-head pc-head"><span class="pc-icon">🪞</span><span class="hf-panel-title pc-title">习惯自动化</span></div>
+          <div class="pc-head"><span class="pc-icon">🪞</span><span class="pc-title">习惯自动化</span></div>
           <p class="pc-desc">习惯越稳固，越「自动运转」，越省意志力。</p>
           <div class="pc-figure">
             <span class="pc-big">{{ habitAuto.automatedCount }}</span>
             <span class="pc-big-label">已自动化（强 + 极强）</span>
           </div>
-          <div class="hf-panel-sub pc-sub">占 {{ automatedSharePct }}% · 中位强度 {{ medianStrength }}</div>
+          <div class="pc-sub">占 {{ automatedSharePct }}% · 中位强度 {{ medianStrength }}</div>
           <div class="pc-bars">
             <div v-for="b in habitAuto.levelBuckets" :key="b.level" class="pc-bar-row">
               <span class="pc-bar-label">{{ b.level }}</span>
@@ -54,7 +54,7 @@
 
         <!-- #74 难度构成：中性成本代理 -->
         <div class="perception-card">
-          <div class="hf-panel-head pc-head"><span class="pc-icon">🧱</span><span class="hf-panel-title pc-title">难度构成</span></div>
+          <div class="pc-head"><span class="pc-icon">🧱</span><span class="pc-title">难度构成</span></div>
           <p class="pc-desc">你立下的习惯按难度（简单 / 中等 / 困难 / 极限）的分布。</p>
           <div class="pc-bars">
             <div v-for="b in taskCost.buckets" :key="b.difficulty" class="pc-bar-row">
@@ -67,7 +67,7 @@
 
         <!-- #83 时段偏好：粗粒度代理（习惯本身不含时刻） -->
         <div class="perception-card">
-          <div class="hf-panel-head pc-head"><span class="pc-icon">🕯️</span><span class="hf-panel-title pc-title">仪式时段偏好</span></div>
+          <div class="pc-head"><span class="pc-icon">🕯️</span><span class="pc-title">仪式时段偏好</span></div>
           <p class="pc-desc">你安排仪式的时段偏好（粗粒度代理：习惯本身不含时刻）。</p>
           <div class="pc-figure">
             <span class="pc-big">{{ scheduledSharePct }}%</span>

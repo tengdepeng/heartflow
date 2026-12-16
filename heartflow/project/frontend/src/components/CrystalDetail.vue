@@ -2,7 +2,7 @@
   <Teleport to="body">
     <Transition name="modal">
       <div v-if="crystal" class="modal-overlay" @click.self="$emit('close')">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-label="结晶详情" :style="{ borderColor: crystal.color + '44' }">
+        <div class="modal-card" :style="{ borderColor: crystal.color + '44' }">
           <!-- 结晶展示区 -->
           <div class="crystal-display">
             <div class="crystal-icon" :style="{ color: crystal.color }">
@@ -121,7 +121,7 @@
           </div>
 
           <!-- 关闭按钮 -->
-          <button class="hf-btn" aria-label="关闭" @click="$emit('close')">✕</button>
+          <button class="close-btn" @click="$emit('close')">✕</button>
         </div>
       </div>
     </Transition>
@@ -136,7 +136,6 @@ import { escapeHtml } from '../utils/html'
 import { updateCrystal } from '../engine/storage/crystal'
 // 接线结晶视觉孤儿 getCrystalVisuals（INCR-437：详情弹窗暴露 complexity 繁度）
 import { getCrystalVisuals } from '../modules/crystal'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import {
   MOTIFS,
   PIXELS,
@@ -149,13 +148,10 @@ const props = defineProps<{
   session: FocusSession | null
 }>()
 
-const emit = defineEmits<{ close: [] }>()
+defineEmits<{ close: [] }>()
 
 const crystal = computed(() => props.crystal)
 const session = computed(() => props.session)
-
-// Esc 关闭：全站浮层统一契约
-useEscapeDismiss(() => !!crystal.value, () => emit('close'))
 
 // INCR-437：接线结晶视觉孤儿 getCrystalVisuals（详情弹窗暴露 complexity 繁度）
 // 仅取 complexity（基因派生·标签维度繁度 1-4）；color 与 crystal.color 等价、shape/glowIntensity

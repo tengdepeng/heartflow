@@ -84,7 +84,7 @@ describe('MaterialLibraryPanel 材质库', () => {
     const wrapper = mountPanel()
     await flushPromises()
     await wrapper.find('.mlp-create input[type="text"]').setValue('自定义星辉')
-    await wrapper.find('.mlp-create-actions .hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.mlp-create-actions .hf-btn--primary').trigger('click')
     expect(getMaterialLibrary().some((m) => m.name === '自定义星辉')).toBe(true)
     expect(wrapper.text()).toContain('自定义星辉')
     expect(wrapper.text()).toContain(`当前 ${PRESET_TOTAL + 1} 种`)
@@ -94,7 +94,7 @@ describe('MaterialLibraryPanel 材质库', () => {
   it('名称为空时创建按钮禁用', async () => {
     const wrapper = mountPanel()
     await flushPromises()
-    const btn = wrapper.find('.mlp-create-actions .hf-btn.hf-btn--primary')
+    const btn = wrapper.find('.mlp-create-actions .hf-btn--primary')
     expect((btn.element as HTMLButtonElement).disabled).toBe(true)
   })
 

@@ -27,7 +27,7 @@
         />
       </label>
       <button
-        class="hf-btn hf-btn--primary"
+        class="pf-btn pf-btn--primary"
         type="button"
         :disabled="!draftTask.trim() || !draftReward.trim()"
         @click="addContract"
@@ -53,8 +53,8 @@
             <input v-model="editReward" class="pf-input" type="text" maxlength="60" @keydown.enter="saveEdit" />
           </label>
           <div class="pf-actions">
-            <button class="hf-btn hf-btn--primary" type="button" :disabled="!editTask.trim() || !editReward.trim()" @click="saveEdit">保存</button>
-            <button class="hf-btn" type="button" @click="cancelEdit">取消</button>
+            <button class="pf-btn pf-btn--primary" type="button" :disabled="!editTask.trim() || !editReward.trim()" @click="saveEdit">保存</button>
+            <button class="pf-btn" type="button" @click="cancelEdit">取消</button>
           </div>
         </div>
 
@@ -62,10 +62,10 @@
           <span class="pf-item__text">完成【{{ c.taskLabel }}】→ 奖励【{{ c.rewardText }}】</span>
           <span class="pf-item__meta">已完成 {{ c.completions }} 次<span v-if="c.paused"> · 已暂停</span></span>
           <div class="pf-actions">
-            <button class="hf-btn" type="button" :disabled="c.paused" @click="completeContract(c)">✓ 完成</button>
-            <button class="hf-btn" type="button" @click="togglePause(c.id)">{{ c.paused ? '恢复' : '暂停' }}</button>
-            <button class="hf-btn" type="button" @click="startEdit(c)">编辑</button>
-            <button class="hf-btn hf-btn--danger" type="button" @click="removeContract(c.id)">删除</button>
+            <button class="pf-btn pf-btn--done" type="button" :disabled="c.paused" @click="completeContract(c)">✓ 完成</button>
+            <button class="pf-btn" type="button" @click="togglePause(c.id)">{{ c.paused ? '恢复' : '暂停' }}</button>
+            <button class="pf-btn" type="button" @click="startEdit(c)">编辑</button>
+            <button class="pf-btn pf-btn--danger" type="button" @click="removeContract(c.id)">删除</button>
           </div>
           <span v-if="celebratingId === c.id" class="pf-spark" aria-hidden="true">✦</span>
         </div>

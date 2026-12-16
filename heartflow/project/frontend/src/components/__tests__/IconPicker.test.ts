@@ -27,7 +27,7 @@ describe('IconPicker', () => {
 
   it('清除按钮触发 change 并携带 null', async () => {
     const w = mount(IconPicker, { props: { modelValue: '📖' } })
-    await w.find('.hf-btn.hf-btn--ghost').trigger('click')
+    await w.find('.ip-btn-ghost').trigger('click')
     expect(w.emitted('change')![0]).toEqual([null])
   })
 })

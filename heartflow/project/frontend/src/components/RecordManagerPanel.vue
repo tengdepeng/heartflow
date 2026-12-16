@@ -1,8 +1,8 @@
 <template>
   <section class="rmp-panel" aria-label="记账明细">
-    <header class="hf-panel-head rmp-head">
-      <span class="hf-panel-title rmp-title">📋 记账明细</span>
-      <span class="hf-panel-sub rmp-sub">标签 / 账户 / 归档滤镜 · 按时间 / 金额 / 类别排序</span>
+    <header class="rmp-head">
+      <span class="rmp-title">📋 记账明细</span>
+      <span class="rmp-sub">标签 / 账户 / 归档滤镜 · 按时间 / 金额 / 类别排序</span>
       <span class="rmp-count">{{ result.total }} 条</span>
     </header>
 

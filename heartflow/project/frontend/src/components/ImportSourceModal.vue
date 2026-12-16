@@ -29,8 +29,8 @@
       </div>
 
       <div class="ism-actions">
-        <button class="hf-btn" @click="$emit('close')">取消</button>
-        <button class="hf-btn" @click="handleImport" :disabled="!formTitle || !formContent">导入</button>
+        <button class="hf-btn ism-btn-cancel" @click="$emit('close')">取消</button>
+        <button class="hf-btn ism-btn-import" @click="handleImport" :disabled="!formTitle || !formContent">导入</button>
       </div>
     </div>
   </div>

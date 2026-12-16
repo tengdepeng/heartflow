@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="hz-panel">
-    <header class="hf-panel-head hz-head">
-      <span class="hf-panel-title hz-title">📖 字源随手查</span>
+    <header class="hz-head">
+      <span class="hz-title">📖 字源随手查</span>
       <span class="hz-count">{{ db.length }} 字</span>
     </header>
 

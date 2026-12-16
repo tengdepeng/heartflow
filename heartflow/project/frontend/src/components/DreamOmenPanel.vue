@@ -2,9 +2,9 @@
   <section class="dmo-archive" aria-label="意象之镜">
     <!-- 空态（无梦境） -->
     <template v-if="!hasData">
-      <div class="hf-panel-head dmo-head">
-        <span class="hf-panel-title dmo-title">🪞 意象之镜</span>
-        <span class="hf-panel-status dmo-badge dmo-badge-neutral">梦镜未启</span>
+      <div class="dmo-head">
+        <span class="dmo-title">🪞 意象之镜</span>
+        <span class="dmo-badge dmo-badge-neutral">梦镜未启</span>
       </div>
       <p class="dmo-empty">
         梦乡还空着。记下第一场梦，意象会在这面镜子里显影——水、飞、坠落，都是心绪的倒影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="hf-panel-head dmo-head">
-        <span class="hf-panel-title dmo-title">🪞 意象之镜</span>
-        <span class="hf-panel-status dmo-badge dmo-badge-gold">{{ omenCount }} 意象</span>
+      <div class="dmo-head">
+        <span class="dmo-title">🪞 意象之镜</span>
+        <span class="dmo-badge dmo-badge-gold">{{ omenCount }} 意象</span>
       </div>
 
       <!-- 高频意象 -->

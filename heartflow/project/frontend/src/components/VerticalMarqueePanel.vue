@@ -71,10 +71,10 @@ function onReset() {
 
 <template>
   <section class="vmq-panel">
-    <header class="hf-panel-head vmq-head">
+    <header class="vmq-head">
       <div class="vmq-head-text">
         <span class="vmq-kicker">触角 · 公告轮播</span>
-        <h3 class="hf-panel-title vmq-title">垂直跑马灯</h3>
+        <h3 class="vmq-title">垂直跑马灯</h3>
       </div>
       <button
         class="vmq-pause"

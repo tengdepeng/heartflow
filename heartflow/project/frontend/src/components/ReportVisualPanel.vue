@@ -1,8 +1,8 @@
 <template>
   <section class="rv-panel" aria-label="报表可视化">
-    <header class="hf-panel-head rv-head">
-      <span class="hf-panel-title rv-title">📊 报表可视化</span>
-      <span class="hf-panel-sub rv-sub">同比环比 · 分类占比/趋势/排行榜 · 年度热力图</span>
+    <header class="rv-head">
+      <span class="rv-title">📊 报表可视化</span>
+      <span class="rv-sub">同比环比 · 分类占比/趋势/排行榜 · 年度热力图</span>
     </header>
 
     <!-- 视图切换 -->

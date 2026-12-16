@@ -1,8 +1,8 @@
 <template>
   <section class="dmp">
-    <header class="hf-panel-head dmp-header">
-      <h2 class="hf-panel-title dmp-title">📊 维度映射</h2>
-      <p class="hf-panel-sub dmp-sub">数据 · 视觉 · 隐喻</p>
+    <header class="dmp-header">
+      <h2 class="dmp-title">📊 维度映射</h2>
+      <p class="dmp-sub">数据 · 视觉 · 隐喻</p>
     </header>
 
     <div class="dmp-body">

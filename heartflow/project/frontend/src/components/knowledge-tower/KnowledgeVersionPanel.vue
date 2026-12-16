@@ -101,7 +101,7 @@
 
             <!-- 回滚预览 -->
             <div class="kvp-rollback">
-              <button class="hf-btn" @click="previewRollback(v)">↩ 回滚到此版本</button>
+              <button class="hf-btn kvp-btn--rollback" @click="previewRollback(v)">↩ 回滚到此版本</button>
               <p v-if="rollbackPreview && rollbackPreview.versionId === v.id" class="kvp-rollback-preview">
                 将恢复标题「{{ rollbackPreview.title }}」、描述与 {{ rollbackPreview.tags.length }} 个标签（分类保持不变）
               </p>

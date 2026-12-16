@@ -1,9 +1,9 @@
 <template>
   <section class="odp" data-test="old-dream-panel" aria-label="旧梦潭">
-    <header class="hf-panel-head odp-head">
+    <header class="odp-head">
       <div class="odp-head-titles">
-        <span class="hf-panel-title odp-title">🌊 旧梦潭</span>
-        <span class="hf-panel-sub odp-sub">已完成的目标 · 归档陈列与打捞</span>
+        <span class="odp-title">🌊 旧梦潭</span>
+        <span class="odp-sub">已完成的目标 · 归档陈列与打捞</span>
       </div>
       <span class="odp-count" data-test="odp-count">{{ overview.total }}</span>
     </header>

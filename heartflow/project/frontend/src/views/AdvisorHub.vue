@@ -137,10 +137,10 @@
 
       <!-- 操作按钮组 -->
       <div data-enter class="ah-action-row">
-        <button class="hf-btn" @click="openCreate" :disabled="userAdvisors.length >= maxAdvisors">+ 创建幕僚</button>
-        <button class="hf-btn" @click="setEmbedded('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
-        <button class="hf-btn" @click="chatWithSelectedAdvisor" :disabled="!advisors.length">💬 与幕僚对话</button>
-        <button class="hf-btn" data-test="mirror-self-entry" @click="$router.push('/mirror-self')">🪞 镜我</button>
+        <button class="hf-btn ah-btn-new" @click="openCreate" :disabled="userAdvisors.length >= maxAdvisors">+ 创建幕僚</button>
+        <button class="hf-btn ah-btn-affinity" @click="setEmbedded('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
+        <button class="hf-btn ah-btn-affinity ah-btn-chat" @click="chatWithSelectedAdvisor" :disabled="!advisors.length">💬 与幕僚对话</button>
+        <button class="hf-btn ah-btn-affinity" data-test="mirror-self-entry" @click="$router.push('/mirror-self')">🪞 镜我</button>
       </div>
 
       <!-- 镜我对白会话（归档） -->
@@ -177,9 +177,9 @@
           <p class="ah-aura-desc">思绪沉淀都在这里。新建即可记录，或贴为浮窗便签。</p>
           <div class="ah-notes-bar">
             <SearchInput v-model="noteQuery" placeholder="搜索笔记标题或内容…" :debounce="150" />
-            <button class="hf-btn ah-notes-new" @click="noteEditor.openCreate()">+ 新建笔记</button>
+            <button class="hf-btn ah-btn-affinity ah-notes-new" @click="noteEditor.openCreate()">+ 新建笔记</button>
             <button
-              class="hf-btn ah-sticky-toggle"
+              class="hf-btn ah-btn-affinity ah-sticky-toggle"
               :class="{ active: stickyLayer }"
               @click="stickyLayer = !stickyLayer"
               :title="stickyLayer ? '隐藏浮层便签' : '显示浮层便签'"
@@ -298,8 +298,8 @@
               </select>
             </div>
             <div class="ah-dialog-actions">
-              <button class="hf-btn" @click="showModal = false">取消</button>
-              <button class="hf-btn" @click="saveAdvisor" :disabled="!form.name.trim()">保存</button>
+              <button class="hf-btn ah-btn-cancel" @click="showModal = false">取消</button>
+              <button class="hf-btn ah-btn-save" @click="saveAdvisor" :disabled="!form.name.trim()">保存</button>
             </div>
           </div>
         </div>

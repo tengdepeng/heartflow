@@ -63,7 +63,7 @@
     <section data-enter><h3>📖 开了头的书</h3>
       <div class="add-row">
         <input v-model="bookText" placeholder="留下一本书的名字…" @keyup.enter="addBook" class="uf-input" />
-        <button @click="addBook" class="hf-btn">+</button>
+        <button @click="addBook" class="uf-btn">+</button>
       </div>
       <div v-if="sortedBooks.length" class="item-list">
         <div v-for="b in sortedBooks" :key="b.id" class="item-card">
@@ -130,7 +130,7 @@
       </div>
       <div class="add-row">
         <input v-model="draftText" placeholder="留下一点片段…" @keyup.enter="addDraft" class="uf-input" />
-        <button @click="addDraft" class="hf-btn">+</button>
+        <button @click="addDraft" class="uf-btn">+</button>
       </div>
     </section>
 
@@ -149,7 +149,7 @@
 
     <!-- 清理按钮 -->
     <div class="cleanup-row">
-      <button class="hf-btn cleanup-btn" @click="confirmCleanup">清理搁置超过 30 天的种子</button>
+      <button class="uf-btn cleanup-btn" @click="confirmCleanup">清理搁置超过 30 天的种子</button>
     </div>
 
     <!-- 复垦气象（unfinished/garden-analytics 引擎：花园气象/今日拾起/拾起时机/复垦洞察，INCR-197） -->

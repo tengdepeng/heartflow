@@ -335,7 +335,7 @@ describe('BodyGreenhouse 视图', () => {
     mockDashboard.value = { overallScore: 50, achievementRate: 0.5, greenhouseHealth: 40, streak: 3, activeGoals: [] }
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.bel-btn').trigger('click')
     expect(mockRouter.push).toHaveBeenCalledWith('/garden')
   })
 
@@ -377,7 +377,7 @@ describe('BodyGreenhouse 视图', () => {
   it('睡眠快速记录含分期入口，展开后出现四段与时段输入', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.find('.sleep-stage-form').exists()).toBe(false)
-    const toggle = wrapper.findAll('.hf-btn.hf-btn--ghost').find(b => b.text().includes('分期'))!
+    const toggle = wrapper.findAll('.hf-btn--ghost').find(b => b.text().includes('分期'))!
     await toggle.trigger('click')
     const form = wrapper.find('.sleep-stage-form')
     expect(form.exists()).toBe(true)
@@ -387,7 +387,7 @@ describe('BodyGreenhouse 视图', () => {
 
   it('记录带分期的睡眠时透传 stages 与入睡/起床时点', async () => {
     const wrapper = await getWrapper()
-    await wrapper.findAll('.hf-btn.hf-btn--ghost').find(b => b.text().includes('分期'))!.trigger('click')
+    await wrapper.findAll('.hf-btn--ghost').find(b => b.text().includes('分期'))!.trigger('click')
     const form = wrapper.find('.sleep-stage-form')
     const numInputs = form.findAll('input[type="number"]')
     await numInputs[0].setValue(300) // 浅睡

@@ -1,9 +1,9 @@
 <template>
   <section class="ttt" aria-label="10-10-10 决策标尺">
-    <div class="hf-panel-head ttt-head">
+    <div class="ttt-head">
       <div class="ttt-titles">
-        <span class="hf-panel-title ttt-title">◍ 10-10-10</span>
-        <span class="hf-panel-sub ttt-sub">十分钟 · 十个月 · 十年后</span>
+        <span class="ttt-title">◍ 10-10-10</span>
+        <span class="ttt-sub">十分钟 · 十个月 · 十年后</span>
       </div>
       <button type="button" class="ttt-toggle" :class="{ active: composing }" @click="composing = !composing">
         {{ composing ? '收起' : '量一量' }}

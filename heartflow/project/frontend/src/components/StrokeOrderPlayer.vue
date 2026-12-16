@@ -43,10 +43,10 @@
     </div>
 
     <div class="sop-bar" v-if="strokes.length">
-      <button type="button" class="hf-btn" :aria-label="playing ? '暂停' : '播放'" @click="toggle">
+      <button type="button" class="sop-btn" :aria-label="playing ? '暂停' : '播放'" @click="toggle">
         {{ playing ? '⏸' : '▶' }}
       </button>
-      <button type="button" class="hf-btn" aria-label="重播" @click="replay">↻</button>
+      <button type="button" class="sop-btn" aria-label="重播" @click="replay">↻</button>
       <span class="sop-count">{{ shownCount }} / {{ strokes.length }} 画</span>
     </div>
     <p v-else class="sop-none">该字暂无笔顺数据</p>

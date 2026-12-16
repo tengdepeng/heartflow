@@ -93,9 +93,9 @@ const maxMinutes7d = computed(() =>
 
 <template>
   <section data-enter class="panel insight-panel">
-    <header class="hf-panel-head panel-header">
-      <h3 class="hf-panel-title panel-title">📊 冥想洞察</h3>
-      <p class="hf-panel-sub panel-sub">这些数字记录了你的冥想轨迹</p>
+    <header class="panel-header">
+      <h3 class="panel-title">📊 冥想洞察</h3>
+      <p class="panel-sub">这些数字记录了你的冥想轨迹</p>
     </header>
 
     <!-- 空数据温和降级 -->

@@ -127,7 +127,7 @@ describe('IntentFeedbackPanel 意图反馈学习', () => {
 
   it('重置学习调用 resetLearning', async () => {
     const wrapper = await mountPanel()
-    const btn = wrapper.find('.hf-btn.hf-btn--danger')
+    const btn = wrapper.find('.hf-btn--danger')
     expect(btn.attributes('disabled')).toBeUndefined()
     await btn.trigger('click')
     expect(mockResetLearning).toHaveBeenCalled()
@@ -144,6 +144,6 @@ describe('IntentFeedbackPanel 意图反馈学习', () => {
     const wrapper = await mountPanel()
     expect(wrapper.find('.ifp-empty').exists()).toBe(true)
     expect(wrapper.text()).toContain('暂无学习数据')
-    expect(wrapper.find('.hf-btn.hf-btn--danger').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('.hf-btn--danger').attributes('disabled')).toBeDefined()
   })
 })

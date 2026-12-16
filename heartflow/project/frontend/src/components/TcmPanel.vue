@@ -131,7 +131,7 @@ function fmtHour(h: number): string {
           <div v-if="expandedMeridianId === m.id" class="tcp-meridian-detail">
             <p class="tcp-meridian-path"><span class="tcp-detail-label">循行</span>{{ m.path }}</p>
             <p class="tcp-meridian-ind"><span class="tcp-detail-label">主治</span>{{ m.indications }}</p>
-            <button class="hf-btn" @click="filterByMeridian(m.id)">查看本经穴位（{{ listAcupoints(m.id).length }}）</button>
+            <button class="hf-btn tcp-btn-mini" @click="filterByMeridian(m.id)">查看本经穴位（{{ listAcupoints(m.id).length }}）</button>
           </div>
         </div>
       </div>

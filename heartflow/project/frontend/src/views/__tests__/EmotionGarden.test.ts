@@ -365,7 +365,7 @@ describe('EmotionGarden 花房空间布局', () => {
     mockRecords.value = createRecords(3)
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    const toggleBtns = wrapper.findAll('.hf-btn')
+    const toggleBtns = wrapper.findAll('.toggle-btn')
     expect(toggleBtns.length).toBe(2)
     expect(toggleBtns[0].classes()).toContain('active')
   })
@@ -374,7 +374,7 @@ describe('EmotionGarden 花房空间布局', () => {
     mockRecords.value = createRecords(3)
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    const layoutBtn = wrapper.findAll('.hf-btn')[1]
+    const layoutBtn = wrapper.findAll('.toggle-btn')[1]
     await layoutBtn.trigger('click')
     await wrapper.vm.$nextTick()
     expect(layoutBtn.classes()).toContain('active')
@@ -386,7 +386,7 @@ describe('EmotionGarden 花房空间布局', () => {
     mockRecords.value = createRecords(3)
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    const layoutBtn = wrapper.findAll('.hf-btn')[1]
+    const layoutBtn = wrapper.findAll('.toggle-btn')[1]
     await layoutBtn.trigger('click')
     await wrapper.vm.$nextTick()
     const zones = wrapper.findAll('.gh-zone')
@@ -400,7 +400,7 @@ describe('EmotionGarden 花房空间布局', () => {
     mockRecords.value = createRecords(3)
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    const layoutBtn = wrapper.findAll('.hf-btn')[1]
+    const layoutBtn = wrapper.findAll('.toggle-btn')[1]
     await layoutBtn.trigger('click')
     await wrapper.vm.$nextTick()
     const dots = wrapper.findAll('.zf-dot')
@@ -411,7 +411,7 @@ describe('EmotionGarden 花房空间布局', () => {
     mockRecords.value = createRecords(3)
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    const layoutBtn = wrapper.findAll('.hf-btn')[1]
+    const layoutBtn = wrapper.findAll('.toggle-btn')[1]
     await layoutBtn.trigger('click')
     await wrapper.vm.$nextTick()
     const dots = wrapper.findAll('.zf-dot')
@@ -459,7 +459,7 @@ describe('EmotionGarden 安全岛光路（蓝图心理安全机制）', () => {
     }))
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.sp-btn').trigger('click')
     expect(mockRouter.push).toHaveBeenCalledWith('/sanctuary')
   })
 
@@ -564,7 +564,7 @@ describe('集成：访客足迹面板', () => {
     await (inputs[0] as any).setValue('清风')
     await (wrapper.findAll('.vfp-chip')[1] as any).trigger('click') // 💧 浇水
     await (inputs[1] as any).setValue('路过，看见你的花开了')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.vfp-item').length).toBe(1)
     const item = wrapper.find('.vfp-item')
@@ -580,7 +580,7 @@ describe('集成：访客足迹面板', () => {
     const wrapper = await getWrapper()
     const inputs = wrapper.findAll('.vfp-input')
     await (inputs[0] as any).setValue('青鸟')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     // 未回复时显示回复输入区
     expect(wrapper.find('.vfp-item .vfp-reply').exists()).toBe(true)
@@ -664,7 +664,7 @@ describe('集成：花种杂交面板', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.1) // 0.1 < autumn 配方成功率 0.5 → 成功
     const wrapper = await getWrapper()
     const panel = cbp(wrapper)
-    await panel.find('.hf-btn.hf-btn--primary').trigger('click')
+    await panel.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(panel.find('.cbp-result').exists()).toBe(true)
     expect(panel.text()).toContain('🌸杂交成功')
@@ -677,7 +677,7 @@ describe('集成：花种杂交面板', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.9) // 0.9 ≥ 成功率 → 失败
     const wrapper = await getWrapper()
     const panel = cbp(wrapper)
-    await panel.find('.hf-btn.hf-btn--primary').trigger('click')
+    await panel.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(panel.find('.cbp-result.fail').exists()).toBe(true)
     expect(panel.text()).toContain('🍂杂交失败')
@@ -845,12 +845,12 @@ describe('EmotionGarden 情绪强度（INCR-550）', () => {
   it('渲染强度选择器与 5 个档位', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.find('.intensity-picker').exists()).toBe(true)
-    expect(wrapper.findAll('.hf-btn')).toHaveLength(5)
+    expect(wrapper.findAll('.intensity-btn')).toHaveLength(5)
   })
 
   it('默认选中中等（强度 3）', async () => {
     const wrapper = await getWrapper()
-    const active = wrapper.findAll('.hf-btn').filter(b => b.classes().includes('active'))
+    const active = wrapper.findAll('.intensity-btn').filter(b => b.classes().includes('active'))
     expect(active).toHaveLength(1)
     expect(active[0].attributes('title')).toBe('中等')
     expect(wrapper.find('.intensity-label').text()).toBe('中等')
@@ -858,7 +858,7 @@ describe('EmotionGarden 情绪强度（INCR-550）', () => {
 
   it('点击档位切换选中并更新预览文案', async () => {
     const wrapper = await getWrapper()
-    const btns = wrapper.findAll('.hf-btn')
+    const btns = wrapper.findAll('.intensity-btn')
     await btns[4].trigger('click')
     await wrapper.vm.$nextTick()
     expect(btns[4].classes()).toContain('active')
@@ -868,9 +868,9 @@ describe('EmotionGarden 情绪强度（INCR-550）', () => {
 
   it('种下花朵时把所选强度写入记录', async () => {
     const wrapper = await getWrapper()
-    const btns = wrapper.findAll('.hf-btn')
+    const btns = wrapper.findAll('.intensity-btn')
     await btns[0].trigger('click') // 很轻
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.plant-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(mockRecords.value).toHaveLength(1)
     expect(mockRecords.value[0].intensity).toBe(1)
@@ -878,11 +878,11 @@ describe('EmotionGarden 情绪强度（INCR-550）', () => {
 
   it('种下后强度回落到缺省中性档', async () => {
     const wrapper = await getWrapper()
-    const btns = wrapper.findAll('.hf-btn')
+    const btns = wrapper.findAll('.intensity-btn')
     await btns[4].trigger('click')
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.plant-btn').trigger('click')
     await wrapper.vm.$nextTick()
-    const active = wrapper.findAll('.hf-btn').filter(b => b.classes().includes('active'))
+    const active = wrapper.findAll('.intensity-btn').filter(b => b.classes().includes('active'))
     expect(active[0].attributes('title')).toBe('中等')
   })
 

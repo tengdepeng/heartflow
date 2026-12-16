@@ -61,7 +61,7 @@ describe('ObservingPanel 观星指数', () => {
     const wrapper = await mountPanel({
       [HISTORY_KEY]: [{ date: '2026-08-20', score: 70 }],
     })
-    await wrapper.find('button.hf-btn.hf-btn--danger').trigger('click')
+    await wrapper.find('button.hf-btn--danger').trigger('click')
     await wrapper.vm.$nextTick()
     expect((await storedKV())[HISTORY_KEY].length).toBe(0)
     expect(wrapper.text()).toContain('暂无历史记录')

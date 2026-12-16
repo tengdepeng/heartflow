@@ -98,7 +98,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 }
 .bz-sub {
   margin: 0;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-pillars {
@@ -119,7 +119,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 }
 .bz-pillar-label {
   margin: 0 0 3px;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-pillar-gz {
@@ -130,18 +130,18 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 }
 .bz-pillar-el {
   margin: var(--hf-s-xxs) 0 0;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-pillar-nayin {
   margin: 1px 0 0;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--w2-bz-pillar-nayin-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-elements { margin-top: var(--hf-s-sm); }
 .bz-el-label {
   margin: 0 0 var(--hf-s-xs);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-el-tags {
@@ -170,7 +170,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 }
 .bz-note {
   margin: 0 0 3px;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.6;
   color: var(--w2-bz-note-fg, rgba(var(--text-primary-rgb), 0.6));
 }

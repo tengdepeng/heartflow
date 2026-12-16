@@ -12,14 +12,14 @@
       <div class="cl-tabs">
         <button
           type="button"
-          class="hf-btn pd-mini"
+          class="pd-btn pd-mini"
           :class="{ active: role === 'host' }"
           data-test="cl-role-host"
           @click="role = 'host'"
         >房主</button>
         <button
           type="button"
-          class="hf-btn pd-mini"
+          class="pd-btn pd-mini"
           :class="{ active: role === 'guest' }"
           data-test="cl-role-guest"
           @click="role = 'guest'"
@@ -36,7 +36,7 @@
             归属日期
             <input v-model="date" type="date" data-test="cl-date" />
           </label>
-          <button type="button" class="hf-btn pd-mini" data-test="cl-create" @click="onCreate">生成收集码</button>
+          <button type="button" class="pd-btn pd-mini" data-test="cl-create" @click="onCreate">生成收集码</button>
         </div>
 
         <div v-if="settings.active" class="cl-active">
@@ -77,7 +77,7 @@
             照片
             <input type="file" multiple accept="image/*" data-test="cl-guest-file" @change="onGuestFiles" />
           </label>
-          <button type="button" class="hf-btn pd-mini" data-test="cl-export" @click="onExport">导出参与包</button>
+          <button type="button" class="pd-btn pd-mini" data-test="cl-export" @click="onExport">导出参与包</button>
         </div>
         <p class="cl-hint">导出的 zip 由你自行交给房主；本软件不会上传任何文件。</p>
       </template>

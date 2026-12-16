@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="nsearch-panel">
-    <header class="hf-panel-head nsearch-head">
-      <span class="hf-panel-title nsearch-title">🔍 全库检索</span>
+    <header class="nsearch-head">
+      <span class="nsearch-title">🔍 全库检索</span>
       <span v-if="statsAndNotes" class="nsearch-stats">{{ statsAndNotes.documents }} 笔记 · {{ statsAndNotes.terms }} 词条</span>
     </header>
 

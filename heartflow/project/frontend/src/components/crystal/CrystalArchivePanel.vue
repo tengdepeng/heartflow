@@ -1,8 +1,8 @@
 <template>
   <section class="cry-panel" aria-label="结晶相性图鉴">
-    <div class="hf-panel-head cry-panel-head">
-      <span class="hf-panel-title cry-panel-title">📖 结晶相性图鉴</span>
-      <span class="hf-panel-sub cry-panel-sub">形状分布 · 标签相性 · 感悟集</span>
+    <div class="cry-panel-head">
+      <span class="cry-panel-title">📖 结晶相性图鉴</span>
+      <span class="cry-panel-sub">形状分布 · 标签相性 · 感悟集</span>
     </div>
 
     <!-- 形状分布 -->

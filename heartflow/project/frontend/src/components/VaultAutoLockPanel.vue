@@ -1,8 +1,8 @@
 <template>
   <section class="val-panel" aria-label="自动锁定">
-    <div class="hf-panel-head val-panel-head">
-      <span class="hf-panel-title val-panel-title">⏱ 自动锁定</span>
-      <span class="hf-panel-sub val-panel-sub">空闲计时 · 切页保护</span>
+    <div class="val-panel-head">
+      <span class="val-panel-title">⏱ 自动锁定</span>
+      <span class="val-panel-sub">空闲计时 · 切页保护</span>
     </div>
 
     <!-- 空闲锁定 -->
@@ -25,7 +25,7 @@
       </label>
     </div>
 
-    <p class="hf-panel-status val-status" :class="{ on: active }">
+    <p class="val-status" :class="{ on: active }">
       {{ active ? '● 自动锁定已启用' : '○ 自动锁定未启用' }}
     </p>
   </section>

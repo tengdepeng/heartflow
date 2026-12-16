@@ -174,7 +174,7 @@ describe('集成：数据变换流水线面板（INCR-226：补挂载孤儿面�
 
   it('执行变换后输出预览表格与行数提示', async () => {
     const wrapper = mount(VisualizationStudio)
-    await wrapper.find('.tpp-run .hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.tpp-run .hf-btn--primary').trigger('click')
     expect(wrapper.find('.tpp-result').exists()).toBe(true)
     expect(wrapper.find('.tpp-table').exists()).toBe(true)
     expect(wrapper.text()).toContain('输入 7 行 → 输出 5 行')

@@ -47,7 +47,7 @@
 
       <form class="ba2-form" @submit.prevent="saveMonthly">
         <input v-model.number="monthlyInput" type="number" min="0" class="ba2-input" placeholder="月度总预算" />
-        <button class="hf-btn" :disabled="!(monthlyInput > 0)">{{ month.baseLimit > 0 ? '更新月度' : '设定月度' }}</button>
+        <button class="hf-btn ba2-btn" :disabled="!(monthlyInput > 0)">{{ month.baseLimit > 0 ? '更新月度' : '设定月度' }}</button>
       </form>
     </div>
 
@@ -69,7 +69,7 @@
 
       <form class="ba2-form" @submit.prevent="saveAnnual">
         <input v-model.number="annualInput" type="number" min="0" class="ba2-input" placeholder="年度总预算" />
-        <button class="hf-btn" :disabled="!(annualInput > 0)">{{ config.annualLimit > 0 ? '更新年度' : '设定年度' }}</button>
+        <button class="hf-btn ba2-btn" :disabled="!(annualInput > 0)">{{ config.annualLimit > 0 ? '更新年度' : '设定年度' }}</button>
       </form>
     </div>
   </section>

@@ -38,7 +38,7 @@
           <strong class="clp-running-name">{{ WORK_CATEGORY_META[running.category].label }} · {{ intensityLabel(running.intensity) }}</strong>
           <span class="clp-running-time">{{ fmtClock(runningStartedAt) }}</span>
         </div>
-        <button type="button" class="hf-btn" @click="stop">⏹ 结束</button>
+        <button type="button" class="hf-btn clp-btn--stop" @click="stop">⏹ 结束</button>
       </div>
       <div v-else class="clp-start">
         <select v-model="startCategory" class="clp-select">

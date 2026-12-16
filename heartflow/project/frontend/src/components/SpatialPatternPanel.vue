@@ -1,8 +1,8 @@
 <template>
   <section class="sp-panel" aria-label="空间格局">
-    <div class="hf-panel-head sp-panel-head">
-      <span class="hf-panel-title sp-panel-title">🧿 空间格局</span>
-      <span class="hf-panel-sub sp-panel-sub">四象方位 · 探索版图</span>
+    <div class="sp-panel-head">
+      <span class="sp-panel-title">🧿 空间格局</span>
+      <span class="sp-panel-sub">四象方位 · 探索版图</span>
     </div>
 
     <div class="sp-block">

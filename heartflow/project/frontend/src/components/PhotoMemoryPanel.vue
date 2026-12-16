@@ -17,7 +17,7 @@
       <!-- 页面内提醒卡片：仅在 shouldRemind 时渲染，关闭即写 lastReminderKey -->
       <div v-if="showReminder" class="pm-reminder" data-test="mem-reminder">
         <span>今天有值得回看的回忆，去看看「那年今日 / 每日一瞬」吧。</span>
-        <button class="hf-btn pd-ghost" data-test="mem-reminder-dismiss" @click="onDismiss">知道了</button>
+        <button class="pd-btn pd-ghost" data-test="mem-reminder-dismiss" @click="onDismiss">知道了</button>
       </div>
 
       <div class="pm-section">
@@ -36,7 +36,7 @@
           <input type="text" class="pm-input" data-test="mem-exclude-input" placeholder="输入排除关键词"
             :value="excludeText" @input="excludeText = ($event.target as HTMLInputElement).value"
             @keyup.enter="onAddExclude" />
-          <button class="hf-btn" data-test="mem-exclude-add" @click="onAddExclude">＋添加</button>
+          <button class="pd-btn" data-test="mem-exclude-add" @click="onAddExclude">＋添加</button>
         </div>
         <p v-if="excludeError" class="pm-error" data-test="mem-exclude-error">{{ excludeError }}</p>
         <div class="pm-list" data-test="mem-exclude-list">
@@ -47,7 +47,7 @@
               @click="onRemoveExclude(i)" aria-label="删除排除项">×</button>
           </div>
         </div>
-        <button class="hf-btn pd-ghost" data-test="mem-exclude-clear"
+        <button class="pd-btn pd-ghost" data-test="mem-exclude-clear"
           :disabled="!settings.excludes.length" @click="onClearExcludes">清空排除项</button>
       </div>
     </template>

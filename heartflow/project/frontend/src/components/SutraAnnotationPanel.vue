@@ -1,8 +1,8 @@
 <template>
   <section class="sap-panel" aria-label="经书注解">
-    <div class="hf-panel-head sap-head">
-      <span class="hf-panel-title sap-title">📖 经书注解</span>
-      <span class="hf-panel-sub sap-sub">注解 · 感悟 · 冥想引导</span>
+    <div class="sap-head">
+      <span class="sap-title">📖 经书注解</span>
+      <span class="sap-sub">注解 · 感悟 · 冥想引导</span>
     </div>
 
     <!-- 注解统计 -->

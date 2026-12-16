@@ -130,13 +130,13 @@ describe('AdvisorAffinity 幕僚好感', () => {
 
   it('显示返回按钮', async () => {
     const wrapper = await getWrapper()
-    const backBtn = wrapper.find('.hf-btn')
+    const backBtn = wrapper.find('.af-btn-back')
     expect(backBtn.exists()).toBe(true)
   })
 
   it('点击返回按钮跳转到幕僚大厅', async () => {
     const wrapper = await getWrapper()
-    const backBtn = wrapper.find('.hf-btn')
+    const backBtn = wrapper.find('.af-btn-back')
     await backBtn.trigger('click')
     expect(mockPush).toHaveBeenCalledWith('/advisors')
   })

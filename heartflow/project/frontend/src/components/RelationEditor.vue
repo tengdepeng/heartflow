@@ -44,7 +44,7 @@
       </div>
 
       <div class="re-actions">
-        <button class="hf-btn" @click="$emit('close')">完成</button>
+        <button class="hf-btn re-btn-close" @click="$emit('close')">完成</button>
       </div>
     </div>
   </div>

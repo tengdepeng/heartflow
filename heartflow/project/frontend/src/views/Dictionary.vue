@@ -48,12 +48,12 @@
         <option v-for="cat in store.categories" :key="cat" :value="cat">{{ cat }}</option>
       </select>
       <div class="sort-toggle">
-        <button class="hf-btn" :class="{ active: sortMode === 'name' }" @click="sortMode = 'name'" title="按名称排序">A-Z</button>
-        <button class="hf-btn" :class="{ active: sortMode === 'time' }" @click="sortMode = 'time'" title="按时间排序">时</button>
+        <button class="sort-btn" :class="{ active: sortMode === 'name' }" @click="sortMode = 'name'" title="按名称排序">A-Z</button>
+        <button class="sort-btn" :class="{ active: sortMode === 'time' }" @click="sortMode = 'time'" title="按时间排序">时</button>
       </div>
       <div class="sort-toggle" style="margin-left:var(--hf-s-xs)">
-        <button class="hf-btn" :class="{ active: viewMode === 'list' }" @click="viewMode = 'list'" title="词典视图">☰</button>
-        <button class="hf-btn" :class="{ active: viewMode === 'shelf' }" @click="viewMode = 'shelf'" title="书架视图">▦</button>
+        <button class="sort-btn" :class="{ active: viewMode === 'list' }" @click="viewMode = 'list'" title="词典视图">☰</button>
+        <button class="sort-btn" :class="{ active: viewMode === 'shelf' }" @click="viewMode = 'shelf'" title="书架视图">▦</button>
       </div>
       <button class="hf-btn" @click="showEditor=true">+ 新词条</button>
       <button class="hf-btn dc-ghost-btn" @click="exportDict">导出</button>
@@ -76,7 +76,7 @@
           @keydown.enter.prevent="editEntry(e)"
           @keydown.space.prevent="editEntry(e)"
         >
-          <div class="hf-panel-head entry-head">
+          <div class="entry-head">
             <span v-if="e.category" class="entry-cat-dot" :style="{ background: catColor(e.category) }"></span>
             <span class="entry-word">{{ e.word }}</span>
             <span v-if="e.category" class="entry-cat">{{ e.category }}</span>
@@ -85,10 +85,10 @@
           </div>
           <p class="entry-def">{{ e.definition }}</p>
           <div class="entry-actions">
-            <button class="hf-btn" v-if="e.status !== 'archived'" @click.stop="archiveEntry(e.id)">归档</button>
-            <button class="hf-btn restore-btn" v-else @click.stop="unarchiveEntry(e.id)">恢复</button>
-            <button class="hf-btn" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>
-            <button class="hf-btn" @click.stop="deleteEntry(e.id)">×</button>
+            <button class="archive-btn" v-if="e.status !== 'archived'" @click.stop="archiveEntry(e.id)">归档</button>
+            <button class="archive-btn restore-btn" v-else @click.stop="unarchiveEntry(e.id)">恢复</button>
+            <button class="tts-btn" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>
+            <button class="del-btn" @click.stop="deleteEntry(e.id)">×</button>
           </div>
         </div>
       </div>
@@ -120,7 +120,7 @@
             >
               <span class="entry-word">{{ e.word }}</span>
               <span class="entry-def-preview">{{ e.definition.slice(0, 60) }}{{ e.definition.length > 60 ? '…' : '' }}</span>
-              <button class="hf-btn" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>
+              <button class="tts-btn tts-btn--mini" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>
             </div>
           </div>
         </div>

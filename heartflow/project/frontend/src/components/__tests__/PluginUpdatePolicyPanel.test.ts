@@ -110,7 +110,7 @@ describe('PluginUpdatePolicyPanel 插件更新策略', () => {
     ])
     const wrapper = await mountPanel({ [POLICY_KEY]: policy, [UPDATES_KEY]: updates })
     // 共享小尺寸按钮 class
-    const installBtns = wrapper.findAll('button.hf-btn.hf-btn--sm')
+    const installBtns = wrapper.findAll('button.hf-btn--sm')
     expect(installBtns.length).toBe(1)
     expect(installBtns[0].attributes('disabled')).toBeDefined()
   })

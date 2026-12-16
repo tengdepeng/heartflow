@@ -72,7 +72,7 @@ describe('RecitePanel 渐进背诵', () => {
     const wrapper = await mountPanel({})
     await wrapper.find('input[placeholder="标题"]').setValue('岳阳楼记')
     await wrapper.find('textarea.rc-textarea').setValue('先天下之忧而忧')
-    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('button.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('岳阳楼记')
     const cards = (await storedKV())[CARDS_KEY]
@@ -85,7 +85,7 @@ describe('RecitePanel 渐进背诵', () => {
     const wrapper = await mountPanel({
       [CARDS_KEY]: [card({ id: 'c1', title: '静以修身', text: '静以修身', lang: 'cjk' })],
     })
-    await wrapper.find('button.hf-btn.hf-btn--sm').trigger('click')
+    await wrapper.find('button.hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.rc-masked').exists()).toBe(true)
     await wrapper.find('.rc-practice input.rc-input').setValue('静以修身')

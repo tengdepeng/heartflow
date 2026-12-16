@@ -6,14 +6,14 @@
       <div class="atmos-door-light"></div>
     </div>
 
-    <header class="hf-panel-head entrance-header">
+    <header class="entrance-header">
       <div class="header-ornament">
         <span class="orn-line"></span>
         <span class="orn-diamond">✦</span>
         <span class="orn-line"></span>
       </div>
-      <h1 class="hf-panel-title entrance-title">玄关</h1>
-      <p class="hf-panel-sub entrance-subtitle">一日之计 · 由此启程</p>
+      <h1 class="entrance-title">玄关</h1>
+      <p class="entrance-subtitle">一日之计 · 由此启程</p>
       <div class="header-ornament">
         <span class="orn-line"></span>
         <span class="orn-diamond">✦</span>
@@ -35,7 +35,7 @@
         <button
           v-for="mood in moodOptions"
           :key="mood.type"
-          class="hf-btn"
+          class="mood-btn"
           :class="{ active: todayMood === mood.type }"
           :style="{ '--mood-color': mood.color }"
           @click="recordMood(mood.type)"
@@ -103,11 +103,11 @@
     <section class="nav-section spatial-section">
       <h3 class="section-label">前往</h3>
       <div class="nav-grid">
-        <button class="hf-btn" @click="navigateTo('living-room')">
+        <button class="nav-btn" @click="navigateTo('living-room')">
           <span class="nav-icon">🛋</span>
           <span class="nav-label">走向客厅</span>
         </button>
-        <button class="hf-btn" @click="navigateTo('kitchen')">
+        <button class="nav-btn" @click="navigateTo('kitchen')">
           <span class="nav-icon">🍳</span>
           <span class="nav-label">走向厨房</span>
         </button>

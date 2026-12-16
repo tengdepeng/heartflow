@@ -1,0 +1,154 @@
+/* ============================================================
+ * Panel System Shared Styles
+ * 全局共享的按钮/头部/区块 class，任何 .vue 组件（含 200+ 旧面板）
+ * 可直接用 `.hf-btn .hf-btn--primary` 等 class，无需 import BaseButton 组件。
+ * ============================================================ */
+
+/* ---- hf-btn（全局共享按钮 class，不依赖 BaseButton 组件） ---- */
+.hf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hf-s-sm, 8px);
+  min-height: var(--hf-ctrl-btn, 40px);
+  padding: var(--hf-s-md, 12px) var(--hf-s-xl, 20px);
+  border: 1px solid transparent;
+  border-radius: var(--hf-r-md, 10px);
+  font-family: var(--font-body-zh);
+  font-size: var(--hf-f-base, 14px);
+  font-weight: var(--hf-fw-semibold);
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
+    border-color var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
+    color var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
+    box-shadow var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
+    transform var(--hf-motion-md, 180ms) var(--hf-ease-base, ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.hf-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--hf-ring-focus);
+}
+.hf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.25);
+}
+.hf-btn--sm {
+  min-height: 28px;
+  padding: var(--hf-s-xs, 4px) var(--hf-s-sm, 8px);
+  font-size: var(--hf-f-xs, 12px);
+  font-weight: var(--hf-fw-medium);
+  border-radius: var(--hf-r-xs, 4px);
+}
+.hf-btn--block { width: 100%; }
+.hf-btn--primary {
+  background: var(--accent);
+  color: #1a1208;
+}
+.hf-btn--secondary {
+  background: transparent;
+  color: var(--accent-text);
+  border-color: var(--border-color);
+}
+.hf-btn--ghost {
+  background: transparent;
+  color: var(--text-medium);
+}
+.hf-btn--danger {
+  background: var(--danger);
+  color: #1a0a0a;
+}
+@media (hover: hover) {
+  .hf-btn--primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .hf-btn--secondary:hover:not(:disabled) { background: var(--bg-surface); border-color: var(--accent-dim); }
+  .hf-btn--ghost:hover:not(:disabled) { background: var(--bg-surface); color: var(--text-primary); }
+  .hf-btn--danger:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+}
+.hf-btn:active:not(:disabled) { transform: translateY(1px) scale(0.975); }
+
+/* ---- hf-panel 头部共享 class ---- */
+.hf-panel {
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  background: var(--bg-surface);
+  border: 1px solid rgba(var(--accent-rgb, 127, 209, 167), 0.1);
+  border-radius: var(--hf-r-md);
+}
+.hf-panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hf-s-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--hf-s-md);
+  padding-bottom: var(--hf-s-sm);
+  border-bottom: 1px solid rgba(var(--accent-rgb, 127, 209, 167), 0.08);
+}
+.hf-panel-title {
+  font-size: var(--hf-f-base);
+  font-weight: var(--hf-fw-semibold);
+  color: var(--accent-text, var(--accent));
+  line-height: 1.4;
+}
+.hf-panel-sub {
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--text-primary-rgb, 45, 38, 30), 0.55);
+  line-height: 1.3;
+}
+.hf-panel-status {
+  margin-left: auto;
+  font-size: var(--hf-f-xs);
+  padding: 2px var(--hf-s-sm);
+  border-radius: var(--hf-r-badge);
+  font-weight: var(--hf-fw-medium);
+  line-height: 1.4;
+  cursor: default;
+  user-select: none;
+}
+.hf-panel-status--on { background: rgba(127, 209, 167, 0.15); color: #5fb893; }
+.hf-panel-status--off { background: rgba(var(--text-primary-rgb, 45, 38, 30), 0.08); color: rgba(var(--text-primary-rgb, 45, 38, 30), 0.55); }
+.hf-panel-status--primary { background: rgba(var(--accent-rgb, 127, 209, 167), 0.18); color: var(--accent); }
+
+/* ---- hf-chip（pill 切换） ---- */
+.hf-chip {
+  font-size: var(--hf-f-xs);
+  padding: 2px var(--hf-s-sm);
+  border-radius: var(--hf-r-badge);
+  border: 1px solid rgba(var(--accent-rgb, 127, 209, 167), 0.2);
+  background: transparent;
+  color: rgba(var(--text-primary-rgb, 45, 38, 30), 0.6);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--hf-motion-md, 180ms) var(--hf-ease-base, ease);
+  line-height: 1.4;
+}
+.hf-chip:hover { border-color: rgba(var(--accent-rgb, 127, 209, 167), 0.4); color: var(--text-primary); }
+.hf-chip.is-on {
+  background: rgba(var(--accent-rgb, 127, 209, 167), 0.15);
+  border-color: var(--accent);
+  color: var(--accent-text, var(--accent));
+}
+
+/* ---- hf-block / hf-row / hf-stat ---- */
+.hf-block { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.hf-block-label {
+  font-size: var(--hf-f-xs);
+  font-weight: var(--hf-fw-semibold);
+  color: rgba(var(--text-primary-rgb, 45, 38, 30), 0.65);
+}
+.hf-row { display: flex; gap: var(--hf-s-sm); align-items: center; flex-wrap: wrap; }
+.hf-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: var(--hf-s-sm); background: rgba(var(--accent-rgb, 127, 209, 167), 0.04);
+  border-radius: var(--hf-r-sm);
+}
+.hf-stat-num { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary); }
+.hf-stat-label { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb, 45, 38, 30), 0.5); }
+
+@media (max-width: 639px) {
+  .hf-btn { min-height: 38px; padding: var(--hf-s-sm) var(--hf-s-lg); font-size: var(--hf-f-sm); }
+}

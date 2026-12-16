@@ -57,9 +57,9 @@ function resetAll() {
 
 <template>
   <section data-enter class="panel checkin-panel">
-    <header class="hf-panel-head panel-header">
-      <h2 class="hf-panel-title panel-title">情绪快照</h2>
-      <p class="hf-panel-sub panel-subtitle">冥想前后各花几秒记录一下 — 只呈现数值变化，不评价好坏</p>
+    <header class="panel-header">
+      <h2 class="panel-title">情绪快照</h2>
+      <p class="panel-subtitle">冥想前后各花几秒记录一下 — 只呈现数值变化，不评价好坏</p>
     </header>
 
     <!-- 两个快照卡并排 -->

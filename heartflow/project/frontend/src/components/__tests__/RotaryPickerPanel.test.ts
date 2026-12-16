@@ -60,7 +60,7 @@ describe('RotaryPickerPanel', () => {
     const w = mount(RotaryPickerPanel)
     await w.findAll('.rot-preset')[2].trigger('click')
     expect(w.find('.rot-value').text()).toBe('45')
-    await w.find('.hf-btn.hf-btn--ghost').trigger('click')
+    await w.find('.hf-btn--ghost').trigger('click')
     expect(w.find('.rot-value').text()).toBe('25')
     expect(w.findAll('.rot-preset').length).toBe(4)
   })

@@ -422,8 +422,8 @@
             <span class="wl-edit-sep">→</span>
             <input v-model="editForm.end" type="time" class="wl-time wl-edit-time"  aria-label="下班时间"/>
             <span class="wl-edit-hours">{{ calcHours(editForm.start, editForm.end) }}h</span>
-            <button class="hf-btn" @click.stop="saveEdit(s.id)">保存</button>
-            <button class="hf-btn" @click.stop="cancelEdit">取消</button>
+            <button class="hf-btn wl-btn-save" @click.stop="saveEdit(s.id)">保存</button>
+            <button class="hf-btn wl-btn-cancel" @click.stop="cancelEdit">取消</button>
           </template>
           <!-- 显示模式 -->
           <template v-else>
@@ -438,7 +438,7 @@
       </div>
       <!-- 加载更多 -->
       <div class="wl-load-more" v-if="hasMore">
-        <button class="hf-btn" @click="loadMoreCount += 15">显示更多 ({{ filteredShifts.length - paginatedShifts.length }} 条)</button>
+        <button class="hf-btn wl-btn-more" @click="loadMoreCount += 15">显示更多 ({{ filteredShifts.length - paginatedShifts.length }} 条)</button>
       </div>
     </section>
 

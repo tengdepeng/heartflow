@@ -60,7 +60,7 @@ async function prepare(seedFn?: (s: Record<string, any>) => void) {
 }
 
 const createBtn = (w: ReturnType<typeof mount>) =>
-  w.findAll('.hf-btn.hf-btn--primary').find((b) => b.text().includes('创建'))
+  w.findAll('.hf-btn--primary').find((b) => b.text().includes('创建'))
 
 describe('ScenarioPlannerPanel · 场景规划', () => {
   beforeEach(() => {
@@ -167,7 +167,7 @@ describe('ScenarioPlannerPanel · 场景规划', () => {
         mkScenario({ id: 's2', name: '悲观', drivers: [mkDriver({ id: 'd2', name: '下行', uncertainty: 'high', impact: 0.8 })] }),
       ]
     })
-    const cmpBtn = w.findAll('.hf-btn.hf-btn--primary').find((b) => b.text().includes('对比矩阵'))
+    const cmpBtn = w.findAll('.hf-btn--primary').find((b) => b.text().includes('对比矩阵'))
     expect(cmpBtn).toBeTruthy()
     await cmpBtn!.trigger('click')
     expect(w.find('.scp-matrix').exists()).toBe(true)

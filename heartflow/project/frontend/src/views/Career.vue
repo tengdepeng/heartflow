@@ -427,8 +427,8 @@
             </div>
           </div>
           <div class="career-modal-footer">
-            <button class="hf-btn hf-btn--secondary" @click="closeContactForm">取消</button>
-            <button class="hf-btn hf-btn--primary" @click="saveContactForm" :disabled="!contactForm.name.trim()">保存</button>
+            <button class="form-btn form-btn-secondary" @click="closeContactForm">取消</button>
+            <button class="form-btn form-btn-primary" @click="saveContactForm" :disabled="!contactForm.name.trim()">保存</button>
           </div>
         </div>
       </div>
@@ -475,8 +475,8 @@
             </div>
           </div>
           <div class="career-modal-footer">
-            <button class="hf-btn hf-btn--secondary" @click="closeProjectForm">取消</button>
-            <button class="hf-btn hf-btn--primary" @click="saveProjectForm" :disabled="!projectForm.name.trim()">保存</button>
+            <button class="form-btn form-btn-secondary" @click="closeProjectForm">取消</button>
+            <button class="form-btn form-btn-primary" @click="saveProjectForm" :disabled="!projectForm.name.trim()">保存</button>
           </div>
         </div>
       </div>

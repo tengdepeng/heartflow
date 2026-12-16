@@ -1,18 +1,18 @@
 <template>
   <section class="status-section">
-    <div class="hf-panel-head section-header">
+    <div class="section-header">
       <div class="section-header-icon">◈</div>
       <div>
-        <h2 class="hf-panel-title section-title">宪法透明度账本</h2>
-        <span class="hf-panel-sub section-subtitle">
+        <h2 class="section-title">宪法透明度账本</h2>
+        <span class="section-subtitle">
           {{ summary.total }} 项效果目标 · 名实对照 · 零假消费
         </span>
       </div>
       <div class="section-header-actions">
-        <button class="hf-btn ghost" @click="toggleExpandAll" :title="expandAllLabel">
+        <button class="stylus-btn ghost" @click="toggleExpandAll" :title="expandAllLabel">
           <span class="stylus-label">{{ expandAllLabel }}</span>
         </button>
-        <button class="hf-btn" @click="onExport" title="导出透明度账本（本地 JSON）">
+        <button class="stylus-btn" @click="onExport" title="导出透明度账本（本地 JSON）">
           <span class="stylus-icon">↓</span>
           <span class="stylus-label">导出账本</span>
         </button>
@@ -40,20 +40,20 @@
 
     <!-- A2-EXT-4 · 声明式 backlog 批量知悉 -->
     <div class="declared-backlog">
-      <div class="hf-panel-head backlog-head">
+      <div class="backlog-head">
         <div>
-          <span class="hf-panel-title backlog-title">诚实声明式项</span>
-          <span class="hf-panel-sub backlog-sub">
+          <span class="backlog-title">诚实声明式项</span>
+          <span class="backlog-sub">
             {{ declared.ackCount.value }} / {{ declared.total.value }} 已确认知悉 ·
             经审计确认无运行时门控、永不伪造宪法之实
           </span>
         </div>
         <div class="backlog-actions">
-          <button class="hf-btn ghost" @click="showBacklog = !showBacklog">
+          <button class="stylus-btn ghost" @click="showBacklog = !showBacklog">
             <span class="stylus-label">{{ showBacklog ? '收起' : '查看清单' }}</span>
           </button>
           <button
-            class="hf-btn"
+            class="stylus-btn"
             @click="onAckAll"
             :disabled="declared.allAcked.value"
           >

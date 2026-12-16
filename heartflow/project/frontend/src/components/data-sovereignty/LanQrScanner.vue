@@ -33,7 +33,7 @@
     <div class="lqs-actions">
       <button
         v-if="!scanning && !justDetected"
-        class="hf-btn"
+        class="guard-btn"
         type="button"
         aria-label="开启摄像头"
         @click="start"
@@ -42,14 +42,14 @@
       </button>
       <button
         v-else-if="scanning"
-        class="hf-btn"
+        class="guard-btn"
         type="button"
         aria-label="停止扫描"
         @click="stop"
       >
         停止扫描
       </button>
-      <button class="hf-btn hf-btn--ghost" type="button" aria-label="取消扫码" @click="$emit('close')">
+      <button class="guard-btn guard-btn--ghost" type="button" aria-label="取消扫码" @click="$emit('close')">
         取消
       </button>
     </div>

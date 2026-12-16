@@ -1,8 +1,8 @@
 <template>
   <section class="sm-panel" aria-label="十二宫格">
-    <div class="hf-panel-head sm-panel-head">
-      <span class="hf-panel-title sm-panel-title">🔯 十二宫格</span>
-      <span class="hf-panel-sub sm-panel-sub">点按自评 0~5 星</span>
+    <div class="sm-panel-head">
+      <span class="sm-panel-title">🔯 十二宫格</span>
+      <span class="sm-panel-sub">点按自评 0~5 星</span>
     </div>
 
     <div class="sm-grid">

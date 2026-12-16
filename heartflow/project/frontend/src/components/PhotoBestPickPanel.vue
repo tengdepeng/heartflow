@@ -10,13 +10,13 @@
 
     <div v-else class="bp-body">
       <div class="bp-actions">
-        <button type="button" class="hf-btn pd-mini" data-test="bp-scan" :disabled="scanning" @click="onScan">
+        <button type="button" class="pd-btn pd-mini" data-test="bp-scan" :disabled="scanning" @click="onScan">
           {{ scanning ? '扫描中…' : '扫描相似图' }}
         </button>
-        <button type="button" class="hf-btn pd-mini" data-test="bp-apply" :disabled="!groups.length" @click="applyGroups(groups)">
+        <button type="button" class="pd-btn pd-mini" data-test="bp-apply" :disabled="!groups.length" @click="applyGroups(groups)">
           一键处理全部
         </button>
-        <button type="button" class="hf-btn pd-mini pd-ghost" data-test="bp-undo" :disabled="!canUndo" @click="onUndo">
+        <button type="button" class="pd-btn pd-mini pd-ghost" data-test="bp-undo" :disabled="!canUndo" @click="onUndo">
           撤销上次
         </button>
         <span class="bp-report">{{ report }}</span>
@@ -48,7 +48,7 @@
               <span v-if="sample.key === group.keep.key" class="bp-keep-mark" data-test="bp-keep-mark">最佳</span>
             </div>
           </div>
-          <button type="button" class="hf-btn pd-mini" data-test="bp-keep" @click="applyGroups([group])">
+          <button type="button" class="pd-btn pd-mini" data-test="bp-keep" @click="applyGroups([group])">
             保留最佳（清理 {{ group.dups.length }} 张）
           </button>
         </div>

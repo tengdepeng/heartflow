@@ -273,7 +273,7 @@
 
       <!-- ===== 导航按钮 ===== -->
       <button
-        class="hf-btn"
+        class="nav-btn"
         @click="emit('navigate', 'dining-room')"
       >
         <span class="nav-btn__icon">&#x27A4;</span>

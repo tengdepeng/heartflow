@@ -109,7 +109,7 @@
             <span class="ntp-card-desc">{{ t.description }}</span>
             <span class="ntp-card-meta">{{ catLabel(t.category) }} · 使用 {{ t.useCount }} 次</span>
           </div>
-          <button class="hf-btn hf-btn--sm" @click="doDelete(t.id)">删除</button>
+          <button class="hf-btn hf-btn--danger" @click="doDelete(t.id)">删除</button>
         </div>
         <p v-if="customTemplates.length === 0" class="ntp-empty">还没有自定义模板</p>
       </div>

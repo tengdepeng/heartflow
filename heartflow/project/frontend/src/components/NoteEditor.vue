@@ -1146,7 +1146,7 @@ function chipStyle(tag: string) {
   background: transparent;
   color: rgba(var(--hf-ink-white-rgb), 0.5);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
   padding: 0;
   transition: transform var(--hf-motion-sm);

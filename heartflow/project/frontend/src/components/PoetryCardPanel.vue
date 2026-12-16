@@ -75,8 +75,8 @@ function isFav(id: string): boolean {
     <div class="pcp-today">
       <div class="pcp-today-head">
         <span class="pcp-today-label">今日一诗</span>
-        <button class="hf-btn" @click="showToday">今日</button>
-        <button class="hf-btn" @click="showRandom">随机一首</button>
+        <button class="hf-btn pcp-btn-mini" @click="showToday">今日</button>
+        <button class="hf-btn pcp-btn-mini" @click="showRandom">随机一首</button>
       </div>
       <div class="pcp-poem-card">
         <div class="pcp-poem-head">
@@ -94,7 +94,7 @@ function isFav(id: string): boolean {
         <div class="pcp-poem-tags">
           <span v-for="t in currentPoem.tags" :key="t" class="pcp-tag">{{ t }}</span>
         </div>
-        <button class="hf-btn pcp-detail-toggle" @click="showDetail = !showDetail">
+        <button class="hf-btn pcp-btn-mini pcp-detail-toggle" @click="showDetail = !showDetail">
           {{ showDetail ? '收起译文赏析' : '查看译文赏析' }}
         </button>
         <div v-if="showDetail" class="pcp-detail">

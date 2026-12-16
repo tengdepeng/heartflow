@@ -61,8 +61,8 @@
         </div>
 
         <div class="ee-actions">
-          <button class="hf-btn primary" @click="saveEnvironment">保存设置</button>
-          <button class="hf-btn" @click="resetEnvironment">重置默认</button>
+          <button class="ee-btn primary" @click="saveEnvironment">保存设置</button>
+          <button class="ee-btn" @click="resetEnvironment">重置默认</button>
         </div>
       </div>
     </RoomLayout>

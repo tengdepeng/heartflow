@@ -77,10 +77,10 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
 
 <template>
   <section class="sbs-panel">
-    <header class="hf-panel-head sbs-head">
+    <header class="sbs-head">
       <div class="sbs-head-text">
         <span class="sbs-kicker">触角 · 空闲氛围</span>
-        <h3 class="hf-panel-title sbs-title">空闲待机氛围场景</h3>
+        <h3 class="sbs-title">空闲待机氛围场景</h3>
       </div>
       <button
         class="sbs-enable"

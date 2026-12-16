@@ -213,7 +213,7 @@ const disabledLabels = computed(() => {
   border-radius: 999px;
   background: rgba(8, 12, 20, .66);
   color: var(--psc-accent);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: .06em;
 }
 
@@ -245,7 +245,7 @@ const disabledLabels = computed(() => {
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--hf-text-dim, #9aa7ba);
 }
 
@@ -262,7 +262,7 @@ const disabledLabels = computed(() => {
 
 .psc-hint {
   margin: 8px 0 0;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--hf-text-dim, #9aa7ba);
   opacity: .72;
 }

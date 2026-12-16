@@ -72,9 +72,9 @@ const leaves = computed(() => {
 
 <template>
   <section data-enter class="panel garden-panel">
-    <header class="hf-panel-head panel-header">
-      <h2 class="hf-panel-title panel-title">光之庭</h2>
-      <p class="hf-panel-sub panel-subtitle">每次冥想都是一道光，累计浇灌出自己的生长</p>
+    <header class="panel-header">
+      <h2 class="panel-title">光之庭</h2>
+      <p class="panel-subtitle">每次冥想都是一道光，累计浇灌出自己的生长</p>
     </header>
 
     <!-- 顶部统计条 -->

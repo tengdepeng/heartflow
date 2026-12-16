@@ -41,7 +41,7 @@ describe('手机 P2 布局', () => {
   })
 
   it('P2-3 小按钮热区：全局 ≤639px 强制 44px，静态 22-28px 声明不再构成缺陷', () => {
-    // 真机实测 .hf-btn/.lp-del/.btn-add-sm/.ms-add-btn 计算热区均 44×44。
+    // 真机实测 .act-btn/.lp-del/.btn-add-sm/.ms-add-btn 计算热区均 44×44。
     // 锁定这条全局兜底规则存在，防止未来误改回小热区。
     const mq = tokens.slice(tokens.indexOf('@media (max-width: 639px)'))
     expect(mq).toMatch(/min-height:\s*44px\s*!important/)

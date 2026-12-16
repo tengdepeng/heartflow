@@ -48,7 +48,7 @@ describe('DialogueSessionList', () => {
     await archiveBtn.trigger('click')
 
     // 已归档区出现「恢复」按钮
-    const restoreBtn = wrapper.findAll('button.hf-btn').find(b => b.text() === '恢复')
+    const restoreBtn = wrapper.findAll('button.dsl-btn-restore').find(b => b.text() === '恢复')
     expect(restoreBtn).toBeTruthy()
     // 活跃区不再有「归档」按钮
     const stillActive = wrapper.findAll('button.hf-btn').find(b => b.text() === '归档')
@@ -63,7 +63,7 @@ describe('DialogueSessionList', () => {
   it('直接显示已归档会话并提供恢复按钮', async () => {
     const wrapper = await mountPanel([makeSession('s2', '上周的复盘', true)])
     expect(wrapper.text()).toContain('上周的复盘')
-    const restoreBtn = wrapper.findAll('button.hf-btn').find(b => b.text() === '恢复')
+    const restoreBtn = wrapper.findAll('button.dsl-btn-restore').find(b => b.text() === '恢复')
     expect(restoreBtn).toBeTruthy()
   })
 })

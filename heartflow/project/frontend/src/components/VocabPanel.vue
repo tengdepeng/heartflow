@@ -64,9 +64,9 @@
         <p class="vb-word-def">{{ w.definition }}</p>
         <p v-if="w.example" class="vb-word-ex">{{ w.example }}</p>
         <div class="vb-review">
-          <button class="hf-btn" @click="review(w.id, 0)">忘记</button>
-          <button class="hf-btn" @click="review(w.id, 1)">模糊</button>
-          <button class="hf-btn" @click="review(w.id, 2)">认识</button>
+          <button class="hf-btn vb-btn-forget" @click="review(w.id, 0)">忘记</button>
+          <button class="hf-btn vb-btn-fuzzy" @click="review(w.id, 1)">模糊</button>
+          <button class="hf-btn vb-btn-know" @click="review(w.id, 2)">认识</button>
           <span class="vb-review-meta">复习 {{ w.reviewCount }} · 忘 {{ w.wrongCount }}</span>
         </div>
       </div>

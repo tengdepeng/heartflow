@@ -80,7 +80,7 @@ describe('FeatureSearchPanel · 功能直达', () => {
     expect(dict.searchFeatures).toHaveBeenCalledWith('花园')
     expect(w.find('.fs-direct').exists()).toBe(true)
     expect(w.find('.fs-direct-text').text()).toContain('直达：花园')
-    await w.find('.hf-btn').trigger('click')
+    await w.find('.fs-btn--direct').trigger('click')
     expect(mockPush).toHaveBeenCalledWith('/garden')
   })
 

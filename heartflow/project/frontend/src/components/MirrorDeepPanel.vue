@@ -111,10 +111,10 @@
             >
               完成当前
             </button>
-            <button v-if="rec.status === 'running' || rec.status === 'queued'" type="button" class="hf-btn hf-btn--sm" @click="haltDispatch(rec.id)">
+            <button v-if="rec.status === 'running' || rec.status === 'queued'" type="button" class="hf-btn hf-btn--ghost" @click="haltDispatch(rec.id)">
               中止
             </button>
-            <button v-if="rec.status === 'done'" type="button" class="hf-btn hf-btn--sm" @click="removeDispatch(rec.id)">
+            <button v-if="rec.status === 'done'" type="button" class="hf-btn hf-btn--ghost" @click="removeDispatch(rec.id)">
               收起
             </button>
           </div>

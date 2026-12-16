@@ -1,8 +1,8 @@
 <template>
   <section v-if="records.length" class="prp-panel" aria-label="周期性收支分析">
-    <header class="hf-panel-head prp-head">
-      <span class="hf-panel-title prp-title">📊 周期性收支</span>
-      <span class="hf-panel-sub prp-sub">按日·周·月·季·年看收支节奏</span>
+    <header class="prp-head">
+      <span class="prp-title">📊 周期性收支</span>
+      <span class="prp-sub">按日·周·月·季·年看收支节奏</span>
     </header>
 
     <!-- 收支对比总览 -->

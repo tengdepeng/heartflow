@@ -1,8 +1,8 @@
 <template>
   <section class="sgs-panel">
-    <header class="hf-panel-head sgs-head">
+    <header class="sgs-head">
       <div>
-        <h4 class="hf-panel-title sgs-title">🌠 观星地点库</h4>
+        <h4 class="sgs-title">🌠 观星地点库</h4>
         <p class="sgs-hint">精选国内暗夜/观星/天文台，设为观测地即驱动上方星图投影</p>
       </div>
       <span class="sgs-count">{{ CURATED_SPOTS.length }} 处</span>

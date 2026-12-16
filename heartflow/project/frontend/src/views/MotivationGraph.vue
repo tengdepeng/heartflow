@@ -27,25 +27,25 @@
 
     <!-- 价值视图 -->
     <section v-if="activeTab === 'value'" class="mg-panel" role="tabpanel">
-      <p v-if="statisticsVisible" class="mg-note">撕裂度为图级投影，各志向对共享同一结果；这里只呈现温和分档描述。</p>
+      <p v-if="statisticsVisible" class="mg-note">tension 为图级投影，各志向对共享同一结果；这里只呈现温和分档描述。</p>
       <p v-else class="mg-note">当前图为稀疏数据，仅保留清单与分档描述。</p>
 
       <EmptyState v-if="valueViewData.aspirations.length === 0" title="暂无志向记录" :glow="false" cta-label="" compact />
       <article v-for="aspiration in valueViewData.aspirations" :key="aspiration.id" class="mg-card">
         <div class="mg-card-head">
           <strong class="mg-card-title">{{ titleOf(aspiration.id) }}</strong>
-          <span class="mg-tag">权重 {{ aspiration.weight }}</span>
+          <span class="mg-tag">weight: {{ aspiration.weight }}</span>
         </div>
-        <p v-if="aspiration.beliefs" class="mg-note">信念：{{ aspiration.beliefs }}</p>
-        <p v-if="aspiration.concerns" class="mg-note">顾虑：{{ aspiration.concerns }}</p>
-        <p v-if="aspiration.origin" class="mg-note">来源：{{ aspiration.origin }}</p>
+        <p v-if="aspiration.beliefs" class="mg-note">beliefs: {{ aspiration.beliefs }}</p>
+        <p v-if="aspiration.concerns" class="mg-note">concerns: {{ aspiration.concerns }}</p>
+        <p v-if="aspiration.origin" class="mg-note">origin: {{ aspiration.origin }}</p>
 
         <div v-if="pairsOf(aspiration.id).length > 0" class="mg-subsection">
-          <p class="hf-panel-sub mg-subtitle">志向对 · 撕裂度</p>
+          <p class="hf-panel-sub mg-subtitle">志向对 · tension（撕裂）</p>
           <div v-for="pair in pairsOf(aspiration.id)" :key="`${pair.a}::${pair.b}`" class="mg-row">
             <span class="mg-row-main">{{ titleOf(pair.a) }} ↔ {{ titleOf(pair.b) }}</span>
-            <span class="mg-metric">撕裂度：{{ bandLabel(pair.tension.band) }}</span>
-            <span v-if="pair.edge" class="mg-tag">冲突标识：{{ pair.edge.id }}</span>
+            <span class="mg-metric">tension（撕裂）：{{ bandLabel(pair.tension.band) }}</span>
+            <span v-if="pair.edge" class="mg-tag">conflict: {{ pair.edge.id }}</span>
           </div>
         </div>
       </article>
@@ -57,25 +57,25 @@
       <article v-for="chain in planViewData.chains" :key="chain.aspirationId" class="mg-card">
         <div class="mg-card-head">
           <strong class="mg-card-title">{{ titleOf(chain.aspirationId) }}</strong>
-          <span class="mg-tag">支撑 {{ chain.edges.length }}</span>
+          <span class="mg-tag">support: {{ chain.edges.length }}</span>
         </div>
         <p v-if="chain.goals.length === 0 && chain.actions.length === 0" class="mg-note">暂无目标与行动引用</p>
         <div v-for="goal in chain.goals" :key="goal.id" class="mg-row">
-          <span class="mg-kind">{{ kindLabel('goal') }}</span>
+          <span class="mg-kind">goal</span>
           <span class="mg-row-main">{{ titleOf(goal.id) }}</span>
         </div>
         <div v-for="action in chain.actions" :key="action.id" class="mg-row">
-          <span class="mg-kind">{{ kindLabel('action_ref') }}</span>
+          <span class="mg-kind">action_ref</span>
           <span class="mg-row-main">{{ titleOf(action.id) }}</span>
           <span class="mg-metric">{{ actionLabel(action) }}</span>
-          <span v-if="action.stale" class="mg-tag">已过期</span>
+          <span v-if="action.stale" class="mg-tag">stale</span>
         </div>
       </article>
 
       <article class="mg-card mg-card--muted">
         <div class="mg-card-head"><strong class="mg-card-title">暂无目标支撑</strong></div>
         <div v-for="aspiration in planViewData.ungroundedAspirations" :key="aspiration.id" class="mg-row">
-          <span class="mg-kind">{{ kindLabel('aspiration') }}</span>
+          <span class="mg-kind">aspiration</span>
           <span class="mg-row-main">{{ titleOf(aspiration.id) }}</span>
         </div>
         <p v-if="planViewData.ungroundedAspirations.length === 0" class="mg-note">无</p>
@@ -88,7 +88,7 @@
       <p v-if="!statisticsVisible" class="mg-note">当前图为稀疏数据，分档与数值已隐藏，仅留节点清单。</p>
       <EmptyState v-if="growthViewData.metrics.length === 0" title="暂无节点记录" :glow="false" cta-label="" compact />
       <div v-for="metric in growthViewData.metrics" :key="metric.id" class="mg-row mg-row--card">
-        <span class="mg-kind">{{ kindLabel(metric.kind) }}</span>
+        <span class="mg-kind">{{ metric.kind }}</span>
         <span class="mg-row-main">{{ titleOf(metric.id) }}</span>
         <span v-if="statisticsVisible" class="mg-metric">分档：{{ bandLabel(metric.metric.band) }}</span>
       </div>
@@ -102,24 +102,24 @@
           <strong class="mg-card-title">{{ titleOf(conflict.from) }} ↔ {{ titleOf(conflict.to) }}</strong>
           <span v-if="conflict.annotated" class="mg-tag">已标注取舍</span>
         </div>
-        <p v-if="conflict.tradeoff" class="mg-note">取舍：{{ conflict.tradeoff.note ?? conflict.tradeoff.title }}</p>
-        <p class="mg-note">冲突标识：{{ conflict.edge.id }}</p>
+        <p v-if="conflict.tradeoff" class="mg-note">tradeoff: {{ conflict.tradeoff.note ?? conflict.tradeoff.title }}</p>
+        <p class="mg-note">conflict: {{ conflict.edge.id }}</p>
       </article>
 
       <article class="mg-card">
         <div class="mg-card-head"><strong class="mg-card-title">推导的潜在张力</strong></div>
         <div v-for="edge in conflictViewData.potentialConflicts" :key="edge.id" class="mg-row">
-          <span class="mg-kind">{{ kindLabel('potential_conflict') }}</span>
+          <span class="mg-kind">potential_conflict</span>
           <span class="mg-row-main">{{ titleOf(edge.from) }} ↔ {{ titleOf(edge.to) }}</span>
-          <span class="mg-metric">依据边数：{{ edge.sourceEdgeIds.length }}</span>
+          <span class="mg-metric">sourceEdgeIds: {{ edge.sourceEdgeIds.length }}</span>
         </div>
         <p v-if="conflictViewData.potentialConflicts.length === 0" class="mg-note">无</p>
       </article>
 
       <article class="mg-card mg-card--muted">
         <div class="mg-card-head">
-          <strong class="mg-card-title">撕裂度（图级）</strong>
-          <span class="mg-metric">撕裂度：{{ bandLabel(conflictViewData.tension.band) }}</span>
+          <strong class="mg-card-title">撕裂 tension（图级）</strong>
+          <span class="mg-metric">tension（撕裂）：{{ bandLabel(conflictViewData.tension.band) }}</span>
         </div>
       </article>
       <p v-if="conflictHint" class="mg-note">{{ conflictHint.message }}</p>
@@ -129,7 +129,7 @@
     <footer class="mg-replay">
       <h2 class="mg-replay-title">回放摘要</h2>
       <div v-for="slice in replaySlices" :key="slice.seq" class="mg-row mg-row--card">
-        <span class="mg-kind">序号 {{ slice.seq }}</span>
+        <span class="mg-kind">seq {{ slice.seq }}</span>
         <span class="mg-row-main">{{ slice.summary }}</span>
         <span class="mg-metric">v{{ slice.topologyVersion }}</span>
       </div>
@@ -296,17 +296,6 @@ const BAND_LABEL: Record<MetricResult['band'], string> = {
 }
 function bandLabel(band: MetricResult['band']): string {
   return BAND_LABEL[band]
-}
-
-/** 节点类型中文标签：底层 kind 仍是英文枚举，只换展示词，不改数据契约 */
-const KIND_LABEL: Record<string, string> = {
-  goal: '目标',
-  action_ref: '行动',
-  aspiration: '志向',
-  potential_conflict: '潜在冲突',
-}
-function kindLabel(kind: string): string {
-  return KIND_LABEL[kind] ?? kind
 }
 
 /** 行动引用按 source + amount + unit 事实陈述，occurredAt 不格式化以免涉及时区口径。 */

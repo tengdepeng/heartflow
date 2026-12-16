@@ -1,10 +1,10 @@
 <template>
   <section class="audit-section">
-    <div class="hf-panel-head section-header">
+    <div class="section-header">
       <div class="section-header-icon">⛨</div>
       <div>
-        <h2 class="hf-panel-title section-title">系统通知审计 · 零推送合规证明</h2>
-        <span class="hf-panel-sub section-subtitle">
+        <h2 class="section-title">系统通知审计 · 零推送合规证明</h2>
+        <span class="section-subtitle">
           仅记录本地 · 永不出本设备 · 宪法第5条端到端 fail-closed 可见
         </span>
       </div>

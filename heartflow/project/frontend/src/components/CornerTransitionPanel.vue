@@ -57,10 +57,10 @@ function onReset(): void {
 
 <template>
   <section class="ctp-panel">
-    <header class="hf-panel-head ctp-head">
+    <header class="ctp-head">
       <span class="ctp-kicker">全局 UI · 弹层转场</span>
-      <h3 class="hf-panel-title ctp-title">角落缩放展开</h3>
-      <p class="hf-panel-sub ctp-sub">弹层从被点元素的角落生长展开、收缩归位（8 向 grow / shrink）</p>
+      <h3 class="ctp-title">角落缩放展开</h3>
+      <p class="ctp-sub">弹层从被点元素的角落生长展开、收缩归位（8 向 grow / shrink）</p>
     </header>
 
     <div class="ctp-canvas">

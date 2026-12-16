@@ -269,7 +269,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
             设为当前
           </button>
           <button class="hf-btn hf-btn--ghost" @click="openEdit(row)">编辑</button>
-          <button class="hf-btn hf-btn--ghost" @click="del(row)">删除</button>
+          <button class="hf-btn hf-btn--danger" @click="del(row)">删除</button>
         </div>
 
         <p

@@ -190,7 +190,7 @@ describe('MarkdownExportPanel 笔记导出', () => {
     await nextTick()
     await wrapper.findAll('.mdx-actions .hf-btn')[0].trigger('click')
     await nextTick()
-    await wrapper.find('.mdx-result .hf-btn.hf-btn--sm').trigger('click')
+    await wrapper.find('.mdx-result .hf-btn--sm').trigger('click')
     await nextTick()
     expect(mockDownloadAsFile).toHaveBeenCalled()
   })

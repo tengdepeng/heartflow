@@ -373,7 +373,7 @@
           <span class="rw-date-hint">留空记为今天</span>
         </div>
         <div class="rw-form-row rw-form-actions">
-          <button v-if="editingRecord" class="hf-btn" @click="cancelEdit">取消</button>
+          <button v-if="editingRecord" class="hf-btn rw-btn--cancel" @click="cancelEdit">取消</button>
           <button class="hf-btn hf-btn--primary" @click="saveRecord" :disabled="!formValid">
             {{ editingRecord ? '更新' : '记录' }}
           </button>

@@ -144,7 +144,7 @@ describe('FlashcardsPanel 间隔复习', () => {
     const inputs = wrapper.findAll('input.fc-input')
     await inputs[0].setValue('前端三件套')
     await inputs[1].setValue('HTML/CSS/JS')
-    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('button.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('前端三件套')
     const kv = await readKv()
@@ -157,7 +157,7 @@ describe('FlashcardsPanel 间隔复习', () => {
       [CARDS_KEY]: [card()],
     })
     expect(wrapper.text()).toContain('待复习')
-    await wrapper.find('button.hf-btn').trigger('click')
+    await wrapper.find('button.fc-btn-good').trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     expect(kv[CARDS_KEY][0].sm2.repetitions).toBe(1)

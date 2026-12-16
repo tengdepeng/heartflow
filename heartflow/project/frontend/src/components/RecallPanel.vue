@@ -1,9 +1,9 @@
 <template>
   <section class="rcl-panel" aria-label="记忆回廊">
-    <div class="hf-panel-head rcl-head">
+    <div class="rcl-head">
       <div class="rcl-head-main">
-        <span class="hf-panel-title rcl-title">🕰 记忆回廊</span>
-        <span class="hf-panel-sub rcl-sub">flomo 式 · 让旧划线与旧照片重新浮现</span>
+        <span class="rcl-title">🕰 记忆回廊</span>
+        <span class="rcl-sub">flomo 式 · 让旧划线与旧照片重新浮现</span>
       </div>
       <div class="rcl-modes">
         <button

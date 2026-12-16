@@ -1,8 +1,8 @@
 <template>
   <section class="mdp" aria-label="药膳食谱">
-    <div class="hf-panel-head mdp-head">
-      <span class="hf-panel-title mdp-title">🍲 药膳食谱</span>
-      <span class="hf-panel-sub mdp-sub">药膳库 · 功效检索 · 收藏 · 今日药膳</span>
+    <div class="mdp-head">
+      <span class="mdp-title">🍲 药膳食谱</span>
+      <span class="mdp-sub">药膳库 · 功效检索 · 收藏 · 今日药膳</span>
     </div>
 
     <!-- 今日药膳 -->

@@ -1,7 +1,7 @@
 <template>
   <section class="bap">
-    <div class="hf-panel-head bap-head">
-      <span class="hf-panel-title bap-title">🧭 技能分析</span>
+    <div class="bap-head">
+      <span class="bap-title">🧭 技能分析</span>
       <span v-if="health.healthScore > 0" class="bap-tag" :style="{ '--bap-tag-src': healthColor(health.healthScore) }">
         健康 {{ health.healthScore }} 分
       </span>

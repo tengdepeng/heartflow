@@ -1,9 +1,9 @@
 <template>
   <section class="crbp" data-test="craft-bridge-panel" aria-label="匠庐·桥接驾驶舱">
-    <header class="hf-panel-head crbp-head">
+    <header class="crbp-head">
       <div class="crbp-head-text">
-        <h3 class="hf-panel-title crbp-title">🛠 匠庐·桥接驾驶舱</h3>
-        <p class="hf-panel-sub crbp-sub">健康度 · 工坊仪表 · 合成效率 · 作品指引 — 一屏守望创作工坊的心跳</p>
+        <h3 class="crbp-title">🛠 匠庐·桥接驾驶舱</h3>
+        <p class="crbp-sub">健康度 · 工坊仪表 · 合成效率 · 作品指引 — 一屏守望创作工坊的心跳</p>
       </div>
       <span class="crbp-health" :class="`crbp-health--${healthKey}`" data-test="crbp-health">
         {{ health.score }} · {{ healthLabel }}

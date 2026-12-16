@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="hr-panel">
-    <header class="hf-panel-head hr-head">
-      <span class="hf-panel-title hr-title">🔄 习惯打卡档案</span>
+    <header class="hr-head">
+      <span class="hr-title">🔄 习惯打卡档案</span>
       <span class="hr-hint">Streaks 式复合视图</span>
     </header>
 

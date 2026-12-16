@@ -153,7 +153,7 @@ describe('Bookmarks 视图 (v2)', () => {
     // 翻转卡片露出删除按钮
     await card.trigger('click')
     await nextTick()
-    const delBtn = wrapper.find('.hf-btn')
+    const delBtn = wrapper.find('.del-btn-text')
     expect(delBtn.exists()).toBe(true)
     await delBtn.trigger('click')
     await nextTick()

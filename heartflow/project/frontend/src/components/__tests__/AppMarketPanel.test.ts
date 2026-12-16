@@ -177,7 +177,7 @@ describe('AppMarketPanel 应用市场', () => {
   it('点击安装调用 installItem', async () => {
     mockItems.value = sampleItems
     const wrapper = await mountPanel()
-    const installBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '安装')
+    const installBtn = wrapper.findAll('.hf-btn--primary').find(b => b.text() === '安装')
     expect(installBtn).toBeTruthy()
     await installBtn!.trigger('click')
     expect(mockInstallItem).toHaveBeenCalledWith('tpl-a')
@@ -201,7 +201,7 @@ describe('AppMarketPanel 应用市场', () => {
     await wrapper.findAll('.amp-tab')[2].trigger('click')
     await nextTick()
     expect(wrapper.text()).toContain('暮色主题')
-    const favBtn = wrapper.findAll('.hf-btn.hf-btn.hf-btn--sm').find(b => b.text() === '取消收藏')
+    const favBtn = wrapper.findAll('.hf-btn--sm').find(b => b.text() === '取消收藏')
     expect(favBtn).toBeTruthy()
     await favBtn!.trigger('click')
     expect(mockToggleFavorite).toHaveBeenCalledWith('thm-b')

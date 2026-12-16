@@ -76,7 +76,7 @@
           <textarea v-model="inspireForm.content" class="form-textarea" placeholder="灵感内容…"></textarea>
         </div>
         <button
-          class="hf-btn hf-btn--primary"
+          class="craft-btn craft-btn--primary"
           type="button"
           :disabled="!inspireForm.title.trim()"
           @click="handleAddInspiration"
@@ -116,7 +116,7 @@
           </div>
           <div class="adv-inspire-actions">
             <button
-              class="hf-btn hf-btn--sm"
+              class="deco-btn deco-btn--sm"
               type="button"
               @click="handleStatusChange(insp.id, INSPIRE_FLOW[insp.status])"
             >

@@ -17,7 +17,7 @@
             @input="store.setSearchQuery(searchInput)"
           />
         </div>
-        <button class="hf-btn hf-btn--primary" type="button" @click="openCreateModal">
+        <button class="craft-btn craft-btn--primary" type="button" @click="openCreateModal">
           ✚ 新作品
         </button>
       </div>
@@ -90,7 +90,7 @@
           <div class="work-actions">
             <button
               v-if="work.evolution < 100"
-              class="hf-btn"
+              class="hf-btn work-btn--polish"
               type="button"
               :disabled="polishingId === work.id"
               :title="'快速打磨 ' + work.name"
@@ -100,7 +100,7 @@
               <span>{{ polishingId === work.id ? '打磨中...' : '打磨' }}</span>
             </button>
             <button
-              class="hf-btn"
+              class="hf-btn work-btn--edit"
               type="button"
               title="编辑"
               @click="openEditModal(work)"
@@ -108,7 +108,7 @@
               编辑
             </button>
             <button
-              class="hf-btn"
+              class="hf-btn work-btn--delete"
               type="button"
               title="删除"
               @click="handleDeleteWork(work)"

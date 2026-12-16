@@ -1,8 +1,8 @@
 <template>
   <section class="ahp-panel" aria-label="纪念日与羁绊健康">
-    <div class="hf-panel-head ahp-head">
-      <span class="hf-panel-title ahp-title">💝 纪念日与羁绊健康</span>
-      <span class="hf-panel-sub ahp-sub">纪念日 · 提醒 · 关系健康</span>
+    <div class="ahp-head">
+      <span class="ahp-title">💝 纪念日与羁绊健康</span>
+      <span class="ahp-sub">纪念日 · 提醒 · 关系健康</span>
     </div>
 
     <!-- 纪念日统计 -->

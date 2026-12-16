@@ -1,9 +1,9 @@
 <template>
   <section class="rpp" aria-label="读书进度曲线">
-    <div class="hf-panel-head rpp-head">
+    <div class="rpp-head">
       <div class="rpp-title-wrap">
-        <span class="hf-panel-title rpp-title">📈 读书进度曲线</span>
-        <span class="hf-panel-sub rpp-sub">按会话聚合的本地真实记录</span>
+        <span class="rpp-title">📈 读书进度曲线</span>
+        <span class="rpp-sub">按会话聚合的本地真实记录</span>
       </div>
       <label class="rpp-pick">
         <span>选书</span>

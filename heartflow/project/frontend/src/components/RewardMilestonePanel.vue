@@ -12,8 +12,8 @@ onMounted(() => { props.bridge.load() })
 
 <template>
   <section class="rmp">
-    <h3 class="hf-panel-title rmp-title">🏆 里程碑</h3>
-    <p class="hf-panel-sub rmp-sub">已达成 {{ achievedCount }} / {{ milestones.length }}</p>
+    <h3 class="rmp-title">🏆 里程碑</h3>
+    <p class="rmp-sub">已达成 {{ achievedCount }} / {{ milestones.length }}</p>
 
     <ul v-if="milestones.length" class="rmp-list">
       <li

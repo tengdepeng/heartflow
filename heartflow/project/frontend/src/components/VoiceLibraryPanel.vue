@@ -67,10 +67,10 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
 
 <template>
   <section class="vlp-panel">
-    <header class="hf-panel-head vlp-head">
+    <header class="vlp-head">
       <span class="vlp-kicker">听书 · 音色</span>
-      <h4 class="hf-panel-title vlp-title">朗读音色库</h4>
-      <p class="hf-panel-sub vlp-sub">13 款本地音色，选中即生效于听书朗读</p>
+      <h4 class="vlp-title">朗读音色库</h4>
+      <p class="vlp-sub">13 款本地音色，选中即生效于听书朗读</p>
     </header>
 
     <p v-if="!supported" class="vlp-unsupported">当前环境不支持语音朗读，音色选择仍会保存。</p>

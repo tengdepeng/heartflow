@@ -73,7 +73,7 @@
               {{ isFav(item.id) ? '★ 已收藏' : '☆ 收藏' }}
             </button>
             <button v-if="isInstalled(item.id)" class="hf-btn hf-btn--sm" @click="handleUninstall(item.id)">卸载</button>
-            <button v-else class="hf-btn hf-btn--sm" @click="handleInstall(item.id)">安装</button>
+            <button v-else class="hf-btn hf-btn--primary" @click="handleInstall(item.id)">安装</button>
           </div>
         </div>
       </div>
@@ -121,7 +121,7 @@
           <div class="amp-item-actions">
             <span class="amp-item-installs">{{ item.installCount }} 次安装</span>
             <button class="hf-btn hf-btn--sm" @click="handleToggleFav(item.id)">取消收藏</button>
-            <button v-if="!isInstalled(item.id)" class="hf-btn hf-btn--sm" @click="handleInstall(item.id)">安装</button>
+            <button v-if="!isInstalled(item.id)" class="hf-btn hf-btn--primary" @click="handleInstall(item.id)">安装</button>
           </div>
         </div>
       </div>

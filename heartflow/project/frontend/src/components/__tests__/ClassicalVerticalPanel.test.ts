@@ -38,7 +38,7 @@ describe('ClassicalVerticalPanel 古籍竖排', () => {
     const wrapper = await mountPanel()
     await wrapper.find('.cv-title').setValue('山海经·卷三')
     await wrapper.find('.cv-textarea').setValue('南山经之首曰鹊山。其首曰招摇之山。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('山海经·卷三')
     await flushPanelStorage()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))

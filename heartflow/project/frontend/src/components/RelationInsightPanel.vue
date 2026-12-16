@@ -1,9 +1,9 @@
 <template>
   <!-- 羁绊之厅 · 关系可视化洞察（INCR-367 补挂载孤儿引擎 relation-visualization.ts，薄委托直引） -->
   <section class="rip" data-enter aria-label="关系可视化洞察">
-    <header class="hf-panel-head rip-head">
-      <span class="hf-panel-title rip-title">🕸 关系洞察</span>
-      <span class="hf-panel-sub rip-sub">力导向网络 · 交互热力 · 关系时间线 · 关系雷达</span>
+    <header class="rip-head">
+      <span class="rip-title">🕸 关系洞察</span>
+      <span class="rip-sub">力导向网络 · 交互热力 · 关系时间线 · 关系雷达</span>
     </header>
 
     <!-- ================= 力导向网络 ================= -->

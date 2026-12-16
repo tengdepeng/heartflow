@@ -139,16 +139,16 @@ onMounted(renderToCanvas)
         data-testid="nl-input"
       ></textarea>
       <div class="studio-control__actions">
-        <button class="hf-btn hf-btn--primary" type="button" data-testid="nl-apply" @click="onApplyNl">
+        <button class="studio-btn studio-btn--primary" type="button" data-testid="nl-apply" @click="onApplyNl">
           应用语言
         </button>
-        <button class="hf-btn" type="button" data-testid="nl-reset" @click="onReset">
+        <button class="studio-btn" type="button" data-testid="nl-reset" @click="onReset">
           重置
         </button>
-        <button class="hf-btn" type="button" data-testid="config-save" @click="onSaveConfig">
+        <button class="studio-btn" type="button" data-testid="config-save" @click="onSaveConfig">
           保存配置
         </button>
-        <button class="hf-btn" type="button" data-testid="config-load" @click="onLoadConfig">
+        <button class="studio-btn" type="button" data-testid="config-load" @click="onLoadConfig">
           载入配置
         </button>
       </div>

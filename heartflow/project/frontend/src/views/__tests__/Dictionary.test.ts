@@ -210,7 +210,7 @@ describe('Dictionary 视图', () => {
       { id: 'd1', word: '待删除', definition: 'x', category: '', createdAt: '2026-01-01' },
     ]
     const wrapper = await getWrapper()
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.del-btn').trigger('click')
     expect(mockStore.deleteEntry).toHaveBeenCalled()
   })
 

@@ -57,10 +57,10 @@ function onAdd() {
 
 <template>
   <section class="rdm-panel">
-    <header class="hf-panel-head rdm-head">
+    <header class="rdm-head">
       <div class="rdm-head-text">
         <span class="rdm-kicker">触角 · 快捷操作</span>
-        <h3 class="hf-panel-title rdm-title">径向扇形菜单</h3>
+        <h3 class="rdm-title">径向扇形菜单</h3>
       </div>
       <span class="rdm-count">{{ actions.length }} 个动作</span>
     </header>

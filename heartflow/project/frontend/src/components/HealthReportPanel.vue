@@ -1,8 +1,8 @@
 <template>
   <section class="hrp">
-    <header class="hf-panel-head hrp-head">
-      <h3 class="hf-panel-title hrp-title">📋 健康报告档案</h3>
-      <p class="hf-panel-sub hrp-sub">日报/周报/月报 · 把身体数据整理成一段可回看的记录</p>
+    <header class="hrp-head">
+      <h3 class="hrp-title">📋 健康报告档案</h3>
+      <p class="hrp-sub">日报/周报/月报 · 把身体数据整理成一段可回看的记录</p>
     </header>
 
     <!-- 温和洞察 -->

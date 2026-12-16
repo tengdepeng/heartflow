@@ -1,9 +1,9 @@
 <template>
   <section class="aip">
-    <div class="hf-panel-head aip-head">
+    <div class="aip-head">
       <div class="aip-title-wrap">
-        <span class="hf-panel-title aip-title">🤝 幕僚互动</span>
-        <span class="hf-panel-sub aip-sub">幕僚之间的协作、互学与共处</span>
+        <span class="aip-title">🤝 幕僚互动</span>
+        <span class="aip-sub">幕僚之间的协作、互学与共处</span>
       </div>
       <span v-if="relations.length" class="aip-count">{{ relations.length }} 段关系</span>
     </div>

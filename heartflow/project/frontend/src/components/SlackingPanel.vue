@@ -31,7 +31,7 @@
     <!-- 摸鱼计时控制 -->
     <div class="slk-controls">
       <button v-if="!isSlacking" class="hf-btn" @click="startSlacking">开始摸鱼</button>
-      <button v-else class="hf-btn" @click="stopSlacking">收手（记账）</button>
+      <button v-else class="hf-btn slk-btn-stop" @click="stopSlacking">收手（记账）</button>
       <button class="hf-btn hf-btn--ghost" :disabled="slackingMs === 0 && !isSlacking" @click="resetSlacking">清零</button>
     </div>
 

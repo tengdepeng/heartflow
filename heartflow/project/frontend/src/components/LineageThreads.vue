@@ -1,7 +1,7 @@
 <template>
   <div class="lt2-wrap" data-test="lineage-threads">
-    <div class="hf-panel-head lt2-head">
-      <span class="hf-panel-title lt2-title">🜂 师徒光丝</span>
+    <div class="lt2-head">
+      <span class="lt2-title">🜂 师徒光丝</span>
       <button type="button" class="lt2-toggle" data-test="lt2-toggle" :aria-pressed="enabled" @click="onToggle">
         {{ enabled ? '光丝已显示' : '光丝已收起' }}
       </button>

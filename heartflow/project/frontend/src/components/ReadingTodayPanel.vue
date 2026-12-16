@@ -1,9 +1,9 @@
 <template>
   <section class="rtp" aria-label="阅读今日台">
-    <div class="hf-panel-head rtp-head">
+    <div class="rtp-head">
       <div>
-        <h3 class="hf-panel-title rtp-title">阅读今日台</h3>
-        <p class="hf-panel-sub rtp-sub">今天读什么、复习什么、又沉淀了什么，一眼看完</p>
+        <h3 class="rtp-title">阅读今日台</h3>
+        <p class="rtp-sub">今天读什么、复习什么、又沉淀了什么，一眼看完</p>
       </div>
       <span class="rtp-date">{{ dateLabel }}</span>
     </div>

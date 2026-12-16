@@ -274,7 +274,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   white-space: nowrap;
   padding: 0 5px;
   border-radius: var(--hf-r-pill);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 16px;
 }
 .sx-track.is-lucky { color: var(--text-primary); background: rgba(var(--sr-gold-rgb), 0.28); }
@@ -288,7 +288,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
 
 .sx-note {
   margin: var(--hf-s-sm) 0 0;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.7;
   color: var(--sx-dim);
   opacity: 0.8;

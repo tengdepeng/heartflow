@@ -1,9 +1,9 @@
 <template>
   <section class="snp">
-    <div class="hf-panel-head snp-head">
+    <div class="snp-head">
       <div class="snp-title-wrap">
-        <span class="hf-panel-title snp-title">🕸 语义网络</span>
-        <span class="hf-panel-sub snp-sub">看见词与词之间看不见的连线</span>
+        <span class="snp-title">🕸 语义网络</span>
+        <span class="snp-sub">看见词与词之间看不见的连线</span>
       </div>
       <span v-if="savedNetworks.length" class="snp-saved">已存 {{ savedNetworks.length }} 个网络</span>
     </div>

@@ -57,7 +57,7 @@ function onChip(entry: { route: string }) {
 
     <div v-if="direct" class="fs-direct">
       <span class="fs-direct-text">直达：{{ direct.name }}</span>
-      <button class="hf-btn" type="button" @click="onDirect">前往</button>
+      <button class="hf-btn fs-btn--direct" type="button" @click="onDirect">前往</button>
     </div>
     <ul v-else-if="hits.length" class="fs-suggest">
       <li v-for="hit in hits" :key="hit.route" class="fs-suggest__item">

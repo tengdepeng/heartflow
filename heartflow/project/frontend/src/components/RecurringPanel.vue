@@ -28,7 +28,7 @@
           <span class="rcp-meta">{{ freqLabel(r) }} · ¥{{ r.amount.toLocaleString() }} · {{ accountName(r.account) }}</span>
         </span>
         <span class="rcp-run">下次 {{ r.nextRunAt }}</span>
-        <button class="hf-btn" :title="r.active ? '停用' : '启用'" @click="toggle(r)">
+        <button class="hf-btn rcp-btn--icon" :title="r.active ? '停用' : '启用'" @click="toggle(r)">
           {{ r.active ? '⏸ 停用' : '▶ 启用' }}
         </button>
         <button class="rcp-del" :title="'删除 ' + r.name" @click="emit('remove:rule', r.id)">✕</button>

@@ -1,8 +1,8 @@
 <template>
   <section class="rqp-panel" aria-label="息壤质量">
-    <div class="hf-panel-head rqp-head">
-      <span class="hf-panel-title rqp-title">🌿 息壤质量</span>
-      <span class="hf-panel-status rqp-badge">{{ seasonLabel }}</span>
+    <div class="rqp-head">
+      <span class="rqp-title">🌿 息壤质量</span>
+      <span class="rqp-badge">{{ seasonLabel }}</span>
     </div>
 
     <!-- 统计摘要 -->

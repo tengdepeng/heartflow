@@ -724,7 +724,7 @@ describe('集成：任务拆解面板', () => {
     const wrapper = await getWrapper()
     // 拆解输入框与按钮
     expect(wrapper.find('.tdp-input').exists()).toBe(true)
-    expect(wrapper.find('.hf-btn.hf-btn--primary').exists()).toBe(true)
+    expect(wrapper.find('.hf-btn--primary').exists()).toBe(true)
     // 空态
     expect(wrapper.find('.tdp-empty').text()).toContain('还没有拆解计划')
   })
@@ -732,7 +732,7 @@ describe('集成：任务拆解面板', () => {
   it('输入自然语言任务后拆解出预览步骤与意图', async () => {
     const wrapper = await getWrapper()
     await (wrapper.find('.tdp-input') as any).setValue('写一篇季度复盘报告')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.tdp-preview').exists()).toBe(true)
     // 意图识别为写作产出，预览任务回显输入
@@ -749,7 +749,7 @@ describe('集成：任务拆解面板', () => {
   it('拆分含显式分句的任务直接陈列子步骤', async () => {
     const wrapper = await getWrapper()
     await (wrapper.find('.tdp-input') as any).setValue('整理房间，收拾衣物，打扫卫生')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const steps = wrapper.findAll('.tdp-step')
     expect(steps.length).toBe(3)
@@ -761,7 +761,7 @@ describe('集成：任务拆解面板', () => {
   it('保存计划写入列表并持久化到存储', async () => {
     const wrapper = await getWrapper()
     await (wrapper.find('.tdp-input') as any).setValue('写一篇季度复盘报告')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.find('.tdp-preview .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
@@ -878,12 +878,12 @@ describe('集成：时间块日规划面板', () => {
   it('在视图内新增待办并自动排程生成时间块', async () => {
     const wrapper = await getWrapper()
     await wrapper.find('.tbp-input').setValue('撰写蓝图归档')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     // 待规划池出现该待办
     expect(wrapper.find('.tbp-task').text()).toContain('撰写蓝图归档')
     // 自动排程
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.tbp-btn--auto').trigger('click')
     await wrapper.vm.$nextTick()
     // 时间轴出现块
     expect(wrapper.find('.tbp-block').exists()).toBe(true)

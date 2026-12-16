@@ -1,9 +1,9 @@
 <template>
   <section class="vcp" data-testid="vcp" aria-label="可视化·图表渲染">
-    <header class="hf-panel-head vcp-head">
+    <header class="vcp-head">
       <div class="vcp-head-text">
-        <h3 class="hf-panel-title vcp-title">图表渲染</h3>
-        <p class="hf-panel-sub vcp-sub">用现今数据的真切形状，把七维星场再译成折线、柱条与环影</p>
+        <h3 class="vcp-title">图表渲染</h3>
+        <p class="vcp-sub">用现今数据的真切形状，把七维星场再译成折线、柱条与环影</p>
       </div>
       <span class="vcp-tag">svg 图表管线</span>
     </header>

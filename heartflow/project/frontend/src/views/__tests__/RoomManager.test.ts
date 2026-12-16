@@ -217,7 +217,7 @@ describe('集成：空间健康面板', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.shp-issue').exists()).toBe(true)
     expect(wrapper.text()).toContain('业脉缺少邻接依赖')
-    const resolveBtn = wrapper.find('.hf-btn.hf-btn--sm')
+    const resolveBtn = wrapper.find('.hf-btn--sm')
     await resolveBtn.trigger('click')
     await wrapper.vm.$nextTick()
     // 已解决后不再出现
@@ -416,7 +416,7 @@ describe('集成：空间编排面板', () => {
     const depTab = wrapper.findAll('.sop-tab')[2]!
     await depTab.trigger('click')
     await wrapper.vm.$nextTick()
-    const checkBtn = wrapper.find('.sop-dep .hf-btn.hf-btn--sm')
+    const checkBtn = wrapper.find('.sop-dep .hf-btn--sm')
     await checkBtn.trigger('click')
     await wrapper.vm.$nextTick()
     const result = wrapper.find('.sop-dep-result')
@@ -629,7 +629,7 @@ describe('集成：空间路线谱面板', () => {
   it('点击重置清空自定义路由并重建静态路由', async () => {
     seedRoutes({ 'custom': makeRoute('custom', { source: 'user' }) })
     const wrapper = await getWrapper()
-    const resetBtn = wrapper.find('.hf-btn.hf-btn--ghost')
+    const resetBtn = wrapper.find('.hf-btn--ghost')
     await resetBtn.trigger('click')
     await wrapper.vm.$nextTick()
     const persisted = (mockStore[K_ROUTES] ?? {}) as Record<string, any>

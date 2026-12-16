@@ -1,12 +1,12 @@
 <template>
   <section class="ggap-panel" aria-label="目标生长进度档案">
     <!-- 面板头 -->
-    <div class="hf-panel-head ggap-head">
+    <div class="ggap-head">
       <div class="ggap-head-left">
-        <span class="hf-panel-title ggap-title">🌱 目标生长进度档案</span>
-        <span class="hf-panel-sub ggap-sub">{{ targetsCount }} 个目标 · 已开花 {{ stats.completedGoals }} 个</span>
+        <span class="ggap-title">🌱 目标生长进度档案</span>
+        <span class="ggap-sub">{{ targetsCount }} 个目标 · 已开花 {{ stats.completedGoals }} 个</span>
       </div>
-      <span class="hf-panel-status ggap-badge" :class="{ 'ggap-badge-neutral': stats.totalGoals === 0 }">
+      <span class="ggap-badge" :class="{ 'ggap-badge-neutral': stats.totalGoals === 0 }">
         {{ badgeText }}
       </span>
     </div>

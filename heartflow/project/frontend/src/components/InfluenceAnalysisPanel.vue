@@ -1,9 +1,9 @@
 <template>
   <section class="iap" aria-label="影响力分析">
-    <div class="hf-panel-head iap-head">
+    <div class="iap-head">
       <div class="iap-title-wrap">
-        <span class="hf-panel-title iap-title">⚡ 影响力分析</span>
-        <span class="hf-panel-sub iap-sub">谁在连接里举足轻重，一眼看清网络的脉搏</span>
+        <span class="iap-title">⚡ 影响力分析</span>
+        <span class="iap-sub">谁在连接里举足轻重，一眼看清网络的脉搏</span>
       </div>
       <span v-if="health" class="iap-tag" :style="{ '--iap-tag-src': healthColor(health.healthScore) }">健康度 {{ health.healthScore }}</span>
     </div>

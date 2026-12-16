@@ -1,8 +1,8 @@
 <template>
   <section class="bbp" data-test="bag-bridge-panel" aria-label="行囊桥 · 总览">
-    <header class="hf-panel-head bbp-head">
-      <span class="hf-panel-title bbp-title">🎒 行囊桥 · 此刻</span>
-      <span class="hf-panel-status bbp-badge" data-test="bbp-badge">共 {{ health.totalItems }} 件 · 健康 {{ health.healthScore }}</span>
+    <header class="bbp-head">
+      <span class="bbp-title">🎒 行囊桥 · 此刻</span>
+      <span class="bbp-badge" data-test="bbp-badge">共 {{ health.totalItems }} 件 · 健康 {{ health.healthScore }}</span>
     </header>
 
     <!-- 行囊健康度 -->

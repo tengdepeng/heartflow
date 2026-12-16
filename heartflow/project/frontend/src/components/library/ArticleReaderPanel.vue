@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
 
     <!-- 朗读条 -->
     <div v-if="ttsSupported" class="arp-tts">
-      <button class="hf-btn" type="button" @click="toggleSpeak">
+      <button class="hf-btn arp-btn--tts" type="button" @click="toggleSpeak">
         {{
           tts.state.value === 'playing'
             ? '⏸ 暂停'

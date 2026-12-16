@@ -53,7 +53,7 @@
         <input v-model.trim="query" class="vcp-input vcp-input--grow" data-test="vcp-query" placeholder="搜索标题 / 账号 / 网址" />
         <button
           v-if="webauthn.available && webauthn.platformAvailable"
-          class="hf-btn"
+          class="hf-btn vcp-btn--wh"
           :data-test="'vcp-' + (webauthn.registered ? 'wh-unlock' : 'wh-register')"
           @click="webauthn.registered ? handleAuthenticate() : handleRegister()"
           :title="whMsg || (webauthn.registered ? '用 Windows Hello 验证身份' : '注册 Windows Hello 生物识别')"

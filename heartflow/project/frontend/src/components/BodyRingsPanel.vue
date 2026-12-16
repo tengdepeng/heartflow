@@ -28,7 +28,7 @@
           <button class="hf-btn" @click="onLogActivity">记录活动</button>
           <button
             v-if="todayExerciseMin > 0"
-            class="hf-btn"
+            class="hf-btn ring-btn--auto"
             data-testid="ring-auto-activity"
             :title="`今日运动手记合计 ${todayExerciseMin} 分钟，一键带入避免重复手填`"
             @click="activityMinutes = todayExerciseMin"

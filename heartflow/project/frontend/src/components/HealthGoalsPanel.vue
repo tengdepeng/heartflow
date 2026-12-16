@@ -84,7 +84,7 @@
             <button type="button" class="hf-btn hf-btn--sm" @click="toggleGoal(g.id)">
               {{ g.status === 'active' ? '暂停' : '恢复' }}
             </button>
-            <button type="button" class="hf-btn hf-btn--sm" @click="removeGoal(g.id)">删除</button>
+            <button type="button" class="hf-btn hf-btn--danger" @click="removeGoal(g.id)">删除</button>
           </div>
         </div>
       </div>

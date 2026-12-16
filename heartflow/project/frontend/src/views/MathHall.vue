@@ -175,8 +175,8 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
       <!-- INCR-571：自然语言综合分析入口 -->
       <section class="mh-analyze">
         <div class="mh-title-row">
-          <span class="hf-panel-title mh-title">综合分析</span>
-          <span class="hf-panel-sub mh-subtitle">一句话触发某类所有数学模型</span>
+          <span class="mh-title">综合分析</span>
+          <span class="mh-subtitle">一句话触发某类所有数学模型</span>
         </div>
         <p class="mh-intro">
           输入一句话（如「我追这个女生的概率多大」），系统会调用对应领域（感情 / 关系 / 情绪）下
@@ -240,7 +240,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
                 <span class="mh-id">{{ res.id }}</span>
                 <span class="mh-name">{{ res.name }}</span>
                 <span
-                  class="hf-panel-status mh-badge"
+                  class="mh-badge"
                   :class="res.dataBasis === 'real' ? 'mh-badge--ok' : res.dataBasis === 'default' ? 'mh-badge--app' : 'mh-badge--ref'"
                 >{{ res.dataBasis === 'real' ? '真实数据' : res.dataBasis === 'default' ? '默认参数' : '无数据' }}</span>
               </div>
@@ -305,15 +305,15 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
               <span class="mh-name">{{ m.name }}</span>
               <button
                 v-if="m.status === 'implemented'"
-                class="hf-panel-status mh-badge mh-badge--ok"
+                class="mh-badge mh-badge--ok"
                 @click="openRoom(m.room)"
               >
                 {{ STATUS_LABEL.implemented }} · 进房间 ↗
               </button>
-              <span v-else-if="m.status === 'redline'" class="hf-panel-status mh-badge mh-badge--danger">
+              <span v-else-if="m.status === 'redline'" class="mh-badge mh-badge--danger">
                 {{ STATUS_LABEL.redline }}
               </span>
-              <span v-else class="hf-panel-status mh-badge mh-badge--ref">{{ STATUS_LABEL.reference }}</span>
+              <span v-else class="mh-badge mh-badge--ref">{{ STATUS_LABEL.reference }}</span>
             </div>
 
             <div class="mh-formula">{{ m.formula }}</div>
@@ -332,8 +332,8 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
       <section class="mh-inv">
         <header class="mh-inv-head">
           <div class="mh-title-row">
-            <span class="hf-panel-title mh-title">本应用模型库</span>
-            <span class="hf-panel-sub mh-subtitle">
+            <span class="mh-title">本应用模型库</span>
+            <span class="mh-subtitle">
               {{ invTotal }} 条 · 已实现 {{ invCounts.app }} · 经典常模 {{ invCounts.classic }}
             </span>
           </div>
@@ -377,14 +377,14 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
               <span class="mh-name">{{ m.name }}</span>
               <button
                 v-if="m.room"
-                class="hf-panel-status mh-badge mh-badge--ok"
+                class="mh-badge mh-badge--ok"
                 @click="openRoom(m.room)"
               >
                 {{ SOURCE_LABEL[m.source] }} · 进房间 ↗
               </button>
               <span
                 v-else
-                class="hf-panel-status mh-badge"
+                class="mh-badge"
                 :class="m.source === 'app' ? 'mh-badge--app' : 'mh-badge--ref'"
               >
                 {{ SOURCE_LABEL[m.source] }}

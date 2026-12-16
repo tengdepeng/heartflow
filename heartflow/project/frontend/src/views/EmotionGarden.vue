@@ -147,7 +147,7 @@
           <div class="sp-body">
             <p class="sp-line">最近花房有些收暗。那里有一处没有灯、也没有人催你说话的地方。</p>
             <p class="sp-scroll">如果此刻很难熬，点一下，会有人陪着你——这里不会报警，也不会把你的话告诉任何人。</p>
-            <button class="hf-btn" @click="goSanctuary">去安全岛走走</button>
+            <button class="sp-btn" @click="goSanctuary">去安全岛走走</button>
           </div>
         </section>
       </transition>
@@ -167,9 +167,9 @@
       <!-- INCR-554：思维陷阱温和提示（保存备注后检测，仅提供换视角，不评判不评分） -->
       <transition name="care-fade">
         <div v-if="showThinkingTraps && thinkingTraps.length" class="thinking-traps">
-          <div class="hf-panel-head tt-head">
+          <div class="tt-head">
             <span class="tt-icon">🪞</span>
-            <span class="hf-panel-title tt-title">刚才那句话里，似乎有几种常见的思维习惯</span>
+            <span class="tt-title">刚才那句话里，似乎有几种常见的思维习惯</span>
             <button class="tt-close" type="button" @click="showThinkingTraps = false" aria-label="关闭提示">×</button>
           </div>
           <ul class="tt-list">
@@ -392,7 +392,7 @@
           @keyup.enter="plantFlower"
         />
         <button
-          class="hf-btn"
+          class="plant-btn"
           :style="{ background: EMOTION_FLOWERS[selectedType].color }"
           @click="plantFlower"
         >种下</button>
@@ -692,7 +692,7 @@
 
       <!-- 导出 -->
       <section class="export-section">
-        <button class="hf-btn" @click="toggleExport">
+        <button class="export-btn" @click="toggleExport">
           <span class="export-icon">📋</span>
           导出数据
         </button>

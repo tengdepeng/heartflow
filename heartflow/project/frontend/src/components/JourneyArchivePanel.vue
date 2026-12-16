@@ -1,9 +1,9 @@
 <template>
   <section class="jap">
-    <div class="hf-panel-head jap-head">
+    <div class="jap-head">
       <div class="jap-title-wrap">
-        <span class="hf-panel-title jap-title">🧭 旅程档案</span>
-        <span class="hf-panel-sub jap-sub">出发、停留、归来，皆是足迹的叙事</span>
+        <span class="jap-title">🧭 旅程档案</span>
+        <span class="jap-sub">出发、停留、归来，皆是足迹的叙事</span>
       </div>
       <span v-if="stats.total" class="jap-tag" :style="tagStyle">{{ stats.total }} 段旅程</span>
     </div>

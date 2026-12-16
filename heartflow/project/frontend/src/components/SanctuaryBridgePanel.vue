@@ -1,11 +1,11 @@
 <template>
   <section class="snb" data-test="sanctuary-bridge-panel" aria-label="安全岛·中枢总览">
-    <header class="hf-panel-head snb-head">
+    <header class="snb-head">
       <div class="snb-head-text">
-        <h3 class="hf-panel-title snb-title">🕊️ 安全岛·中枢总览</h3>
-        <p class="hf-panel-sub snb-sub">激活中枢 · 会话统计 · 使用建议 — 一处守望静默陪伴的运转</p>
+        <h3 class="snb-title">🕊️ 安全岛·中枢总览</h3>
+        <p class="snb-sub">激活中枢 · 会话统计 · 使用建议 — 一处守望静默陪伴的运转</p>
       </div>
-      <div class="hf-panel-status snb-badge" data-test="snb-badge">
+      <div class="snb-badge" data-test="snb-badge">
         <span class="snb-badge-dot" :class="statusKey" data-test="snb-status"></span>
         <span class="snb-badge-label">{{ statusLabel }}</span>
       </div>

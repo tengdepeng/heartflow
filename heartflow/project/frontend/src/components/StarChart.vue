@@ -537,7 +537,7 @@ const enclosures = THREE_ENCLOSURES
 }
 .sc-asteroid-label {
   fill: rgba(200, 240, 210, 0.95);
-  font-size: 11px;
+  font-size: 7px;
   font-weight: 500;
   paint-order: stroke;
   stroke: rgba(8, 12, 20, 0.85);

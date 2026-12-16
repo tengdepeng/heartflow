@@ -28,9 +28,9 @@ function formatDate(iso: string | null): string {
 
 <template>
   <section class="sap-panel" data-enter aria-label="岁时档案">
-    <header class="hf-panel-head sap-head">
-      <span class="hf-panel-title sap-title">🍂 岁时档案</span>
-      <span class="hf-panel-sub sap-sub">档案概览 · 季节分布 · 岁时健康 · 温和洞察</span>
+    <header class="sap-head">
+      <span class="sap-title">🍂 岁时档案</span>
+      <span class="sap-sub">档案概览 · 季节分布 · 岁时健康 · 温和洞察</span>
     </header>
 
     <div v-if="empty" class="sap-empty">

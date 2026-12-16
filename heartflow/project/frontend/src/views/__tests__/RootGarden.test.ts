@@ -168,7 +168,7 @@ describe('RootGarden 根花园视图', () => {
     const textInput = wrapper.find('.rt-input')
     await textInput.setValue('测试根系')
     // 点击添加按钮
-    const addBtn = wrapper.find('.hf-btn')
+    const addBtn = wrapper.find('.rt-btn')
     await addBtn.trigger('click')
     await wrapper.vm.$nextTick()
     expect(mockSetKV).toHaveBeenCalled()
@@ -180,7 +180,7 @@ describe('RootGarden 根花园视图', () => {
   it('输入为空时添加按钮禁用', async () => {
     const wrapper = await createWrapper()
     await wrapper.vm.$nextTick()
-    const addBtn = wrapper.find('.hf-btn')
+    const addBtn = wrapper.find('.rt-btn')
     expect(addBtn.attributes('disabled')).toBeDefined()
   })
 
@@ -216,7 +216,7 @@ describe('RootGarden 根花园视图', () => {
     const textarea = wrapper.find('.rt-textarea')
     await textarea.setValue('四年学习与成长')
     // 添加
-    const addBtn = wrapper.find('.hf-btn')
+    const addBtn = wrapper.find('.rt-btn')
     await addBtn.trigger('click')
     await wrapper.vm.$nextTick()
     const saved = mockStore['hf:roots_v2']

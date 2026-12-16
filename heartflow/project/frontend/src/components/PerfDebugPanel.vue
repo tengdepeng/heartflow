@@ -13,7 +13,7 @@
     <div v-if="open" class="perf-debug-body">
       <div class="seg-row">
         <span class="seg-label">启用性能监控</span>
-        <button class="hf-btn hf-press" type="button" :class="{ active: enabled }"
+        <button class="seg-btn hf-press" type="button" :class="{ active: enabled }"
           :aria-checked="enabled" role="switch" data-test="perf-debug-toggle"
           @click="onToggle">
           {{ enabled ? '开启' : '关闭' }}
@@ -39,13 +39,13 @@
         <span class="seg-label">瓦片减负</span>
         <div class="seg">
           <button v-for="o in tileModes" :key="o.value" type="button"
-            class="hf-btn hf-press" :class="{ active: tileLiteMode === o.value }"
+            class="seg-btn hf-press" :class="{ active: tileLiteMode === o.value }"
             @click="setTileLiteMode(o.value)">{{ o.label }}</button>
         </div>
       </div>
       <div class="seg-row">
         <span class="seg-label">空闲预取路由</span>
-        <button class="hf-btn hf-press" type="button" :class="{ active: prefetch.enabled.value }"
+        <button class="seg-btn hf-press" type="button" :class="{ active: prefetch.enabled.value }"
           :aria-checked="prefetch.enabled.value" role="switch"
           @click="prefetch.setEnabled(!prefetch.enabled.value)">
           {{ prefetch.enabled.value ? '开启' : '关闭' }}

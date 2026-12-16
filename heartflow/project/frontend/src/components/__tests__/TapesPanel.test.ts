@@ -40,7 +40,7 @@ describe('TapesPanel 通话磁带', () => {
     await wrapper.find('.tp-participants').setValue('我, 老友')
     await wrapper.find('.tp-duration').setValue(125)
     await wrapper.find('.tp-textarea').setValue('聊了最近的项目进展')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('和老友的通话')
     expect(wrapper.text()).toContain('老友')
     await flushPanelStorage()
@@ -79,7 +79,7 @@ describe('TapesPanel 通话磁带', () => {
         },
       ],
     })
-    await wrapper.find('.hf-btn.hf-btn--danger').trigger('click')
+    await wrapper.find('.hf-btn--danger').trigger('click')
     expect(wrapper.text()).toContain('还没有磁带')
   })
 

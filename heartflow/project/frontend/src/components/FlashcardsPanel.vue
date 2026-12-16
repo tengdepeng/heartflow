@@ -48,10 +48,10 @@
         <div v-if="revealed === card.id" class="fc-card-back">{{ card.back }}</div>
         <div v-else class="fc-card-hint">点击下方评分后显示答案</div>
         <div class="fc-card-actions">
-          <button class="hf-btn" @click="reveal(card.id); review(card.id, 0)">重来</button>
-          <button class="hf-btn" @click="reveal(card.id); review(card.id, 3)">困难</button>
-          <button class="hf-btn" @click="reveal(card.id); review(card.id, 4)">良好</button>
-          <button class="hf-btn" @click="reveal(card.id); review(card.id, 5)">简单</button>
+          <button class="hf-btn fc-btn-again" @click="reveal(card.id); review(card.id, 0)">重来</button>
+          <button class="hf-btn fc-btn-hard" @click="reveal(card.id); review(card.id, 3)">困难</button>
+          <button class="hf-btn fc-btn-good" @click="reveal(card.id); review(card.id, 4)">良好</button>
+          <button class="hf-btn fc-btn-easy" @click="reveal(card.id); review(card.id, 5)">简单</button>
         </div>
       </div>
     </div>

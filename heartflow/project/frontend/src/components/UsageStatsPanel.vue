@@ -52,7 +52,7 @@
 
       <div class="us-summary">
         <span>今日已记录 <b>{{ totalMinutes.toFixed(0) }}</b> 分钟 · {{ items.length }} 个应用</span>
-        <button class="hf-btn hf-btn--ghost" data-testid="us-refresh" @click="load">刷新</button>
+        <button class="hf-btn hf-btn--sm" data-testid="us-refresh" @click="load">刷新</button>
       </div>
 
       <ul v-if="items.length" class="us-list" :class="{ 'us-list--nudge': nudgeOn }" data-testid="us-list">
@@ -73,7 +73,7 @@
 
       <div class="us-trend-toggle">
         <button
-          class="hf-btn hf-btn--ghost"
+          class="hf-btn hf-btn--sm"
           data-testid="us-trend-toggle"
           :aria-pressed="trendOn ? 'true' : 'false'"
           @click="onToggleTrend"
@@ -83,7 +83,7 @@
 
       <div class="us-nudge-toggle">
         <button
-          class="hf-btn hf-btn--ghost"
+          class="hf-btn hf-btn--sm"
           data-testid="us-nudge-toggle"
           :aria-pressed="nudgeOn ? 'true' : 'false'"
           @click="onToggleNudge"

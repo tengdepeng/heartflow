@@ -1,6 +1,6 @@
 <template>
   <div class="lip" data-test="linked-items-panel">
-    <div class="hf-panel-head lip-head">
+    <div class="lip-head">
       <span class="lip-head-title">连链条目 · {{ items.length }}</span>
       <button type="button" class="lip-select-all" data-test="lip-select-all" @click="onSelectAll">
         整链加入封存
@@ -17,8 +17,8 @@
         :data-relation="it.relation"
         @click="emit('toggle', it.id)"
       >
-        <span class="hf-panel-status lip-badge">{{ relationLabel(it.relation) }}</span>
-        <span class="hf-panel-title lip-title">{{ titleOf(it.id) }}</span>
+        <span class="lip-badge">{{ relationLabel(it.relation) }}</span>
+        <span class="lip-title">{{ titleOf(it.id) }}</span>
         <span v-if="it.archived" class="lip-archived">已归档</span>
       </li>
     </ul>

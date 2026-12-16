@@ -1,9 +1,9 @@
 <template>
   <section class="djl" aria-label="决策日志">
-    <div class="hf-panel-head djl-head">
+    <div class="djl-head">
       <div class="djl-titles">
-        <span class="hf-panel-title djl-title">◍ 决策日志</span>
-        <span class="hf-panel-sub djl-sub">当初这么想 · 后来这样</span>
+        <span class="djl-title">◍ 决策日志</span>
+        <span class="djl-sub">当初这么想 · 后来这样</span>
       </div>
       <button type="button" class="djl-toggle" :class="{ active: composing }" @click="composing = !composing">
         {{ composing ? '收起' : '记一笔' }}

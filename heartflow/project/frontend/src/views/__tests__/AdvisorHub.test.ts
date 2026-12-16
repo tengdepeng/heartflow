@@ -205,7 +205,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
   // ---- 与幕僚对话入口（/advisors/chat/:id） ----
   it('渲染"与幕僚对话"按钮，无幕僚时禁用', async () => {
     const wrapper = await getWrapper()
-    const chatBtn = wrapper.find('.hf-btn')
+    const chatBtn = wrapper.find('.ah-btn-chat')
     expect(chatBtn.exists()).toBe(true)
     expect(chatBtn.text()).toContain('对话')
     expect((chatBtn.element as HTMLButtonElement).disabled).toBe(true)
@@ -214,7 +214,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
   it('有幕僚时"与幕僚对话"可用，点击按 name/params 进入第一位幕僚对话页', async () => {
     mockAdvisors.push(sampleProfile({ id: 'adv_chat_1', name: '墨染' }))
     const wrapper = await getWrapper()
-    const chatBtn = wrapper.find('.hf-btn')
+    const chatBtn = wrapper.find('.ah-btn-chat')
     expect((chatBtn.element as HTMLButtonElement).disabled).toBe(false)
     await chatBtn.trigger('click')
     expect(mockPush).toHaveBeenCalledWith({ name: 'advisor-chat', params: { id: 'adv_chat_1' } })
@@ -225,7 +225,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     mockAdvisors.push(sampleProfile({ id: 'adv_chat_2', name: '青鸟' }))
     const wrapper = await getWrapper()
     await wrapper.findAll('.ah-advisor-card')[1].trigger('click')
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.ah-btn-chat').trigger('click')
     expect(mockPush).toHaveBeenCalledWith({ name: 'advisor-chat', params: { id: 'adv_chat_2' } })
   })
 
@@ -266,7 +266,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     const chips = panel.findAll('button.dsp-advisor-chip')
     await chips[0].trigger('click')
     await chips[1].trigger('click')
-    await panel.find('button.hf-btn.hf-btn--primary').trigger('click')
+    await panel.find('button.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(panel.text()).toContain('已下达')
     expect(panel.text()).toContain('串行')
@@ -317,24 +317,24 @@ describe('AdvisorHub 视图（真实档案层）', () => {
   // ---- 创建幕僚（走 addAdvisorProfile） ----
   it('点击"创建幕僚"打开弹窗', async () => {
     const wrapper = await getWrapper()
-    const createBtn = wrapper.find('.hf-btn')
+    const createBtn = wrapper.find('.ah-btn-new')
     await createBtn.trigger('click')
     expect(wrapper.text()).toContain('创建幕僚')
   })
 
   it('创建幕僚时保存按钮默认禁用（名称为空）', async () => {
     const wrapper = await getWrapper()
-    const createBtn = wrapper.find('.hf-btn')
+    const createBtn = wrapper.find('.ah-btn-new')
     await createBtn.trigger('click')
     await vi.dynamicImportSettled?.()
-    const saveBtn = document.querySelector('.ah-dialog-card .hf-btn') as HTMLElement
+    const saveBtn = document.querySelector('.ah-dialog-card .ah-btn-save') as HTMLElement
     expect(saveBtn).not.toBeNull()
     expect((saveBtn as HTMLButtonElement).disabled).toBe(true)
   })
 
   it('填写名称后保存按钮可用', async () => {
     const wrapper = await getWrapper()
-    const createBtn = wrapper.find('.hf-btn')
+    const createBtn = wrapper.find('.ah-btn-new')
     await createBtn.trigger('click')
     await vi.dynamicImportSettled?.()
     const nameInput = document.querySelector('.ah-form-input') as HTMLInputElement
@@ -342,13 +342,13 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     nameInput.value = '墨染'
     nameInput.dispatchEvent(new Event('input', { bubbles: true }))
     await new Promise(r => setTimeout(r, 50))
-    const saveBtn = document.querySelector('.ah-dialog-card .hf-btn') as HTMLButtonElement
+    const saveBtn = document.querySelector('.ah-dialog-card .ah-btn-save') as HTMLButtonElement
     expect(saveBtn.disabled).toBe(false)
   })
 
   it('创建幕僚调用 addAdvisorProfile 写入真实档案层', async () => {
     const wrapper = await getWrapper()
-    const createBtn = wrapper.find('.hf-btn')
+    const createBtn = wrapper.find('.ah-btn-new')
     await createBtn.trigger('click')
     await new Promise(r => setTimeout(r, 50))
     const nameInput = document.querySelector('.ah-form-input') as HTMLInputElement
@@ -356,7 +356,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     nameInput.value = '墨染'
     nameInput.dispatchEvent(new Event('input', { bubbles: true }))
     await new Promise(r => setTimeout(r, 50))
-    const saveBtn = document.querySelector('.ah-dialog-card .hf-btn') as HTMLButtonElement
+    const saveBtn = document.querySelector('.ah-dialog-card .ah-btn-save') as HTMLButtonElement
     saveBtn.click()
     expect(mockAddAdvisorProfile).toHaveBeenCalled()
     const arg = mockAddAdvisorProfile.mock.calls[0][0]
@@ -411,7 +411,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
   it('点击"好感"按钮不再触发房间导航（内嵌视图承接）', async () => {
     mockAdvisors.push(sampleProfile())
     const wrapper = await getWrapper()
-    const affinityBtn = wrapper.find('.hf-btn')
+    const affinityBtn = wrapper.find('.ah-btn-affinity')
     await affinityBtn.trigger('click')
     expect(mockPush).not.toHaveBeenCalled()
   })
@@ -419,7 +419,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
   it('好感入口内嵌切到好感视图（F 批合并后语义）', async () => {
     mockAdvisors.push(sampleProfile())
     const wrapper = await getWrapper()
-    const btn = wrapper.find('.hf-btn')
+    const btn = wrapper.find('.ah-btn-affinity')
     expect(btn.exists()).toBe(true)
     expect(btn.text()).toContain('好感')
     await btn.trigger('click')
@@ -482,7 +482,7 @@ describe('AdvisorHub 视图（真实档案层）', () => {
     nameInput.value = '镜我·夜'
     nameInput.dispatchEvent(new Event('input'))
     await new Promise(r => setTimeout(r, 50))
-    const saveBtn = document.querySelector('.ah-dialog-card .hf-btn') as HTMLButtonElement
+    const saveBtn = document.querySelector('.ah-dialog-card .ah-btn-save') as HTMLButtonElement
     saveBtn.click()
     expect(mockAddAdvisorProfile).toHaveBeenCalled()
     const arg = mockAddAdvisorProfile.mock.calls[0][0]
@@ -725,7 +725,7 @@ describe('集成：庆祝与退休', () => {
     expect(wrapper.find('.acp-ritual').exists()).toBe(true)
     expect(wrapper.text()).toContain('授勋仪式')
     expect(wrapper.find('.acp-done').exists()).toBe(false)
-    expect(wrapper.find('.acp-item .hf-btn.hf-btn.hf-btn--sm').text()).toBe('完成')
+    expect(wrapper.find('.acp-item .hf-btn--sm').text()).toBe('完成')
     const saved = JSON.parse(mockStore['hf:advisor:celebrations'])
     expect(saved.length).toBe(1)
     expect(saved[0].advisorId).toBe('a_c1')
@@ -741,7 +741,7 @@ describe('集成：庆祝与退休', () => {
     await wrapper.find('.acp-add-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.acp-done').exists()).toBe(false)
-    await wrapper.find('.acp-item .hf-btn.hf-btn.hf-btn--sm').trigger('click')
+    await wrapper.find('.acp-item .hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.acp-done').exists()).toBe(true)
     expect(wrapper.text()).toContain('已庆祝')
@@ -762,7 +762,7 @@ describe('集成：庆祝与退休', () => {
     expect(wrapper.text()).toContain('共同走过一百天')
     expect(wrapper.findAll('.acp-done').length).toBe(1)
     expect(wrapper.find('.acp-item.done').text()).toContain('入幕满百日')
-    expect(wrapper.findAll('.acp-item .hf-btn.hf-btn.hf-btn--sm').length).toBe(1)
+    expect(wrapper.findAll('.acp-item .hf-btn--sm').length).toBe(1)
   })
 
   it('已有退休仪式时展示阶段、推进与遗产', async () => {
@@ -792,7 +792,7 @@ describe('集成：庆祝与退休', () => {
     expect(wrapper.text()).toContain('慢即是快')
     expect(wrapper.text()).toContain('可继承')
     // 推进阶段：contemplation → farewell
-    await wrapper.find('.acp-retire-item .hf-btn.hf-btn.hf-btn--sm').trigger('click')
+    await wrapper.find('.acp-retire-item .hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('告别')
     const saved = JSON.parse(mockStore['hf:advisor:retirements'])
@@ -878,7 +878,7 @@ describe('集成：作息与场景', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.adp-scene-empty').length).toBe(5)
     // 结束按钮（ghost 变体）
-    await wrapper.find('.hf-btn.hf-btn.hf-btn--ghost').trigger('click')
+    await wrapper.find('.hf-btn--ghost').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.adp-scene-empty').length).toBe(6)
     expect(wrapper.find('.adp-scene.active').exists()).toBe(false)
@@ -914,7 +914,7 @@ describe('集成：作息与场景', () => {
     await wrapper.findAll('.adp-item')[0].find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.adp-scene.active .adp-scene-occ').text()).toBe('1/3')
-    expect(wrapper.findAll('.adp-item')[1].find('.hf-btn.hf-btn.hf-btn--ghost').exists()).toBe(true)
+    expect(wrapper.findAll('.adp-item')[1].find('.hf-btn--ghost').exists()).toBe(true)
   })
 })
 
@@ -1131,7 +1131,7 @@ describe('集成：笔记浮层与统一新建（INCR-363）', () => {
   it('点击便签置顶切换 pinned 并写回存储', async () => {
     seedOne()
     const wrapper = await getWrapper()
-    const pinBtn = document.querySelector('.note-sticky .hf-btn') as HTMLElement
+    const pinBtn = document.querySelector('.note-sticky .pin-btn') as HTMLElement
     pinBtn.click()
     await wrapper.vm.$nextTick()
     const saved = mockStore['hf:note_sticky_state']
@@ -1152,7 +1152,7 @@ describe('集成：笔记浮层与统一新建（INCR-363）', () => {
     seedOne()
     const wrapper = await getWrapper()
     expect(document.querySelector('.note-sticky')).not.toBeNull()
-    const closeBtn = document.querySelector('.note-sticky .hf-btn') as HTMLElement
+    const closeBtn = document.querySelector('.note-sticky .close-btn') as HTMLElement
     closeBtn.click()
     await wrapper.vm.$nextTick()
     expect(document.querySelector('.note-sticky')).toBeNull()

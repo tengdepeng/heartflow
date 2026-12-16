@@ -60,7 +60,7 @@
             <button class="hf-btn hf-btn--sm" @click="applyTemplate(t.id)">应用</button>
             <button class="hf-btn hf-btn--sm" @click="cloneTemplate(t)">克隆</button>
             <button class="hf-btn hf-btn--sm" @click="exportOne(t)">导出</button>
-            <button class="hf-btn hf-btn--sm" :disabled="t.builtIn" @click="removeTemplate(t.id)">删除</button>
+            <button class="hf-btn hf-btn--danger" :disabled="t.builtIn" @click="removeTemplate(t.id)">删除</button>
           </div>
         </div>
       </div>
@@ -88,7 +88,7 @@
             <span>{{ l.cardSize }}</span>
           </div>
           <div class="rtp-layout-actions">
-            <button class="hf-btn hf-btn--sm" @click="removeLayout(l.layoutId)">删除</button>
+            <button class="hf-btn hf-btn--danger" @click="removeLayout(l.layoutId)">删除</button>
           </div>
         </div>
       </div>
@@ -109,7 +109,7 @@
           </div>
           <p v-if="s.description" class="rtp-scene-desc">{{ s.description }}</p>
           <div class="rtp-scene-actions">
-            <button class="hf-btn hf-btn--sm" @click="removeScene(s.id)">删除</button>
+            <button class="hf-btn hf-btn--danger" @click="removeScene(s.id)">删除</button>
           </div>
         </div>
       </div>

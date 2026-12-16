@@ -17,7 +17,7 @@
           @keyup.enter="handleSavePreset"
         />
         <button
-          class="hf-btn hf-btn--primary"
+          class="deco-btn deco-btn--primary"
           type="button"
           :disabled="!presetNameInput.trim()"
           @click="handleSavePreset"
@@ -67,7 +67,7 @@
 
           <div class="deco-preset-actions">
             <button
-              class="hf-btn hf-btn--sm"
+              class="deco-btn deco-btn--sm deco-btn--apply"
               type="button"
               title="应用此场景"
               @click="handleApplyPreset(preset.id)"
@@ -75,7 +75,7 @@
               应用
             </button>
             <button
-              class="hf-btn hf-btn--sm"
+              class="deco-btn deco-btn--sm deco-btn--rename"
               type="button"
               title="重命名"
               @click="startRenaming(preset)"
@@ -83,7 +83,7 @@
               重命名
             </button>
             <button
-              class="hf-btn hf-btn--sm"
+              class="deco-btn deco-btn--sm deco-btn--delete"
               type="button"
               title="删除"
               @click="handleDeletePreset(preset.id)"

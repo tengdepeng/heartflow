@@ -90,10 +90,10 @@ function onReset() {
 
 <template>
   <section class="lps-panel">
-    <header class="hf-panel-head lps-head">
+    <header class="lps-head">
       <span class="lps-kicker">阅览 · 交互范式</span>
-      <h3 class="hf-panel-title lps-title">长按变速</h3>
-      <p class="hf-panel-sub lps-sub">按住内容区，速度由基准线性爬升至按住倍速；松手回落</p>
+      <h3 class="lps-title">长按变速</h3>
+      <p class="lps-sub">按住内容区，速度由基准线性爬升至按住倍速；松手回落</p>
     </header>
 
     <div
@@ -109,7 +109,7 @@ function onReset() {
         :style="{ transform: `translate(-50%, -50%) scale(${1 + progress * 0.8})`, opacity: holding ? 0.5 - progress * 0.25 : 0 }"
       />
       <span class="lps-target-text">按住此处体验加速</span>
-      <span class="hf-panel-status lps-badge" :class="{ holding }">{{ liveSpeed.toFixed(1) }}x</span>
+      <span class="lps-badge" :class="{ holding }">{{ liveSpeed.toFixed(1) }}x</span>
       <span class="lps-hint" :class="{ show: holding }">长按加速中</span>
     </div>
 

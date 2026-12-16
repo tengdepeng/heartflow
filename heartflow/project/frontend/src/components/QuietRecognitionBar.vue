@@ -87,11 +87,11 @@ const data = computed(() => {
   border-radius: 999px;
   background: color-mix(in srgb, var(--qrb-accent) 14%, transparent);
   color: var(--qrb-accent);
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .qrb-stance {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--hf-text-dim, #9aa7ba);
   opacity: .8;
 }
@@ -116,7 +116,7 @@ const data = computed(() => {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.qrb-m-when { flex: 0 0 auto; color: var(--hf-text-dim, #9aa7ba); font-size: 11px; }
+.qrb-m-when { flex: 0 0 auto; color: var(--hf-text-dim, #9aa7ba); font-size: 10px; }
 
 .qrb-empty, .qrb-harvest, .qrb-reward {
   margin: 6px 0 0;

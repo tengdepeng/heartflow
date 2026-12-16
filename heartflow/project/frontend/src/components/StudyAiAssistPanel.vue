@@ -1,8 +1,8 @@
 <template>
   <section class="saa" data-enter aria-label="就地写作助手">
-    <header class="hf-panel-head saa-head">
-      <span class="hf-panel-title saa-title">✍️ 就地写作助手</span>
-      <span class="hf-panel-sub saa-sub">本地续写 · 扩写 · 总结 · 改语气 —— 不联网、不落盘</span>
+    <header class="saa-head">
+      <span class="saa-title">✍️ 就地写作助手</span>
+      <span class="saa-sub">本地续写 · 扩写 · 总结 · 改语气 —— 不联网、不落盘</span>
     </header>
 
     <div class="saa-body">

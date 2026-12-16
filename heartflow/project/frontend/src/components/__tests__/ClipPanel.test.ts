@@ -45,7 +45,7 @@ async function mountPanel(kv: Record<string, any> = {}, config?: Record<string, 
 
 /** 点「抓取元信息」 */
 async function clickFetch(wrapper: any) {
-  await wrapper.findAll('button.hf-btn.hf-btn--primary').find((b: any) => b.text() === '抓取元信息')!.trigger('click')
+  await wrapper.findAll('button.hf-btn--primary').find((b: any) => b.text() === '抓取元信息')!.trigger('click')
   await wrapper.vm.$nextTick()
 }
 
@@ -72,7 +72,7 @@ describe('ClipPanel 网页剪藏', () => {
     const wrapper = await mountPanel({})
     expect(wrapper.text()).toContain('网页剪藏')
     expect(wrapper.find('input.cl-input').exists()).toBe(true)
-    expect(wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '抓取元信息')!.attributes('disabled')).toBeDefined()
+    expect(wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '抓取元信息')!.attributes('disabled')).toBeDefined()
   })
 
   it('抓取 URL 元信息并展示预览', async () => {

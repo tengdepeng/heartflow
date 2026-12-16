@@ -265,8 +265,8 @@
           <!-- 子计划数 -->
           <span class="child-count" v-if="goal.childrenOf(t.id).length">{{ goal.childrenOf(t.id).length }} 计划</span>
           <div class="card-actions">
-            <button class="hf-btn" @click="goal.toggleDormant(t.id)">{{t.status==='dormant'?'🌱':'💤'}}</button>
-            <button class="hf-btn del" @click="requestDelete(t)">×</button>
+            <button class="act-btn" @click="goal.toggleDormant(t.id)">{{t.status==='dormant'?'🌱':'💤'}}</button>
+            <button class="act-btn del" @click="requestDelete(t)">×</button>
           </div>
         </div>
       </div>

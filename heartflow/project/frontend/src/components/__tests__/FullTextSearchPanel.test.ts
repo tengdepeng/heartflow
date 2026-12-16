@@ -52,7 +52,7 @@ describe('FullTextSearchPanel 全文搜索', () => {
       entry({ summary: { snippet: '去公园散步放松心情' } }),
     ])
     await wrapper.find('input.fts-input').setValue('时间')
-    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('button.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('搜索结果')
     expect(wrapper.text()).toContain('关于时间的书')
@@ -63,7 +63,7 @@ describe('FullTextSearchPanel 全文搜索', () => {
       entry({ summary: { snippet: '今天读了一本关于时间的书' } }),
     ])
     await wrapper.find('input.fts-input').setValue('量子纠缠')
-    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('button.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('没有找到匹配')
   })
@@ -72,7 +72,7 @@ describe('FullTextSearchPanel 全文搜索', () => {
     const wrapper = await mountPanel([
       entry({ summary: { snippet: '今天读了一本关于时间的书' } }),
     ])
-    const btn = wrapper.find('button.hf-btn.hf-btn--primary')
+    const btn = wrapper.find('button.hf-btn--primary')
     expect((btn.attributes() as any).disabled).toBeDefined()
   })
 })

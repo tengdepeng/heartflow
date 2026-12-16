@@ -1,10 +1,10 @@
 <template>
   <section data-enter class="gsm">
     <!-- 标题 -->
-    <header class="hf-panel-head gsm-head">
+    <header class="gsm-head">
       <div class="gsm-head-titles">
-        <h3 class="hf-panel-title gsm-title">目标 · 成长状态机</h3>
-        <p class="hf-panel-sub gsm-sub">目标的一生——种子 · 发芽 · 生长 · 开花，随时可以休眠与复苏</p>
+        <h3 class="gsm-title">目标 · 成长状态机</h3>
+        <p class="gsm-sub">目标的一生——种子 · 发芽 · 生长 · 开花，随时可以休眠与复苏</p>
       </div>
     </header>
 

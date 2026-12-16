@@ -36,7 +36,7 @@ describe('MapRoom 本地坐标星图', () => {
     await wrapper.find('input[placeholder="地点名称"]').setValue('故宫')
     await wrapper.find('input[placeholder="城市（可联想）"]').setValue('北京')
     await nextTick()
-    await wrapper.find('.add-row button.hf-btn').trigger('click')
+    await wrapper.find('.add-row button.mr-btn').trigger('click')
     await flushPromises()
 
     // 列表出现一条记录
@@ -55,7 +55,7 @@ describe('MapRoom 本地坐标星图', () => {
     await wrapper.find('input[placeholder="地点名称"]').setValue('外滩')
     await wrapper.find('input[placeholder="城市（可联想）"]').setValue('上海')
     await nextTick()
-    await wrapper.find('.add-row button.hf-btn').trigger('click')
+    await wrapper.find('.add-row button.mr-btn').trigger('click')
     await flushPromises()
 
     const svg = wrapper.find('.mr-map')
@@ -71,14 +71,14 @@ describe('MapRoom 本地坐标星图', () => {
     await wrapper.find('input[placeholder="城市（可联想）"]').setValue('北京')
     await selects[0].setValue('city')
     await nextTick()
-    await wrapper.find('.add-row button.hf-btn').trigger('click')
+    await wrapper.find('.add-row button.mr-btn').trigger('click')
     await flushPromises()
 
     await wrapper.find('input[placeholder="地点名称"]').setValue('自然B')
     await wrapper.find('input[placeholder="城市（可联想）"]').setValue('拉萨')
     await selects[0].setValue('nature')
     await nextTick()
-    await wrapper.find('.add-row button.hf-btn').trigger('click')
+    await wrapper.find('.add-row button.mr-btn').trigger('click')
     await flushPromises()
 
     expect(wrapper.findAll('.place-card').length).toBe(2)
@@ -96,7 +96,7 @@ describe('MapRoom 本地坐标星图', () => {
     await wrapper.find('input[placeholder="年份"]').setValue('2018')
     await wrapper.find('input[placeholder="事件"]').setValue('留学东京')
     await nextTick()
-    await wrapper.find('.empty-hint button.hf-btn').trigger('click')
+    await wrapper.find('.empty-hint button.mr-btn').trigger('click')
     await flushPromises()
 
     expect(wrapper.findAll('.node-card').length).toBe(1)
@@ -190,7 +190,7 @@ describe('MapRoom 本地坐标星图', () => {
     await flushPromises()
     const related = wrapper.find('.mr-related')
     expect(related.exists()).toBe(true)
-    expect(related.findAll('button.hf-btn').map(b => b.text())).toEqual([
+    expect(related.findAll('button.mr-btn').map(b => b.text())).toEqual([
       '时间线枢纽', '时光胶囊', '知识星图',
     ])
   })
@@ -201,7 +201,7 @@ describe('MapRoom 本地坐标星图', () => {
     await wrapper.find('input[placeholder="城市（可联想）"]').setValue('北京')
     await wrapper.find('textarea[placeholder="备注（选填）"]').setValue('初访')
     await nextTick()
-    await wrapper.find('.add-row button.hf-btn').trigger('click')
+    await wrapper.find('.add-row button.mr-btn').trigger('click')
     await flushPromises()
 
     const before = (await readSchema()).kvStore['hf:map_places_v2'][0]
@@ -216,7 +216,7 @@ describe('MapRoom 本地坐标星图', () => {
 
     await wrapper.find('.edit-form input[placeholder="编辑名称"]').setValue('故宫博物院')
     await wrapper.find('.edit-form textarea[placeholder="编辑备注"]').setValue('重游，雨天')
-    await wrapper.find('.edit-form button.hf-btn').trigger('click')
+    await wrapper.find('.edit-form button.mr-btn').trigger('click')
     await flushPromises()
 
     const after = (await readSchema()).kvStore['hf:map_places_v2'][0]

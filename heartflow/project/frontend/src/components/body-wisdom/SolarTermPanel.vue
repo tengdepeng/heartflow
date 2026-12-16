@@ -1,8 +1,8 @@
 <template>
   <section class="stp" aria-label="节气养生">
-    <div class="hf-panel-head stp-head">
-      <span class="hf-panel-title stp-title">☀️ 节气养生</span>
-      <span class="hf-panel-sub stp-sub">二十四节气养生日历 · 当前节气建议 · 节气打卡</span>
+    <div class="stp-head">
+      <span class="stp-title">☀️ 节气养生</span>
+      <span class="stp-sub">二十四节气养生日历 · 当前节气建议 · 节气打卡</span>
     </div>
 
     <!-- 当前节气 -->

@@ -165,10 +165,10 @@ describe('NotificationCenterPanel 通知中心', () => {
   it('标为已读与关闭调用引擎方法', async () => {
     mockNotifications.value = sampleNotifications
     const wrapper = await mountPanel()
-    const readBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '标为已读')
+    const readBtn = wrapper.findAll('.hf-btn--sm').find(b => b.text() === '标为已读')
     await readBtn!.trigger('click')
     expect(mockMarkAsRead).toHaveBeenCalledWith('n1')
-    const dismissBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '关闭')
+    const dismissBtn = wrapper.findAll('.hf-btn--sm').find(b => b.text() === '关闭')
     await dismissBtn!.trigger('click')
     expect(mockDismiss).toHaveBeenCalledWith('n1')
   })

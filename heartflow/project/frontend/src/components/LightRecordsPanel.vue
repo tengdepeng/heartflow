@@ -34,7 +34,7 @@
               <span class="lr-meta">{{ m.duration }} 分钟 · {{ m.date }}</span>
             </div>
           </div>
-          <button class="hf-btn" @click="pavilion.restoreMeditation(m.id)">恢复</button>
+          <button class="hf-btn lr-btn-restore" @click="pavilion.restoreMeditation(m.id)">恢复</button>
         </div>
       </div>
     </section>
@@ -72,7 +72,7 @@
             </div>
             <div class="hf-panel-sub lr-sub lr-clamp">{{ r.content }}</div>
           </div>
-          <button class="hf-btn" @click="pavilion.restoreRelease(r.id)">恢复</button>
+          <button class="hf-btn lr-btn-restore" @click="pavilion.restoreRelease(r.id)">恢复</button>
         </div>
       </div>
     </section>

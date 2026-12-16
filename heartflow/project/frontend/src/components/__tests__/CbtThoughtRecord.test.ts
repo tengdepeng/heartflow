@@ -28,7 +28,7 @@ async function mountPanel(kv: Record<string, unknown> = {}) {
 
 async function typeAndNext(wrapper: any, selector: string, text: string) {
   await wrapper.find(selector).setValue(text)
-  await wrapper.findAll('.cbt-nav .hf-btn.hf-btn--primary')[0].trigger('click')
+  await wrapper.findAll('.cbt-nav .hf-btn--primary')[0].trigger('click')
   await wrapper.vm.$nextTick()
 }
 
@@ -36,13 +36,13 @@ async function fillSevenSteps(wrapper: any) {
   await typeAndNext(wrapper, '.cbt-area', '会上他说我这周没做出东西')
   await typeAndNext(wrapper, '.cbt-area', '我确实没用')
   // 第 3 步情绪：跳过直接下一步
-  await wrapper.findAll('.cbt-nav .hf-btn.hf-btn--primary')[0].trigger('click')
+  await wrapper.findAll('.cbt-nav .hf-btn--primary')[0].trigger('click')
   await wrapper.vm.$nextTick()
   await typeAndNext(wrapper, '.cbt-area', '两件事延期了')
   await typeAndNext(wrapper, '.cbt-area', '上周按时交付三件')
   // 第 6 步分类
   await wrapper.findAll('.cbt-kind')[1].trigger('click')
-  await wrapper.findAll('.cbt-nav .hf-btn.hf-btn--primary')[0].trigger('click')
+  await wrapper.findAll('.cbt-nav .hf-btn--primary')[0].trigger('click')
   await wrapper.vm.$nextTick()
 }
 
@@ -52,13 +52,13 @@ describe('CbtThoughtRecord 七步引导', () => {
     expect(wrapper.find('.cbt-title').text()).toContain('情绪拆解')
     expect(wrapper.find('.cbt-step-title').text()).toBe('发生了什么')
     expect(wrapper.findAll('.cbt-dot')).toHaveLength(7)
-    expect(wrapper.find('.cbt-nav .hf-btn.hf-btn--primary').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('.cbt-nav .hf-btn--primary').attributes('disabled')).toBeDefined()
   })
 
   it('未填必填项时下一步禁用', async () => {
     const { wrapper } = await mountPanel()
     await wrapper.find('.cbt-area').setValue('   ')
-    expect(wrapper.find('.cbt-nav .hf-btn.hf-btn--primary').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('.cbt-nav .hf-btn--primary').attributes('disabled')).toBeDefined()
   })
 
   it('走完七步并保存，记录落盘且可切换历史查看', async () => {
@@ -66,7 +66,7 @@ describe('CbtThoughtRecord 七步引导', () => {
     await fillSevenSteps(wrapper)
     expect(wrapper.find('.cbt-step-title').text()).toBe('更平衡的说法 + 复测')
     await wrapper.find('.cbt-area').setValue('延期不等于没用')
-    await wrapper.find('.cbt-nav .hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.cbt-nav .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.cbt-done-title').text()).toContain('已记下')
     await flushHF()
@@ -84,7 +84,7 @@ describe('CbtThoughtRecord 七步引导', () => {
     const { wrapper } = await mountPanel()
     await fillSevenSteps(wrapper)
     await wrapper.find('.cbt-area').setValue('延期不等于没用')
-    await wrapper.find('.cbt-nav .hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.cbt-nav .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.cbt-diff').exists()).toBe(false)
   })

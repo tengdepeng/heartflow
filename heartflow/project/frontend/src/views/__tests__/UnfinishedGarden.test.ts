@@ -122,7 +122,7 @@ describe('UnfinishedGarden 未完成花园视图', () => {
     // 找到书籍区域的输入框
     const input = wrapper.find('.uf-input')
     await input.setValue('三体')
-    const addBtn = wrapper.find('.hf-btn')
+    const addBtn = wrapper.find('.uf-btn')
     await addBtn.trigger('click')
     const saved = mockStore['hf:unfinished_v2']
     expect(saved.length).toBe(1)
@@ -157,7 +157,7 @@ describe('UnfinishedGarden 未完成花园视图', () => {
     // 草稿的输入框在第二个 add-row 中
     const draftInput = addRows[1].find('.uf-input')
     await draftInput.setValue('一段未完成的思考')
-    const draftAddBtn = addRows[1].find('.hf-btn')
+    const draftAddBtn = addRows[1].find('.uf-btn')
     await draftAddBtn.trigger('click')
     const saved = mockStore['hf:unfinished_v2']
     expect(saved.length).toBe(1)

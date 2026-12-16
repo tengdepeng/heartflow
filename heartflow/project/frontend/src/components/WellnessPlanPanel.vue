@@ -1,9 +1,9 @@
 <template>
   <section data-enter class="wellness-plan">
-    <header class="hf-panel-head wp-head">
+    <header class="wp-head">
       <span class="wp-icon">🌿</span>
       <div>
-        <h3 class="hf-panel-title wp-title">体质调理方案</h3>
+        <h3 class="wp-title">体质调理方案</h3>
         <p class="wp-desc">依体质选一方养法：吃、动、息、按、饮，四季调护（知源中医「体质调理」借鉴）</p>
       </div>
     </header>

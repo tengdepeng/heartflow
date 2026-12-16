@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="ats-panel">
-    <header class="hf-panel-head ats-head">
-      <span class="hf-panel-title ats-title">⏳ 时间流</span>
+    <header class="ats-head">
+      <span class="ats-title">⏳ 时间流</span>
       <div class="ats-scales">
         <button v-for="s in scales" :key="s.value" :class="['ats-scale', { on: scale === s.value }]" @click="pickScale(s.value)">
           {{ s.label }}

@@ -16,7 +16,7 @@
         </label>
         <button
           type="button"
-          class="hf-btn pd-mini"
+          class="pd-btn pd-mini"
           data-test="sm-save"
           :disabled="!canSave"
           @click="onSave"
@@ -31,7 +31,7 @@
           <span class="sm-count" :data-test="`sm-count-${album.id}`">{{ hitsOf(album.filter) }} 天</span>
           <button
             type="button"
-            class="hf-btn pd-mini"
+            class="pd-btn pd-mini"
             :data-test="`sm-apply-${album.id}`"
             @click="onApply(album.filter)"
           >
@@ -39,7 +39,7 @@
           </button>
           <button
             type="button"
-            class="hf-btn pd-mini pd-ghost"
+            class="pd-btn pd-mini pd-ghost"
             :data-test="`sm-delete-${album.id}`"
             @click="onDelete(album.id)"
           >

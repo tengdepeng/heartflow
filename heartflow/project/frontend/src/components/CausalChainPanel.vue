@@ -1,9 +1,9 @@
 <template>
   <section class="ccp" aria-label="伤痕因果链">
-    <div class="hf-panel-head ccp-head">
+    <div class="ccp-head">
       <div class="ccp-title-wrap">
-        <span class="hf-panel-title ccp-title">🔗 因果链</span>
-        <span class="hf-panel-sub ccp-sub">从触发到伤痕，再到反思与成长，看清每一道印的来路</span>
+        <span class="ccp-title">🔗 因果链</span>
+        <span class="ccp-sub">从触发到伤痕，再到反思与成长，看清每一道印的来路</span>
       </div>
       <span v-if="analysis.chainCount" class="ccp-tag">{{ analysis.chainCount }} 条链路</span>
     </div>

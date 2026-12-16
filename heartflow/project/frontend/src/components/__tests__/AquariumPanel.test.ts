@@ -29,14 +29,14 @@ describe('AquariumPanel', () => {
 
   it('adds a fish and feeds it', async () => {
     const w = mount(AquariumPanel)
-    const btns = w.findAll('.hf-btn')
-    await btns[0].trigger('click')  // 放养
+    await w.find('.aq-btn--add').trigger('click')
     expect(w.findAll('.aq-fish').length).toBe(1)
     expect(w.text()).toContain('1 / 12 尾')
     expect(w.find('.aq-empty').exists()).toBe(false)
 
-    await btns[1].trigger('click')  // 投食
-    await btns[1].trigger('click')
+    const feedBtn = w.find('.aq-btn--feed')
+    await feedBtn.trigger('click')
+    await feedBtn.trigger('click')
     const stats = w.findAll('.aq-stat-num').map((n) => n.text())
     expect(stats[0]).toBe('1') // 鱼数
     expect(stats[1]).toBe('2') // 累计投食（1 尾 × 2 次）
@@ -45,6 +45,6 @@ describe('AquariumPanel', () => {
 
   it('feed button is disabled while the tank is empty', () => {
     const w = mount(AquariumPanel)
-    expect(w.findAll('.hf-btn')[1].attributes('disabled')).toBeDefined()
+    expect(w.find('.aq-btn--feed').attributes('disabled')).toBeDefined()
   })
 })

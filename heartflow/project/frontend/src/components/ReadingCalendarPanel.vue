@@ -1,8 +1,8 @@
 <template>
   <section class="rcp-panel" aria-label="阅读日历">
-    <div class="hf-panel-head rcp-head">
-      <span class="hf-panel-title rcp-title">🗓️ 阅读日历</span>
-      <span class="hf-panel-sub rcp-sub">每一天都是一次与书的相遇</span>
+    <div class="rcp-head">
+      <span class="rcp-title">🗓️ 阅读日历</span>
+      <span class="rcp-sub">每一天都是一次与书的相遇</span>
     </div>
 
     <!-- 月导航 -->

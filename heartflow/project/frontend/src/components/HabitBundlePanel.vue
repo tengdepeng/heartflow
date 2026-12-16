@@ -16,8 +16,8 @@ function quickBuild(preset: (typeof BUNDLE_PRESETS)[number]) {
 
 <template>
   <section class="hbp">
-    <h3 class="hf-panel-title hbp-title">◈ 习惯组合</h3>
-    <p class="hf-panel-sub hbp-sub">预设速建</p>
+    <h3 class="hbp-title">◈ 习惯组合</h3>
+    <p class="hbp-sub">预设速建</p>
 
     <div class="hbp-presets">
       <button

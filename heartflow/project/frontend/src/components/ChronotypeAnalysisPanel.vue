@@ -1,9 +1,9 @@
 <template>
   <section class="cap" aria-label="生物钟分析">
-    <div class="hf-panel-head cap-head">
+    <div class="cap-head">
       <div class="cap-title-wrap">
-        <span class="hf-panel-title cap-title">生物钟</span>
-        <span class="hf-panel-sub cap-sub">晨型 · 夜猫 · 中间 · 双峰</span>
+        <span class="cap-title">生物钟</span>
+        <span class="cap-sub">晨型 · 夜猫 · 中间 · 双峰</span>
       </div>
       <span class="cap-count">{{ sleepRecords.length }} 条睡眠</span>
     </div>

@@ -69,14 +69,14 @@ describe('SmartReminderPanel 智能提醒', () => {
 
   it('检查提醒生成待确认提醒', async () => {
     const wrapper = await mountPanel([anchor({ priority: 'must' })])
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('待确认')
   })
 
   it('确认提醒后不再待确认', async () => {
     const wrapper = await mountPanel([anchor({ priority: 'must' })])
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.find('.sr-pending .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()

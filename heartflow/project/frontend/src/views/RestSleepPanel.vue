@@ -123,8 +123,8 @@
           </div>
         </div>
         <div class="rest-form-actions">
-          <button class="hf-btn hf-btn--primary" @click="addSleepRecord">保存</button>
-          <button class="hf-btn" @click="showSleepForm = false">取消</button>
+          <button class="rfa-btn rfa-btn--primary" @click="addSleepRecord">保存</button>
+          <button class="rfa-btn rfa-btn--cancel" @click="showSleepForm = false">取消</button>
         </div>
       </div>
     </section>

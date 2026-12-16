@@ -63,7 +63,7 @@
           <span class="fap-preset-name">{{ p.name }}</span>
           <div class="fap-preset-actions">
             <button type="button" class="hf-btn hf-btn--sm" @click="applyPreset(p.id)">应用</button>
-            <button type="button" class="hf-btn hf-btn--sm" @click="deletePreset(p.id)">删除</button>
+            <button type="button" class="hf-btn hf-btn--ghost" @click="deletePreset(p.id)">删除</button>
           </div>
         </div>
       </div>

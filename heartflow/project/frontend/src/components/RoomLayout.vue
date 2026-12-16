@@ -76,11 +76,7 @@
             v-for="g in effSuggestedGoals"
             :key="g"
             class="goal-chip"
-            role="button"
-            tabindex="0"
             @click="handleSuggestedGoal(g)"
-            @keydown.enter.prevent="handleSuggestedGoal(g)"
-            @keydown.space.prevent="handleSuggestedGoal(g)"
           >🎯 {{ g }}</span>
         </div>
         <!-- 房间状态汇总：visitCount / streak / 累计停留，给用户量化感知 -->
@@ -132,13 +128,7 @@
         >
           <div class="qs-header">
             <span class="qs-title">开始之前 · 快速仪式</span>
-            <button
-              type="button"
-              class="qs-close"
-              aria-label="跳过本次"
-              title="跳过本次"
-              @click="dismissQuickStart"
-            >✕</button>
+            <span class="qs-close" @click="dismissQuickStart" title="跳过本次">✕</span>
           </div>
           <ul class="qs-list">
             <li
@@ -146,12 +136,7 @@
               :key="i"
               class="qs-item"
               :class="{ 'qs-item--done': qsDone.has(i) }"
-              role="checkbox"
-              :aria-checked="qsDone.has(i)"
-              tabindex="0"
               @click="toggleQuickStart(i)"
-              @keydown.enter.prevent="toggleQuickStart(i)"
-              @keydown.space.prevent="toggleQuickStart(i)"
             >
               <span class="qs-check" aria-hidden="true">
                 {{ qsDone.has(i) ? '✓' : '' }}
@@ -182,11 +167,7 @@
             v-for="n in recentRoomNotes"
             :key="n.id"
             class="rn-item"
-            role="button"
-            tabindex="0"
             @click="noteEditor.openEdit(n)"
-            @keydown.enter.prevent="noteEditor.openEdit(n)"
-            @keydown.space.prevent="noteEditor.openEdit(n)"
             title="点击打开笔记"
           >
             <span class="rn-item-title">{{ n.title }}</span>
@@ -202,21 +183,12 @@
         title="退出专注模式"
         @click="toggleFocus"
       >✕ 退出专注</button>
-      <!-- 空状态引导卡：首次进入（visitCount≤1）且没有任何笔记、且快速仪式未在展示时出现 -->
+      <!-- 空状态引导卡：首次进入（visitCount≤1）且没有任何笔记时，给模板 quickStart CTA -->
       <div
         v-if="showEmptyState"
         class="empty-state-card"
       >
-        <div class="es-head">
-          <div class="es-title">🌟 欢迎来到 {{ getRoomTemplate(nav.currentRoomId.value)?.displayName ?? '这个房间' }}</div>
-          <button
-            type="button"
-            class="es-close"
-            aria-label="关闭欢迎引导"
-            title="关闭"
-            @click="dismissEmptyState"
-          >✕</button>
-        </div>
+        <div class="es-title">🌟 欢迎来到 {{ getRoomTemplate(nav.currentRoomId.value)?.displayName ?? '这个房间' }}</div>
         <div v-if="quickStartSteps.length > 0" class="es-cta">
           <span class="es-cta-label">试试这 {{ quickStartSteps.length }} 步：</span>
           <button class="es-cta-btn" @click="dismissEmptyAndShowQuickStart">
@@ -402,7 +374,22 @@ const recentRoomNotes = computed(() => {
     .slice(0, 5)
 })
 
-// ---- 空状态引导：定义随 showQuickStart 之后（二者互斥：快速仪式在场时不再叠一张欢迎卡）
+// ---- 空状态引导：首次进入（visitCount ≤ 1）且没有任何笔记时显示
+const showEmptyState = computed(() => {
+  if (effFocus.value) return false
+  if (recentRoomNotes.value.length > 0) return false
+  const roomId = nav.currentRoomId.value
+  if (!roomId) return false
+  const s = roomStates.value[roomId]
+  // 没有状态记录（第一次进）或状态显示 visitCount ≤ 1
+  if (!s) return true
+  return s.visitCount <= 1
+})
+
+// 空状态 CTA：进入后关闭空状态卡并弹出 QuickStart
+function dismissEmptyAndShowQuickStart() {
+  qsDismissed.value = false
+}
 
 // ---- 访问维度三 tab 切换（dashboard 三维度全消费）
 const _RV_TABS = [
@@ -490,41 +477,10 @@ const showQuickStart = computed(() => {
   return shouldShowQuickStart(roomId, steps)
 })
 
-// ---- 空状态引导：首次进入（visitCount ≤ 1）且没有任何笔记、且快速仪式卡没在展示时显示
-// 组件级关闭标记：用户点 ✕ 关掉欢迎卡后本次会话不再出现（不写 KV）
-const emptyDismissed = ref(false)
-
-const showEmptyState = computed(() => {
-  if (effFocus.value) return false
-  if (emptyDismissed.value) return false
-  // 与快速仪式互斥：清单已经在屏幕上了，不再叠一张指向它的欢迎卡
-  if (showQuickStart.value) return false
-  if (recentRoomNotes.value.length > 0) return false
-  const roomId = nav.currentRoomId.value
-  if (!roomId) return false
-  const s = roomStates.value[roomId]
-  // 没有状态记录（第一次进）或状态显示 visitCount ≤ 1
-  if (!s) return true
-  return s.visitCount <= 1
-})
-
-function dismissEmptyState() {
-  emptyDismissed.value = true
-}
-
-// 空状态 CTA：关掉欢迎卡并让 QuickStart 处于可见态（若之前被 ✕ 临时隐了则恢复）
-function dismissEmptyAndShowQuickStart() {
-  emptyDismissed.value = true
-  qsDismissed.value = false
-}
-
 // 路由变化 → 重置 dismissed 标记，让新房间有机会弹
 watch(
   () => nav.currentRoomId.value,
-  () => {
-    qsDismissed.value = false
-    emptyDismissed.value = false
-  },
+  () => { qsDismissed.value = false },
 )
 
 // 选中状态（Set<index>，逐间独立）
@@ -668,7 +624,6 @@ html:not([data-bg="light"]) .quickstart-card {
   background: transparent;
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-size: var(--hf-f-sm);
-  font-family: inherit;
   cursor: pointer;
   padding: 2px 6px;
   border-radius: var(--hf-r-sm);
@@ -984,7 +939,7 @@ html:not([data-bg="light"]) .quickstart-card {
 }
 
 .path-emoji {
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
 }
 
@@ -1012,7 +967,7 @@ html:not([data-bg="light"]) .quickstart-card {
 .rv-tab {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 0.5px;
   border: none;
   background: transparent;
@@ -1053,7 +1008,7 @@ html:not([data-bg="light"]) .quickstart-card {
 }
 
 .rv-icon {
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
 }
 
@@ -1118,32 +1073,6 @@ html:not([data-bg="light"]) .quickstart-card {
   border-radius: var(--hf-r-lg);
   background: linear-gradient(135deg, rgba(var(--accent-rgb, 184, 160, 128), 0.08), rgba(var(--bg-surface-rgb, 30, 24, 18), 0.6));
   border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.2);
-}
-
-.es-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--hf-s-sm);
-}
-
-.es-close {
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
-  font-size: var(--hf-f-sm);
-  font-family: inherit;
-  cursor: pointer;
-  padding: 2px 6px;
-  border-radius: var(--hf-r-sm);
-  line-height: 1;
-  transition: color var(--hf-motion-sm), background var(--hf-motion-sm);
-}
-
-.es-close:hover {
-  color: var(--text-primary);
-  background: rgba(var(--accent-rgb, 184, 160, 128), 0.08);
 }
 
 .es-title {

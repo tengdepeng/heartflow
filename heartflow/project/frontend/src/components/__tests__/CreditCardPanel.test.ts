@@ -98,7 +98,7 @@ describe('CreditCardPanel 信用卡/负债面板', () => {
   it('已还清记录显示已还清且隐藏还款按钮', async () => {
     const wrapper = await mountPanel([card({ repayments: [{ id: 'r1', amount: 99999, at: '2026-08-15' }] })])
     expect(wrapper.find('.ccd-row').text()).toContain('已还清')
-    expect(wrapper.findAll('.hf-btn.hf-btn--ghost').some(b => b.text().includes('还款'))).toBe(false)
+    expect(wrapper.findAll('.hf-btn--ghost').some(b => b.text().includes('还款'))).toBe(false)
   })
 
   it('新增信用卡触发 create 并携带数据、清空表单', async () => {
@@ -131,17 +131,17 @@ describe('CreditCardPanel 信用卡/负债面板', () => {
 
   it('表单无效（缺名称或金额≤0）时不触发 create', async () => {
     const wrapper = await mountPanel()
-    await wrapper.find('form.ccd-form .hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('form.ccd-form .hf-btn--primary').trigger('click')
     expect(wrapper.emitted('create')).toBeFalsy()
   })
 
   it('还款内联表单触发 repay 并携带金额', async () => {
     const wrapper = await mountPanel([card({ id: 'c1', openingBalance: 500 })])
-    const repayBtn = wrapper.findAll('.hf-btn.hf-btn--ghost').find(b => b.text().includes('还款'))!
+    const repayBtn = wrapper.findAll('.hf-btn--ghost').find(b => b.text().includes('还款'))!
     await repayBtn.trigger('click')
     const input = wrapper.find('.ccd-repay input[placeholder="金额"]')
     await input.setValue(200)
-    await wrapper.find('.ccd-repay .hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.ccd-repay .hf-btn--primary').trigger('click')
     const emitted = wrapper.emitted('repay') as any[]
     expect(emitted).toBeTruthy()
     const payload = emitted[0][0]
@@ -152,10 +152,10 @@ describe('CreditCardPanel 信用卡/负债面板', () => {
 
   it('还款计划表单触发 plan 事件', async () => {
     const wrapper = await mountPanel([card({ id: 'c1', openingBalance: 12000 })])
-    const planBtn = wrapper.findAll('.hf-btn.hf-btn--ghost').find(b => b.text().includes('计划'))!
+    const planBtn = wrapper.findAll('.hf-btn--ghost').find(b => b.text().includes('计划'))!
     await planBtn.trigger('click')
     await wrapper.find('.ccd-plan-form input').setValue(3000)
-    await wrapper.find('.ccd-plan-form .hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.ccd-plan-form .hf-btn--primary').trigger('click')
     const emitted = wrapper.emitted('plan') as any[]
     expect(emitted).toBeTruthy()
     expect(emitted[0][0]).toEqual({ id: 'c1', planMonthly: 3000 })

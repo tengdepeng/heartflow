@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="symptom-panel">
-    <header class="hf-panel-head sp-head">
-      <span class="hf-panel-title sp-title">🩺 症状追踪</span>
+    <header class="sp-head">
+      <span class="sp-title">🩺 症状追踪</span>
       <span class="sp-hint">结构化记录 · 只呈现不评判</span>
     </header>
     <p class="sp-note">{{ disclaimer }} 记录仅存本机，可随时清空。</p>

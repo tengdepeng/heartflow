@@ -10,14 +10,14 @@
     <!-- 主内容区 -->
     <div class="study-content">
       <!-- 头部 -->
-      <header class="hf-panel-head study-header">
+      <header class="study-header">
         <div class="header-ornament">
           <span class="orn-line"></span>
           <span class="orn-book">&#x1F4DA;</span>
           <span class="orn-line"></span>
         </div>
-        <h1 class="hf-panel-title study-title">书房</h1>
-        <p class="hf-panel-sub study-subtitle">沉淀知识 · 结晶时光</p>
+        <h1 class="study-title">书房</h1>
+        <p class="study-subtitle">沉淀知识 · 结晶时光</p>
       </header>
 
       <!-- 书房藏量（真实数据联动） -->
@@ -29,8 +29,8 @@
 
       <!-- 书架展示 -->
       <section class="bookshelf-section">
-        <div class="hf-panel-head section-head">
-          <h2 class="hf-panel-title section-title">
+        <div class="section-head">
+          <h2 class="section-title">
             <span class="section-icon">&#x1F4D6;</span>
             书架
           </h2>
@@ -94,7 +94,7 @@
 
       <!-- 知识结晶概览 -->
       <section class="crystal-section">
-        <h2 class="hf-panel-title section-title">
+        <h2 class="section-title">
           <span class="section-icon">&#x1F48E;</span>
           知识结晶
         </h2>
@@ -136,7 +136,7 @@
       <section class="action-panel">
         <!-- R3 房间内快速记录入口 -->
         <button
-          class="hf-btn quick-record-btn"
+          class="action-btn quick-record-btn"
           :class="{ on: showQuickRecord }"
           type="button"
           :aria-expanded="showQuickRecord"
@@ -157,7 +157,7 @@
         </Transition>
 
         <!-- 静默深渊 -->
-        <button class="hf-btn abyss-btn" @click="goSilentAbyss">
+        <button class="action-btn abyss-btn" @click="goSilentAbyss">
           <span class="action-icon">&#x1F30C;</span>
           <span class="action-info">
             <span class="action-label">静默深渊</span>
@@ -169,24 +169,24 @@
 
       <!-- 导航按钮 -->
       <section class="navigation-panel">
-        <h2 class="hf-panel-title section-title">
+        <h2 class="section-title">
           <span class="section-icon">&#x1F3E0;</span>
           前往其他房间
         </h2>
         <div class="nav-buttons">
           <button
-            class="hf-btn"
+            class="nav-btn"
             @click="emit('navigate', 'living-room')"
           >
-            <span class="hf-btn">&#x1F3E0;</span>
-            <span class="hf-btn">回到客厅</span>
+            <span class="nav-btn-icon">&#x1F3E0;</span>
+            <span class="nav-btn-label">回到客厅</span>
           </button>
           <button
-            class="hf-btn"
+            class="nav-btn"
             @click="emit('navigate', 'yard')"
           >
-            <span class="hf-btn">&#x1F3E1;</span>
-            <span class="hf-btn">走向庭院</span>
+            <span class="nav-btn-icon">&#x1F3E1;</span>
+            <span class="nav-btn-label">走向庭院</span>
           </button>
         </div>
       </section>
@@ -203,8 +203,8 @@
 
             <!-- 结晶详情 -->
             <template v-if="selectedCrystal">
-              <div class="hf-panel-head detail-header">
-                <span class="hf-panel-status detail-badge detail-badge--crystal">时间结晶</span>
+              <div class="detail-header">
+                <span class="detail-badge detail-badge--crystal">时间结晶</span>
                 <span class="detail-date">{{ formatDate(selectedCrystal.createdAt) }}</span>
               </div>
               <div class="detail-gem-row">
@@ -224,11 +224,11 @@
 
             <!-- 笔记详情 -->
             <template v-else-if="selectedBook">
-              <div class="hf-panel-head detail-header">
-                <span class="hf-panel-status detail-badge detail-badge--note">笔记</span>
+              <div class="detail-header">
+                <span class="detail-badge detail-badge--note">笔记</span>
                 <span class="detail-date">{{ formatDate(selectedBook.updatedAt) }}</span>
               </div>
-              <h3 class="hf-panel-title detail-title">{{ selectedBook.title || '无标题' }}</h3>
+              <h3 class="detail-title">{{ selectedBook.title || '无标题' }}</h3>
               <p class="detail-text">{{ selectedBook.content }}</p>
               <div
                 v-if="selectedBook.roomId || selectedBook.due || selectedBook.assignee || (selectedBook.priority && selectedBook.priority !== 'normal')"

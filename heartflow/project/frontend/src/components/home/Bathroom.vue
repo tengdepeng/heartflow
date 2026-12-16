@@ -8,14 +8,14 @@
 
     <div class="bathroom-content">
       <!-- 头部 -->
-      <header class="hf-panel-head bathroom-header">
+      <header class="bathroom-header">
         <div class="header-ornament">
           <span class="orn-line"></span>
           <span class="orn-wave">&#8767;</span>
           <span class="orn-line"></span>
         </div>
-        <h1 class="hf-panel-title bathroom-title">浴室</h1>
-        <p class="hf-panel-sub bathroom-subtitle">水汽氤氲 · 身心涤荡</p>
+        <h1 class="bathroom-title">浴室</h1>
+        <p class="bathroom-subtitle">水汽氤氲 · 身心涤荡</p>
       </header>
 
       <!-- 镜面雾气交互 -->
@@ -135,9 +135,9 @@
 
       <!-- 导航按钮 -->
       <section class="navigation-panel">
-        <button class="hf-btn" @click="emit('navigate', 'bedroom')">
-          <span class="hf-btn">&#x1F6AA;</span>
-          <span class="hf-btn">回到卧室</span>
+        <button class="nav-btn" @click="emit('navigate', 'bedroom')">
+          <span class="nav-btn-icon">&#x1F6AA;</span>
+          <span class="nav-btn-label">回到卧室</span>
         </button>
       </section>
     </div>

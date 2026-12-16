@@ -72,10 +72,10 @@ describe('EyeBreakSchedulerPanel 用眼休息调度', () => {
     vi.setSystemTime(new Date('2026-09-01T10:00:00'))
     const base = Date.now()
     const wrapper = await mountPanel({ [LAST_REST_KEY]: base - 20 * 60_000 - 1000 })
-    await wrapper.get('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.get('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('1 今日休息')
-    expect(wrapper.find('.hf-btn.hf-btn--primary').exists()).toBe(false)
+    expect(wrapper.find('.hf-btn--primary').exists()).toBe(false)
     expect(wrapper.text()).toContain('⏸ 暂停计时')
     const logs = (await storedKV())[LOGS_KEY] ?? []
     expect(logs.length).toBe(1)

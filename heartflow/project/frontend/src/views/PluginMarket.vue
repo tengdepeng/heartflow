@@ -63,7 +63,7 @@
           </div>
           <div class="pm-plugin-actions">
             <button
-              class="hf-btn"
+              class="hf-btn pm-btn-toggle"
               :class="{ active: p.enabled }"
               @click="onToggle(p)"
             >
@@ -71,7 +71,7 @@
             </button>
             <button
               v-if="p.manifest.meta.tier !== 'official'"
-              class="hf-btn"
+              class="hf-btn pm-btn-uninstall"
               @click="onUninstall(p.manifest.meta.id)"
               title="卸载"
             >✕</button>
@@ -129,7 +129,7 @@
 
       <button
         type="button"
-        class="hf-btn"
+        class="hf-btn pm-btn-update-all pm-btn-guard"
         :disabled="sandboxSnapshot.guardRunning"
         @click="startGuard"
       >
@@ -178,7 +178,7 @@
       </h2>
       <EmptyState v-if="updates.length === 0" icon="✅" title="所有插件均已是最新版本" :glow="false" cta-label="" />
       <div v-else>
-        <button class="hf-btn" @click="updateAll">全部更新</button>
+        <button class="hf-btn pm-btn-update-all" @click="updateAll">全部更新</button>
         <div class="pm-update-list">
           <div
             v-for="u in updates"
@@ -198,7 +198,7 @@
               <div class="pm-plugin-desc">{{ u.description }}</div>
             </div>
             <div class="pm-plugin-actions">
-              <button class="hf-btn" @click="updatePlugin(u)">更新</button>
+              <button class="hf-btn pm-btn-install" @click="updatePlugin(u)">更新</button>
             </div>
           </div>
         </div>
@@ -290,7 +290,7 @@
           <div class="pm-plugin-actions">
             <button
               v-if="!isInstalled(plugin.manifest.meta.id)"
-              class="hf-btn"
+              class="hf-btn pm-btn-install"
               @click="install(plugin)"
             >安装</button>
             <span v-else class="pm-installed-label">已安装</span>

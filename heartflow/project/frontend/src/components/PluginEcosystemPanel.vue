@@ -1,9 +1,9 @@
 <template>
   <section class="pep" data-test="plugin-ecosystem-panel" aria-label="插件生态总览">
-    <header class="hf-panel-head pep-head">
+    <header class="pep-head">
       <div class="pep-head-text">
-        <h3 class="hf-panel-title pep-title">🧩 插件生态总览</h3>
-        <p class="hf-panel-sub pep-sub">概览 · 沙箱 · 调度 · 市场 · 权限 — 一眼总览生态之健</p>
+        <h3 class="pep-title">🧩 插件生态总览</h3>
+        <p class="pep-sub">概览 · 沙箱 · 调度 · 市场 · 权限 — 一眼总览生态之健</p>
       </div>
       <span class="pep-health" :class="`pep-health--${healthKey}`" data-test="pep-health">
         {{ overview.healthScore }} · {{ healthLabel }}

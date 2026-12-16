@@ -50,9 +50,9 @@ function switchKind(k: MorphQuizKind) {
 
 <template>
   <section class="morph-quiz">
-    <header class="hf-panel-head mq-head">
+    <header class="mq-head">
       <h3>形态测验</h3>
-      <p class="hf-panel-sub mq-sub">题目由本地词库反向生成 · 判分计入 SM-2 复习</p>
+      <p class="mq-sub">题目由本地词库反向生成 · 判分计入 SM-2 复习</p>
     </header>
 
     <div class="mq-kinds">

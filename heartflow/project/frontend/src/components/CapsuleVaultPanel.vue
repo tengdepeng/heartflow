@@ -1,9 +1,9 @@
 <template>
   <section class="cvp">
-    <div class="hf-panel-head cvp-head">
+    <div class="cvp-head">
       <div class="cvp-title-wrap">
-        <span class="hf-panel-title cvp-title">🗝️ 胶囊库档案</span>
-        <span class="hf-panel-sub cvp-sub">封存、等待、开启，皆是时光的仪式</span>
+        <span class="cvp-title">🗝️ 胶囊库档案</span>
+        <span class="cvp-sub">封存、等待、开启，皆是时光的仪式</span>
       </div>
       <span v-if="vault.total" class="cvp-tag" :style="tagStyle">{{ tagLabel }}</span>
     </div>
@@ -18,7 +18,7 @@
 
     <template v-else>
       <!-- 状态分布 -->
-      <div class="hf-panel-status cvp-status">
+      <div class="cvp-status">
         <div v-for="s in statusRows" :key="s.key" class="cvp-status-cell" :style="{ '--st': s.color }">
           <span class="cvp-status-icon">{{ s.icon }}</span>
           <b>{{ s.count }}</b>

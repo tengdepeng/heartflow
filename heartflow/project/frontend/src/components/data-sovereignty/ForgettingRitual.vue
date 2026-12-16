@@ -50,21 +50,21 @@
           <div class="ritual-actions">
             <button
               v-if="currentPhase === 'idle'"
-              class="hf-btn"
+              class="hf-btn ritual-btn--start"
               @click="startRitual"
             >
               开始仪式
             </button>
             <button
               v-if="currentPhase === 'idle'"
-              class="hf-btn"
+              class="hf-btn ritual-btn--cancel"
               @click="handleCancel"
             >
               取消
             </button>
             <button
               v-if="currentPhase === 'complete'"
-              class="hf-btn"
+              class="hf-btn ritual-btn--done"
               @click="handleDone"
             >
               完成

@@ -60,8 +60,8 @@
         <span class="rs-card-meta">熟练度 {{ currentCard.proficiency }}/5 · 距上次 {{ currentCard.daysSinceLastReview }} 天</span>
       </div>
       <div class="rs-row">
-        <button class="hf-btn" @click="answer(true)">✓ 答对</button>
-        <button class="hf-btn" @click="answer(false)">✗ 答错</button>
+        <button class="hf-btn rs-btn-correct" @click="answer(true)">✓ 答对</button>
+        <button class="hf-btn rs-btn-wrong" @click="answer(false)">✗ 答错</button>
         <button class="hf-btn" @click="answer(false, true)">跳过</button>
       </div>
       <p class="rs-session-meta">答对 {{ activeSession.correctCount }} · 答错 {{ activeSession.incorrectCount }} · 跳过 {{ activeSession.skippedCount }}</p>

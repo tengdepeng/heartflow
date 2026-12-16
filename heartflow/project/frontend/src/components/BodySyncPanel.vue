@@ -37,9 +37,9 @@ const correlation = computed(() =>
 
 <template>
   <section data-enter class="panel body-sync-panel">
-    <header class="hf-panel-head panel-header">
-      <h2 class="hf-panel-title panel-title">冥想 × 身体信号</h2>
-      <p class="hf-panel-sub panel-subtitle">冥想日 vs 非冥想日 · 只呈现数值共现 · 不评价因果</p>
+    <header class="panel-header">
+      <h2 class="panel-title">冥想 × 身体信号</h2>
+      <p class="panel-subtitle">冥想日 vs 非冥想日 · 只呈现数值共现 · 不评价因果</p>
     </header>
 
     <!-- 空数据降级 -->

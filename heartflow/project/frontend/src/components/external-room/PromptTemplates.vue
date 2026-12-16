@@ -17,14 +17,11 @@ import {
   type UserPromptTemplate,
 } from '../../modules/external-room/prompts'
 import type { AIPromptTemplate } from '../../engine/ai/types'
-import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
 const templates = ref<UserPromptTemplate[]>(getUserTemplates())
 const builtins = getBuiltinTemplates()
 
 const showForm = ref(false)
-// Esc 关闭：全站浮层统一契约
-useEscapeDismiss(() => showForm.value, () => { showForm.value = false })
 const editingId = ref<string | null>(null)
 const form = reactive({ name: '', systemTemplate: '' })
 const varInputs = ref<Record<string, string>>({})
@@ -160,10 +157,10 @@ function duplicate(b: AIPromptTemplate): void {
 
     <!-- 编辑 / 新增表单 -->
     <div v-if="showForm" class="pt-modal-mask" @click.self="showForm = false">
-      <div class="pt-modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑模板' : '新增模板'">
+      <div class="pt-modal" role="dialog" aria-modal="true">
         <div class="pt-modal-head">
           <span>{{ editingId ? '编辑模板' : '新增模板' }}</span>
-          <button class="pt-x" aria-label="关闭" @click="showForm = false">✕</button>
+          <button class="pt-x" @click="showForm = false">✕</button>
         </div>
 
         <div class="pt-form">

@@ -38,7 +38,7 @@ describe('GuidedCapturePanel · AI 拍照引导取景', () => {
 
   it('无摄像头环境点击开启取景给出中性提示', async () => {
     const w = mount(GuidedCapturePanel)
-    await w.find('.hf-btn.hf-btn--primary').trigger('click')
+    await w.find('.hf-btn--primary').trigger('click')
     expect(w.find('.gcap-error').exists()).toBe(true)
     expect(w.text()).toContain('不支持摄像头')
   })

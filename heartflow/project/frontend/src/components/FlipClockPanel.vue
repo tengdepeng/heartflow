@@ -44,10 +44,10 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="fcl-panel">
-    <header class="hf-panel-head fcl-head">
+    <header class="fcl-head">
       <div class="fcl-head-text">
         <span class="fcl-kicker">触角 · 时钟组件</span>
-        <h3 class="hf-panel-title fcl-title">翻页数字时钟</h3>
+        <h3 class="fcl-title">翻页数字时钟</h3>
       </div>
       <span v-if="format === '12h'" class="fcl-meridiem">{{ parts.meridiem }}</span>
     </header>

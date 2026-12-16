@@ -57,7 +57,7 @@
         <b>每个 +{{ bridge.config.value.tagBonusRate }}</b>
       </div>
       <div class="wrp-config-actions">
-        <button type="button" class="hf-btn hf-btn--sm" @click="toggleEnabled">
+        <button type="button" class="hf-btn hf-btn--ghost" @click="toggleEnabled">
           {{ bridge.config.value.enabled ? '停用' : '启用' }}
         </button>
       </div>

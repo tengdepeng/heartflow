@@ -42,7 +42,7 @@ describe('LightRecordsPanel', () => {
     expect(pavilion.archivedMeditations.value.some(x => x.id === m.id)).toBe(true)
     expect(pavilion.activeMeditations.value.some(x => x.id === m.id)).toBe(false)
     // 已归档区出现「恢复」按钮
-    const restoreBtn = wrapper.findAll('button.hf-btn').find(b => b.text() === '恢复')
+    const restoreBtn = wrapper.findAll('button.lr-btn-restore').find(b => b.text() === '恢复')
     expect(restoreBtn).toBeTruthy()
     await archiveButton(restoreBtn!)
     expect(pavilion.activeMeditations.value.some(x => x.id === m.id)).toBe(true)

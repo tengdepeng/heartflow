@@ -1,8 +1,8 @@
 <template>
   <section class="zgp" aria-label="时令元数据">
-    <div class="hf-panel-head zgp-head">
-      <span class="hf-panel-title zgp-title">🌤 时令元数据</span>
-      <span class="hf-panel-sub zgp-sub">时辰 · 节气 · 季节 · 天气</span>
+    <div class="zgp-head">
+      <span class="zgp-title">🌤 时令元数据</span>
+      <span class="zgp-sub">时辰 · 节气 · 季节 · 天气</span>
     </div>
 
     <!-- 当前时令 -->

@@ -224,8 +224,8 @@ onBeforeUnmount(() => {
           <button class="hf-btn hf-btn--sm" @click="play(n)">
             {{ playingId === n.id ? '收起' : '播放' }}
           </button>
-          <button class="hf-btn hf-btn--sm" @click="startEdit(n)">重命名</button>
-          <button class="hf-btn hf-btn--sm" @click="del(n)">删除</button>
+          <button class="hf-btn hf-btn--ghost" @click="startEdit(n)">重命名</button>
+          <button class="hf-btn hf-btn--danger" @click="del(n)">删除</button>
         </div>
       </div>
       <div class="anp-foot">共 {{ notes.length }} 条 · 合计 {{ totalSize }}</div>

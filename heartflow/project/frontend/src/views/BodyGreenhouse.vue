@@ -108,7 +108,7 @@
         <span class="bel-icon">🌿</span>
         <div class="bel-body">
           <p class="bel-line">身体和情绪常常一起起伏。今天身体有些疲惫，如果愿意，去花房放下一朵，不用解释。</p>
-          <button class="hf-btn" @click="goEmotionGarden">去情绪花房</button>
+          <button class="bel-btn" @click="goEmotionGarden">去情绪花房</button>
         </div>
       </section>
     </transition>

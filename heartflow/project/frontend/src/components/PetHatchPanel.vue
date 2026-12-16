@@ -1,8 +1,8 @@
 <template>
   <section class="ph-panel">
-    <header class="hf-panel-head ph-head">
+    <header class="ph-head">
       <div class="ph-kicker">家 · 宠物屋</div>
-      <h3 class="hf-panel-title ph-title">孵蛋与宠物屋</h3>
+      <h3 class="ph-title">孵蛋与宠物屋</h3>
       <span class="ph-house-lv">小窝 Lv.{{ hatch.state.value.houseLevel }}</span>
     </header>
 

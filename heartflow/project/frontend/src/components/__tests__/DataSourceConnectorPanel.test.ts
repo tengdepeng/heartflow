@@ -201,11 +201,11 @@ describe('DataSourceConnectorPanel 数据源连接器', () => {
     sources.value = [makeSource('s1')]
     connections.value = { s1: makeRecord('s1') }
     const wrapper = mountPanel()
-    await wrapper.find('[data-testid="dscp-src-s1"] .hf-btn').trigger('click')
+    await wrapper.find('[data-testid="dscp-src-s1"] .dscp-btn--connect').trigger('click')
     await flushPromises()
     expect(connectSource).toHaveBeenCalledWith('s1')
     expect(wrapper.text()).toContain('已连接')
-    expect(wrapper.find('[data-testid="dscp-src-s1"] .hf-btn').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('[data-testid="dscp-src-s1"] .dscp-btn--connect').attributes('disabled')).toBeDefined()
   })
 
   it('断开：调用 disconnectSource，状态徽标变「已断开」', async () => {

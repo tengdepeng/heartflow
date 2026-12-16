@@ -74,7 +74,7 @@ describe('TtsControlPanel 听书控制', () => {
   it('点击朗读开始播放并显示进度', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一句。第二句。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(synth.speak).toHaveBeenCalled()
     expect(wrapper.text()).toContain('暂停')
     expect(wrapper.text()).toContain('第 1 / 2 句')
@@ -83,8 +83,8 @@ describe('TtsControlPanel 听书控制', () => {
   it('播放中点击切换为暂停，按钮变为续播', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一句。第二句。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(synth.pause).toHaveBeenCalled()
     expect(wrapper.text()).toContain('续播')
   })
@@ -92,8 +92,8 @@ describe('TtsControlPanel 听书控制', () => {
   it('点击停止回到待机', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一句。第二句。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.ttp-btn-stop').trigger('click')
     expect(synth.cancel).toHaveBeenCalled()
     expect(wrapper.text()).toContain('朗读')
   })
@@ -109,7 +109,7 @@ describe('TtsControlPanel 听书控制', () => {
   it('文本变化时停止朗读', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一句。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('暂停')
     await wrapper.setProps({ text: '新文本' })
     expect(synth.cancel).toHaveBeenCalled()
@@ -119,7 +119,7 @@ describe('TtsControlPanel 听书控制', () => {
   it('朗读时渲染句块列表并高亮当前句（INCR-515）', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一句。第二句。第三句。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     const items = wrapper.findAll('.ttp-sentence')
     expect(items.length).toBe(3)
     expect(items[0].classes()).toContain('is-active')
@@ -129,7 +129,7 @@ describe('TtsControlPanel 听书控制', () => {
   it('句块读完推进高亮到下一句', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一句。第二句。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     endHandlers.shift()?.()
     await wrapper.vm.$nextTick()
     const items = wrapper.findAll('.ttp-sentence')
@@ -140,14 +140,14 @@ describe('TtsControlPanel 听书控制', () => {
   it('从 startParagraph 起读（读→听续接）', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一段。\n第二段。', { startParagraph: 1 })
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(spoken).toEqual(['第二段。'])
   })
 
   it('朗读推进按段落回报 progress（听→读续接）', async () => {
     setupSupported()
     const wrapper = await mountPanel('甲一。甲二。\n乙一。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const lastProgress = () => {
       const ev = wrapper.emitted('progress')!
@@ -167,26 +167,26 @@ describe('TtsControlPanel 听书控制', () => {
   it('从 startChunkOffset 起读（读→听句块级续接）', async () => {
     setupSupported()
     const wrapper = await mountPanel('甲。乙。丙。', { startParagraph: 0, startChunkOffset: 2 })
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(spoken).toEqual(['丙。'])
   })
 
   it('startChunkOffset 越段时夹取到该段末块', async () => {
     setupSupported()
     const wrapper = await mountPanel('甲。乙。\n丙。', { startParagraph: 0, startChunkOffset: 9 })
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(spoken).toEqual(['乙。'])
   })
 
   it('词边界推进记录句内进度，暂停时随 progress 回报（听→读词级续接）', async () => {
     setupSupported()
     const wrapper = await mountPanel('一二三四五六七八九十。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     // 模拟引擎词边界回调：读到第 5 字
     utterances[utterances.length - 1].onboundary?.({ charIndex: 5 })
     await wrapper.vm.$nextTick()
     // 暂停 → 回报句内进度
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const ev = wrapper.emitted('progress')!
     const last = ev[ev.length - 1] as number[]
@@ -198,7 +198,7 @@ describe('TtsControlPanel 听书控制', () => {
   it('从 startChunkRatio 起读时裁掉已读前缀（读→听词级续接）', async () => {
     setupSupported()
     const wrapper = await mountPanel('一二三四五六七八九十。', { startParagraph: 0, startChunkRatio: 0.5 })
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     // 11 字，0.5 → 从第 6 字「六」起读
     expect(spoken).toEqual(['六七八九十。'])
   })
@@ -213,8 +213,8 @@ describe('TtsControlPanel 听书控制', () => {
   it('停止后取消逐句高亮', async () => {
     setupSupported()
     const wrapper = await mountPanel('第一句。第二句。')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
-    await wrapper.find('.hf-btn').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.ttp-btn-stop').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.ttp-sentence.is-active').exists()).toBe(false)
   })

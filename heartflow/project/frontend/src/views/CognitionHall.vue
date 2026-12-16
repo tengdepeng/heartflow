@@ -170,7 +170,7 @@
     <section data-enter>
       <h3>🪞 素镜 · 回看</h3>
       <textarea v-model="behavior" placeholder="例如：我反复刷手机，然后又停下来…" class="cog-input" rows="2" />
-      <button @click="translateB" class="hf-btn" :disabled="!behavior.trim()" style="margin-top:var(--hf-s-sm)">查看记录</button>
+      <button @click="translateB" class="cog-btn" :disabled="!behavior.trim()" style="margin-top:var(--hf-s-sm)">查看记录</button>
       <div v-if="translation" class="cog-light-result" style="border-color:rgba(var(--accent-rgb), 0.2)"><p>{{ translation }}</p></div>
     </section>
 
@@ -191,7 +191,7 @@
       <div class="cog-reflection-input">
         <input v-model="reflectionTitle" placeholder="标题" class="cog-input" style="margin-bottom:var(--hf-s-xs)" />
         <textarea v-model="reflectionBody" placeholder="写下你的反思…" class="cog-input" rows="3" />
-        <button @click="saveReflection" class="hf-btn" :disabled="!reflectionBody.trim()" style="margin-top:var(--hf-s-sm)">📌 保存反思</button>
+        <button @click="saveReflection" class="cog-btn" :disabled="!reflectionBody.trim()" style="margin-top:var(--hf-s-sm)">📌 保存反思</button>
       </div>
       <div v-if="reflections.length" class="cog-reflection-list">
         <div v-for="r in reflections" :key="r.id" class="cog-reflection-card">

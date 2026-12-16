@@ -1,12 +1,12 @@
 <template>
   <section class="hcp-panel" aria-label="习惯打卡日历">
     <!-- 面板头 -->
-    <div class="hf-panel-head hcp-head">
+    <div class="hcp-head">
       <div class="hcp-head-left">
-        <span class="hf-panel-title hcp-title">🗓 打卡日历</span>
-        <span class="hf-panel-sub hcp-sub">近 28 天热图 · 维度统计</span>
+        <span class="hcp-title">🗓 打卡日历</span>
+        <span class="hcp-sub">近 28 天热图 · 维度统计</span>
       </div>
-      <span class="hf-panel-status hcp-badge" :class="{ 'hcp-badge-neutral': stats.totalHits === 0 }">
+      <span class="hcp-badge" :class="{ 'hcp-badge-neutral': stats.totalHits === 0 }">
         {{ badgeText }}
       </span>
     </div>

@@ -76,8 +76,8 @@ function onAdd() {
         >{{ sp.name }}</button>
       </div>
       <div class="aq-actions">
-        <button class="hf-btn" type="button" :disabled="isFull" @click="onAdd">放养一尾</button>
-        <button class="hf-btn" type="button" :disabled="isEmpty" @click="feed">投食</button>
+        <button class="hf-btn aq-btn--add" type="button" :disabled="isFull" @click="onAdd">放养一尾</button>
+        <button class="hf-btn aq-btn--feed" type="button" :disabled="isEmpty" @click="feed">投食</button>
       </div>
     </div>
 

@@ -1,7 +1,7 @@
 <template>
   <section class="ghp-panel" data-enter>
-    <header class="hf-panel-head ghp-head">
-      <h2 class="hf-panel-title ghp-title">花园状态</h2>
+    <header class="ghp-head">
+      <h2 class="ghp-title">花园状态</h2>
       <span class="ghp-season" :class="`ghp-season--${season}`">
         <span class="ghp-season-icon">{{ seasonIcon }}</span>
         {{ seasonLabel }}

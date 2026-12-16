@@ -1,8 +1,8 @@
 <template>
   <section class="ag-panel" aria-label="聚合视图">
-    <div class="hf-panel-head ag-panel-head">
-      <span class="hf-panel-title ag-panel-title">📈 聚合视图</span>
-      <span class="hf-panel-sub ag-panel-sub">按粒度俯瞰时间线密度</span>
+    <div class="ag-panel-head">
+      <span class="ag-panel-title">📈 聚合视图</span>
+      <span class="ag-panel-sub">按粒度俯瞰时间线密度</span>
     </div>
 
     <!-- 粒度选择 -->

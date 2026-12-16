@@ -183,7 +183,7 @@ function sourceLabel(a: Article): string {
   <section class="acp" aria-label="文集内文章列表">
     <div class="acp-tools">
       <button class="acp-back" type="button" @click="emit('back')">← 返回书架</button>
-      <div class="hf-panel-title acp-title" :title="collectionTitle">{{ collectionTitle || '文集' }}</div>
+      <div class="acp-title" :title="collectionTitle">{{ collectionTitle || '文集' }}</div>
       <div class="acp-stats">
         <span class="acp-stat">{{ articles.length }} 篇</span>
       </div>
@@ -217,15 +217,15 @@ function sourceLabel(a: Article): string {
         <button class="acp-main" type="button" @click="emit('open-article', a)">
           <div class="acp-title-line">
             <span class="acp-article-title" :title="a.title">{{ a.title || '（无标题）' }}</span>
-            <span v-if="(a.collectionCount ?? 0) > 1" class="hf-panel-status acp-badge" :title="`同时属于 ${a.collectionCount} 本文集`">
+            <span v-if="(a.collectionCount ?? 0) > 1" class="acp-badge" :title="`同时属于 ${a.collectionCount} 本文集`">
               同时属于 {{ a.collectionCount }} 本文集
             </span>
-            <span v-if="a.fetchStatus === 'failed'" class="hf-panel-status acp-badge acp-badge--warn" title="抓取失败，正文可能不完整">
+            <span v-if="a.fetchStatus === 'failed'" class="acp-badge acp-badge--warn" title="抓取失败，正文可能不完整">
               抓取失败
             </span>
             <span
               v-if="a.contentSource === 'feed_summary'"
-              class="hf-panel-status acp-badge acp-badge--summary"
+              class="acp-badge acp-badge--summary"
               title="源站抓取全文失败，当前为订阅源提供的摘要"
             >仅摘要</span>
           </div>

@@ -385,11 +385,11 @@ describe('AllSelvesMirror 万镜之厅视图', () => {
       mockStore['hf:mirror_intent_feedback'] = []
       mockStore['hf:mirror_learning_model'] = undefined
       let wrapper = await createWrapper()
-      expect(wrapper.find('.hf-btn.hf-btn--danger').attributes('disabled')).toBeDefined()
+      expect(wrapper.find('.hf-btn--danger').attributes('disabled')).toBeDefined()
       // 有数据：可点击并重置
       seedLearning()
       wrapper = await createWrapper()
-      const btn = wrapper.find('.hf-btn.hf-btn--danger')
+      const btn = wrapper.find('.hf-btn--danger')
       expect(btn.attributes('disabled')).toBeUndefined()
       await btn.trigger('click')
       await wrapper.vm.$nextTick()

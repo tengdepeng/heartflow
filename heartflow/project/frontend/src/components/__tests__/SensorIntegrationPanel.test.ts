@@ -103,7 +103,7 @@ describe('SensorIntegrationPanel 传感器感知', () => {
     expect(wrapper.text()).toContain('电量过低')
     expect(wrapper.text()).toContain('安全警报 · 1')
 
-    await wrapper.findAll('button.hf-btn.hf-btn--sm').find(b => b.text() === '标记已处理')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--sm').find(b => b.text() === '标记已处理')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('安全警报 · 0')
     expect(wrapper.text()).toContain('暂无待处理警报')

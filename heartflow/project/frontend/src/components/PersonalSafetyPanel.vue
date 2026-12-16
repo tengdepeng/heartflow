@@ -13,8 +13,8 @@
       </div>
       <div class="ps-row">
         <input v-model="sosLocation" class="ps-input" placeholder="当前位置（可选）" />
-        <button v-if="sosStatus === 'idle' || sosStatus === 'cancelled'" class="hf-btn" @click="onTriggerSOS">触发 SOS</button>
-        <button v-else-if="sosStatus === 'counting'" class="hf-btn" @click="cancelSOS">取消</button>
+        <button v-if="sosStatus === 'idle' || sosStatus === 'cancelled'" class="hf-btn ps-btn-sos" @click="onTriggerSOS">触发 SOS</button>
+        <button v-else-if="sosStatus === 'counting'" class="hf-btn ps-btn-cancel" @click="cancelSOS">取消</button>
         <button v-else class="hf-btn" @click="resetSOS">重置</button>
       </div>
       <div class="ps-config">

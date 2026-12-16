@@ -81,10 +81,10 @@
               <button v-if="!isKernel(clause)" class="hf-btn hf-btn--sm" @click="startEdit(clause)">编辑</button>
               <button
                 v-if="!isKernel(clause) && clause.status !== 'repealed'"
-                class="hf-btn hf-btn--sm"
+                class="hf-btn hf-btn--sm cep-btn-warn"
                 @click="handleRepeal(clause.id)"
               >废止</button>
-              <button v-if="!isKernel(clause)" class="hf-btn hf-btn--sm" @click="handleRemove(clause.id)">删除</button>
+              <button v-if="!isKernel(clause)" class="hf-btn hf-btn--danger" @click="handleRemove(clause.id)">删除</button>
             </div>
           </div>
           <div class="cep-clause-title">{{ clause.title }}</div>
@@ -143,15 +143,15 @@
           <button v-if="am.status === 'draft'" class="hf-btn hf-btn--sm" @click="handleSubmitAmendment(am.id)">提交</button>
           <button
             v-if="am.status === 'proposed' || am.status === 'under_review'"
-            class="hf-btn hf-btn--sm"
+            class="hf-btn hf-btn--primary"
             @click="handleReview(am.id, 'approve')"
           >通过</button>
           <button
             v-if="am.status === 'proposed' || am.status === 'under_review'"
-            class="hf-btn hf-btn--sm"
+            class="hf-btn hf-btn--danger"
             @click="handleReview(am.id, 'reject')"
           >驳回</button>
-          <button v-if="am.status === 'approved'" class="hf-btn hf-btn--sm" @click="handleEnact(am.id)">生效</button>
+          <button v-if="am.status === 'approved'" class="hf-btn hf-btn--primary" @click="handleEnact(am.id)">生效</button>
         </div>
       </div>
     </div>
@@ -163,7 +163,7 @@
         <div class="cep-conflict-head">
           <span class="cep-conflict-type" :class="`ct-${conflict.type}`">{{ conflictTypeLabel(conflict.type) }}</span>
           <span class="cep-conflict-severity" :class="`cs-${conflict.severity}`">{{ conflictSeverityLabel(conflict.severity) }}</span>
-          <button class="hf-btn hf-btn--sm" @click="handleResolve(conflict.id)">标记已解决</button>
+          <button class="hf-btn hf-btn--primary" @click="handleResolve(conflict.id)">标记已解决</button>
         </div>
         <p class="cep-conflict-desc">{{ conflict.description }}</p>
         <p class="cep-conflict-suggestion">建议：{{ conflict.suggestion }}</p>

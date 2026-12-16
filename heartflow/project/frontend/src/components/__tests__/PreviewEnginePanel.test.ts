@@ -85,7 +85,7 @@ describe('PreviewEnginePanel 预览引擎', () => {
     const wrapper = await mountPanel({
       [CONFIGS_KEY]: [config({ id: 'space_a', name: '空间A' }), config({ id: 'space_b', name: '空间B' })],
     })
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     const ops = JSON.parse(kv[BATCH_OPS_KEY])
@@ -99,7 +99,7 @@ describe('PreviewEnginePanel 预览引擎', () => {
       [CONFIGS_KEY]: [config({ id: 'space_a', name: '空间A' })],
     })
     await wrapper.find('select.pe-select').setValue('space_a')
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '开始预览')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '开始预览')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('预览中')
     expect(wrapper.text()).toContain('空间A')
@@ -109,7 +109,7 @@ describe('PreviewEnginePanel 预览引擎', () => {
     const wrapper = await mountPanel({
       [CONFIGS_KEY]: [config({ id: 'space_a', name: '空间A' })],
     })
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
+    await wrapper.findAll('button.hf-btn--primary').find(b => b.text() === '创建')!.trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.findAll('button.hf-btn').find(b => b.text() === '执行')!.trigger('click')
     await wrapper.vm.$nextTick()

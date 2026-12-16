@@ -5,7 +5,7 @@
     <template v-else>
       <div class="ttp-controls">
         <button class="hf-btn hf-btn--primary" @click="onToggle">{{ toggleLabel }}</button>
-        <button class="hf-btn" :disabled="state === 'idle'" @click="onStop">⏹ 停止</button>
+        <button class="hf-btn ttp-btn-stop" :disabled="state === 'idle'" @click="onStop">⏹ 停止</button>
         <div class="ttp-rate">
           <span class="ttp-rate-label">倍速</span>
           <div class="ttp-rate-btns">

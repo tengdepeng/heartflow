@@ -20,7 +20,7 @@
           <div class="rhp-habit-head">
             <span class="rhp-habit-name">{{ habitMeta(h.type).icon }} {{ h.name }}</span>
             <span class="rhp-habit-meta">🔥{{ h.streak }}天</span>
-            <button class="hf-btn hf-btn--sm" @click="removeHabit(h.id)">删除</button>
+            <button class="hf-btn hf-btn--sm rhp-btn-del" @click="removeHabit(h.id)">删除</button>
           </div>
           <div class="rhp-habit-bar">
             <div class="rhp-habit-bar-fill" :style="{ width: Math.round(h.strength * 100) + '%' }"></div>

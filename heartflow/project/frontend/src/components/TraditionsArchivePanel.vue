@@ -51,9 +51,9 @@ function formatDate(iso: string | null | undefined): string {
 
 <template>
   <section class="trp-panel" data-enter aria-label="文明档案">
-    <header class="hf-panel-head trp-head">
-      <span class="hf-panel-title trp-title">🏺 文明档案</span>
-      <span class="hf-panel-sub trp-sub">档案概览 · 技艺 · 仪式 · 来源 · 地域 · 实践 · 文明健康 · 温和洞察</span>
+    <header class="trp-head">
+      <span class="trp-title">🏺 文明档案</span>
+      <span class="trp-sub">档案概览 · 技艺 · 仪式 · 来源 · 地域 · 实践 · 文明健康 · 温和洞察</span>
     </header>
 
     <EmptyState v-if="empty" icon="🌱" :title="insights.length ? insights[0] : '文明的根系还是一片空地。记下第一项技艺或仪式，让余温生根。'" :glow="false" cta-label="" />

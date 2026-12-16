@@ -433,7 +433,7 @@
               v-for="t in TAXONOMY_ORDER"
               :key="t"
               type="button"
-              class="hf-btn hf-press"
+              class="seg-btn hf-press"
               :class="{ active: selectedTaxonomy === t }"
               @click="setTaxonomy(t)"
             >{{ TAXONOMY_LABELS[t] }}</button>

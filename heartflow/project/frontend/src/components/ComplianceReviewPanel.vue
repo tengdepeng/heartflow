@@ -36,8 +36,8 @@
             <p class="crv-item-desc">{{ item.description }}</p>
             <div class="crv-item-actions">
               <span class="hf-panel-status crv-status" :class="`crv-status--${statusKey(item.passed)}`">{{ statusText(item.passed) }}</span>
-              <button class="hf-btn" type="button" @click="mark(item, true)">通过</button>
-              <button class="hf-btn" type="button" @click="mark(item, false)">未通过</button>
+              <button class="hf-btn crv-btn-pass" type="button" @click="mark(item, true)">通过</button>
+              <button class="hf-btn crv-btn-fail" type="button" @click="mark(item, false)">未通过</button>
             </div>
           </li>
         </ul>

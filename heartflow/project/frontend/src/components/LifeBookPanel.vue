@@ -1,8 +1,8 @@
 <template>
   <section class="lb" aria-label="人生之书">
-    <div class="hf-panel-head lb-head">
-      <span class="hf-panel-title lb-title">📖 人生之书</span>
-      <span class="hf-panel-sub lb-sub">你的阅读人生，在呼吸之间缓缓成形</span>
+    <div class="lb-head">
+      <span class="lb-title">📖 人生之书</span>
+      <span class="lb-sub">你的阅读人生，在呼吸之间缓缓成形</span>
     </div>
 
     <div class="lb-body">

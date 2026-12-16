@@ -2,9 +2,9 @@
   <section class="swp-archive" aria-label="书房气象档案">
     <!-- 空态（无笔记） -->
     <template v-if="!hasData">
-      <div class="hf-panel-head swp-head">
-        <span class="hf-panel-title swp-title">✨ 书房气象档案</span>
-        <span class="hf-panel-status swp-badge swp-badge-neutral">书房未启</span>
+      <div class="swp-head">
+        <span class="swp-title">✨ 书房气象档案</span>
+        <span class="swp-badge swp-badge-neutral">书房未启</span>
       </div>
       <p class="swp-empty">
         书房还空着。落下一行字，腾出脑中一格——笔迹会在这面墙上显影成书房的气象。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="hf-panel-head swp-head">
-        <span class="hf-panel-title swp-title">✨ 书房气象档案</span>
-        <span class="hf-panel-status swp-badge swp-badge-gold">{{ health?.label }}</span>
+      <div class="swp-head">
+        <span class="swp-title">✨ 书房气象档案</span>
+        <span class="swp-badge swp-badge-gold">{{ health?.label }}</span>
       </div>
 
       <!-- 藏书概览 -->

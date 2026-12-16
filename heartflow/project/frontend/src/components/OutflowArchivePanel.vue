@@ -2,9 +2,9 @@
   <section class="oap-panel" aria-label="外流态势">
     <!-- 空态：去向安然 -->
     <template v-if="archive.overview.total === 0">
-      <div class="hf-panel-head oap-head">
-        <span class="hf-panel-title oap-title">🚪 外流态势</span>
-        <span class="hf-panel-status oap-badge oap-badge-neutral">去向安然</span>
+      <div class="oap-head">
+        <span class="oap-title">🚪 外流态势</span>
+        <span class="oap-badge oap-badge-neutral">去向安然</span>
       </div>
       <p class="oap-empty">
         数据未曾离开本设备。每一次导出、同步、分享、备份，都会在此汇聚成一张外流态势图——通过哪些渠道、多频繁、最近有无，让去向保持透明。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="hf-panel-head oap-head">
-        <span class="hf-panel-title oap-title">🚪 外流态势</span>
-        <span class="hf-panel-status oap-badge">{{ badge.text }}</span>
+      <div class="oap-head">
+        <span class="oap-title">🚪 外流态势</span>
+        <span class="oap-badge">{{ badge.text }}</span>
       </div>
 
       <!-- 档案概览 -->

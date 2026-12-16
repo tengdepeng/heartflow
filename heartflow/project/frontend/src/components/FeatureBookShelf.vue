@@ -1,9 +1,9 @@
 <template>
   <div class="fbs">
-    <div class="hf-panel-head fbs-head">
+    <div class="fbs-head">
       <div>
-        <h3 class="hf-panel-title fbs-title">功能书 · 全部纳入</h3>
-        <p class="hf-panel-sub fbs-sub">
+        <h3 class="fbs-title">功能书 · 全部纳入</h3>
+        <p class="fbs-sub">
           {{ stats.books }} 册 · {{ stats.chapters }} 章 ·
           P0 {{ stats.byPriority.P0 }} / P1 {{ stats.byPriority.P1 }} /
           P2 {{ stats.byPriority.P2 }} / P3 {{ stats.byPriority.P3 }}

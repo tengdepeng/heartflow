@@ -142,7 +142,7 @@ describe('HomeSpace 场景切换', () => {
   it('场景面板显示功能入口按钮', async () => {
     const wrapper = await getWrapper()
     // 玄关有两个导航按钮：走向客厅、走向厨房
-    const navBtns = wrapper.findAll('.hf-btn')
+    const navBtns = wrapper.findAll('.nav-btn')
     expect(navBtns.length).toBeGreaterThanOrEqual(1)
     expect(navBtns[0].text()).toContain('走向客厅')
   })

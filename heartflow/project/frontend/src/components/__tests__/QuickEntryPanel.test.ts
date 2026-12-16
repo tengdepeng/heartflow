@@ -55,7 +55,7 @@ describe('QuickEntryPanel 自然语言快速记账面板', () => {
     const wrapper = await mountPanel()
     const input = wrapper.find('.qep-input')
     await input.setValue('工资入账8000')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     const emitted = wrapper.emitted('commit') as any[]
     expect(emitted).toBeTruthy()
     const draft = emitted[0][0]
@@ -77,7 +77,7 @@ describe('QuickEntryPanel 自然语言快速记账面板', () => {
   it('无金额时不渲染一键入账按钮（不可提交）', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.qep-input').setValue('买了咖啡')
-    expect(wrapper.find('.hf-btn.hf-btn--primary').exists()).toBe(false)
+    expect(wrapper.find('.hf-btn--primary').exists()).toBe(false)
     expect(wrapper.emitted('commit')).toBeFalsy()
   })
 

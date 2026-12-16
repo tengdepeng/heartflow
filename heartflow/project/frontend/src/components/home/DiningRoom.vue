@@ -6,14 +6,14 @@
       <div class="atmos-corner-warm"></div>
     </div>
 
-    <header class="hf-panel-head dining-header">
+    <header class="dining-header">
       <div class="header-ornament">
         <span class="orn-line"></span>
         <span class="orn-diamond">✦</span>
         <span class="orn-line"></span>
       </div>
-      <h1 class="hf-panel-title dining-title">餐厅</h1>
-      <p class="hf-panel-sub dining-subtitle">深夜食堂 · 围桌而坐</p>
+      <h1 class="dining-title">餐厅</h1>
+      <p class="dining-subtitle">深夜食堂 · 围桌而坐</p>
       <div class="header-ornament">
         <span class="orn-line"></span>
         <span class="orn-diamond">✦</span>
@@ -114,15 +114,15 @@
     <section class="nav-section spatial-section">
       <h3 class="section-label">走向</h3>
       <div class="nav-grid">
-        <button class="hf-btn" @click="navigateTo('kitchen')">
+        <button class="nav-btn" @click="navigateTo('kitchen')">
           <span class="nav-icon">🍳</span>
           <span class="nav-label">走向厨房</span>
         </button>
-        <button class="hf-btn" @click="navigateTo('living-room')">
+        <button class="nav-btn" @click="navigateTo('living-room')">
           <span class="nav-icon">🛋</span>
           <span class="nav-label">走向客厅</span>
         </button>
-        <button class="hf-btn" @click="navigateTo('yard')">
+        <button class="nav-btn" @click="navigateTo('yard')">
           <span class="nav-icon">🌿</span>
           <span class="nav-label">走向庭院</span>
         </button>

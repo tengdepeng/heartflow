@@ -1,9 +1,9 @@
 <template>
   <section class="lgrid" aria-label="生命格子">
-    <div class="hf-panel-head lgrid-head">
+    <div class="lgrid-head">
       <div class="lgrid-titles">
-        <span class="hf-panel-title lgrid-title">◍ 生命格子</span>
-        <span class="hf-panel-sub lgrid-sub">把度过的时光，铺成一片星光</span>
+        <span class="lgrid-title">◍ 生命格子</span>
+        <span class="lgrid-sub">把度过的时光，铺成一片星光</span>
       </div>
       <div class="lgrid-gran" role="group" aria-label="粒度切换">
         <button type="button" :class="{ active: gran === 'week' }" @click="gran = 'week'">周</button>

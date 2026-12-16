@@ -1,8 +1,8 @@
 <template>
   <section class="rcp-panel" aria-label="阅读挑战">
-    <div class="hf-panel-head rcp-head">
-      <span class="hf-panel-title rcp-title">🏆 阅读挑战</span>
-      <span class="hf-panel-sub rcp-sub">挑战目标 · 进度追踪 · 达成奖励</span>
+    <div class="rcp-head">
+      <span class="rcp-title">🏆 阅读挑战</span>
+      <span class="rcp-sub">挑战目标 · 进度追踪 · 达成奖励</span>
     </div>
 
     <!-- 挑战统计 -->

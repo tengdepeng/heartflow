@@ -15,9 +15,9 @@
 
     <!-- 空态（无任务） -->
     <template v-if="!hasData">
-      <div class="hf-panel-head qbp-head">
-        <span class="hf-panel-title qbp-title">🗂️ 四象限看板</span>
-        <span class="hf-panel-status qbp-badge qbp-badge-neutral">任务池未启</span>
+      <div class="qbp-head">
+        <span class="qbp-title">🗂️ 四象限看板</span>
+        <span class="qbp-badge qbp-badge-neutral">任务池未启</span>
       </div>
       <p class="qbp-empty">
         任务池还空着。记下第一件要事，它会落进四象限的某一格——紧急与重要，是取舍的两把尺子。
@@ -26,9 +26,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="hf-panel-head qbp-head">
-        <span class="hf-panel-title qbp-title">🗂️ 四象限看板</span>
-        <span class="hf-panel-status qbp-badge qbp-badge-gold">{{ totalStats.total }} 件任务</span>
+      <div class="qbp-head">
+        <span class="qbp-title">🗂️ 四象限看板</span>
+        <span class="qbp-badge qbp-badge-gold">{{ totalStats.total }} 件任务</span>
       </div>
       <p v-if="linkMsg" class="qbp-link-msg">{{ linkMsg }}</p>
 

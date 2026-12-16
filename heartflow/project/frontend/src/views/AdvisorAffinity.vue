@@ -11,7 +11,7 @@
       data-enter
     >
       <template #breadcrumb>
-        <button class="hf-btn" @click="navigateToRoom('advisors')">← 返回幕僚大厅</button>
+        <button class="hf-btn af-btn-back" @click="navigateToRoom('advisors')">← 返回幕僚大厅</button>
       </template>
       <template #meta>
         <!-- Overview cards -->

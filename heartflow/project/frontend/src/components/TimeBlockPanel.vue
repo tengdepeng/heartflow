@@ -15,7 +15,7 @@
       <span class="tbp-focus-timer">{{ formatSeconds(focusElapsedSec) }}</span>
       <button
         type="button"
-        class="hf-btn"
+        class="hf-btn tbp-btn--focus-end"
         title="结束专注会话并标记完成"
         @click="endFocusSession"
       >结束</button>
@@ -67,7 +67,7 @@
         <span>待规划 · {{ unscheduled.length }}</span>
         <button
           type="button"
-          class="hf-btn"
+          class="hf-btn tbp-btn--auto"
           :disabled="unscheduled.length === 0"
           @click="runAutoSchedule"
         >⚡ 自动排程</button>
@@ -122,7 +122,7 @@
         <span>当日时间轴</span>
         <span class="tbp-coverage">已排 {{ Math.round(scheduledMin / 60 * 10) / 10 }}h · 覆盖率 {{ Math.round(coverage * 100) }}%</span>
         <span v-if="overlapCount > 0" class="tbp-overlap-note">⚠ {{ overlapCount }} 个时间块重叠</span>
-        <button v-if="overlapCount > 0" type="button" class="hf-btn" @click="runResolveConflicts">🧹 消除冲突</button>
+        <button v-if="overlapCount > 0" type="button" class="hf-btn tbp-btn--auto" @click="runResolveConflicts">🧹 消除冲突</button>
       </div>
       <p v-if="lastResolvedMsg" class="tbp-auto-note">{{ lastResolvedMsg }}</p>
 
@@ -203,7 +203,7 @@
         <span>周视图 · 拖拽块改起止 · 跨列改日期 · 底部手柄拉时长 · 空白框选新建</span>
         <span class="tbp-coverage">本周已排 {{ Math.round(weekScheduledMin / 60 * 10) / 10 }}h · 覆盖率 {{ weekCoveragePct }}%</span>
         <span v-if="overlapCount > 0" class="tbp-overlap-note">⚠ {{ overlapCount }} 个时间块重叠</span>
-        <button v-if="overlapCount > 0" type="button" class="hf-btn" @click="runResolveConflicts">🧹 消除冲突</button>
+        <button v-if="overlapCount > 0" type="button" class="hf-btn tbp-btn--auto" @click="runResolveConflicts">🧹 消除冲突</button>
       </div>
       <p v-if="lastResolvedMsg" class="tbp-auto-note">{{ lastResolvedMsg }}</p>
 

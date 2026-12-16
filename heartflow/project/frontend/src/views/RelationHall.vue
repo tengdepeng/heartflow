@@ -69,9 +69,9 @@
 
     <!-- 今日触达（INCR-541）只读清单：节奏逾期/到点 + 纪念日临近 + 长期疏远 -->
     <section class="rh-reachout" aria-label="今日触达">
-      <div class="hf-panel-head ro-head">
-        <span class="hf-panel-title ro-title">&#x1F4E8; 今日触达</span>
-        <span class="hf-panel-sub ro-sub">该联系谁 · 只读提醒</span>
+      <div class="ro-head">
+        <span class="ro-title">&#x1F4E8; 今日触达</span>
+        <span class="ro-sub">该联系谁 · 只读提醒</span>
         <span v-if="reachOutBoard.total > 0" class="ro-count">{{ reachOutBoard.total }}</span>
       </div>
 
@@ -164,9 +164,9 @@
       data-test="dupe-section"
       aria-label="可能的重复联系人"
     >
-      <div class="hf-panel-head rd-head">
-        <span class="hf-panel-title rd-title">&#x1F50D; 可能的重复</span>
-        <span class="hf-panel-sub rd-sub">同名或资料相近，确认后合并</span>
+      <div class="rd-head">
+        <span class="rd-title">&#x1F50D; 可能的重复</span>
+        <span class="rd-sub">同名或资料相近，确认后合并</span>
         <span class="rd-count">{{ duplicateCandidates.length }}</span>
       </div>
       <div class="rd-list">
@@ -448,7 +448,7 @@
     <!-- 编辑弹窗 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="showModal" class="modal-overlay" @click.self="showModal=false">
-        <div class="modal-card" role="dialog" aria-modal="true" :aria-label="editing ? '编辑联系人' : '添加联系人'">
+        <div class="modal-card">
           <h3>{{ editing ? '编辑' : '添加' }}</h3>
           <input v-model="form.name" class="form-input" placeholder="姓名" />
           <div class="rel-pick">
@@ -466,14 +466,14 @@
             <label class="form-block-label">联系节奏</label>
             <div class="cadence-pick">
               <button
-                class="hf-btn"
+                class="cadence-btn"
                 :class="{ active: form.contactCadenceDays === 0 }"
                 @click="form.contactCadenceDays = 0"
               >不设</button>
               <button
                 v-for="preset in CADENCE_PRESETS"
                 :key="preset.days"
-                class="hf-btn"
+                class="cadence-btn"
                 :class="{ active: form.contactCadenceDays === preset.days }"
                 @click="form.contactCadenceDays = preset.days"
               >{{ preset.label }}</button>
@@ -547,7 +547,7 @@
 
     <Teleport to="body"><Transition name="modal">
       <div v-if="showQuickLog" class="modal-overlay" data-test="quicklog-overlay" @click.self="closeQuickLog">
-        <div class="modal-card ql-card" role="dialog" aria-modal="true" aria-label="快速记录">
+        <div class="modal-card ql-card">
           <h3>快速记录</h3>
           <p class="ql-sub">选人 · 选类型 · 一句话，十秒记完</p>
 
@@ -625,7 +625,7 @@
     <!-- 合并确认（INCR-549）：先展示保留方与并入方，用户确认后再迁移 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="mergeTarget && mergePlan" class="modal-overlay" data-test="merge-overlay" @click.self="mergeTarget = null">
-        <div class="modal-card rd-merge-card" role="dialog" aria-modal="true" aria-label="合并联系人">
+        <div class="modal-card rd-merge-card">
           <h3>合并联系人</h3>
           <p class="rd-merge-sub">将「{{ mergePlan.drop.name }}」并入「{{ mergePlan.keep.name }}」，互动与纪念日一并迁移。</p>
           <div class="rd-merge-row">
@@ -674,7 +674,6 @@ import { useRelationHallReachOut } from '../modules/relation/use-relation-hall-r
 import { useRelationHallNetwork } from '../modules/relation/use-relation-hall-network'
 import { useRelationHallMemorial } from '../modules/relation/use-relation-hall-memorial'
 import { useRelationHallProfileForm } from '../modules/relation/use-relation-hall-profile-form'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import BondArchivePanel from '../components/BondArchivePanel.vue'
 import AnniversaryHealthPanel from '../components/AnniversaryHealthPanel.vue'
 import RelationInsightPanel from '../components/RelationInsightPanel.vue'
@@ -797,16 +796,6 @@ const {
   create: (name, relation) => { rel.create(name, relation) },
   update: (id, data) => { rel.update(id, data) },
 })
-
-// Esc 关闭：全站浮层统一契约（合并确认 → 快速记录 → 编辑弹窗，同一时刻只会开一张）
-useEscapeDismiss(
-  () => !!mergeTarget.value || showQuickLog.value || showModal.value,
-  () => {
-    if (mergeTarget.value) mergeTarget.value = null
-    else if (showQuickLog.value) closeQuickLog()
-    else if (showModal.value) showModal.value = false
-  },
-)
 
 // 今日触达（点击后打开该人档案）
 const { reachOutBoard, reachOutChips, focusReachOut } = useRelationHallReachOut(

@@ -9,14 +9,14 @@
     <!-- 主内容区 -->
     <div class="bedroom-content">
       <!-- 头部 -->
-      <header class="hf-panel-head bedroom-header">
+      <header class="bedroom-header">
         <div class="header-ornament">
           <span class="orn-line"></span>
           <span class="orn-moon">&#9790;</span>
           <span class="orn-line"></span>
         </div>
-        <h1 class="hf-panel-title bedroom-title">卧室</h1>
-        <p class="hf-panel-sub bedroom-subtitle">安眠与休憩的私密空间</p>
+        <h1 class="bedroom-title">卧室</h1>
+        <p class="bedroom-subtitle">安眠与休憩的私密空间</p>
       </header>
 
       <!-- 睡眠数据面板 -->
@@ -99,7 +99,7 @@
       <!-- 功能入口 -->
       <section class="action-panel">
         <!-- 梦乡小筑 -->
-        <button class="hf-btn dream-btn" @click="goDreamNook">
+        <button class="action-btn dream-btn" @click="goDreamNook">
           <span class="action-icon">&#x1F319;</span>
           <span class="action-info">
             <span class="action-label">梦乡小筑</span>
@@ -139,18 +139,18 @@
         <h2 class="panel-title">前往其他房间</h2>
         <div class="nav-buttons">
           <button
-            class="hf-btn"
+            class="nav-btn"
             @click="emit('navigate', 'bathroom')"
           >
-            <span class="hf-btn">&#x1F6C1;</span>
-            <span class="hf-btn">走向浴室</span>
+            <span class="nav-btn-icon">&#x1F6C1;</span>
+            <span class="nav-btn-label">走向浴室</span>
           </button>
           <button
-            class="hf-btn"
+            class="nav-btn"
             @click="emit('navigate', 'wardrobe')"
           >
-            <span class="hf-btn">&#x1F454;</span>
-            <span class="hf-btn">走向衣帽间</span>
+            <span class="nav-btn-icon">&#x1F454;</span>
+            <span class="nav-btn-label">走向衣帽间</span>
           </button>
         </div>
       </section>

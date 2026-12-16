@@ -42,7 +42,7 @@ describe('ConstitutionStatusPanel · P2.1 逐条展开', () => {
     const wrapper = mount(ConstitutionStatusPanel)
     const totalCards = wrapper.findAll('.status-card').length
     expect(totalCards).toBeGreaterThan(1)
-    const expandAllBtn = wrapper.findAll('.hf-btn.ghost')[0]!
+    const expandAllBtn = wrapper.findAll('.stylus-btn.ghost')[0]!
     expect(expandAllBtn.text()).toContain('展开全部')
     await expandAllBtn.trigger('click')
     expect(wrapper.findAll('.status-card.is-expanded').length).toBe(totalCards)
@@ -51,7 +51,7 @@ describe('ConstitutionStatusPanel · P2.1 逐条展开', () => {
 
   it('展开全部后再点击一次收起全部', async () => {
     const wrapper = mount(ConstitutionStatusPanel)
-    const expandAllBtn = wrapper.findAll('.hf-btn.ghost')[0]!
+    const expandAllBtn = wrapper.findAll('.stylus-btn.ghost')[0]!
     await expandAllBtn.trigger('click')
     expect(wrapper.findAll('.status-card.is-expanded').length).toBe(wrapper.findAll('.status-card').length)
     await expandAllBtn.trigger('click')

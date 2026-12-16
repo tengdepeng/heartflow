@@ -1,8 +1,8 @@
 <template>
   <section class="sdp">
-    <div class="hf-panel-head sdp-head">
-      <span class="hf-panel-title sdp-title">🌱 蜕变光茧</span>
-      <span class="hf-panel-sub sdp-sub">记录每一次成长阶段的蜕壳</span>
+    <div class="sdp-head">
+      <span class="sdp-title">🌱 蜕变光茧</span>
+      <span class="sdp-sub">记录每一次成长阶段的蜕壳</span>
     </div>
 
     <!-- 光茧概览 -->
@@ -62,7 +62,7 @@
     <template v-if="journalEntries.length > 0 || yearReview">
       <div class="sdp-divider"></div>
       <div class="sdp-subhead">
-        <span class="hf-panel-title sdp-title">📓 季节日志</span>
+        <span class="sdp-title">📓 季节日志</span>
       </div>
       <div class="sdp-journals">
         <div v-for="e in journalEntries" :key="e.id" class="sdp-journal">
@@ -93,7 +93,7 @@
     <!-- 创建日志 -->
     <div class="sdp-divider"></div>
     <div class="sdp-subhead">
-      <span class="hf-panel-title sdp-title">✍️ 写一篇季节日志</span>
+      <span class="sdp-title">✍️ 写一篇季节日志</span>
     </div>
     <div class="sdp-form sdp-form--col">
       <input v-model="logTitle" class="sdp-input" placeholder="标题" />

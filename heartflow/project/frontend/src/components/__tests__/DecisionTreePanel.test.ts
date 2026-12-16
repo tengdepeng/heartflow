@@ -103,7 +103,7 @@ describe('DecisionTreePanel · 决策树', () => {
   it('输入主题并创建空白树后自动聚焦', async () => {
     const w = await prepare()
     await w.find('.dtp-input').setValue('是否跳槽')
-    await w.find('.hf-btn.hf-btn--primary').trigger('click')
+    await w.find('.hf-btn--primary').trigger('click')
     const chips = w.findAll('.dtp-tree-chip')
     expect(chips.length).toBe(1)
     expect(chips[0].text()).toContain('是否跳槽')

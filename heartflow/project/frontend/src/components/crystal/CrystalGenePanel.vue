@@ -1,8 +1,8 @@
 <template>
   <section class="cry-panel" aria-label="基因谱系">
-    <div class="hf-panel-head cry-panel-head">
-      <span class="hf-panel-title cry-panel-title">🧬 基因谱系</span>
-      <span class="hf-panel-sub cry-panel-sub">时间种子 · 遗传变异</span>
+    <div class="cry-panel-head">
+      <span class="cry-panel-title">🧬 基因谱系</span>
+      <span class="cry-panel-sub">时间种子 · 遗传变异</span>
     </div>
 
     <!-- 基因概览 -->

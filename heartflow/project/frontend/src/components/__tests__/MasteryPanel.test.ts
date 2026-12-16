@@ -70,7 +70,7 @@ describe('MasteryPanel 掌握度', () => {
   it('添加知识点并持久化', async () => {
     const wrapper = await mountPanel({})
     await wrapper.find('input[placeholder="知识点名称"]').setValue('傅里叶变换')
-    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('button.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('傅里叶变换')
     const items = (await storedKV())[ITEMS_KEY]
@@ -84,7 +84,7 @@ describe('MasteryPanel 掌握度', () => {
       [ITEMS_KEY]: [item({ id: 'm1', topic: '概率论', confidence: 0 })],
     })
     await wrapper.find('input.my-score').setValue('90')
-    await wrapper.find('button.hf-btn.hf-btn--sm').trigger('click')
+    await wrapper.find('button.hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     const items = (await storedKV())[ITEMS_KEY]
     expect(items[0].attempts).toBe(1)

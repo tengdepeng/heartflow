@@ -27,7 +27,7 @@
             :title="note.displayMode === 'minimized' ? '展开' : '最小化'"
             @click.stop="toggleMinimize(note)"
           >{{ note.displayMode === 'minimized' ? '🔽' : '🔼' }}</button>
-          <button class="hf-btn" title="关闭" @click.stop="closeNote(note.id)">✕</button>
+          <button class="hf-btn cn-btn-close" title="关闭" @click.stop="closeNote(note.id)">✕</button>
         </div>
       </div>
 

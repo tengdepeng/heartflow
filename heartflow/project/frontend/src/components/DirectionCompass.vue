@@ -355,7 +355,7 @@ function diamondPoints(p: { x: number; y: number }): string {
 }
 .dc-bagua-sub {
   fill: rgba(var(--text-primary-rgb), 0.42);
-  font-size: 11px;
+  font-size: 9px;
   text-anchor: middle;
   font-family: inherit;
 }
@@ -368,7 +368,7 @@ function diamondPoints(p: { x: number; y: number }): string {
 .dc-sha { stroke: var(--dc-sha); stroke-width: 2; stroke-dasharray: 4 4; }
 .dc-sha-label { fill: var(--dc-sha); font-size: 11px; font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
 .dc-chong { fill: none; stroke: var(--dc-sha); stroke-width: 2; }
-.dc-chong-label { fill: var(--dc-sha); font-size: 11px; text-anchor: middle; font-family: inherit; }
+.dc-chong-label { fill: var(--dc-sha); font-size: 10px; text-anchor: middle; font-family: inherit; }
 .dc-hub { fill: var(--hf-overlay-white-4); stroke: rgba(var(--accent-rgb), 0.5); stroke-width: 1; }
 .dc-hub-gz { fill: var(--text-primary); font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
 .dc-hub-sub { fill: rgba(var(--text-primary-rgb), 0.45); font-size: var(--hf-f-micro); text-anchor: middle; font-family: inherit; }
@@ -391,7 +391,7 @@ function diamondPoints(p: { x: number; y: number }): string {
 .dc-ring-sm { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #d9736b; flex: none; box-sizing: border-box; }
 .dc-line { width: 14px; height: 0; flex: none; }
 .dc-line-sha { border-top: 2px dashed #d9736b; }
-.dc-alt { color: rgba(var(--text-primary-rgb), 0.42); margin-left: var(--hf-s-xs); font-size: 11px; }
+.dc-alt { color: rgba(var(--text-primary-rgb), 0.42); margin-left: var(--hf-s-xs); font-size: 10px; }
 
 /* ---- 指针 / 图例 配色：class 驱动（裸 hex 收敛到令牌，浅底自适应） ---- */
 .dc-arrow--xi { stroke: var(--accent); }

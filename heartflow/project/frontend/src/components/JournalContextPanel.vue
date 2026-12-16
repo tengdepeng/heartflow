@@ -1,8 +1,8 @@
 <template>
   <section class="jcp" aria-label="手札建议">
-    <div class="hf-panel-head jcp-head">
-      <span class="hf-panel-title jcp-title">📓 今日手札建议</span>
-      <span class="hf-panel-sub jcp-sub">数据驱动 · 点一张卡即预填，零输入成本</span>
+    <div class="jcp-head">
+      <span class="jcp-title">📓 今日手札建议</span>
+      <span class="jcp-sub">数据驱动 · 点一张卡即预填，零输入成本</span>
     </div>
 
     <!-- 元数据条（Day One 式：紧凑只读、本地生成） -->

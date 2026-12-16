@@ -1,8 +1,8 @@
 <template>
   <section class="hr-panel" aria-label="记账习惯">
-    <header class="hf-panel-head hr-head">
-      <span class="hf-panel-title hr-title">🔔 记账习惯</span>
-      <span class="hf-panel-sub hr-sub">每日提醒 · 连续打卡 · 本月活跃</span>
+    <header class="hr-head">
+      <span class="hr-title">🔔 记账习惯</span>
+      <span class="hr-sub">每日提醒 · 连续打卡 · 本月活跃</span>
     </header>
 
     <div class="hr-grid">

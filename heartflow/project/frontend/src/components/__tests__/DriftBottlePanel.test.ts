@@ -33,16 +33,16 @@ describe('DriftBottlePanel', () => {
 
   it('disables the throw button until text is entered', async () => {
     const w = mount(DriftBottlePanel)
-    expect(w.find('.hf-btn').attributes('disabled')).toBeDefined()
+    expect(w.find('.db-btn--throw').attributes('disabled')).toBeDefined()
     await w.find('.db-textarea').setValue('今天有点想念')
-    expect(w.find('.hf-btn').attributes('disabled')).toBeUndefined()
+    expect(w.find('.db-btn--throw').attributes('disabled')).toBeUndefined()
   })
 
   it('throws a bottle into the sea', async () => {
     const w = mount(DriftBottlePanel)
     await w.find('.db-textarea').setValue('给未来的自己')
     await w.find('.db-mood').trigger('click')
-    await w.find('.hf-btn').trigger('click')
+    await w.find('.db-btn--throw').trigger('click')
     expect(w.findAll('.db-bottle').length).toBe(1)
     expect(w.find('.db-empty').exists()).toBe(false)
     const stats = w.findAll('.db-stat-num').map((n) => n.text())
@@ -54,8 +54,8 @@ describe('DriftBottlePanel', () => {
     vi.useFakeTimers()
     const w = mount(DriftBottlePanel)
     await w.find('.db-textarea').setValue('藏在瓶里的话')
-    await w.find('.hf-btn').trigger('click')
-    await w.find('.hf-btn').trigger('click')
+    await w.find('.db-btn--throw').trigger('click')
+    await w.find('.db-btn--pick').trigger('click')
 
     vi.advanceTimersByTime(700)
     await w.vm.$nextTick()
@@ -66,6 +66,6 @@ describe('DriftBottlePanel', () => {
 
   it('disables picking when nothing is drifting', () => {
     const w = mount(DriftBottlePanel)
-    expect(w.find('.hf-btn').attributes('disabled')).toBeDefined()
+    expect(w.find('.db-btn--pick').attributes('disabled')).toBeDefined()
   })
 })

@@ -1,9 +1,9 @@
 <template>
   <section class="csp">
-    <div class="hf-panel-head csp-head">
+    <div class="csp-head">
       <div class="csp-title-wrap">
-        <span class="hf-panel-title csp-title">🎲 职业模拟器</span>
-        <span class="hf-panel-sub csp-sub">在行动之前，先看一步棋的路况与岔口</span>
+        <span class="csp-title">🎲 职业模拟器</span>
+        <span class="csp-sub">在行动之前，先看一步棋的路况与岔口</span>
       </div>
       <span v-if="activePresetName" class="csp-tag">{{ activePresetName }}</span>
     </div>

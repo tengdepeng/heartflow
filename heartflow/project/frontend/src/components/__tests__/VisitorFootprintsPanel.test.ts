@@ -124,7 +124,7 @@ describe('VisitorFootprintsPanel · 访客足迹接线', () => {
     // 切换到「留言」类型 chip
     await wrapper.findAll('.vfp-chip')[2].trigger('click')
     await wrapper.findAll('.vfp-input')[1].setValue('路过打个招呼')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
 
     expect(addFootprint).toHaveBeenCalledTimes(1)
     expect(addFootprint.mock.calls[0][0]).toMatch(/^visitor-/)

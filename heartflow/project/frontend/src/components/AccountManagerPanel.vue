@@ -43,7 +43,7 @@
           <option v-for="a in accounts" :key="a.id" :value="a.id">{{ a.name }}</option>
         </select>
         <input v-model.number="tForm.amount" type="number" min="0" class="amp-input amp-input-num" placeholder="金额" />
-        <button class="hf-btn hf-touch-target" :disabled="!validTransfer" @click="doTransfer">转账</button>
+        <button class="hf-btn amp-btn-transfer hf-touch-target" :disabled="!validTransfer" @click="doTransfer">转账</button>
       </div>
       <p v-if="tForm.from === tForm.to" class="amp-warn">转出与转入不能是同一账户</p>
     </div>

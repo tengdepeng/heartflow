@@ -100,7 +100,7 @@
           <span>固定条目一并清理</span>
         </label>
         <button class="hf-btn" @click="applyPolicy">保存策略</button>
-        <button class="hf-btn" @click="cleanNow">立即清理</button>
+        <button class="hf-btn clp-btn-clean" @click="cleanNow">立即清理</button>
       </div>
       <p v-if="lastCleaned" class="clp-hint">上次清理：{{ lastCleaned }}</p>
     </div>

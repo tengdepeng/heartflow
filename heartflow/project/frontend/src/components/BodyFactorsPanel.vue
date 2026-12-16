@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="bf-panel">
-    <header class="hf-panel-head bf-head">
-      <span class="hf-panel-title bf-title">🔗 因素关联</span>
+    <header class="bf-head">
+      <span class="bf-title">🔗 因素关联</span>
       <span class="bf-hint">同期差异 · 非因果</span>
     </header>
     <p class="bf-note">{{ disclaimer }} 记录仅存本机。</p>

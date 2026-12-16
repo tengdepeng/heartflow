@@ -1,7 +1,7 @@
 <template>
   <section class="nap">
-    <div class="hf-panel-head nap-head">
-      <span class="hf-panel-title nap-title">🧭 笔记健康分析</span>
+    <div class="nap-head">
+      <span class="nap-title">🧭 笔记健康分析</span>
       <span v-if="report.healthSummary.avgScore > 0" class="nap-tag" :style="{ color: gradeColor(report.healthSummary.avgScore) }">
         平均健康 {{ report.healthSummary.avgScore }} 分
       </span>

@@ -3,7 +3,7 @@
     <div class="hf-panel-head ec-panel-head">
       <span class="hf-panel-title ec-panel-title">👁 护眼模式</span>
       <span class="hf-panel-sub ec-panel-sub">蓝光过滤 · 灰度 · 亮度遮罩</span>
-      <span class="hf-panel-status ec-status" :class="{ on: enabled, 'hf-panel-status--on': enabled, 'hf-panel-status--off': !enabled }">{{ enabled ? '已开启' : '已关闭' }}</span>
+      <span class="hf-panel-status ec-status" :class="{ on: enabled }">{{ enabled ? '已开启' : '已关闭' }}</span>
     </div>
 
     <div class="ec-block">

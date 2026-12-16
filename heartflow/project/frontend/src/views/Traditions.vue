@@ -110,7 +110,7 @@
             <button class="hf-btn hf-btn--sm" @click="toggleLinkEntry(entry.id)">
               {{ linkingEntryId === entry.id ? '收起' : '收入收藏' }}
             </button>
-            <button class="hf-btn hf-btn--sm" @click="removeEntryAction(entry.id)">删除</button>
+            <button class="hf-btn hf-btn--danger" @click="removeEntryAction(entry.id)">删除</button>
           </div>
           <!-- 师徒传承录入：师傅→徒弟，仅本地，removeEntry 级联清理 -->
           <div v-if="lineageEntryId === entry.id" class="trad-lineage-picker" data-test="lineage-picker">
@@ -124,7 +124,7 @@
               <input v-model="lineageForm.fromName" class="trad-input" type="text" placeholder="师傅" data-test="lineage-from" />
               <span class="trad-lineage-arrow">→</span>
               <input v-model="lineageForm.toName" class="trad-input" type="text" placeholder="徒弟" data-test="lineage-to" />
-              <button type="button" class="hf-btn hf-btn--sm" data-test="lineage-add" @click="addLineageAction(entry.id)">记下师承</button>
+              <button type="button" class="hf-btn hf-btn--primary" data-test="lineage-add" @click="addLineageAction(entry.id)">记下师承</button>
             </div>
           </div>
           <!-- 收录目标选择：仅本地收藏，公开标记不可改、零上传 -->
@@ -221,7 +221,7 @@
             <span v-for="t in m.tags" :key="t" class="trad-tag">#{{ t }}</span>
           </div>
           <div class="trad-card-actions">
-            <button class="hf-btn hf-btn--sm" @click="removeMirrorAction(m.id)">删除</button>
+            <button class="hf-btn hf-btn--danger" @click="removeMirrorAction(m.id)">删除</button>
           </div>
         </li>
       </ul>

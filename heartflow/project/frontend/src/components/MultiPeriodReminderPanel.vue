@@ -1,9 +1,9 @@
 <template>
   <section class="mpr-panel">
-    <header class="hf-panel-head mpr-head">
+    <header class="mpr-head">
       <div class="mpr-head-main">
-        <h4 class="hf-panel-title mpr-title">⏰ 多时段提醒</h4>
-        <p class="hf-panel-sub mpr-sub">一天多个时段 · 时间进度一眼看清</p>
+        <h4 class="mpr-title">⏰ 多时段提醒</h4>
+        <p class="mpr-sub">一天多个时段 · 时间进度一眼看清</p>
       </div>
       <div class="mpr-clock">
         <span class="mpr-clock-time">{{ clockText }}</span>
@@ -41,7 +41,7 @@
         <div class="mpr-item-main">
           <div class="mpr-item-line">
             <span class="mpr-item-label">{{ c.slot.label }}</span>
-            <span class="hf-panel-status mpr-badge" :class="'mpr-badge--' + c.status">{{ statusLabel(c.status) }}</span>
+            <span class="mpr-badge" :class="'mpr-badge--' + c.status">{{ statusLabel(c.status) }}</span>
           </div>
           <input
             class="mpr-time-input"

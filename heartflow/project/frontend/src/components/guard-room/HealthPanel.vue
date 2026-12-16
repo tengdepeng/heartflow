@@ -9,8 +9,8 @@
           <template v-if="editingContactId === c.id">
             <input v-model="editForm.name" class="guard-input" style="flex:1" />
             <input v-model="editForm.phone" class="guard-input" style="flex:1" />
-            <button class="hf-btn" @click="saveEdit(c.id)">保存</button>
-            <button class="hf-btn" @click="cancelEdit">取消</button>
+            <button class="guard-btn" @click="saveEdit(c.id)">保存</button>
+            <button class="guard-btn" @click="cancelEdit">取消</button>
           </template>
           <template v-else>
             <span>{{ c.name }}</span>
@@ -28,7 +28,7 @@
           <option value="primary">⭐ 主要</option>
           <option value="secondary">🔹 备用</option>
         </select>
-        <button @click="addContact" class="hf-btn" :disabled="!contactForm.name||!contactForm.phone">添加</button>
+        <button @click="addContact" class="guard-btn" :disabled="!contactForm.name||!contactForm.phone">添加</button>
       </div>
     </section>
 
@@ -49,7 +49,7 @@
           </div>
           <div class="hc-input-row">
             <input v-model.number="heartRateInput" type="number" min="40" max="200" placeholder="手动输入" class="hc-input" />
-            <button class="hf-btn" @click="logHeartRate">记录</button>
+            <button class="hc-btn" @click="logHeartRate">记录</button>
           </div>
         </div>
         <!-- 睡眠 -->
@@ -186,8 +186,8 @@
         </div>
         <p v-else class="setting-hint">暂无崩溃恢复记录。系统运行正常。</p>
         <div class="hd-crash-actions">
-          <button class="hf-btn" @click="addCrashLog('recovered')">模拟记录</button>
-          <button class="hf-btn" @click="clearCrashLogs" :disabled="!crashLogs.length">清除全部</button>
+          <button class="guard-btn" @click="addCrashLog('recovered')">模拟记录</button>
+          <button class="guard-btn" @click="clearCrashLogs" :disabled="!crashLogs.length">清除全部</button>
         </div>
       </div>
     </section>

@@ -166,7 +166,7 @@ describe('ChannelOptimizerPanel 渠道优化', () => {
     await nextTick()
     expect(wrapper.text()).toContain('邮件渠道效果不佳')
     expect(wrapper.text()).toContain('警告')
-    const applyBtn = wrapper.find('.hf-btn.hf-btn--sm')
+    const applyBtn = wrapper.find('.hf-btn--sm')
     await applyBtn.trigger('click')
     expect(mockApplySuggestion).toHaveBeenCalledWith('s1', [])
   })

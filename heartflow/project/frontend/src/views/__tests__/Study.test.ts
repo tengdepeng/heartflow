@@ -259,7 +259,7 @@ describe('Study 视图', () => {
 
   it('点击"新笔记"打开编辑器', async () => {
     const wrapper = await getWrapper()
-    const newBtn = wrapper.find('.hf-btn')
+    const newBtn = wrapper.find('.st-btn-new')
     await newBtn.trigger('click')
     // 编辑器应该可见
     expect(wrapper.find('.mock-editor').exists()).toBe(true)
@@ -283,7 +283,7 @@ describe('Study 视图', () => {
     await delBtn.trigger('click')
     // 确认弹窗通过 Teleport 渲染到 body
     await vi.dynamicImportSettled?.()
-    const dangerBtn = document.querySelector('.hf-btn.hf-btn--danger') as HTMLElement
+    const dangerBtn = document.querySelector('.st-btn-danger') as HTMLElement
     if (dangerBtn) {
       dangerBtn.click()
       expect(mockRemove).toHaveBeenCalledWith('note_1')
@@ -296,7 +296,7 @@ describe('Study 视图', () => {
     const delBtn = wrapper.find('.book-delete')
     await delBtn.trigger('click')
     await vi.dynamicImportSettled?.()
-    const cancelBtn = document.querySelector('.confirm-card .hf-btn') as HTMLElement
+    const cancelBtn = document.querySelector('.confirm-card .st-btn-cancel') as HTMLElement
     if (cancelBtn) {
       cancelBtn.click()
       expect(mockRemove).not.toHaveBeenCalled()
@@ -370,7 +370,7 @@ describe('Study 视图', () => {
     mockNotes.value = [sampleNote({ id: 'note_seed', title: '种子笔记' })]
     const wrapper = await getWrapper()
     // 触发随机回顾 → 弹窗出现
-    const recallBtn = wrapper.find('.hf-btn')
+    const recallBtn = wrapper.find('.st-btn-random')
     expect(recallBtn.exists()).toBe(true)
     await recallBtn.trigger('click')
     await nextTick()
@@ -394,7 +394,7 @@ describe('Study 视图', () => {
     }
     const { default: Study } = await import('../Study.vue')
     const w = mount(Study, { attachTo: document.body })
-    await w.find('.hf-btn').trigger('click')
+    await w.find('.st-btn-random').trigger('click')
     await nextTick()
     const panel = w.findComponent({ name: 'BacklinksPanel' })
     expect(panel.exists()).toBe(true)
@@ -721,7 +721,7 @@ describe('Study 视图', () => {
       expect(el.text()).toContain('导出单篇')
       expect(el.text()).toContain('1 篇')
       expect(el.find('.mdx-result-name').text()).toContain('.md')
-      expect(el.find('.hf-btn.hf-btn--sm').text()).toContain('下载')
+      expect(el.find('.hf-btn--sm').text()).toContain('下载')
     })
 
     it('切换 HTML 格式导出生成 .html 结果', async () => {
@@ -863,7 +863,7 @@ describe('Study 视图', () => {
       expect(wrapper.text()).toContain('待删模板')
       const card = wrapper.findAll('.ntp-block .ntp-card').find((c: any) => c.text().includes('待删模板'))
       expect(card).toBeTruthy()
-      await card!.find('.hf-btn.hf-btn--danger').trigger('click')
+      await card!.find('.hf-btn--danger').trigger('click')
       await nextTick()
       expect(wrapper.text()).not.toContain('待删模板')
       expect(wrapper.text()).toContain('还没有自定义模板')

@@ -38,7 +38,7 @@ describe('LettersPanel 信笺', () => {
     const wrapper = await mountPanel()
     await wrapper.find('.lt-name').setValue('老友')
     await wrapper.find('.lt-textarea').setValue('2026-08-01 20:00|我|今天过得怎么样？\n2026-08-01 20:05|老友|挺好的，你呢？')
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('老友')
     await wrapper.find('.lt-expand').trigger('click')
     expect(wrapper.text()).toContain('今天过得怎么样')
@@ -88,7 +88,7 @@ describe('LettersPanel 信笺', () => {
         },
       ],
     })
-    await wrapper.find('.hf-btn.hf-btn--danger').trigger('click')
+    await wrapper.find('.hf-btn--danger').trigger('click')
     expect(wrapper.text()).toContain('还没有信笺')
   })
 })

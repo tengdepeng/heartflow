@@ -1,8 +1,8 @@
 <template>
   <section class="mtp">
-    <header class="hf-panel-head mtp-head">
-      <h3 class="hf-panel-title mtp-title">📈 指标趋势档案</h3>
-      <p class="hf-panel-sub mtp-sub">趋势 · 关联 · 预警 · 持续记录，让身体数据慢慢显影</p>
+    <header class="mtp-head">
+      <h3 class="mtp-title">📈 指标趋势档案</h3>
+      <p class="mtp-sub">趋势 · 关联 · 预警 · 持续记录，让身体数据慢慢显影</p>
     </header>
 
     <!-- 温和洞察 -->

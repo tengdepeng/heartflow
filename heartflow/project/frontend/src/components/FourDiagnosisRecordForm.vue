@@ -1,7 +1,7 @@
 <template>
   <section class="fdform" :aria-label="`${categoryLabel}录入`">
-    <div class="hf-panel-head fdform-head">
-      <h4 class="hf-panel-title fdform-title">{{ categoryLabel }}记录</h4>
+    <div class="fdform-head">
+      <h4 class="fdform-title">{{ categoryLabel }}记录</h4>
       <span class="fdform-mode">{{ editing ? '编辑中' : '新增' }}</span>
     </div>
 
@@ -119,7 +119,7 @@
           <input v-model="form.allergyHistory" class="fdform-input" type="text" placeholder="过敏情况" />
         </label>
       </div>
-      <div class="hf-panel-sub fdform-subtitle">十问歌（选填）</div>
+      <div class="fdform-subtitle">十问歌（选填）</div>
       <div class="fdform-grid">
         <label v-for="key in tenQuestionKeys" :key="key" class="fdform-field">
           <span>{{ tenQuestionLabel[key] }}</span>
@@ -144,7 +144,7 @@
 
     <!-- 切诊 -->
     <div v-if="category === 'palpation'" class="fdform-palpation">
-      <div class="hf-panel-sub fdform-subtitle">脉象（可多选）</div>
+      <div class="fdform-subtitle">脉象（可多选）</div>
       <div class="fdform-chips">
         <button
           v-for="opt in optionSets.pulseSigns"
@@ -163,7 +163,7 @@
           </select>
         </label>
       </div>
-      <div class="hf-panel-sub fdform-subtitle">寸关尺三部</div>
+      <div class="fdform-subtitle">寸关尺三部</div>
       <div v-for="part in cunGuanChiParts" :key="part.key" class="fdform-part">
         <span class="fdform-part-label">{{ part.label }}</span>
         <div class="fdform-chips">

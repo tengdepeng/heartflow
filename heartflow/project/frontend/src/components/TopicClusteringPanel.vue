@@ -1,12 +1,12 @@
 <template>
   <section class="tcl-panel" aria-label="对话主题洞察">
     <!-- 面板头 -->
-    <div class="hf-panel-head tcl-head">
+    <div class="tcl-head">
       <div class="tcl-head-left">
-        <span class="hf-panel-title tcl-title">🧭 对话主题洞察</span>
-        <span class="hf-panel-sub tcl-sub">{{ topics.length }} 主题 · {{ activeTopics.length }} 活跃</span>
+        <span class="tcl-title">🧭 对话主题洞察</span>
+        <span class="tcl-sub">{{ topics.length }} 主题 · {{ activeTopics.length }} 活跃</span>
       </div>
-      <span class="hf-panel-status tcl-badge">主题聚类 · 趋势 · 搜索</span>
+      <span class="tcl-badge">主题聚类 · 趋势 · 搜索</span>
     </div>
 
     <!-- 概览四格 -->

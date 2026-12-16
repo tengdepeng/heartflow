@@ -62,9 +62,9 @@
 
       <!-- 紧急操作按钮组 -->
       <div class="emer-grid">
-        <button class="hf-btn sos" @click="triggerSOS">&#x1F198; SOS</button>
-        <button class="hf-btn fake" @click="triggerFakeCall">&#x1F4DE; 假来电</button>
-        <button class="hf-btn safe" @click="triggerCheckin">&#x2705; 报平安</button>
+        <button class="emer-btn sos" @click="triggerSOS">&#x1F198; SOS</button>
+        <button class="emer-btn fake" @click="triggerFakeCall">&#x1F4DE; 假来电</button>
+        <button class="emer-btn safe" @click="triggerCheckin">&#x2705; 报平安</button>
       </div>
       <p class="emer-hint">SOS 将向紧急联系人发送位置和求救消息</p>
     </div>

@@ -70,7 +70,7 @@
           <input v-model.number="custom.weeklyTarget" type="number" min="30" max="600" class="wpp-input" placeholder="每周目标(分)" />
           <input v-model.number="custom.durationWeeks" type="number" min="1" max="16" class="wpp-input" placeholder="持续周数" />
         </div>
-        <button type="submit" class="hf-btn" :disabled="!custom.name || !custom.weeklyTarget">创建计划</button>
+        <button type="submit" class="hf-btn wpp-btn--solid" :disabled="!custom.name || !custom.weeklyTarget">创建计划</button>
       </form>
     </div>
   </section>

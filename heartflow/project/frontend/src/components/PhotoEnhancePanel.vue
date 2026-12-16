@@ -38,7 +38,7 @@
       </div>
 
       <div class="pe-section">
-        <button class="hf-btn hf-btn--primary" data-test="enh-apply" :disabled="!selectedSource || strength <= 0"
+        <button class="pd-btn pd-btn-primary" data-test="enh-apply" :disabled="!selectedSource || strength <= 0"
           @click="onApply">生成增强副本</button>
       </div>
 
@@ -59,10 +59,10 @@
         <span class="pe-label">已生成副本（{{ copies.length }}）</span>
         <div v-for="c in copies" :key="c.id" class="pe-copy-row">
           <span class="pe-copy-meta">{{ algoLabel(c.algo) }} · {{ c.strength.toFixed(2) }}</span>
-          <button class="hf-btn" :data-test="`enh-export-${c.id}`" @click="onExport(c.dataUrl, c.id)">导出</button>
-          <button class="hf-btn pd-ghost" :data-test="`enh-discard-${c.id}`" @click="onDiscard(c.id)">放弃</button>
+          <button class="pd-btn" :data-test="`enh-export-${c.id}`" @click="onExport(c.dataUrl, c.id)">导出</button>
+          <button class="pd-btn pd-ghost" :data-test="`enh-discard-${c.id}`" @click="onDiscard(c.id)">放弃</button>
         </div>
-        <button class="hf-btn pd-ghost" data-test="enh-clear" @click="onClear">清空</button>
+        <button class="pd-btn pd-ghost" data-test="enh-clear" @click="onClear">清空</button>
       </div>
       <p v-else class="pe-hint" data-test="enh-empty">暂无增强副本</p>
 

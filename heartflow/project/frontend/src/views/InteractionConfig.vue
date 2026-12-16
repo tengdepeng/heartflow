@@ -65,7 +65,7 @@
         :class="['config-card', { active: config.active }]"
       >
         <!-- 配置头部 -->
-        <div class="hf-panel-head config-header" role="button" tabindex="0" :aria-expanded="expandedConfigs.has(config.id)" :aria-label="'展开或收起配置 ' + config.name" @click="toggleExpand(config.id)" @keydown.enter.prevent="toggleExpand(config.id)" @keydown.space.prevent="toggleExpand(config.id)">
+        <div class="config-header" role="button" tabindex="0" :aria-expanded="expandedConfigs.has(config.id)" :aria-label="'展开或收起配置 ' + config.name" @click="toggleExpand(config.id)" @keydown.enter.prevent="toggleExpand(config.id)" @keydown.space.prevent="toggleExpand(config.id)">
           <div class="config-info">
             <h3 class="config-name">{{ config.name }}</h3>
             <p class="config-desc" v-if="config.description">{{ config.description }}</p>
@@ -78,13 +78,13 @@
           </div>
           <div class="config-actions">
             <button
-              class="hf-btn"
+              class="config-btn"
               :title="config.active ? '停用' : '激活'"
               @click.stop="toggleActive(config.id)"
             >{{ config.active ? '⏸' : '▶' }}</button>
-            <button class="hf-btn" title="编辑" @click.stop="openEditConfig(config)">✏</button>
-            <button class="hf-btn" title="导出" @click.stop="exportOne(config)">📤</button>
-            <button class="hf-btn" title="删除" @click.stop="confirmDelete(config)">🗑</button>
+            <button class="config-btn" title="编辑" @click.stop="openEditConfig(config)">✏</button>
+            <button class="config-btn" title="导出" @click.stop="exportOne(config)">📤</button>
+            <button class="config-btn config-btn-del" title="删除" @click.stop="confirmDelete(config)">🗑</button>
             <span class="expand-icon">{{ expandedConfigs.has(config.id) ? '▾' : '▸' }}</span>
           </div>
         </div>
@@ -103,7 +103,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="editorVisible" class="modal-overlay" @click.self="closeEditor">
-          <div class="modal-card" role="dialog" aria-modal="true" :aria-label="editingConfig ? '编辑配置' : '新建配置'">
+          <div class="modal-card">
             <h3 class="modal-title">{{ editingConfig ? '编辑配置' : '新建配置' }}</h3>
             <div class="modal-body">
               <label class="form-group">
@@ -116,7 +116,7 @@
               </label>
             </div>
             <div class="modal-actions">
-              <button class="hf-btn" @click="closeEditor">取消</button>
+              <button class="hf-btn ic-btn-cancel" @click="closeEditor">取消</button>
               <button class="hf-btn hf-btn--primary" @click="saveConfig" :disabled="!editForm.name.trim()">保存</button>
             </div>
           </div>
@@ -128,7 +128,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="ruleEditorVisible" class="modal-overlay" @click.self="closeRuleEditor">
-          <div class="modal-card modal-wide" role="dialog" aria-modal="true" :aria-label="editingRule ? '编辑规则' : '添加规则'">
+          <div class="modal-card modal-wide">
             <h3 class="modal-title">{{ editingRule ? '编辑规则' : '添加规则' }}</h3>
             <div class="modal-body">
               <div class="form-row">
@@ -166,7 +166,7 @@
               </label>
             </div>
             <div class="modal-actions">
-              <button class="hf-btn" @click="closeRuleEditor">取消</button>
+              <button class="hf-btn ic-btn-cancel" @click="closeRuleEditor">取消</button>
               <button class="hf-btn hf-btn--primary" @click="saveRule" :disabled="!ruleForm.name.trim() || !ruleForm.target.trim()">保存</button>
             </div>
           </div>
@@ -178,10 +178,10 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="deleteTarget" class="modal-overlay" @click.self="deleteTarget = null">
-          <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-label="确认删除">
+          <div class="modal-card modal-sm">
             <p class="confirm-text">删除配置「{{ deleteTarget.name }}」？此操作不可撤销。</p>
             <div class="modal-actions">
-              <button class="hf-btn" @click="deleteTarget = null">取消</button>
+              <button class="hf-btn ic-btn-cancel" @click="deleteTarget = null">取消</button>
               <button class="hf-btn hf-btn--danger" @click="doDelete">删除</button>
             </div>
           </div>
@@ -196,7 +196,6 @@ defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import {
   createConfig,
   createRule,
@@ -398,16 +397,6 @@ function closeRuleEditor() {
   editingRule.value = null
   activeConfigId.value = null
 }
-
-// Esc 关闭：删除确认优先，其次规则编辑、配置编辑（全站浮层统一契约）
-useEscapeDismiss(
-  () => !!deleteTarget.value || ruleEditorVisible.value || editorVisible.value,
-  () => {
-    if (deleteTarget.value) deleteTarget.value = null
-    else if (ruleEditorVisible.value) closeRuleEditor()
-    else if (editorVisible.value) closeEditor()
-  },
-)
 
 function saveRule() {
   const configId = editingRule.value?.configId || activeConfigId.value

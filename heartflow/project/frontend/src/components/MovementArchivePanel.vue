@@ -2,9 +2,9 @@
   <section class="mvap-panel" aria-label="动律档案">
     <!-- 空态：身体还空着 -->
     <template v-if="archive.overview.totalCount === 0">
-      <div class="hf-panel-head mvap-head">
-        <span class="hf-panel-title mvap-title">🏃 动律档案</span>
-        <span class="hf-panel-status mvap-badge mvap-badge-neutral">静待启程</span>
+      <div class="mvap-head">
+        <span class="mvap-title">🏃 动律档案</span>
+        <span class="mvap-badge mvap-badge-neutral">静待启程</span>
       </div>
       <p class="mvap-empty">
         身体还空着，等一场散步或伸展来落笔。记下最近一次律动，档案便会在此显影：运动节律、运动健康与温和洞察都将汇聚。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="hf-panel-head mvap-head">
-        <span class="hf-panel-title mvap-title">🏃 动律档案</span>
-        <span class="hf-panel-status mvap-badge">{{ archive.health.label }}</span>
+      <div class="mvap-head">
+        <span class="mvap-title">🏃 动律档案</span>
+        <span class="mvap-badge">{{ archive.health.label }}</span>
       </div>
 
       <!-- 档案概览 -->

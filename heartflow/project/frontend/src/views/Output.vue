@@ -110,13 +110,13 @@
           </select>
         </div>
         <div class="export-group">
-          <button class="hf-btn" @click="exportData('json')">JSON</button>
-          <button class="hf-btn" @click="exportData('csv')">CSV</button>
-          <button class="hf-btn" @click="exportData('markdown')">MD</button>
+          <button class="st-btn-export" @click="exportData('json')">JSON</button>
+          <button class="st-btn-export" @click="exportData('csv')">CSV</button>
+          <button class="st-btn-export" @click="exportData('markdown')">MD</button>
         </div>
         <div class="batch-group" v-if="selectedIds.length > 0">
-          <button class="hf-btn" @click="batchArchive">归档 ({{ selectedIds.length }})</button>
-          <button class="hf-btn hf-btn--danger" @click="batchDelete">删除 ({{ selectedIds.length }})</button>
+          <button class="st-btn-batch" @click="batchArchive">归档 ({{ selectedIds.length }})</button>
+          <button class="st-btn-batch st-btn-danger" @click="batchDelete">删除 ({{ selectedIds.length }})</button>
         </div>
       </div>
     </header>
@@ -162,12 +162,12 @@
         <div class="card-actions">
           <button
             v-if="record.status !== 'archived'"
-            class="hf-btn"
+            class="card-btn"
             title="归档"
             @click.stop="archiveOne(record.id)"
           >📦</button>
           <button
-            class="hf-btn"
+            class="card-btn card-btn-del"
             title="删除"
             @click.stop="deleteOne(record.id)"
           >🗑</button>
@@ -178,13 +178,13 @@
     <!-- 分页 -->
     <div class="pagination" v-if="totalPages > 1">
       <button
-        class="hf-btn"
+        class="page-btn"
         :disabled="currentPage <= 1"
         @click="goToPage(currentPage - 1)"
       >‹ 上一页</button>
       <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
       <button
-        class="hf-btn"
+        class="page-btn"
         :disabled="currentPage >= totalPages"
         @click="goToPage(currentPage + 1)"
       >下一页 ›</button>

@@ -240,7 +240,7 @@ function toggleLog(id: string) {
     <!-- 发送 -->
     <button
       v-if="allowSend !== false"
-      class="hf-btn"
+      class="send-btn"
       :disabled="!inheritEnabled || preview.itemCount === 0"
       @click="send"
     >生成遗传 · 写入守护室日志</button>

@@ -11,7 +11,7 @@
           placeholder="搜索标签或备注..."
           class="search-input"
         />
-        <button v-if="searchQuery" class="hf-btn" @click="searchQuery = ''" aria-label="清空搜索">✕</button>
+        <button v-if="searchQuery" class="clear-btn" @click="searchQuery = ''" aria-label="清空搜索">✕</button>
       </div>
 
       <!-- 日期筛选器 -->

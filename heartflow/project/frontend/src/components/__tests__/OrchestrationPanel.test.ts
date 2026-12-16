@@ -167,7 +167,7 @@ describe('OrchestrationPanel 触角编排', () => {
 
   it('场景 tab：检测场景调用 detectScene + updateScene', async () => {
     const wrapper = await mountPanel()
-    const detectBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '检测场景')
+    const detectBtn = wrapper.findAll('.hf-btn--sm').find(b => b.text() === '检测场景')
     expect(detectBtn).toBeTruthy()
     await detectBtn!.trigger('click')
     expect(mockDetectScene).toHaveBeenCalled()
@@ -177,7 +177,7 @@ describe('OrchestrationPanel 触角编排', () => {
   it('场景 tab：应用预设调用 updateScene', async () => {
     mockScenePresets.value = [samplePreset]
     const wrapper = await mountPanel()
-    const applyBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '应用预设')
+    const applyBtn = wrapper.findAll('.hf-btn--sm').find(b => b.text() === '应用预设')
     expect(applyBtn).toBeTruthy()
     await applyBtn!.trigger('click')
     expect(mockUpdateScene).toHaveBeenCalledWith({ type: 'focus', name: '专注' })
@@ -217,7 +217,7 @@ describe('OrchestrationPanel 触角编排', () => {
     const wrapper = await mountPanel()
     await wrapper.findAll('.ocp-tab')[1].trigger('click')
     await nextTick()
-    const triggerBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '手动触发')
+    const triggerBtn = wrapper.findAll('.hf-btn--sm').find(b => b.text() === '手动触发')
     expect(triggerBtn).toBeTruthy()
     await triggerBtn!.trigger('click')
     expect(mockTriggerLinkage).toHaveBeenCalledWith('linkage_rule_0')
@@ -314,7 +314,7 @@ describe('OrchestrationPanel 触角编排', () => {
     expect(wrapper.text()).toContain('等级 优秀')
     expect(wrapper.text()).toContain('活跃触角 2')
     expect(wrapper.text()).toContain('流畅')
-    const smallBtns = wrapper.findAll('.hf-btn.hf-btn--sm')
+    const smallBtns = wrapper.findAll('.hf-btn--sm')
     const monitorBtn = smallBtns.find(b => b.text() === '监控性能')
     const degradeBtn = smallBtns.find(b => b.text() === '性能降级')
     const restoreBtn = smallBtns.find(b => b.text() === '性能恢复')

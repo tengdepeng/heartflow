@@ -248,10 +248,10 @@
 
         <!-- 操作按钮 -->
         <div class="ce-editor-actions">
-          <button class="hf-btn" :disabled="!form.name.trim()" @click="saveCarrier">
+          <button class="hf-btn ce-btn-save" :disabled="!form.name.trim()" @click="saveCarrier">
             {{ editingId ? '更新载体' : '保存载体' }}
           </button>
-          <button v-if="editingId" class="hf-btn" @click="resetForm">取消编辑</button>
+          <button v-if="editingId" class="hf-btn ce-btn-cancel" @click="resetForm">取消编辑</button>
         </div>
       </section>
     </div>

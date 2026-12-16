@@ -386,7 +386,7 @@ function onInkInput(id: string, ev: Event): void {
   border: 1px solid var(--hf-border);
   background: var(--hf-surface);
   color: var(--hf-text-muted);
-  font-size: 11px;
+  font-size: 10px;
   cursor: pointer;
   transition: border-color var(--hf-motion-sm), color var(--hf-motion-sm);
 }
@@ -411,7 +411,7 @@ function onInkInput(id: string, ev: Event): void {
   gap: var(--hf-s-xs);
 }
 .gpp-legend {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--hf-text-muted);
   opacity: 0.8;
 }

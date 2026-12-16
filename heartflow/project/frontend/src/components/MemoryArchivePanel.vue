@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="march-panel">
-    <header class="hf-panel-head march-head">
-      <span class="hf-panel-title march-title">🧠 记忆档案</span>
+    <header class="march-head">
+      <span class="march-title">🧠 记忆档案</span>
       <div class="march-tabs">
         <button :class="['march-tab', { on: tab === 'recite' }]" @click="tab = 'recite'">背诵</button>
         <button :class="['march-tab', { on: tab === 'mastery' }]" @click="tab = 'mastery'">掌握</button>

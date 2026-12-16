@@ -84,7 +84,7 @@ describe('CalendarSyncPanel · 多日历同步 UI', () => {
     const inputs = w.findAll('input[type="datetime-local"]')
     await inputs[0].setValue('2026-12-07T09:00')
     await inputs[1].setValue('2026-12-07T10:00')
-    const primaryButtons = w.findAll('.hf-btn.hf-btn--primary')
+    const primaryButtons = w.findAll('.hf-btn--primary')
     await primaryButtons[primaryButtons.length - 1]?.trigger('click')
     await flushPromises()
     expect(w.text()).toContain('写入失败：测试错误（本地事件未改变）')

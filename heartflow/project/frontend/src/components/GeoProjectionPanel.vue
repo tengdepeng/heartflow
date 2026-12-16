@@ -1,8 +1,8 @@
 <template>
   <section class="gp-panel" aria-label="环球投影">
-    <div class="hf-panel-head gp-panel-head">
-      <span class="hf-panel-title gp-panel-title">🌍 环球投影</span>
-      <span class="hf-panel-sub gp-panel-sub">正射投影 · 足迹落点</span>
+    <div class="gp-panel-head">
+      <span class="gp-panel-title">🌍 环球投影</span>
+      <span class="gp-panel-sub">正射投影 · 足迹落点</span>
     </div>
 
     <div class="gp-globe-wrap">

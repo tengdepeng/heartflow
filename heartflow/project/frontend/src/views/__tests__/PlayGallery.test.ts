@@ -180,7 +180,7 @@ describe('PlayGallery 逸趣阁视图', () => {
     }
     const wrapper = await getWrapper()
     // 游戏 tab 下只有游戏排序按钮，取第一个（名称）
-    const sortBtns = wrapper.findAll('.hf-btn')
+    const sortBtns = wrapper.findAll('.sort-btn')
     const nameBtn = sortBtns[0] // "名称"按钮
     await nameBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -243,7 +243,7 @@ describe('PlayGallery 逸趣阁视图', () => {
     const nameInput = inputs[0]
     const platformInput = inputs[1]
     const hoursInput = inputs[2]
-    const addBtn = wrapper.find('.hf-btn')
+    const addBtn = wrapper.find('.pg-btn')
 
     await nameInput.setValue('新游戏')
     await platformInput.setValue('PC')
@@ -270,7 +270,7 @@ describe('PlayGallery 逸趣阁视图', () => {
     const nameInput = inputs[0]
     const platformInput = inputs[1]
     const hoursInput = inputs[2]
-    const addBtn = wrapper.find('.hf-btn')
+    const addBtn = wrapper.find('.pg-btn')
 
     await nameInput.setValue('新游戏')
     await platformInput.setValue('Switch')
@@ -342,7 +342,7 @@ describe('PlayGallery 逸趣阁视图', () => {
       const seedForm = wrapper.find('.seed-form')
       const input = seedForm.find('.pg-input')
       await input.setValue('今天心情不错，种下一颗种子')
-      const plantBtn = seedForm.find('.hf-btn')
+      const plantBtn = seedForm.find('.pg-btn')
       await plantBtn.trigger('click')
       await wrapper.vm.$nextTick()
       // 种子卡片应出现在列表中（默认收起，仅显示心情和日期）
@@ -357,7 +357,7 @@ describe('PlayGallery 逸趣阁视图', () => {
 
     it('心情选择器按钮存在', async () => {
       const wrapper = await getWrapper()
-      const moodBtns = wrapper.findAll('.hf-btn')
+      const moodBtns = wrapper.findAll('.mood-btn')
       expect(moodBtns.length).toBe(5)
     })
 
@@ -368,7 +368,7 @@ describe('PlayGallery 逸趣阁视图', () => {
       const seedForm = wrapper.find('.seed-form')
       const input = seedForm.find('.pg-input')
       await input.setValue('测试生长阶段')
-      const plantBtn = seedForm.find('.hf-btn')
+      const plantBtn = seedForm.find('.pg-btn')
       await plantBtn.trigger('click')
       await wrapper.vm.$nextTick()
       // 检查阶段标签
@@ -382,7 +382,7 @@ describe('PlayGallery 逸趣阁视图', () => {
       const seedForm = wrapper.find('.seed-form')
       const input = seedForm.find('.pg-input')
       await input.setValue('测试进度条')
-      const plantBtn = seedForm.find('.hf-btn')
+      const plantBtn = seedForm.find('.pg-btn')
       await plantBtn.trigger('click')
       await wrapper.vm.$nextTick()
       const progressBar = wrapper.find('.seed-progress-bar')
@@ -396,7 +396,7 @@ describe('PlayGallery 逸趣阁视图', () => {
       const seedForm = wrapper.find('.seed-form')
       const input = seedForm.find('.pg-input')
       await input.setValue('测试浇水')
-      const plantBtn = seedForm.find('.hf-btn')
+      const plantBtn = seedForm.find('.pg-btn')
       await plantBtn.trigger('click')
       await wrapper.vm.$nextTick()
       const waterBtn = wrapper.find('.seed-water-btn')
@@ -408,7 +408,7 @@ describe('PlayGallery 逸趣阁视图', () => {
       const seedForm = wrapper.find('.seed-form')
       const input = seedForm.find('.pg-input')
       await input.setValue('测试浇水状态')
-      const plantBtn = seedForm.find('.hf-btn')
+      const plantBtn = seedForm.find('.pg-btn')
       await plantBtn.trigger('click')
       await wrapper.vm.$nextTick()
       const waterBtn = wrapper.find('.seed-water-btn')
@@ -424,7 +424,7 @@ describe('PlayGallery 逸趣阁视图', () => {
       const seedForm = wrapper.find('.seed-form')
       const input = seedForm.find('.pg-input')
       await input.setValue('测试元数据')
-      const plantBtn = seedForm.find('.hf-btn')
+      const plantBtn = seedForm.find('.pg-btn')
       await plantBtn.trigger('click')
       await wrapper.vm.$nextTick()
       const header = wrapper.find('.seed-card-header')
@@ -442,10 +442,10 @@ describe('PlayGallery 逸趣阁视图', () => {
       const input = seedForm.find('.pg-input')
       await input.setValue('开心种子')
       // 选择 happy 心情
-      const moodBtns = wrapper.findAll('.hf-btn')
+      const moodBtns = wrapper.findAll('.mood-btn')
       await moodBtns[0].trigger('click') // happy
       await wrapper.vm.$nextTick()
-      const plantBtn = seedForm.find('.hf-btn')
+      const plantBtn = seedForm.find('.pg-btn')
       await plantBtn.trigger('click')
       await wrapper.vm.$nextTick()
       // 应能正常渲染，包含阶段标签

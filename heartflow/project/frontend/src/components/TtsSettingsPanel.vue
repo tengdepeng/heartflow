@@ -39,13 +39,13 @@ function onCfg(e: Event) {
 
 <template>
   <div class="tts-panel">
-    <div class="hf-panel-head tts-head">
+    <div class="tts-head">
       <div>
-        <h3 class="hf-panel-title tts-title">语音合成（TTS）</h3>
+        <h3 class="tts-title">语音合成（TTS）</h3>
         <p class="tts-desc" v-show="!collapsed">字典朗读与幕僚发声共用的语音引擎。默认使用系统内置语音；可选接入本地大模型语音以获得更自然的角色化音色。</p>
         <p class="tts-summary" v-show="collapsed">语音引擎设置 · 点开查看</p>
       </div>
-      <span class="hf-panel-status tts-badge">{{ breezeReady ? 'Breeze TTS 2 · 本地' : '系统语音' }}</span>
+      <span class="tts-badge">{{ breezeReady ? 'Breeze TTS 2 · 本地' : '系统语音' }}</span>
       <button
         class="tts-fold"
         type="button"

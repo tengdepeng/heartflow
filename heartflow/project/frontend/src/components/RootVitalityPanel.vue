@@ -1,8 +1,8 @@
 <template>
   <section class="rvt" data-test="root-vitality-panel" aria-label="文明根系·生命力栽培">
-    <header class="hf-panel-head rvt-head">
-      <span class="hf-panel-title rvt-title">🌱 根系生命力</span>
-      <span class="hf-panel-status rvt-badge" data-test="rvt-badge">共 {{ board.total }} 条 · 均值 {{ board.avgVitality }}</span>
+    <header class="rvt-head">
+      <span class="rvt-title">🌱 根系生命力</span>
+      <span class="rvt-badge" data-test="rvt-badge">共 {{ board.total }} 条 · 均值 {{ board.avgVitality }}</span>
     </header>
 
     <!-- 培育总览 -->

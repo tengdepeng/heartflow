@@ -96,7 +96,7 @@ describe('WidgetCard · 卡片内容', () => {
     const canvas = await prepare({ instance: inst('quick-note') })
     expect(canvas.find('.wqn-input').exists()).toBe(true)
     await canvas.find('.wqn-input').setValue('一条灵感')
-    await canvas.find('.hf-btn').trigger('click')
+    await canvas.find('.wqn-btn').trigger('click')
     expect(mockSetKV).toHaveBeenCalledWith('hf:touchpoints:newnote', '一条灵感')
 
     const compact = await prepare({ instance: inst('quick-note'), compact: true })

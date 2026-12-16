@@ -37,7 +37,7 @@
         <textarea class="wqn-input" v-model="noteDraft" rows="3"
           placeholder="记下一闪而过的想法…" @keydown.stop></textarea>
         <div class="wqn-actions">
-          <button class="hf-btn" @click.stop="saveNote">记下</button>
+          <button class="wqn-btn" @click.stop="saveNote">记下</button>
           <span v-if="noteSaved" class="wqn-saved">已保存 ✓</span>
         </div>
       </template>
@@ -119,8 +119,8 @@
       </div>
       <div class="wwd-bar"><span class="wwd-fill" :style="{ width: waterProgress + '%' }" /></div>
       <div class="wwd-actions">
-        <button class="hf-btn" type="button" @click.stop="drinkWater">+1 杯</button>
-        <button class="hf-btn wwd-undo" type="button" @click.stop="undoWater">撤销</button>
+        <button class="wwd-btn" type="button" @click.stop="drinkWater">+1 杯</button>
+        <button class="wwd-btn wwd-undo" type="button" @click.stop="undoWater">撤销</button>
       </div>
     </template>
 

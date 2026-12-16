@@ -1,7 +1,7 @@
 <template>
   <section class="bap">
-    <div class="hf-panel-head bap-head">
-      <span class="hf-panel-title bap-title">🗃 收藏气象</span>
+    <div class="bap-head">
+      <span class="bap-title">🗃 收藏气象</span>
       <span class="bap-tag">{{ health.label }}</span>
     </div>
 

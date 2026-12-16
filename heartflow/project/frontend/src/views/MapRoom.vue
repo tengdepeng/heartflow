@@ -73,7 +73,7 @@
         </select>
         <input v-model.number="form.lng" type="number" step="0.01" placeholder="经度" class="mr-input mr-coord" />
         <input v-model.number="form.lat" type="number" step="0.01" placeholder="纬度" class="mr-input mr-coord" />
-        <button @click="addPlace" class="hf-btn" :disabled="!form.name">+</button>
+        <button @click="addPlace" class="mr-btn" :disabled="!form.name">+</button>
       </div>
       <textarea v-model="form.note" placeholder="备注（选填）" class="mr-input mr-note" rows="2"></textarea>
       <datalist id="cityList">
@@ -81,7 +81,7 @@
       </datalist>
       <div class="coord-fill" data-testid="map-coord-fill">
         <div class="coord-fill-row">
-          <button type="button" class="hf-btn" data-testid="map-fill-coords-btn" :disabled="!unlocatedCount && !ignoredPlaces.length" @click="previewCoordFill">
+          <button type="button" class="mr-btn" data-testid="map-fill-coords-btn" :disabled="!unlocatedCount && !ignoredPlaces.length" @click="previewCoordFill">
             批量补全坐标<span v-if="unlocatedCount">（{{ unlocatedCount }}）</span>
           </button>
           <span class="coord-fill-hint">按城市名离线匹配 · 已有坐标不会被覆盖</span>
@@ -102,8 +102,8 @@
             <button v-for="ip in ignoredPlaces" :key="ip.id" type="button" class="coord-fill-mini" :data-testid="'map-fill-unignore-' + ip.id" @click="unignoreCoord(ip.id)">{{ ip.name }} · 恢复提示</button>
           </p>
           <div class="coord-fill-actions">
-            <button type="button" class="hf-btn" data-testid="map-fill-coords-confirm" :disabled="!coordPlan.matched.length" @click="confirmCoordFill">确认补全</button>
-            <button type="button" class="hf-btn" @click="cancelCoordFill">取消</button>
+            <button type="button" class="mr-btn" data-testid="map-fill-coords-confirm" :disabled="!coordPlan.matched.length" @click="confirmCoordFill">确认补全</button>
+            <button type="button" class="mr-btn" @click="cancelCoordFill">取消</button>
           </div>
         </div>
       </div>
@@ -132,7 +132,7 @@
               </div>
             </button>
             <span class="place-date">{{ fmt(p.at) }}</span>
-            <button v-if="p._expanded && editingId !== p.id" class="hf-btn mr-edit" @click.stop="startEdit(p)">编辑</button>
+            <button v-if="p._expanded && editingId !== p.id" class="mr-btn mr-edit" @click.stop="startEdit(p)">编辑</button>
             <button class="mr-del" @click.stop="removePlace(p.id)">×</button>
           </div>
           <div v-if="p._expanded && editingId !== p.id && p.note" class="place-detail"><p>{{ p.note }}</p></div>
@@ -156,8 +156,8 @@
             <input v-model.number="editForm.lng" type="number" step="0.01" placeholder="编辑经度" class="mr-input mr-coord" />
             <input v-model.number="editForm.lat" type="number" step="0.01" placeholder="编辑纬度" class="mr-input mr-coord" />
             <div class="edit-actions">
-              <button class="hf-btn" @click="saveEdit(p.id)">保存</button>
-              <button class="hf-btn" @click="cancelEdit">取消</button>
+              <button class="mr-btn" @click="saveEdit(p.id)">保存</button>
+              <button class="mr-btn" @click="cancelEdit">取消</button>
             </div>
           </div>
         </article>
@@ -180,7 +180,7 @@
         <div class="add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
           <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
-          <button @click="addNode" class="hf-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
+          <button @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
         </div>
       </div>
       <div v-else class="empty-hint">
@@ -188,7 +188,7 @@
         <div class="add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
           <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
-          <button @click="addNode" class="hf-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
+          <button @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
         </div>
       </div>
     </section>
@@ -221,9 +221,9 @@
     <section data-enter class="mr-section mr-related">
       <h3 class="section-title">相关房间</h3>
       <div class="related-row">
-        <button class="hf-btn" @click="goRoom('/timeline')">时间线枢纽</button>
-        <button class="hf-btn" @click="goRoom('/capsule')">时光胶囊</button>
-        <button class="hf-btn" @click="goRoom('/star-map')">知识星图</button>
+        <button class="mr-btn" @click="goRoom('/timeline')">时间线枢纽</button>
+        <button class="mr-btn" @click="goRoom('/capsule')">时光胶囊</button>
+        <button class="mr-btn" @click="goRoom('/star-map')">知识星图</button>
       </div>
     </section>
     </RoomLayout>

@@ -120,27 +120,27 @@
         快捷操作
       </h2>
       <div class="quick-actions">
-        <button class="hf-btn" @click="navTo('/environment-editor')">
+        <button class="quick-btn" @click="navTo('/environment-editor')">
           <span class="quick-icon">🎨</span>
           <span class="quick-label">调整环境</span>
         </button>
-        <button class="hf-btn" @click="navTo('/carrier-editor')">
+        <button class="quick-btn" @click="navTo('/carrier-editor')">
           <span class="quick-icon">💎</span>
           <span class="quick-label">编辑载体</span>
         </button>
-        <button class="hf-btn" @click="navTo('/scene-editor')">
+        <button class="quick-btn" @click="navTo('/scene-editor')">
           <span class="quick-icon">🏞</span>
           <span class="quick-label">编辑场景</span>
         </button>
-        <button class="hf-btn" @click="navTo('/space-customizer')">
+        <button class="quick-btn" @click="navTo('/space-customizer')">
           <span class="quick-icon">📐</span>
           <span class="quick-label">定制空间</span>
         </button>
-        <button class="hf-btn" @click="navTo('/style-market')">
+        <button class="quick-btn" @click="navTo('/style-market')">
           <span class="quick-icon">🎭</span>
           <span class="quick-label">风格市场</span>
         </button>
-        <button class="hf-btn" @click="navTo('/interaction-config')">
+        <button class="quick-btn" @click="navTo('/interaction-config')">
           <span class="quick-icon">🔗</span>
           <span class="quick-label">交互配置</span>
         </button>

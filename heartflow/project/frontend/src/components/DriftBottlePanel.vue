@@ -95,8 +95,8 @@ function onPick() {
         >{{ m }}</button>
       </div>
       <div class="db-actions">
-        <button class="hf-btn" type="button" :disabled="!draft.trim()" @click="onThrow">投入海中</button>
-        <button class="hf-btn" type="button" :disabled="driftingCount === 0 || picking" @click="onPick">
+        <button class="hf-btn db-btn--throw" type="button" :disabled="!draft.trim()" @click="onThrow">投入海中</button>
+        <button class="hf-btn db-btn--pick" type="button" :disabled="driftingCount === 0 || picking" @click="onPick">
           {{ picking ? '捞取中…' : '捞起一只' }}
         </button>
       </div>

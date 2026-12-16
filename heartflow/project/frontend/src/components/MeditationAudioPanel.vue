@@ -154,9 +154,9 @@ watch(recommendedId, (id) => {
 
 <template>
   <section data-enter class="panel audio-panel">
-    <header class="hf-panel-head panel-header">
-      <h2 class="hf-panel-title panel-title">冥想声场</h2>
-      <p class="hf-panel-sub panel-subtitle">Web Audio 纯合成 · 零外部文件 · 根据冥想类型自动推荐</p>
+    <header class="panel-header">
+      <h2 class="panel-title">冥想声场</h2>
+      <p class="panel-subtitle">Web Audio 纯合成 · 零外部文件 · 根据冥想类型自动推荐</p>
     </header>
 
     <!-- 推荐提示 -->

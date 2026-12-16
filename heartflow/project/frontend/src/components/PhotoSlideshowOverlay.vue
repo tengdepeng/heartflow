@@ -17,18 +17,18 @@
       </div>
 
       <div class="pd-slideshow-bar">
-        <button class="hf-btn pd-mini" data-test="pd-slideshow-prev" @click="prev">‹ 上一张</button>
-        <button class="hf-btn pd-mini" data-test="pd-slideshow-toggle" @click="toggle">
+        <button class="pd-btn pd-mini" data-test="pd-slideshow-prev" @click="prev">‹ 上一张</button>
+        <button class="pd-btn pd-mini" data-test="pd-slideshow-toggle" @click="toggle">
           {{ playing ? '⏸ 暂停' : '▶ 播放' }}
         </button>
-        <button class="hf-btn pd-mini" data-test="pd-slideshow-next" @click="next">下一张 ›</button>
+        <button class="pd-btn pd-mini" data-test="pd-slideshow-next" @click="next">下一张 ›</button>
         <select v-model.number="intervalSec" class="pd-input pd-caption" data-test="pd-slideshow-interval">
           <option :value="2">2 秒</option>
           <option :value="5">5 秒</option>
           <option :value="10">10 秒</option>
           <option :value="20">20 秒</option>
         </select>
-        <button class="hf-btn pd-mini pd-danger" data-test="pd-slideshow-close" @click="close">✕ 关闭</button>
+        <button class="pd-btn pd-mini pd-danger" data-test="pd-slideshow-close" @click="close">✕ 关闭</button>
       </div>
     </div>
   </Teleport>

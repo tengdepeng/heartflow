@@ -6,9 +6,9 @@
     <div class="ambient-wall-texture" aria-hidden="true"></div>
 
     <!-- ============ 0. 退出按钮 ============ -->
-    <button class="hf-btn" @click="exitSanctuary" title="退出安全岛" aria-label="退出安全岛">
-      <span class="hf-btn">←</span>
-      <span class="hf-btn">退出</span>
+    <button class="exit-btn" @click="exitSanctuary" title="退出安全岛" aria-label="退出安全岛">
+      <span class="exit-btn-icon">←</span>
+      <span class="exit-btn-label">退出</span>
     </button>
 
     <!-- ============ 0.5 桌面静默覆盖开关 ============ -->
@@ -212,8 +212,8 @@
           autofocus
         />
         <div class="release-actions">
-          <button class="hf-btn dissolve-btn" @click="dissolveNote">缓缓放下</button>
-          <button class="hf-btn keep-btn" @click="keepNote">留在这里</button>
+          <button class="release-btn dissolve-btn" @click="dissolveNote">缓缓放下</button>
+          <button class="release-btn keep-btn" @click="keepNote">留在这里</button>
         </div>
       </div>
     </Transition>
@@ -245,8 +245,8 @@
             <p class="confirm-text">确定清空所有便签吗？</p>
             <p class="confirm-hint">此操作不可撤销</p>
             <div class="confirm-actions">
-              <button class="hf-btn confirm-cancel" @click="showClearConfirm = false">取消</button>
-              <button class="hf-btn confirm-ok" @click="clearNotes">确认清空</button>
+              <button class="confirm-btn confirm-cancel" @click="showClearConfirm = false">取消</button>
+              <button class="confirm-btn confirm-ok" @click="clearNotes">确认清空</button>
             </div>
           </div>
         </div>

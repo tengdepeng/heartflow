@@ -132,7 +132,7 @@ describe('集成：同步中心面板', () => {
     // 目标名称输入位于「添加目标」卡片（placeholder 名称），非配置区首个 input
     await wrapper.find('input[placeholder="名称"]').setValue('我的书房')
     await wrapper.vm.$nextTick()
-    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const item = wrapper.find('.syc-item')
     expect(item.exists()).toBe(true)
@@ -159,7 +159,7 @@ describe('集成：同步中心面板', () => {
     // v-show 下各 tab body 均在 DOM，「暂无快照」须在快照 .syc-body 作用域内取
     const snapBody = wrapper.findAll('.syc-body')[2]
     expect(snapBody.find('.syc-empty').text()).toContain('暂无快照')
-    await snapBody.find('.hf-btn.hf-btn--primary').trigger('click')
+    await snapBody.find('.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.syc-item').length).toBe(1)
     const snaps = storage.getKV(K_SNAPSHOTS, [])

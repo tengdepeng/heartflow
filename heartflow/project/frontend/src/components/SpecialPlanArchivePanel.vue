@@ -2,9 +2,9 @@
   <section class="spp-panel" aria-label="专项档案">
     <!-- 空态：专项未立 -->
     <template v-if="archive.overview.count === 0">
-      <div class="hf-panel-head spp-head">
-        <span class="hf-panel-title spp-title">🗺️ 专项档案</span>
-        <span class="hf-panel-status spp-badge spp-badge-neutral">专项未立</span>
+      <div class="spp-head">
+        <span class="spp-title">🗺️ 专项档案</span>
+        <span class="spp-badge spp-badge-neutral">专项未立</span>
       </div>
       <p class="spp-empty">
         还没有跨目标规划。写下第一个专项，把多个目标串联成一条路——档案便会在此显影：规划概览、里程碑进度、游离专项与温和洞察都将汇聚。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="hf-panel-head spp-head">
-        <span class="hf-panel-title spp-title">🗺️ 专项档案</span>
-        <span class="hf-panel-status spp-badge">{{ badge.text }}</span>
+      <div class="spp-head">
+        <span class="spp-title">🗺️ 专项档案</span>
+        <span class="spp-badge">{{ badge.text }}</span>
       </div>
 
       <!-- 档案概览 -->
