@@ -79,6 +79,9 @@
       </div>
     </div>
 
+    <!-- 读后成习：书 + 视频 → 幕僚提议 → 一键排成日常仪式 -->
+    <PracticeSeedPanel />
+
     <!-- 全部模块入口：一屏可达，不必在一排排标签里找 -->
     <div class="rtp-entries">
       <div class="rtp-entries-head">全部入口 <span>{{ tabs.length }} 个模块 · 一屏可达</span></div>
@@ -100,6 +103,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useReadingToday } from '../modules/reading/reading-today'
+import PracticeSeedPanel from './PracticeSeedPanel.vue'
 
 defineProps<{
   tabs: readonly { key: string; label: string }[]
