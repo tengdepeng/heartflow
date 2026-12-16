@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 通知权限：Android 13 (API 33+) 必须声明，notification 插件运行时请求 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 定时提醒 + 守护室睡眠唤醒 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 通知震动 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- AndroidTV support -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+
+        <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+<application
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.heartflow_core"
+        android:usesCleartextTraffic="${usesCleartextTraffic}">
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+            android:launchMode="singleTask"
+            android:label="@string/main_activity_title"
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- AndroidTV support -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <!-- heartflow:// scheme 深链注册：移动端浏览器/通知/桌面图标都可唤起并解析路由 -->
+            <!-- 借鉴源：识典古籍 DeepLinkHandlerActivity / DeepSeek Android Tile -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="heartflow" />
+            </intent-filter>
+        </activity>
+
+        <provider
+          android:name="androidx.core.content.FileProvider"
+          android:authorities="${applicationId}.fileprovider"
+          android:exported="false"
+          android:grantUriPermissions="true">
+          <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- 心流桌面小组件（AppWidgetProvider）：读取 filesDir/widget_data.json 渲染 -->
+        <receiver
+            android:name=".HeartflowWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_heartflow_info" />
+        </receiver>
+    <!-- 心流桌面小组件：HeartflowAnchorsWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
+        <receiver
+            android:name=".HeartflowAnchorsWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_anchors_info" />
+        </receiver>
+    <!-- 心流桌面小组件：HeartflowCountdownWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
+        <receiver
+            android:name=".HeartflowCountdownWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown_info" />
+        </receiver>
+    <!-- 心流桌面小组件：HeartflowFocusWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
+        <receiver
+            android:name=".HeartflowFocusWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_focus_info" />
+        </receiver>
+    <!-- 心流桌面小组件：HeartflowCalendarWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
+        <receiver
+            android:name=".HeartflowCalendarWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_calendar_info" />
+        </receiver>
+    <!-- 心流桌面小组件：HeartflowEmotionWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
+        <receiver
+            android:name=".HeartflowEmotionWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_emotion_info" />
+        </receiver>
+    <!-- 心流桌面小组件：HeartflowNoteWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
+        <receiver
+            android:name=".HeartflowNoteWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_note_info" />
+        </receiver>
+        <receiver android:name=".HeartflowQuadrantWidgetProvider" android:exported="true" android:label="心流 · 四象限">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quadrant_info" />
+    </receiver>
+<!-- 心流桌面小组件：HeartflowHeatmapWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
+        <receiver
+            android:name=".HeartflowHeatmapWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_heatmap_info" />
+        </receiver>
+        <receiver android:name=".WidgetActionReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.heartflow.app.widget.ACTION_CLICK" />
+      </intent-filter>
+    </receiver>
+    <service android:name=".AdvisorFloatService" android:exported="false" android:foregroundServiceType="specialUse" />
+    <receiver android:name=".AdvisorFloatRestartReceiver" android:exported="false" />
+    <receiver android:name=".HeartflowOverviewWidgetProvider" android:exported="true" android:label="心流 · 今日总览">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_overview_info" />
+    </receiver>
+</application>
+</manifest>
