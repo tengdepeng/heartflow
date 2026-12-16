@@ -1,8 +1,8 @@
 <template>
   <section class="en-panel" aria-label="数据加密">
-    <header class="en-head">
-      <span class="en-title">🧪 数据加密</span>
-      <span class="en-sub">口令加密账本备份 · 下载加密文件 · 解密恢复</span>
+    <header class="hf-panel-head en-head">
+      <span class="hf-panel-title en-title">🧪 数据加密</span>
+      <span class="hf-panel-sub en-sub">口令加密账本备份 · 下载加密文件 · 解密恢复</span>
     </header>
 
     <!-- 尚无备份：加密当前账本 -->
@@ -12,14 +12,14 @@
         <div class="en-row">
           <input v-model="pwd" type="password" class="en-input" placeholder="加密口令" autocomplete="new-password" />
           <input v-model="label" class="en-input en-label" placeholder="备份备注（可选）" />
-          <button class="en-btn" :disabled="!pwd">加密并备份</button>
+          <button class="hf-btn" :disabled="!pwd">加密并备份</button>
         </div>
       </form>
     </div>
 
     <!-- 已有备份：状态 + 恢复/下载/清除 -->
     <template v-else>
-      <div class="en-status">
+      <div class="hf-panel-status en-status">
         <span class="en-status-t">已加密备份</span>
         <span class="en-status-meta">{{ backup.label }} · {{ fmtDate(backup.savedAt) }}</span>
         <span class="en-status-enc">RC4 流加密 · {{ backup.box.ct.length }} 字符</span>
@@ -29,7 +29,7 @@
         <span class="en-form-t">解密恢复</span>
         <div class="en-row">
           <input v-model="restorePwd" type="password" class="en-input" placeholder="加密口令" autocomplete="off" />
-          <button class="en-btn" :disabled="!restorePwd">恢复账本</button>
+          <button class="hf-btn" :disabled="!restorePwd">恢复账本</button>
         </div>
         <p v-if="restoreErr" class="en-err">口令错误或数据损坏，无法恢复</p>
         <p v-if="restored" class="en-ok">已恢复 {{ restored }} 条记录，并写入账本</p>

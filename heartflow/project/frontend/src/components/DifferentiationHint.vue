@@ -1,7 +1,7 @@
 <template>
   <section class="dh" aria-label="辨证提示">
-    <div class="dh-head">
-      <span class="dh-title">辨证提示 · 弹性条款</span>
+    <div class="hf-panel-head dh-head">
+      <span class="hf-panel-title dh-title">辨证提示 · 弹性条款</span>
       <button
         type="button"
         class="dh-toggle"

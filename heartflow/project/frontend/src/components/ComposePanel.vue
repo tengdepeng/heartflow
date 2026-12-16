@@ -1,9 +1,9 @@
 <template>
   <section class="cp" aria-label="书籍创作工作台" data-test="compose-panel">
-    <header class="cp-head">
+    <header class="hf-panel-head cp-head">
       <div class="cp-head-main">
-        <span class="cp-title">✎ 著书 · 书籍创作工作台</span>
-        <span class="cp-sub">写书名 → 选书 → 块编辑（文字/图片/表格/链接/视频）</span>
+        <span class="hf-panel-title cp-title">✎ 著书 · 书籍创作工作台</span>
+        <span class="hf-panel-sub cp-sub">写书名 → 选书 → 块编辑（文字/图片/表格/链接/视频）</span>
       </div>
       <div v-if="selectedId" class="cp-modes" role="tablist" aria-label="著书工作模式">
         <button
@@ -25,7 +25,7 @@
         <span>书名</span>
         <input v-model="newTitle" class="cp-input" placeholder="例如：中国传统文学" data-test="cp-new-title" @keydown.enter="createBook" />
       </label>
-      <button type="button" class="cp-btn" :disabled="!newTitle.trim()" data-test="cp-create" @click="createBook">+ 新建并编辑</button>
+      <button type="button" class="hf-btn" :disabled="!newTitle.trim()" data-test="cp-create" @click="createBook">+ 新建并编辑</button>
       <label class="cp-field cp-field-grow">
         <span>正在编辑</span>
         <select v-model="selectedId" class="cp-select" data-test="cp-book-select" @change="onSelect">
@@ -46,7 +46,7 @@
           <option v-for="it in langItems" :key="it.key" :value="it.key">{{ it.label }}</option>
         </select>
       </label>
-      <label class="cp-btn cp-import-label" :class="{ disabled: importing }">
+      <label class="hf-btn cp-import-label" :class="{ disabled: importing }">
         {{ importing ? importProgress : '📷 导入图片书（可多选）' }}
         <input
           type="file"

@@ -43,7 +43,7 @@
       <div class="isp-create">
         <input v-model="newTitle" class="form-input" type="text" placeholder="剧本标题，如：雨夜来信" maxlength="40" />
         <input v-model="newLogline" class="form-input isp-logline" type="text" placeholder="一句话梗概（可选）" maxlength="80" />
-        <button class="craft-btn craft-btn--primary" type="button" :disabled="!newTitle.trim()" @click="handleCreate">新建剧本</button>
+        <button class="hf-btn hf-btn--primary" type="button" :disabled="!newTitle.trim()" @click="handleCreate">新建剧本</button>
       </div>
 
       <!-- 剧本列表 -->
@@ -60,8 +60,8 @@
               <span class="isp-project-meta">{{ project.beats.length }} 节拍 · {{ project.scenes.length }} 分场 · {{ formatDate(project.updatedAt) }}</span>
             </div>
             <div class="isp-project-actions">
-              <button class="craft-btn isp-btn-sm" type="button" :disabled="project.beats.length === 0 && project.scenes.length === 0" @click="handleExport(project.id)">导出 MD</button>
-              <button class="craft-btn isp-btn-sm isp-btn-danger" type="button" @click="handleDeleteProject(project.id)">删除</button>
+              <button class="hf-btn hf-btn--sm isp-btn-sm" type="button" :disabled="project.beats.length === 0 && project.scenes.length === 0" @click="handleExport(project.id)">导出 MD</button>
+              <button class="hf-btn hf-btn--sm isp-btn-sm isp-btn-danger" type="button" @click="handleDeleteProject(project.id)">删除</button>
             </div>
           </header>
           <p v-if="project.logline" class="isp-logline-view">{{ project.logline }}</p>
@@ -85,7 +85,7 @@
             <div class="isp-inline-form">
               <input v-model="beatInput[project.id]" class="form-input" type="text" placeholder="新节拍标题" maxlength="60"
                 @keyup.enter="handleAddBeat(project.id)" />
-              <button class="craft-btn isp-btn-sm" type="button" :disabled="!beatInput[project.id]?.trim()" @click="handleAddBeat(project.id)">加节拍</button>
+              <button class="hf-btn hf-btn--sm isp-btn-sm" type="button" :disabled="!beatInput[project.id]?.trim()" @click="handleAddBeat(project.id)">加节拍</button>
             </div>
             <div v-if="project.beats.length === 0" class="isp-hint">还没有节拍。可从「灵感素材」把灵感转成节拍。</div>
             <div v-else class="isp-beat-list">
@@ -100,10 +100,10 @@
                   <span v-if="beat.sourceTitle" class="isp-beat-source">源自灵感：{{ beat.sourceTitle }}</span>
                 </div>
                 <div class="isp-row-actions">
-                  <button class="craft-btn isp-icon-btn" type="button" title="上移" :disabled="idx === 0" @click="script.moveBeat(project.id, beat.id, -1)">↑</button>
-                  <button class="craft-btn isp-icon-btn" type="button" title="下移" :disabled="idx === project.beats.length - 1" @click="script.moveBeat(project.id, beat.id, 1)">↓</button>
-                  <button class="craft-btn isp-icon-btn isp-icon-btn--to-scene" type="button" title="转成一场戏" @click="script.addSceneFromBeat(project.id, beat.id)">场</button>
-                  <button class="craft-btn isp-icon-btn" type="button" title="删除节拍" @click="script.removeBeat(project.id, beat.id)">×</button>
+                  <button class="hf-btn isp-icon-btn" type="button" title="上移" :disabled="idx === 0" @click="script.moveBeat(project.id, beat.id, -1)">↑</button>
+                  <button class="hf-btn isp-icon-btn" type="button" title="下移" :disabled="idx === project.beats.length - 1" @click="script.moveBeat(project.id, beat.id, 1)">↓</button>
+                  <button class="hf-btn isp-icon-btn isp-icon-btn--to-scene" type="button" title="转成一场戏" @click="script.addSceneFromBeat(project.id, beat.id)">场</button>
+                  <button class="hf-btn isp-icon-btn" type="button" title="删除节拍" @click="script.removeBeat(project.id, beat.id)">×</button>
                 </div>
               </div>
             </div>
@@ -112,7 +112,7 @@
           <!-- 分场 -->
           <div v-else-if="activeTab[project.id] === 'scenes'" class="isp-scenes">
             <div class="isp-inline-form">
-              <button class="craft-btn isp-btn-sm" type="button" @click="script.addScene(project.id)">+ 新增一场</button>
+              <button class="hf-btn hf-btn--sm isp-btn-sm" type="button" @click="script.addScene(project.id)">+ 新增一场</button>
               <span class="isp-hint">在节拍卡点「场」可由节拍直接生成场次草稿</span>
             </div>
             <div v-if="project.scenes.length === 0" class="isp-hint">还没有分场。</div>
@@ -123,9 +123,9 @@
                   <input class="isp-scene-title" :value="scene.title" type="text" maxlength="60" aria-label="场次标题"
                     @change="script.updateScene(project.id, scene.id, { title: ($event.target as HTMLInputElement).value })" />
                   <div class="isp-row-actions">
-                    <button class="craft-btn isp-icon-btn" type="button" title="上移" :disabled="idx === 0" @click="script.moveScene(project.id, scene.id, -1)">↑</button>
-                    <button class="craft-btn isp-icon-btn" type="button" title="下移" :disabled="idx === project.scenes.length - 1" @click="script.moveScene(project.id, scene.id, 1)">↓</button>
-                    <button class="craft-btn isp-icon-btn" type="button" title="删除场次" @click="script.removeScene(project.id, scene.id)">×</button>
+                    <button class="hf-btn isp-icon-btn" type="button" title="上移" :disabled="idx === 0" @click="script.moveScene(project.id, scene.id, -1)">↑</button>
+                    <button class="hf-btn isp-icon-btn" type="button" title="下移" :disabled="idx === project.scenes.length - 1" @click="script.moveScene(project.id, scene.id, 1)">↓</button>
+                    <button class="hf-btn isp-icon-btn" type="button" title="删除场次" @click="script.removeScene(project.id, scene.id)">×</button>
                   </div>
                 </header>
                 <div class="isp-scene-grid">
@@ -154,7 +154,7 @@
             <div class="isp-inline-form">
               <input v-model="inspTitle[project.id]" class="form-input" type="text" placeholder="速记一条新灵感标题" maxlength="30" />
               <input v-model="inspContent[project.id]" class="form-input isp-logline" type="text" placeholder="内容（可选）" />
-              <button class="craft-btn isp-btn-sm" type="button" :disabled="!inspTitle[project.id]?.trim()" @click="handleAddInspiration(project.id)">记灵感</button>
+              <button class="hf-btn hf-btn--sm isp-btn-sm" type="button" :disabled="!inspTitle[project.id]?.trim()" @click="handleAddInspiration(project.id)">记灵感</button>
             </div>
             <div v-if="pendingInspirations.length === 0" class="isp-hint">还没有待用灵感。记一条，或在「高级工坊」里也能看到它们。</div>
             <div v-else class="isp-insp-list">
@@ -164,7 +164,7 @@
                   <span v-if="insp.content" class="isp-insp-content">{{ insp.content }}</span>
                   <span class="isp-insp-source">{{ insp.source || '未标来源' }} · {{ formatDate(insp.createdAt) }}</span>
                 </div>
-                <button class="craft-btn isp-btn-sm" type="button" title="转成节拍卡" @click="handleInspToBeat(project.id, insp)">转节拍</button>
+                <button class="hf-btn hf-btn--sm isp-btn-sm" type="button" title="转成节拍卡" @click="handleInspToBeat(project.id, insp)">转节拍</button>
               </div>
             </div>
           </div>

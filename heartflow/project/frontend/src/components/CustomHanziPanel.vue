@@ -1,9 +1,9 @@
 <template>
   <section class="chp">
-    <div class="chp-head">
+    <div class="hf-panel-head chp-head">
       <div class="chp-title-wrap">
-        <span class="chp-title">✒️ 自定义字库</span>
-        <span class="chp-sub">把查过的、想留的字，收进自己的字库</span>
+        <span class="hf-panel-title chp-title">✒️ 自定义字库</span>
+        <span class="hf-panel-sub chp-sub">把查过的、想留的字，收进自己的字库</span>
       </div>
       <span class="chp-count">{{ customChars.length }} / {{ totalChars }} 字</span>
     </div>

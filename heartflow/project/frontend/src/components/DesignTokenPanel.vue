@@ -231,7 +231,7 @@ const {
           placeholder="新分组名称，如「夜间房间」"
           @keyup.enter="onCreateGroup"
         />
-        <button class="dt-btn dt-btn-primary" @click="onCreateGroup">新建分组</button>
+        <button class="hf-btn hf-btn--primary" @click="onCreateGroup">新建分组</button>
       </div>
 
       <ul v-if="store.groups.length" class="dt-group-list">
@@ -307,11 +307,11 @@ const {
         </span>
         <button
           v-if="scope !== 'global'"
-          class="dt-btn dt-btn-ghost"
+          class="hf-btn hf-btn--ghost"
           :disabled="!activeGroupId && !activeRoomId"
           @click="onClearAll"
         >清除全部</button>
-        <button v-else class="dt-btn dt-btn-ghost" @click="store.resetGlobal()">恢复推荐刻度</button>
+        <button v-else class="hf-btn hf-btn--ghost" @click="store.resetGlobal()">恢复推荐刻度</button>
       </div>
 
       <div v-if="scope !== 'global' && !(scope === 'group' ? activeGroupId : activeRoomId)" class="dt-empty">

@@ -1,8 +1,8 @@
 <template>
   <section class="da-panel" aria-label="决策分析">
-    <div class="da-panel-head">
-      <span class="da-panel-title">🧭 决策分析</span>
-      <span class="da-panel-sub">策略评估 · SWOT · 推荐排序</span>
+    <div class="hf-panel-head da-panel-head">
+      <span class="hf-panel-title da-panel-title">🧭 决策分析</span>
+      <span class="hf-panel-sub da-panel-sub">策略评估 · SWOT · 推荐排序</span>
     </div>
     <!-- 概览 -->
     <div class="da-block">
@@ -55,7 +55,7 @@
           >{{ n.title }}</button>
         </div>
       </div>
-      <button class="da-btn da-btn-primary" :disabled="!form.name.trim()" @click="doCreate">创建策略</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!form.name.trim()" @click="doCreate">创建策略</button>
     </div>
     <!-- 策略列表 -->
     <div v-if="strategies.length" class="da-block">
@@ -68,8 +68,8 @@
         </div>
         <p v-if="s.description" class="da-strategy-desc">{{ s.description }}</p>
         <div class="da-strategy-actions">
-          <button class="da-btn da-btn-sm" @click="toggleSwot(s.id)">SWOT</button>
-          <button class="da-btn da-btn-sm" @click="toggleSensitivity(s.id)">敏感度</button>
+          <button class="hf-btn hf-btn--sm" @click="toggleSwot(s.id)">SWOT</button>
+          <button class="hf-btn hf-btn--sm" @click="toggleSensitivity(s.id)">敏感度</button>
         </div>
         <div v-if="swotFor === s.id && swot" class="da-swot">
           <div class="da-swot-grid">
@@ -118,7 +118,7 @@
     <!-- 对比全部策略（并入 StrategyEvaluatorPanel 独有能力，排行+优势矩阵 INCR-397） -->
     <div v-if="strategies.length >= 2" class="da-block">
       <span class="da-block-label">对比推荐</span>
-      <button class="da-btn da-btn-primary da-compare-btn" @click="runCompare">📊 对比全部策略</button>
+      <button class="hf-btn hf-btn--primary da-compare-btn" @click="runCompare">📊 对比全部策略</button>
       <div v-if="comparison" class="da-compare">
         <div class="da-rank">
           <div v-for="(id, idx) in comparison.overallRanking" :key="id" class="da-rank-row">

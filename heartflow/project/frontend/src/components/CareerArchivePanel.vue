@@ -1,9 +1,9 @@
 <template>
   <section class="cap">
-    <div class="cap-head">
+    <div class="hf-panel-head cap-head">
       <div class="cap-title-wrap">
-        <span class="cap-title">🕸 业脉档案</span>
-        <span class="cap-sub">每一根关系的线，都是职业这棵树的根</span>
+        <span class="hf-panel-title cap-title">🕸 业脉档案</span>
+        <span class="hf-panel-sub cap-sub">每一根关系的线，都是职业这棵树的根</span>
       </div>
       <span class="cap-tag">{{ health.label }}</span>
     </div>

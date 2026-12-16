@@ -35,26 +35,26 @@
         :class="[{ 'ds-panel-full': full, 'ds-enter': deskEnter && !reducedMotion }, `ds-layout-${current.look?.layout ?? 'grid'}`]"
         :style="{ '--ds-accent': current.accent, ...(current.look?.wallpaper ? { backgroundImage: current.look.wallpaper } : {}) }">
         <span v-if="deskEnter && !reducedMotion" class="ds-halo" aria-hidden="true" />
-        <header class="ds-head">
+        <header class="hf-panel-head ds-head">
           <span class="ds-head-icon">{{ current.icon }}</span>
           <input v-model="name" class="ds-name" aria-label="空间名称"
             @change="commitName" @keydown.enter="commitName" />
           <span class="ds-count">{{ items.length }} 项</span>
           <button
             v-if="canPin"
-            class="ds-btn"
+            class="hf-btn"
             :title="pinned ? '移除本空间的桌面快捷方式' : '在 Windows 桌面创建本空间的快捷方式'"
             :aria-label="pinned ? '移除本空间的桌面快捷方式' : '创建本空间的桌面快捷方式'"
             @click="togglePin"
           >
             {{ pinned ? '★' : '☆' }}
           </button>
-          <button class="ds-btn" :title="full ? '退出全屏' : '全屏进入'"
+          <button class="hf-btn" :title="full ? '退出全屏' : '全屏进入'"
             :aria-label="full ? '退出全屏' : '全屏进入'" @click="full = !full">
             {{ full ? '⤡' : '⛶' }}
           </button>
-          <button class="ds-btn ds-btn-danger" title="删除空间" aria-label="删除空间" @click="askDelete">🗑</button>
-          <button class="ds-btn" title="关闭" aria-label="关闭空间" @click="close">✕</button>
+          <button class="hf-btn hf-btn--danger" title="删除空间" aria-label="删除空间" @click="askDelete">🗑</button>
+          <button class="hf-btn" title="关闭" aria-label="关闭空间" @click="close">✕</button>
         </header>
 
         <!-- 删除二次确认：删除是不可逆操作，且会连带移除桌面快捷方式 -->
@@ -168,7 +168,7 @@
         <div v-if="configItem" class="ds-config">
           <div class="ds-config-head">
             <strong>配置「{{ configItem.name }}」</strong>
-            <button class="ds-btn" title="关闭" @click="configItem = null">✕</button>
+            <button class="hf-btn" title="关闭" @click="configItem = null">✕</button>
           </div>
           <div class="ds-config-row">
             <span class="ds-style-label">置顶</span>

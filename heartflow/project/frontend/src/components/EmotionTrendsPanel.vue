@@ -1,7 +1,7 @@
 <template>
   <section class="etp" data-enter>
-    <div class="etp-head">
-      <span class="etp-title">📈 情绪趋势</span>
+    <div class="hf-panel-head etp-head">
+      <span class="hf-panel-title etp-title">📈 情绪趋势</span>
       <span v-if="summary" class="etp-trend" :class="`etp-trend--${summary.overallTrend}`">
         {{ trendLabel(summary.overallTrend) }}
       </span>

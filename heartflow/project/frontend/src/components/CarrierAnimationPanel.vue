@@ -1,15 +1,15 @@
 <template>
   <section class="cva">
     <!-- 标题 -->
-    <header class="cva-header">
-      <h3 class="cva-title">
+    <header class="hf-panel-head cva-header">
+      <h3 class="hf-panel-title cva-title">
         <svg class="cva-title-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="12" cy="12" r="7" />
           <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
         </svg>
         载体动画与材质混合
       </h3>
-      <p class="cva-sub">{{ morphCount }} 种形态 · {{ materialCount }} 种材质 · {{ glowCount }} 种光效 · {{ presetCount }} 套预设</p>
+      <p class="hf-panel-sub cva-sub">{{ morphCount }} 种形态 · {{ materialCount }} 种材质 · {{ glowCount }} 种光效 · {{ presetCount }} 套预设</p>
     </header>
 
     <!-- ============ 实时预览 ============ -->

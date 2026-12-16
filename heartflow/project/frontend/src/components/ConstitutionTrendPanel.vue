@@ -1,8 +1,8 @@
 <template>
   <section class="ctp" aria-label="体质趋势">
-    <div class="ctp-head">
-      <span class="ctp-title">🧬 体质趋势</span>
-      <span class="ctp-sub">体质稳定性 · 趋势方向 · 养生评分 · 转变记录</span>
+    <div class="hf-panel-head ctp-head">
+      <span class="hf-panel-title ctp-title">🧬 体质趋势</span>
+      <span class="hf-panel-sub ctp-sub">体质稳定性 · 趋势方向 · 养生评分 · 转变记录</span>
     </div>
 
     <!-- 体质稳定性 -->

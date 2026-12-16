@@ -1,8 +1,8 @@
 <template>
   <section class="ba-panel" aria-label="预算预警">
-    <header class="ba-head">
-      <span class="ba-title">🎯 预算预警</span>
-      <span class="ba-sub">按类别看本月预算达成</span>
+    <header class="hf-panel-head ba-head">
+      <span class="hf-panel-title ba-title">🎯 预算预警</span>
+      <span class="hf-panel-sub ba-sub">按类别看本月预算达成</span>
       <label class="ba-mode">
         <select v-model="mode">
           <option value="expense">仅支出</option>
@@ -22,7 +22,7 @@
         <span class="ba-name">{{ p.label }}</span>
         <span class="ba-bar"><i class="ba-fill" :class="p.status" :style="{ width: pct(p) + '%' }"></i></span>
         <span class="ba-val">¥{{ fmt(p.spent) }}/¥{{ fmt(p.limit) }}</span>
-        <span class="ba-status" :class="p.status">{{ statusLabel(p.status) }}</span>
+        <span class="hf-panel-status ba-status" :class="p.status">{{ statusLabel(p.status) }}</span>
       </div>
     </div>
     <p v-else class="ba-empty">本月还没有预算 —— 在下方为支出类别设置一个预算吧。</p>
@@ -32,7 +32,7 @@
         <option v-for="c in categories" :key="c.value" :value="c.value">{{ c.icon }} {{ c.label }}</option>
       </select>
       <input v-model.number="form.limit" type="number" min="0" class="ba-limit" placeholder="月度预算金额" />
-      <button class="ba-btn" :disabled="!(form.limit > 0)">{{ hasBudget(form.category) ? '更新预算' : '设置预算' }}</button>
+      <button class="hf-btn" :disabled="!(form.limit > 0)">{{ hasBudget(form.category) ? '更新预算' : '设置预算' }}</button>
     </form>
   </section>
 </template>

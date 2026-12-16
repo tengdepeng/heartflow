@@ -40,7 +40,7 @@
           <input class="guard-input" v-model="currentRoute" placeholder="如：/home-space" />
         </label>
       </div>
-      <button class="guard-btn" @click="startSession" :disabled="!enabled">
+      <button class="hf-btn" @click="startSession" :disabled="!enabled">
         {{ activeSession ? '接续进行中…' : '生成接续令牌' }}
       </button>
 
@@ -73,7 +73,7 @@
           placeholder="输入源端令牌"
           :disabled="!enabled"
         />
-        <button class="guard-btn" @click="pair" :disabled="!enabled || !inputToken.trim()">
+        <button class="hf-btn" @click="pair" :disabled="!enabled || !inputToken.trim()">
           配对
         </button>
       </div>
@@ -88,10 +88,10 @@
         在另一台设备导入即完成接续（本地私有，符合宪法第1条）。导入将覆盖本机当前数据。
       </p>
       <div class="cd-room-row">
-        <button class="guard-btn" type="button" @click="exportLocal" :disabled="!enabled">
+        <button class="hf-btn" type="button" @click="exportLocal" :disabled="!enabled">
           导出快照文件
         </button>
-        <label class="guard-btn guard-btn--file" :class="{ 'is-disabled': !enabled }">
+        <label class="hf-btn" :class="{ 'is-disabled': !enabled }">
           导入快照文件
           <input
             type="file"
@@ -132,7 +132,7 @@
           />
         </label>
         <button
-          class="guard-btn"
+          class="hf-btn"
           type="button"
           :disabled="!lanEnabled || !isLanBindReady() || lanServing"
           @click="startLanReceive"
@@ -151,7 +151,7 @@
           />
         </label>
         <button
-          class="guard-btn"
+          class="hf-btn"
           type="button"
           :disabled="!lanEnabled || !isLanPeerReady()"
           @click="exportLan"
@@ -161,7 +161,7 @@
       </div>
       <div class="cd-room-row">
         <button
-          class="guard-btn"
+          class="hf-btn"
           type="button"
           :disabled="!lanEnabled || !lanServing"
           @click="importLan"
@@ -192,7 +192,7 @@
       <p class="setting-hint lqs-addr-note">即本机在局域网中的 IP，与上方「局域网接续」共用同一地址</p>
       <div class="cd-room-row">
         <button
-          class="guard-btn"
+          class="hf-btn"
           type="button"
           :disabled="!isLanSourceReady()"
           @click="generateLanQr"
@@ -200,7 +200,7 @@
           {{ lanQrData ? '重新生成二维码' : '生成接续二维码' }}
         </button>
         <button
-          class="guard-btn"
+          class="hf-btn"
           type="button"
           :disabled="!lanQrData"
           @click="showScanner = true"
@@ -248,7 +248,7 @@
           <!-- 目标端：会话已完成且有数据，可恢复 -->
           <button
             v-if="s.status === 'completed' && s.payload"
-            class="guard-btn cd-recover-btn"
+            class="hf-btn cd-recover-btn"
             @click="recover(s.sessionId)"
           >
             恢复数据

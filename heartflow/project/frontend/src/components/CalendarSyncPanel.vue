@@ -1,8 +1,8 @@
 <template>
   <section class="cs-panel" aria-label="多日历同步">
-    <div class="cs-head">
-      <span class="cs-title">📡 日历同步</span>
-      <span class="cs-sub">本地优先 · 外部写入需桌面后端</span>
+    <div class="hf-panel-head cs-head">
+      <span class="hf-panel-title cs-title">📡 日历同步</span>
+      <span class="hf-panel-sub cs-sub">本地优先 · 外部写入需桌面后端</span>
     </div>
 
     <div class="cs-block">
@@ -20,15 +20,15 @@
           <span v-if="s.lastError" class="cs-error">{{ s.lastError }}</span>
         </div>
         <div class="cs-actions">
-          <button type="button" class="cs-btn" @click="toggleSource(s)">
+          <button type="button" class="hf-btn" @click="toggleSource(s)">
             {{ s.enabled ? '暂停' : '启用' }}
           </button>
-          <button type="button" class="cs-btn" :disabled="syncing" @click="syncOne(s.id)">立即同步</button>
-          <button type="button" class="cs-btn cs-btn-danger" @click="removeSource(s.id)">删除</button>
+          <button type="button" class="hf-btn" :disabled="syncing" @click="syncOne(s.id)">立即同步</button>
+          <button type="button" class="hf-btn hf-btn--danger" @click="removeSource(s.id)">删除</button>
         </div>
       </div>
       <div v-if="sources.length > 0" class="cs-actions">
-        <button type="button" class="cs-btn cs-btn-primary" :disabled="syncing" @click="syncAll">同步全部启用源</button>
+        <button type="button" class="hf-btn hf-btn--primary" :disabled="syncing" @click="syncAll">同步全部启用源</button>
       </div>
     </div>
 
@@ -47,7 +47,7 @@
           placeholder="https://…"
           aria-label="日历 URL"
         />
-        <button type="button" class="cs-btn cs-btn-primary" :disabled="!newName.trim()" @click="addNewSource">添加</button>
+        <button type="button" class="hf-btn hf-btn--primary" :disabled="!newName.trim()" @click="addNewSource">添加</button>
       </div>
       <p class="cs-hint">
         CalDAV / OAuth 凭据不在浏览器侧明文保存；桌面安全存储就绪后再补。ical 源只读。
@@ -64,9 +64,9 @@
         <input v-model="eventStart" class="cs-input" type="datetime-local" aria-label="开始时间" />
         <span class="cs-sep">→</span>
         <input v-model="eventEnd" class="cs-input" type="datetime-local" aria-label="结束时间" />
-        <button type="button" class="cs-btn cs-btn-primary" :disabled="!canWrite" @click="writeEvent">写入</button>
+        <button type="button" class="hf-btn hf-btn--primary" :disabled="!canWrite" @click="writeEvent">写入</button>
       </div>
-      <p v-if="writeStatus" class="cs-status" role="status">{{ writeStatus }}</p>
+      <p v-if="writeStatus" class="hf-panel-status cs-status" role="status">{{ writeStatus }}</p>
     </div>
 
     <div class="cs-block">

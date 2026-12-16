@@ -1,23 +1,23 @@
 <template>
   <section class="cl-panel" aria-label="网页剪藏">
-    <div class="cl-panel-head">
-      <span class="cl-panel-title">✂️ 网页剪藏</span>
-      <span class="cl-panel-sub">粘贴 URL · 抓取元信息 · 存入书签</span>
+    <div class="hf-panel-head cl-panel-head">
+      <span class="hf-panel-title cl-panel-title">✂️ 网页剪藏</span>
+      <span class="hf-panel-sub cl-panel-sub">粘贴 URL · 抓取元信息 · 存入书签</span>
     </div>
 
     <!-- 抓取 -->
     <div class="cl-block">
       <div class="cl-row">
         <input v-model="urlInput" class="cl-input" placeholder="https://example.com/article" @keydown.enter="doFetch" />
-        <button class="cl-btn cl-btn-primary" @click="doFetch" :disabled="fetching || !urlInput.trim()">
+        <button class="hf-btn hf-btn--primary" @click="doFetch" :disabled="fetching || !urlInput.trim()">
           {{ fetching ? '抓取中…' : '抓取元信息' }}
         </button>
       </div>
       <div v-if="pendingOrigin" class="cl-confirm" role="alert">
         <span class="cl-confirm-text">将向非本机地址 <strong>{{ pendingOrigin }}</strong> 发起请求，确认抓取该网页元信息？</span>
         <div class="cl-row cl-confirm-actions">
-          <button class="cl-btn cl-btn-primary" @click="confirmFetch">确认抓取</button>
-          <button class="cl-btn" @click="cancelFetch">取消</button>
+          <button class="hf-btn hf-btn--primary" @click="confirmFetch">确认抓取</button>
+          <button class="hf-btn" @click="cancelFetch">取消</button>
         </div>
       </div>
       <p v-if="fetchMsg" class="cl-msg">{{ fetchMsg }}</p>
@@ -32,13 +32,13 @@
           <span class="cl-preview-title">{{ clip.title || '（无标题）' }}</span>
           <span class="cl-preview-url">{{ normalizedUrl }}</span>
         </div>
-        <span class="cl-badge">{{ typeLabel(clip.contentType) }}</span>
+        <span class="hf-panel-status cl-badge">{{ typeLabel(clip.contentType) }}</span>
       </div>
       <p v-if="clip.description" class="cl-desc">{{ clip.description }}</p>
       <p v-if="clip.excerpt" class="cl-excerpt">{{ clip.excerpt }}</p>
       <div class="cl-row cl-actions">
         <span class="cl-hint">{{ clip.readingTime ? `约 ${clip.readingTime} 分钟阅读` : '未知阅读时长' }}</span>
-        <button class="cl-btn" @click="saveClip" :disabled="!normalizedUrl">存入书签架</button>
+        <button class="hf-btn" @click="saveClip" :disabled="!normalizedUrl">存入书签架</button>
       </div>
     </div>
 

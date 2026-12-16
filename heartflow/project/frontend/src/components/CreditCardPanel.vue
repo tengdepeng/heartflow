@@ -1,8 +1,8 @@
 <template>
   <section class="ccd-panel" aria-label="信用卡负债">
-    <header class="ccd-head">
-      <span class="ccd-title">💳 信用卡 / 负债</span>
-      <span class="ccd-sub">额度 · 已用/可用 · 还款计划 · 到期提醒</span>
+    <header class="hf-panel-head ccd-head">
+      <span class="hf-panel-title ccd-title">💳 信用卡 / 负债</span>
+      <span class="hf-panel-sub ccd-sub">额度 · 已用/可用 · 还款计划 · 到期提醒</span>
     </header>
 
     <!-- 负债口径汇总 -->
@@ -56,8 +56,8 @@
           <span v-if="c.note" class="ccd-note">{{ c.note }}</span>
         </div>
         <div class="ccd-row-ops">
-          <button v-if="!cleared(c)" class="ccd-btn ccd-btn--ghost" @click="toggleRepay(c.id)">💰 还款</button>
-          <button class="ccd-btn ccd-btn--ghost ccd-btn--plan" @click="togglePlan(c.id)">📅 计划</button>
+          <button v-if="!cleared(c)" class="hf-btn hf-btn--ghost" @click="toggleRepay(c.id)">💰 还款</button>
+          <button class="hf-btn hf-btn--ghost" @click="togglePlan(c.id)">📅 计划</button>
           <button class="ccd-del" :title="'删除' + c.name" @click="emit('remove', c.id)">✕</button>
         </div>
 
@@ -66,14 +66,14 @@
           <input v-model.number="repayAmount" type="number" min="0" step="0.01" placeholder="金额" class="ccd-input ccd-input--num" />
           <input v-model="repayDate" type="date" class="ccd-input ccd-input--date" :title="'还款日期（留空今天）'" />
           <input v-model="repayNote" class="ccd-input" placeholder="备注(可空)" />
-          <button class="ccd-btn ccd-btn--primary" :disabled="!(repayAmount > 0)" @click="doRepay(c.id)">✓ 记一笔</button>
+          <button class="hf-btn hf-btn--primary" :disabled="!(repayAmount > 0)" @click="doRepay(c.id)">✓ 记一笔</button>
         </div>
 
         <!-- 还款计划内联表单 -->
         <div v-if="planFor === c.id" class="ccd-plan-form">
           <span class="ccd-plan-label">月还款¥</span>
           <input v-model.number="planMonthsInput" type="number" min="0" class="ccd-input ccd-input--num" :placeholder="'留空按 ' + payoffPlan(c).monthly + '/月'" />
-          <button class="ccd-btn ccd-btn--primary" @click="savePlan(c.id)">保存</button>
+          <button class="hf-btn hf-btn--primary" @click="savePlan(c.id)">保存</button>
         </div>
       </div>
       <EmptyState v-if="!visible.length" icon="💳" :title="`暂无${kind === 'credit' ? '信用卡' : '负债'}账户`" hint="在下方表单新建你的第一个账户。" />
@@ -96,7 +96,7 @@
         <input v-model="form.note" class="ccd-input" placeholder="备注（可空）" />
       </div>
       <div class="ccd-form-actions">
-        <button class="ccd-btn ccd-btn--primary" :disabled="!formValid">➕ 记一笔</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!formValid">➕ 记一笔</button>
       </div>
     </form>
   </section>

@@ -2,12 +2,12 @@
   <div class="calendar-view">
     <!-- 月份导航 -->
     <div class="calendar-header">
-      <button class="nav-btn" @click="prevMonth" title="上个月">◀</button>
+      <button class="hf-btn" @click="prevMonth" title="上个月">◀</button>
       <div class="month-title" @click="goToday">
         {{ year }}年{{ month + 1 }}月
         <span v-if="isCurrentMonth && prefs.showTodayBadge" class="today-badge">今天</span>
       </div>
-      <button class="nav-btn" @click="nextMonth" title="下个月">▶</button>
+      <button class="hf-btn" @click="nextMonth" title="下个月">▶</button>
       <button
         class="prefs-toggle-btn"
         :class="{ 'is-active': showPrefs }"
@@ -89,7 +89,7 @@
             📋 {{ formatDateFull(selectedDate) }}
             <span class="day-total">共 {{ formatDuration(selectedDayTotal) }}</span>
           </span>
-          <button class="close-btn" @click="selectedDate = null">✕</button>
+          <button class="hf-btn" @click="selectedDate = null">✕</button>
         </div>
         <div class="day-record-list">
           <div

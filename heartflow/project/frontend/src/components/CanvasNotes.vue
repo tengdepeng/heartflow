@@ -13,21 +13,21 @@
       @dblclick="openEditor(note)"
     >
       <!-- 头部 -->
-      <div class="cn-header" @mousedown.prevent="startDrag($event, note)">
-        <span class="cn-title">{{ note.title || '无标题' }}</span>
+      <div class="hf-panel-head cn-header" @mousedown.prevent="startDrag($event, note)">
+        <span class="hf-panel-title cn-title">{{ note.title || '无标题' }}</span>
         <div class="cn-actions">
           <button
-            class="cn-btn"
+            class="hf-btn"
             :class="{ pinned: note.pinned }"
             :title="note.pinned ? '取消置顶' : '置顶'"
             @click.stop="togglePin(note.id)"
           >📌</button>
           <button
-            class="cn-btn"
+            class="hf-btn"
             :title="note.displayMode === 'minimized' ? '展开' : '最小化'"
             @click.stop="toggleMinimize(note)"
           >{{ note.displayMode === 'minimized' ? '🔽' : '🔼' }}</button>
-          <button class="cn-btn cn-btn-close" title="关闭" @click.stop="closeNote(note.id)">✕</button>
+          <button class="hf-btn" title="关闭" @click.stop="closeNote(note.id)">✕</button>
         </div>
       </div>
 

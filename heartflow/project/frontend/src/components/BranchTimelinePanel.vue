@@ -1,8 +1,8 @@
 <template>
   <section class="btl" aria-label="分支时间线">
-    <div class="btl-head">
-      <span class="btl-title">🕸️ 分支时间线</span>
-      <span class="btl-sub">演化时间轴 · 分支对比 · 合并建议 · 演变图谱</span>
+    <div class="hf-panel-head btl-head">
+      <span class="hf-panel-title btl-title">🕸️ 分支时间线</span>
+      <span class="hf-panel-sub btl-sub">演化时间轴 · 分支对比 · 合并建议 · 演变图谱</span>
     </div>
 
     <!-- 统计总览 -->
@@ -54,7 +54,7 @@
           <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
         </select>
         <button
-          class="btl-btn btl-btn--primary btl-compare-btn"
+          class="hf-btn hf-btn--primary btl-compare-btn"
           :disabled="!compareAId || !compareBId || compareAId === compareBId"
           @click="runCompare"
         >⚖️ 对比</button>

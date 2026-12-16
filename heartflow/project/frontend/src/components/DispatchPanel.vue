@@ -1,12 +1,12 @@
 <template>
   <section class="dsp-panel" aria-label="幕僚调度">
     <!-- 面板头 -->
-    <div class="dsp-head">
+    <div class="hf-panel-head dsp-head">
       <div class="dsp-head-left">
-        <span class="dsp-title">🎯 幕僚调度</span>
-        <span class="dsp-sub">{{ records.length }} 次调令</span>
+        <span class="hf-panel-title dsp-title">🎯 幕僚调度</span>
+        <span class="hf-panel-sub dsp-sub">{{ records.length }} 次调令</span>
       </div>
-      <span class="dsp-badge">单一 · 并行 · 串行</span>
+      <span class="hf-panel-status dsp-badge">单一 · 并行 · 串行</span>
     </div>
 
     <!-- 下达调令 -->
@@ -21,7 +21,7 @@
           class="dsp-input"
           @keyup.enter="handleIssue"
         />
-        <button class="dsp-btn dsp-btn--primary" :disabled="!canIssue" @click="handleIssue">
+        <button class="hf-btn hf-btn--primary" :disabled="!canIssue" @click="handleIssue">
           下达
         </button>
       </div>
@@ -71,12 +71,12 @@
             </div>
           </div>
           <div class="dsp-card-actions">
-            <button v-if="r.status === 'queued'" class="dsp-btn dsp-btn--small" @click="handleBegin(r.id)">
+            <button v-if="r.status === 'queued'" class="hf-btn hf-btn--sm" @click="handleBegin(r.id)">
               开始执行
             </button>
             <button
               v-if="r.status === 'running' || r.status === 'collecting'"
-              class="dsp-btn dsp-btn--small"
+              class="hf-btn hf-btn--sm"
               @click="handleHalt(r.id)"
             >
               中止

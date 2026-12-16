@@ -2,9 +2,9 @@
   <section class="cstp-panel" aria-label="澄明统计">
     <!-- 空态（无冥想也无释怀） -->
     <template v-if="!hasData">
-      <div class="cstp-head">
-        <span class="cstp-title">✨ 澄明统计</span>
-        <span class="cstp-badge cstp-badge-neutral">数据未显影</span>
+      <div class="hf-panel-head cstp-head">
+        <span class="hf-panel-title cstp-title">✨ 澄明统计</span>
+        <span class="hf-panel-status cstp-badge cstp-badge-neutral">数据未显影</span>
       </div>
       <p class="cstp-empty">
         还没有可供统计的澄明记录。随着冥想与释怀的沉淀，澄明趋势、光照强度与最佳冥想时段便会在此显影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="cstp-head">
-        <span class="cstp-title">✨ 澄明统计</span>
-        <span class="cstp-badge" :class="clarityBadge.cls">{{ clarityBadge.text }}</span>
+      <div class="hf-panel-head cstp-head">
+        <span class="hf-panel-title cstp-title">✨ 澄明统计</span>
+        <span class="hf-panel-status cstp-badge" :class="clarityBadge.cls">{{ clarityBadge.text }}</span>
       </div>
 
       <!-- 澄明状态 -->

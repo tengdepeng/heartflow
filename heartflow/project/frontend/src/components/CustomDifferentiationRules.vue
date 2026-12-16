@@ -9,7 +9,7 @@
       <p class="fdr-note">默认关闭。规则只输出「证据 → 倾向」，不诊断、不处方；条件全部命中才会提示。</p>
 
       <div class="fdr-toolbar">
-        <button type="button" class="fdr-btn" data-test="fdr-toggle" @click="toggleAll">
+        <button type="button" class="hf-btn" data-test="fdr-toggle" @click="toggleAll">
           {{ store.enabled ? '关闭自定义规则' : '开启自定义规则' }}
         </button>
         <span class="fdr-count">{{ store.rules.length }} 条规则</span>
@@ -51,7 +51,7 @@
           <span class="fdr-conditions">
             {{ rule.conditions.map(c => `${fieldLabel(c.field)} ${c.operator === 'contains' ? '含' : '等于'} ${c.value}`).join(' 且 ') }}
           </span>
-          <button type="button" class="fdr-btn fdr-remove" :data-test="`fdr-remove-${rule.id}`" @click="remove(rule.id)">删除</button>
+          <button type="button" class="hf-btn fdr-remove" :data-test="`fdr-remove-${rule.id}`" @click="remove(rule.id)">删除</button>
         </li>
       </ul>
       <p v-else class="fdr-empty">还没有自定义规则。</p>
@@ -81,7 +81,7 @@
             <option :value="3">高</option>
           </select>
         </label>
-        <button type="button" class="fdr-btn fdr-primary" data-test="fdr-add" @click="add">添加规则</button>
+        <button type="button" class="hf-btn fdr-primary" data-test="fdr-add" @click="add">添加规则</button>
       </div>
       <p v-if="hint" class="fdr-hint" data-test="fdr-hint">{{ hint }}</p>
     </div>

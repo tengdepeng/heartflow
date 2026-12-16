@@ -1,8 +1,8 @@
 <template>
   <section class="cv-panel" aria-label="古籍竖排">
-    <div class="cv-panel-head">
-      <span class="cv-panel-title">📜 古籍竖排</span>
-      <span class="cv-panel-sub">自右向左 · 注疏分层 · 句读切换</span>
+    <div class="hf-panel-head cv-panel-head">
+      <span class="hf-panel-title cv-panel-title">📜 古籍竖排</span>
+      <span class="hf-panel-sub cv-panel-sub">自右向左 · 注疏分层 · 句读切换</span>
     </div>
 
     <!-- 书库 -->
@@ -27,12 +27,12 @@
     <div class="cv-block">
       <span class="cv-block-label">录入古籍</span>
       <div class="cv-add-row">
-        <input v-model="form.title" class="cv-input cv-title" placeholder="书名（如：山海经·卷三）" />
+        <input v-model="form.title" class="hf-panel-title cv-input cv-title" placeholder="书名（如：山海经·卷三）" />
         <input v-model="form.author" class="cv-input" placeholder="作者" />
         <input v-model="form.dynasty" class="cv-input cv-dynasty" placeholder="朝代" />
       </div>
       <textarea v-model="form.originalText" class="cv-textarea" placeholder="原文（含句读，每段一行）" rows="4"></textarea>
-      <button class="cv-btn cv-btn-primary" :disabled="!form.title.trim() || !form.originalText.trim()" @click="addBook">录入</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!form.title.trim() || !form.originalText.trim()" @click="addBook">录入</button>
     </div>
 
     <!-- 阅读区 -->
@@ -89,7 +89,7 @@
           <input v-model="ann.annotator" class="cv-input" placeholder="注者" />
           <input v-model="ann.dynasty" class="cv-input cv-dynasty" placeholder="朝代" />
           <input v-model="ann.content" class="cv-input cv-ann-content-input" placeholder="注释正文" />
-          <button class="cv-btn" :disabled="!ann.content.trim()" @click="addAnnotation">加注</button>
+          <button class="hf-btn" :disabled="!ann.content.trim()" @click="addAnnotation">加注</button>
         </div>
       </div>
     </div>

@@ -1,15 +1,15 @@
 <template>
   <section class="cgb">
     <!-- 标题 -->
-    <header class="cgb-header">
-      <h3 class="cgb-title">
+    <header class="hf-panel-head cgb-header">
+      <h3 class="hf-panel-title cgb-title">
         <svg class="cgb-title-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 2a5 5 0 0 1 5 5c0 1.4-.6 2.7-1.5 3.6L12 14l-3.5-3.4A5 5 0 0 1 12 2z" />
           <path d="M12 12l6 6M12 14l4 4M12 16l-5 3" />
         </svg>
         基因育种工坊
       </h3>
-      <p class="cgb-sub">{{ breedingCount }} 株 · 最高第 {{ maxGeneration }} 代 · 基因可杂交繁衍变异</p>
+      <p class="hf-panel-sub cgb-sub">{{ breedingCount }} 株 · 最高第 {{ maxGeneration }} 代 · 基因可杂交繁衍变异</p>
     </header>
 
     <!-- 操作行 -->

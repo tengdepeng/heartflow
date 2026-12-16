@@ -1,9 +1,9 @@
 <template>
   <section class="chp" data-test="cognition-health-panel" aria-label="冥想健康驾驶舱">
-    <header class="chp-head">
+    <header class="hf-panel-head chp-head">
       <div class="chp-head-text">
-        <h3 class="chp-title">🧘 冥想健康驾驶舱</h3>
-        <p class="chp-sub">健康度 · 连续追踪 · 洞察 · 情绪关联 — 一页尽览修行之骨</p>
+        <h3 class="hf-panel-title chp-title">🧘 冥想健康驾驶舱</h3>
+        <p class="hf-panel-sub chp-sub">健康度 · 连续追踪 · 洞察 · 情绪关联 — 一页尽览修行之骨</p>
       </div>
       <span class="chp-level" :class="`chp-level--${levelKey}`" data-test="chp-level">
         {{ health.level.label }}

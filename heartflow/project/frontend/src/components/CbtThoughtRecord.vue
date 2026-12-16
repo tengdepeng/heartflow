@@ -132,10 +132,10 @@ const isLast = computed(() => step.value === STEPS.length - 1)
 
 <template>
   <section class="cbt" aria-label="情绪拆解">
-    <header class="cbt-head">
+    <header class="hf-panel-head cbt-head">
       <div>
-        <h3 class="cbt-title">🪞 情绪拆解</h3>
-        <p class="cbt-sub">事件 → 自动想法 → 情绪 → 证据 → 平衡想法，一层一层看清楚。</p>
+        <h3 class="hf-panel-title cbt-title">🪞 情绪拆解</h3>
+        <p class="hf-panel-sub cbt-sub">事件 → 自动想法 → 情绪 → 证据 → 平衡想法，一层一层看清楚。</p>
       </div>
       <div class="cbt-switch" role="tablist" aria-label="视图切换">
         <button role="tab" :aria-selected="view === 'wizard'" :class="{ active: view === 'wizard' }" @click="view = 'wizard'">新的拆解</button>
@@ -152,7 +152,7 @@ const isLast = computed(() => step.value === STEPS.length - 1)
           <span v-if="diff.gentleFacts.length === 0" class="cbt-diff-fact">数值未变化</span>
         </div>
         <p class="cbt-done-note">系统不判断你的想法对不对——这一步由你自己完成。</p>
-        <button class="cbt-btn cbt-btn-primary" @click="newId">再拆一件</button>
+        <button class="hf-btn hf-btn--primary" @click="newId">再拆一件</button>
       </div>
 
       <div v-else class="cbt-wizard">
@@ -219,9 +219,9 @@ const isLast = computed(() => step.value === STEPS.length - 1)
         </div>
 
         <div class="cbt-nav">
-          <button class="cbt-btn" :disabled="step === 0" @click="prev">上一步</button>
-          <button v-if="!isLast" class="cbt-btn cbt-btn-primary" :disabled="!canNext()" @click="next">下一步</button>
-          <button v-else class="cbt-btn cbt-btn-primary" :disabled="!canNext()" @click="commit">记下这次拆解</button>
+          <button class="hf-btn" :disabled="step === 0" @click="prev">上一步</button>
+          <button v-if="!isLast" class="hf-btn hf-btn--primary" :disabled="!canNext()" @click="next">下一步</button>
+          <button v-else class="hf-btn hf-btn--primary" :disabled="!canNext()" @click="commit">记下这次拆解</button>
         </div>
       </div>
     </template>

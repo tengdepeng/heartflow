@@ -1,8 +1,8 @@
 <template>
   <section class="brp" aria-label="分支回放">
-    <div class="brp-head">
-      <span class="brp-title">🎬 分支回放</span>
-      <span class="brp-sub">演化回放 · 决策点标记 · 速度控制</span>
+    <div class="hf-panel-head brp-head">
+      <span class="hf-panel-title brp-title">🎬 分支回放</span>
+      <span class="hf-panel-sub brp-sub">演化回放 · 决策点标记 · 速度控制</span>
     </div>
 
     <!-- 统计总览 -->
@@ -29,7 +29,7 @@
           </div>
         </div>
         <button
-          class="brp-btn brp-btn--primary brp-create-btn"
+          class="hf-btn hf-btn--primary brp-create-btn"
           :disabled="!createForm.name.trim() || branches.length === 0"
           @click="createReplay"
         >🎬 创建回放</button>
@@ -99,23 +99,23 @@
       <div class="brp-controls">
         <button
           v-if="currentReplay.state === 'playing'"
-          class="brp-btn brp-play"
+          class="hf-btn brp-play"
           @click="api.pauseReplay()"
         >⏸ 暂停</button>
         <button
           v-else-if="currentReplay.state === 'paused'"
-          class="brp-btn brp-btn--primary brp-play"
+          class="hf-btn hf-btn--primary brp-play"
           @click="api.resumeReplay()"
         >▶ 继续</button>
         <button
           v-else
-          class="brp-btn brp-btn--primary brp-play"
+          class="hf-btn hf-btn--primary brp-play"
           :disabled="currentReplay.totalEvents === 0"
           @click="api.startReplay(currentReplay.id)"
         >▶ 开始</button>
         <button
           v-if="currentReplay.state === 'playing' || currentReplay.state === 'paused'"
-          class="brp-btn brp-stop"
+          class="hf-btn brp-stop"
           @click="api.stopReplay()"
         >⏹ 停止</button>
         <label class="brp-speed">
@@ -128,10 +128,10 @@
 
       <!-- 事件导航 -->
       <div class="brp-nav">
-        <button class="brp-btn brp-btn--sm brp-nav-start" @click="api.jumpToStart()">⏮ 开头</button>
-        <button class="brp-btn brp-btn--sm brp-nav-prev" @click="api.previousEvent()">◀ 上一步</button>
-        <button class="brp-btn brp-btn--sm brp-nav-next" @click="api.nextEvent()">下一步 ▶</button>
-        <button class="brp-btn brp-btn--sm brp-nav-end" @click="api.jumpToEnd()">结尾 ⏭</button>
+        <button class="hf-btn hf-btn--sm brp-nav-start" @click="api.jumpToStart()">⏮ 开头</button>
+        <button class="hf-btn hf-btn--sm brp-nav-prev" @click="api.previousEvent()">◀ 上一步</button>
+        <button class="hf-btn hf-btn--sm brp-nav-next" @click="api.nextEvent()">下一步 ▶</button>
+        <button class="hf-btn hf-btn--sm brp-nav-end" @click="api.jumpToEnd()">结尾 ⏭</button>
       </div>
 
       <!-- 事件时间线 -->
@@ -188,7 +188,7 @@
             placeholder="标记名称，如：关键抉择"
             @keydown.enter.prevent="addMarker"
           />
-          <button class="brp-btn brp-btn--sm brp-marker-add-btn" :disabled="!markerLabel.trim()" @click="addMarker">📌 标记此处</button>
+          <button class="hf-btn hf-btn--sm brp-marker-add-btn" :disabled="!markerLabel.trim()" @click="addMarker">📌 标记此处</button>
         </div>
         <div v-if="markers.length" class="brp-marker-list">
           <div v-for="m in markers" :key="m.id" class="brp-marker" :style="{ borderColor: m.color + '55' }">

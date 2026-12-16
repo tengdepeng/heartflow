@@ -1,9 +1,9 @@
 <template>
   <section class="caparch">
-    <div class="caparch-head">
+    <div class="hf-panel-head caparch-head">
       <div class="caparch-title-wrap">
-        <span class="caparch-title">⏳ 胶囊档案</span>
-        <span class="caparch-sub">一封封封存与开启，拢成一册安放</span>
+        <span class="hf-panel-title caparch-title">⏳ 胶囊档案</span>
+        <span class="hf-panel-sub caparch-sub">一封封封存与开启，拢成一册安放</span>
       </div>
       <span class="caparch-tag">{{ health.label }}</span>
     </div>

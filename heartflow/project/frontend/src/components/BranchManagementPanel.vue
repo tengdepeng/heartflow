@@ -1,8 +1,8 @@
 <template>
   <section class="bmp" aria-label="时间分支管理">
-    <div class="bmp-head">
-      <span class="bmp-title">🌿 时间分支</span>
-      <span class="bmp-sub">分支管理 · 检查点 · 世界快照</span>
+    <div class="hf-panel-head bmp-head">
+      <span class="hf-panel-title bmp-title">🌿 时间分支</span>
+      <span class="hf-panel-sub bmp-sub">分支管理 · 检查点 · 世界快照</span>
     </div>
 
     <!-- 统计总览 -->
@@ -27,7 +27,7 @@
           <select v-model="branchForm.color" class="bmp-select">
             <option v-for="c in BRANCH_COLORS" :key="c.value" :value="c.value">{{ c.label }}</option>
           </select>
-          <button class="bmp-btn bmp-btn--primary bmp-create-btn" :disabled="!branchForm.name.trim()" @click="addBranch">＋ 创建分支</button>
+          <button class="hf-btn hf-btn--primary bmp-create-btn" :disabled="!branchForm.name.trim()" @click="addBranch">＋ 创建分支</button>
         </div>
       </div>
       <div v-if="branches.length" class="bmp-branch-list">
@@ -37,9 +37,9 @@
             <strong class="bmp-branch-name">{{ b.name }}</strong>
             <span class="bmp-branch-meta">{{ b.checkpointCount }} 检查点 · {{ b.description || '无描述' }}</span>
           </div>
-          <button v-if="!b.isActive" class="bmp-btn bmp-btn--sm bmp-switch-btn" @click="switchTo(b.id)">切换</button>
+          <button v-if="!b.isActive" class="hf-btn hf-btn--sm bmp-switch-btn" @click="switchTo(b.id)">切换</button>
           <span v-else class="bmp-branch-active">当前</span>
-          <button v-if="b.id !== 'pw_trunk' && !b.isActive" class="bmp-btn bmp-btn--sm bmp-del-btn" @click="removeBranch(b.id)" aria-label="删除这条分支">✕</button>
+          <button v-if="b.id !== 'pw_trunk' && !b.isActive" class="hf-btn hf-btn--sm bmp-del-btn" @click="removeBranch(b.id)" aria-label="删除这条分支">✕</button>
         </div>
       </div>
       <div v-else class="bmp-empty">还没有分支。</div>
@@ -54,7 +54,7 @@
         <div class="bmp-create-row">
           <input v-model="cpForm.tags" class="bmp-input" placeholder="标签，逗号分隔（可选）" />
           <input v-model="cpForm.snapshot" class="bmp-input" placeholder='快照 JSON（可选），如 {"level": 2}' />
-          <button class="bmp-btn bmp-btn--primary bmp-cp-btn" :disabled="!cpForm.label.trim()" @click="addCheckpoint">＋ 留下检查点</button>
+          <button class="hf-btn hf-btn--primary bmp-cp-btn" :disabled="!cpForm.label.trim()" @click="addCheckpoint">＋ 留下检查点</button>
         </div>
       </div>
       <div v-if="activeCheckpoints.length" class="bmp-cp-list">
@@ -65,7 +65,7 @@
             <span class="bmp-cp-meta">{{ cp.description || '无描述' }} · {{ fmtDate(cp.createdAt) }}</span>
             <span v-if="cp.tags.length" class="bmp-cp-tags">{{ cp.tags.join(' · ') }}</span>
           </div>
-          <button class="bmp-btn bmp-btn--sm bmp-del-btn" @click="removeCheckpoint(cp.id)" aria-label="删除这个检查点">✕</button>
+          <button class="hf-btn hf-btn--sm bmp-del-btn" @click="removeCheckpoint(cp.id)" aria-label="删除这个检查点">✕</button>
         </div>
       </div>
       <div v-else class="bmp-empty">当前分支还没有检查点。</div>
@@ -77,7 +77,7 @@
       <div class="bmp-create">
         <input v-model="snapForm.label" class="bmp-input" placeholder="快照名称，如：2026 年 3 月" />
         <input v-model="snapForm.description" class="bmp-input" placeholder="快照描述（可选）" />
-        <button class="bmp-btn bmp-btn--primary bmp-snap-btn" :disabled="!snapForm.label.trim()" @click="takeSnap">📸 拍摄快照</button>
+        <button class="hf-btn hf-btn--primary bmp-snap-btn" :disabled="!snapForm.label.trim()" @click="takeSnap">📸 拍摄快照</button>
       </div>
       <div v-if="snapshots.length" class="bmp-snap-list">
         <div v-for="s in snapshots" :key="s.timestamp" class="bmp-snap">
@@ -86,7 +86,7 @@
             <strong class="bmp-snap-label">{{ s.metadata.label }}</strong>
             <span class="bmp-snap-meta">{{ s.metadata.totalCheckpoints }} 检查点 · {{ fmtDate(s.timestamp) }}</span>
           </div>
-          <button class="bmp-btn bmp-btn--sm bmp-restore-btn" @click="restoreSnap(s.timestamp)">恢复</button>
+          <button class="hf-btn hf-btn--sm bmp-restore-btn" @click="restoreSnap(s.timestamp)">恢复</button>
         </div>
       </div>
       <div v-else class="bmp-empty">还没有世界快照。拍摄快照可以随时回到这一刻。</div>

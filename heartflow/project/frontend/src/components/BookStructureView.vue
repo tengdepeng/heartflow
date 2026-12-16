@@ -5,10 +5,10 @@
 -->
 <template>
   <section class="bsv" aria-label="书籍结构化视图" data-test="book-structure-view">
-    <header class="bsv-head">
+    <header class="hf-panel-head bsv-head">
       <div class="bsv-head-main">
-        <span class="bsv-title">◈ 结构视图 · 《{{ title || '未命名书' }}》</span>
-        <span class="bsv-sub" data-test="bsv-summary">{{ summaryText }}</span>
+        <span class="hf-panel-title bsv-title">◈ 结构视图 · 《{{ title || '未命名书' }}》</span>
+        <span class="hf-panel-sub bsv-sub" data-test="bsv-summary">{{ summaryText }}</span>
       </div>
       <div class="bsv-modes" role="tablist" aria-label="结构视图模式">
         <button
@@ -41,7 +41,7 @@
       <div class="bsv-card" data-test="bsv-mind">
         <div class="bsv-card-head">
           <span class="bsv-card-title">大纲树</span>
-          <span class="bsv-badge" data-test="bsv-mind-count">{{ mindNodes.length - 1 }} 节点</span>
+          <span class="hf-panel-status bsv-badge" data-test="bsv-mind-count">{{ mindNodes.length - 1 }} 节点</span>
         </div>
         <div class="bsv-tree">
           <div
@@ -67,7 +67,7 @@
       <div class="bsv-card" data-test="bsv-graph">
         <div class="bsv-card-head">
           <span class="bsv-card-title">实体关系网</span>
-          <span class="bsv-badge" data-test="bsv-graph-count">
+          <span class="hf-panel-status bsv-badge" data-test="bsv-graph-count">
             {{ graph.nodes.length }} 实体 · {{ graph.edges.length }} 关系
           </span>
         </div>

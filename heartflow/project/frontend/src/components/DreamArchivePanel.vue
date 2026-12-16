@@ -1,7 +1,7 @@
 <template>
   <section class="drm-panel">
-    <header class="drm-head">
-      <span class="drm-title">🌙 梦境档案</span>
+    <header class="hf-panel-head drm-head">
+      <span class="hf-panel-title drm-title">🌙 梦境档案</span>
       <span v-if="overview.total" class="drm-total">{{ overview.total }} 段</span>
     </header>
 

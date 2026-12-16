@@ -1,7 +1,7 @@
 <template>
   <section class="er-wrap" data-test="endangered-ring" aria-label="濒危仪式岁环">
-    <div class="er-head">
-      <h2 class="er-title">🕯 濒危仪式 · 岁时环</h2>
+    <div class="hf-panel-head er-head">
+      <h2 class="hf-panel-title er-title">🕯 濒危仪式 · 岁时环</h2>
       <button
         type="button"
         class="er-toggle"

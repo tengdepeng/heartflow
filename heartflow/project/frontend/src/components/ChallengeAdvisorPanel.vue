@@ -1,8 +1,8 @@
 <template>
   <section class="cap" aria-label="挑战顾问">
-    <div class="cap-head">
-      <span class="cap-title">🧭 挑战顾问</span>
-      <span class="cap-sub">基于你的习惯画像，推荐最合适的挑战</span>
+    <div class="hf-panel-head cap-head">
+      <span class="hf-panel-title cap-title">🧭 挑战顾问</span>
+      <span class="hf-panel-sub cap-sub">基于你的习惯画像，推荐最合适的挑战</span>
     </div>
 
     <!-- 习惯画像 -->
@@ -67,7 +67,7 @@
           </div>
           <div class="cap-rec-actions">
             <span v-if="rec.suggestedReward" class="cap-rec-reward">🎁 {{ rec.suggestedReward }}</span>
-            <button class="cap-btn" @click="adopt(rec)">采纳挑战</button>
+            <button class="hf-btn" @click="adopt(rec)">采纳挑战</button>
           </div>
         </div>
       </div>

@@ -1,8 +1,8 @@
 <template>
   <section class="bvp" aria-label="分支可视化">
-    <div class="bvp-head">
-      <span class="bvp-title">🗺️ 分支可视化</span>
-      <span class="bvp-sub">分支树 · 布局切换 · 概率预测</span>
+    <div class="hf-panel-head bvp-head">
+      <span class="hf-panel-title bvp-title">🗺️ 分支可视化</span>
+      <span class="hf-panel-sub bvp-sub">分支树 · 布局切换 · 概率预测</span>
     </div>
 
     <!-- 统计总览 -->
@@ -20,7 +20,7 @@
         <button
           v-for="l in LAYOUTS"
           :key="l.value"
-          class="bvp-btn bvp-btn--sm"
+          class="hf-btn hf-btn--sm"
           :class="{ active: layout === l.value }"
           @click="setLayout(l.value)"
         >{{ l.label }}</button>
@@ -63,7 +63,7 @@
           <option value="" disabled>选择分支</option>
           <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
         </select>
-        <button class="bvp-btn bvp-btn--primary bvp-predict-btn" :disabled="!predictBranchId" @click="runPredict">🔮 预测</button>
+        <button class="hf-btn hf-btn--primary bvp-predict-btn" :disabled="!predictBranchId" @click="runPredict">🔮 预测</button>
       </div>
       <div v-if="prediction" class="bvp-prediction">
         <div class="bvp-prediction-head">

@@ -7,7 +7,7 @@
     </p>
 
     <div class="diw-upload">
-      <button type="button" class="diw-btn" @click="fileInput?.click()">选择源图片（建议正方形 PNG/SVG）</button>
+      <button type="button" class="hf-btn" @click="fileInput?.click()">选择源图片（建议正方形 PNG/SVG）</button>
       <input ref="fileInput" type="file" accept="image/*" class="diw-file" @change="onPick" />
     </div>
 
@@ -21,7 +21,7 @@
         <div v-for="g in generated" :key="g.size" class="diw-size">
           <img :src="g.url" :alt="`${g.size}px`" />
           <span>{{ g.size }}×{{ g.size }}</span>
-          <button type="button" class="diw-btn diw-btn-sm" @click="download(g.url, `icon-${g.size}.png`)">下载</button>
+          <button type="button" class="hf-btn hf-btn--sm" @click="download(g.url, `icon-${g.size}.png`)">下载</button>
         </div>
       </div>
 
@@ -29,7 +29,7 @@
         <p>把上面 1024 源图存为 <code>src-tauri/icons/icon.png</code>，然后运行（Tauri CLI 会自动生成全套尺寸并改写 tauri.conf.json）：</p>
         <div class="diw-cmd-row">
           <code>npx tauri icon src-tauri/icons/icon.png</code>
-          <button type="button" class="diw-btn diw-btn-sm" @click="copyCmd">复制命令</button>
+          <button type="button" class="hf-btn hf-btn--sm" @click="copyCmd">复制命令</button>
         </div>
         <p class="diw-cmd-hint">或把 32/128/256 PNG 直接拖入 <code>src-tauri/icons/</code> 并手动在 tauri.conf.json 的 <code>icon</code> 数组登记。</p>
       </div>

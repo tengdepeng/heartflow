@@ -1,9 +1,9 @@
 <template>
   <section class="dwp">
-    <div class="dwp-head">
+    <div class="hf-panel-head dwp-head">
       <div class="dwp-title-wrap">
-        <span class="dwp-title">📖 每日荐字</span>
-        <span class="dwp-sub">每天一个字，把词汇边界向外推一寸</span>
+        <span class="hf-panel-title dwp-title">📖 每日荐字</span>
+        <span class="hf-panel-sub dwp-sub">每天一个字，把词汇边界向外推一寸</span>
       </div>
       <button class="dwp-refresh" :disabled="!words.length" @click="generate">换一批</button>
     </div>
@@ -107,7 +107,7 @@
     <div v-else class="dwp-empty">
       <span class="dwp-empty-icon">📖</span>
       <p>点击下方按钮生成今日推荐，或先添加词汇以获得复习与个性化推荐</p>
-      <button class="dwp-btn" @click="generate">生成今日推荐</button>
+      <button class="hf-btn" @click="generate">生成今日推荐</button>
     </div>
 
     <!-- 历史 -->

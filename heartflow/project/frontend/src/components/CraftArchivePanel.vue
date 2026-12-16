@@ -2,9 +2,9 @@
   <section class="cap-archive" aria-label="匠庐档案">
     <!-- 空态（无作品） -->
     <template v-if="!hasData">
-      <div class="cap-head">
-        <span class="cap-title">✨ 匠庐档案</span>
-        <span class="cap-badge cap-badge-neutral">匠庐未启</span>
+      <div class="hf-panel-head cap-head">
+        <span class="hf-panel-title cap-title">✨ 匠庐档案</span>
+        <span class="hf-panel-status cap-badge cap-badge-neutral">匠庐未启</span>
       </div>
       <EmptyState
         icon="✨"
@@ -16,9 +16,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="cap-head">
-        <span class="cap-title">✨ 匠庐档案</span>
-        <span class="cap-badge cap-badge-gold">{{ health?.label }}</span>
+      <div class="hf-panel-head cap-head">
+        <span class="hf-panel-title cap-title">✨ 匠庐档案</span>
+        <span class="hf-panel-status cap-badge cap-badge-gold">{{ health?.label }}</span>
       </div>
 
       <!-- 匠庐概览 -->

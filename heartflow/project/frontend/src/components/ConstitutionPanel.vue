@@ -1,8 +1,8 @@
 <template>
   <section class="cp">
-    <div class="cp-head">
-      <span class="cp-title">🧬 体质画像</span>
-      <span class="cp-sub">知源中医「体质辨识问卷和雷达图」借鉴</span>
+    <div class="hf-panel-head cp-head">
+      <span class="hf-panel-title cp-title">🧬 体质画像</span>
+      <span class="hf-panel-sub cp-sub">知源中医「体质辨识问卷和雷达图」借鉴</span>
     </div>
 
     <!-- ===== 问卷模式 ===== -->
@@ -97,7 +97,7 @@
 
       <!-- 偏颇倾向 -->
       <div v-if="portrait?.topTendencies.length" class="cp-tendencies">
-        <h4 class="cp-subtitle">偏颇倾向</h4>
+        <h4 class="hf-panel-sub cp-subtitle">偏颇倾向</h4>
         <div v-for="t in portrait?.topTendencies" :key="t.type" class="cp-tendency">
           <span class="cp-tendency-label">{{ CONSTITUTION_META[t.type].label }}</span>
           <div class="cp-tendency-bar">
@@ -109,7 +109,7 @@
 
       <!-- 特征 -->
       <div class="cp-block">
-        <h4 class="cp-subtitle">体质特征</h4>
+        <h4 class="hf-panel-sub cp-subtitle">体质特征</h4>
         <ul class="cp-list">
           <li v-for="(c, i) in analysis.characteristics" :key="i">{{ c }}</li>
         </ul>
@@ -117,7 +117,7 @@
 
       <!-- 调理建议 -->
       <div class="cp-block">
-        <h4 class="cp-subtitle">调理建议</h4>
+        <h4 class="hf-panel-sub cp-subtitle">调理建议</h4>
         <ul class="cp-list">
           <li v-for="(r, i) in portrait?.advice" :key="i">{{ r }}</li>
         </ul>
@@ -125,7 +125,7 @@
 
       <!-- 五运六气 -->
       <details class="cp-block">
-        <summary class="cp-subtitle cp-summary">☯ 五运六气</summary>
+        <summary class="hf-panel-sub cp-subtitle cp-summary">☯ 五运六气</summary>
         <div class="cp-wuxing">
           <div class="cp-wx-row"><span class="cp-wx-key">年份</span><span>{{ fiveSix.heavenlyStem }} {{ fiveSix.earthlyBranch }} 年 · 大运属{{ elementLabel(fiveSix.greatMovement) }}</span></div>
           <div class="cp-wx-row"><span class="cp-wx-key">司天</span><span>{{ fiveSix.celestialManager }}</span></div>

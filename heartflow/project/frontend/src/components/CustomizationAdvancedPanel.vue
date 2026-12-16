@@ -1,8 +1,8 @@
 <template>
   <section class="ca-panel" aria-label="高级定制">
-    <div class="ca-panel-head">
-      <span class="ca-panel-title">🎨 高级定制</span>
-      <span class="ca-panel-sub">主题 · 材质 · 动画 · 快照</span>
+    <div class="hf-panel-head ca-panel-head">
+      <span class="hf-panel-title ca-panel-title">🎨 高级定制</span>
+      <span class="hf-panel-sub ca-panel-sub">主题 · 材质 · 动画 · 快照</span>
     </div>
 
     <!-- 当前生效 -->
@@ -21,7 +21,7 @@
       <div class="ca-row">
         <input v-model="themeName" class="ca-input" placeholder="主题名称" />
         <label class="ca-toggle"><input type="checkbox" v-model="themeDark" /> 暗色</label>
-        <button class="ca-btn ca-btn-primary" @click="addTheme" :disabled="!themeName.trim()">创建</button>
+        <button class="hf-btn hf-btn--primary" @click="addTheme" :disabled="!themeName.trim()">创建</button>
       </div>
       <ul v-if="themes.length" class="ca-list">
         <li v-for="t in themes" :key="t.id" class="ca-item" :class="{ active: t.id === activeThemeId }">
@@ -78,7 +78,7 @@
       <span class="ca-block-label">空间快照 · {{ snapshots.length }}</span>
       <div class="ca-row">
         <input v-model="snapName" class="ca-input" placeholder="快照名称" />
-        <button class="ca-btn ca-btn-primary" @click="addSnapshot" :disabled="!snapName.trim()">存档</button>
+        <button class="hf-btn hf-btn--primary" @click="addSnapshot" :disabled="!snapName.trim()">存档</button>
       </div>
       <ul v-if="snapshots.length" class="ca-list">
         <li v-for="s in snapshots" :key="s.id" class="ca-item">

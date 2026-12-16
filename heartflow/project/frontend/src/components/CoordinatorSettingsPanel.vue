@@ -1,8 +1,8 @@
 <template>
   <section class="csp csp-panel">
-    <header class="csp-head">
-      <h3 class="csp-title">🧭 协调权</h3>
-      <p class="csp-sub">镜我的总管与协调职能可转移给其他幕僚，也可完全关闭集中协调机制</p>
+    <header class="hf-panel-head csp-head">
+      <h3 class="hf-panel-title csp-title">🧭 协调权</h3>
+      <p class="hf-panel-sub csp-sub">镜我的总管与协调职能可转移给其他幕僚，也可完全关闭集中协调机制</p>
     </header>
 
     <div class="csp-current">

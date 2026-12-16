@@ -1,9 +1,9 @@
 <template>
   <section class="cgl-panel" aria-label="成长闭环">
-    <div class="cgl-head">
+    <div class="hf-panel-head cgl-head">
       <div class="cgl-head-left">
-        <span class="cgl-title">成长闭环</span>
-        <span class="cgl-sub">业脉技能 · 经略目标 · 匠庐作品，三房呼应</span>
+        <span class="hf-panel-title cgl-title">成长闭环</span>
+        <span class="hf-panel-sub cgl-sub">业脉技能 · 经略目标 · 匠庐作品，三房呼应</span>
       </div>
       <button
         class="cgl-toggle"
@@ -20,7 +20,7 @@
 
     <template v-else>
       <div class="cgl-action">
-        <button class="cgl-btn" @click="onRefresh">重新分析</button>
+        <button class="hf-btn" @click="onRefresh">重新分析</button>
         <span class="cgl-tip">只呈现本地数据的语义关联，不替你做职业判断</span>
       </div>
 

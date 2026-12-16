@@ -1,9 +1,9 @@
 <template>
   <section class="bsf" aria-label="我的书架">
-    <div class="bsf-head">
+    <div class="hf-panel-head bsf-head">
       <div class="bsf-title-wrap">
-        <span class="bsf-title">📚 我的书架</span>
-        <span class="bsf-sub">录入藏书与阅读进度，驱动总览、习惯与荐书</span>
+        <span class="hf-panel-title bsf-title">📚 我的书架</span>
+        <span class="hf-panel-sub bsf-sub">录入藏书与阅读进度，驱动总览、习惯与荐书</span>
       </div>
       <span class="bsf-count">{{ books.length }} 本</span>
     </div>
@@ -15,7 +15,7 @@
         <span class="bsf-continue-title">{{ continueBook.title }}</span>
         <span class="bsf-continue-progress">{{ continuePercent }}%</span>
       </div>
-      <button type="button" class="bsf-btn" data-test="continue-reading-go" @click="openReading(continueBook)">接着读</button>
+      <button type="button" class="hf-btn" data-test="continue-reading-go" @click="openReading(continueBook)">接着读</button>
     </div>
 
     <!-- 年度目标 -->
@@ -37,7 +37,7 @@
           <span>每日分钟</span>
           <input v-model.number="goalForm.dailyTarget" type="number" min="1" class="bsf-num" />
         </label>
-        <button class="bsf-btn" type="button" @click="saveGoal">保存目标</button>
+        <button class="hf-btn" type="button" @click="saveGoal">保存目标</button>
       </div>
     </div>
 
@@ -47,13 +47,13 @@
       <input v-model="newBook.author" class="bsf-input" placeholder="作者" aria-label="作者" />
       <input v-model.number="newBook.totalPages" type="number" min="1" class="bsf-input bsf-input--num" placeholder="页数" aria-label="页数" />
       <input v-model="newBook.tags" class="bsf-input" placeholder="标签,逗号分隔" aria-label="标签" />
-      <button type="submit" class="bsf-btn" :disabled="!newBook.title.trim()">加入书架</button>
+      <button type="submit" class="hf-btn" :disabled="!newBook.title.trim()">加入书架</button>
     </form>
 
     <!-- 导入电子书（本地解析支持格式见 BOOK_ACCEPT → 按书正文） -->
     <div class="bsf-import-row">
-      <button type="button" class="bsf-btn bsf-import-btn" :title="`支持 ${BOOK_ACCEPT.split(',').join(' / ')}`" @click="importInput?.click()">导入电子书</button>
-      <button type="button" class="bsf-btn bsf-merge-btn" data-test="merge-import-open" @click="openMerge">合并分章导入</button>
+      <button type="button" class="hf-btn bsf-import-btn" :title="`支持 ${BOOK_ACCEPT.split(',').join(' / ')}`" @click="importInput?.click()">导入电子书</button>
+      <button type="button" class="hf-btn bsf-merge-btn" data-test="merge-import-open" @click="openMerge">合并分章导入</button>
     </div>
     <input ref="importInput" type="file" :accept="BOOK_ACCEPT" hidden @change="onImportBook" />
 
@@ -66,7 +66,7 @@
       <p class="bsf-composer-hint">
         选多个分章文件（如 001.txt ~ 100.txt），按文件名自然排序后拼成一本连续正文。每章前会插入章名；单文件导入请点上面的按钮。
       </p>
-      <label class="bsf-btn bsf-upload-label">
+      <label class="hf-btn bsf-upload-label">
         选择分章文件（可多选）
         <input ref="mergeInput" type="file" :accept="BOOK_ACCEPT" multiple hidden @change="onMergeFiles" />
       </label>
@@ -97,7 +97,7 @@
           {{ mergeErrors.length }} 个文件未能解析：{{ mergeErrors.map(e => e.name).join('、') }}（已跳过，不影响其余分章）
         </p>
         <div class="bsf-composer-actions">
-          <button type="button" class="bsf-btn" data-test="merge-import-confirm" :disabled="!mergeParts.length" @click="confirmMerge">合并并加入书架</button>
+          <button type="button" class="hf-btn" data-test="merge-import-confirm" :disabled="!mergeParts.length" @click="confirmMerge">合并并加入书架</button>
           <span v-if="mergeMsg" class="bsf-composer-msg">{{ mergeMsg }}</span>
         </div>
       </template>
@@ -194,7 +194,7 @@
           <p class="bsf-empty-title">这里放你正在读和想读的书</p>
           <p class="bsf-empty-hint">导入一本，就能开始阅读、记进度、摘录。</p>
           <div class="bsf-empty-actions">
-            <button type="button" class="bsf-btn" data-test="shelf-empty-import" @click="importInput?.click()">导入第一本书</button>
+            <button type="button" class="hf-btn" data-test="shelf-empty-import" @click="importInput?.click()">导入第一本书</button>
             <button type="button" class="bsf-link" @click="openMerge">或多份分章合并</button>
           </div>
         </template>
@@ -318,7 +318,7 @@
             <input v-model.number="session.startPage" type="number" min="0" class="bsf-input bsf-input--num" placeholder="起页" aria-label="起页" />
             <input v-model.number="session.endPage" type="number" min="0" class="bsf-input bsf-input--num" placeholder="止页" aria-label="止页" />
             <input v-model.number="session.duration" type="number" min="0" class="bsf-input bsf-input--num" placeholder="分钟" aria-label="分钟" />
-            <button type="button" class="bsf-btn" @click="saveSession(b)">记录</button>
+            <button type="button" class="hf-btn" @click="saveSession(b)">记录</button>
             <button type="button" class="bsf-link" @click="sessionFor = ''">取消</button>
           </div>
         </div>
@@ -342,8 +342,8 @@
         placeholder="在此粘贴这本书的正文……"
       ></textarea>
       <div class="bsf-composer-actions">
-        <button type="button" class="bsf-btn" :disabled="!composerText.trim()" @click="saveComposer">保存到书架</button>
-        <label class="bsf-btn bsf-upload-label">
+        <button type="button" class="hf-btn" :disabled="!composerText.trim()" @click="saveComposer">保存到书架</button>
+        <label class="hf-btn bsf-upload-label">
           或上传文件补正文
           <input type="file" :accept="BOOK_ACCEPT" hidden @change="onComposerFile" />
         </label>

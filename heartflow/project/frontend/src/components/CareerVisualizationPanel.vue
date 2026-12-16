@@ -1,9 +1,9 @@
 <template>
   <section class="cvp" aria-label="可视化数据">
-    <div class="cvp-head">
+    <div class="hf-panel-head cvp-head">
       <div class="cvp-title-wrap">
-        <span class="cvp-title">📊 可视化数据</span>
-        <span class="cvp-sub">把技能与职业路径画成图形，让结构一目了然</span>
+        <span class="hf-panel-title cvp-title">📊 可视化数据</span>
+        <span class="hf-panel-sub cvp-sub">把技能与职业路径画成图形，让结构一目了然</span>
       </div>
       <span v-if="radar.length" class="cvp-tag">{{ radar.length }} 个维度</span>
     </div>

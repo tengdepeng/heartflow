@@ -135,10 +135,10 @@ const isLast = computed(() => step.value === STEPS.length - 1)
 
 <template>
   <section class="clg" aria-label="自省探查">
-    <header class="clg-head">
+    <header class="hf-panel-head clg-head">
       <div>
-        <h3 class="clg-title">🔍 执着本质自查</h3>
-        <p class="clg-sub">看见执着的形状、它在守什么、它的代价。只看见，不辩论对错，也不要求你放下。</p>
+        <h3 class="hf-panel-title clg-title">🔍 执着本质自查</h3>
+        <p class="hf-panel-sub clg-sub">看见执着的形状、它在守什么、它的代价。只看见，不辩论对错，也不要求你放下。</p>
       </div>
       <div class="clg-switch" role="tablist" aria-label="视图切换">
         <button role="tab" :aria-selected="view === 'wizard'" :class="{ active: view === 'wizard' }" @click="view = 'wizard'">新的自查</button>
@@ -155,7 +155,7 @@ const isLast = computed(() => step.value === STEPS.length - 1)
           <span v-if="diff.gentleFacts.length === 0" class="clg-diff-fact">数值未变化</span>
         </div>
         <p class="clg-done-note">系统不判断这个执着该不该放下——看见与否，由你自己决定。</p>
-        <button class="clg-btn clg-btn-primary" @click="newId">再看一个</button>
+        <button class="hf-btn hf-btn--primary" @click="newId">再看一个</button>
       </div>
 
       <div v-else class="clg-wizard">
@@ -234,9 +234,9 @@ const isLast = computed(() => step.value === STEPS.length - 1)
         </div>
 
         <div class="clg-nav">
-          <button class="clg-btn" :disabled="step === 0" @click="prev">上一步</button>
-          <button v-if="!isLast" class="clg-btn clg-btn-primary" :disabled="!canNext()" @click="next">下一步</button>
-          <button v-else class="clg-btn clg-btn-primary" :disabled="!canNext()" @click="commit">记下这次看见</button>
+          <button class="hf-btn" :disabled="step === 0" @click="prev">上一步</button>
+          <button v-if="!isLast" class="hf-btn hf-btn--primary" :disabled="!canNext()" @click="next">下一步</button>
+          <button v-else class="hf-btn hf-btn--primary" :disabled="!canNext()" @click="commit">记下这次看见</button>
         </div>
       </div>
     </template>

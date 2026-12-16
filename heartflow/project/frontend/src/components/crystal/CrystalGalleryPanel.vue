@@ -1,8 +1,8 @@
 <template>
   <section class="cry-panel" aria-label="结晶画廊">
-    <div class="cry-panel-head">
-      <span class="cry-panel-title">💎 结晶画廊</span>
-      <span class="cry-panel-sub">专注完成 · 凝时成晶</span>
+    <div class="hf-panel-head cry-panel-head">
+      <span class="hf-panel-title cry-panel-title">💎 结晶画廊</span>
+      <span class="hf-panel-sub cry-panel-sub">专注完成 · 凝时成晶</span>
     </div>
 
     <!-- 概览 -->
@@ -32,7 +32,7 @@
             <span v-if="c.insight" class="cry-gem-insight">{{ c.insight }}</span>
             <router-link class="cry-gem-timeline" :to="{ path: '/timeline', query: { date: localDay(c.createdAt) } }" :title="`在时间线查看 ${localDay(c.createdAt)}`">在时间线看这天 →</router-link>
           </div>
-          <button class="cry-btn danger" @click="removeCrystal(c.id)" aria-label="删除这颗结晶">×</button>
+          <button class="hf-btn danger" @click="removeCrystal(c.id)" aria-label="删除这颗结晶">×</button>
         </div>
       </div>
     </div>

@@ -78,9 +78,9 @@
 
           <!-- 形象定制（宪法第二条超级自定义） -->
           <div class="crystal-custom">
-            <div class="custom-title">形象定制</div>
+            <div class="hf-panel-title custom-title">形象定制</div>
 
-            <div class="custom-sub">图标</div>
+            <div class="hf-panel-sub custom-sub">图标</div>
             <div class="custom-grid">
               <button
                 v-for="m in MOTIFS" :key="m.key"
@@ -94,7 +94,7 @@
               </button>
             </div>
 
-            <div class="custom-sub">像素</div>
+            <div class="hf-panel-sub custom-sub">像素</div>
             <div class="custom-grid">
               <button
                 v-for="p in PIXELS" :key="p.key"
@@ -109,8 +109,8 @@
             </div>
 
             <div class="custom-actions">
-              <button class="custom-btn" @click="fileInput?.click()">上传图片</button>
-              <button class="custom-btn ghost" @click="clearCustom()">清除形象</button>
+              <button class="hf-btn" @click="fileInput?.click()">上传图片</button>
+              <button class="hf-btn ghost" @click="clearCustom()">清除形象</button>
               <input ref="fileInput" type="file" accept="image/*" hidden @change="onUpload" />
             </div>
           </div>
@@ -121,7 +121,7 @@
           </div>
 
           <!-- 关闭按钮 -->
-          <button class="close-btn" aria-label="关闭" @click="$emit('close')">✕</button>
+          <button class="hf-btn" aria-label="关闭" @click="$emit('close')">✕</button>
         </div>
       </div>
     </Transition>

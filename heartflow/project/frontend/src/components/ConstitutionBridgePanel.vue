@@ -1,11 +1,11 @@
 <template>
   <section class="cbp" data-test="constitution-bridge-panel" aria-label="宪法 · 合规桥接总览">
-    <header class="cbp-head">
+    <header class="hf-panel-head cbp-head">
       <div class="cbp-head-text">
-        <h3 class="cbp-title">⚖ 宪法 · 合规桥接总览</h3>
-        <p class="cbp-sub">合规基线 · 审查清单 · 审计账本 — 一页尽览宪法之实</p>
+        <h3 class="hf-panel-title cbp-title">⚖ 宪法 · 合规桥接总览</h3>
+        <p class="hf-panel-sub cbp-sub">合规基线 · 审查清单 · 审计账本 — 一页尽览宪法之实</p>
       </div>
-      <span class="cbp-badge" data-test="cbp-badge">
+      <span class="hf-panel-status cbp-badge" data-test="cbp-badge">
         最低达标 {{ config.minScore }} 分 · 自动检查 {{ autoCheckLabel }}
       </span>
     </header>

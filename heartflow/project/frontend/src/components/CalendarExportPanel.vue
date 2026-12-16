@@ -1,8 +1,8 @@
 <template>
   <section class="ce-panel" aria-label="日历导出">
-    <div class="ce-panel-head">
-      <span class="ce-panel-title">📅 日历导出</span>
-      <span class="ce-panel-sub">导出锚点为 ICS / JSON · 本地生成</span>
+    <div class="hf-panel-head ce-panel-head">
+      <span class="hf-panel-title ce-panel-title">📅 日历导出</span>
+      <span class="hf-panel-sub ce-panel-sub">导出锚点为 ICS / JSON · 本地生成</span>
     </div>
 
     <div class="ce-block">
@@ -17,7 +17,7 @@
         <input v-model="endDate" type="date" class="ce-input" />
       </div>
       <div class="ce-row">
-        <button class="ce-btn ce-btn-primary" :disabled="!exportableCount" @click="doExport">
+        <button class="hf-btn hf-btn--primary" :disabled="!exportableCount" @click="doExport">
           导出 {{ exportableCount }} 个锚点
         </button>
         <span class="ce-hint">按目标日期筛选</span>
@@ -34,8 +34,8 @@
       </div>
       <pre class="ce-preview">{{ result.content.slice(0, 600) }}{{ result.content.length > 600 ? '…' : '' }}</pre>
       <div class="ce-row">
-        <button class="ce-btn" @click="copyResult">复制内容</button>
-        <button class="ce-btn" @click="downloadResult">下载文件</button>
+        <button class="hf-btn" @click="copyResult">复制内容</button>
+        <button class="hf-btn" @click="downloadResult">下载文件</button>
       </div>
     </div>
   </section>

@@ -42,7 +42,7 @@
         <span class="dsp-count">{{ draft.length }} 字</span>
         <button
           type="button"
-          class="dsp-btn dsp-btn-primary"
+          class="hf-btn hf-btn--primary"
           data-test="ds-add"
           :disabled="!draft.trim()"
           @click="save"
@@ -58,7 +58,7 @@
       <ul v-if="snippets.length" class="dsp-list">
         <li v-for="s in snippets" :key="s.id" class="dsp-item" data-test="ds-snippet">
           <div class="dsp-item-main">
-            <span class="dsp-title" data-test="ds-snippet-title">{{ s.title }}</span>
+            <span class="hf-panel-title dsp-title" data-test="ds-snippet-title">{{ s.title }}</span>
             <span class="dsp-content" data-test="ds-snippet-content">{{ summary(s.content) }}</span>
             <span class="dsp-meta">复用 {{ s.usageCount }} 次</span>
           </div>

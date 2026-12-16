@@ -45,9 +45,9 @@
       <div class="exp-sec-head">
         <h5 class="sub-card-section-title">选择引渡模块</h5>
         <div class="exp-actions">
-          <button class="guard-btn guard-btn--sm" @click="exp.selectAll(true)">全选</button>
-          <button class="guard-btn guard-btn--sm" @click="exp.selectAll(false)">清空</button>
-          <button class="guard-btn guard-btn--sm" @click="exp.refreshModules()">刷新</button>
+          <button class="hf-btn hf-btn--sm" @click="exp.selectAll(true)">全选</button>
+          <button class="hf-btn hf-btn--sm" @click="exp.selectAll(false)">清空</button>
+          <button class="hf-btn hf-btn--sm" @click="exp.refreshModules()">刷新</button>
         </div>
       </div>
 
@@ -87,11 +87,11 @@
             v-model="keyInput"
             placeholder="自定义密钥，留空自动生成"
           />
-          <button class="guard-btn guard-btn--sm" @click="handleGenerateKey">生成</button>
+          <button class="hf-btn hf-btn--sm" @click="handleGenerateKey">生成</button>
         </div>
       </label>
       <button
-        class="guard-btn guard-btn--primary"
+        class="hf-btn hf-btn--primary"
         :disabled="exp.selectedModules?.value.size === 0 || isBusy"
         @click="handleExport"
       >
@@ -135,7 +135,7 @@
         </label>
       </div>
       <button
-        class="guard-btn guard-btn--primary"
+        class="hf-btn hf-btn--primary"
         :disabled="isImportBusy"
         @click="handleImport"
       >
@@ -152,7 +152,7 @@
     <div class="sub-card-section">
       <div class="exp-sec-head">
         <h5 class="sub-card-section-title">引渡历史</h5>
-        <button class="guard-btn guard-btn--sm" @click="handleClearHistory">清空</button>
+        <button class="hf-btn hf-btn--sm" @click="handleClearHistory">清空</button>
       </div>
       <div v-if="histItems.length === 0" class="exp-empty">尚无引渡记录</div>
       <div v-else class="exp-history-list">

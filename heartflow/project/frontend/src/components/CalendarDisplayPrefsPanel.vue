@@ -47,10 +47,10 @@ const TOGGLES: ToggleItem[] = [
 
 <template>
   <section class="calp-panel">
-    <header class="calp-head">
+    <header class="hf-panel-head calp-head">
       <span class="calp-kicker">时间线 · 日历</span>
-      <h4 class="calp-title">日历显示偏好</h4>
-      <p class="calp-sub">开关即时生效并记忆，右侧为实时预览</p>
+      <h4 class="hf-panel-title calp-title">日历显示偏好</h4>
+      <p class="hf-panel-sub calp-sub">开关即时生效并记忆，右侧为实时预览</p>
     </header>
 
     <div class="calp-body">

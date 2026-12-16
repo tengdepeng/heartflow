@@ -1,8 +1,8 @@
 <template>
   <section class="clp" aria-label="更漏工作光仪">
-    <div class="clp-head">
-      <span class="clp-title">⏳ 工作光仪</span>
-      <span class="clp-sub">手动计时 · 分类组织 · 光仪编织 · 时间哨塔</span>
+    <div class="hf-panel-head clp-head">
+      <span class="hf-panel-title clp-title">⏳ 工作光仪</span>
+      <span class="hf-panel-sub clp-sub">手动计时 · 分类组织 · 光仪编织 · 时间哨塔</span>
     </div>
 
     <!-- 光仪状态 -->
@@ -38,13 +38,13 @@
           <strong class="clp-running-name">{{ WORK_CATEGORY_META[running.category].label }} · {{ intensityLabel(running.intensity) }}</strong>
           <span class="clp-running-time">{{ fmtClock(runningStartedAt) }}</span>
         </div>
-        <button type="button" class="clp-btn clp-btn--stop" @click="stop">⏹ 结束</button>
+        <button type="button" class="hf-btn" @click="stop">⏹ 结束</button>
       </div>
       <div v-else class="clp-start">
         <select v-model="startCategory" class="clp-select">
           <option v-for="c in categoryOptions" :key="c.key" :value="c.key">{{ c.icon }} {{ c.label }}</option>
         </select>
-        <button type="button" class="clp-btn clp-btn--primary" @click="start">▶ 开始计时</button>
+        <button type="button" class="hf-btn hf-btn--primary" @click="start">▶ 开始计时</button>
       </div>
     </div>
 
@@ -286,7 +286,7 @@
       <div class="clp-goal-set">
         <span class="clp-goal-set-label">每日目标</span>
         <input v-model.number="goalDraft" type="number" min="0" class="clp-input clp-input--num" placeholder="分钟" />
-        <button type="button" class="clp-btn clp-btn--primary" @click="saveFocusGoal">保存</button>
+        <button type="button" class="hf-btn hf-btn--primary" @click="saveFocusGoal">保存</button>
       </div>
       <div class="clp-goal-body" v-if="focusGoalProgress.hasGoal">
         <div class="clp-goal-track">
@@ -368,7 +368,7 @@
         <select v-model="cdRepeat" class="clp-select">
           <option v-for="(m, k) in COUNTDOWN_REPEAT_META" :key="k" :value="k">{{ m.icon }} {{ m.label }}</option>
         </select>
-        <button type="button" class="clp-btn clp-btn--primary" :disabled="!cdLabel.trim() || cdSeconds < 1" @click="addCountdown">添加</button>
+        <button type="button" class="hf-btn hf-btn--primary" :disabled="!cdLabel.trim() || cdSeconds < 1" @click="addCountdown">添加</button>
       </div>
       <div v-if="timers.length" class="clp-cd-list">
         <div v-for="t in timers" :key="t.id" class="clp-cd" :class="`clp-cd--${t.status}`">
@@ -382,10 +382,10 @@
             <span class="clp-cd-meta">{{ countdownRepeatLabel(t.repeat) }} · {{ formatSeconds(t.totalSeconds) }}</span>
           </div>
           <div class="clp-cd-actions">
-            <button v-if="t.status === 'idle' || t.status === 'paused'" type="button" class="clp-btn" @click="cdStart(t.id)">▶</button>
-            <button v-else-if="t.status === 'running'" type="button" class="clp-btn" @click="cdPause(t.id)">⏸</button>
-            <button v-if="t.status !== 'idle'" type="button" class="clp-btn" @click="cdReset(t.id)">↺</button>
-            <button type="button" class="clp-btn clp-btn--danger" @click="cdRemove(t.id)">✕</button>
+            <button v-if="t.status === 'idle' || t.status === 'paused'" type="button" class="hf-btn" @click="cdStart(t.id)">▶</button>
+            <button v-else-if="t.status === 'running'" type="button" class="hf-btn" @click="cdPause(t.id)">⏸</button>
+            <button v-if="t.status !== 'idle'" type="button" class="hf-btn" @click="cdReset(t.id)">↺</button>
+            <button type="button" class="hf-btn hf-btn--danger" @click="cdRemove(t.id)">✕</button>
           </div>
         </div>
       </div>
@@ -407,7 +407,7 @@
               </div>
               <span v-if="r.note" class="clp-record-note">{{ r.note }}</span>
             </div>
-            <button type="button" class="clp-btn clp-btn--danger" @click="removeRecord(r.id)">✕</button>
+            <button type="button" class="hf-btn hf-btn--danger" @click="removeRecord(r.id)">✕</button>
           </div>
         </div>
       </div>

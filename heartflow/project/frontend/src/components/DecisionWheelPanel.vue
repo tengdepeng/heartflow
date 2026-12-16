@@ -92,10 +92,10 @@ function onRemove(opt: WheelOption) {
 
 <template>
   <section class="dw-panel">
-    <header class="dw-head">
+    <header class="hf-panel-head dw-head">
       <div class="dw-head-text">
         <span class="dw-kicker">幕僚 · 决策</span>
-        <h3 class="dw-title">决定转盘</h3>
+        <h3 class="hf-panel-title dw-title">决定转盘</h3>
       </div>
       <span class="dw-count">{{ options.length }} 个选项</span>
     </header>

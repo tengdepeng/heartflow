@@ -206,7 +206,7 @@ pickToday()
           <option :value="180">180 天</option>
           <option :value="365">365 天</option>
         </select>
-        <button class="cv-btn" @click="pickToday">今天起</button>
+        <button class="hf-btn" @click="pickToday">今天起</button>
       </div>
       <p class="cv-meta">
         未来 {{ outlook.total }} 天内「宜{{ outlook.item }}」{{ outlook.yiDays.length }} 天 ·
@@ -214,7 +214,7 @@ pickToday()
       </p>
       <p v-if="outlookMeta" class="cv-zeri-note">{{ outlookMeta.note }}</p>
 
-      <div v-if="outlook.yiDays.length" class="cv-sub">
+      <div v-if="outlook.yiDays.length" class="hf-panel-sub cv-sub">
         <h4 class="cv-sub-h">宜 · 可选之日</h4>
         <ul class="cv-list">
           <li v-for="d in outlook.yiDays.slice(0, 30)" :key="d.dateKey" class="cv-lucky" data-test="cv-lucky">
@@ -227,7 +227,7 @@ pickToday()
         </ul>
       </div>
 
-      <div v-if="outlook.jiDays.length" class="cv-sub">
+      <div v-if="outlook.jiDays.length" class="hf-panel-sub cv-sub">
         <h4 class="cv-sub-h">忌 · 传统上避讳之日</h4>
         <ul class="cv-list">
           <li v-for="d in outlook.jiDays.slice(0, 30)" :key="d.dateKey" class="cv-inauspicious" data-test="cv-inauspicious">
@@ -243,7 +243,7 @@ pickToday()
       <p class="cv-note">以上为传统黄历口径的择日参考，各家说法不一，不构成任何判断或建议。</p>
       <div class="cv-link">
         <span>要看此刻的四盘结构？</span>
-        <button type="button" class="cv-btn" data-test="cv-goto-divination" @click="tab = 'divination'">大六壬 / 奇门 / 六爻 / 八卦 → 术数</button>
+        <button type="button" class="hf-btn" data-test="cv-goto-divination" @click="tab = 'divination'">大六壬 / 奇门 / 六爻 / 八卦 → 术数</button>
       </div>
     </div>
 
@@ -257,7 +257,7 @@ pickToday()
           <option value="male">男</option><option value="female">女</option><option value="other">其他</option>
         </select>
         <input v-model="newBirth" type="date" class="cv-input" aria-label="出生日期" />
-        <button class="cv-btn" data-test="cv-family-add" @click="submitMember">添加</button>
+        <button class="hf-btn" data-test="cv-family-add" @click="submitMember">添加</button>
       </div>
 
       <ul v-if="members.length" class="cv-list">
@@ -280,7 +280,7 @@ pickToday()
           <li v-for="(r, i) in selectedRelations" :key="i">{{ r.label }}：{{ r.name }}</li>
         </ul>
         <p v-else class="cv-note">尚未登记亲属关系。</p>
-        <button class="cv-btn cv-btn--danger" @click="removeSelected">删除该成员</button>
+        <button class="hf-btn hf-btn--danger" @click="removeSelected">删除该成员</button>
       </div>
     </div>
 

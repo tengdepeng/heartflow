@@ -1,15 +1,15 @@
 <template>
   <section class="cgr-panel" :class="{ 'cgr-panel--reported': report !== null }">
-    <header class="cgr-head">
+    <header class="hf-panel-head cgr-head">
       <div class="cgr-head-text">
-        <h3 class="cgr-title">合规守卫 · 宪法体检报告</h3>
-        <p class="cgr-sub">宪法自查 · 仅审计用户自建 / 编辑规则</p>
+        <h3 class="hf-panel-title cgr-title">合规守卫 · 宪法体检报告</h3>
+        <p class="hf-panel-sub cgr-sub">宪法自查 · 仅审计用户自建 / 编辑规则</p>
       </div>
-      <span v-if="report" class="cgr-badge" :class="`cgr-badge--${report.health}`">{{ healthLabel }}</span>
+      <span v-if="report" class="hf-panel-status cgr-badge" :class="`cgr-badge--${report.health}`">{{ healthLabel }}</span>
     </header>
 
     <div class="cgr-body">
-      <button class="cgr-btn-primary" type="button" @click="runCheck">
+      <button class="hf-btn hf-btn--primary" type="button" @click="runCheck">
         {{ report ? '重新检查' : '运行合规检查' }}
       </button>
 

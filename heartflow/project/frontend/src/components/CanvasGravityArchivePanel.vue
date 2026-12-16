@@ -1,8 +1,8 @@
 <template>
   <section class="cga-panel" aria-label="星盘档案">
-    <div class="cga-head">
-      <span class="cga-title">✦ 星盘档案</span>
-      <span class="cga-sub">星座 · 落点 · 引力</span>
+    <div class="hf-panel-head cga-head">
+      <span class="hf-panel-title cga-title">✦ 星盘档案</span>
+      <span class="hf-panel-sub cga-sub">星座 · 落点 · 引力</span>
     </div>
 
     <!-- 星座档案 -->
@@ -14,7 +14,7 @@
         <div class="cga-cell"><b>{{ activeCount }}</b><span>激活</span></div>
       </div>
 
-      <button class="cga-btn" :disabled="discovering" @click="discover">✦ 从结晶自动生成星座</button>
+      <button class="hf-btn" :disabled="discovering" @click="discover">✦ 从结晶自动生成星座</button>
 
       <p v-if="constellations.length === 0" class="cga-empty">
         暂无星座 · 点击上方按键，让聚集的结晶自动形成星图
@@ -24,7 +24,7 @@
           <div class="cga-row-top">
             <i class="cga-dot" :style="{ background: c.lineColor }"></i>
             <span class="cga-row-name">{{ c.name }}</span>
-            <span class="cga-badge" :class="c.active ? 'on' : 'off'">{{ c.active ? '已激活' : '已停用' }}</span>
+            <span class="hf-panel-status cga-badge" :class="c.active ? 'on' : 'off'">{{ c.active ? '已激活' : '已停用' }}</span>
           </div>
           <p v-if="c.description" class="cga-row-desc">{{ c.description }}</p>
           <div class="cga-row-meta">{{ c.starIds.length }} 颗星 · {{ fmtDate(c.createdAt) }}</div>

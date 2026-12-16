@@ -27,8 +27,8 @@ const hexTypeLabel = (t: { isSixClash: boolean; isSixCombine: boolean }): string
 
 <template>
   <section class="div-panel" data-test="divination-panel">
-    <header class="dp-head">
-      <h3 class="dp-title">术数参照</h3>
+    <header class="hf-panel-head dp-head">
+      <h3 class="hf-panel-title dp-title">术数参照</h3>
       <div class="dp-tabs" role="tablist" aria-label="术数类型">
         <button
           type="button" class="dp-tab" :class="{ 'is-on': tab === 'liuyao' }"

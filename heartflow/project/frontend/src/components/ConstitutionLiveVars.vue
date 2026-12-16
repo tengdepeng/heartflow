@@ -56,11 +56,11 @@ watch(
 
 <template>
   <section class="live-vars-panel">
-    <div class="lv-header">
+    <div class="hf-panel-head lv-header">
       <span class="lv-icon">📡</span>
       <div class="lv-titles">
-        <h2 class="lv-title">宪法生效 · 实时变量</h2>
-        <span class="lv-sub">拨动上方戒律开关，数值即时变化即证明运行时已生效</span>
+        <h2 class="hf-panel-title lv-title">宪法生效 · 实时变量</h2>
+        <span class="hf-panel-sub lv-sub">拨动上方戒律开关，数值即时变化即证明运行时已生效</span>
       </div>
     </div>
     <div class="lv-grid">

@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="daily-rec-panel wm">
-    <div class="drp-head">
-      <span class="drp-title">🌞 每日词汇推荐</span>
+    <div class="hf-panel-head drp-head">
+      <span class="hf-panel-title drp-title">🌞 每日词汇推荐</span>
       <span v-if="stats" class="drp-stats">
         <span>累计 {{ stats.totalRecommendations }}</span>
         <span>完成率 {{ stats.completionRate }}%</span>
@@ -12,7 +12,7 @@
     <!-- 未生成今日推荐 -->
     <div v-if="!today" class="drp-empty">
       <p>今天还没有词汇推荐,生成后会按今日日期固定下来。</p>
-      <button class="wm-btn" :disabled="generating" @click="generate">
+      <button class="hf-btn" :disabled="generating" @click="generate">
         {{ generating ? '生成中…' : '生成今日推荐' }}
       </button>
     </div>
@@ -20,7 +20,7 @@
     <!-- 今日推荐已生成 -->
     <div v-else class="drp-card">
       <div class="drp-card-head">
-        <span class="drp-badge">{{ typeLabel(today.type) }}</span>
+        <span class="hf-panel-status drp-badge">{{ typeLabel(today.type) }}</span>
         <span class="drp-reason">{{ today.reason }}</span>
       </div>
 
@@ -50,7 +50,7 @@
 
       <p class="drp-tip">💡 {{ today.studyTip }}</p>
 
-      <button v-if="!completed" class="wm-btn" @click="complete">标记完成 ✓</button>
+      <button v-if="!completed" class="hf-btn" @click="complete">标记完成 ✓</button>
       <span v-else class="drp-done">今日已完成 ✓</span>
     </div>
   </section>

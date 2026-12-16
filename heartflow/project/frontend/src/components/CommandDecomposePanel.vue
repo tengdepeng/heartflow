@@ -1,11 +1,11 @@
 <template>
   <section class="cdp" data-test="command-decompose" aria-label="跨域任务拆解">
-    <header class="cdp-head">
+    <header class="hf-panel-head cdp-head">
       <div class="cdp-head-titles">
-        <span class="cdp-title">🧩 跨域任务拆解</span>
-        <span class="cdp-sub">一句跨领域调令 · 分头收集 · 汇总结论</span>
+        <span class="hf-panel-title cdp-title">🧩 跨域任务拆解</span>
+        <span class="hf-panel-sub cdp-sub">一句跨领域调令 · 分头收集 · 汇总结论</span>
       </div>
-      <span class="cdp-badge">真实统计</span>
+      <span class="hf-panel-status cdp-badge">真实统计</span>
     </header>
 
     <!-- 输入 -->
@@ -18,8 +18,8 @@
           placeholder="如：帮我查一下最近几天的专注时长和情绪状态，顺便看看笔记和账本"
           @keyup.enter="doDecompose"
         />
-        <button class="cdp-btn cdp-btn--primary" data-test="cdp-run" :disabled="!canDecompose" @click="doDecompose">拆解</button>
-        <button class="cdp-btn" data-test="cdp-sample" type="button" @click="applySample">示例</button>
+        <button class="hf-btn hf-btn--primary" data-test="cdp-run" :disabled="!canDecompose" @click="doDecompose">拆解</button>
+        <button class="hf-btn" data-test="cdp-sample" type="button" @click="applySample">示例</button>
       </div>
 
       <!-- 实时领域识别预览 -->
@@ -41,11 +41,11 @@
     <div v-if="subtasks.length" class="cdp-card" data-test="cdp-results">
       <div class="cdp-results-head">
         <span class="cdp-block-title">分头收集</span>
-        <button v-if="runningCount" class="cdp-btn" data-test="cdp-collect-all" type="button" @click="collectAll">全部收集</button>
+        <button v-if="runningCount" class="hf-btn" data-test="cdp-collect-all" type="button" @click="collectAll">全部收集</button>
         <span v-else-if="allDone" class="cdp-all-done">✓ 全部完成</span>
       </div>
       <ul class="cdp-sub-list">
-        <li v-for="t in subtasks" :key="t.id" class="cdp-sub" :class="{ done: t.status === 'done' }" :data-test="`cdp-sub-${t.domain}`">
+        <li v-for="t in subtasks" :key="t.id" class="hf-panel-sub cdp-sub" :class="{ done: t.status === 'done' }" :data-test="`cdp-sub-${t.domain}`">
           <span class="cdp-sub-dot" :class="{ light: t.status === 'done' }"></span>
           <div class="cdp-sub-main">
             <div class="cdp-sub-head">

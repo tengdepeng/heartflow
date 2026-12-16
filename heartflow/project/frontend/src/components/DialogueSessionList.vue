@@ -1,7 +1,7 @@
 <template>
   <div class="dialogue-session-list">
-    <div class="dsl-head">
-      <span class="dsl-title">🪞 镜我对白会话</span>
+    <div class="hf-panel-head dsl-head">
+      <span class="hf-panel-title dsl-title">🪞 镜我对白会话</span>
       <span class="dsl-count">{{ activeSessions.length }} 活跃 · {{ archivedSessions.length }} 归档</span>
     </div>
 
@@ -17,7 +17,7 @@
             <span v-for="it in s.primaryIntents" :key="it" class="dsl-intent">{{ intentLabel(it) }}</span>
           </div>
         </div>
-        <button class="dsl-btn" @click="dlg.archiveSession(s.id)">归档</button>
+        <button class="hf-btn" @click="dlg.archiveSession(s.id)">归档</button>
       </div>
     </div>
     <p v-else-if="!archivedSessions.length" class="dsl-empty">还没有镜我对白会话</p>
@@ -32,7 +32,7 @@
           </div>
           <div v-if="s.summary" class="dsl-summary">{{ s.summary }}</div>
         </div>
-        <button class="dsl-btn dsl-btn-restore" @click="dlg.restoreSession(s.id)">恢复</button>
+        <button class="hf-btn" @click="dlg.restoreSession(s.id)">恢复</button>
       </div>
     </div>
   </div>

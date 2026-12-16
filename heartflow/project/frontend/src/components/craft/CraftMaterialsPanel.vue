@@ -67,7 +67,7 @@
         <input v-model="form.tagsInput" class="form-input" type="text" placeholder="灵感, 基础" />
       </div>
       <button
-        class="craft-btn craft-btn--primary"
+        class="hf-btn hf-btn--primary"
         type="button"
         :disabled="!form.name.trim()"
         @click="handleAddMaterial"
@@ -131,7 +131,7 @@
           </div>
         </div>
         <div class="mat-actions">
-          <button class="work-btn work-btn--delete" type="button" @click="handleRemove(m)">移除</button>
+          <button class="hf-btn" type="button" @click="handleRemove(m)">移除</button>
         </div>
       </div>
     </div>

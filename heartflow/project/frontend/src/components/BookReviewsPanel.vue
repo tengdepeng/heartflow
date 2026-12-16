@@ -1,9 +1,9 @@
 <template>
   <section class="brv" aria-label="书评与笔记">
-    <div class="brv-head">
+    <div class="hf-panel-head brv-head">
       <div class="brv-title-wrap">
-        <span class="brv-title">书评 · 笔记</span>
-        <span class="brv-sub">记录读后感受，沉淀思考脉络</span>
+        <span class="hf-panel-title brv-title">书评 · 笔记</span>
+        <span class="hf-panel-sub brv-sub">记录读后感受，沉淀思考脉络</span>
       </div>
       <span class="brv-count">{{ reviews.length + notes.length }} 条记录</span>
     </div>
@@ -71,7 +71,7 @@
             </label>
             <input v-model="reviewForm.tags" type="text" class="brv-input" placeholder="标签，逗号分隔" />
           </div>
-          <button type="submit" class="brv-btn" :disabled="!reviewForm.bookTitle.trim() || !reviewForm.content.trim()">发布书评</button>
+          <button type="submit" class="hf-btn" :disabled="!reviewForm.bookTitle.trim() || !reviewForm.content.trim()">发布书评</button>
         </template>
       </form>
 
@@ -138,7 +138,7 @@
           <div class="brv-form-row">
             <input v-model="noteForm.chapter" type="text" class="brv-input" placeholder="章节（可选）" />
             <input v-model.number="noteForm.page" type="number" min="1" class="brv-input brv-input--num" placeholder="页码" />
-            <button type="submit" class="brv-btn" :disabled="!noteForm.bookTitle.trim() || !noteForm.content.trim()">保存笔记</button>
+            <button type="submit" class="hf-btn" :disabled="!noteForm.bookTitle.trim() || !noteForm.content.trim()">保存笔记</button>
           </div>
         </template>
       </form>

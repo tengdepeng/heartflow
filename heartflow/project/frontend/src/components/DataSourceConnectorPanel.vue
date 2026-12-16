@@ -1,8 +1,8 @@
 <template>
   <section class="dscp">
-    <header class="dscp-header">
-      <h2 class="dscp-title">🔌 数据源连接器</h2>
-      <p class="dscp-sub">多源适配 · 连接管理 · 缓存 · 错误恢复</p>
+    <header class="hf-panel-head dscp-header">
+      <h2 class="hf-panel-title dscp-title">🔌 数据源连接器</h2>
+      <p class="hf-panel-sub dscp-sub">多源适配 · 连接管理 · 缓存 · 错误恢复</p>
     </header>
 
     <div class="dscp-stats">
@@ -26,7 +26,7 @@
           >
             <div class="dscp-src-top">
               <span class="dscp-src-name">{{ s.name }}</span>
-              <span class="dscp-badge" :class="'dscp-badge--' + statusOf(s)">{{ statusLabel(statusOf(s)) }}</span>
+              <span class="hf-panel-status dscp-badge" :class="'dscp-badge--' + statusOf(s)">{{ statusLabel(statusOf(s)) }}</span>
             </div>
             <div class="dscp-src-meta">
               <span class="dscp-chip">{{ typeLabel(s.type) }}</span>
@@ -37,25 +37,25 @@
             <div class="dscp-src-actions">
               <button
                 type="button"
-                class="dscp-btn dscp-btn--connect"
+                class="hf-btn"
                 :disabled="isConnectingOrConnected(s)"
                 @click="connect(s.id)"
               >连接</button>
               <button
                 type="button"
-                class="dscp-btn"
+                class="hf-btn"
                 :disabled="statusOf(s) === 'idle' || statusOf(s) === 'disconnected'"
                 @click="disconnect(s.id)"
               >断开</button>
               <button
                 type="button"
-                class="dscp-btn"
+                class="hf-btn"
                 :disabled="statusOf(s) !== 'error'"
                 @click="reconnect(s.id)"
               >重连</button>
               <button
                 type="button"
-                class="dscp-btn dscp-btn--danger"
+                class="hf-btn hf-btn--danger"
                 @click="unregister(s.id)"
               >注销</button>
             </div>
@@ -90,14 +90,14 @@
             </label>
           </div>
           <div class="dscp-form-actions">
-            <button type="button" class="dscp-btn dscp-btn--primary" @click="register" data-testid="dscp-register">
+            <button type="button" class="hf-btn hf-btn--primary" @click="register" data-testid="dscp-register">
               注册
             </button>
             <button
               v-for="p in PRESETS"
               :key="p.name"
               type="button"
-              class="dscp-btn"
+              class="hf-btn"
               @click="registerPreset(p)"
             >{{ p.name }}</button>
           </div>
@@ -109,8 +109,8 @@
         <div class="dscp-block">
           <div class="dscp-block-head">
             <span class="dscp-block-label">缓存</span>
-            <button type="button" class="dscp-btn dscp-btn--sm" data-testid="dscp-clear-cache" @click="clearAllCache">清空</button>
-            <button type="button" class="dscp-btn dscp-btn--sm" @click="clearExpiredCache">清过期</button>
+            <button type="button" class="hf-btn hf-btn--sm" data-testid="dscp-clear-cache" @click="clearAllCache">清空</button>
+            <button type="button" class="hf-btn hf-btn--sm" @click="clearExpiredCache">清过期</button>
           </div>
           <p class="dscp-block-body">
             条目 {{ cacheStats.total }} · 命中 {{ cacheStats.totalHits }} · 过期 {{ cacheStats.expired }}
@@ -120,7 +120,7 @@
         <div class="dscp-block">
           <div class="dscp-block-head">
             <span class="dscp-block-label">错误</span>
-            <button type="button" class="dscp-btn dscp-btn--sm" data-testid="dscp-clear-errors" @click="clearErrors">清空</button>
+            <button type="button" class="hf-btn hf-btn--sm" data-testid="dscp-clear-errors" @click="clearErrors">清空</button>
           </div>
           <div v-if="connector.errors.value.length === 0" class="dscp-block-body dscp-muted">无错误记录</div>
           <ul v-else class="dscp-errors">

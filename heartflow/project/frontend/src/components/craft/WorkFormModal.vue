@@ -65,8 +65,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button class="deco-btn" type="button" @click="closeModal">取消</button>
-            <button class="deco-btn deco-btn--primary" type="button" :disabled="!form.name.trim()" @click="handleSaveWork">
+            <button class="hf-btn" type="button" @click="closeModal">取消</button>
+            <button class="hf-btn hf-btn--primary" type="button" :disabled="!form.name.trim()" @click="handleSaveWork">
               {{ isEditing ? '保存修改' : '创建作品' }}
             </button>
           </div>

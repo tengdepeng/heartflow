@@ -17,7 +17,7 @@
             @input="store.setSearchQuery(searchInput)"
           />
         </div>
-        <button class="craft-btn craft-btn--primary" type="button" @click="openCreateModal">
+        <button class="hf-btn hf-btn--primary" type="button" @click="openCreateModal">
           ✚ 新作品
         </button>
       </div>
@@ -46,7 +46,7 @@
         >
           <div class="work-card-header">
             <span class="work-icon">{{ work.icon }}</span>
-            <span class="work-status" :class="work.status">{{ STATUS_LABEL[work.status] }}</span>
+            <span class="hf-panel-status work-status" :class="work.status">{{ STATUS_LABEL[work.status] }}</span>
           </div>
           <h3 class="work-name">{{ work.name }}</h3>
           <p class="work-desc">{{ work.description }}</p>
@@ -90,7 +90,7 @@
           <div class="work-actions">
             <button
               v-if="work.evolution < 100"
-              class="work-btn work-btn--polish"
+              class="hf-btn"
               type="button"
               :disabled="polishingId === work.id"
               :title="'快速打磨 ' + work.name"
@@ -100,7 +100,7 @@
               <span>{{ polishingId === work.id ? '打磨中...' : '打磨' }}</span>
             </button>
             <button
-              class="work-btn work-btn--edit"
+              class="hf-btn"
               type="button"
               title="编辑"
               @click="openEditModal(work)"
@@ -108,7 +108,7 @@
               编辑
             </button>
             <button
-              class="work-btn work-btn--delete"
+              class="hf-btn"
               type="button"
               title="删除"
               @click="handleDeleteWork(work)"

@@ -1,8 +1,8 @@
 <template>
   <section class="cop" aria-label="渠道优化">
-    <div class="cop-head">
-      <span class="cop-title">📈 渠道优化</span>
-      <span class="cop-sub">概览 · 建议 · 组合 · 时段 · 历史</span>
+    <div class="hf-panel-head cop-head">
+      <span class="hf-panel-title cop-title">📈 渠道优化</span>
+      <span class="hf-panel-sub cop-sub">概览 · 建议 · 组合 · 时段 · 历史</span>
     </div>
 
     <div class="cop-tabs">
@@ -38,7 +38,7 @@
         <button class="cop-toggle" :class="{ on: state.autoOptimizeEnabled }" @click="handleToggleAuto">
           {{ state.autoOptimizeEnabled ? '已启用' : '已停用' }}
         </button>
-        <span v-if="needsOptimization" class="cop-badge">需要优化</span>
+        <span v-if="needsOptimization" class="hf-panel-status cop-badge">需要优化</span>
       </div>
       <p v-if="state.lastOptimizedAt" class="cop-last">上次优化：{{ formatTime(state.lastOptimizedAt) }}</p>
       <div v-if="recentHistory.length" class="cop-mini-history">
@@ -68,7 +68,7 @@
           </div>
           <div class="cop-sug-actions">
             <span class="cop-sug-conf">置信度 {{ Math.round(s.confidence * 100) }}%</span>
-            <button class="cop-btn--small" @click="handleApply(s.id)">应用建议</button>
+            <button class="hf-btn hf-btn--sm" @click="handleApply(s.id)">应用建议</button>
           </div>
         </div>
       </div>

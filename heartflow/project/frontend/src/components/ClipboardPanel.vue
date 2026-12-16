@@ -1,8 +1,8 @@
 <template>
   <section class="clp-panel" data-enter aria-label="快贴剪贴板">
-    <header class="clp-header">
-      <h4 class="clp-title">📋 快贴 · 剪贴板</h4>
-      <p class="clp-subtitle">历史 · 片段 · 清理</p>
+    <header class="hf-panel-head clp-header">
+      <h4 class="hf-panel-title clp-title">📋 快贴 · 剪贴板</h4>
+      <p class="hf-panel-sub clp-subtitle">历史 · 片段 · 清理</p>
     </header>
 
     <!-- 统计概览 -->
@@ -30,7 +30,7 @@
       <textarea v-model="newText" class="clp-textarea" placeholder="粘贴或输入要留存的文本…" @keydown.ctrl.enter="addItem"></textarea>
       <div class="clp-add-row">
         <input v-model="newTags" class="clp-input clp-input-inline" placeholder="标签（逗号分隔，可选）" @keyup.enter="addItem" />
-        <button class="clp-btn clp-btn-primary" :disabled="!newText.trim()" @click="addItem">留存</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!newText.trim()" @click="addItem">留存</button>
       </div>
     </div>
 
@@ -65,7 +65,7 @@
       <div class="clp-snip-add">
         <input v-model="snipTitle" class="clp-input clp-input-inline" placeholder="片段标题…" />
         <input v-model="snipContent" class="clp-input clp-input-inline" placeholder="片段内容…" @keyup.enter="addSnippet" />
-        <button class="clp-btn clp-btn-primary" :disabled="!snipContent.trim()" @click="addSnippet">保存片段</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!snipContent.trim()" @click="addSnippet">保存片段</button>
       </div>
       <div v-if="snippets.length" class="clp-snip-list">
         <div v-for="s in snippets" :key="s.id" class="clp-snip">
@@ -99,8 +99,8 @@
           <input v-model="policyClearPinned" type="checkbox" />
           <span>固定条目一并清理</span>
         </label>
-        <button class="clp-btn" @click="applyPolicy">保存策略</button>
-        <button class="clp-btn clp-btn-clean" @click="cleanNow">立即清理</button>
+        <button class="hf-btn" @click="applyPolicy">保存策略</button>
+        <button class="hf-btn" @click="cleanNow">立即清理</button>
       </div>
       <p v-if="lastCleaned" class="clp-hint">上次清理：{{ lastCleaned }}</p>
     </div>

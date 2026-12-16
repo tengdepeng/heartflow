@@ -49,10 +49,10 @@ function onPick() {
 
 <template>
   <section class="db-panel">
-    <header class="db-head">
+    <header class="hf-panel-head db-head">
       <div class="db-head-text">
         <span class="db-kicker">情绪花房 · 漂流</span>
-        <h3 class="db-title">漂流瓶</h3>
+        <h3 class="hf-panel-title db-title">漂流瓶</h3>
       </div>
       <span class="db-count">{{ driftingCount }} 只漂流中</span>
     </header>
@@ -95,8 +95,8 @@ function onPick() {
         >{{ m }}</button>
       </div>
       <div class="db-actions">
-        <button class="db-btn db-btn--throw" type="button" :disabled="!draft.trim()" @click="onThrow">投入海中</button>
-        <button class="db-btn db-btn--pick" type="button" :disabled="driftingCount === 0 || picking" @click="onPick">
+        <button class="hf-btn" type="button" :disabled="!draft.trim()" @click="onThrow">投入海中</button>
+        <button class="hf-btn" type="button" :disabled="driftingCount === 0 || picking" @click="onPick">
           {{ picking ? '捞取中…' : '捞起一只' }}
         </button>
       </div>

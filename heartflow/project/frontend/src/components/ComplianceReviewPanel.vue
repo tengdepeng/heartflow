@@ -1,11 +1,11 @@
 <template>
   <section class="crv-panel">
-    <header class="crv-head">
+    <header class="hf-panel-head crv-head">
       <div class="crv-head-text">
-        <h3 class="crv-title">合规审查 · 宪法体检表</h3>
-        <p class="crv-sub">仅 auto 项真实探测，manual 项须人工核验</p>
+        <h3 class="hf-panel-title crv-title">合规审查 · 宪法体检表</h3>
+        <p class="hf-panel-sub crv-sub">仅 auto 项真实探测，manual 项须人工核验</p>
       </div>
-      <button class="crv-btn-primary" type="button" :disabled="isLoading" @click="runAuto">
+      <button class="hf-btn hf-btn--primary" type="button" :disabled="isLoading" @click="runAuto">
         {{ isLoading ? '检查中…' : '运行自动检查' }}
       </button>
     </header>
@@ -35,9 +35,9 @@
             </div>
             <p class="crv-item-desc">{{ item.description }}</p>
             <div class="crv-item-actions">
-              <span class="crv-status" :class="`crv-status--${statusKey(item.passed)}`">{{ statusText(item.passed) }}</span>
-              <button class="crv-btn-pass" type="button" @click="mark(item, true)">通过</button>
-              <button class="crv-btn-fail" type="button" @click="mark(item, false)">未通过</button>
+              <span class="hf-panel-status crv-status" :class="`crv-status--${statusKey(item.passed)}`">{{ statusText(item.passed) }}</span>
+              <button class="hf-btn" type="button" @click="mark(item, true)">通过</button>
+              <button class="hf-btn" type="button" @click="mark(item, false)">未通过</button>
             </div>
           </li>
         </ul>

@@ -58,13 +58,13 @@ const hexTypeLabel = (t: { isSixClash: boolean; isSixCombine: boolean }): string
 
 <template>
   <section class="dsuite" data-test="divination-suite">
-    <header class="dsuite-head">
+    <header class="hf-panel-head dsuite-head">
       <div class="dsuite-title-wrap">
-        <h4 class="dsuite-title">术数参照</h4>
-        <span class="dsuite-sub">四盘并列 · 只呈现盘面结构，不判吉凶</span>
+        <h4 class="hf-panel-title dsuite-title">术数参照</h4>
+        <span class="hf-panel-sub dsuite-sub">四盘并列 · 只呈现盘面结构，不判吉凶</span>
       </div>
       <div class="dsuite-actions">
-        <button v-if="on" type="button" class="dsuite-btn" data-test="dsuite-density" @click="cycleDensity" :title="'信息密度：' + DENSITY_LABEL[density] + '（点击切换）'">密度·{{ DENSITY_LABEL[density] }}</button>
+        <button v-if="on" type="button" class="hf-btn" data-test="dsuite-density" @click="cycleDensity" :title="'信息密度：' + DENSITY_LABEL[density] + '（点击切换）'">密度·{{ DENSITY_LABEL[density] }}</button>
         <label class="dsuite-toggle">
           <input v-model="on" type="checkbox" data-test="dsuite-toggle" />
           <span>启用</span>
@@ -205,7 +205,7 @@ const hexTypeLabel = (t: { isSixClash: boolean; isSixCombine: boolean }): string
     <p v-else class="dsuite-off" data-test="dsuite-off">开启后在本地排列四盘（干支 / 节气 / 农历推算），不联网、不上传。</p>
     <div class="dsuite-link">
       <span>要看某件事的可选日期？</span>
-      <button type="button" class="dsuite-btn" data-test="ds-goto-zeri" @click="emit('goto-zeri')">按事项选日子 → 择吉</button>
+      <button type="button" class="hf-btn" data-test="ds-goto-zeri" @click="emit('goto-zeri')">按事项选日子 → 择吉</button>
     </div>
   </section>
 </template>

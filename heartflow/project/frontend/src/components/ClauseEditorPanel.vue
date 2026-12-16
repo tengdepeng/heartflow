@@ -1,8 +1,8 @@
 <template>
   <section class="cep-panel">
-    <div class="cep-header">
-      <h4 class="cep-title">⚖ 立法厅 · 用户条款</h4>
-      <span class="cep-subtitle">宪法体系补全 · 条款增删改 · 修订工作流 · 冲突检测</span>
+    <div class="hf-panel-head cep-header">
+      <h4 class="hf-panel-title cep-title">⚖ 立法厅 · 用户条款</h4>
+      <span class="hf-panel-sub cep-subtitle">宪法体系补全 · 条款增删改 · 修订工作流 · 冲突检测</span>
     </div>
 
     <!-- 统计概览 -->
@@ -56,7 +56,7 @@
           </select>
           <input v-model="form.chapter" class="cep-input cep-input-sm" placeholder="章节(如 用户条款)" />
           <input v-model="form.tagsText" class="cep-input cep-input-sm" placeholder="标签(逗号分隔)" />
-          <button class="cep-btn cep-btn-primary" type="submit">新增条款</button>
+          <button class="hf-btn hf-btn--primary" type="submit">新增条款</button>
         </div>
       </form>
 
@@ -78,13 +78,13 @@
             <span class="cep-clause-severity" :class="`sv-${clause.severity}`">{{ severityLabel(clause.severity) }}</span>
             <span v-if="isKernel(clause)" class="cep-clause-system">内核</span>
             <div class="cep-clause-actions">
-              <button v-if="!isKernel(clause)" class="cep-btn cep-btn-sm" @click="startEdit(clause)">编辑</button>
+              <button v-if="!isKernel(clause)" class="hf-btn hf-btn--sm" @click="startEdit(clause)">编辑</button>
               <button
                 v-if="!isKernel(clause) && clause.status !== 'repealed'"
-                class="cep-btn cep-btn-sm cep-btn-warn"
+                class="hf-btn hf-btn--sm"
                 @click="handleRepeal(clause.id)"
               >废止</button>
-              <button v-if="!isKernel(clause)" class="cep-btn cep-btn-sm cep-btn-danger" @click="handleRemove(clause.id)">删除</button>
+              <button v-if="!isKernel(clause)" class="hf-btn hf-btn--sm" @click="handleRemove(clause.id)">删除</button>
             </div>
           </div>
           <div class="cep-clause-title">{{ clause.title }}</div>
@@ -93,8 +93,8 @@
             <input v-model="editForm.title" class="cep-input" placeholder="标题" />
             <textarea v-model="editForm.content" class="cep-textarea" rows="2"></textarea>
             <div class="cep-form-row">
-              <button class="cep-btn cep-btn-primary" @click="saveEdit(clause.id)">保存</button>
-              <button class="cep-btn" @click="editingId = null">取消</button>
+              <button class="hf-btn hf-btn--primary" @click="saveEdit(clause.id)">保存</button>
+              <button class="hf-btn" @click="editingId = null">取消</button>
             </div>
           </div>
         </div>
@@ -117,7 +117,7 @@
             <option value="repeal">废止</option>
             <option value="add">新增</option>
           </select>
-          <button class="cep-btn cep-btn-primary" type="submit">发起修订</button>
+          <button class="hf-btn hf-btn--primary" type="submit">发起修订</button>
         </div>
         <textarea
           v-if="amForm.changeType !== 'repeal'"
@@ -140,18 +140,18 @@
           <span>提议者：{{ am.proposer }}</span>
         </div>
         <div class="cep-amendment-actions">
-          <button v-if="am.status === 'draft'" class="cep-btn cep-btn-sm" @click="handleSubmitAmendment(am.id)">提交</button>
+          <button v-if="am.status === 'draft'" class="hf-btn hf-btn--sm" @click="handleSubmitAmendment(am.id)">提交</button>
           <button
             v-if="am.status === 'proposed' || am.status === 'under_review'"
-            class="cep-btn cep-btn-sm cep-btn-primary"
+            class="hf-btn hf-btn--sm"
             @click="handleReview(am.id, 'approve')"
           >通过</button>
           <button
             v-if="am.status === 'proposed' || am.status === 'under_review'"
-            class="cep-btn cep-btn-sm cep-btn-danger"
+            class="hf-btn hf-btn--sm"
             @click="handleReview(am.id, 'reject')"
           >驳回</button>
-          <button v-if="am.status === 'approved'" class="cep-btn cep-btn-sm cep-btn-primary" @click="handleEnact(am.id)">生效</button>
+          <button v-if="am.status === 'approved'" class="hf-btn hf-btn--sm" @click="handleEnact(am.id)">生效</button>
         </div>
       </div>
     </div>
@@ -163,7 +163,7 @@
         <div class="cep-conflict-head">
           <span class="cep-conflict-type" :class="`ct-${conflict.type}`">{{ conflictTypeLabel(conflict.type) }}</span>
           <span class="cep-conflict-severity" :class="`cs-${conflict.severity}`">{{ conflictSeverityLabel(conflict.severity) }}</span>
-          <button class="cep-btn cep-btn-sm cep-btn-primary" @click="handleResolve(conflict.id)">标记已解决</button>
+          <button class="hf-btn hf-btn--sm" @click="handleResolve(conflict.id)">标记已解决</button>
         </div>
         <p class="cep-conflict-desc">{{ conflict.description }}</p>
         <p class="cep-conflict-suggestion">建议：{{ conflict.suggestion }}</p>

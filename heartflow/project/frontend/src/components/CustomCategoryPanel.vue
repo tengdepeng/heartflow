@@ -1,8 +1,8 @@
 <template>
   <section class="ccp-panel" aria-label="自定义分类">
-    <header class="ccp-head">
-      <span class="ccp-title">🏷️ 自定义分类</span>
-      <span class="ccp-sub">增删改分类 · 命名 / 配色 / 图标 · 支持层级与既有键位兼容</span>
+    <header class="hf-panel-head ccp-head">
+      <span class="hf-panel-title ccp-title">🏷️ 自定义分类</span>
+      <span class="hf-panel-sub ccp-sub">增删改分类 · 命名 / 配色 / 图标 · 支持层级与既有键位兼容</span>
     </header>
 
     <!-- 收支类型切换 -->
@@ -18,8 +18,8 @@
         <span class="ccp-icon">{{ c.icon }}</span>
         <span class="ccp-name">{{ c.label }}</span>
         <span v-if="c.parentLabel" class="ccp-parent">⊂ {{ c.parentLabel }}</span>
-        <span v-if="c.builtin" class="ccp-badge">内置</span>
-        <button class="ccp-btn ccp-btn--ghost" :title="'编辑 ' + c.label" @click="startEdit(c)">✏</button>
+        <span v-if="c.builtin" class="hf-panel-status ccp-badge">内置</span>
+        <button class="hf-btn hf-btn--ghost" :title="'编辑 ' + c.label" @click="startEdit(c)">✏</button>
         <button
           class="ccp-del"
           :disabled="c.builtin"
@@ -55,8 +55,8 @@
         ></button>
       </div>
       <div class="ccp-edit-actions">
-        <button type="button" class="ccp-btn ccp-btn--ghost" @click="cancelEdit">取消</button>
-        <button class="ccp-btn ccp-btn--primary" :disabled="!editForm.name.trim()">保存</button>
+        <button type="button" class="hf-btn hf-btn--ghost" @click="cancelEdit">取消</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!editForm.name.trim()">保存</button>
       </div>
     </form>
 
@@ -83,7 +83,7 @@
           @click="form.color = c"
         ></button>
       </div>
-      <button class="ccp-btn ccp-btn--primary" :disabled="!form.name.trim()">➕ 建分类</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!form.name.trim()">➕ 建分类</button>
     </form>
   </section>
 </template>

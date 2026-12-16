@@ -1,8 +1,8 @@
 <template>
   <section class="pfp" aria-label="番茄树园">
-    <div class="pfp-head">
-      <span class="pfp-title">🌳 番茄树园</span>
-      <span class="pfp-sub">专注种树 · 任务聚合 · 中断记录</span>
+    <div class="hf-panel-head pfp-head">
+      <span class="hf-panel-title pfp-title">🌳 番茄树园</span>
+      <span class="hf-panel-sub pfp-sub">专注种树 · 任务聚合 · 中断记录</span>
     </div>
 
     <!-- 树园概览 -->
@@ -121,7 +121,7 @@
         <select v-model="intrCategory" class="pfp-select">
           <option v-for="c in INTERRUPTION_CATEGORIES" :key="c" :value="c">{{ INTERRUPTION_CATEGORY_META[c].icon }} {{ INTERRUPTION_CATEGORY_META[c].label }}</option>
         </select>
-        <button class="pfp-btn" @click="recordIntr">记录</button>
+        <button class="hf-btn" @click="recordIntr">记录</button>
       </div>
       <div v-if="interruptions.length" class="pfp-intr-list">
         <div v-for="r in interruptions.slice(0, 6)" :key="r.id" class="pfp-intr">

@@ -1,9 +1,9 @@
 <template>
   <section class="enp">
-    <div class="enp-head">
+    <div class="hf-panel-head enp-head">
       <div class="enp-title-wrap">
-        <span class="enp-title">🔍 词源网络</span>
-        <span class="enp-sub">追溯每一个字的来处，看见它如何生长</span>
+        <span class="hf-panel-title enp-title">🔍 词源网络</span>
+        <span class="hf-panel-sub enp-sub">追溯每一个字的来处，看见它如何生长</span>
       </div>
       <span v-if="dictionarySize" class="enp-size">词典 {{ dictionarySize }} 条</span>
     </div>

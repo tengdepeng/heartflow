@@ -1,8 +1,8 @@
 <template>
   <section class="el-panel" aria-label="事件关联">
-    <div class="el-panel-head">
-      <span class="el-panel-title">🔗 事件关联</span>
-      <span class="el-panel-sub">因果链 · 事件簇 · 跨房间联动</span>
+    <div class="hf-panel-head el-panel-head">
+      <span class="hf-panel-title el-panel-title">🔗 事件关联</span>
+      <span class="hf-panel-sub el-panel-sub">因果链 · 事件簇 · 跨房间联动</span>
     </div>
 
     <!-- 页签切换 -->

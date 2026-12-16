@@ -1,8 +1,8 @@
 <template>
   <section class="cu-panel" aria-label="多币种/汇率">
-    <header class="cu-head">
-      <span class="cu-title">💱 多币种/汇率</span>
-      <span class="cu-sub">基准记账币种 · 汇率表 · 快速换算</span>
+    <header class="hf-panel-head cu-head">
+      <span class="hf-panel-title cu-title">💱 多币种/汇率</span>
+      <span class="hf-panel-sub cu-sub">基准记账币种 · 汇率表 · 快速换算</span>
     </header>
 
     <!-- 基准币种 -->
@@ -11,7 +11,7 @@
       <select v-model="baseSel" class="cu-input" @change="onBaseChange">
         <option v-for="c in CURRENCY_LIST" :key="c.code" :value="c.code">{{ c.symbol }} {{ c.label }} ({{ c.code }})</option>
       </select>
-      <button class="cu-btn cu-btn--ghost" @click="resetRates">恢复默认汇率</button>
+      <button class="hf-btn hf-btn--ghost" @click="resetRates">恢复默认汇率</button>
     </div>
 
     <!-- 汇率表 -->

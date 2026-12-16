@@ -1,12 +1,12 @@
 <template>
   <section class="bwp" aria-label="分支权重">
     <!-- 面板头 -->
-    <div class="bwp-head">
+    <div class="hf-panel-head bwp-head">
       <div class="bwp-head-left">
-        <span class="bwp-title">⚖️ 分支权重</span>
-        <span class="bwp-sub">关注度分配 · 优先级排序</span>
+        <span class="hf-panel-title bwp-title">⚖️ 分支权重</span>
+        <span class="hf-panel-sub bwp-sub">关注度分配 · 优先级排序</span>
       </div>
-      <span class="bwp-badge">{{ attentionNeeded.length }} 需关注</span>
+      <span class="hf-panel-status bwp-badge">{{ attentionNeeded.length }} 需关注</span>
     </div>
 
     <!-- 空态 -->

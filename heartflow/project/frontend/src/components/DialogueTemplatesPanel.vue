@@ -1,8 +1,8 @@
 <template>
   <section class="dtp" aria-label="对话模板">
-    <div class="dtp-head">
-      <span class="dtp-title">🗣️ 对话模板</span>
-      <span class="dtp-sub">模板 · 推荐 · 使用</span>
+    <div class="hf-panel-head dtp-head">
+      <span class="hf-panel-title dtp-title">🗣️ 对话模板</span>
+      <span class="hf-panel-sub dtp-sub">模板 · 推荐 · 使用</span>
     </div>
 
     <!-- 意图学习统计（回收自 mirror/ 陈旧副本：useIntentFeedbackLearning 学习进度） -->
@@ -46,7 +46,7 @@
             </span>
           </div>
           <div class="dtp-tpl-actions">
-            <button class="dtp-btn" @click.stop="useTemplate(t.type)">使用此模板</button>
+            <button class="hf-btn" @click.stop="useTemplate(t.type)">使用此模板</button>
           </div>
         </div>
       </div>

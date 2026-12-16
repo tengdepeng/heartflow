@@ -14,9 +14,9 @@
           aria-label="遗忘仪式"
         >
           <!-- 标题 -->
-          <div class="ritual-header">
+          <div class="hf-panel-head ritual-header">
             <span class="ritual-icon">{{ ritualIcon }}</span>
-            <h3 class="ritual-title">遗忘仪式</h3>
+            <h3 class="hf-panel-title ritual-title">遗忘仪式</h3>
             <p class="ritual-desc">即将遗忘「{{ moduleName }}」的所有数据</p>
           </div>
 
@@ -50,21 +50,21 @@
           <div class="ritual-actions">
             <button
               v-if="currentPhase === 'idle'"
-              class="ritual-btn ritual-btn--start"
+              class="hf-btn"
               @click="startRitual"
             >
               开始仪式
             </button>
             <button
               v-if="currentPhase === 'idle'"
-              class="ritual-btn ritual-btn--cancel"
+              class="hf-btn"
               @click="handleCancel"
             >
               取消
             </button>
             <button
               v-if="currentPhase === 'complete'"
-              class="ritual-btn ritual-btn--done"
+              class="hf-btn"
               @click="handleDone"
             >
               完成
