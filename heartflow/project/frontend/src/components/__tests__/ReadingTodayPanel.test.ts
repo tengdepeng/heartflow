@@ -56,3 +56,29 @@ describe('ReadingTodayPanel 阅读今日台', () => {
     expect(w.find('[data-test="rtp-entry-today"]').classes()).not.toContain('active')
   })
 })
+
+describe('ReadingTodayPanel 设计契约（WCAG AA / 触控目标）', () => {
+  // 源码级断言：组件 scoped CSS 在 jsdom 里不参与布局，直接读源码锁住设计令牌
+  const fs = require('node:fs') as typeof import('node:fs')
+  const path = require('node:path') as typeof import('node:path')
+  const src = fs.readFileSync(path.join(__dirname, '../ReadingTodayPanel.vue'), 'utf8')
+
+  it('强调色文字走 --accent-text 专用通道，装饰底色仍用 --accent', () => {
+    expect(src).toContain('color: var(--accent-text);')
+    expect(src).not.toMatch(/color: var\(--accent\);/)
+    expect(src).toContain('background: var(--accent);')
+  })
+
+  it('四类交互控件均有 44px 触控下限', () => {
+    for (const sel of ['.rtp-go {', '.rtp-todo-item {', '.rtp-deposit-links button {', '.rtp-entry {']) {
+      const i = src.indexOf(sel)
+      expect(i).toBeGreaterThan(-1)
+      expect(src.slice(i, i + 180)).toContain('min-height: 44px')
+    }
+  })
+
+  it('周标签字号不低于 12px 令牌', () => {
+    expect(src).not.toContain('font-size: 10px')
+    expect(src).toContain('.rtp-week-cell span { font-size: var(--hf-f-xs)')
+  })
+})
