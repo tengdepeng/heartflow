@@ -61,7 +61,7 @@ describe('BookShelfPanel 书架录入（接 hall 引擎）', () => {
     await nums[0].setValue(0) // 起页
     await nums[1].setValue(50) // 止页
     await nums[2].setValue(30) // 分钟
-    await sess.find('button.bsf-btn').trigger('click')
+    await sess.find('button.hf-btn').trigger('click')
     await w.vm.$nextTick()
 
     const book = bridge.books.value[0]
@@ -95,7 +95,7 @@ describe('BookShelfPanel 书架录入（接 hall 引擎）', () => {
     const goalInputs = w.findAll('.bsf-goal-edit input.bsf-num')
     await goalInputs[0].setValue(20)
     await goalInputs[1].setValue(45)
-    await w.find('.bsf-goal-edit button.bsf-btn').trigger('click')
+    await w.find('.bsf-goal-edit button.hf-btn').trigger('click')
     await w.vm.$nextTick()
 
     expect(bridge.readingGoal.value.yearlyTarget).toBe(20)

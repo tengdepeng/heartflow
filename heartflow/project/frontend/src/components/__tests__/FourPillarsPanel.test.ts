@@ -44,7 +44,7 @@ describe('FourPillarsPanel 四柱画像', () => {
 
   it('重置出生信息不抛错', async () => {
     const wrapper = await mountPanel()
-    const resetBtn = wrapper.findAll('.sm-btn').find(b => b.text() === '重置')
+    const resetBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '重置')
     await resetBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('四柱画像')

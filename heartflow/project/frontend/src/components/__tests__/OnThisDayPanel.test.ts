@@ -54,7 +54,7 @@ describe('OnThisDayPanel · 历史上的今天', () => {
 
   it('随机一桩只展示一条且标题为随机一桩', async () => {
     const w = mount(OnThisDayPanel)
-    await w.findAll('.otd-btn')[0].trigger('click')
+    await w.findAll('.hf-btn')[0].trigger('click')
     await w.vm.$nextTick()
     expect(w.findAll('.otd-item')).toHaveLength(1)
     expect(w.text()).toContain('随机一桩')
@@ -71,7 +71,7 @@ describe('OnThisDayPanel · 历史上的今天', () => {
     expect(storage.getKV<string[]>(KEY, [])).toContain('h-1949-prc')
     expect(w.text()).toContain('收藏 1')
 
-    await w.findAll('.otd-btn')[1].trigger('click') // 打开收藏夹
+    await w.findAll('.hf-btn')[1].trigger('click') // 打开收藏夹
     await w.vm.$nextTick()
     expect(w.find('.otd-favs').exists()).toBe(true)
     expect(w.find('.otd-favs').text()).toContain('中华人民共和国成立')

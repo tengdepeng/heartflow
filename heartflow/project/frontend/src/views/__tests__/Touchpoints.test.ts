@@ -106,7 +106,7 @@ describe('Touchpoints 殿堂触角视图', () => {
 
   it('通知测试按钮存在且可点击', async () => {
     const wrapper = await createWrapper()
-    const testBtn = wrapper.find('.test-btn')
+    const testBtn = wrapper.find('.hf-btn')
     expect(testBtn.exists()).toBe(true)
     await testBtn.trigger('click')
     // 按钮点击不抛出错误即可，底层 push 由 push-channel 模块处理
@@ -372,7 +372,7 @@ describe('Touchpoints 殿堂触角视图', () => {
       expect(panel.text()).toContain('达成新成就')
       expect(panel.findAll('.ncp-item').length).toBe(2)
       // 标为已读后 hf 存储持久化：重挂载后不再显示
-      const readBtn = panel.findAll('.ncp-btn--small').find(b => b.text() === '标为已读')!
+      const readBtn = panel.findAll('.hf-btn.hf-btn--sm').find(b => b.text() === '标为已读')!
       await readBtn.trigger('click')
       await wrapper.vm.$nextTick()
       expect(panel.findAll('.ncp-item').length).toBe(1)
@@ -481,7 +481,7 @@ describe('Touchpoints 殿堂触角视图', () => {
       await panel.findAll('.ocp-tab')[3].trigger('click')
       await wrapper.vm.$nextTick()
       const before = panel.findAll('.ocp-type-num').length
-      await panel.findAll('.ocp-btn')[0].trigger('click')
+      await panel.findAll('.hf-btn')[0].trigger('click')
       await wrapper.vm.$nextTick()
       // widget 触角的展示数应更新（总展示>0，分布存在）
       expect(panel.text()).toContain('小组件')

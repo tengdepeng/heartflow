@@ -198,7 +198,7 @@ describe('集成：今夜观测计划', () => {
   it('可点击「重新生成」刷新观测计划', async () => {
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    const btn = wrapper.find('.opp-btn')
+    const btn = wrapper.find('.hf-btn')
     expect(btn.exists()).toBe(true)
     await btn.trigger('click')
     await wrapper.vm.$nextTick()

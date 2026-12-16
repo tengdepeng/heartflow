@@ -203,7 +203,7 @@ describe('GreetingWidgetPanel · 问候浮窗与桌面小组件接线', () => {
   it('预览问候：点击 → getGreeting 接线 + 渲染问候语', async () => {
     const wrapper = mount(GreetingWidgetPanel)
     await nextTick()
-    const buttons = wrapper.findAll('.gwp-block')[0].findAll('.gwp-btn')
+    const buttons = wrapper.findAll('.gwp-block')[0].findAll('.hf-btn')
     await buttons[0].trigger('click')
     expect(getGreeting).toHaveBeenCalled()
     await nextTick()
@@ -214,7 +214,7 @@ describe('GreetingWidgetPanel · 问候浮窗与桌面小组件接线', () => {
   it('显示/隐藏浮窗：点击 → show/hide 接线', async () => {
     const wrapper = mount(GreetingWidgetPanel)
     await nextTick()
-    const buttons = wrapper.findAll('.gwp-block')[0].findAll('.gwp-btn')
+    const buttons = wrapper.findAll('.gwp-block')[0].findAll('.hf-btn')
     await buttons[1].trigger('click')
     expect(show).toHaveBeenCalled()
     await buttons[2].trigger('click')
@@ -224,7 +224,7 @@ describe('GreetingWidgetPanel · 问候浮窗与桌面小组件接线', () => {
   it('重置：点击 → reset 接线', async () => {
     const wrapper = mount(GreetingWidgetPanel)
     await nextTick()
-    const buttons = wrapper.findAll('.gwp-block')[0].findAll('.gwp-btn')
+    const buttons = wrapper.findAll('.gwp-block')[0].findAll('.hf-btn')
     await buttons[3].trigger('click')
     expect(reset).toHaveBeenCalled()
   })
@@ -236,7 +236,7 @@ describe('GreetingWidgetPanel · 问候浮窗与桌面小组件接线', () => {
     const chips = block.findAll('.gwp-chip')
     // 添加类型 chips：6 种（番茄钟/逐日心锚/情绪速记/速记便签/气象心情/每日一言）
     await chips[1].trigger('click')
-    const addBtn = block.findAll('.gwp-btn').find((b) => b.text().includes('添加'))
+    const addBtn = block.findAll('.hf-btn').find((b) => b.text().includes('添加'))
     await addBtn!.trigger('click')
     expect(addWidget).toHaveBeenCalledWith('daily-anchor')
     await nextTick()
@@ -252,7 +252,7 @@ describe('GreetingWidgetPanel · 问候浮窗与桌面小组件接线', () => {
     const wrapper = mount(GreetingWidgetPanel)
     await nextTick()
     const block = wrapper.findAll('.gwp-block')[1]
-    const delBtn = block.findAll('.gwp-btn').find((b) => b.text().includes('删除'))
+    const delBtn = block.findAll('.hf-btn').find((b) => b.text().includes('删除'))
     await delBtn!.trigger('click')
     expect(removeWidget).toHaveBeenCalledWith('w_1')
   })
@@ -279,7 +279,7 @@ describe('GreetingWidgetPanel · 问候浮窗与桌面小组件接线', () => {
     const wrapper = mount(GreetingWidgetPanel)
     await nextTick()
     const block = wrapper.findAll('.gwp-block')[1]
-    const resetBtn = block.findAll('.gwp-btn').find((b) => b.text().includes('重置默认布局'))
+    const resetBtn = block.findAll('.hf-btn').find((b) => b.text().includes('重置默认布局'))
     await resetBtn!.trigger('click')
     expect(resetToDefault).toHaveBeenCalled()
     await nextTick()

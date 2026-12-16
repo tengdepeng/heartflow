@@ -153,12 +153,12 @@ describe('SpaceRouteArchivePanel 空间·路线谱', () => {
     const wrapper = mountPanel()
     await nextTick()
 
-    const syncBtn = wrapper.findAll('.spr-btn').find(b => b.text().includes('同步房间布线'))
+    const syncBtn = wrapper.findAll('.hf-btn').find(b => b.text().includes('同步房间布线'))
     await syncBtn!.trigger('click')
     await nextTick()
     expect(wrapper.findAll('.spr-stat')[0].text()).toContain('3')
 
-    const resetBtn = wrapper.findAll('.spr-btn').find(b => b.text() === '重置')
+    const resetBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '重置')
     await resetBtn!.trigger('click')
     await nextTick()
     expect(wrapper.findAll('.spr-stat')[0].text()).toContain('3')

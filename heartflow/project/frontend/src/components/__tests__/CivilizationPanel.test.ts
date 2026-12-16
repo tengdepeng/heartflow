@@ -153,7 +153,7 @@ describe('CivilizationPanel 交互', () => {
     await w.find('input[aria-label="成员姓名"]').setValue('李四')
     await w.find('[data-test="cv-family-add"]').trigger('click')
     expect(w.find('[data-test="cv-family-detail"]').exists()).toBe(true)
-    await w.find('.cv-btn--danger').trigger('click')
+    await w.find('.hf-btn.hf-btn--danger').trigger('click')
     expect(w.findAll('.cv-fm').length).toBe(0)
   })
 

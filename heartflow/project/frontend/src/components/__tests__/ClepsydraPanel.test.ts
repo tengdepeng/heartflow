@@ -104,7 +104,7 @@ describe('ClepsydraPanel 工作光仪', () => {
     ]
     const wrapper = await mountPanel(records)
     expect(wrapper.text()).toContain('待删除记录')
-    const delBtn = wrapper.findAll('button.clp-btn--danger').find(b => b.text() === '✕')
+    const delBtn = wrapper.findAll('button.hf-btn.hf-btn--danger').find(b => b.text() === '✕')
     await delBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).not.toContain('待删除记录')

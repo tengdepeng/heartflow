@@ -122,7 +122,7 @@ describe('SeasonalRituals 岁时阁视图', () => {
     const select = wrapper.find('.sr-add-form .sr-select')
     await select.setValue('spring')
     // 点击添加
-    const addBtn = wrapper.find('.sr-btn')
+    const addBtn = wrapper.find('.hf-btn')
     await addBtn.trigger('click')
     await wrapper.vm.$nextTick()
     // 验证添加后显示

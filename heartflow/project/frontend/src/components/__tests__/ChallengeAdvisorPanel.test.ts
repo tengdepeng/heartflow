@@ -80,7 +80,7 @@ describe('ChallengeAdvisorPanel 挑战顾问', () => {
 
   it('点击采纳触发 adopt 事件', async () => {
     const wrapper = await mountPanel([makeHabit(), makeHabitB()])
-    const recBtn = wrapper.find('.cap-btn')
+    const recBtn = wrapper.find('.hf-btn')
     await recBtn.trigger('click')
     expect(wrapper.emitted('adopt')).toBeTruthy()
     const payload = wrapper.emitted('adopt')![0][0] as any

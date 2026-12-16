@@ -36,7 +36,7 @@ describe('MirrorDeepPanel 年度对话', () => {
 
   it('无留痕年份展开为静默陈列', async () => {
     const w = await getWrapper()
-    await w.find('.mdp-btn').trigger('click') // 展开这一年
+    await w.find('.hf-btn').trigger('click') // 展开这一年
     expect(w.text()).toContain('静默')
     w.unmount()
   })
@@ -50,7 +50,7 @@ describe('MirrorDeepPanel 幕僚调度', () => {
     const chips = w.findAll('.mdp-chip')
     await chips[1].trigger('click')
     await chips[2].trigger('click')
-    await w.find('.mdp-dispatch-form .mdp-btn').trigger('submit')
+    await w.find('.mdp-dispatch-form .hf-btn').trigger('submit')
     expect(w.text()).toContain('待命')
     // 策略由调令文本推断为串行，并持久化到本地记录
     const stored = JSON.parse(mockKV.get('mirror.dispatch.records') as string)
@@ -65,7 +65,7 @@ describe('MirrorDeepPanel 任务拆解', () => {
     const w = await getWrapper()
     await w.findAll('.mdp-tab')[2].trigger('click')
     await w.find('.mdp-decompose-form input').setValue('学习非线性代数')
-    await w.find('.mdp-decompose-form .mdp-btn').trigger('submit')
+    await w.find('.mdp-decompose-form .hf-btn').trigger('submit')
     expect(w.text()).toContain('非线性代数')
     expect(w.findAll('.mdp-plan-step').length).toBeGreaterThanOrEqual(1)
     w.unmount()

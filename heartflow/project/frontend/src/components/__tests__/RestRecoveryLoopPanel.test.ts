@@ -65,7 +65,7 @@ describe('RestRecoveryLoopPanel', () => {
     const w = mount(RestRecoveryLoopPanel, { global: { stubs: { 'router-link': routerLinkStub } } })
     await w.find('.rrl-toggle').trigger('click')
     await w.vm.$nextTick()
-    await w.find('.rrl-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     await w.vm.$nextTick()
     expect(w.text()).toContain('综合恢复度')
   })

@@ -132,7 +132,7 @@ describe('集成：星盘档案', () => {
   it('从结晶自动生成星座：预置三颗结晶点击按键生成星座并落持久化', async () => {
     const { wrapper, storageMock } = await mountCga([crystal(), crystal(), crystal()])
     const el = cga(wrapper)
-    await el.find('.cga-btn').trigger('click')
+    await el.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(el.findAll('.cga-row').length).toBe(1)
     expect(el.text()).toContain('专注之星 #1')

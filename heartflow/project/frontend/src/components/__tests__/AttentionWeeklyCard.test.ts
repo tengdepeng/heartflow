@@ -42,7 +42,7 @@ function report(hasData: boolean): AttentionWeeklyReport {
 describe('AttentionWeeklyCard', () => {
   it('无样本时按钮禁用并给出开启引导', () => {
     const w = mount(AttentionWeeklyCard, { props: { report: report(false), trend } })
-    expect(w.find('.awc-btn').attributes('disabled')).toBeDefined()
+    expect(w.find('.hf-btn').attributes('disabled')).toBeDefined()
     expect(w.text()).toContain('开启感知并积累样本后可生成')
   })
 
@@ -56,7 +56,7 @@ describe('AttentionWeeklyCard', () => {
       props: { report: report(true), trend, ranking },
       attachTo: document.body,
     })
-    await w.find('.awc-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     await w.vm.$nextTick()
     expect(renderMock.mock.calls[0][3]).toEqual(ranking)
     const close = document.body.querySelector('.awc-close') as HTMLButtonElement | null
@@ -69,7 +69,7 @@ describe('AttentionWeeklyCard', () => {
       props: { report: report(true), trend },
       attachTo: document.body,
     })
-    await w.find('.awc-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     await w.vm.$nextTick()
     // Teleport 内容在 document.body，不在组件根节点里
     const img = document.body.querySelector('.awc-overlay img') as HTMLImageElement | null

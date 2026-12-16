@@ -62,7 +62,7 @@ describe('ObservationPlanPanel 今夜观测计划面板', () => {
 
   it('重新生成按钮可刷新计划', async () => {
     const wrapper = await mountPanel()
-    const btn = wrapper.find('.opp-btn')
+    const btn = wrapper.find('.hf-btn')
     expect(btn.exists()).toBe(true)
     await btn.trigger('click')
     await wrapper.vm.$nextTick()

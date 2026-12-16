@@ -135,7 +135,7 @@ describe('AppSpace 本地注意力 · 数字健康', () => {
     it('收藏 tab 可收藏并展示', async () => {
       const wrapper = await getWrapper()
       // 市场 tab 默认展示第一条番茄钟的收藏按钮
-      await wrapper.findAll('.amp-item')[0].find('.hf-btn.hf-btn--sm').trigger('click')
+      await wrapper.findAll('.amp-item')[0].find('.hf-btn.hf-btn.hf-btn--sm').trigger('click')
       await nextTick()
       // 切到收藏 tab
       await wrapper.findAll('.amp-tab')[2].trigger('click')

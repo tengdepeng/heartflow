@@ -86,7 +86,7 @@ describe('WishAnchorPanel 心愿锚', () => {
     const wrapper = await mountPanel({})
     await wrapper.find('input[placeholder="心愿内容"]').setValue('学会游泳')
     await wrapper.find('input[type="date"]').setValue(dateStr(30))
-    await wrapper.find('button.wa-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('学会游泳')
     const records = (await storedKV())[WISHES_KEY]

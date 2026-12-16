@@ -68,11 +68,11 @@ describe('BranchVisualizationPanel 分支可视化', () => {
     const { branches } = makeWorld()
     const wrapper = await mountPanel(branches)
 
-    const buttons = wrapper.findAll('.bvp-layout-row .bvp-btn')
+    const buttons = wrapper.findAll('.bvp-layout-row .hf-btn')
     expect(buttons.length).toBe(4)
     await buttons[1].trigger('click') // 径向
 
-    expect(wrapper.findAll('.bvp-layout-row .bvp-btn')[1].classes()).toContain('active')
+    expect(wrapper.findAll('.bvp-layout-row .hf-btn')[1].classes()).toContain('active')
     expect(wrapper.findAll('.bvp-node').length).toBe(3)
   })
 

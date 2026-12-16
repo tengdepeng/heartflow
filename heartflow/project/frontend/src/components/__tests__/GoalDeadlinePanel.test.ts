@@ -53,7 +53,7 @@ describe('目标截止日面板（OCTA 候选 E）', () => {
     const goal = g.create('写论文', 'target', 'work')
     const w = mount(GoalDeadlinePanel)
     // 进入编辑
-    const setBtn = w.findAll('.gd-btn').find((b) => b.text() === '设')
+    const setBtn = w.findAll('.hf-btn').find((b) => b.text() === '设')
     expect(setBtn).toBeTruthy()
     await setBtn!.trigger('click')
     // 输入日期
@@ -61,7 +61,7 @@ describe('目标截止日面板（OCTA 候选 E）', () => {
     expect(input.exists()).toBe(true)
     await input.setValue(localKey(3))
     // 保存
-    const saveBtn = w.findAll('.gd-btn').find((b) => b.text() === '存')
+    const saveBtn = w.findAll('.hf-btn').find((b) => b.text() === '存')
     await saveBtn!.trigger('click')
     // 引擎层已写入
     expect(getDeadline(goal.id)).toBe(localKey(3))
@@ -77,12 +77,12 @@ describe('目标截止日面板（OCTA 候选 E）', () => {
     const goal = g.create('跑半马', 'target', 'health')
     g.update(goal.id, { title: '跑半马' })
     const w = mount(GoalDeadlinePanel)
-    await w.findAll('.gd-btn').find((b) => b.text() === '设')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '设')!.trigger('click')
     await w.find('.gd-input').setValue(localKey(5))
-    await w.findAll('.gd-btn').find((b) => b.text() === '存')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '存')!.trigger('click')
     await w.vm.$nextTick()
     // 按钮变「改」
-    expect(w.findAll('.gd-btn').some((b) => b.text() === '改')).toBe(true)
+    expect(w.findAll('.hf-btn').some((b) => b.text() === '改')).toBe(true)
     w.unmount()
   })
 
@@ -91,15 +91,15 @@ describe('目标截止日面板（OCTA 候选 E）', () => {
     const goal = g.create('冥想', 'target', 'growth')
     const w = mount(GoalDeadlinePanel)
     // 先设一次
-    await w.findAll('.gd-btn').find((b) => b.text() === '设')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '设')!.trigger('click')
     await w.find('.gd-input').setValue(localKey(5))
-    await w.findAll('.gd-btn').find((b) => b.text() === '存')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '存')!.trigger('click')
     await w.vm.$nextTick()
     expect(getDeadline(goal.id)).toBeTruthy()
     // 再编辑并清空
-    await w.findAll('.gd-btn').find((b) => b.text() === '改')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '改')!.trigger('click')
     await w.find('.gd-input').setValue('')
-    await w.findAll('.gd-btn').find((b) => b.text() === '存')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '存')!.trigger('click')
     await w.vm.$nextTick()
     expect(getDeadline(goal.id)).toBeUndefined()
     w.unmount()
@@ -109,9 +109,9 @@ describe('目标截止日面板（OCTA 候选 E）', () => {
     const g = useGoal()
     const goal = g.create('学梵语', 'target', 'growth')
     const w = mount(GoalDeadlinePanel)
-    await w.findAll('.gd-btn').find((b) => b.text() === '设')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '设')!.trigger('click')
     await w.find('.gd-input').setValue(localKey(5))
-    await w.findAll('.gd-btn').find((b) => b.text() === '撤')!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text() === '撤')!.trigger('click')
     await w.vm.$nextTick()
     expect(getDeadline(goal.id)).toBeUndefined()
     w.unmount()

@@ -156,7 +156,7 @@ describe('DreamNook 视图', () => {
     const textarea = wrapper.find('.dn-textarea')
     await textarea.setValue('梦境内容')
     // 保存梦境按钮（唯一不带 ghost-btn 的 dn-btn）
-    await wrapper.find('button.dn-btn:not(.dn-ghost-btn)').trigger('click')
+    await wrapper.find('button.hf-btn:not(.dn-ghost-btn)').trigger('click')
     expect(mockStore.recordDream).toHaveBeenCalled()
     expect(mockDreams.value).toHaveLength(1)
     expect(mockDreams.value[0].title).toBe('测试梦')
@@ -170,8 +170,8 @@ describe('DreamNook 视图', () => {
     const wrapper = await getWrapper()
     const cards = wrapper.findAll('.dream-card')
     await cards[0].trigger('click')
-    const delBtns = wrapper.findAll('.tiny-btn')
-    // 删除按钮是最后一个 .tiny-btn（归档→发送→删除）
+    const delBtns = wrapper.findAll('.hf-btn')
+    // 删除按钮是最后一个 .hf-btn（归档→发送→删除）
     await delBtns[delBtns.length - 1].trigger('click')
     expect(mockStore.deleteDream).toHaveBeenCalled()
   })
@@ -202,7 +202,7 @@ describe('DreamNook 视图', () => {
     // 操作按钮仅在卡片展开后渲染
     await wrapper.find('.dream-card').trigger('click')
     await wrapper.vm.$nextTick()
-    const sendBtn = wrapper.find('.send-btn')
+    const sendBtn = wrapper.find('.hf-btn')
     expect(sendBtn.text()).toContain('梦境区')
     await sendBtn.trigger('click')
     expect(mockStore.linkParallelWorld).toHaveBeenCalledWith('d1', 'dream-realm')

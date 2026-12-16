@@ -81,7 +81,7 @@ describe('WisdomPavilion 知微阁', () => {
 
   it('查看按钮初始禁用', async () => {
     const wrapper = await getWrapper()
-    const askBtn = wrapper.find('.wp-ask-box .wp-btn')
+    const askBtn = wrapper.find('.wp-ask-box .hf-btn')
     expect(askBtn.exists()).toBe(true)
     expect(askBtn.attributes('disabled')).toBeDefined()
   })

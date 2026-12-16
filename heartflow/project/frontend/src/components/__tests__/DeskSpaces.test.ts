@@ -133,14 +133,14 @@ describe('DeskSpaces · 桌面收纳空间', () => {
     expect(w.find('.ds-head-icon').text()).toBe(picked)
 
     // 删除：二次确认后才生效（误点 🗑 不会删数据）
-    await w.find('.ds-btn-danger').trigger('click')
+    await w.find('.hf-btn.hf-btn--danger').trigger('click')
     expect(w.find('.ds-del-confirm').exists()).toBe(true)
     expect(w.findAll('.ds-folder').length).toBe(1)
     await w.find('.ds-del-no').trigger('click')
     expect(w.find('.ds-del-confirm').exists()).toBe(false)
     expect(w.findAll('.ds-folder').length).toBe(1)
 
-    await w.find('.ds-btn-danger').trigger('click')
+    await w.find('.hf-btn.hf-btn--danger').trigger('click')
     await w.find('.ds-del-yes').trigger('click')
     expect(w.findAll('.ds-folder').length).toBe(0)
     expect(w.find('.ds-panel').exists()).toBe(false)
@@ -155,7 +155,7 @@ describe('DeskSpaces · 桌面收纳空间', () => {
     await input.setValue('临时空间')
     await input.trigger('change')
 
-    await w.find('.ds-btn-danger').trigger('click')
+    await w.find('.hf-btn.hf-btn--danger').trigger('click')
     await w.find('.ds-del-yes').trigger('click')
     expect(w.findAll('.ds-folder').length).toBe(0)
 
@@ -267,8 +267,8 @@ describe('DeskSpaces · 桌面收纳空间', () => {
     expect(w.findAll('.ds-pick').length).toBeGreaterThan(0)
 
     // 图标化按钮（删除/关闭/常用收纳）必须有 aria-label，键盘读屏可辨
-    expect(w.find('.ds-btn-danger').attributes('aria-label')).toBe('删除空间')
-    const headerBtns = w.findAll('.ds-btn')
+    expect(w.find('.hf-btn.hf-btn--danger').attributes('aria-label')).toBe('删除空间')
+    const headerBtns = w.findAll('.hf-btn')
     expect(headerBtns[headerBtns.length - 1]?.attributes('aria-label')).toBe('关闭空间')
     expect(w.find('.ds-quick-btn').attributes('aria-label')).toBe('一键收纳常用房间')
     w.unmount()

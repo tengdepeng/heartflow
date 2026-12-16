@@ -376,7 +376,7 @@ describe('Rest 息壤视图', () => {
     await durationInput.setValue(20)
 
     // 点击保存
-    await wrapper.find('.rfa-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
 
     // 验证 setKV 被调用（持久化数据）——按 key 精确取保存调用（挂载面板的成就写入会先于本调用）
     expect(mockSetKV).toHaveBeenCalledWith('rest:break_records', expect.any(Array))
@@ -408,7 +408,7 @@ describe('Rest 息壤视图', () => {
     expect(nameInput.value).toBe('冥想')
 
     // 点击取消关闭弹窗
-    const cancelBtn = modalOverlay!.querySelector('.rma-btn--cancel') as HTMLButtonElement
+    const cancelBtn = modalOverlay!.querySelector('.hf-btn') as HTMLButtonElement
     cancelBtn.click()
     // 等待 Vue 更新
     await new Promise(resolve => setTimeout(resolve, 0))
@@ -438,7 +438,7 @@ describe('Rest 息壤视图', () => {
     recoveryInput.dispatchEvent(new Event('input'))
 
     // 点击保存
-    const saveBtn = modalOverlay!.querySelector('.rma-btn--primary') as HTMLButtonElement
+    const saveBtn = modalOverlay!.querySelector('.hf-btn.hf-btn--primary') as HTMLButtonElement
     saveBtn.click()
 
     // 等待 Vue 更新
@@ -601,7 +601,7 @@ describe('集成：休息提醒面板', () => {
 
   it('模拟检测按钮可触发提醒预览', async () => {
     const wrapper = await getWrapper()
-    await wrapper.find('.rrp-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     // 面板 onMounted 已跑一次模拟；点击后应产出同一批默认提醒的预览
     expect(wrapper.find('.rrp-sim-result, .rrp-sim-none').exists()).toBe(true)
   })

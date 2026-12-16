@@ -352,7 +352,7 @@ describe('Craft 匠庐视图', () => {
 
   it('打开新增作品模态框', async () => {
     const wrapper = await getWrapper()
-    await wrapper.find('.craft-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
 
     // 模态框通过 Teleport 到 body
@@ -369,7 +369,7 @@ describe('Craft 匠庐视图', () => {
   it('保存新增作品', async () => {
     const wrapper = await getWrapper()
     // 打开模态框
-    await wrapper.find('.craft-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
 
     // 填写名称（使用 InputEvent 确保 v-model 能正确捕获）
@@ -380,7 +380,7 @@ describe('Craft 匠庐视图', () => {
     await wrapper.vm.$nextTick()
 
     // 点击创建按钮
-    const saveBtn = document.querySelector('.modal-footer .deco-btn--primary') as HTMLButtonElement
+    const saveBtn = document.querySelector('.modal-footer .hf-btn.hf-btn--primary') as HTMLButtonElement
     expect(saveBtn).not.toBeNull()
     expect(saveBtn!.disabled).toBe(false) // 确认按钮已启用
     saveBtn!.click()
@@ -408,7 +408,7 @@ describe('Craft 匠庐视图', () => {
     await wrapper.vm.$nextTick()
 
     // 点击第一个作品的编辑按钮
-    const editBtns = wrapper.findAll('.work-btn--edit')
+    const editBtns = wrapper.findAll('.hf-btn')
     expect(editBtns.length).toBeGreaterThan(0)
     await editBtns[0].trigger('click')
     await wrapper.vm.$nextTick()
@@ -436,7 +436,7 @@ describe('Craft 匠庐视图', () => {
     window.confirm = vi.fn(() => true)
 
     try {
-      await wrapper.find('.work-btn--delete').trigger('click')
+      await wrapper.find('.hf-btn').trigger('click')
       expect(mockRemoveWork).toHaveBeenCalledWith('w1')
     } finally {
       window.confirm = originalConfirm
@@ -453,7 +453,7 @@ describe('Craft 匠庐视图', () => {
     window.confirm = vi.fn(() => false)
 
     try {
-      await wrapper.find('.work-btn--delete').trigger('click')
+      await wrapper.find('.hf-btn').trigger('click')
       expect(mockRemoveWork).not.toHaveBeenCalled()
     } finally {
       window.confirm = originalConfirm
@@ -638,7 +638,7 @@ describe('集成：材料库面板', () => {
     const nameInput = wrapper.find('.mat-add-form .form-input[placeholder="材料名称"]')
     expect(nameInput.exists()).toBe(true)
     await nameInput.setValue('檀香木')
-    const addBtn = wrapper.find('.mat-add-form .craft-btn--primary')
+    const addBtn = wrapper.find('.mat-add-form .hf-btn.hf-btn--primary')
     expect(addBtn.attributes('disabled')).toBeUndefined()
     await addBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -679,7 +679,7 @@ describe('集成：高级工坊面板', () => {
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
     await wrapper.find('.adv-inspire-form .form-input[placeholder="灵感标题"]').setValue('初代世界观')
-    await wrapper.find('.adv-inspire-form .craft-btn--primary').trigger('click')
+    await wrapper.find('.adv-inspire-form .hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.adv-inspire-list').exists()).toBe(true)
     expect(wrapper.text()).toContain('初代世界观')

@@ -76,7 +76,7 @@ describe('SeedInheritancePanel · 第47条 逐项授权', () => {
     // 默认 highlight 粒度
     expect(w.find('.preview-item').exists()).toBe(true)
     // 切到全部细节
-    const fullBtn = w.findAll('.gran-btn').find(b => b.text() === '全部细节')!
+    const fullBtn = w.findAll('.hf-btn').find(b => b.text() === '全部细节')!
     await fullBtn.trigger('click')
     expect(w.find('.pi-content').text()).toContain('完整')
   })
@@ -87,7 +87,7 @@ describe('SeedInheritancePanel · 第47条 发送前预览 + 守护室日志', (
 
   it('发送后写入日志且预览条目数正确', async () => {
     const w = mountPanel()
-    const sendBtn = w.find('.send-btn')
+    const sendBtn = w.find('.hf-btn')
     expect(sendBtn.attributes('disabled')).toBeUndefined()
     await sendBtn.trigger('click')
     // 日志区出现 1 条
@@ -97,7 +97,7 @@ describe('SeedInheritancePanel · 第47条 发送前预览 + 守护室日志', (
 
   it('无匹配种子时发送按钮禁用', async () => {
     const w = mountPanel({ seeds: [] })
-    expect(w.find('.send-btn').attributes('disabled')).toBeDefined()
+    expect(w.find('.hf-btn').attributes('disabled')).toBeDefined()
   })
 })
 
@@ -106,7 +106,7 @@ describe('SeedInheritancePanel · 第48条 收回', () => {
 
   it('收回后标记 revoked 且收回按钮消失', async () => {
     const w = mountPanel()
-    await w.find('.send-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     const revokeBtn = w.find('.log-revoke-btn')
     expect(revokeBtn.exists()).toBe(true)
     await revokeBtn.trigger('click')
@@ -122,7 +122,7 @@ describe('SeedInheritancePanel · 第48条 收回', () => {
     // 勾选永久赠予
     const cb = w.find('.permanent-toggle input')
     await cb.setValue(true)
-    await w.find('.send-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     expect(w.find('.log-revoke-btn').exists()).toBe(false)
     expect(w.find('.log-item').text()).toContain('永久赠予')
   })

@@ -29,20 +29,20 @@ describe('LightRecordsPanel', () => {
     expect(wrapper.text()).toContain('呼吸冥想')
     expect(wrapper.text()).toContain('把执念放下')
     // 活跃区应有「归档」按钮
-    const archiveBtns = wrapper.findAll('button.lr-btn').filter(b => b.text() === '归档')
+    const archiveBtns = wrapper.findAll('button.hf-btn').filter(b => b.text() === '归档')
     expect(archiveBtns.length).toBeGreaterThanOrEqual(2)
   })
 
   it('点击归档将冥想移入已归档并可恢复', async () => {
     const { wrapper, pavilion } = await mountPanel()
     const m = pavilion.meditations.value[0]
-    const archiveBtn = wrapper.findAll('button.lr-btn').find(b => b.text() === '归档')!
+    const archiveBtn = wrapper.findAll('button.hf-btn').find(b => b.text() === '归档')!
     await archiveButton(archiveBtn)
 
     expect(pavilion.archivedMeditations.value.some(x => x.id === m.id)).toBe(true)
     expect(pavilion.activeMeditations.value.some(x => x.id === m.id)).toBe(false)
     // 已归档区出现「恢复」按钮
-    const restoreBtn = wrapper.findAll('button.lr-btn-restore').find(b => b.text() === '恢复')
+    const restoreBtn = wrapper.findAll('button.hf-btn').find(b => b.text() === '恢复')
     expect(restoreBtn).toBeTruthy()
     await archiveButton(restoreBtn!)
     expect(pavilion.activeMeditations.value.some(x => x.id === m.id)).toBe(true)
@@ -52,7 +52,7 @@ describe('LightRecordsPanel', () => {
     const { wrapper, pavilion } = await mountPanel()
     const r = pavilion.releases.value[0]
     // 找到释怀区的归档按钮（第二个）
-    const archiveBtns = wrapper.findAll('button.lr-btn').filter(b => b.text() === '归档')
+    const archiveBtns = wrapper.findAll('button.hf-btn').filter(b => b.text() === '归档')
     await archiveButton(archiveBtns[archiveBtns.length - 1])
 
     expect(pavilion.archivedReleases.value.some(x => x.id === r.id)).toBe(true)

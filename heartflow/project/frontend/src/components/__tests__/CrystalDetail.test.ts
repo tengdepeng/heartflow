@@ -169,14 +169,14 @@ describe('CrystalDetail', () => {
 
   it('渲染关闭按钮', async () => {
     const wrapper = await getWrapper({ crystal: mockCrystal, session: mockSession })
-    const closeBtn = document.querySelector('.close-btn') as HTMLButtonElement
+    const closeBtn = document.querySelector('.hf-btn') as HTMLButtonElement
     expect(closeBtn).not.toBeNull()
     wrapper.unmount()
   })
 
   it('点击关闭按钮触发 close 事件', async () => {
     const wrapper = await getWrapper({ crystal: mockCrystal, session: mockSession })
-    const closeBtn = document.querySelector('.close-btn') as HTMLButtonElement
+    const closeBtn = document.querySelector('.hf-btn') as HTMLButtonElement
     closeBtn.click()
     await wrapper.vm.$nextTick()
     expect(wrapper.emitted('close')).toHaveLength(1)

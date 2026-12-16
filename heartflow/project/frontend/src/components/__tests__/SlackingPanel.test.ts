@@ -44,10 +44,10 @@ describe('SlackingPanel 摸鱼计算机', () => {
 
   it('开始摸鱼后按钮切换为收手', async () => {
     const wrapper = await mountPanel({})
-    expect(wrapper.find('.slk-btn-stop').exists()).toBe(false)
-    await wrapper.find('.slk-btn').trigger('click')
+    expect(wrapper.find('.hf-btn').exists()).toBe(false)
+    await wrapper.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('.slk-btn-stop').exists()).toBe(true)
+    expect(wrapper.find('.hf-btn').exists()).toBe(true)
     wrapper.unmount()
   })
 

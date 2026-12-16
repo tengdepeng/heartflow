@@ -84,7 +84,7 @@ describe('VocabPanel 词书背单词', () => {
   it('新建词书并持久化', async () => {
     const wrapper = await mountPanel({})
     await wrapper.find('input.vb-input').setValue('考研词汇')
-    await wrapper.find('button.vb-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('考研词汇')
     const kv = await readKv()
@@ -100,7 +100,7 @@ describe('VocabPanel 词书背单词', () => {
     const inputs = addBlock.findAll('input.vb-input')
     await inputs[0].setValue('ephemeral')
     await inputs[2].setValue('短暂的')
-    await addBlock.find('button.vb-btn-primary').trigger('click')
+    await addBlock.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('ephemeral')
     expect(wrapper.text()).toContain('短暂的')
@@ -111,7 +111,7 @@ describe('VocabPanel 词书背单词', () => {
       [BOOKS_KEY]: [book({ words: [word({ term: 'resilience' })] })],
     })
     expect(wrapper.text()).toContain('新词')
-    const knowBtn = wrapper.findAll('button.vb-btn-know')
+    const knowBtn = wrapper.findAll('button.hf-btn')
     await knowBtn[0].trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('巩固中')
@@ -122,7 +122,7 @@ describe('VocabPanel 词书背单词', () => {
       [BOOKS_KEY]: [book({ name: '待删词书' })],
     })
     expect(wrapper.text()).toContain('待删词书')
-    await wrapper.find('button.vb-btn-danger').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--danger').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).not.toContain('待删词书')
   })

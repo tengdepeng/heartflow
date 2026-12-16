@@ -67,7 +67,7 @@ describe('FootprintPanel 足迹志', () => {
     await wrapper.find('input[placeholder="地点名称"]').setValue('鼓浪屿')
     await wrapper.find('input[placeholder="地区（省/城市/国家）"]').setValue('厦门')
     await wrapper.find('input[type="date"]').setValue('2026-08-01')
-    await wrapper.find('button.fp-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('鼓浪屿')
     const records = (await storedKV())[RECORDS_KEY]

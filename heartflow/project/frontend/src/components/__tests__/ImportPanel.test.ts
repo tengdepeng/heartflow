@@ -43,7 +43,7 @@ describe('ImportPanel', () => {
     expect(w.text()).toContain('预览 1 条')
     expect(w.text()).toContain('¥12.5')
 
-    await w.find('.imp-actions .imp-btn').trigger('click')
+    await w.find('.imp-actions .hf-btn').trigger('click')
     const emitted = w.emitted('import:records')
     expect(emitted).toBeTruthy()
     const [rows, src] = emitted![0] as [Array<{ amount: number; bizId: string }>, string]

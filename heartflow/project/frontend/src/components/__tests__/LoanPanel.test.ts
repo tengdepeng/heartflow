@@ -96,7 +96,7 @@ describe('LoanPanel 借贷/往来面板', () => {
       loan({ settlements: [{ id: 's1', amount: 500, at: '2026-08-05' }] }),
     ])
     expect(wrapper.find('.lnp-row').text()).toContain('已结清')
-    expect(wrapper.find('.lnp-btn--ghost').exists()).toBe(false)
+    expect(wrapper.find('.hf-btn.hf-btn--ghost').exists()).toBe(false)
   })
 
   it('新增借出记一笔触发 create 并携带数据、清空表单', async () => {
@@ -130,16 +130,16 @@ describe('LoanPanel 借贷/往来面板', () => {
 
   it('表单无效（缺对方或金额≤0）时不触发 create', async () => {
     const wrapper = await mountPanel()
-    await wrapper.find('.lnp-form .lnp-btn--primary').trigger('click')
+    await wrapper.find('.lnp-form .hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.emitted('create')).toBeFalsy()
   })
 
   it('结算内联表单触发 settle 并携带金额/日期', async () => {
     const wrapper = await mountPanel([loan({ id: 'l1', amount: 500 })])
-    await wrapper.find('.lnp-btn--ghost').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--ghost').trigger('click')
     const settleInput = wrapper.find('.lnp-settle input[placeholder="金额"]')
     await settleInput.setValue(200)
-    await wrapper.find('.lnp-settle .lnp-btn--primary').trigger('click')
+    await wrapper.find('.lnp-settle .hf-btn.hf-btn--primary').trigger('click')
     const emitted = wrapper.emitted('settle') as any[]
     expect(emitted).toBeTruthy()
     const payload = emitted[0][0]

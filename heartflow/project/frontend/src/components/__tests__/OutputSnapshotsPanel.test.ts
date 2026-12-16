@@ -80,7 +80,7 @@ describe('OutputSnapshotsPanel 版本快照', () => {
   it('创建快照并持久化', async () => {
     const wrapper = await mountPanel({}, [record()])
     await wrapper.find('input.os-input').setValue('上线前')
-    await wrapper.find('button.os-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('上线前')
     const kv = await readKv()
@@ -104,7 +104,7 @@ describe('OutputSnapshotsPanel 版本快照', () => {
       [SNAPSHOTS_KEY]: [snapshot({ label: '恢复点', records: [record({ content: '快照里的内容' })] })],
     }, [record({ content: '当前内容' })])
     ;(globalThis as any).confirm = () => true
-    await wrapper.find('button.os-btn-sm').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     expect(kv[RECORDS_KEY]).toHaveLength(1)

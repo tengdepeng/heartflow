@@ -149,7 +149,7 @@ describe('CanvasGravityArchivePanel 星盘档案', () => {
     ])
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('暂无星座')
-    await wrapper.find('.cga-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).not.toContain('暂无星座')
     const stored = JSON.parse(getKvStore()[CONST_KEY]) as StarConstellation[]

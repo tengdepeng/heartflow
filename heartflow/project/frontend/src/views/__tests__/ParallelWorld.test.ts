@@ -80,7 +80,7 @@ describe('ParallelWorld 平行世界', () => {
 
   it('时间胶囊封存按钮初始禁用', async () => {
     const wrapper = await getWrapper()
-    const capsuleBtn = wrapper.find('.pw-add-row .pw-btn')
+    const capsuleBtn = wrapper.find('.pw-add-row .hf-btn')
     expect(capsuleBtn.exists()).toBe(true)
     expect(capsuleBtn.attributes('disabled')).toBeDefined()
   })
@@ -733,7 +733,7 @@ describe('集成：世界融合面板', () => {
     await flushPromises()
     const panel = wmp(wrapper)
     await pickSourceTarget(panel)
-    await panel.find('.wmp-btn').trigger('click')
+    await panel.find('.hf-btn').trigger('click')
     await nextTick()
     // 合并预览统计块（新增/修改/冲突）
     expect(panel.find('.wmp-preview-grid').exists()).toBe(true)
@@ -757,7 +757,7 @@ describe('集成：世界融合面板', () => {
     await flushPromises()
     const panel = wmp(wrapper)
     await pickSourceTarget(panel)
-    await panel.find('.wmp-btn').trigger('click')
+    await panel.find('.hf-btn').trigger('click')
     await nextTick()
     expect(panel.findAll('.wmp-conflict').length).toBeGreaterThan(0)
     await panel.find('.wmp-auto').trigger('click')
@@ -807,7 +807,7 @@ describe('集成：世界融合面板', () => {
     await flushPromises()
     const panel = wmp(wrapper)
     await pickSourceTarget(panel)
-    await panel.find('.wmp-btn').trigger('click')
+    await panel.find('.hf-btn').trigger('click')
     await nextTick()
     // 同标签共享字段不一致 → 关键数据冲突（severity 类在 .wmp-conflict-sev 上）
     expect(panel.findAll('.wmp-conflict-sev.sev-critical').length).toBeGreaterThan(0)

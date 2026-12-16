@@ -171,7 +171,7 @@ describe('PhotoDiaryPanel P1', () => {
     expect(wrapper.find('.pd-viewer').exists()).toBe(true)
     expect(wrapper.find('.pd-viewer-idx').text()).toBe('1 / 2')
 
-    const next = wrapper.findAll('.pd-viewer-bar .pd-btn').find(b => b.text().includes('下一张'))!
+    const next = wrapper.findAll('.pd-viewer-bar .hf-btn').find(b => b.text().includes('下一张'))!
     await next.trigger('click')
     expect(wrapper.find('.pd-viewer-idx').text()).toBe('2 / 2')
     expect(wrapper.find('.pd-viewer-img').attributes('src')).toBe(B)
@@ -219,11 +219,11 @@ describe('PhotoDiaryPanel P1', () => {
       'hf:anchor:photo_diary': [entry({ images: [A, B, C] })],
     })
     await wrapper.findAll('.pd-img')[1].trigger('click')
-    const shiftBack = wrapper.findAll('.pd-viewer-bar .pd-btn').find(b => b.text() === '前移')!
+    const shiftBack = wrapper.findAll('.pd-viewer-bar .hf-btn').find(b => b.text() === '前移')!
     await shiftBack.trigger('click')
     expect((await savedEntry()).images).toEqual([B, A, C])
 
-    const del = wrapper.findAll('.pd-viewer-bar .pd-btn').find(b => b.text() === '删除此图')!
+    const del = wrapper.findAll('.pd-viewer-bar .hf-btn').find(b => b.text() === '删除此图')!
     await del.trigger('click')
     expect((await savedEntry()).images).toEqual([A, C])
   })
@@ -474,7 +474,7 @@ describe('PhotoDiaryPanel 相册（长廊 + 收藏册）', () => {
     expect(wrapper.find('[data-test="pd-clear-cover"]').exists()).toBe(true)
 
     // 关闭灯箱，返回列表，卡片封面应反映自定义封面（index 1 = B）
-    await wrapper.findAll('.pd-viewer-bar .pd-btn').find(b => b.text() === '关闭')!.trigger('click')
+    await wrapper.findAll('.pd-viewer-bar .hf-btn').find(b => b.text() === '关闭')!.trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.find('[data-test="pd-album-back"]').trigger('click')
     await wrapper.vm.$nextTick()
@@ -1345,7 +1345,7 @@ describe('PhotoDiaryPanel T06-4 照片详情', () => {
     expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(true)
 
     // 点查看器底栏「关闭」
-    const closeBtn = wrapper.findAll('.pd-viewer-bar .pd-btn').find((b: any) => b.text() === '关闭')
+    const closeBtn = wrapper.findAll('.pd-viewer-bar .hf-btn').find((b: any) => b.text() === '关闭')
     expect(closeBtn).toBeTruthy()
     await closeBtn!.trigger('click')
     await wrapper.vm.$nextTick()

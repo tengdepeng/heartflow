@@ -241,7 +241,7 @@ describe('BodyWisdom 藏象阁', () => {
     ]
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('已积累 2 条经络感受记录')
-    const btn = wrapper.find('.mc-btn')
+    const btn = wrapper.find('.hf-btn')
     expect(btn.exists()).toBe(true)
     expect(btn.attributes('disabled')).toBeUndefined()
   })

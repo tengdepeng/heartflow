@@ -240,7 +240,7 @@ describe('DailyAnchor 逐日心锚视图', () => {
     expect(wrapper.text()).toContain('池中念头A')
     expect(wrapper.text()).toContain('池中念头B')
     // 批量操作按钮
-    const poolBtns = wrapper.findAll('.pool-btn')
+    const poolBtns = wrapper.findAll('.hf-btn')
     expect(poolBtns.length).toBeGreaterThanOrEqual(3)
   })
 
@@ -373,7 +373,7 @@ describe('DailyAnchor 逐日心锚视图', () => {
     ]
     const wrapper = await createWrapper()
     await wrapper.vm.$nextTick()
-    const mustBtn = wrapper.findAll('.pool-btn').find(el => el.text().includes('必锚'))
+    const mustBtn = wrapper.findAll('.hf-btn').find(el => el.text().includes('必锚'))
     expect(mustBtn).toBeTruthy()
     await mustBtn!.trigger('click')
     expect(mockAnchor.placeAllFromPool).toHaveBeenCalledWith('must')
@@ -694,7 +694,7 @@ describe('集成：手札档案', () => {
     const el = ajp(wrapper)
     await el.find('.ajp-select').setValue('a1')
     await el.find('.ajp-textarea').setValue('今日思绪')
-    await el.find('.hf-btn.hf-btn--primary').trigger('click')
+    await el.find('.hf-btn.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(el.text()).toContain('今日思绪')
     expect((mockKVStore[KEY] as any[]).length).toBe(1)
@@ -727,7 +727,7 @@ describe('集成：手札档案', () => {
     await wrapper.vm.$nextTick()
     const el = ajp(wrapper)
     expect(el.text()).toContain('独处时刻')
-    await el.find('.hf-btn.hf-btn--danger').trigger('click')
+    await el.find('.hf-btn.hf-btn.hf-btn--danger').trigger('click')
     await wrapper.vm.$nextTick()
     expect(el.text()).toContain('暂无手札')
     expect(el.text()).toContain('为锚点写下第一篇手札吧。')

@@ -110,7 +110,7 @@ describe('CognitionHall 释光阁 · 素镜视图', () => {
     // 素镜回看的 textarea 是第二个
     const behaviorInput = inputs[1]
     await behaviorInput.setValue('我反复刷手机然后又停下来')
-    const viewBtn = wrapper.findAll('button.cog-btn').filter(b => b.text().includes('查看记录'))
+    const viewBtn = wrapper.findAll('button.hf-btn').filter(b => b.text().includes('查看记录'))
     expect(viewBtn.length).toBe(1)
     await viewBtn[0].trigger('click')
     const resultDiv = wrapper.find('.cog-light-result')
@@ -122,7 +122,7 @@ describe('CognitionHall 释光阁 · 素镜视图', () => {
   it('素镜回看输入为空时查看记录按钮禁用', async () => {
     const wrapper = await createWrapper()
     // 找到素镜回看的按钮
-    const viewBtns = wrapper.findAll('button.cog-btn').filter(b => b.text().includes('查看记录'))
+    const viewBtns = wrapper.findAll('button.hf-btn').filter(b => b.text().includes('查看记录'))
     expect(viewBtns.length).toBe(1)
     expect(viewBtns[0].attributes('disabled')).toBeDefined()
   })
@@ -165,7 +165,7 @@ describe('CognitionHall 释光阁 · 素镜视图', () => {
     const bodyTextarea = allInputs[3]
     await titleInput.setValue('重要反思')
     await bodyTextarea.setValue('今天意识到自己需要改变')
-    const saveBtn = wrapper.findAll('button.cog-btn').filter(b => b.text().includes('保存反思'))
+    const saveBtn = wrapper.findAll('button.hf-btn').filter(b => b.text().includes('保存反思'))
     expect(saveBtn.length).toBe(1)
     await saveBtn[0].trigger('click')
     expect(mockSetKV).toHaveBeenCalledWith('hf:cognition_reflections', expect.any(Array))
@@ -181,7 +181,7 @@ describe('CognitionHall 释光阁 · 素镜视图', () => {
     const allInputs = wrapper.findAll('.cog-input')
     const bodyTextarea = allInputs[3]
     await bodyTextarea.setValue('只有内容没有标题')
-    const saveBtn = wrapper.findAll('button.cog-btn').filter(b => b.text().includes('保存反思'))
+    const saveBtn = wrapper.findAll('button.hf-btn').filter(b => b.text().includes('保存反思'))
     await saveBtn[0].trigger('click')
     const saved = mockStore['hf:cognition_reflections']
     expect(saved.length).toBe(1)
@@ -318,7 +318,7 @@ describe('集成：感知采集合规面板', () => {
     // 6 个可配置采集项 + 恒开项 chip + 恢复默认按钮
     expect(panel.findAll('.pcm-item').length).toBe(6)
     expect(panel.findAll('.pcm-alwayson-chip').length).toBeGreaterThan(0)
-    expect(panel.find('.pcm-btn').text()).toContain('恢复默认')
+    expect(panel.find('.hf-btn').text()).toContain('恢复默认')
   })
 
   it('默认全部关闭：已授权 0/6 与「未授权·最私密」徽标、各开关未开启', async () => {
@@ -354,7 +354,7 @@ describe('集成：感知采集合规面板', () => {
     const wrapper = await createWrapper()
     const panel = wrapper.find('.pcm-panel')
     expect(panel.find('.pcm-stat').text()).toContain('已授权 1/6')
-    await panel.find('.pcm-btn').trigger('click')
+    await panel.find('.hf-btn').trigger('click')
     expect(panel.find('.pcm-stat').text()).toContain('已授权 0/6')
     expect(panel.find('.pcm-badge').text()).toBe('未授权·最私密')
     expect(localStorage.getItem(K_BATTERY)).toBe('false')

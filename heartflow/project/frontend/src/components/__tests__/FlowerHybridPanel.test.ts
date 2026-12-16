@@ -124,7 +124,7 @@ describe('FlowerHybridPanel · 花种杂交接线', () => {
     expect(text).toContain('67%')
 
     // 点击第一个配方按钮触发杂交（默认季候 autumn、心情 calm）
-    const btn = wrapper.findAll('.cbp-btn--primary')[0]
+    const btn = wrapper.findAll('.hf-btn.hf-btn--primary')[0]
     await btn.trigger('click')
     expect(performCrossBreed).toHaveBeenCalledWith(
       'joy-rose',

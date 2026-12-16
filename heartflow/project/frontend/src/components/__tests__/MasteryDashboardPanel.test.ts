@@ -65,7 +65,7 @@ describe('MasteryDashboardPanel · 掌握度', () => {
     const w = await prepare()
     const inputs = w.findAll('.mdp-input')
     await inputs[0].setValue('微积分')
-    await w.find('.mdp-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
 
     const item = w.find('.mdp-item')
     expect(item.exists()).toBe(true)
@@ -87,7 +87,7 @@ describe('MasteryDashboardPanel · 掌握度', () => {
     const inputs = w.findAll('.mdp-input')
     await inputs[0].setValue('线性代数')
     await inputs[1].setValue('5') // difficulty
-    await w.find('.mdp-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
 
     const meta = w.find('.mdp-item').find('.mdp-meta')
     expect(meta.text()).toContain('难度 ×5')

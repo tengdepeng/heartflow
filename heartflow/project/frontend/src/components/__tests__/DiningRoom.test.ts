@@ -114,7 +114,7 @@ describe('DiningRoom 餐厅组件', () => {
 
   it('渲染三个导航按钮', async () => {
     const wrapper = await getWrapper()
-    const navBtns = wrapper.findAll('.nav-btn')
+    const navBtns = wrapper.findAll('.hf-btn')
     expect(navBtns.length).toBe(3)
     expect(navBtns[0].text()).toContain('走向厨房')
     expect(navBtns[1].text()).toContain('走向客厅')
@@ -123,7 +123,7 @@ describe('DiningRoom 餐厅组件', () => {
 
   it('点击导航按钮触发 navigate 事件', async () => {
     const wrapper = await getWrapper()
-    const navBtns = wrapper.findAll('.nav-btn')
+    const navBtns = wrapper.findAll('.hf-btn')
     await navBtns[0].trigger('click')
     expect(wrapper.emitted('navigate')).toBeTruthy()
     expect(wrapper.emitted('navigate')![0]).toEqual(['kitchen'])

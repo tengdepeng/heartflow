@@ -104,7 +104,7 @@ describe('GrowthGarden 成长庭院', () => {
     const wrapper = await getWrapper()
     const input = wrapper.find('.gw-goal-form-row input')
     await input.setValue('学会放手')
-    await wrapper.find('.gw-goal-form-row .gw-btn').trigger('click')
+    await wrapper.find('.gw-goal-form-row .hf-btn').trigger('click')
     expect(wrapper.text()).toContain('学会放手')
   })
 
@@ -119,7 +119,7 @@ describe('GrowthGarden 成长庭院', () => {
     const wrapper = await getWrapper()
     const seedInput = wrapper.findAll('.gw-seed-row input')[0]
     await seedInput.setValue('每天走路')
-    await wrapper.findAll('.gw-seed-row .gw-btn')[0].trigger('click')
+    await wrapper.findAll('.gw-seed-row .hf-btn')[0].trigger('click')
     expect(wrapper.text()).toContain('每天走路')
   })
 

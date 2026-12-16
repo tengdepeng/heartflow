@@ -41,7 +41,7 @@ describe('ClipboardPanel 快贴剪贴板', () => {
   it('留存文本并持久化', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.clp-textarea').setValue('你好，心流')
-    await wrapper.find('.clp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('你好，心流')
     expect(wrapper.findAll('.clp-item').length).toBe(1)
     await flushPanelStorage()
@@ -54,7 +54,7 @@ describe('ClipboardPanel 快贴剪贴板', () => {
   it('固定 / 取消固定', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.clp-textarea').setValue('重要内容')
-    await wrapper.find('.clp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     // 固定
     await wrapper.find('.clp-item-actions .clp-mini').trigger('click')
     expect(wrapper.find('.clp-item').classes()).toContain('is-pinned')
@@ -66,9 +66,9 @@ describe('ClipboardPanel 快贴剪贴板', () => {
   it('搜索过滤历史', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.clp-textarea').setValue('邮箱 example@x.com')
-    await wrapper.find('.clp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.find('.clp-textarea').setValue('无关内容')
-    await wrapper.find('.clp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.find('.clp-history .clp-input').setValue('邮箱')
     expect(wrapper.findAll('.clp-item').length).toBe(1)
     expect(wrapper.text()).toContain('邮箱 example@x.com')
@@ -77,7 +77,7 @@ describe('ClipboardPanel 快贴剪贴板', () => {
   it('删除历史条目', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.clp-textarea').setValue('待删除')
-    await wrapper.find('.clp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.findAll('.clp-item').length).toBe(1)
     await wrapper.find('.clp-item-actions .clp-mini-danger').trigger('click')
     expect(wrapper.findAll('.clp-item').length).toBe(0)
@@ -87,7 +87,7 @@ describe('ClipboardPanel 快贴剪贴板', () => {
   it('升级为片段并展示在片段库', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.clp-textarea').setValue('常用模板句')
-    await wrapper.find('.clp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     // 第三个按钮是 ⭐ 升级片段
     await wrapper.findAll('.clp-item-actions .clp-mini')[2].trigger('click')
     expect(wrapper.findAll('.clp-snip').length).toBe(1)
@@ -103,7 +103,7 @@ describe('ClipboardPanel 快贴剪贴板', () => {
     const inputs = wrapper.findAll('.clp-snip-add .clp-input')
     await inputs[0].setValue('问候语')
     await inputs[1].setValue('祝好，期待回音。')
-    await wrapper.findAll('.clp-snip-add .clp-btn')[0].trigger('click')
+    await wrapper.findAll('.clp-snip-add .hf-btn')[0].trigger('click')
     expect(wrapper.findAll('.clp-snip').length).toBe(1)
     expect(wrapper.text()).toContain('问候语')
     expect(wrapper.text()).toContain('祝好，期待回音。')
@@ -114,7 +114,7 @@ describe('ClipboardPanel 快贴剪贴板', () => {
     const inputs = wrapper.findAll('.clp-snip-add .clp-input')
     await inputs[0].setValue('临时')
     await inputs[1].setValue('内容')
-    await wrapper.findAll('.clp-snip-add .clp-btn')[0].trigger('click')
+    await wrapper.findAll('.clp-snip-add .hf-btn')[0].trigger('click')
     expect(wrapper.findAll('.clp-snip').length).toBe(1)
     await wrapper.find('.clp-snip-actions .clp-mini-danger').trigger('click')
     expect(wrapper.findAll('.clp-snip').length).toBe(0)
@@ -127,7 +127,7 @@ describe('ClipboardPanel 快贴剪贴板', () => {
     const numInputs = wrapper.findAll('.clp-input-num')
     await numInputs[0].setValue(30)
     await numInputs[1].setValue(60)
-    await wrapper.findAll('.clp-clean-row .clp-btn')[0].trigger('click')
+    await wrapper.findAll('.clp-clean-row .hf-btn')[0].trigger('click')
     await flushPanelStorage()
 
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))

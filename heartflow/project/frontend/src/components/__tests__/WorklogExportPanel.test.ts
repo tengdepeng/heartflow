@@ -74,7 +74,7 @@ describe('WorklogExportPanel 更漏导出', () => {
     const wrapper = await mountPanel({
       [ENTRIES_KEY]: [entry({ title: '导出测试' })],
     })
-    await wrapper.find('button.we-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已导出 1 条')
     expect(wrapper.text()).toContain('worklog_')
@@ -85,7 +85,7 @@ describe('WorklogExportPanel 更漏导出', () => {
     const wrapper = await mountPanel({
       [ENTRIES_KEY]: [entry({ title: '复制测试' })],
     })
-    const buttons = wrapper.findAll('button.we-btn')
+    const buttons = wrapper.findAll('button.hf-btn')
     const copyBtn = buttons.find(b => b.text() === '复制')!
     await copyBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -98,7 +98,7 @@ describe('WorklogExportPanel 更漏导出', () => {
     const wrapper = await mountPanel({
       [ENTRIES_KEY]: [entry({ title: '下载测试' })],
     })
-    const buttons = wrapper.findAll('button.we-btn')
+    const buttons = wrapper.findAll('button.hf-btn')
     const dlBtn = buttons.find(b => b.text() === '下载')!
     await dlBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -110,7 +110,7 @@ describe('WorklogExportPanel 更漏导出', () => {
     const wrapper = await mountPanel({
       [ENTRIES_KEY]: [entry({ title: '周报测试' })],
     })
-    const buttons = wrapper.findAll('button.we-btn-primary')
+    const buttons = wrapper.findAll('button.hf-btn.hf-btn--primary')
     const reportBtn = buttons.find(b => b.text() === '生成')!
     await reportBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -128,7 +128,7 @@ describe('WorklogExportPanel 更漏导出', () => {
     const dates = wrapper.findAll('input[type="date"]')
     await dates[0].setValue('2026-08-01')
     await dates[1].setValue('2026-08-31')
-    await wrapper.find('button.we-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已导出 1 条')
     expect(wrapper.text()).toContain('范围内')
@@ -140,7 +140,7 @@ describe('WorklogExportPanel 更漏导出', () => {
       [ENTRIES_KEY]: [entry({ title: 'JSON测试' })],
     })
     await wrapper.find('select.we-select').setValue('json')
-    await wrapper.find('button.we-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('.json')
     expect(wrapper.text()).toContain('JSON测试')

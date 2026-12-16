@@ -92,7 +92,7 @@ describe('WorkHub 工作中心', () => {
     const wrapper = await getWrapper()
     const inputs = wrapper.findAll('.wh-input')
     expect(inputs.length).toBeGreaterThanOrEqual(2)
-    const addBtn = wrapper.find('.wh-btn')
+    const addBtn = wrapper.find('.hf-btn')
     expect(addBtn.exists()).toBe(true)
     expect(addBtn.text()).toContain('+')
   })

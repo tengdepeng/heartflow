@@ -335,7 +335,7 @@ describe('BodyGreenhouse 视图', () => {
     mockDashboard.value = { overallScore: 50, achievementRate: 0.5, greenhouseHealth: 40, streak: 3, activeGoals: [] }
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
-    await wrapper.find('.bel-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     expect(mockRouter.push).toHaveBeenCalledWith('/garden')
   })
 
@@ -377,7 +377,7 @@ describe('BodyGreenhouse 视图', () => {
   it('睡眠快速记录含分期入口，展开后出现四段与时段输入', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.find('.sleep-stage-form').exists()).toBe(false)
-    const toggle = wrapper.findAll('.bh-btn-ghost').find(b => b.text().includes('分期'))!
+    const toggle = wrapper.findAll('.hf-btn.hf-btn--ghost').find(b => b.text().includes('分期'))!
     await toggle.trigger('click')
     const form = wrapper.find('.sleep-stage-form')
     expect(form.exists()).toBe(true)
@@ -387,7 +387,7 @@ describe('BodyGreenhouse 视图', () => {
 
   it('记录带分期的睡眠时透传 stages 与入睡/起床时点', async () => {
     const wrapper = await getWrapper()
-    await wrapper.findAll('.bh-btn-ghost').find(b => b.text().includes('分期'))!.trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--ghost').find(b => b.text().includes('分期'))!.trigger('click')
     const form = wrapper.find('.sleep-stage-form')
     const numInputs = form.findAll('input[type="number"]')
     await numInputs[0].setValue(300) // 浅睡
@@ -397,7 +397,7 @@ describe('BodyGreenhouse 视图', () => {
     await timeInputs[0].setValue('23:00')
     await timeInputs[1].setValue('07:00')
     // 点击睡眠行「记录」按钮
-    await wrapper.findAll('.log-row')[0].find('.bh-btn').trigger('click')
+    await wrapper.findAll('.log-row')[0].find('.hf-btn').trigger('click')
     expect(mockAddSleepLog).toHaveBeenCalledTimes(1)
     const payload = mockAddSleepLog.mock.calls[0][0]
     expect(payload.stages).toEqual({ light: 300, deep: 100, rem: 80, awake: 0 })
@@ -426,7 +426,7 @@ describe('BodyGreenhouse 视图', () => {
     expect(waterRow.exists()).toBe(true)
     expect(waterRow.text()).toContain('饮水')
     // 记录按钮 + 200/300/500 三档
-    expect(waterRow.findAll('.bh-btn').length).toBe(4)
+    expect(waterRow.findAll('.hf-btn').length).toBe(4)
   })
 
   it('一键补水写入 water 指标（复用 greenhouse 指标链路）', async () => {
@@ -434,7 +434,7 @@ describe('BodyGreenhouse 视图', () => {
     const { useBodyGreenhouse } = await import('../../modules/body')
     const gh = useBodyGreenhouse()
     const before = gh.metrics.value.length
-    const btns = wrapper.find('.water-row').findAll('.bh-btn')
+    const btns = wrapper.find('.water-row').findAll('.hf-btn')
     await btns[1].trigger('click') // +200
     const added = gh.metrics.value.slice(before)
     expect(added.length).toBe(1)

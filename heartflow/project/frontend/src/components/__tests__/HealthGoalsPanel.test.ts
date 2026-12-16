@@ -92,7 +92,7 @@ describe('HealthGoalsPanel', () => {
     const wrapper = await mountPanel({ goals: [seedGoal()] })
     const input = wrapper.find('.hgp-goal-actions .hgp-input')
     await input.setValue(6)
-    await wrapper.findAll('.hgp-goal-actions .hgp-btn')[0].trigger('click')
+    await wrapper.findAll('.hgp-goal-actions .hf-btn')[0].trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('6/8')
   })
@@ -100,7 +100,7 @@ describe('HealthGoalsPanel', () => {
   it('可暂停与恢复目标', async () => {
     const wrapper = await mountPanel({ goals: [seedGoal()] })
     // 暂停：进行中列表消失
-    await wrapper.findAll('.hgp-goal-actions .hgp-btn')[2].trigger('click')
+    await wrapper.findAll('.hgp-goal-actions .hf-btn')[2].trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.hgp-goal').exists()).toBe(false)
     // 切到已暂停 tab：目标出现
@@ -108,7 +108,7 @@ describe('HealthGoalsPanel', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.hgp-goal').exists()).toBe(true)
     // 恢复：暂停列表消失
-    await wrapper.findAll('.hgp-goal-actions .hgp-btn')[2].trigger('click')
+    await wrapper.findAll('.hgp-goal-actions .hf-btn')[2].trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.hgp-goal').exists()).toBe(false)
     // 切回进行中：目标出现
@@ -119,7 +119,7 @@ describe('HealthGoalsPanel', () => {
 
   it('可删除目标', async () => {
     const wrapper = await mountPanel({ goals: [seedGoal()] })
-    await wrapper.findAll('.hgp-goal-actions .hgp-btn')[3].trigger('click')
+    await wrapper.findAll('.hgp-goal-actions .hf-btn')[3].trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.hgp-goal').exists()).toBe(false)
     expect(wrapper.find('.hgp-empty').exists()).toBe(true)
@@ -130,7 +130,7 @@ describe('HealthGoalsPanel', () => {
       goals: [seedGoal()],
       metrics: [seedMetric({ type: 'sleep', value: 7.5 })],
     })
-    await wrapper.findAll('.hgp-goal-actions .hgp-btn')[1].trigger('click')
+    await wrapper.findAll('.hgp-goal-actions .hf-btn')[1].trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('7.5/8')
   })

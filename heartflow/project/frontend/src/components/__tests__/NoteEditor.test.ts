@@ -60,7 +60,7 @@ describe('NoteEditor 双向链接插入 UI', () => {
       props: { visible: true, editing: true, note: makeNote() },
       attachTo: document.body,
     })
-    const texts = Array.from(document.querySelectorAll('.editor-tools .tool-btn')).map(b => (b.textContent || '').trim())
+    const texts = Array.from(document.querySelectorAll('.editor-tools .hf-btn')).map(b => (b.textContent || '').trim())
     expect(texts.some(t => t.includes('插入双链'))).toBe(true)
     expect(texts.some(t => t.includes('插入块锚点'))).toBe(true)
   })

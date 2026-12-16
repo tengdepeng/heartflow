@@ -114,7 +114,7 @@ describe('TcmPanel 经络穴位典籍', () => {
   it('按经络筛选穴位', async () => {
     const wrapper = await mountPanel()
     await wrapper.find('.tcp-meridian-head').trigger('click')
-    await wrapper.find('.tcp-meridian-detail .tcp-btn').trigger('click')
+    await wrapper.find('.tcp-meridian-detail .hf-btn').trigger('click')
     const results = wrapper.findAll('.tcp-result')
     expect(results.length).toBeGreaterThan(0)
     expect(wrapper.text()).toContain('手太阴肺经')

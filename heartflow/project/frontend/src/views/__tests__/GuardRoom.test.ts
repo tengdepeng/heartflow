@@ -150,7 +150,7 @@ describe('GuardRoom 视图', () => {
     const inputs = wrapper.findAll('.guard-input')
     await inputs[0].setValue('李四')
     await inputs[1].setValue('13900000000')
-    const addBtn = wrapper.findAll('button.guard-btn').filter(b => b.text() === '添加')
+    const addBtn = wrapper.findAll('button.hf-btn').filter(b => b.text() === '添加')
     await addBtn[0].trigger('click')
     expect(mockSetKV).toHaveBeenCalled()
     expect(mockStore['hf:contacts']).toHaveLength(1)
@@ -183,7 +183,7 @@ describe('GuardRoom 视图', () => {
     const wrapper = await getWrapper()
     const subTabs = wrapper.findAll('.guard-sub-tab')
     await subTabs[3].trigger('click')
-    const visitBtn = wrapper.findAll('button.guard-btn').filter(b => b.text().includes('记录本次访问'))
+    const visitBtn = wrapper.findAll('button.hf-btn').filter(b => b.text().includes('记录本次访问'))
     await visitBtn[0].trigger('click')
     expect(mockStore['hf:guard_visits']).toHaveLength(1)
     expect(mockStore['hf:guard_visits'][0].action).toBe('访问守护室')
@@ -363,7 +363,7 @@ describe('GuardRoom 视图', () => {
     const subTabs = wrapper.findAll('.guard-sub-tab')
     await subTabs[4].trigger('click')
     await wrapper.vm.$nextTick()
-    const exportBtns = wrapper.findAll('button.guard-btn').filter(b => b.text().includes('导出选中'))
+    const exportBtns = wrapper.findAll('button.hf-btn').filter(b => b.text().includes('导出选中'))
     expect(exportBtns.length).toBeGreaterThan(0)
     expect(exportBtns[0].attributes('disabled')).toBeDefined()
   })
@@ -483,7 +483,7 @@ describe('GuardRoom 视图', () => {
     await clickTab(wrapper, 2)
     const heartInput = wrapper.find('.hc-input')
     expect(heartInput.exists()).toBe(true)
-    const heartBtn = wrapper.find('.hc-btn')
+    const heartBtn = wrapper.find('.hf-btn')
     expect(heartBtn.exists()).toBe(true)
     expect(heartBtn.text()).toContain('记录')
   })
@@ -493,7 +493,7 @@ describe('GuardRoom 视图', () => {
     await clickTab(wrapper, 2)
     const heartInput = wrapper.find('.hc-input')
     await heartInput.setValue(75)
-    const heartBtn = wrapper.find('.hc-btn')
+    const heartBtn = wrapper.find('.hf-btn')
     await heartBtn.trigger('click')
     expect(mockAddGuardHeartRateLog).toHaveBeenCalledWith(75)
   })
@@ -632,9 +632,9 @@ describe('GuardRoom 视图', () => {
   it('暂停与恢复计时', async () => {
     mockStore['hf:eye_shield_config'] = { eyeBreakMinutes: 20 }
     const wrapper = await getWrapper()
-    await wrapper.findAll('button.gsp-btn').find(b => b.text().includes('暂停'))!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text().includes('暂停'))!.trigger('click')
     expect(wrapper.text()).toContain('▶ 开始计时')
-    await wrapper.findAll('button.gsp-btn').find(b => b.text().includes('开始'))!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text().includes('开始'))!.trigger('click')
     expect(wrapper.text()).toContain('⏸ 暂停计时')
   })
 
@@ -645,7 +645,7 @@ describe('GuardRoom 视图', () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('该起来眺望 6 米外 20 秒了')
     expect(wrapper.text()).toContain('起身走动，闭目或望向远处')
-    const doneBtn = wrapper.findAll('button.gsp-btn').find(b => b.text().includes('完成休息'))!
+    const doneBtn = wrapper.findAll('button.hf-btn').find(b => b.text().includes('完成休息'))!
     await doneBtn.trigger('click')
     // 记录写回 hf:eye_break_logs（kind=rest）
     expect(mockStore['hf:eye_break_logs']).toHaveLength(1)
@@ -659,7 +659,7 @@ describe('GuardRoom 视图', () => {
     mockStore['hf:eye_shield_config'] = { eyeBreakMinutes: 20 }
     mockStore['hf:eye_break_last_rest'] = Date.now() - 25 * 60_000
     const wrapper = await getWrapper()
-    const deferBtn = wrapper.findAll('button.gsp-btn').find(b => b.text().includes('稍后'))!
+    const deferBtn = wrapper.findAll('button.hf-btn').find(b => b.text().includes('稍后'))!
     await deferBtn.trigger('click')
     expect(mockStore['hf:eye_break_logs']).toHaveLength(1)
     expect(mockStore['hf:eye_break_logs'][0].kind).toBe('defer')
@@ -919,12 +919,12 @@ describe('集成：隐私仪表盘', () => {
     const pdp = wrapper.find('.pdp-panel')
     expect(pdp.find('.pdp-lock-status').text()).toBe('未锁定')
     // 立即锁定
-    await pdp.find('.pdp-lock .pdp-btn').trigger('click')
+    await pdp.find('.pdp-lock .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(pdp.find('.pdp-lock-status').text()).toBe('已锁定')
     expect(mockStore['hf:privacy:lock_state'].locked).toBe(true)
     // 解锁
-    await pdp.find('.pdp-lock .pdp-btn').trigger('click')
+    await pdp.find('.pdp-lock .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(pdp.find('.pdp-lock-status').text()).toBe('未锁定')
     expect(mockStore['hf:privacy:lock_state'].locked).toBe(false)

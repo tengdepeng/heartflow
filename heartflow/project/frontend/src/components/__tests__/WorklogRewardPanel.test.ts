@@ -64,7 +64,7 @@ describe('WorklogRewardPanel 劳酬联动', () => {
 
   it('一键桥接生成收入记录并更新统计', async () => {
     const wrapper = await mountPanel([makeEntry({ id: 'w1' })])
-    await wrapper.find('.wrp-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await flushPromises()
     expect(wrapper.text()).toContain('累计映射')
     expect(wrapper.find('.wrp-stat b').text()).toBe('1')
@@ -73,7 +73,7 @@ describe('WorklogRewardPanel 劳酬联动', () => {
   it('可切换启用/停用状态', async () => {
     const wrapper = await mountPanel()
     expect(wrapper.text()).toContain('已开启')
-    await wrapper.find('.wrp-config-actions .wrp-btn').trigger('click')
+    await wrapper.find('.wrp-config-actions .hf-btn').trigger('click')
     expect(wrapper.text()).toContain('已停用')
   })
 })

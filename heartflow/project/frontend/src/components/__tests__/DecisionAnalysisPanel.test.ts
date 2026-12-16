@@ -94,7 +94,7 @@ describe('DecisionAnalysisPanel 决策分析', () => {
     const inputs = wrapper.findAll('input.da-input')
     await inputs[0].setValue('副业探索')
     await inputs[1].setValue('利用业余时间尝试新方向')
-    await wrapper.find('button.da-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('副业探索')
     const kv = await readKv()
@@ -117,7 +117,7 @@ describe('DecisionAnalysisPanel 决策分析', () => {
       [STRATEGIES_KEY]: [strategy()],
     })
     expect(wrapper.text()).not.toContain('优势')
-    await wrapper.find('button.da-btn-sm').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('优势')
     expect(wrapper.text()).toContain('劣势')
@@ -156,7 +156,7 @@ describe('DecisionAnalysisPanel 决策分析', () => {
       [NODES_KEY]: [nd],
       [STRATEGIES_KEY]: [strategy({ knowledgeNodeIds: [nd.id] })],
     })
-    await wrapper.find('button.da-btn-sm').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--sm').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('优势')
     expect(wrapper.text()).toContain(`洞察: ${nd.title}`)

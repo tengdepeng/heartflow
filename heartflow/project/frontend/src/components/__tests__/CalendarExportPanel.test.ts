@@ -42,13 +42,13 @@ describe('CalendarExportPanel 日历导出', () => {
   it('空锚点禁用导出', async () => {
     const wrapper = await mountPanel()
     expect(wrapper.text()).toContain('日历导出')
-    const btn = wrapper.find('.ce-btn-primary')
+    const btn = wrapper.find('.hf-btn.hf-btn--primary')
     expect((btn.element as HTMLButtonElement).disabled).toBe(true)
   })
 
   it('导出 ICS 生成结果', async () => {
     const wrapper = await mountPanel([anchor(), anchor({ text: '读书', priority: 'can' })])
-    await wrapper.find('.ce-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('导出结果')
     expect(wrapper.text()).toContain('.ics')
     expect(wrapper.text()).toContain('2 个事件')
@@ -58,7 +58,7 @@ describe('CalendarExportPanel 日历导出', () => {
   it('导出 JSON 生成结果', async () => {
     const wrapper = await mountPanel([anchor()])
     await wrapper.find('.ce-select').setValue('json')
-    await wrapper.find('.ce-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('.json')
     expect(wrapper.text()).toContain('1 个事件')
   })
@@ -70,7 +70,7 @@ describe('CalendarExportPanel 日历导出', () => {
     ])
     await wrapper.find('.ce-input').setValue('2026-08-01')
     await wrapper.findAll('.ce-input')[1].setValue('2026-08-31')
-    await wrapper.find('.ce-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('1 个事件')
   })
 })

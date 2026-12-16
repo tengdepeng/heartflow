@@ -112,7 +112,7 @@ describe('WordGamesPanel · 词汇游戏接线', () => {
     expect(text).toContain('配对')
     expect(text).toContain('填空')
     expect(text).toContain('词源')
-    expect(wrapper.find('.wgp-btn--primary').attributes('disabled')).toBeUndefined()
+    expect(wrapper.find('.hf-btn.hf-btn--primary').attributes('disabled')).toBeUndefined()
   })
 
   it('开始游戏：选类型+点开始 → createSession 接线 + 当前回合问题渲染', async () => {
@@ -120,7 +120,7 @@ describe('WordGamesPanel · 词汇游戏接线', () => {
     await nextTick()
 
     await wrapper.findAll('.wgp-chip')[1].trigger('click')
-    await wrapper.find('.wgp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
 
     expect(createSession).toHaveBeenCalledWith('match', words)
     await nextTick()
@@ -130,7 +130,7 @@ describe('WordGamesPanel · 词汇游戏接线', () => {
   it('答题：点选项 → submitAnswer 接线 + 正确反馈', async () => {
     const wrapper = mount(WordGamesPanel, { props: { words } })
     await nextTick()
-    await wrapper.find('.wgp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await nextTick()
 
     // 第一题正确选项是 index 0
@@ -143,11 +143,11 @@ describe('WordGamesPanel · 词汇游戏接线', () => {
   it('下一题：点「下一题」进入下一回合', async () => {
     const wrapper = mount(WordGamesPanel, { props: { words } })
     await nextTick()
-    await wrapper.find('.wgp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await nextTick()
     await wrapper.findAll('.wgp-option')[0].trigger('click')
     await nextTick()
-    await wrapper.find('.wgp-play-feedback .wgp-btn').trigger('click')
+    await wrapper.find('.wgp-play-feedback .hf-btn').trigger('click')
     await nextTick()
     expect(wrapper.text()).toContain('"坚持" 的释义是？')
   })
@@ -155,14 +155,14 @@ describe('WordGamesPanel · 词汇游戏接线', () => {
   it('完成局：答完所有题后显示完成卡片 + 统计正确率', async () => {
     const wrapper = mount(WordGamesPanel, { props: { words } })
     await nextTick()
-    await wrapper.find('.wgp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await nextTick()
 
     // 答完 2 题
     for (let i = 0; i < 2; i++) {
       await wrapper.findAll('.wgp-option')[0].trigger('click')
       await nextTick()
-      const nextBtn = wrapper.find('.wgp-play-feedback .wgp-btn')
+      const nextBtn = wrapper.find('.wgp-play-feedback .hf-btn')
       if (nextBtn.exists()) {
         await nextBtn.trigger('click')
         await nextTick()
@@ -178,9 +178,9 @@ describe('WordGamesPanel · 词汇游戏接线', () => {
   it('删除会话：点删除 → removeSession 接线', async () => {
     const wrapper = mount(WordGamesPanel, { props: { words } })
     await nextTick()
-    await wrapper.find('.wgp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await nextTick()
-    await wrapper.findAll('.wgp-item .wgp-btn--small')[0].trigger('click')
+    await wrapper.findAll('.wgp-item .hf-btn.hf-btn--sm')[0].trigger('click')
     expect(removeSession).toHaveBeenCalledWith('g-1')
   })
 })

@@ -186,7 +186,7 @@ describe('Dictionary 视图', () => {
 
   it('点击"新词条"打开编辑器', async () => {
     const wrapper = await getWrapper()
-    const buttons = wrapper.findAll('button.dc-btn')
+    const buttons = wrapper.findAll('button.hf-btn')
     await buttons[0].trigger('click')
     expect(wrapper.find('.modal-overlay').exists()).toBe(true)
     expect(wrapper.text()).toContain('新词条')
@@ -194,13 +194,13 @@ describe('Dictionary 视图', () => {
 
   it('保存新词条', async () => {
     const wrapper = await getWrapper()
-    const buttons = wrapper.findAll('button.dc-btn')
+    const buttons = wrapper.findAll('button.hf-btn')
     await buttons[0].trigger('click')
     const inputs = wrapper.findAll('.modal-input')
     await inputs[0].setValue('测试词条')
     const textarea = wrapper.find('.modal-textarea')
     await textarea.setValue('测试释义')
-    const saveBtn = wrapper.findAll('.modal-actions button.dc-btn')
+    const saveBtn = wrapper.findAll('.modal-actions button.hf-btn')
     await saveBtn[0].trigger('click')
     expect(mockStore.addEntry).toHaveBeenCalledWith('测试词条', '测试释义', '', [])
   })
@@ -210,7 +210,7 @@ describe('Dictionary 视图', () => {
       { id: 'd1', word: '待删除', definition: 'x', category: '', createdAt: '2026-01-01' },
     ]
     const wrapper = await getWrapper()
-    await wrapper.find('.del-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     expect(mockStore.deleteEntry).toHaveBeenCalled()
   })
 
@@ -270,7 +270,7 @@ describe('Dictionary 视图', () => {
     expect(wrapper.find('.poetry-card').exists()).toBe(true)
     expect(wrapper.find('.poetry-card-title').exists()).toBe(true)
     expect(wrapper.find('.poetry-fav').exists()).toBe(true)
-    expect(wrapper.findAll('.poetry-btn').length).toBe(2)
+    expect(wrapper.findAll('.hf-btn').length).toBe(2)
   })
 
   it('搜索诗词列表', async () => {
@@ -283,7 +283,7 @@ describe('Dictionary 视图', () => {
 
   it('切换随机诗词', async () => {
     const wrapper = await getWrapper()
-    await wrapper.findAll('.poetry-btn')[1].trigger('click')
+    await wrapper.findAll('.hf-btn')[1].trigger('click')
     expect(wrapper.find('.poetry-card').exists()).toBe(true)
   })
 

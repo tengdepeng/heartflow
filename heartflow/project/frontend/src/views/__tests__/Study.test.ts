@@ -259,7 +259,7 @@ describe('Study 视图', () => {
 
   it('点击"新笔记"打开编辑器', async () => {
     const wrapper = await getWrapper()
-    const newBtn = wrapper.find('.st-btn-new')
+    const newBtn = wrapper.find('.hf-btn')
     await newBtn.trigger('click')
     // 编辑器应该可见
     expect(wrapper.find('.mock-editor').exists()).toBe(true)
@@ -283,7 +283,7 @@ describe('Study 视图', () => {
     await delBtn.trigger('click')
     // 确认弹窗通过 Teleport 渲染到 body
     await vi.dynamicImportSettled?.()
-    const dangerBtn = document.querySelector('.st-btn-danger') as HTMLElement
+    const dangerBtn = document.querySelector('.hf-btn.hf-btn--danger') as HTMLElement
     if (dangerBtn) {
       dangerBtn.click()
       expect(mockRemove).toHaveBeenCalledWith('note_1')
@@ -296,7 +296,7 @@ describe('Study 视图', () => {
     const delBtn = wrapper.find('.book-delete')
     await delBtn.trigger('click')
     await vi.dynamicImportSettled?.()
-    const cancelBtn = document.querySelector('.confirm-card .st-btn-cancel') as HTMLElement
+    const cancelBtn = document.querySelector('.confirm-card .hf-btn') as HTMLElement
     if (cancelBtn) {
       cancelBtn.click()
       expect(mockRemove).not.toHaveBeenCalled()
@@ -370,7 +370,7 @@ describe('Study 视图', () => {
     mockNotes.value = [sampleNote({ id: 'note_seed', title: '种子笔记' })]
     const wrapper = await getWrapper()
     // 触发随机回顾 → 弹窗出现
-    const recallBtn = wrapper.find('.st-btn-random')
+    const recallBtn = wrapper.find('.hf-btn')
     expect(recallBtn.exists()).toBe(true)
     await recallBtn.trigger('click')
     await nextTick()
@@ -394,7 +394,7 @@ describe('Study 视图', () => {
     }
     const { default: Study } = await import('../Study.vue')
     const w = mount(Study, { attachTo: document.body })
-    await w.find('.st-btn-random').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     await nextTick()
     const panel = w.findComponent({ name: 'BacklinksPanel' })
     expect(panel.exists()).toBe(true)
@@ -517,7 +517,7 @@ describe('Study 视图', () => {
       await nextTick()
       // 填里程碑标签后点击「存为里程碑」
       await wrapper.find('.vhp-input').setValue('首个版本')
-      await wrapper.find('.vhp-head-actions .vhp-btn').trigger('click')
+      await wrapper.find('.vhp-head-actions .hf-btn').trigger('click')
       await nextTick()
       const persisted = (storage.getKV(K_VERSIONS, []) as any[])
       expect(persisted.length).toBe(2)
@@ -593,7 +593,7 @@ describe('Study 视图', () => {
       const wrapper = await getWrapper()
       await wrapper.find('.vhp-select').setValue('note_1')
       await nextTick()
-      const clearBtn = wrapper.findAll('.vhp-head-actions .vhp-btn')[1]!
+      const clearBtn = wrapper.findAll('.vhp-head-actions .hf-btn')[1]!
       await clearBtn.trigger('click')
       await nextTick()
       expect((storage.getKV(K_VERSIONS, []) as any[]).length).toBe(0)
@@ -639,7 +639,7 @@ describe('Study 视图', () => {
       const config = (storage.getKV(K_CONFIG, {}) as Record<string, any>)
       expect(config.maxVersionsPerNote).toBe(30)
       // 恢复默认设置
-      const resetBtn = wrapper.findAll('.vhp-btn').find(b => b.text().includes('恢复默认设置'))!
+      const resetBtn = wrapper.findAll('.hf-btn').find(b => b.text().includes('恢复默认设置'))!
       await resetBtn.trigger('click')
       await nextTick()
       const resetConfig = (storage.getKV(K_CONFIG, {}) as Record<string, any>)
@@ -663,7 +663,7 @@ describe('Study 视图', () => {
     }
 
     function findBtn(wrapper: any, text: string) {
-      const btn = mdx(wrapper).findAll('.mdx-btn').find((b: any) => b.text().includes(text))
+      const btn = mdx(wrapper).findAll('.hf-btn').find((b: any) => b.text().includes(text))
       expect(btn).toBeTruthy()
       return btn
     }
@@ -706,7 +706,7 @@ describe('Study 视图', () => {
     it('未选中笔记时导出按钮禁用', async () => {
       mockNotes.value = [sampleNote()]
       const wrapper = await getWrapper()
-      const disabled = mdx(wrapper).findAll('.mdx-btn').filter((b: any) => b.attributes('disabled') !== undefined)
+      const disabled = mdx(wrapper).findAll('.hf-btn').filter((b: any) => b.attributes('disabled') !== undefined)
       expect(disabled.length).toBeGreaterThan(0)
     })
 
@@ -721,7 +721,7 @@ describe('Study 视图', () => {
       expect(el.text()).toContain('导出单篇')
       expect(el.text()).toContain('1 篇')
       expect(el.find('.mdx-result-name').text()).toContain('.md')
-      expect(el.find('.mdx-btn--small').text()).toContain('下载')
+      expect(el.find('.hf-btn.hf-btn--sm').text()).toContain('下载')
     })
 
     it('切换 HTML 格式导出生成 .html 结果', async () => {
@@ -766,7 +766,7 @@ describe('Study 视图', () => {
     async function pickTemplate(wrapper: any, name: string) {
       const card = wrapper.findAll('.ntp-list .ntp-card').find((c: any) => c.text().includes(name))
       expect(card).toBeTruthy()
-      await card.find('.ntp-btn').trigger('click')
+      await card.find('.hf-btn').trigger('click')
       await nextTick()
     }
 
@@ -779,7 +779,7 @@ describe('Study 视图', () => {
     }
 
     function findBtn(wrapper: any, text: string) {
-      const btn = wrapper.findAll('.ntp-actions .ntp-btn').find((b: any) => b.text().includes(text))
+      const btn = wrapper.findAll('.ntp-actions .hf-btn').find((b: any) => b.text().includes(text))
       expect(btn).toBeTruthy()
       return btn
     }
@@ -800,7 +800,7 @@ describe('Study 视图', () => {
       expect(cards.length).toBeGreaterThanOrEqual(8)
       expect(wrapper.text()).toContain('会议笔记')
       expect(wrapper.text()).toContain('灵感捕捉')
-      expect(cards[0]!.find('.ntp-btn').text()).toContain('使用')
+      expect(cards[0]!.find('.hf-btn').text()).toContain('使用')
     })
 
     it('未选模板时创建页显示空态引导', async () => {
@@ -863,7 +863,7 @@ describe('Study 视图', () => {
       expect(wrapper.text()).toContain('待删模板')
       const card = wrapper.findAll('.ntp-block .ntp-card').find((c: any) => c.text().includes('待删模板'))
       expect(card).toBeTruthy()
-      await card!.find('.ntp-btn--danger').trigger('click')
+      await card!.find('.hf-btn.hf-btn--danger').trigger('click')
       await nextTick()
       expect(wrapper.text()).not.toContain('待删模板')
       expect(wrapper.text()).toContain('还没有自定义模板')

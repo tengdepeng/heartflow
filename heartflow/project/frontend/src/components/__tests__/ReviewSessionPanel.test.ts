@@ -69,12 +69,12 @@ describe('ReviewSessionPanel 间隔复习会话', () => {
 
   it('开始复习会话并答题', async () => {
     const wrapper = await mountPanel({}, [word()])
-    await wrapper.findAll('button.rs-btn').find(b => b.text().includes('开始复习'))!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text().includes('开始复习'))!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('复习会话')
     expect(wrapper.text()).toContain('1 / 1')
     // 答对
-    await wrapper.findAll('button.rs-btn').find(b => b.text().includes('答对'))!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text().includes('答对'))!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('答对 1')
     // 会话已持久化

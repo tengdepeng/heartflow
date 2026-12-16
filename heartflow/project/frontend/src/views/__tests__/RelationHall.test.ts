@@ -633,7 +633,7 @@ describe('RelationHall 视图', () => {
       await wrapper.vm.$nextTick()
       const overlay = lastOverlay()
       expect(overlay).not.toBeNull()
-      const btns = Array.from(overlay!.querySelectorAll('.cadence-btn')) as HTMLElement[]
+      const btns = Array.from(overlay!.querySelectorAll('.hf-btn')) as HTMLElement[]
       // 不设 + 6 个预设
       expect(btns.length).toBe(7)
       const active = btns.find((b) => b.classList.contains('active'))
@@ -647,7 +647,7 @@ describe('RelationHall 视图', () => {
       await wrapper.find('.person-card').trigger('click')
       await wrapper.vm.$nextTick()
       const overlay = lastOverlay()!
-      const btns = Array.from(overlay.querySelectorAll('.cadence-btn')) as HTMLElement[]
+      const btns = Array.from(overlay.querySelectorAll('.hf-btn')) as HTMLElement[]
       const weekly = btns.find((b) => b.textContent?.includes('每周'))!
       weekly.click()
       await wrapper.vm.$nextTick()

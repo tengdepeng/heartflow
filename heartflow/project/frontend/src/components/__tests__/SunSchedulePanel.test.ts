@@ -42,7 +42,7 @@ describe('SunSchedulePanel 日出日落自动启停', () => {
 
   it('开启自动启停并持久化', async () => {
     const wrapper = await mountPanel()
-    await wrapper.findAll('button.ss-btn').find(b => b.text() === '开启自动启停')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '开启自动启停')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('自动已开')
     expect(wrapper.text()).toContain('关闭自动启停')
@@ -55,7 +55,7 @@ describe('SunSchedulePanel 日出日落自动启停', () => {
     await nums[0].setValue('31.23')
     await nums[1].setValue('121.47')
     await wrapper.vm.$nextTick()
-    await wrapper.findAll('button.ss-btn').find(b => b.text() === '定位')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '定位')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('日出')
     expect(wrapper.text()).toContain('日落')

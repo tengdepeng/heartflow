@@ -260,7 +260,7 @@ describe('PrivacyDashboardPanel 填充态', () => {
 
   it('未锁定时点击「立即锁定」调用 lock', async () => {
     const wrapper = await mountPanel()
-    const btn = wrapper.findAll('.pdp-btn').find(b => b.text() === '立即锁定')
+    const btn = wrapper.findAll('.hf-btn').find(b => b.text() === '立即锁定')
     expect(btn).toBeDefined()
     await btn!.trigger('click')
     expect(mock.lock).toHaveBeenCalledTimes(1)
@@ -279,7 +279,7 @@ describe('PrivacyDashboardPanel 填充态', () => {
     }
     const wrapper = await mountPanel()
     expect(wrapper.text()).toContain('已锁定')
-    const btn = wrapper.findAll('.pdp-btn').find(b => b.text() === '解锁')
+    const btn = wrapper.findAll('.hf-btn').find(b => b.text() === '解锁')
     expect(btn).toBeDefined()
     await btn!.trigger('click')
     expect(mock.unlock).toHaveBeenCalledTimes(1)

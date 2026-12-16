@@ -27,7 +27,7 @@ describe('BodyRingsPanel', () => {
 
   it('点击感受档位按钮更新感受环', async () => {
     const wrapper = await mountPanel()
-    const btn = wrapper.findAll('.feeling-btn').find(b => b.text() === '舒展')!
+    const btn = wrapper.findAll('.hf-btn').find(b => b.text() === '舒展')!
     await btn.trigger('click')
     // 感受环标签更新为「舒展」
     expect(wrapper.findAll('.ring-label').map(e => e.text())[2]).toBe('舒展')

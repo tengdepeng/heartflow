@@ -124,7 +124,7 @@ describe('SoundscapePanel · 环境音景接线', () => {
     await nextTick()
 
     expect(wrapper.text()).toContain('50%')
-    await wrapper.findAll('.scp-btn')[3].trigger('click')
+    await wrapper.findAll('.hf-btn')[3].trigger('click')
     expect(setVolume).toHaveBeenCalledWith(0.6)
     await nextTick()
     expect(wrapper.text()).toContain('60%')
@@ -136,7 +136,7 @@ describe('SoundscapePanel · 环境音景接线', () => {
     const wrapper = mount(SoundscapePanel)
     await nextTick()
 
-    const btns = wrapper.findAll('.scp-btn')
+    const btns = wrapper.findAll('.hf-btn')
     await btns[1].trigger('click')
     expect(setVolume).toHaveBeenCalledWith(0)
     await nextTick()

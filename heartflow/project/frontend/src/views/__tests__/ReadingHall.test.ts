@@ -189,7 +189,7 @@ describe('ReadingHall 阅览殿', () => {
 
   it('载入按钮初始禁用', async () => {
     const wrapper = await getWrapper()
-    const loadBtn = wrapper.find('.rh-actions .rh-btn')
+    const loadBtn = wrapper.find('.rh-actions .hf-btn')
     expect(loadBtn.exists()).toBe(true)
     expect(loadBtn.attributes('disabled')).toBeDefined()
   })

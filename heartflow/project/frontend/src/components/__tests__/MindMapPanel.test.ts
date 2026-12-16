@@ -101,7 +101,7 @@ describe('MindMapPanel 思维导图', () => {
     const inputs = wrapper.findAll('input.mm-input')
     await inputs[0].setValue('新导图')
     await inputs[1].setValue('核心主题')
-    await wrapper.find('button.mm-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('新导图')
     expect(wrapper.text()).toContain('核心主题')
@@ -114,7 +114,7 @@ describe('MindMapPanel 思维导图', () => {
       note({ title: '笔记C', tags: ['rust'] }),
     ]
     const wrapper = await mountPanel()
-    const buttons = wrapper.findAll('button.mm-btn')
+    const buttons = wrapper.findAll('button.hf-btn')
     const genBtn = buttons.find(b => b.text().includes('从 3 条笔记生成'))!
     await genBtn.trigger('click')
     await wrapper.vm.$nextTick()
@@ -146,7 +146,7 @@ describe('MindMapPanel 思维导图', () => {
     await wrapper.vm.$nextTick()
     const input = wrapper.find('.mm-add-child input.mm-input')
     await input.setValue('新子节点')
-    const addBtns = wrapper.findAll('.mm-add-child button.mm-btn-primary')
+    const addBtns = wrapper.findAll('.mm-add-child button.hf-btn.hf-btn--primary')
     await addBtns[0].trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('新子节点')

@@ -60,7 +60,7 @@ async function prepare(seedFn?: (s: Record<string, any>) => void) {
 }
 
 const createBtn = (w: ReturnType<typeof mount>) =>
-  w.findAll('.scp-btn--primary').find((b) => b.text().includes('创建'))
+  w.findAll('.hf-btn.hf-btn--primary').find((b) => b.text().includes('创建'))
 
 describe('ScenarioPlannerPanel · 场景规划', () => {
   beforeEach(() => {
@@ -100,7 +100,7 @@ describe('ScenarioPlannerPanel · 场景规划', () => {
     // 添加驱动因素
     const smallInputs = w.findAll('.scp-input--sm')
     await smallInputs[0].setValue('技术迭代')
-    await w.findAll('.scp-btn').find((b) => b.text().includes('添加'))!.trigger('click')
+    await w.findAll('.hf-btn').find((b) => b.text().includes('添加'))!.trigger('click')
     const driver = w.find('.scp-driver')
     expect(driver.text()).toContain('技术迭代')
     expect(driver.text()).toContain('中')          // uncertainty medium 中文标签
@@ -109,7 +109,7 @@ describe('ScenarioPlannerPanel · 场景规划', () => {
     // 添加因子（默认 中性 / P=50%）；「添加」按钮列表：驱动(0) → 因子(1)
     const afterAdd = w.findAll('.scp-input--sm')
     await afterAdd[1].setValue('市场需求')
-    const addBtns = w.findAll('.scp-btn').filter((b) => b.text().includes('添加'))
+    const addBtns = w.findAll('.hf-btn').filter((b) => b.text().includes('添加'))
     await addBtns[1].trigger('click')
     const factor = w.find('.scp-factor')
     expect(factor.text()).toContain('市场需求')
@@ -130,7 +130,7 @@ describe('ScenarioPlannerPanel · 场景规划', () => {
       ]
     })
     await w.find('.scp-scenario-chip').trigger('click')
-    const assessBtn = w.findAll('.scp-btn').find((b) => b.text().includes('评估影响'))
+    const assessBtn = w.findAll('.hf-btn').find((b) => b.text().includes('评估影响'))
     await assessBtn!.trigger('click')
 
     expect(w.find('.scp-impact').exists()).toBe(true)
@@ -167,7 +167,7 @@ describe('ScenarioPlannerPanel · 场景规划', () => {
         mkScenario({ id: 's2', name: '悲观', drivers: [mkDriver({ id: 'd2', name: '下行', uncertainty: 'high', impact: 0.8 })] }),
       ]
     })
-    const cmpBtn = w.findAll('.scp-btn--primary').find((b) => b.text().includes('对比矩阵'))
+    const cmpBtn = w.findAll('.hf-btn.hf-btn--primary').find((b) => b.text().includes('对比矩阵'))
     expect(cmpBtn).toBeTruthy()
     await cmpBtn!.trigger('click')
     expect(w.find('.scp-matrix').exists()).toBe(true)

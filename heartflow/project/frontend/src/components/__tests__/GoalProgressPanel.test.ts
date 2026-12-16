@@ -97,7 +97,7 @@ describe('GoalProgressPanel 进度统计', () => {
     const snapTab = wrapper.findAll('.gp-tab')[3]
     await snapTab.trigger('click')
     await wrapper.find('.gp-select').setValue('g_snap')
-    await wrapper.find('.gp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('50%')
     await flushHF()
     const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))

@@ -140,7 +140,7 @@ describe('LifeEpochPanel 生命刻度', () => {
 
   it('配置：删除里程碑调用 removeMilestone', async () => {
     const wrapper = await getWrapper()
-    const buttons = wrapper.findAll('button.lep-btn--small')
+    const buttons = wrapper.findAll('button.hf-btn.hf-btn--sm')
     expect(buttons.length).toBe(2)
     await buttons[0].trigger('click')
     expect(mockRemoveMilestone).toHaveBeenCalledWith('成年')

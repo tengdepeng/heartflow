@@ -138,8 +138,8 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
     await wrapper.vm.$nextTick()
     await openSeededBook(wrapper)
 
-    expect(wrapper.find('.ttp-btn-primary').exists()).toBe(true)
-    await wrapper.find('.ttp-btn-primary').trigger('click')
+    expect(wrapper.find('.hf-btn.hf-btn--primary').exists()).toBe(true)
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     // 段 1 = 「第二段」，而非从头读「第一段」
     expect(spoken).toEqual(['第二段'])
   })
@@ -149,7 +149,7 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
     await openSeededBook(wrapper)
-    await wrapper.find('.ttp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
 
     // 推进到第三块（段 2）
     endHandlers.shift()?.()
@@ -170,7 +170,7 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
     await wrapper.vm.$nextTick()
     await openSeededBook(wrapper)
 
-    await wrapper.find('.ttp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     // 段 0 段内第 2 句 = 「甲二。」，而非段首「甲一。」
     expect(spoken).toEqual(['甲二。'])
   })
@@ -183,7 +183,7 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
     await wrapper.vm.$nextTick()
     await openSeededBook(wrapper)
 
-    await wrapper.find('.ttp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     // 段 0 第 1 句读完 → 推进到段 0 第 2 句（段内偏移 1）
     endHandlers.shift()?.()
     await wrapper.vm.$nextTick()
@@ -260,7 +260,7 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
     await wrapper.vm.$nextTick()
     await openSeededBook(wrapper)
 
-    await wrapper.find('.ttp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     // 11 字，0.5 → 从第 6 字「六」起读，而非句首「一」
     expect(spoken).toEqual(['六七八九十。'])
   })
@@ -273,12 +273,12 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
     await wrapper.vm.$nextTick()
     await openSeededBook(wrapper)
 
-    await wrapper.find('.ttp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     // 词边界读到第 5 字
     utterances[utterances.length - 1].onboundary?.({ charIndex: 5 })
     await wrapper.vm.$nextTick()
     // 暂停 → 落库句内进度
-    await wrapper.find('.ttp-btn-primary').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
 
     const saved = JSON.parse(mockStore['hf:reading:books'])

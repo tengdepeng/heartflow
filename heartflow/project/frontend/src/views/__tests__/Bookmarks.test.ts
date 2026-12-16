@@ -126,13 +126,13 @@ describe('Bookmarks 视图 (v2)', () => {
 
   it('添加书签（自动补全 https）', async () => {
     const wrapper = await getWrapper()
-    const addBtn = wrapper.findAll('button.bm-btn').find(b => b.text().includes('新书签'))
+    const addBtn = wrapper.findAll('button.hf-btn').find(b => b.text().includes('新书签'))
     await addBtn!.trigger('click')
     await nextTick()
     const inputs = wrapper.findAll('.form-input')
     await inputs[0].setValue('example.com')
     await inputs[1].setValue('示例')
-    const saveBtn = wrapper.findAll('button.bm-btn').find(b => b.text().includes('放入抽屉'))
+    const saveBtn = wrapper.findAll('button.hf-btn').find(b => b.text().includes('放入抽屉'))
     await saveBtn!.trigger('click')
     await nextTick()
     expect(mockSetKV).toHaveBeenCalled()
@@ -153,7 +153,7 @@ describe('Bookmarks 视图 (v2)', () => {
     // 翻转卡片露出删除按钮
     await card.trigger('click')
     await nextTick()
-    const delBtn = wrapper.find('.del-btn-text')
+    const delBtn = wrapper.find('.hf-btn')
     expect(delBtn.exists()).toBe(true)
     await delBtn.trigger('click')
     await nextTick()

@@ -75,7 +75,7 @@ describe('PerceptionCompliancePanel', () => {
     h.state.set('attention', true)
     const wrapper = mount(PerceptionCompliancePanel)
     expect(wrapper.find('.pcm-stat').text()).toContain('2/6')
-    await wrapper.find('.pcm-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     expect(h.resetPerceptionPermissions).toHaveBeenCalledTimes(1)
     expect(wrapper.find('.pcm-stat').text()).toContain('0/6')
   })

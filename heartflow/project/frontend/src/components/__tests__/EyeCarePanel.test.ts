@@ -55,10 +55,10 @@ describe('EyeCarePanel 护眼模式', () => {
 
   it('开关切换', async () => {
     const wrapper = await mountPanel()
-    await wrapper.findAll('button.ec-btn').find(b => b.text() === '开启护眼')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '开启护眼')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已开启')
-    await wrapper.findAll('button.ec-btn').find(b => b.text() === '关闭护眼')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '关闭护眼')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已关闭')
   })
@@ -67,7 +67,7 @@ describe('EyeCarePanel 护眼模式', () => {
     const wrapper = await mountPanel()
     await wrapper.findAll('button.ec-chip').find(b => b.text().includes('极致护眼'))!.trigger('click')
     await wrapper.vm.$nextTick()
-    await wrapper.findAll('button.ec-btn').find(b => b.text() === '重置')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '重置')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已关闭')
     expect((await kvStore())['hf:eye_care']).toMatchObject({ enabled: false, blueLight: 0, grayscale: 0, brightness: 0 })

@@ -24,7 +24,7 @@ describe('VisualizationInteractionPanel · INCR-152', () => {
 
   it('渲染图表交互与仪表盘布局控件', () => {
     const wrapper = mount(VisualizationInteractionPanel)
-    const buttons = wrapper.findAll('.vip-btn').map((b) => b.text())
+    const buttons = wrapper.findAll('.hf-btn').map((b) => b.text())
     expect(buttons).toContain('放大')
     expect(buttons).toContain('缩小')
     expect(buttons).toContain('复位视图')
@@ -35,7 +35,7 @@ describe('VisualizationInteractionPanel · INCR-152', () => {
   it('点击放大按钮触发引擎且不崩溃', async () => {
     const wrapper = mount(VisualizationInteractionPanel)
     const zoomBefore = wrapper.find('.vip-stat').text()
-    await wrapper.findAll('.vip-btn').find((b) => b.text() === '放大')!.trigger('click')
+    await wrapper.findAll('.hf-btn').find((b) => b.text() === '放大')!.trigger('click')
     expect(wrapper.find('.vip-panel').exists()).toBe(true)
     // 缩放 stat 仍为有效数字串
     expect(wrapper.find('.vip-stat').text()).toMatch(/缩放/)
@@ -44,7 +44,7 @@ describe('VisualizationInteractionPanel · INCR-152', () => {
 
   it('点击重置布局触发引擎且不崩溃', async () => {
     const wrapper = mount(VisualizationInteractionPanel)
-    await wrapper.findAll('.vip-btn').find((b) => b.text() === '重置布局')!.trigger('click')
+    await wrapper.findAll('.hf-btn').find((b) => b.text() === '重置布局')!.trigger('click')
     expect(wrapper.find('.vip-panel').exists()).toBe(true)
   })
 })

@@ -274,7 +274,7 @@ describe('SpaceCustomizer 维度编辑器', () => {
     await wrapper.vm.$nextTick()
 
     // 点击保存
-    const saveBtn = wrapper.find('.sc-dim-editor').findAll('.sc-btn').filter(b => b.text() === '保存修改')
+    const saveBtn = wrapper.find('.sc-dim-editor').findAll('.hf-btn').filter(b => b.text() === '保存修改')
     await saveBtn[0].trigger('click')
     await wrapper.vm.$nextTick()
 

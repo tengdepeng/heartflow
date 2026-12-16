@@ -39,7 +39,7 @@ describe('RoomUsagePanel', () => {
 
   it('点击开启后显示排行与本地估算标注，并持久化到 KV', async () => {
     const w = mountPanel()
-    await w.find('.rup-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     expect(w.find('.rup-off').exists()).toBe(false)
     expect(w.find('.rup-list').exists()).toBe(true)
     expect(w.find('.rup-row').text()).toContain('归处')
@@ -49,8 +49,8 @@ describe('RoomUsagePanel', () => {
 
   it('再点关闭后隐藏排行', async () => {
     const w = mountPanel()
-    await w.find('.rup-btn').trigger('click')
-    await w.find('.rup-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     expect(w.find('.rup-list').exists()).toBe(false)
     expect(kvStore['hf:attention:room-usage-on']).toBe('false')
   })

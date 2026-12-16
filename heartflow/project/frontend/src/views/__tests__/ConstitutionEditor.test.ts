@@ -203,7 +203,7 @@ describe('ConstitutionEditor 宪法编辑器视图', () => {
     await firstTextarea.setValue(newContent)
 
     // 点击保存按钮
-    const saveBtn = wrapper.find('.stylus-btn-save')
+    const saveBtn = wrapper.find('.hf-btn')
     await saveBtn.trigger('click')
 
     // 等待 Promise 完成
@@ -371,14 +371,14 @@ describe('ClauseEditorPanel 立法厅集成', () => {
     await wrapper.find('.cep-add-form').trigger('submit')
     await wrapper.vm.$nextTick()
 
-    const editBtn = wrapper.findAll('.cep-btn-sm').find((b) => b.text() === '编辑')
+    const editBtn = wrapper.findAll('.hf-btn.hf-btn--sm').find((b) => b.text() === '编辑')
     expect(editBtn).toBeTruthy()
     await editBtn!.trigger('click')
     await wrapper.vm.$nextTick()
 
     await wrapper.find('.cep-edit-form input').setValue('心流保护条款v2')
     await wrapper.find('.cep-edit-form textarea').setValue('用户专注时段应完全静默')
-    await wrapper.findAll('.cep-btn-primary').find((b) => b.text() === '保存')!.trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary').find((b) => b.text() === '保存')!.trigger('click')
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('心流保护条款v2')
@@ -397,7 +397,7 @@ describe('ClauseEditorPanel 立法厅集成', () => {
     await wrapper.find('.cep-add-form').trigger('submit')
     await wrapper.vm.$nextTick()
 
-    const repealBtn = wrapper.findAll('.cep-btn-warn').find((b) => b.text() === '废止')
+    const repealBtn = wrapper.findAll('.hf-btn').find((b) => b.text() === '废止')
     expect(repealBtn).toBeTruthy()
     await repealBtn!.trigger('click')
     await wrapper.vm.$nextTick()
@@ -436,17 +436,17 @@ describe('ClauseEditorPanel 立法厅集成', () => {
     expect(wrapper.text()).toContain('草稿')
 
     // 提交修订案
-    await wrapper.findAll('.cep-btn-sm').find((b) => b.text() === '提交')!.trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--sm').find((b) => b.text() === '提交')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已提议')
 
     // 通过（评审 + 批准）
-    await wrapper.findAll('.cep-btn-primary').find((b) => b.text() === '通过')!.trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary').find((b) => b.text() === '通过')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已批准')
 
     // 生效并应用变更
-    await wrapper.findAll('.cep-btn-primary').find((b) => b.text() === '生效')!.trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary').find((b) => b.text() === '生效')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('已生效')
 
@@ -487,7 +487,7 @@ describe('ClauseEditorPanel 立法厅集成', () => {
     expect(wrapper.text()).toContain('可能存在矛盾')
 
     // 标记已解决
-    await wrapper.findAll('.cep-btn-primary').find((b) => b.text() === '标记已解决')!.trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary').find((b) => b.text() === '标记已解决')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('暂无未决冲突')
   })

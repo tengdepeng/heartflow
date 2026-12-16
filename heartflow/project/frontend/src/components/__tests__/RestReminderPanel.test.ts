@@ -60,7 +60,7 @@ describe('RestReminderPanel 休息提醒', () => {
   it('模拟检测触发番茄钟提醒', async () => {
     const wrapper = await mountPanel()
     // 默认 simFocus=25, simTime=10:00 → 番茄钟(25) 触发
-    await wrapper.find('button.rrp-btn').trigger('click')
+    await wrapper.find('button.hf-btn').trigger('click')
     await nextTick()
     expect(wrapper.text()).toContain('番茄钟休息')
   })
@@ -69,7 +69,7 @@ describe('RestReminderPanel 休息提醒', () => {
     const wrapper = await mountPanel()
     const focusInput = wrapper.find('input[type="number"]')
     await focusInput.setValue(5)
-    await wrapper.find('button.rrp-btn').trigger('click')
+    await wrapper.find('button.hf-btn').trigger('click')
     await nextTick()
     expect(wrapper.text()).toContain('此刻没有提醒触发')
   })
@@ -77,7 +77,7 @@ describe('RestReminderPanel 休息提醒', () => {
   it('重置冷却按钮出现并清除 lastTriggeredAt', async () => {
     const wrapper = await mountPanel()
     // 先触发一次，写入 lastTriggeredAt
-    await wrapper.find('button.rrp-btn').trigger('click')
+    await wrapper.find('button.hf-btn').trigger('click')
     await nextTick()
     // 番茄钟冷却 20 分钟，同参数再次触发不会重复 → 重置冷却后可再次触发
     const resetBtn = wrapper.find('button.rrp-link')

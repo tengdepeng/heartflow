@@ -109,7 +109,7 @@ describe('NarrativeReportPanel 叙事报告', () => {
 
   it('渲染四个生成按钮', async () => {
     const wrapper = await getWrapper()
-    const buttons = wrapper.findAll('.nrp-generate .nrp-btn')
+    const buttons = wrapper.findAll('.nrp-generate .hf-btn')
     expect(buttons.length).toBe(4)
     expect(wrapper.text()).toContain('生成今日叙事')
     expect(wrapper.text()).toContain('生成本周周报')
@@ -127,7 +127,7 @@ describe('NarrativeReportPanel 叙事报告', () => {
     mockReports.value = [report]
     mockGenerateDailyNarrative.mockReturnValue(report)
     const wrapper = await getWrapper()
-    await wrapper.findAll('.nrp-generate .nrp-btn')[0].trigger('click')
+    await wrapper.findAll('.nrp-generate .hf-btn')[0].trigger('click')
     await nextTick()
     expect(mockGenerateDailyNarrative).toHaveBeenCalled()
     expect(wrapper.text()).toContain(report.summary)
@@ -139,7 +139,7 @@ describe('NarrativeReportPanel 叙事报告', () => {
     mockReports.value = [report]
     mockGenerateWeeklyReport.mockReturnValue(report)
     const wrapper = await getWrapper()
-    await wrapper.findAll('.nrp-generate .nrp-btn')[1].trigger('click')
+    await wrapper.findAll('.nrp-generate .hf-btn')[1].trigger('click')
     await nextTick()
     expect(mockGenerateWeeklyReport).toHaveBeenCalled()
     expect(wrapper.text()).toContain('周报')
@@ -150,7 +150,7 @@ describe('NarrativeReportPanel 叙事报告', () => {
     mockReports.value = [report]
     mockGenerateMonthlyReport.mockReturnValue(report)
     const wrapper = await getWrapper()
-    await wrapper.findAll('.nrp-generate .nrp-btn')[2].trigger('click')
+    await wrapper.findAll('.nrp-generate .hf-btn')[2].trigger('click')
     await nextTick()
     expect(mockGenerateMonthlyReport).toHaveBeenCalled()
     expect(wrapper.text()).toContain('月报')
@@ -161,7 +161,7 @@ describe('NarrativeReportPanel 叙事报告', () => {
     mockReports.value = [report]
     mockGenerateYearlyReport.mockReturnValue(report)
     const wrapper = await getWrapper()
-    await wrapper.findAll('.nrp-generate .nrp-btn')[3].trigger('click')
+    await wrapper.findAll('.nrp-generate .hf-btn')[3].trigger('click')
     await nextTick()
     expect(mockGenerateYearlyReport).toHaveBeenCalled()
     expect(wrapper.text()).toContain('年度报告')
@@ -207,7 +207,7 @@ describe('NarrativeReportPanel 叙事报告', () => {
     await nextTick()
     await wrapper.find('.nrp-item').trigger('click')
     await nextTick()
-    await wrapper.findAll('.nrp-export .nrp-btn')[1].trigger('click')
+    await wrapper.findAll('.nrp-export .hf-btn')[1].trigger('click')
     await nextTick()
     expect(mockExportReport).toHaveBeenCalledWith(report, 'markdown')
     expect(wrapper.text()).toContain('narrative-daily-2026-01-05.md')

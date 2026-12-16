@@ -261,7 +261,7 @@ describe('集成：失败分析与习惯建议面板', () => {
     const wrapper = await getWrapper()
     expect(wrapper.findAll('.hsp-item').length).toBe(1)
     expect(wrapper.text()).toContain('午后运动')
-    await wrapper.find('.hsp-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     expect(mockAdoptSuggestion).toHaveBeenCalledWith('s1')
   })
 })
@@ -390,7 +390,7 @@ describe('集成：挑战顾问面板', () => {
     await switchToChallenges(wrapper)
     const recCards = wrapper.findAll('.cap-rec')
     expect(recCards.length).toBeGreaterThan(0)
-    await recCards[0].find('.cap-btn').trigger('click')
+    await recCards[0].find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(mockCreateChallenge).toHaveBeenCalledTimes(1)
     const [title, description, duration, habitIds] = mockCreateChallenge.mock.calls[0]

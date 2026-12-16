@@ -77,7 +77,7 @@ describe('JournalPanel 季节日志', () => {
     const inputs = wrapper.findAll('input.jn-input')
     await inputs[0].setValue('夏日记录')
     await wrapper.find('textarea.jn-textarea').setValue('这个夏天很充实')
-    await wrapper.find('button.jn-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('夏日记录')
     const kv = await readKv()

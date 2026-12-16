@@ -61,7 +61,7 @@ describe('SensorIntegrationPanel 传感器感知', () => {
     const wrapper = await mountPanel({})
     const valueInput = wrapper.findAll('input.si-input')[0]
     await valueInput.setValue('200')
-    await wrapper.findAll('button.si-btn').find(b => b.text() === '录入')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '录入')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('心率异常')
     expect(wrapper.text()).toContain('安全警报 · 1')
@@ -82,7 +82,7 @@ describe('SensorIntegrationPanel 传感器感知', () => {
     const wrapper = await mountPanel({})
     const valueInput = wrapper.findAll('input.si-input')[0]
     await valueInput.setValue('70')
-    await wrapper.findAll('button.si-btn').find(b => b.text() === '录入')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '录入')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('安全警报 · 0')
   })
@@ -103,7 +103,7 @@ describe('SensorIntegrationPanel 传感器感知', () => {
     expect(wrapper.text()).toContain('电量过低')
     expect(wrapper.text()).toContain('安全警报 · 1')
 
-    await wrapper.findAll('button.si-btn-sm').find(b => b.text() === '标记已处理')!.trigger('click')
+    await wrapper.findAll('button.hf-btn.hf-btn--sm').find(b => b.text() === '标记已处理')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('安全警报 · 0')
     expect(wrapper.text()).toContain('暂无待处理警报')

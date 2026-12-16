@@ -222,7 +222,7 @@ describe('集成：对话模板面板', () => {
       .findAll('.dtp-tpl')
       .find((c) => c.find('.dtp-tpl-name').text() === '晨间签到')!
     expect(morning.find('.dtp-tpl-count').text()).toContain('使用 0 次')
-    await morning.find('.dtp-btn').trigger('click')
+    await morning.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(morning.find('.dtp-tpl-count').text()).toContain('使用 1 次')
     // 存储已持久化，再次挂载仍为 1 次
@@ -264,7 +264,7 @@ describe('集成：镜我深处面板', () => {
     const wrapper = await createWrapper()
     const mdp = wrapper.find('.mirror-deep')
     // 点击「展开这一年」（空情绪/专注/锚点 → tone 静默）
-    const genBtn = mdp.findAll('.mdp-btn').find((b) => b.text() === '展开这一年')!
+    const genBtn = mdp.findAll('.hf-btn').find((b) => b.text() === '展开这一年')!
     await genBtn.trigger('click')
     expect(mdp.find('.mdp-letter').exists()).toBe(true)
     expect(mdp.find('.mdp-letter-empty').text()).toContain('这一年还没有留下任何痕迹')

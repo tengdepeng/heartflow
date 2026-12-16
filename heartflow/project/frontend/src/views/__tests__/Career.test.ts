@@ -756,7 +756,7 @@ describe('集成：影响力分析面板', () => {
     }
 
     function findLppBtn(w: any, text: string) {
-      const btn = lpp(w).findAll('.lpp-btn').find((b: any) => b.text().includes(text))
+      const btn = lpp(w).findAll('.hf-btn').find((b: any) => b.text().includes(text))
       expect(btn).toBeTruthy()
       return btn
     }
@@ -800,7 +800,7 @@ describe('集成：影响力分析面板', () => {
 
     it('无必需技能时「分析缺口」按钮禁用', async () => {
       const w = await getWrapper()
-      const disabled = lpp(w).findAll('.lpp-btn').filter((b: any) => b.attributes('disabled') !== undefined)
+      const disabled = lpp(w).findAll('.hf-btn').filter((b: any) => b.attributes('disabled') !== undefined)
       expect(disabled.length).toBeGreaterThan(0)
     })
 

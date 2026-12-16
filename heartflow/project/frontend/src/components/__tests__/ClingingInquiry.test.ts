@@ -28,7 +28,7 @@ async function mountPanel(kv: Record<string, unknown> = {}) {
 
 async function typeAndNext(wrapper: any, text: string) {
   await wrapper.find('.clg-area').setValue(text)
-  await wrapper.findAll('.clg-nav .clg-btn-primary')[0].trigger('click')
+  await wrapper.findAll('.clg-nav .hf-btn.hf-btn--primary')[0].trigger('click')
   await wrapper.vm.$nextTick()
 }
 
@@ -42,10 +42,10 @@ async function fillFirstFive(wrapper: any, withDrives = false) {
     await wrapper.findAll('.clg-drive').find((d: any) => d.text().includes('其它'))?.trigger('click')
     await wrapper.find('.clg-input').setValue('不被忽略')
   }
-  await wrapper.findAll('.clg-nav .clg-btn-primary')[0].trigger('click')
+  await wrapper.findAll('.clg-nav .hf-btn.hf-btn--primary')[0].trigger('click')
   await wrapper.vm.$nextTick()
   // 第 4 步"从哪来"可留白，直接下一步
-  await wrapper.findAll('.clg-nav .clg-btn-primary')[0].trigger('click')
+  await wrapper.findAll('.clg-nav .hf-btn.hf-btn--primary')[0].trigger('click')
   await wrapper.vm.$nextTick()
   await typeAndNext(wrapper, '睡不好，做事先看别人脸色')
 }
@@ -56,13 +56,13 @@ describe('ClingingInquiry 六步引导', () => {
     expect(wrapper.find('.clg-title').text()).toContain('执着本质自查')
     expect(wrapper.find('.clg-step-title').text()).toBe('我在抓着什么')
     expect(wrapper.findAll('.clg-dot')).toHaveLength(6)
-    expect(wrapper.find('.clg-nav .clg-btn-primary').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('.clg-nav .hf-btn.hf-btn--primary').attributes('disabled')).toBeDefined()
   })
 
   it('未填必填项时下一步禁用', async () => {
     const { wrapper } = await mountPanel()
     await wrapper.find('.clg-area').setValue('   ')
-    expect(wrapper.find('.clg-nav .clg-btn-primary').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('.clg-nav .hf-btn.hf-btn--primary').attributes('disabled')).toBeDefined()
   })
 
   it('第 4 步"从哪来"可留白，不禁用下一步', async () => {
@@ -71,7 +71,7 @@ describe('ClingingInquiry 六步引导', () => {
     await typeAndNext(wrapper, '形状')
     await typeAndNext(wrapper, '守住')
     expect(wrapper.find('.clg-step-title').text()).toBe('它大概从哪来')
-    expect(wrapper.find('.clg-nav .clg-btn-primary').attributes('disabled')).toBeUndefined()
+    expect(wrapper.find('.clg-nav .hf-btn.hf-btn--primary').attributes('disabled')).toBeUndefined()
   })
 
   it('第 3 步驱动力可多选，选其它时出现自填框', async () => {
@@ -92,7 +92,7 @@ describe('ClingingInquiry 六步引导', () => {
     await fillFirstFive(wrapper, true)
     expect(wrapper.find('.clg-step-title').text()).toBe('看见它，不急着改')
     await wrapper.find('.clg-area').setValue('我注意到我有一个执着，它不是我')
-    await wrapper.find('.clg-nav .clg-btn-primary').trigger('click')
+    await wrapper.find('.clg-nav .hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.clg-done-title').text()).toContain('已记下')
     await flushHF()
@@ -110,7 +110,7 @@ describe('ClingingInquiry 六步引导', () => {
     const { wrapper } = await mountPanel()
     await fillFirstFive(wrapper)
     await wrapper.find('.clg-area').setValue('我注意到我有一个执着，它不是我')
-    await wrapper.find('.clg-nav .clg-btn-primary').trigger('click')
+    await wrapper.find('.clg-nav .hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.clg-diff').exists()).toBe(false)
   })

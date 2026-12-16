@@ -174,7 +174,7 @@ describe('集成：数据变换流水线面板（INCR-226：补挂载孤儿面�
 
   it('执行变换后输出预览表格与行数提示', async () => {
     const wrapper = mount(VisualizationStudio)
-    await wrapper.find('.tpp-run .tpp-btn--primary').trigger('click')
+    await wrapper.find('.tpp-run .hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.find('.tpp-result').exists()).toBe(true)
     expect(wrapper.find('.tpp-table').exists()).toBe(true)
     expect(wrapper.text()).toContain('输入 7 行 → 输出 5 行')
@@ -190,7 +190,7 @@ describe('集成：数据变换流水线面板（INCR-226：补挂载孤儿面�
 
   it('清空管线恢复空态', async () => {
     const wrapper = mount(VisualizationStudio)
-    const clear = wrapper.findAll('.tpp-run .tpp-btn')[1]
+    const clear = wrapper.findAll('.tpp-run .hf-btn')[1]
     await clear.trigger('click')
     expect(wrapper.find('.tpp-steps').exists()).toBe(false)
     expect(wrapper.text()).toContain('管线为空')
@@ -222,14 +222,14 @@ describe('集成：可视化交互面板', () => {
     const wrapper = mount(VisualizationStudio)
     const chartSection = wrapper.findAll('.vip-section')[0]
     expect(chartSection.find('.vip-stat').text()).toContain('缩放 1')
-    await chartSection.findAll('.vip-btn')[0].trigger('click') // 放大
+    await chartSection.findAll('.hf-btn')[0].trigger('click') // 放大
     expect(chartSection.find('.vip-stat').text()).toContain('缩放 1.1')
   })
 
   it('连续放大/缩小并复位视图回到缩放 1', async () => {
     const wrapper = mount(VisualizationStudio)
     const chartSection = wrapper.findAll('.vip-section')[0]
-    const btns = chartSection.findAll('.vip-btn')
+    const btns = chartSection.findAll('.hf-btn')
     await btns[0].trigger('click') // 放大 → 1.1
     await btns[1].trigger('click') // 缩小 → 1.0
     expect(chartSection.find('.vip-stat').text()).toContain('缩放 1')
@@ -243,7 +243,7 @@ describe('集成：可视化交互面板', () => {
     const layoutSection = wrapper.findAll('.vip-section')[1]
     expect(layoutSection.text()).toContain('面板 0')
     expect(layoutSection.text()).toContain('未修改')
-    const btns = layoutSection.findAll('.vip-btn')
+    const btns = layoutSection.findAll('.hf-btn')
     expect(btns.length).toBe(2)
     await btns[0].trigger('click') // 重置布局
     await btns[1].trigger('click') // 清空面板

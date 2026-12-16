@@ -124,7 +124,7 @@ describe('Capsule 照片进胶囊', () => {
     mockStore['hf:time_capsules'] = '[]'
     const wrapper = await createWrapper()
     await wrapper.vm.$nextTick()
-    await wrapper.find('.cap-btn-new').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     const inputs = wrapper.findAll('input.cap-input')
     await inputs[0].setValue('给未来的我')
@@ -134,7 +134,7 @@ describe('Capsule 照片进胶囊', () => {
     expect(chip.exists()).toBe(true)
     await chip.trigger('click')
     await wrapper.vm.$nextTick()
-    await wrapper.find('.cap-btn-save').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     const saved = JSON.parse(mockStore['hf:time_capsules'])
     expect(saved).toHaveLength(1)
@@ -168,7 +168,7 @@ describe('Capsule 连链封藏', () => {
     mockStore['hf:time_capsules'] = '[]'
     const wrapper = await createWrapper()
     await wrapper.vm.$nextTick()
-    await wrapper.find('.cap-btn-new').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
 
     // 未选起点时不渲染连链面板
@@ -187,7 +187,7 @@ describe('Capsule 连链封藏', () => {
     await inputs[0].setValue('连链胶囊')
     await inputs[1].setValue('2099-01-01')
     await wrapper.vm.$nextTick()
-    await wrapper.find('.cap-btn-save').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
 
     const saved = JSON.parse(mockStore['hf:time_capsules'])

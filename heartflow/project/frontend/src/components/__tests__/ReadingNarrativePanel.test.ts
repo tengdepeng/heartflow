@@ -75,7 +75,7 @@ describe('ReadingNarrativePanel', () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     const wrapper = await getWrapper()
-    await wrapper.find('.rdn-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     await flushPromises()
     expect(writeText).toHaveBeenCalledTimes(1)
     expect(String(writeText.mock.calls[0][0])).toContain(String(Y))

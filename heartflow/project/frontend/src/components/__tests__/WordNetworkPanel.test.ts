@@ -118,7 +118,7 @@ describe('WordNetworkPanel · 词源与语义网络接线', () => {
     await nextTick()
     const input = wrapper.findAll('.wnp-input')[0]
     await input.setValue('心')
-    await wrapper.findAll('.wnp-btn--primary')[0].trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary')[0].trigger('click')
     expect(getEtymology).toHaveBeenCalledWith('心')
     await nextTick()
     const text = wrapper.text()
@@ -133,7 +133,7 @@ describe('WordNetworkPanel · 词源与语义网络接线', () => {
     await nextTick()
     const input = wrapper.findAll('.wnp-input')[0]
     await input.setValue('心')
-    await wrapper.findAll('.wnp-btn--primary')[0].trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary')[0].trigger('click')
     expect(getRootRelatives).toHaveBeenCalledWith('心')
     await nextTick()
     expect(wrapper.text()).toContain('同根词')
@@ -145,7 +145,7 @@ describe('WordNetworkPanel · 词源与语义网络接线', () => {
     await nextTick()
     const input = wrapper.findAll('.wnp-input')[0]
     await input.setValue('不存在')
-    await wrapper.findAll('.wnp-btn--primary')[0].trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary')[0].trigger('click')
     await nextTick()
     expect(wrapper.text()).toContain('未找到该词的词源')
   })
@@ -180,7 +180,7 @@ describe('WordNetworkPanel · 词源与语义网络接线', () => {
     await inputs[4].setValue('说文')
     await inputs[5].setValue('梧,唔')
     await inputs[6].setValue('忄,吾')
-    await wrapper.findAll('.wnp-btn--primary')[1].trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary')[1].trigger('click')
     expect(addEtymology).toHaveBeenCalledWith({
       word: '悟',
       origin: '从心吾声，本义为领悟',
@@ -196,14 +196,14 @@ describe('WordNetworkPanel · 词源与语义网络接线', () => {
     // 语义网络输入框（centerWord）
     const inputs = wrapper.findAll('.wnp-input')
     await inputs[7].setValue('思考')
-    await wrapper.findAll('.wnp-btn--primary')[2].trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary')[2].trigger('click')
     expect(buildNetwork).toHaveBeenCalledWith('思考', words)
     await nextTick()
     const text = wrapper.text()
     expect(text).toContain('思考')
     expect(text).toContain('专注')
     expect(text).toContain('近义，强度 90%')
-    await wrapper.findAll('.wnp-network .wnp-btn')[0].trigger('click')
+    await wrapper.findAll('.wnp-network .hf-btn')[0].trigger('click')
     expect(saveNetwork).toHaveBeenCalledWith(expect.objectContaining({ center: '思考' }))
     await nextTick()
     expect(wrapper.text()).toContain('已保存网络')
@@ -215,7 +215,7 @@ describe('WordNetworkPanel · 词源与语义网络接线', () => {
     await nextTick()
     const inputs = wrapper.findAll('.wnp-input')
     await inputs[8].setValue('专注')
-    await wrapper.findAll('.wnp-btn--primary')[3].trigger('click')
+    await wrapper.findAll('.hf-btn.hf-btn--primary')[3].trigger('click')
     expect(suggestRelatedWords).toHaveBeenCalledWith('专注', words)
     await nextTick()
     const text = wrapper.text()

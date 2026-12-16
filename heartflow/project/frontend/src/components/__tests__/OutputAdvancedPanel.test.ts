@@ -87,11 +87,11 @@ describe('OutputAdvancedPanel 高级检索/批量/导出', () => {
     // 保存预设
     const presetInput = wrapper.findAll('input.oa-grow')[1]
     await presetInput.setValue('春之预设')
-    await wrapper.findAll('button.oa-btn').find(b => b.text() === '保存预设')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '保存预设')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('春之预设')
     // 重置后应用预设
-    await wrapper.findAll('button.oa-btn').find(b => b.text() === '重置')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '重置')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('命中 2 / 2 条')
     await wrapper.find('.oa-preset').trigger('click')
@@ -107,7 +107,7 @@ describe('OutputAdvancedPanel 高级检索/批量/导出', () => {
     await wrapper.find('.oa-check input').trigger('change')
     await wrapper.vm.$nextTick()
     // 归档
-    await wrapper.findAll('button.oa-btn').find(b => b.text() === '归档')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '归档')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(updateRecord).toHaveBeenCalledTimes(2)
     expect(updateRecord).toHaveBeenCalledWith('r1', { status: 'archived' })
@@ -121,7 +121,7 @@ describe('OutputAdvancedPanel 高级检索/批量/导出', () => {
     ;(globalThis as any).confirm = () => true
     await wrapper.find('.oa-check input').trigger('change')
     await wrapper.vm.$nextTick()
-    await wrapper.findAll('button.oa-btn').find(b => b.text() === '删除')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '删除')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(deleteRecord).toHaveBeenCalledTimes(2)
     expect(wrapper.text()).toContain('操作历史')
@@ -130,7 +130,7 @@ describe('OutputAdvancedPanel 高级检索/批量/导出', () => {
   it('导出生成导出历史', async () => {
     const records = [record({ content: '可导出的记录' })]
     const wrapper = await mountPanel(records)
-    await wrapper.findAll('button.oa-btn').find(b => b.text() === '导出当前过滤')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '导出当前过滤')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('导出历史')
     expect(wrapper.text()).toContain('JSON')

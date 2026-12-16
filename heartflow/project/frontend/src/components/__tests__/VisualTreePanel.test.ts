@@ -67,7 +67,7 @@ describe('VisualTreePanel 根脉可视化', () => {
       root({ text: '小时候在院子里种树' }),
       root({ text: '大学时选择计算机专业' }),
     ])
-    await wrapper.find('button.vt-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('根脉之庭')
     expect(wrapper.text()).toContain('节点')
@@ -81,7 +81,7 @@ describe('VisualTreePanel 根脉可视化', () => {
     const radialBtn = wrapper.findAll('button.vt-layout-btn').find(b => b.text() === '径向')
     await radialBtn!.trigger('click')
     await wrapper.vm.$nextTick()
-    await wrapper.find('button.vt-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     expect(kv[TREES_KEY][0].layoutType).toBe('radial')
@@ -92,7 +92,7 @@ describe('VisualTreePanel 根脉可视化', () => {
       root({ text: '根节点' }),
       root({ text: '子节点', connections: [] }),
     ])
-    await wrapper.find('button.vt-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('世代统计')
     expect(wrapper.text()).toContain('第 1 代')
@@ -100,9 +100,9 @@ describe('VisualTreePanel 根脉可视化', () => {
 
   it('移除可视化树', async () => {
     const wrapper = await mountPanel({}, [root()])
-    await wrapper.find('button.vt-btn-primary').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
-    await wrapper.find('button.vt-btn-danger').trigger('click')
+    await wrapper.find('button.hf-btn.hf-btn--danger').trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     expect(kv[TREES_KEY]).toHaveLength(0)

@@ -50,7 +50,7 @@ describe('DailyRecommendationPanel', () => {
 
   it('生成今日推荐后写入持久化并展示完成按钮', async () => {
     const wrapper = mount(DailyRecommendationPanel)
-    await wrapper.find('.drp-empty .wm-btn').trigger('click')
+    await wrapper.find('.drp-empty .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('标记完成')
@@ -75,7 +75,7 @@ describe('DailyRecommendationPanel', () => {
     expect(wrapper.text()).toContain('每日一词')
     expect(wrapper.text()).toContain('累计 1')
 
-    await wrapper.find('.drp-card .wm-btn').trigger('click')
+    await wrapper.find('.drp-card .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
 
     expect(wrapper.text()).toContain('今日已完成')

@@ -70,7 +70,7 @@ describe('ReadingSpeedInsightPanel', () => {
     const numberInputs = wrapper.findAll('input[type="number"]')
     await numberInputs[0].setValue(12) // 页数（record 表单第一个 number）
     await numberInputs[1].setValue(24) // 时长
-    const recordBtn = wrapper.findAll('button.rsi-btn').find((b) => b.text() === '登记')!
+    const recordBtn = wrapper.findAll('button.hf-btn').find((b) => b.text() === '登记')!
     await recordBtn.trigger('click')
     expect(mockSetKV).toHaveBeenCalledWith('hf:reading:speed_records', expect.anything())
   })
@@ -79,7 +79,7 @@ describe('ReadingSpeedInsightPanel', () => {
     const wrapper = await getWrapper()
     await wrapper.find('input[placeholder="如：心流状态"]').setValue('心流状态')
     await wrapper.find('textarea[placeholder="摘录或笔记内容……"]').setValue('完全沉浸的阅读状态')
-    const addBtn = wrapper.findAll('button.rsi-btn').find((b) => b.text() === '添加')!
+    const addBtn = wrapper.findAll('button.hf-btn').find((b) => b.text() === '添加')!
     await addBtn.trigger('click')
     expect(mockSetKV).toHaveBeenCalledWith('hf:reading:knowledge_nodes', expect.anything())
   })
@@ -89,7 +89,7 @@ describe('ReadingSpeedInsightPanel', () => {
     await wrapper.find('input[placeholder="如：本月通读三本书"]').setValue('本月三书')
     const dateInputs = wrapper.findAll('input[type="date"]')
     await dateInputs[dateInputs.length - 1].setValue('2026-12-01')
-    const createBtn = wrapper.findAll('button.rsi-btn').find((b) => b.text() === '创建')!
+    const createBtn = wrapper.findAll('button.hf-btn').find((b) => b.text() === '创建')!
     await createBtn.trigger('click')
     expect(mockSetKV).toHaveBeenCalledWith('hf:reading:plans', expect.anything())
   })

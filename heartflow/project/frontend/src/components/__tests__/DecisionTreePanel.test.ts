@@ -91,7 +91,7 @@ describe('DecisionTreePanel · 决策树', () => {
   it('运行统计后展示期望值与最佳路径', async () => {
     const w = await prepare(() => seedTree())
     await w.find('.dtp-tree-chip').trigger('click')
-    const btnStat = w.findAll('.dtp-btn').find((b) => b.text().includes('📊 统计'))
+    const btnStat = w.findAll('.hf-btn').find((b) => b.text().includes('📊 统计'))
     expect(btnStat).toBeTruthy()
     await (btnStat as any).trigger('click')
     expect(w.find('.dtp-stat-cell--hot b').exists()).toBe(true)
@@ -103,7 +103,7 @@ describe('DecisionTreePanel · 决策树', () => {
   it('输入主题并创建空白树后自动聚焦', async () => {
     const w = await prepare()
     await w.find('.dtp-input').setValue('是否跳槽')
-    await w.find('.dtp-btn--primary').trigger('click')
+    await w.find('.hf-btn.hf-btn--primary').trigger('click')
     const chips = w.findAll('.dtp-tree-chip')
     expect(chips.length).toBe(1)
     expect(chips[0].text()).toContain('是否跳槽')

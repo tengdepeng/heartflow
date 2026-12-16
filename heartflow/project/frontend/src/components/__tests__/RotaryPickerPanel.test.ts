@@ -45,7 +45,7 @@ describe('RotaryPickerPanel', () => {
   it('保存当前值为预设', async () => {
     const w = mount(RotaryPickerPanel)
     await w.find('.rot-input').setValue('我的档位')
-    await w.findAll('.rot-btn')[0].trigger('click')
+    await w.findAll('.hf-btn')[0].trigger('click')
     expect(w.findAll('.rot-preset').length).toBe(5)
     expect(w.text()).toContain('我的档位')
   })
@@ -60,7 +60,7 @@ describe('RotaryPickerPanel', () => {
     const w = mount(RotaryPickerPanel)
     await w.findAll('.rot-preset')[2].trigger('click')
     expect(w.find('.rot-value').text()).toBe('45')
-    await w.find('.rot-btn--ghost').trigger('click')
+    await w.find('.hf-btn.hf-btn--ghost').trigger('click')
     expect(w.find('.rot-value').text()).toBe('25')
     expect(w.findAll('.rot-preset').length).toBe(4)
   })

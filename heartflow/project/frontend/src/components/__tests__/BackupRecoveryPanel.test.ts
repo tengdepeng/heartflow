@@ -76,7 +76,7 @@ describe('BackupRecoveryPanel 备份恢复', () => {
 
   it('无口令时创建按钮禁用', async () => {
     const wrapper = await mountPanel({}, '')
-    const btn = wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '创建备份')!
+    const btn = wrapper.findAll('button.hf-btn.hf-btn.hf-btn--primary').find(b => b.text() === '创建备份')!
     expect(btn.attributes('disabled')).toBeDefined()
     expect(wrapper.text()).toContain('解锁保险库后可用当前口令创建加密备份')
   })
@@ -85,7 +85,7 @@ describe('BackupRecoveryPanel 备份恢复', () => {
     const wrapper = await mountPanel({ 'hf:config': { theme: 'dark' } })
     const input = wrapper.find('input.br-input')
     await input.setValue('定稿备份')
-    await wrapper.findAll('button.hf-btn.hf-btn--primary').find(b => b.text() === '创建备份')!.trigger('click')
+    await wrapper.findAll('button.hf-btn.hf-btn.hf-btn--primary').find(b => b.text() === '创建备份')!.trigger('click')
 
     // createBackup 走真实 Web Crypto（PBKDF2 150k 迭代），异步完成后更新 UI
     await vi.waitFor(() => {
@@ -112,7 +112,7 @@ describe('BackupRecoveryPanel 备份恢复', () => {
     expect(wrapper.text()).toContain('全量备份')
     expect(wrapper.text()).toContain('1 份备份')
 
-    await wrapper.findAll('button.hf-btn.hf-btn--sm.br-danger').find(b => b.text() === '删除')!.trigger('click')
+    await wrapper.findAll('button.hf-btn.hf-btn.hf-btn--sm.br-danger').find(b => b.text() === '删除')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('0 份备份')
     expect(wrapper.text()).toContain('还没有备份')

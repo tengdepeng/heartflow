@@ -64,7 +64,7 @@ describe('SpaceHealthPanel 空间健康', () => {
   it('概览空态：提示生成报告', async () => {
     const wrapper = await mountPanel()
     expect(wrapper.text()).toContain('尚未生成健康报告')
-    expect(wrapper.find('.shp-btn').text()).toContain('生成全部报告')
+    expect(wrapper.find('.hf-btn').text()).toContain('生成全部报告')
   })
 
   it('概览填充态：平均分与等级分布', async () => {
@@ -88,7 +88,7 @@ describe('SpaceHealthPanel 空间健康', () => {
 
   it('点击生成全部报告触发引擎', async () => {
     const wrapper = await mountPanel()
-    await wrapper.find('.shp-btn').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     expect(mockGenerateAll).toHaveBeenCalled()
   })
 
@@ -117,7 +117,7 @@ describe('SpaceHealthPanel 空间健康', () => {
     await nextTick()
     expect(wrapper.text()).toContain('加载时间过长')
     expect(wrapper.text()).toContain('优化加载')
-    await wrapper.find('.shp-btn--small').trigger('click')
+    await wrapper.find('.hf-btn.hf-btn--sm').trigger('click')
     expect(mockResolveIssue).toHaveBeenCalledWith('i1')
   })
 
@@ -131,7 +131,7 @@ describe('SpaceHealthPanel 空间健康', () => {
     await nextTick()
     expect(wrapper.text()).toContain('空间健康下降')
     expect(wrapper.text()).toContain('错误趋势')
-    const buttons = wrapper.findAll('.shp-btn--small')
+    const buttons = wrapper.findAll('.hf-btn.hf-btn--sm')
     await buttons[0].trigger('click')
     expect(mockMarkAlertRead).toHaveBeenCalledWith('a1')
     await buttons[1].trigger('click')

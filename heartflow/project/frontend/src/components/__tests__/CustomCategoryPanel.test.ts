@@ -73,7 +73,7 @@ describe('CustomCategoryPanel 自定义分类面板', () => {
   it('编辑分类上抛 update 事件（改名）', async () => {
     const w = await mountPanel(seedCats())
     const foodRow = w.findAll('.ccp-row').find(r => r.text().includes('餐饮'))!
-    await foodRow.find('.ccp-btn--ghost').trigger('click')
+    await foodRow.find('.hf-btn.hf-btn--ghost').trigger('click')
     await w.find('.ccp-edit input').setValue('美食')
     await w.find('form.ccp-edit').trigger('submit')
     const emitted = w.emitted('update')

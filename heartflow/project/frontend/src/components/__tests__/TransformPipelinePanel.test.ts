@@ -77,7 +77,7 @@ describe('TransformPipelinePanel 数据变换流水线', () => {
   it('执行调用引擎并展示 输入→输出 行数', async () => {
     execute.mockReturnValue(RESULT_ROWS)
     const wrapper = mountPanel()
-    await wrapper.find('.tpp-run .tpp-btn--primary').trigger('click')
+    await wrapper.find('.tpp-run .hf-btn.hf-btn--primary').trigger('click')
     expect(execute).toHaveBeenCalledTimes(1)
     expect(wrapper.text()).toContain('输入 7 行 → 输出 2 行')
     // 结果预览表渲染
@@ -133,7 +133,7 @@ describe('TransformPipelinePanel 数据变换流水线', () => {
     const wrapper = mountPanel()
     await wrapper.findAll('.tpp-chip')[0].trigger('click') // ＋ 过滤
     expect(wrapper.find('.tpp-form').exists()).toBe(true)
-    await wrapper.find('.tpp-form .tpp-btn--primary').trigger('submit')
+    await wrapper.find('.tpp-form .hf-btn.hf-btn--primary').trigger('submit')
     expect(addStep).toHaveBeenCalledWith('filter', expect.objectContaining({ field: 'score', operator: 'gte' }))
     expect(wrapper.find('.tpp-form').exists()).toBe(false)
     const ops = wrapper.findAll('.tpp-step-op').map(n => n.text())
@@ -147,9 +147,9 @@ describe('TransformPipelinePanel 数据变换流水线', () => {
     })
     const wrapper = mountPanel()
     execute.mockReturnValue(RESULT_ROWS)
-    await wrapper.find('.tpp-run .tpp-btn--primary').trigger('click')
+    await wrapper.find('.tpp-run .hf-btn.hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('输出 2 行')
-    const btns = wrapper.findAll('.tpp-run .tpp-btn')
+    const btns = wrapper.findAll('.tpp-run .hf-btn')
     await btns[1].trigger('click') // 清空管线
     expect(clear).toHaveBeenCalledTimes(1)
     expect(wrapper.text()).toContain('管线为空')

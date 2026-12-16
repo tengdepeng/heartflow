@@ -216,7 +216,7 @@ describe('Scar 视图', () => {
     const descInput = inputs[inputs.length - 1]
     await descInput.setValue('烫伤')
     // 保存
-    const saveBtn = wrapper.find('.sc-btn--primary')
+    const saveBtn = wrapper.find('.hf-btn.hf-btn--primary')
     await saveBtn.trigger('click')
     // 验证存储包含scarType
     const saved = mockKV.get('scars')
@@ -418,7 +418,7 @@ describe('Scar 视图', () => {
     const tabs = wrapper.findAll('.snw-tab')
     await tabs[2].trigger('click')
     expect(wrapper.text()).toContain('生成伤痕地图')
-    const generateBtn = wrapper.find('.snw-btn--primary')
+    const generateBtn = wrapper.find('.hf-btn.hf-btn--primary')
     await generateBtn.trigger('click')
     expect(wrapper.text()).toContain('伤痕总数')
   })

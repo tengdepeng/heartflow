@@ -21,7 +21,7 @@ describe('书签入口架手机首屏信息架构', () => {
   })
 
   it('手机端把主行动「+ 新书签」前置到搜索/筛选之前', () => {
-    expect(bookmarks).toMatch(/\.toolbar > \.bm-btn:not\(\.bm-ghost-btn\)\s*\{\s*order: -1/)
+    expect(bookmarks).toMatch(/\.toolbar > \.hf-btn:not\(\.bm-ghost-btn\)\s*\{\s*order: -1/)
   })
 
   it('hasAnyStats 走书签真实数据，不写死 0', () => {

@@ -87,7 +87,7 @@ describe('Sanctuary 安全岛', () => {
 
   it('显示退出按钮', async () => {
     const wrapper = await getWrapper()
-    const exitBtn = wrapper.find('.exit-btn')
+    const exitBtn = wrapper.find('.hf-btn')
     expect(exitBtn.exists()).toBe(true)
     expect(exitBtn.text()).toContain('退出')
   })

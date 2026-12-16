@@ -42,7 +42,7 @@ async function mountPanel(over: Record<string, unknown> = {}) {
 }
 
 function previewBtn(wrapper: ReturnType<typeof mount>) {
-  return wrapper.findAll('.wmp-btn').find(b => b.text() === '预览')!
+  return wrapper.findAll('.hf-btn').find(b => b.text() === '预览')!
 }
 
 describe('WorldMergePanel 世界融合', () => {

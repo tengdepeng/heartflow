@@ -47,8 +47,8 @@ describe('RecurringPanel 周期记账面板', () => {
     expect(wrapper.text()).toContain('到期待入账')
     expect(wrapper.text()).toContain('房租')
     expect(wrapper.text()).toContain('¥3,000')
-    expect(wrapper.find('.rcp-due-row .rcp-btn').text()).toContain('入账')
-    expect(wrapper.find('.rcp-due-row .rcp-btn--ghost').text()).toContain('跳过')
+    expect(wrapper.find('.rcp-due-row .hf-btn').text()).toContain('入账')
+    expect(wrapper.find('.rcp-due-row .hf-btn.hf-btn--ghost').text()).toContain('跳过')
   })
 
   it('未来到期规则不入待入账区', async () => {
@@ -92,7 +92,7 @@ describe('RecurringPanel 周期记账面板', () => {
 
   it('点击停用/启用触发 update:rule', async () => {
     const wrapper = await mountPanel([rule({ id: 'a', active: true })])
-    await wrapper.find('.rcp-btn--icon').trigger('click')
+    await wrapper.find('.hf-btn').trigger('click')
     const emitted = wrapper.emitted('update:rule') as any[]
     expect(emitted).toBeTruthy()
     expect(emitted[0][0]).toEqual({ id: 'a', patch: { active: false } })
@@ -109,7 +109,7 @@ describe('RecurringPanel 周期记账面板', () => {
   it('点击入账触发 apply:rule 并携带规则', async () => {
     const r = rule({ id: 'a', nextRunAt: '2026-08-20' })
     const wrapper = await mountPanel([r], { today: '2026-08-29' })
-    await wrapper.find('.rcp-due-row .rcp-btn').trigger('click')
+    await wrapper.find('.rcp-due-row .hf-btn').trigger('click')
     const emitted = wrapper.emitted('apply:rule') as any[]
     expect(emitted).toBeTruthy()
     expect(emitted[0][0].id).toBe('a')
@@ -117,7 +117,7 @@ describe('RecurringPanel 周期记账面板', () => {
 
   it('点击跳过触发 skip:rule', async () => {
     const wrapper = await mountPanel([rule({ id: 'a', nextRunAt: '2026-08-20' })], { today: '2026-08-29' })
-    await wrapper.find('.rcp-due-row .rcp-btn--ghost').trigger('click')
+    await wrapper.find('.rcp-due-row .hf-btn.hf-btn--ghost').trigger('click')
     const emitted = wrapper.emitted('skip:rule') as any[]
     expect(emitted).toBeTruthy()
     expect(emitted[0][0].id).toBe('a')

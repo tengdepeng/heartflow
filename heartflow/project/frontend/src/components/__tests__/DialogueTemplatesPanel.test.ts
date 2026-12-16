@@ -141,7 +141,7 @@ describe('DialogueTemplatesPanel 对话模板', () => {
 
   it('使用模板调用 recordUsage', async () => {
     const wrapper = await mountPanel()
-    const firstBtn = wrapper.find('.dtp-tpl .dtp-btn')
+    const firstBtn = wrapper.find('.dtp-tpl .hf-btn')
     await firstBtn.trigger('click')
     expect(mockRecordUsage).toHaveBeenCalledWith('morning_checkin')
   })

@@ -305,7 +305,7 @@ describe('AllSelvesMirror 万镜之厅视图', () => {
     it('积累 20 条对话后点击「分析风格」生成风格画像', async () => {
       seedTalks(20)
       const wrapper = await createWrapper()
-      const btn = wrapper.find('button.pmp-btn')
+      const btn = wrapper.find('button.hf-btn')
       expect(btn.exists()).toBe(true)
       await btn.trigger('click')
       await wrapper.vm.$nextTick()
@@ -385,11 +385,11 @@ describe('AllSelvesMirror 万镜之厅视图', () => {
       mockStore['hf:mirror_intent_feedback'] = []
       mockStore['hf:mirror_learning_model'] = undefined
       let wrapper = await createWrapper()
-      expect(wrapper.find('.ifp-btn--danger').attributes('disabled')).toBeDefined()
+      expect(wrapper.find('.hf-btn.hf-btn--danger').attributes('disabled')).toBeDefined()
       // 有数据：可点击并重置
       seedLearning()
       wrapper = await createWrapper()
-      const btn = wrapper.find('.ifp-btn--danger')
+      const btn = wrapper.find('.hf-btn.hf-btn--danger')
       expect(btn.attributes('disabled')).toBeUndefined()
       await btn.trigger('click')
       await wrapper.vm.$nextTick()

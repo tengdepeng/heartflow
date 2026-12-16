@@ -63,7 +63,7 @@ describe('WordMirror 字镜阁', () => {
 
   it('映照按钮初始禁用', async () => {
     const wrapper = await getWrapper()
-    const analyzeBtn = wrapper.find('.wm-btn')
+    const analyzeBtn = wrapper.find('.hf-btn')
     expect(analyzeBtn.exists()).toBe(true)
     expect(analyzeBtn.attributes('disabled')).toBeDefined()
   })

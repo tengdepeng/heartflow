@@ -55,7 +55,7 @@ describe('CalendarView', () => {
 
   it('显示上个月和下个月导航按钮', async () => {
     const wrapper = await getWrapper()
-    const navBtns = wrapper.findAll('.nav-btn')
+    const navBtns = wrapper.findAll('.hf-btn')
     expect(navBtns).toHaveLength(2)
     expect(navBtns[0].attributes('title')).toBe('上个月')
     expect(navBtns[1].attributes('title')).toBe('下个月')
@@ -91,7 +91,7 @@ describe('CalendarView', () => {
   it('非当前月份不显示"今天"徽章', async () => {
     const wrapper = await getWrapper()
     // 点击上个月导航
-    const prevBtn = wrapper.findAll('.nav-btn')[0]
+    const prevBtn = wrapper.findAll('.hf-btn')[0]
     await prevBtn.trigger('click')
     const badge = wrapper.find('.today-badge')
     expect(badge.exists()).toBe(false)
@@ -101,7 +101,7 @@ describe('CalendarView', () => {
     const wrapper = await getWrapper()
     const now = new Date()
     // 如果是 1 月，上个月是去年 12 月
-    const prevBtn = wrapper.findAll('.nav-btn')[0]
+    const prevBtn = wrapper.findAll('.hf-btn')[0]
     await prevBtn.trigger('click')
     const expectedMonth = now.getMonth() === 0 ? 12 : now.getMonth()
     const expectedYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear()
@@ -112,7 +112,7 @@ describe('CalendarView', () => {
     const wrapper = await getWrapper()
     const now = new Date()
     // 如果是 12 月，下个月是明年 1 月
-    const nextBtn = wrapper.findAll('.nav-btn')[1]
+    const nextBtn = wrapper.findAll('.hf-btn')[1]
     await nextBtn.trigger('click')
     const expectedMonth = now.getMonth() === 11 ? 1 : now.getMonth() + 2
     const expectedYear = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear()
@@ -123,7 +123,7 @@ describe('CalendarView', () => {
     const wrapper = await getWrapper()
     const now = new Date()
     // 先切换到上个月
-    const prevBtn = wrapper.findAll('.nav-btn')[0]
+    const prevBtn = wrapper.findAll('.hf-btn')[0]
     await prevBtn.trigger('click')
     // 再点击月份标题回到今天
     const title = wrapper.find('.month-title')

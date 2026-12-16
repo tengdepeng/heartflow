@@ -103,7 +103,7 @@ describe('AdvisorArchive 幕僚档案', () => {
       { id: 'a1', name: '可唤醒的幕僚', role: 'mentor', retired: true, affinity: 60, totalInteractions: 50, createdAt: '2026-01-01T00:00:00Z', retiredAt: '2026-06-15T00:00:00Z' },
     ]
     const wrapper = await getWrapper()
-    const unretireBtn = wrapper.find('.aar-btn-unretire')
+    const unretireBtn = wrapper.find('.hf-btn')
     expect(unretireBtn.exists()).toBe(true)
     expect(unretireBtn.text()).toContain('唤醒')
   })

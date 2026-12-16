@@ -259,7 +259,7 @@ describe('集成：财务分析面板', () => {
     const wrapper = await getWrapper()
     const panel = wrapper.find('.fap')
     await panel.find('input.fap-input').setValue('薪资')
-    await panel.find('button.fap-btn').trigger('click')
+    await panel.find('button.hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(panel.text()).toContain('1 条')
     expect(panel.text()).toContain('月度薪资')

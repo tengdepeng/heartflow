@@ -84,7 +84,7 @@ describe('CareerGrowthLoopPanel', () => {
     const w = mountPanel()
     await w.find('.cgl-toggle').trigger('click')
     const before = JSON.stringify(kvStore['hf:career:skills'])
-    await w.find('.cgl-btn').trigger('click')
+    await w.find('.hf-btn').trigger('click')
     expect(JSON.stringify(kvStore['hf:career:skills'])).toBe(before)
     expect(w.find('.cgl-overall').exists()).toBe(true)
   })

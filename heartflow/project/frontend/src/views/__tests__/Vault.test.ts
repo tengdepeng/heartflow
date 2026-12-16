@@ -105,7 +105,7 @@ describe('Vault 口令锁', () => {
 
     const nameInput = wrapper.find('input[placeholder="资产名称"]')
     await nameInput.setValue('房产证')
-    const addBtn = wrapper.findAll('button.vt-btn').find((b) => b.text() === '+')
+    const addBtn = wrapper.findAll('button.hf-btn').find((b) => b.text() === '+')
     await addBtn!.trigger('click')
     await settle()
 

@@ -66,7 +66,7 @@ describe('WritingAssistantPanel 写作辅助', () => {
     const wrapper = await mountPanel({}, [word()])
     const textarea = wrapper.find('textarea.wa-textarea')
     await textarea.setValue('春天，万物复苏。')
-    await wrapper.findAll('button.wa-btn').find(b => b.text() === '记录')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '记录')!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('写作记录')
     const kv = await readKv()
@@ -83,7 +83,7 @@ describe('WritingAssistantPanel 写作辅助', () => {
     const descInput = wrapper.findAll('input.wa-input')[2]
     await descInput.setValue('一段自定义描述')
     await wrapper.vm.$nextTick()
-    await wrapper.findAll('button.wa-btn').find(b => b.text() === '添加提示')!.trigger('click')
+    await wrapper.findAll('button.hf-btn').find(b => b.text() === '添加提示')!.trigger('click')
     await wrapper.vm.$nextTick()
     const kv = await readKv()
     expect(kv[PROMPTS_KEY].some((p: any) => p.title === '我的自定义提示')).toBe(true)

@@ -125,7 +125,7 @@ describe('RecordList', () => {
     ])
     const wrapper = await getWrapper()
     // 点击"今天"筛选按钮
-    const filterBtns = wrapper.findAll('.filter-btn')
+    const filterBtns = wrapper.findAll('.hf-btn')
     const todayBtn = filterBtns.filter(b => b.text() === '今天')[0]
     await todayBtn.trigger('click')
     const entries = wrapper.findAll('.record-entry')
@@ -135,7 +135,7 @@ describe('RecordList', () => {
 
   it('日期筛选按钮渲染', async () => {
     const wrapper = await getWrapper()
-    const filterBtns = wrapper.findAll('.filter-btn')
+    const filterBtns = wrapper.findAll('.hf-btn')
     expect(filterBtns).toHaveLength(4)
     const labels = filterBtns.map(b => b.text())
     expect(labels).toEqual(['全部', '今天', '本周', '本月'])
@@ -164,7 +164,7 @@ describe('RecordList', () => {
     const wrapper = await getWrapper()
     const searchInput = wrapper.find('.search-input')
     await searchInput.setValue('学习')
-    let clearBtn = wrapper.find('.clear-btn')
+    let clearBtn = wrapper.find('.hf-btn')
     expect(clearBtn.exists()).toBe(true)
     await clearBtn.trigger('click')
     // 清除后应该显示所有记录

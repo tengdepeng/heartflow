@@ -45,7 +45,7 @@ describe('WorkoutPlansPanel 运动计划', () => {
 
   it('可激活计划', async () => {
     const wrapper = await mountPanel()
-    const activateBtn = wrapper.findAll('.wpp-btn').find(b => b.text() === '激活')
+    const activateBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '激活')
     expect(activateBtn).toBeTruthy()
     await activateBtn!.trigger('click')
     await wrapper.vm.$nextTick()

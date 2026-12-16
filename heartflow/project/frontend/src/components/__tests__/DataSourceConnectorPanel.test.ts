@@ -189,7 +189,7 @@ describe('DataSourceConnectorPanel 数据源连接器', () => {
 
   it('一键预设：注册静态示例源', async () => {
     const wrapper = mountPanel()
-    const presetBtns = wrapper.findAll('.dscp-form-actions .dscp-btn')
+    const presetBtns = wrapper.findAll('.dscp-form-actions .hf-btn')
     const staticBtn = presetBtns.find((b) => b.text() === '静态示例')
     await staticBtn!.trigger('click')
     expect(registerSource).toHaveBeenCalledWith(
@@ -201,18 +201,18 @@ describe('DataSourceConnectorPanel 数据源连接器', () => {
     sources.value = [makeSource('s1')]
     connections.value = { s1: makeRecord('s1') }
     const wrapper = mountPanel()
-    await wrapper.find('[data-testid="dscp-src-s1"] .dscp-btn--connect').trigger('click')
+    await wrapper.find('[data-testid="dscp-src-s1"] .hf-btn').trigger('click')
     await flushPromises()
     expect(connectSource).toHaveBeenCalledWith('s1')
     expect(wrapper.text()).toContain('已连接')
-    expect(wrapper.find('[data-testid="dscp-src-s1"] .dscp-btn--connect').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('[data-testid="dscp-src-s1"] .hf-btn').attributes('disabled')).toBeDefined()
   })
 
   it('断开：调用 disconnectSource，状态徽标变「已断开」', async () => {
     sources.value = [makeSource('s1')]
     connections.value = { s1: makeRecord('s1', { status: 'connected' }) }
     const wrapper = mountPanel()
-    const btns = wrapper.findAll('[data-testid="dscp-src-s1"] .dscp-btn')
+    const btns = wrapper.findAll('[data-testid="dscp-src-s1"] .hf-btn')
     const disconnectBtn = btns.find((b) => b.text() === '断开')
     await disconnectBtn!.trigger('click')
     expect(disconnectSource).toHaveBeenCalledWith('s1')
@@ -223,7 +223,7 @@ describe('DataSourceConnectorPanel 数据源连接器', () => {
     sources.value = [makeSource('s1')]
     connections.value = { s1: makeRecord('s1') }
     const wrapper = mountPanel()
-    const btns = wrapper.findAll('[data-testid="dscp-src-s1"] .dscp-btn')
+    const btns = wrapper.findAll('[data-testid="dscp-src-s1"] .hf-btn')
     const unregBtn = btns.find((b) => b.text() === '注销')
     await unregBtn!.trigger('click')
     expect(unregisterSource).toHaveBeenCalledWith('s1')

@@ -89,7 +89,7 @@ describe('LauncherPanel 外部应用启动台', () => {
 
   it('未填名称或启动路径时添加按钮禁用', async () => {
     const wrapper = await getWrapper()
-    const btn = wrapper.find('.lcp-btn--primary')
+    const btn = wrapper.find('.hf-btn.hf-btn--primary')
     expect((btn.element as HTMLButtonElement).disabled).toBe(true)
   })
 
@@ -99,7 +99,7 @@ describe('LauncherPanel 外部应用启动台', () => {
     await inputs[0].setValue('网易云音乐')
     await inputs[2].setValue('音乐')
     await inputs[3].setValue('C:\\apps\\cloudmusic.exe')
-    const btn = wrapper.find('.lcp-btn--primary')
+    const btn = wrapper.find('.hf-btn.hf-btn--primary')
     expect((btn.element as HTMLButtonElement).disabled).toBe(false)
     await btn.trigger('click')
     await nextTick()
@@ -118,9 +118,9 @@ describe('LauncherPanel 外部应用启动台', () => {
   it('编辑：预填表单，保存调用 updateEntry', async () => {
     const wrapper = await getWrapper()
     await nextTick()
-    const editBtn = wrapper.findAll('.lcp-item .lcp-btn--ghost').length
-      ? wrapper.findAll('.lcp-item .lcp-btn')[0]!
-      : wrapper.findAll('.lcp-btn').find((b) => b.text() === '编辑')!
+    const editBtn = wrapper.findAll('.lcp-item .hf-btn.hf-btn--ghost').length
+      ? wrapper.findAll('.lcp-item .hf-btn')[0]!
+      : wrapper.findAll('.hf-btn').find((b) => b.text() === '编辑')!
     await editBtn.trigger('click')
     await nextTick()
     const nameInput = wrapper.find('.lcp-input--name')

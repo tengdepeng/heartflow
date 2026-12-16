@@ -54,18 +54,18 @@ describe('GuideTourOverlay · 分步引导蒙层', () => {
     useGuideTour().start(TOUR_ID)
     await nextTick()
     await nextTick()
-    expect(q('.gt-btn--primary')!.textContent).toContain('下一步')
+    expect(q('.hf-btn.hf-btn--primary')!.textContent).toContain('下一步')
 
-    q('.gt-btn--primary')!.click()
+    q('.hf-btn.hf-btn--primary')!.click()
     await nextTick()
     expect(q('.gt-root')!.textContent).toContain('2 / 4')
 
     for (let i = 0; i < 2; i++) {
-      q('.gt-btn--primary')!.click()
+      q('.hf-btn.hf-btn--primary')!.click()
       await nextTick()
     }
     expect(q('.gt-root')!.textContent).toContain('4 / 4')
-    expect(q('.gt-btn--primary')!.textContent).toContain('完成')
+    expect(q('.hf-btn.hf-btn--primary')!.textContent).toContain('完成')
   })
 
   it('跳过关闭蒙层并标记已完成', async () => {
@@ -74,7 +74,7 @@ describe('GuideTourOverlay · 分步引导蒙层', () => {
     g.start(TOUR_ID)
     await nextTick()
     await nextTick()
-    q('.gt-btn--ghost')!.click()
+    q('.hf-btn.hf-btn--ghost')!.click()
     await nextTick()
     expect(q('.gt-root')).toBeNull()
     expect(g.isCompleted(TOUR_ID)).toBe(true)
