@@ -30,7 +30,7 @@ describe('AccountManagerPanel 多账户面板', () => {
   it('渲染新建账户输入框与新建按钮', async () => {
     const w = await mountPanel()
     expect(w.find('input.amp-input').exists()).toBe(true)
-    const btn = w.findAll('button.amp-btn').find(b => b.text() === '新建')
+    const btn = w.findAll('button.hf-btn').find(b => b.text() === '新建')
     expect(btn).toBeTruthy()
   })
 
