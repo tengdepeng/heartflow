@@ -1,9 +1,9 @@
 <template>
   <section class="sgv">
-    <div class="sgv-head">
+    <div class="hf-panel-head sgv-head">
       <div class="sgv-title-wrap">
-        <span class="sgv-title">🧭 技能缺口可视化</span>
-        <span class="sgv-sub">把距离拆成颜色与步数，让成长有迹可循</span>
+        <span class="hf-panel-title sgv-title">🧭 技能缺口可视化</span>
+        <span class="hf-panel-sub sgv-sub">把距离拆成颜色与步数，让成长有迹可循</span>
       </div>
       <span v-if="summary" class="sgv-tag" :style="{ color: gapColor(summary.overallGapIndex) }">{{ summary.status }}</span>
     </div>

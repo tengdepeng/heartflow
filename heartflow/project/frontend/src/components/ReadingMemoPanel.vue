@@ -1,12 +1,12 @@
 <template>
   <section class="rm-panel" aria-label="读书便签">
-    <div class="rm-head">
-      <span class="rm-title">📝 读书便签</span>
-      <span class="rm-sub">阅读时随手记 · 本地私有</span>
+    <div class="hf-panel-head rm-head">
+      <span class="hf-panel-title rm-title">📝 读书便签</span>
+      <span class="hf-panel-sub rm-sub">阅读时随手记 · 本地私有</span>
       <div class="rm-export">
-        <button class="rm-btn" data-test="rm-export-md" :disabled="!visibleMemos.length" @click="readingExport.exportMemos">导出便签(MD)</button>
+        <button class="hf-btn" data-test="rm-export-md" :disabled="!visibleMemos.length" @click="readingExport.exportMemos">导出便签(MD)</button>
         <button
-          class="rm-btn"
+          class="hf-btn"
           data-test="rm-export-json"
           :disabled="!visibleMemos.length && !readingExport.excerptCount.value"
           @click="readingExport.exportAllJson"
@@ -25,7 +25,7 @@
       ></textarea>
       <div class="rm-compose-actions">
         <span v-if="bookTitle" class="rm-linked">关联：《{{ bookTitle }}》</span>
-        <button class="rm-btn rm-add" :disabled="!draft.trim()" data-test="rm-add" @click="onAdd">
+        <button class="hf-btn rm-add" :disabled="!draft.trim()" data-test="rm-add" @click="onAdd">
           添加便签
         </button>
       </div>
@@ -50,8 +50,8 @@
         <template v-if="editingId === m.id">
           <textarea v-model="editText" class="rm-input" rows="3" data-test="rm-edit-input"></textarea>
           <div class="rm-item-actions">
-            <button class="rm-btn" data-test="rm-edit-save" @click="saveEdit">保存</button>
-            <button class="rm-btn rm-ghost" @click="cancelEdit">取消</button>
+            <button class="hf-btn" data-test="rm-edit-save" @click="saveEdit">保存</button>
+            <button class="hf-btn rm-ghost" @click="cancelEdit">取消</button>
           </div>
         </template>
         <template v-else>
@@ -60,8 +60,8 @@
             <span v-if="m.bookTitle" class="rm-book-chip">{{ m.bookTitle }}</span>
             <span class="rm-time">{{ formatTime(m.updatedAt || m.createdAt) }}</span>
             <span class="rm-item-actions">
-              <button class="rm-btn rm-ghost" data-test="rm-edit" @click="startEdit(m)">编辑</button>
-              <button class="rm-btn rm-del" data-test="rm-remove" @click="remove(m.id)">删除</button>
+              <button class="hf-btn rm-ghost" data-test="rm-edit" @click="startEdit(m)">编辑</button>
+              <button class="hf-btn rm-del" data-test="rm-remove" @click="remove(m.id)">删除</button>
             </span>
           </div>
         </template>

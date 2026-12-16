@@ -78,8 +78,8 @@
       <p class="pd-ann-hint" data-test="pd-ann-hint">标注画在编辑后的画面上；如需裁剪/旋转，建议先完成编辑再加标注。</p>
 
       <div class="pd-edit-row">
-        <button class="pd-btn" data-test="pd-edit-rotate" @click="rotate">↻ 旋转 90°</button>
-        <button class="pd-btn" data-test="pd-edit-flip" @click="flip">↔ 水平翻转</button>
+        <button class="hf-btn" data-test="pd-edit-rotate" @click="rotate">↻ 旋转 90°</button>
+        <button class="hf-btn" data-test="pd-edit-flip" @click="flip">↔ 水平翻转</button>
       </div>
 
       <div class="pd-edit-filters">
@@ -139,7 +139,7 @@
             data-test="pd-edit-preset-name" :value="presetName" @input="presetName = ($event.target as HTMLInputElement).value" />
           <input type="text" class="pd-edit-preset-input" placeholder="CSS 滤镜，如 sepia(0.4)"
             data-test="pd-edit-preset-css" :value="presetCss" @input="presetCss = ($event.target as HTMLInputElement).value" />
-          <button class="pd-btn" data-test="pd-edit-preset-add" @click="onAddPreset">＋预设</button>
+          <button class="hf-btn" data-test="pd-edit-preset-add" @click="onAddPreset">＋预设</button>
         </div>
         <p v-if="presetError" class="pd-edit-preset-error" data-test="pd-edit-preset-error">{{ presetError }}</p>
         <div v-for="p in customPresets" :key="p.id" class="pd-edit-preset-item">
@@ -175,7 +175,7 @@
               @click="onDeleteAnnotation(i)" aria-label="删除标注">×</button>
           </div>
         </div>
-        <button class="pd-btn pd-ghost" data-test="pd-ann-clear" :disabled="!local.annotations || !local.annotations.length"
+        <button class="hf-btn pd-ghost" data-test="pd-ann-clear" :disabled="!local.annotations || !local.annotations.length"
           @click="onClearAnnotations">清空标注</button>
       </div>
 
@@ -203,14 +203,14 @@
               @click="onDeleteSticker(i)" aria-label="删除贴纸">×</button>
           </div>
         </div>
-        <button class="pd-btn pd-ghost" data-test="stk-clear"
+        <button class="hf-btn pd-ghost" data-test="stk-clear"
           :disabled="(!local.stickers || !local.stickers.length) && !local.frame"
           @click="onClearStickers">清空贴纸/相框</button>
       </div>
 
       <div class="pd-edit-row">
-        <button class="pd-btn pd-ghost" data-test="pd-edit-reset" @click="reset">重置</button>
-        <button class="pd-btn pd-btn-primary" data-test="pd-edit-done" @click="$emit('close')">完成</button>
+        <button class="hf-btn pd-ghost" data-test="pd-edit-reset" @click="reset">重置</button>
+        <button class="hf-btn hf-btn--primary" data-test="pd-edit-done" @click="$emit('close')">完成</button>
       </div>
 
       <p class="pd-edit-note">🔒 所有处理都在本机完成，照片不离开设备。</p>

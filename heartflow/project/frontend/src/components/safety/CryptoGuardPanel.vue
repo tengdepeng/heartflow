@@ -1,8 +1,8 @@
 <template>
   <section class="cgp" aria-label="加密守护">
-    <div class="cgp-head">
-      <span class="cgp-title">🔐 加密守护</span>
-      <span class="cgp-sub">AES-GCM 对称加密 · RSA-OAEP 非对称 · 密钥生命周期</span>
+    <div class="hf-panel-head cgp-head">
+      <span class="hf-panel-title cgp-title">🔐 加密守护</span>
+      <span class="hf-panel-sub cgp-sub">AES-GCM 对称加密 · RSA-OAEP 非对称 · 密钥生命周期</span>
     </div>
 
     <!-- 状态总览 -->
@@ -18,8 +18,8 @@
       <span class="cgp-block-label">密钥生成</span>
       <div class="cgp-create">
         <input v-model="keyLabel" class="cgp-input" placeholder="密钥标签，如：日记加密" />
-        <button class="cgp-btn cgp-btn--primary cgp-aes-btn" :disabled="!isReady" @click="genAES">＋ AES 密钥</button>
-        <button class="cgp-btn cgp-rsa-btn" :disabled="!isReady" @click="genRSA">＋ RSA 密钥对</button>
+        <button class="hf-btn hf-btn--primary cgp-aes-btn" :disabled="!isReady" @click="genAES">＋ AES 密钥</button>
+        <button class="hf-btn cgp-rsa-btn" :disabled="!isReady" @click="genRSA">＋ RSA 密钥对</button>
       </div>
     </div>
 
@@ -36,8 +36,8 @@
             </span>
           </div>
           <span class="cgp-key-fp">{{ shortFp(k.fingerprint) }}</span>
-          <button class="cgp-btn cgp-btn--sm cgp-rotate-btn" @click="rotate(k.id)">轮换</button>
-          <button class="cgp-btn cgp-btn--sm cgp-revoke-btn" @click="revoke(k.id)">撤销</button>
+          <button class="hf-btn hf-btn--sm cgp-rotate-btn" @click="rotate(k.id)">轮换</button>
+          <button class="hf-btn hf-btn--sm cgp-revoke-btn" @click="revoke(k.id)">撤销</button>
         </div>
       </div>
       <div v-else class="cgp-empty">还没有活跃密钥。生成一个 AES 或 RSA 密钥。</div>
@@ -63,8 +63,8 @@
       <div class="cgp-test">
         <textarea v-model="plaintext" class="cgp-textarea" placeholder="输入要加密的文本…"></textarea>
         <div class="cgp-test-actions">
-          <button class="cgp-btn cgp-btn--primary cgp-encrypt-btn" :disabled="!isReady || !plaintext.trim()" @click="doEncrypt">🔒 加密</button>
-          <button class="cgp-btn cgp-decrypt-btn" :disabled="!ciphertext" @click="doDecrypt">🔓 解密</button>
+          <button class="hf-btn hf-btn--primary cgp-encrypt-btn" :disabled="!isReady || !plaintext.trim()" @click="doEncrypt">🔒 加密</button>
+          <button class="hf-btn cgp-decrypt-btn" :disabled="!ciphertext" @click="doDecrypt">🔓 解密</button>
         </div>
         <div v-if="ciphertext" class="cgp-cipher">
           <span class="cgp-cipher-label">密文</span>

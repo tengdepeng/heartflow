@@ -1,9 +1,9 @@
 <template>
   <div data-enter class="safety-panel personal-safety-config-panel">
-    <div class="panel-header">
+    <div class="hf-panel-head panel-header">
       <span class="panel-icon">&#x1F6E1;</span>
       <div>
-        <h4 class="panel-title">人身安全</h4>
+        <h4 class="hf-panel-title panel-title">人身安全</h4>
         <p class="panel-desc">位置共享与健康数据的隐私开关（守护室配置）</p>
       </div>
     </div>
@@ -38,7 +38,7 @@
 
       <!-- 重载配置 -->
       <div class="panel-actions">
-        <button class="panel-btn primary" @click="doReload" data-test="reload-btn">&#x21BB; 从存储重载配置</button>
+        <button class="hf-btn primary" @click="doReload" data-test="reload-btn">&#x21BB; 从存储重载配置</button>
       </div>
       <p v-if="reloadMsg" class="enc-hint" data-test="reload-msg">{{ reloadMsg }}</p>
     </div>

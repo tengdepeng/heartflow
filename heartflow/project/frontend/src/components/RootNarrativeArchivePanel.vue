@@ -2,9 +2,9 @@
   <section class="rna-panel" aria-label="根脉叙事档案">
     <!-- 空态：根脉未显影 -->
     <template v-if="!hasData">
-      <div class="rna-head">
-        <span class="rna-title">🪴 根脉叙事档案</span>
-        <span class="rna-badge rna-badge-neutral">根脉未显影</span>
+      <div class="hf-panel-head rna-head">
+        <span class="hf-panel-title rna-title">🪴 根脉叙事档案</span>
+        <span class="hf-panel-status rna-badge rna-badge-neutral">根脉未显影</span>
       </div>
       <p class="rna-empty">
         还没有根系记录可供叙事。种下第一个根系节点后，溯源叙事、时代回顾与支线故事便会在此显影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="rna-head">
-        <span class="rna-title">🪴 根脉叙事档案</span>
-        <span class="rna-badge" :class="badgeClass">{{ badge.text }}</span>
+      <div class="hf-panel-head rna-head">
+        <span class="hf-panel-title rna-title">🪴 根脉叙事档案</span>
+        <span class="hf-panel-status rna-badge" :class="badgeClass">{{ badge.text }}</span>
       </div>
 
       <!-- 叙事模式切换 -->
@@ -34,7 +34,7 @@
       <!-- 当前叙事 -->
       <div v-if="narrative" class="rna-block">
         <h3 class="rna-block-title">{{ narrative.title }}</h3>
-        <p class="rna-subtitle">{{ narrative.subtitle }}</p>
+        <p class="hf-panel-sub rna-subtitle">{{ narrative.subtitle }}</p>
 
         <!-- 支线故事：选择根系 -->
         <div v-if="mode === 'branch'" class="rna-branch-select">

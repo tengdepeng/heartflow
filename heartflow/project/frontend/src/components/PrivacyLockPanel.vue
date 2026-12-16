@@ -7,7 +7,7 @@
       <p class="pl-lock-sub">输入主密码以查看{{ label }}明细</p>
       <form class="pl-lockform" @submit.prevent="doUnlock">
         <input v-model="unlockPwd" type="password" class="pl-input" placeholder="主密码" autocomplete="off" />
-        <button class="pl-btn" :disabled="!unlockPwd">解锁</button>
+        <button class="hf-btn" :disabled="!unlockPwd">解锁</button>
       </form>
       <p v-if="unlockErr" class="pl-err">密码不正确，请重试</p>
       <p v-if="config?.hint" class="pl-hint">提示：{{ config.hint }}</p>
@@ -16,9 +16,9 @@
 
   <!-- 管理区 -->
   <section class="pl-panel" aria-label="隐私锁">
-    <header class="pl-head">
-      <span class="pl-title">🔐 隐私锁</span>
-      <span class="pl-sub">主密码守护 · 解锁查看 · 锁定时隐藏账务</span>
+    <header class="hf-panel-head pl-head">
+      <span class="hf-panel-title pl-title">🔐 隐私锁</span>
+      <span class="hf-panel-sub pl-sub">主密码守护 · 解锁查看 · 锁定时隐藏账务</span>
     </header>
 
     <!-- 未配置：首次设置 -->
@@ -27,13 +27,13 @@
       <form class="pl-form" @submit.prevent="doSetup">
         <input v-model="setupPwd" type="password" class="pl-input" placeholder="设置主密码" autocomplete="new-password" />
         <input v-model="setupHint" class="pl-input" placeholder="提示（可选，用于忘记密码时）" />
-        <button class="pl-btn" :disabled="!setupPwd">启用隐私锁</button>
+        <button class="hf-btn" :disabled="!setupPwd">启用隐私锁</button>
       </form>
     </div>
 
     <!-- 已配置且解锁：状态 + 管理 -->
     <template v-else>
-      <div class="pl-status">
+      <div class="hf-panel-status pl-status">
         <span v-if="locked" class="pl-status-dot off"></span>
         <span>{{ locked ? '已锁定' : '已解锁' }}</span>
         <button v-if="!locked" class="pl-mini pl-mini--warn" @click="doLock">立即锁定</button>
@@ -47,7 +47,7 @@
           <input v-model="changeNew" type="password" class="pl-input" placeholder="新密码" autocomplete="new-password" />
           <input v-model="changeHint" class="pl-input" placeholder="新提示（可选）" @keyup.enter="blurNow" />
         </div>
-        <button class="pl-btn" :disabled="!changeOld || !changeNew">确认修改</button>
+        <button class="hf-btn" :disabled="!changeOld || !changeNew">确认修改</button>
         <p v-if="changeErr" class="pl-err">{{ changeErr }}</p>
       </form>
 
@@ -56,7 +56,7 @@
         <span class="pl-form-t">关闭隐私锁</span>
         <div class="pl-form-row">
           <input v-model="disablePwd" type="password" class="pl-input" placeholder="输入当前密码以关闭" autocomplete="off" />
-          <button class="pl-btn pl-btn--danger" :disabled="!disablePwd">关闭</button>
+          <button class="hf-btn hf-btn--danger" :disabled="!disablePwd">关闭</button>
         </div>
         <p v-if="disableErr" class="pl-err">{{ disableErr }}</p>
       </form>

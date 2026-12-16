@@ -6,8 +6,8 @@
       <span v-if="todayCount" class="pd-dock-badge" data-test="pd-dock-badge">{{ todayCount }}</span>
     </button>
     <div class="pd-dock-actions">
-      <button class="pd-btn pd-mini" data-test="pd-dock-capture" @click="capture">✚ 记此刻</button>
-      <button class="pd-btn pd-mini" data-test="pd-dock-album" @click="goAlbum">相册</button>
+      <button class="hf-btn pd-mini" data-test="pd-dock-capture" @click="capture">✚ 记此刻</button>
+      <button class="hf-btn pd-mini" data-test="pd-dock-album" @click="goAlbum">相册</button>
     </div>
   </div>
 </template>

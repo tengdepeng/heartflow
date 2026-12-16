@@ -2,9 +2,9 @@
   <section class="pap-archive" aria-label="逸趣档案">
     <!-- 空态（无藏品也无种子） -->
     <template v-if="!hasData">
-      <div class="pap-head">
-        <span class="pap-title">✨ 逸趣档案</span>
-        <span class="pap-badge pap-badge-neutral">逸趣未启</span>
+      <div class="hf-panel-head pap-head">
+        <span class="hf-panel-title pap-title">✨ 逸趣档案</span>
+        <span class="hf-panel-status pap-badge pap-badge-neutral">逸趣未启</span>
       </div>
       <p class="pap-empty">
         还没有可供陈列的逸趣记录。记下一段游戏时光、收进一件玩具，或种下一粒心情种子，收藏的宽度与心意的温度便会在此显影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="pap-head">
-        <span class="pap-title">✨ 逸趣档案</span>
-        <span class="pap-badge pap-badge-gold">{{ health?.label }} </span>
+      <div class="hf-panel-head pap-head">
+        <span class="hf-panel-title pap-title">✨ 逸趣档案</span>
+        <span class="hf-panel-status pap-badge pap-badge-gold">{{ health?.label }} </span>
       </div>
 
       <!-- 逸趣库概览 -->

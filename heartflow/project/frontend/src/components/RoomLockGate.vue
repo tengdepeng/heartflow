@@ -3,8 +3,8 @@
     <div v-if="locked" class="rlg-mask" role="dialog" aria-modal="true" :aria-label="`${roomName} 已锁定`">
       <div class="rlg-card">
         <div class="rlg-icon">🔒</div>
-        <h2 class="rlg-title">{{ roomName }} 已锁定</h2>
-        <p class="rlg-sub">该房间已开启房间锁，输入密码以进入</p>
+        <h2 class="hf-panel-title rlg-title">{{ roomName }} 已锁定</h2>
+        <p class="hf-panel-sub rlg-sub">该房间已开启房间锁，输入密码以进入</p>
 
         <form class="rlg-form" @submit.prevent="submit">
           <input
@@ -16,7 +16,7 @@
             autocomplete="off"
             @keyup.enter="submit"
           />
-          <button class="rlg-btn" type="submit" :disabled="!pwd">解锁</button>
+          <button class="hf-btn" type="submit" :disabled="!pwd">解锁</button>
         </form>
 
         <p v-if="err" class="rlg-err">密码不正确，请重试</p>

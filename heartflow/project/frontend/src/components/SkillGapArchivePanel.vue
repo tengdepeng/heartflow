@@ -2,9 +2,9 @@
   <section class="sgp-panel" aria-label="技能缺口档案">
     <!-- 空态：技能未显影 -->
     <template v-if="!hasData">
-      <div class="sgp-head">
-        <span class="sgp-title">🧭 技能缺口档案</span>
-        <span class="sgp-badge sgp-badge-neutral">技能未显影</span>
+      <div class="hf-panel-head sgp-head">
+        <span class="hf-panel-title sgp-title">🧭 技能缺口档案</span>
+        <span class="hf-panel-status sgp-badge sgp-badge-neutral">技能未显影</span>
       </div>
       <p class="sgp-empty">
         还没有技能与里程碑可供分析。记录技能图谱并点亮里程碑后，缺口分析、学习路线图与温和洞察便会在此显影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="sgp-head">
-        <span class="sgp-title">🧭 技能缺口档案</span>
-        <span class="sgp-badge" :class="badgeClass">{{ badge.text }}</span>
+      <div class="hf-panel-head sgp-head">
+        <span class="hf-panel-title sgp-title">🧭 技能缺口档案</span>
+        <span class="hf-panel-status sgp-badge" :class="badgeClass">{{ badge.text }}</span>
       </div>
 
       <!-- 档案概览 -->

@@ -1,8 +1,8 @@
 <template>
   <section class="rsi" aria-label="阅读速度·洞察">
-    <div class="rsi-head">
-      <span class="rsi-title">⚡ 阅读速度 · 洞察</span>
-      <span class="rsi-sub">追踪阅读节奏，编织知识网络</span>
+    <div class="hf-panel-head rsi-head">
+      <span class="hf-panel-title rsi-title">⚡ 阅读速度 · 洞察</span>
+      <span class="hf-panel-sub rsi-sub">追踪阅读节奏，编织知识网络</span>
     </div>
 
     <!-- 速度概览 -->
@@ -102,7 +102,7 @@
           <span>难度(1-5)</span>
           <input class="rsi-input" type="number" min="1" max="5" v-model.number="form.difficulty" />
         </label>
-        <button class="rsi-btn" :disabled="!canRecord" @click="onRecord">登记</button>
+        <button class="hf-btn" :disabled="!canRecord" @click="onRecord">登记</button>
       </div>
     </div>
 
@@ -122,7 +122,7 @@
           <span>截止日期</span>
           <input class="rsi-input" type="date" v-model="goalForm.deadline" />
         </label>
-        <button class="rsi-btn" :disabled="!canSetGoal" @click="onSetGoal">保存目标</button>
+        <button class="hf-btn" :disabled="!canSetGoal" @click="onSetGoal">保存目标</button>
       </div>
     </div>
 
@@ -171,7 +171,7 @@
           <span>内容</span>
           <textarea class="rsi-input" rows="2" v-model="nodeForm.content" placeholder="摘录或笔记内容……"></textarea>
         </label>
-        <button class="rsi-btn" :disabled="!canAddNode" @click="onAddNode">添加</button>
+        <button class="hf-btn" :disabled="!canAddNode" @click="onAddNode">添加</button>
       </div>
     </div>
 
@@ -186,7 +186,7 @@
         <select class="rsi-input" v-model="connectForm.b">
           <option v-for="n in knowledgeNodes" :key="n.id" :value="n.id">{{ n.label }}</option>
         </select>
-        <button class="rsi-btn" :disabled="!canConnect" @click="onConnect">连接</button>
+        <button class="hf-btn" :disabled="!canConnect" @click="onConnect">连接</button>
       </div>
     </div>
 
@@ -202,7 +202,7 @@
           <p class="rsi-plan-desc">{{ p.description || '—' }}</p>
           <div class="rsi-plan-foot">
             <span class="rsi-plan-books">{{ p.books.length }} 本 · {{ p.completed ? '已完成' : '进行中' }}</span>
-            <button v-if="!p.completed" class="rsi-btn-sm" @click="onCompletePlan(p.id)">标记完成</button>
+            <button v-if="!p.completed" class="hf-btn hf-btn--sm" @click="onCompletePlan(p.id)">标记完成</button>
           </div>
         </li>
       </ul>
@@ -229,7 +229,7 @@
           <span>目标日期</span>
           <input class="rsi-input" type="date" v-model="planForm.targetDate" />
         </label>
-        <button class="rsi-btn" :disabled="!canCreatePlan" @click="onCreatePlan">创建</button>
+        <button class="hf-btn" :disabled="!canCreatePlan" @click="onCreatePlan">创建</button>
       </div>
     </div>
   </section>

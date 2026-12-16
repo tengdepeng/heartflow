@@ -1,21 +1,21 @@
 <template>
   <section class="nrp" aria-label="叙事报告">
-    <div class="nrp-head">
-      <span class="nrp-title">📜 叙事报告</span>
-      <span class="nrp-sub">日 · 周 · 月 · 年 · 生成与导出</span>
+    <div class="hf-panel-head nrp-head">
+      <span class="hf-panel-title nrp-title">📜 叙事报告</span>
+      <span class="hf-panel-sub nrp-sub">日 · 周 · 月 · 年 · 生成与导出</span>
     </div>
 
     <!-- 生成区 -->
-    <p class="nrp-subtitle">生成报告</p>
+    <p class="hf-panel-sub nrp-subtitle">生成报告</p>
     <div class="nrp-generate">
-      <button class="nrp-btn" @click="handleGenerate('daily')">生成今日叙事</button>
-      <button class="nrp-btn" @click="handleGenerate('weekly')">生成本周周报</button>
-      <button class="nrp-btn" @click="handleGenerate('monthly')">生成本月月报</button>
-      <button class="nrp-btn" @click="handleGenerate('yearly')">生成年度报告</button>
+      <button class="hf-btn" @click="handleGenerate('daily')">生成今日叙事</button>
+      <button class="hf-btn" @click="handleGenerate('weekly')">生成本周周报</button>
+      <button class="hf-btn" @click="handleGenerate('monthly')">生成本月月报</button>
+      <button class="hf-btn" @click="handleGenerate('yearly')">生成年度报告</button>
     </div>
 
     <!-- 报告列表 -->
-    <p class="nrp-subtitle">已生成报告</p>
+    <p class="hf-panel-sub nrp-subtitle">已生成报告</p>
     <div v-if="reportList.length" class="nrp-list">
       <button
         v-for="r in reportList"
@@ -32,7 +32,7 @@
 
     <!-- 报告详情 -->
     <template v-if="selected">
-      <p class="nrp-subtitle">报告详情</p>
+      <p class="hf-panel-sub nrp-subtitle">报告详情</p>
       <div class="nrp-detail">
         <div class="nrp-detail-head">
           <span class="nrp-detail-title">{{ selected.title }}</span>
@@ -132,13 +132,13 @@
 
         <!-- 导出 -->
         <div class="nrp-export">
-          <button class="nrp-btn" @click="handleExport('json')">导出 JSON</button>
-          <button class="nrp-btn" @click="handleExport('markdown')">导出 Markdown</button>
-          <button class="nrp-btn" @click="handleExport('text')">导出文本</button>
+          <button class="hf-btn" @click="handleExport('json')">导出 JSON</button>
+          <button class="hf-btn" @click="handleExport('markdown')">导出 Markdown</button>
+          <button class="hf-btn" @click="handleExport('text')">导出文本</button>
         </div>
         <div v-if="exportResult" class="nrp-export-result">
           <span class="nrp-export-name">{{ exportResult.filename }}（{{ exportResult.size }} 字节）</span>
-          <button class="nrp-btn--small" @click="downloadExport">下载</button>
+          <button class="hf-btn hf-btn--sm" @click="downloadExport">下载</button>
         </div>
       </div>
     </template>

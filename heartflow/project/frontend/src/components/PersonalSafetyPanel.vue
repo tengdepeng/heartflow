@@ -1,21 +1,21 @@
 <template>
   <section class="ps-panel" aria-label="人身安全守护">
-    <div class="ps-panel-head">
-      <span class="ps-panel-title">🛡️ 人身安全</span>
-      <span class="ps-panel-sub">SOS · 跌倒检测 · 紧急联系人</span>
+    <div class="hf-panel-head ps-panel-head">
+      <span class="hf-panel-title ps-panel-title">🛡️ 人身安全</span>
+      <span class="hf-panel-sub ps-panel-sub">SOS · 跌倒检测 · 紧急联系人</span>
     </div>
 
     <!-- SOS -->
     <div class="ps-block">
       <div class="ps-block-head">
         <span class="ps-block-label">🚨 SOS 紧急求助</span>
-        <span class="ps-status" :class="`ps-status-${sosStatus}`">{{ sosStatusLabel }}</span>
+        <span class="hf-panel-status ps-status" :class="`ps-status-${sosStatus}`">{{ sosStatusLabel }}</span>
       </div>
       <div class="ps-row">
         <input v-model="sosLocation" class="ps-input" placeholder="当前位置（可选）" />
-        <button v-if="sosStatus === 'idle' || sosStatus === 'cancelled'" class="ps-btn ps-btn-sos" @click="onTriggerSOS">触发 SOS</button>
-        <button v-else-if="sosStatus === 'counting'" class="ps-btn ps-btn-cancel" @click="cancelSOS">取消</button>
-        <button v-else class="ps-btn" @click="resetSOS">重置</button>
+        <button v-if="sosStatus === 'idle' || sosStatus === 'cancelled'" class="hf-btn" @click="onTriggerSOS">触发 SOS</button>
+        <button v-else-if="sosStatus === 'counting'" class="hf-btn" @click="cancelSOS">取消</button>
+        <button v-else class="hf-btn" @click="resetSOS">重置</button>
       </div>
       <div class="ps-config">
         <label class="ps-cfg-item">倒计时 <input v-model.number="sosConfig.countdownSeconds" type="number" min="0" class="ps-input ps-input-xs" /></label>
@@ -41,14 +41,14 @@
           <option value="primary">主要</option>
           <option value="secondary">次要</option>
         </select>
-        <button class="ps-btn ps-btn-primary" @click="addContact">添加</button>
+        <button class="hf-btn hf-btn--primary" @click="addContact">添加</button>
       </div>
       <ul v-if="contacts.length" class="ps-list">
         <li v-for="c in contacts" :key="c.id" class="ps-item">
           <span class="ps-item-icon">{{ c.priority === 'primary' ? '⭐' : '👤' }}</span>
           <span class="ps-item-text">{{ c.name }} · {{ c.phone }}</span>
           <span class="ps-item-relation">{{ c.priority === 'primary' ? '主要联系人' : '次要联系人' }}</span>
-          <button class="ps-btn ps-btn-sm" @click="removeContact(c.id)">移除</button>
+          <button class="hf-btn hf-btn--sm" @click="removeContact(c.id)">移除</button>
         </li>
       </ul>
     </div>
@@ -62,7 +62,7 @@
       <div class="ps-row">
         <span class="ps-hint">灵敏度 {{ Math.round(fallConfig.sensitivity * 100) }}%</span>
         <input v-model.number="fallConfig.sensitivity" type="range" min="0" max="1" step="0.05" class="ps-range" />
-        <button class="ps-btn" @click="simulateFall">模拟跌倒</button>
+        <button class="hf-btn" @click="simulateFall">模拟跌倒</button>
       </div>
       <div class="ps-ov">
         <span>24h内 {{ fallStats.recent24h }}</span>
@@ -73,7 +73,7 @@
         <li v-for="f in fallEvents.slice(0, 5)" :key="f.id" class="ps-item">
           <span class="ps-item-icon">⚠️</span>
           <span class="ps-item-text">{{ fmtTime(f.timestamp) }} · 置信度 {{ Math.round(f.confidence * 100) }}%{{ f.falseAlarm ? ' · 已误报' : '' }}</span>
-          <button v-if="!f.falseAlarm" class="ps-btn ps-btn-sm" @click="markFalse(f.id)">误报</button>
+          <button v-if="!f.falseAlarm" class="hf-btn hf-btn--sm" @click="markFalse(f.id)">误报</button>
         </li>
       </ul>
     </div>

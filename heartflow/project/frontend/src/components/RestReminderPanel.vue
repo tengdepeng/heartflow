@@ -1,12 +1,12 @@
 <template>
   <section class="rrp-panel" aria-label="休息提醒">
     <!-- 面板头 -->
-    <div class="rrp-head">
+    <div class="hf-panel-head rrp-head">
       <div class="rrp-head-left">
-        <span class="rrp-title">⏰ 休息提醒</span>
-        <span class="rrp-sub">{{ activeCount }} 条启用 · {{ reminders.length }} 条提醒</span>
+        <span class="hf-panel-title rrp-title">⏰ 休息提醒</span>
+        <span class="hf-panel-sub rrp-sub">{{ activeCount }} 条启用 · {{ reminders.length }} 条提醒</span>
       </div>
-      <span class="rrp-badge" :class="{ 'rrp-badge-neutral': activeCount === 0 }">
+      <span class="hf-panel-status rrp-badge" :class="{ 'rrp-badge-neutral': activeCount === 0 }">
         {{ badgeLabel }}
       </span>
     </div>
@@ -24,7 +24,7 @@
           <span class="rrp-field-label">当前时间</span>
           <input v-model="simTime" type="time" class="rrp-input" />
         </label>
-        <button class="rrp-btn" @click="runSim">模拟检测</button>
+        <button class="hf-btn" @click="runSim">模拟检测</button>
       </div>
       <div v-if="simResult.length > 0" class="rrp-sim-result">
         <div v-for="r in simResult" :key="r.id" class="rrp-sim-item">

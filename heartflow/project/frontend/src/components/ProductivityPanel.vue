@@ -1,8 +1,8 @@
 <template>
   <section class="pp" aria-label="生产力洞察">
-    <div class="pp-head">
-      <span class="pp-title">⚡ 生产力洞察</span>
-      <span class="pp-sub">效率评分 · 趋势预测 · 智能建议，看见工作韵律</span>
+    <div class="hf-panel-head pp-head">
+      <span class="hf-panel-title pp-title">⚡ 生产力洞察</span>
+      <span class="hf-panel-sub pp-sub">效率评分 · 趋势预测 · 智能建议，看见工作韵律</span>
     </div>
 
     <div v-if="entries.length === 0" class="pp-empty">

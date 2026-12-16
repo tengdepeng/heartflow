@@ -2,9 +2,9 @@
   <section class="rnp-panel" aria-label="装修档案">
     <!-- 空态：装修未启 -->
     <template v-if="!hasData">
-      <div class="rnp-head">
-        <span class="rnp-title">🏛️ 装修档案</span>
-        <span class="rnp-badge rnp-badge-neutral">装修未启</span>
+      <div class="hf-panel-head rnp-head">
+        <span class="hf-panel-title rnp-title">🏛️ 装修档案</span>
+        <span class="hf-panel-status rnp-badge rnp-badge-neutral">装修未启</span>
       </div>
       <p class="rnp-empty">
         还没有空间配置与装修活动。定制第一个空间、点亮主题与布局后，健康度、维度配置与最近活动便会在此显影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="rnp-head">
-        <span class="rnp-title">🏛️ 装修档案</span>
-        <span class="rnp-badge" :class="badgeClass">{{ badge.text }}</span>
+      <div class="hf-panel-head rnp-head">
+        <span class="hf-panel-title rnp-title">🏛️ 装修档案</span>
+        <span class="hf-panel-status rnp-badge" :class="badgeClass">{{ badge.text }}</span>
       </div>
 
       <!-- 装修健康度 -->

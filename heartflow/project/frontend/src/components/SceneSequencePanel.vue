@@ -6,8 +6,8 @@ const { sequences, totalSteps } = useSceneSequences()
 
 <template>
   <section class="ssp">
-    <h3 class="ssp-title">✦ 场景序列</h3>
-    <p class="ssp-sub">场景序列 · 共 {{ totalSteps }} 步</p>
+    <h3 class="hf-panel-title ssp-title">✦ 场景序列</h3>
+    <p class="hf-panel-sub ssp-sub">场景序列 · 共 {{ totalSteps }} 步</p>
 
     <div class="ssp-section">
       <h4 class="ssp-section__title">我的序列</h4>

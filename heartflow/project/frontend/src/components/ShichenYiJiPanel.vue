@@ -75,9 +75,9 @@ function sameLocalDay(a: Date, b: Date): boolean {
 
 <template>
   <section class="sx" data-test="shichen-panel">
-    <header class="sx-head">
-      <h5 class="sx-title">时辰宜忌</h5>
-      <p class="sx-sub">
+    <header class="hf-panel-head sx-head">
+      <h5 class="hf-panel-title sx-title">时辰宜忌</h5>
+      <p class="hf-panel-sub sx-sub">
         十二时辰值神 · 黄道 {{ luckyCount }} / 黑道 {{ list.length - luckyCount }} ·
         时柱用五鼠遁推得
       </p>

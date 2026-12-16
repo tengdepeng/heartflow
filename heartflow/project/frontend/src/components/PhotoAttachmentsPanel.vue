@@ -47,13 +47,13 @@
           <span class="at-size">{{ formatBytes(item.size) }}</span>
           <button
             type="button"
-            class="pd-btn pd-mini"
+            class="hf-btn pd-mini"
             :data-test="`at-preview-${item.id}`"
             @click="previewId = previewId === item.id ? '' : item.id"
           >预览</button>
           <button
             type="button"
-            class="pd-btn pd-mini pd-danger"
+            class="hf-btn pd-mini pd-danger"
             :data-test="`at-remove-${item.id}`"
             @click="onRemove(item.id)"
           >删除</button>

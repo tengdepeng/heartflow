@@ -1,9 +1,9 @@
 <template>
   <div data-enter class="safety-panel property-security-panel">
-    <div class="panel-header">
+    <div class="hf-panel-head panel-header">
       <span class="panel-icon">&#x1F6E1;</span>
       <div>
-        <h4 class="panel-title">财产安全</h4>
+        <h4 class="hf-panel-title panel-title">财产安全</h4>
         <p class="panel-desc">反诈骗核验、紧急操作与安全防护</p>
       </div>
     </div>
@@ -26,7 +26,7 @@
           rows="2"
         />
         <div class="verify-actions">
-          <button class="panel-btn primary" @click="handleVerify" :disabled="!verifyText.trim()">
+          <button class="hf-btn primary" @click="handleVerify" :disabled="!verifyText.trim()">
             &#x1F50D; 核验
           </button>
           <span v-if="verifyResult" class="verify-result">{{ verifyResult }}</span>
@@ -62,9 +62,9 @@
 
       <!-- 紧急操作按钮组 -->
       <div class="emer-grid">
-        <button class="emer-btn sos" @click="triggerSOS">&#x1F198; SOS</button>
-        <button class="emer-btn fake" @click="triggerFakeCall">&#x1F4DE; 假来电</button>
-        <button class="emer-btn safe" @click="triggerCheckin">&#x2705; 报平安</button>
+        <button class="hf-btn sos" @click="triggerSOS">&#x1F198; SOS</button>
+        <button class="hf-btn fake" @click="triggerFakeCall">&#x1F4DE; 假来电</button>
+        <button class="hf-btn safe" @click="triggerCheckin">&#x2705; 报平安</button>
       </div>
       <p class="emer-hint">SOS 将向紧急联系人发送位置和求救消息</p>
     </div>

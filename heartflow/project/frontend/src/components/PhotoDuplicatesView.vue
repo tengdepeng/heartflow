@@ -38,14 +38,14 @@
         <span v-if="g.keep.caption" class="pd-dupes-caption">{{ g.keep.caption }}</span>
         <span v-if="hasEdited(g)" class="pd-dupes-edited">含编辑</span>
       </div>
-      <button class="pd-btn pd-mini pd-dupes-clean" :data-test="'pd-dupes-clean-' + i" @click="emit('purge', [g])">
+      <button class="hf-btn pd-mini pd-dupes-clean" :data-test="'pd-dupes-clean-' + i" @click="emit('purge', [g])">
         清理此组
       </button>
     </div>
 
     <div class="pd-dupes-footer">
       <button
-        class="pd-btn pd-btn-primary pd-dupes-purge-all"
+        class="hf-btn hf-btn--primary pd-dupes-purge-all"
         :disabled="totalDupes === 0"
         data-test="pd-dupes-purge-all"
         @click="emit('purge', groups)"

@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="recovery-panel">
-    <header class="rp-head">
-      <span class="rp-title">🫀 恢复分</span>
+    <header class="hf-panel-head rp-head">
+      <span class="hf-panel-title rp-title">🫀 恢复分</span>
       <span class="rp-hint">参考区间 · 非医疗</span>
     </header>
     <p class="rp-note">{{ disclaimer }} 记录仅存本机，可随时删除。</p>

@@ -1,8 +1,8 @@
 <template>
   <section class="pd-panel" aria-label="照片日记">
-    <div class="pd-panel-head">
-      <span class="pd-panel-title">📷 照片日记</span>
-      <span class="pd-panel-sub">本地私有 · 图片降采样后不离开设备</span>
+    <div class="hf-panel-head pd-panel-head">
+      <span class="hf-panel-title pd-panel-title">📷 照片日记</span>
+      <span class="hf-panel-sub pd-panel-sub">本地私有 · 图片降采样后不离开设备</span>
     </div>
 
     <!-- 概览 -->
@@ -32,10 +32,10 @@
       <span class="pd-block-label">记录此刻</span>
       <div class="pd-upload-row">
         <input v-model="date" type="date" class="pd-input pd-date" aria-label="记录日期" />
-        <button class="pd-btn pd-today" @click="date = todayKey()">今天</button>
+        <button class="hf-btn pd-today" @click="date = todayKey()">今天</button>
         <input ref="fileInput" type="file" accept="image/*" multiple class="pd-file" aria-label="选择照片文件" @change="onFiles" />
         <input ref="folderInput" type="file" webkitdirectory directory multiple class="pd-file" aria-label="导入文件夹（递归）" data-test="pd-folder-input" @change="onFolderFiles" />
-        <button class="pd-btn pd-btn-primary" :disabled="!pendingFiles.length || uploading" @click="confirmUpload">
+        <button class="hf-btn hf-btn--primary" :disabled="!pendingFiles.length || uploading" @click="confirmUpload">
           {{ uploading ? '处理中…' : '上传' }}
         </button>
       </div>
@@ -82,7 +82,7 @@
         </label>
         <input ref="migrationInput" type="file" webkitdirectory directory multiple class="pd-file"
           aria-label="选择第三方导出目录或 zip" data-test="pd-migration-input" @change="onMigrationFiles" />
-        <button class="pd-btn pd-mini" data-test="pd-migration-zip" @click="migrationZipInput?.click()">选择导出 zip</button>
+        <button class="hf-btn pd-mini" data-test="pd-migration-zip" @click="migrationZipInput?.click()">选择导出 zip</button>
         <input ref="migrationZipInput" type="file" accept=".zip" class="pd-file-hidden"
           aria-label="选择第三方导出 zip" data-test="pd-migration-zip-input" @change="onMigrationFiles" />
       </div>
@@ -90,8 +90,8 @@
 
       <!-- 录音：本地 MediaRecorder，dataURL 存本地，不上云（对标 Day One 语音日记） -->
       <div class="pd-record-row">
-        <button v-if="!recording" class="pd-btn pd-btn-primary" :disabled="!audioSupported" data-test="pd-record" @click="startRecording">🎙 录音</button>
-        <button v-else class="pd-btn pd-rec-stop" data-test="pd-stop" @click="stopRecording">⏹ 停止 {{ recLabel }}</button>
+        <button v-if="!recording" class="hf-btn hf-btn--primary" :disabled="!audioSupported" data-test="pd-record" @click="startRecording">🎙 录音</button>
+        <button v-else class="hf-btn pd-rec-stop" data-test="pd-stop" @click="stopRecording">⏹ 停止 {{ recLabel }}</button>
         <span v-if="!audioSupported" class="pd-hint">当前环境不支持录音</span>
       </div>
 
@@ -160,27 +160,27 @@
 
     <!-- 备份 -->
     <div class="pd-block pd-backup">
-      <button class="pd-btn" @click="exportBackup">导出备份</button>
-      <button class="pd-btn" @click="pickImport">导入备份</button>
-      <button class="pd-btn" data-test="pd-trash-open" @click="viewMode = 'trash'">🗑 回收站<span v-if="trashCount"> ({{ trashCount }})</span></button>
+      <button class="hf-btn" @click="exportBackup">导出备份</button>
+      <button class="hf-btn" @click="pickImport">导入备份</button>
+      <button class="hf-btn" data-test="pd-trash-open" @click="viewMode = 'trash'">🗑 回收站<span v-if="trashCount"> ({{ trashCount }})</span></button>
       <button
-        class="pd-btn"
+        class="hf-btn"
         data-test="pd-privacy-toggle"
         :aria-pressed="photoPrivacyEnabled"
         @click="onTogglePrivacy"
       >{{ photoPrivacyEnabled ? '私密相册：开' : '私密相册：关' }}</button>
       <button
         v-if="photoPrivacyEnabled && !privacyUnlocked"
-        class="pd-btn"
+        class="hf-btn"
         data-test="pd-privacy-unlock"
         @click="onUnlockPrivacy"
       >解锁 5 分钟</button>
       <span class="pd-backup-sep" />
-      <button class="pd-btn" data-test="pd-export-zip" @click="onExportZip()">⬇ 导出 zip</button>
-      <button class="pd-btn" data-test="pd-export-pdf" @click="onExportPdf()">🖨 导出 PDF</button>
+      <button class="hf-btn" data-test="pd-export-zip" @click="onExportZip()">⬇ 导出 zip</button>
+      <button class="hf-btn" data-test="pd-export-pdf" @click="onExportPdf()">🖨 导出 PDF</button>
       <span class="pd-backup-sep" />
-      <button class="pd-btn" data-test="pd-sync-export" @click="onSyncExport">导出同步包</button>
-      <button class="pd-btn" data-test="pd-sync-import" @click="pickSyncImport">导入同步包</button>
+      <button class="hf-btn" data-test="pd-sync-export" @click="onSyncExport">导出同步包</button>
+      <button class="hf-btn" data-test="pd-sync-import" @click="pickSyncImport">导入同步包</button>
       <span v-if="syncReport" class="pd-sync-report" data-test="pd-sync-report">{{ syncReport }}</span>
       <input ref="importInput" type="file" accept="application/json,.json" class="pd-file" aria-label="导入相册数据" @change="onImport" />
       <input ref="syncInput" type="file" accept="application/json,.json" class="pd-file" aria-label="导入离线同步包" data-test="pd-sync-input" @change="onSyncImport" />
@@ -202,7 +202,7 @@
           :data-test="'pd-mode-' + m"
           @click="setMode(m)"
         >{{ VIEW_MODE_LABELS[m] }}</button>
-        <button class="pd-btn pd-mini" data-test="pd-slideshow-open" @click="openSlideshow">▶ 放映</button>
+        <button class="hf-btn pd-mini" data-test="pd-slideshow-open" @click="openSlideshow">▶ 放映</button>
       </div>
 
       <!-- T05 筛选栏：只作用于长廊 / 按月 / 收藏册（A7） -->
@@ -226,20 +226,20 @@
           <input v-model="photoFilter.favoriteOnly" type="checkbox" data-test="pd-filter-fav" />
           只看最爱
         </label>
-        <button v-if="filterActive" class="pd-btn pd-mini" data-test="pd-filter-reset" @click="resetFilter">清除筛选</button>
+        <button v-if="filterActive" class="hf-btn pd-mini" data-test="pd-filter-reset" @click="resetFilter">清除筛选</button>
         <span v-if="filterActive" class="pd-hint" data-test="pd-filter-count">命中 {{ filteredEntriesList.length }} 天</span>
       </div>
 
       <!-- 回收站：软删除的照片，可恢复 / 永久删除 / 清空 -->
       <template v-if="viewMode === 'trash'">
         <div class="pd-album-head">
-          <button class="pd-btn pd-mini" data-test="pd-trash-back" @click="viewMode = 'month'">‹ 返回</button>
+          <button class="hf-btn pd-mini" data-test="pd-trash-back" @click="viewMode = 'month'">‹ 返回</button>
           <span class="pd-album-title">回收站 · {{ trashCount }} 项 · {{ retentionDays }} 天内可恢复</span>
           <label class="pd-retention">保留
             <input type="number" min="1" max="365" step="1" data-test="pd-trash-retention"
               :value="retentionDays" @change="onRetentionInput" />
             天</label>
-          <button v-if="trashCount" class="pd-btn pd-mini pd-danger" data-test="pd-trash-empty" @click="emptyTrashAll">清空</button>
+          <button v-if="trashCount" class="hf-btn pd-mini pd-danger" data-test="pd-trash-empty" @click="emptyTrashAll">清空</button>
         </div>
         <div v-if="trashList.length" class="pd-album-grid">
           <div v-for="t in trashList" :key="t.id" class="pd-album-card" data-test="pd-trash-card">
@@ -252,8 +252,8 @@
               <span class="pd-album-count">{{ t.images.length }} 张</span>
             </div>
             <div class="pd-album-head">
-              <button class="pd-btn pd-mini" data-test="pd-trash-restore" @click="restoreTrash(t.id)">恢复</button>
-              <button class="pd-btn pd-mini pd-danger" data-test="pd-trash-purge" @click="purgeTrash(t.id)">删除</button>
+              <button class="hf-btn pd-mini" data-test="pd-trash-restore" @click="restoreTrash(t.id)">恢复</button>
+              <button class="hf-btn pd-mini pd-danger" data-test="pd-trash-purge" @click="purgeTrash(t.id)">删除</button>
             </div>
           </div>
         </div>
@@ -264,7 +264,7 @@
       <div v-else-if="viewMode === 'corridor'" class="pd-corridor">
         <div class="pd-corridor-bar">
           <button
-            class="pd-btn pd-mini"
+            class="hf-btn pd-mini"
             :class="{ 'is-active': multiSelect }"
             data-test="pd-multi-toggle"
             @click="toggleMultiSelect"
@@ -273,25 +273,25 @@
           </button>
           <template v-if="multiSelect">
             <span class="pd-hint" data-test="pd-sel-count">已选 {{ selectedCount }} / {{ corridorPhotos.length }}</span>
-            <button class="pd-btn pd-mini" data-test="pd-sel-all" @click="selectAllCorridor">全选</button>
-            <button class="pd-btn pd-mini" data-test="pd-sel-clear" @click="clearSelection">取消选择</button>
+            <button class="hf-btn pd-mini" data-test="pd-sel-all" @click="selectAllCorridor">全选</button>
+            <button class="hf-btn pd-mini" data-test="pd-sel-clear" @click="clearSelection">取消选择</button>
           </template>
         </div>
 
         <div v-if="multiSelect && selectedCount > 0" class="pd-sel-toolbar" data-test="pd-sel-toolbar">
-          <button class="pd-btn pd-mini pd-danger" data-test="pd-batch-del" @click="batchDelete">批量删除</button>
+          <button class="hf-btn pd-mini pd-danger" data-test="pd-batch-del" @click="batchDelete">批量删除</button>
           <select v-model="selAlbumId" class="pd-input pd-caption" data-test="pd-batch-album-select">
             <option value="">（不归入相册）</option>
             <option v-for="a in visibleAlbums" :key="a.id" :value="a.id">{{ a.name }}</option>
           </select>
-          <button class="pd-btn pd-mini" data-test="pd-batch-album" @click="batchAssignAlbum">按天归入相册</button>
+          <button class="hf-btn pd-mini" data-test="pd-batch-album" @click="batchAssignAlbum">按天归入相册</button>
           <input
             v-model="selCaptionText"
             class="pd-input pd-caption"
             data-test="pd-batch-caption-input"
             placeholder="批量说明"
           />
-          <button class="pd-btn pd-mini" data-test="pd-batch-caption" @click="batchCaption">批量加说明</button>
+          <button class="hf-btn pd-mini" data-test="pd-batch-caption" @click="batchCaption">批量加说明</button>
         </div>
 
         <div
@@ -428,10 +428,10 @@
 
         <!-- 月历 -->
         <div class="pd-cal-head">
-          <button class="pd-btn pd-mini" data-test="pd-cal-prev" @click="shiftMonth(-1)">‹</button>
+          <button class="hf-btn pd-mini" data-test="pd-cal-prev" @click="shiftMonth(-1)">‹</button>
           <span class="pd-cal-title" data-test="pd-cal-title">{{ monthGrid.label }}</span>
-          <button class="pd-btn pd-mini" data-test="pd-cal-next" @click="shiftMonth(1)">›</button>
-          <button class="pd-btn pd-mini pd-ghost" data-test="pd-cal-today" @click="gotoThisMonth">本月</button>
+          <button class="hf-btn pd-mini" data-test="pd-cal-next" @click="shiftMonth(1)">›</button>
+          <button class="hf-btn pd-mini pd-ghost" data-test="pd-cal-today" @click="gotoThisMonth">本月</button>
         </div>
         <div class="pd-cal-weekdays">
           <span v-for="w in WEEKDAYS" :key="w">{{ w }}</span>
@@ -558,14 +558,14 @@
       <template v-else-if="viewMode === 'month' || (viewMode === 'album' && selectedAlbumId)">
         <!-- 选中相册时的管理条 -->
         <div v-if="viewMode === 'album' && selectedAlbumId" class="pd-album-head">
-          <button class="pd-btn pd-mini" data-test="pd-album-back" @click="selectedAlbumId = null">‹ 返回</button>
+          <button class="hf-btn pd-mini" data-test="pd-album-back" @click="selectedAlbumId = null">‹ 返回</button>
           <span class="pd-album-title">{{ currentAlbumName }}</span>
           <input v-model="renameAlbumName" class="pd-input pd-caption pd-album-rename-input" data-test="pd-album-rename-input" />
-          <button class="pd-btn pd-mini" data-test="pd-album-rename" @click="renameCurrentAlbum">改名</button>
-          <button class="pd-btn pd-mini pd-danger" data-test="pd-album-del" @click="deleteCurrentAlbum">删除相册</button>
+          <button class="hf-btn pd-mini" data-test="pd-album-rename" @click="renameCurrentAlbum">改名</button>
+          <button class="hf-btn pd-mini pd-danger" data-test="pd-album-del" @click="deleteCurrentAlbum">删除相册</button>
           <span class="pd-backup-sep" />
-          <button class="pd-btn pd-mini" data-test="pd-album-export-zip" @click="onExportZip(selectedAlbumId)">⬇ 导出 zip</button>
-          <button class="pd-btn pd-mini" data-test="pd-album-export-pdf" @click="onExportPdf(selectedAlbumId)">🖨 导出 PDF</button>
+          <button class="hf-btn pd-mini" data-test="pd-album-export-zip" @click="onExportZip(selectedAlbumId)">⬇ 导出 zip</button>
+          <button class="hf-btn pd-mini" data-test="pd-album-export-pdf" @click="onExportPdf(selectedAlbumId)">🖨 导出 PDF</button>
         </div>
         <span class="pd-block-label">照片墙 <small class="pd-tip">拖动缩略图可排序 · 点击可写单图说明</small></span>
         <template v-for="group in visibleGroups" :key="group.key">
@@ -579,18 +579,18 @@
               <option v-for="a in albums" :key="a.id" :value="a.id">{{ a.name }}</option>
             </select>
             <span class="pd-entry-actions">
-              <button class="pd-btn pd-mini" data-test="pd-edit-cap" @click="startEditCaption(entry)">编辑说明</button>
-              <button class="pd-btn pd-mini pd-danger" data-test="pd-del-day" @click="removeDay(entry)">删除本日</button>
+              <button class="hf-btn pd-mini" data-test="pd-edit-cap" @click="startEditCaption(entry)">编辑说明</button>
+              <button class="hf-btn pd-mini pd-danger" data-test="pd-del-day" @click="removeDay(entry)">删除本日</button>
             </span>
           </div>
           <p v-if="entry.audio" class="pd-entry-audio-row" data-test="pd-audio">
             <audio controls :src="entry.audio" class="pd-entry-audio" />
-            <button class="pd-btn pd-mini pd-danger" @click="removeAudioDay(entry.date)">移除语音</button>
+            <button class="hf-btn pd-mini pd-danger" @click="removeAudioDay(entry.date)">移除语音</button>
           </p>
           <p v-if="editingCaptionId === entry.id" class="pd-entry-cap-edit">
             <input v-model="editCaptionText" class="pd-input pd-caption" placeholder="整条日记说明" data-test="pd-cap-input" />
-            <button class="pd-btn pd-mini" data-test="pd-cap-save" @click="saveCaption(entry)">保存</button>
-            <button class="pd-btn pd-mini pd-ghost" data-test="pd-cap-cancel" @click="cancelEditCaption">取消</button>
+            <button class="hf-btn pd-mini" data-test="pd-cap-save" @click="saveCaption(entry)">保存</button>
+            <button class="hf-btn pd-mini pd-ghost" data-test="pd-cap-cancel" @click="cancelEditCaption">取消</button>
           </p>
           <p v-else-if="entry.caption" class="pd-entry-caption">{{ entry.caption }}</p>
           <div class="pd-grid">
@@ -633,7 +633,7 @@
         </label>
         <div class="pd-album-new">
           <input v-model="newAlbumName" class="pd-input pd-caption" data-test="pd-new-album-input" placeholder="新建相册名称" />
-          <button class="pd-btn pd-btn-primary" data-test="pd-new-album" @click="createAlbum">新建</button>
+          <button class="hf-btn hf-btn--primary" data-test="pd-new-album" @click="createAlbum">新建</button>
         </div>
         <div v-if="albumList.length" class="pd-album-grid">
           <div
@@ -663,27 +663,27 @@
             <!-- T5-4 自定义排序操作：仅开关开时出现；stop 防冒泡到卡片「打开相册」 -->
             <div v-if="albumOrderEnabled" class="pd-album-order" data-test="pd-album-order" @click.stop>
               <button
-                class="pd-btn pd-mini"
+                class="hf-btn pd-mini"
                 :class="{ 'is-on': a.pinned }"
                 :data-test="'pd-album-pin-' + a.id"
                 @click.stop="toggleAlbumPin(a.id, !!a.pinned)"
               >{{ a.pinned ? '取消置顶' : '置顶' }}</button>
               <button
-                class="pd-btn pd-mini"
+                class="hf-btn pd-mini"
                 :data-test="'pd-album-up-' + a.id"
                 :disabled="visibleAlbums.findIndex(x => x.id === a.id) <= 0"
                 @click.stop="diary.moveAlbum(a.id, 'up')"
                 aria-label="上移相册"
               >↑</button>
               <button
-                class="pd-btn pd-mini"
+                class="hf-btn pd-mini"
                 :data-test="'pd-album-down-' + a.id"
                 :disabled="visibleAlbums.findIndex(x => x.id === a.id) >= visibleAlbums.length - 1"
                 @click.stop="diary.moveAlbum(a.id, 'down')"
                 aria-label="下移相册"
               >↓</button>
               <button
-                class="pd-btn pd-mini pd-danger"
+                class="hf-btn pd-mini pd-danger"
                 :data-test="'pd-album-hide-' + a.id"
                 @click.stop="diary.setAlbumHidden(a.id, true)"
               >隐藏</button>
@@ -696,7 +696,7 @@
           <button
             v-for="a in hiddenAlbums"
             :key="a.id"
-            class="pd-btn pd-mini"
+            class="hf-btn pd-mini"
             :data-test="'pd-album-unhide-' + a.id"
             @click="diary.setAlbumHidden(a.id, false)"
           >显示「{{ a.name }}」</button>
@@ -738,22 +738,22 @@
         </div>
         <div class="pd-viewer-bar" @click.stop>
           <span class="pd-viewer-idx">{{ viewer.index + 1 }} / {{ viewerEntry.images.length }}</span>
-          <button class="pd-btn" :disabled="viewerEntry.images.length < 2" @click="step(-1)">‹ 上一张</button>
-          <button class="pd-btn" :disabled="viewerEntry.images.length < 2" @click="step(1)">下一张 ›</button>
-          <button class="pd-btn" :disabled="viewer.index === 0" @click="shift(-1)">前移</button>
-          <button class="pd-btn" :disabled="viewer.index >= viewerEntry.images.length - 1" @click="shift(1)">后移</button>
-          <button class="pd-btn" data-test="pd-edit-open" @click.stop="openEditor(viewer.date, viewer.index)">✎ 编辑</button>
-          <button class="pd-btn" data-test="pd-export-single" @click.stop="onExportSingle(viewer.date, viewer.index)">⬇ 导出此张</button>
-          <button class="pd-btn" data-test="pd-wallpaper-set" @click.stop="applyCurrentAsWallpaper">🖼 设为壁纸</button>
-          <button v-if="wallpaperActive" class="pd-btn" data-test="pd-wallpaper-clear" @click.stop="clearWallpaper">取消壁纸</button>
+          <button class="hf-btn" :disabled="viewerEntry.images.length < 2" @click="step(-1)">‹ 上一张</button>
+          <button class="hf-btn" :disabled="viewerEntry.images.length < 2" @click="step(1)">下一张 ›</button>
+          <button class="hf-btn" :disabled="viewer.index === 0" @click="shift(-1)">前移</button>
+          <button class="hf-btn" :disabled="viewer.index >= viewerEntry.images.length - 1" @click="shift(1)">后移</button>
+          <button class="hf-btn" data-test="pd-edit-open" @click.stop="openEditor(viewer.date, viewer.index)">✎ 编辑</button>
+          <button class="hf-btn" data-test="pd-export-single" @click.stop="onExportSingle(viewer.date, viewer.index)">⬇ 导出此张</button>
+          <button class="hf-btn" data-test="pd-wallpaper-set" @click.stop="applyCurrentAsWallpaper">🖼 设为壁纸</button>
+          <button v-if="wallpaperActive" class="hf-btn" data-test="pd-wallpaper-clear" @click.stop="clearWallpaper">取消壁纸</button>
           <span v-if="wallpaperStatus" class="pd-viewer-link-count" data-test="pd-wallpaper-status">{{ wallpaperStatus }}</span>
-          <button class="pd-btn" data-test="pd-share-card" :disabled="cardBusy" @click.stop="onShareCard">
+          <button class="hf-btn" data-test="pd-share-card" :disabled="cardBusy" @click.stop="onShareCard">
             {{ cardBusy ? '生成中…' : '🖼 生成分享卡' }}
           </button>
           <span v-if="cardStatus" class="pd-viewer-link-count" data-test="pd-card-status">{{ cardStatus }}</span>
-          <button class="pd-btn" data-test="pd-detail-open" @click.stop="viewerDetailOpen = true">ⓘ 详情</button>
+          <button class="hf-btn" data-test="pd-detail-open" @click.stop="viewerDetailOpen = true">ⓘ 详情</button>
           <button
-            class="pd-btn"
+            class="hf-btn"
             :class="{ 'pd-fav-on': viewerFavorite }"
             data-test="pd-fav-toggle"
             @click="toggleViewerFavorite"
@@ -762,18 +762,18 @@
           </button>
           <button
             v-if="photoPrivacyEnabled"
-            class="pd-btn"
+            class="hf-btn"
             data-test="pd-private-toggle"
             :aria-pressed="viewerEntry.private === true"
             @click="toggleViewerPrivate"
           >{{ viewerEntry.private ? '🔒 取消私密' : '🔓 标为私密' }}</button>
-          <button class="pd-btn pd-danger" @click="removeCurrent">删除此图</button>
-          <button class="pd-btn pd-journal" data-test="pd-send-journal" @click.stop="sendToJournal(viewer.date, viewer.index)">📔 收入手札</button>
-          <button class="pd-btn pd-link" data-test="pd-link-open" @click.stop="openLinkPicker">🔗 关联</button>
+          <button class="hf-btn pd-danger" @click="removeCurrent">删除此图</button>
+          <button class="hf-btn pd-journal" data-test="pd-send-journal" @click.stop="sendToJournal(viewer.date, viewer.index)">📔 收入手札</button>
+          <button class="hf-btn pd-link" data-test="pd-link-open" @click.stop="openLinkPicker">🔗 关联</button>
           <span class="pd-viewer-link-count" data-test="pd-link-count">相关记录 {{ viewerLinkCount }}</span>
-          <button v-if="viewMode === 'album' && selectedAlbumId && !isCurrentCover" class="pd-btn pd-cover" data-test="pd-set-cover" @click.stop="setCurrentAsCover">⭐ 设为封面</button>
-          <button v-if="viewMode === 'album' && selectedAlbumId && isCurrentCover" class="pd-btn pd-cover-clear" data-test="pd-clear-cover" @click.stop="clearAlbumCover">取消封面</button>
-          <button class="pd-btn" @click="closeViewer">关闭</button>
+          <button v-if="viewMode === 'album' && selectedAlbumId && !isCurrentCover" class="hf-btn pd-cover" data-test="pd-set-cover" @click.stop="setCurrentAsCover">⭐ 设为封面</button>
+          <button v-if="viewMode === 'album' && selectedAlbumId && isCurrentCover" class="hf-btn pd-cover-clear" data-test="pd-clear-cover" @click.stop="clearAlbumCover">取消封面</button>
+          <button class="hf-btn" @click="closeViewer">关闭</button>
         </div>
         <div class="pd-viewer-cap-row" @click.stop>
           <input
@@ -808,7 +808,7 @@
             placeholder="加标签后回车"
             @keyup.enter="addTagToViewer"
           />
-          <button class="pd-btn pd-mini" data-test="pd-viewer-tag-add" @click="addTagToViewer">添加</button>
+          <button class="hf-btn pd-mini" data-test="pd-viewer-tag-add" @click="addTagToViewer">添加</button>
         </div>
         <PhotoEditToolbar
           v-if="editor.open"

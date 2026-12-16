@@ -1,8 +1,8 @@
 <template>
   <section class="rhp-panel" aria-label="阅读习惯分析">
-    <div class="rhp-panel-head">
-      <span class="rhp-panel-title">📚 阅读习惯</span>
-      <span class="rhp-panel-sub">模式 · 一致性 · 洞察</span>
+    <div class="hf-panel-head rhp-panel-head">
+      <span class="hf-panel-title rhp-panel-title">📚 阅读习惯</span>
+      <span class="hf-panel-sub rhp-panel-sub">模式 · 一致性 · 洞察</span>
     </div>
 
     <!-- 习惯管理 -->
@@ -13,21 +13,21 @@
         <select v-model="habitForm.type" class="rhp-select" aria-label="阅读习惯类型">
           <option v-for="(meta, key) in HABIT_TYPE_META" :key="key" :value="key">{{ meta.icon }} {{ meta.label }}</option>
         </select>
-        <button class="rhp-btn rhp-btn-primary" @click="createHabit">创建</button>
+        <button class="hf-btn hf-btn--primary" @click="createHabit">创建</button>
       </div>
       <ul v-if="habits.length" class="rhp-list">
         <li v-for="h in habits" :key="h.id" class="rhp-habit">
           <div class="rhp-habit-head">
             <span class="rhp-habit-name">{{ habitMeta(h.type).icon }} {{ h.name }}</span>
             <span class="rhp-habit-meta">🔥{{ h.streak }}天</span>
-            <button class="rhp-btn rhp-btn-sm rhp-btn-del" @click="removeHabit(h.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="removeHabit(h.id)">删除</button>
           </div>
           <div class="rhp-habit-bar">
             <div class="rhp-habit-bar-fill" :style="{ width: Math.round(h.strength * 100) + '%' }"></div>
           </div>
           <div class="rhp-habit-foot">
             <input :value="strengthInputs[h.id] ?? h.strength" @input="strengthInputs[h.id] = ($event.target as HTMLInputElement).value" type="range" min="0" max="1" step="0.05" class="rhp-range" />
-            <button class="rhp-btn rhp-btn-sm" @click="updateStrength(h.id)">设强度</button>
+            <button class="hf-btn hf-btn--sm" @click="updateStrength(h.id)">设强度</button>
             <span class="rhp-hint">{{ Math.round(h.strength * 100) }}%</span>
           </div>
         </li>
@@ -39,7 +39,7 @@
     <div class="rhp-block">
       <div class="rhp-block-head">
         <span class="rhp-block-label">📊 阅读模式 · {{ sessions.length }} 次会话</span>
-        <button class="rhp-btn rhp-btn-sm" @click="runPattern">分析</button>
+        <button class="hf-btn hf-btn--sm" @click="runPattern">分析</button>
       </div>
       <template v-if="pattern">
         <div class="rhp-ov">
@@ -65,7 +65,7 @@
     <div class="rhp-block">
       <div class="rhp-block-head">
         <span class="rhp-block-label">💡 习惯洞察 · {{ insights.length }}</span>
-        <button class="rhp-btn rhp-btn-sm" @click="runInsights">生成洞察</button>
+        <button class="hf-btn hf-btn--sm" @click="runInsights">生成洞察</button>
       </div>
       <ul v-if="insights.length" class="rhp-list">
         <li v-for="ins in insights" :key="ins.id" class="rhp-insight" :class="`rhp-iv-${ins.type}`">

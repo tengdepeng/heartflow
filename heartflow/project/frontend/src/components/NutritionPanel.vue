@@ -1,8 +1,8 @@
 <template>
   <section class="np" aria-label="营养计算">
-    <div class="np-head">
-      <span class="np-title">🥗 营养计算</span>
-      <span class="np-sub">BMR / TDEE · 个性化宏量目标 · 餐次分布</span>
+    <div class="hf-panel-head np-head">
+      <span class="hf-panel-title np-title">🥗 营养计算</span>
+      <span class="hf-panel-sub np-sub">BMR / TDEE · 个性化宏量目标 · 餐次分布</span>
     </div>
 
     <!-- 身体档案 -->

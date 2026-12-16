@@ -1,9 +1,9 @@
 <template>
   <section class="ppl-panel" data-testid="ppl-panel" data-enter>
-    <header class="panel-header">
+    <header class="hf-panel-head panel-header">
       <span class="panel-icon">&#x1F680;</span>
       <div>
-        <h4 class="panel-title">发布流水线</h4>
+        <h4 class="hf-panel-title panel-title">发布流水线</h4>
         <p class="panel-desc">草稿 → 审核 → 发布 → 归档 · 版本管理 · 发布统计</p>
       </div>
     </header>
@@ -75,43 +75,43 @@
           <div class="ppl-actions" data-testid="ppl-actions">
             <button
               v-if="canGo(p.recordId, 'review')"
-              class="panel-btn small"
+              class="hf-btn small"
               data-testid="ppl-act-review"
               @click.stop="act(p.recordId, 'review')"
             >&#x1F50D; 提交审核</button>
             <button
               v-if="canGo(p.recordId, 'approved')"
-              class="panel-btn small"
+              class="hf-btn small"
               data-testid="ppl-act-approve"
               @click.stop="act(p.recordId, 'approved')"
             >&#x2705; 通过</button>
             <button
               v-if="canGo(p.recordId, 'rejected')"
-              class="panel-btn small danger"
+              class="hf-btn small danger"
               data-testid="ppl-act-reject"
               @click.stop="act(p.recordId, 'rejected')"
             >&#x274C; 驳回</button>
             <button
               v-if="canGo(p.recordId, 'published')"
-              class="panel-btn small"
+              class="hf-btn small"
               data-testid="ppl-act-publish"
               @click.stop="act(p.recordId, 'published')"
             >&#x1F680; 发布</button>
             <button
               v-if="canGo(p.recordId, 'archived')"
-              class="panel-btn small"
+              class="hf-btn small"
               data-testid="ppl-act-archive"
               @click.stop="act(p.recordId, 'archived')"
             >&#x1F4E6; 归档</button>
             <button
               v-if="canGo(p.recordId, 'withdrawn')"
-              class="panel-btn small"
+              class="hf-btn small"
               data-testid="ppl-act-withdraw"
               @click.stop="act(p.recordId, 'withdrawn')"
             >&#x21A9;&#xFE0F; 撤回</button>
             <button
               v-if="canGo(p.recordId, 'draft')"
-              class="panel-btn small ghost"
+              class="hf-btn small ghost"
               data-testid="ppl-act-draft"
               @click.stop="act(p.recordId, 'draft')"
             >&#x1F4DD; 退回草稿</button>
@@ -136,7 +136,7 @@
         </div>
         <div class="ppl-actions">
           <button
-            class="panel-btn small"
+            class="hf-btn small"
             data-testid="ppl-create-version"
             @click="createSnapshot"
           >&#x1F4BE; 创建快照</button>
@@ -156,8 +156,8 @@
               <span class="ppl-version-time">{{ formatTime(v.createdAt) }}</span>
             </div>
             <div class="ppl-version-actions">
-              <button class="panel-btn small ghost" :data-testid="'ppl-cmp-' + v.version" @click="setCompare(v.id)">对比</button>
-              <button class="panel-btn small ghost" :data-testid="'ppl-rollback-' + v.version" @click="rollbackTo(v.id)">回滚</button>
+              <button class="hf-btn small ghost" :data-testid="'ppl-cmp-' + v.version" @click="setCompare(v.id)">对比</button>
+              <button class="hf-btn small ghost" :data-testid="'ppl-rollback-' + v.version" @click="rollbackTo(v.id)">回滚</button>
             </div>
           </div>
         </div>
@@ -173,7 +173,7 @@
             <span class="ppl-diff-tag">{{ block.type === 'added' ? '新增' : block.type === 'removed' ? '删除' : '修改' }}</span>
             <pre class="ppl-diff-text">{{ (block.type === 'removed' ? block.oldContent : block.newContent).join('\n') }}</pre>
           </div>
-          <button class="panel-btn small ghost" data-testid="ppl-diff-clear" @click="clearCompare">清除对比</button>
+          <button class="hf-btn small ghost" data-testid="ppl-diff-clear" @click="clearCompare">清除对比</button>
         </div>
       </template>
 

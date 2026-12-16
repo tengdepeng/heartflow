@@ -1,8 +1,8 @@
 <template>
   <section class="svp" aria-label="伤痕可视化">
-    <div class="svp-head">
-      <span class="svp-title">🗺️ 伤痕可视化</span>
-      <span class="svp-sub">身体分布 · 愈合时间线 · 成长曲线 · 严重度雷达</span>
+    <div class="hf-panel-head svp-head">
+      <span class="hf-panel-title svp-title">🗺️ 伤痕可视化</span>
+      <span class="hf-panel-sub svp-sub">身体分布 · 愈合时间线 · 成长曲线 · 严重度雷达</span>
     </div>
 
     <div v-if="marks.length === 0" class="svp-empty">

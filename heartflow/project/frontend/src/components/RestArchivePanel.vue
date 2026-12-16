@@ -2,18 +2,18 @@
   <section class="rap-panel" aria-label="休憩档案">
     <!-- 空态：息壤未耕 -->
     <template v-if="archive.overview.total === 0">
-      <div class="rap-head">
-        <span class="rap-title">🌿 休憩档案</span>
-        <span class="rap-badge rap-badge-neutral">息壤未耕</span>
+      <div class="hf-panel-head rap-head">
+        <span class="hf-panel-title rap-title">🌿 休憩档案</span>
+        <span class="hf-panel-status rap-badge rap-badge-neutral">息壤未耕</span>
       </div>
       <EmptyState title="息壤未曾耕动。允许自己停下来喝杯茶、散个步——记下一笔休憩，档案便会在此显影：活动分布、休憩节律、恢复健康与温和洞察都将汇聚。" :glow="false" cta-label="" />
     </template>
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="rap-head">
-        <span class="rap-title">🌿 休憩档案</span>
-        <span class="rap-badge">{{ archive.health.label }}</span>
+      <div class="hf-panel-head rap-head">
+        <span class="hf-panel-title rap-title">🌿 休憩档案</span>
+        <span class="hf-panel-status rap-badge">{{ archive.health.label }}</span>
       </div>
 
       <!-- 档案概览 -->

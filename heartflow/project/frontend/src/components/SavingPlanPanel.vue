@@ -1,8 +1,8 @@
 <template>
   <section class="sv-panel" aria-label="存钱计划">
-    <header class="sv-head">
-      <span class="sv-title">🏦 存钱计划</span>
-      <span class="sv-sub">攒钱 · 52周挑战 · 心愿 · 每笔存款都有记录</span>
+    <header class="hf-panel-head sv-head">
+      <span class="hf-panel-title sv-title">🏦 存钱计划</span>
+      <span class="hf-panel-sub sv-sub">攒钱 · 52周挑战 · 心愿 · 每笔存款都有记录</span>
     </header>
 
     <!-- 概览 -->
@@ -47,7 +47,7 @@
           <span v-else class="sv-hint">长期想攒的一笔钱</span>
         </template>
       </div>
-      <button class="sv-btn" :disabled="!createValid">创建</button>
+      <button class="hf-btn" :disabled="!createValid">创建</button>
     </form>
 
     <!-- 计划卡片 -->
@@ -89,7 +89,7 @@
         <form class="sv-deposit" @submit.prevent="onDeposit(p.id)">
           <input v-model="depositAmount[p.id]" type="number" min="1" class="sv-input" placeholder="本次存入（元）" />
           <input v-model="depositNote[p.id]" class="sv-input" placeholder="备注（可选）" />
-          <button class="sv-btn" :disabled="!(depositAmount[p.id] > 0)">存入</button>
+          <button class="hf-btn" :disabled="!(depositAmount[p.id] > 0)">存入</button>
         </form>
 
         <div v-if="p.deposits.length" class="sv-logs">

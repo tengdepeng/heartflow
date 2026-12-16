@@ -5,7 +5,7 @@
         <div class="unlock-orb-core"></div>
         <div class="unlock-orb-ring"></div>
       </div>
-      <h2 class="unlock-title">心流已锁</h2>
+      <h2 class="hf-panel-title unlock-title">心流已锁</h2>
       <p class="unlock-desc">本地存储已加密。输入口令以解锁你的心流。</p>
 
       <form class="unlock-form" @submit.prevent="submit">
@@ -19,7 +19,7 @@
           :disabled="busy"
           @keyup.enter="submit"
         />
-        <button class="unlock-btn" type="submit" :disabled="busy || !password">
+        <button class="hf-btn" type="submit" :disabled="busy || !password">
           {{ busy ? '解锁中…' : '解锁' }}
         </button>
       </form>

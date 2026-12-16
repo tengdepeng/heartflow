@@ -2,18 +2,18 @@
   <section class="scap-panel">
     <!-- 空态：尚未开炉 -->
     <template v-if="archive.overview.total === 0">
-      <div class="scap-head">
-        <span class="scap-title">⚒️ 铸造档案</span>
-        <span class="scap-badge scap-badge-neutral">印记待启</span>
+      <div class="hf-panel-head scap-head">
+        <span class="hf-panel-title scap-title">⚒️ 铸造档案</span>
+        <span class="hf-panel-status scap-badge scap-badge-neutral">印记待启</span>
       </div>
       <EmptyState title="工痕尚未开炉。身体留下的印记值得被如实看见——点下砧板，记下最近一道，铸造档案便会在此显影：锻造节律、铸造健康与温和洞察都将汇聚。" :glow="false" cta-label="" />
     </template>
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="scap-head">
-        <span class="scap-title">⚒️ 铸造档案</span>
-        <span class="scap-badge">{{ archive.health.label }}</span>
+      <div class="hf-panel-head scap-head">
+        <span class="hf-panel-title scap-title">⚒️ 铸造档案</span>
+        <span class="hf-panel-status scap-badge">{{ archive.health.label }}</span>
       </div>
 
       <!-- 档案概览 -->

@@ -1,11 +1,11 @@
 <template>
   <section class="opp">
-    <div class="opp-head">
+    <div class="hf-panel-head opp-head">
       <div class="opp-title-wrap">
-        <span class="opp-title">🌌 今夜观测计划</span>
-        <span class="opp-sub">月相 · 时段 · 深空 · 行星</span>
+        <span class="hf-panel-title opp-title">🌌 今夜观测计划</span>
+        <span class="hf-panel-sub opp-sub">月相 · 时段 · 深空 · 行星</span>
       </div>
-      <button v-if="plan" class="opp-btn" @click="refresh">重新生成</button>
+      <button v-if="plan" class="hf-btn" @click="refresh">重新生成</button>
     </div>
 
     <template v-if="plan">

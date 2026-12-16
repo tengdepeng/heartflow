@@ -1,14 +1,14 @@
 <template>
   <section class="si-panel" aria-label="传感器感知">
-    <div class="si-panel-head">
-      <span class="si-panel-title">📡 传感器感知</span>
-      <span class="si-panel-sub">设备感知 · 异常预警</span>
+    <div class="hf-panel-head si-panel-head">
+      <span class="hf-panel-title si-panel-title">📡 传感器感知</span>
+      <span class="hf-panel-sub si-panel-sub">设备感知 · 异常预警</span>
     </div>
 
     <!-- 检测 -->
     <div class="si-block">
       <div class="si-row">
-        <button class="si-btn si-btn-primary" @click="runDetect" :disabled="detecting">
+        <button class="hf-btn hf-btn--primary" @click="runDetect" :disabled="detecting">
           {{ detecting ? '检测中…' : '检测设备传感器' }}
         </button>
         <span class="si-hint">{{ availableCount }} / {{ sensorStatuses.length }} 项可用</span>
@@ -37,7 +37,7 @@
         </select>
         <input v-model="readValue" type="number" class="si-input" placeholder="数值" />
         <input v-model="readUnit" class="si-input si-input-sm" placeholder="单位" />
-        <button class="si-btn" @click="submitReading">录入</button>
+        <button class="hf-btn" @click="submitReading">录入</button>
       </div>
       <p class="si-hint">心率 40–180 外、电量低于 10%、加速度超 20 将触发安全警报</p>
     </div>
@@ -52,7 +52,7 @@
             <span class="si-alert-sev">{{ severityLabel(a.severity) }}</span>
           </div>
           <p class="si-alert-desc">{{ a.description }}</p>
-          <button class="si-btn si-btn-sm" @click="resolve(a.id)">标记已处理</button>
+          <button class="hf-btn hf-btn--sm" @click="resolve(a.id)">标记已处理</button>
         </li>
       </ul>
       <p v-else class="si-empty">暂无待处理警报</p>

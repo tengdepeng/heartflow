@@ -1,8 +1,8 @@
 <template>
   <section v-if="entries && entries.length" class="psc" aria-label="照片智能叙事合集">
-    <header class="psc-head">
-      <span class="psc-title">叙事合集</span>
-      <span class="psc-sub">从已有照片汇成可回看的片段 · 点开即放映</span>
+    <header class="hf-panel-head psc-head">
+      <span class="hf-panel-title psc-title">叙事合集</span>
+      <span class="hf-panel-sub psc-sub">从已有照片汇成可回看的片段 · 点开即放映</span>
     </header>
 
     <p v-if="!cards.length" class="psc-empty" data-test="psc-empty">

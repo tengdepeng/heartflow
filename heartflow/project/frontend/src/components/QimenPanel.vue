@@ -20,10 +20,10 @@ const chart = computed(() => qimenOf(now.value))
 
 <template>
   <section class="qimen-panel" data-test="qimen-panel">
-    <header class="qp-head">
+    <header class="hf-panel-head qp-head">
       <div class="qp-title-wrap">
-        <h3 class="qp-title">奇门九宫盘</h3>
-        <span class="qp-sub">拆补法 · 只呈现盘面，不判吉凶</span>
+        <h3 class="hf-panel-title qp-title">奇门九宫盘</h3>
+        <span class="hf-panel-sub qp-sub">拆补法 · 只呈现盘面，不判吉凶</span>
       </div>
       <label class="qp-toggle">
         <input v-model="enabled" type="checkbox" data-test="qp-toggle" />

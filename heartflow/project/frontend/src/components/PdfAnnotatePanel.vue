@@ -25,8 +25,8 @@ const {
 
 <template>
   <section class="panel pdf-ann-panel">
-    <header class="panel-head">
-      <span class="panel-title">📄 PDF 批注</span>
+    <header class="hf-panel-head panel-head">
+      <span class="hf-panel-title panel-title">📄 PDF 批注</span>
       <span class="pdf-privacy">本地渲染 · 零出网</span>
     </header>
 

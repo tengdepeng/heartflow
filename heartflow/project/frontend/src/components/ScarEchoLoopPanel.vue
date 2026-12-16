@@ -1,9 +1,9 @@
 <template>
   <section class="sel-panel" aria-label="回响闭环">
-    <div class="sel-head">
+    <div class="hf-panel-head sel-head">
       <div class="sel-head-left">
-        <span class="sel-title">回响闭环</span>
-        <span class="sel-sub">锻炉印记 · 更漏日志 · 留光目标，三房呼应</span>
+        <span class="hf-panel-title sel-title">回响闭环</span>
+        <span class="hf-panel-sub sel-sub">锻炉印记 · 更漏日志 · 留光目标，三房呼应</span>
       </div>
       <button
         class="sel-toggle"
@@ -20,7 +20,7 @@
 
     <template v-else>
       <div class="sel-action">
-        <button class="sel-btn" @click="onRefresh">重新分析</button>
+        <button class="hf-btn" @click="onRefresh">重新分析</button>
         <span class="sel-tip">只呈现本地数据的关联提示，不做心理判断</span>
       </div>
 

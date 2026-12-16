@@ -1,8 +1,8 @@
 <template>
   <section class="ntp" aria-label="笔记模板">
-    <div class="ntp-head">
-      <span class="ntp-title">📋 笔记模板</span>
-      <span class="ntp-sub">模板库 · 从模板创建 · 自定义</span>
+    <div class="hf-panel-head ntp-head">
+      <span class="hf-panel-title ntp-title">📋 笔记模板</span>
+      <span class="hf-panel-sub ntp-sub">模板库 · 从模板创建 · 自定义</span>
     </div>
 
     <div class="ntp-tabs">
@@ -33,7 +33,7 @@
             <span class="ntp-card-desc">{{ t.description }}</span>
             <span class="ntp-card-meta">{{ catLabel(t.category) }} · 使用 {{ t.useCount }} 次{{ t.builtin ? '' : ' · 自定义' }}</span>
           </div>
-          <button class="ntp-btn ntp-btn--sm" @click="useTemplate(t)">使用</button>
+          <button class="hf-btn hf-btn--sm" @click="useTemplate(t)">使用</button>
         </div>
       </div>
       <p v-else class="ntp-empty">没有匹配的模板</p>
@@ -45,7 +45,7 @@
       <template v-else>
         <div class="ntp-create-head">
           <span class="ntp-create-name">{{ iconOf(selectedTemplate.icon) }} {{ selectedTemplate.name }}</span>
-          <button class="ntp-btn ntp-btn--sm" @click="tab = 'library'">换模板</button>
+          <button class="hf-btn hf-btn--sm" @click="tab = 'library'">换模板</button>
         </div>
         <div v-for="f in selectedTemplate.fields" :key="f.key" class="ntp-field">
           <label class="ntp-field-label">{{ f.label }}<span v-if="f.required" class="ntp-req">*</span></label>
@@ -70,8 +70,8 @@
           <input v-else v-model="fieldValues[f.key]" :placeholder="f.placeholder" class="ntp-input" />
         </div>
         <div class="ntp-actions">
-          <button class="ntp-btn ntp-btn--primary" @click="doCreate">创建笔记</button>
-          <button class="ntp-btn" @click="doPreview">预览</button>
+          <button class="hf-btn hf-btn--primary" @click="doCreate">创建笔记</button>
+          <button class="hf-btn" @click="doPreview">预览</button>
         </div>
         <div v-if="preview" class="ntp-preview">
           <div class="ntp-preview-title">{{ preview.previewTitle }}</div>
@@ -95,7 +95,7 @@
           <option v-for="c in categoryOptions" :key="c.key" :value="c.key">{{ c.label }}</option>
         </select>
         <button
-          class="ntp-btn ntp-btn--primary ntp-save-btn"
+          class="hf-btn hf-btn--primary ntp-save-btn"
           :disabled="!customNoteId || !customName"
           @click="doSaveFromNote"
         >保存模板</button>
@@ -109,7 +109,7 @@
             <span class="ntp-card-desc">{{ t.description }}</span>
             <span class="ntp-card-meta">{{ catLabel(t.category) }} · 使用 {{ t.useCount }} 次</span>
           </div>
-          <button class="ntp-btn ntp-btn--sm ntp-btn--danger" @click="doDelete(t.id)">删除</button>
+          <button class="hf-btn hf-btn--sm" @click="doDelete(t.id)">删除</button>
         </div>
         <p v-if="customTemplates.length === 0" class="ntp-empty">还没有自定义模板</p>
       </div>

@@ -1,8 +1,8 @@
 <template>
   <section class="rcp-panel" aria-label="周期记账">
-    <header class="rcp-head">
-      <span class="rcp-title">🔁 周期记账</span>
-      <span class="rcp-sub">房租 / 工资 / 订阅按周期自动出账，到期待入账可一键入库</span>
+    <header class="hf-panel-head rcp-head">
+      <span class="hf-panel-title rcp-title">🔁 周期记账</span>
+      <span class="hf-panel-sub rcp-sub">房租 / 工资 / 订阅按周期自动出账，到期待入账可一键入库</span>
     </header>
 
     <!-- 到期待入账 -->
@@ -14,8 +14,8 @@
           <b>{{ r.name }}</b>
           <span class="rcp-meta">¥{{ r.amount.toLocaleString() }} · {{ dueLabel(r) }} · 到期 {{ r.nextRunAt }}</span>
         </span>
-        <button class="rcp-btn" @click="emit('apply:rule', r)">入账</button>
-        <button class="rcp-btn rcp-btn--ghost" @click="emit('skip:rule', r)">跳过</button>
+        <button class="hf-btn" @click="emit('apply:rule', r)">入账</button>
+        <button class="hf-btn hf-btn--ghost" @click="emit('skip:rule', r)">跳过</button>
       </div>
     </div>
 
@@ -28,7 +28,7 @@
           <span class="rcp-meta">{{ freqLabel(r) }} · ¥{{ r.amount.toLocaleString() }} · {{ accountName(r.account) }}</span>
         </span>
         <span class="rcp-run">下次 {{ r.nextRunAt }}</span>
-        <button class="rcp-btn rcp-btn--icon" :title="r.active ? '停用' : '启用'" @click="toggle(r)">
+        <button class="hf-btn" :title="r.active ? '停用' : '启用'" @click="toggle(r)">
           {{ r.active ? '⏸ 停用' : '▶ 启用' }}
         </button>
         <button class="rcp-del" :title="'删除 ' + r.name" @click="emit('remove:rule', r.id)">✕</button>
@@ -62,7 +62,7 @@
       </div>
       <div class="rcp-form-foot">
         <label class="rcp-active"><input v-model="form.active" type="checkbox" /> 启用</label>
-        <button class="rcp-btn rcp-btn--primary" :disabled="!formValid">➕ 建规则</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!formValid">➕ 建规则</button>
       </div>
     </form>
   </section>

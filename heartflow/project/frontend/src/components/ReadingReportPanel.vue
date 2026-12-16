@@ -1,8 +1,8 @@
 <template>
   <section class="rrp-panel" aria-label="年度阅读报告">
-    <div class="rrp-head">
-      <span class="rrp-title">📈 年度阅读报告</span>
-      <span class="rrp-sub">{{ viewYear }} 年 · 把读过的每一页收进回顾</span>
+    <div class="hf-panel-head rrp-head">
+      <span class="hf-panel-title rrp-title">📈 年度阅读报告</span>
+      <span class="hf-panel-sub rrp-sub">{{ viewYear }} 年 · 把读过的每一页收进回顾</span>
     </div>
 
     <!-- 概览 -->

@@ -83,10 +83,10 @@ const tickMarks = computed(() =>
 
 <template>
   <section class="rot-panel">
-    <header class="rot-head">
+    <header class="hf-panel-head rot-head">
       <div class="rot-head-text">
         <span class="rot-kicker">触角 · 数值选择</span>
-        <h3 class="rot-title">滚轮旋钮选择器</h3>
+        <h3 class="hf-panel-title rot-title">滚轮旋钮选择器</h3>
       </div>
       <span class="rot-range">{{ min }}–{{ max }} {{ unit }}</span>
     </header>
@@ -160,8 +160,8 @@ const tickMarks = computed(() =>
         placeholder="命名当前值…"
         @keydown.enter="onSave"
       />
-      <button class="rot-btn" type="button" @click="onSave">存为预设</button>
-      <button class="rot-btn rot-btn--ghost" type="button" @click="onReset">复位</button>
+      <button class="hf-btn" type="button" @click="onSave">存为预设</button>
+      <button class="hf-btn hf-btn--ghost" type="button" @click="onReset">复位</button>
     </div>
   </section>
 </template>

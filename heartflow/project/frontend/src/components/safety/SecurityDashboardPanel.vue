@@ -1,8 +1,8 @@
 <template>
   <section class="sdp" aria-label="安全态势总览">
-    <div class="sdp-head">
-      <span class="sdp-title">🛡️ 安全态势</span>
-      <span class="sdp-sub">事件响应 · 威胁分布 · 审计统计</span>
+    <div class="hf-panel-head sdp-head">
+      <span class="hf-panel-title sdp-title">🛡️ 安全态势</span>
+      <span class="hf-panel-sub sdp-sub">事件响应 · 威胁分布 · 审计统计</span>
     </div>
 
     <!-- 统计总览 -->
@@ -56,7 +56,7 @@
         </select>
         <input v-model="form.description" class="sdp-input" placeholder="事件描述，如：检测到异常登录" />
         <input v-model="form.source" class="sdp-input" placeholder="来源，如：登录模块" />
-        <button class="sdp-btn sdp-btn--primary sdp-create-btn" :disabled="!form.description.trim()" @click="addIncident">＋ 记录事件</button>
+        <button class="hf-btn hf-btn--primary sdp-create-btn" :disabled="!form.description.trim()" @click="addIncident">＋ 记录事件</button>
       </div>
     </div>
 
@@ -74,13 +74,13 @@
               {{ THREAT_TYPE_META[i.type]?.label ?? i.type }} · {{ THREAT_LEVEL_META[i.level].label }} · {{ i.source }} · {{ fmtTime(i.timestamp) }}
             </span>
           </div>
-          <button v-if="!i.resolved" class="sdp-btn sdp-btn--sm sdp-resolve-btn" @click="resolveIncident(i.id)">解决</button>
+          <button v-if="!i.resolved" class="hf-btn hf-btn--sm sdp-resolve-btn" @click="resolveIncident(i.id)">解决</button>
           <span v-else class="sdp-incident-done">✓ 已解决</span>
         </div>
       </div>
       <div v-else class="sdp-empty">还没有事件记录。</div>
       <div v-if="dashboard.totalIncidents" class="sdp-actions">
-        <button class="sdp-btn sdp-btn--sm sdp-clear-btn" @click="clearResolved">清除已解决</button>
+        <button class="hf-btn hf-btn--sm sdp-clear-btn" @click="clearResolved">清除已解决</button>
       </div>
     </div>
 

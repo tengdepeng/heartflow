@@ -1,8 +1,8 @@
 <template>
   <section class="ocp" aria-label="触角编排">
-    <div class="ocp-head">
-      <span class="ocp-title">🎛 触角编排</span>
-      <span class="ocp-sub">场景 · 联动 · 布局 · 统计</span>
+    <div class="hf-panel-head ocp-head">
+      <span class="hf-panel-title ocp-title">🎛 触角编排</span>
+      <span class="hf-panel-sub ocp-sub">场景 · 联动 · 布局 · 统计</span>
     </div>
 
     <div class="ocp-tabs">
@@ -23,7 +23,7 @@
         <div class="ocp-scene-head">
           <span class="ocp-scene-type">{{ sceneLabel(currentScene.type) }}</span>
           <span class="ocp-scene-name">{{ currentScene.name }}</span>
-          <button class="ocp-btn--small" @click="handleDetect">检测场景</button>
+          <button class="hf-btn hf-btn--sm" @click="handleDetect">检测场景</button>
         </div>
         <div class="ocp-scene-meta">
           <span>时段 {{ timeLabel(currentScene.timeOfDay) }}</span>
@@ -38,7 +38,7 @@
         </div>
       </div>
 
-      <p class="ocp-subtitle">场景预设</p>
+      <p class="hf-panel-sub ocp-subtitle">场景预设</p>
       <div class="ocp-list">
         <div v-for="p in scenePresets" :key="p.id" class="ocp-preset">
           <div class="ocp-preset-head">
@@ -52,7 +52,7 @@
             <span>隐藏 {{ p.widgetConfig.hiddenTypes.length }} 种</span>
           </div>
           <div class="ocp-preset-actions">
-            <button class="ocp-btn--small" @click="handleApplyPreset(p.type)">应用预设</button>
+            <button class="hf-btn hf-btn--sm" @click="handleApplyPreset(p.type)">应用预设</button>
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@
     <!-- 联动 -->
     <template v-else-if="tab === 'linkage'">
       <div class="ocp-actions">
-        <button class="ocp-btn" @click="handleResetRules">重置预设规则</button>
+        <button class="hf-btn" @click="handleResetRules">重置预设规则</button>
       </div>
       <div v-if="linkageRules.length" class="ocp-list">
         <div v-for="r in linkageRules" :key="r.id" class="ocp-rule">
@@ -81,7 +81,7 @@
             <span v-else>未触发</span>
           </div>
           <div class="ocp-rule-actions">
-            <button class="ocp-btn--small" @click="handleTriggerRule(r.id)">手动触发</button>
+            <button class="hf-btn hf-btn--sm" @click="handleTriggerRule(r.id)">手动触发</button>
           </div>
         </div>
       </div>
@@ -93,7 +93,7 @@
       <div class="ocp-size-row">
         <input v-model.number="screenWidth" type="number" class="ocp-input" placeholder="宽度 px" />
         <input v-model.number="screenHeight" type="number" class="ocp-input" placeholder="高度 px" />
-        <button class="ocp-btn" @click="handleUpdateSize">更新屏幕尺寸</button>
+        <button class="hf-btn" @click="handleUpdateSize">更新屏幕尺寸</button>
       </div>
       <div v-if="adaptiveLayouts.length" class="ocp-list">
         <div
@@ -134,12 +134,12 @@
       </div>
 
       <div class="ocp-actions">
-        <button class="ocp-btn" @click="handleRecord('widget')">记录小组件展示</button>
-        <button class="ocp-btn" @click="handleRecord('glow')">记录光痕展示</button>
-        <button class="ocp-btn" @click="handleClearStats">清除统计</button>
+        <button class="hf-btn" @click="handleRecord('widget')">记录小组件展示</button>
+        <button class="hf-btn" @click="handleRecord('glow')">记录光痕展示</button>
+        <button class="hf-btn" @click="handleClearStats">清除统计</button>
       </div>
 
-      <p class="ocp-subtitle">按类型分布</p>
+      <p class="hf-panel-sub ocp-subtitle">按类型分布</p>
       <div v-if="byTypeList.length" class="ocp-list">
         <div v-for="t in byTypeList" :key="t.type" class="ocp-type-row">
           <span class="ocp-type-name">{{ touchpointLabel(t.type) }}</span>
@@ -154,7 +154,7 @@
       </div>
       <p v-else class="ocp-empty">暂无统计。记录一次展示试试。</p>
 
-      <p class="ocp-subtitle">性能监控</p>
+      <p class="hf-panel-sub ocp-subtitle">性能监控</p>
       <div class="ocp-perf">
         <div class="ocp-perf-meta">
           <span>等级 {{ perfLabel(performanceMetrics.grade) }}</span>
@@ -166,9 +166,9 @@
           <p v-for="(s, i) in performanceMetrics.suggestions" :key="i" class="ocp-perf-suggestion">{{ s }}</p>
         </div>
         <div class="ocp-actions">
-          <button class="ocp-btn--small" @click="handleMonitor">监控性能</button>
-          <button class="ocp-btn--small" @click="handleDegrade">性能降级</button>
-          <button class="ocp-btn--small" @click="handleRestore">性能恢复</button>
+          <button class="hf-btn hf-btn--sm" @click="handleMonitor">监控性能</button>
+          <button class="hf-btn hf-btn--sm" @click="handleDegrade">性能降级</button>
+          <button class="hf-btn hf-btn--sm" @click="handleRestore">性能恢复</button>
         </div>
       </div>
     </template>

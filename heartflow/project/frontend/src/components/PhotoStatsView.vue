@@ -9,7 +9,7 @@
         <button
           v-for="t in dimTabs"
           :key="t.key"
-          class="pd-btn pd-mini"
+          class="hf-btn pd-mini"
           :class="{ 'is-active': dim === t.key }"
           :data-test="'pd-stats-tab-' + t.key"
           @click="dim = t.key"
@@ -59,7 +59,7 @@
           <button
             v-for="p in presets"
             :key="p.key"
-            class="pd-btn pd-mini"
+            class="hf-btn pd-mini"
             :data-test="'pd-stats-preset-' + p.key"
             @click="applyPreset(p.key)"
           >

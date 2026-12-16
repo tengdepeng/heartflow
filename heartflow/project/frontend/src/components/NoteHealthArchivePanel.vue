@@ -2,7 +2,7 @@
   <section class="nhap nhap-archive">
     <!-- 空态：书房未启 -->
     <div v-if="report.writing.totalNotes === 0" class="nhap-empty">
-      <span class="nhap-badge nhap-badge-neutral">书房未启</span>
+      <span class="hf-panel-status nhap-badge nhap-badge-neutral">书房未启</span>
       <span class="nhap-empty-icon">📖</span>
       <p class="nhap-empty-title">书房未启</p>
       <p class="nhap-empty-desc">书房还空着。写下第一篇笔记，健康档案会为每篇思绪把脉——充实、标签、回顾，逐一显影。</p>
@@ -11,8 +11,8 @@
     <!-- 填充态 -->
     <template v-else>
       <!-- 徽标 + 健康度摘要 -->
-      <div class="nhap-head">
-        <span class="nhap-badge" :class="'nhap-badge-' + summaryGrade">{{ GRADE_META[summaryGrade].label }}</span>
+      <div class="hf-panel-head nhap-head">
+        <span class="hf-panel-status nhap-badge" :class="'nhap-badge-' + summaryGrade">{{ GRADE_META[summaryGrade].label }}</span>
         <span class="nhap-head-title">笔记健康档案</span>
         <span class="nhap-head-sub">健康度 · 写作 · 标签 · 生命周期 · 质量</span>
       </div>

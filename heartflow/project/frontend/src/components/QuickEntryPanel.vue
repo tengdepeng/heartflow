@@ -1,8 +1,8 @@
 <template>
   <section class="qep-panel" aria-label="自然语言快速记账">
-    <header class="qep-head">
-      <span class="qep-title">⚡ 快速记账</span>
-      <span class="qep-sub">一段话智能解析 · 金额 / 类别 / 账户 / 日期 / 备注，回车即入账</span>
+    <header class="hf-panel-head qep-head">
+      <span class="hf-panel-title qep-title">⚡ 快速记账</span>
+      <span class="hf-panel-sub qep-sub">一段话智能解析 · 金额 / 类别 / 账户 / 日期 / 备注，回车即入账</span>
     </header>
 
     <textarea
@@ -33,7 +33,7 @@
       <div class="qep-row qep-row--issues" v-if="draft.issues.length">
         <span v-for="(issue, i) in draft.issues" :key="i" class="qep-issue">⚠ {{ issue }}</span>
       </div>
-      <button class="qep-btn qep-btn--primary" type="button" @click="commit">✓ 一键入账</button>
+      <button class="hf-btn hf-btn--primary" type="button" @click="commit">✓ 一键入账</button>
     </div>
     <p v-else-if="raw.trim()" class="qep-wait">输入包含金额后即解析…</p>
   </section>

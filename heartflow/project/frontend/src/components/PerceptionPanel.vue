@@ -1,17 +1,17 @@
 <template>
   <section class="pp" aria-label="文本速识">
-    <div class="pp-head">
-      <span class="pp-title">🔍 文本速识</span>
-      <span class="pp-sub">剪贴板历史 · 实体速识 · 快捷卡片</span>
+    <div class="hf-panel-head pp-head">
+      <span class="hf-panel-title pp-title">🔍 文本速识</span>
+      <span class="hf-panel-sub pp-sub">剪贴板历史 · 实体速识 · 快捷卡片</span>
     </div>
 
     <!-- 操作栏 -->
     <div class="pp-actions">
-      <button type="button" class="pp-btn" :class="{ on: listening }" @click="toggleListening">
+      <button type="button" class="hf-btn" :class="{ on: listening }" @click="toggleListening">
         {{ listening ? '⏸ 停止监听' : '▶ 监听剪贴板' }}
       </button>
-      <button type="button" class="pp-btn" @click="capture">📋 读取剪贴板</button>
-      <button type="button" class="pp-btn pp-btn--danger" :disabled="!clips.length" @click="clearAll">
+      <button type="button" class="hf-btn" @click="capture">📋 读取剪贴板</button>
+      <button type="button" class="hf-btn hf-btn--danger" :disabled="!clips.length" @click="clearAll">
         清空
       </button>
     </div>
@@ -20,7 +20,7 @@
     <div class="pp-block">
       <div class="pp-input-row">
         <input v-model="draft" class="pp-input" placeholder="粘贴或输入一段文本，识别其中的链接 / 邮箱 / 电话…" @keyup.enter="addManual" />
-        <button type="button" class="pp-btn" :disabled="!draft.trim()" @click="addManual">识别</button>
+        <button type="button" class="hf-btn" :disabled="!draft.trim()" @click="addManual">识别</button>
       </div>
       <p v-if="lastCaptured" class="pp-last">最近捕获：{{ lastCaptured.text.slice(0, 60) }}{{ lastCaptured.text.length > 60 ? '…' : '' }}</p>
     </div>

@@ -1,17 +1,17 @@
 <template>
   <section class="pe-panel" aria-label="预览引擎">
-    <div class="pe-panel-head">
-      <span class="pe-panel-title">🎬 预览引擎</span>
-      <span class="pe-panel-sub">撤销重做 · 装修历史 · 批量操作</span>
+    <div class="hf-panel-head pe-panel-head">
+      <span class="hf-panel-title pe-panel-title">🎬 预览引擎</span>
+      <span class="hf-panel-sub pe-panel-sub">撤销重做 · 装修历史 · 批量操作</span>
     </div>
 
     <!-- 撤销/重做 -->
     <div class="pe-block">
       <span class="pe-block-label">撤销 / 重做</span>
       <div class="pe-row">
-        <button class="pe-btn" @click="undo" :disabled="!canUndo">↩ 撤销 ({{ undoCount }})</button>
-        <button class="pe-btn" @click="redo" :disabled="!canRedo">↪ 重做 ({{ redoCount }})</button>
-        <button class="pe-btn pe-btn-danger" @click="clearUndoRedo" :disabled="!canUndo && !canRedo">清空</button>
+        <button class="hf-btn" @click="undo" :disabled="!canUndo">↩ 撤销 ({{ undoCount }})</button>
+        <button class="hf-btn" @click="redo" :disabled="!canRedo">↪ 重做 ({{ redoCount }})</button>
+        <button class="hf-btn hf-btn--danger" @click="clearUndoRedo" :disabled="!canUndo && !canRedo">清空</button>
       </div>
     </div>
 
@@ -23,12 +23,12 @@
           <option value="">选择配置</option>
           <option v-for="cfg in configs" :key="cfg.id" :value="cfg.id">{{ cfg.name }}</option>
         </select>
-        <button class="pe-btn pe-btn-primary" @click="startPreview" :disabled="!targetConfigId">开始预览</button>
+        <button class="hf-btn hf-btn--primary" @click="startPreview" :disabled="!targetConfigId">开始预览</button>
       </div>
       <div v-else class="pe-row">
         <span class="pe-previewing">预览中 · {{ previewConfigName }}</span>
-        <button class="pe-btn pe-btn-primary" @click="commitPreview">提交</button>
-        <button class="pe-btn" @click="cancelPreview">取消</button>
+        <button class="hf-btn hf-btn--primary" @click="commitPreview">提交</button>
+        <button class="hf-btn" @click="cancelPreview">取消</button>
       </div>
     </div>
 
@@ -42,7 +42,7 @@
         </li>
       </ul>
       <p v-else class="pe-empty">暂无装修历史。</p>
-      <button class="pe-btn pe-btn-danger" @click="clearHistory" :disabled="!history.length" style="margin-top:var(--hf-s-sm)">清空历史</button>
+      <button class="hf-btn hf-btn--danger" @click="clearHistory" :disabled="!history.length" style="margin-top:var(--hf-s-sm)">清空历史</button>
     </div>
 
     <!-- 批量操作 -->
@@ -54,13 +54,13 @@
           <option value="duplicate">批量复制</option>
           <option value="delete">批量删除</option>
         </select>
-        <button class="pe-btn pe-btn-primary" @click="createBatch" :disabled="!configs.length">创建</button>
+        <button class="hf-btn hf-btn--primary" @click="createBatch" :disabled="!configs.length">创建</button>
       </div>
       <ul v-if="batchOps.length" class="pe-list">
         <li v-for="op in batchOps" :key="op.id" class="pe-item">
           <span class="pe-item-desc">{{ batchTypeLabel(op.type) }} · {{ op.status }}</span>
           <span class="pe-item-meta">成功 {{ op.successCount }} / 失败 {{ op.failureCount }}</span>
-          <button class="pe-btn" @click="executeBatch(op.id)" :disabled="op.status !== 'pending' && op.status !== 'running'">执行</button>
+          <button class="hf-btn" @click="executeBatch(op.id)" :disabled="op.status !== 'pending' && op.status !== 'running'">执行</button>
         </li>
       </ul>
     </div>

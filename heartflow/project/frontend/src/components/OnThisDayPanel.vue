@@ -74,10 +74,10 @@ function rollRandom(): void {
 
 <template>
   <section class="otd-panel">
-    <header class="otd-head">
+    <header class="hf-panel-head otd-head">
       <div>
         <span class="otd-kicker">时间长廊 · 今日</span>
-        <h3 class="otd-title">历史上的今天</h3>
+        <h3 class="hf-panel-title otd-title">历史上的今天</h3>
       </div>
       <span class="otd-date">{{ now.getFullYear() }} 年 {{ month }} 月 {{ day }} 日</span>
     </header>
@@ -89,8 +89,8 @@ function rollRandom(): void {
       <select class="otd-select" :value="day" aria-label="日期" @change="day = Number(($event.target as HTMLSelectElement).value); onDayChange()">
         <option v-for="d in dayOptions" :key="d" :value="d">{{ d }} 日</option>
       </select>
-      <button class="otd-btn" type="button" @click="rollRandom">🎲 随机一桩</button>
-      <button class="otd-btn" type="button" :class="{ 'is-active': showFavs }" @click="showFavs = !showFavs">
+      <button class="hf-btn" type="button" @click="rollRandom">🎲 随机一桩</button>
+      <button class="hf-btn" type="button" :class="{ 'is-active': showFavs }" @click="showFavs = !showFavs">
         ★ 收藏 {{ favEvents.length }}
       </button>
     </div>

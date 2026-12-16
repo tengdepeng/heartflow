@@ -1,12 +1,12 @@
 <template>
   <section class="ssy" aria-label="场景同步">
     <!-- 面板头 -->
-    <div class="ssy-head">
+    <div class="hf-panel-head ssy-head">
       <div class="ssy-head-left">
-        <span class="ssy-title">🔁 场景同步</span>
-        <span class="ssy-sub">跨分支同步 · 差异识别 · 冲突协调</span>
+        <span class="hf-panel-title ssy-title">🔁 场景同步</span>
+        <span class="hf-panel-sub ssy-sub">跨分支同步 · 差异识别 · 冲突协调</span>
       </div>
-      <span class="ssy-badge">{{ stats.totalSyncs }} 次同步 · {{ stats.totalConflicts }} 冲突</span>
+      <span class="hf-panel-status ssy-badge">{{ stats.totalSyncs }} 次同步 · {{ stats.totalConflicts }} 冲突</span>
     </div>
 
     <!-- 空态 -->
@@ -24,9 +24,9 @@
         <select v-model="targetId" class="ssy-input" aria-label="目标分支">
           <option v-for="b in branches" :key="'t-' + b.id" :value="b.id">{{ b.name }}</option>
         </select>
-        <button class="ssy-btn" :disabled="!canSync" @click="preview">预览</button>
-        <button class="ssy-btn ssy-run" :disabled="!canSync" @click="push">推送</button>
-        <button class="ssy-btn ssy-pull" :disabled="!canSync" @click="pull">拉取</button>
+        <button class="hf-btn" :disabled="!canSync" @click="preview">预览</button>
+        <button class="hf-btn ssy-run" :disabled="!canSync" @click="push">推送</button>
+        <button class="hf-btn ssy-pull" :disabled="!canSync" @click="pull">拉取</button>
       </div>
 
       <!-- 差异预览 -->

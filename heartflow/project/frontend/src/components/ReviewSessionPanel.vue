@@ -1,8 +1,8 @@
 <template>
   <section class="rs-panel" aria-label="间隔复习会话">
-    <div class="rs-panel-head">
-      <span class="rs-panel-title">🔁 间隔复习会话</span>
-      <span class="rs-panel-sub">艾宾浩斯 · 会话式复习 · 统计沉淀</span>
+    <div class="hf-panel-head rs-panel-head">
+      <span class="hf-panel-title rs-panel-title">🔁 间隔复习会话</span>
+      <span class="hf-panel-sub rs-panel-sub">艾宾浩斯 · 会话式复习 · 统计沉淀</span>
     </div>
 
     <!-- 复习概览 -->
@@ -43,7 +43,7 @@
         </div>
       </div>
       <p v-else class="rs-hint">暂无到期卡片，添加词汇并复习后这里会生成。</p>
-      <button class="rs-btn rs-btn-primary" :disabled="!dueCards.length" @click="startReview">
+      <button class="hf-btn hf-btn--primary" :disabled="!dueCards.length" @click="startReview">
         开始复习（{{ Math.min(dueCards.length, 10) }} 张）
       </button>
     </div>
@@ -60,9 +60,9 @@
         <span class="rs-card-meta">熟练度 {{ currentCard.proficiency }}/5 · 距上次 {{ currentCard.daysSinceLastReview }} 天</span>
       </div>
       <div class="rs-row">
-        <button class="rs-btn rs-btn-correct" @click="answer(true)">✓ 答对</button>
-        <button class="rs-btn rs-btn-wrong" @click="answer(false)">✗ 答错</button>
-        <button class="rs-btn" @click="answer(false, true)">跳过</button>
+        <button class="hf-btn" @click="answer(true)">✓ 答对</button>
+        <button class="hf-btn" @click="answer(false)">✗ 答错</button>
+        <button class="hf-btn" @click="answer(false, true)">跳过</button>
       </div>
       <p class="rs-session-meta">答对 {{ activeSession.correctCount }} · 答错 {{ activeSession.incorrectCount }} · 跳过 {{ activeSession.skippedCount }}</p>
     </div>

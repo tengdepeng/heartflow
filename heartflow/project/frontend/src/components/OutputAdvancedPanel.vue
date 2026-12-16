@@ -1,8 +1,8 @@
 <template>
   <section class="oa-panel" aria-label="高级检索与批量导出">
-    <div class="oa-panel-head">
-      <span class="oa-panel-title">⚙️ 高级检索 · 批量 · 导出</span>
-      <span class="oa-panel-sub">多维过滤 · 预设 · 批量操作 · 导出历史</span>
+    <div class="hf-panel-head oa-panel-head">
+      <span class="hf-panel-title oa-panel-title">⚙️ 高级检索 · 批量 · 导出</span>
+      <span class="hf-panel-sub oa-panel-sub">多维过滤 · 预设 · 批量操作 · 导出历史</span>
     </div>
 
     <!-- ===== 高级检索 ===== -->
@@ -15,7 +15,7 @@
           <option value="updatedAt">按更新时间</option>
           <option value="type">按类型</option>
         </select>
-        <button class="oa-btn" @click="search.sortOrder.value = search.sortOrder.value === 'desc' ? 'asc' : 'desc'">
+        <button class="hf-btn" @click="search.sortOrder.value = search.sortOrder.value === 'desc' ? 'asc' : 'desc'">
           {{ search.sortOrder.value === 'desc' ? '↓ 倒序' : '↑ 正序' }}
         </button>
       </div>
@@ -43,10 +43,10 @@
         <input v-model.number="intMax" type="number" min="0" max="10" class="oa-input oa-num" placeholder="最大" />
       </div>
       <div class="oa-row">
-        <button class="oa-btn oa-btn-primary" @click="applySearch">应用过滤</button>
-        <button class="oa-btn" @click="resetSearch">重置</button>
+        <button class="hf-btn hf-btn--primary" @click="applySearch">应用过滤</button>
+        <button class="hf-btn" @click="resetSearch">重置</button>
         <input v-model="presetName" class="oa-input oa-grow" placeholder="预设名称…" />
-        <button class="oa-btn" :disabled="!presetName.trim()" @click="savePreset">保存预设</button>
+        <button class="hf-btn" :disabled="!presetName.trim()" @click="savePreset">保存预设</button>
       </div>
       <div v-if="search.presets.value.length" class="oa-presets">
         <span v-for="p in search.presets.value" :key="p.id" class="oa-preset" :class="{ active: activePresetId === p.id }" role="button" tabindex="0" :aria-pressed="activePresetId === p.id" :aria-label="'应用预设：' + p.name" @click="applyPreset(p.id)" @keydown.enter.prevent="applyPreset(p.id)" @keydown.space.prevent="applyPreset(p.id)">
@@ -65,14 +65,14 @@
           <input type="checkbox" :checked="allSelected" @change="toggleSelectAll" />
           <span>全选当前过滤</span>
         </label>
-        <button class="oa-btn" :disabled="!batch.selectedIds.value.size" @click="runBatch('archive')">归档</button>
-        <button class="oa-btn" :disabled="!batch.selectedIds.value.size" @click="runBatch('delete')">删除</button>
+        <button class="hf-btn" :disabled="!batch.selectedIds.value.size" @click="runBatch('archive')">归档</button>
+        <button class="hf-btn" :disabled="!batch.selectedIds.value.size" @click="runBatch('delete')">删除</button>
         <select v-model="batchStatus" class="oa-select">
           <option value="published">设为已发布</option>
           <option value="draft">设为草稿</option>
           <option value="archived">设为已归档</option>
         </select>
-        <button class="oa-btn" :disabled="!batch.selectedIds.value.size" @click="runBatch('status')">改状态</button>
+        <button class="hf-btn" :disabled="!batch.selectedIds.value.size" @click="runBatch('status')">改状态</button>
       </div>
       <div v-if="filtered.length" class="oa-select-list">
         <label v-for="r in filtered.slice(0, 50)" :key="r.id" class="oa-select-row" :class="{ on: batch.selectedIds.value.has(r.id) }">
@@ -101,14 +101,14 @@
           <option value="csv">CSV</option>
           <option value="markdown">Markdown</option>
         </select>
-        <button class="oa-btn oa-btn-primary" :disabled="!filtered.length" @click="doExport">导出当前过滤</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!filtered.length" @click="doExport">导出当前过滤</button>
       </div>
       <div v-if="exportHistory.length" class="oa-history">
         <span class="oa-block-label">导出历史 · {{ exportHistory.length }}</span>
         <div v-for="e in exportHistory.slice(0, 5)" :key="e.id" class="oa-history-row">
           <span class="oa-history-type">{{ e.format.toUpperCase() }}</span>
           <span class="oa-history-count">{{ e.recordCount }} 条 · {{ sizeLabel(e.size) }}</span>
-          <button class="oa-btn oa-btn-sm" @click="downloadExport(e)">下载</button>
+          <button class="hf-btn hf-btn--sm" @click="downloadExport(e)">下载</button>
         </div>
       </div>
     </div>

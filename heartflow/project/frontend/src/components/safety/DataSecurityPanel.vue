@@ -1,9 +1,9 @@
 <template>
   <div data-enter class="safety-panel data-security-panel">
-    <div class="panel-header">
+    <div class="hf-panel-head panel-header">
       <span class="panel-icon">&#x1F512;</span>
       <div>
-        <h4 class="panel-title">数据安全</h4>
+        <h4 class="hf-panel-title panel-title">数据安全</h4>
         <p class="panel-desc">本地存储加密和备份状态管理</p>
       </div>
     </div>
@@ -23,8 +23,8 @@
       </p>
 
       <div v-if="encryptionOn" class="panel-actions inline">
-        <button class="panel-btn" @click="openChange">修改口令</button>
-        <button class="panel-btn danger" @click="disableConfirmOpen = true">关闭加密</button>
+        <button class="hf-btn" @click="openChange">修改口令</button>
+        <button class="hf-btn danger" @click="disableConfirmOpen = true">关闭加密</button>
       </div>
 
       <!-- 方案 B：SQLite 单键信封主存储（实验性，默认关闭，需重启生效） -->
@@ -108,8 +108,8 @@
 
       <!-- 操作按钮 -->
       <div class="panel-actions">
-        <button class="panel-btn primary" @click="handleBackup">&#x1F4BE; 手动备份</button>
-        <button class="panel-btn danger" @click="handleClear">&#x1F5D1; 清除数据</button>
+        <button class="hf-btn primary" @click="handleBackup">&#x1F4BE; 手动备份</button>
+        <button class="hf-btn danger" @click="handleClear">&#x1F5D1; 清除数据</button>
       </div>
     </div>
 
@@ -126,8 +126,8 @@
         <input type="text" v-model="setHint" class="modal-input" placeholder="口令提示（可选）" />
         <p v-if="setError" class="modal-err">{{ setError }}</p>
         <div class="modal-actions">
-          <button class="panel-btn" @click="setModalOpen = false">取消</button>
-          <button class="panel-btn primary" :disabled="busy" @click="confirmEnable">启用加密</button>
+          <button class="hf-btn" @click="setModalOpen = false">取消</button>
+          <button class="hf-btn primary" :disabled="busy" @click="confirmEnable">启用加密</button>
         </div>
       </div>
     </div>
@@ -141,8 +141,8 @@
         <input type="password" v-model="changeConfirm" class="modal-input" placeholder="确认新口令" />
         <p v-if="changeError" class="modal-err">{{ changeError }}</p>
         <div class="modal-actions">
-          <button class="panel-btn" @click="changeModalOpen = false">取消</button>
-          <button class="panel-btn primary" :disabled="busy" @click="confirmChange">修改口令</button>
+          <button class="hf-btn" @click="changeModalOpen = false">取消</button>
+          <button class="hf-btn primary" :disabled="busy" @click="confirmChange">修改口令</button>
         </div>
       </div>
     </div>
@@ -153,8 +153,8 @@
         <h4 class="modal-title">关闭本地存储加密</h4>
         <p class="modal-warn">关闭后主存储将以明文 JSON 落盘，任何能访问本机文件者均可读取。确定继续？</p>
         <div class="modal-actions">
-          <button class="panel-btn" @click="disableConfirmOpen = false">取消</button>
-          <button class="panel-btn danger" :disabled="busy" @click="confirmDisable">关闭加密</button>
+          <button class="hf-btn" @click="disableConfirmOpen = false">取消</button>
+          <button class="hf-btn danger" :disabled="busy" @click="confirmDisable">关闭加密</button>
         </div>
       </div>
     </div>

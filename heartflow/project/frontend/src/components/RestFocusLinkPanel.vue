@@ -1,12 +1,12 @@
 <template>
   <section class="rfl-panel" aria-label="专注联动">
     <!-- 面板头 -->
-    <div class="rfl-head">
+    <div class="hf-panel-head rfl-head">
       <div class="rfl-head-left">
-        <span class="rfl-title">🔗 专注联动</span>
-        <span class="rfl-sub">{{ links.length }} 条关联 · {{ pendingRest.length }} 条待休息</span>
+        <span class="hf-panel-title rfl-title">🔗 专注联动</span>
+        <span class="hf-panel-sub rfl-sub">{{ links.length }} 条关联 · {{ pendingRest.length }} 条待休息</span>
       </div>
-      <span class="rfl-badge" :class="{ 'rfl-badge-low': restRate < 50 }">
+      <span class="hf-panel-status rfl-badge" :class="{ 'rfl-badge-low': restRate < 50 }">
         执行率 {{ restRate }}%
       </span>
     </div>
@@ -20,7 +20,7 @@
           <span class="rfl-field-label">专注分钟</span>
           <input v-model.number="simFocus" type="number" min="1" class="rfl-input" />
         </label>
-        <button class="rfl-btn" @click="previewSuggestion">预览建议</button>
+        <button class="hf-btn" @click="previewSuggestion">预览建议</button>
       </div>
       <div v-if="suggestion" class="rfl-suggestion">
         <span class="rfl-sug-icon">{{ activityMeta(suggestion.activity).icon }}</span>
@@ -41,7 +41,7 @@
           <span class="rfl-field-label">专注分钟</span>
           <input v-model.number="createFocus" type="number" min="1" class="rfl-input" />
         </label>
-        <button class="rfl-btn rfl-btn--primary" :disabled="!canCreate" @click="handleCreate">
+        <button class="hf-btn hf-btn--primary" :disabled="!canCreate" @click="handleCreate">
           创建关联
         </button>
       </div>
@@ -61,7 +61,7 @@
             <span class="rfl-meta-item">{{ activityMeta(l.suggestedActivity).icon }} {{ activityMeta(l.suggestedActivity).label }}</span>
             <span class="rfl-meta-item">建议休息 {{ l.suggestedRestDuration }} 分钟</span>
           </div>
-          <button class="rfl-btn rfl-btn--small" @click="markTaken(l.focusSessionId)">
+          <button class="hf-btn hf-btn--sm" @click="markTaken(l.focusSessionId)">
             标记已休息
           </button>
         </div>

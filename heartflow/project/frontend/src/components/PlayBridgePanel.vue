@@ -1,8 +1,8 @@
 <template>
   <section class="pbp" data-test="play-bridge-panel" aria-label="逸趣桥·此刻">
-    <header class="pbp-head">
-      <span class="pbp-title">🎮 逸趣桥 · 此刻</span>
-      <span class="pbp-badge" data-test="pbp-count-badge">{{ overview.playSummary.totalItems }} 件收藏</span>
+    <header class="hf-panel-head pbp-head">
+      <span class="hf-panel-title pbp-title">🎮 逸趣桥 · 此刻</span>
+      <span class="hf-panel-status pbp-badge" data-test="pbp-count-badge">{{ overview.playSummary.totalItems }} 件收藏</span>
     </header>
 
     <!-- 游玩摘要 -->

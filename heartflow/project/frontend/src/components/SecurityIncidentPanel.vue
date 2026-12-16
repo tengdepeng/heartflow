@@ -1,10 +1,10 @@
 <template>
   <section class="sip-panel" aria-label="安全事件响应">
-    <div class="sip-head">
-      <span class="sip-title">🛡️ 安全事件响应</span>
-      <span class="sip-sub">态势总览 · 事件处置 · 威胁检测 · 规则管理</span>
+    <div class="hf-panel-head sip-head">
+      <span class="hf-panel-title sip-title">🛡️ 安全事件响应</span>
+      <span class="hf-panel-sub sip-sub">态势总览 · 事件处置 · 威胁检测 · 规则管理</span>
     </div>
-    <div class="sip-badge">
+    <div class="hf-panel-status sip-badge">
       <span>{{ incidents.length }} 事件</span>
       <span>{{ unresolvedCount }} 待处置</span>
       <span>{{ rules.length }} 规则</span>
@@ -26,7 +26,7 @@
     <!-- 态势 Tab -->
     <div v-if="activeTab === 'dashboard'" class="sip-body">
       <div class="sip-actions">
-        <button class="sip-btn" @click="refreshDashboard">刷新态势</button>
+        <button class="hf-btn" @click="refreshDashboard">刷新态势</button>
       </div>
       <div v-if="dashboard" class="sip-dashboard">
         <div class="sip-score">
@@ -62,8 +62,8 @@
     <!-- 事件 Tab -->
     <div v-if="activeTab === 'incidents'" class="sip-body">
       <div class="sip-actions">
-        <button class="sip-btn" @click="showCreate = !showCreate">登记事件</button>
-        <button class="sip-btn" @click="clearResolved">清除已解决</button>
+        <button class="hf-btn" @click="showCreate = !showCreate">登记事件</button>
+        <button class="hf-btn" @click="clearResolved">清除已解决</button>
       </div>
       <form v-if="showCreate" class="sip-form" @submit.prevent="createIncident">
         <select v-model="form.type" class="sip-input">
@@ -74,7 +74,7 @@
         </select>
         <input v-model="form.description" class="sip-input" placeholder="事件描述" />
         <input v-model="form.source" class="sip-input" placeholder="来源" />
-        <button type="submit" class="sip-btn sip-btn-primary">创建</button>
+        <button type="submit" class="hf-btn hf-btn--primary">创建</button>
       </form>
       <div class="sip-filter">
         <select v-model="filterLevel" class="sip-input">
@@ -91,7 +91,7 @@
           <span class="sip-item-desc">{{ inc.description }}</span>
           <span class="sip-item-src">{{ inc.source }}</span>
           <span class="sip-item-time">{{ fmtTime(inc.timestamp) }}</span>
-          <button v-if="!inc.resolved" class="sip-btn sip-btn-small" @click="resolve(inc.id)">解决</button>
+          <button v-if="!inc.resolved" class="hf-btn hf-btn--sm" @click="resolve(inc.id)">解决</button>
           <span v-else class="sip-item-res">{{ inc.resolution }}</span>
         </li>
       </ul>
@@ -100,7 +100,7 @@
     <!-- 检测 Tab -->
     <div v-if="activeTab === 'detect'" class="sip-body">
       <div class="sip-actions">
-        <button class="sip-btn" @click="runDetect">运行威胁检测</button>
+        <button class="hf-btn" @click="runDetect">运行威胁检测</button>
       </div>
       <div class="sip-detect-grid">
         <label class="sip-field">失败登录次数 <input v-model.number="ctx.failedLoginAttempts" type="number" class="sip-input" /></label>
@@ -122,7 +122,7 @@
         </ul>
         <button
           v-if="lastDetection.triggered.length"
-          class="sip-btn sip-btn-primary"
+          class="hf-btn hf-btn--primary"
           @click="registerDetected"
         >
           将命中登记为事件
@@ -133,7 +133,7 @@
     <!-- 规则 Tab -->
     <div v-if="activeTab === 'rules'" class="sip-body">
       <div class="sip-actions">
-        <button class="sip-btn" @click="resetRules">重置默认</button>
+        <button class="hf-btn" @click="resetRules">重置默认</button>
       </div>
       <ul class="sip-list">
         <li v-for="r in rules" :key="r.id" class="sip-item">

@@ -2,9 +2,9 @@
   <section class="syo-archive" aria-label="年度俯瞰">
     <!-- 空态（无仪式） -->
     <template v-if="!hasData">
-      <div class="syo-head">
-        <span class="syo-title">🗓️ 年度俯瞰</span>
-        <span class="syo-badge syo-badge-neutral">岁时未启</span>
+      <div class="hf-panel-head syo-head">
+        <span class="hf-panel-title syo-title">🗓️ 年度俯瞰</span>
+        <span class="hf-panel-status syo-badge syo-badge-neutral">岁时未启</span>
       </div>
       <p class="syo-empty">
         岁时阁还没有仪式。记下第一件想反复做的小仪式，它会落进年度俯瞰的某一格——四季轮转，仪式是锚点。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="syo-head">
-        <span class="syo-title">🗓️ 年度俯瞰</span>
-        <span class="syo-badge syo-badge-gold">{{ selectedYear }} 年</span>
+      <div class="hf-panel-head syo-head">
+        <span class="hf-panel-title syo-title">🗓️ 年度俯瞰</span>
+        <span class="hf-panel-status syo-badge syo-badge-gold">{{ selectedYear }} 年</span>
       </div>
 
       <!-- 年度切换 -->

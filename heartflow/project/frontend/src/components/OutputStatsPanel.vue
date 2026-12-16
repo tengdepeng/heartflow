@@ -1,8 +1,8 @@
 <template>
   <section class="ost-panel" aria-label="输出统计">
-    <div class="ost-panel-head">
-      <span class="ost-panel-title">📊 输出统计</span>
-      <span class="ost-panel-sub">类型 · 房间 · 时段 · 趋势</span>
+    <div class="hf-panel-head ost-panel-head">
+      <span class="hf-panel-title ost-panel-title">📊 输出统计</span>
+      <span class="hf-panel-sub ost-panel-sub">类型 · 房间 · 时段 · 趋势</span>
     </div>
 
     <!-- 概览 -->

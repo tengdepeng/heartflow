@@ -1,8 +1,8 @@
 <template>
   <section class="rin" aria-label="待读箱">
-    <div class="rin-head">
-      <span class="rin-title">📥 待读箱</span>
-      <span class="rin-sub">收入想读的内容（本地全文本快照），随时打开阅读或转正书架</span>
+    <div class="hf-panel-head rin-head">
+      <span class="hf-panel-title rin-title">📥 待读箱</span>
+      <span class="hf-panel-sub rin-sub">收入想读的内容（本地全文本快照），随时打开阅读或转正书架</span>
     </div>
 
     <!-- 录入 -->
@@ -20,8 +20,8 @@
         <input v-model="form.tags" class="rin-input rin-input--sm" placeholder="标签,逗号分隔" aria-label="标签" />
       </div>
       <div class="rin-actions">
-        <button type="submit" class="rin-btn" :disabled="!form.content.trim()">收入待读箱</button>
-        <button type="button" class="rin-btn rin-import" :title="`支持 ${BOOK_ACCEPT.split(',').join(' / ')}`" @click="importInput?.click()">导入文件</button>
+        <button type="submit" class="hf-btn" :disabled="!form.content.trim()">收入待读箱</button>
+        <button type="button" class="hf-btn rin-import" :title="`支持 ${BOOK_ACCEPT.split(',').join(' / ')}`" @click="importInput?.click()">导入文件</button>
         <input ref="importInput" type="file" :accept="BOOK_ACCEPT" hidden @change="onImport" />
       </div>
     </form>
@@ -30,7 +30,7 @@
     <div v-if="inbox.length === 0" class="rin-empty" data-test="inbox-empty">
       <p class="rin-empty-title">先把想读的内容收进来</p>
       <p class="rin-empty-hint">粘贴文字或导入文件，随时打开阅读、转正书架。</p>
-      <button type="button" class="rin-btn" data-test="inbox-empty-import" @click="importInput?.click()">导入文件</button>
+      <button type="button" class="hf-btn" data-test="inbox-empty-import" @click="importInput?.click()">导入文件</button>
     </div>
     <div v-else class="rin-list">
       <div
@@ -43,7 +43,7 @@
           <div class="rin-item-title">{{ it.title }}</div>
           <div class="rin-item-snippet">{{ snippet(it) }}</div>
           <div class="rin-item-meta">
-            <span class="rin-badge" :class="it.status">{{ it.status === 'read' ? '已读' : '待读' }}</span>
+            <span class="hf-panel-status rin-badge" :class="it.status">{{ it.status === 'read' ? '已读' : '待读' }}</span>
             <span class="rin-time">{{ formatTime(it.createdAt) }}</span>
             <span v-if="it.source" class="rin-src">· {{ it.source }}</span>
             <span v-if="it.tags.length" class="rin-tags">{{ it.tags.map(t => '#' + t).join(' ') }}</span>

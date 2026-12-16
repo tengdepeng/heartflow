@@ -1,10 +1,10 @@
 <template>
   <section class="pwap" aria-label="平行世界档案">
     <!-- 面板头 -->
-    <div class="pwap-head">
+    <div class="hf-panel-head pwap-head">
       <div class="pwap-head-left">
-        <span class="pwap-title">📜 平行世界档案</span>
-        <span class="pwap-sub">概览 · 分布 · 节奏 · 健康 · 温和回看</span>
+        <span class="hf-panel-title pwap-title">📜 平行世界档案</span>
+        <span class="hf-panel-sub pwap-sub">概览 · 分布 · 节奏 · 健康 · 温和回看</span>
       </div>
       <div class="pwap-health" :class="'grade-' + health.label">
         <span class="pwap-health-num">{{ health.score }}</span>

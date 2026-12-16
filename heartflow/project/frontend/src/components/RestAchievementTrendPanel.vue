@@ -1,12 +1,12 @@
 <template>
   <section class="ratp-panel" aria-label="休憩成就与趋势档案">
     <!-- 面板头 -->
-    <div class="ratp-head">
+    <div class="hf-panel-head ratp-head">
       <div class="ratp-head-left">
-        <span class="ratp-title">🏅 休憩成就与趋势</span>
-        <span class="ratp-sub">{{ streakDays }} 连续天数 · 已解锁 {{ unlockedCount }}/{{ totalCount }}</span>
+        <span class="hf-panel-title ratp-title">🏅 休憩成就与趋势</span>
+        <span class="hf-panel-sub ratp-sub">{{ streakDays }} 连续天数 · 已解锁 {{ unlockedCount }}/{{ totalCount }}</span>
       </div>
-      <span class="ratp-badge" :class="{ 'ratp-badge-neutral': unlockedCount === 0 }">
+      <span class="hf-panel-status ratp-badge" :class="{ 'ratp-badge-neutral': unlockedCount === 0 }">
         {{ unlockedCount === totalCount ? '大满贯' : unlockedCount > 0 ? '渐入佳境' : '尚未启程' }}
       </span>
     </div>

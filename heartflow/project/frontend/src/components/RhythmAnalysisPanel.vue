@@ -1,9 +1,9 @@
 <template>
   <section class="rap">
-    <div class="rap-head">
+    <div class="hf-panel-head rap-head">
       <div class="rap-title-wrap">
-        <span class="rap-title">🎵 运动节奏</span>
-        <span class="rap-sub">频率 · 多样性 · 强度 · 最佳时刻</span>
+        <span class="hf-panel-title rap-title">🎵 运动节奏</span>
+        <span class="hf-panel-sub rap-sub">频率 · 多样性 · 强度 · 最佳时刻</span>
       </div>
       <span class="rap-tag">{{ analysis.frequencyScore }} 分</span>
     </div>

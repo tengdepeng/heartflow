@@ -1,8 +1,8 @@
 <template>
   <div class="re-overlay" @click.self="$emit('close')">
     <div class="re-card" role="dialog" aria-modal="true" aria-label="关系编辑">
-      <h3 class="re-title">关系编辑</h3>
-      <p class="re-subtitle">为「{{ nodeTitle }}」建立与其他节点的联系</p>
+      <h3 class="hf-panel-title re-title">关系编辑</h3>
+      <p class="hf-panel-sub re-subtitle">为「{{ nodeTitle }}」建立与其他节点的联系</p>
 
       <!-- 已有关系列表 -->
       <div class="re-section">
@@ -44,7 +44,7 @@
       </div>
 
       <div class="re-actions">
-        <button class="re-btn-close" @click="$emit('close')">完成</button>
+        <button class="hf-btn" @click="$emit('close')">完成</button>
       </div>
     </div>
   </div>

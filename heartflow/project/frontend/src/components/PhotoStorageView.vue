@@ -9,7 +9,7 @@
         <span class="pd-storage-backend" data-test="pd-storage-backend">
           {{ detail.backend === 'localStorage' ? '浏览器存储' : '本地文件' }}
         </span>
-        <button class="pd-btn pd-mini" data-test="pd-storage-refresh" @click="emit('refresh')">↻ 刷新</button>
+        <button class="hf-btn pd-mini" data-test="pd-storage-refresh" @click="emit('refresh')">↻ 刷新</button>
       </div>
     </div>
 
@@ -67,7 +67,7 @@
           data-test="pd-storage-budget-input"
         />
       </label>
-      <button class="pd-btn pd-mini" data-test="pd-storage-budget-save" @click="saveBudget">保存</button>
+      <button class="hf-btn pd-mini" data-test="pd-storage-budget-save" @click="saveBudget">保存</button>
       <span v-if="budgetSaved" class="pd-storage-budget-ok" data-test="pd-storage-budget-ok">已保存</span>
     </div>
 
@@ -77,9 +77,9 @@
         超出预算后将无法继续添加照片。先导出备份，再清理回收站释放空间。
       </p>
       <div class="pd-storage-guide-actions">
-        <button class="pd-btn pd-btn-primary" data-test="pd-storage-backup" @click="emit('backup')">⬇ 导出 zip 备份</button>
+        <button class="hf-btn hf-btn--primary" data-test="pd-storage-backup" @click="emit('backup')">⬇ 导出 zip 备份</button>
         <button
-          class="pd-btn"
+          class="hf-btn"
           data-test="pd-storage-empty-trash"
           :disabled="trashCount === 0"
           @click="emit('empty-trash')"

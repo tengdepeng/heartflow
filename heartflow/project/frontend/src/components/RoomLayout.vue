@@ -22,20 +22,20 @@
           <router-link
             v-if="nav.previousOnMainPath.value"
             :to="`/${nav.previousOnMainPath.value.id}`"
-            class="adj-btn adj-btn--prev"
+            class="hf-btn"
             :title="`回到 ${nav.previousOnMainPath.value.name}`"
           >‹ {{ nav.previousOnMainPath.value.name }}</router-link>
           <router-link
             v-for="room in nav.adjacentRooms.value"
             :key="room.id"
             :to="`/${room.id}`"
-            class="adj-btn adj-btn--adj"
+            class="hf-btn"
             :title="room.description"
           >{{ room.icon }}</router-link>
           <router-link
             v-if="nav.nextOnMainPath.value"
             :to="`/${nav.nextOnMainPath.value.id}`"
-            class="adj-btn adj-btn--next"
+            class="hf-btn"
             :title="`前往 ${nav.nextOnMainPath.value.name}`"
           >{{ nav.nextOnMainPath.value.name }} ›</router-link>
           <!-- 模板推荐邻接房：room-template.adjacentHints，去重后追加 -->
@@ -43,11 +43,11 @@
             v-for="room in effAdjacentHints"
             :key="'hint-' + room.id"
             :to="`/${room.id}`"
-            class="adj-btn adj-btn--hint"
+            class="hf-btn"
             :title="`模板推荐：前往 ${room.name}`"
           >{{ room.icon }}</router-link>
           <button
-            class="adj-btn adj-btn--focus"
+            class="hf-btn"
             title="进入专注模式"
             aria-label="进入专注模式"
             @click="toggleFocus"
@@ -207,8 +207,8 @@
         v-if="showEmptyState"
         class="empty-state-card"
       >
-        <div class="es-head">
-          <div class="es-title">🌟 欢迎来到 {{ getRoomTemplate(nav.currentRoomId.value)?.displayName ?? '这个房间' }}</div>
+        <div class="hf-panel-head es-head">
+          <div class="hf-panel-title es-title">🌟 欢迎来到 {{ getRoomTemplate(nav.currentRoomId.value)?.displayName ?? '这个房间' }}</div>
           <button
             type="button"
             class="es-close"

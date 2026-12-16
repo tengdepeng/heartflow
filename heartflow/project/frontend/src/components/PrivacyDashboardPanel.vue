@@ -2,9 +2,9 @@
   <section class="pdp-panel" aria-label="隐私仪表盘">
     <!-- 空态（理论兜底：无暴露面也无权限条目） -->
     <template v-if="!hasData">
-      <div class="pdp-head">
-        <span class="pdp-title">🔐 隐私仪表盘</span>
-        <span class="pdp-badge pdp-badge-neutral">数据未显影</span>
+      <div class="hf-panel-head pdp-head">
+        <span class="hf-panel-title pdp-title">🔐 隐私仪表盘</span>
+        <span class="hf-panel-status pdp-badge pdp-badge-neutral">数据未显影</span>
       </div>
       <p class="pdp-empty">
         还没有可审计的隐私数据。随着情绪、日记、健康等记录沉淀，数据暴露面、权限审计与隐私评分便会在此显影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="pdp-head">
-        <span class="pdp-title">🔐 隐私仪表盘</span>
-        <span class="pdp-badge" :class="badge.cls">{{ badge.text }}</span>
+      <div class="hf-panel-head pdp-head">
+        <span class="hf-panel-title pdp-title">🔐 隐私仪表盘</span>
+        <span class="hf-panel-status pdp-badge" :class="badge.cls">{{ badge.text }}</span>
       </div>
 
       <!-- 隐私评分 -->
@@ -133,8 +133,8 @@
           <span class="pdp-lock-status" :class="{ 'pdp-lock-status--on': lockState.locked }">
             {{ lockState.locked ? '已锁定' : '未锁定' }}
           </span>
-          <button v-if="!lockState.locked" class="pdp-btn" @click="doLock">立即锁定</button>
-          <button v-else class="pdp-btn pdp-btn--ghost" @click="doUnlock">解锁</button>
+          <button v-if="!lockState.locked" class="hf-btn" @click="doLock">立即锁定</button>
+          <button v-else class="hf-btn hf-btn--ghost" @click="doUnlock">解锁</button>
         </div>
       </div>
 

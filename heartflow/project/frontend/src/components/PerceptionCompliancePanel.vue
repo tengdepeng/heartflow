@@ -1,8 +1,8 @@
 <template>
   <section class="pcm-panel" aria-label="感知采集合规">
-    <header class="pcm-head">
-      <span class="pcm-title">👁 感知采集合规</span>
-      <span class="pcm-badge" :class="badgeCls">{{ badge.text }}</span>
+    <header class="hf-panel-head pcm-head">
+      <span class="hf-panel-title pcm-title">👁 感知采集合规</span>
+      <span class="hf-panel-status pcm-badge" :class="badgeCls">{{ badge.text }}</span>
     </header>
 
     <!-- 宪法约束 -->
@@ -60,7 +60,7 @@
 
     <!-- 操作区 -->
     <div class="pcm-actions">
-      <button class="pcm-btn" type="button" @click="doReset">恢复默认（全部关闭）</button>
+      <button class="hf-btn" type="button" @click="doReset">恢复默认（全部关闭）</button>
     </div>
   </section>
 </template>

@@ -1,8 +1,8 @@
 <template>
   <section class="sm-panel" aria-label="自体星盘">
-    <div class="sm-panel-head">
-      <span class="sm-panel-title">🌌 自体星盘</span>
-      <span class="sm-panel-sub">覆盖 {{ astrolabe.coverage }}%</span>
+    <div class="hf-panel-head sm-panel-head">
+      <span class="hf-panel-title sm-panel-title">🌌 自体星盘</span>
+      <span class="hf-panel-sub sm-panel-sub">覆盖 {{ astrolabe.coverage }}%</span>
     </div>
 
     <div class="sm-astro-wrap">

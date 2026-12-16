@@ -1,8 +1,8 @@
 <template>
   <section class="rdp-panel" aria-label="阅读总览">
-    <div class="rdp-head">
-      <span class="rdp-title">📊 阅读总览</span>
-      <span class="rdp-sub">藏书 · 进度 · 成就 · 洞察</span>
+    <div class="hf-panel-head rdp-head">
+      <span class="hf-panel-title rdp-title">📊 阅读总览</span>
+      <span class="hf-panel-sub rdp-sub">藏书 · 进度 · 成就 · 洞察</span>
     </div>
 
     <!-- 藏书概览 -->

@@ -1,10 +1,10 @@
 <template>
   <section class="pmp-panel" aria-label="人格建模">
-    <div class="pmp-head">
-      <span class="pmp-title">🧬 人格建模</span>
-      <span class="pmp-sub">概览 · 风格 · 价值观 · 成长阶段 · 轨迹 · 报告 · 预测 · 用词 · 演化 · 洞察 · 留声</span>
+    <div class="hf-panel-head pmp-head">
+      <span class="hf-panel-title pmp-title">🧬 人格建模</span>
+      <span class="hf-panel-sub pmp-sub">概览 · 风格 · 价值观 · 成长阶段 · 轨迹 · 报告 · 预测 · 用词 · 演化 · 洞察 · 留声</span>
     </div>
-    <div class="pmp-badge">
+    <div class="hf-panel-status pmp-badge">
       <span>{{ styleProfiles.length }} 画像</span>
       <span>{{ reports.length }} 报告</span>
       <span>{{ predictions.length }} 预测</span>
@@ -54,7 +54,7 @@
       <!-- 风格 Tab（P4：以实时 portrait.styleRows 为准，附高低标签；快照独有信息作补充块） -->
       <div v-if="activeTab === 'style'" class="pmp-body">
         <div class="pmp-actions">
-          <button class="pmp-btn" @click="runAnalyzeStyle">分析风格</button>
+          <button class="hf-btn" @click="runAnalyzeStyle">分析风格</button>
           <span v-if="styleHint" class="pmp-hint">{{ styleHint }}</span>
           <span class="pmp-hint">实时随对话更新 · 按钮可固化快照</span>
         </div>
@@ -85,7 +85,7 @@
       <!-- 价值观 Tab（P4：以实时 portrait.valueRows 为准，附描述与原话佐证；快照独有信息作补充块） -->
       <div v-if="activeTab === 'values'" class="pmp-body">
         <div class="pmp-actions">
-          <button class="pmp-btn" @click="runAnalyzeValues">分析价值观</button>
+          <button class="hf-btn" @click="runAnalyzeValues">分析价值观</button>
           <span v-if="valuesHint" class="pmp-hint">{{ valuesHint }}</span>
           <span class="pmp-hint">实时随对话更新 · 按钮可固化快照</span>
         </div>
@@ -133,7 +133,7 @@
       <!-- 轨迹 Tab（P3：以实时 portrait.trajectory 为准；P4：前置成长阶段卡） -->
       <div v-if="activeTab === 'trajectory'" class="pmp-body">
         <div class="pmp-actions">
-          <button class="pmp-btn" @click="runBuildTrajectory">构建成长轨迹</button>
+          <button class="hf-btn" @click="runBuildTrajectory">构建成长轨迹</button>
           <span class="pmp-hint">实时随对话更新 · 按钮可固化快照</span>
         </div>
         <div v-if="growth" class="pmp-block">
@@ -178,7 +178,7 @@
       <!-- 报告 Tab（P3：以实时 portrait.report 为准） -->
       <div v-if="activeTab === 'report'" class="pmp-body">
         <div class="pmp-actions">
-          <button class="pmp-btn" @click="runGenerateReport">生成自我认知报告</button>
+          <button class="hf-btn" @click="runGenerateReport">生成自我认知报告</button>
           <span class="pmp-hint">实时随对话更新 · 按钮可固化快照</span>
         </div>
         <template v-if="latestReport">
@@ -213,7 +213,7 @@
             <option value="6_months">6 个月</option>
             <option value="1_year">1 年</option>
           </select>
-          <button class="pmp-btn" @click="runPredict">生成演化预测</button>
+          <button class="hf-btn" @click="runPredict">生成演化预测</button>
         </div>
         <template v-if="latestPrediction">
           <div class="pmp-meta">

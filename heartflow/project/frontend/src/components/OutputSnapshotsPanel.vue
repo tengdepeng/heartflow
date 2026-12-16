@@ -1,8 +1,8 @@
 <template>
   <section class="os-panel" aria-label="版本快照">
-    <div class="os-panel-head">
-      <span class="os-panel-title">📸 版本快照</span>
-      <span class="os-panel-sub">本地备份 · 一键恢复</span>
+    <div class="hf-panel-head os-panel-head">
+      <span class="hf-panel-title os-panel-title">📸 版本快照</span>
+      <span class="hf-panel-sub os-panel-sub">本地备份 · 一键恢复</span>
     </div>
     <!-- 概览 -->
     <div class="os-block">
@@ -27,7 +27,7 @@
       <span class="os-block-label">创建快照</span>
       <div class="os-row">
         <input v-model="label" class="os-input" placeholder="快照标签（可选）" @keyup.enter="doCreate" />
-        <button class="os-btn os-btn-primary" :disabled="records.length === 0" @click="doCreate">备份当前</button>
+        <button class="hf-btn hf-btn--primary" :disabled="records.length === 0" @click="doCreate">备份当前</button>
       </div>
       <p v-if="records.length === 0" class="os-hint">当前没有输出记录，暂无可备份内容。</p>
     </div>
@@ -42,10 +42,10 @@
         </div>
         <span class="os-snap-time">{{ formatTime(s.createdAt) }}</span>
         <div class="os-snap-actions">
-          <button class="os-btn os-btn-sm" @click="restoreSnapshot(s.id)">恢复</button>
+          <button class="hf-btn hf-btn--sm" @click="restoreSnapshot(s.id)">恢复</button>
         </div>
       </div>
-      <button class="os-btn os-btn-danger" @click="clearAll">清空全部快照</button>
+      <button class="hf-btn hf-btn--danger" @click="clearAll">清空全部快照</button>
     </div>
   </section>
 </template>

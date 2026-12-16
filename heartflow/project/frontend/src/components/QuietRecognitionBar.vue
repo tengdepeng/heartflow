@@ -1,7 +1,7 @@
 <template>
   <section class="qrb" data-test="quiet-recognition-bar" aria-label="今日被看见">
-    <header class="qrb-head">
-      <span class="qrb-title">今日被看见</span>
+    <header class="hf-panel-head qrb-head">
+      <span class="hf-panel-title qrb-title">今日被看见</span>
       <span v-if="data.todayCount" class="qrb-today" data-test="qrb-today">今天 +{{ data.todayCount }}</span>
       <span class="qrb-stance">{{ data.stance }}</span>
     </header>

@@ -1,8 +1,8 @@
 <template>
   <section class="snw snw-panel">
-    <header class="snw-head">
-      <h3 class="snw-title">🕯️ 伤痕叙事工坊</h3>
-      <p class="snw-sub">故事书写 · 匿名共鸣 · 伤痕地图 · 锻造仪式</p>
+    <header class="hf-panel-head snw-head">
+      <h3 class="hf-panel-title snw-title">🕯️ 伤痕叙事工坊</h3>
+      <p class="hf-panel-sub snw-sub">故事书写 · 匿名共鸣 · 伤痕地图 · 锻造仪式</p>
     </header>
 
     <nav class="snw-tabs" role="tablist">
@@ -27,12 +27,12 @@
       <div class="snw-row">
         <input v-model="newStory.title" placeholder="故事标题" class="snw-input" />
         <input v-model="newStory.summary" placeholder="摘要" class="snw-input" />
-        <button class="snw-btn snw-btn--primary" @click="onCreateStory">书写新故事</button>
+        <button class="hf-btn hf-btn--primary" @click="onCreateStory">书写新故事</button>
       </div>
       <ul class="snw-list">
         <li v-for="s in stories" :key="s.id" class="snw-item">
           <div class="snw-item-main">
-            <span class="snw-badge" :class="s.completed ? 'snw-badge--done' : ''">{{ s.completed ? '已完成' : '书写中' }}</span>
+            <span class="hf-panel-status snw-badge" :class="s.completed ? 'snw-badge--done' : ''">{{ s.completed ? '已完成' : '书写中' }}</span>
             <span class="snw-item-name">{{ s.title }}</span>
             <span class="snw-muted">{{ s.chapters.length }} 章 · 读 {{ s.readCount }}</span>
           </div>
@@ -51,12 +51,12 @@
       <div class="snw-row">
         <input v-model="newShare.title" placeholder="分享标题" class="snw-input" />
         <input v-model="newShare.excerpt" placeholder="摘要" class="snw-input" />
-        <button class="snw-btn snw-btn--primary" @click="onCreateShare">匿名分享</button>
+        <button class="hf-btn hf-btn--primary" @click="onCreateShare">匿名分享</button>
       </div>
       <ul class="snw-list">
         <li v-for="sh in recentShares" :key="sh.id" class="snw-item">
           <div class="snw-item-main">
-            <span class="snw-badge">{{ sh.isAnonymous ? '匿名' : sh.anonymousName }}</span>
+            <span class="hf-panel-status snw-badge">{{ sh.isAnonymous ? '匿名' : sh.anonymousName }}</span>
             <span class="snw-item-name">{{ sh.title }}</span>
             <span class="snw-muted">💗 {{ sh.resonanceCount }}</span>
           </div>
@@ -73,7 +73,7 @@
         <div class="snw-stat"><span class="snw-stat-n">{{ scarMap?.mostSeverePart ?? '—' }}</span><span class="snw-stat-l">最严重部位</span></div>
       </div>
       <div class="snw-row snw-row--end">
-        <button class="snw-btn snw-btn--primary" :disabled="!marks.length" @click="onGenerateMap">生成伤痕地图</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!marks.length" @click="onGenerateMap">生成伤痕地图</button>
       </div>
       <ul class="snw-list">
         <li v-for="hd in scarMap?.heatData ?? []" :key="hd.bodyPart" class="snw-item">
@@ -101,12 +101,12 @@
           <option value="closure">告别</option>
         </select>
         <input v-model="newRitual.name" placeholder="仪式名称" class="snw-input" />
-        <button class="snw-btn snw-btn--primary" @click="onCreateRitual">开启锻造仪式</button>
+        <button class="hf-btn hf-btn--primary" @click="onCreateRitual">开启锻造仪式</button>
       </div>
       <ol class="snw-list snw-rituals">
         <li v-for="r in rituals" :key="r.id" class="snw-item">
           <div class="snw-item-main">
-            <span class="snw-badge" :class="r.completed ? 'snw-badge--done' : ''">{{ r.completed ? '已完成' : r.type }}</span>
+            <span class="hf-panel-status snw-badge" :class="r.completed ? 'snw-badge--done' : ''">{{ r.completed ? '已完成' : r.type }}</span>
             <span class="snw-item-name">{{ r.name }}</span>
           </div>
         </li>

@@ -1,8 +1,8 @@
 <template>
   <section class="sm-panel" aria-label="自体镜像概览">
-    <div class="sm-panel-head">
-      <span class="sm-panel-title">🪞 自体镜像</span>
-      <span class="sm-panel-sub">十二维度 · 自评与洞察</span>
+    <div class="hf-panel-head sm-panel-head">
+      <span class="hf-panel-title sm-panel-title">🪞 自体镜像</span>
+      <span class="hf-panel-sub sm-panel-sub">十二维度 · 自评与洞察</span>
     </div>
 
     <!-- 平衡度 -->

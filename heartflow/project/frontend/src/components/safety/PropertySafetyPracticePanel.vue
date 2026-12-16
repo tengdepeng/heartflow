@@ -1,9 +1,9 @@
 <template>
   <section class="psp safety-panel" data-testid="psp-panel">
-    <header class="panel-header">
+    <header class="hf-panel-head panel-header">
       <span class="panel-icon">&#x1F50E;</span>
       <div>
-        <h4 class="panel-title">财产安全实践</h4>
+        <h4 class="hf-panel-title panel-title">财产安全实践</h4>
         <p class="panel-desc">诈骗检测 · 报平安签到 · 假来电脱身</p>
       </div>
     </header>
@@ -25,12 +25,12 @@
         />
         <div class="psp-actions">
           <button
-            class="panel-btn primary"
+            class="hf-btn primary"
             :disabled="!fraudEnabled || !fraudText.trim()"
             data-testid="psp-fraud-btn"
             @click="runFraudCheck"
           >&#x1F50D; 检测</button>
-          <button v-if="fraudResult" class="panel-btn ghost" data-testid="psp-fraud-clear" @click="clearFraud">清除</button>
+          <button v-if="fraudResult" class="hf-btn ghost" data-testid="psp-fraud-clear" @click="clearFraud">清除</button>
         </div>
 
         <div v-if="fraudResult" class="psp-fraud-result" data-testid="psp-fraud-result">
@@ -76,13 +76,13 @@
         </div>
         <div class="psp-actions">
           <button
-            class="panel-btn primary"
+            class="hf-btn primary"
             :disabled="!checkinEnabled"
             data-testid="psp-checkin-btn"
             @click="doCheckin"
           >&#x2705; 报平安</button>
           <button
-            class="panel-btn danger"
+            class="hf-btn danger"
             :disabled="!checkinEnabled"
             data-testid="psp-emergency-btn"
             @click="doEmergency"
@@ -133,7 +133,7 @@
             秒
           </label>
           <button
-            class="panel-btn primary"
+            class="hf-btn primary"
             :disabled="!fakeCallEnabled || !callerName.trim()"
             data-testid="psp-trigger-call"
             @click="startFakeCall"
@@ -143,7 +143,7 @@
           <p class="psp-call-ringing">&#x1F4DE; 来电中…</p>
           <p class="psp-call-from"><b>{{ fakeCallConfig.callerName }}</b> <span class="psp-call-phone">{{ fakeCallConfig.callerPhone }}</span></p>
           <p v-if="fakeCallConfig.reason" class="psp-call-reason-text">事由：{{ fakeCallConfig.reason }}</p>
-          <button class="panel-btn danger" data-testid="psp-call-hangup" @click="hangUp">挂断</button>
+          <button class="hf-btn danger" data-testid="psp-call-hangup" @click="hangUp">挂断</button>
         </div>
       </div>
     </div>

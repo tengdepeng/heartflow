@@ -1,8 +1,8 @@
 <template>
   <section class="poetry">
-    <div class="poetry-head">
-      <span class="poetry-title">🎴 诗词卡片</span>
-      <span class="poetry-sub">诗词大全 / 国学大师 借鉴</span>
+    <div class="hf-panel-head poetry-head">
+      <span class="hf-panel-title poetry-title">🎴 诗词卡片</span>
+      <span class="hf-panel-sub poetry-sub">诗词大全 / 国学大师 借鉴</span>
     </div>
 
     <!-- 今日一诗 / 当前诗词 -->
@@ -32,8 +32,8 @@
 
     <!-- 操作 -->
     <div class="poetry-actions">
-      <button class="poetry-btn" @click="showToday">今日一诗</button>
-      <button class="poetry-btn" @click="shuffle">随机一首</button>
+      <button class="hf-btn" @click="showToday">今日一诗</button>
+      <button class="hf-btn" @click="shuffle">随机一首</button>
     </div>
 
     <!-- 检索与筛选 -->
@@ -67,7 +67,7 @@
 
     <!-- 收藏列表 -->
     <div v-if="favorites.length" class="poetry-favs">
-      <h4 class="poetry-subtitle">收藏的诗词</h4>
+      <h4 class="hf-panel-sub poetry-subtitle">收藏的诗词</h4>
       <div class="poetry-fav-chips">
         <button v-for="p in favorites" :key="p.id" class="poetry-fav-chip" @click="open(p)">{{ p.title }}</button>
       </div>

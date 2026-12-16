@@ -1,8 +1,8 @@
 <template>
   <section class="sbp" data-test="seasonal-bridge-panel" aria-label="岁时桥·此刻">
-    <header class="sbp-head">
-      <span class="sbp-title">🍃 岁时桥 · 此刻</span>
-      <span class="sbp-badge" data-test="sbp-season-badge">
+    <header class="hf-panel-head sbp-head">
+      <span class="hf-panel-title sbp-title">🍃 岁时桥 · 此刻</span>
+      <span class="hf-panel-status sbp-badge" data-test="sbp-season-badge">
         {{ overview.currentSeasonIcon }} {{ overview.currentSeasonLabel }}季
       </span>
     </header>

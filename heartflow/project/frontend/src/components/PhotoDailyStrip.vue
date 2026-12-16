@@ -30,7 +30,7 @@
       <button
         v-for="(_, i) in todayEntry.images"
         :key="i"
-        class="pd-btn pd-mini"
+        class="hf-btn pd-mini"
         :class="{ 'is-active': todayMoment?.index === i }"
         :data-test="'pd-daily-set-' + i"
         @click="$emit('setPick', todayKey, i)"

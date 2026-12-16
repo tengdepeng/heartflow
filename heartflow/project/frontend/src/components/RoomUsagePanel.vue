@@ -1,8 +1,8 @@
 <template>
   <section class="rup-wrap" aria-label="常用入口排行">
-    <div class="rup-head">
-      <span class="rup-title">常用入口 · 本地估算</span>
-      <button class="rup-btn" @click="onToggle">{{ enabled ? '关闭排行' : '开启排行' }}</button>
+    <div class="hf-panel-head rup-head">
+      <span class="hf-panel-title rup-title">常用入口 · 本地估算</span>
+      <button class="hf-btn" @click="onToggle">{{ enabled ? '关闭排行' : '开启排行' }}</button>
     </div>
 
     <template v-if="enabled">

@@ -1,8 +1,8 @@
 <template>
   <section class="ncp" aria-label="通知中心">
-    <div class="ncp-head">
-      <span class="ncp-title">🔔 通知中心</span>
-      <span class="ncp-sub">收件箱 · 规则 · 偏好 · 统计</span>
+    <div class="hf-panel-head ncp-head">
+      <span class="hf-panel-title ncp-title">🔔 通知中心</span>
+      <span class="hf-panel-sub ncp-sub">收件箱 · 规则 · 偏好 · 统计</span>
     </div>
 
     <div class="ncp-tabs">
@@ -31,14 +31,14 @@
           </div>
           <p class="ncp-item-msg">{{ n.message }}</p>
           <div class="ncp-item-actions">
-            <button class="ncp-btn--small" @click="handleRead(n.id)">标为已读</button>
-            <button class="ncp-btn--small" @click="handleDismiss(n.id)">关闭</button>
+            <button class="hf-btn hf-btn--sm" @click="handleRead(n.id)">标为已读</button>
+            <button class="hf-btn hf-btn--sm" @click="handleDismiss(n.id)">关闭</button>
           </div>
         </div>
       </div>
       <p v-else class="ncp-empty">收件箱空空如也。</p>
       <div v-if="unreadCount > 0" class="ncp-actions">
-        <button class="ncp-btn" @click="handleMarkAllRead">全部标为已读</button>
+        <button class="hf-btn" @click="handleMarkAllRead">全部标为已读</button>
       </div>
     </template>
 

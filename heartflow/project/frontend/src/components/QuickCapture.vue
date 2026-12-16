@@ -13,7 +13,7 @@
         <span v-for="t in previewTags" :key="t" class="qc-tag">#{{ t }}</span>
         <span v-if="previewTags.length === 0" class="qc-hint">输入即记录 · #标签 自动涌现</span>
       </div>
-      <button class="qc-btn" type="button" :disabled="!canCommit" @click="commit">记录</button>
+      <button class="hf-btn" type="button" :disabled="!canCommit" @click="commit">记录</button>
     </div>
     <transition name="qc-toast">
       <span v-if="justSaved" class="qc-toast">已记录 ✓</span>

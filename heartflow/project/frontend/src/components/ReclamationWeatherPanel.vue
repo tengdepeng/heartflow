@@ -1,8 +1,8 @@
 <template>
   <section class="ufw-panel" data-enter aria-label="复垦气象档案">
-    <header class="ufw-head">
-      <span class="ufw-title">🪴 复垦气象</span>
-      <span class="ufw-sub">花园气象 · 今日该拾起 · 拾起时机 · 复垦洞察</span>
+    <header class="hf-panel-head ufw-head">
+      <span class="hf-panel-title ufw-title">🪴 复垦气象</span>
+      <span class="hf-panel-sub ufw-sub">花园气象 · 今日该拾起 · 拾起时机 · 复垦洞察</span>
     </header>
 
     <EmptyState v-if="empty" icon="🌱" :title="insights.length ? insights[0] : '花园还空着。放一件未完成的事进来，它会慢慢变肥沃。'" :glow="false" cta-label="" />

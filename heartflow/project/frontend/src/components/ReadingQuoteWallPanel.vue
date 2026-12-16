@@ -1,8 +1,8 @@
 <template>
   <section class="rqw-panel" aria-label="金句墙">
-    <div class="rqw-head">
-      <span class="rqw-title">💬 金句墙</span>
-      <span class="rqw-sub">摘录的字句，是阅读留下的回声</span>
+    <div class="hf-panel-head rqw-head">
+      <span class="hf-panel-title rqw-title">💬 金句墙</span>
+      <span class="hf-panel-sub rqw-sub">摘录的字句，是阅读留下的回声</span>
     </div>
 
     <div v-if="excerpts.length === 0" class="rqw-empty">

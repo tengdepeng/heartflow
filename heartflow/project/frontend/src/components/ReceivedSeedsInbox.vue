@@ -102,7 +102,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
     </p>
 
     <div class="inbox-toolbar">
-      <button class="import-btn" @click="pickFile">导入时间种子礼包</button>
+      <button class="hf-btn" @click="pickFile">导入时间种子礼包</button>
       <input
         ref="fileInput"
         type="file"

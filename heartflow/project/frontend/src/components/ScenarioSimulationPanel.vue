@@ -1,12 +1,12 @@
 <template>
   <section class="ssp" aria-label="情景推演">
     <!-- 面板头 -->
-    <div class="ssp-head">
+    <div class="hf-panel-head ssp-head">
       <div class="ssp-head-left">
-        <span class="ssp-title">🔮 情景推演</span>
-        <span class="ssp-sub">场景结果 · 决策树 · What-If</span>
+        <span class="hf-panel-title ssp-title">🔮 情景推演</span>
+        <span class="hf-panel-sub ssp-sub">场景结果 · 决策树 · What-If</span>
       </div>
-      <span class="ssp-badge">{{ stats.totalScenarios }} 场景 · {{ stats.totalSimulations }} 模拟</span>
+      <span class="hf-panel-status ssp-badge">{{ stats.totalScenarios }} 场景 · {{ stats.totalSimulations }} 模拟</span>
     </div>
 
     <!-- 标签页 -->
@@ -22,7 +22,7 @@
         <input v-model="scnForm.title" class="ssp-input" placeholder="场景标题" />
         <input v-model="scnForm.branch" class="ssp-input" placeholder="所属分支" />
         <input v-model="scnForm.description" class="ssp-input ssp-wide" placeholder="场景描述…" />
-        <button class="ssp-btn ssp-add" :disabled="!scnForm.title" @click="addScenario">创建场景</button>
+        <button class="hf-btn ssp-add" :disabled="!scnForm.title" @click="addScenario">创建场景</button>
       </div>
 
       <p v-if="!scenarios.length" class="ssp-empty">还没有场景。先创建一个「如果……会怎样」的假设，再为它推演结果。</p>
@@ -33,7 +33,7 @@
             <span class="ssp-card-title">{{ s.title }}</span>
             <span class="ssp-card-branch">🌿 {{ s.branchId }}</span>
           </div>
-          <button class="ssp-btn ssp-mini ssp-del" @click="removeScenario(s.id)">删除</button>
+          <button class="hf-btn ssp-mini ssp-del" @click="removeScenario(s.id)">删除</button>
         </div>
         <p v-if="s.description" class="ssp-card-desc">{{ s.description }}</p>
 
@@ -53,12 +53,12 @@
           <select v-model="outForm.impact" class="ssp-input ssp-narrow" aria-label="影响程度">
             <option v-for="(label, key) in IMPACT_LABELS" :key="key" :value="key">{{ label }}</option>
           </select>
-          <button class="ssp-btn ssp-mini" :disabled="!outForm.label" @click="addOutcome(s.id)">加结果</button>
+          <button class="hf-btn ssp-mini" :disabled="!outForm.label" @click="addOutcome(s.id)">加结果</button>
         </div>
 
         <!-- 模拟 -->
         <div class="ssp-sim-row">
-          <button class="ssp-btn ssp-run" :disabled="!outcomesFor(s.id).length" @click="runSim(s.id)">运行推演</button>
+          <button class="hf-btn ssp-run" :disabled="!outcomesFor(s.id).length" @click="runSim(s.id)">运行推演</button>
           <span v-if="latestSim(s.id)" class="ssp-sim-result">
             {{ latestSim(s.id)!.recommendation }}
           </span>
@@ -72,7 +72,7 @@
         <input v-model="treeForm.title" class="ssp-input" placeholder="决策树标题" />
         <input v-model="treeForm.branch" class="ssp-input" placeholder="所属分支" />
         <input v-model="treeForm.question" class="ssp-input ssp-wide" placeholder="根问题（起点）" />
-        <button class="ssp-btn ssp-add" :disabled="!treeForm.title" @click="addTree">创建决策树</button>
+        <button class="hf-btn ssp-add" :disabled="!treeForm.title" @click="addTree">创建决策树</button>
       </div>
 
       <p v-if="!decisionTrees.length" class="ssp-empty">还没有决策树。把一次重要决定拆成一棵可以推演的分叉树。</p>
@@ -83,7 +83,7 @@
             <span class="ssp-card-title">🌳 {{ t.title }}</span>
             <span class="ssp-card-branch">{{ t.branchId }} · {{ t.totalNodes }} 节点 · {{ t.leafCount }} 叶</span>
           </div>
-          <button class="ssp-btn ssp-mini ssp-del" @click="removeTree(t.id)">删除</button>
+          <button class="hf-btn ssp-mini ssp-del" @click="removeTree(t.id)">删除</button>
         </div>
         <div class="ssp-tree">
           <div class="ssp-tree-node root">
@@ -102,7 +102,7 @@
       <div class="ssp-form">
         <input v-model="wiForm.title" class="ssp-input" placeholder="假设分析标题" />
         <input v-model="wiForm.branch" class="ssp-input" placeholder="基准分支" />
-        <button class="ssp-btn ssp-add" :disabled="!wiForm.title" @click="addWhatIf">创建分析</button>
+        <button class="hf-btn ssp-add" :disabled="!wiForm.title" @click="addWhatIf">创建分析</button>
       </div>
 
       <p v-if="!whatIfAnalyses.length" class="ssp-empty">还没有假设分析。挑一个基准分支，推演「如果参数变了会怎样」。</p>
@@ -113,7 +113,7 @@
             <span class="ssp-card-title">🧭 {{ a.title }}</span>
             <span class="ssp-card-branch">基准 · {{ a.baseBranchId }}</span>
           </div>
-          <button class="ssp-btn ssp-mini ssp-del" @click="removeWhatIf(a.id)">删除</button>
+          <button class="hf-btn ssp-mini ssp-del" @click="removeWhatIf(a.id)">删除</button>
         </div>
 
         <div v-if="a.alternatives.length" class="ssp-outcomes">
@@ -126,8 +126,8 @@
 
         <div class="ssp-form ssp-form-inline">
           <input v-model="altForm.label" class="ssp-input" placeholder="备选方案" />
-          <button class="ssp-btn ssp-mini" :disabled="!altForm.label" @click="addAlternative(a.id)">加方案</button>
-          <button class="ssp-btn ssp-mini ssp-run" :disabled="!a.alternatives.length" @click="evaluate(a.id)">评估排序</button>
+          <button class="hf-btn ssp-mini" :disabled="!altForm.label" @click="addAlternative(a.id)">加方案</button>
+          <button class="hf-btn ssp-mini ssp-run" :disabled="!a.alternatives.length" @click="evaluate(a.id)">评估排序</button>
         </div>
         <p v-if="bestOf(a.id)" class="ssp-best">最佳方案：{{ bestOf(a.id)!.label }}（可行性 {{ Math.round(bestOf(a.id)!.feasibilityScore * 100) }}%）</p>
       </div>

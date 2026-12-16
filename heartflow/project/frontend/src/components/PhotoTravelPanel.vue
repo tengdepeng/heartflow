@@ -39,8 +39,8 @@
           </label>
         </template>
         <div class="ptv-actions">
-          <button class="pd-btn pd-mini" data-test="ptv-assign" @click="onAssign">指派地点</button>
-          <button class="pd-btn pd-mini pd-ghost" data-test="ptv-clear" @click="onClear">清除地点</button>
+          <button class="hf-btn pd-mini" data-test="ptv-assign" @click="onAssign">指派地点</button>
+          <button class="hf-btn pd-mini pd-ghost" data-test="ptv-clear" @click="onClear">清除地点</button>
           <span class="ptv-report" data-test="ptv-report">{{ report }}</span>
         </div>
       </div>

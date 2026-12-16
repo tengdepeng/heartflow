@@ -1,9 +1,9 @@
 <template>
   <section class="rlp">
-    <div class="rlp-head">
+    <div class="hf-panel-head rlp-head">
       <div class="rlp-title-wrap">
-        <span class="rlp-title">🧁 犒赏账本</span>
-        <span class="rlp-sub">把兑现留下分量：成本、寄语、节奏与里程碑</span>
+        <span class="hf-panel-title rlp-title">🧁 犒赏账本</span>
+        <span class="hf-panel-sub rlp-sub">把兑现留下分量：成本、寄语、节奏与里程碑</span>
       </div>
     </div>
 

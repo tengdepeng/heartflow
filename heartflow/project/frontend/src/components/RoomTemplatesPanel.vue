@@ -1,8 +1,8 @@
 <template>
   <section class="rtp" aria-label="房间模板">
-    <div class="rtp-head">
-      <span class="rtp-title">📐 房间模板</span>
-      <span class="rtp-sub">模板 · 布局 · 场景</span>
+    <div class="hf-panel-head rtp-head">
+      <span class="hf-panel-title rtp-title">📐 房间模板</span>
+      <span class="hf-panel-sub rtp-sub">模板 · 布局 · 场景</span>
     </div>
 
     <div class="rtp-tabs">
@@ -40,7 +40,7 @@
 
       <div class="rtp-actions">
         <input v-model="query" class="rtp-input rtp-input--grow" placeholder="搜索模板…" />
-        <button class="rtp-btn" @click="openCreate">新建模板</button>
+        <button class="hf-btn" @click="openCreate">新建模板</button>
       </div>
 
       <div v-if="filteredTemplates.length" class="rtp-list">
@@ -48,8 +48,8 @@
           <div class="rtp-tpl-head">
             <span class="rtp-tpl-icon">{{ t.icon }}</span>
             <span class="rtp-tpl-name">{{ t.name }}</span>
-            <span v-if="t.builtIn" class="rtp-badge rtp-badge--builtin">内置</span>
-            <span v-if="t.id === activeTemplateId" class="rtp-badge rtp-badge--active">活跃</span>
+            <span v-if="t.builtIn" class="hf-panel-status rtp-badge rtp-badge--builtin">内置</span>
+            <span v-if="t.id === activeTemplateId" class="hf-panel-status rtp-badge rtp-badge--active">活跃</span>
           </div>
           <div class="rtp-tpl-meta">
             <span>{{ categoryLabel(t.category) }}</span>
@@ -57,15 +57,15 @@
             <span>使用 {{ t.useCount }} 次</span>
           </div>
           <div class="rtp-tpl-actions">
-            <button class="rtp-btn--small" @click="applyTemplate(t.id)">应用</button>
-            <button class="rtp-btn--small" @click="cloneTemplate(t)">克隆</button>
-            <button class="rtp-btn--small" @click="exportOne(t)">导出</button>
-            <button class="rtp-btn--small rtp-btn--danger" :disabled="t.builtIn" @click="removeTemplate(t.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="applyTemplate(t.id)">应用</button>
+            <button class="hf-btn hf-btn--sm" @click="cloneTemplate(t)">克隆</button>
+            <button class="hf-btn hf-btn--sm" @click="exportOne(t)">导出</button>
+            <button class="hf-btn hf-btn--sm" :disabled="t.builtIn" @click="removeTemplate(t.id)">删除</button>
           </div>
         </div>
       </div>
       <p v-else class="rtp-empty">
-        <template v-if="query.trim()">没有匹配的模板。<button class="rtp-btn--small" @click="query = ''">清除搜索</button></template>
+        <template v-if="query.trim()">没有匹配的模板。<button class="hf-btn hf-btn--sm" @click="query = ''">清除搜索</button></template>
         <template v-else>暂无模板。新建一份试试。</template>
       </p>
     </template>
@@ -73,14 +73,14 @@
     <!-- 布局 -->
     <template v-else-if="tab === 'layout'">
       <div class="rtp-actions">
-        <button class="rtp-btn" @click="openCreateLayout">新建布局</button>
+        <button class="hf-btn" @click="openCreateLayout">新建布局</button>
       </div>
 
       <div v-if="layouts.length" class="rtp-list">
         <div v-for="l in layouts" :key="l.layoutId" class="rtp-layout">
           <div class="rtp-layout-head">
             <span class="rtp-layout-name">{{ l.name }}</span>
-            <span class="rtp-badge">{{ layoutTypeLabel(l.type) }}</span>
+            <span class="hf-panel-status rtp-badge">{{ layoutTypeLabel(l.type) }}</span>
           </div>
           <div class="rtp-layout-meta">
             <span>{{ l.columns }} 列</span>
@@ -88,7 +88,7 @@
             <span>{{ l.cardSize }}</span>
           </div>
           <div class="rtp-layout-actions">
-            <button class="rtp-btn--small rtp-btn--danger" @click="removeLayout(l.layoutId)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="removeLayout(l.layoutId)">删除</button>
           </div>
         </div>
       </div>
@@ -98,18 +98,18 @@
     <!-- 场景 -->
     <template v-else>
       <div class="rtp-actions">
-        <button class="rtp-btn" @click="openCreateScene">新建场景</button>
+        <button class="hf-btn" @click="openCreateScene">新建场景</button>
       </div>
 
       <div v-if="scenes.length" class="rtp-list">
         <div v-for="s in scenes" :key="s.id" class="rtp-scene">
           <div class="rtp-scene-head">
             <span class="rtp-scene-name">{{ s.name }}</span>
-            <span v-if="s.templateId" class="rtp-badge">模板</span>
+            <span v-if="s.templateId" class="hf-panel-status rtp-badge">模板</span>
           </div>
           <p v-if="s.description" class="rtp-scene-desc">{{ s.description }}</p>
           <div class="rtp-scene-actions">
-            <button class="rtp-btn--small rtp-btn--danger" @click="removeScene(s.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="removeScene(s.id)">删除</button>
           </div>
         </div>
       </div>
@@ -140,8 +140,8 @@
           </label>
         </div>
         <div class="rtp-modal-foot">
-          <button class="rtp-btn rtp-btn--ghost" @click="showCreate = false">取消</button>
-          <button class="rtp-btn" :disabled="!tplForm.name.trim()" @click="createTemplateNow">保存</button>
+          <button class="hf-btn hf-btn--ghost" @click="showCreate = false">取消</button>
+          <button class="hf-btn" :disabled="!tplForm.name.trim()" @click="createTemplateNow">保存</button>
         </div>
       </div>
     </div>
@@ -170,8 +170,8 @@
           </label>
         </div>
         <div class="rtp-modal-foot">
-          <button class="rtp-btn rtp-btn--ghost" @click="showCreateLayout = false">取消</button>
-          <button class="rtp-btn" :disabled="!layoutForm.name.trim()" @click="createLayoutNow">保存</button>
+          <button class="hf-btn hf-btn--ghost" @click="showCreateLayout = false">取消</button>
+          <button class="hf-btn" :disabled="!layoutForm.name.trim()" @click="createLayoutNow">保存</button>
         </div>
       </div>
     </div>
@@ -194,8 +194,8 @@
           </label>
         </div>
         <div class="rtp-modal-foot">
-          <button class="rtp-btn rtp-btn--ghost" @click="showCreateScene = false">取消</button>
-          <button class="rtp-btn" :disabled="!sceneForm.name.trim()" @click="createSceneNow">保存</button>
+          <button class="hf-btn hf-btn--ghost" @click="showCreateScene = false">取消</button>
+          <button class="hf-btn" :disabled="!sceneForm.name.trim()" @click="createSceneNow">保存</button>
         </div>
       </div>
     </div>

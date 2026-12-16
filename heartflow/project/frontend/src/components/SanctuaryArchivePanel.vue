@@ -37,9 +37,9 @@ function fmtDate(iso: string): string {
 
 <template>
   <section class="sanp-panel" data-enter aria-label="安全岛档案">
-    <header class="sanp-head">
-      <span class="sanp-title">🕊 安全岛档案</span>
-      <span class="sanp-sub">档案概览 · 驻足节奏 · 深研修习 · 温和洞察</span>
+    <header class="hf-panel-head sanp-head">
+      <span class="hf-panel-title sanp-title">🕊 安全岛档案</span>
+      <span class="hf-panel-sub sanp-sub">档案概览 · 驻足节奏 · 深研修习 · 温和洞察</span>
     </header>
 
     <div v-if="empty" class="sanp-empty">
@@ -72,7 +72,7 @@ function fmtDate(iso: string): string {
           <div class="sanp-rit-cell"><span>偏好时段</span><b>{{ rhythm.preferredHour !== null ? hourLabel(rhythm.preferredHour) : '—' }}</b></div>
           <div class="sanp-rit-cell"><span>最近造访</span><b>{{ rhythm.lastVisit ? fmtDate(rhythm.lastVisit) : '—' }}</b></div>
         </div>
-        <span v-if="rhythm.isDailyThisWeek" class="sanp-badge">本周日日造访</span>
+        <span v-if="rhythm.isDailyThisWeek" class="hf-panel-status sanp-badge">本周日日造访</span>
       </div>
 
       <div class="sanp-card">

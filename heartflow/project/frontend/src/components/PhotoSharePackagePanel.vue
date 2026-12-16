@@ -30,9 +30,9 @@
         </div>
 
         <div class="sh-row">
-          <button v-for="d in dates" :key="d" class="sh-btn-mini" :data-test="`sh-select-all-date-${d}`"
+          <button v-for="d in dates" :key="d" class="hf-btn" :data-test="`sh-select-all-date-${d}`"
             @click="addKeys(flat.filter(x => x.date === d).map(x => x.key))">{{ d }} 全选</button>
-          <button v-for="a in albums" :key="a.id" class="sh-btn-mini" :data-test="`sh-select-album-${a.id}`"
+          <button v-for="a in albums" :key="a.id" class="hf-btn" :data-test="`sh-select-album-${a.id}`"
             @click="addKeys(flat.filter(x => x.albumId === a.id).map(x => x.key))">相册：{{ a.name }}</button>
         </div>
 
@@ -43,12 +43,12 @@
         </label>
 
         <div class="sh-row sh-actions">
-          <button class="pd-btn" data-test="sh-build" :disabled="busy" @click="onBuild">
+          <button class="hf-btn" data-test="sh-build" :disabled="busy" @click="onBuild">
             {{ busy ? '处理中…' : '生成并下载加密 zip' }}
           </button>
           <span class="sh-hint">已选 {{ selectedKeys.length }} 张</span>
         </div>
-        <p v-if="status" class="sh-status" data-test="sh-status">{{ status }}</p>
+        <p v-if="status" class="hf-panel-status sh-status" data-test="sh-status">{{ status }}</p>
         <p v-if="error" class="sh-error" data-test="sh-error">{{ error }}</p>
       </div>
 
@@ -64,11 +64,11 @@
             data-test="sh-import-date" aria-label="导入日期" />
         </div>
         <div class="sh-row sh-actions">
-          <button class="pd-btn" data-test="sh-import-apply" :disabled="busy" @click="onImportApply">
+          <button class="hf-btn" data-test="sh-import-apply" :disabled="busy" @click="onImportApply">
             {{ busy ? '处理中…' : '解密并追加导入' }}
           </button>
         </div>
-        <p v-if="importStatus" class="sh-status" data-test="sh-import-status">{{ importStatus }}</p>
+        <p v-if="importStatus" class="hf-panel-status sh-status" data-test="sh-import-status">{{ importStatus }}</p>
         <p v-if="importError" class="sh-error" data-test="sh-import-error">{{ importError }}</p>
       </div>
     </template>

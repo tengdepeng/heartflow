@@ -1,8 +1,8 @@
 <template>
   <section class="rvp" aria-label="根系可视化">
-    <div class="rvp-head">
-      <span class="rvp-title">🌳 根系可视化</span>
-      <span class="rvp-sub">生命力地图 · 根系图谱 · 标签聚类</span>
+    <div class="hf-panel-head rvp-head">
+      <span class="hf-panel-title rvp-title">🌳 根系可视化</span>
+      <span class="hf-panel-sub rvp-sub">生命力地图 · 根系图谱 · 标签聚类</span>
     </div>
 
     <div v-if="roots.length === 0" class="rvp-empty">

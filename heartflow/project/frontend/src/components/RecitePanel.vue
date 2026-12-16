@@ -1,8 +1,8 @@
 <template>
   <section class="rc-panel" aria-label="渐进背诵">
-    <div class="rc-panel-head">
-      <span class="rc-panel-title">📖 渐进背诵</span>
-      <span class="rc-panel-sub">遮盖 20%→100% · 反复强化</span>
+    <div class="hf-panel-head rc-panel-head">
+      <span class="hf-panel-title rc-panel-title">📖 渐进背诵</span>
+      <span class="hf-panel-sub rc-panel-sub">遮盖 20%→100% · 反复强化</span>
     </div>
 
     <!-- 添加背诵卡 -->
@@ -16,7 +16,7 @@
         </select>
       </div>
       <textarea v-model="form.text" class="rc-input rc-textarea" rows="3" placeholder="要背诵的文本…"></textarea>
-      <button class="rc-btn rc-btn-primary" @click="add" :disabled="!form.title.trim() || !form.text.trim()">添加</button>
+      <button class="hf-btn hf-btn--primary" @click="add" :disabled="!form.title.trim() || !form.text.trim()">添加</button>
     </div>
 
     <!-- 背诵卡清单 -->
@@ -29,13 +29,13 @@
             <span class="rc-chip">第 {{ c.stepIndex + 1 }}/{{ steps.length }} 档</span>
             <span class="rc-chip">最佳 {{ c.bestAccuracy }}%</span>
             <span class="rc-chip">练习 {{ c.attempts }} 次</span>
-            <button class="rc-btn rc-btn-sm" @click="togglePractice(c.id)">{{ practiceId === c.id ? '收起' : '背诵' }}</button>
+            <button class="hf-btn hf-btn--sm" @click="togglePractice(c.id)">{{ practiceId === c.id ? '收起' : '背诵' }}</button>
             <button class="rc-del" @click="remove(c.id)" aria-label="删除这条练习">×</button>
           </div>
           <div v-if="practiceId === c.id" class="rc-practice">
             <div class="rc-masked">{{ maskedText(c) }}</div>
             <input v-model="attempt" class="rc-input" placeholder="默写被遮盖的部分…" @keyup.enter="submit(c.id)" />
-            <button class="rc-btn" @click="submit(c.id)" :disabled="!attempt.trim()">提交</button>
+            <button class="hf-btn" @click="submit(c.id)" :disabled="!attempt.trim()">提交</button>
             <div v-if="result" class="rc-result" :class="{ pass: result.correct }">
               <span>准确率 {{ result.accuracy }}% · {{ result.correct ? '通过 ✓' : '未通过' }}</span>
               <span v-if="result.wrongTokens.length" class="rc-wrong">易错：{{ result.wrongTokens.join('、') }}</span>

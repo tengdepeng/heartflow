@@ -14,14 +14,14 @@
           <span class="vp-name">{{ labelOf(mode) }}</span>
           <button
             type="button"
-            class="pd-btn pd-mini"
+            class="hf-btn pd-mini"
             :data-test="`vp-move-up-${mode}`"
             :disabled="index === 0"
             @click="move(mode, -1)"
           >↑</button>
           <button
             type="button"
-            class="pd-btn pd-mini"
+            class="hf-btn pd-mini"
             :data-test="`vp-move-down-${mode}`"
             :disabled="index === settings.order.length - 1"
             @click="move(mode, 1)"
@@ -35,7 +35,7 @@
             <option v-for="mode in settings.order" :key="mode" :value="mode">{{ labelOf(mode) }}</option>
           </select>
         </label>
-        <button type="button" class="pd-btn pd-mini" data-test="vp-reset" @click="onReset">恢复默认</button>
+        <button type="button" class="hf-btn pd-mini" data-test="vp-reset" @click="onReset">恢复默认</button>
       </div>
     </div>
   </div>

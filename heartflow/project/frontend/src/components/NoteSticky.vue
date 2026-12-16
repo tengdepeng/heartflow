@@ -6,24 +6,24 @@
     @mousedown.prevent="startDrag"
   >
     <!-- 便签头部 -->
-    <div class="sticky-header" @dblclick="toggleMinimize">
+    <div class="hf-panel-head sticky-header" @dblclick="toggleMinimize">
       <div class="sticky-drag" title="拖动">
         <span class="drag-dots"></span>
       </div>
-      <span class="sticky-title" :title="note.title">{{ note.title || '无标题' }}</span>
+      <span class="hf-panel-title sticky-title" :title="note.title">{{ note.title || '无标题' }}</span>
       <div class="sticky-actions">
         <button
-          class="sticky-btn pin-btn"
+          class="hf-btn pin-btn"
           :class="{ pinned: note.pinned }"
           :title="note.pinned ? '取消置顶' : '置顶'"
           @click.stop="togglePin"
         >📌</button>
         <button
-          class="sticky-btn"
+          class="hf-btn"
           :title="note.displayMode === 'minimized' ? '展开' : '最小化'"
           @click.stop="toggleMinimize"
         >{{ note.displayMode === 'minimized' ? '🔽' : '🔼' }}</button>
-        <button class="sticky-btn close-btn" title="关闭便签" @click.stop="close">✕</button>
+        <button class="hf-btn close-btn" title="关闭便签" @click.stop="close">✕</button>
       </div>
     </div>
 

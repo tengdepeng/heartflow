@@ -1,8 +1,8 @@
 <template>
   <section class="ob-panel" aria-label="观星指数">
-    <div class="ob-panel-head">
-      <span class="ob-panel-title">🔭 观星指数</span>
-      <span class="ob-panel-sub">月相 · 时段 · 光害 · 云况</span>
+    <div class="hf-panel-head ob-panel-head">
+      <span class="hf-panel-title ob-panel-title">🔭 观星指数</span>
+      <span class="hf-panel-sub ob-panel-sub">月相 · 时段 · 光害 · 云况</span>
     </div>
 
     <!-- 今日评分 -->
@@ -19,7 +19,7 @@
         <div class="ob-score-info">
           <span class="ob-rating" :style="{ color: ratingColor(score.rating) }">{{ ratingLabel(score.rating) }}</span>
           <span class="ob-tip">{{ score.tip }}</span>
-          <button class="ob-btn" @click="scoreToday">重新评分</button>
+          <button class="hf-btn" @click="scoreToday">重新评分</button>
         </div>
       </div>
       <div v-else class="ob-empty">正在计算今日观星指数…</div>
@@ -55,7 +55,7 @@
         </div>
       </div>
       <p v-else class="ob-empty">暂无历史记录，点击「重新评分」生成今日指数。</p>
-      <button v-if="trend.length" class="ob-btn ob-btn-danger" @click="clear">清空历史</button>
+      <button v-if="trend.length" class="hf-btn hf-btn--danger" @click="clear">清空历史</button>
     </div>
   </section>
 </template>

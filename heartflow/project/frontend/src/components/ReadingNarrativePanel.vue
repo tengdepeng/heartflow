@@ -1,9 +1,9 @@
 <template>
   <section class="rdn-panel" aria-label="年度阅读叙事">
-    <div class="rdn-head">
+    <div class="hf-panel-head rdn-head">
       <div class="rdn-head-main">
-        <span class="rdn-title">✨ 年度叙事</span>
-        <span class="rdn-sub">把这一年的阅读讲成一段故事</span>
+        <span class="hf-panel-title rdn-title">✨ 年度叙事</span>
+        <span class="hf-panel-sub rdn-sub">把这一年的阅读讲成一段故事</span>
       </div>
       <div class="rdn-year">
         <button class="rdn-year-btn" type="button" aria-label="上一年" @click="shiftYear(-1)">‹</button>
@@ -63,7 +63,7 @@
       </div>
 
       <div class="rdn-foot">
-        <button class="rdn-btn" type="button" @click="onCopy">复制叙事</button>
+        <button class="hf-btn" type="button" @click="onCopy">复制叙事</button>
         <span v-if="copied" class="rdn-copied">已复制到剪贴板</span>
       </div>
     </template>

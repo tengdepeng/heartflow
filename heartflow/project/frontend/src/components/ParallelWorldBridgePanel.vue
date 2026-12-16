@@ -1,8 +1,8 @@
 <template>
   <section class="pwb" data-test="parallel-world-bridge-panel" aria-label="平行世界·桥接总览">
-    <header class="pwb-head">
-      <span class="pwb-title">🌌 平行世界 · 桥接总览</span>
-      <span class="pwb-badge" data-test="pwb-count-badge">{{ summary.totalBranches }} 个时间分支</span>
+    <header class="hf-panel-head pwb-head">
+      <span class="hf-panel-title pwb-title">🌌 平行世界 · 桥接总览</span>
+      <span class="hf-panel-status pwb-badge" data-test="pwb-count-badge">{{ summary.totalBranches }} 个时间分支</span>
     </header>
 
     <!-- 世界摘要 -->

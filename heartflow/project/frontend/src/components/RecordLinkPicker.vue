@@ -1,7 +1,7 @@
 <template>
   <div class="rlp" data-test="rlp-root">
-    <div class="rlp-head">
-      <span class="rlp-title">🔗 关联到记录</span>
+    <div class="hf-panel-head rlp-head">
+      <span class="hf-panel-title rlp-title">🔗 关联到记录</span>
       <button class="rlp-close" type="button" data-test="rlp-close" aria-label="关闭关联选择" @click="emit('close')">✕</button>
     </div>
     <div class="rlp-list" data-test="rlp-list">

@@ -1,9 +1,9 @@
 <template>
   <section class="shp">
-    <div class="shp-head">
+    <div class="hf-panel-head shp-head">
       <div class="shp-title-wrap">
-        <span class="shp-title">🏮 岁时气象</span>
-        <span class="shp-sub">把节气的流转看成一座院子的时序：哪些时节被拾起，哪些还候着时令</span>
+        <span class="hf-panel-title shp-title">🏮 岁时气象</span>
+        <span class="hf-panel-sub shp-sub">把节气的流转看成一座院子的时序：哪些时节被拾起，哪些还候着时令</span>
       </div>
       <span class="shp-tag">{{ health.label }}</span>
     </div>

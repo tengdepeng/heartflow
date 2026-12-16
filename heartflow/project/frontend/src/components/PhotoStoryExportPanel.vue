@@ -47,8 +47,8 @@
       </div>
 
       <div class="se-section se-actions">
-        <button class="pd-btn" data-test="se-export-html" :disabled="!slideCount" @click="onExportHtml">导出 HTML 故事页</button>
-        <button class="pd-btn" data-test="se-export-webm" :disabled="!slideCount || !webm.supported || recording"
+        <button class="hf-btn" data-test="se-export-html" :disabled="!slideCount" @click="onExportHtml">导出 HTML 故事页</button>
+        <button class="hf-btn" data-test="se-export-webm" :disabled="!slideCount || !webm.supported || recording"
           @click="onExportWebM">导出静默 WebM</button>
       </div>
       <p class="se-hint" data-test="se-webm-hint">{{ webm.supported ? 'WebM 为静默影片；配乐请用 HTML 故事页。' : webm.reason }}</p>

@@ -1,6 +1,6 @@
 <template>
   <section class="srs-panel">
-    <h4 class="srs-title">🧠 间隔重复 · 三选一回顾</h4>
+    <h4 class="hf-panel-title srs-title">🧠 间隔重复 · 三选一回顾</h4>
     <p class="srs-hint">按艾宾浩斯曲线复习笔记年轮。遇到即回顾，不强制连续打卡。</p>
 
     <!-- 统计 -->
@@ -28,7 +28,7 @@
       <div v-for="item in reviewQueue" :key="item.noteId" class="srs-item">
         <div class="srs-item-main">
           <span class="srs-item-title">{{ item.title || '（无标题笔记）' }}</span>
-          <span v-if="item.forgotten" class="srs-badge srs-badge-forget">已遗忘</span>
+          <span v-if="item.forgotten" class="hf-panel-status srs-badge srs-badge-forget">已遗忘</span>
           <span class="srs-item-meta">
             层 {{ item.rings }} ·
             {{ item.daysUntil <= 0 ? '逾期 ' + -item.daysUntil + ' 天' : '还有 ' + item.daysUntil + ' 天' }}
@@ -49,7 +49,7 @@
     <!-- 纳入复习 -->
     <div class="srs-enroll">
       <input v-model="enrollId" class="srs-input" placeholder="输入笔记 ID 纳入复习" @keydown.enter.prevent="onEnroll" />
-      <button class="srs-btn" @click="onEnroll">纳入复习</button>
+      <button class="hf-btn" @click="onEnroll">纳入复习</button>
     </div>
   </section>
 </template>

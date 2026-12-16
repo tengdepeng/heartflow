@@ -1,9 +1,9 @@
 <template>
   <section class="rrl-panel" aria-label="恢复闭环">
-    <div class="rrl-head">
+    <div class="hf-panel-head rrl-head">
       <div class="rrl-head-left">
-        <span class="rrl-title">恢复闭环</span>
-        <span class="rrl-sub">更漏 · 情绪 · 睡眠 · 数字节奏，四房联动</span>
+        <span class="hf-panel-title rrl-title">恢复闭环</span>
+        <span class="hf-panel-sub rrl-sub">更漏 · 情绪 · 睡眠 · 数字节奏，四房联动</span>
       </div>
       <button
         class="rrl-toggle"
@@ -20,9 +20,9 @@
 
     <template v-else>
       <div class="rrl-action">
-        <button class="rrl-btn" @click="onRefresh">重新分析</button>
+        <button class="hf-btn" @click="onRefresh">重新分析</button>
         <button
-          class="rrl-btn rrl-btn--primary"
+          class="hf-btn hf-btn--primary"
           :disabled="!loop.summary.value || cardBusy"
           @click="onShareCard"
         >{{ cardBusy ? '生成中…' : '生成分享长图' }}</button>
@@ -78,8 +78,8 @@
           <p class="rrl-card-hint">手机端长按图片可保存到相册或直接发给朋友</p>
           <p v-if="cardMessage" class="rrl-card-msg" role="status">{{ cardMessage }}</p>
           <div class="rrl-card-actions">
-            <button class="rrl-btn" @click="onSaveCard">保存到设备</button>
-            <button v-if="canSystemShare" class="rrl-btn rrl-btn--primary" @click="onSystemShare">系统分享</button>
+            <button class="hf-btn" @click="onSaveCard">保存到设备</button>
+            <button v-if="canSystemShare" class="hf-btn hf-btn--primary" @click="onSystemShare">系统分享</button>
           </div>
         </div>
       </div>

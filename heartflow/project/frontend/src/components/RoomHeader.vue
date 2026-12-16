@@ -33,8 +33,8 @@
 
       <div class="rh-titles">
         <p v-if="kicker || $slots.kicker" class="rh-kicker"><slot name="kicker">{{ kicker }}</slot></p>
-        <h1 class="rh-title"><slot name="title">{{ title }}</slot></h1>
-        <p v-if="subtitle || $slots.subtitle" class="rh-subtitle">
+        <h1 class="hf-panel-title rh-title"><slot name="title">{{ title }}</slot></h1>
+        <p v-if="subtitle || $slots.subtitle" class="hf-panel-sub rh-subtitle">
           <slot name="subtitle">{{ subtitle }}</slot>
         </p>
       </div>
