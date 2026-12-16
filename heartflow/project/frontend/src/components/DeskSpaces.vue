@@ -399,7 +399,7 @@ watch(() => route.query.desk, (id) => {
 .ds-new {
   width: 74px; padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-lg);
   border: 1px dashed rgba(150, 170, 210, .3); background: transparent;
-  color: #8a94ad; cursor: pointer; display: flex; flex-direction: column;
+  color: rgb(var(--hf-ink-warm-138-148-173-rgb)); cursor: pointer; display: flex; flex-direction: column;
   align-items: center; gap: var(--hf-s-xxs);
 }
 .ds-new:hover { border-color: var(--accent, #c49a6a); color: #dbe3f7; }
@@ -496,7 +496,7 @@ watch(() => route.query.desk, (id) => {
 }
 .ds-item-out {
   position: absolute; top: 3px; right: var(--hf-s-xs); width: 18px; height: 18px; border-radius: var(--hf-r-xs);
-  display: grid; place-items: center; font-size: var(--hf-f-micro); color: #8a94ad; opacity: 0;
+  display: grid; place-items: center; font-size: var(--hf-f-micro); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); opacity: 0;
 }
 .ds-cell-wrap:hover .ds-item-out, .ds-item-out:focus-visible { opacity: 1; }
 .ds-item-out:hover { background: rgba(220, 90, 90, .25); color: #ff9f9f; }

@@ -156,10 +156,10 @@ onMounted(refresh)
   align-items: center;
   justify-content: center;
   
-  flex-shrink: 0; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(240, 192, 64, 0.3);
+  flex-shrink: 0; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
   /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
      ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
-  background: rgba(240, 192, 64, 0.08); color: rgb(var(--hf-ink-warm-240-192-64-rgb)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08); color: rgb(var(--hf-ink-warm-240-192-64-rgb)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -184,13 +184,13 @@ onMounted(refresh)
 .opp-phase-label { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.8); }
 .opp-phase-planets { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .opp-planet-chip { cursor: pointer; border-bottom: 1px dashed transparent; }
-.opp-planet-chip.is-sel { color: var(--warning); border-bottom-color: rgba(240, 192, 64, 0.5); }
+.opp-planet-chip.is-sel { color: var(--warning); border-bottom-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.5); }
 
 .opp-body {
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm); border-radius: var(--hf-r-sm);
   background: var(--bg-card, var(--bg-surface));
-  border: 1px solid rgba(240, 192, 64, 0.16);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
 }
 .opp-body-head { display: flex; align-items: baseline; gap: var(--hf-s-xs); }
 .opp-body-head b { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.88); }
@@ -201,7 +201,7 @@ onMounted(refresh)
 .opp-phase-targets { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .opp-target-chip {
   font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.75);
-  background: rgba(240, 192, 64, 0.08); border: 1px solid rgba(240, 192, 64, 0.16);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08); border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
 }
 .opp-phase-empty { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.35); }
 .opp-phase-tip { margin: 0; font-size: var(--hf-f-xs); line-height: 1.6; color: var(--w2-opp-phase-tip-fg, rgba(var(--hf-ink-warm-232-221-200-rgb), 0.6)); }

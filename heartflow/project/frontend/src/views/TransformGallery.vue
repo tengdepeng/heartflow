@@ -908,5 +908,5 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 [data-bg="light"] .tg-type-chip { background: rgba(255, 255, 255, 0.92); }
 [data-bg="light"] .tg-type-chip .type-label,
 [data-bg="light"] .tg-type-chip .type-count { color: rgba(43, 38, 32, 0.85); }
-[data-bg="light"] .tg-type-chip.active { background: rgba(138, 154, 122, 0.22); }
+[data-bg="light"] .tg-type-chip.active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22); }
 </style>

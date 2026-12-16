@@ -524,7 +524,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-overview-value {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -560,7 +560,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   outline: none;
   font-size: var(--hf-f-base);
   font-family: inherit;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .rm-search-input::placeholder {
@@ -630,13 +630,13 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-group-badge--world {
-  background: rgba(138, 154, 122, 0.15);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .rm-group-badge--work {
   background: rgba(184, 160, 128, 0.15);
-  color: #b8a080;
+  color: rgb(var(--hf-ink-warm-184-160-128-rgb));
 }
 
 .rm-group-badge--system {
@@ -715,7 +715,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -748,8 +748,8 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-room-group-tag--world {
-  background: rgba(138, 154, 122, 0.12);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .rm-room-group-tag--system {
@@ -767,7 +767,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   color: color-mix(in srgb, #c4a060 40%, #000);
 }
 [data-bg="light"] .rm-room-group-tag--world {
-  color: color-mix(in srgb, #8a9a7a 40%, #000);
+  color: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 40%, #000);
 }
 [data-bg="light"] .rm-room-group-tag--system {
   color: color-mix(in srgb, var(--text-muted-alt) 60%, #000);
@@ -903,7 +903,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   background: var(--hf-overlay-black-9);
   font-size: var(--hf-f-sm);
   font-family: inherit;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   outline: none;
   transition: border-color var(--hf-motion-md);
   box-sizing: border-box;
@@ -985,10 +985,10 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 .rm-detail-pin-btn:hover {
   background: var(--hf-overlay-white-8);
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
 }
 .rm-detail-pin-btn.is-on {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.16);
 }
 .rm-detail-pin-msg {
@@ -1050,9 +1050,9 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   flex-shrink: 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(138, 154, 122, 0.3);
-  background: rgba(138, 154, 122, 0.1);
-  color: #8a9a7a;
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1060,7 +1060,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-lock-btn:hover:not(:disabled) {
-  background: rgba(138, 154, 122, 0.18);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
 }
 
 .rm-lock-btn:disabled {
@@ -1086,7 +1086,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-lock-msg {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .rm-lock-msg--err {

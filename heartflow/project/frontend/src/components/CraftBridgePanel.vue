@@ -155,7 +155,7 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 .crbp-health--flourish { background: rgba(112, 168, 110, 0.18); color: #8fcf8a; }
 .crbp-health--stable { background: rgba(160, 150, 100, 0.18); color: #d8c978; }
 .crbp-health--growing { background: rgba(120, 150, 190, 0.18); color: #9db9e0; }
-.crbp-health--sprout { background: rgba(196, 106, 90, 0.18); color: #d98f7c; }
+.crbp-health--sprout { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18); color: #d98f7c; }
 .crbp-health--idle { background: rgba(120, 120, 128, 0.16); color: #9a9aa2; }
 .crbp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .crbp-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); letter-spacing: 0.5px; color: #8f897b; }
@@ -183,11 +183,11 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 .crbp-synth-meta { font-size: var(--hf-f-xs); color: #8b877a; }
 .crbp-recs-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin: 0; padding: 0; list-style: none; }
 .crbp-recs-item { display: flex; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.04); border-left: 3px solid #8b877a; }
-.crbp-recs-item.crbp-prio-high { border-left-color: #c46a5a; }
+.crbp-recs-item.crbp-prio-high { border-left-color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .crbp-recs-item.crbp-prio-medium { border-left-color: #d0b269; }
 .crbp-recs-item.crbp-prio-low { border-left-color: var(--accent-blue); }
 .crbp-recs-tag { flex: none; align-self: flex-start; padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); font-size: var(--hf-f-micro); font-weight: var(--hf-fw-semibold); }
-.crbp-recs-tag.tag-high { background: rgba(196, 106, 90, 0.2); color: #e0a396; }
+.crbp-recs-tag.tag-high { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a396; }
 .crbp-recs-tag.tag-medium { background: rgba(208, 178, 105, 0.2); color: #e0cc8f; }
 .crbp-recs-tag.tag-low { background: rgba(107, 159, 196, 0.2); color: #9db9e0; }
 .crbp-recs-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }

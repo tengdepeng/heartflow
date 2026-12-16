@@ -270,7 +270,7 @@ const viewBox = '0 0 260 230'
 }
 .tlr {
   padding: var(--hf-s-xs) var(--hf-s-xxs) var(--hf-s-lg);
-  color: var(--text-primary, #e8e0d8));
+  color: var(--text-primary));
 }
 .tlr-head {
   display: flex;
@@ -347,7 +347,7 @@ const viewBox = '0 0 260 230'
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-sm);
-  color: var(--text-primary, #e8e0d8));
+  color: var(--text-primary));
 }
 .tlr-card-kicker {
   font-size: var(--hf-f-xs);
@@ -430,8 +430,8 @@ const viewBox = '0 0 260 230'
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .tlr-emo-item b { margin-left: var(--hf-s-xxs); }
-.tlr-emo-item b.is-rising { color: #8a9a7a; }
-.tlr-emo-item b.is-falling { color: #c46a5a; }
+.tlr-emo-item b.is-rising { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.tlr-emo-item b.is-falling { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .tlr-emo-item b.is-stable { color: var(--tlr-accent-text); }
 .tlr-emo-rows { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .tlr-emo-row {
@@ -450,7 +450,7 @@ const viewBox = '0 0 260 230'
 .tlr-tag-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); flex-wrap: wrap; }
 .tlr-tag-name { width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)); }
 .tlr-tag-bar { flex: 1; min-width: 60px; height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.1); overflow: hidden; }
-.tlr-tag-fill { display: block; height: 100%; background: linear-gradient(90deg, #8a9a7a, var(--tlr-accent)); border-radius: var(--hf-r-hair); }
+.tlr-tag-fill { display: block; height: 100%; background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--tlr-accent)); border-radius: var(--hf-r-hair); }
 .tlr-tag-sub { width: 118px; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); white-space: nowrap; }
 .tlr-tag-related { display: flex; gap: var(--hf-s-xs); width: 100%; padding-left: 74px; margin-top: -1px; }
 .tlr-tag-chip { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.12); color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }

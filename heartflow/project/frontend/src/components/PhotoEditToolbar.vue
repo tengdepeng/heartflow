@@ -700,12 +700,12 @@ function reset() {
 .pd-edit-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .pd-edit-x {
   border: none;
   background: transparent;
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   font-size: var(--hf-f-xl);
   cursor: pointer;
   line-height: 1;
@@ -748,14 +748,14 @@ function reset() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .pd-edit-filter.active {
   background: rgba(120, 150, 200, 0.22);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .pd-edit-img-orig {
   position: absolute;
@@ -797,7 +797,7 @@ function reset() {
   cursor: pointer;
   padding: 0;
 }
-.pd-ann-color.active { border-color: #dce4f0; }
+.pd-ann-color.active { border-color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 .pd-ann-tip {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, #8a97ad);
@@ -816,7 +816,7 @@ function reset() {
   align-items: center;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
 }
 .pd-ann-list button:disabled { opacity: 0.5; cursor: not-allowed; }
 /* D6：贴纸/相框覆盖层铺满预览、置于最上层，但 pointer-events:none 不拦截 D4 标注采集 */
@@ -850,7 +850,7 @@ function reset() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: rgba(8, 10, 14, 0.4);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
   font-size: var(--hf-f-base);
   cursor: pointer;
 }
@@ -879,7 +879,7 @@ function reset() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: rgba(8, 10, 14, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
   font-size: var(--hf-f-xs);
 }
 .pd-edit-preset-error {
@@ -892,13 +892,13 @@ function reset() {
   align-items: center;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   padding: 2px var(--hf-s-xs);
 }
 .pd-edit-preset-del {
   border: none;
   background: transparent;
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   font-size: var(--hf-f-base);
   cursor: pointer;
   line-height: 1;
@@ -909,10 +909,10 @@ function reset() {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   margin-bottom: 4px;
 }
-.pd-edit-adjust-row b { text-align: right; font-weight: normal; color: #dce4f0; }
+.pd-edit-adjust-row b { text-align: right; font-weight: normal; color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 .pd-edit-note {
   font-size: var(--hf-f-xs);
   color: #6d7a90;

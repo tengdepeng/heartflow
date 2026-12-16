@@ -98,7 +98,7 @@ function goAlbum() {
   min-width: var(--hf-s-md);
   padding: 0 var(--hf-s-xxs);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.85);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.85);
   color: #1a1712;
   font-size: var(--hf-f-micro);
   line-height: var(--hf-s-md);

@@ -141,7 +141,7 @@ async function onFiles(event: Event) {
 }
 .bss-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .bss-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.bss-title { font-size: 14px; font-weight: 600; color: var(--text-primary, #e8e0d8); }
+.bss-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
 .bss-badge {
   font-size: 11px; padding: 2px 8px; border-radius: 999px;
   color: rgba(var(--accent-text-rgb), 0.72);
@@ -168,7 +168,7 @@ async function onFiles(event: Event) {
   flex: none; width: 16px; text-align: center; font-size: 11px;
   color: rgba(var(--accent-text-rgb), 0.45); font-variant-numeric: tabular-nums;
 }
-.bss-item--playing .bss-item-index { color: var(--accent, #d4a574); }
+.bss-item--playing .bss-item-index { color: var(--accent); }
 .bss-item-icon {
   flex: none; width: 24px; height: 24px; border-radius: 7px;
   display: flex; align-items: center; justify-content: center; font-size: 12px;
@@ -177,7 +177,7 @@ async function onFiles(event: Event) {
 .bss-item-icon--video { background: rgba(127, 212, 255, 0.16); color: #8fe3ff; }
 .bss-item-name {
   flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: 12px; color: var(--text-primary, #e8e0d8);
+  font-size: 12px; color: var(--text-primary);
 }
 .bss-item-move,
 .bss-item-del {
@@ -207,5 +207,5 @@ async function onFiles(event: Event) {
 .bss-mode.active { background: rgba(var(--accent-rgb), 0.24); color: var(--accent-text, #e8d0a6); font-weight: 600; }
 .bss-opt { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(var(--accent-text-rgb), 0.85); }
 .bss-opt--range input { width: 96px; }
-.bss-msg { margin: 10px 0 0; font-size: 12px; color: var(--accent, #d4a574); }
+.bss-msg { margin: 10px 0 0; font-size: 12px; color: var(--accent); }
 </style>

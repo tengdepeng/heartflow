@@ -99,7 +99,7 @@ const projected = computed(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -124,7 +124,7 @@ const projected = computed(() => {
   border-radius: var(--hf-r-md);
   overflow: hidden;
   border: 1px solid var(--hf-overlay-white-3);
-  background: radial-gradient(circle at 50% 50%, rgba(90, 184, 160, 0.05), rgba(14, 16, 24, 0.6));
+  background: radial-gradient(circle at 50% 50%, rgba(90, 184, 160, 0.05), rgba(var(--hf-ink-moss-22-26-21-rgb), 0.6));
 }
 .gp-globe {
   width: 100%;

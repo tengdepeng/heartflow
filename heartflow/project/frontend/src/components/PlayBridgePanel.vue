@@ -240,7 +240,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-roi-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .pbp-roi-count {
   width: 18px;
@@ -268,7 +268,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-heat-bar {
   width: 22px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
-  background: linear-gradient(180deg, var(--warning), #c46a5a);
+  background: linear-gradient(180deg, var(--warning), rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 .pbp-heat-label {
   font-size: var(--hf-f-micro);
@@ -303,7 +303,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-profile-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .pbp-profile-pct {
   width: 38px;
@@ -328,16 +328,16 @@ function priLabel(p: PlayRecommendation['priority']): string {
   margin-top: var(--hf-s-xxs);
 }
 .pbp-rec-pri--high {
-  background: rgba(196, 106, 90, 0.25);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .pbp-rec-pri--medium {
-  background: rgba(240, 192, 64, 0.2);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2);
   color: var(--warning);
 }
 .pbp-rec-pri--low {
-  background: rgba(138, 154, 122, 0.25);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .pbp-rec-body {
   display: flex;

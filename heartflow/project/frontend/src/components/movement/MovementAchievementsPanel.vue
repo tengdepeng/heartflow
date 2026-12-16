@@ -216,7 +216,7 @@ function createPlan() {
 .map2-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .map2-sub {
   font-size: var(--hf-f-xs);
@@ -252,7 +252,7 @@ function createPlan() {
 .map2-active-name {
   flex: 1;
   font-size: var(--hf-f-sm);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .map2-active-meta {
   font-size: var(--hf-f-xs);
@@ -324,7 +324,7 @@ function createPlan() {
 }
 .map2-plan-active {
   font-size: var(--hf-f-xs);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   flex-shrink: 0;
 }
 .map2-create {
@@ -339,7 +339,7 @@ function createPlan() {
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   border-radius: var(--hf-r-sm);
   background: var(--bg-card, rgba(var(--bg-primary-rgb), 0.6));
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -358,7 +358,7 @@ function createPlan() {
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   border-radius: var(--hf-r-sm);
   background: var(--bg-card, rgba(var(--bg-primary-rgb), 0.6));
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -369,7 +369,7 @@ function createPlan() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -402,7 +402,7 @@ function createPlan() {
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .map2-ach-label {
   font-size: var(--hf-f-micro);
@@ -498,7 +498,7 @@ function createPlan() {
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .map2-score-label {
   font-size: var(--hf-f-micro);

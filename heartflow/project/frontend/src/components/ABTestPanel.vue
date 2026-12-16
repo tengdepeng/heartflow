@@ -370,7 +370,7 @@ function formatTime(ts: string): string {
 .abp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .abp-sub {
   font-size: var(--hf-f-xs);
@@ -395,7 +395,7 @@ function formatTime(ts: string): string {
   /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
      ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .abp-stats {
   display: flex;
@@ -409,8 +409,8 @@ function formatTime(ts: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.05);
-  border: 1px solid rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   min-width: 72px;
 }
 .abp-stat-value {
@@ -435,7 +435,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .abp-input {
@@ -446,7 +446,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--warning);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -474,7 +474,7 @@ function formatTime(ts: string): string {
   flex: 1;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .abp-exp-status,
 .abp-report-status {
@@ -488,16 +488,16 @@ function formatTime(ts: string): string {
   color: var(--accent-text);
 }
 .st-running {
-  background: rgba(138, 154, 122, 0.14);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .st-stopped {
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
 }
 .st-completed {
-  background: rgba(138, 154, 122, 0.14);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .st-archived {
   background: rgba(122, 127, 140, 0.14);
@@ -532,11 +532,11 @@ function formatTime(ts: string): string {
   flex-shrink: 0;
 }
 .abp-sample-need-state.is-reached {
-  background: rgba(138, 154, 122, 0.14);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .abp-sample-need-state.is-pending {
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
 }
 .abp-sample-need-stat {
@@ -547,7 +547,7 @@ function formatTime(ts: string): string {
   margin-top: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
   color: var(--warning);
   font-size: var(--hf-f-xs);
 }
@@ -573,7 +573,7 @@ function formatTime(ts: string): string {
   min-height: var(--hf-ctrl-mini);
 }
 .abp-btn--small:hover {
-  border-color: rgba(240, 192, 64, 0.4);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
   color: var(--warning);
 }
 .abp-variant-list {
@@ -596,7 +596,7 @@ function formatTime(ts: string): string {
   flex: 1;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .abp-winner {
   font-size: var(--hf-f-xs);
@@ -606,8 +606,8 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(138, 154, 122, 0.14);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .abp-variant-metrics {
   display: flex;
@@ -621,7 +621,7 @@ function formatTime(ts: string): string {
   margin-top: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
   color: var(--warning);
   font-size: var(--hf-f-xs);
 }

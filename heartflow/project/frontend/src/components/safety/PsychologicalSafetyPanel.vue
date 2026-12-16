@@ -351,7 +351,7 @@ function onMoodInput() {
 }
 
 .hotline-phone {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
 }

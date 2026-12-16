@@ -632,7 +632,7 @@ html:not([data-bg="light"]) .quickstart-card {
 }
 
 .qs-close:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: rgba(var(--accent-rgb, 184, 160, 128), 0.08);
 }
 
@@ -848,7 +848,7 @@ html:not([data-bg="light"]) .quickstart-card {
 
 .rn-item-title {
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1078,7 +1078,7 @@ html:not([data-bg="light"]) .quickstart-card {
 .es-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -1116,6 +1116,9 @@ html:not([data-bg="light"]) .quickstart-card {
     padding: var(--hf-s-lg);
     gap: var(--hf-s-lg);
   }
+
+  /* 邻接导航换行在 RoomHeader.vue ≤720px 的 .rh-actions .adj-nav 处理
+     （更高特异性，此处写 .adj-nav 会被覆盖，勿在此重复）。 */
 
   /* 内容优先房间：正文槽位 order 默认 0，首次引导卡后置，避免手机首屏被引导占满 */
   .room-layout--content-first .quickstart-card,

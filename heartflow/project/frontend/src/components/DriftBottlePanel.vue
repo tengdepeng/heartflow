@@ -343,7 +343,7 @@ function onPick() {
   line-height: 1;
   border: none;
   border-radius: 50%;
-  background: rgba(196, 106, 90, 0.26);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.26);
   color: #f0c6bb;
   font-size: var(--hf-f-base);
   cursor: pointer;

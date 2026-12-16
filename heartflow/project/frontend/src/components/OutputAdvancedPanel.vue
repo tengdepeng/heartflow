@@ -361,8 +361,8 @@ function sizeLabel(bytes: number): string {
   transition: all var(--hf-motion-md);
 }
 .oa-chip.on {
-  background: rgba(138, 154, 122, 0.25);
-  border-color: rgba(138, 154, 122, 0.6);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
   color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .oa-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -386,8 +386,8 @@ function sizeLabel(bytes: number): string {
   cursor: not-allowed;
 }
 .oa-btn-primary {
-  background: rgba(138, 154, 122, 0.3);
-  border-color: rgba(138, 154, 122, 0.6);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
   color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .oa-btn-sm {
@@ -420,7 +420,7 @@ function sizeLabel(bytes: number): string {
   min-height: var(--hf-ctrl-mini);
 }
 .oa-preset.active {
-  background: rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
   color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .oa-preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -465,7 +465,7 @@ function sizeLabel(bytes: number): string {
   border-bottom: none;
 }
 .oa-select-row.on {
-  background: rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 .oa-sr-type {
   flex-shrink: 0;
@@ -512,11 +512,11 @@ function sizeLabel(bytes: number): string {
   border-radius: var(--hf-r-pill);
 }
 .oa-history-status.completed {
-  background: rgba(138, 154, 122, 0.2);
-  color: #c9d6b8;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .oa-history-status.failed {
-  background: rgba(196, 106, 90, 0.2);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
   color: #d98c7a;
 }
 

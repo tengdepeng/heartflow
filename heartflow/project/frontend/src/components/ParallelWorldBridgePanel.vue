@@ -180,11 +180,11 @@ function suggestText(s: MergeSuggestion): string {
   border: 1px solid var(--hf-overlay-white-7);
 }
 .pwb-summary-chip.active {
-  border-color: rgba(138, 154, 122, 0.5);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5);
   color: #a8b898;
 }
 .pwb-summary-chip.trunk {
-  border-color: rgba(196, 106, 90, 0.45);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.45);
   color: #d08a7a;
 }
 .pwb-branch-list {
@@ -202,7 +202,7 @@ function suggestText(s: MergeSuggestion): string {
   border: 1px solid var(--hf-overlay-white-4);
 }
 .pwb-branch.active {
-  border-color: rgba(138, 154, 122, 0.45);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.45);
 }
 .pwb-branch-dot {
   width: 10px;
@@ -228,14 +228,14 @@ function suggestText(s: MergeSuggestion): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   color: #d8b458;
 }
 .pwb-branch-active {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.18);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   color: #a8b898;
 }
 .pwb-empty,
@@ -255,7 +255,7 @@ function suggestText(s: MergeSuggestion): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: #d8b458;
 }
 .pwb-suggest-text {

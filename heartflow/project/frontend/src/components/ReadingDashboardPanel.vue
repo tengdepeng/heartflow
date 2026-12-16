@@ -268,7 +268,7 @@ onMounted(() => {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #c49a5a, #8a9a7a);
+  background: linear-gradient(90deg, #c49a5a, rgb(var(--hf-ink-moss-138-154-122-rgb)));
   transition: width var(--hf-motion-xl);
 }
 
@@ -343,7 +343,7 @@ onMounted(() => {
   display: block;
   width: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(180deg, #c49a5a, #8a9a7a);
+  background: linear-gradient(180deg, #c49a5a, rgb(var(--hf-ink-moss-138-154-122-rgb)));
   opacity: 0.85;
 }
 

@@ -659,7 +659,7 @@ const {
 
 .book-atomic {
   font-size: var(--hf-f-xs);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   border: 1px solid rgba(var(--accent-rgb), 0.5);
   border-radius: var(--hf-r-xs);
   padding: 0 var(--hf-s-xs);
@@ -700,7 +700,7 @@ const {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   white-space: nowrap;
 }
 

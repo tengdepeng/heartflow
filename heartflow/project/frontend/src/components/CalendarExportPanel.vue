@@ -114,7 +114,7 @@ function downloadResult() {
 .ce-panel-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .ce-panel-sub {
   font-size: var(--hf-f-xs);
@@ -144,7 +144,7 @@ function downloadResult() {
   font-size: var(--hf-f-sm);
 }
 .ce-sep {
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   font-size: var(--hf-f-xs);
 }
 .ce-btn {
@@ -152,14 +152,14 @@ function downloadResult() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ce-btn-primary {
   background: rgba(120, 150, 200, 0.2);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .ce-btn:disabled {
   opacity: 0.4;
@@ -167,7 +167,7 @@ function downloadResult() {
 }
 .ce-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
 }
 .ce-result-meta {
   display: flex;
@@ -185,7 +185,7 @@ function downloadResult() {
   padding: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   max-height: 180px;
   overflow: auto;
   white-space: pre-wrap;

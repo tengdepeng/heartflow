@@ -117,8 +117,8 @@ function shortTime(iso: string): string {
 .hmr {
   margin: var(--hf-s-md) 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
-  background: linear-gradient(160deg, rgba(240, 192, 64, 0.08), rgba(107, 159, 196, 0.05));
-  border: 1px solid rgba(240, 192, 64, 0.25);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08), rgba(107, 159, 196, 0.05));
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25);
   border-radius: var(--hf-r-lg);
 }
 .hmr-head { margin-bottom: var(--hf-s-sm); }
@@ -136,7 +136,7 @@ function shortTime(iso: string): string {
 .hmr-stats { display: flex; gap: var(--hf-s-sm); margin: var(--hf-s-sm) 0; }
 .hmr-stat {
   flex: 1; padding: var(--hf-s-sm); text-align: center; background: var(--hf-overlay-white-12);
-  border: 1px solid rgba(240, 192, 64, 0.2); border-radius: var(--hf-r-md);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2); border-radius: var(--hf-r-md);
 }
 /* W2 第七批：--hf-overlay-white-12 实为 rgba(255,255,255,0.7) ⇒ 恒浅卡（深态实测
    bg 182 / 浅态 252）。原中明度色系对比不足（stat-num 1.58 / stat-label 1.48 /
@@ -149,10 +149,10 @@ function shortTime(iso: string): string {
    加深版 #523b06 深态 1.80 不达标（探针因🔄 emoji 跳过未报）。改 --text-primary
    双主题翻转（深态 14.5 / 浅态 15.1），暖金意图由边框 rgba(240,192,64,0.4) 保留。 */
 .hmr-reset {
-  padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(240, 192, 64, 0.4);
+  padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
   border-radius: var(--hf-r-pill); background: transparent; color: var(--text-primary); cursor: pointer;
 }
-.hmr-reset:hover { background: rgba(240, 192, 64, 0.1); }
+.hmr-reset:hover { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1); }
 /* W2 第七批：空态文案同在页面底上（外层 div 有子元素被探针跳过；内层 <p> 无 emoji，
    若渲染即为实测叶节点——v-if 空态当前数据态未渲染故未报，已手算复核）。
    原 #8a9a7a 浅态不达标、加深版 #3a4434 深态 1.85 不达标。改 --text-bright
@@ -162,7 +162,7 @@ function shortTime(iso: string): string {
 .hmr-empty p { margin: 0; line-height: 1.6; }
 .hmr-item {
   margin: var(--hf-s-sm) 0; padding: var(--hf-s-sm) var(--hf-s-md); background: var(--hf-overlay-white-12);
-  border: 1px solid rgba(240, 192, 64, 0.2); border-radius: var(--hf-r-md);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2); border-radius: var(--hf-r-md);
 }
 /* W2 第七批：off 态 opacity 稀释与「恒浅卡 + 深墨字」范式根本冲突——卡底
    rgba(255,255,255,0.7) 叠深页得 rgb(182)，元素 opacity α 把整卡拖向深页：0.85 时
@@ -176,7 +176,7 @@ function shortTime(iso: string): string {
 .hmr-item-main { display: flex; align-items: center; gap: var(--hf-s-sm); flex: 1; }
 .hmr-item-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #1a1a2e; }
 .hmr-item-type {
-  font-size: var(--hf-f-xs); color: #523b06; background: rgba(240, 192, 64, 0.12);
+  font-size: var(--hf-f-xs); color: #523b06; background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill);
 }
 .hmr-toggle {
@@ -184,7 +184,7 @@ function shortTime(iso: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); border: 1px solid rgba(196, 106, 90, 0.4);
+  padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
   border-radius: var(--hf-r-pill); background: transparent; color: #7a2818; cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);

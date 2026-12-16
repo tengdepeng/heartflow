@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
   border-radius: var(--hf-r-pill);
   background: rgba(26, 24, 30, 0.92);
   border: 1px solid var(--glass-clear-rim, rgba(212, 165, 116, 0.35));
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs, 11px);
   white-space: nowrap;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
@@ -168,9 +168,9 @@ onBeforeUnmount(() => {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 1px solid rgba(212, 165, 116, .3);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), .3);
   background: rgba(20, 16, 12, .7);
-  color: #d4a574;
+  color: var(--accent);
   font-size: 11px;
   line-height: 1;
   cursor: pointer;

@@ -197,14 +197,14 @@ function formatTime(ts: string): string {
 
 .rnp-badge-warn {
   color: var(--warning);
-  border-color: rgba(240, 192, 64, 0.3);
-  background: rgba(240, 192, 64, 0.08);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 
 .rnp-badge-positive {
-  color: #8a9a7a;
-  border-color: rgba(138, 154, 122, 0.3);
-  background: rgba(138, 154, 122, 0.08);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 
 .rnp-empty {
@@ -343,7 +343,7 @@ function formatTime(ts: string): string {
 }
 
 .rnp-dim-dot--on {
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
   box-shadow: 0 0 6px rgba(138, 154, 122, 0.5);
 }
 

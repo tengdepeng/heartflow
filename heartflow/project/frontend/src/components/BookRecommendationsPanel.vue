@@ -281,7 +281,7 @@ onMounted(() => {
    border: none; background: transparent; color: rgba(255, 246, 230, 0.35); cursor: pointer; font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); 
   min-height: var(--hf-ctrl-mini);
 }
-.brp-rec-dismiss:hover { color: #c46a5a; }
+.brp-rec-dismiss:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 .brp-pref-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .brp-pref-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -296,9 +296,9 @@ onMounted(() => {
 .brp-pref-fact-val { font-size: var(--hf-f-sm); color: #b8a088; }
 .brp-exclusions { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .brp-exclusion {
-  display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(196, 106, 90, 0.1); border: 1px solid rgba(196, 106, 90, 0.2); color: rgba(255, 246, 230, 0.7); }
+  display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1); border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: rgba(255, 246, 230, 0.7); }
 .brp-exclusion-x { border: none; background: transparent; color: rgba(255, 246, 230, 0.4); cursor: pointer; font-size: var(--hf-f-micro); padding: 0; }
-.brp-exclusion-x:hover { color: #c46a5a; }
+.brp-exclusion-x:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 
 /* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。

@@ -144,7 +144,7 @@ function onTint(e: Event) {
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   border-radius: var(--hf-r-md);
   background: transparent;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
   font-family: inherit;
   transition: all calc(var(--hf-motion-md) - 20ms);
@@ -154,7 +154,7 @@ function onTint(e: Event) {
   background: rgba(var(--accent-rgb), 0.06);
 }
 .cp-geom.active {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.14);
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.18);
 }
@@ -191,7 +191,7 @@ function onTint(e: Event) {
 }
 .cp-preview-glyph {
   font-size: var(--hf-icon-xl);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 .cp-label-input {
   display: flex;
@@ -205,13 +205,13 @@ function onTint(e: Event) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: var(--hf-overlay-black-7);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-family: inherit;
   font-size: var(--hf-f-sm);
 }
 .cp-label-input input:focus {
   outline: none;
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
 }
 .cp-hint {
   font-size: var(--hf-f-xs);
@@ -245,12 +245,12 @@ function onTint(e: Event) {
 .cp-range-label em {
   font-style: normal;
   font-variant-numeric: tabular-nums;
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-weight: var(--hf-fw-semibold);
 }
 .cp-range input[type='range'] {
   width: 100%;
-  accent-color: var(--accent, #d4a574);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 .cp-color {

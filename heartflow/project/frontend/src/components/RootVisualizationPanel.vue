@@ -145,45 +145,45 @@ function nodeY(id: string): number {
 <style scoped>
 .rvp {
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg);
-  background: var(--card-bg); border: 1px solid rgba(138, 154, 122, 0.18);
+  background: var(--card-bg); border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   display: flex; flex-direction: column; gap: var(--hf-s-lg);
 }
 .rvp-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.rvp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #8a9a7a; letter-spacing: 1px; }
-.rvp-sub { font-size: var(--hf-f-xs); color: rgba(138, 154, 122, 0.5); }
-.rvp-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(138, 154, 122, 0.35); }
+.rvp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); letter-spacing: 1px; }
+.rvp-sub { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5); }
+.rvp-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35); }
 .rvp-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
 .rvp-empty p { font-size: var(--hf-f-xs); }
 
 /* 生命力 */
-.rvp-vitality { display: flex; align-items: center; gap: var(--hf-s-lg); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(138,154,122,0.05); border: 1px solid rgba(138,154,122,0.1); flex-wrap: wrap; }
+.rvp-vitality { display: flex; align-items: center; gap: var(--hf-s-lg); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.05); border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1); flex-wrap: wrap; }
 .rvp-vitality-main { display: flex; align-items: center; gap: var(--hf-s-md); }
 .rvp-vitality-ring { width: 84px; height: 84px; border-radius: 50%; flex: 0 0 84px; display: flex; align-items: center; justify-content: center; }
 .rvp-vitality-inner { width: 64px; height: 64px; border-radius: 50%; background: var(--card-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.rvp-vitality-num { font-size: var(--hf-f-xl); color: #8a9a7a; font-weight: var(--hf-fw-bold); }
-.rvp-vitality-label { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.5); }
+.rvp-vitality-num { font-size: var(--hf-f-xl); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-weight: var(--hf-fw-bold); }
+.rvp-vitality-label { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5); }
 .rvp-vitality-info { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rvp-vitality-rating { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); width: fit-content; }
-.rvp-vitality-rating.vr-excellent { background: rgba(138,154,122,0.2); color: #8a9a7a; }
+.rvp-vitality-rating.vr-excellent { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .rvp-vitality-rating.vr-good { background: rgba(107,159,196,0.2); color: var(--accent-text); }
-.rvp-vitality-rating.vr-fair { background: rgba(232,182,76,0.2); color: #e8b64c; }
-.rvp-vitality-rating.vr-poor, .rvp-vitality-rating.vr-critical { background: rgba(196,106,90,0.2); color: #c46a5a; }
-.rvp-vitality-weak { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.6); }
+.rvp-vitality-rating.vr-fair { background: rgba(232,182,76,0.2); color: rgb(var(--hf-ink-warm-232-182-76-rgb)); }
+.rvp-vitality-rating.vr-poor, .rvp-vitality-rating.vr-critical { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+.rvp-vitality-weak { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6); }
 .rvp-layer-bars { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); min-width: 160px; }
 .rvp-layer-bar { display: grid; grid-template-columns: 36px 1fr 22px; align-items: center; gap: var(--hf-s-sm); }
 .rvp-layer-name { font-size: var(--hf-f-micro); color: rgba(200,220,210,0.7); }
-.rvp-layer-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(138,154,122,0.12); overflow: hidden; }
+.rvp-layer-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12); overflow: hidden; }
 .rvp-layer-track i { display: block; height: 100%; transition: width var(--hf-motion-2xl); }
-.rvp-layer-track .lb-soil { background: #8a9a7a; }
+.rvp-layer-track .lb-soil { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .rvp-layer-track .lb-era { background: var(--accent-blue); }
 .rvp-layer-track .lb-branch { background: #cf8b6b; }
-.rvp-layer-val { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.6); text-align: right; }
+.rvp-layer-val { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6); text-align: right; }
 
 /* 区块 */
 .rvp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .rvp-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
-.rvp-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(138,154,122,0.75); letter-spacing: 1px; }
-.rvp-block-note { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.45); }
+.rvp-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.75); letter-spacing: 1px; }
+.rvp-block-note { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.45); }
 
 /* 图谱 */
 .rvp-tree { display: flex; justify-content: center; }
@@ -192,17 +192,17 @@ function nodeY(id: string): number {
 .rvp-tree-node--selected circle { stroke-width: 2.5; }
 .rvp-tree-text { font-size: var(--hf-f-micro); }
 .rvp-legend { display: flex; gap: var(--hf-s-md); flex-wrap: wrap; }
-.rvp-legend-item { display: flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-micro); color: rgba(138,154,122,0.7); }
+.rvp-legend-item { display: flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.7); }
 .rvp-legend-item i { width: 10px; height: 10px; border-radius: var(--hf-r-hair); display: inline-block; }
 
 /* 聚类 */
 .rvp-clusters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--hf-s-sm); }
-.rvp-cluster { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(138,154,122,0.04); border: 1px solid; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.rvp-cluster { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04); border: 1px solid; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rvp-cluster-head { display: flex; justify-content: space-between; align-items: center; }
 .rvp-cluster-name { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
-.rvp-cluster-size { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.5); }
-.rvp-cluster-strength { height: 4px; border-radius: var(--hf-r-hair); background: rgba(138,154,122,0.1); overflow: hidden; }
+.rvp-cluster-size { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5); }
+.rvp-cluster-strength { height: 4px; border-radius: var(--hf-r-hair); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1); overflow: hidden; }
 .rvp-cluster-strength i { display: block; height: 100%; }
 .rvp-cluster-themes { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.rvp-cluster-theme { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(138,154,122,0.1); color: rgba(138,154,122,0.75); }
+.rvp-cluster-theme { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.75); }
 </style>

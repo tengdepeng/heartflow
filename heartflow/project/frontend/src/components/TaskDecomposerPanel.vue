@@ -124,12 +124,12 @@ function removePlan(planId: string) {
 
 <style scoped>
 .tdp-panel {
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.10), rgba(138, 154, 122, 0.03));
-  border: 1px solid rgba(138, 154, 122, 0.28);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.10), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.03));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.28);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-top: var(--hf-s-lg);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .tdp-head {
@@ -160,14 +160,14 @@ function removePlan(planId: string) {
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.22);
-  color: var(--w2-tdp-badge-fg, #8a9a7a);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
+  color: var(--w2-tdp-badge-fg, rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 
 .tdp-block {
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px dashed rgba(138, 154, 122, 0.2);
+  border-top: 1px dashed rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 .tdp-block-title {
@@ -190,7 +190,7 @@ function removePlan(planId: string) {
 .tdp-input {
   flex: 1;
   background: var(--hf-overlay-black-8);
-  border: 1px solid rgba(138, 154, 122, 0.3);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   border-radius: var(--hf-r-sm);
   color: inherit;
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -198,8 +198,8 @@ function removePlan(planId: string) {
 }
 
 .tdp-btn {
-  background: rgba(138, 154, 122, 0.18);
-  border: 1px solid rgba(138, 154, 122, 0.4);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4);
   color: inherit;
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-lg);
@@ -209,7 +209,7 @@ function removePlan(planId: string) {
 }
 
 .tdp-btn--primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 
 .tdp-btn:disabled {
@@ -220,7 +220,7 @@ function removePlan(planId: string) {
 .tdp-preview {
   margin-top: var(--hf-s-md);
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
 }
@@ -237,8 +237,8 @@ function removePlan(planId: string) {
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.22);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tdp-preview-task {
@@ -266,7 +266,7 @@ function removePlan(planId: string) {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: rgba(138, 154, 122, 0.2);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -285,18 +285,18 @@ function removePlan(planId: string) {
 }
 
 .tdp-pri--high {
-  background: rgba(196, 106, 90, 0.2);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .tdp-pri--medium {
-  background: rgba(240, 192, 64, 0.18);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18);
   color: #d8b04a;
 }
 
 .tdp-pri--low {
-  background: rgba(138, 154, 122, 0.18);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tdp-step-est {
@@ -312,7 +312,7 @@ function removePlan(planId: string) {
 
 .tdp-card {
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
 }
@@ -334,8 +334,8 @@ function removePlan(planId: string) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.18);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tdp-link {
@@ -345,7 +345,7 @@ function removePlan(planId: string) {
   
   background: none;
   border: none;
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
@@ -366,8 +366,8 @@ function removePlan(planId: string) {
 }
 
 .tdp-step-chip {
-  background: rgba(138, 154, 122, 0.12);
-  border: 1px solid rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
   color: inherit;
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -376,13 +376,13 @@ function removePlan(planId: string) {
 }
 
 .tdp-step-chip--doing {
-  border-color: rgba(240, 192, 64, 0.5);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.5);
   color: #d8b04a;
 }
 
 .tdp-step-chip--done {
-  border-color: rgba(138, 154, 122, 0.5);
-  color: #8a9a7a;
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   opacity: 0.7;
 }
 
@@ -397,6 +397,6 @@ function removePlan(planId: string) {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .tdp-badge { --w2-tdp-badge-fg: #5a6647; }
-[data-bg="light"] .tdp-hint { color: rgba(31, 27, 22, 0.9); opacity: 0.8; } /* 0.6 稀释 3.63→6.43 */
-[data-bg="light"] .tdp-empty { color: rgba(31, 27, 22, 0.9); opacity: 0.8; } /* 0.6 稀释 3.63→6.43 */
+[data-bg="light"] .tdp-hint { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); opacity: 0.8; } /* 0.6 稀释 3.63→6.43 */
+[data-bg="light"] .tdp-empty { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); opacity: 0.8; } /* 0.6 稀释 3.63→6.43 */
 </style>

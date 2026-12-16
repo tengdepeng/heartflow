@@ -93,7 +93,7 @@ function formatTime(iso: string) {
 .fts-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .fts-panel-sub {
   font-size: var(--hf-f-xs);
@@ -123,7 +123,7 @@ function formatTime(iso: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-sm);
 }
 .fts-btn {
@@ -132,7 +132,7 @@ function formatTime(iso: string) {
   border: 1px solid transparent;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   background: rgba(139, 155, 122, 0.2);
 }
 .fts-btn:disabled {
@@ -140,7 +140,7 @@ function formatTime(iso: string) {
   cursor: not-allowed;
 }
 .fts-btn-primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .fts-index-note {
   margin-top: var(--hf-s-sm);
@@ -162,7 +162,7 @@ function formatTime(iso: string) {
 .fts-result-type {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .fts-result-score {
   font-size: var(--hf-f-xs);
@@ -182,7 +182,7 @@ function formatTime(iso: string) {
 .fts-highlight {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.85);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
 }

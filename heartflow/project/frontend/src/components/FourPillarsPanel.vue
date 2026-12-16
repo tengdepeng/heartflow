@@ -66,7 +66,7 @@ function resetBirth() {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -182,7 +182,7 @@ function resetBirth() {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   /* W2 deep: inline p.color purple #8e44ad only 3.17; override via local var, light keeps deep ink. */
-  color: var(--w2-sm-pillar-label-fg, rgba(232, 224, 216, 0.9)) !important;
+  color: var(--w2-sm-pillar-label-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.9)) !important;
 }
 
 .sm-pillar-keyword {

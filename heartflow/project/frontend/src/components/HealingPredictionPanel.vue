@@ -197,8 +197,8 @@ function dirLabel(d: string) {
 .hpp-factor { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .hpp-factor-name { width: 110px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7); }
 .hpp-factor-dir { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); }
-.hpp-factor-dir.is-accelerates { background: rgba(138, 154, 122, 0.15); color: #8a9a7a; }
-.hpp-factor-dir.is-slows { background: rgba(196, 106, 90, 0.15); color: #c46a5a; }
+.hpp-factor-dir.is-accelerates { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.hpp-factor-dir.is-slows { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.15); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .hpp-factor-dir.is-neutral { background: rgba(232, 221, 208, 0.1); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); }
 .hpp-factor-bar { flex: 1; height: 5px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; min-width: 60px; }
 .hpp-factor-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(168 55% 55%), hsl(34 60% 60%)); }

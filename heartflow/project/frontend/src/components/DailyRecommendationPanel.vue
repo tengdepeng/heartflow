@@ -130,9 +130,9 @@ function complete(): void {
 .daily-rec-panel {
   margin: var(--hf-s-lg) 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
-  border: 1px solid color-mix(in srgb, #8a9a7a 30%, transparent);
+  border: 1px solid color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 30%, transparent);
   border-radius: var(--hf-r-md);
-  background: color-mix(in srgb, #8a9a7a 6%, #1b1f1a);
+  background: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 6%, #1b1f1a);
 }
 .drp-head {
   display: flex;
@@ -141,7 +141,7 @@ function complete(): void {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-sm);
 }
-.drp-title { font-weight: var(--hf-fw-semibold); color: #8a9a7a; }
+.drp-title { font-weight: var(--hf-fw-semibold); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .drp-stats { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); color: #a8b0a4; }
 .drp-empty { display: flex; flex-direction: column; gap: var(--hf-s-sm); align-items: flex-start; }
 .drp-empty p { margin: 0; color: #a8b0a4; font-size: var(--hf-f-sm); }
@@ -149,7 +149,7 @@ function complete(): void {
 .drp-card-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .drp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs);
-  background: color-mix(in srgb, #8a9a7a 20%, transparent); color: #dfe7da;
+  background: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 20%, transparent); color: #dfe7da;
 }
 .drp-reason { font-size: var(--hf-f-sm); color: #cdd5c6; }
 .drp-word { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -165,6 +165,6 @@ function complete(): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); font-size: var(--hf-f-sm);
   background: color-mix(in srgb, var(--accent-blue) 18%, transparent); color: #dfe7da;
 }
-.drp-tip { margin: 0; font-size: var(--hf-f-sm); color: #e0a96d; }
-.drp-done { color: #8a9a7a; font-size: var(--hf-f-sm); }
+.drp-tip { margin: 0; font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-warm-224-169-109-rgb)); }
+.drp-done { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); }
 </style>

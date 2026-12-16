@@ -170,9 +170,9 @@ const archive = computed(() => {
   flex-direction: column;
   gap: var(--hf-s-lg);
   padding: var(--hf-s-lg) var(--hf-s-lg);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(232, 192, 96, 0.04));
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
 }
 
 .mvap-head {
@@ -186,16 +186,16 @@ const archive = computed(() => {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .mvap-badge {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.16);
-  color: #8a9a7a;
-  border: 1px solid rgba(138, 154, 122, 0.28);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.28);
   white-space: nowrap;
 }
 
@@ -239,14 +239,14 @@ const archive = computed(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
-  border: 1px solid rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 
 .mvap-cell b {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   line-height: 1.2;
 }
 
@@ -269,14 +269,14 @@ const archive = computed(() => {
   min-width: 84px;
   padding: var(--hf-s-md) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(232, 192, 96, 0.1);
-  border: 1px solid rgba(232, 192, 96, 0.22);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.1);
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.22);
 }
 
 .mvap-health-score b {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-bold);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   line-height: 1.1;
 }
 
@@ -310,7 +310,7 @@ const archive = computed(() => {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.16);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
   overflow: hidden;
 }
 
@@ -318,14 +318,14 @@ const archive = computed(() => {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, #e8c060);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), rgb(var(--hf-ink-warm-232-192-96-rgb)));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .mvap-health-val {
   width: 28px;
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   text-align: right;
   flex-shrink: 0;
 }
@@ -353,14 +353,14 @@ const archive = computed(() => {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
   overflow: hidden;
 }
 
 .mvap-type-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #e8c060);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), rgb(var(--hf-ink-warm-232-192-96-rgb)));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
@@ -382,14 +382,14 @@ const archive = computed(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.1);
-  border: 1px solid rgba(138, 154, 122, 0.18);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.8);
 }
 
 .mvap-companion i {
   font-style: normal;
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   margin-left: var(--hf-s-xxs);
 }
 
@@ -412,7 +412,7 @@ const archive = computed(() => {
 }
 
 .mvap-insight-mark {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   flex-shrink: 0;
   margin-top: var(--hf-s-xxs);
 }

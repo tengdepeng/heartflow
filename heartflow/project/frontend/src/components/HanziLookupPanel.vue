@@ -227,7 +227,7 @@ function toggle(e: HanziEntry) {
 .hz-bar.on { background: rgba(var(--accent-rgb), 0.55); }
 .hz-range { display: flex; align-items: center; gap: var(--hf-s-sm); margin: var(--hf-s-xs) 0; }
 .hz-range-lab { font-size: var(--hf-f-xs); opacity: 0.7; min-width: 56px; }
-.hz-slider { flex: 1; accent-color: var(--accent, #d4a574); }
+.hz-slider { flex: 1; accent-color: var(--accent); }
 .hz-stroke-count { font-size: var(--hf-f-xs); opacity: 0.5; margin: var(--hf-s-xs) 0 0; }
 
 .hz-groups { display: flex; flex-direction: column; gap: var(--hf-s-md); }
@@ -261,5 +261,5 @@ function toggle(e: HanziEntry) {
 /* W2 dictionary 路由浅底对比度收编（深底 base 逐字节不变）。
    hz-count 是 opacity 稀释型：α.95 文字 × 父 opacity.45 ⇒ opTotal.45 仅 2.65；
    浅底给深墨 + opacity:.85，合成有效 α≈.77 实测 ~7:1。 */
-[data-bg="light"] .hz-count { color: rgba(31, 27, 22, 0.9); opacity: 0.85; }
+[data-bg="light"] .hz-count { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); opacity: 0.85; }
 </style>

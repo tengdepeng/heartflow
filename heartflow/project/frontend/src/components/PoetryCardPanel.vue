@@ -244,14 +244,14 @@ function isFav(id: string): boolean {
 }
 
 .pcp-fav:hover {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .pcp-fav.is-fav {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.4);
-  background: rgba(196, 106, 90, 0.08);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
 }
 
 .pcp-poem-lines {
@@ -275,10 +275,10 @@ function isFav(id: string): boolean {
 .pcp-tag {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(138, 154, 122, 0.14);
-  border: 1px solid rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
   font-size: var(--hf-f-micro);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .pcp-btn {
@@ -457,15 +457,15 @@ function isFav(id: string): boolean {
 [data-bg="light"] .pcp-poem-line,
 [data-bg="light"] .pcp-poem-meta,
 [data-bg="light"] .pcp-block-label,
-[data-bg="light"] .pcp-fav { color: rgba(31, 27, 22, 0.92); }
+[data-bg="light"] .pcp-fav { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.92); }
 [data-bg="light"] .pcp-tag { color: #3a5a2a; }
-[data-bg="light"] .pcp-result-title { color: rgba(31, 27, 22, 1); }
-[data-bg="light"] .pcp-today-label { color: rgba(31, 27, 22, 0.92); }
+[data-bg="light"] .pcp-result-title { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
+[data-bg="light"] .pcp-today-label { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.92); }
 
 /* 第64批：深底既有低α暖白（0.45~0.5 压深卡 3.6~4.25）⇒ 提至 0.7；苔绿原色 4.39 ⇒ accent-text */
 html:not([data-bg="light"]) .pcp-subtitle,
 html:not([data-bg="light"]) .pcp-today-label,
 html:not([data-bg="light"]) .pcp-poem-meta,
-html:not([data-bg="light"]) .pcp-block-label { color: rgba(232, 224, 216, 0.7); }
+html:not([data-bg="light"]) .pcp-block-label { color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.7); }
 html:not([data-bg="light"]) .pcp-tag { color: var(--accent-text); }
 </style>

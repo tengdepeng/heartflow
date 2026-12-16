@@ -180,7 +180,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-sub {
   font-size: var(--hf-f-xs);
-  color: var(--w2-wap-sub-fg, rgba(232, 224, 216, 0.85));
+  color: var(--w2-wap-sub-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.85));
   letter-spacing: 1px;
 }
 [data-bg="light"] .wap-sub { --w2-wap-sub-fg: rgba(62, 52, 40, 0.9); }
@@ -190,7 +190,7 @@ function formatDate(iso: string | null): string {
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: var(--w2-wap-empty-fg, rgba(232, 224, 216, 0.85));
+  color: var(--w2-wap-empty-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.85));
 }
 [data-bg="light"] .wap-empty { --w2-wap-empty-fg: rgba(59, 54, 43, 0.9); }
 .wap-empty-icon {

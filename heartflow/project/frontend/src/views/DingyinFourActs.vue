@@ -530,8 +530,8 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(240, 192, 64, 0.06);
-  border: 1px solid rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.06);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   margin-bottom: var(--hf-s-xs);
   animation: dfa-freshness-enter var(--hf-motion-2xl) var(--hf-ease-out);
 }

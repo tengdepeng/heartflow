@@ -311,8 +311,8 @@ function diffText(d: VersionDiff): string {
 .vhp-stat {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.08);
-  border: 1px solid rgba(138, 154, 122, 0.18);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   text-align: center;
 }
 
@@ -460,13 +460,13 @@ function diffText(d: VersionDiff): string {
 }
 
 .vhp-btn:hover {
-  border-color: rgba(138, 154, 122, 0.4);
-  color: #8a9a7a;
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .vhp-btn-danger:hover {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .vhp-diff {
@@ -500,9 +500,9 @@ function diffText(d: VersionDiff): string {
   font-weight: var(--hf-fw-semibold);
 }
 
-.vhp-diff--added .vhp-diff-marker { color: #8a9a7a; }
+.vhp-diff--added .vhp-diff-marker { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .vhp-diff--added .vhp-diff-text { color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9); }
-.vhp-diff--removed .vhp-diff-marker { color: #c46a5a; }
+.vhp-diff--removed .vhp-diff-marker { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .vhp-diff--removed .vhp-diff-text { color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.85); text-decoration: line-through; }
 .vhp-diff--modified .vhp-diff-marker { color: #d9a441; }
 .vhp-diff--modified .vhp-diff-text { color: rgba(217, 164, 65, 0.9); }
@@ -529,7 +529,7 @@ function diffText(d: VersionDiff): string {
 }
 
 .vhp-config-toggle:hover {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .vhp-config-body {

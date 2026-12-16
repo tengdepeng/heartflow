@@ -201,7 +201,7 @@ function goRoom(room: FeatureRoom): void {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
-  color: #ffffff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   text-align: center;
 }
 
@@ -293,7 +293,7 @@ function goRoom(room: FeatureRoom): void {
   min-width: 30px;
   padding: 1px 5px;
   border-radius: var(--hf-r-xs);
-  color: #ffffff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   font-size: var(--hf-f-micro);
   text-align: center;
 }

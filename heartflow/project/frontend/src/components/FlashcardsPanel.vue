@@ -2,7 +2,13 @@
   <section class="fc-panel" aria-label="间隔复习">
     <div class="fc-panel-head">
       <span class="fc-panel-title">🃏 间隔复习</span>
-      <span class="fc-panel-sub">SM-2 调度 · 闪卡记忆</span>
+      <button
+        type="button"
+        class="fc-algo-toggle"
+        :aria-pressed="algorithm === 'fsrs'"
+        :title="algorithm === 'fsrs' ? '当前 FSRS 调度，点击切回 SM-2' : '当前 SM-2 调度，点击启用 FSRS'"
+        @click="toggleAlgorithm"
+      >{{ algorithm === 'fsrs' ? 'FSRS' : 'SM-2' }} ⚙</button>
     </div>
     <!-- 概览 -->
     <div class="fc-block">
@@ -85,10 +91,23 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref, withDefaults } from 'vue'
-import { useFlashcards } from '../modules/knowledge/spaced-repetition'
+import {
+  useFlashcards,
+  getSrsAlgorithm,
+  setSrsAlgorithm,
+  type SrsAlgorithm,
+} from '../modules/knowledge/spaced-repetition'
 import type { Flashcard, Sm2Quality } from '../modules/knowledge/spaced-repetition'
 
 const flashcards = useFlashcards()
+
+/** 调度算法：默认 SM-2（零行为变化）；用户显式切换 FSRS 可更少复习次数 */
+const algorithm = ref<SrsAlgorithm>(getSrsAlgorithm())
+function toggleAlgorithm() {
+  const next: SrsAlgorithm = algorithm.value === 'fsrs' ? 'sm2' : 'fsrs'
+  setSrsAlgorithm(next)
+  algorithm.value = next
+}
 
 /**
  * 初始牌组筛选（OCTA 对标候选 C：跨房间接线用）。
@@ -173,12 +192,30 @@ function review(cardId: string, q: Sm2Quality) {
 .fc-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .fc-panel-sub {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
+/* 调度算法切换：默认 SM-2，用户可显式启用 FSRS（宪法第2条超级自定义） */
+.fc-algo-toggle {
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.72));
+  background: rgba(var(--accent-rgb, 180, 160, 120), 0.12);
+  border: 1px solid rgba(var(--accent-rgb, 180, 160, 120), 0.28);
+  border-radius: var(--hf-radius-sm, 6px);
+  padding: 2px 10px;
+  cursor: pointer;
+  transition: background 160ms var(--hf-ease-base, ease);
+}
+.fc-algo-toggle:hover { background: rgba(var(--accent-rgb, 180, 160, 120), 0.2); }
+.fc-algo-toggle[aria-pressed="true"] {
+  background: rgba(var(--accent-rgb, 180, 160, 120), 0.24);
+  border-color: rgba(var(--accent-rgb, 180, 160, 120), 0.5);
+}
+.fc-algo-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-bg="light"] .fc-algo-toggle { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 1); }
 .fc-block {
   margin-bottom: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-md);
@@ -205,7 +242,7 @@ function review(cardId: string, q: Sm2Quality) {
 .fc-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .fc-stat-label {
   font-size: var(--hf-f-xs);
@@ -223,7 +260,7 @@ function review(cardId: string, q: Sm2Quality) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-sm);
   margin-bottom: var(--hf-s-sm);
 }
@@ -237,7 +274,7 @@ function review(cardId: string, q: Sm2Quality) {
   border: 1px solid transparent;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   background: rgba(139, 155, 122, 0.2);
 }
 .fc-btn:disabled {
@@ -245,16 +282,16 @@ function review(cardId: string, q: Sm2Quality) {
   cursor: not-allowed;
 }
 .fc-btn-primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .fc-btn-again {
-  background: rgba(196, 106, 90, 0.28);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.28);
 }
 .fc-btn-hard {
-  background: rgba(224, 169, 109, 0.28);
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.28);
 }
 .fc-btn-good {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .fc-btn-easy {
   background: rgba(107, 159, 196, 0.3);
@@ -269,11 +306,11 @@ function review(cardId: string, q: Sm2Quality) {
 .fc-card-front {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .fc-card-back {
   font-size: var(--hf-f-sm);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
   margin-top: var(--hf-s-xs);
 }
 .fc-card-hint {
@@ -315,7 +352,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-deck-chip.active {
   background: rgba(139, 155, 122, 0.3);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   border-color: rgba(139, 155, 122, 0.5);
 }
 .fc-deck-count {
@@ -345,7 +382,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-manage-front {
   font-size: var(--hf-f-sm);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -391,7 +428,7 @@ function review(cardId: string, q: Sm2Quality) {
   transition: all var(--hf-motion-sm);
 }
 .fc-del-btn:hover {
-  background: rgba(196, 106, 90, 0.18);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18);
   color: #e0a096;
 }
 

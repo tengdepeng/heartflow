@@ -205,6 +205,9 @@
       </div>
     </section>
 
+    <!-- 更新策略（消费 usePluginMarketplace 的 updatePolicySettings + 策略配置持久化 hf:plugin:policy） -->
+    <PluginUpdatePolicyPanel />
+
     <!-- 可安装插件 -->
     <section class="pm-section pm-community-section">
       <div class="pm-local-header">
@@ -441,6 +444,7 @@ import { usePmMarket } from '../modules/plugin/use-pm-market'
 import { usePmLocal } from '../modules/plugin/use-pm-local'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
+import PluginUpdatePolicyPanel from '../components/PluginUpdatePolicyPanel.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const pluginBridge = usePlugin()
@@ -1590,7 +1594,7 @@ onUnmounted(() => {
 
 .pm-doc-tier {
   font-style: normal;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-weight: var(--hf-fw-semibold);
 }
 
@@ -1687,7 +1691,7 @@ onUnmounted(() => {
 
 .pm-doc-api-name {
   font-size: var(--hf-f-xs);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -1719,7 +1723,7 @@ onUnmounted(() => {
   height: 20px;
   border-radius: var(--hf-r-pill);
   background: rgba(216, 185, 138, 0.16);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   display: inline-flex;

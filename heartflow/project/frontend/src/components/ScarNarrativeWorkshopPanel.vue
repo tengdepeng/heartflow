@@ -212,6 +212,6 @@ function onCreateRitual() {
 .snw-heat-fill { height: 100%; background: #e06c75; }
 .snw-empty { font-size: var(--hf-f-xs); color: var(--hf-text-muted); text-align: center; padding: var(--hf-s-md); }
 [data-bg="light"] .snw-tab--active,
-[data-bg="light"] .snw-btn--primary { color: #fff; }
+[data-bg="light"] .snw-btn--primary { color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 [data-bg="light"] .snw-tab { --hf-text-muted: rgba(31, 27, 22, 0.72); }
 </style>

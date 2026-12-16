@@ -506,8 +506,8 @@ function removeWish(id: string) {
 }
 
 .wlp-danger:hover {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
 }
 
 .wlp-save {
@@ -563,5 +563,5 @@ function removeWish(id: string) {
 [data-bg="light"] .wlp-subtitle,
 [data-bg="light"] .wlp-stat-label,
 [data-bg="light"] .wlp-picker-hint,
-[data-bg="light"] .wlp-empty { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .wlp-empty { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
 </style>

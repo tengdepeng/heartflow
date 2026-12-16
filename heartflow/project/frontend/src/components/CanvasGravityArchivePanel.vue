@@ -250,7 +250,7 @@ function fmtTime(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .cga-badge.on {
-  background: rgba(138, 154, 122, 0.22);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
   color: #a8b79a;
 }
 .cga-badge.off {
@@ -289,6 +289,6 @@ function fmtTime(iso: string): string {
   color: #e2cc8f;
 }
 .cga-text-btn.cga-del {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 </style>

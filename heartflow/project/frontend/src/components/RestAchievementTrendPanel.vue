@@ -166,8 +166,8 @@ function handleReset(): void {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(232, 192, 96, 0.04));
-  border: 1px solid rgba(138, 154, 122, 0.22);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
 }
 
 .ratp-head {
@@ -187,7 +187,7 @@ function handleReset(): void {
 .ratp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .ratp-sub {
@@ -199,9 +199,9 @@ function handleReset(): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(232, 192, 96, 0.16);
-  color: #e8c060;
-  border: 1px solid rgba(232, 192, 96, 0.3);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.16);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.3);
 }
 
 .ratp-badge-neutral {
@@ -236,13 +236,13 @@ function handleReset(): void {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
   text-align: center;
 }
 
 .ratp-cell b {
   font-size: var(--hf-f-md);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .ratp-cell span {
@@ -258,8 +258,8 @@ function handleReset(): void {
   height: 120px;
   padding: var(--hf-s-sm) var(--hf-s-xs) 0;
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.05);
-  border: 1px solid rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
   overflow-x: auto;
 }
 
@@ -284,12 +284,12 @@ function handleReset(): void {
   width: 60%;
   min-height: 2px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
-  background: linear-gradient(180deg, #e8c060, #c46a5a);
+  background: linear-gradient(180deg, rgb(var(--hf-ink-warm-232-192-96-rgb)), rgb(var(--hf-ink-warm-196-106-90-rgb)));
   transition: height var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .ratp-bar-fill--zero {
-  background: rgba(138, 154, 122, 0.2);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 .ratp-bar-label {
@@ -310,8 +310,8 @@ function handleReset(): void {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(232, 192, 96, 0.06);
-  border: 1px solid rgba(232, 192, 96, 0.18);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.06);
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.18);
 }
 
 .ratp-ach-card--locked {
@@ -340,7 +340,7 @@ function handleReset(): void {
 
 .ratp-ach-check {
   font-size: var(--hf-f-xs);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .ratp-ach-desc {
@@ -360,14 +360,14 @@ function handleReset(): void {
   flex: 1;
   height: 5px;
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.16);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
   overflow: hidden;
 }
 
 .ratp-ach-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #c46a5a, #e8c060);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-warm-196-106-90-rgb)), rgb(var(--hf-ink-warm-232-192-96-rgb)));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
@@ -381,9 +381,9 @@ function handleReset(): void {
   align-self: flex-start;
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(196, 106, 90, 0.3);
-  background: rgba(196, 106, 90, 0.08);
-  color: #c46a5a;
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   letter-spacing: 0.5px;
@@ -392,7 +392,7 @@ function handleReset(): void {
 }
 
 .ratp-reset:hover {
-  background: rgba(196, 106, 90, 0.16);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.16);
 }
 
 @media (max-width: 720px) {

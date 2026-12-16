@@ -130,7 +130,7 @@ watch(() => props.records.length, () => {
 .ost-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .ost-panel-sub {
   font-size: var(--hf-f-xs);
@@ -191,7 +191,7 @@ watch(() => props.records.length, () => {
 .ost-bar-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
+  background: linear-gradient(90deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9));
 }
 .ost-bar-num {
   width: 32px;
@@ -210,7 +210,7 @@ watch(() => props.records.length, () => {
 }
 .ost-room-name {
   font-size: var(--hf-f-sm);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .ost-room-count {
   font-size: var(--hf-f-xs);
@@ -234,7 +234,7 @@ watch(() => props.records.length, () => {
 .ost-trend-bar {
   width: 70%;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
-  background: linear-gradient(180deg, rgba(138, 154, 122, 0.9), rgba(138, 154, 122, 0.35));
+  background: linear-gradient(180deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35));
 }
 .ost-trend-label {
   font-size: var(--hf-f-micro);

@@ -180,7 +180,7 @@ function onRemove(id: string): void {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(6, 182, 212, 0.07), rgba(138, 154, 122, 0.04));
+  background: linear-gradient(160deg, rgba(6, 182, 212, 0.07), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
   border: 1px solid rgba(6, 182, 212, 0.16);
 }
 
@@ -340,8 +340,8 @@ function onRemove(id: string): void {
 }
 
 .rcp-challenge--done {
-  background: rgba(138, 154, 122, 0.08);
-  border: 1px solid rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
 }
 
 .rcp-challenge-head {
@@ -364,9 +364,9 @@ function onRemove(id: string): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(138, 154, 122, 0.35);
-  background: rgba(138, 154, 122, 0.12);
-  color: #8a9a7a;
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   margin-left: auto;
 }
 
@@ -407,7 +407,7 @@ function onRemove(id: string): void {
 
 .rcp-challenge-reward {
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .rcp-challenge-actions {
@@ -439,9 +439,9 @@ function onRemove(id: string): void {
   
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(138, 154, 122, 0.3);
-  background: rgba(138, 154, 122, 0.1);
-  color: #8a9a7a;
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 
@@ -459,9 +459,9 @@ function onRemove(id: string): void {
   width: 22px;
   height: 22px;
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(196, 106, 90, 0.3);
-  background: rgba(196, 106, 90, 0.1);
-  color: #c46a5a;
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 

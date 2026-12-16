@@ -554,9 +554,9 @@ function runPredict() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
-  border: 1px solid rgba(240, 192, 64, 0.25);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25);
 }
 .pmp-empty {
   padding: var(--hf-s-xl) 0;
@@ -622,7 +622,7 @@ function runPredict() {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, #b89a6a);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), #b89a6a);
 }
 .pmp-score-num {
   width: 56px;
@@ -635,9 +635,9 @@ function runPredict() {
   border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: var(--hf-f-xs);
 }
-.pmp-score-tone.good { color: #8a9a7a; }
+.pmp-score-tone.good { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .pmp-score-tone.mid { color: var(--warning); }
-.pmp-score-tone.low { color: #c46a5a; }
+.pmp-score-tone.low { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .pmp-tabs {
   display: flex;
   gap: var(--hf-s-xs);
@@ -659,7 +659,7 @@ function runPredict() {
   cursor: pointer;
 }
 .pmp-tab.active {
-  background: rgba(240, 192, 64, 0.14);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
   color: var(--warning);
 }
 .pmp-body {
@@ -677,13 +677,13 @@ function runPredict() {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.16);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
   color: var(--warning);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .pmp-btn:hover {
-  background: rgba(240, 192, 64, 0.26);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.26);
 }
 .pmp-hint {
   font-size: var(--hf-f-xs);
@@ -706,14 +706,14 @@ function runPredict() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  background: rgba(138, 154, 122, 0.14);
-  color: #8a9a7a;
-  border: 1px solid rgba(138, 154, 122, 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
 }
 .pmp-chip-core {
-  background: rgba(240, 192, 64, 0.16);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
   color: var(--warning);
-  border-color: rgba(240, 192, 64, 0.35);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.35);
 }
 .pmp-block {
   display: flex;
@@ -754,10 +754,10 @@ function runPredict() {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning));
 }
 .pmp-fill-core {
-  background: linear-gradient(90deg, var(--warning), #c46a5a);
+  background: linear-gradient(90deg, var(--warning), rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 .pmp-bar-val {
   flex: 0 0 40px;
@@ -802,14 +802,14 @@ function runPredict() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25);
 }
 .pmp-vocab-word em {
   font-style: normal;
   font-size: var(--hf-f-micro);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .pmp-list {
   list-style: none;
@@ -829,7 +829,7 @@ function runPredict() {
   font-size: var(--hf-f-xs);
 }
 .pmp-item-warn {
-  background: rgba(196, 106, 90, 0.1);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1);
 }
 .pmp-item-icon {
   flex: 0 0 20px;
@@ -954,7 +954,7 @@ function runPredict() {
   margin: 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
   font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: var(--text-high);
@@ -962,5 +962,5 @@ function runPredict() {
 
 /* W2 all-selves 浅底清零：.pmp-badge span 的 var(--warning)=#f0c040 压浅金底 rgb(250,244,227) 仅 1.55:1
    （3 条无类名 span「0 画像/0 报告/0 预测」，父选择器 .pmp-badge span 定位）⇒ 深金 #7a5916（5.85）。深底 base 不动。 */
-[data-bg="light"] .pmp-badge span { color: #7a5916; }
+[data-bg="light"] .pmp-badge span { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 </style>

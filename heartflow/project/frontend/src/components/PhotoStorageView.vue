@@ -315,7 +315,7 @@ function saveBudget() {
   color: rgba(var(--accent-text-rgb), 0.95);
 }
 .pd-storage-overview.is-notice .pd-storage-level {
-  color: rgba(212, 165, 116, 0.95);
+  color: rgba(var(--hf-accent-rgb, 212,165,116), 0.95);
 }
 .pd-storage-overview.is-warning .pd-storage-level {
   color: rgba(199, 140, 74, 0.95);

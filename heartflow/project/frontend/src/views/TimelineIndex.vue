@@ -682,6 +682,6 @@ function percentage(count: number, total: number): number {
 [data-bg="light"] .ti-gov-label,
 [data-bg="light"] .ti-cache-row span:last-child { color: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .gov-active .ti-gov-num { color: #1f6b42; }
-[data-bg="light"] .gov-released .ti-gov-num { color: #7a5916; }
+[data-bg="light"] .gov-released .ti-gov-num { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .gov-deleted .ti-gov-num { color: rgba(32, 20, 123, 0.9); }
 </style>

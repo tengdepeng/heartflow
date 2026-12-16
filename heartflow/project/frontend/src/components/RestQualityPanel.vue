@@ -188,8 +188,8 @@ async function onRecord(): Promise<void> {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(232, 192, 96, 0.04));
-  border: 1px solid rgba(138, 154, 122, 0.22);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
 }
 
 .rqp-head {
@@ -209,9 +209,9 @@ async function onRecord(): Promise<void> {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(232, 192, 96, 0.16);
-  color: #e8c060;
-  border: 1px solid rgba(232, 192, 96, 0.3);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.16);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.3);
 }
 
 .rqp-block {
@@ -239,13 +239,13 @@ async function onRecord(): Promise<void> {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
   text-align: center;
 }
 
 .rqp-cell b {
   font-size: var(--hf-f-md);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .rqp-cell span {
@@ -264,8 +264,8 @@ async function onRecord(): Promise<void> {
 .rqp-input {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(138, 154, 122, 0.25);
-  background: rgba(138, 154, 122, 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
   color: #d8dcd0;
   font-size: var(--hf-f-xs);
   outline: none;
@@ -293,25 +293,25 @@ async function onRecord(): Promise<void> {
   width: 26px;
   height: 26px;
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(138, 154, 122, 0.25);
-  background: rgba(138, 154, 122, 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
   color: #9aa090;
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
 .rqp-mood-btn--on {
-  background: rgba(232, 192, 96, 0.2);
-  color: #e8c060;
-  border-color: rgba(232, 192, 96, 0.4);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.2);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
+  border-color: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.4);
 }
 
 .rqp-save {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(232, 192, 96, 0.4);
-  background: rgba(232, 192, 96, 0.16);
-  color: #e8c060;
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.16);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -332,21 +332,21 @@ async function onRecord(): Promise<void> {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.14);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
   color: var(--w2-rqp-freq-badge-fg, #c8ccb8);
-  border: 1px solid rgba(138, 154, 122, 0.3);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
 }
 
 .rqp-freq-badge--insufficient {
-  background: rgba(196, 106, 90, 0.16);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.16);
   color: var(--w2-rqp-freq-badge-fg, #e88a76);
-  border-color: rgba(196, 106, 90, 0.35);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35);
 }
 
 .rqp-freq-badge--excellent {
-  background: rgba(138, 154, 122, 0.2);
-  color: var(--w2-rqp-freq-badge-fg, #8a9a7a);
-  border-color: rgba(138, 154, 122, 0.4);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
+  color: var(--w2-rqp-freq-badge-fg, rgb(var(--hf-ink-moss-138-154-122-rgb)));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4);
 }
 
 .rqp-freq-text {
@@ -370,7 +370,7 @@ async function onRecord(): Promise<void> {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
   color: #c8ccb8;
 }
 
@@ -393,7 +393,7 @@ async function onRecord(): Promise<void> {
 }
 
 .rqp-suggestion-mark {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   flex: 0 0 auto;
 }
 
@@ -403,7 +403,7 @@ async function onRecord(): Promise<void> {
   align-items: center;
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
 }
 
 .rqp-plant-emoji {
@@ -434,13 +434,13 @@ async function onRecord(): Promise<void> {
 
 .rqp-plant-stage {
   font-size: var(--hf-f-xs);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .rqp-plant-bar {
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.14);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
   overflow: hidden;
 }
 
@@ -448,7 +448,7 @@ async function onRecord(): Promise<void> {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, #e8c060);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), rgb(var(--hf-ink-warm-232-192-96-rgb)));
 }
 
 .rqp-plant-meta {
@@ -466,9 +466,9 @@ async function onRecord(): Promise<void> {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
   color: #c8ccb8;
-  border: 1px solid rgba(138, 154, 122, 0.22);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
 }
 
 .rqp-empty {

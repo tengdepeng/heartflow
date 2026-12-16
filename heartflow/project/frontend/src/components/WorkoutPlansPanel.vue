@@ -209,6 +209,6 @@ function difficultyLabel(d: string) {
 [data-bg="light"] .wpp-plan-desc { color: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .wpp-block-label { color: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .wpp-hint { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .wpp-tag { color: #7a5916; }
-[data-bg="light"] .wpp-btn { color: #7a5916; }
+[data-bg="light"] .wpp-tag { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
+[data-bg="light"] .wpp-btn { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 </style>

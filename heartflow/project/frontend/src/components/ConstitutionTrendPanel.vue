@@ -148,7 +148,7 @@ function fmtDate(iso: string): string {
 .ctp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .ctp-stability-row,
 .ctp-trend-row {
@@ -167,14 +167,14 @@ function fmtDate(iso: string): string {
 .ctp-stability-badge.stable,
 .ctp-trend-badge.improving,
 .ctp-change-badge.improved {
-  background: rgba(138, 154, 122, 0.2);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .ctp-stability-badge:not(.stable),
 .ctp-trend-badge.declining,
 .ctp-change-badge.worsened {
-  background: rgba(196, 106, 90, 0.2);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .ctp-trend-badge.stable,
 .ctp-change-badge.shifted {
@@ -229,7 +229,7 @@ function fmtDate(iso: string): string {
   flex: 1;
 }
 .ctp-trend-score {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   min-width: 28px;
   text-align: right;
 }
@@ -247,10 +247,10 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .ctp-score-trend.improving {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .ctp-score-trend.declining {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .ctp-score-trend.stable {
   color: var(--accent-purple);
@@ -274,7 +274,7 @@ function fmtDate(iso: string): string {
   flex: 1;
 }
 .ctp-score-dim-val {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   min-width: 24px;
   text-align: right;
 }
@@ -297,8 +297,8 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
-  background: rgba(196, 106, 90, 0.2);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .ctp-change-date {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));

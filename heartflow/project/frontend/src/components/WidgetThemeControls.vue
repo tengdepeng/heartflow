@@ -104,7 +104,7 @@ function onAlpha(e: Event) {
 <style scoped>
 .wtheme { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .wtheme-row { display: flex; align-items: center; gap: var(--hf-s-xs); }
-.wtheme-label { width: 34px; flex: none; font-size: var(--hf-f-micro); color: #8a94ad; }
+.wtheme-label { width: 34px; flex: none; font-size: var(--hf-f-micro); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wtheme-swatches { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .wtheme-swatch {
   width: 16px; height: 16px; border-radius: 50%; padding: 0; cursor: pointer;

@@ -280,7 +280,7 @@ function pathTargetLabel(t: string): string {
 .bbp-radar-seg {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #c4a0b8, #e8c060);
+  background: linear-gradient(90deg, #c4a0b8, rgb(var(--hf-ink-warm-232-192-96-rgb)));
 }
 
 .bbp-skill-val,
@@ -390,9 +390,9 @@ function pathTargetLabel(t: string): string {
    上不可读（medium 实测 1.51:1）。改用 W1  ink 通道（深底值逐字节相等、值守恒；
    浅底为保色相深色版）：#e8c060→warm-232-192-96、#c46a5a→warm-196-106-90、
    #8a9a7a→moss-138-154-122。 */
-.bbp-rec-prio--high { background: rgba(196, 106, 90, 0.2); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 1); }
-.bbp-rec-prio--medium { background: rgba(232, 192, 96, 0.18); color: rgba(var(--hf-ink-warm-232-192-96-rgb), 1); }
-.bbp-rec-prio--low { background: rgba(138, 154, 122, 0.2); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 1); }
+.bbp-rec-prio--high { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 1); }
+.bbp-rec-prio--medium { background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.18); color: rgba(var(--hf-ink-warm-232-192-96-rgb), 1); }
+.bbp-rec-prio--low { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 1); }
 
 .bbp-rec-body {
   display: flex;

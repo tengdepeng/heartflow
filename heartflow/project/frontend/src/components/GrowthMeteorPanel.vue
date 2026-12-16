@@ -169,7 +169,7 @@ refresh()
 .gmp-habits h4 { font-size: var(--hf-f-xs); margin: 0 0 var(--hf-s-xs); color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.6); font-weight: var(--hf-fw-medium); }
 .gmp-habits p { font-size: var(--hf-f-xs); margin: 0 0 var(--hf-s-xxs); line-height: 1.6; }
 .gmp-habit-strong { color: #7bd15a; }
-.gmp-habit-stagnant { color: #e0a96d; }
+.gmp-habit-stagnant { color: rgb(var(--hf-ink-warm-224-169-109-rgb)); }
 
 /* ---- 洞察 ---- */
 .gmp-insights { margin: 0; padding-left: var(--hf-s-lg); }

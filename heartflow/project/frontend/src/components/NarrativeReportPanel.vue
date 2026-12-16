@@ -591,7 +591,7 @@ onMounted(() => {
 }
 
 .nrp-suggestion--high {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .nrp-suggestion-desc {

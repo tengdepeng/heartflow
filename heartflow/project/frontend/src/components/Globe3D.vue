@@ -1,5 +1,10 @@
 <template>
   <div ref="containerRef" class="globe3d-container" :class="{ focused: !!focusedPlace }">
+    <!-- WebGL 初始化延后到首帧之后：期间先显示轻量骨架，避免进入时整页卡住 -->
+    <div v-if="!sceneReady && !webglFailed && places.length" class="globe3d-skeleton" role="status" aria-live="polite">
+      <span class="hf-spinner" aria-hidden="true"></span>
+      <span class="globe3d-skeleton__text">正在生成 3D 地球…</span>
+    </div>
     <div v-if="!places.length" class="globe3d-empty">
       <span class="globe3d-empty-icon">🌍</span>
       <p class="globe3d-empty-text">添加带经纬度的地点后，3D 地球将自动标记</p>
@@ -31,7 +36,7 @@ const containerRef = ref<HTMLDivElement>()
 const focusedPlace = ref<GlobePlace | null>(null)
 const webglFailed = ref(false)
 
-useGlobeScene({
+const { sceneReady } = useGlobeScene({
   places: () => props.places,
   emitFocus: (id) => emit('focus', id),
   containerRef, focusedPlace, webglFailed,
@@ -57,6 +62,19 @@ useGlobeScene({
   border-color: rgba(100, 180, 255, 0.25);
 }
 
+.globe3d-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hf-s-md);
+  z-index: var(--hf-z-raised);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.globe3d-skeleton__text { font-size: var(--hf-fs-sm, 13px); letter-spacing: 0.04em; }
 .globe3d-empty {
   position: absolute;
   inset: 0;
@@ -74,7 +92,7 @@ useGlobeScene({
 }
 .globe3d-empty-text {
   font-size: var(--hf-f-xs);
-  color: var(--w2-globe3d-empty-fg, rgba(232, 224, 216, 0.85));
+  color: var(--w2-globe3d-empty-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.85));
   text-align: center;
   max-width: 240px;
 }

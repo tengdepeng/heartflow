@@ -376,7 +376,7 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.5px;
 }
 
@@ -477,7 +477,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: var(--card-bg);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -581,7 +581,7 @@ onMounted(() => {
 .mlp-card-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -622,7 +622,7 @@ onMounted(() => {
 }
 
 .mlp-icon-btn:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: rgba(184, 160, 128, 0.1);
   border-color: var(--mw-border-hover, rgba(184, 160, 128, 0.2));
 }
@@ -680,7 +680,7 @@ onMounted(() => {
 .mlp-btn:hover {
   background: var(--mw-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
   border-color: var(--mw-border-hover, rgba(184, 160, 128, 0.2));
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .mlp-btn:disabled {

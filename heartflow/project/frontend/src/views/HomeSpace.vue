@@ -590,14 +590,14 @@ onUnmounted(() => disable3D())
 
 .preset-chip:hover {
   border-color: rgba(var(--accent-rgb), 0.32);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
 .preset-chip.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: var(--atmos-color, var(--accent));
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .preset-scent-row {
@@ -759,7 +759,7 @@ onUnmounted(() => disable3D())
 
 .orn-diamond {
   font-size: var(--hf-f-xs);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   opacity: 0.85;
 }
 
@@ -768,7 +768,7 @@ onUnmounted(() => disable3D())
   font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -847,7 +847,7 @@ onUnmounted(() => disable3D())
 }
 
 .scene-tab:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
@@ -950,7 +950,7 @@ onUnmounted(() => disable3D())
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .view-mode-toggle:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   border-color: rgba(180, 160, 130, 0.5);
 }
 .view-mode-toggle.active {
@@ -1003,7 +1003,7 @@ onUnmounted(() => disable3D())
 .status-value {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
@@ -1071,7 +1071,7 @@ onUnmounted(() => disable3D())
 .guest-btn:hover {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
@@ -1086,7 +1086,7 @@ onUnmounted(() => disable3D())
 .guest-btn.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .guest-hint {
@@ -1374,10 +1374,10 @@ onUnmounted(() => disable3D())
    grep 唯一定义 + 模板 text（玄关 / 明亮·开启 / ▢ 2D 房间 / ⚜）实证真源在本文件。
    .orn-diamond 本文件无 W2 回滚保护区注释（保护区仅在 EmotionGarden.vue），非豁免。 */
 [data-bg="light"] .orn-diamond { opacity: 0.85; }
-[data-bg="light"] .scene-tab-name { color: #7a5916; }
+[data-bg="light"] .scene-tab-name { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .view-mode-toggle { color: rgba(240, 235, 228, 0.95); }
 [data-bg="light"] .amb-sig-name { color: #6b5d49; } /* W2: keep original light tone (5.76) */
 [data-bg="light"] .amb-sig-mood,
 [data-bg="light"] .amb-sig-hint { color: rgba(62, 52, 40, 1); opacity: 0.9; }
-[data-bg="light"] .mantra-icon { color: rgba(31, 27, 22, 1); opacity: 0.85; }
+[data-bg="light"] .mantra-icon { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); opacity: 0.85; }
 </style>

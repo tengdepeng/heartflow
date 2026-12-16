@@ -130,7 +130,7 @@ const todayMoment = computed<IPhotoDailyMoment | null>(
   top: var(--hf-s-xs);
   right: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  color: #f0c040;
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .pd-daily-set {
   display: flex;
@@ -139,7 +139,7 @@ const todayMoment = computed<IPhotoDailyMoment | null>(
   gap: var(--hf-s-xs);
 }
 .pd-daily-set .pd-btn.is-active {
-  border-color: rgba(240, 192, 64, 0.6);
-  color: #f0c040;
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.6);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 </style>

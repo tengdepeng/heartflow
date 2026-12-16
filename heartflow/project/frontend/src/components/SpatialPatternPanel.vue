@@ -64,7 +64,7 @@ const dominantLabel = computed(() =>
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -161,7 +161,7 @@ const dominantLabel = computed(() =>
   padding-left: var(--hf-s-sm);
   border-left: 2px solid rgba(224, 122, 95, 0.4);
 }
-/* W2 map E•.sp-quad.empty op0.7 Ñ}Wûñ[Í³ Ò ñ¨Åz¶a	 */
+/* W2 map Eï¿½.sp-quad.empty op0.7 ï¿½}Wï¿½ï¿½[ï¿½ï¿½ ï¿½ ï¿½ï¿½zï¿½a	 */
 [data-bg="light"] .sp-quad.empty .sp-quad-name,
 [data-bg="light"] .sp-quad.empty .sp-quad-count { color: rgba(31, 36, 71, 1); }
 </style>

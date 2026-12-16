@@ -173,12 +173,12 @@ onUnmounted(() => {
 .space-tip-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .space-tip-meta {
   font-size: var(--hf-f-xs);
   opacity: 0.72;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .space-fallback {
@@ -190,14 +190,14 @@ onUnmounted(() => {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-xs);
   opacity: 0.5;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .space-fallback-empty {
   font-size: var(--hf-f-sm);
   opacity: 0.5;
   text-align: center;
   margin-top: var(--hf-s-2xl);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .space-fallback-grid {
   display: grid;
@@ -214,7 +214,7 @@ onUnmounted(() => {
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-5);
   cursor: pointer;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .fb-item:hover {

@@ -137,7 +137,7 @@ function resetNow(): void {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
   width: 100%;
@@ -285,11 +285,11 @@ function resetNow(): void {
 }
 .ifp-fb-badge--ok {
   color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9);
-  background: rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 .ifp-fb-badge--fix {
   color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.9);
-  background: rgba(196, 106, 90, 0.12);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
 }
 .ifp-fb-meta {
   display: flex;
@@ -318,14 +318,14 @@ function resetNow(): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(196, 106, 90, 0.25);
-  background: rgba(196, 106, 90, 0.12);
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
   color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .ifp-btn:hover:not(:disabled) {
-  background: rgba(196, 106, 90, 0.22);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
 }
 .ifp-btn:disabled {
   opacity: 0.4;

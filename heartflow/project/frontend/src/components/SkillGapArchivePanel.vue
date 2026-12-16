@@ -197,14 +197,14 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-badge-warn {
   color: var(--w2-sgp-badge-fg, var(--warning));
-  border-color: rgba(240, 192, 64, 0.3);
-  background: rgba(240, 192, 64, 0.08);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 
 .sgp-badge-positive {
-  color: var(--w2-sgp-badge-fg, #8a9a7a);
-  border-color: rgba(138, 154, 122, 0.3);
-  background: rgba(138, 154, 122, 0.08);
+  color: var(--w2-sgp-badge-fg, rgb(var(--hf-ink-moss-138-154-122-rgb)));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 
 .sgp-empty {
@@ -300,8 +300,8 @@ function gapWidth(g: { gapSize: number }): string {
   border: 1px solid;
 }
 
-.sgp-priority--urgent { color: #c46a5a; border-color: rgba(196, 106, 90, 0.3); background: rgba(196, 106, 90, 0.08); }
-.sgp-priority--high { color: var(--warning); border-color: rgba(240, 192, 64, 0.3); background: rgba(240, 192, 64, 0.08); }
+.sgp-priority--urgent { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08); }
+.sgp-priority--high { color: var(--warning); border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3); background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08); }
 .sgp-priority--medium { color: var(--accent-text); border-color: rgba(107, 159, 196, 0.3); background: rgba(107, 159, 196, 0.08); }
 .sgp-priority--low { color: var(--text-secondary); border-color: rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.06); }
 
@@ -320,7 +320,7 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-gap-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #c46a5a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-warm-196-106-90-rgb)), var(--warning));
 }
 
 .sgp-roadmap {
@@ -350,7 +350,7 @@ function gapWidth(g: { gapSize: number }): string {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   color: var(--bg-card);
-  background: linear-gradient(135deg, var(--accent-blue), #8a9a7a);
+  background: linear-gradient(135deg, var(--accent-blue), rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 
 .sgp-stage-body {
@@ -412,7 +412,7 @@ function gapWidth(g: { gapSize: number }): string {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .sgp-milestone-suggestion {

@@ -1086,7 +1086,7 @@ onBeforeUnmount(() => {
 
 .ird-mode.active {
   background: var(--ird-bg, #f7f5ef);
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
@@ -1103,13 +1103,13 @@ onBeforeUnmount(() => {
 }
 
 .ird-icon-btn:hover {
-  border-color: var(--ird-accent, #c46a5a);
-  color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-export-btn {
-  border-color: color-mix(in srgb, var(--ird-accent, #c46a5a) 40%, transparent);
-  color: var(--ird-accent, #c46a5a);
+  border-color: color-mix(in srgb, var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb))) 40%, transparent);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 /* ---- 设置行 ---- */
@@ -1181,13 +1181,13 @@ onBeforeUnmount(() => {
 }
 
 .ird-step:hover {
-  border-color: var(--ird-accent, #c46a5a);
-  color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-step-on {
-  border-color: var(--ird-accent, #c46a5a);
-  color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   background: color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent);
 }
 
@@ -1209,7 +1209,7 @@ onBeforeUnmount(() => {
 }
 
 .ird-reset:hover {
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 /* ---- 阅读面 ---- */
@@ -1350,7 +1350,7 @@ onBeforeUnmount(() => {
   border-radius: var(--hf-r-xs);
   border: 1px solid var(--ird-accent, #c46a5a);
   background: transparent;
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   cursor: pointer;
 }
 .ird-bm-add:hover {
@@ -1389,7 +1389,7 @@ onBeforeUnmount(() => {
   text-align: left;
 }
 .ird-bm-jump:hover {
-  border-color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 .ird-bm-label {
   flex: 1;
@@ -1416,7 +1416,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .ird-bm-del:hover {
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   background: color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent);
 }
 
@@ -1537,7 +1537,7 @@ onBeforeUnmount(() => {
 
 .ird-hotzone:hover:not(:disabled) {
   opacity: 1;
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   background: linear-gradient(
     to right,
     color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent),
@@ -1613,8 +1613,8 @@ onBeforeUnmount(() => {
 .ird-annot-badge:hover,
 .ird-annot-badge.has-thoughts {
   border-style: solid;
-  border-color: var(--ird-accent, #c46a5a);
-  color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 /* 边距想法气泡：贴合右侧页边距的第一条想法预览 */
@@ -1662,7 +1662,7 @@ onBeforeUnmount(() => {
 .ird-annot-note {
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-empty {
@@ -1712,8 +1712,8 @@ onBeforeUnmount(() => {
 }
 
 .ird-nav:hover:not(:disabled) {
-  border-color: var(--ird-accent, #c46a5a);
-  color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-nav:disabled {
@@ -1760,14 +1760,14 @@ onBeforeUnmount(() => {
 }
 
 .ird-config-check {
-  accent-color: var(--ird-accent, #c46a5a);
+  accent-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   cursor: pointer;
 }
 
 /* ---- 欧路① 底部查词按钮 + 手动输入 ---- */
 .ird-dict-btn {
-  border-color: color-mix(in srgb, var(--ird-accent, #c46a5a) 40%, transparent);
-  color: var(--ird-accent, #c46a5a);
+  border-color: color-mix(in srgb, var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb))) 40%, transparent);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-dict-input {
@@ -1788,18 +1788,18 @@ onBeforeUnmount(() => {
 
 .ird-dict-input:focus {
   outline: none;
-  border-color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 /* ---- P0-② 书内搜索行 + 命中高亮 ---- */
 .ird-search-btn {
-  border-color: color-mix(in srgb, var(--ird-accent, #c46a5a) 40%, transparent);
-  color: var(--ird-accent, #c46a5a);
+  border-color: color-mix(in srgb, var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb))) 40%, transparent);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-zh-btn {
   min-width: 2em;
-  border-color: color-mix(in srgb, var(--ird-accent, #c46a5a) 28%, transparent);
+  border-color: color-mix(in srgb, var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb))) 28%, transparent);
 }
 
 .ird-search-row {
@@ -1826,7 +1826,7 @@ onBeforeUnmount(() => {
 
 .ird-search-input:focus {
   outline: none;
-  border-color: var(--ird-accent, #c46a5a);
+  border-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-search-count {
@@ -1846,7 +1846,7 @@ onBeforeUnmount(() => {
 }
 
 .ird-search-regex input {
-  accent-color: var(--ird-accent, #c46a5a);
+  accent-color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .ird-search-mark {

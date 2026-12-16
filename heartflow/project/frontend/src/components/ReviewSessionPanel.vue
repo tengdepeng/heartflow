@@ -149,7 +149,7 @@ function fmt(iso: string): string {
 .rs-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .rs-panel-sub {
   font-size: var(--hf-f-xs);
@@ -182,7 +182,7 @@ function fmt(iso: string): string {
 .rs-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .rs-stat-label {
   font-size: var(--hf-f-xs);
@@ -204,7 +204,7 @@ function fmt(iso: string): string {
 }
 .rs-due-word {
   flex-shrink: 0;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-weight: var(--hf-fw-semibold);
 }
 .rs-due-def {
@@ -242,16 +242,16 @@ function fmt(iso: string): string {
   cursor: not-allowed;
 }
 .rs-btn-primary {
-  background: rgba(138, 154, 122, 0.3);
-  border-color: rgba(138, 154, 122, 0.6);
-  color: #e8e4d8;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .rs-btn-correct {
-  border-color: rgba(138, 154, 122, 0.6);
-  color: #c9d6b8;
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .rs-btn-wrong {
-  border-color: rgba(196, 106, 90, 0.6);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.6);
   color: #d98c7a;
 }
 .rs-progress {
@@ -264,7 +264,7 @@ function fmt(iso: string): string {
 .rs-progress-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
+  background: linear-gradient(90deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9));
   transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .rs-card {
@@ -278,7 +278,7 @@ function fmt(iso: string): string {
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .rs-card-def {
   font-size: var(--hf-f-base);

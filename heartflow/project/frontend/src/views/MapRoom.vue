@@ -79,6 +79,34 @@
       <datalist id="cityList">
         <option v-for="c in cityNames" :key="c" :value="c" />
       </datalist>
+      <div class="coord-fill" data-testid="map-coord-fill">
+        <div class="coord-fill-row">
+          <button type="button" class="mr-btn" data-testid="map-fill-coords-btn" :disabled="!unlocatedCount && !ignoredPlaces.length" @click="previewCoordFill">
+            批量补全坐标<span v-if="unlocatedCount">（{{ unlocatedCount }}）</span>
+          </button>
+          <span class="coord-fill-hint">按城市名离线匹配 · 已有坐标不会被覆盖</span>
+        </div>
+        <div v-if="coordPreviewOpen" class="coord-fill-preview" data-testid="map-fill-coords-preview">
+          <p class="coord-fill-summary">可补全 {{ coordPlan.matched.length }} 个 · 待手填 {{ coordPlan.unmatched.length }} 个 · 已有坐标 {{ coordPlan.located }} 个</p>
+          <ul v-if="coordPlan.matched.length" class="coord-fill-list">
+            <li v-for="m in coordPlan.matched" :key="m.id">{{ m.name }} · {{ m.city || '地点名' }} → {{ m.lng.toFixed(2) }}, {{ m.lat.toFixed(2) }}</li>
+          </ul>
+          <ul v-if="coordPlan.unmatched.length" class="coord-fill-list coord-fill-unmatched-list" data-testid="map-fill-unmatched-list">
+            <li v-for="u in coordPlan.unmatched" :key="u.id">
+              <span>未能匹配：{{ u.name }} · {{ u.city || '地点名' }}</span>
+              <button type="button" class="coord-fill-mini" :data-testid="'map-fill-ignore-' + u.id" @click="ignoreCoord(u.id)">不再提示</button>
+            </li>
+          </ul>
+          <p v-if="ignoredPlaces.length" class="coord-fill-ignored" data-testid="map-fill-ignored">
+            <span>已忽略 {{ ignoredPlaces.length }} 个（不参与补全）：</span>
+            <button v-for="ip in ignoredPlaces" :key="ip.id" type="button" class="coord-fill-mini" :data-testid="'map-fill-unignore-' + ip.id" @click="unignoreCoord(ip.id)">{{ ip.name }} · 恢复提示</button>
+          </p>
+          <div class="coord-fill-actions">
+            <button type="button" class="mr-btn" data-testid="map-fill-coords-confirm" :disabled="!coordPlan.matched.length" @click="confirmCoordFill">确认补全</button>
+            <button type="button" class="mr-btn" @click="cancelCoordFill">取消</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 地点列表 -->
@@ -209,7 +237,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 // R5: AR 悬浮标注球 —— 地图室激活时显示透明 80x80 小球窗悬浮
 import { showARBubble, hideARBubble } from '../composables/useARBubble'
 import RoomLayout from '../components/RoomLayout.vue'
-import { useMap } from '../modules/map'
+import { useMap, CITY_COORDS, planCoordFill, applyCoordFill, useCoordIgnore } from '../modules/map'
 import type { Place } from '../modules/map'
 import { useFootprint } from '../modules/footprint'
 import { useAnchorJournals, journalDateKey } from '../modules/anchor/anchor-journals'
@@ -237,24 +265,6 @@ function goJournal(anchorId: string) {
   router.push({ path: '/anchor', query: { journal: anchorId } })
 }
 
-// 内置城市经纬度（完全本地，无任何外部请求 / 瓦片 / SDK）
-const CITY_COORDS: Record<string, { lng: number; lat: number }> = {
-  '北京': { lng: 116.41, lat: 39.90 }, '上海': { lng: 121.47, lat: 31.23 }, '广州': { lng: 113.26, lat: 23.13 },
-  '深圳': { lng: 114.06, lat: 22.54 }, '成都': { lng: 104.07, lat: 30.57 }, '杭州': { lng: 120.15, lat: 30.27 },
-  '西安': { lng: 108.95, lat: 34.27 }, '重庆': { lng: 106.55, lat: 29.56 }, '武汉': { lng: 114.30, lat: 30.59 },
-  '南京': { lng: 118.80, lat: 32.06 }, '天津': { lng: 117.20, lat: 39.13 }, '苏州': { lng: 120.62, lat: 31.32 },
-  '厦门': { lng: 118.09, lat: 24.48 }, '昆明': { lng: 102.83, lat: 24.88 }, '哈尔滨': { lng: 126.53, lat: 45.80 },
-  '拉萨': { lng: 91.14, lat: 29.65 }, '乌鲁木齐': { lng: 87.62, lat: 43.82 }, '香港': { lng: 114.17, lat: 22.32 },
-  '台北': { lng: 121.56, lat: 25.03 }, '青岛': { lng: 120.38, lat: 36.07 }, '大连': { lng: 121.62, lat: 38.91 },
-  '长沙': { lng: 112.94, lat: 28.23 },
-  '东京': { lng: 139.69, lat: 35.69 }, '首尔': { lng: 126.98, lat: 37.57 }, '新加坡': { lng: 103.82, lat: 1.35 },
-  '曼谷': { lng: 100.50, lat: 13.76 }, '巴黎': { lng: 2.35, lat: 48.86 }, '伦敦': { lng: -0.13, lat: 51.51 },
-  '纽约': { lng: -74.01, lat: 40.71 }, '洛杉矶': { lng: -118.24, lat: 34.05 }, '旧金山': { lng: -122.42, lat: 37.77 },
-  '悉尼': { lng: 151.21, lat: -33.87 }, '柏林': { lng: 13.40, lat: 52.52 }, '罗马': { lng: 12.50, lat: 41.90 },
-  '迪拜': { lng: 55.27, lat: 25.20 }, '开普敦': { lng: 18.42, lat: -33.92 }, '里约': { lng: -43.17, lat: -22.91 },
-  '莫斯科': { lng: 37.62, lat: 55.75 }, '多伦多': { lng: -79.38, lat: 43.65 }, '温哥华': { lng: -123.12, lat: 49.28 },
-  '开罗': { lng: 31.24, lat: 30.04 },
-}
 const cityNames = Object.keys(CITY_COORDS)
 
 interface MapForm { name: string; city: string; type: string; note: string; lng: number | null; lat: number | null }
@@ -275,6 +285,24 @@ const uniqueCities = computed(() => new Set(places.value.map(p => p.city).filter
 const totalVisits = computed(() => places.value.reduce((s, p) => s + p.visitCount, 0))
 const locatedCount = computed(() => places.value.filter(p => isFinite(p.lng ?? NaN) && isFinite(p.lat ?? NaN)).length)
 const plotted = computed(() => places.value.filter(p => isFinite(p.lng ?? NaN) && isFinite(p.lat ?? NaN)))
+
+// 批量补全坐标：先预览、再确认；已有坐标永不覆盖，全程本地匹配
+// 「不再提示」只记地点 id 到独立 KV，不改地点实体，可随时恢复
+const { ignoredIds, load: loadCoordIgnore, add: addCoordIgnore, remove: removeCoordIgnore } = useCoordIgnore()
+const coordPreviewOpen = ref(false)
+const coordPlan = computed(() => planCoordFill(places.value, ignoredIds.value))
+const ignoredPlaces = computed(() => places.value.filter(p => ignoredIds.value.includes(p.id)))
+const unlocatedCount = computed(() => coordPlan.value.matched.length + coordPlan.value.unmatched.length)
+function previewCoordFill() { coordPreviewOpen.value = true }
+function confirmCoordFill() {
+  if (!coordPlan.value.matched.length) return
+  places.value = applyCoordFill(places.value, coordPlan.value)
+  save()
+  coordPreviewOpen.value = false
+}
+function cancelCoordFill() { coordPreviewOpen.value = false }
+function ignoreCoord(id: string) { addCoordIgnore(id) }
+function unignoreCoord(id: string) { removeCoordIgnore(id) }
 
 // INCR-299：喂给 Globe3D 的已定位地点（仅带经纬度的点可立体标记）
 const globePlaces = computed(() =>
@@ -428,6 +456,7 @@ function fmt(iso: string) {
 onMounted(() => {
   load()
   loadNodes()
+  loadCoordIgnore()
   anchorJournals.load()
   // R5: 进入地图室时激活 AR 悬浮标注球（透明 80x80 小窗悬浮 + 点击穿透）
   void showARBubble()
@@ -591,6 +620,35 @@ onBeforeUnmount(() => {
   gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
+.coord-fill { margin-top: var(--hf-s-sm); }
+.coord-fill-row { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
+.coord-fill-hint { color: rgba(var(--text-primary-rgb), 0.55); font-size: var(--hf-f-xs); }
+.coord-fill-preview {
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  border-radius: var(--hf-r-sm);
+  background: var(--card-bg);
+}
+.coord-fill-summary, .coord-fill-unmatched {
+  margin: 0 0 var(--hf-s-xs);
+  color: rgba(var(--text-primary-rgb), 0.72);
+  font-size: var(--hf-f-xs);
+}
+.coord-fill-list { margin: 0 0 var(--hf-s-xs); padding-left: 1.2em; color: rgba(var(--text-primary-rgb), 0.8); font-size: var(--hf-f-xs); }
+.coord-fill-unmatched-list li { display: flex; align-items: center; gap: var(--hf-s-xs); flex-wrap: wrap; }
+.coord-fill-ignored { display: flex; align-items: center; gap: var(--hf-s-xs); flex-wrap: wrap; }
+.coord-fill-mini {
+  padding: 2px 6px;
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+  border-radius: var(--hf-r-sm);
+  background: transparent;
+  color: rgba(var(--accent-rgb), 0.9);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.coord-fill-actions { display: flex; gap: var(--hf-s-xs); }
 .mr-input {
   flex: 1;
   padding: var(--hf-s-sm) var(--hf-s-sm);

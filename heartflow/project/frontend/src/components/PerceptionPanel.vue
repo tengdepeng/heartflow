@@ -145,8 +145,8 @@ onUnmounted(() => {
   cursor: not-allowed;
 }
 .pp-btn--danger {
-  border-color: rgba(196, 106, 90, 0.5);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .pp-block {
   display: flex;

@@ -150,12 +150,12 @@ function changeRateText(rate: number): string {
 
 <style scoped>
 .tcl-panel {
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.10), rgba(138, 154, 122, 0.03));
-  border: 1px solid rgba(138, 154, 122, 0.28);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.10), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.03));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.28);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-top: var(--hf-s-lg);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .tcl-head {
@@ -186,8 +186,8 @@ function changeRateText(rate: number): string {
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.22);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tcl-stats {
@@ -202,14 +202,14 @@ function changeRateText(rate: number): string {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(138, 154, 122, 0.18);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
 }
 
 .tcl-stat-value {
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tcl-stat-label {
@@ -222,7 +222,7 @@ function changeRateText(rate: number): string {
 .tcl-block {
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px dashed rgba(138, 154, 122, 0.2);
+  border-top: 1px dashed rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 .tcl-block-title {
@@ -241,8 +241,8 @@ function changeRateText(rate: number): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.14);
-  border: 1px solid rgba(240, 192, 64, 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
   color: #d8b04a;
 }
 
@@ -260,7 +260,7 @@ function changeRateText(rate: number): string {
 
 .tcl-card {
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
 }
@@ -294,49 +294,49 @@ function changeRateText(rate: number): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(138, 154, 122, 0.12);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tcl-strength {
   height: 4px;
   border-radius: var(--hf-r-hair);
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
   overflow: hidden;
 }
 
 .tcl-strength-bar {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #d8b04a);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), #d8b04a);
 }
 
 .tcl-chip {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.18);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tcl-chip--rising {
-  background: rgba(138, 154, 122, 0.25);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .tcl-chip--falling {
-  background: rgba(196, 106, 90, 0.2);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .tcl-chip--new {
-  background: rgba(240, 192, 64, 0.2);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2);
   color: #d8b04a;
 }
 
 .tcl-chip--fading {
-  background: rgba(196, 106, 90, 0.15);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.15);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .tcl-trends {
@@ -372,7 +372,7 @@ function changeRateText(rate: number): string {
 .tcl-input {
   width: 100%;
   background: var(--hf-overlay-black-8);
-  border: 1px solid rgba(138, 154, 122, 0.3);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   border-radius: var(--hf-r-sm);
   color: inherit;
   padding: var(--hf-s-sm) var(--hf-s-md);

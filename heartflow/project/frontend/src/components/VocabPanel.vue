@@ -162,7 +162,7 @@ function statusLabel(s: WordStatus) {
 .vb-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .vb-panel-sub {
   font-size: var(--hf-f-xs);
@@ -195,7 +195,7 @@ function statusLabel(s: WordStatus) {
 .vb-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .vb-stat-label {
   font-size: var(--hf-f-xs);
@@ -212,7 +212,7 @@ function statusLabel(s: WordStatus) {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #c9d6b8);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), rgb(var(--hf-ink-moss-201-214-184-rgb)));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .vb-plan-hint {
@@ -231,7 +231,7 @@ function statusLabel(s: WordStatus) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-sm);
 }
 .vb-input-sm {
@@ -248,7 +248,7 @@ function statusLabel(s: WordStatus) {
   border: 1px solid transparent;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   background: rgba(139, 155, 122, 0.2);
 }
 .vb-btn:disabled {
@@ -256,19 +256,19 @@ function statusLabel(s: WordStatus) {
   cursor: not-allowed;
 }
 .vb-btn-primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .vb-btn-danger {
-  background: rgba(196, 106, 90, 0.3);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 .vb-btn-forget {
-  background: rgba(196, 106, 90, 0.28);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.28);
 }
 .vb-btn-fuzzy {
-  background: rgba(224, 169, 109, 0.28);
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.28);
 }
 .vb-btn-know {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .vb-word {
   padding: var(--hf-s-sm) 0;
@@ -285,7 +285,7 @@ function statusLabel(s: WordStatus) {
 .vb-word-term {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .vb-word-phonetic {
   font-size: var(--hf-f-xs);
@@ -298,13 +298,13 @@ function statusLabel(s: WordStatus) {
   background: var(--hf-overlay-white-4);
 }
 .vb-status.st-new {
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 .vb-status.st-learning {
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .vb-status.st-mastered {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .vb-word-del {
   margin-left: auto;

@@ -150,7 +150,7 @@ function handleDispatch(taskType: string) {
 
 <style scoped>
 .advisor-scheduler {
-  background: rgba(14, 16, 24, 0.92);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.92);
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
@@ -325,7 +325,7 @@ function handleDispatch(taskType: string) {
 }
 
 .as-progress-focus {
-  background: linear-gradient(90deg, rgba(240, 192, 64, 0.4), rgba(240, 192, 64, 0.7));
+  background: linear-gradient(90deg, rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4), rgba(var(--hf-ink-warm-240-192-64-rgb), 0.7));
 }
 
 .as-progress-notes {

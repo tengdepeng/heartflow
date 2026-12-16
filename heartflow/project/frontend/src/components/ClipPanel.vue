@@ -173,7 +173,7 @@ function saveClip() {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -240,8 +240,8 @@ function saveClip() {
   cursor: not-allowed;
 }
 .cl-btn-primary {
-  background: rgba(138, 154, 122, 0.18);
-  border-color: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
   color: #b8c4a0;
 }
 .cl-msg {
@@ -299,7 +299,7 @@ function saveClip() {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.16);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
   color: #b8c4a0;
   flex: none;
 }

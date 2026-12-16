@@ -293,7 +293,7 @@ function shortDate(iso: string): string {
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(195, 159, 106, 0.25);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(138, 154, 122, 0.04));
+  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
 }
 .ggap-head {
   display: flex;
@@ -309,15 +309,15 @@ function shortDate(iso: string): string {
 .ggap-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  background: rgba(196, 106, 90, 0.18);
-  border: 1px solid rgba(196, 106, 90, 0.5);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18);
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5);
   color: var(--w2-ggap-badge-fg, #d98c7a);
   font-size: var(--hf-f-xs);
 }
 .ggap-badge-neutral { background: rgba(148, 145, 138, 0.12); border-color: rgba(148, 145, 138, 0.4); color: #a09b91; }
 .ggap-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 .ggap-block { margin-top: var(--hf-s-md); }
-.ggap-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-sm); }
+.ggap-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); margin-bottom: var(--hf-s-sm); }
 .ggap-hint { font-size: var(--hf-f-xs); opacity: 0.68; margin-bottom: var(--hf-s-sm); }
 .ggap-sub-empty { font-size: var(--hf-f-xs); opacity: 0.6; }
 
@@ -334,7 +334,7 @@ function shortDate(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   text-align: center;
 }
-.ggap-cell b { display: block; font-size: var(--hf-f-md); color: #f0d9a8; }
+.ggap-cell b { display: block; font-size: var(--hf-f-md); color: rgb(var(--hf-ink-warm-240-217-168-rgb)); }
 .ggap-cell span { font-size: var(--hf-f-xs); opacity: 0.7; }
 
 /* 阶段分布 */
@@ -346,7 +346,7 @@ function shortDate(iso: string): string {
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.14);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
   overflow: hidden;
 }
 .ggap-phase-fill { height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-xl); }
@@ -363,11 +363,11 @@ function shortDate(iso: string): string {
   color: #cdbfa0;
   cursor: pointer;
 }
-.ggap-target-tab.active { background: rgba(195, 159, 106, 0.16); border-color: rgba(195, 159, 106, 0.7); color: #f0d9a8; }
+.ggap-target-tab.active { background: rgba(195, 159, 106, 0.16); border-color: rgba(195, 159, 106, 0.7); color: rgb(var(--hf-ink-warm-240-217-168-rgb)); }
 .ggap-trend-dot { margin-left: var(--hf-s-xs); }
 .ggap-target-detail {
-  background: rgba(138, 154, 122, 0.06);
-  border: 1px solid rgba(138, 154, 122, 0.16);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.06);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
 }
@@ -383,24 +383,24 @@ function shortDate(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(196, 106, 90, 0.5);
-  background: rgba(196, 106, 90, 0.12);
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
   color: #d98c7a;
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
 }
 .ggap-progress-track { height: 9px; border-radius: var(--hf-r-pill); background: rgba(148, 145, 138, 0.16); overflow: hidden; }
-.ggap-progress-fill { height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #c3b06a, #8a9a7a); transition: width var(--hf-motion-xl); }
+.ggap-progress-fill { height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #c3b06a, rgb(var(--hf-ink-moss-138-154-122-rgb))); transition: width var(--hf-motion-xl); }
 .ggap-progress-text { font-size: var(--hf-f-xs); opacity: 0.72; }
 .ggap-snap-row { margin-top: var(--hf-s-sm); display: flex; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.85; }
-.ggap-trend.trend-up { color: #8a9a7a; }
-.ggap-trend.trend-down { color: #c46a5a; }
+.ggap-trend.trend-up { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.ggap-trend.trend-down { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .ggap-trend.trend-flat { color: #c3b06a; }
 
 /* 里程碑 */
 .ggap-milestone-box { margin-top: var(--hf-s-sm); border-top: 1px dashed rgba(195, 159, 106, 0.22); padding-top: var(--hf-s-sm); }
-.ggap-ms-head { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); color: #d9c390; margin-bottom: var(--hf-s-xs); }
+.ggap-ms-head { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); margin-bottom: var(--hf-s-xs); }
 .ggap-ms-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); }
 .ggap-ms-row.ms-achieved { opacity: 0.72; }
 .ggap-ms-row.ms-achieved .ggap-ms-label { text-decoration: line-through; }

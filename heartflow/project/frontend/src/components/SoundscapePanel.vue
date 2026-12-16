@@ -133,7 +133,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 .scp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .scp-sub {
   font-size: var(--hf-f-xs);
@@ -158,12 +158,12 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 }
 .scp-item.active {
   border-color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .scp-item-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 /* W2 第七批：active 项名原用 --warning（#f0c040 不随浅底翻转），浅态实测 1.59。
    改暖金 ink 通道 rgb(var(--hf-ink-warm-240-192-64-rgb))：深态 = #f0c040 逐字节值守恒，
@@ -185,13 +185,13 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.08);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 .scp-detail-head {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .scp-section {
   display: flex;

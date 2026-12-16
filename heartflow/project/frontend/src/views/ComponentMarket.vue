@@ -437,7 +437,7 @@ function saveConfig() {
 .cm-overview-value {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-light);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   line-height: 1.2;
   margin-bottom: var(--hf-s-xs);
 }
@@ -472,7 +472,7 @@ function saveConfig() {
   color: var(--text-primary);
 }
 .cm-filter-btn.active {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--text-primary);
 }
@@ -501,7 +501,7 @@ function saveConfig() {
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 .cm-card--active {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.06);
 }
 
@@ -583,7 +583,7 @@ function saveConfig() {
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 .cm-card-btn.active {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.15);
   color: var(--text-primary);
 }
@@ -671,7 +671,7 @@ function saveConfig() {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .cm-toggle-btn.active {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--text-primary);
 }
@@ -727,5 +727,5 @@ function saveConfig() {
   .cm-card-btn { width: 100%; }
 }
 /* W2: cm-overview-label alpha 0.6 -> 0.75 for contrast */
-[data-bg="light"] .cm-overview-label { color: rgba(31, 27, 22, 0.75); }
+[data-bg="light"] .cm-overview-label { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.75); }
 </style>

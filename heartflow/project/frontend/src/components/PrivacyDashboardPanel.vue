@@ -290,7 +290,7 @@ function threatLabel(l: string): string {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .pdp-badge {
@@ -302,21 +302,21 @@ function threatLabel(l: string): string {
 }
 
 .pdp-badge-positive {
-  color: #8a9a7a;
-  border-color: rgba(138, 154, 122, 0.35);
-  background: rgba(138, 154, 122, 0.12);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 
 .pdp-badge-warn {
   color: var(--warning);
-  border-color: rgba(240, 192, 64, 0.35);
-  background: rgba(240, 192, 64, 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.35);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
 }
 
 .pdp-badge-danger {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.35);
-  background: rgba(196, 106, 90, 0.12);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
 }
 
 .pdp-badge-neutral {
@@ -326,7 +326,7 @@ function threatLabel(l: string): string {
 }
 
 .pdp-empty {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-sm);
   line-height: 1.7;
 }
@@ -340,12 +340,12 @@ function threatLabel(l: string): string {
 .pdp-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
 }
 
 .pdp-hint {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
@@ -374,7 +374,7 @@ function threatLabel(l: string): string {
 .pdp-score-grade {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .pdp-score-meta {
@@ -382,7 +382,7 @@ function threatLabel(l: string): string {
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .pdp-dims {
@@ -395,7 +395,7 @@ function threatLabel(l: string): string {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   margin-bottom: var(--hf-s-xxs);
 }
 
@@ -409,7 +409,7 @@ function threatLabel(l: string): string {
 .pdp-dim-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning));
 }
 
 /* ---- 统计格 ---- */
@@ -433,12 +433,12 @@ function threatLabel(l: string): string {
 .pdp-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .pdp-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 /* ---- 数据暴露面 ---- */
@@ -464,14 +464,14 @@ function threatLabel(l: string): string {
 }
 
 .pdp-exposure-label {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .pdp-exposure-sens {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-xs);
 }
 
@@ -483,7 +483,7 @@ function threatLabel(l: string): string {
 
 .pdp-status--safe {
   color: var(--w2-pdp-status-safe-fg, rgb(147, 163, 131));
-  background: rgba(138, 154, 122, 0.14);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
 }
 
 .pdp-status--monitored {
@@ -494,12 +494,12 @@ function threatLabel(l: string): string {
 .pdp-status--exposed,
 .pdp-status--at_risk {
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.14);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
 }
 
 .pdp-status--breached {
-  color: #c46a5a;
-  background: rgba(196, 106, 90, 0.14);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14);
 }
 
 .pdp-exposure-risk {
@@ -512,11 +512,11 @@ function threatLabel(l: string): string {
 .pdp-risk-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning), #c46a5a);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning), rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .pdp-exposure-score {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-xs);
   text-align: right;
 }
@@ -533,7 +533,7 @@ function threatLabel(l: string): string {
 
 .pdp-rec {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   line-height: 1.6;
   padding-left: var(--hf-s-md);
   position: relative;
@@ -560,18 +560,18 @@ function threatLabel(l: string): string {
 }
 
 .pdp-warning--critical {
-  border-color: rgba(196, 106, 90, 0.35);
-  background: rgba(196, 106, 90, 0.1);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1);
 }
 
 .pdp-warning--high {
-  border-color: rgba(196, 106, 90, 0.28);
-  background: rgba(196, 106, 90, 0.08);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.28);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
 }
 
 .pdp-warning--medium {
-  border-color: rgba(240, 192, 64, 0.28);
-  background: rgba(240, 192, 64, 0.08);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.28);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 
 .pdp-warning--low {
@@ -589,18 +589,18 @@ function threatLabel(l: string): string {
 .pdp-warning-level {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .pdp-warning-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .pdp-warning-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   line-height: 1.6;
   margin: 0;
 }
@@ -614,7 +614,7 @@ function threatLabel(l: string): string {
 
 .pdp-lock-status {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .pdp-lock-status--on {
@@ -625,8 +625,8 @@ function threatLabel(l: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(240, 192, 64, 0.4);
-  background: rgba(240, 192, 64, 0.14);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
   color: var(--warning);
   cursor: pointer;
   transition: opacity var(--hf-motion-md);
@@ -639,7 +639,7 @@ function threatLabel(l: string): string {
 .pdp-btn--ghost {
   border-color: rgba(154, 143, 128, 0.3);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 /* ---- 温和洞察 ---- */
@@ -669,11 +669,11 @@ function threatLabel(l: string): string {
 .pdp-insight-text {
   display: flex;
   flex-direction: column;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .pdp-insight-text b {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-weight: var(--hf-fw-semibold);
 }
 /* W2 第44批：.pdp-status--safe 状态色浅底加深（moss 通道浅底值），深底令牌化提亮。 */

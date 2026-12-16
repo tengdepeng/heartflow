@@ -757,4 +757,29 @@ const lifeCycle = lifeCyclePerception()
     color: var(--accent-text);
   }
 }
+
+/* ---- 视觉增强层（12-12）：深底专属 · 只加装饰，不碰文字色令牌。
+       偏平根因：环境光 α0.04~0.05、内嵌卡边框 α0.12 太淡 ⇒ 经略阁/图谱空态发闷。
+       门控 html:not([data-bg="light"])（scoped 下带 [data-v] 仍命中）⇒ 浅底零改动。
+       纯静态渐变/阴影，无新 keyframes、不动画 backdrop-filter、不刷实底。 ---- */
+html:not([data-bg="light"]) .kt-glow--top {
+  background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), 0.11) 0%, transparent 70%);
+}
+html:not([data-bg="light"]) .kt-glow--bot {
+  background: radial-gradient(ellipse at center, rgba(90, 184, 160, 0.07) 0%, transparent 70%);
+}
+html:not([data-bg="light"]) .kt-bg-circle {
+  border-color: rgba(var(--accent-rgb), 0.14);
+}
+html:not([data-bg="light"]) .kt-embedded-panel {
+  border-color: rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(var(--accent-rgb), 0.08);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05), var(--bg-card, rgba(var(--bg-card-rgb), 0.6)) 55%);
+}
+html:not([data-bg="light"]) .kt-embedded-back {
+  box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), 0.08);
+}
+html:not([data-bg="light"]) .kt-hub-btn {
+  box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), 0.05);
+}
 </style>

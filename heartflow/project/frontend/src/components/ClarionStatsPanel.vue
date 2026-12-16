@@ -283,7 +283,7 @@ function typeIcon(t: MeditationType): string {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .cstp-badge {
@@ -297,14 +297,14 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-badge-positive {
   color: var(--warning);
-  border-color: rgba(240, 192, 64, 0.35);
-  background: rgba(240, 192, 64, 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.35);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
 }
 
 .cstp-badge-warn {
-  color: #8a9a7a;
-  border-color: rgba(138, 154, 122, 0.35);
-  background: rgba(138, 154, 122, 0.12);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 
 .cstp-badge-neutral {
@@ -314,7 +314,7 @@ function typeIcon(t: MeditationType): string {
 }
 
 .cstp-empty {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-sm);
   line-height: 1.7;
 }
@@ -328,12 +328,12 @@ function typeIcon(t: MeditationType): string {
 .cstp-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
 }
 
 .cstp-hint {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-xs);
   line-height: 1.6;
   margin-top: var(--hf-s-sm);
@@ -353,12 +353,12 @@ function typeIcon(t: MeditationType): string {
 .cstp-clarity-label {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .cstp-clarity-note {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 /* ---- 统计格 ---- */
@@ -381,7 +381,7 @@ function typeIcon(t: MeditationType): string {
 .cstp-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .cstp-stat-num small {
@@ -393,7 +393,7 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 /* ---- 释怀统计 ---- */
@@ -422,7 +422,7 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-release-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .cstp-release-bar {
@@ -435,7 +435,7 @@ function typeIcon(t: MeditationType): string {
 .cstp-release-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning));
 }
 
 /* ---- 冥想类型分布 ---- */
@@ -458,7 +458,7 @@ function typeIcon(t: MeditationType): string {
 }
 
 .cstp-type-label {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -474,11 +474,11 @@ function typeIcon(t: MeditationType): string {
 .cstp-type-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning));
 }
 
 .cstp-type-num {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-xs);
   text-align: right;
 }
@@ -506,7 +506,7 @@ function typeIcon(t: MeditationType): string {
 }
 
 .cstp-trend-fill--light {
-  background: linear-gradient(180deg, var(--warning), #8a9a7a);
+  background: linear-gradient(180deg, var(--warning), rgb(var(--hf-ink-moss-138-154-122-rgb)));
   opacity: 0.8;
 }
 
@@ -525,11 +525,11 @@ function typeIcon(t: MeditationType): string {
 }
 
 .cstp-rec-label {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .cstp-rec-value {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 /* ---- 温和洞察 ---- */
@@ -559,11 +559,11 @@ function typeIcon(t: MeditationType): string {
 .cstp-insight-text {
   display: flex;
   flex-direction: column;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .cstp-insight-text b {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-weight: var(--hf-fw-semibold);
 }
 

@@ -73,9 +73,9 @@ function apply(card: SuggestionCard): void {
   flex-direction: column;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-md);
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(var(--hf-white-rgb), 0.015));
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08), rgba(var(--hf-white-rgb), 0.015));
 }
 .jcp-head {
   display: flex;
@@ -86,7 +86,7 @@ function apply(card: SuggestionCard): void {
 .jcp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .jcp-sub {
   font-size: var(--hf-f-xs);
@@ -108,7 +108,7 @@ function apply(card: SuggestionCard): void {
   font-size: var(--hf-f-xs);
   border: 1px solid var(--hf-overlay-white-6);
   background: var(--bg-surface);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .jcp-chip-icon {
   font-size: var(--hf-icon-micro);
@@ -120,16 +120,16 @@ function apply(card: SuggestionCard): void {
 .jcp-chip-value {
   font-weight: var(--hf-fw-semibold);
 }
-.jcp-chip--focus { border-color: rgba(240, 192, 64, 0.4); }
+.jcp-chip--focus { border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4); }
 .jcp-chip--focus .jcp-chip-value { color: var(--warning); }
 .jcp-chip--emotion { border-color: rgba(200, 138, 160, 0.4); }
 .jcp-chip--emotion .jcp-chip-value { color: #c88aa0; }
 .jcp-chip--weather { border-color: rgba(128, 184, 208, 0.4); }
 .jcp-chip--weather .jcp-chip-value { color: #80b8d0; }
-.jcp-chip--body { border-color: rgba(138, 154, 122, 0.4); }
-.jcp-chip--body .jcp-chip-value { color: #8a9a7a; }
-.jcp-chip--anchor { border-color: rgba(196, 106, 90, 0.4); }
-.jcp-chip--anchor .jcp-chip-value { color: #c46a5a; }
+.jcp-chip--body { border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4); }
+.jcp-chip--body .jcp-chip-value { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.jcp-chip--anchor { border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4); }
+.jcp-chip--anchor .jcp-chip-value { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .jcp-chip--memory { border-color: rgba(144, 128, 184, 0.4); }
 .jcp-chip--memory .jcp-chip-value { color: #9080b8; }
 .jcp-meta-empty {
@@ -152,7 +152,7 @@ function apply(card: SuggestionCard): void {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   background: rgba(var(--hf-white-rgb), 0.025);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   text-align: left;
   cursor: pointer;
   transition: transform var(--hf-motion-sm) var(--hf-ease-base), border-color var(--hf-motion-sm) var(--hf-ease-base), background var(--hf-motion-sm) var(--hf-ease-base);
@@ -162,10 +162,10 @@ function apply(card: SuggestionCard): void {
   background: var(--hf-overlay-white-3);
 }
 .jcp-card--high {
-  border-color: rgba(240, 192, 64, 0.4);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
 }
 .jcp-card--medium {
-  border-color: rgba(138, 154, 122, 0.32);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.32);
 }
 .jcp-card--low {
   border-color: var(--hf-overlay-white-7);
@@ -208,6 +208,6 @@ function apply(card: SuggestionCard): void {
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.1);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
 }
 </style>

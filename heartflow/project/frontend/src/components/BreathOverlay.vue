@@ -155,7 +155,7 @@ defineExpose({
   position: absolute;
   bottom: -28px;
   font-size: 0.7rem;
-  color: var(--w2-breath-phase-label-fg, rgba(232, 224, 216, 0.85));
+  color: var(--w2-breath-phase-label-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.85));
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: var(--hf-fw-medium);

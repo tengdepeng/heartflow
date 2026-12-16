@@ -225,7 +225,7 @@ onMounted(refresh)
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.3);
   background: rgba(20, 26, 38, 0.7);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
   font-size: var(--hf-f-sm);
 }
 .cs-input-wide { flex: 1 1 240px; }

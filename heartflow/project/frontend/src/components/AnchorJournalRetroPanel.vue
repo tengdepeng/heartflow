@@ -256,7 +256,7 @@ const searched = computed(() =>
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.14);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
   color: #d8b458;
 }
 .ajr-empty {
@@ -284,7 +284,7 @@ const searched = computed(() =>
 .ajr-mood-seg {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #d8b458);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), #d8b458);
 }
 .ajr-mood-count {
   width: 24px;

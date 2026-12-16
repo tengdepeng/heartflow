@@ -267,6 +267,17 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   border-radius: 0 0 var(--glass-radius) var(--glass-radius);
   border-top: 0; /* 让位给顶部 accent 发丝线 */
   overflow: hidden;
+  /* 第一条：不支持 color-mix 的旧 WebView 保留 .hf-glass 原实底，行为守恒 */
+  background: var(--glass-bg);
+  /* 第二条：深底走半透明 scrim（有效 alpha≈0.55），与房间卡片/quickstart 统一，
+     壁纸透上来不再是死黑补丁；blur 保留（基类 backdrop-filter），密集文字仍可读。
+     不动 --glass-bg 令牌本身（86 处弹出层共用，避免破坏 W2 对比度收口）。 */
+  background: color-mix(in srgb, var(--glass-bg) 64%, transparent);
+}
+/* 浅底主题：回落原实底，零行为变化（--glass-bg 无浅底覆写，深值会泄漏，故显式排除）。
+   scoped 下只给 .gdd-panel 加属性选择器，html 保持全局祖先，命中 Teleport 到 body 的面板。 */
+html[data-bg="light"] .gdd-panel {
+  background: var(--glass-bg);
 }
 /* 顶部发丝线：品牌辨识 + 视觉上钉住「从顶部来」的方向感（伪元素避免与基类 border 打架） */
 .gdd-panel::before {

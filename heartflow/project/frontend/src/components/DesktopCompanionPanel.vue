@@ -207,7 +207,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   margin: 0;
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-family: var(--font-heading-zh);
 }
 .dcp-level {
@@ -216,7 +216,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-variant-numeric: tabular-nums;
 }
 
@@ -248,9 +248,9 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .dcp-form.active {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   transform: translateY(-1px);
 }
 .dcp-form-emoji {
@@ -271,7 +271,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(180, 160, 130, 0.22);
   background: rgba(var(--bg-primary-rgb), 0.4);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
 }
@@ -283,7 +283,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   border-radius: var(--hf-r-md);
   border: 1px solid var(--accent, #d4a574);
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -309,7 +309,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
 .dcp-pet-name {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .dcp-pet-sub {
   font-size: var(--hf-f-xs);
@@ -346,12 +346,12 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
 }
 .dcp-temper-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.85);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .dcp-temper-btn.active {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .dcp-stats {
@@ -384,7 +384,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   transition: width var(--hf-motion-2xl) var(--hf-ease-smooth);
 }
 .dcp-bar--xp > i {
-  background: linear-gradient(90deg, rgba(143, 154, 122, 0.7), #8a9a7a);
+  background: linear-gradient(90deg, rgba(143, 154, 122, 0.7), rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 
 .dcp-progress {
@@ -422,7 +422,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
 }
 .dcp-act:hover {
   border-color: rgba(var(--accent-rgb), 0.85);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 .dcp-act--release {

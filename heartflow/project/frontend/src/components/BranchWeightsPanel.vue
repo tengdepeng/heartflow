@@ -113,7 +113,7 @@ function branchName(id: string): string {
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(195, 159, 106, 0.25);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(138, 154, 122, 0.04));
+  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
 }
 .bwp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .bwp-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -121,13 +121,13 @@ function branchName(id: string): string {
 .bwp-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .bwp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill);
-  background: rgba(196, 106, 90, 0.16); border: 1px solid rgba(196, 106, 90, 0.4);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.16); border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
   color: #e0a08a; font-size: var(--hf-f-xs); white-space: nowrap;
 }
 .bwp-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 
 .bwp-block { border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(195, 159, 106, 0.06); margin-bottom: var(--hf-s-sm); }
-.bwp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-xs); }
+.bwp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); margin-bottom: var(--hf-s-xs); }
 
 .bwp-attention { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .bwp-attention-name { flex: 1; color: #e8ddc8; }
@@ -139,16 +139,16 @@ function branchName(id: string): string {
 .bwp-row-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
 .bwp-row-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); flex: 1; color: var(--w2-bwp-row-name-fg, var(--bwp-row-src, inherit)); }
 .bwp-row-priority { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); white-space: nowrap; }
-.bwp-row-priority.pri-critical { background: rgba(196, 106, 90, 0.2); color: #e0a08a; }
-.bwp-row-priority.pri-high { background: rgba(196, 106, 90, 0.14); color: #e0b08a; }
-.bwp-row-priority.pri-medium { background: rgba(195, 159, 106, 0.16); color: #d9c390; }
-.bwp-row-priority.pri-low { background: rgba(138, 154, 122, 0.16); color: #a9c08a; }
-.bwp-row-priority.pri-archived { background: rgba(138, 154, 122, 0.1); color: #8a8a80; }
+.bwp-row-priority.pri-critical { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a08a; }
+.bwp-row-priority.pri-high { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14); color: #e0b08a; }
+.bwp-row-priority.pri-medium { background: rgba(195, 159, 106, 0.16); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); }
+.bwp-row-priority.pri-low { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16); color: #a9c08a; }
+.bwp-row-priority.pri-archived { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1); color: #8a8a80; }
 .bwp-row-priority.pri-unset { background: rgba(195, 159, 106, 0.08); color: #8a8a80; }
 
 .bwp-row-controls { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .bwp-slider { flex: 1; accent-color: #c4956a; }
-.bwp-row-value { font-size: var(--hf-f-xs); color: #f0d9a8; white-space: nowrap; width: 40px; text-align: right; }
+.bwp-row-value { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-240-217-168-rgb)); white-space: nowrap; width: 40px; text-align: right; }
 .bwp-select {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); font-size: var(--hf-f-xs);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(20, 24, 20, 0.45);
@@ -162,7 +162,7 @@ function branchName(id: string): string {
 [data-bg="light"] .bwp-row-name { --w2-bwp-row-name-fg: #1a4fb0; }
 [data-bg="light"] .bwp-title,
 [data-bg="light"] .bwp-block-title,
-[data-bg="light"] .bwp-row-value { color: #7a5916; }
+[data-bg="light"] .bwp-row-value { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .bwp-badge { color: #b91c1c; }
 [data-bg="light"] .bwp-row-priority { color: rgba(62, 52, 40, 0.9); }
 </style>

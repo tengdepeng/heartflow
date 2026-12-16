@@ -230,7 +230,7 @@ function handleMaxNotifications(e: Event): void {
 .ncp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ncp-sub {
   font-size: var(--hf-f-xs);
@@ -253,7 +253,7 @@ function handleMaxNotifications(e: Event): void {
 .ncp-tab.on {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .ncp-list {
   display: flex;
@@ -288,7 +288,7 @@ function handleMaxNotifications(e: Event): void {
   display: block;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ncp-item-meta,
 .ncp-rule-meta {
@@ -304,16 +304,16 @@ function handleMaxNotifications(e: Event): void {
   flex-shrink: 0;
 }
 .prio-urgent {
-  background: rgba(196, 106, 90, 0.14);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .prio-normal {
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
 }
 .prio-low {
-  background: rgba(138, 154, 122, 0.14);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .ncp-item-msg {
   font-size: var(--hf-f-xs);
@@ -342,7 +342,7 @@ function handleMaxNotifications(e: Event): void {
   min-height: var(--hf-ctrl-mini);
 }
 .ncp-btn--small:hover {
-  border-color: rgba(240, 192, 64, 0.4);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
   color: var(--warning);
 }
 .ncp-actions {
@@ -353,7 +353,7 @@ function handleMaxNotifications(e: Event): void {
   padding: var(--hf-s-xs) var(--hf-s-lg);
   border: 1px solid var(--warning);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
   color: var(--warning);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -369,9 +369,9 @@ function handleMaxNotifications(e: Event): void {
   flex-shrink: 0;
 }
 .ncp-toggle.on {
-  border-color: #8a9a7a;
-  color: #8a9a7a;
-  background: rgba(138, 154, 122, 0.1);
+  border-color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
 }
 .ncp-prefs {
   display: flex;
@@ -388,7 +388,7 @@ function handleMaxNotifications(e: Event): void {
   background: var(--bg-surface);
   border: 1px solid var(--border-color, var(--hf-overlay-white-4));
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
 }
 .ncp-pref-row input[type='checkbox'] {
@@ -402,7 +402,7 @@ function handleMaxNotifications(e: Event): void {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .ncp-quiet-note {
@@ -422,8 +422,8 @@ function handleMaxNotifications(e: Event): void {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.05);
-  border: 1px solid rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   min-width: 72px;
 }
 .ncp-stat-value {
@@ -452,7 +452,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-row-label {
   width: 40px;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   flex-shrink: 0;
 }
 .ncp-row-bar {

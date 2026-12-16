@@ -332,19 +332,19 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 .canvas-label { font-size: var(--hf-f-xs); opacity: 0.52; white-space: nowrap; }
 .trigger-pool, .action-pool, .cond-pool { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .chip { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-md); font-size: var(--hf-f-xs); cursor: grab; border: 1px solid; transition: all var(--hf-motion-md); user-select: none; }
-.trig-chip { border-color: rgba(240,192,64,0.25); background: rgba(240,192,64,0.06); color: var(--warning); }
-.trig-chip:hover { background: rgba(240,192,64,0.12); }
+.trig-chip { border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25); background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.06); color: var(--warning); }
+.trig-chip:hover { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12); }
 .cond-chip { border-color: rgba(129,199,132,0.25); background: rgba(129,199,132,0.06); color: #81c784; }
 .cond-chip:hover { background: rgba(129,199,132,0.12); }
 .action-chip { border-color: rgba(var(--accent-rgb), 0.25); background: rgba(var(--accent-rgb), 0.06); color: var(--accent); }
 .action-chip:hover { background: rgba(var(--accent-rgb), 0.12); }
 
 .canvas-stage { min-height: 80px; padding: var(--hf-s-md); display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.stage-hint { font-size: var(--hf-f-xs); color: var(--w2-stage-hint-fg, rgba(232, 224, 216, 0.85)); font-style: italic; width: 100%; text-align: center; }
+.stage-hint { font-size: var(--hf-f-xs); color: var(--w2-stage-hint-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.85)); font-style: italic; width: 100%; text-align: center; }
 [data-bg="light"] .stage-hint { --w2-stage-hint-fg: rgba(31, 27, 22, 0.9); }
 .flow-step { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid; font-size: var(--hf-f-xs); animation: pulseIn var(--hf-motion-xl) var(--hf-ease-out); }
 @keyframes pulseIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.step-trigger { border-color: rgba(240,192,64,0.3); background: rgba(240,192,64,0.08); color: var(--warning); }
+.step-trigger { border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3); background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08); color: var(--warning); }
 .step-action { border-color: rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); }
 .step-condition { border-color: rgba(129,199,132,0.3); background: rgba(129,199,132,0.08); color: #81c784; }
 .step-connector { opacity: 0.3; font-size: var(--hf-f-base); }

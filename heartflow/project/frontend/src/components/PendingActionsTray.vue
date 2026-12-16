@@ -198,7 +198,7 @@ onUnmounted(() => {
 
 .pat-btn--primary {
   background: var(--accent, #d4a574);
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   color: #1a1c22;
   font-weight: var(--hf-fw-semibold);
 }

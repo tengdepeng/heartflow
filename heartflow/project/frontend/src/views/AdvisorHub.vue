@@ -1140,15 +1140,15 @@ onMounted(() => crud.migrateLegacyAdvisors())
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.18);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .ah-cmd-strategy-chip.st-parallel {
   background: rgba(91, 184, 160, 0.18);
   color: var(--accent-cyan);
 }
 .ah-cmd-strategy-chip.st-serial {
-  background: rgba(240, 192, 64, 0.18);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18);
   color: #d8b04a;
 }
 .ah-cmd-strategy-reason {

@@ -317,25 +317,25 @@ async function onImportApply(): Promise<void> {
 
 <style scoped>
 .sh { margin-bottom: var(--hf-s-md); }
-.sh-toggle { font-size: var(--hf-f-sm); color: #dce4f0; cursor: pointer; }
+.sh-toggle { font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); cursor: pointer; }
 .sh-hint { font-size: var(--hf-f-xs); color: var(--text-secondary, #8a97ad); margin: 4px 0; }
 .sh-section { margin-top: var(--hf-s-sm); display: flex; flex-direction: column; gap: 4px; }
-.sh-label { font-size: var(--hf-f-xs); color: #aab6c9; }
+.sh-label { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
 .sh-row { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); align-items: center; }
 .sh-input {
   padding: 3px 6px; border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
-  background: rgba(20, 28, 42, 0.55); color: #dce4f0; font-size: var(--hf-f-xs);
+  background: rgba(20, 28, 42, 0.55); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); font-size: var(--hf-f-xs);
 }
-.sh-file { font-size: var(--hf-f-xs); color: #aab6c9; max-width: 100%; }
+.sh-file { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); max-width: 100%; }
 .sh-btn-mini {
   padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
-  background: transparent; color: #aab6c9; font-size: var(--hf-f-xs); cursor: pointer;
+  background: transparent; color: rgb(var(--hf-ink-azure-170-182-201-rgb)); font-size: var(--hf-f-xs); cursor: pointer;
 }
-.sh-btn-mini:hover { background: rgba(120, 150, 200, 0.18); color: #dce4f0; }
-.sh-pick-row { display: flex; gap: 6px; align-items: center; font-size: var(--hf-f-xs); color: #aab6c9; }
-.sh-perm { display: inline-flex; gap: 4px; align-items: center; font-size: var(--hf-f-xs); color: #aab6c9; cursor: pointer; }
+.sh-btn-mini:hover { background: rgba(120, 150, 200, 0.18); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
+.sh-pick-row { display: flex; gap: 6px; align-items: center; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
+.sh-perm { display: inline-flex; gap: 4px; align-items: center; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); cursor: pointer; }
 .sh-actions { margin-top: var(--hf-s-xs); }
 .sh-status { font-size: var(--hf-f-xs); color: #8fd3a0; margin: 4px 0; }
 .sh-error { font-size: var(--hf-f-xs); color: #e08a8a; margin: 4px 0; }

@@ -219,7 +219,7 @@ function formatTime(iso: string): string {
 .rin-link { border: none; background: transparent; color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-xs); white-space: nowrap; }
 .rin-link:hover { background: rgba(var(--accent-rgb), 0.1); }
 .rin-del { border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.35); cursor: pointer; font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-xs); }
-.rin-del:hover { color: #c46a5a; }
+.rin-del:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 @media (max-width: 480px) {
   .rin { padding: var(--hf-s-md) var(--hf-s-md); }

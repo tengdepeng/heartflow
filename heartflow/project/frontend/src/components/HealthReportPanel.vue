@@ -226,13 +226,13 @@ function formatRange(range: { start: string; end: string }): string {
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(107, 159, 196, 0.4);
   border-radius: var(--hf-r-pill); background: transparent; color: var(--w2-hrp-period-fg, rgba(168, 196, 222, 0.9)); cursor: pointer;
 }
-.hrp-period.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+.hrp-period.active { background: var(--accent-blue); border-color: var(--accent-blue); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 .hrp-gen-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: none; border-radius: var(--hf-r-pill);
-  background: var(--accent-cyan); color: #fff; cursor: pointer;
+  background: var(--accent-cyan); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); cursor: pointer;
 }
 .hrp-gen-btn:hover { filter: brightness(1.05); }
-.hrp-empty { padding: var(--hf-s-xl); text-align: center; color: #8a9a7a; font-size: var(--hf-f-sm); }
+.hrp-empty { padding: var(--hf-s-xl); text-align: center; color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); }
 [data-bg="light"] .hrp-empty { color: rgba(62, 52, 40, 0.9); } /* 浅底 2.71→8.12 */
 .hrp-empty span { display: block; font-size: var(--hf-f-3xl); margin-bottom: var(--hf-s-xs); }
 .hrp-empty p { margin: 0; line-height: 1.6; }
@@ -246,14 +246,14 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-card-main { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .hrp-card-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #1a1a2e; }
 .hrp-card-period { font-size: var(--hf-f-xs); color: var(--accent-text); background: rgba(107, 159, 196, 0.12); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
-.hrp-card-range { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.hrp-card-range { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .hrp-card-meta { display: flex; align-items: center; gap: var(--hf-s-xs); }
 .hrp-score { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); }
 .hrp-grade { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
 .hrp-grade-excellent { color: #2e8b6a; background: rgba(90, 184, 160, 0.15); }
 .hrp-grade-good { color: #3d7ea6; background: rgba(107, 159, 196, 0.15); }
-.hrp-grade-fair { color: #b08a2a; background: rgba(240, 192, 64, 0.18); }
-.hrp-grade-poor { color: #b04a3a; background: rgba(196, 106, 90, 0.18); }
+.hrp-grade-fair { color: #b08a2a; background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18); }
+.hrp-grade-poor { color: #b04a3a; background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18); }
 .hrp-unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-blue); }
 .hrp-detail { margin-top: var(--hf-s-sm); padding-top: var(--hf-s-sm); border-top: 1px dashed rgba(107, 159, 196, 0.3); }
 .hrp-summary-row { display: flex; gap: var(--hf-s-md); flex-wrap: wrap; font-size: var(--hf-f-xs); color: #4a5a6a; }
@@ -280,7 +280,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-rec-priority.p-low { color: #3d7ea6; }
 .hrp-rec-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: #1a1a2e; }
 .hrp-rec-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: #4a5a6a; }
-.hrp-rec-outcome { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: #8a9a7a; }
+.hrp-rec-outcome { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .hrp-actions { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); flex-wrap: wrap; }
 .hrp-act {
   display: inline-flex;
@@ -292,7 +292,7 @@ function formatRange(range: { start: string; end: string }): string {
 
   min-height: var(--hf-ctrl-mini);
 }
-.hrp-act.danger { border-color: rgba(196, 106, 90, 0.4); color: #b04a3a; }
+.hrp-act.danger { border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4); color: #b04a3a; }
 .hrp-act:hover { background: rgba(107, 159, 196, 0.1); }
 .hrp-export {
   margin: var(--hf-s-sm) 0 0; padding: var(--hf-s-sm); max-height: 220px; overflow: auto;

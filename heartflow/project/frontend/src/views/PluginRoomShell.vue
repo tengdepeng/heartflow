@@ -105,7 +105,7 @@ function go(path: string): void {
   max-width: 680px;
   margin: 0 auto;
   padding: var(--hf-s-5xl) var(--hf-s-xl) var(--hf-s-6xl);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .header-ornament {
@@ -147,7 +147,7 @@ function go(path: string): void {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.06em;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
 }
 

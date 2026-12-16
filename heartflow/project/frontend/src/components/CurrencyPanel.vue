@@ -95,32 +95,32 @@ function fmt(n: number): string {
 </script>
 
 <style scoped>
-.cu-panel { background: #20241f; border: 1px solid #333a33; border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-top: var(--hf-s-md); color: #d9decf; }
+.cu-panel { background: rgb(var(--hf-ink-moss-32-36-31-rgb)); border: 1px solid #333a33; border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-top: var(--hf-s-md); color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
 .cu-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
 .cu-title { font-weight: var(--hf-fw-semibold); }
-.cu-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; min-width: 120px; }
+.cu-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); flex: 1; min-width: 120px; }
 
-.cu-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.cu-label { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .cu-row { display: flex; gap: var(--hf-s-sm); align-items: center; flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
 .cu-base { margin-bottom: var(--hf-s-md); }
-.cu-input { flex: 1; min-width: 120px; background: #101310; border: 1px solid #374136; border-radius: var(--hf-r-sm); color: #d9decf; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); font-family: inherit; }
+.cu-input { flex: 1; min-width: 120px; background: #101310; border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb)); border-radius: var(--hf-r-sm); color: rgb(var(--hf-ink-moss-217-222-207-rgb)); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); font-family: inherit; }
 .cu-btn { border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit; }
-.cu-btn--ghost { background: transparent; border: 1px solid #4a5243; color: #d9decf; }
+.cu-btn--ghost { background: transparent; border: 1px solid #4a5243; color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
 .cu-btn--ghost:hover { border-color: var(--accent-blue); color: var(--accent-text); }
 [data-bg="light"] .cu-btn--ghost:hover { color: color-mix(in srgb, var(--accent) 35%, white); }
 
 .cu-table { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
-.cu-trow { display: grid; grid-template-columns: 1fr 90px 120px; gap: var(--hf-s-sm); align-items: center; background: #161a15; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); }
-.cu-ccode { font-size: var(--hf-f-xs); color: #b7c0a8; }
-.cu-crate { font-size: var(--hf-f-xs); color: #e8c060; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cu-crate i { color: #6b7563; font-style: normal; font-size: var(--hf-f-micro); }
+.cu-trow { display: grid; grid-template-columns: 1fr 90px 120px; gap: var(--hf-s-sm); align-items: center; background: rgb(var(--hf-ink-moss-22-26-21-rgb)); border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); }
+.cu-ccode { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); }
+.cu-crate { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-232-192-96-rgb)); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cu-crate i { color: rgb(var(--hf-ink-moss-107-117-99-rgb)); font-style: normal; font-size: var(--hf-f-micro); }
 .cu-edit { min-width: 0; text-align: right; }
 .cu-note { font-size: var(--hf-f-xs); color: rgba(190, 205, 180, 0.95); margin: 0 0 var(--hf-s-sm); } /* W2: #6b7563 3.26 on deep green card -> light-green */
 /* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动 */
 [data-bg="light"] .cu-note { color: rgba(190, 205, 180, 0.95); }
 
-.cu-convert { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.cu-eq { color: #6b7563; }
-.cu-result { color: #e8c060; font-size: var(--hf-f-md); }
-.cu-subresult { font-size: var(--hf-f-xs); color: #8a9a7a; margin: 0; }
+.cu-convert { background: rgb(var(--hf-ink-moss-22-26-21-rgb)); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.cu-eq { color: rgb(var(--hf-ink-moss-107-117-99-rgb)); }
+.cu-result { color: rgb(var(--hf-ink-warm-232-192-96-rgb)); font-size: var(--hf-f-md); }
+.cu-subresult { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); margin: 0; }
 </style>

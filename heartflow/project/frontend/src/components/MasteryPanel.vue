@@ -107,7 +107,7 @@ function stateColor(confidence: number): string {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -208,9 +208,9 @@ function stateColor(confidence: number): string {
   cursor: pointer;
 }
 .my-btn-primary {
-  background: rgba(138, 154, 122, 0.12);
-  border-color: rgba(138, 154, 122, 0.3);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .my-btn-sm {
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -295,7 +295,7 @@ function stateColor(confidence: number): string {
   flex-shrink: 0;
 }
 .my-del:hover {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .my-empty {
   margin: 0;

@@ -181,7 +181,7 @@ function selectRoom(id: string) {
 
 .room-toggle:hover {
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(var(--accent-rgb), 0.04);
 }
 
@@ -242,7 +242,7 @@ function selectRoom(id: string) {
 .selector-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 2px;
 }
 
@@ -332,7 +332,7 @@ function selectRoom(id: string) {
 }
 
 .room-card--active .room-name {
-  color: var(--room-color, var(--accent-text, #d4a574));
+  color: var(--room-color, var(--accent-text, var(--accent)));
 }
 
 .room-dot {
@@ -418,7 +418,7 @@ function selectRoom(id: string) {
 .preview-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 1px;
 }
 .room-preview .room-description {
@@ -442,7 +442,7 @@ function selectRoom(id: string) {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .today-stat b {
-  color: var(--room-color, var(--accent-text, #d4a574));
+  color: var(--room-color, var(--accent-text, var(--accent)));
   font-weight: var(--hf-fw-semibold);
 }
 
@@ -482,7 +482,7 @@ function selectRoom(id: string) {
 .ra-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 1px;
 }
 
@@ -544,7 +544,7 @@ function selectRoom(id: string) {
 }
 
 .ra-item:hover .ra-item-name {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .ra-item-streak {

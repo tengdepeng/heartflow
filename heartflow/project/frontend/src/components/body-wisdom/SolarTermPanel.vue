@@ -175,7 +175,7 @@ function fmtDate(iso: string): string {
 .stp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .stp-current {
   display: flex;
@@ -202,7 +202,7 @@ function fmtDate(iso: string): string {
 }
 .stp-days {
   font-size: var(--hf-f-xs);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   white-space: nowrap;
 }
 .stp-transition {
@@ -259,7 +259,7 @@ function fmtDate(iso: string): string {
   border: 1px solid rgba(var(--st-sage-rgb), 0.4);
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -288,7 +288,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .stp-checkin-term {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   min-width: 48px;
 }
 .stp-checkin-note {

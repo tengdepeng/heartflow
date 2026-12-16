@@ -142,5 +142,5 @@ function intensityColor(i: string) { return MOVEMENT_INTENSITY_META[i as keyof t
 
 /* W2 movement 残留 rap-tag：深底 base 不动，浅底暖金 #e3c08a → 深金 #7a5916
    实测 bg rgb(225,223,234)：1.31 → 4.88（≥4.5） */
-[data-bg="light"] .rap-tag { color: #7a5916; }
+[data-bg="light"] .rap-tag { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 </style>

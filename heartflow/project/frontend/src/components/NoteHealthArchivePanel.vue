@@ -277,11 +277,11 @@ function pct(v: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-md);
 }
-.nhap-badge-excellent { background: #4c8a5a; color: #fff; }
-.nhap-badge-good { background: #8a9a7a; color: #fff; }
+.nhap-badge-excellent { background: #4c8a5a; color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
+.nhap-badge-good { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 .nhap-badge-fair { background: var(--warning); color: #4a4234; }
-.nhap-badge-poor { background: #e08a4a; color: #fff; }
-.nhap-badge-critical { background: #c46a5a; color: #fff; }
+.nhap-badge-poor { background: #e08a4a; color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
+.nhap-badge-critical { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 .nhap-badge-neutral { background: #e6ddca; color: #4a4234; }
 .nhap-head-title {
   font-weight: var(--hf-fw-bold);
@@ -334,10 +334,10 @@ function pct(v: number): string {
 }
 .nhap-grade-seg { height: 100%; }
 .seg-excellent { background: #4c8a5a; }
-.seg-good { background: #8a9a7a; }
+.seg-good { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .seg-fair { background: var(--warning); }
 .seg-poor { background: #e08a4a; }
-.seg-critical { background: #c46a5a; }
+.seg-critical { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .nhap-grade-legend {
   display: flex;
   flex-wrap: wrap;
@@ -358,14 +358,14 @@ function pct(v: number): string {
   display: inline-block;
 }
 .dot-excellent { background: #4c8a5a; }
-.dot-good { background: #8a9a7a; }
+.dot-good { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .dot-fair { background: var(--warning); }
 .dot-poor { background: #e08a4a; }
-.dot-critical { background: #c46a5a; }
+.dot-critical { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .nhap-attention {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 /* 区块 */
@@ -495,10 +495,10 @@ function pct(v: number): string {
   text-align: center;
 }
 .sc-excellent { color: #4c8a5a; }
-.sc-good { color: #8a9a7a; }
+.sc-good { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .sc-fair { color: #c49a3a; }
 .sc-poor { color: #e08a4a; }
-.sc-critical { color: #c46a5a; }
+.sc-critical { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .nhap-attention-tip {
   color: #8a8170;
   max-width: 200px;

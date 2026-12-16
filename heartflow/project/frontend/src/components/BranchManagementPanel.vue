@@ -237,7 +237,7 @@ function fmtDate(iso: string) {
 }
 
 .bmp-stat--hot b {
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 
 .bmp-stat-name {
@@ -286,7 +286,7 @@ function fmtDate(iso: string) {
 }
 
 .bmp-input:focus {
-  border-color: rgba(224, 169, 109, 0.4);
+  border-color: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.4);
 }
 
 .bmp-select {
@@ -319,8 +319,8 @@ function fmtDate(iso: string) {
 }
 
 .bmp-btn--primary {
-  background: rgba(224, 169, 109, 0.18);
-  border-color: rgba(224, 169, 109, 0.35);
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.18);
+  border-color: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.35);
 }
 
 .bmp-btn--sm {
@@ -349,8 +349,8 @@ function fmtDate(iso: string) {
 }
 
 .bmp-branch.active {
-  border-color: rgba(224, 169, 109, 0.4);
-  background: rgba(224, 169, 109, 0.06);
+  border-color: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.06);
 }
 
 .bmp-branch-dot {
@@ -386,12 +386,12 @@ function fmtDate(iso: string) {
 
 .bmp-cp-tags {
   font-size: var(--hf-f-xs);
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 
 .bmp-branch-active {
   font-size: var(--hf-f-xs);
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
   flex-shrink: 0;
 }
 
@@ -410,8 +410,8 @@ function fmtDate(iso: string) {
 [data-bg="light"] .bmp-stat span,
 [data-bg="light"] .bmp-branch-meta,
 [data-bg="light"] .bmp-empty {
-  color: rgba(31, 27, 22, 0.9);
+  color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9);
   opacity: 0.8;
 }
-[data-bg="light"] .bmp-branch-active { color: #7a5916; }
+[data-bg="light"] .bmp-branch-active { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 </style>

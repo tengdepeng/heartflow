@@ -158,7 +158,7 @@ onUnmounted(() => { window.removeEventListener('keydown', onKey) })
   border: 1px solid rgba(var(--accent-rgb), 0.34);
   background: var(--bg-panel, #1a1612);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .hf-onboard__title {
   margin: 0 0 var(--hf-s-sm);

@@ -169,11 +169,11 @@ function witnessLabel(type: string): string {
 .aop-scene { display: grid; grid-template-columns: 84px 1fr 52px; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .aop-scene-name { color: #54462e; }
 .aop-scene-bar { height: 8px; background: rgba(180, 140, 96, 0.14); border-radius: var(--hf-r-device); overflow: hidden; }
-.aop-scene-fill { height: 100%; border-radius: var(--hf-r-device); background: linear-gradient(90deg, #d0b269, #c46a5a); }
+.aop-scene-fill { height: 100%; border-radius: var(--hf-r-device); background: linear-gradient(90deg, #d0b269, rgb(var(--hf-ink-warm-196-106-90-rgb))); }
 .aop-scene-num { text-align: right; color: #5f5038; }
 .aop-ritual-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
 .aop-witness-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #9c8b75; }
-.aop-witness-unviewed { color: #c46a5a; font-weight: var(--hf-fw-semibold); }
+.aop-witness-unviewed { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); font-weight: var(--hf-fw-semibold); }
 .aop-witness-types { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
 .aop-chip { background: rgba(197, 163, 128, 0.16); border: 1px solid rgba(180, 140, 96, 0.2); border-radius: var(--hf-r-device); padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: #7a5a2e; }
 .aop-witness-list { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-sm); }

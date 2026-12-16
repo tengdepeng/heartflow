@@ -530,7 +530,7 @@ const donutSegments = computed(() => {
 }
 .rip-type-interaction { color: var(--accent); }
 .rip-type-anniversary { color: var(--warning); }
-.rip-type-seat { color: #c46a5a; }
+.rip-type-seat { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .rip-tl-body {
   display: flex;
   flex-direction: column;
@@ -624,14 +624,14 @@ const donutSegments = computed(() => {
   border-radius: var(--hf-r-pill);
 }
 .rip-tag-s {
-  color: #8a9a7a;
-  border: 1px solid rgba(138, 154, 122, 0.3);
-  background: rgba(138, 154, 122, 0.08);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 .rip-tag-w {
-  color: #c46a5a;
-  border: 1px solid rgba(196, 106, 90, 0.3);
-  background: rgba(196, 106, 90, 0.08);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
 }
 .rip-suggest {
   margin: var(--hf-s-md) 0 0;

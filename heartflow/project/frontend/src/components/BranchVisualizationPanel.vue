@@ -265,7 +265,7 @@ function runPredict() {
 }
 
 .bvp-stat--hot b {
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 
 .bvp-stat-name {
@@ -311,8 +311,8 @@ function runPredict() {
 }
 
 .bvp-btn--primary {
-  background: rgba(224, 169, 109, 0.18);
-  border-color: rgba(224, 169, 109, 0.35);
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.18);
+  border-color: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.35);
 }
 
 .bvp-btn--sm {
@@ -321,8 +321,8 @@ function runPredict() {
 }
 
 .bvp-btn.active {
-  background: rgba(224, 169, 109, 0.25);
-  border-color: rgba(224, 169, 109, 0.5);
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.25);
+  border-color: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.5);
 }
 
 .bvp-canvas {
@@ -351,7 +351,7 @@ function runPredict() {
 
 .bvp-node-meta {
   font-size: var(--hf-f-micro);
-  fill: rgba(224, 169, 109, 0.9);
+  fill: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.9);
   font-family: inherit;
 }
 
@@ -399,7 +399,7 @@ function runPredict() {
 
 .bvp-prediction-conf {
   font-size: var(--hf-f-xs);
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 
 .bvp-prob-grid {
@@ -433,7 +433,7 @@ function runPredict() {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: #e0a96d;
+  background: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 
 .bvp-prob-num {
@@ -461,11 +461,11 @@ function runPredict() {
 }
 
 .bvp-impact--positive {
-  border-color: rgba(138, 154, 122, 0.3);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
 }
 
 .bvp-impact--negative {
-  border-color: rgba(196, 106, 90, 0.3);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 
 .bvp-state-label {
@@ -475,7 +475,7 @@ function runPredict() {
 
 .bvp-state-prob {
   font-size: var(--hf-f-xs);
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
   flex-shrink: 0;
 }
 
@@ -518,13 +518,13 @@ function runPredict() {
 }
 
 .bvp-dir--positive {
-  color: #8a9a7a;
-  background: rgba(138, 154, 122, 0.12);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 
 .bvp-dir--negative {
-  color: #c46a5a;
-  background: rgba(196, 106, 90, 0.12);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
 }
 
 .bvp-empty {
@@ -541,7 +541,7 @@ function runPredict() {
 [data-bg="light"] .bvp-sub,
 [data-bg="light"] .bvp-stat span,
 [data-bg="light"] .bvp-empty {
-  color: rgba(31, 27, 22, 0.9);
+  color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9);
   opacity: 0.8;
 }
 </style>

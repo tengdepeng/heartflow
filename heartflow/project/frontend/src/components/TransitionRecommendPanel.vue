@@ -192,23 +192,23 @@ function gapTitle(g: SkillGapDetail): string {
   border: 1px solid var(--career-border, rgba(138, 154, 122, 0.08));
 }
 .trp-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.trp-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(138, 154, 122, 0.85); }
+.trp-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.85); }
 .trp-sub { font-size: var(--hf-f-xs); opacity: 0.6; } /* W2: 0.5 deep 4.35 -> 0.6; light override 0.85 unchanged */
 
 .trp-console { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .trp-role {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); box-sizing: border-box;
-  border: 1px solid rgba(138, 154, 122, 0.1); background: rgba(8, 10, 9, 0.6);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1); background: rgba(8, 10, 9, 0.6);
   color: var(--text-primary); font-size: var(--hf-f-sm); font-family: inherit; outline: none;
 }
-.trp-role::placeholder { color: rgba(232, 228, 216, 0.35); }
-.trp-role:focus { border-color: rgba(138, 154, 122, 0.3); }
+.trp-role::placeholder { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.35); }
+.trp-role:focus { border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3); }
 .trp-run {
   flex-shrink: 0; padding: 0 var(--hf-s-lg); border-radius: var(--hf-r-md); cursor: pointer;
-  border: 1px solid rgba(138, 154, 122, 0.25); background: rgba(138, 154, 122, 0.15);
-  color: #8a9a7a; font-size: var(--hf-f-sm); font-family: inherit; letter-spacing: 0.5px;
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); font-family: inherit; letter-spacing: 0.5px;
 }
-.trp-run:hover:not(:disabled) { background: rgba(138, 154, 122, 0.25); }
+.trp-run:hover:not(:disabled) { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25); }
 .trp-run:disabled { opacity: 0.35; cursor: not-allowed; }
 /* 浅底：绿字 2.42/2.55 ⇒ 深墨 0.9 抬到 8.71/7.78；sub 的 op0.5→0.85(5.05)；深底 base 不动 */
 [data-bg="light"] .trp-title,
@@ -216,28 +216,28 @@ function gapTitle(g: SkillGapDetail): string {
 [data-bg="light"] .trp-sub { opacity: 0.85; }
 
 .trp-summary {
-  font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(232, 228, 216, 0.75);
+  font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75);
   padding: var(--hf-s-md) var(--hf-s-md); margin: 0 0 var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.06); border: 1px solid rgba(138, 154, 122, 0.08);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.06); border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 
 .trp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-md); }
 .trp-card {
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(138, 154, 122, 0.1);
+  background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
   display: flex; flex-direction: column; gap: var(--hf-s-md);
 }
 .trp-card-head { display: flex; align-items: center; gap: var(--hf-s-md); }
 .trp-rank {
   width: 30px; height: 30px; border-radius: var(--hf-r-sm); flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(138, 154, 122, 0.15); color: #8a9a7a; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold);
 }
 .trp-role-box { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .trp-role { font-size: var(--hf-f-base); color: var(--text-primary); letter-spacing: 0.5px; }
 .trp-industry { font-size: var(--hf-f-xs); opacity: 0.5; }
-.trp-match { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: #8a9a7a; }
-.trp-match em { font-style: normal; font-size: var(--hf-f-xs); color: rgba(232, 228, 216, 0.5); margin-left: var(--hf-s-xxs); }
+.trp-match { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.trp-match em { font-style: normal; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5); margin-left: var(--hf-s-xxs); }
 
 .trp-bars { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .trp-bar { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
@@ -248,19 +248,19 @@ function gapTitle(g: SkillGapDetail): string {
 }
 .trp-bar-track i {
   display: block; height: 100%; border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), #8a9a7a);
+  background: linear-gradient(90deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5), rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 .trp-bar-val { width: 24px; text-align: right; opacity: 0.7; font-variant-numeric: tabular-nums; }
 
 .trp-meta { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .trp-chip {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs);
-  background: rgba(138, 154, 122, 0.08); border: 1px solid rgba(138, 154, 122, 0.12);
-  color: rgba(232, 228, 216, 0.8);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08); border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.8);
 }
 
 .trp-reasons, .trp-risks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.trp-reasons li { font-size: var(--hf-f-xs); color: rgba(232, 228, 216, 0.75); line-height: 1.5; }
+.trp-reasons li { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75); line-height: 1.5; }
 .trp-risks li { font-size: var(--hf-f-xs); color: #e0b060; line-height: 1.5; }
 
 .trp-gaps { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); align-items: center; }
@@ -271,6 +271,6 @@ function gapTitle(g: SkillGapDetail): string {
 }
 .trp-gap em { font-style: normal; opacity: 0.5; font-size: var(--hf-f-micro); }
 .trp-gap.p-critical { border-color: rgba(224, 96, 96, 0.4); color: #e08080; }
-.trp-gap.p-high { border-color: rgba(232, 192, 96, 0.35); color: #e8c060; }
-.trp-gap.p-medium { border-color: rgba(232, 192, 96, 0.2); opacity: 0.9; }
+.trp-gap.p-high { border-color: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.35); color: rgb(var(--hf-ink-warm-232-192-96-rgb)); }
+.trp-gap.p-medium { border-color: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.2); opacity: 0.9; }
 </style>

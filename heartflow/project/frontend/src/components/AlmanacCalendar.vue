@@ -477,7 +477,7 @@ const tradStyle = computed(() =>
 .ac-upcoming-item:hover { border-color: var(--ac-gold); }
 .ac-upcoming-name { color: var(--ac-ink); }
 .ac-upcoming-date { color: var(--ac-dim); }
-.ac-upcoming-dim { color: var(--ac-gold, #d4a574); }
+.ac-upcoming-dim { color: var(--ac-gold, var(--accent)); }
 
 /* 超级自定义：开关 */
 .ac-opts {
@@ -584,7 +584,7 @@ const tradStyle = computed(() =>
   left: 3px;
   font-size: 9px;
   line-height: 1;
-  color: var(--sr-gold, var(--accent, #d4a574));
+  color: var(--sr-gold, var(--accent));
   white-space: nowrap;
   pointer-events: none;
 }
@@ -670,7 +670,7 @@ const tradStyle = computed(() =>
   white-space: nowrap;
   pointer-events: none;
 }
-.ac-cell-festival.is-major { color: var(--sr-gold, var(--accent, #d4a574)); }
+.ac-cell-festival.is-major { color: var(--sr-gold, var(--accent)); }
 
 /* 详情面板节日块 */
 .ac-d-festival {
@@ -687,10 +687,10 @@ const tradStyle = computed(() =>
 }
 .ac-d-fes-name {
   font-size: 12px;
-  color: var(--ac-ink, #e8e0d8);
+  color: var(--ac-ink, var(--text-primary));
   margin-right: 6px;
 }
-.ac-d-fes-name.is-major { color: var(--ac-gold, #d4a574); }
+.ac-d-fes-name.is-major { color: var(--ac-gold, var(--accent)); }
 .ac-d-fes-meta {
   font-size: 10px;
   color: var(--ac-dim, rgba(var(--ac-ink-rgb), 0.6));
@@ -1035,7 +1035,7 @@ const tradStyle = computed(() =>
 /* 节气/更多：金在浅底需压深，改显式取 --sr-gold（浅底 #886a4a） */
 [data-bg='light'] .ac-cell-term { color: rgb(110, 84, 54); } /* W2: 3.78-4.10 -> 5.33+ */
 [data-bg='light'] .ac-d-more-sum {
-  color: var(--sr-gold, var(--accent, #d4a574));
+  color: var(--sr-gold, var(--accent));
 }
 /* W2 design: ac-today-hint 走双主题文字通道；0,2,0 后定义压过 .ac-traditional 覆写，--ac-dim 令牌不动 */
 .almanac-cal .ac-today-hint { color: rgba(var(--text-primary-rgb), 0.72); }

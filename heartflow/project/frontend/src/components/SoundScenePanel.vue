@@ -397,7 +397,7 @@ watch(scene, () => {
 [data-bg="light"] .ssp-sub,
 [data-bg="light"] .ssp-active-note,
 [data-bg="light"] .ssp-item-note {
-  color: rgba(31, 27, 22, 1);
+  color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1);
   opacity: 0.85;
 }
 </style>

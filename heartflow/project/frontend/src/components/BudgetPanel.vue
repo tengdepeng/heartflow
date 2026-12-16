@@ -139,56 +139,56 @@ function fmtSigned(n: number): string {
 
 <style scoped>
 .ba2-panel {
-  background: #20241f;
+  background: rgb(var(--hf-ink-moss-32-36-31-rgb));
   border: 1px solid #333a33;
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
   margin-top: var(--hf-s-md);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
 }
 .ba2-head { display: flex; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
 .ba2-title { font-weight: var(--hf-fw-semibold); }
-.ba2-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
+.ba2-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); flex: 1; }
 .ba2-mode select {
-  background: #161a15; border: 1px solid #374136; border-radius: var(--hf-r-sm);
-  color: #d9decf; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color-scheme: dark;
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb)); border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb)); border-radius: var(--hf-r-sm);
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb)); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color-scheme: dark;
 }
-.ba2-card { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.ba2-card { background: rgb(var(--hf-ink-moss-22-26-21-rgb)); border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .ba2-card:last-child { margin-bottom: 0; }
 .ba2-card-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
-.ba2-card-title { font-size: var(--hf-f-sm); color: #b7c0a8; font-weight: var(--hf-fw-semibold); }
+.ba2-card-title { font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); font-weight: var(--hf-fw-semibold); }
 .ba2-rule { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); }
-.ba2-rule.ok { background: #8a9a7a; color: #171a15; }
-.ba2-rule.warn { background: var(--warning); color: #171a15; }
-.ba2-rule.over { background: #c46a5a; color: #171a15; }
-.ba2-toggle { margin-left: auto; font-size: var(--hf-f-xs); color: #8a9a7a; display: flex; align-items: center; gap: var(--hf-s-xs); }
-.ba2-toggle input { accent-color: #8a9a7a; }
+.ba2-rule.ok { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); color: rgb(var(--hf-ink-moss-23-26-21-rgb)); }
+.ba2-rule.warn { background: var(--warning); color: rgb(var(--hf-ink-moss-23-26-21-rgb)); }
+.ba2-rule.over { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); color: rgb(var(--hf-ink-moss-23-26-21-rgb)); }
+.ba2-toggle { margin-left: auto; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); display: flex; align-items: center; gap: var(--hf-s-xs); }
+.ba2-toggle input { accent-color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ba2-big { display: flex; align-items: baseline; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
-.ba2-big-val { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-bold); color: #8a9a7a; }
-.ba2-big-val.neg { color: #c46a5a; }
-.ba2-big-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
-.ba2-row { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); color: #8a9a7a; margin-bottom: var(--hf-s-xs); }
-.ba2-row b { color: #d9decf; }
-.ba2-muted { color: #8a9a7a; }
+.ba2-big-val { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.ba2-big-val.neg { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+.ba2-big-label { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.ba2-row { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); margin-bottom: var(--hf-s-xs); }
+.ba2-row b { color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
+.ba2-muted { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ba2-bar { background: #11140f; border-radius: var(--hf-r-xs); height: 10px; overflow: hidden; margin-bottom: var(--hf-s-xs); }
 .ba2-fill { display: block; height: 100%; border-radius: var(--hf-r-xs); }
-.ba2-fill.ok { background: #8a9a7a; }
+.ba2-fill.ok { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ba2-fill.warn { background: var(--warning); }
-.ba2-fill.over { background: #c46a5a; }
+.ba2-fill.over { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .ba2-hint { font-size: var(--hf-f-xs); color: var(--warning); margin-bottom: var(--hf-s-sm); }
 .ba2-hint b { color: var(--warning); }
 .ba2-daily { display: flex; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .ba2-daily-item { flex: 1; background: #11140f; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm) var(--hf-s-sm); }
-.ba2-daily-label { display: block; font-size: var(--hf-f-xs); color: #8a9a7a; }
-.ba2-daily-val { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #d9decf; }
-.ba2-daily-sub { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.ba2-daily-label { display: block; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.ba2-daily-val { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
+.ba2-daily-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ba2-form { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .ba2-input {
-  background: #11140f; border: 1px solid #374136; border-radius: var(--hf-r-sm);
-  color: #d9decf; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-sm); flex: 1; min-width: 0;
+  background: #11140f; border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb)); border-radius: var(--hf-r-sm);
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb)); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-sm); flex: 1; min-width: 0;
 }
 .ba2-btn {
-  background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm);
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb)); color: rgb(var(--hf-ink-moss-23-26-21-rgb)); border: none; border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-weight: var(--hf-fw-semibold); flex-shrink: 0;
 }
 .ba2-btn:disabled { opacity: 0.4; cursor: not-allowed; }

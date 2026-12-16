@@ -159,8 +159,8 @@ function prioLabel(a: Anchor) {
 .ats-group-count { font-size: var(--hf-f-xs); opacity: 0.4; }
 .ats-group-items { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .ats-anchor { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--hf-overlay-white-2); border: 1px solid var(--hf-overlay-white-5); }
-.ats-anchor.must { border-color: rgba(196,106,90,0.4); }
-.ats-anchor.float { border-color: rgba(138,154,122,0.4); }
+.ats-anchor.must { border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4); }
+.ats-anchor.float { border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4); }
 .ats-anchor.done { opacity: 0.45; }
 .ats-anchor-text { font-size: var(--hf-f-xs); }
 .ats-anchor-meta { font-size: var(--hf-f-micro); opacity: 0.5; }

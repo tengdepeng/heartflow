@@ -145,7 +145,7 @@ function barPct(p: number): string {
   padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(35, 30, 24, 0.5), rgba(26, 22, 18, 0.7));
+  background: linear-gradient(160deg, rgba(35, 30, 24, 0.5), rgba(var(--hf-ink-warm-26-22-18-rgb), 0.7));
   margin-bottom: var(--hf-s-5xl);
 }
 .cbp-head {
@@ -292,8 +292,8 @@ function barPct(p: number): string {
   border-radius: var(--hf-r-pill);
   white-space: nowrap;
 }
-.cbp-hist-tag--approved { background: rgba(90, 184, 160, 0.12); color: #8a9a7a; }
-.cbp-hist-tag--rejected { background: rgba(200, 120, 100, 0.12); color: #c46a5a; }
+.cbp-hist-tag--approved { background: rgba(90, 184, 160, 0.12); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.cbp-hist-tag--rejected { background: rgba(200, 120, 100, 0.12); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .cbp-hist-tag--draft { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
 .cbp-hist-tag--in_review { background: rgba(212, 180, 100, 0.12); color: var(--warning); }
 .cbp-hist-tag--submitted { background: rgba(107, 159, 196, 0.14); color: var(--accent-text); }

@@ -17,9 +17,12 @@ import {
   isLocalTextFile,
   recognizeImages,
   setOcrEnabled,
+  OCR_LANG_LABELS,
+  getOcrLang,
+  setOcrLang,
   EMPTY_TARGETS,
 } from '../../modules/knowledge/alchemy'
-import type { AlchemyArtifacts, ArtifactTargets, OcrInput, SourceDoc } from '../../modules/knowledge/alchemy'
+import type { AlchemyArtifacts, ArtifactTargets, OcrInput, OcrLang, SourceDoc } from '../../modules/knowledge/alchemy'
 
 const input = ref('')
 const busy = ref(false)
@@ -56,6 +59,10 @@ const kindLabel: Record<string, string> = {
 }
 
 const ocrOn = ref(isOcrEnabled())
+/** 与著书台共用同一份识别类型设置，手写/竖排在这里也要能选 */
+const ocrLang = ref<OcrLang>(getOcrLang())
+const langItems = (Object.entries(OCR_LANG_LABELS) as Array<[OcrLang, string]>)
+  .map(([key, label]) => ({ key, label }))
 /** textarea 原文（每行一个路径），解析交给 splitImagePaths */
 const imagePathsText = ref('')
 const textFileInput = ref<HTMLInputElement | null>(null)
@@ -144,7 +151,7 @@ async function runOcr(inputs: OcrInput[], labels: string[], origin: string) {
   msg.value = ''
   err.value = ''
   try {
-    const r = await recognizeImages(inputs)
+    const r = await recognizeImages(inputs, ocrLang.value)
     if (!r.ok) {
       err.value = r.error ?? 'OCR 未识别到文字'
       if (r.errors.length) err.value += `（${r.errors.join('；')}）`
@@ -287,6 +294,15 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
               {{ ocrOn ? '已开启' : '已关闭' }}
             </button>
           </div>
+          <label class="alchemy-ocr-lang">
+            <span>识别类型</span>
+            <select v-model="ocrLang" class="alchemy-select" data-test="alchemy-ocr-lang" @change="setOcrLang(ocrLang)">
+              <option v-for="it in langItems" :key="it.key" :value="it.key">{{ it.label }}</option>
+            </select>
+          </label>
+          <span v-if="ocrLang === 'handwrite' || ocrLang === 'handwrite_vert'" class="alchemy-file-hint" data-test="alchemy-handwrite-note">
+            手写增强首次识别需加载约 60MB 本地模型与运行时，仅本机运行
+          </span>
           <div class="alchemy-file-row">
             <button type="button" class="alchemy-btn alchemy-btn-ghost" @click="imageFileInput && imageFileInput.click()">
               选择图片（可多选）
@@ -405,6 +421,8 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
 .alchemy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .alchemy-btn-ghost { color: var(--text-secondary); }
 .alchemy-file-input { display: none; }
+.alchemy-ocr-lang { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--hf-f-sm); color: var(--accent-text); }
+.alchemy-select { flex: 1; min-width: 0; max-width: 220px; padding: 5px 8px; border-radius: var(--hf-r-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); }
 .alchemy-file-row { display: flex; gap: 8px; }
 .alchemy-file-row .alchemy-btn { margin-top: 0; }
 .alchemy-file-hint { display: block; margin-top: 6px; font-size: var(--hf-f-xs); color: var(--accent-text); }

@@ -138,11 +138,11 @@ function roomLabel(room: string): string {
 .el-panel-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .el-panel-sub {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .el-tabs {
   display: flex;
@@ -154,7 +154,7 @@ function roomLabel(room: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -163,13 +163,13 @@ function roomLabel(room: string): string {
 .el-tab--active {
   background: rgba(120, 150, 200, 0.2);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .el-block { margin-bottom: var(--hf-s-sm); }
 .el-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   margin-bottom: var(--hf-s-sm);
 }
 .el-chain, .el-cluster {
@@ -192,7 +192,7 @@ function roomLabel(room: string): string {
 }
 .el-chain-strength, .el-cluster-score {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .el-chain-desc, .el-cluster-center {
   font-size: var(--hf-f-sm);
@@ -216,7 +216,7 @@ function roomLabel(room: string): string {
   display: flex;
   gap: var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
 }
 .el-cluster-related {
   display: flex;
@@ -226,7 +226,7 @@ function roomLabel(room: string): string {
 }
 .el-cluster-chip {
   font-size: var(--hf-f-xs);
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   background: rgba(140, 160, 190, 0.1);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -237,7 +237,7 @@ function roomLabel(room: string): string {
 }
 .el-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin: var(--hf-s-sm) 0 0;
 }
 

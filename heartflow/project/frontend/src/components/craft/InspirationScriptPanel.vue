@@ -319,7 +319,7 @@ defineExpose({ script })
 .isp-beat { display: flex; align-items: flex-start; gap: 10px; padding: 8px; border-radius: 8px; background: var(--hf-surface-soft, rgba(255, 255, 255, 0.03)); }
 .isp-beat-no {
   flex: 0 0 24px; height: 24px; line-height: 24px; text-align: center;
-  border-radius: 50%; font-size: 12px; background: rgba(232, 192, 96, 0.15); color: var(--accent-text, #e8c060);
+  border-radius: 50%; font-size: 12px; background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.15); color: var(--accent-text, #e8c060);
 }
 .isp-beat-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .isp-beat-title, .isp-beat-note {
@@ -360,7 +360,7 @@ defineExpose({ script })
 .isp-toast {
   position: sticky; bottom: 12px; margin-top: 12px; padding: 8px 14px;
   border-radius: 8px; text-align: center; font-size: 13px;
-  background: rgba(232, 192, 96, 0.16); color: var(--accent-text, #e8c060);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.16); color: var(--accent-text, #e8c060);
 }
 
 @media (max-width: 640px) {

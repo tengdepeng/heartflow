@@ -895,7 +895,7 @@ const { recentLogs } = useBgRecentLogs(logs, searchQuery, filterType)
 }
 .bar-value { position: absolute; top: -16px; font-size: var(--hf-f-micro); color: var(--amber-text-muted); white-space: nowrap; }
 .bar-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); margin-top: var(--hf-s-xs); }
-.bar-threshold-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(240,192,64,0.4); z-index: var(--hf-z-raised); }
+.bar-threshold-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4); z-index: var(--hf-z-raised); }
 .bar-threshold-label { position: absolute; right: 0; top: -14px; font-size: var(--hf-f-micro); color: var(--amber-text-muted); white-space: nowrap; } /* 浅底 硬编码琥珀 0.4 → 1.54 → 主题感知深墨 ~6:1 */
 
 /* ===== 饮食记录 ===== */
@@ -910,7 +910,7 @@ const { recentLogs } = useBgRecentLogs(logs, searchQuery, filterType)
 .meal-tag { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-badge); font-size: var(--hf-f-xs); }
 .meal-tag-healthy { background: rgba(var(--success-rgb), 0.12); color: var(--success); border: 1px solid rgba(var(--success-rgb), 0.2); }
 .meal-tag-normal { background: rgba(var(--text-primary-rgb), 0.04); color: var(--amber-text-secondary); border: 1px solid var(--amber-border); }
-.meal-tag-indulgent { background: rgba(240,192,64,0.12); color: var(--warning); border: 1px solid rgba(240,192,64,0.2); }
+.meal-tag-indulgent { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12); color: var(--warning); border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2); }
 .meal-summary-text { font-size: var(--hf-f-xs); line-height: 1.7; color: var(--amber-text-secondary); }
 .meal-type-badge { display: inline; }
 .meal-type-healthy { color: var(--success); }

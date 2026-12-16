@@ -164,7 +164,7 @@ function pct(v: number): string {
 .wmap-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 .wmap-badge {
@@ -222,7 +222,7 @@ function pct(v: number): string {
 .wmap-cell-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .wmap-cell-label {
   font-size: var(--hf-f-xs);
@@ -247,7 +247,7 @@ function pct(v: number): string {
 }
 .wmap-row-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .wmap-row-track {
   height: 6px;
@@ -275,7 +275,7 @@ function pct(v: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: color-mix(in srgb, var(--bg-card, #241f18) 60%, transparent);
   border: 1px solid var(--border-light, #3a332a);
 }
@@ -331,10 +331,10 @@ function pct(v: number): string {
   transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .wmap-hbar-fill--depth {
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .wmap-hbar-fill--continuity {
-  background: #c46a5a;
+  background: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .wmap-hbar-num {
   font-size: var(--hf-f-xs);
@@ -357,7 +357,7 @@ function pct(v: number): string {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .wmap-insight-mark {
   color: var(--warning);

@@ -131,5 +131,5 @@ function onSwitch(code: SupportedLocale) {
 [data-bg="light"] .lsp-h { --w2-lsp-h-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .lsp-prev-key { --w2-lsp-prev-key-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .lsp-cov-n { --w2-lsp-cov-n-fg: rgba(31, 27, 22, 0.9); }
-[data-bg="light"] .lsp-card-on { color: #fff; }
+[data-bg="light"] .lsp-card-on { color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 </style>

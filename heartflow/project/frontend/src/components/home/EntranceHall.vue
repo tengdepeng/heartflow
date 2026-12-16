@@ -646,7 +646,7 @@ onUnmounted(() => {
 .glimpse-value {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
@@ -833,8 +833,8 @@ onUnmounted(() => {
 /* W2 home-space 浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。
    .orn-diamond 本文件无「W2 回滚保护区 / 动画中间态」注释（保护区只在 EmotionGarden.vue），非豁免。 */
 [data-bg="light"] .orn-diamond { opacity: 0.85; }
-[data-bg="light"] .time-display { color: #7a5916; }
+[data-bg="light"] .time-display { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 /* 按钮内 span 未声明 color，浅底取 UA ButtonText 白字 ⇒ 显式深墨。 */
 [data-bg="light"] .mood-icon,
-[data-bg="light"] .nav-icon { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .nav-icon { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
 </style>

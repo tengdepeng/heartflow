@@ -174,7 +174,7 @@ function toggleExpand(id: string) {
 .mdp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 .mdp-today {
   display: flex;
@@ -182,7 +182,7 @@ function toggleExpand(id: string) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.08);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 .mdp-today-head {
   display: flex;
@@ -207,7 +207,7 @@ function toggleExpand(id: string) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   white-space: nowrap;
 }
@@ -218,7 +218,7 @@ function toggleExpand(id: string) {
   
   border: none;
   background: transparent;
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
@@ -289,7 +289,7 @@ function toggleExpand(id: string) {
   font-size: var(--hf-f-xs);
 }
 .mdp-detail-row strong {
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   min-width: 52px;
 }
 .mdp-detail-row span {
@@ -341,7 +341,7 @@ function toggleExpand(id: string) {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mdp-stat-count {
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-weight: var(--hf-fw-semibold);
 }
 

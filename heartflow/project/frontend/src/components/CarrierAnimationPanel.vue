@@ -418,7 +418,7 @@ function copyKeyframes() {
 .cva-copy:hover { background: rgba(var(--accent-rgb), 0.1); }
 .cva-code { font-size: var(--hf-f-xs); font-family: 'JetBrains Mono', monospace; color: rgba(var(--accent-text-rgb), 0.85); }
 .cva-pre { margin: 0; font-size: var(--hf-f-micro); line-height: 1.6; font-family: 'JetBrains Mono', monospace; color: rgba(var(--accent-text-rgb), 0.85); white-space: pre-wrap; overflow: auto; max-height: 120px; }
-.cva-copy-hint { font-size: var(--hf-f-micro); color: var(--green, #8a9a7a); }
+.cva-copy-hint { font-size: var(--hf-f-micro); color: var(--green, rgb(var(--hf-ink-moss-138-154-122-rgb))); }
 
 /* ---- 分组 ---- */
 .cva-group { display: flex; flex-direction: column; gap: var(--hf-s-sm); }

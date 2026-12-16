@@ -39,9 +39,10 @@
     <!-- 导出区 -->
     <section data-enter class="archive-section">
       <h2>📤 导出数据</h2>
-      <p class="section-desc">将全部数据导出为 JSON、Markdown 或 CSV 格式，方便备份或迁移。</p>
+      <p class="section-desc">将全部数据导出为 PDF 报告、JSON、Markdown 或 CSV 格式，方便备份或迁移。PDF 为本地生成的中文报告。</p>
       <div class="export-row">
         <select v-model="exportFormat" class="ar-select">
+          <option value="pdf">PDF 报告</option>
           <option value="json">JSON</option>
           <option value="md">Markdown</option>
           <option value="csv">CSV</option>
@@ -117,6 +118,8 @@ import { getKV, setKV } from '../engine/storage/kv'
 import { useDataPort } from '../composables/useDataPort'
 import { useDataBackup } from '../composables/useDataBackup'
 import { getImportCountEntries } from '../engine/data-port'
+import { renderReportPdf } from '../engine/pdf-export'
+import { getLocalDateKey } from '../utils/time'
 import type { ImportCounts } from '../engine/data-port'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useStatsStore } from '../stores'
@@ -151,7 +154,7 @@ watch(() => route.query?.view, (v) => {
   if (next !== activeEmbedded.value) activeEmbedded.value = next
 })
 const dataPort = useDataPort()
-const { backupFormat, restoreFromBackup } = useDataBackup()
+const { backupFormat, backupPdf, restoreFromBackup } = useDataBackup()
 const statsStore = useStatsStore()
 
 // 导出格式选择
@@ -159,6 +162,15 @@ const exportFormat = ref('json')
 
 /** H10: 第09类时光序全量数据导出 — 桌面端弹系统保存对话框让用户选路径，web 回落 Blob.download */
 async function handleExport() {
+  // PDF：二进制路径，桌面端 dialog.save + writeFile，web 回落 Blob 下载
+  if (exportFormat.value === 'pdf') {
+    const payload = JSON.parse(dataPort.exportAllJSON())
+    const render = () => renderReportPdf(payload)
+    const saved = await backupPdf(render)
+    if (saved) return
+    dataPort.downloadBytes(render(), `heartflow-report-${getLocalDateKey()}.pdf`)
+    return
+  }
   // 桌面端：走 dialog.save + fs.writeTextFile，用户自选保存路径
   const saved = await backupFormat(exportFormat.value)
   if (saved) {
@@ -432,7 +444,7 @@ async function handleImportFileChange(event: Event) {
 
 .import-hint {
   font-size: var(--hf-f-xs);
-  color: var(--w2-import-hint-fg, rgba(232, 224, 216, 0.9));
+  color: var(--w2-import-hint-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.9));
   margin-top: var(--hf-s-sm);
   opacity: 1;
 }
@@ -465,7 +477,7 @@ async function handleImportFileChange(event: Event) {
 
 .import-feedback.is-error {
   color: var(--text-secondary);
-  border-color: rgba(240, 192, 64, 0.2);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2);
 }
 
 .import-count-item {

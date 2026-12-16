@@ -306,5 +306,5 @@ function formatBytes(n: number) {
 [data-bg="light"] .syc-stat-l { --w2-syc-stat-l-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .syc-empty { --w2-syc-empty-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .syc-tab--active,
-[data-bg="light"] .syc-btn--primary { color: #fff; }
+[data-bg="light"] .syc-btn--primary { color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 </style>

@@ -160,7 +160,7 @@ function clampSeries(n: number): number {
   border: 1px solid rgba(var(--accent-rgb), 0.42);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   overflow: hidden;
 }
 .lp-room--active {
@@ -203,7 +203,7 @@ function clampSeries(n: number): number {
   align-items: flex-start;
   justify-content: center;
   padding: 10px 8px;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .lp-room__note-text {
   font-family: var(--hf-font-hand, 'Comic Sans MS', cursive);

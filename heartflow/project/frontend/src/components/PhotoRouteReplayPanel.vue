@@ -139,21 +139,21 @@ function onTimeline(raw: string): void {
 
 <style scoped>
 .rt { margin-bottom: var(--hf-s-md); }
-.rt-toggle { font-size: var(--hf-f-sm); color: #dce4f0; cursor: pointer; }
+.rt-toggle { font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); cursor: pointer; }
 .rt-hint { font-size: var(--hf-f-xs); color: var(--text-secondary, #8a97ad); margin: 4px 0; }
 .rt-section { margin-top: var(--hf-s-sm); display: flex; flex-direction: column; gap: 4px; }
-.rt-label { font-size: var(--hf-f-xs); color: #aab6c9; }
-.rt-current-date { font-size: var(--hf-f-xs); color: #dce4f0; }
+.rt-label { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
+.rt-current-date { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 .rt-svg { width: 100%; height: 240px; margin: var(--hf-s-sm) 0; background: rgba(8, 10, 14, 0.45); border-radius: var(--hf-r-md); }
-.rt-svg circle { fill: rgba(120, 150, 200, 0.35); stroke: #8a97ad; stroke-width: 2; }
-.rt-svg g.active circle { fill: rgba(120, 180, 240, 0.75); stroke: #dce4f0; }
-.rt-svg text { fill: #dce4f0; font-size: 20px; }
-.rt-svg .rt-node-name { font-size: 16px; fill: #aab6c9; }
+.rt-svg circle { fill: rgba(120, 150, 200, 0.35); stroke: rgb(var(--hf-ink-azure-138-151-173-rgb)); stroke-width: 2; }
+.rt-svg g.active circle { fill: rgba(120, 180, 240, 0.75); stroke: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
+.rt-svg text { fill: rgb(var(--hf-ink-azure-220-228-240-rgb)); font-size: 20px; }
+.rt-svg .rt-node-name { font-size: 16px; fill: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
 .rt-svg .rt-current { fill: none; stroke: #8fd3a0; stroke-width: 3; }
 .rt-svg .rt-leg { stroke: rgba(140, 160, 190, 0.35); stroke-width: 3; }
 .rt-svg .rt-leg.active { stroke: #8fd3a0; }
-.rt-summary { display: flex; flex-direction: column; gap: 4px; font-size: var(--hf-f-xs); color: #dce4f0; }
+.rt-summary { display: flex; flex-direction: column; gap: 4px; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 .rt-summary p { display: flex; gap: var(--hf-s-sm); margin: 0; }
-.rt-stay-row { color: #aab6c9; }
+.rt-stay-row { color: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
 .rt-error { font-size: var(--hf-f-xs); color: #e08a8a; margin: 4px 0; }
 </style>

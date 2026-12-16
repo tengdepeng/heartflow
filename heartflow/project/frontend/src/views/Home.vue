@@ -1,14 +1,15 @@
 <template>
   <div
     class="home view-entrance"
-    :class="[entranceClass, { 'immersive-timer': immersiveTimer, 'garden-poster': gardenPoster, 'orb-expanded': gardenPoster && orbExpanded }]"
+    :class="[entranceClass, { 'immersive-timer': immersiveTimer, 'garden-poster': gardenPoster, 'orb-expanded': gardenPoster && pocketOpen }]"
     @pointerdown="onAstrolabeLongPressStart"
     @pointermove="onAstrolabeLongPressMove"
     @pointerup="onAstrolabeLongPressEnd"
     @pointerleave="onAstrolabeLongPressCancel"
   >
-    <!-- 样图复刻·顶部三件套：品牌标识 / 莲花计数 / 真实统计卡。
-         只在 garden-poster 下渲染，关 showcase 即零 DOM；数字全部来自本地真实数据。 -->
+    <!-- 样图复刻·顶部：品牌标识 / 莲花计数。
+         2026-12-16 移除右上统计卡（滕图1/图2 圈注「不要这个东西」）：样图只留品牌+计数，
+         统计在普通首页（关 showcase）仍由决策台/专注小结承载，数据不丢。 -->
     <template v-if="gardenPoster">
       <div class="poster-brand">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18 L8 8 L12 14 L16 6 L22 18 Z" /></svg>
@@ -18,7 +19,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 6 3 6 8 0 4-3 7-6 7s-6-3-6-7c0-5 4-5 6-8z" /><circle cx="12" cy="12" r="2.5" /></svg>
         <span>{{ timer.todayCompletedCount }}/10</span>
       </div>
-      <PosterStatsCard class="poster-stats-slot" :bloom-count="timer.todayCompletedCount" />
     </template>
 
     <!-- 家 · 房间氛围层 -->
@@ -96,18 +96,9 @@
             />
           </div>
 
-          <!-- 样图金线圆下方的胶囊按钮：收起态常驻、展开态让位给完整控件，点它同样启动计时 -->
+          <!-- 位置归位：只在拖动过且小笺展开时出现，回到默认右下角 -->
           <button
-            v-if="gardenPoster && !orbExpanded"
-            class="orb-start-pill"
-            type="button"
-            @pointerdown.stop
-            @click.stop="toggle"
-          >{{ isRunning ? '暂停' : '开始专注' }}</button>
-
-          <!-- 位置归位：只在拖动过且功能展开时出现，回到默认右下角 -->
-          <button
-            v-if="gardenPoster && orbPos && orbExpanded"
+            v-if="gardenPoster && orbPos && pocketOpen"
             class="orb-reset-pos"
             type="button"
             aria-label="计时器归位"
@@ -116,8 +107,8 @@
             @click.stop="resetOrbPos"
           >↺ 归位</button>
 
-          <!-- 控件：Home 自有包裹层，默认收起不占位，悬停/聚焦时展开淡入 -->
-          <div class="orb-controls">
+          <!-- 非样图模式：控件仍随球悬停展开；样图模式下控件收进「今日小笺」计时 Tab -->
+          <div v-if="!gardenPoster" class="orb-controls">
             <TimerControls
               :displayTime="display"
               :isRunning="isRunning"
@@ -128,7 +119,7 @@
               :pomodoro-phase="pomodoroPhase"
               :overflow="overflowEnabled"
               :isOverflowing="isOverflowing"
-              :force-reveal="noHover || orbExpanded"
+              :force-reveal="noHover"
               @toggle="toggle"
               @reset="reset"
               @switchMode="switchMode"
@@ -139,8 +130,8 @@
           </div>
         </div>
 
-        <!-- 沉浸模式控制条：进入后全屏隐状态栏、只留计时器；可在多种时钟形态间切换 -->
-        <div class="immersive-bar">
+        <!-- 非样图模式：沉浸控制条随球；样图模式收进小笺计时 Tab -->
+        <div v-if="!gardenPoster" class="immersive-bar">
           <div v-if="immersiveTimer" class="immersive-bar__modes">
             <button
               v-for="m in CLOCK_MODES" :key="m" type="button" class="immersive-mode"
@@ -156,12 +147,15 @@
       <!-- 心流花园：三株为首页核心视觉，默认可见、随本轮专注进度生长（可关：ui:home-garden-showcase） -->
       <FocusGarden :progress="progress * 100" :poster-mode="gardenPoster" />
 
-      <!-- 今日决策台：复用现有引擎的一屏聚合；沉浸模式下由 .immersive-timer 规则自动隐藏 -->
-      <TodayDashboard />
+      <!-- 今日决策台 / 陪伴条：样图模式（gardenPoster）下收进「今日小笺」的「今日」Tab，
+           默认画面只留三株+计时+诗句；关 showcase 回普通首页照常平铺，数据不丢。 -->
+      <TodayDashboard v-if="!gardenPoster" />
 
       <!-- 今日陪伴两条：不惩罚引导 + 弱社交认可；均为紧凑横条，沉浸模式自动隐藏 -->
-      <GentleNudgeBar />
-      <QuietRecognitionBar />
+      <template v-if="!gardenPoster">
+        <GentleNudgeBar />
+        <QuietRecognitionBar />
+      </template>
 
       <!-- 收成反馈：专注完成后一条信息性提示（门控种子闭环默认关，仅陈述事实，可关闭） -->
       <HarvestFeedback
@@ -169,8 +163,9 @@
         :count="timer.todayCompletedCount"
       />
 
-      <!-- 专注小结胶囊：今日沉淀 / 本轮流动 / 脉动进度（INCR-233 补挂载孤儿组件 FocusStats） -->
-      <div class="home-focus-stats">
+      <!-- 专注小结 / 种子库闭环：样图模式收进干净构图（关 showcase 回普通首页照常平铺）。
+           即时反馈 HarvestFeedback / FocusCelebration 保留，完成专注仍可见。 -->
+      <div v-if="!gardenPoster" class="home-focus-stats">
         <FocusStats
           :sessions="timer.todayCompletedCount"
           :currentDuration="focusElapsedSeconds"
@@ -178,9 +173,11 @@
         />
       </div>
 
-      <!-- 种子库闭环：默认关；心情种子播种为花株，专注完成再收成种子。
-           roundId 绑真实完成序号（日期+次数），完成一轮才算新一轮，可收成一次。 -->
-      <GardenSeedCyclePanel :progress="progress * 100" :roundId="gardenRoundId" />
+      <GardenSeedCyclePanel
+        v-if="!gardenPoster"
+        :progress="progress * 100"
+        :roundId="gardenRoundId"
+      />
 
       <!-- 专注成功 · 水墨庆祝层：仅 focus 模式完成触发，默认关（宪法第二条） -->
       <FocusCelebration
@@ -202,6 +199,82 @@
         </div>
       </div>
     </main>
+
+    <!-- 今日小笺：样图模式下把统计/决策台/计时收进一张「点击才出现」的精致浮层。
+         默认画面只留三株、诗句、可拖计时球与一枚朱印入口；三个 Tab 复用现有组件，
+         功能一条不丢（麻雀虽小五脏俱全）。关 showcase 后整块零 DOM。 -->
+    <TodayPocketCard
+      v-if="gardenPoster"
+      v-model:open="pocketOpen"
+      v-model:tab="pocketTab"
+    >
+      <template #stat>
+        <div class="pocket-stat-grid">
+          <div class="pocket-stat-cell">
+            <span class="pocket-stat-k">今日专注</span>
+            <strong class="pocket-stat-v">{{ todayFocusValue }}</strong>
+            <span class="pocket-stat-note">{{ todayFocusNote }}</span>
+          </div>
+          <div class="pocket-stat-cell">
+            <span class="pocket-stat-k">开花</span>
+            <strong class="pocket-stat-v">{{ timer.todayCompletedCount }} <small>朵</small></strong>
+            <span class="pocket-stat-note">今日完成轮次</span>
+          </div>
+          <div class="pocket-stat-cell">
+            <span class="pocket-stat-k">连续</span>
+            <strong class="pocket-stat-v">{{ todayStreak }} <small>天</small></strong>
+            <span class="pocket-stat-note">保持得刚好</span>
+          </div>
+        </div>
+        <div class="pocket-week" v-if="todayWeekBars.length">
+          <span
+            v-for="(bar, i) in todayWeekBars" :key="i"
+            class="pocket-week-bar"
+            :class="{ 'is-today': i === todayWeekIndex }"
+            :style="{ height: bar + '%' }"
+          ></span>
+        </div>
+      </template>
+
+      <template #today>
+        <TodayDashboard />
+        <GentleNudgeBar />
+        <QuietRecognitionBar />
+      </template>
+
+      <template #timer>
+        <TimerControls
+          :displayTime="display"
+          :isRunning="isRunning"
+          :isPaused="isPaused"
+          :currentMode="session.mode"
+          :remainingSeconds="remainingSeconds"
+          :totalSeconds="Math.floor(session.plannedDuration / 1000)"
+          :pomodoro-phase="pomodoroPhase"
+          :overflow="overflowEnabled"
+          :isOverflowing="isOverflowing"
+          :force-reveal="true"
+          @toggle="toggle"
+          @reset="reset"
+          @switchMode="switchMode"
+          @toggleOverflow="toggleOverflow"
+          @finish="finishFocusSession"
+          @captureMoment="captureMoment"
+        />
+        <div class="pocket-immersive">
+          <div v-if="immersiveTimer" class="pocket-immersive-modes">
+            <button
+              v-for="m in CLOCK_MODES" :key="m" type="button"
+              :class="['pocket-mode-chip', { active: currentClock === m }]"
+              @click="pickClock(m)"
+            >{{ CLOCK_LABELS[m] }}</button>
+          </div>
+          <button class="pocket-immersive-btn" type="button" @click="toggleImmersive">
+            {{ immersiveTimer ? '退出沉浸' : '进入沉浸' }}
+          </button>
+        </div>
+      </template>
+    </TodayPocketCard>
 
     <!-- 首次体验引导：总开关默认关、一次展示持久化、勾选才写 KV（超级自定义第二条） -->
     <HomeOnboarding />
@@ -233,7 +306,7 @@ import { useRoomNavigation, navigateToRoom } from '../composables/useRoomNavigat
 import { createGestureDispatcher } from '../modules/gesture/dispatcher'
 import { createCoreGestureActionMap } from '../modules/gesture/actionMap'
 import type { useAstrolabe } from '../modules/astrolabe'
-import { getTodayCard, invalidateDashboard } from '../engine/dashboard'
+import { getTodayCard, getWeekCard, invalidateDashboard } from '../engine/dashboard'
 
 import JadeBead from '../components/JadeBead.vue'
 import TimerControls from '../components/TimerControls.vue'
@@ -242,13 +315,13 @@ import { useChromeAutoHide } from '../modules/customization/useChromeAutoHide'
 import { useAppearance } from '../modules/customization/useAppearance'
 import FocusStats from '../components/FocusStats.vue'
 import FocusGarden from '../components/FocusGarden.vue'
-import PosterStatsCard from '../components/PosterStatsCard.vue'
 import { useGardenPlantCustom } from '../modules/emotion/use-garden-plant-custom'
 import HarvestFeedback from '../components/HarvestFeedback.vue'
 import GardenSeedCyclePanel from '../components/GardenSeedCyclePanel.vue'
 import FocusCelebration from '../components/FocusCelebration.vue'
 import HomeOnboarding from '../components/HomeOnboarding.vue'
 import TodayDashboard from '../components/TodayDashboard.vue'
+import TodayPocketCard from '../components/TodayPocketCard.vue'
 import GentleNudgeBar from '../components/GentleNudgeBar.vue'
 import QuietRecognitionBar from '../components/QuietRecognitionBar.vue'
 import DeskSpaces from '../components/DeskSpaces.vue'
@@ -387,9 +460,36 @@ watch(
 )
 onUnmounted(() => document.documentElement.classList.remove(POSTER_HTML_CLASS))
 
-/** 样图构图：点击珠子 = 计时 toggle + 展开功能面板；默认收起，无需 hover（触屏可点）。
- *  展开态只在 garden-poster 下有意义，关 showcase 后该类不挂，零行为变化。 */
-const orbExpanded = ref(false)
+/** 样图构图：统计/决策/计时收进「今日小笺」，点击朱印入口或珠子才出现。
+ *  pocketOpen 即小笺开合态；pocketTab 记忆当前分区。关 showcase 后整块零 DOM。 */
+const pocketOpen = ref(false)
+type PocketTab = 'stat' | 'today' | 'timer'
+const pocketTab = ref<PocketTab>('today')
+
+/* 今日小笺「统计」Tab：复用 dashboard 引擎真实数据，缺数据显示「—」不臆造。
+   note 文案与 dashboardStats 同源，保证与普通首页口径一致。 */
+const todayFocusValue = computed(() => `${timer.todayCompletedCount} 次`)
+const todayFocusNote = computed(() => {
+  let card: ReturnType<typeof getTodayCard> | null = null
+  try { card = getTodayCard() } catch { card = null }
+  if (card && card.focus.totalMinutes > 0) return `${card.focus.totalMinutes} 分钟已沉进今天`
+  return '这里暂时还没有新的结晶'
+})
+const todayStreak = computed(() => {
+  try { return getTodayCard()?.focus.streakDays ?? 0 } catch { return 0 }
+})
+const todayWeekBars = computed(() => {
+  try {
+    const days = getWeekCard()?.focus.days ?? []
+    const minutes = Array.from({ length: 7 }, (_, i) => days[i]?.totalMinutes ?? 0)
+    const max = Math.max(1, ...minutes)
+    return minutes.map(m => m > 0 ? Math.max(12, Math.round(m / max * 100)) : 0)
+  } catch { return [] }
+})
+const todayWeekIndex = computed(() => {
+  const dow = new Date().getDay()
+  return dow === 0 ? 6 : dow - 1
+})
 
 /* 计时器是浮在背景上的独立层：可拖到任意位置、位置持久化（超级自定义）。
    键 ui:home-orb-pos 默认无值 ⇒ 走 CSS 默认右下角，零行为变化；
@@ -470,13 +570,17 @@ function resetOrbPos() {
   orbPos.value = null
   lastOrbDragEnd = Date.now()
   storage.setKV(ORB_POS_KEY, null)
-  orbExpanded.value = false
+  pocketOpen.value = false
 }
 
 function onBeadClick() {
   if (Date.now() - lastOrbDragEnd < 150) return
   toggle()
-  if (gardenPoster.value) orbExpanded.value = !orbExpanded.value
+  // 样图模式：点珠子除计时 toggle 外，打开今日小笺并定位到「计时」Tab
+  if (gardenPoster.value) {
+    pocketTab.value = 'timer'
+    pocketOpen.value = true
+  }
 }
 
 type ClockMode = 'bead' | 'minimal' | 'ring' | 'analog'
@@ -646,7 +750,7 @@ watch(() => timer.isCompleted, (done) => {
   display: flex;
   flex-direction: column;
   background: transparent;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 /* ---- 世界壳背景层（宅院剪影铺底） ---- */
@@ -754,7 +858,7 @@ watch(() => timer.isCompleted, (done) => {
   font-size: var(--hf-f-xs);
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--w2-home-focus-kicker-fg, rgba(232, 224, 216, 0.9));
+  color: var(--w2-home-focus-kicker-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.9));
   opacity: 1;
   margin: 0;
 }
@@ -1156,13 +1260,14 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 .garden-poster .focus-orb.orb-dragging .gesture-surface { cursor: grabbing; }
 .garden-poster .focus-orb.orb-dragging { transition: none; }
 .garden-poster .orb-start-pill {
-  /* 从「跟随计时球」改为「固定海报底部安全区」：球可拖到任意角落，
-     若胶囊继续贴球走就会压住荷花/植物。改为 fixed 后与展开面板同一视口逻辑，
-     球拖到哪胶囊都稳定待在浅色区底部，点它仍启动计时、展开后仍隐藏。 */
+  /* 2026-12-16 滕图1 圈注「开始专注那个玩意不要放在那里」：原 left:50% 居中胶囊
+     正压在中间植株（读论文）上。改为靠右下角、与计时珠同一竖列，让三株植物完整露出，
+     观感回到样图（右下计时+启动，中下部只有诗句）。点它仍启动计时、展开后仍隐藏。
+     position:fixed 保持不跟随拖动，球拖到任意角落胶囊都稳定在右下浅色区。 */
   position: fixed;
-  left: 50%;
+  right: clamp(16px, 3vw, 44px);
   bottom: clamp(170px, 27vh, 240px);
-  transform: translateX(-50%);
+  transform: none;
   z-index: calc(var(--hf-z-raised) + 2);
   display: block;
   margin: 0;
@@ -1194,7 +1299,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   top: -30px;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(224, 169, 109, 0.55);
+  border: 1px solid rgba(var(--hf-ink-warm-224-169-109-rgb), 0.55);
   background: rgba(24, 18, 14, 0.86);
   color: #f0d6b8;
   font-size: 0.68rem;
@@ -1407,7 +1512,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 }
 .garden-poster .focus-orb .bead-svg { z-index: 3; position: relative; }
 .garden-poster .focus-orb .bead-time {
-  color: #fff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   text-shadow: 0 1px 3px rgba(80,40,10,0.5);
 }
 /* 浅底：琥珀盘加深一档，避免白字压浅盘对比度不足 */
@@ -1533,6 +1638,32 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   border-color: #6b4216;
 }
 
+/* poster 宣纸底上的深主题卡片（今日决策台 / 陪伴条 / 专注小结）文字发灰：
+   这些卡片浮在浅宣纸上却沿用深主题的 --text-* 浅色变量，截图实测近不可读。
+   局部重定义文字令牌为深墨褐（与 .gsc / 沉浸条同套路），一处覆盖全部后代；
+   边框/底色偏暖以贴合宣纸；关 showcase 后整块失效，非 poster 页面零影响。 */
+.garden-poster :deep(.tdb),
+.garden-poster :deep(.gentle-nudge),
+.garden-poster :deep(.quiet-recognition),
+.garden-poster :deep(.home-focus-stats) {
+  --text-primary: #3d2b18;
+  --text-secondary: #5c3d19;
+  --text-muted: #6b5638;
+  --text-faint: #8a7558;
+  /* 决策台/陪伴条实际消费的是 --hf-text / --hf-text-dim 令牌 */
+  --hf-text: #3d2b18;
+  --hf-text-dim: #5c3d19;
+  color: #3d2b18;
+  border-color: rgba(122, 74, 19, 0.24) !important;
+}
+.garden-poster :deep(.tdb) {
+  background: linear-gradient(135deg, rgba(255, 250, 240, 0.92), rgba(246, 232, 206, 0.86));
+}
+.garden-poster :deep(.tdb-action),
+.garden-poster :deep(.tdb-link) {
+  border-color: rgba(122, 74, 19, 0.28);
+}
+
 /* ---- 响应式 ---- */
 @media (max-width: 980px) {
   .focus-orb :deep(.bead-svg) {
@@ -1593,8 +1724,12 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
     width: 92px;
     height: 92px;
   }
+  /* 诗句区下移改用 margin 占布局流：原 transform:translateY(48px) 不占位，
+     真机量得 .fg-footnote 底 y=358 压住今日决策台标题顶 y=356（重叠 2px）。
+     margin 让后续卡片顺延，不再叠字；视觉起点与 transform 版一致。 */
   .garden-poster :deep(.fg) {
-    transform: translateY(48px);
+    transform: none;
+    margin-top: calc(var(--hf-s-md, 16px) + 48px);
   }
   .garden-poster :deep(.fg-plant) {
     transform: none;
@@ -1615,6 +1750,104 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
     padding: 5px 16px;
     font-size: 0.72rem;
   }
+}
+
+/* 矮横屏（手机横过来，宽>639 但高≤500）：上面 ≤639px 媒体块不命中，
+   计时珠落回桌面 190px + bottom:150px ⇒ 真机量 y303–493 超出 390px 视口、
+   只露半颗（滕 2026-12-16「感觉好怪」）。复用手机端 92px 档并抬高，完整进视口。
+   胶囊放到珠子上方避免重叠。与 useBreakpoint.isLandscapeShort 同口径。 */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* 珠子是 absolute 到 .home-focus（offsetParent 非视口，高约 1116px），改 bottom 无法
+     把它塞进 390px 视口；只缩尺寸避免「半颗 190px 大珠」的怪异。它随内容流在下方，
+     横屏已恢复滚动，滚一下即可到达；fixed 化会牵动拖动坐标换算，属更大改动，暂不做。 */
+  .garden-poster .focus-orb :deep(.bead-svg) {
+    width: 96px;
+    height: 96px;
+  }
+  .garden-poster .focus-orb :deep(.bead-time) {
+    font-size: var(--hf-f-lg);
+  }
+  .garden-poster .focus-orb :deep(.bead-aura) {
+    inset: -14px;
+  }
+  .garden-poster .focus-orb .gesture-surface {
+    width: 96px;
+    height: 96px;
+  }
+  .garden-poster .orb-start-pill {
+    bottom: clamp(148px, 40vh, 170px);
+  }
+}
+
+/* ---- 今日小笺 · 内容区（统计格 / 周柱 / 沉浸入口） ----
+   slot 内容由 Home 提供，节点已带本组件 scope id；小笺外壳样式在其组件自身。 */
+.pocket-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.pocket-stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(255, 251, 240, 0.9), rgba(243, 230, 205, 0.8));
+  border: 1px solid rgba(122, 74, 19, 0.16);
+  text-align: center;
+}
+.pocket-stat-k { font-size: 0.7rem; letter-spacing: 0.04em; color: #7a5630; }
+.pocket-stat-v { font-size: 1.12rem; font-weight: 600; color: #4a3118; line-height: 1.15; }
+.pocket-stat-v small { font-size: 0.68rem; font-weight: 500; color: #7a5630; }
+.pocket-stat-note { font-size: 0.6rem; color: rgba(92, 61, 25, 0.62); line-height: 1.3; }
+.pocket-week {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 46px;
+  margin-top: 12px;
+  padding: 8px 10px 0;
+  border-top: 1px solid rgba(122, 74, 19, 0.14);
+}
+.pocket-week-bar {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(to top, rgba(158, 116, 62, 0.45), rgba(206, 168, 106, 0.8));
+}
+.pocket-week-bar.is-today {
+  background: linear-gradient(to top, #b8863f, #e6bd77);
+  box-shadow: 0 0 8px rgba(184, 134, 63, 0.4);
+}
+.pocket-immersive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(122, 74, 19, 0.14);
+}
+.pocket-immersive-modes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.pocket-mode-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 74, 19, 0.24);
+  background: rgba(255, 250, 240, 0.9);
+  color: #7a5630;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.pocket-mode-chip.active { background: #8a5a22; color: #fff6e6; border-color: #6b4216; }
+.pocket-immersive-btn {
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 74, 19, 0.28);
+  background: rgba(122, 74, 19, 0.08);
+  color: #6b4216;
+  font-size: 0.76rem;
+  cursor: pointer;
 }
 
 /* W2 group-A: deep base uses bright ink; light mode keeps its measured dark values. */

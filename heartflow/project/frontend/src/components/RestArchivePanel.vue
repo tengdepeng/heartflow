@@ -161,8 +161,8 @@ function shortDate(iso: string): string {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(232, 192, 96, 0.04));
-  border: 1px solid rgba(138, 154, 122, 0.22);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
 }
 
 .rap-head {
@@ -182,9 +182,9 @@ function shortDate(iso: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(232, 192, 96, 0.16);
-  color: #e8c060;
-  border: 1px solid rgba(232, 192, 96, 0.3);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.16);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.3);
 }
 
 .rap-badge-neutral {
@@ -219,13 +219,13 @@ function shortDate(iso: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
   text-align: center;
 }
 
 .rap-cell b {
   font-size: var(--hf-f-md);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .rap-cell span {
@@ -258,14 +258,14 @@ function shortDate(iso: string): string {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.14);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
   overflow: hidden;
 }
 
 .rap-activity-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, #e8c060);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), rgb(var(--hf-ink-warm-232-192-96-rgb)));
 }
 
 .rap-activity-val {
@@ -289,12 +289,12 @@ function shortDate(iso: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(232, 192, 96, 0.1);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.1);
 }
 
 .rap-health-score b {
   font-size: var(--hf-f-2xl);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .rap-health-score span {
@@ -325,7 +325,7 @@ function shortDate(iso: string): string {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.14);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14);
   overflow: hidden;
 }
 
@@ -333,7 +333,7 @@ function shortDate(iso: string): string {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, #e8c060);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), rgb(var(--hf-ink-warm-232-192-96-rgb)));
 }
 
 .rap-health-val {
@@ -362,7 +362,7 @@ function shortDate(iso: string): string {
 }
 
 .rap-insight-mark {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   flex: 0 0 auto;
 }
 </style>

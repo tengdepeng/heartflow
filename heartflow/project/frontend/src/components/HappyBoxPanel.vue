@@ -128,7 +128,7 @@ function recallNow() {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
      ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
@@ -178,7 +178,7 @@ function recallNow() {
 .hb-tag.on {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.1);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
 }
 .hb-tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hb-btn {
@@ -217,8 +217,8 @@ function recallNow() {
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(240, 192, 64, 0.3);
-  background: rgba(240, 192, 64, 0.06);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.06);
 }
 .hb-recalled-icon {
   font-size: var(--hf-icon-sm);

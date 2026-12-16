@@ -304,7 +304,7 @@ function bucketMeta(k: BucketKey) {
 }
 .ufw-today-score {
   font-size: var(--hf-f-micro);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   letter-spacing: 0.5px;
 }
 .ufw-pick-rows {
@@ -353,7 +353,7 @@ function bucketMeta(k: BucketKey) {
 }
 .ufw-pick-score {
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   flex-shrink: 0;
 }
 .ufw-insights {

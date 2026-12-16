@@ -198,9 +198,9 @@ onMounted(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-micro);
-  color: #8a9a7a;
-  background: rgba(138, 154, 122, 0.12);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   letter-spacing: 1px;
   white-space: nowrap;
 }

@@ -273,9 +273,9 @@ function fmtTime(iso: string): string {
 .sip-panel {
   margin-top: var(--hf-s-lg);
   padding: var(--hf-s-lg);
-  border: 1px solid rgba(240, 192, 64, 0.22);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.22);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(240, 192, 64, 0.06), rgba(138, 154, 122, 0.05));
+  background: linear-gradient(160deg, rgba(var(--hf-ink-warm-240-192-64-rgb), 0.06), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.05));
 }
 .sip-head {
   display: flex;
@@ -302,7 +302,7 @@ function fmtTime(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: #e8d9a0;
 }
 .sip-tabs {
@@ -324,8 +324,8 @@ function fmtTime(iso: string): string {
   cursor: pointer;
 }
 .sip-tab.active {
-  border-color: rgba(240, 192, 64, 0.55);
-  background: rgba(240, 192, 64, 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.55);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
 }
 .sip-body {
@@ -340,19 +340,19 @@ function fmtTime(iso: string): string {
 }
 .sip-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid rgba(138, 154, 122, 0.5);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
   color: #cfe0c0;
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .sip-btn:hover {
-  background: rgba(138, 154, 122, 0.22);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
 }
 .sip-btn-primary {
-  border-color: rgba(240, 192, 64, 0.55);
-  background: rgba(240, 192, 64, 0.14);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.55);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
   color: var(--warning);
 }
 .sip-btn-small {
@@ -506,7 +506,7 @@ function fmtTime(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .sip-item-res {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   font-size: var(--hf-f-xs);
 }
 .sip-empty-hint {

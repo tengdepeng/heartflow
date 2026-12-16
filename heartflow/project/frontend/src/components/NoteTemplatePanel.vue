@@ -449,7 +449,7 @@ function doDelete(id: string) {
 }
 
 .ntp-req {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   margin-left: var(--hf-s-xxs);
 }
 
@@ -528,8 +528,8 @@ function doDelete(id: string) {
 }
 
 .ntp-btn--danger {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
 }
 
 /* ---- 预览 ---- */

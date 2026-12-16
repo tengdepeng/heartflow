@@ -212,7 +212,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 .sbp-card--transition {
-  border-color: rgba(240, 192, 64, 0.35);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.35);
 }
 .sbp-card-t {
   font-size: var(--hf-f-xs);
@@ -239,7 +239,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
 .sbp-track-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .sbp-term {
@@ -310,7 +310,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
 .sbp-dist-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .sbp-dist-count {
   width: 18px;
@@ -365,16 +365,16 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   margin-top: var(--hf-s-xxs);  color: var(--w2-sbp-rec-pri-fg, rgb(196, 106, 90));
 }
 .sbp-rec-pri--high {
-  background: rgba(196, 106, 90, 0.25);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25);
   color: var(--w2-sbp-rec-pri-fg, #e88a76);
 }
 .sbp-rec-pri--medium {
-  background: rgba(240, 192, 64, 0.2);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2);
   color: var(--w2-sbp-rec-pri-fg, var(--warning));
 }
 .sbp-rec-pri--low {
-  background: rgba(138, 154, 122, 0.25);
-  color: var(--w2-sbp-rec-pri-fg, #8a9a7a);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  color: var(--w2-sbp-rec-pri-fg, rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 .sbp-rec-body {
   display: flex;

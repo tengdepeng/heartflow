@@ -237,7 +237,7 @@ function evolve(p: EvolutionPath) {
 .bep-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .bep-sub {
   font-size: var(--hf-f-xs);
@@ -249,13 +249,13 @@ function evolve(p: EvolutionPath) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.06);
-  border: 1px solid rgba(138, 154, 122, 0.16);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.06);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
 }
 .bep-block-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .bep-row {
   display: flex;
@@ -268,7 +268,7 @@ function evolve(p: EvolutionPath) {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
   outline: none;
 }
@@ -298,12 +298,12 @@ function evolve(p: EvolutionPath) {
   color: var(--warning);
 }
 .bep-btn--danger {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .bep-btn--danger:hover {
-  border-color: #c46a5a;
-  color: #c46a5a;
+  border-color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .bep-stats {
   display: grid;
@@ -384,7 +384,7 @@ function evolve(p: EvolutionPath) {
 .bep-avail-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .bep-avail-stage {
   font-size: var(--hf-f-xs);
@@ -422,7 +422,7 @@ function evolve(p: EvolutionPath) {
 .bep-path-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .bep-path-meta {
   font-size: var(--hf-f-xs);
@@ -483,11 +483,11 @@ function evolve(p: EvolutionPath) {
 .bep-req-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
   transition: width var(--hf-motion-xl);
 }
 .bep-req.unmet .bep-req-fill {
-  background: #c46a5a;
+  background: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .bep-req-val {
   width: 64px;
@@ -496,7 +496,7 @@ function evolve(p: EvolutionPath) {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-req.unmet .bep-req-val {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .bep-can-evolve {
   display: flex;
@@ -507,7 +507,7 @@ function evolve(p: EvolutionPath) {
 .bep-can-evolve-badge {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .bep-cannot-evolve {
   font-size: var(--hf-f-xs);

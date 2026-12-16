@@ -518,7 +518,7 @@ function importAll(e: Event) {
   letter-spacing: 0.5px;
 }
 .gw-stat-bloom { color: #f9a8d4; }
-.gw-stat-progressing { color: #e0a96d; }
+.gw-stat-progressing { color: rgb(var(--hf-ink-warm-224-169-109-rgb)); }
 .gw-stat-dormant { color: var(--text-secondary); }
 
 /* ---- 区域标题 ---- */
@@ -759,7 +759,7 @@ function importAll(e: Event) {
    gw-empty α0.15 双主题近乎不可见 ⇒ 深底提至 0.72、浅底深墨 */
 [data-bg="light"] .gw-stat-value { color: rgba(43, 38, 32, 0.92); }
 [data-bg="light"] .gw-empty { color: rgba(43, 38, 32, 0.85); }
-html:not([data-bg="light"]) .gw-empty { color: rgba(232, 224, 216, 0.72); }
+html:not([data-bg="light"]) .gw-empty { color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.72); }
 
 
 /* I 批：内嵌视图 hub-nav + embedded-panel */

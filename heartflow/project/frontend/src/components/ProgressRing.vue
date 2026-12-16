@@ -87,7 +87,7 @@ const displayValue = computed(() => (props.showRaw ? `${props.value}` : `${perce
 }
 .ring-fill {
   fill: none;
-  stroke: var(--accent-text, #d4a574);
+  stroke: var(--accent-text, var(--accent));
   stroke-linecap: round;
   transition: stroke-dashoffset var(--hf-motion-3xl) var(--hf-ease-base);
 }
@@ -99,6 +99,6 @@ const displayValue = computed(() => (props.showRaw ? `${props.value}` : `${perce
   justify-content: center;
   font-size: 0.9rem;
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 </style>

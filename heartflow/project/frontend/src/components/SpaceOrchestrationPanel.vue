@@ -300,8 +300,8 @@ function formatTime(ts: string): string {
   cursor: pointer;
 }
 .sop-tab.on {
-  background: rgba(138, 154, 122, 0.18);
-  border-color: rgba(138, 154, 122, 0.4);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4);
   color: var(--text, #e8ece4);
 }
 .sop-stats {
@@ -322,7 +322,7 @@ function formatTime(ts: string): string {
 .sop-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .sop-stat-label {
   font-size: var(--hf-f-xs);
@@ -331,7 +331,7 @@ function formatTime(ts: string): string {
 .sop-subtitle {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   margin: var(--hf-s-xs) 0 0;
 }
 .sop-list {
@@ -377,12 +377,12 @@ function formatTime(ts: string): string {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-chip.st-active {
-  background: rgba(138, 154, 122, 0.18);
-  color: var(--accent-text, #d4a574);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  color: var(--accent-text, var(--accent));
 }
 .sop-chip.st-error {
-  background: rgba(196, 106, 90, 0.18);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .sop-actions {
   display: flex;
@@ -401,9 +401,9 @@ function formatTime(ts: string): string {
 }
 .sop-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid rgba(138, 154, 122, 0.35);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
   color: var(--text, #e8ece4);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -427,7 +427,7 @@ function formatTime(ts: string): string {
   margin: 0;
 }
 .sop-note--error {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .sop-transition {
   display: flex;
@@ -439,7 +439,7 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-xs);
 }
 .sop-transition.fail {
-  background: rgba(196, 106, 90, 0.08);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
 }
 .sop-transition-route {
   color: var(--text, #e8ece4);
@@ -450,7 +450,7 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-xs);
 }
 .sop-transition-error {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
 }
 .sop-order {
@@ -462,7 +462,7 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep {
@@ -491,12 +491,12 @@ function formatTime(ts: string): string {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep-status.st-active {
-  background: rgba(138, 154, 122, 0.18);
-  color: var(--accent-text, #d4a574);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  color: var(--accent-text, var(--accent));
 }
 .sop-dep-status.st-error {
-  background: rgba(196, 106, 90, 0.18);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .sop-dep-meta {
   display: flex;
@@ -510,7 +510,7 @@ function formatTime(ts: string): string {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep-chain-label {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .sop-dep-actions {
   display: flex;
@@ -520,10 +520,10 @@ function formatTime(ts: string): string {
 .sop-dep-result {
   font-size: var(--hf-f-xs);
   margin: 0;
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .sop-dep-result.ok {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .sop-snapshot {
   display: flex;
@@ -543,7 +543,7 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-xs);
 }
 .sop-snapshot-active {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
 }
 .sop-empty {

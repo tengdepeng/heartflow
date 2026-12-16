@@ -233,7 +233,7 @@ onUnmounted(() => {
   flex: 1; overflow-y: auto; padding: var(--hf-s-xs) var(--hf-s-sm) var(--hf-s-md);
   display: flex; flex-direction: column; gap: var(--hf-s-sm);
 }
-.dw-empty { font-size: var(--hf-f-xs); color: #8a94ad; text-align: center; line-height: 1.8; margin: var(--hf-s-2xl) 0; }
+.dw-empty { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); text-align: center; line-height: 1.8; margin: var(--hf-s-2xl) 0; }
 
 .dw-card {
   background: var(--ww-bg, rgba(24, 30, 48, var(--ww-alpha, 0.82)));

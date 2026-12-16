@@ -186,7 +186,7 @@ function priLabel(p: string): string {
   border-radius: 50%;
 }
 .snb-badge-dot.idle { background: #95a5a6; }
-.snb-badge-dot.echo { background: #8a9a7a; }
+.snb-badge-dot.echo { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .snb-badge-dot.resting { background: #d0b269; }
 .snb-badge-label { font-size: var(--hf-f-xs); opacity: 0.85; }
 .snb-block { margin-top: var(--hf-s-md); }
@@ -248,9 +248,9 @@ function priLabel(p: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
 }
-.snb-rec-pri.pri--high { background: rgba(196, 106, 90, 0.22); color: #d08a7a; }
+.snb-rec-pri.pri--high { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22); color: #d08a7a; }
 .snb-rec-pri.pri--medium { background: rgba(208, 178, 105, 0.18); color: #d0b269; }
-.snb-rec-pri.pri--low { background: rgba(138, 154, 122, 0.18); color: #8a9a7a; }
+.snb-rec-pri.pri--low { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .snb-rec-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
 .snb-rec-desc { font-size: var(--hf-f-xs); opacity: 0.7; line-height: 1.5; }
 .snb-rec-action { font-size: var(--hf-f-micro); opacity: 0.75; }

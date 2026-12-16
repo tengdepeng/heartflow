@@ -276,7 +276,7 @@ onMounted(() => {
 .pfp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 .pfp-sub {
   font-size: var(--hf-f-xs);
@@ -310,7 +310,7 @@ onMounted(() => {
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 .pfp-stat-label {
   font-size: var(--hf-f-micro);
@@ -405,7 +405,7 @@ onMounted(() => {
 }
 .pfp-task-min {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   flex-shrink: 0;
 }
 /* INCR-535 · 专注质量（三源归一） */
@@ -425,11 +425,11 @@ onMounted(() => {
   font-size: 1.6rem;
   font-weight: var(--hf-fw-bold);
   line-height: 1.1;
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 .pfp-fq-score.lv-优秀 { color: var(--success); }
 .pfp-fq-score.lv-良好 { color: #a3e635; }
-.pfp-fq-score.lv-一般 { color: var(--accent, #d4a574); }
+.pfp-fq-score.lv-一般 { color: var(--accent); }
 .pfp-fq-score.lv-待提升 { color: #f87171; }
 .pfp-fq-level { font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)); }
 .pfp-fq-dims {
@@ -446,7 +446,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
-.pfp-fq-dim-label { flex: 0 0 48px; color: var(--text-primary, #e8e0d8); }
+.pfp-fq-dim-label { flex: 0 0 48px; color: var(--text-primary); }
 .pfp-fq-dim-bar-wrap {
   flex: 1;
   min-width: 0;
@@ -489,7 +489,7 @@ onMounted(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.35);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
   white-space: nowrap;
@@ -508,7 +508,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
-.pfp-hotspot-hour { flex: 0 0 34px; color: var(--text-primary, #e8e0d8); }
+.pfp-hotspot-hour { flex: 0 0 34px; color: var(--text-primary); }
 .pfp-hotspot-bar-wrap {
   flex: 1;
   min-width: 0;
@@ -541,7 +541,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   border-radius: var(--hf-r-sm);
   background: var(--bg-card, rgba(var(--bg-primary-rgb), 0.6));
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -557,7 +557,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   border-radius: var(--hf-r-sm);
   background: var(--bg-card, rgba(var(--bg-primary-rgb), 0.6));
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -568,7 +568,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -615,7 +615,7 @@ onMounted(() => {
   min-width: 24px;
 }
 .pfp-del:hover {
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
 }
 .pfp-empty {

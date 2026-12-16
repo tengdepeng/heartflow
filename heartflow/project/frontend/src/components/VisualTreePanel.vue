@@ -149,7 +149,7 @@ function layerLabel(layer: string): string {
 .vt-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .vt-panel-sub {
   font-size: var(--hf-f-xs);
@@ -185,9 +185,9 @@ function layerLabel(layer: string): string {
   cursor: pointer;
 }
 .vt-layout-btn--active {
-  background: rgba(138, 154, 122, 0.35);
-  color: #e8e4d8;
-  border-color: rgba(138, 154, 122, 0.6);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
 }
 .vt-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -195,14 +195,14 @@ function layerLabel(layer: string): string {
   border: 1px solid transparent;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   background: rgba(139, 155, 122, 0.2);
 }
 .vt-btn-primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .vt-btn-danger {
-  background: rgba(196, 106, 90, 0.3);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 .vt-tree-head {
   display: flex;
@@ -228,7 +228,7 @@ function layerLabel(layer: string): string {
   border-bottom: none;
 }
 .vt-gen-name {
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-weight: var(--hf-fw-semibold);
 }
 .vt-gen-count,
@@ -244,8 +244,8 @@ function layerLabel(layer: string): string {
 /* 第67批 A4：浅底无覆写，暖墨低 α 与深卡背景泄漏到浅底中灰卡。
    .vt-panel/.vt-block 翻浅面；卡上标题/说明/按钮统一走暖墨通道（浅底自动翻深墨）。 */
 [data-bg="light"] .vt-panel { background: rgba(255, 255, 255, 0.88); }
-[data-bg="light"] .vt-block { background: rgba(31, 27, 22, 0.05); }
-[data-bg="light"] .vt-layout-btn:not(.vt-layout-btn--active) { background: rgba(31, 27, 22, 0.05); }
+[data-bg="light"] .vt-block { background: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.05); }
+[data-bg="light"] .vt-layout-btn:not(.vt-layout-btn--active) { background: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.05); }
 
 [data-bg="light"] .vt-panel-sub,
 [data-bg="light"] .vt-block-label,

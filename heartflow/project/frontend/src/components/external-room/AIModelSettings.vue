@@ -397,7 +397,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xl);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .ai-block {
@@ -490,7 +490,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 }
 .ai-tag--on {
   background: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   opacity: 1;
 }
 .ai-tag--warn {
@@ -548,7 +548,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   font-size: var(--hf-f-sm);
   cursor: pointer;
   background: var(--hf-overlay-white-3);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   border: 1px solid var(--hf-overlay-white-7);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
@@ -561,7 +561,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 }
 .ai-btn--primary {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 .ai-btn--ghost {
@@ -596,7 +596,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   font-size: var(--hf-f-sm);
   background: var(--hf-overlay-white-3);
   border: 1px solid var(--hf-overlay-white-7);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ai-input:disabled {
   opacity: 0.5;
@@ -641,7 +641,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 .ai-x {
   background: none;
   border: none;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   opacity: 0.5;
   cursor: pointer;
   font-size: var(--hf-f-md);

@@ -158,7 +158,7 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 .slk-phase-on {
-  color: #8ab4ff;
+  color: rgb(var(--hf-ink-azure-138-180-255-rgb));
   background: rgba(138, 180, 255, 0.12);
 }
 .slk-phase-off {
@@ -293,7 +293,7 @@ onUnmounted(() => {
 
 [data-bg="light"] .slk-hint,
 [data-bg="light"] .slk-label,
-[data-bg="light"] .slk-tip { color: rgba(31, 27, 22, 0.82); }
+[data-bg="light"] .slk-tip { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.82); }
 
 [data-bg="light"] .slk-phase-on { color: #1e40af; }
 

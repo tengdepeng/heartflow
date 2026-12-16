@@ -254,12 +254,12 @@ onUnmounted(stop)
 }
 .lqs-idle-icon {
   font-size: var(--hf-icon-xl);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   opacity: 0.85;
 }
 .lqs-idle-title {
   font-size: var(--hf-f-base);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .lqs-idle-sub {
   font-size: var(--hf-f-xs);
@@ -327,6 +327,6 @@ onUnmounted(stop)
 }
 .guard-btn--ghost:hover {
   border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 </style>

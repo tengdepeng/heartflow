@@ -66,7 +66,7 @@
       </div>
       <p v-else class="pe-hint" data-test="enh-empty">暂无增强副本</p>
 
-      <p class="pe-offline" data-test="enh-offline-note">AI 消除/扩图/去反光需离线模型可选包，当前未实现。</p>
+      <p class="pe-offline" data-test="enh-offline-note">{{ aiModelNote }}</p>
     </template>
   </div>
 </template>
@@ -81,6 +81,7 @@ import {
   type EnhanceAlgo,
 } from '../modules/anchor/photo-enhance'
 import { enhanceDataUrl } from '../modules/anchor/photo-enhance-canvas'
+import { stateMessage } from '../modules/anchor/ai-enhance-manifest'
 import {
   loadPhotoEnhance,
   setPhotoEnhanceEnabled,
@@ -99,6 +100,9 @@ const strength = ref(0)
 const selectedKey = ref('')
 const copies = ref<EnhanceCopy[]>([])
 const busy = ref(false)
+// P0 契约：生成类能力默认未安装（模型包由用户自备放 public/models/，应用不联网下载）。
+// 状态机与校验在 ai-enhance-manifest.ts（纯函数、可单测）；推理层 P1+ 接入后再切换就绪态。
+const aiModelNote = stateMessage('not-installed')
 
 const algoDefs: Array<{ id: EnhanceAlgo; label: string }> = [
   { id: 'sharpen', label: '锐化' },
@@ -210,9 +214,9 @@ function onExport(dataUrl: string, id: string): void {
 .pe-filter {
   padding: 3px 8px; border-radius: var(--hf-r-sm, 6px);
   border: 1px solid rgba(140, 160, 190, 0.25); background: transparent;
-  color: #aab6c9; font-size: 0.74rem; cursor: pointer;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb)); font-size: 0.74rem; cursor: pointer;
 }
-.pe-filter.active { background: rgba(120, 150, 200, 0.22); border-color: rgba(140, 170, 220, 0.5); color: #dce4f0; }
+.pe-filter.active { background: rgba(120, 150, 200, 0.22); border-color: rgba(140, 170, 220, 0.5); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 .pe-strength-row { display: grid; grid-template-columns: 48px 1fr 40px; align-items: center; gap: 8px; }
 .pe-strength-row .pe-label { margin: 0; }
 .pe-strength-row b { text-align: right; font-weight: normal; font-size: 0.74rem; }
@@ -220,7 +224,7 @@ function onExport(dataUrl: string, id: string): void {
 .pe-compare-col { display: flex; flex-direction: column; gap: 4px; }
 .pe-img { width: 100%; max-height: 160px; object-fit: contain; background: var(--hf-overlay-black-10, rgba(0,0,0,0.1)); border-radius: var(--hf-r-sm, 6px); }
 .pe-copy-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-.pe-copy-meta { flex: 1; font-size: 0.72rem; color: #aab6c9; }
+.pe-copy-meta { flex: 1; font-size: 0.72rem; color: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
 .pe-copy-row .pd-btn { font-size: 0.72rem; padding: 3px 8px; cursor: pointer; }
 .pe-offline { margin-top: 10px; font-size: 0.72rem; line-height: 1.6; color: var(--text-secondary, #8b8d9a); border-top: 1px solid rgba(140, 160, 190, 0.18); padding-top: 8px; }
 </style>

@@ -269,7 +269,7 @@ onMounted(() => {
 .abk-error {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .abk-answer {

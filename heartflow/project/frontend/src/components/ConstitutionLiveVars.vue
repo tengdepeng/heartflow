@@ -105,7 +105,7 @@ watch(
   margin: 0;
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   letter-spacing: 0.04em;
 }
 .lv-sub {
@@ -153,7 +153,7 @@ watch(
 .lv-value {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 14px rgba(var(--accent-rgb, 212, 165, 116), 0.35);

@@ -107,7 +107,7 @@ onMounted(load)
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -275,8 +275,8 @@ onMounted(load)
 }
 
 .cry-btn.danger {
-  border-color: rgba(196, 106, 90, 0.4);
-  background: rgba(196, 106, 90, 0.12);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
   color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.9);
 }
 </style>

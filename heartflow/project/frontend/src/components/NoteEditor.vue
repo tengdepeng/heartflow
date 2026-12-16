@@ -693,7 +693,7 @@ function chipStyle(tag: string) {
 .tool-btn.active {
   background: rgba(var(--accent-rgb), 0.16);
   border-color: rgba(var(--accent-rgb), 0.85);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 
 /* 插入双链 · 笔记选择浮层 */
@@ -931,7 +931,7 @@ function chipStyle(tag: string) {
 }
 
 .preview-area :deep(a) {
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -940,7 +940,7 @@ function chipStyle(tag: string) {
 }
 
 .preview-area :deep(.wikilink) {
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   cursor: pointer;
   border-bottom: 1px dashed rgba(var(--accent-rgb), 0.5);
   text-decoration: none;
@@ -949,7 +949,7 @@ function chipStyle(tag: string) {
 
 .preview-area :deep(.wikilink:hover) {
   background: rgba(var(--accent-rgb), 0.12);
-  border-bottom-color: var(--accent, #d4a574);
+  border-bottom-color: var(--accent);
 }
 
 .preview-area :deep(blockquote) {
@@ -1286,7 +1286,7 @@ function chipStyle(tag: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1419,7 +1419,7 @@ function chipStyle(tag: string) {
   margin-right: 6px;
   vertical-align: middle;
   cursor: pointer;
-  accent-color: var(--accent, #d4a574);
+  accent-color: var(--accent);
 }
 
 /* ---- G7 块引用内联嵌入 ---- */
@@ -1489,7 +1489,7 @@ function chipStyle(tag: string) {
 }
 .goal-done {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
   font-weight: var(--hf-fw-medium);
 }
 

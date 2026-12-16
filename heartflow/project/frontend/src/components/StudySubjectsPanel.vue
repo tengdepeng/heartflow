@@ -226,7 +226,7 @@ function onRemoveMaterial(id: string, name: string) {
 .hd h3 {
   margin: 0;
   font-size: 0.95rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .hd .sub {
@@ -245,7 +245,7 @@ function onRemoveMaterial(id: string, name: string) {
   flex: 1;
   padding: 0.35rem 0.5rem;
   font-size: 0.8rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--bg-input, var(--hf-overlay-white-3));
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-xs);
@@ -279,7 +279,7 @@ function onRemoveMaterial(id: string, name: string) {
   width: 100%;
   padding: 0.3rem 0.4rem;
   font-size: 0.8rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   text-align: left;
   cursor: pointer;
   background: transparent;
@@ -352,15 +352,15 @@ function onRemoveMaterial(id: string, name: string) {
 
 .subj-actions button:hover,
 .mat .ops button:hover {
-  color: var(--text-primary, #e8e0d8);
-  border-color: var(--accent, #d4a574);
+  color: var(--text-primary);
+  border-color: var(--accent);
 }
 
 .rename-input {
   width: 100%;
   padding: 0.1rem 0.25rem;
   font-size: 0.8rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--bg-input, var(--hf-overlay-white-6));
   border: 1px solid var(--accent, #d4a574);
   border-radius: var(--hf-r-xs);
@@ -390,14 +390,14 @@ function onRemoveMaterial(id: string, name: string) {
   display: inline-block;
   padding: 0.28rem 0.6rem;
   font-size: 0.75rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
   border: 1px solid var(--border-color, var(--hf-overlay-white-9));
   border-radius: var(--hf-r-xs);
 }
 
 .btn-like:hover {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
 }
 
 .mat-list {
@@ -430,7 +430,7 @@ function onRemoveMaterial(id: string, name: string) {
 
 .mat .name {
   overflow: hidden;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -453,7 +453,7 @@ function onRemoveMaterial(id: string, name: string) {
 .move {
   padding: 0.15rem 0.25rem;
   font-size: 0.7rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
   background: var(--bg-input, var(--hf-overlay-white-3));
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));

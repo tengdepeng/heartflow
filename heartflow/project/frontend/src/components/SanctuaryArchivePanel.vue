@@ -301,8 +301,8 @@ function fmtDate(iso: string): string {
 /* W2 sanctuary 浅底对比度：深底 base 不动，仅浅底压深
    暖金 #ecd5c2 / rgba(196,138,90,α) → 暖墨 0.9 / 深金 #7a5916 */
 [data-bg="light"] .sanp-title { color: rgba(62, 52, 40, 0.9); }
-[data-bg="light"] .sanp-sub { color: #7a5916; }
-[data-bg="light"] .sanp-card-t { color: #7a5916; }
+[data-bg="light"] .sanp-sub { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
+[data-bg="light"] .sanp-card-t { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .sanp-ov-cell span,
 [data-bg="light"] .sanp-rit-cell span,
 [data-bg="light"] .sanp-meter-top span { color: rgba(62, 52, 40, 0.9); }

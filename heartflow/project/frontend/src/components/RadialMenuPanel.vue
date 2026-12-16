@@ -199,7 +199,7 @@ function onAdd() {
   z-index: calc(var(--hf-z-raised) + 1);
 }
 
-.rdm-fab-glyph { font-size: var(--hf-icon-lg); color: var(--w2-rdm-fab-glyph-fg, rgba(232, 224, 216, 0.9)); font-weight: var(--hf-fw-semibold); transition: transform calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base); }
+.rdm-fab-glyph { font-size: var(--hf-icon-lg); color: var(--w2-rdm-fab-glyph-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.9)); font-weight: var(--hf-fw-semibold); transition: transform calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base); }
 [data-bg="light"] .rdm-fab-glyph { --w2-rdm-fab-glyph-fg: #2a1d10; }
 .rdm-fab.is-open .rdm-fab-glyph { transform: rotate(90deg); }
 .rdm-fab:active { transform: translate(-50%, -50%) scale(0.94); }
@@ -263,7 +263,7 @@ function onAdd() {
   line-height: 1;
   border: none;
   border-radius: 50%;
-  background: rgba(196, 106, 90, 0.28);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.28);
   color: #f0c6bb;
   font-size: var(--hf-f-sm);
   cursor: pointer;

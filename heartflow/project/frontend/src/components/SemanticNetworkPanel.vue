@@ -215,7 +215,7 @@ function save() {
 .snp-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--hf-overlay-white-7); background: var(--hf-overlay-white-2); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-sm); font-family: inherit; outline: none; transition: border-color var(--hf-motion-md); }
 .snp-input:focus { border-color: rgba(var(--accent-rgb), 0.85); }
 .snp-input::placeholder { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35); }
-.snp-go { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.snp-go { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .snp-go:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }
 .snp-go:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -249,7 +249,7 @@ function save() {
 .snp-sugg-rel { font-size: var(--hf-f-xs); flex-shrink: 0; }
 .snp-sugg-reason { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); }
 
-.snp-save { width: 100%; padding: var(--hf-s-sm); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.snp-save { width: 100%; padding: var(--hf-s-sm); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .snp-save:hover { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }
 
 @media (max-width: 639px) {

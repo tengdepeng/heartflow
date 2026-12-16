@@ -745,7 +745,7 @@ function handleSaveEdit() {
   .sm-pack-btn { width: 100%; }
 }
 /* W2 E�sm-overview-label �0.6=4.36 4� � 0.75 */
-[data-bg="light"] .sm-overview-label { color: rgba(31, 27, 22, 0.75); }
+[data-bg="light"] .sm-overview-label { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.75); }
 
 /* === 弹性条款：编辑内置风格包开关 + 模态框 === */
 .sm-edit-toggle {

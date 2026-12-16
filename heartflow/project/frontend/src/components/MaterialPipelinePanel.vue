@@ -370,7 +370,7 @@ function addTerm(id: string) {
 .hd h3 {
   margin: 0;
   font-size: 0.95rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .hd .sub {
@@ -423,7 +423,7 @@ function addTerm(id: string) {
 
 .meta .name {
   overflow: hidden;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -465,7 +465,7 @@ function addTerm(id: string) {
 .op {
   padding: 0.18rem 0.55rem;
   font-size: 0.72rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
   background: var(--bg-card, var(--hf-overlay-white-3));
   border: 1px solid var(--border-color, var(--hf-overlay-white-8));
@@ -473,12 +473,12 @@ function addTerm(id: string) {
 }
 
 .op:hover:not(:disabled) {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
 }
 
 .op.primary {
   color: var(--text-primary);
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: var(--accent-soft, rgba(var(--accent-rgb), 0.16));
 }
 
@@ -526,11 +526,11 @@ function addTerm(id: string) {
 
 .pl-detail .block li {
   font-size: 0.74rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .pl-detail li b {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   margin-right: 0.4rem;
 }
 
@@ -570,7 +570,7 @@ function addTerm(id: string) {
 .g-def {
   padding: 0.16rem 0.4rem;
   font-size: 0.74rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--bg-card, var(--hf-overlay-white-3));
   border: 1px solid var(--border-color, var(--hf-overlay-white-8));
   border-radius: var(--hf-r-xs);
@@ -578,7 +578,7 @@ function addTerm(id: string) {
 
 .g-term {
   flex: 0 0 34%;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-weight: var(--hf-fw-semibold);
 }
 
@@ -589,7 +589,7 @@ function addTerm(id: string) {
 
 .g-term:focus,
 .g-def:focus {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   outline: none;
 }
 
@@ -637,7 +637,7 @@ function addTerm(id: string) {
 .quiz-term {
   margin: 0;
   font-size: 1.05rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .opts {
@@ -654,7 +654,7 @@ function addTerm(id: string) {
   text-align: left;
   padding: 0.4rem 0.55rem;
   font-size: 0.78rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
   background: var(--bg-card, var(--hf-overlay-white-3));
   border: 1px solid var(--border-color, var(--hf-overlay-white-8));
@@ -662,7 +662,7 @@ function addTerm(id: string) {
 }
 
 .opt:hover:not(:disabled) {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
 }
 
 .opt:disabled {

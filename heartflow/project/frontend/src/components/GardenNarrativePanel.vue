@@ -363,17 +363,17 @@ watch(() => records.value.length, () => regenerate())
 .gnp-title {
   font-size: var(--hf-f-md);
   font-weight: 650;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .gnp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
 }
 .gnp-refresh,
 .gnp-mini {
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.45);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
@@ -385,7 +385,7 @@ watch(() => records.value.length, () => regenerate())
 }
 
 .gnp-empty-hero {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
   font-size: var(--hf-f-sm);
   text-align: center;
   padding: var(--hf-s-2xl) var(--hf-s-md);
@@ -426,12 +426,12 @@ watch(() => records.value.length, () => regenerate())
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   margin: 0 0 var(--hf-s-sm);
 }
 .gnp-block-title em {
   font-style: normal;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
 }
@@ -440,7 +440,7 @@ watch(() => records.value.length, () => regenerate())
 }
 
 .gnp-empty {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
   font-size: var(--hf-f-xs);
   margin: 0;
   padding: var(--hf-s-sm) 0;
@@ -468,7 +468,7 @@ watch(() => records.value.length, () => regenerate())
 }
 .gnp-story--milestone {
   border-left-color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .gnp-badge {
   flex: 0 0 auto;
@@ -492,17 +492,17 @@ watch(() => records.value.length, () => regenerate())
 }
 .gnp-story-line strong {
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .gnp-story-body p {
   margin: var(--hf-s-xxs) 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
   line-height: 1.55;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .gnp-story-body time {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
 }
 .gnp-milestone {
   color: var(--warning);
@@ -523,32 +523,32 @@ watch(() => records.value.length, () => regenerate())
 }
 .gnp-diary-head strong {
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .gnp-mood {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-badge);
 }
-.gnp-mood--sunny { background: rgba(240, 192, 64, 0.2); color: var(--warning); }
+.gnp-mood--sunny { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2); color: var(--warning); }
 .gnp-mood--cloudy { background: rgba(140, 150, 165, 0.2); color: #aab4c2; }
 .gnp-mood--rainy { background: rgba(144, 128, 184, 0.2); color: #a89ac8; }
 .gnp-mood--stormy { background: rgba(232, 112, 48, 0.2); color: #e8a070; }
 .gnp-mood--peaceful { background: rgba(128, 184, 208, 0.2); color: #80b8d0; }
 .gnp-private {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
 }
 .gnp-diary-item p {
   margin: var(--hf-s-xs) 0 var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
   line-height: 1.55;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .gnp-diary-item em {
   font-style: normal;
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
 }
 
 .gnp-albums {
@@ -570,12 +570,12 @@ watch(() => records.value.length, () => regenerate())
   margin: var(--hf-s-xs) 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
   line-height: 1.55;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .gnp-album em {
   font-style: normal;
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
 }
 
 .gnp-share-actions {
@@ -597,17 +597,17 @@ watch(() => records.value.length, () => regenerate())
   font-family: monospace;
   letter-spacing: 1px;
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .gnp-share span {
   margin-left: auto;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
   font-size: var(--hf-f-xs);
 }
 .gnp-share button {
   border: none;
   background: transparent;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -628,14 +628,14 @@ watch(() => records.value.length, () => regenerate())
   border: 1px solid rgba(var(--border-rgb, 255 255 255), 0.1);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .gnp-msg-form button {
   flex: 0 0 auto;
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.45);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -658,13 +658,13 @@ watch(() => records.value.length, () => regenerate())
 }
 .gnp-message-head strong {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .gnp-message p {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 /* 子模式 Tab */
@@ -675,7 +675,7 @@ watch(() => records.value.length, () => regenerate())
 .gnp-tab {
   border: 1px solid rgba(var(--border-rgb, 255 255 255), 0.12);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -685,7 +685,7 @@ watch(() => records.value.length, () => regenerate())
 .gnp-tab.active {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.1);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
 }
 
 /* 手帐画布 */
@@ -760,7 +760,7 @@ watch(() => records.value.length, () => regenerate())
   border-radius: 50%;
   border: none;
   background: rgba(var(--danger-rgb, 196 106 90), 0.85);
-  color: #fff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   opacity: 0;
@@ -777,13 +777,13 @@ watch(() => records.value.length, () => regenerate())
   justify-content: center;
   text-align: center;
   padding: var(--hf-s-2xl);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
   font-size: var(--hf-f-sm);
   pointer-events: none;
 }
 .gnp-hb-hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
 }
 </style>

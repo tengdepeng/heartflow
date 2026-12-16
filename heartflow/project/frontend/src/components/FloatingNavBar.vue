@@ -5,7 +5,7 @@
     <div
       ref="dragEl"
       class="floating-nav__drag"
-      :class="{ 'is-floating': navFloating, 'bar-idle': barIdle }"
+      :class="{ 'is-floating': navFloating, 'bar-idle': barIdle, 'edge-split': edgesMode && !navFloating }"
       :style="dragStyle"
     >
     <!-- ============ 左浮岛 · 功能类（左下角） ============ -->
@@ -224,6 +224,9 @@ const { canvasAlpha, setCanvasAlpha, edgeBarAlpha, barBreathEnabled, barBreathSp
 // ---- 悬浮液态栏 · docked/floating 自由定位（拖拽手柄） ----
 // navFloatPos 为 null = 贴底 docked；{x,y} = 自由悬浮中心（px）。状态持久化。
 const navFloating = computed(() => navFloatPos.value !== null)
+// docked 态的两种排布：默认两岛整体居中；单击手柄切到「贴左右两边」（滕 2026-12-16 反馈）。
+// 与 floating 互斥（CSS 仅在 !is-floating 时消费），无需持久化——重载回默认居中契约。
+const edgesMode = ref(false)
 
 const dragStyle = computed<Record<string, string>>(() => {
   if (!navFloating.value || !navFloatPos.value) return {} as Record<string, string>
@@ -263,8 +266,14 @@ function onDragEnd() {
   window.removeEventListener('pointermove', onDragMove)
   window.removeEventListener('pointerup', onDragEnd)
   if (!dragMoved) {
-    // 单击手柄：切换 docked / floating
-    setNavFloatPos(navFloating.value ? null : { x: Math.round(dragOriginX), y: Math.round(dragOriginY) })
+    // 单击手柄：在「docked 居中」与「docked 贴两边」之间切换（滕 2026-12-16 图1 反馈：
+    // 点左侧第一个按钮期望两岛从中间分开到左右两边）。拖拽仍照旧进入自由 floating 定位。
+    // floating 态单击则先回 docked（保留原「单击退出自由摆放」语义）。
+    if (navFloating.value) {
+      setNavFloatPos(null)
+    } else {
+      edgesMode.value = !edgesMode.value
+    }
     return
   }
   const vh = window.innerHeight
@@ -839,6 +848,25 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
     left: auto;
     right: auto;
     max-width: none;
+  }
+  /* edge-split（单击手柄切换）：撤销上面的「整体居中」，让两岛各自回到基础
+     position:fixed + --left{left} / --right{right}，左岛贴左下、右岛贴右下。
+     再点手柄回到居中。floating 态不加本类，自由拖拽定位不受影响。 */
+  .floating-nav__drag.edge-split {
+    position: static;
+    display: contents;
+    left: auto;
+    bottom: auto;
+    transform: none;
+  }
+  .floating-nav__drag.edge-split .bar-cluster {
+    position: fixed;
+  }
+  .floating-nav__drag.edge-split .bar-cluster--left {
+    left: calc(clamp(14px, 2.4vw, 22px) + env(safe-area-inset-left, 0px));
+  }
+  .floating-nav__drag.edge-split .bar-cluster--right {
+    right: calc(clamp(14px, 2.4vw, 22px) + env(safe-area-inset-right, 0px));
   }
 }
 

@@ -282,7 +282,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   box-shadow:
     0 24px 70px var(--hf-overlay-black-12),
     inset 0 1px 0 var(--hf-overlay-white-6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 /* 入场动画：scale + 位移 + 淡入，ease-out-expo 收束 */
@@ -359,7 +359,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .rap-close:hover {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.4);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
 }
@@ -444,7 +444,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 0.4px;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .rap-field__hint {
   font-size: var(--hf-f-xs);
@@ -478,7 +478,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     box-shadow calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-base);
 }
 .rap-seg__btn:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .rap-seg__btn.is-active {
   color: var(--hf-white);
@@ -505,7 +505,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   background: none;
   padding: var(--hf-s-xxs) 0;
   cursor: pointer;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .rap-switch__text {
@@ -562,7 +562,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.14);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .rap-sample__rand {
   flex-shrink: 0;
@@ -570,7 +570,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.3);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
@@ -584,7 +584,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border-radius: var(--hf-r-sm);
   background: rgba(var(--hf-black-rgb), 0.28);
   border: 1px solid var(--hf-overlay-white-6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -612,7 +612,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .rap-foot__reset:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   border-color: rgba(var(--hf-white-rgb), 0.2);
 }
 .rap-foot__note {

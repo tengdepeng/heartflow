@@ -230,7 +230,7 @@ function shortTime(iso: string): string {
 .lcp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .lcp-sub {
   font-size: var(--hf-f-xs);
@@ -255,7 +255,7 @@ function shortTime(iso: string): string {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .lcp-input--name { flex: 2; min-width: 140px;
@@ -292,7 +292,7 @@ function shortTime(iso: string): string {
   transition: all var(--hf-motion-md);
 }
 .lcp-btn:hover {
-  border-color: rgba(240, 192, 64, 0.4);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
   color: var(--warning);
 }
 .lcp-btn:disabled {
@@ -302,15 +302,15 @@ function shortTime(iso: string): string {
 .lcp-btn--primary {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .lcp-btn--danger {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .lcp-btn--launch {
-  border-color: rgba(138, 154, 122, 0.5);
-  color: #8a9a7a;
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .lcp-btn--sm {
   display: inline-flex;
@@ -327,11 +327,11 @@ function shortTime(iso: string): string {
 }
 .lcp-msg {
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   padding: 0 var(--hf-s-xxs);
 }
 .lcp-msg.err {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .lcp-groups {
   display: flex;
@@ -384,7 +384,7 @@ function shortTime(iso: string): string {
   display: block;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .lcp-item-meta {
   display: block;

@@ -115,7 +115,7 @@ function formatTime(iso: string) {
 .os-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .os-panel-sub {
   font-size: var(--hf-f-xs);
@@ -163,7 +163,7 @@ function formatTime(iso: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-sm);
 }
 .os-btn {
@@ -172,7 +172,7 @@ function formatTime(iso: string) {
   border: 1px solid transparent;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   background: rgba(139, 155, 122, 0.2);
 }
 .os-btn:disabled {
@@ -180,10 +180,10 @@ function formatTime(iso: string) {
   cursor: not-allowed;
 }
 .os-btn-primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .os-btn-danger {
-  background: rgba(196, 106, 90, 0.3);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 .os-btn-sm {
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -209,7 +209,7 @@ function formatTime(iso: string) {
 .os-snap-label {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .os-snap-count {
   font-size: var(--hf-f-xs);

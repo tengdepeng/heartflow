@@ -317,7 +317,7 @@ function onReset() {
   cursor: pointer;
 }
 
-.vmq-del:hover { color: #c46a5a; }
+.vmq-del:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 .vmq-reset {
   display: block;

@@ -886,7 +886,7 @@ function doAbsorbAllHandwritten() {
 <style scoped>
 /* =============================================================
    Material Workshop — 材质工坊
-   Theme Color: #b8a080 | Warm amber wood
+   Theme Color: rgb(var(--hf-ink-warm-184-160-128-rgb)) | Warm amber wood
    -------------------------------------------------------------
    蓝图概念映射（D4 · 五维视觉材质工坊）
    本视图 = 蓝图中「五维视觉材质工坊」的【视觉材质】半：
@@ -1085,7 +1085,7 @@ function doAbsorbAllHandwritten() {
 }
 
 .breadcrumb-link:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: rgba(184, 160, 128, 0.08);
 }
 
@@ -1224,7 +1224,7 @@ function doAbsorbAllHandwritten() {
 .pack-card-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: 0.5px;
 }
@@ -1292,7 +1292,7 @@ function doAbsorbAllHandwritten() {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: var(--card-bg);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -1399,7 +1399,7 @@ function doAbsorbAllHandwritten() {
 
 .preview-label {
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -1430,7 +1430,7 @@ function doAbsorbAllHandwritten() {
 .mw-btn:hover:not(:disabled) {
   background: var(--mw-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
   border-color: var(--mw-border-hover, rgba(184, 160, 128, 0.2));
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .mw-btn:disabled {
@@ -1529,7 +1529,7 @@ function doAbsorbAllHandwritten() {
 .metaphor-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: 1px;
 }
@@ -1681,7 +1681,7 @@ function doAbsorbAllHandwritten() {
 .room-override-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.5px;
 }
 
@@ -2006,7 +2006,7 @@ function doAbsorbAllHandwritten() {
   font-weight: 500;
   border-radius: 10px;
   background: var(--mw-accent, #b8a080);
-  color: #fff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   line-height: 1.5;
 }
 

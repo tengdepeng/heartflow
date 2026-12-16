@@ -522,8 +522,8 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-layout-icon { font-size: 1.05em; line-height: 1; }
 .kg-layout:hover { background: var(--hf-overlay-white-6); }
 .kg-layout.active {
-  color: var(--accent-text, var(--accent, #d4a574));
-  border-color: var(--accent, #d4a574);
+  color: var(--accent-text, var(--accent));
+  border-color: var(--accent);
   background: var(--hf-overlay-accent-10, var(--hf-overlay-white-8));
   font-weight: var(--hf-fw-semibold, 600);
 }
@@ -552,7 +552,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-cat-n { opacity: 0.55; font-variant-numeric: tabular-nums; }
 .kg-cat.active { color: var(--text, #e8e3da); border-color: var(--kg-cat); background: var(--hf-overlay-white-8); }
 .kg-clear {
-  border: 0; background: transparent; color: var(--accent-text, var(--accent, #d4a574));
+  border: 0; background: transparent; color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs); cursor: pointer; text-decoration: underline;
 }
 .kg-filter-spacer { flex: 1 1 auto; }
@@ -590,7 +590,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
   pointer-events: none; user-select: none;
   transition: opacity var(--hf-motion-sm, 180ms) var(--hf-ease-base);
 }
-.kg-edge-label.is-focused { opacity: 0.95; fill: var(--accent-text, var(--accent, #d4a574)); font-weight: 600; }
+.kg-edge-label.is-focused { opacity: 0.95; fill: var(--accent-text, var(--accent)); font-weight: 600; }
 
 /* ---- 图例 ---- */
 .kg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-muted, #aaa); }
@@ -599,7 +599,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-legend-line { width: 14px; height: 2px; border-radius: 2px; }
 .kg-legend-sep { width: 1px; height: 12px; background: var(--hf-overlay-white-10, rgba(255,255,255,0.1)); }
 .kg-legend-hint { opacity: 0.62; }
-.kg-view-reset { margin-left: auto; border: 0; background: transparent; color: var(--accent-text, var(--accent, #d4a574)); font-size: var(--hf-f-xs); cursor: pointer; }
+.kg-view-reset { margin-left: auto; border: 0; background: transparent; color: var(--accent-text, var(--accent)); font-size: var(--hf-f-xs); cursor: pointer; }
 
 /* ---- 详情卡 ---- */
 .kg-detail {
@@ -635,7 +635,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 }
 .kg-link-form select { flex: 1 1 120px; }
 .kg-link-form input { flex: 1 1 160px; }
-.kg-rel-msg { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--accent-text, var(--accent, #d4a574)); }
+.kg-rel-msg { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--accent-text, var(--accent)); }
 .kg-rel-list { display: grid; gap: 5px; margin-top: var(--hf-s-sm); }
 .kg-rel-row { display: flex; align-items: center; gap: var(--hf-s-xs); min-width: 0; }
 .kg-rel-chip {
@@ -652,4 +652,30 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
 .kg-rel-del:hover { background: rgba(255, 90, 90, 0.14); color: #ff8a8a; }
 .kg-rel-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: var(--text-muted, #aaa); opacity: 0.68; }
 
+/* ---- 视觉增强层（12-12）：深底专属 · 只加装饰，不碰文字色令牌。
+       偏平根因：画布仅一层 α0.03 径向渐变、详情卡 α0.02 底，几乎纯黑。
+       门控 html:not([data-bg="light"])（scoped 下带 .kg-view[data-v] 仍命中）⇒ 浅底零改动。
+       纯静态渐变/阴影，无新 keyframes、不动画 backdrop-filter、不刷实底。 ---- */
+html:not([data-bg="light"]) .kg-canvas {
+  background:
+    radial-gradient(ellipse 60% 48% at 50% 38%, rgba(var(--accent-rgb), 0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 40% at 14% 84%, rgba(90, 184, 160, 0.045) 0%, transparent 72%),
+    linear-gradient(0deg, rgba(var(--accent-rgb), 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.18);
+}
+html:not([data-bg="light"]) .kg-node-core { filter: drop-shadow(0 0 5px rgba(var(--accent-rgb), 0.28)); }
+html:not([data-bg="light"]) .kg-node.active .kg-node-core { filter: drop-shadow(0 0 9px rgba(var(--accent-rgb), 0.6)); }
+html:not([data-bg="light"]) .kg-detail {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.07), var(--hf-overlay-white-2) 55%);
+  border-color: rgba(var(--accent-rgb), 0.16);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(var(--accent-rgb), 0.07);
+}
+html:not([data-bg="light"]) .kg-layout.active {
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.18);
+}
+html:not([data-bg="light"]) .kg-cat.active {
+  box-shadow: inset 0 0 10px rgba(var(--accent-rgb), 0.12);
+}
 </style>

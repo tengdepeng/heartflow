@@ -244,11 +244,11 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
   height: fit-content;
 }
 .cap-rec-pri.pri-high {
-  background: rgba(196, 106, 90, 0.15);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.15);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .cap-rec-pri.pri-medium {
-  background: rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   color: var(--warning);
 }
 .cap-rec-pri.pri-low {

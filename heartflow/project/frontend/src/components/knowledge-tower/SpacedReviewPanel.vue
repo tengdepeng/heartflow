@@ -256,20 +256,20 @@ onMounted(() => {
 .srp-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(240, 192, 64, 0.25);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25);
   background: transparent;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .srp-btn--primary {
-  background: rgba(240, 192, 64, 0.12);
-  border-color: rgba(240, 192, 64, 0.35);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.35);
 }
 .srp-btn--primary:hover {
-  background: rgba(240, 192, 64, 0.2);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2);
 }
 .srp-btn--ghost {
   border-color: rgba(var(--hf-white-rgb), 0.15);
@@ -280,8 +280,8 @@ onMounted(() => {
   margin-bottom: var(--hf-s-sm);
 }
 .srp-btn--ghost:hover {
-  border-color: rgba(240, 192, 64, 0.4);
-  color: var(--accent-text, #d4a574);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
+  color: var(--accent-text, var(--accent));
 }
 .srp-empty {
   display: flex;
@@ -312,13 +312,13 @@ onMounted(() => {
   transition: width var(--hf-motion-xl);
 }
 .srp-mastery--low {
-  background: #c46a5a;
+  background: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .srp-mastery--mid {
   background: var(--warning);
 }
 .srp-mastery--high {
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .srp-mastery-legend {
   display: flex;
@@ -339,13 +339,13 @@ onMounted(() => {
   display: inline-block;
 }
 .srp-dot--low {
-  background: #c46a5a;
+  background: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .srp-dot--mid {
   background: var(--warning);
 }
 .srp-dot--high {
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .srp-review {
   display: flex;
@@ -358,7 +358,7 @@ onMounted(() => {
   width: 100%;
   min-height: 96px;
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(240, 192, 64, 0.18);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18);
   background: var(--hf-overlay-black-8);
   cursor: pointer;
   position: relative;
@@ -421,18 +421,18 @@ onMounted(() => {
   cursor: pointer;
 }
 .srp-quality--forgot {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.3);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 .srp-quality--forgot:hover {
-  background: rgba(196, 106, 90, 0.12);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
 }
 .srp-quality--good {
-  color: #8a9a7a;
-  border-color: rgba(138, 154, 122, 0.3);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
 }
 .srp-quality--good:hover {
-  background: rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 .srp-hint {
   margin: 0;
@@ -447,7 +447,7 @@ onMounted(() => {
 .srp-done {
   margin: 0;
   font-size: var(--hf-f-sm);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   padding: var(--hf-s-sm) 0;
 }
 .srp-nodue {

@@ -117,7 +117,7 @@ onMounted(scoreToday)
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -207,7 +207,7 @@ onMounted(scoreToday)
 .ob-btn-danger {
   align-self: flex-start;
   color: #e88a76;
-  border-color: rgba(196, 106, 90, 0.3);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 .ob-factors {
   display: flex;
@@ -261,7 +261,7 @@ onMounted(scoreToday)
   accent-color: var(--accent-blue);
 }
 .ob-toggle-row input[type='checkbox'] {
-  accent-color: #8a9a7a;
+  accent-color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .ob-trend {
   display: flex;

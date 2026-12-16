@@ -445,7 +445,7 @@ function formatDate(iso: string | null): string {
   font-size: var(--hf-f-base);
 }
 .cap-btn-cancel { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); }
-.cap-btn-save { background: var(--accent-purple); color: #fff; }
+.cap-btn-save { background: var(--accent-purple); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 .cap-btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .capsule-section { max-width: 640px; margin: 0 auto var(--hf-s-2xl); }
@@ -497,7 +497,7 @@ function formatDate(iso: string | null): string {
   border: none;
   border-radius: var(--hf-r-sm);
   background: var(--accent-purple);
-  color: #fff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   cursor: pointer;
   font-size: var(--hf-f-base);
 }

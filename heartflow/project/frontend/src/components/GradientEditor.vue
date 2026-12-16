@@ -156,13 +156,13 @@ function addStop() {
 }
 
 .ge-value {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
 .ge-range {
   width: 100%;
-  accent-color: var(--accent, #d4a574);
+  accent-color: var(--accent);
 }
 
 .ge-stops {
@@ -208,8 +208,8 @@ function addStop() {
 }
 
 .ge-stop__remove:hover:not(:disabled) {
-  border-color: var(--accent, #d4a574);
-  color: var(--accent-text, #d4a574);
+  border-color: var(--accent);
+  color: var(--accent-text, var(--accent));
 }
 
 .ge-stop__remove:disabled {
@@ -230,8 +230,8 @@ function addStop() {
 }
 
 .ge-add:hover:not(:disabled) {
-  border-color: var(--accent, #d4a574);
-  color: var(--accent-text, #d4a574);
+  border-color: var(--accent);
+  color: var(--accent-text, var(--accent));
 }
 
 .ge-add:disabled {

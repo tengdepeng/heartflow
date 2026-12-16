@@ -190,12 +190,12 @@ function removeRecord(id: string) {
 
 <style scoped>
 .dsp-panel {
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.10), rgba(138, 154, 122, 0.03));
-  border: 1px solid rgba(138, 154, 122, 0.28);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.10), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.03));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.28);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-top: var(--hf-s-lg);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .dsp-head {
@@ -226,14 +226,14 @@ function removeRecord(id: string) {
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.22);
-  color: var(--w2-dsp-badge-fg, #8a9a7a);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
+  color: var(--w2-dsp-badge-fg, rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 
 .dsp-block {
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px dashed rgba(138, 154, 122, 0.2);
+  border-top: 1px dashed rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 .dsp-block-title {
@@ -256,7 +256,7 @@ function removeRecord(id: string) {
 .dsp-input {
   flex: 1;
   background: var(--hf-overlay-black-8);
-  border: 1px solid rgba(138, 154, 122, 0.3);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   border-radius: var(--hf-r-sm);
   color: inherit;
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -264,8 +264,8 @@ function removeRecord(id: string) {
 }
 
 .dsp-btn {
-  background: rgba(138, 154, 122, 0.18);
-  border: 1px solid rgba(138, 154, 122, 0.4);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4);
   color: inherit;
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-lg);
@@ -275,7 +275,7 @@ function removeRecord(id: string) {
 }
 
 .dsp-btn--primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 
 .dsp-btn:disabled {
@@ -296,8 +296,8 @@ function removeRecord(id: string) {
 }
 
 .dsp-advisor-chip {
-  background: rgba(138, 154, 122, 0.12);
-  border: 1px solid rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
   color: inherit;
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -306,14 +306,14 @@ function removeRecord(id: string) {
 }
 
 .dsp-advisor-chip--on {
-  background: rgba(138, 154, 122, 0.35);
-  border-color: rgba(138, 154, 122, 0.6);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
 }
 
 .dsp-issued {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .dsp-list {
@@ -324,7 +324,7 @@ function removeRecord(id: string) {
 
 .dsp-card {
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
 }
@@ -346,29 +346,29 @@ function removeRecord(id: string) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.18);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .dsp-chip--strategy {
-  background: rgba(240, 192, 64, 0.18);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18);
   color: #d8b04a;
 }
 
 .dsp-chip--done {
-  background: rgba(138, 154, 122, 0.25);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .dsp-chip--running,
 .dsp-chip--collecting {
-  background: rgba(240, 192, 64, 0.2);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2);
   color: #d8b04a;
 }
 
 .dsp-chip--halted {
-  background: rgba(196, 106, 90, 0.2);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .dsp-link {
@@ -378,7 +378,7 @@ function removeRecord(id: string) {
   
   background: none;
   border: none;
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
@@ -415,18 +415,18 @@ function removeRecord(id: string) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(138, 154, 122, 0.15);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .dsp-step-status--working {
-  background: rgba(240, 192, 64, 0.18);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18);
   color: #d8b04a;
 }
 
 .dsp-step-status--done {
-  background: rgba(138, 154, 122, 0.25);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .dsp-step-result {
@@ -437,7 +437,7 @@ function removeRecord(id: string) {
 .dsp-step-input {
   flex: 1;
   background: var(--hf-overlay-black-8);
-  border: 1px solid rgba(138, 154, 122, 0.3);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   border-radius: var(--hf-r-xs);
   color: inherit;
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -460,6 +460,6 @@ function removeRecord(id: string) {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .dsp-badge { --w2-dsp-badge-fg: #5a6647; }
-[data-bg="light"] .dsp-hint { color: rgba(31, 27, 22, 0.9); opacity: 0.85; }
-[data-bg="light"] .dsp-empty { color: rgba(31, 27, 22, 0.9); opacity: 0.85; }
+[data-bg="light"] .dsp-hint { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); opacity: 0.85; }
+[data-bg="light"] .dsp-empty { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); opacity: 0.85; }
 </style>

@@ -138,7 +138,7 @@ function onPrune() {
 .gd-head h3 {
   margin: 0;
   font-size: 0.95rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .gd-sub {
@@ -190,7 +190,7 @@ function onPrune() {
 .gd-goal {
   flex: 1;
   overflow: hidden;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -222,15 +222,15 @@ function onPrune() {
 }
 
 .gd-btn.primary {
-  color: var(--text-primary, #e8e0d8);
-  border-color: var(--accent, #d4a574);
+  color: var(--text-primary);
+  border-color: var(--accent);
 }
 
 .gd-input {
   flex: 1;
   padding: 0.15rem 0.3rem;
   font-size: 0.78rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--bg-input, var(--hf-overlay-white-3));
   border: 1px solid var(--accent, #d4a574);
   border-radius: var(--hf-r-xs);

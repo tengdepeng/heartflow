@@ -276,8 +276,8 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 }
 
 .dmp-item--active {
-  border-color: rgba(240, 192, 64, 0.45);
-  background: rgba(240, 192, 64, 0.08);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.45);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 
 .dmp-item-icon {
@@ -381,7 +381,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
   border: 1px solid rgba(var(--hf-white-rgb), 0.15);
 }
 

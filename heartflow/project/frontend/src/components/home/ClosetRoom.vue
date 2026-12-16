@@ -454,7 +454,7 @@ function addMemory() {
   display: block;
   font-size: var(--hf-f-base);
   letter-spacing: 4px;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-weight: var(--hf-fw-regular);
 }
 
@@ -484,7 +484,7 @@ function addMemory() {
 }
 
 .summary-item b {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
@@ -674,7 +674,7 @@ function addMemory() {
 .detail-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-regular);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0 0 var(--hf-s-sm);
   line-height: 1.4;
   letter-spacing: 1px;
@@ -763,7 +763,7 @@ function addMemory() {
 
 .add-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.35);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(var(--accent-rgb), 0.06);
   transform: translateY(-1px);
 }
@@ -800,7 +800,7 @@ function addMemory() {
 
 .nav-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(var(--accent-rgb), 0.03);
   transform: translateY(-1px);
 }
@@ -844,7 +844,7 @@ function addMemory() {
 .form-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-regular);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 1px;
   text-align: center;
@@ -899,7 +899,7 @@ function addMemory() {
 }
 
 .form-cancel:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .form-submit {

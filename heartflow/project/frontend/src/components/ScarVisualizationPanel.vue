@@ -228,11 +228,11 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 <style scoped>
 .svp {
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg);
-  background: var(--card-bg); border: 1px solid rgba(196, 106, 90, 0.18);
+  background: var(--card-bg); border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18);
   display: flex; flex-direction: column; gap: var(--hf-s-lg);
 }
 .svp-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.svp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #c46a5a; letter-spacing: 1px; }
+.svp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); letter-spacing: 1px; }
 .svp-sub { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5); }
 .svp-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35); }
 .svp-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
@@ -247,12 +247,12 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 /* 身体分布 */
 .svp-body { display: flex; gap: var(--hf-s-md); align-items: center; flex-wrap: wrap; }
 .svp-body-svg { width: 180px; height: 180px; flex: 0 0 180px; }
-.svp-body-silhouette { fill: rgba(196, 106, 90, 0.05); stroke: rgba(196, 106, 90, 0.25); stroke-width: 0.6; }
+.svp-body-silhouette { fill: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.05); stroke: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25); stroke-width: 0.6; }
 .svp-body-node { cursor: pointer; }
 .svp-body-text { font-size: 3.4px; }
 .svp-body-side { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 150px; }
 .svp-body-row { display: grid; grid-template-columns: 22px 1fr 34px 34px; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); cursor: pointer; }
-.svp-body-row:hover, .svp-body-row--sel { background: rgba(196, 106, 90, 0.08); }
+.svp-body-row:hover, .svp-body-row--sel { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08); }
 .svp-body-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .svp-body-icon { font-size: var(--hf-icon-micro); }
 .svp-body-name { font-size: var(--hf-f-xs); color: rgba(240, 210, 210, 0.8); }
@@ -262,10 +262,10 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 /* 雷达 */
 .svp-radar { display: flex; justify-content: center; }
 .svp-radar-svg { width: 240px; height: 240px; }
-.svp-radar-ring { fill: none; stroke: rgba(196, 106, 90, 0.12); stroke-width: 1; }
-.svp-radar-axis { stroke: rgba(196, 106, 90, 0.15); stroke-width: 0.6; }
-.svp-radar-fill { fill: rgba(196, 106, 90, 0.18); stroke: #c46a5a; stroke-width: 1.2; }
-.svp-radar-dot { fill: #c46a5a; }
+.svp-radar-ring { fill: none; stroke: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12); stroke-width: 1; }
+.svp-radar-axis { stroke: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.15); stroke-width: 0.6; }
+.svp-radar-fill { fill: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18); stroke: rgb(var(--hf-ink-warm-196-106-90-rgb)); stroke-width: 1.2; }
+.svp-radar-dot { fill: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .svp-radar-label { font-size: var(--hf-f-micro); fill: rgba(240, 210, 210, 0.7); }
 
 /* 类型 */
@@ -274,18 +274,18 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-type-head { display: flex; justify-content: space-between; align-items: baseline; }
 .svp-type-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
 .svp-type-meta { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5); }
-.svp-type-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(196, 106, 90, 0.1); overflow: hidden; }
+.svp-type-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1); overflow: hidden; }
 .svp-type-track i { display: block; height: 100%; transition: width var(--hf-motion-2xl); }
 
 /* 时间线 */
 .svp-timeline { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .svp-tl-item { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: var(--hf-s-sm); }
 .svp-tl-date { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.55); }
-.svp-tl-track { height: 7px; border-radius: var(--hf-r-xs); background: rgba(196, 106, 90, 0.1); overflow: hidden; }
+.svp-tl-track { height: 7px; border-radius: var(--hf-r-xs); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1); overflow: hidden; }
 .svp-tl-track i { display: block; height: 100%; }
-.svp-tl-track .heal-fresh { background: #c46a5a; }
-.svp-tl-track .heal-mid { background: #e8b64c; }
-.svp-tl-track .heal-done { background: #8a9a7a; }
+.svp-tl-track .heal-fresh { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+.svp-tl-track .heal-mid { background: rgb(var(--hf-ink-warm-232-182-76-rgb)); }
+.svp-tl-track .heal-done { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .svp-tl-val { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.75); text-align: right; }
 .svp-tl-label { grid-column: 1 / -1; font-size: var(--hf-f-micro); color: rgba(240, 210, 210, 0.5); padding-left: 86px; margin-top: -4px; }
 
@@ -294,9 +294,9 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-curve-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); height: 100%; }
 .svp-curve-bars { flex: 1; display: flex; align-items: flex-end; gap: var(--hf-s-xxs); width: 100%; }
 .svp-curve-bar { width: 30%; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; min-height: 2px; }
-.svp-curve-bar--adv { background: #c46a5a; }
-.svp-curve-bar--ins { background: #e8b64c; }
-.svp-curve-bar--tra { background: #8a9a7a; }
+.svp-curve-bar--adv { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+.svp-curve-bar--ins { background: rgb(var(--hf-ink-warm-232-182-76-rgb)); }
+.svp-curve-bar--tra { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .svp-curve-date { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5); }
 .svp-curve-legend { display: flex; gap: var(--hf-s-md); }
 .svp-curve-leg { display: flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.6); }

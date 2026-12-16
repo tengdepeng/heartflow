@@ -276,7 +276,7 @@ function onReset(): void {
 .sb-tool {
   font-size: var(--hf-f-xs); padding: 4px 10px; cursor: pointer;
   border: 0.5px solid rgba(var(--accent-rgb), 0.35); border-radius: var(--hf-r-xs);
-  background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text, #d4a574);
+  background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text, var(--accent));
 }
 .sb-tool:hover { background: rgba(var(--accent-rgb), 0.2); }
 .sb-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -321,7 +321,7 @@ function onReset(): void {
   border: 1px solid rgba(var(--accent-rgb), 0.32); border-radius: 3px;
   background: var(--lp-paper, rgba(var(--accent-rgb), 0.18));
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); cursor: grab; user-select: none;
-  color: var(--accent-text, #d4a574); transition: box-shadow 0.15s;
+  color: var(--accent-text, var(--accent)); transition: box-shadow 0.15s;
 }
 .sb-sticker:active { cursor: grabbing; }
 .sb-sticker:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

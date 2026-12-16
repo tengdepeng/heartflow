@@ -143,7 +143,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
 }
@@ -204,8 +204,8 @@ function severityLabel(sev: SafetyAlert['severity']) {
   cursor: not-allowed;
 }
 .si-btn-primary {
-  background: rgba(138, 154, 122, 0.18);
-  border-color: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
   color: #b8c4a0;
 }
 .si-btn-sm {
@@ -276,7 +276,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   color: var(--text-low);
 }
 .si-item.on .si-state {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .si-count {
   font-size: var(--hf-f-micro);
@@ -314,8 +314,8 @@ function severityLabel(sev: SafetyAlert['severity']) {
   background: rgba(255, 255, 255, 0.08);
 }
 .si-lv-critical .si-alert-sev { background: rgba(224, 122, 106, 0.22); color: #e07a6a; }
-.si-lv-high .si-alert-sev { background: rgba(240, 192, 64, 0.18); color: var(--warning); }
-.si-lv-medium .si-alert-sev { background: rgba(138, 154, 122, 0.18); color: #b8c4a0; }
+.si-lv-high .si-alert-sev { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18); color: var(--warning); }
+.si-lv-medium .si-alert-sev { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); color: #b8c4a0; }
 .si-lv-low .si-alert-sev { background: rgba(255, 255, 255, 0.08); color: var(--text-low); }
 .si-alert-desc {
   margin: 0;

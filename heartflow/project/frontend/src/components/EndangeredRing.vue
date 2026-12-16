@@ -145,8 +145,8 @@ const dots = computed<Dot[]>(() => {
 <style scoped>
 .er-wrap { margin: var(--hf-s-lg) 0; padding: var(--hf-s-lg); border-radius: var(--hf-r-lg); border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.14); background: rgba(var(--bg-primary-rgb, 20, 16, 12), 0.22); }
 .er-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; }
-.er-title { margin: 0; font-size: var(--hf-f-md); color: var(--sr-accent, var(--accent-text, #d4a574)); letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
-.er-toggle { padding: 3px 10px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.3); background: rgba(var(--accent-rgb, 184, 160, 128), 0.08); color: var(--accent-text, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
+.er-title { margin: 0; font-size: var(--hf-f-md); color: var(--sr-accent, var(--accent-text, var(--accent))); letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.er-toggle { padding: 3px 10px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.3); background: rgba(var(--accent-rgb, 184, 160, 128), 0.08); color: var(--accent-text, var(--accent)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .er-toggle:hover { border-color: rgba(var(--accent-rgb, 184, 160, 128), 0.85); }
 .er-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .er-note, .er-empty, .er-off { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 221, 208, 0.75)); line-height: 1.7; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
@@ -155,14 +155,14 @@ const dots = computed<Dot[]>(() => {
 .er-track { fill: none; stroke: rgba(var(--accent-rgb, 184, 160, 128), 0.22); stroke-width: 1; stroke-dasharray: 2 5; }
 .er-tick { stroke: rgba(var(--accent-rgb, 184, 160, 128), 0.3); stroke-width: 1; }
 .er-month-label { fill: var(--text-secondary, rgba(232, 221, 208, 0.7)); font-size: 11px; paint-order: stroke; stroke: rgba(0, 0, 0, 0.65); stroke-width: 2.5px; stroke-linejoin: round; }
-.er-dot-glow { fill: rgba(212, 165, 116, 0.28); }
-.er-dot-core { fill: rgba(212, 165, 116, 0.85); }
+.er-dot-glow { fill: rgba(var(--hf-accent-rgb, 212,165,116), 0.28); }
+.er-dot-core { fill: rgba(var(--hf-accent-rgb, 212,165,116), 0.85); }
 .er-dot--faded .er-dot-core { fill: rgba(150, 120, 92, 0.9); }
 .er-dot { cursor: help; }
 .er-center-num { fill: var(--text-bright, rgba(232, 232, 237, 0.9)); font-size: 30px; font-weight: 600; paint-order: stroke; stroke: rgba(0, 0, 0, 0.6); stroke-width: 3px; stroke-linejoin: round; }
 .er-center-label { fill: var(--text-secondary, rgba(232, 221, 208, 0.7)); font-size: 11px; paint-order: stroke; stroke: rgba(0, 0, 0, 0.6); stroke-width: 2.5px; stroke-linejoin: round; }
 .er-undated { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-xs); justify-content: center; width: 100%; }
 .er-undated-title { font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 221, 208, 0.7)); }
-.er-undated-chip { padding: 2px 8px; border-radius: var(--hf-r-pill); border: 1px dashed rgba(212, 165, 116, 0.4); font-size: var(--hf-f-micro); color: rgba(212, 165, 116, 0.85); cursor: help; }
+.er-undated-chip { padding: 2px 8px; border-radius: var(--hf-r-pill); border: 1px dashed rgba(var(--hf-accent-rgb, 212,165,116), 0.4); font-size: var(--hf-f-micro); color: rgba(var(--hf-accent-rgb, 212,165,116), 0.85); cursor: help; }
 @media (prefers-reduced-motion: reduce) { .er-dot { transition: none; } }
 </style>

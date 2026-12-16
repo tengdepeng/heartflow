@@ -232,10 +232,15 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
     scrollbar-width: none;
   }
   .rh-actions::-webkit-scrollbar { display: none; }
+  /* 邻接导航换行替代横滑：8 个按钮（7 图标 + 房间自定义 actions）
+     在 design-tokens 强制 min-width:44px 下共 414px > 390px 视口，
+     横滑会把末位按钮裁到屏外且无提示，实测「成长庭院」不可点。
+     改为占满父宽并 wrap，超出项落到第二行，全部默认可达。 */
   .rh-actions .adj-nav {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    width: max-content;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
   }
 }
 

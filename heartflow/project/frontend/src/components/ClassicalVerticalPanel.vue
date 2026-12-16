@@ -186,7 +186,7 @@ function removeAnnotation(id: string) {
 .cv-panel-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .cv-panel-sub {
   font-size: var(--hf-f-xs);
@@ -222,11 +222,11 @@ function removeAnnotation(id: string) {
   flex: 1;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .cv-book-meta {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .cv-book-del {
   display: inline-flex;
@@ -238,7 +238,7 @@ function removeAnnotation(id: string) {
   border-radius: 50%;
   border: none;
   background: var(--hf-overlay-black-11);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-sm);
   cursor: pointer;
 
@@ -277,14 +277,14 @@ function removeAnnotation(id: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .cv-btn-primary {
   background: rgba(120, 150, 200, 0.2);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .cv-btn:disabled {
   opacity: 0.4;
@@ -323,15 +323,15 @@ function removeAnnotation(id: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   min-height: var(--hf-ctrl-mini);
 }
 .cv-view-tab.active {
-  background: rgba(224, 169, 109, 0.2);
-  border-color: rgba(224, 169, 109, 0.5);
-  color: #e0a96d;
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.2);
+  border-color: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.5);
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 .cv-mode-tabs {
   display: flex;
@@ -346,7 +346,7 @@ function removeAnnotation(id: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 
@@ -355,11 +355,11 @@ function removeAnnotation(id: string) {
 .cv-mode-tab.active {
   background: rgba(120, 150, 200, 0.2);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .cv-mode-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin: 0 0 var(--hf-s-sm);
 }
 .cv-vertical {
@@ -416,13 +416,13 @@ function removeAnnotation(id: string) {
 .cv-ann-annotator {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
   white-space: nowrap;
 }
 .cv-ann-content {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
 }
 .cv-ann-del {
   display: inline-flex;
@@ -434,7 +434,7 @@ function removeAnnotation(id: string) {
   border-radius: 50%;
   border: none;
   background: var(--hf-overlay-black-11);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 

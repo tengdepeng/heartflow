@@ -147,7 +147,7 @@ function onPresetChange(e: Event) {
   color: var(--text-dim);
 }
 .ss-status.on {
-  background: rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   color: var(--warning);
 }
 .ss-block {
@@ -191,7 +191,7 @@ function onPresetChange(e: Event) {
 .ss-btn-primary {
   background: var(--w2-ss-primary-bg);
   border-color: var(--w2-ss-primary-bg);
-  color: #fff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   font-weight: var(--hf-fw-semibold);
 }
 .ss-btn-primary:hover {

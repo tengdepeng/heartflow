@@ -501,7 +501,7 @@ function openCompose(b: Book): void {
 
 .sgp-tag-x:hover {
   opacity: 1;
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .sgp-tag-input {

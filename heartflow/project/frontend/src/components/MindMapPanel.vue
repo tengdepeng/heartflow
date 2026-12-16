@@ -255,7 +255,7 @@ function removeNode(node: MindNode) {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -347,8 +347,8 @@ function removeNode(node: MindNode) {
   cursor: default;
 }
 .mm-btn-primary {
-  background: rgba(240, 192, 64, 0.12);
-  border-color: rgba(240, 192, 64, 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
   color: var(--warning);
 }
 .mm-hint {
@@ -378,8 +378,8 @@ function removeNode(node: MindNode) {
   min-height: var(--hf-ctrl-mini);
 }
 .mm-chip.active {
-  background: rgba(240, 192, 64, 0.12);
-  border-color: rgba(240, 192, 64, 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
   color: var(--warning);
 }
 .mm-tree-head {
@@ -438,7 +438,7 @@ function removeNode(node: MindNode) {
   font-size: var(--hf-f-xs);
 }
 .mm-node.root {
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .mm-node-toggle {
   width: 16px;
@@ -507,7 +507,7 @@ function removeNode(node: MindNode) {
 }
 .mm-node-add:hover {
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.1);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
 }
 .mm-node-del:hover {
   color: #e06b6b;

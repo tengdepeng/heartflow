@@ -174,7 +174,7 @@ async function onImport(e: Event) {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ce-opt {
   font-size: var(--hf-f-xs);
@@ -227,7 +227,7 @@ async function onImport(e: Event) {
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-family: inherit;
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
@@ -235,7 +235,7 @@ async function onImport(e: Event) {
   transition: all calc(var(--hf-motion-md) - 20ms);
 }
 .ce-btn:hover {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
 }
 .ce-btn--import {

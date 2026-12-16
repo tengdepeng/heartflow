@@ -124,7 +124,7 @@ function moodLabel(mood: string): string {
 .dmo-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 .dmo-badge {
@@ -172,7 +172,7 @@ function moodLabel(mood: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: color-mix(in srgb, var(--bg-card, #241f18) 55%, transparent);
   border: 1px solid var(--border-light, #3a332a);
 }
@@ -196,7 +196,7 @@ function moodLabel(mood: string): string {
 .dmo-echo-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .dmo-echo-mood {
   font-size: var(--hf-f-base);
@@ -217,9 +217,9 @@ function moodLabel(mood: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
-  background: color-mix(in srgb, #8a9a7a 10%, transparent);
-  border: 1px solid color-mix(in srgb, #8a9a7a 35%, transparent);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  background: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 10%, transparent);
+  border: 1px solid color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 35%, transparent);
 }
 .dmo-echo-line {
   font-size: var(--hf-f-xs);
@@ -230,7 +230,7 @@ function moodLabel(mood: string): string {
 .dmo-echo-prompt {
   display: block;
   margin-top: var(--hf-s-xxs);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-style: normal;
 }
 .dmo-insights {
@@ -249,7 +249,7 @@ function moodLabel(mood: string): string {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .dmo-insight-mark {
   color: var(--warning);

@@ -334,13 +334,13 @@ function removeRule(ruleId: string) {
 .conflicts-panel {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.05);
-  border: 1px solid rgba(240, 192, 64, 0.1);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
 }
 
 .conflict-item {
   padding: var(--hf-s-sm) 0;
-  border-bottom: 1px solid rgba(240, 192, 64, 0.06);
+  border-bottom: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.06);
 }
 
 .conflict-item:last-child { border-bottom: none; }

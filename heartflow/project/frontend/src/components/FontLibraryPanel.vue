@@ -4,6 +4,7 @@
 // 正文 / 标题可分别选择字族，卡片以内联字体即时预览；
 // 选中写入 CSS 变量全局生效并持久化。纯本地、零网络。
 // ============================================================
+import { ref } from 'vue'
 import {
   useFontLibrary,
   FONT_SCALE_MIN,
@@ -13,6 +14,7 @@ import {
 
 const {
   presets,
+  customFonts,
   bodyId,
   headingId,
   body,
@@ -22,8 +24,44 @@ const {
   setBody,
   setHeading,
   setFontScale,
+  importFont,
+  removeFont,
   reset,
 } = useFontLibrary()
+
+const fontInput = ref<HTMLInputElement | null>(null)
+const importError = ref('')
+const importBusy = ref(false)
+
+async function onImportFont(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  importError.value = ''
+  importBusy.value = true
+  try {
+    await importFont(file)
+  } catch (e) {
+    importError.value = e instanceof Error ? e.message : '导入失败'
+  } finally {
+    importBusy.value = false
+    input.value = ''
+  }
+}
+
+function onRemoveFont(id: string): void {
+  void removeFont(id)
+}
+
+/** 卡片是否为自定义字体（带删除按钮） */
+function isCustom(id: string): boolean {
+  return id.startsWith('custom:')
+}
+
+/** 自定义字体的元数据 id（从选择 id 去掉前缀） */
+function customMetaId(selectId: string): string {
+  return selectId.slice('custom:'.length)
+}
 
 /** Range input handler: keep the cast in script, never in the template. */
 function onScaleInput(event: Event): void {
@@ -61,7 +99,33 @@ const SAMPLE_EN = 'Mind in flow'
           <span class="flp-sample" :style="{ fontFamily: p.stackZh }">{{ SAMPLE_ZH }}</span>
           <span class="flp-sample-en" :style="{ fontFamily: p.stackEn }">{{ SAMPLE_EN }}</span>
           <span class="flp-name">{{ p.label }}<em>{{ p.labelEn }}</em></span>
+          <span
+            v-if="isCustom(p.id)"
+            class="flp-card-del"
+            role="button"
+            :aria-label="'删除字体 ' + p.label"
+            @click.stop="onRemoveFont(customMetaId(p.id))"
+          >×</span>
         </button>
+      </div>
+      <div class="flp-import">
+        <button
+          class="flp-import-btn"
+          type="button"
+          data-test="import-font-btn"
+          :disabled="importBusy"
+          @click="fontInput?.click()"
+        >{{ importBusy ? '导入中…' : '导入本地字体 (.ttf/.otf/.woff2)' }}</button>
+        <input
+          ref="fontInput"
+          type="file"
+          accept=".ttf,.otf,.woff,.woff2"
+          hidden
+          data-test="font-file-input"
+          @change="onImportFont"
+        />
+        <span v-if="importError" class="flp-import-err" data-test="import-error">{{ importError }}</span>
+        <span v-else-if="customFonts.length" class="flp-import-note">已导入 {{ customFonts.length }} 款（仅本机）</span>
       </div>
     </div>
 
@@ -110,7 +174,7 @@ const SAMPLE_EN = 'Mind in flow'
     </div>
 
     <div class="flp-foot">
-      <span class="flp-hint">仅使用系统 / 随包字体，不联网加载</span>
+      <span class="flp-hint">系统 / 随包字体 + 本地导入，不联网</span>
       <button class="flp-reset" type="button" @click="reset">恢复默认</button>
     </div>
   </section>
@@ -209,6 +273,39 @@ const SAMPLE_EN = 'Mind in flow'
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-text-rgb), 0.85);
 }
+
+.flp-card-del {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 14px;
+  color: rgba(var(--text-primary-rgb), 0.5);
+  cursor: pointer;
+}
+.flp-card-del:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12); }
+.flp-card { position: relative; }
+
+.flp-import { display: flex; flex-direction: column; gap: var(--hf-s-xxs); margin-top: var(--hf-s-sm); }
+.flp-import-btn {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  border: 1px dashed rgba(var(--accent-rgb), 0.3);
+  border-radius: var(--hf-r-sm);
+  background: transparent;
+  color: rgba(var(--accent-rgb), 0.9);
+  cursor: pointer;
+  transition: all var(--hf-motion-md);
+}
+.flp-import-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.06); }
+.flp-import-btn:disabled { opacity: 0.6; cursor: default; }
+.flp-import-err { font-size: var(--hf-f-micro); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+.flp-import-note { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.4); }
 
 .flp-scale { margin-bottom: var(--hf-s-md); }
 .flp-scale-range {

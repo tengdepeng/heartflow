@@ -208,7 +208,7 @@ function domainLabel(domain: string): string {
 .gv-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .gv-panel-sub {
   font-size: var(--hf-f-xs);
@@ -230,9 +230,9 @@ function domainLabel(domain: string): string {
   cursor: pointer;
 }
 .gv-tab--active {
-  background: rgba(138, 154, 122, 0.35);
-  color: #e8e4d8;
-  border-color: rgba(138, 154, 122, 0.6);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
 }
 .gv-block {
   padding: var(--hf-s-md) var(--hf-s-md);
@@ -266,7 +266,7 @@ function domainLabel(domain: string): string {
 .gv-node-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .gv-node-status {
   font-size: var(--hf-f-xs);
@@ -286,7 +286,7 @@ function domainLabel(domain: string): string {
 .gv-node-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
+  background: linear-gradient(90deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9));
 }
 .gv-bar-row {
   display: flex;
@@ -338,7 +338,7 @@ function domainLabel(domain: string): string {
 .gv-tier-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .gv-tier-pct {
   font-size: var(--hf-f-xs);
@@ -356,11 +356,11 @@ function domainLabel(domain: string): string {
   border: 1px solid transparent;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   background: rgba(139, 155, 122, 0.2);
 }
 .gv-btn-primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .gv-trend {
   display: flex;
@@ -380,7 +380,7 @@ function domainLabel(domain: string): string {
 .gv-trend-bar {
   width: 70%;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
-  background: linear-gradient(180deg, rgba(138, 154, 122, 0.9), rgba(138, 154, 122, 0.35));
+  background: linear-gradient(180deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35));
 }
 .gv-trend-label {
   font-size: var(--hf-f-micro);
@@ -410,7 +410,7 @@ function domainLabel(domain: string): string {
 }
 .gv-ms-title {
   font-size: var(--hf-f-sm);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .gv-ms-goal {
   font-size: var(--hf-f-xs);
@@ -439,5 +439,5 @@ function domainLabel(domain: string): string {
 [data-bg="light"] .gv-hint { color: rgba(43, 38, 32, 0.82); }
 
 /* active 规则须在 .gv-tab 之后：同特异性下靠源码顺序取胜，保住 active 深墨强调。 */
-[data-bg="light"] .gv-tab--active { background: rgba(138, 154, 122, 0.22); color: #2b2620; }
+[data-bg="light"] .gv-tab--active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22); color: #2b2620; }
 </style>

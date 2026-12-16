@@ -692,9 +692,9 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   border: 0.5px solid rgba(var(--accent-rgb), 0.28);
 }
 .mh-report-flag--warn {
-  color: #e0a96d;
-  background: rgba(224, 169, 109, 0.12);
-  border-color: rgba(224, 169, 109, 0.35);
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
+  background: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.12);
+  border-color: rgba(var(--hf-ink-warm-224-169-109-rgb), 0.35);
 }
 .mh-composite {
   display: flex;

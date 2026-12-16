@@ -259,8 +259,8 @@ function fmtHour(h: number): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.12);
-  border: 1px solid rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -297,8 +297,8 @@ function fmtHour(h: number): string {
 }
 
 .tcp-clock-slot.is-active {
-  border-color: rgba(138, 154, 122, 0.45);
-  background: rgba(138, 154, 122, 0.16);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.45);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
   color: #9fb38c;
   font-weight: var(--hf-fw-semibold);
 }
@@ -477,7 +477,7 @@ function fmtHour(h: number): string {
 }
 
 .tcp-result-fav.is-fav {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .tcp-hint {
@@ -533,14 +533,14 @@ function fmtHour(h: number): string {
 }
 
 .tcp-fav:hover {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .tcp-fav.is-fav {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.4);
-  background: rgba(196, 106, 90, 0.08);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
 }
 
 .tcp-detail-item {
@@ -604,8 +604,8 @@ function fmtHour(h: number): string {
 .tcp-song {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.08);
-  border: 1px solid rgba(138, 154, 122, 0.18);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -636,7 +636,7 @@ function fmtHour(h: number): string {
    此处仅对 [data-bg="light"] 显式翻浅，深底(base)零改动、浅底值守恒。
    实色点缀（绿/金/红）在浅底加深以满足 WCAG AA。 */
 [data-bg="light"] .tcp-panel { background: rgba(255, 255, 255, 0.7); }
-[data-bg="light"] .tcp-clock-active { background: rgba(138, 154, 122, 0.18); }
+[data-bg="light"] .tcp-clock-active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); }
 [data-bg="light"] .tcp-clock-slot { background: rgba(255, 255, 255, 0.6); }
 [data-bg="light"] .tcp-clock-slot.is-active { color: #4d5a3e; }
 [data-bg="light"] .tcp-insights { background: rgba(217, 164, 65, 0.12); }
@@ -645,7 +645,7 @@ function fmtHour(h: number): string {
 [data-bg="light"] .tcp-result.is-active { background: rgba(var(--accent-rgb), 0.14); }
 [data-bg="light"] .tcp-detail { background: rgba(var(--accent-rgb), 0.1); }
 [data-bg="light"] .tcp-excerpt { background: rgba(255, 255, 255, 0.6); }
-[data-bg="light"] .tcp-song { background: rgba(138, 154, 122, 0.16); }
+[data-bg="light"] .tcp-song { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16); }
 /* 实色点缀：浅底加深 */
 [data-bg="light"] .tcp-clock-period,
 [data-bg="light"] .tcp-song-title { color: #4d5a3e; }

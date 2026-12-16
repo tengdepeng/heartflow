@@ -161,7 +161,7 @@ function fmt(iso: string): string {
 .wa-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .wa-panel-sub {
   font-size: var(--hf-f-xs);
@@ -194,7 +194,7 @@ function fmt(iso: string): string {
 .wa-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .wa-stat-label {
   font-size: var(--hf-f-xs);
@@ -206,13 +206,13 @@ function fmt(iso: string): string {
   margin: var(--hf-s-sm) 0 0;
 }
 .wa-prompt {
-  border-left: 3px solid rgba(138, 154, 122, 0.6);
+  border-left: 3px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
   padding: var(--hf-s-xs) var(--hf-s-md);
 }
 .wa-prompt-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .wa-prompt-desc {
   font-size: var(--hf-f-xs);
@@ -229,7 +229,7 @@ function fmt(iso: string): string {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-sm);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-sm);
   padding: var(--hf-s-sm);
   outline: none;
@@ -253,7 +253,7 @@ function fmt(iso: string): string {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
@@ -268,7 +268,7 @@ function fmt(iso: string): string {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
@@ -291,9 +291,9 @@ function fmt(iso: string): string {
   cursor: not-allowed;
 }
 .wa-btn-primary {
-  background: rgba(138, 154, 122, 0.3);
-  border-color: rgba(138, 154, 122, 0.6);
-  color: #e8e4d8;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .wa-record {
   padding: var(--hf-s-sm) 0;

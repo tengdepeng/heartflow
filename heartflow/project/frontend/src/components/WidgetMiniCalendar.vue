@@ -144,7 +144,7 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
 
 /* ---- 月历网格 ---- */
 .wcal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--hf-s-xxs); }
-.wcal-week-cell { text-align: center; font-size: var(--hf-f-micro); color: #8a94ad; }
+.wcal-week-cell { text-align: center; font-size: var(--hf-f-micro); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; gap: var(--hf-s-xxs); }
 .wcal-cell {
   position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
@@ -164,7 +164,7 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
 .wcal-heat-cell { aspect-ratio: 1; border-radius: var(--hf-r-hair); transition: transform var(--hf-motion-xs); }
 .wcal-heat-cell:hover { transform: scale(1.35); }
 .wcal-legend { display: flex; align-items: center; justify-content: flex-end; gap: var(--hf-s-xxs); }
-.wcal-legend-label { font-size: var(--hf-f-micro); color: #8a94ad; }
+.wcal-legend-label { font-size: var(--hf-f-micro); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wcal-legend-swatch { width: 10px; height: 10px; border-radius: var(--hf-r-hair); }
 
 /* ---- 紧凑态（系统小窗）---- */

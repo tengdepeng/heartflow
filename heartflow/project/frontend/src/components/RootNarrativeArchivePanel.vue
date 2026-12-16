@@ -269,9 +269,9 @@ onMounted(() => {
 }
 
 .rna-badge-positive {
-  color: #8a9a7a;
-  border-color: rgba(138, 154, 122, 0.3);
-  background: rgba(138, 154, 122, 0.08);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 
 .rna-empty {
@@ -302,8 +302,8 @@ onMounted(() => {
 
 .rna-mode--active {
   color: var(--warning);
-  border-color: rgba(240, 192, 64, 0.35);
-  background: rgba(240, 192, 64, 0.08);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.35);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 
 /* ---- 叙事块 ---- */
@@ -406,11 +406,11 @@ onMounted(() => {
 }
 
 /* ---- 情感色调 ---- */
-.rna-tone--positive { border-left-color: #8a9a7a; }
+.rna-tone--positive { border-left-color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .rna-tone--neutral { border-left-color: var(--text-dim); }
 .rna-tone--reflective { border-left-color: var(--accent-blue); }
 .rna-tone--nostalgic { border-left-color: var(--warning); }
-.rna-tone--challenging { border-left-color: #c46a5a; }
+.rna-tone--challenging { border-left-color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 /* ---- 关键人物 ---- */
 .rna-chars {
@@ -498,11 +498,11 @@ onMounted(() => {
   opacity: 1;
 }
 
-.rna-curve-dot.rna-tone--positive { background: #8a9a7a; }
+.rna-curve-dot.rna-tone--positive { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .rna-curve-dot.rna-tone--neutral { background: var(--text-dim); }
 .rna-curve-dot.rna-tone--reflective { background: var(--accent-blue); }
 .rna-curve-dot.rna-tone--nostalgic { background: var(--warning); }
-.rna-curve-dot.rna-tone--challenging { background: #c46a5a; }
+.rna-curve-dot.rna-tone--challenging { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 /* ---- 温和洞察 ---- */
 .rna-insights {

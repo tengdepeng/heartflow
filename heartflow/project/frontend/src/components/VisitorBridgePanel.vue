@@ -152,7 +152,7 @@ const emptyAll = computed(() =>
 }
 .vbp-badge-dot.idle { background: #95a5a6; }
 .vbp-badge-dot.open { background: #d0b269; }
-.vbp-badge-dot.active { background: #8a9a7a; }
+.vbp-badge-dot.active { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .vbp-badge-label { font-size: var(--hf-f-xs); opacity: 0.8; }
 .vbp-block { margin-top: var(--hf-s-md); }
 .vbp-block:first-of-type { margin-top: 0; }
@@ -218,8 +218,8 @@ const emptyAll = computed(() =>
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
 }
-.vbp-item-state.ok { background: rgba(138, 154, 122, 0.18); color: #a8b898; }
-.vbp-item-state.exp { background: rgba(196, 106, 90, 0.18); color: #d08a7a; }
+.vbp-item-state.ok { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); color: #a8b898; }
+.vbp-item-state.exp { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18); color: #d08a7a; }
 .vbp-item-meta {
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-xs);

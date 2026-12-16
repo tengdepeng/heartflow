@@ -660,7 +660,7 @@ const emit = defineEmits<{
 [data-bg="light"] .door-label,
 [data-bg="light"] .door-current-badge { color: #14100c; }
 [data-bg="light"] .orn-lamp {
-  color: rgba(31, 27, 22, 1);
+  color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1);
   animation: none;
   opacity: 0.9;
 }

@@ -221,7 +221,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
   color: var(--hf-surface);
 }
 .ghp-rarity--rare .ghp-rarity-tag { color: #9fc6ff; background: rgba(159, 198, 255, 0.14); }
-.ghp-rarity--legendary .ghp-rarity-tag { color: var(--warning); background: rgba(240, 192, 64, 0.16); }
+.ghp-rarity--legendary .ghp-rarity-tag { color: var(--warning); background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16); }
 .ghp-rarity--uncommon .ghp-rarity-tag { color: #8fe0b0; background: rgba(143, 224, 176, 0.14); }
 .ghp-var-empty {
   font-size: var(--hf-f-xs);

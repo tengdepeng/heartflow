@@ -372,7 +372,7 @@ function sourceLabel(a: Article): string {
 .acp-error {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .acp-list {
@@ -451,8 +451,8 @@ function sourceLabel(a: Article): string {
 }
 
 .acp-badge--warn {
-  background: rgba(196, 106, 90, 0.16);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.16);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 /* 订阅源仅摘要：中性灰底，不占用告警色 */
@@ -518,7 +518,7 @@ function sourceLabel(a: Article): string {
 
 .acp-tag-x:hover {
   opacity: 1;
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .acp-tag-input {
@@ -589,8 +589,8 @@ function sourceLabel(a: Article): string {
 }
 
 .acp-act--danger {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .acp-select {

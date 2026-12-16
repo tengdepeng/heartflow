@@ -420,10 +420,10 @@ function conflictSeverityLabel(s: string): string {
   color: rgba(var(--text-primary-rgb), 0.6);
 }
 
-.cep-health.h-healthy { color: #8a9a7a; }
+.cep-health.h-healthy { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .cep-health.h-caution { color: #d4b464; }
 .cep-health.h-warning { color: #c87864; }
-.cep-health.h-critical { color: #c46a5a; }
+.cep-health.h-critical { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 /* ---- 选项卡 ---- */
 .cep-tabs {
@@ -627,13 +627,13 @@ function conflictSeverityLabel(s: string): string {
 }
 
 .cep-clause-status.st-draft { background: rgba(180, 180, 190, 0.12); color: #9a9aa6; }
-.cep-clause-status.st-enacted { background: rgba(138, 154, 122, 0.14); color: #9bab89; }
+.cep-clause-status.st-enacted { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14); color: #9bab89; }
 .cep-clause-status.st-repealed { background: rgba(200, 120, 100, 0.14); color: #c87864; }
 .cep-clause-status.st-proposed { background: rgba(212, 180, 100, 0.14); color: #d4b464; }
 
 .cep-clause-severity.sv-constitutional { background: rgba(212, 180, 100, 0.12); color: #d4b464; }
 .cep-clause-severity.sv-statutory { background: rgba(var(--accent-rgb), 0.1); color: var(--w2-cep-sev-statutory-fg, var(--accent-text)); }
-.cep-clause-severity.sv-regulatory { background: rgba(138, 154, 122, 0.12); color: #8a9a7a; }
+.cep-clause-severity.sv-regulatory { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .cep-clause-severity.sv-guideline { background: rgba(180, 180, 190, 0.1); color: #9a9aa6; }
 
 .cep-clause-system {
@@ -708,9 +708,9 @@ function conflictSeverityLabel(s: string): string {
 .cep-amendment-status.st-draft { background: rgba(180, 180, 190, 0.12); color: #9a9aa6; }
 .cep-amendment-status.st-proposed { background: rgba(212, 180, 100, 0.14); color: #d4b464; }
 .cep-amendment-status.st-under_review { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
-.cep-amendment-status.st-approved { background: rgba(138, 154, 122, 0.14); color: #8a9a7a; }
+.cep-amendment-status.st-approved { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .cep-amendment-status.st-rejected { background: rgba(200, 120, 100, 0.14); color: #c87864; }
-.cep-amendment-status.st-enacted { background: rgba(138, 154, 122, 0.14); color: #8a9a7a; }
+.cep-amendment-status.st-enacted { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 
 .cep-amendment-desc {
   margin: var(--hf-s-sm) 0 0;
@@ -760,9 +760,9 @@ function conflictSeverityLabel(s: string): string {
 .cep-conflict-type.ct-overlap { background: rgba(212, 180, 100, 0.14); color: #d4b464; }
 .cep-conflict-type.ct-tension { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
 
-.cep-conflict-severity.cs-critical { background: rgba(200, 120, 100, 0.16); color: #c46a5a; }
+.cep-conflict-severity.cs-critical { background: rgba(200, 120, 100, 0.16); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .cep-conflict-severity.cs-major { background: rgba(212, 180, 100, 0.14); color: #d4b464; }
-.cep-conflict-severity.cs-minor { background: rgba(138, 154, 122, 0.12); color: #8a9a7a; }
+.cep-conflict-severity.cs-minor { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 
 .cep-conflict-desc {
   margin: var(--hf-s-sm) 0 0;
@@ -788,8 +788,8 @@ function conflictSeverityLabel(s: string): string {
 }
 
 .cep-empty-ok {
-  color: #8a9a7a;
-  border-color: rgba(138, 154, 122, 0.2);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 @media (max-width: 639px) {

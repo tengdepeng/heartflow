@@ -137,7 +137,7 @@ function pct(v: number): string {
 .swp-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 .swp-badge {
@@ -195,7 +195,7 @@ function pct(v: number): string {
 .swp-cell-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .swp-cell-label {
   font-size: var(--hf-f-xs);
@@ -212,7 +212,7 @@ function pct(v: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: color-mix(in srgb, var(--bg-card, #241f18) 60%, transparent);
   border: 1px solid var(--border-light, #3a332a);
 }
@@ -228,7 +228,7 @@ function pct(v: number): string {
 .swp-suggest-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .swp-suggest-reason {
   font-size: var(--hf-f-xs);
@@ -286,10 +286,10 @@ function pct(v: number): string {
   transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .swp-hbar-fill--breadth {
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .swp-hbar-fill--depth {
-  background: #c46a5a;
+  background: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .swp-hbar-num {
   font-size: var(--hf-f-xs);
@@ -312,7 +312,7 @@ function pct(v: number): string {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .swp-insight-mark {
   color: var(--warning);

@@ -218,11 +218,11 @@ function recenter(): void {
 }
 
 .pgb-pin-halo {
-  fill: rgba(240, 192, 64, 0.16);
+  fill: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
 }
 
 .pgb-pin--active .pgb-pin-halo {
-  fill: rgba(240, 192, 64, 0.4);
+  fill: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
 }
 
 .pgb-pin-dot {
@@ -232,7 +232,7 @@ function recenter(): void {
 }
 
 .pgb-pin--active .pgb-pin-dot {
-  fill: #c46a5a;
+  fill: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .pgb-pin-count {
@@ -246,7 +246,7 @@ function recenter(): void {
 .pgb-pin-name {
   font-size: var(--hf-f-micro);
   text-anchor: middle;
-  fill: rgba(220, 228, 240, 0.85);
+  fill: rgba(var(--hf-ink-azure-220-228-240-rgb), 0.85);
   pointer-events: none;
 }
 
@@ -271,6 +271,6 @@ function recenter(): void {
 }
 
 .pgb-btn:hover {
-  background: rgba(240, 192, 64, 0.18);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18);
 }
 </style>

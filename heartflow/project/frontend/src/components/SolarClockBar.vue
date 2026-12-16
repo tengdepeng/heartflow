@@ -98,10 +98,10 @@ void offsetTextHM
 .scb-v {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
-.scb-solar .scb-v { color: var(--accent, #d4a574); }
+.scb-solar .scb-v { color: var(--accent); }
 .scb-offset .scb-v { font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.75); }
 .scb-fallback .scb-v { font-weight: var(--hf-fw-regular); color: rgba(var(--text-primary-rgb), 0.45); }
 </style>

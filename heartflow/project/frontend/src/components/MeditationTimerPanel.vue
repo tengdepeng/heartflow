@@ -540,8 +540,8 @@ function onSelectType(t: MeditationType) {
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 /* 第60批 A4/A3：section-note α0.35 / 音效说明 α0.6 压中灰卡不足 ⇒ 浅底提 α */
-[data-bg="light"] .section-note { color: rgba(31, 27, 22, 1); }
-[data-bg="light"] .mt-audio-row { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .section-note { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
+[data-bg="light"] .mt-audio-row { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
 /* mt-dur-btn.active 直接写 var(--accent) 绕过 base 令牌，浅底 accent 翻深靛 3.30 ⇒ 补覆写 */
 [data-bg="light"] .mt-dur-btn.active { color: rgb(0,0,0); }
 [data-bg="light"] .mt-type-name { --w2-mt-type-name-fg: rgba(31, 27, 22, 0.96); }

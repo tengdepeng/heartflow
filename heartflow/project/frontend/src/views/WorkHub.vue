@@ -796,7 +796,7 @@ section h3 {
 /* ---- 空状态（已迁共享 EmptyState，原 .wh-empty/.wh-empty-icon/.wh-empty-title/.wh-empty-hint 死 CSS 删除） ---- */
 /* W2 E�stat-label -pa� rgb(156,155,154)� �0.6 � 2.97 � �
  */
-[data-bg="light"] .stat-label { color: rgba(31, 27, 22, 0.95); }
+[data-bg="light"] .stat-label { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.95); }
 
 /* H 批：内嵌视图 hub-nav + embedded-panel */
 .wh-hub-nav { display: flex; justify-content: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }

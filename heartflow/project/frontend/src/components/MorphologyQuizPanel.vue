@@ -114,7 +114,7 @@ function switchKind(k: MorphQuizKind) {
 .mq-head h3 {
   margin: 0;
   font-size: 0.95rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .mq-sub {
@@ -140,8 +140,8 @@ function switchKind(k: MorphQuizKind) {
 }
 
 .mq-kinds button.active {
-  color: var(--text-primary, #e8e0d8);
-  border-color: var(--accent, #d4a574);
+  color: var(--text-primary);
+  border-color: var(--accent);
   background: var(--accent-soft, rgba(var(--accent-rgb), 0.12));
 }
 
@@ -160,7 +160,7 @@ function switchKind(k: MorphQuizKind) {
 .mq-prompt {
   margin: 0;
   font-size: 0.88rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .mq-hint {
@@ -182,7 +182,7 @@ function switchKind(k: MorphQuizKind) {
   width: 100%;
   padding: 0.35rem 0.5rem;
   font-size: 0.8rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   text-align: left;
   cursor: pointer;
   background: var(--bg-card, var(--bg-surface));
@@ -230,7 +230,7 @@ function switchKind(k: MorphQuizKind) {
   align-self: flex-start;
   padding: 0.28rem 0.7rem;
   font-size: 0.78rem;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
   background: var(--accent-soft, rgba(var(--accent-rgb), 0.12));
   border: 1px solid var(--accent, #d4a574);

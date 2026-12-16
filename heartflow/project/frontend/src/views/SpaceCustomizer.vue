@@ -654,7 +654,7 @@ function onToggleSpaceCustomizerNav(): void {
   transition: all calc(var(--hf-motion-lg) - 30ms);
 }
 .sc-layout-btn:hover { border-color: rgba(var(--accent-rgb), 0.36); background: rgba(var(--accent-rgb), 0.1); }
-.sc-layout-btn.active { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.18); color: var(--accent-text, #d4a574); }
+.sc-layout-btn.active { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.18); color: var(--accent-text, var(--accent)); }
 .sc-layout-btn__icon { font-size: var(--hf-f-md); line-height: 1; }
 .sc-layout-preview { margin-top: var(--hf-s-sm); }
 .sc-layout-entry-hint {
@@ -668,7 +668,7 @@ function onToggleSpaceCustomizerNav(): void {
 .sc-layout-entry-btn {
   flex: none; padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.4); border-radius: var(--hf-r-sm);
-  background: rgba(var(--accent-rgb), 0.12); color: var(--accent-text, #d4a574);
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
   transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
@@ -678,7 +678,7 @@ function onToggleSpaceCustomizerNav(): void {
   display: block; width: 100%; margin-top: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.4); border-radius: var(--hf-r-sm);
-  background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text, #d4a574);
+  background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
   transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
@@ -693,9 +693,9 @@ function onToggleSpaceCustomizerNav(): void {
 .sc-room-views__row { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); border: 1px solid rgba(var(--accent-rgb), 0.14); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.03); }
 .sc-room-views__name { flex: 1 1 auto; font-size: var(--hf-f-xs); color: var(--text-medium); }
 .sc-room-views__mode { flex: none; font-size: var(--hf-f-micro); color: var(--text-low); }
-.sc-room-views__mode.is-custom { color: var(--accent-text, #d4a574); }
+.sc-room-views__mode.is-custom { color: var(--accent-text, var(--accent)); }
 .sc-room-views__reset { flex: none; padding: 1px 6px; border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: var(--hf-r-xs); background: transparent; color: var(--text-low); font-size: var(--hf-f-micro); font-family: inherit; cursor: pointer; }
-.sc-room-views__reset:hover { border-color: rgba(var(--accent-rgb), 0.7); color: var(--accent-text, #d4a574); }
+.sc-room-views__reset:hover { border-color: rgba(var(--accent-rgb), 0.7); color: var(--accent-text, var(--accent)); }
 .sc-room-views__reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Narrow screens keep the fixed two-column vertical layout: no switcher there. */
 @media (max-width: 639px) { .sc-layout-select { display: none; } }

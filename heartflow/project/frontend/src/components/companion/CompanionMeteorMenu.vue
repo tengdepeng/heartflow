@@ -226,7 +226,7 @@ watch(() => props.open, (now, was) => {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 165, 116, 0.35), transparent 70%);
+  background: radial-gradient(circle, rgba(var(--hf-accent-rgb, 212,165,116), 0.35), transparent 70%);
   opacity: 0;
   transform: scale(1);
   transition: opacity var(--hf-motion-xl) var(--hf-ease-base), transform var(--hf-motion-xl) var(--hf-ease-base);
@@ -251,7 +251,7 @@ watch(() => props.open, (now, was) => {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 0.06em;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background:
     var(--glass-clear-sheen),
     rgba(26, 24, 30, 0.92);
@@ -280,7 +280,7 @@ watch(() => props.open, (now, was) => {
 }
 .ms-meteor:hover .ms-mlabel,
 .ms-meteor:focus-visible .ms-mlabel {
-  color: #fff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
   border-color: rgba(224, 184, 130, 0.5);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(212, 165, 116, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }

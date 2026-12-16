@@ -169,27 +169,27 @@ async function onExportWebM(): Promise<void> {
 
 <style scoped>
 .se { margin-bottom: var(--hf-s-md); }
-.se-toggle { font-size: var(--hf-f-sm); color: #dce4f0; cursor: pointer; }
+.se-toggle { font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); cursor: pointer; }
 .se-hint { font-size: var(--hf-f-xs); color: var(--text-secondary, #8a97ad); margin: 4px 0; }
 .se-section { margin-top: var(--hf-s-sm); display: flex; flex-direction: column; gap: 4px; }
-.se-label { font-size: var(--hf-f-xs); color: #aab6c9; }
+.se-label { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
 .se-row { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .se-filter {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
-.se-filter.active { background: rgba(120, 150, 200, 0.22); border-color: rgba(140, 170, 220, 0.5); color: #dce4f0; }
+.se-filter.active { background: rgba(120, 150, 200, 0.22); border-color: rgba(140, 170, 220, 0.5); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 .se-input {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: rgba(8, 10, 14, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
   font-size: var(--hf-f-xs);
 }
 .se-upload { font-size: var(--hf-f-xs); color: var(--text-secondary, #8a97ad); max-width: 100%; }

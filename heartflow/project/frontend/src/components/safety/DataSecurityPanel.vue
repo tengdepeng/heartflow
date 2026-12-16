@@ -481,7 +481,7 @@ function handleClear() {
 .panel-btn.primary {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 
 .panel-btn.primary:hover {

@@ -60,7 +60,7 @@ function dismiss(): void {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   text-align: left;
 }
 .hf-harvest-feedback__mark {

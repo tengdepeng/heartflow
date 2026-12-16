@@ -124,7 +124,7 @@ function typeColor(t: VisitType): string {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -294,7 +294,7 @@ function typeColor(t: VisitType): string {
   flex-shrink: 0;
 }
 .fp-del:hover {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .fp-empty {
   margin: 0;

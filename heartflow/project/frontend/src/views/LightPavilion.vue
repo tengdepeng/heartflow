@@ -60,14 +60,40 @@
     <RoomLayout
       title="留光阁"
       kicker="把目标放回时间线，让它们慢慢生长"
+      content-first
       data-enter
     >
       <template #actions>
         <button type="button" class="lp-btn lp-room-link" @click="navigateToRoom('growth-garden')">成长庭院</button>
       </template>
       <template #meta>
-      <!-- 统计概览卡片 -->
-      <section class="stats-overview">
+      <!-- 统计概览卡片：手机端收成一行摘要，点击才展开四格（2026-12-16 渐进式披露） -->
+      <button
+        v-if="isPhone && !statsExpanded"
+        class="stats-peek"
+        type="button"
+        :aria-expanded="statsExpanded"
+        data-test="lp-stats-peek"
+        @click="statsExpanded = !statsExpanded"
+      >
+        <span>目标概览</span>
+        <span class="stats-peek-summary">共 {{ statsTotal }} 项 · 进行中 {{ statsInProgress }}</span>
+        <span class="lp-group-caret" :class="{ open: statsExpanded }">▾</span>
+      </button>
+      <!-- P2-1：展开时复用同一容器的头部行做「收起」，摘要条不再与面板双卡叠占 44px -->
+      <section class="stats-overview" :class="{ 'is-peek-hidden': isPhone && !statsExpanded, 'is-expanded': isPhone && statsExpanded }" data-test="lp-stats-overview">
+        <button
+          v-if="isPhone && statsExpanded"
+          class="stats-peek stats-peek--head"
+          type="button"
+          :aria-expanded="statsExpanded"
+          data-test="lp-stats-head"
+          @click="statsExpanded = !statsExpanded"
+        >
+          <span>目标概览</span>
+          <span class="stats-peek-summary">共 {{ statsTotal }} 项 · 进行中 {{ statsInProgress }}</span>
+          <span class="lp-group-caret open">▾</span>
+        </button>
         <div class="stat-item">
           <span class="stat-value">{{ statsTotal }}</span>
           <span class="stat-label">总目标</span>
@@ -107,38 +133,77 @@
       </div>
     </section>
 
-    <!-- 光之脉络（INCR-442：复用 goal-visualization 引擎 buildRadialLayout/getDomainProgress/getTierStats，暖琥珀径向总览） -->
-    <LightVeinPanel :goals="goal.goals.value" />
+    <!-- ================= 手机端功能面板分组折叠（2026-12-16） =================
+         桌面端全部展开、无 header；手机端收成 3 组手风琴，默认只开「目标总览」。
+         目标核心区（愿景/目标/计划/财富等）不在折叠内，始终可达。 -->
 
-    <!-- 光行实践（INCR-655 视图层补全：4 模板 + 时段推荐 + 今日完成标记） -->
-    <LightPracticePanel />
+    <!-- 组 1：目标总览 -->
+    <button
+      v-if="isPhone"
+      class="lp-group-head"
+      type="button"
+      :aria-expanded="groupOpen('overview')"
+      data-test="lp-group-overview"
+      @click="toggleGroup('overview')"
+    >
+      <span>目标总览</span><span class="lp-group-caret" :class="{ open: groupOpen('overview') }">▾</span>
+    </button>
+    <div v-show="groupOpen('overview')" class="lp-group-body" data-test="lp-group-body-overview">
+      <!-- 光之脉络（INCR-442：径向总览） -->
+      <LightVeinPanel :goals="goal.goals.value" />
+    </div>
 
-    <!-- 冥想定时器（INCR-652：Web Audio 合成铃音 + 轻量状态机） -->
-    <MeditationTimerPanel />
+    <!-- 组 2：冥想实践 -->
+    <button
+      v-if="isPhone"
+      class="lp-group-head"
+      type="button"
+      :aria-expanded="groupOpen('meditation')"
+      data-test="lp-group-meditation"
+      @click="toggleGroup('meditation')"
+    >
+      <span>冥想实践</span><span class="lp-group-caret" :class="{ open: groupOpen('meditation') }">▾</span>
+    </button>
+    <div v-show="groupOpen('meditation')" class="lp-group-body" data-test="lp-group-body-meditation">
+      <LightPracticePanel />
+      <MeditationTimerPanel />
+      <!-- P2-2：后 5 个冥想面板默认收起，避免展开一组就掉进近 5000px 长卷（渐进式披露） -->
+      <button
+        v-if="isPhone"
+        class="lp-more-btn"
+        type="button"
+        :aria-expanded="meditationMoreOpen"
+        data-test="lp-meditation-more"
+        @click="meditationMoreOpen = !meditationMoreOpen"
+      >{{ meditationMoreOpen ? '收起其余面板' : '展开其余 5 项' }} <span class="lp-group-caret" :class="{ open: meditationMoreOpen }">▾</span></button>
+      <div v-show="!isPhone || meditationMoreOpen" class="lp-meditation-rest" data-test="lp-meditation-rest">
+        <MeditationAudioPanel />
+        <MeditationCheckinPanel />
+        <LightStreakPanel :records="lp.meditations.value" />
+        <LightGardenPanel :records="lp.meditations.value" />
+        <BodySyncPanel :records="lp.meditations.value" />
+      </div>
+    </div>
 
-    <!-- 冥想声场（INCR-651：Web Audio 纯合成 11 种声场，零外部音频文件） -->
-    <MeditationAudioPanel />
+    <!-- 组 3：洞察 -->
+    <button
+      v-if="isPhone"
+      class="lp-group-head"
+      type="button"
+      :aria-expanded="groupOpen('insight')"
+      data-test="lp-group-insight"
+      @click="toggleGroup('insight')"
+    >
+      <span>洞察与回顾</span><span class="lp-group-caret" :class="{ open: groupOpen('insight') }">▾</span>
+    </button>
+    <div v-show="groupOpen('insight')" class="lp-group-body" data-test="lp-group-body-insight">
+      <!-- 目标截止日（OCTA 对标候选 E） -->
+      <GoalDeadlinePanel />
+      <!-- 冥想洞察仪表盘（INCR-659） -->
+      <InsightPanel :records="lp.meditations.value" />
+    </div>
 
-    <!-- 情绪快照（INCR-654：冥想前/后前后对照，只呈现事实不评价） -->
-    <MeditationCheckinPanel />
-
-    <!-- 冥想光痕（INCR-653：连续打卡 + 热力图 + 里程碑） -->
-    <LightStreakPanel :records="lp.meditations.value" />
-
-    <!-- 光之庭（INCR-656：冥想累计时长 → 5 级生长动画 SVG 可视化） -->
-    <LightGardenPanel :records="lp.meditations.value" />
-
-    <!-- 冥想 × 身体信号（INCR-657：跨模块 date-key 关联 → 温和数值事实，不评价因果） -->
-    <BodySyncPanel :records="lp.meditations.value" />
-
-    <!-- 睡前放松引导 + 睡眠故事（INCR-658：全本地文本库 + reading/tts 本地朗读，零网络） -->
-    <SleepStoryPanel />
-
-    <!-- 目标截止日（OCTA 对标候选 E：goal-deadline 引擎，本地日期 + 温和呈现，不弹窗不推送） -->
-    <GoalDeadlinePanel />
-
-    <!-- 冥想洞察仪表盘（INCR-659：类型分布 / 时长趋势 / 温和事实 / 身体信号，一次 computed 拿全量） -->
-    <InsightPanel :records="lp.meditations.value" />
+    <!-- 睡前放松引导 + 睡眠故事已迁至息壤 /rest 的「睡眠」tab（2026-12-16 房间语义归位） -->
 
     <!-- 穹顶星光（愿景） -->
     <section data-enter class="dome-section">
@@ -512,7 +577,8 @@
 <script setup lang="ts">
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useBreakpoint } from '../composables/useBreakpoint'
 import { storage, trackStorage } from '../engine/storage'
 import { useGoal } from '../modules/goal'
 import { DOMAIN_COLORS, STATUS_LABELS } from '../modules/goal/types'
@@ -531,7 +597,6 @@ import MeditationCheckinPanel from '../components/MeditationCheckinPanel.vue'
 import LightStreakPanel from '../components/LightStreakPanel.vue'
 import LightGardenPanel from '../components/LightGardenPanel.vue'
 import BodySyncPanel from '../components/BodySyncPanel.vue'
-import SleepStoryPanel from '../components/SleepStoryPanel.vue'
 import InsightPanel from '../components/InsightPanel.vue'
 import { useLightPavilion } from '../modules/light'
 import { navigateToRoom } from '../composables/useRoomNavigation'
@@ -612,6 +677,24 @@ const {
   expandedPlanId,
   toggleExpandPlan,
 } = useLightPavilionSpecialPlans(light, goal)
+
+// ---- 手机端功能面板分组折叠（2026-12-16：渐进式披露，桌面端恒开） ----
+// 按 NN/g 手风琴规范：分组标签可预判内容、整行可点、caret 指示状态、默认只开第一组。
+// 压制"手机端面板竖排 8000px"的长卷问题；目标核心区（愿景/目标/计划）不在折叠范围。
+const { isPhone } = useBreakpoint()
+type PanelGroup = 'overview' | 'meditation' | 'insight'
+const openGroups = ref<Set<PanelGroup>>(new Set<PanelGroup>(['overview']))
+const statsExpanded = ref(false)
+const meditationMoreOpen = ref(false)
+function toggleGroup(g: PanelGroup): void {
+  const next = new Set(openGroups.value)
+  if (next.has(g)) next.delete(g); else next.add(g)
+  openGroups.value = next
+}
+/** 手机端且未展开 → 隐藏；桌面端恒显示 */
+function groupOpen(g: PanelGroup): boolean {
+  return !isPhone.value || openGroups.value.has(g)
+}
 
 // 记忆节律·呈现（只呈现不评判）
 const lp = useLightPavilion()
@@ -845,6 +928,89 @@ const {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
+
+/* ---- 手机端：统计摘要条 + 2×2 网格（根治四数字竖排长列） ---- */
+.stats-peek {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  border-radius: var(--hf-r-md);
+  background: var(--bg-card);
+  color: var(--text-high);
+  font-family: inherit;
+  font-size: var(--hf-f-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.stats-peek-summary {
+  flex: 1;
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+}
+/* P2-1：展开态内联在 2×2 网格顶部的「收起」行——独占整行、无外边距，
+   与四格统计共用同一张卡，消除「摘要条 + 面板」双卡上下叠占的 44px。 */
+.stats-peek--head {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+.stats-overview.is-peek-hidden { display: none; }
+
+/* ---- 手机端：分组手风琴 header ---- */
+.lp-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin: var(--hf-s-md) 0 var(--hf-s-xs);
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  border-radius: var(--hf-r-md);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-card));
+  color: var(--text-high);
+  font-family: inherit;
+  font-size: var(--hf-f-md);
+  font-weight: var(--hf-fw-medium);
+  text-align: left;
+  cursor: pointer;
+}
+.lp-group-caret {
+  display: inline-block;
+  font-size: var(--hf-f-sm);
+  color: var(--text-secondary);
+  transition: transform var(--hf-motion-md, 180ms) var(--hf-ease-standard, ease);
+  transform: rotate(-90deg);
+}
+.lp-group-caret.open { transform: rotate(0deg); }
+.lp-group-body { display: flex; flex-direction: column; }
+/* P2-2：冥想组「展开其余」按钮 + 受控容器。沿用分组头视觉语言，44px 命中区。 */
+.lp-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hf-s-xs);
+  width: 100%;
+  min-height: 44px;
+  margin: var(--hf-s-sm) 0;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border: 1px dashed rgba(var(--accent-rgb), 0.28);
+  border-radius: var(--hf-r-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--hf-f-sm);
+  cursor: pointer;
+}
+.lp-meditation-rest { display: flex; flex-direction: column; }
 
 /* ---- 搜索与筛选栏 ---- */
 .filter-bar {
@@ -1834,12 +2000,16 @@ const {
 
 @media (max-width: 639px) {
   .pavilion { padding: 0 var(--hf-s-md) var(--hf-s-5xl); }
-  .stats-overview { flex-direction: column; }
+  /* 四格统计改 2×2 网格：根治手机上四数字竖排成一条长列的怪异布局（2026-12-16） */
+  .stats-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hf-s-sm); }
+  /* nth-of-type 只数 div.stat-item，展开态首行是 .stats-peek--head(button)，不影响四格定位 */
+  .stat-item:nth-of-type(2) { border-right: none; }
+  .stat-item:nth-of-type(-n+2) { border-bottom: 1px solid rgba(var(--accent-rgb), 0.08); padding-bottom: var(--hf-s-xs); }
 }
 
 @media (max-width: 480px) {
   .pavilion { padding: 0 var(--hf-s-md) var(--hf-s-5xl); }
-  .stats-overview { gap: var(--hf-s-xs); flex-direction: column; }
+  .stats-overview { gap: var(--hf-s-xs); }
 }
 
 /* ---- 记忆节律·呈现（INCR-561）---- */
@@ -2007,7 +2177,7 @@ const {
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .lp-btn { --w2-lp-btn-fg: rgb(18, 11, 68); }
 /* 第60批 A4：.section-label 压中灰卡 rgb146 深墨 0.85 仅 4.37 ⇒ 浅底全不透明 */
-[data-bg="light"] .section-label { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .section-label { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
 [data-bg="light"] .section-count { --w2-section-count-fg: rgba(31, 27, 22, 1.00); }
 [data-bg="light"] .section-add-btn { --w2-section-add-btn-fg: rgb(20, 12, 75); }
 </style>

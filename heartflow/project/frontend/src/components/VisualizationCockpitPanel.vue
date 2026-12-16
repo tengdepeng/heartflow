@@ -183,9 +183,9 @@ const statusLabel = computed(() => {
   border-radius: 50%;
 }
 .vzp-badge-dot.idle { background: #95a5a6; }
-.vzp-badge-dot.active { background: #8a9a7a; }
+.vzp-badge-dot.active { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .vzp-badge-dot.busy { background: #d0b269; }
-.vzp-badge-dot.warn { background: #c46a5a; }
+.vzp-badge-dot.warn { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .vzp-badge-label { font-size: var(--hf-f-xs); opacity: 0.8; }
 .vzp-block { margin-top: var(--hf-s-md); }
 .vzp-block:first-of-type { margin-top: 0; }

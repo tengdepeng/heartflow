@@ -158,14 +158,14 @@
         <img
           v-if="currentBackground.type === 'image' && currentBackground.dataUrl"
           class="bg-preview__asset"
-          :src="currentBackground.dataUrl"
+          :src="previewSrc || undefined"
           :alt="currentBackground.fileName ?? '自定义背景预览'"
         />
         <video
           v-else-if="currentBackground.type === 'video' && currentBackground.dataUrl"
           ref="previewVideoRef"
           class="bg-preview__asset"
-          :src="currentBackground.dataUrl"
+          :src="previewSrc || undefined"
           :muted="!(previewOwnsAudio && currentBackground.muted === false)"
           loop
           playsinline
@@ -546,6 +546,27 @@
           <span>快 (50ms)</span>
           <span>慢 (1000ms)</span>
         </div>
+      </div>
+
+      <!-- 骨架完整展示（超级自定义 · 默认关闭）：3D 房间加载时让骨架至少转完一圈再渲染，
+           缓存命中时不再一闪而过；关闭时 WebGL 就绪即渲染，行为与现状一致 -->
+      <div
+        class="toggle-row"
+        role="switch"
+        :aria-checked="sceneSkeletonHold"
+        tabindex="0"
+        data-testid="settings-skeleton-hold-toggle"
+        @click="setSceneSkeletonHold(!sceneSkeletonHold)"
+        @keydown.enter="setSceneSkeletonHold(!sceneSkeletonHold)"
+        @keydown.space.prevent="setSceneSkeletonHold(!sceneSkeletonHold)"
+      >
+        <div class="toggle-info">
+          <span class="toggle-label">骨架完整展示</span>
+          <span class="toggle-desc">{{ sceneSkeletonHold ? '已开启：3D 场景加载时骨架至少转完一圈再渲染，过渡更完整' : '默认关闭：WebGL 就绪即渲染，保持原有速度' }}</span>
+        </div>
+        <span class="switch" :class="{ on: sceneSkeletonHold }" aria-hidden="true">
+          <span class="switch-knob"></span>
+        </span>
       </div>
     </div>
 
@@ -1661,6 +1682,7 @@ import LanguageSettingsPanel from '../components/LanguageSettingsPanel.vue'
 import PositiveFeedbackPanel from '../components/PositiveFeedbackPanel.vue'
 import { useHomeOnboarding } from '../modules/customization/home-onboarding'
 import { useSoftGlass } from '../modules/customization/soft-glass'
+import { useSceneSkeletonHold } from '../modules/customization/scene-skeleton-hold'
 import GardenPlantPanel from '../components/GardenPlantPanel.vue'
 import FocusCelebrationPanel from '../components/FocusCelebrationPanel.vue'
 import TraceModePanel from '../components/TraceModePanel.vue'
@@ -1962,15 +1984,17 @@ const {
 // 首次体验引导（超级自定义 · 默认关）：toggle 写 KV 持久化，resetShown 供「重新看一次」
 const onboarding = useHomeOnboarding()
 const { softGlassEnabled, setSoftGlass } = useSoftGlass()
+const { sceneSkeletonHold, setSceneSkeletonHold } = useSceneSkeletonHold()
 const onboardingEnabled = onboarding.enabled
 
 // 背景音频互斥 + 视频预览同步（逻辑见 modules/settings/use-settings-video-preview.ts）
 const {
   previewVideoRef,
+  previewSrc,
   previewOwnsAudio,
   previewFollowsGlobal,
   togglePreviewFollowsGlobal,
-} = useSettingsVideoPreview(bgVideoRate)
+} = useSettingsVideoPreview(bgVideoRate, currentBackground)
 
 onMounted(() => {
   // 设置分组导航锚点滚动高亮：进入视口的分组同步点亮左栏

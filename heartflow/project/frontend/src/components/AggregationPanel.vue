@@ -142,7 +142,7 @@ function typeLabel(type: string): string {
 .ag-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .ag-panel-sub {
   font-size: var(--hf-f-xs);
@@ -176,9 +176,9 @@ function typeLabel(type: string): string {
   cursor: pointer;
 }
 .ag-gran-btn--active {
-  background: rgba(138, 154, 122, 0.35);
-  color: #e8e4d8;
-  border-color: rgba(138, 154, 122, 0.6);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.6);
 }
 .ag-stats {
   display: flex;
@@ -193,7 +193,7 @@ function typeLabel(type: string): string {
 .ag-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .ag-stat-label {
   font-size: var(--hf-f-xs);
@@ -226,7 +226,7 @@ function typeLabel(type: string): string {
 .ag-bar-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
+  background: linear-gradient(90deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9));
 }
 .ag-bar-num {
   width: 32px;
@@ -287,5 +287,5 @@ function typeLabel(type: string): string {
 [data-bg="light"] .ag-hint { color: rgba(43, 38, 32, 0.82); }
 
 /* active 规则须在 .ag-gran-btn 之后：同特异性下靠源码顺序取胜，保住 active 深墨强调。 */
-[data-bg="light"] .ag-gran-btn--active { background: rgba(138, 154, 122, 0.22); color: #2b2620; }
+[data-bg="light"] .ag-gran-btn--active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22); color: #2b2620; }
 </style>

@@ -80,7 +80,7 @@ watch(() => route.query.tab, (v) => {
 .cw-shell { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: var(--hf-s-lg); align-items: start; }
 .cw-nav { position: sticky; top: var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-xxs); padding: var(--hf-s-sm); border-radius: var(--hf-r-lg); background: var(--card-bg, rgba(18, 14, 11, 0.6)); border: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
 .cw-tab { display: flex; align-items: center; gap: var(--hf-s-sm); width: 100%; padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid transparent; border-radius: var(--hf-r-md); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--hf-f-sm); text-align: left; cursor: pointer; transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base); }
-.cw-tab:hover { color: var(--text-high, rgba(232, 224, 216, 0.88)); background: var(--hf-overlay-white-2); }
+.cw-tab:hover { color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); background: var(--hf-overlay-white-2); }
 .cw-tab.is-on { color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.12); }
 .cw-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cw-tab-icon { flex: none; font-size: var(--hf-f-sm); }

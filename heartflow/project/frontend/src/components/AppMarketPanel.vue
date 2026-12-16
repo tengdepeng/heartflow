@@ -280,7 +280,7 @@ function formatTime(ts: string): string {
 .amp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .amp-sub {
   font-size: var(--hf-f-xs);
@@ -303,7 +303,7 @@ function formatTime(ts: string): string {
 .amp-tab.on {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .amp-stats {
   display: flex;
@@ -317,8 +317,8 @@ function formatTime(ts: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.05);
-  border: 1px solid rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   min-width: 72px;
 }
 .amp-stat-value {
@@ -359,7 +359,7 @@ function formatTime(ts: string): string {
 .amp-chip.on {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .amp-search {
   flex: 1;
@@ -368,7 +368,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .amp-sort {
@@ -376,7 +376,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .amp-check {
@@ -415,7 +415,7 @@ function formatTime(ts: string): string {
   display: block;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .amp-item-meta {
   display: block;
@@ -439,18 +439,18 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(240, 192, 64, 0.08);
-  color: rgba(240, 192, 64, 0.85);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
+  color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.85);
 }
 [data-bg="light"] .amp-tag {
-  color: #7a5916;
+  color: rgb(var(--hf-ink-warm-122-89-22-rgb));
 }
 [data-bg="light"] .amp-btn--primary {
-  color: #7a5916;
-  background: rgba(240, 192, 64, 0.1);
+  color: rgb(var(--hf-ink-warm-122-89-22-rgb));
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
 }
 [data-bg="light"] .amp-btn--small:hover {
-  color: #7a5916;
+  color: rgb(var(--hf-ink-warm-122-89-22-rgb));
 }
 .amp-item-actions {
   display: flex;
@@ -480,13 +480,13 @@ function formatTime(ts: string): string {
   min-height: var(--hf-ctrl-mini);
 }
 .amp-btn--small:hover {
-  border-color: rgba(240, 192, 64, 0.4);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
   color: var(--warning);
 }
 .amp-btn--primary {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .amp-empty {
   font-size: var(--hf-f-xs);
@@ -519,19 +519,19 @@ function formatTime(ts: string): string {
 }
 .act-install {
   background: rgba(var(--success-rgb), 0.12);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .act-uninstall {
-  background: rgba(196, 106, 90, 0.12);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .act-update {
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
 }
 .amp-history-name {
   flex: 1;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .amp-history-version {
   font-size: var(--hf-f-xs);

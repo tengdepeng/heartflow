@@ -88,6 +88,10 @@
       <ConstitutionTrendPanel />
       <!-- 节气养生（solar-term 模块） -->
       <SolarTermPanel />
+      <!-- 五运六气精确推算（five-movements 引擎，默认关；只呈现历法推算事实，非诊断/处方） -->
+      <FiveMovementsPanel />
+      <!-- 中医知识库 T5（内置 0 条，用户自备有来源条目导入；不编造药效/处方） -->
+      <TcmKnowledgePanel />
       <!-- 今日历面 · 传统时序（B2 联动：与上方节气养生对照当日七曜/二十八宿） -->
       <DailyAlmanacChip margin="var(--hf-s-2xl) auto" />
       <!-- 药膳食谱（medicinal-diet 模块） -->
@@ -219,6 +223,8 @@ import { derivePassiveHealthImagery } from '../modules/body-wisdom/passive-healt
 import ConstitutionTrendPanel from '../components/ConstitutionTrendPanel.vue'
 import ConstitutionPanel from '../components/ConstitutionPanel.vue'
 import SolarTermPanel from '../components/body-wisdom/SolarTermPanel.vue'
+import FiveMovementsPanel from '../components/body-wisdom/FiveMovementsPanel.vue'
+import TcmKnowledgePanel from '../components/body-wisdom/TcmKnowledgePanel.vue'
 import MedicinalDietPanel from '../components/body-wisdom/MedicinalDietPanel.vue'
 import HealthArchivePanel from '../components/HealthArchivePanel.vue'
 import MeridianCheckPanel from '../components/MeridianCheckPanel.vue'

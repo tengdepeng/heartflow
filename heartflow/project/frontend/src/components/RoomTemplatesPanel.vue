@@ -496,7 +496,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 
 .rtp-btn--danger {
   color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.7);
-  border-color: rgba(196, 106, 90, 0.2);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
 }
 
 /* ---- 列表 ---- */
@@ -548,12 +548,12 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 }
 
 .rtp-badge--builtin {
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
   color: var(--w2-rtp-badge-builtin-fg, rgb(147, 163, 131));
 }
 
 .rtp-badge--active {
-  background: rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.85);
 }
 

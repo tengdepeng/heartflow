@@ -323,7 +323,7 @@ function triggerCheckin() {
 .panel-btn.primary {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .panel-btn.primary:hover {

@@ -208,7 +208,7 @@ function dueClass(t: Task): string {
 .qbp-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 .qbp-badge {
@@ -246,7 +246,7 @@ function dueClass(t: Task): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--border-light, #3a332a);
   background: color-mix(in srgb, var(--bg-card, #241f18) 55%, transparent);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -289,7 +289,7 @@ function dueClass(t: Task): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: color-mix(in srgb, var(--bg-card, #241f18) 55%, transparent);
   border: 1px solid var(--border-light, #3a332a);
 }
@@ -361,7 +361,7 @@ function dueClass(t: Task): string {
   display: block;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin-bottom: var(--hf-s-xs);
   word-break: break-all;
 }
@@ -386,7 +386,7 @@ function dueClass(t: Task): string {
 }
 .qbp-task-del:hover {
   opacity: 1;
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .qbp-task-meta {
   display: flex;
@@ -409,12 +409,12 @@ function dueClass(t: Task): string {
   border-color: color-mix(in srgb, var(--warning) 40%, transparent);
 }
 .qbp-task-status.s-done {
-  color: #8a9a7a;
-  border-color: color-mix(in srgb, #8a9a7a 40%, transparent);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 40%, transparent);
 }
 .qbp-task-focus {
   font-size: var(--hf-f-micro);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 /* INCR-532 · 回溯式关联最近专注 */
 .qbp-task-link {
@@ -440,7 +440,7 @@ function dueClass(t: Task): string {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .qbp-task-due.overdue {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .qbp-task-due.today {
   color: var(--warning);
@@ -467,7 +467,7 @@ function dueClass(t: Task): string {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .qbp-insight-mark {
   color: var(--warning);

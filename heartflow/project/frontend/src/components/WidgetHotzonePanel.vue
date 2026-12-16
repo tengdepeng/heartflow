@@ -254,10 +254,10 @@ function onCanvasUp() {
 .whz-del {
   margin-left: auto;
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid rgba(196, 106, 90, 0.4);
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

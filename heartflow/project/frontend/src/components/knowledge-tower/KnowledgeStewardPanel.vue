@@ -242,16 +242,16 @@ function linkSuggestion(targetId: string) {
   flex-shrink: 0;
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(240, 192, 64, 0.3);
-  background: rgba(240, 192, 64, 0.1);
-  color: var(--accent-text, #d4a574);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .ksp-link-btn:hover {
-  background: rgba(240, 192, 64, 0.2);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.2);
 }
 .ksp-question {
   display: flex;
@@ -271,7 +271,7 @@ function linkSuggestion(targetId: string) {
   justify-content: center;
   font-size: var(--hf-f-micro);
   color: var(--warning);
-  border: 1px solid rgba(240, 192, 64, 0.3);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
 }
 .ksp-q-text {
   font-size: var(--hf-f-xs);

@@ -181,7 +181,7 @@ function pick(f: LunarFeature): void {
   fill: rgba(214, 208, 190, 0.28); stroke: rgba(214, 208, 190, 0.55); stroke-width: 0.8;
   cursor: pointer; transition: fill calc(var(--hf-motion-sm) + 10ms), stroke calc(var(--hf-motion-sm) + 10ms);
 }
-.mna-feat.is-active { fill: rgba(138, 180, 255, 0.5); stroke: #8ab4ff; }
+.mna-feat.is-active { fill: rgba(138, 180, 255, 0.5); stroke: rgb(var(--hf-ink-azure-138-180-255-rgb)); }
 .mna-feat.is-far { opacity: 0.35; stroke-dasharray: 2 2; }
 .mna-mare, .mna-oceanus { fill: rgba(120, 140, 180, 0.30); }
 .mna-sinus { fill: rgba(120, 160, 180, 0.30); }
@@ -195,7 +195,7 @@ function pick(f: LunarFeature): void {
 }
 .mna-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .mna-card-head b { font-size: var(--hf-f-sm); }
-.mna-card-type { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(138, 180, 255, 0.14); color: #8ab4ff; }
+.mna-card-type { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(138, 180, 255, 0.14); color: rgb(var(--hf-ink-azure-138-180-255-rgb)); }
 .mna-card-latin { margin: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); opacity: 0.6; }
 .mna-card-meta { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); opacity: 0.78; }
 .mna-card-far { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--warning); opacity: 0.85; }
@@ -210,7 +210,7 @@ function pick(f: LunarFeature): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); border: 1px solid rgba(148, 163, 184, 0.25);
   border-radius: var(--hf-r-pill); background: transparent; color: var(--w2-mna-chip-fg, inherit); cursor: pointer; transition: all calc(var(--hf-motion-sm) + 10ms);
 }
-.mna-chip.is-active { border-color: #8ab4ff; color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }
+.mna-chip.is-active { border-color: rgb(var(--hf-ink-azure-138-180-255-rgb)); color: rgb(var(--hf-ink-azure-138-180-255-rgb)); background: rgba(138, 180, 255, 0.12); }
 .mna-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; display: grid; gap: var(--hf-s-xs); }
 .mna-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);

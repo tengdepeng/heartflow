@@ -150,7 +150,7 @@ function cmpWidth(value: number, all: number[]): string {
 .syo-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 .syo-badge {
@@ -165,14 +165,14 @@ function cmpWidth(value: number, all: number[]): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .syo-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
 .syo-empty {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .syo-years {
   display: flex;
@@ -185,7 +185,7 @@ function cmpWidth(value: number, all: number[]): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--border-light, #3a332a);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -214,7 +214,7 @@ function cmpWidth(value: number, all: number[]): string {
 }
 .syo-ov-cell span {
   font-size: var(--hf-f-micro);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .syo-ov-cell b {
   font-size: var(--hf-f-base);
@@ -232,7 +232,7 @@ function cmpWidth(value: number, all: number[]): string {
   display: block;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin-bottom: var(--hf-s-sm);
 }
 .syo-heatmap {
@@ -259,7 +259,7 @@ function cmpWidth(value: number, all: number[]): string {
 }
 .syo-heat-label {
   font-size: var(--hf-f-micro);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 .syo-compare {
   display: flex;
@@ -274,7 +274,7 @@ function cmpWidth(value: number, all: number[]): string {
 .syo-cmp-year {
   width: 40px;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   flex-shrink: 0;
 }
 .syo-cmp-track {
@@ -287,7 +287,7 @@ function cmpWidth(value: number, all: number[]): string {
 .syo-cmp-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning));
   transition: width var(--hf-motion-xl);
 }
 .syo-cmp-count {
@@ -313,7 +313,7 @@ function cmpWidth(value: number, all: number[]): string {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .syo-insight-mark {
   color: var(--warning);

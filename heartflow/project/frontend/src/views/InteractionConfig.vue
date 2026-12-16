@@ -681,7 +681,7 @@ function saveRule() {
 }
 
 .modal-card {
-  background: rgba(26, 22, 18, 0.95);
+  background: rgba(var(--hf-ink-warm-26-22-18-rgb), 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-md); padding: var(--hf-s-2xl);
   width: 440px; max-width: 90vw;

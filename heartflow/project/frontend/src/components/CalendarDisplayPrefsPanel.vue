@@ -219,7 +219,7 @@ const TOGGLES: ToggleItem[] = [
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #fff;
+  background: rgb(var(--hf-ink-gray-255-255-255-rgb));
   transition: transform var(--hf-motion-md);
 }
 .calp-switch.is-on { background: rgba(var(--accent-rgb), 0.7); }

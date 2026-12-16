@@ -133,12 +133,12 @@ onMounted(() => {
 
 <style scoped>
 .rfl-panel {
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.10), rgba(138, 154, 122, 0.03));
-  border: 1px solid rgba(138, 154, 122, 0.28);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.10), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.03));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.28);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-top: var(--hf-s-lg);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .rfl-head {
@@ -169,19 +169,19 @@ onMounted(() => {
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.22);
-  color: var(--w2-rfl-badge-fg, #8a9a7a);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
+  color: var(--w2-rfl-badge-fg, rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 
 .rfl-badge-low {
-  background: rgba(196, 106, 90, 0.22);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
   color: var(--w2-rfl-badge-fg, #e88a76);
 }
 
 .rfl-block {
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px dashed rgba(138, 154, 122, 0.2);
+  border-top: 1px dashed rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 .rfl-block-title {
@@ -217,7 +217,7 @@ onMounted(() => {
 
 .rfl-input {
   background: var(--hf-overlay-black-8);
-  border: 1px solid rgba(138, 154, 122, 0.3);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   border-radius: var(--hf-r-sm);
   color: inherit;
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -226,8 +226,8 @@ onMounted(() => {
 }
 
 .rfl-btn {
-  background: rgba(138, 154, 122, 0.18);
-  border: 1px solid rgba(138, 154, 122, 0.4);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4);
   color: inherit;
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -236,7 +236,7 @@ onMounted(() => {
 }
 
 .rfl-btn--primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 
 .rfl-btn:disabled {
@@ -255,7 +255,7 @@ onMounted(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  background: rgba(138, 154, 122, 0.12);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
 }
@@ -267,7 +267,7 @@ onMounted(() => {
 .rfl-created {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .rfl-list {
@@ -278,7 +278,7 @@ onMounted(() => {
 
 .rfl-card {
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
 }

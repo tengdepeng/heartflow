@@ -2,12 +2,14 @@
 withDefaults(
   defineProps<{
     variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+    size?: 'sm' | 'md'
     type?: 'button' | 'submit' | 'reset'
     disabled?: boolean
     block?: boolean
   }>(),
   {
     variant: 'primary',
+    size: 'md',
     type: 'button',
     disabled: false,
     block: false,
@@ -20,7 +22,11 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
 <template>
   <button
     class="hf-btn"
-    :class="[`hf-btn--${variant}`, { 'hf-btn--block': block }]"
+    :class="[
+      `hf-btn--${variant}`,
+      size === 'sm' ? 'hf-btn--sm' : '',
+      { 'hf-btn--block': block },
+    ]"
     :type="type"
     :disabled="disabled"
     @click="$emit('click', $event)"
@@ -48,8 +54,6 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  /* 具名属性过渡：不用 all，避免无关属性被拖进动画（如未来新增的 filter/padding）；
-     时长 180ms 落在 150–300ms 区间，并挂宪法 --hf-animate-speed 全局调速 */
   transition:
     background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
     border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
@@ -58,12 +62,19 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
     transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
   -webkit-tap-highlight-color: transparent;
 }
-.hf-btn--block {
-  width: 100%;
-}
+.hf-btn--block { width: 100%; }
 
-/* 光泽扫过：斜向高光自左出、向右扫过，纯合成层 transform 不重绘。
-   仅 primary/secondary 启用（front 微覆文字，毛玻璃质感）；hover:hover 收进，触屏不粘滞。 */
+/* ---- 小尺寸（sm）变体 ---- */
+.hf-btn--sm {
+  min-height: 28px;
+  padding: var(--hf-s-xs, 4px) var(--hf-s-sm, 8px);
+  font-size: var(--hf-f-xs, 12px);
+  font-weight: var(--hf-fw-medium);
+  border-radius: var(--hf-r-xs, 4px);
+}
+.hf-btn--sm::before { display: none; } /* 小尺寸光泽扫过太密集 */
+
+/* 光泽扫过 */
 .hf-btn::before {
   content: '';
   position: absolute;
@@ -76,9 +87,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
 }
 @media (hover: hover) {
   .hf-btn--primary:hover::before,
-  .hf-btn--secondary:hover::before {
-    transform: translateX(130%);
-  }
+  .hf-btn--secondary:hover::before { transform: translateX(130%); }
 }
 
 /* Primary */
@@ -86,9 +95,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   background: var(--accent);
   color: #1a1208;
 }
-.hf-btn--primary:active:not(:disabled) {
-  transform: translateY(1px) scale(0.975);
-}
+.hf-btn--primary:active:not(:disabled) { transform: translateY(1px) scale(0.975); }
 
 /* Secondary */
 .hf-btn--secondary {
@@ -97,7 +104,6 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   border-color: var(--border-color);
 }
 .hf-btn--secondary:active:not(:disabled) {
-  /* 描边变体补按压缩进反馈（原实现只有 hover，点下去毫无回应） */
   transform: translateY(1px) scale(0.975);
   background: var(--accent-glow);
   border-color: var(--accent-dim);
@@ -119,11 +125,9 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   background: var(--danger);
   color: #1a0a0a;
 }
-.hf-btn--danger:active:not(:disabled) {
-  transform: translateY(1px) scale(0.975);
-}
+.hf-btn--danger:active:not(:disabled) { transform: translateY(1px) scale(0.975); }
 
-/* ---- 悬停族：收进 (hover:hover)，触屏上 :hover 会粘滞，避免「点完卡在抬起态」 ---- */
+/* Hover 族——收进 (hover:hover) 防触屏粘滞 */
 @media (hover: hover) {
   .hf-btn--primary:hover:not(:disabled) {
     filter: brightness(1.08);
@@ -144,9 +148,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   }
 }
 
-/* Disabled —— 修复：原实现用 --text-muted-alt 涂成灰块，导致 ghost/secondary
-   被禁用后完全丢失变体身份（看起来像另一种按钮）。改为「褪色 + 轻度去饱和」，
-   保留各变体自身底色与边框，语义仍清晰，且不再误导视觉层级。 */
+/* Disabled：褪色 + 轻度去饱和，保留变体身份 */
 .hf-btn:disabled {
   opacity: 0.45;
   filter: grayscale(0.25);
@@ -155,15 +157,12 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   transform: none;
 }
 
-/* A11y focus ring —— 双层环（底色间隙 + 琥珀环），
-   保证在任意背景、以及「本身就是琥珀底」的 primary 上都清晰可辨 */
+/* A11y focus ring */
 .hf-btn:focus-visible {
   outline: none;
-  box-shadow:
-    var(--hf-ring-focus);
+  box-shadow: var(--hf-ring-focus);
 }
 
-/* 窄屏：略收尺寸与内边距，避免长文案按钮在 360px 屏溢出 */
 @media (max-width: 639px) {
   .hf-btn {
     min-height: 38px;
@@ -172,7 +171,6 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   }
 }
 
-/* 减少动态：关闭光泽扫过，按压仅保留位移（scale 回弹一并关） */
 @media (prefers-reduced-motion: reduce) {
   .hf-btn::before { transition: none; }
   .hf-btn--primary:hover::before,

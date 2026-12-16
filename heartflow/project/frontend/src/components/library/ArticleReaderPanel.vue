@@ -372,8 +372,8 @@ onBeforeUnmount(() => {
 }
 
 .arp-btn--danger {
-  border-color: rgba(196, 106, 90, 0.45);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.45);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .arp-btn--tts {
@@ -414,7 +414,7 @@ onBeforeUnmount(() => {
 .arp-error {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .arp-warn {
@@ -443,7 +443,7 @@ onBeforeUnmount(() => {
 .arp-summary-error {
   flex-basis: 100%;
   font-size: var(--hf-f-micro);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .arp-body {
@@ -686,8 +686,8 @@ onBeforeUnmount(() => {
 }
 
 .arp-anno-del {
-  border-color: rgba(196, 106, 90, 0.35);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .arp-foot {

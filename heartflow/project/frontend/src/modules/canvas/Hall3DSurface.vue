@@ -92,7 +92,7 @@ onUnmounted(() => {
   transform: translateX(-50%);
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
-  color: color-mix(in srgb, var(--accent-text, #d4a574) 80%, transparent);
+  color: color-mix(in srgb, var(--accent-text, var(--accent)) 80%, transparent);
   background: rgba(8, 11, 20, 0.5);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);

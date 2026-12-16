@@ -172,7 +172,7 @@ function shortTime(iso: string): string {
 .cbp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .cbp-sub {
   font-size: var(--hf-f-xs);
@@ -211,7 +211,7 @@ function shortTime(iso: string): string {
      ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
   border-color: var(--warning);
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .cbp-stats {
   display: flex;
@@ -225,8 +225,8 @@ function shortTime(iso: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.05);
-  border: 1px solid rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   min-width: 68px;
 }
 .cbp-stat-value {
@@ -244,12 +244,12 @@ function shortTime(iso: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.08);
-  border: 1px solid rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
 }
 .cbp-result.fail {
-  background: rgba(196, 106, 90, 0.08);
-  border-color: rgba(196, 106, 90, 0.25);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25);
 }
 .cbp-result-emoji {
   font-size: var(--hf-icon-md);
@@ -262,7 +262,7 @@ function shortTime(iso: string): string {
   display: block;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .cbp-result-meta {
   display: block;
@@ -296,7 +296,7 @@ function shortTime(iso: string): string {
   display: block;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .cbp-recipe-desc {
   display: block;
@@ -316,7 +316,7 @@ function shortTime(iso: string): string {
 .cbp-recipe-tag {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(240, 192, 64, 0.1);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .cbp-btn {
@@ -331,13 +331,13 @@ function shortTime(iso: string): string {
   flex-shrink: 0;
 }
 .cbp-btn:hover {
-  border-color: rgba(240, 192, 64, 0.4);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .cbp-btn--primary {
   border-color: var(--warning);
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .cbp-empty {
   font-size: var(--hf-f-xs);

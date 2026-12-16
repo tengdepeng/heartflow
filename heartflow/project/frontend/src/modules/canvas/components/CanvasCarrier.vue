@@ -336,7 +336,7 @@ const displayBeads = computed<BeadPos[]>(() => {
 .carrier-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.5px;
   opacity: 0.85;
   max-width: 140px;

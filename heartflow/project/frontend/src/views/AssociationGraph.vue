@@ -218,7 +218,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 var(--hf-bottom-safe, 80px);
   min-height: 100%;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ag-overview {
   display: flex;

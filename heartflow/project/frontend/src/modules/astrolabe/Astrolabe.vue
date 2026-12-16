@@ -971,7 +971,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   flex: 1;
   min-width: 0;
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 2;

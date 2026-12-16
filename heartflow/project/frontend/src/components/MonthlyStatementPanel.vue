@@ -84,16 +84,16 @@ function exportCsv(): void {
 
 <style scoped>
 .msp-panel {
-  background: #20241f;
+  background: rgb(var(--hf-ink-moss-32-36-31-rgb));
   border: 1px solid #333a33;
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
   margin-top: var(--hf-s-md);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
 }
 .msp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
 .msp-title { font-weight: var(--hf-fw-semibold); }
-.msp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
+.msp-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); flex: 1; }
 
 .msp-toolbar {
   display: flex;
@@ -103,35 +103,35 @@ function exportCsv(): void {
   flex-wrap: wrap;
 }
 .msp-month {
-  background: #161a15;
-  border: 1px solid #374136;
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb));
+  border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb));
   border-radius: var(--hf-r-sm);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   color-scheme: dark;
 }
-.msp-date-hint { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.msp-date-hint { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 
 .msp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .msp-card {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xxs);
-  background: #161a15;
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb));
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
 }
-.msp-k { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.msp-k { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .msp-v { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
-.msp-v.pos { color: #8a9a7a; }
-.msp-v.neg { color: #c46a5a; }
+.msp-v.pos { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.msp-v.neg { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 .msp-top { margin-bottom: var(--hf-s-md); }
-.msp-sec-h { color: #8a9a7a; font-size: var(--hf-f-sm); margin-bottom: var(--hf-s-xs); }
+.msp-sec-h { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); margin-bottom: var(--hf-s-xs); }
 .msp-toplist { margin: 0; padding-left: var(--hf-s-lg); display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.msp-top-it { font-size: var(--hf-f-sm); color: #b7c0a8; }
-.msp-top-it b { float: right; color: #d9decf; }
+.msp-top-it { font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-moss-183-192-168-rgb)); }
+.msp-top-it b { float: right; color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
 
 .msp-empty { font-size: var(--hf-f-xs); color: rgba(190, 205, 180, 0.95); } /* W2: #6b7563 3.26 on deep green card -> light-green */
 /* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动 */
@@ -139,8 +139,8 @@ function exportCsv(): void {
 
 .msp-actions { display: flex; gap: var(--hf-s-sm); }
 .msp-btn {
-  background: #8a9a7a;
-  color: #171a15;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  color: rgb(var(--hf-ink-moss-23-26-21-rgb));
   border: none;
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);

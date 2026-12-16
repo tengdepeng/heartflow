@@ -409,13 +409,13 @@ function formatDuration(ms: number) {
 .ppl-panel .panel-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
 }
 
 .ppl-panel .panel-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   margin: var(--hf-s-xxs) 0 0;
 }
 
@@ -437,12 +437,12 @@ function formatDuration(ms: number) {
 
 .ppl-stat b {
   font-size: var(--hf-f-xl);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .ppl-stat span {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-stage-bar {
@@ -460,7 +460,7 @@ function formatDuration(ms: number) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-stage-chip i {
@@ -477,13 +477,13 @@ function formatDuration(ms: number) {
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .ppl-block-sub {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-list {
@@ -521,7 +521,7 @@ function formatDuration(ms: number) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.08);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-stage-badge {
@@ -542,21 +542,21 @@ function formatDuration(ms: number) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.06);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-toggle {
   margin-left: auto;
   background: none;
   border: none;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   cursor: pointer;
   font-size: var(--hf-f-xs);
 }
 
 .ppl-content {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   margin: var(--hf-s-xs) 0 0;
   line-height: 1.5;
 }
@@ -574,7 +574,7 @@ function formatDuration(ms: number) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.06);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
 }
 
@@ -583,8 +583,8 @@ function formatDuration(ms: number) {
 }
 
 .panel-btn.small.danger {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
 }
 
 .panel-btn.small.ghost {
@@ -614,11 +614,11 @@ function formatDuration(ms: number) {
 
 .ppl-history-time,
 .ppl-history-duration {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-history-comment {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-style: italic;
 }
 
@@ -636,7 +636,7 @@ function formatDuration(ms: number) {
 }
 
 .ppl-version.cmp {
-  border-color: rgba(240, 192, 64, 0.5);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.5);
 }
 
 .ppl-version-top {
@@ -648,11 +648,11 @@ function formatDuration(ms: number) {
 }
 
 .ppl-version-top b {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .ppl-version-note {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-version-pct {
@@ -663,7 +663,7 @@ function formatDuration(ms: number) {
 .ppl-version-time {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-version-actions {
@@ -691,7 +691,7 @@ function formatDuration(ms: number) {
 .ppl-diff-meta {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-diff-block {
@@ -704,15 +704,15 @@ function formatDuration(ms: number) {
 }
 
 .ppl-diff-added {
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
 }
 
 .ppl-diff-removed {
-  background: rgba(196, 106, 90, 0.15);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.15);
 }
 
 .ppl-diff-modified {
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
 }
 
 .ppl-diff-tag {
@@ -724,7 +724,7 @@ function formatDuration(ms: number) {
   margin: 0;
   white-space: pre-wrap;
   word-break: break-all;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-stat-grid {
@@ -742,7 +742,7 @@ function formatDuration(ms: number) {
 .ppl-stat-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .ppl-stat-rows {
@@ -756,16 +756,16 @@ function formatDuration(ms: number) {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
 .ppl-stat-row b {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .ppl-empty-hint {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   margin: var(--hf-s-xs) 0;
 }
 </style>

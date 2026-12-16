@@ -134,7 +134,7 @@ function healthLabel(level: string): string {
 .gbp-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .gbp-badge {
   font-size: var(--hf-f-xs);
@@ -171,7 +171,7 @@ function healthLabel(level: string): string {
 }
 .gbp-sum b {
   font-size: var(--hf-f-xl);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .gbp-sum span {
   font-size: var(--hf-f-xs);
@@ -210,7 +210,7 @@ function healthLabel(level: string): string {
 }
 .gbp-li:last-child { border-bottom: none; }
 .gbp-list--old { max-height: 200px; overflow-y: auto; }
-.gbp-li-title { color: #e8e4d8; }
+.gbp-li-title { color: rgb(var(--hf-ink-warm-232-228-216-rgb)); }
 .gbp-li-meta { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5); }
 .gbp-li-tag {
   font-size: var(--hf-f-xs);
@@ -218,8 +218,8 @@ function healthLabel(level: string): string {
   border-radius: var(--hf-r-md);
 }
 .gbp-li-tag--warning { color: #c4a05a; background: rgba(196, 160, 90, 0.15); }
-.gbp-li-tag--critical { color: #c46a5a; background: rgba(196, 106, 90, 0.15); }
-.gbp-li-tag--healthy { color: #8a9a7a; background: rgba(138, 154, 122, 0.15); }
+.gbp-li-tag--critical { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.15); }
+.gbp-li-tag--healthy { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15); }
 .gbp-hint { margin: 0; color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55); font-size: var(--hf-f-xs); }
 
 /* W2 A4 第67批：同 gv-panel 变体——.gbp rgba(20,24,20,0.35) 浅底叠中灰 rgb(166,166,162)，

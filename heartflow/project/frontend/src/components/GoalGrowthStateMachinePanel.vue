@@ -212,8 +212,8 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-edge { display: flex; align-items: center; gap: var(--hf-s-xs); color: rgba(232, 221, 208, 0.4); }
 .gsm-edge-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); }
 .gsm-edge-arrow { font-size: var(--hf-f-sm); }
-.gsm-side { display: flex; align-items: center; gap: var(--hf-s-sm); color: rgba(240, 192, 64, 0.6); font-size: var(--hf-f-xs); }
-.gsm-side-line { width: 26px; height: 1px; background: rgba(240, 192, 64, 0.4); }
+.gsm-side { display: flex; align-items: center; gap: var(--hf-s-sm); color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.6); font-size: var(--hf-f-xs); }
+.gsm-side-line { width: 26px; height: 1px; background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4); }
 .gsm-footnote { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); }
 
 /* ② 状态检视 */
@@ -242,23 +242,23 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-transition-path { color: rgba(232, 221, 208, 0.85); font-weight: var(--hf-fw-semibold); }
 .gsm-transition-label { color: var(--gsm-accent); }
 .gsm-transition-desc { color: rgba(232, 221, 208, 0.5); font-size: var(--hf-f-xs); }
-.gsm-auto { margin-top: var(--hf-s-sm); display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(240, 192, 64, 0.85); }
-.gsm-auto-badge { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(240, 192, 64, 0.16); border: 1px solid rgba(240, 192, 64, 0.4); font-size: var(--hf-f-micro); }
+.gsm-auto { margin-top: var(--hf-s-sm); display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.85); }
+.gsm-auto-badge { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16); border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4); font-size: var(--hf-f-micro); }
 
 .gsm-health-level { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
-.gsm-health-level--healthy { color: #8a9a7a; background: rgba(138, 154, 122, 0.16); }
-.gsm-health-level--warning { color: var(--warning); background: rgba(240, 192, 64, 0.16); }
-.gsm-health-level--critical { color: #c46a5a; background: rgba(196, 106, 90, 0.16); }
+.gsm-health-level--healthy { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16); }
+.gsm-health-level--warning { color: var(--warning); background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16); }
+.gsm-health-level--critical { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.16); }
 .gsm-health-score { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: rgba(232, 221, 208, 0.9); }
 .gsm-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .gsm-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); }
-.gsm-bar-fill--healthy { background: linear-gradient(90deg, #8a9a7a, #a8b68f); }
+.gsm-bar-fill--healthy { background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), #a8b68f); }
 .gsm-bar-fill--warning { background: linear-gradient(90deg, #f0b040, var(--warning)); }
-.gsm-bar-fill--critical { background: linear-gradient(90deg, #c46a5a, #d9927a); }
+.gsm-bar-fill--critical { background: linear-gradient(90deg, rgb(var(--hf-ink-warm-196-106-90-rgb)), #d9927a); }
 .gsm-suggest { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; }
 .gsm-suggest-item { position: relative; padding-left: var(--hf-s-md); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.75); margin-top: var(--hf-s-xs); }
 .gsm-suggest-item::before { content: '·'; position: absolute; left: 0; color: var(--gsm-accent); }
-.gsm-ok { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: #8a9a7a; }
+.gsm-ok { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 
 .gsm-empty { margin: 0; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 .gsm-empty--big { text-align: center; padding: var(--hf-s-xl) 0; }

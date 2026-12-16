@@ -391,9 +391,9 @@ function fmt(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .hgp-btn--danger {
-  border-color: rgba(196, 106, 90, 0.3);
-  color: #c46a5a;
-  background: rgba(196, 106, 90, 0.08);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
 }
 
 .hgp-tabs {

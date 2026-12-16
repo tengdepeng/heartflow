@@ -492,7 +492,7 @@ async function handleSave() {
 }
 
 .runtime-badge.is-declarative {
-  color: var(--w2-runtime-badge-fg, rgba(232, 224, 216, 0.85));
+  color: var(--w2-runtime-badge-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.85));
   background: rgba(var(--bg-card-rgb), 0.4);
   border-color: var(--border-color);
   opacity: 0.8;

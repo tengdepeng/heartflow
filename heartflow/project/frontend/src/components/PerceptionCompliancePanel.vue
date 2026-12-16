@@ -167,7 +167,7 @@ function alwaysOnLabel(item: string): string {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .pcm-badge {
@@ -179,21 +179,21 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-badge--off {
-  color: #8a9a7a;
-  border-color: rgba(138, 154, 122, 0.35);
-  background: rgba(138, 154, 122, 0.12);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
 }
 
 .pcm-badge--mild {
   color: var(--warning);
-  border-color: rgba(240, 192, 64, 0.35);
-  background: rgba(240, 192, 64, 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.35);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
 }
 
 .pcm-badge--wide {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.35);
-  background: rgba(196, 106, 90, 0.12);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
 }
 
 .pcm-block {
@@ -255,8 +255,8 @@ function alwaysOnLabel(item: string): string {
   flex-shrink: 0;
 }
 [data-bg="light"] .pcm-badge { color: rgba(62, 52, 40, 0.9); } /* 浅底 2.6→7.92 */
-[data-bg="light"] .pcm-rule-mark { color: #7a5916; } /* 金字形 1.64→5.76 保色相 */
-[data-bg="light"] .pcm-btn { color: #7a5916; } /* 浅底 1.53→5.76 保金语义 */
+[data-bg="light"] .pcm-rule-mark { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); } /* 金字形 1.64→5.76 保色相 */
+[data-bg="light"] .pcm-btn { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); } /* 浅底 1.53→5.76 保金语义 */
 
 /* 可配置采集项 */
 .pcm-items {
@@ -275,7 +275,7 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-item.is-on {
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
 }
 
 .pcm-item-icon {
@@ -294,7 +294,7 @@ function alwaysOnLabel(item: string): string {
 .pcm-item-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .pcm-item-desc {
@@ -324,8 +324,8 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-switch.is-on {
-  background: rgba(138, 154, 122, 0.45);
-  border-color: rgba(138, 154, 122, 0.5);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.45);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5);
 }
 
 .pcm-switch-knob {
@@ -341,7 +341,7 @@ function alwaysOnLabel(item: string): string {
 
 .pcm-switch.is-on .pcm-switch-knob {
   transform: translateX(16px);
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 /* 恒开项 */
@@ -371,8 +371,8 @@ function alwaysOnLabel(item: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(240, 192, 64, 0.4);
-  background: rgba(240, 192, 64, 0.14);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
   color: var(--warning);
   cursor: pointer;
   transition: opacity var(--hf-motion-md);

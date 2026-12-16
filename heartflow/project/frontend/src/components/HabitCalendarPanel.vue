@@ -188,7 +188,7 @@ function shortDate(iso: string | null): string {
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(195, 159, 106, 0.25);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(138, 154, 122, 0.04));
+  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
 }
 .hcp-head {
   display: flex;
@@ -204,15 +204,15 @@ function shortDate(iso: string | null): string {
 .hcp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  background: rgba(196, 106, 90, 0.18);
-  border: 1px solid rgba(196, 106, 90, 0.5);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.18);
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5);
   color: #d98c7a;
   font-size: var(--hf-f-xs);
 }
 .hcp-badge-neutral { background: rgba(148, 145, 138, 0.12); border-color: rgba(148, 145, 138, 0.4); color: #a09b91; }
 .hcp-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 .hcp-block { margin-top: var(--hf-s-md); }
-.hcp-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-sm); }
+.hcp-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); margin-bottom: var(--hf-s-sm); }
 .hcp-sub-empty { font-size: var(--hf-f-xs); opacity: 0.6; }
 
 /* 概览 */
@@ -224,7 +224,7 @@ function shortDate(iso: string | null): string {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   text-align: center;
 }
-.hcp-cell-stats b { display: block; font-size: var(--hf-f-md); color: #f0d9a8; }
+.hcp-cell-stats b { display: block; font-size: var(--hf-f-md); color: rgb(var(--hf-ink-warm-240-217-168-rgb)); }
 .hcp-cell-stats span { font-size: var(--hf-f-xs); opacity: 0.7; }
 
 /* 热图 */
@@ -247,7 +247,7 @@ function shortDate(iso: string | null): string {
 .hcp-lv0 { background: rgba(148, 145, 138, 0.16); }
 .hcp-lv1 { background: rgba(195, 159, 106, 0.4); }
 .hcp-lv2 { background: rgba(195, 159, 106, 0.66); color: #1a1916; }
-.hcp-lv3 { background: rgba(196, 106, 90, 0.85); color: #fff7ec; }
+.hcp-lv3 { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.85); color: #fff7ec; }
 
 /* 维度统计 */
 .hcp-dim-head { display: flex; align-items: baseline; justify-content: space-between; }
@@ -261,7 +261,7 @@ function shortDate(iso: string | null): string {
   font-size: var(--hf-f-xs);
 }
 .hcp-dim-name { flex: 1; color: #e0d4ba; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hcp-dim-hits { color: #f0d9a8; min-width: 48px; }
+.hcp-dim-hits { color: rgb(var(--hf-ink-warm-240-217-168-rgb)); min-width: 48px; }
 .hcp-dim-last { opacity: 0.62; min-width: 64px; }
 .hcp-streak { color: #d98c7a; }
 .hcp-streak-zero { opacity: 0.45; }

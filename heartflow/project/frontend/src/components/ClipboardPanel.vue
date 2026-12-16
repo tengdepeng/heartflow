@@ -253,7 +253,7 @@ function fmtTime(iso: string): string {
 }
 
 .clp-stat-top {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .clp-stat-label {
@@ -337,18 +337,18 @@ function fmtTime(iso: string): string {
 }
 
 .clp-btn-primary {
-  background: rgba(196, 106, 90, 0.14);
-  border-color: rgba(196, 106, 90, 0.3);
-  color: #c46a5a;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .clp-btn-primary:hover:not(:disabled) {
-  background: rgba(196, 106, 90, 0.2);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
 }
 
 .clp-btn-clean {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.3);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 
 /* W2 浅底对比度：本组件 .clp-btn 用 var(--accent-text)，浅底解析为深靛 rgb(32,20,123)，
@@ -362,13 +362,13 @@ function fmtTime(iso: string): string {
 /* 第62批 A4：.clp-panel 用 rgba(--bg-card-rgb,0.45) 浅底叠中灰 rgb150 ⇒ 翻浅面；
    卡上状态原色/低α深墨随之重算，逐类补覆写 */
 [data-bg="light"] .clp-panel { background: rgba(255, 255, 255, 0.88); }
-[data-bg="light"] .clp-stat-num { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .clp-stat-num { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
 [data-bg="light"] .clp-stat-pinned { color: #6b5410; }
 [data-bg="light"] .clp-stat-top { color: #4a6b3a; }
 [data-bg="light"] .clp-stat-label,
 [data-bg="light"] .clp-block-label,
 [data-bg="light"] .clp-subtitle,
-[data-bg="light"] .clp-hint { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .clp-hint { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); }
 
 .clp-block-label {
   display: block;
@@ -459,8 +459,8 @@ function fmtTime(iso: string): string {
 }
 
 .clp-mini-danger:hover {
-  color: #c46a5a;
-  border-color: rgba(196, 106, 90, 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
 }
 
 .clp-snip-add {
@@ -483,9 +483,9 @@ function fmtTime(iso: string): string {
   justify-content: space-between;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(138, 154, 122, 0.2);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
   border-radius: var(--hf-r-sm);
-  background: rgba(138, 154, 122, 0.05);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.05);
 }
 
 .clp-snip-main {

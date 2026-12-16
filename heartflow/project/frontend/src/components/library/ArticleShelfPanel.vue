@@ -610,7 +610,7 @@ onMounted(() => {
 .asp-error {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .asp-builtin {
@@ -871,12 +871,12 @@ onMounted(() => {
 }
 
 .asp-act--danger {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .asp-act--danger:hover {
-  background: rgba(196, 106, 90, 0.14);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14);
 }
 
 @media (max-width: 480px) {

@@ -326,11 +326,11 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-panel-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .gp-panel-sub {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .gp-tabs {
   display: flex;
@@ -342,7 +342,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -351,13 +351,13 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-tab--active {
   background: rgba(120, 150, 200, 0.2);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .gp-block { margin-bottom: var(--hf-s-sm); }
 .gp-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   margin-bottom: var(--hf-s-sm);
 }
 .gp-stats {
@@ -377,12 +377,12 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .gp-stat-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   margin-top: var(--hf-s-xxs);
 }
 .gp-bar-row {
@@ -394,7 +394,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-bar-label {
   width: 72px;
   font-size: var(--hf-f-xs);
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
 }
 .gp-bar-track {
   flex: 1;
@@ -412,7 +412,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   width: 24px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .gp-log {
   background: rgba(20, 26, 38, 0.45);
@@ -434,7 +434,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 .gp-log-time {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
 }
 .gp-log-detail {
   font-size: var(--hf-f-sm);
@@ -446,7 +446,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   display: flex;
   gap: var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
 }
 .gp-snap-head {
   display: flex;
@@ -460,14 +460,14 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .gp-btn-primary {
   background: rgba(120, 150, 200, 0.2);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .gp-btn:disabled {
   opacity: 0.4;
@@ -504,7 +504,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 .gp-trend-label {
   font-size: var(--hf-f-micro);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin-top: var(--hf-s-xxs);
 }
 .gp-snap-list {
@@ -524,26 +524,26 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   width: 44px;
 }
 .gp-snap-status {
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   width: 56px;
 }
 .gp-snap-time {
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
 }
 .gp-snap-note {
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   font-style: italic;
 }
 .gp-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin: var(--hf-s-sm) 0 0;
 }
 
 /* ---- 多目标对比（OCTA 候选 F） ---- */
 .gp-compare-count {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .gp-compare-picker {
   display: flex;
@@ -556,7 +556,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
-  color: #aab6c9;
+  color: rgb(var(--hf-ink-azure-170-182-201-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -565,11 +565,11 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-chip--on {
   background: rgba(120, 150, 200, 0.2);
   border-color: rgba(140, 170, 220, 0.5);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .gp-compare-picker-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin: var(--hf-s-xs) 0 0;
 }
 .gp-compare-summary {
@@ -596,14 +596,14 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 .gp-rate--up { color: var(--success); }
 .gp-rate--down { color: #d98c7a; }
-.gp-rate--flat { color: #7a879c; }
+.gp-rate--flat { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
 .gp-compare-meta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--hf-s-md);
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
 }
 /* W2 growth-garden 路由浅底对比度收编（深底 base 逐字节不变）。
    .gp-panel 是硬编码深蓝玻璃渐变，浅底下合成 rgb(220~245) 浅底；
@@ -611,5 +611,5 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 [data-bg="light"] .gp-panel-sub,
 [data-bg="light"] .gp-hint,
 [data-bg="light"] .gp-tab,
-[data-bg="light"] .gp-tab--active { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .gp-tab--active { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.9); }
 </style>

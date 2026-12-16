@@ -921,9 +921,9 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 }
 
 .be-level--master {
-  color: #e8c060;
-  background: rgba(232, 192, 96, 0.12);
-  border: 1px solid rgba(232, 192, 96, 0.2);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.12);
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.2);
 }
 
 .be-level--advanced {
@@ -1186,7 +1186,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 }
 
 .bmir-star--active {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   text-shadow: 0 0 6px rgba(232, 192, 96, 0.3);
 }
 
@@ -1667,5 +1667,5 @@ select.bef-input {
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .be-level { color: #7a5916; } /* #876514 实测 4.31~4.49 卡门槛，压深到 #7a5916=5.14~5.36 */
+[data-bg="light"] .be-level { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); } /* #876514 实测 4.31~4.49 卡门槛，压深到 #7a5916=5.14~5.36 */
 </style>

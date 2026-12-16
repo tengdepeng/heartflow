@@ -493,7 +493,7 @@ onMounted(async () => {
 <style scoped>
 .traditions-view {
   min-height: 100%;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: transparent;
   position: relative;
 }
@@ -574,7 +574,7 @@ onMounted(async () => {
   border: 1px solid var(--hf-overlay-white-7);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   outline: none;
   width: 100%;
@@ -596,7 +596,7 @@ onMounted(async () => {
   border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), border-color var(--hf-motion-sm) var(--hf-ease-base);
@@ -768,7 +768,7 @@ onMounted(async () => {
   padding: 2px var(--hf-s-sm);
   border-radius: var(--radius-sm, 6px);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
 }
 .trad-lineage-del {
@@ -788,7 +788,7 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 .trad-lineage-form .trad-input { flex: 1 1 110px; min-width: 0; }
-.trad-lineage-arrow { color: var(--accent-text, #d4a574); font-size: var(--hf-f-sm); }
+.trad-lineage-arrow { color: var(--accent-text, var(--accent)); font-size: var(--hf-f-sm); }
 
 /* 根系收录进本地收藏：内联目标选择 */
 .trad-link-picker {
@@ -809,7 +809,7 @@ onMounted(async () => {
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   border-radius: var(--radius-sm, 6px);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   font-family: inherit;

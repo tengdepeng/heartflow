@@ -222,7 +222,7 @@ async function doReportCopy() {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -334,8 +334,8 @@ async function doReportCopy() {
   cursor: pointer;
 }
 .we-btn-primary {
-  background: rgba(240, 192, 64, 0.12);
-  border-color: rgba(240, 192, 64, 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
   /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
      ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));

@@ -265,7 +265,7 @@ function formatTime(ts: number): string {
   margin-bottom: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .psp-disabled-hint {
@@ -282,7 +282,7 @@ function formatTime(ts: number): string {
   padding: var(--hf-s-sm) var(--hf-s-md);
   font-size: var(--hf-f-sm);
   line-height: 1.55;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--hf-overlay-black-6);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
@@ -363,7 +363,7 @@ function formatTime(ts: number): string {
 .psp-clean-hint {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .psp-stats {
@@ -425,16 +425,16 @@ function formatTime(ts: number): string {
 }
 
 .psp-type-emergency {
-  background: rgba(196, 106, 90, 0.22);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
   color: #d98a7a;
 }
 
 .psp-safe {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .psp-unsafe {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
 .psp-checkin-time {
@@ -458,7 +458,7 @@ function formatTime(ts: number): string {
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--hf-overlay-black-6);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
@@ -480,7 +480,7 @@ function formatTime(ts: number): string {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--hf-overlay-black-6);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
@@ -489,8 +489,8 @@ function formatTime(ts: number): string {
   margin-top: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md) var(--hf-s-md);
-  background: rgba(196, 106, 90, 0.08);
-  border: 1px solid rgba(196, 106, 90, 0.25);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
@@ -501,7 +501,7 @@ function formatTime(ts: number): string {
   margin: 0;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-bold);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   animation: psp-ring 1.1s var(--hf-ease-in-out) infinite;
 }
 

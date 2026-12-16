@@ -171,7 +171,7 @@ defineExpose({ playing, activeIndex, start, pause, replay })
   width: 100%;
   height: 100%;
   display: block;
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 /* 目标字：淡色底，作为描红参照 */
 .sop-ghost {

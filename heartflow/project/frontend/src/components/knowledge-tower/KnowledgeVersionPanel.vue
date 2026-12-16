@@ -440,8 +440,8 @@ function fmtDate(iso: string): string {
 
 .kvp-btn:hover { background: rgba(240, 192, 96, 0.16); }
 
-.kvp-btn--rollback { border-color: rgba(196, 106, 90, 0.35); color: #c46a5a; background: rgba(196, 106, 90, 0.06); }
-.kvp-btn--rollback:hover { background: rgba(196, 106, 90, 0.14); }
+.kvp-btn--rollback { border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.06); }
+.kvp-btn--rollback:hover { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14); }
 
 .kvp-hint {
   font-size: var(--hf-f-xs);

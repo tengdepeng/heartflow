@@ -49,8 +49,8 @@ defineProps<{
 }
 /* 里程碑态给一点暖色强调（仍保持低饱和） */
 .pd-ritual-milestone {
-  border-color: rgba(240, 192, 64, 0.3);
-  background: rgba(240, 192, 64, 0.05);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.05);
 }
 .pd-ritual-silence {
   opacity: 0.82;

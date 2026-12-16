@@ -301,9 +301,9 @@ function doExport() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
-  border: 1px solid rgba(240, 192, 64, 0.25);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25);
 }
 .atp-empty {
   padding: var(--hf-s-xl) 0;
@@ -339,7 +339,7 @@ function doExport() {
   cursor: pointer;
 }
 .atp-tab.active {
-  background: rgba(240, 192, 64, 0.14);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.14);
   color: var(--warning);
 }
 .atp-config {
@@ -394,7 +394,7 @@ function doExport() {
 }
 .atp-seg-warn {
   font-size: var(--hf-f-xs);
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .atp-list {
   list-style: none;
@@ -414,10 +414,10 @@ function doExport() {
   font-size: var(--hf-f-xs);
 }
 .atp-sev-danger, .atp-sev-critical {
-  background: rgba(196, 106, 90, 0.1);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1);
 }
 .atp-sev-warning {
-  background: rgba(240, 192, 64, 0.1);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.1);
 }
 .atp-item-time {
   flex: 0 0 86px;
@@ -436,8 +436,8 @@ function doExport() {
   flex: 0 0 34px;
   font-size: var(--hf-f-xs);
 }
-.atp-res-success { color: #8a9a7a; }
-.atp-res-failure { color: #c46a5a; }
+.atp-res-success { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.atp-res-failure { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .atp-res-blocked { color: #e74c3c; }
 .atp-item-sev {
   flex: 0 0 34px;
@@ -495,7 +495,7 @@ function doExport() {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #8a9a7a, var(--warning));
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), var(--warning));
 }
 .atp-agg-count {
   flex: 0 0 74px;
@@ -542,7 +542,7 @@ function doExport() {
 .atp-trend-bar {
   width: 14px;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
-  background: linear-gradient(180deg, var(--warning), #8a9a7a);
+  background: linear-gradient(180deg, var(--warning), rgb(var(--hf-ink-moss-138-154-122-rgb)));
 }
 .atp-trend-col-label {
   margin-top: var(--hf-s-xs);
@@ -588,13 +588,13 @@ function doExport() {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 64, 0.16);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
   color: var(--warning);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .atp-btn:hover {
-  background: rgba(240, 192, 64, 0.26);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.26);
 }
 .atp-export-result {
   padding: var(--hf-s-sm);
@@ -603,7 +603,7 @@ function doExport() {
 }
 .atp-export-ok {
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .atp-export-preview {
   margin: var(--hf-s-sm) 0 0;

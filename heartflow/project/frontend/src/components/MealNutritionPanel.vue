@@ -302,7 +302,7 @@ const TREND_LABELS: Record<string, string> = {
   color: var(--error);
 }
 .mn-rec.medium .mn-rec-pri {
-  background: rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   color: var(--warning);
 }
 .mn-rec.low .mn-rec-pri {
@@ -332,7 +332,7 @@ const TREND_LABELS: Record<string, string> = {
   color: var(--error);
 }
 .mn-trend-badge.stable {
-  background: rgba(240, 192, 64, 0.15);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.15);
   color: var(--warning);
 }
 .mn-insight {

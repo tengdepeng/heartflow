@@ -225,7 +225,7 @@ function clearBackground(): void {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-lg);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .sp-block {
@@ -253,7 +253,7 @@ function clearBackground(): void {
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
@@ -285,7 +285,7 @@ function clearBackground(): void {
   border-radius: var(--hf-r-md);
   cursor: pointer;
   text-align: left;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
@@ -315,7 +315,7 @@ function clearBackground(): void {
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
@@ -352,7 +352,7 @@ function clearBackground(): void {
   font-size: var(--hf-f-sm);
   background: var(--hf-overlay-white-3);
   border: 1px solid var(--hf-overlay-white-7);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .sp-hint {
   margin: 0;
@@ -371,7 +371,7 @@ function clearBackground(): void {
   font-size: var(--hf-f-sm);
   cursor: pointer;
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   border: 1px solid rgba(var(--accent-rgb), 0.3);
 }
 .sp-btn:disabled {
@@ -380,7 +380,7 @@ function clearBackground(): void {
 }
 .sp-btn--ghost {
   background: var(--hf-overlay-white-2);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   border-color: var(--hf-overlay-white-7);
   align-self: flex-start;
 }

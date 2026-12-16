@@ -133,7 +133,7 @@ function pickSurface(v: SurfaceState) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .sp-close {
@@ -150,7 +150,7 @@ function pickSurface(v: SurfaceState) {
 }
 .sp-close:hover {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .sp-group + .sp-group {
@@ -189,7 +189,7 @@ function pickSurface(v: SurfaceState) {
 }
 .sp-chip.active {
   background: rgba(212, 175, 116, 0.28);
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   color: #fff4e0;
   box-shadow: 0 0 0 1px rgba(212, 175, 116, 0.4) inset;
 }

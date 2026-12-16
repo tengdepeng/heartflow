@@ -226,7 +226,7 @@ function clearHistory(): void {
   gap: var(--hf-s-sm);
   transition: border-color var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
-.tep-card--active { border-color: #8a9a7a; box-shadow: 0 2px 10px rgba(120, 140, 110, .12); }
+.tep-card--active { border-color: rgb(var(--hf-ink-moss-138-154-122-rgb)); box-shadow: 0 2px 10px rgba(120, 140, 110, .12); }
 .tep-card-head { display: flex; gap: var(--hf-s-sm); align-items: flex-start; }
 .tep-card-icon { font-size: var(--hf-icon-md); }
 .tep-card-title { font-size: var(--hf-f-base); color: #3a4a3a; }

@@ -154,7 +154,7 @@ function addToGuzidian(): void {
 .rwp-query {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -176,7 +176,7 @@ function addToGuzidian(): void {
 
 .rwp-close:hover {
   background: color-mix(in srgb, var(--ird-accent, #c46a5a) 14%, transparent);
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .rwp-body {
@@ -218,7 +218,7 @@ function addToGuzidian(): void {
 }
 
 .rwp-py {
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .rwp-meaning {
@@ -250,7 +250,7 @@ function addToGuzidian(): void {
 
 .rwp-personal-word {
   font-weight: var(--hf-fw-semibold);
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .rwp-personal-def {
@@ -262,7 +262,7 @@ function addToGuzidian(): void {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
   background: color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent);
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
 }
 
 .rwp-empty-msg {
@@ -285,7 +285,7 @@ function addToGuzidian(): void {
   border: 1px solid color-mix(in srgb, var(--ird-accent, #c46a5a) 44%, transparent);
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, rgb(var(--hf-ink-warm-196-106-90-rgb)));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

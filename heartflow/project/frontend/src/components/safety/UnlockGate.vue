@@ -95,7 +95,7 @@ async function useDevice() {
   align-items: center;
   gap: var(--hf-s-md);
   background: rgba(42, 36, 30, 0.62);
-  border: 1px solid rgba(212, 165, 116, 0.18);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.18);
   border-radius: var(--hf-r-badge);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.06);
 }
@@ -123,7 +123,7 @@ async function useDevice() {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(212, 165, 116, 0.35);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.35);
   animation: unlock-spin 9s var(--hf-ease-linear) infinite;
 }
 
@@ -162,7 +162,7 @@ async function useDevice() {
   flex: 1;
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.22);
   background: rgba(20, 16, 14, 0.5);
   color: rgba(245, 232, 210, 0.9);
   font-size: var(--hf-f-base);
@@ -172,7 +172,7 @@ async function useDevice() {
 }
 
 .unlock-input:focus {
-  border-color: rgba(212, 165, 116, 0.5);
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.5);
 }
 
 .unlock-input::placeholder {
@@ -182,8 +182,8 @@ async function useDevice() {
 .unlock-btn {
   padding: 0 var(--hf-s-xl);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(212, 165, 116, 0.4);
-  background: rgba(212, 165, 116, 0.14);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.4);
+  background: rgba(var(--hf-accent-rgb, 212,165,116), 0.14);
   color: #e8c97a;
   font-size: var(--hf-f-base);
   font-family: inherit;
@@ -192,7 +192,7 @@ async function useDevice() {
 }
 
 .unlock-btn:hover:not(:disabled) {
-  background: rgba(212, 165, 116, 0.24);
+  background: rgba(var(--hf-accent-rgb, 212,165,116), 0.24);
 }
 
 .unlock-btn:disabled {
@@ -210,7 +210,7 @@ async function useDevice() {
   margin-top: var(--hf-s-xs);
   background: none;
   border: none;
-  color: rgba(212, 165, 116, 0.8);
+  color: rgba(var(--hf-accent-rgb, 212,165,116), 0.8);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

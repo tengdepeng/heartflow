@@ -167,7 +167,7 @@ function del(id: string): void {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xl);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .rc-banner {
   display: inline-flex;
@@ -188,13 +188,13 @@ function del(id: string): void {
 .rc-row { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; align-items: center; }
 .rc-title { font-size: var(--hf-f-xs); letter-spacing: 1px; opacity: 0.55; }
 .rc-hint { margin: 0; font-size: var(--hf-f-xs); opacity: 0.5; line-height: 1.6; }
-.rc-hint strong { color: var(--accent, #d4a574); opacity: 0.9; font-weight: var(--hf-fw-medium); }
+.rc-hint strong { color: var(--accent); opacity: 0.9; font-weight: var(--hf-fw-medium); }
 
 .rc-input {
   flex: 1 1 220px; min-width: 0;
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm);
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-primary, #e8e0d8); font-family: inherit;
+  color: var(--text-primary); font-family: inherit;
 }
 .rc-input:disabled { opacity: 0.4; cursor: default; }
 .rc-input--label { flex: 1 1 120px; }
@@ -202,13 +202,13 @@ function del(id: string): void {
 
 .rc-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
-  background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #e8e0d8);
+  background: rgba(255, 255, 255, 0.05); color: var(--text-primary);
   border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
   white-space: nowrap;
 }
-.rc-btn:hover:not(:disabled) { border-color: rgba(212, 165, 116, 0.35); }
+.rc-btn:hover:not(:disabled) { border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
 .rc-btn:disabled { opacity: 0.4; cursor: default; }
-.rc-btn--primary { background: rgba(212, 165, 116, 0.18); color: var(--accent, #d4a574); border-color: rgba(212, 165, 116, 0.35); }
+.rc-btn--primary { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.18); color: var(--accent); border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
 .rc-btn--ghost { background: transparent; }
 .rc-danger { color: #e08a7a; }
 
@@ -217,7 +217,7 @@ function del(id: string): void {
   border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.1);
   transition: background var(--hf-motion-md) var(--hf-ease-base), border-color var(--hf-motion-md) var(--hf-ease-base); flex: none;
 }
-.rc-switch.is-on { background: rgba(212, 165, 116, 0.35); border-color: rgba(212, 165, 116, 0.5); }
+.rc-switch.is-on { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.5); }
 .rc-knob {
   position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
   background: #b4b2a9; transition: transform var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
@@ -239,7 +239,7 @@ function del(id: string): void {
 .rc-notice {
   position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); z-index: calc(var(--hf-z-panel) + 110);
-  background: #211b15; border: 1px solid rgba(212, 165, 116, 0.35);
+  background: #211b15; border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.35);
 }
 .rc-notice--ok { color: #7fd0bb; }
 .rc-notice--warn { color: #e0a06a; }

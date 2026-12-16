@@ -175,7 +175,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(196, 149, 96, 0.08), rgba(232, 192, 96, 0.04));
+  background: linear-gradient(160deg, rgba(196, 149, 96, 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
   border: 1px solid rgba(196, 149, 96, 0.22);
 }
 
@@ -196,9 +196,9 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(232, 192, 96, 0.16);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.16);
   color: var(--w2-spp-badge-fg, #e8c060);
-  border: 1px solid rgba(232, 192, 96, 0.3);
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.3);
 }
 
 .spp-badge-neutral {
@@ -245,7 +245,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 
 .spp-cell b {
   font-size: var(--hf-f-md);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .spp-cell span {
@@ -269,7 +269,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 .spp-progress-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #c49560, #e8c060);
+  background: linear-gradient(90deg, #c49560, rgb(var(--hf-ink-warm-232-192-96-rgb)));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
@@ -281,7 +281,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 }
 
 .spp-progress-meta b {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .spp-orphans {
@@ -312,7 +312,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 }
 
 .spp-orphan-progress {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   flex: 0 0 auto;
 }
 
@@ -332,12 +332,12 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(232, 192, 96, 0.06);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.06);
   font-size: var(--hf-f-xs);
 }
 
 .spp-hint-title {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   flex: 0 0 auto;
   max-width: 40%;
   overflow: hidden;
@@ -369,7 +369,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 }
 
 .spp-insight-mark {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   flex: 0 0 auto;
 }
 

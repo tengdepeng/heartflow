@@ -236,7 +236,7 @@ onMounted(renderToCanvas)
 
 .studio-tab.is-active {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   border-color: rgba(var(--accent-rgb), 0.85);
 }
 
@@ -263,7 +263,7 @@ onMounted(renderToCanvas)
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.25));
   background: rgba(15, 12, 10, 0.6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   padding: var(--hf-s-sm) var(--hf-s-md);
   font-size: var(--hf-f-sm);
   line-height: 1.6;
@@ -286,7 +286,7 @@ onMounted(renderToCanvas)
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.3));
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);

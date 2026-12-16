@@ -95,7 +95,7 @@ function fmtDate(d: string): string {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -184,8 +184,8 @@ function fmtDate(d: string): string {
   cursor: pointer;
 }
 .wa-btn-primary {
-  background: rgba(240, 192, 64, 0.12);
-  border-color: rgba(240, 192, 64, 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
   color: var(--warning);
 }
 .wa-btn:disabled {
@@ -222,7 +222,7 @@ function fmtDate(d: string): string {
   border-radius: 50%;
   border: 1px solid rgba(var(--hf-white-rgb), 0.2);
   background: transparent;
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   font-size: var(--hf-f-xs);
   line-height: 1;
   cursor: pointer;
@@ -232,8 +232,8 @@ function fmtDate(d: string): string {
   min-width: 24px;
 }
 .wa-toggle.checked {
-  background: rgba(138, 154, 122, 0.25);
-  border-color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  border-color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .wa-item-body {
   flex: 1;
@@ -276,7 +276,7 @@ function fmtDate(d: string): string {
   min-width: 24px;
 }
 .wa-del:hover {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .wa-empty {
   margin: 0;

@@ -301,7 +301,7 @@ void props
 .wanc-days { font-size: var(--hf-f-xs); color: #7fa8d8; flex: none; }
 
 /* ---- 情绪 ---- */
-.wemod-today { font-size: var(--hf-f-xs); color: #8a94ad; }
+.wemod-today { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wemod-options { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .wemod-opt { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: rgba(120, 140, 200, 0.08); color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-sm); }
 .wemod-opt:hover { background: rgba(90, 120, 220, 0.2); border-color: #6b86d8; }
@@ -310,7 +310,7 @@ void props
 .wqn-input { width: 100%; box-sizing: border-box; background: rgba(10, 16, 28, 0.5); border: 1px solid rgba(140, 160, 200, 0.18); border-radius: var(--hf-r-sm); color: #dbe3f7; font-size: var(--hf-f-sm); font-family: inherit; padding: var(--hf-s-sm); resize: none; }
 .wqn-input:focus { outline: none; border-color: #6b86d8; }
 .wqn-actions { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.wqn-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: #fff; font-size: var(--hf-f-xs); cursor: pointer; font-weight: var(--hf-fw-semibold); }
+.wqn-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); font-size: var(--hf-f-xs); cursor: pointer; font-weight: var(--hf-fw-semibold); }
 .wqn-saved { font-size: var(--hf-f-xs); color: #6fd39a; }
 .wqn-readonly { white-space: pre-wrap; line-height: 1.6; font-size: var(--hf-f-xs); }
 
@@ -333,9 +333,9 @@ void props
 /* ---- 人生刻度 ---- */
 .wls-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
 .wls-pct { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-bold); color: var(--ww-accent, #d4a15a); font-variant-numeric: tabular-nums; }
-.wls-years { font-size: var(--hf-f-xs); color: #8a94ad; }
+.wls-years { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wls-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
-.wls-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--ww-accent, #d4a15a), #c46a5a); transition: width var(--hf-motion-xl) var(--hf-ease-base); }
+.wls-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--ww-accent, #d4a15a), rgb(var(--hf-ink-warm-196-106-90-rgb))); transition: width var(--hf-motion-xl) var(--hf-ease-base); }
 .wls-remain { font-size: var(--hf-f-xs); color: #7c86a0; }
 
 /* ---- 电子水族箱 ---- */
@@ -349,18 +349,18 @@ void props
 .waq-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .waq-count { font-size: var(--hf-f-xs); color: #9fb8d8; }
 .waq-feed { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.28); background: rgba(120, 140, 200, 0.12); color: #c6d0e8; font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
-.waq-feed:hover { background: rgba(90, 120, 220, 0.22); border-color: #6b86d8; color: #fff; }
+.waq-feed:hover { background: rgba(90, 120, 220, 0.22); border-color: #6b86d8; color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 
 /* ---- 喝水打卡 ---- */
 .wwd-row { display: flex; align-items: baseline; gap: var(--hf-s-xs); }
 .wwd-num { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-bold); color: #6bb8d8; font-variant-numeric: tabular-nums; }
-.wwd-target { font-size: var(--hf-f-xs); color: #8a94ad; }
+.wwd-target { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wwd-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(90, 150, 200, 0.16); overflow: hidden; }
 .wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, var(--accent-blue)); transition: width var(--hf-motion-lg) var(--hf-ease-base); }
 .wwd-actions { display: flex; gap: var(--hf-s-sm); }
 .wwd-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.24); background: rgba(90, 160, 200, 0.14); color: #c6d0e8; font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
-.wwd-btn:hover { background: rgba(90, 160, 200, 0.26); color: #fff; }
-.wwd-undo { background: transparent; color: #8a94ad; }
+.wwd-btn:hover { background: rgba(90, 160, 200, 0.26); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
+.wwd-undo { background: transparent; color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 
 /* ---- 摩天轮 ---- */
 .wfw-stage { display: flex; align-items: center; justify-content: center; height: 88px; }
@@ -368,7 +368,7 @@ void props
 .wfw-cabin { position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -9px; font-size: var(--hf-f-base); }
 .wfw-hub { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ww-accent, #d4a15a); box-shadow: 0 0 10px rgba(212, 161, 90, 0.5); }
 @keyframes wfw-spin { to { transform: rotate(360deg); } }
-.wfw-caption { font-size: var(--hf-f-xs); color: #8a94ad; text-align: center; }
+.wfw-caption { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); text-align: center; }
 
 /* ---- 水晶球 ---- */
 .wcb-stage { display: flex; align-items: center; justify-content: center; height: 88px; }
@@ -379,7 +379,7 @@ void props
   0%, 100% { transform: translateX(-40%); opacity: 0.4; }
   50% { transform: translateX(40%); opacity: 0.9; }
 }
-.wcb-caption { font-size: var(--hf-f-xs); color: #8a94ad; text-align: center; }
+.wcb-caption { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); text-align: center; }
 
 /* ---- 紧凑态（系统桌面小窗）：同源降密度，不另写一套 ---- */
 .wcard-compact { gap: var(--hf-s-xs); }

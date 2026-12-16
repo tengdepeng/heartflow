@@ -181,7 +181,7 @@ const lastActiveLabel = computed(() => {
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(196, 138, 106, 0.18);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(196, 138, 106, 0.08), rgba(232, 192, 96, 0.04));
+  background: linear-gradient(160deg, rgba(196, 138, 106, 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
 }
 
 .scap-head {
@@ -195,16 +195,16 @@ const lastActiveLabel = computed(() => {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .scap-badge {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(232, 192, 96, 0.14);
-  color: #e8c060;
-  border: 1px solid rgba(232, 192, 96, 0.25);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.14);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.25);
   white-space: nowrap;
 }
 
@@ -249,7 +249,7 @@ const lastActiveLabel = computed(() => {
 .scap-cell b {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   line-height: 1.2;
 }
 
@@ -277,14 +277,14 @@ const lastActiveLabel = computed(() => {
   min-width: 84px;
   padding: var(--hf-s-md) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(232, 192, 96, 0.1);
-  border: 1px solid rgba(232, 192, 96, 0.22);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.1);
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.22);
 }
 
 .scap-health-score b {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-bold);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   line-height: 1.1;
 }
 
@@ -326,7 +326,7 @@ const lastActiveLabel = computed(() => {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #c48a6a, #e8c060);
+  background: linear-gradient(90deg, #c48a6a, rgb(var(--hf-ink-warm-232-192-96-rgb)));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
@@ -389,7 +389,7 @@ const lastActiveLabel = computed(() => {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #c48a6a, #e8c060);
+  background: linear-gradient(90deg, #c48a6a, rgb(var(--hf-ink-warm-232-192-96-rgb)));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
@@ -410,7 +410,7 @@ const lastActiveLabel = computed(() => {
 }
 
 .scap-insight-mark {
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   flex-shrink: 0;
   margin-top: var(--hf-s-xxs);
 }

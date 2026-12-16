@@ -414,7 +414,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xl);
   letter-spacing: 2px;
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .cd-qr-data {
   margin-top: var(--hf-s-sm);
@@ -443,7 +443,7 @@ onUnmounted(() => {
 }
 .cd-remaining {
   font-size: var(--hf-f-xs);
-  color: #e0a96d;
+  color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 .cd-error {
   margin-top: var(--hf-s-sm);

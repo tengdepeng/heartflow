@@ -417,7 +417,7 @@ function clearCustom() {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
   background: rgba(255, 255, 255, 0.03);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   cursor: pointer;
   transition: all 0.18s var(--hf-ease-base);
 }
@@ -442,7 +442,7 @@ function clearCustom() {
   border-radius: var(--hf-r-md);
   border: none;
   background: rgba(255, 255, 255, 0.1);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.18s var(--hf-ease-base);
@@ -486,7 +486,7 @@ function clearCustom() {
   border-radius: 50%;
   border: none;
   background: rgba(255,255,255,0.06);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-base);
   cursor: pointer;
   display: flex;
@@ -497,7 +497,7 @@ function clearCustom() {
 
 .close-btn:hover {
   background: rgba(255,255,255,0.12);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 /* 弹窗动画 */

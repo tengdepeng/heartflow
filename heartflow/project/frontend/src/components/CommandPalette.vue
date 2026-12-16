@@ -331,7 +331,7 @@ function onSelect(item: CommandItem) {
 }
 
 .cp-search-icon {
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-icon-sm);
 }
 
@@ -341,7 +341,7 @@ function onSelect(item: CommandItem) {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-md);
   font-family: inherit;
 }
@@ -378,7 +378,7 @@ function onSelect(item: CommandItem) {
 
 .cp-item.is-active {
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.16);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .cp-icon {
@@ -402,7 +402,7 @@ function onSelect(item: CommandItem) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.12);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   min-width: 40px;
   text-align: center;
 }
@@ -414,7 +414,7 @@ function onSelect(item: CommandItem) {
 
 .cp-label :deep(mark) {
   background: transparent;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-weight: var(--hf-fw-semibold);
 }
 

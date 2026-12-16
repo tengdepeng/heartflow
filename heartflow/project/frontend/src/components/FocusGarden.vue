@@ -19,7 +19,7 @@
           :progress="progressPercent"
           :palette="row.config.palette"
           :ink-density="row.config.inkDensity"
-          :size="150"
+          :size="flowerSize"
           :paused="true"
         />
         <span class="fg-soil" aria-hidden="true"></span>
@@ -27,7 +27,7 @@
         <span class="fg-progress" role="progressbar" :aria-valuenow="progressPercent" aria-valuemin="0" aria-valuemax="100" :aria-label="`${row.label}进度`">
           <span class="fg-progress-fill" :style="{ width: progressPercent + '%' }"></span>
         </span>
-        <span class="fg-stage">{{ row.stage }} · {{ progressPercent }}%</span>
+        <span class="fg-stage">{{ isPhone ? `${progressPercent}%` : `${row.stage} · ${progressPercent}%` }}</span>
       </div>
     </div>
     <p class="fg-footnote">
@@ -39,6 +39,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import GardenFlower from './GardenFlower.vue'
+import { useBreakpoint } from '../composables/useBreakpoint'
+
+// 手机端植株缩小（固定 150px 在 390px 三列会挤压、文字叠在一起）；小屏降级保构图不丢（2026-12-16）
+const { isPhone } = useBreakpoint()
+const flowerSize = computed(() => isPhone.value ? 96 : 150)
 import { STAGE_LABELS, stageOf } from '../modules/emotion/garden-plants'
 import {
   DEFAULT_PLANT_SLOTS,

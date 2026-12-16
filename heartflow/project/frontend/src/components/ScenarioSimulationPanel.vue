@@ -268,7 +268,7 @@ function bestOf(analysisId: string) {
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(195, 159, 106, 0.25);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(138, 154, 122, 0.04));
+  background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
 }
 .ssp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .ssp-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -277,7 +277,7 @@ function bestOf(analysisId: string) {
 .ssp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill);
   background: rgba(195, 159, 106, 0.16); border: 1px solid rgba(195, 159, 106, 0.4);
-  color: #d9c390; font-size: var(--hf-f-xs); white-space: nowrap;
+  color: rgb(var(--hf-ink-warm-217-195-144-rgb)); font-size: var(--hf-f-xs); white-space: nowrap;
 }
 .ssp-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 
@@ -287,7 +287,7 @@ function bestOf(analysisId: string) {
   border: 1px solid rgba(195, 159, 106, 0.2); background: transparent;
   color: #c9bea6; cursor: pointer;
 }
-.ssp-tab.active { background: rgba(195, 159, 106, 0.18); border-color: rgba(195, 159, 106, 0.45); color: #f0d9a8; }
+.ssp-tab.active { background: rgba(195, 159, 106, 0.18); border-color: rgba(195, 159, 106, 0.45); color: rgb(var(--hf-ink-warm-240-217-168-rgb)); }
 
 .ssp-page { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .ssp-form { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); align-items: center; }
@@ -306,8 +306,8 @@ function bestOf(analysisId: string) {
   color: #e8d9a8; font-size: var(--hf-f-xs); cursor: pointer;
 }
 .ssp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.ssp-add { background: rgba(138, 154, 122, 0.2); border-color: rgba(138, 154, 122, 0.5); color: #cfe0b0; }
-.ssp-run { background: rgba(138, 154, 122, 0.2); border-color: rgba(138, 154, 122, 0.5); color: #cfe0b0; }
+.ssp-add { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5); color: #cfe0b0; }
+.ssp-run { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5); color: #cfe0b0; }
 .ssp-mini {
   display: inline-flex;
   align-items: center;
@@ -315,7 +315,7 @@ function bestOf(analysisId: string) {
    padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); 
   min-height: var(--hf-ctrl-mini);
 }
-.ssp-del { background: rgba(196, 106, 90, 0.16); border-color: rgba(196, 106, 90, 0.4); color: #e0a08a; }
+.ssp-del { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.16); border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4); color: #e0a08a; }
 
 .ssp-card {
   border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md);
@@ -323,18 +323,18 @@ function bestOf(analysisId: string) {
 }
 .ssp-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .ssp-card-main { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
-.ssp-card-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #f0d9a8; }
-.ssp-card-branch { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.ssp-card-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: rgb(var(--hf-ink-warm-240-217-168-rgb)); }
+.ssp-card-branch { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ssp-card-desc { font-size: var(--hf-f-xs); color: #e0d4ba; line-height: 1.6; margin: var(--hf-s-xs) 0 0; }
 
 .ssp-outcomes { display: flex; flex-direction: column; gap: var(--hf-s-xxs); margin-top: var(--hf-s-xs); }
 .ssp-outcome { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .ssp-outcome-label { flex: 1; color: #e8ddc8; }
 .ssp-outcome-impact { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); white-space: nowrap; }
-.ssp-outcome-impact.impact-very-high, .ssp-outcome-impact.risk-critical { background: rgba(196, 106, 90, 0.2); color: #e0a08a; }
-.ssp-outcome-impact.impact-high, .ssp-outcome-impact.risk-high { background: rgba(196, 106, 90, 0.14); color: #e0b08a; }
-.ssp-outcome-impact.impact-medium, .ssp-outcome-impact.risk-medium { background: rgba(195, 159, 106, 0.16); color: #d9c390; }
-.ssp-outcome-impact.impact-low, .ssp-outcome-impact.impact-very-low, .ssp-outcome-impact.risk-low { background: rgba(138, 154, 122, 0.18); color: #a9c08a; }
+.ssp-outcome-impact.impact-very-high, .ssp-outcome-impact.risk-critical { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a08a; }
+.ssp-outcome-impact.impact-high, .ssp-outcome-impact.risk-high { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14); color: #e0b08a; }
+.ssp-outcome-impact.impact-medium, .ssp-outcome-impact.risk-medium { background: rgba(195, 159, 106, 0.16); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); }
+.ssp-outcome-impact.impact-low, .ssp-outcome-impact.impact-very-low, .ssp-outcome-impact.risk-low { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); color: #a9c08a; }
 .ssp-outcome-prob { font-size: var(--hf-f-xs); color: #8a8a80; white-space: nowrap; }
 
 .ssp-sim-row { display: flex; align-items: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); flex-wrap: wrap; }
@@ -344,9 +344,9 @@ function bestOf(analysisId: string) {
 .ssp-tree { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-xs); }
 .ssp-tree-node { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); font-size: var(--hf-f-xs); }
 .ssp-tree-node.root { background: rgba(195, 159, 106, 0.1); border: 1px solid rgba(195, 159, 106, 0.25); }
-.ssp-tree-node.child { margin-left: var(--hf-s-lg); background: rgba(138, 154, 122, 0.08); border: 1px solid rgba(138, 154, 122, 0.2); }
-.ssp-tree-q { color: #f0d9a8; }
-.ssp-tree-choice { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(138, 154, 122, 0.2); color: #a9c08a; font-size: var(--hf-f-xs); white-space: nowrap; }
+.ssp-tree-node.child { margin-left: var(--hf-s-lg); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08); border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); }
+.ssp-tree-q { color: rgb(var(--hf-ink-warm-240-217-168-rgb)); }
+.ssp-tree-choice { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); color: #a9c08a; font-size: var(--hf-f-xs); white-space: nowrap; }
 .ssp-tree-label { color: #e0d4ba; }
 
 .ssp-best { font-size: var(--hf-f-xs); color: #cfe0b0; margin: var(--hf-s-xs) 0 0; }
@@ -357,10 +357,10 @@ function bestOf(analysisId: string) {
   padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(195, 159, 106, 0.06);
 }
-.ssp-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: #f0d9a8; }
-.ssp-stat-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.ssp-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-warm-240-217-168-rgb)); }
+.ssp-stat-label { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ssp-block { border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(195, 159, 106, 0.06); }
-.ssp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-xs); }
+.ssp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: rgb(var(--hf-ink-warm-217-195-144-rgb)); margin-bottom: var(--hf-s-xs); }
 .ssp-row { display: flex; align-items: center; justify-content: space-between; padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .ssp-row-label { color: #e8ddc8; }
 .ssp-row-count { color: #8a8a80; }
@@ -369,7 +369,7 @@ function bestOf(analysisId: string) {
    #d9c390/#f0d9a8 金 → #7a5916；#c9bea6/#a6a096 浅灰 → 暖墨。
    注意本 ssp-* 属 ScenarioSimulationPanel，与 guard 路由 SoundScenePanel 的同名前缀无关。 */
 [data-bg="light"] .ssp-badge,
-[data-bg="light"] .ssp-tab.active { color: #7a5916; }
+[data-bg="light"] .ssp-tab.active { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .ssp-tab,
 [data-bg="light"] .ssp-empty { color: rgba(62, 52, 40, 0.9); }
 </style>

@@ -482,8 +482,8 @@ onUnmounted(stopCamera)
 .gcap-history-time { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.32); }
 
 /* W2 第25批：gcap 浅底翻深（深底 base 值零变化，值守恒） */
-[data-bg="light"] .gcap-sub { color: rgba(31, 27, 22, 0.72); }
-[data-bg="light"] .gcap-scene { color: rgba(31, 27, 22, 0.72); border-color: rgba(31, 27, 22, 0.14); }
-[data-bg="light"] .gcap-scene:hover { color: rgba(31, 27, 22, 0.85); }
-[data-bg="light"] .gcap-tips li { color: rgba(31, 27, 22, 0.7); }
+[data-bg="light"] .gcap-sub { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.72); }
+[data-bg="light"] .gcap-scene { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.72); border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.14); }
+[data-bg="light"] .gcap-scene:hover { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.85); }
+[data-bg="light"] .gcap-tips li { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.7); }
 </style>

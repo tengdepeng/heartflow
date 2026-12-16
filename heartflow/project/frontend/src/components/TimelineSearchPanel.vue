@@ -324,11 +324,11 @@ const hitRows = computed(() =>
 
 <style scoped>
 .tls-panel {
-  background: #20241f;
+  background: rgb(var(--hf-ink-moss-32-36-31-rgb));
   border: 1px solid #333a33;
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
   height: 100%;
   overflow-y: auto;
 }
@@ -385,7 +385,7 @@ const hitRows = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-sm);
   font-family: inherit;
 }
@@ -417,12 +417,12 @@ const hitRows = computed(() =>
 }
 .tls-chip:hover {
   border-color: rgba(139, 155, 122, 0.5);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .tls-chip.active {
-  background: rgba(138, 154, 122, 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   border-color: #c4a060;
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .tls-range {
   width: 88px;
@@ -438,7 +438,7 @@ const hitRows = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(139, 155, 122, 0.16);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -452,7 +452,7 @@ const hitRows = computed(() =>
   cursor: not-allowed;
 }
 .tls-btn-primary {
-  background: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
 }
 .tls-btn-ghost {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -482,7 +482,7 @@ const hitRows = computed(() =>
 .tls-hit-type {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .tls-hit-score {
   font-size: var(--hf-f-xs);
@@ -525,7 +525,7 @@ const hitRows = computed(() =>
 }
 .tls-item-text {
   font-size: var(--hf-f-sm);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .tls-item-x {
   width: 22px;

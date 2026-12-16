@@ -323,7 +323,7 @@ function onAckAll(): void {
 .summary-card--decl .summary-num { color: #9a9aa6; }
 /* 浅底：深底亮金/亮绿/亮灰在浅底 1.59/1.8/2.51 ⇒ 压深保留三态色相语义 */
 [data-bg="light"] .summary-card--active .summary-num { color: #12552e; }
-[data-bg="light"] .summary-card--idle .summary-num { color: #7a5916; }
+[data-bg="light"] .summary-card--idle .summary-num { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); }
 [data-bg="light"] .summary-card--decl .summary-num { color: #52525c; }
 
 .summary-label {
@@ -533,7 +533,7 @@ function onAckAll(): void {
   border: 1px solid rgba(154, 154, 166, 0.22);
 }
 [data-bg="light"] .badge-active { color: #1f7a4d; background: rgba(255, 255, 255, 0.92); }
-[data-bg="light"] .badge-wired-idle { color: #7a5916; background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .badge-wired-idle { color: rgb(var(--hf-ink-warm-122-89-22-rgb)); background: rgba(255, 255, 255, 0.92); }
 [data-bg="light"] .badge-declarative { color: #52525c; background: rgba(255, 255, 255, 0.92); }
 
 .status-card-target {

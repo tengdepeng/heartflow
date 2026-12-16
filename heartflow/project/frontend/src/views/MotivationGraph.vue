@@ -322,7 +322,7 @@ function actionLabel(action: ActionRefNode): string {
   margin: 0 auto;
   padding: 0 0 var(--hf-bottom-safe, 80px);
   min-height: 100%;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .mg-head {
   display: flex;

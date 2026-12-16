@@ -141,7 +141,7 @@ function typeLabel(t: string): string {
   border-radius: 50%;
 }
 .wbp-badge-dot.idle { background: #95a5a6; }
-.wbp-badge-dot.echo { background: #8a9a7a; }
+.wbp-badge-dot.echo { background: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .wbp-badge-dot.today { background: #d0b269; }
 .wbp-badge-label { font-size: var(--hf-f-xs); opacity: 0.85; }
 .wbp-block { margin-top: var(--hf-s-md); }

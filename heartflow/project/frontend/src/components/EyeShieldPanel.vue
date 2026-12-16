@@ -91,7 +91,7 @@ function warmthColor(w: number): string {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
@@ -187,12 +187,12 @@ function warmthColor(w: number): string {
   color: var(--warning);
 }
 .es-toggle-row input[type='checkbox'] {
-  accent-color: #8a9a7a;
+  accent-color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .es-slider-row input[type='range'] {
   flex: 1;
   max-width: 200px;
-  accent-color: #e0a96d;
+  accent-color: rgb(var(--hf-ink-warm-224-169-109-rgb));
 }
 .es-select-row select {
   padding: var(--hf-s-xs) var(--hf-s-sm);

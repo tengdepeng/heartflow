@@ -149,7 +149,7 @@ const termHits = computed(() => {
   border: 1px solid var(--hf-overlay-white-5);
 }
 .rvt-card--warn {
-  border-color: rgba(196, 106, 90, 0.35);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35);
 }
 .rvt-card-t {
   font-size: var(--hf-f-xs);
@@ -190,7 +190,7 @@ const termHits = computed(() => {
 .rvt-stage-seg {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #b8c89a);
+  background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), #b8c89a);
 }
 .rvt-empty {
   font-size: var(--hf-f-xs);
@@ -215,7 +215,7 @@ const termHits = computed(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
-  background: rgba(196, 106, 90, 0.2);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2);
   color: #d08a7a;
 }
 .rvt-row-vitality {

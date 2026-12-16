@@ -347,8 +347,8 @@ onBeforeUnmount(() => {
   padding: 8px 12px;
   border-radius: 12px;
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), .22);
-  background: rgba(26, 22, 18, .94);
-  color: var(--text-primary, #e8e0d8);
+  background: rgba(var(--hf-ink-warm-26-22-18-rgb), .94);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .5);

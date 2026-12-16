@@ -783,7 +783,7 @@ void openGoalEditor
 .bsf-goal-label { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bsf-goal-val { font-size: var(--hf-f-sm); color: var(--accent); font-weight: var(--hf-fw-medium); }
 .bsf-goal-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.1); overflow: hidden; }
-.bsf-goal-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: linear-gradient(90deg, #c49a5a, #8a9a7a); transition: width var(--hf-motion-xl); }
+.bsf-goal-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: linear-gradient(90deg, #c49a5a, rgb(var(--hf-ink-moss-138-154-122-rgb))); transition: width var(--hf-motion-xl); }
 .bsf-goal-edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hf-s-sm); }
 .bsf-field { display: inline-flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bsf-num { width: 84px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.15); background: var(--hf-overlay-black-8); color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; }
@@ -850,7 +850,7 @@ void openGoalEditor
 .bsf-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-xxs); align-items: center; }
 .bsf-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--text-primary-rgb), 0.6); display: inline-flex; align-items: center; gap: var(--hf-s-xxs); }
 .bsf-tag-x { border: none; background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-xs); line-height: 1; padding: 0 0 0 var(--hf-s-xxs); opacity: 0.55; }
-.bsf-tag-x:hover { opacity: 1; color: #c46a5a; }
+.bsf-tag-x:hover { opacity: 1; color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .bsf-tag-input { width: 64px; font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.25); background: rgba(var(--hf-black-rgb), 0.22); color: var(--text-high); font-family: inherit; }
 .bsf-tag-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.85); }
 .bsf-tag-add { border: 1px dashed rgba(var(--accent-rgb), 0.35); background: transparent; color: rgba(var(--accent-rgb), 0.85); cursor: pointer; font-size: var(--hf-f-xs); line-height: 1; padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); }
@@ -898,7 +898,7 @@ void openGoalEditor
 .bsf-upload-label { cursor: pointer; }
 .bsf-composer-msg { font-size: var(--hf-f-xs); color: var(--accent-text); }
 .bsf-del { border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.35); cursor: pointer; font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-xs); }
-.bsf-del:hover { color: #c46a5a; }
+.bsf-del:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 .bsf-session { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); align-items: center; padding-top: var(--hf-s-sm); border-top: 1px dashed rgba(var(--accent-rgb), 0.12); margin-top: var(--hf-s-xxs); }
 

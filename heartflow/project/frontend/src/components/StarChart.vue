@@ -471,13 +471,13 @@ const enclosures = THREE_ENCLOSURES
 .sc-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.06em;
 }
 .sc-sub {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.6));
+  color: var(--text-dim, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.6));
 }
 
 .sc-stage {
@@ -495,21 +495,21 @@ const enclosures = THREE_ENCLOSURES
   cursor: grab;
   touch-action: none;
   border-radius: 50%;
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.22);
 }
 .sc-svg:active { cursor: grabbing; }
 
-.sc-disc { stroke: rgba(212, 165, 116, 0.18); }
+.sc-disc { stroke: rgba(var(--hf-accent-rgb, 212,165,116), 0.18); }
 
 .sc-grid path {
   fill: none;
-  stroke: rgba(232, 224, 216, 0.1);
+  stroke: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.1);
   stroke-width: 0.6;
 }
 
 .sc-link path {
   fill: none;
-  stroke: rgba(212, 165, 116, 0.3);
+  stroke: rgba(var(--hf-accent-rgb, 212,165,116), 0.3);
   stroke-width: 0.9;
   stroke-dasharray: 2 2;
 }
@@ -603,19 +603,19 @@ const enclosures = THREE_ENCLOSURES
 .sc-const-myth:last-child { margin-bottom: 0; }
 
 .sc-star {
-  fill: rgba(232, 224, 216, 0.82);
+  fill: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.82);
   cursor: pointer;
   transition: r 0.15s var(--hf-ease-base);
 }
-.sc-star:hover { fill: var(--accent, #d4a574); }
+.sc-star:hover { fill: var(--accent); }
 .sc-star.is-sel {
-  fill: var(--accent-text, #d4a574);
-  stroke: var(--accent-text, #d4a574);
+  fill: var(--accent-text, var(--accent));
+  stroke: var(--accent-text, var(--accent));
   stroke-width: 1;
 }
 
 .sc-center line {
-  stroke: rgba(212, 165, 116, 0.5);
+  stroke: rgba(var(--hf-accent-rgb, 212,165,116), 0.5);
   stroke-width: 0.8;
 }
 
@@ -625,35 +625,35 @@ const enclosures = THREE_ENCLOSURES
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.24);
-  border: 1px solid rgba(212, 165, 116, 0.14);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.14);
 }
 .sc-d-head {
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin-bottom: var(--hf-s-sm);
 }
-.sc-d-mansion { font-size: var(--hf-f-xs); color: var(--accent, #d4a574); }
+.sc-d-mansion { font-size: var(--hf-f-xs); color: var(--accent); }
 .sc-d-close {
   margin-left: auto;
   background: none;
   border: none;
-  color: var(--text-dim, rgba(232, 224, 216, 0.6));
+  color: var(--text-dim, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.6));
   font-size: var(--hf-f-base);
   cursor: pointer;
   line-height: 1;
 }
 .sc-d-rows { margin: 0; font-size: var(--hf-f-xs); }
 .sc-d-rows > div { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
-.sc-d-rows dt { color: var(--text-dim, rgba(232, 224, 216, 0.6)); min-width: 62px; }
-.sc-d-rows dd { margin: 0; color: var(--text-primary, #e8e0d8); }
+.sc-d-rows dt { color: var(--text-dim, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.6)); min-width: 62px; }
+.sc-d-rows dd { margin: 0; color: var(--text-primary); }
 .sc-d-desc {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: var(--text-dim, rgba(232, 224, 216, 0.72));
+  color: var(--text-dim, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.72));
   max-height: 8.5em;
   overflow-y: auto;
 }
@@ -661,10 +661,10 @@ const enclosures = THREE_ENCLOSURES
 .sc-d-text {
   margin-top: var(--hf-s-sm);
   padding-top: var(--hf-s-xs);
-  border-top: 1px solid rgba(212, 165, 116, 0.12);
+  border-top: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.12);
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: var(--text-dim, rgba(232, 224, 216, 0.72));
+  color: var(--text-dim, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.72));
   max-height: 9em;
   overflow-y: auto;
 }
@@ -675,7 +675,7 @@ const enclosures = THREE_ENCLOSURES
 .sc-d-sub {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-micro);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   opacity: 0.85;
 }
 
@@ -698,15 +698,15 @@ const enclosures = THREE_ENCLOSURES
 .sc-chip {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.75));
+  color: var(--text-dim, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.75));
   background: var(--hf-overlay-white-2);
-  border: 1px solid rgba(212, 165, 116, 0.18);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.18);
   border-radius: var(--hf-r-pill);
   cursor: pointer;
 }
 .sc-chip.is-on {
-  color: var(--accent-text, #d4a574);
-  border-color: rgba(212, 165, 116, 0.45);
+  color: var(--accent-text, var(--accent));
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.45);
 }
 
 .sc-meta {

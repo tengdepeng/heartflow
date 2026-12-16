@@ -479,7 +479,7 @@ function onBeadClick() {
   padding: 0 var(--hf-s-md) 0 var(--hf-s-sm);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(205, 220, 245, 0.22);
-  background: rgba(14, 16, 24, 0.82);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.82);
   backdrop-filter: blur(12px);
   color: rgba(225, 232, 248, 0.85);
   font-size: var(--hf-f-xs);
@@ -492,7 +492,7 @@ function onBeadClick() {
 .ms-restore-pill:hover {
   background: rgba(20, 24, 34, 0.92);
   border-color: rgba(205, 220, 245, 0.4);
-  color: #fff;
+  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
 }
 .ms-pill-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .ms-pill-dot { fill: currentColor; stroke: none; }
@@ -503,7 +503,7 @@ function onBeadClick() {
 
 /* ========== 气泡 ========== */
 .ms-bubble {
-  background: rgba(14, 16, 24, 0.88);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.88);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-md) var(--hf-s-md);
@@ -514,7 +514,7 @@ function onBeadClick() {
 
 /* 单击气质台词：暖琥珀描边，与流星菜单同源色系，视觉上明确「点到了有回应」 */
 .ms-tap-line {
-  border-color: rgba(212, 165, 116, 0.42);
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.42);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), 0 0 18px rgba(212, 165, 116, 0.2);
 }
 .ms-tap-line .ms-text { color: rgba(255, 236, 205, 0.96); }

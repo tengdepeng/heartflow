@@ -143,17 +143,17 @@ function dateLabel(iso: string): string {
 
 <style scoped>
 .rmp-panel {
-  background: #20241f;
+  background: rgb(var(--hf-ink-moss-32-36-31-rgb));
   border: 1px solid #333a33;
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
   margin-top: var(--hf-s-md);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
 }
 .rmp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
 .rmp-title { font-weight: var(--hf-fw-semibold); }
-.rmp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
-.rmp-count { font-size: var(--hf-f-xs); color: #8a9a7a; }
+.rmp-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); flex: 1; }
+.rmp-count { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 
 .rmp-filters {
   display: flex;
@@ -164,29 +164,29 @@ function dateLabel(iso: string): string {
 .rmp-search {
   flex: 1;
   min-width: 140px;
-  background: #161a15;
-  border: 1px solid #374136;
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb));
+  border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb));
   border-radius: var(--hf-r-sm);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
 }
-.rmp-search::placeholder { color: #6b7563; }
+.rmp-search::placeholder { color: rgb(var(--hf-ink-moss-107-117-99-rgb)); }
 .rmp-select {
-  background: #161a15;
-  border: 1px solid #374136;
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb));
+  border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb));
   border-radius: var(--hf-r-sm);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   color-scheme: dark;
   cursor: pointer;
 }
 .rmp-order {
-  background: #161a15;
-  border: 1px solid #374136;
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb));
+  border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb));
   border-radius: var(--hf-r-sm);
-  color: #b7c0a8;
+  color: rgb(var(--hf-ink-moss-183-192-168-rgb));
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -196,7 +196,7 @@ function dateLabel(iso: string): string {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   cursor: pointer;
 }
 
@@ -220,12 +220,12 @@ function dateLabel(iso: string): string {
   font-size: var(--hf-f-xs);
   flex-shrink: 0;
 }
-.rmp-type--income { background: rgba(138, 154, 122, 0.2); color: #8a9a7a; }
-.rmp-type--expense { background: rgba(196, 106, 90, 0.2); color: #c46a5a; }
+.rmp-type--income { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.rmp-type--expense { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .rmp-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.rmp-cat { color: #d9decf; font-weight: var(--hf-fw-medium); }
+.rmp-cat { color: rgb(var(--hf-ink-moss-217-222-207-rgb)); font-weight: var(--hf-fw-medium); }
 .rmp-desc {
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   font-size: var(--hf-f-xs);
   white-space: nowrap;
   overflow: hidden;
@@ -240,20 +240,20 @@ function dateLabel(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   font-size: var(--hf-f-micro);
 }
-.rmp-account { color: #8a9a7a; font-size: var(--hf-f-xs); white-space: nowrap; }
+.rmp-account { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-xs); white-space: nowrap; }
 .rmp-amount { font-weight: var(--hf-fw-semibold); white-space: nowrap; }
-.rmp-amount.income { color: #8a9a7a; }
-.rmp-amount.expense { color: #c46a5a; }
-.rmp-date { color: #6b7563; font-size: var(--hf-f-xs); white-space: nowrap; }
+.rmp-amount.income { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+.rmp-amount.expense { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+.rmp-date { color: rgb(var(--hf-ink-moss-107-117-99-rgb)); font-size: var(--hf-f-xs); white-space: nowrap; }
 .rmp-archive-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
   background: none;
-  border: 1px solid #374136;
+  border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb));
   border-radius: var(--hf-r-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   cursor: pointer;
@@ -261,7 +261,7 @@ function dateLabel(iso: string): string {
 
   min-height: var(--hf-ctrl-mini);
 }
-.rmp-archive-btn:hover { border-color: #8a9a7a; color: #d9decf; }
+.rmp-archive-btn:hover { border-color: rgb(var(--hf-ink-moss-138-154-122-rgb)); color: rgb(var(--hf-ink-moss-217-222-207-rgb)); }
 
 .rmp-empty { font-size: var(--hf-f-xs); color: rgba(190, 205, 180, 0.95); text-align: center; padding: var(--hf-s-md) 0; } /* W2: #6b7563 3.26 on deep green card -> same light-green as light override */
 /* W2 reward A 类：深底卡灰绿字提亮（3.26 → 8.65），深底 base 不动。注意同文件 .rmp-sub 是 B 类浅底方向 */
@@ -274,13 +274,13 @@ function dateLabel(iso: string): string {
   gap: var(--hf-s-md);
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .rmp-pager button {
-  background: #161a15;
-  border: 1px solid #374136;
+  background: rgb(var(--hf-ink-moss-22-26-21-rgb));
+  border: 1px solid rgb(var(--hf-ink-moss-55-65-54-rgb));
   border-radius: var(--hf-r-sm);
-  color: #d9decf;
+  color: rgb(var(--hf-ink-moss-217-222-207-rgb));
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
 }

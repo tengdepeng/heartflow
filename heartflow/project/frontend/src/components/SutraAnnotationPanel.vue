@@ -204,8 +204,8 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(240, 192, 64, 0.04));
-  border: 1px solid rgba(138, 154, 122, 0.22);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08), rgba(var(--hf-ink-warm-240-192-64-rgb), 0.04));
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22);
 }
 
 .sap-head {
@@ -251,13 +251,13 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
   text-align: center;
 }
 
 .sap-cell b {
   font-size: var(--hf-f-md);
-  color: #e8c060;
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
 }
 
 .sap-cell span {
@@ -288,8 +288,8 @@ onMounted(() => {
 .sap-input {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(138, 154, 122, 0.25);
-  background: rgba(138, 154, 122, 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
   color: #d8dcd0;
   font-size: var(--hf-f-xs);
   outline: none;
@@ -317,8 +317,8 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(138, 154, 122, 0.25);
-  background: rgba(138, 154, 122, 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
   color: #9aa090;
   cursor: pointer;
 }
@@ -327,8 +327,8 @@ onMounted(() => {
   min-height: 64px;
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(138, 154, 122, 0.25);
-  background: rgba(138, 154, 122, 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
   color: #d8dcd0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
@@ -341,9 +341,9 @@ onMounted(() => {
   align-self: flex-start;
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(232, 192, 96, 0.4);
-  background: rgba(232, 192, 96, 0.16);
-  color: #e8c060;
+  border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.4);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.16);
+  color: rgb(var(--hf-ink-warm-232-192-96-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -359,7 +359,7 @@ onMounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
 }
 
 .sap-ann--digested {
@@ -401,8 +401,8 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(138, 154, 122, 0.3);
-  background: rgba(138, 154, 122, 0.1);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
   color: #c8ccb8;
   cursor: pointer;
 
@@ -411,7 +411,7 @@ onMounted(() => {
 
 .sap-digested {
   font-size: var(--hf-f-xs);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 
 .sap-ann-content {
@@ -445,9 +445,9 @@ onMounted(() => {
   width: 24px;
   height: 24px;
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(196, 106, 90, 0.3);
-  background: rgba(196, 106, 90, 0.1);
-  color: #c46a5a;
+  border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -457,7 +457,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px dashed rgba(138, 154, 122, 0.35);
+  border: 1px dashed rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
   background: transparent;
   color: #c8ccb8;
   cursor: pointer;
@@ -469,7 +469,7 @@ onMounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.07);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07);
 }
 
 .sap-guide-head {

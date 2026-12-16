@@ -129,7 +129,7 @@ function toggleAutoCollect(e: Event): void {
 .zgp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .zgp-sub {
   font-size: var(--hf-f-xs);
@@ -163,7 +163,7 @@ function toggleAutoCollect(e: Event): void {
 .zgp-now-big {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .zgp-now-meta {
   font-size: var(--hf-f-xs);
@@ -196,7 +196,7 @@ function toggleAutoCollect(e: Event): void {
   /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
      ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
   color: rgb(var(--hf-ink-warm-240-192-64-rgb));
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .zgp-ring-branch {
   font-size: var(--hf-f-base);
@@ -225,7 +225,7 @@ function toggleAutoCollect(e: Event): void {
 .zgp-weather-item.on {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .zgp-weather-icon {
   font-size: var(--hf-icon-sm);
@@ -255,7 +255,7 @@ function toggleAutoCollect(e: Event): void {
 .zgp-last-date {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .zgp-last-meta {
   font-size: var(--hf-f-xs);
@@ -271,7 +271,7 @@ function toggleAutoCollect(e: Event): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   cursor: pointer;
 }
 </style>

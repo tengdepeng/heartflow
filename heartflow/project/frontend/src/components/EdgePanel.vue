@@ -327,7 +327,7 @@ const actions = [
 
 .panel-close:hover {
   background: rgba(var(--bg-card-hover-rgb), 0.6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 /* ---- 相邻房间列表 ---- */
@@ -355,7 +355,7 @@ const actions = [
 .adjacent-room-btn:hover {
   background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.15);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .adjacent-icon {
@@ -421,7 +421,7 @@ const actions = [
 .panel-action:hover {
   background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.1);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .action-icon {
@@ -491,7 +491,7 @@ const actions = [
 .style-chip.active {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent, #d4a574);
+  color: var(--accent);
 }
 
 .panel-slide-enter-active { transition: all var(--hf-motion-xl) var(--hf-ease-out); }

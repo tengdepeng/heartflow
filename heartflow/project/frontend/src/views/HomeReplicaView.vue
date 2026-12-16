@@ -2,7 +2,13 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance hr">
     <!-- 3D 复刻舞台（程序化生成，无需外部资产） -->
     <div v-if="webglOk" class="hr-stage">
-      <canvas ref="canvasRef" class="hr-canvas"></canvas>
+      <canvas ref="canvasRef" class="hr-canvas" :class="{ 'hr-canvas--pending': !sceneReady }"></canvas>
+
+      <!-- 骨架：WebGL 初始化延后到首帧之后，期间先显示轻量占位，避免整页空白卡顿 -->
+      <div v-if="!sceneReady" class="hr-scene-skeleton" role="status" aria-live="polite">
+        <span class="hf-spinner" aria-hidden="true"></span>
+        <span class="hr-scene-skeleton__text">正在生成 3D 家空间…</span>
+      </div>
 
       <!-- 房间导航面板 -->
       <aside class="hr-rooms">
@@ -108,6 +114,8 @@
 import RoomGlyph from '../components/RoomGlyph.vue'
 import { onMounted, onUnmounted, ref, computed, nextTick } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useDeferredSceneInit } from '../composables/useDeferredSceneInit'
+import { sceneSkeletonHoldMs } from '../modules/customization/scene-skeleton-hold'
 import {
   useHomeReplica,
   type HomeReplicaManifest,
@@ -195,15 +203,22 @@ async function mountScene(): Promise<void> {
   }
 }
 
-/** mountScene 为 async，createProceduralHomeScene 可能因 WebGL/资产问题 reject；
- *  统一经此兜底挂载，避免 nextTick 后直接 .then(mountScene) 的悬空承诺逃逸成未处理拒绝。 */
+/** 重挂载入口：统一走延迟调度（双 rAF / 骨架），避免 WebGL 同步初始化阻塞首帧。
+ *  mountScene 内部已 catch createProceduralHomeScene 的失败，这里保留兜底。 */
 function mountSceneSafely(): void {
   void nextTick()
-    .then(mountScene)
+    .then(() => schedule())
     .catch((e: unknown) => {
-      console.warn('[home-replica] 场景挂载失败：', e)
+      console.warn('[home-replica] 场景调度失败：', e)
     })
 }
+
+// 延迟初始化：WebGL 上下文/着色器编译是 ~0.6s 原子长任务，延后到骨架首帧之后执行。
+// minSkeletonMs 传 getter：超级自定义「骨架完整展示」开启时，补足一个 spinner 周期
+// 才让 3D 就绪（缓存命中时骨架不再一闪而过）；默认关闭 ⇒ getter 返回 0 ⇒ 零行为变化。
+const { sceneReady, schedule } = useDeferredSceneInit(() => mountScene(), {
+  minSkeletonMs: sceneSkeletonHoldMs,
+})
 
 function onRoomClick(roomId: string): void {
   if (isTransitioning.value) return
@@ -348,7 +363,7 @@ function onLoadRealPlan(): void {
 
 onMounted(() => {
   load()
-  void mountScene().catch((e: unknown) => console.warn('[home-replica] 初始场景挂载失败：', e))
+  schedule()
   window.addEventListener('keydown', onKeydown)
 })
 
@@ -380,6 +395,7 @@ onUnmounted(() => {
   text-align: left;
 }
 .hr-stage {
+  position: relative;
   display: flex;
   gap: var(--hf-s-xl);
   width: 100%;
@@ -396,6 +412,24 @@ onUnmounted(() => {
   background: radial-gradient(120% 120% at 50% 20%, rgba(var(--accent-rgb), 0.06), transparent);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
+/* 骨架层：定位覆盖 canvas 区域，双 rAF 期间先绘制，场景就绪后移除 */
+.hr-canvas--pending { visibility: hidden; }
+.hr-scene-skeleton {
+  position: absolute;
+  /* 覆盖左侧 canvas 区域：右侧留给固定 260px 的导航面板 + 20px gap */
+  inset: 0 calc(260px + var(--hf-s-xl)) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
+  background: radial-gradient(120% 120% at 50% 20%, rgba(var(--accent-rgb), 0.06), transparent);
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.hr-scene-skeleton__text { font-size: var(--hf-fs-sm, 13px); letter-spacing: 0.04em; }
 
 /* ---- 房间导航面板 ---- */
 .hr-rooms {
@@ -768,6 +802,13 @@ onUnmounted(() => {
     min-height: 280px;
   }
 
+  /* 单列：canvas 在顶部 52vh，骨架覆盖同区域 */
+  .hr-scene-skeleton {
+    inset: 0 0 auto 0;
+    height: 52vh;
+    min-height: 280px;
+  }
+
   .hr-rooms {
     width: 100%;
     max-width: none;
@@ -792,6 +833,12 @@ onUnmounted(() => {
 
   .hr-canvas {
     width: 100%;
+    height: 52vh;
+    min-height: 280px;
+  }
+
+  .hr-scene-skeleton {
+    inset: 0 0 auto 0;
     height: 52vh;
     min-height: 280px;
   }

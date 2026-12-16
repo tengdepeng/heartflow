@@ -368,7 +368,7 @@ function onRemove(opt: WheelOption) {
   line-height: 1;
   border: none;
   border-radius: 50%;
-  background: rgba(196, 106, 90, 0.28);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.28);
   color: #f0c6bb;
   font-size: var(--hf-f-sm);
   cursor: pointer;

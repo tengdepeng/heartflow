@@ -158,7 +158,7 @@ function fmtTime(ts: number) {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(14, 16, 24, 0.42);
+  background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
 }
@@ -233,18 +233,18 @@ function fmtTime(ts: number) {
 }
 .ps-btn:hover { background: rgba(255, 255, 255, 0.09); }
 .ps-btn-primary {
-  background: rgba(138, 154, 122, 0.18);
-  border-color: rgba(138, 154, 122, 0.35);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
   color: #b8c4a0;
 }
 .ps-btn-sos {
-  background: rgba(196, 106, 90, 0.22);
-  border-color: rgba(196, 106, 90, 0.4);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
   color: #e0a090;
 }
 .ps-btn-cancel {
-  background: rgba(240, 192, 64, 0.16);
-  border-color: rgba(240, 192, 64, 0.3);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3);
   color: var(--warning);
 }
 .ps-btn-sm { padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); }
@@ -255,8 +255,8 @@ function fmtTime(ts: number) {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-medium);
 }
-.ps-status-sent { background: rgba(196, 106, 90, 0.2); color: #e0a090; }
-.ps-status-counting { background: rgba(240, 192, 64, 0.18); color: var(--warning); }
+.ps-status-sent { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a090; }
+.ps-status-counting { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18); color: var(--warning); }
 .ps-config {
   display: flex;
   align-items: center;
@@ -270,7 +270,7 @@ function fmtTime(ts: number) {
   font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
-.ps-range { flex: 1; min-width: 120px; accent-color: #8a9a7a; }
+.ps-range { flex: 1; min-width: 120px; accent-color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .ps-ov {
   display: flex;
   gap: var(--hf-s-md);

@@ -548,17 +548,17 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 <style scoped>
 /* =============================================================
    Career Path — 业脉
-   Theme Color: #8a9a7a | Sage green
+   Theme Color: rgb(var(--hf-ink-moss-138-154-122-rgb)) | Sage green
    ============================================================= */
 
 /* ---- CSS Variables ---- */
 .career {
-  --career-accent: #8a9a7a;
+  --career-accent: rgb(var(--hf-ink-moss-138-154-122-rgb));
   --career-accent-rgb: 138, 154, 122;
   --career-bg: #080a09;
   --career-surface: rgba(32, 38, 30, 0.4);
   --career-surface-hover: rgba(42, 50, 38, 0.5);
-  --career-border: rgba(138, 154, 122, 0.08);
+  --career-border: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
   --career-border-hover: rgba(138, 154, 122, 0.2);
 }
 
@@ -598,7 +598,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   transform: translateX(-50%);
   width: 600px;
   height: 400px;
-  background: radial-gradient(ellipse, rgba(138, 154, 122, 0.07) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.07) 0%, transparent 70%);
 }
 
 .career-glow--bottom {
@@ -606,7 +606,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   right: -10%;
   width: 350px;
   height: 350px;
-  background: radial-gradient(circle, rgba(138, 154, 122, 0.04) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04) 0%, transparent 65%);
 }
 
 /* Network SVG */
@@ -666,7 +666,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   height: 50%;
   background: radial-gradient(
     ellipse at 30% 40%,
-    rgba(138, 154, 122, 0.06) 0%,
+    rgba(var(--hf-ink-moss-138-154-122-rgb), 0.06) 0%,
     transparent 60%
   );
   animation: career-breathe 7s var(--hf-ease-in-out) infinite;
@@ -680,7 +680,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   height: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(138, 154, 122, 0.03) 0%,
+    rgba(var(--hf-ink-moss-138-154-122-rgb), 0.03) 0%,
     transparent 60%
   );
   animation: career-breathe 9s var(--hf-ease-in-out) infinite 2s;
@@ -734,12 +734,12 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 }
 
 .breadcrumb-link:hover {
-  color: var(--text-primary, #e8e0d8);
-  background: rgba(138, 154, 122, 0.08);
+  color: var(--text-primary);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 
 .breadcrumb-link.current {
-  color: var(--career-accent, #8a9a7a);
+  color: var(--career-accent, rgb(var(--hf-ink-moss-138-154-122-rgb)));
   cursor: default;
   pointer-events: none;
 }
@@ -770,14 +770,14 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(138, 154, 122, 0.25),
+    rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25),
     transparent
   );
 }
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--career-accent, #8a9a7a);
+  color: var(--career-accent, rgb(var(--hf-ink-moss-138-154-122-rgb)));
   opacity: 0.85;
 }
 
@@ -786,7 +786,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -885,7 +885,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   border-radius: var(--hf-r-md);
   border: 1px solid var(--career-border);
   background: var(--career-surface);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -929,7 +929,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .tier-filter-btn.active {
   color: var(--tier-filter-color, var(--career-accent));
   border-color: var(--tier-filter-color, var(--career-accent));
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
 }
 
 /* ---- Overview Stats ---- */
@@ -961,7 +961,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .cos-value {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   line-height: 1;
 }
 
@@ -1041,8 +1041,8 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(138, 154, 122, 0.05);
-  border: 1px solid rgba(138, 154, 122, 0.06);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.06);
   line-height: 1.4;
 }
 
@@ -1116,7 +1116,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .tier-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.5px;
   flex: 1;
 }
@@ -1148,17 +1148,17 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
-  background: rgba(138, 154, 122, 0.08);
-  border: 1px solid rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
   line-height: 1.4;
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
   cursor: pointer;
 }
 
 .tier-contact-tag:hover {
-  color: var(--text-primary, #e8e0d8);
-  background: rgba(138, 154, 122, 0.15);
-  border-color: rgba(138, 154, 122, 0.2);
+  color: var(--text-primary);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 .tier-contact-name {
@@ -1170,7 +1170,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   width: 28px;
   height: 3px;
   border-radius: var(--hf-r-hair);
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
@@ -1291,14 +1291,14 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 }
 
 .project-status.planning {
-  background: rgba(232, 192, 96, 0.12);
+  background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.12);
   color: var(--w2-project-planning-fg, #e8c060);
 }
 
 .project-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: 0.3px;
 }
@@ -1325,8 +1325,8 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .project-partners {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(138, 154, 122, 0.06);
-  border: 1px solid rgba(138, 154, 122, 0.08);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.06);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.08);
 }
 
 /* ---- Colophon ---- */
@@ -1358,7 +1358,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   top: var(--hf-s-3xl);
   bottom: -2px;
   width: 1px;
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
 }
 
 .career-milestone-dot {
@@ -1390,7 +1390,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .career-milestone-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .career-milestone-date {
@@ -1450,7 +1450,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   max-height: 85vh;
   overflow-y: auto;
   background: #0e110e;
-  border: 1px solid rgba(138, 154, 122, 0.15);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
   border-radius: var(--hf-r-badge);
   box-shadow: var(--hf-shadow-2xl);
   animation: modal-slide-up var(--hf-motion-lg) var(--hf-ease-base);
@@ -1471,7 +1471,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .career-modal-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: 0.5px;
 }
@@ -1495,7 +1495,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 }
 
 .career-modal-close:hover {
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--career-surface-hover);
   border-color: var(--career-border-hover);
 }
@@ -1541,7 +1541,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   border-radius: var(--hf-r-md);
   border: 1px solid var(--career-border);
   background: rgba(8, 10, 9, 0.6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -1554,7 +1554,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 }
 
 .form-input:focus {
-  border-color: rgba(138, 154, 122, 0.3);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   background: rgba(12, 16, 12, 0.6);
 }
 
@@ -1564,7 +1564,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   border-radius: var(--hf-r-md);
   border: 1px solid var(--career-border);
   background: rgba(8, 10, 9, 0.6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -1579,7 +1579,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 }
 
 .form-textarea:focus {
-  border-color: rgba(138, 154, 122, 0.3);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
   background: rgba(12, 16, 12, 0.6);
 }
 
@@ -1590,7 +1590,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   width: 100%;
   height: 4px;
   border-radius: var(--hf-r-hair);
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
   outline: none;
   cursor: pointer;
 }
@@ -1658,7 +1658,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .form-tier-option.selected {
   color: var(--tier-opt-color, var(--career-accent));
   border-color: var(--tier-opt-color, var(--career-accent));
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
 }
 
 /* ---- Status Select (inline buttons) ---- */
@@ -1688,7 +1688,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 .form-status-option.selected {
   color: var(--career-accent);
   border-color: var(--career-accent);
-  background: rgba(138, 154, 122, 0.1);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.1);
 }
 
 /* ---- Form Buttons ---- */
@@ -1715,14 +1715,14 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
 }
 
 .form-btn-primary {
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15);
   color: var(--career-accent);
-  border-color: rgba(138, 154, 122, 0.2);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2);
 }
 
 .form-btn-primary:hover:not(:disabled) {
-  background: rgba(138, 154, 122, 0.25);
-  border-color: rgba(138, 154, 122, 0.3);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3);
 }
 
 .form-btn-primary:disabled {
@@ -1951,7 +1951,7 @@ const achievedMilestoneCount = computed(() => milestoneAll.value.filter(m => isM
   --career-surface: rgba(255, 255, 255, 0.72);
   --career-surface-hover: rgba(255, 255, 255, 0.88);
   --career-accent: #4c5742;
-  --career-border: rgba(31, 27, 22, 0.10);
+  --career-border: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.10);
   --career-border-hover: rgba(31, 27, 22, 0.22);
 }
 

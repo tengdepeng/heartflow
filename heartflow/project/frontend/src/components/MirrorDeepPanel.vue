@@ -468,12 +468,12 @@ function intentLabel(i: TaskIntent): string {
 /* 卡片翻浅面 */
 [data-bg="light"] .mirror-deep {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(31, 27, 22, 0.12);
+  border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.12);
 }
 
 /* 标题 / tabs / 字段标签 */
 [data-bg="light"] .mdp-title { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
-[data-bg="light"] .mdp-tab:not(.is-active) { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); border-color: rgba(31, 27, 22, 0.14); }
+[data-bg="light"] .mdp-tab:not(.is-active) { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.14); }
 [data-bg="light"] .mdp-tab:not(.is-active):hover { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
 [data-bg="light"] .mdp-tab.is-active { border-color: rgba(var(--accent-rgb), 0.35); }
 [data-bg="light"] .mdp-field-label { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
@@ -481,27 +481,27 @@ function intentLabel(i: TaskIntent): string {
 /* 输入 / 占位符 */
 [data-bg="light"] .mdp-input {
   color: rgb(var(--hf-ink-azure-240-242-255-rgb));
-  background: rgba(31, 27, 22, 0.04);
-  border-color: rgba(31, 27, 22, 0.14);
+  background: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.04);
+  border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.14);
 }
 [data-bg="light"] .mdp-input::placeholder { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
 
 /* 按钮：--accent 文字浅底已压深，保持；仅翻 ghost 与描边 */
 [data-bg="light"] .mdp-btn { border-color: rgba(var(--accent-rgb), 0.35); }
-[data-bg="light"] .mdp-btn-ghost { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); border-color: rgba(31, 27, 22, 0.16); }
+[data-bg="light"] .mdp-btn-ghost { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.16); }
 
 /* 空态 / 年度信 */
 [data-bg="light"] .mdp-empty,
 [data-bg="light"] .mdp-letter-empty { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
 [data-bg="light"] .mdp-letter {
   color: rgb(var(--hf-ink-azure-240-242-255-rgb));
-  border-top-color: rgba(31, 27, 22, 0.14);
+  border-top-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.14);
 }
 [data-bg="light"] .mdp-letter-milestone-tag { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); }
 [data-bg="light"] .mdp-letter-notes li { border-left-color: rgba(var(--accent-rgb), 0.35); }
 
 /* 幕僚调度 / 任务拆解 */
-[data-bg="light"] .mdp-chip:not(.is-on) { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); border-color: rgba(31, 27, 22, 0.16); }
+[data-bg="light"] .mdp-chip:not(.is-on) { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.16); }
 [data-bg="light"] .mdp-chip.is-on { border-color: rgba(var(--accent-rgb), 0.5); }
 [data-bg="light"] .mdp-strategy,
 [data-bg="light"] .mdp-plan-intent,
@@ -511,10 +511,10 @@ function intentLabel(i: TaskIntent): string {
 [data-bg="light"] .mdp-step-title { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
 [data-bg="light"] .mdp-plan-remove { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
 [data-bg="light"] .mdp-plan-remove:hover { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
-[data-bg="light"] .mdp-step-check { border-color: rgba(31, 27, 22, 0.2); }
-[data-bg="light"] .mdp-step-pill { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); background: rgba(31, 27, 22, 0.06); }
+[data-bg="light"] .mdp-step-check { border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.2); }
+[data-bg="light"] .mdp-step-pill { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); background: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.06); }
 [data-bg="light"] .mdp-dispatch-item,
-[data-bg="light"] .mdp-plan-item { border-color: rgba(31, 27, 22, 0.12); }
+[data-bg="light"] .mdp-plan-item { border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.12); }
 [data-bg="light"] .mdp-plan-step.st-done .mdp-step-title { opacity: 0.75; }
 
 /* 状态徽标：深底浅绿/浅橙在浅面失对比，翻同色相深墨 */

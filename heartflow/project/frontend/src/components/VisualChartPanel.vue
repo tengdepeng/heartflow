@@ -156,7 +156,7 @@ const note = computed(() => {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .vcp-sub {
@@ -214,7 +214,7 @@ const note = computed(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.25));
   background: rgba(15, 12, 10, 0.6);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 
@@ -236,7 +236,7 @@ const note = computed(() => {
 
 .vcp-chip.is-active {
   background: rgba(var(--accent-rgb), 0.2);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   border-color: rgba(var(--accent-rgb), 0.85);
 }
 

@@ -1,5 +1,29 @@
 <template>
-  <div class="poster-stats" aria-label="今日专注概览">
+  <!-- 手机端：默认只显示一行摘要，点击才展开统计详情（2026-12-16 渐进式披露） -->
+  <button
+    v-if="isPhone && !expanded"
+    class="poster-stats-peek"
+    type="button"
+    :aria-expanded="expanded"
+    data-test="poster-stats-peek"
+    @click="expanded = !expanded"
+  >
+    <span>◷ 今日专注 <b>{{ focusMinutes }}</b> 分钟</span>
+    <span class="poster-peek-caret" :class="{ open: expanded }">▾</span>
+  </button>
+  <!-- P2-1：展开态复用同一容器的头部行做「收起」，摘要条不再与面板双卡叠占 44px -->
+  <div class="poster-stats" :class="{ 'is-peek-hidden': isPhone && !expanded, 'is-expanded': isPhone && expanded }" aria-label="今日专注概览">
+    <button
+      v-if="isPhone && expanded"
+      class="poster-stats-peek poster-peek-head"
+      type="button"
+      :aria-expanded="expanded"
+      data-test="poster-stats-head"
+      @click="expanded = !expanded"
+    >
+      <span>◷ 今日专注 <b>{{ focusMinutes }}</b> 分钟</span>
+      <span class="poster-peek-caret open">▾</span>
+    </button>
     <div class="poster-stats-rows">
       <div class="poster-stat-row">
         <span class="poster-stat-icon" aria-hidden="true">◷</span>
@@ -27,8 +51,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { getTodayCard, getWeekCard } from '../engine/dashboard'
+import { useBreakpoint } from '../composables/useBreakpoint'
+
+const { isPhone } = useBreakpoint()
+const expanded = ref(false)
 
 /* 样图复刻专用的右上统计卡：全部读本地真实数据。
    无数据时不编造占位数值——时长/开花/连续显示 0，柱子退到 8% 基线（仅视觉占位）。
@@ -76,6 +104,40 @@ const todayIndex = computed(() => {
   color: #5a4227;
   min-width: 340px;
 }
+.poster-stats.is-peek-hidden { display: none; }
+/* P2-1：展开态让面板自己成为一张卡——头部「收起」行占满首行，下方仍是 rows + chart。
+   摘要条此时已隐藏，不再双卡叠占 44px。 */
+.poster-stats.is-expanded { flex-wrap: wrap; gap: 10px 18px; padding-top: 8px; }
+.poster-peek-head {
+  flex: 1 0 100%;
+  width: auto;
+  min-height: 32px;
+  padding: 2px 0 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid rgba(150, 114, 66, 0.18);
+}
+.poster-stats-peek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(150, 114, 66, 0.22);
+  background: linear-gradient(135deg, rgba(255, 250, 236, 0.72), rgba(244, 228, 198, 0.55));
+  color: #5a4227;
+  font-family: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+.poster-stats-peek b { font-weight: 600; color: #3d2b18; }
+.poster-peek-caret { transition: transform 180ms ease; transform: rotate(-90deg); }
+.poster-peek-caret.open { transform: rotate(0deg); }
 .poster-stats-rows {
   display: flex;
   flex-direction: column;
@@ -119,5 +181,8 @@ const todayIndex = computed(() => {
 .poster-stat-bar.is-today {
   background: linear-gradient(to top, #b8863f, #e6bd77);
   box-shadow: 0 0 8px rgba(184, 134, 63, 0.4);
+}
+@media (max-width: 639px) {
+  .poster-stats { min-width: 0; width: 100%; box-sizing: border-box; }
 }
 </style>

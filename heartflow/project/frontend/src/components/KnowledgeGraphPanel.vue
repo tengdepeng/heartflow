@@ -259,7 +259,7 @@ function typeLabel(t: string): string {
 .kgp-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 .kgp-badge {
@@ -319,7 +319,7 @@ function typeLabel(t: string): string {
   display: block;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   margin-bottom: var(--hf-s-sm);
 }
 .kgp-svg {
@@ -328,7 +328,7 @@ function typeLabel(t: string): string {
   display: block;
 }
 .kgp-svg-edge {
-  stroke: color-mix(in srgb, #8a9a7a 45%, transparent);
+  stroke: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 45%, transparent);
   stroke-width: 1;
 }
 .kgp-svg-circle {
@@ -337,7 +337,7 @@ function typeLabel(t: string): string {
   stroke-width: 1.2;
 }
 .kgp-svg-label {
-  fill: var(--text-primary, #e8e0d8);
+  fill: var(--text-primary);
   font-size: var(--hf-f-micro);
   text-anchor: middle;
   dominant-baseline: middle;
@@ -371,14 +371,14 @@ function typeLabel(t: string): string {
   background: color-mix(in srgb, var(--warning) 10%, transparent);
 }
 .kgp-disc-bridge {
-  color: #8a9a7a;
-  border-color: color-mix(in srgb, #8a9a7a 45%, transparent);
-  background: color-mix(in srgb, #8a9a7a 10%, transparent);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
+  border-color: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 45%, transparent);
+  background: color-mix(in srgb, rgb(var(--hf-ink-moss-138-154-122-rgb)) 10%, transparent);
 }
 .kgp-disc-isolated {
-  color: #c46a5a;
-  border-color: color-mix(in srgb, #c46a5a 45%, transparent);
-  background: color-mix(in srgb, #c46a5a 10%, transparent);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: color-mix(in srgb, rgb(var(--hf-ink-warm-196-106-90-rgb)) 45%, transparent);
+  background: color-mix(in srgb, rgb(var(--hf-ink-warm-196-106-90-rgb)) 10%, transparent);
 }
 .kgp-disc-hub {
   color: var(--warning);
@@ -389,7 +389,7 @@ function typeLabel(t: string): string {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .kgp-disc-action {
   margin: 0;
@@ -410,7 +410,7 @@ function typeLabel(t: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
   background: color-mix(in srgb, var(--warning) 10%, transparent);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
 }
 .kgp-hub-chip em {
@@ -434,7 +434,7 @@ function typeLabel(t: string): string {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .kgp-insight-mark {
   color: var(--warning);

@@ -187,7 +187,7 @@ function pct(v: number): string {
 .cap-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 .cap-badge {
@@ -240,7 +240,7 @@ function pct(v: number): string {
 .cap-cell-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .cap-cell-num small {
   font-size: var(--hf-f-xs);
@@ -280,7 +280,7 @@ function pct(v: number): string {
 }
 .cap-row-label {
   font-size: var(--hf-f-sm);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   white-space: nowrap;
 }
 .cap-row-bar {
@@ -351,10 +351,10 @@ function pct(v: number): string {
   background: var(--warning);
 }
 .cap-hbar-fill--comp {
-  background: #8a9a7a;
+  background: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .cap-hbar-fill--sustain {
-  background: #c46a5a;
+  background: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .cap-hbar-num {
   font-size: var(--hf-f-xs);
@@ -370,7 +370,7 @@ function pct(v: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: color-mix(in srgb, var(--bg-card, #241f18) 60%, transparent);
   border: 1px solid var(--border-light, #3a332a);
 }
@@ -390,7 +390,7 @@ function pct(v: number): string {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .cap-insight-mark {
   color: var(--warning);

@@ -1588,6 +1588,44 @@ html.hf-garden-poster .mirror-self-wrapper.is-active {
   opacity: 1;
   filter: none;
 }
+/* 手机样图页立绘避让中央三株（2026-12-16 P1）：
+   真机量 persona y=148–229 正压中间植株 y=152–329。挪到顶部品牌/stats（y≤58）
+   与植株（y≥152）之间的空隙：--column-offset 加大把珠列上移，立绘缩到 44px 高。
+   只改 CSS 变量与尺寸，不碰 inline transform 的拖动坐标换算。 */
+@media (max-width: 639px) {
+  html.hf-garden-poster .mirror-self-wrapper {
+    --column-offset: 300px;
+  }
+  html.hf-garden-poster .ms-persona {
+    width: 30px;
+    height: 44px;
+  }
+  html.hf-garden-poster .mirror-self .ms-orb {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* 矮横屏（手机横过来）：宽度过 639 ⇒ 上面竖屏避让不生效，立绘落回默认
+   --column-offset:220px + right:32px，真机量 y=-69 直接跑出屏幕顶（滕 2026-12-16 图1）。
+   这里重新锚定：left 移到左侧「写小说」株上方空隙，offset 收到 110px 让珠落在 y≈60，
+   尺寸同竖屏缩小。与 useBreakpoint.isLandscapeShort 同口径（orientation:landscape + 高≤500）。 */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.hf-garden-poster .mirror-self-wrapper {
+    --column-offset: 110px;
+    /* MirrorSelf 用 inline style 写死 left:50%/right:auto 居中，普通声明覆盖不了，
+       必须 !important（仅本横屏海报场景，不碰拖动坐标与竖屏契约）。 */
+    right: auto !important;
+    left: 10% !important;
+  }
+  html.hf-garden-poster .ms-persona {
+    width: 30px;
+    height: 44px;
+  }
+  html.hf-garden-poster .mirror-self .ms-orb {
+    width: 40px;
+    height: 40px;
+  }
+}
 
 /* 种子库闭环面板窄屏布局修复（滕 12-11 图2 反馈）：
    根因在 Home.vue 的 .garden-poster :deep(.gsc) 给了 width:min(280px,34vw)，390px 屏仅 133px，
@@ -1677,6 +1715,16 @@ html.hf-garden-poster .main-content {
   min-height: 100dvh !important;
   padding-bottom: 0 !important;
 }
+/* 矮横屏（手机横过来，宽>640 但高≤500）：海报 overlay 把 height:auto 撑成内容全高
+   （实测 844×390 下 main-content clientH=1285=scrollH），overflow-y:auto 没有受限高度 ⇒
+   scrollTop 始终 0、用户无法下滑，下半截决策台/诗句够不着。恢复 max-height 令其重新成为
+   受限滚动容器；与 useBreakpoint.isLandscapeShort / room-adaptive.css §14 同口径。 */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.hf-garden-poster .main-content {
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+  }
+}
 html.hf-garden-poster .home.garden-poster {
   min-height: 100dvh !important;
 }
@@ -1702,6 +1750,13 @@ html.hf-garden-poster .main-content::-webkit-scrollbar {
   html.hf-garden-poster .poster-bloom-count,
   html.hf-garden-poster .poster-stats-slot {
     top: calc(34px + env(safe-area-inset-top, 0px)) !important;
+  }
+  /* 浮岛遮挡（P1 遗留，2026-12-16 一并修）：海报模式 main-content 满高且 padding:0，
+     浮岛 fixed 于 y724-786 压住「记录昨晚睡眠 / 静息心率」按钮。给海报根自身补底部
+     留白（背景是它自己的宣纸渐变，不会像 main-content 补 padding 那样露出深色壳层），
+     末尾交互区滚到底时落在浮岛上方；非海报页面零影响。 */
+  html.hf-garden-poster .home.garden-poster {
+    padding-bottom: calc(var(--nav-safe-bottom, 120px) + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 </style>

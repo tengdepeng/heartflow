@@ -264,7 +264,7 @@ function formatTime(iso: string): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.22);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

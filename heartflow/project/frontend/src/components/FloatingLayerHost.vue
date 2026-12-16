@@ -112,7 +112,7 @@ function onRemove(layer: FloatingLayerState) {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -139,7 +139,7 @@ function onRemove(layer: FloatingLayerState) {
 }
 .fl-btn:hover {
   background: rgba(212, 175, 116, 0.16);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .fl-remove:hover {
   background: rgba(180, 80, 60, 0.22);

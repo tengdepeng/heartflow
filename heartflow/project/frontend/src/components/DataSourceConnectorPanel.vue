@@ -361,7 +361,7 @@ function clearErrors(): void {
 }
 
 .dscp-src.is-error {
-  border-color: rgba(196, 106, 90, 0.5);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5);
 }
 
 .dscp-src-top {
@@ -391,17 +391,17 @@ function clearErrors(): void {
 
 .dscp-badge--connecting,
 .dscp-badge--reconnecting {
-  background: rgba(240, 192, 64, 0.18);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18);
   color: var(--warning);
 }
 
 .dscp-badge--connected {
-  background: rgba(138, 154, 122, 0.25);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
   color: #b9c9a6;
 }
 
 .dscp-badge--error {
-  background: rgba(196, 106, 90, 0.25);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.25);
   color: #e09b8a;
 }
 
@@ -489,7 +489,7 @@ function clearErrors(): void {
 
 .dscp-input:focus {
   outline: none;
-  border-color: rgba(240, 192, 64, 0.5);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.5);
 }
 
 .dscp-select {
@@ -541,18 +541,18 @@ function clearErrors(): void {
 }
 
 .dscp-btn--primary {
-  border-color: rgba(240, 192, 64, 0.5);
-  background: rgba(240, 192, 64, 0.16);
+  border-color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.5);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);
   color: var(--warning);
 }
 
 .dscp-btn--connect {
-  border-color: rgba(138, 154, 122, 0.45);
+  border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.45);
   color: #b9c9a6;
 }
 
 .dscp-btn--danger {
-  border-color: rgba(196, 106, 90, 0.45);
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.45);
   color: #e09b8a;
 }
 
@@ -619,7 +619,7 @@ function clearErrors(): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(196, 106, 90, 0.1);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.1);
 }
 
 .dscp-error-code {

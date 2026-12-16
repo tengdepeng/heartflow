@@ -305,7 +305,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ajp-sub {
   font-size: var(--hf-f-xs);
@@ -317,13 +317,13 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(138, 154, 122, 0.06);
-  border: 1px solid rgba(138, 154, 122, 0.16);
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.06);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16);
 }
 .ajp-block-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ajp-stats {
   display: grid;
@@ -361,7 +361,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
   outline: none;
 }
@@ -376,7 +376,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   font-size: var(--hf-f-xs);
   outline: none;
   resize: vertical;
@@ -418,7 +418,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-mood-chip.on {
   border-color: var(--warning);
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   box-shadow: 0 0 8px rgba(240, 192, 64, 0.2);
 }
 .ajp-type-row {
@@ -445,7 +445,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-type-chip.on {
   border-color: var(--warning);
   color: var(--warning);
-  background: rgba(240, 192, 64, 0.08);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
 }
 .ajp-row {
   display: flex;
@@ -476,12 +476,12 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   color: var(--warning);
 }
 .ajp-btn--danger {
-  border-color: rgba(196, 106, 90, 0.4);
-  color: #c46a5a;
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .ajp-btn--danger:hover {
-  border-color: #c46a5a;
-  color: #c46a5a;
+  border-color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 .ajp-list {
   display: flex;
@@ -514,7 +514,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-item-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ajp-item-meta {
   font-size: var(--hf-f-xs);
@@ -584,7 +584,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-thread-pair {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 .ajp-thread-reason {
   font-size: var(--hf-f-xs);
@@ -603,8 +603,8 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-year-chip {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(240, 192, 64, 0.08);
-  border: 1px solid rgba(240, 192, 64, 0.25);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-warm-240-192-64-rgb), 0.25);
   color: var(--warning);
   font-size: var(--hf-f-xs);
 }
@@ -622,9 +622,9 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-tag {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.12);
-  border: 1px solid rgba(138, 154, 122, 0.25);
-  color: #8a9a7a;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
+  border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.25);
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
   font-size: var(--hf-f-xs);
 }
 </style>

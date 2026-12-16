@@ -164,6 +164,6 @@ function distHeight(count: number, which: 'recite'): number {
 .march-state-label { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 .march-line { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-xs); line-height: 1.8; opacity: 0.75; display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.march-token { display: inline-block; padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(240,192,64,0.12); color: #e8dcc8; font-size: var(--hf-f-xs); }
+.march-token { display: inline-block; padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12); color: #e8dcc8; font-size: var(--hf-f-xs); }
 .march-insight { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-xs); line-height: 1.7; opacity: 0.75; }
 </style>

@@ -101,7 +101,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   margin: 0 auto;
   min-height: 100%;
   padding: 0;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
 }
 
 .gate-banner {
@@ -143,7 +143,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  color: var(--text-primary, #e8e0d8);
+  color: var(--text-primary);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);

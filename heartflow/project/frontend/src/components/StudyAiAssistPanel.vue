@@ -88,7 +88,7 @@ function copy(text: string) {
 <style scoped>
 .saa {
   padding: var(--hf-s-xs) var(--hf-s-xxs) var(--hf-s-lg);
-  color: var(--text-primary, #e8e0d8));
+  color: var(--text-primary));
 }
 .saa-head {
   display: flex;
@@ -101,7 +101,7 @@ function copy(text: string) {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 .saa-sub {
   font-size: var(--hf-f-xs);
@@ -131,7 +131,7 @@ function copy(text: string) {
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
-  color: var(--text-primary, #e8e0d8));
+  color: var(--text-primary));
   font-family: inherit;
   font-size: var(--hf-f-sm);
   line-height: 1.7;
@@ -149,7 +149,7 @@ function copy(text: string) {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.14));
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-family: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -186,8 +186,8 @@ function copy(text: string) {
 }
 .saa-tone.active {
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
-  border-color: var(--accent, #d4a574);
-  color: var(--accent-text, #d4a574);
+  border-color: var(--accent);
+  color: var(--accent-text, var(--accent));
 }
 .saa-result {
   display: flex;
@@ -212,7 +212,7 @@ function copy(text: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.14));
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;

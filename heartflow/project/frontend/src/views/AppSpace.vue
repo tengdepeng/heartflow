@@ -632,7 +632,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 }
 
 .status--wip {
-  background: rgba(240, 192, 64, 0.12);
+  background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.12);
   color: var(--warning);
 }
 

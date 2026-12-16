@@ -99,7 +99,7 @@ const isDirty = computed(() => unref(layout.isDirty) ?? false)
 }
 /* W2 visualization-studio 浅底对比度：浅底 --hf-text-muted = rgba(31,27,22,0.6) 仅 4.45
    → 提 α 到 0.7（6.19），深底 base 不动。 */
-[data-bg="light"] .vip-sub { color: rgba(31, 27, 22, 0.7); }
+[data-bg="light"] .vip-sub { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.7); }
 .vip-body {
   display: flex;
   flex-direction: column;

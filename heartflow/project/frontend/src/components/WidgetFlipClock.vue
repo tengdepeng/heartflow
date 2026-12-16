@@ -84,6 +84,6 @@ onBeforeUnmount(() => {
 .wfc-card-sm { min-width: 34px; }
 .wfc-card-sm .wfc-num { font-size: var(--hf-f-xl); color: #b8c6e6; }
 .wfc-sep { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: rgba(180, 195, 225, 0.6); }
-.wfc-meridiem { margin-left: var(--hf-s-xs); font-size: var(--hf-f-xs); color: #8a94ad; }
-.wfc-date { font-size: var(--hf-f-xs); color: #8a94ad; letter-spacing: 0.5px; }
+.wfc-meridiem { margin-left: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
+.wfc-date { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); letter-spacing: 0.5px; }
 </style>

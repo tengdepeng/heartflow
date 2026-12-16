@@ -356,6 +356,9 @@
     <!-- ===== 睡眠标签页 ===== -->
     <template v-if="activeTab === 'sleep'">
       <RestSleepPanel />
+      <!-- 睡前放松引导 + 睡眠故事（INCR-658，全本地文本 + TTS 零网络）：2026-12-16 从留光阁迁入，
+           与睡眠仪表盘同处，房间语义归位 -->
+      <SleepStoryPanel />
     </template>
 
     <!-- ===== 仪式标签页 ===== -->
@@ -462,6 +465,7 @@ import { getLocalDateKey } from '../utils/time'
 import type { RestPractice, BreakRecord } from '../modules/rest'
 import RestSleepPanel from './RestSleepPanel.vue'
 import RestRitualPanel from './RestRitualPanel.vue'
+import SleepStoryPanel from '../components/SleepStoryPanel.vue'
 import RestReminderPanel from '../components/RestReminderPanel.vue'
 import RestFocusLinkPanel from '../components/RestFocusLinkPanel.vue'
 import RestRecoveryLoopPanel from '../components/RestRecoveryLoopPanel.vue'
@@ -758,7 +762,7 @@ const restTips: RestTip[] = [
 }
 /* W2 对比度：rest 用四季深渐变壳，深浅两主题底色都为深(rgb14,10,6)，
    rh-kicker 须浅色文字（全局浅底覆写会把它改成深墨 ⇒ 1.12:1 失败）。 */
-.rest :deep(.rh-kicker) { color: rgba(232, 224, 216, 0.72); }
+.rest :deep(.rh-kicker) { color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.72); }
 
 /* ---- 氛围背景层 ---- */
 .rest-ambient {
@@ -1855,7 +1859,7 @@ const restTips: RestTip[] = [
 .reminder-item.disabled { opacity: 0.4; text-decoration: line-through; }
 .reminder-time {
   font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); font-variant-numeric: tabular-nums;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   min-width: 42px;
 }
 .reminder-title { flex: 1; font-size: var(--hf-f-sm); color: var(--text-high, var(--text-primary)); }
@@ -1865,7 +1869,7 @@ const restTips: RestTip[] = [
   transition: background var(--hf-motion-sm);
 }
 .reminder-toggle:hover, .reminder-del:hover { background: var(--hf-overlay-white-6); }
-.reminder-del:hover { color: #c46a5a; }
+.reminder-del:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 .reminder-empty {
   font-size: var(--hf-f-xs); color: var(--w2-reminder-empty-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6));
   padding: var(--hf-s-md); text-align: center; font-style: italic;
@@ -1892,7 +1896,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 212,165,116), 0.15);
   border: 1px solid rgba(var(--accent-rgb, 212,165,116), 0.3);
-  color: var(--w2-hf-btn-add-fg, var(--accent-text, #d4a574)); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
+  color: var(--w2-hf-btn-add-fg, var(--accent-text, var(--accent))); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .hf-btn-add:hover {

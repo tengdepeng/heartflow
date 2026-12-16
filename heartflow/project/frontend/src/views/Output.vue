@@ -498,7 +498,7 @@ function truncateContent(text: string, maxLen: number): string {
   display: block;
   font-size: 1.6rem;
   font-weight: var(--hf-fw-bold);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .overview-label {
@@ -569,7 +569,7 @@ function truncateContent(text: string, maxLen: number): string {
 
 .stat-pct {
   font-size: 0.8rem;
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   width: 35px;
   text-align: right;
   flex-shrink: 0;
@@ -643,7 +643,7 @@ function truncateContent(text: string, maxLen: number): string {
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--rule, #2a2d37);
   border-radius: var(--hf-r-xs);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: 0.8rem;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   cursor: pointer;
@@ -664,7 +664,7 @@ function truncateContent(text: string, maxLen: number): string {
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--accent, #d4a574);
   border-radius: var(--hf-r-xs);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
   font-size: 0.85rem;
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
@@ -696,7 +696,7 @@ function truncateContent(text: string, maxLen: number): string {
 }
 
 .record-card:hover {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
 }
 
 .record-card:focus-visible {
@@ -705,7 +705,7 @@ function truncateContent(text: string, maxLen: number): string {
 }
 
 .record-card.selected {
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
   background: rgba(108, 156, 245, 0.05);
 }
 
@@ -725,7 +725,7 @@ function truncateContent(text: string, maxLen: number): string {
 
 .check-box.checked {
   background: var(--accent, #d4a574);
-  border-color: var(--accent, #d4a574);
+  border-color: var(--accent);
 }
 
 .card-body {
@@ -803,7 +803,7 @@ function truncateContent(text: string, maxLen: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
   background: rgba(108, 156, 245, 0.1);
-  color: var(--accent-text, #d4a574);
+  color: var(--accent-text, var(--accent));
 }
 
 .card-actions {

@@ -286,8 +286,8 @@ onBeforeUnmount(() => {
   gap: 10px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(212, 165, 116, 0.06);
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  background: rgba(var(--hf-accent-rgb, 212,165,116), 0.06);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.22);
 }
 .anp-live-row {
   display: flex;
@@ -330,16 +330,16 @@ onBeforeUnmount(() => {
   transition: border-color 0.2s var(--hf-ease-base), background 0.2s var(--hf-ease-base);
 }
 .anp-btn:hover:not(:disabled) {
-  border-color: rgba(212, 165, 116, 0.35);
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35);
 }
 .anp-btn:disabled {
   opacity: 0.45;
   cursor: default;
 }
 .anp-btn--primary {
-  background: rgba(212, 165, 116, 0.18);
-  color: var(--accent-text, #d4a574); /* W2: accent 3.71 on deep -> accent-text; light unchanged */
-  border-color: rgba(212, 165, 116, 0.35);
+  background: rgba(var(--hf-accent-rgb, 212,165,116), 0.18);
+  color: var(--accent-text, var(--accent)); /* W2: accent 3.71 on deep -> accent-text; light unchanged */
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35);
 }
 .anp-btn--ghost {
   background: transparent;
@@ -390,7 +390,7 @@ onBeforeUnmount(() => {
   color: var(--text-primary, #e9e0d0);
 }
 .anp-mark--btn:hover {
-  border-color: rgba(212, 165, 116, 0.4);
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.4);
 }
 
 .anp-list {
@@ -409,11 +409,11 @@ onBeforeUnmount(() => {
   transition: border-color 0.2s var(--hf-ease-base);
 }
 .anp-card:hover {
-  border-color: rgba(212, 165, 116, 0.28);
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.28);
 }
 .anp-card.is-playing {
-  border-color: rgba(212, 165, 116, 0.5);
-  background: rgba(212, 165, 116, 0.06);
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.5);
+  background: rgba(var(--hf-accent-rgb, 212,165,116), 0.06);
 }
 .anp-card-head {
   display: flex;
@@ -439,8 +439,8 @@ onBeforeUnmount(() => {
   gap: 6px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(212, 165, 116, 0.06);
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  background: rgba(var(--hf-accent-rgb, 212,165,116), 0.06);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.22);
 }
 .anp-card-actions {
   display: flex;
@@ -461,7 +461,7 @@ onBeforeUnmount(() => {
   font-size: 13px;
   z-index: 210;
   background: #211b15;
-  border: 1px solid rgba(212, 165, 116, 0.35);
+  border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.35);
 }
 .anp-notice--ok {
   color: #7fd0bb;
