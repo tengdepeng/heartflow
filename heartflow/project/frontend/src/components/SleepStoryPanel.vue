@@ -63,9 +63,9 @@ function playPrompt() {
 
 <template>
   <section data-enter class="panel sleep-panel">
-    <header class="panel-header">
-      <h3 class="panel-title">🌙 睡前故事</h3>
-      <p class="panel-sub">轻轻读一段，让呼吸慢下来</p>
+    <header class="hf-panel-head panel-header">
+      <h3 class="hf-panel-title panel-title">🌙 睡前故事</h3>
+      <p class="hf-panel-sub panel-sub">轻轻读一段，让呼吸慢下来</p>
     </header>
 
     <!-- 环境不支持：温和降级提示 -->
@@ -101,7 +101,7 @@ function playPrompt() {
     <!-- 控制区 -->
     <div class="controls">
       <button
-        class="ctrl-btn ghost"
+        class="hf-btn ghost"
         :disabled="!ttsSupported"
         @click="playPrompt"
       >
@@ -111,20 +111,20 @@ function playPrompt() {
       <div class="ctrl-group">
         <button
           v-if="!isPlaying && !isPaused"
-          class="ctrl-btn primary"
+          class="hf-btn primary"
           :disabled="!ttsSupported"
           @click="playStory"
         >▶ 开始朗读</button>
 
-        <button v-else-if="isPlaying" class="ctrl-btn warning" @click="pauseStory">
+        <button v-else-if="isPlaying" class="hf-btn warning" @click="pauseStory">
           ⏸ 暂停
         </button>
 
-        <button v-else-if="isPaused" class="ctrl-btn primary" @click="resumeStory">
+        <button v-else-if="isPaused" class="hf-btn primary" @click="resumeStory">
           ▶ 继续
         </button>
 
-        <button v-if="isPlaying || isPaused" class="ctrl-btn ghost" @click="stopStory">
+        <button v-if="isPlaying || isPaused" class="hf-btn ghost" @click="stopStory">
           ■ 停止
         </button>
       </div>

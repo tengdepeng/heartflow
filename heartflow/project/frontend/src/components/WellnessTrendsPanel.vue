@@ -1,8 +1,8 @@
 <template>
   <section class="wt-panel" data-testid="wt-panel" data-enter>
-    <header class="wt-head">
-      <h2 class="wt-title">长期趋势 · 三条曲线</h2>
-      <span class="wt-badge">默认关 · 本地私有</span>
+    <header class="hf-panel-head wt-head">
+      <h2 class="hf-panel-title wt-title">长期趋势 · 三条曲线</h2>
+      <span class="hf-panel-status wt-badge">默认关 · 本地私有</span>
     </header>
 
     <!-- 沉默默认：不预读、不渲染曲线 -->
@@ -11,7 +11,7 @@
         把情绪强度、运动分钟、活动分钟按同一时间窗口并排回望。只读呈现，不做目标评判；
         数据仅存本机，不联网、不上报。
       </p>
-      <button class="wt-btn" data-testid="wt-enable" @click="setEnabled(true)">开启长期趋势</button>
+      <button class="hf-btn" data-testid="wt-enable" @click="setEnabled(true)">开启长期趋势</button>
     </div>
 
     <template v-else>
@@ -28,7 +28,7 @@
             @click="setWindowDays(d)"
           >{{ d }} 天</button>
         </div>
-        <button class="wt-btn wt-btn--ghost" data-testid="wt-disable" @click="setEnabled(false)">关闭</button>
+        <button class="hf-btn hf-btn--ghost" data-testid="wt-disable" @click="setEnabled(false)">关闭</button>
       </div>
 
       <div class="wt-grid">

@@ -1,8 +1,8 @@
 <template>
   <section class="sg-panel">
-    <header class="sg-head">
+    <header class="hf-panel-head sg-head">
       <div>
-        <h4 class="sg-title">🌌 时间星图</h4>
+        <h4 class="hf-panel-title sg-title">🌌 时间星图</h4>
         <p class="sg-hint">观星/AR星座式 · 本地赤道→地平投影 · 四季轮转「时间回溯」</p>
         <p class="sg-spot" v-if="selectedSpot">📍 观测地：{{ selectedSpot.name }} · {{ selectedSpot.bortle }} 级暗夜</p>
       </div>

@@ -1,8 +1,8 @@
 <template>
   <section class="sop" aria-label="空间编排">
-    <div class="sop-head">
-      <span class="sop-title">🎛 空间编排</span>
-      <span class="sop-sub">总览 · 转换 · 依赖 · 快照</span>
+    <div class="hf-panel-head sop-head">
+      <span class="hf-panel-title sop-title">🎛 空间编排</span>
+      <span class="hf-panel-sub sop-sub">总览 · 转换 · 依赖 · 快照</span>
     </div>
 
     <div class="sop-tabs">
@@ -46,7 +46,7 @@
         </div>
       </div>
 
-      <p class="sop-subtitle">按分类</p>
+      <p class="hf-panel-sub sop-subtitle">按分类</p>
       <div v-if="spacesByCategory.length" class="sop-list">
         <div v-for="g in spacesByCategory" :key="g.category" class="sop-group">
           <div class="sop-group-head">
@@ -75,13 +75,13 @@
         <select v-model="targetSpaceId" class="sop-select">
           <option v-for="c in allConfigs" :key="c.spaceId" :value="c.spaceId">{{ c.spaceId }}</option>
         </select>
-        <button class="sop-btn" :disabled="isTransitioning" @click="handleTransition">转换</button>
-        <button class="sop-btn" @click="handlePreloadAll">批量预加载</button>
+        <button class="hf-btn" :disabled="isTransitioning" @click="handleTransition">转换</button>
+        <button class="hf-btn" @click="handlePreloadAll">批量预加载</button>
       </div>
       <p v-if="isTransitioning" class="sop-note">转换中…</p>
       <p v-if="transitionError" class="sop-note sop-note--error">{{ transitionError }}</p>
 
-      <p class="sop-subtitle">最近转换</p>
+      <p class="hf-panel-sub sop-subtitle">最近转换</p>
       <div v-if="recentTransitions.length" class="sop-list">
         <div
           v-for="(t, i) in recentTransitions"
@@ -99,12 +99,12 @@
 
     <!-- 依赖 -->
     <template v-else-if="tab === 'dependency'">
-      <p class="sop-subtitle">加载顺序</p>
+      <p class="hf-panel-sub sop-subtitle">加载顺序</p>
       <div class="sop-order">
         <span v-for="(id, i) in loadOrder" :key="id" class="sop-order-step">{{ i + 1 }}. {{ id }}</span>
       </div>
 
-      <p class="sop-subtitle">空间依赖</p>
+      <p class="hf-panel-sub sop-subtitle">空间依赖</p>
       <div class="sop-list">
         <div v-for="c in allConfigs" :key="c.spaceId" class="sop-dep">
           <div class="sop-dep-head">
@@ -124,9 +124,9 @@
             </span>
           </div>
           <div class="sop-dep-actions">
-            <button class="sop-btn--small" @click="handleCheckDeps(c.spaceId)">检查依赖</button>
-            <button class="sop-btn--small" @click="handleSetPriority(c.spaceId)">优先级+1</button>
-            <button class="sop-btn--small" @click="handleToggleLazy(c.spaceId)">切换懒加载</button>
+            <button class="hf-btn hf-btn--sm" @click="handleCheckDeps(c.spaceId)">检查依赖</button>
+            <button class="hf-btn hf-btn--sm" @click="handleSetPriority(c.spaceId)">优先级+1</button>
+            <button class="hf-btn hf-btn--sm" @click="handleToggleLazy(c.spaceId)">切换懒加载</button>
           </div>
           <p
             v-if="depResult && depResult.spaceId === c.spaceId"
@@ -142,17 +142,17 @@
     <!-- 快照 -->
     <template v-else>
       <div class="sop-actions">
-        <button class="sop-btn" @click="handleCreateSnapshot">创建快照</button>
-        <button class="sop-btn" @click="handleReset">重置编排</button>
+        <button class="hf-btn" @click="handleCreateSnapshot">创建快照</button>
+        <button class="hf-btn" @click="handleReset">重置编排</button>
       </div>
 
-      <p class="sop-subtitle">快照（最多 10 个）</p>
+      <p class="hf-panel-sub sop-subtitle">快照（最多 10 个）</p>
       <div v-if="snapshots.length" class="sop-list">
         <div v-for="snap in snapshots" :key="snap.timestamp" class="sop-snapshot">
           <span class="sop-snapshot-time">{{ formatTime(snap.timestamp) }}</span>
           <span class="sop-snapshot-count">{{ Object.keys(snap.spaces).length }} 空间</span>
           <span class="sop-snapshot-active">{{ snap.activeSpaceId ?? '无活跃' }}</span>
-          <button class="sop-btn--small" @click="handleRestore(snap)">恢复</button>
+          <button class="hf-btn hf-btn--sm" @click="handleRestore(snap)">恢复</button>
         </div>
       </div>
       <p v-else class="sop-empty">暂无快照。创建一份试试。</p>

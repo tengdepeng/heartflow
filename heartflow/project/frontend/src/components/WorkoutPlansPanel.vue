@@ -1,9 +1,9 @@
 <template>
   <section class="wpp">
-    <div class="wpp-head">
+    <div class="hf-panel-head wpp-head">
       <div class="wpp-title-wrap">
-        <span class="wpp-title">🗓 运动计划</span>
-        <span class="wpp-sub">预设计划 · 今日训练 · 自定义计划</span>
+        <span class="hf-panel-title wpp-title">🗓 运动计划</span>
+        <span class="hf-panel-sub wpp-sub">预设计划 · 今日训练 · 自定义计划</span>
       </div>
       <span class="wpp-tag">{{ activePlan ? activePlan.name : '未激活' }}</span>
     </div>
@@ -41,10 +41,10 @@
           <span>第 {{ p.currentWeek }}/{{ p.durationWeeks }} 周</span>
         </div>
         <div class="wpp-plan-actions">
-          <button v-if="!p.active" class="wpp-btn" @click="activate(p.id)">激活</button>
+          <button v-if="!p.active" class="hf-btn" @click="activate(p.id)">激活</button>
           <template v-else>
-            <button class="wpp-btn wpp-btn--ghost" @click="advance(p.id)" :disabled="p.currentWeek >= p.durationWeeks">推进一周</button>
-            <button class="wpp-btn wpp-btn--ghost" @click="deactivate">停用</button>
+            <button class="hf-btn hf-btn--ghost" @click="advance(p.id)" :disabled="p.currentWeek >= p.durationWeeks">推进一周</button>
+            <button class="hf-btn hf-btn--ghost" @click="deactivate">停用</button>
           </template>
         </div>
       </div>
@@ -70,7 +70,7 @@
           <input v-model.number="custom.weeklyTarget" type="number" min="30" max="600" class="wpp-input" placeholder="每周目标(分)" />
           <input v-model.number="custom.durationWeeks" type="number" min="1" max="16" class="wpp-input" placeholder="持续周数" />
         </div>
-        <button type="submit" class="wpp-btn wpp-btn--solid" :disabled="!custom.name || !custom.weeklyTarget">创建计划</button>
+        <button type="submit" class="hf-btn" :disabled="!custom.name || !custom.weeklyTarget">创建计划</button>
       </form>
     </div>
   </section>

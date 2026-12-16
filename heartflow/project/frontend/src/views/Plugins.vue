@@ -8,7 +8,7 @@
     >
       <!-- 插件市场（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="pl-btn-toggle" @click="navigateToRoom('plugin-market')">插件市场</button>
+        <button type="button" class="hf-btn" @click="navigateToRoom('plugin-market')">插件市场</button>
       </template>
 
     <!-- Overview Cards -->
@@ -158,14 +158,14 @@
           </div>
           <div class="pl-plugin-actions">
             <button
-              class="pl-btn-toggle"
+              class="hf-btn"
               :class="{ active: p.enabled }"
               @click="pluginBridge.toggle(p.manifest.meta.id)"
             >
               {{ p.enabled ? '禁用' : '启用' }}
             </button>
             <button
-              class="pl-btn-uninstall"
+              class="hf-btn"
               @click="uninstall(p.manifest.meta.id)"
               title="卸载"
             >✕</button>

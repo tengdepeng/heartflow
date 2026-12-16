@@ -1,8 +1,8 @@
 <template>
   <section class="us-panel" data-testid="us-panel" data-enter>
-    <h3 class="us-head">
+    <h3 class="hf-panel-head us-head">
       <span>📊 用机记录</span>
-      <span class="us-badge">系统授权 · 本地存储</span>
+      <span class="hf-panel-status us-badge">系统授权 · 本地存储</span>
     </h3>
 
     <!-- 关闭态：沉默默认，明示隐私与授权来源（不预读、不联网） -->
@@ -11,14 +11,14 @@
         开启后读取本机各应用的前台使用时长。数据只存在本机、不联网、不上传；
         需要你在系统「使用情况访问权」中手动授权，可随时关闭并清空。
       </p>
-      <button class="us-btn" data-testid="us-enable" @click="onEnable">开启用机记录</button>
+      <button class="hf-btn" data-testid="us-enable" @click="onEnable">开启用机记录</button>
     </div>
 
     <!-- 开启但系统未授权：引导到系统设置页 -->
     <div v-else-if="!permission" class="us-perm">
       <p class="us-desc">应用内开关已开，但系统尚未授权。请到系统设置开启「使用情况访问权」后返回。</p>
-      <button class="us-btn" data-testid="us-open-perm" @click="onOpenPermission">前往系统设置</button>
-      <button class="us-btn us-btn--ghost" data-testid="us-disable" @click="onDisable">关闭</button>
+      <button class="hf-btn" data-testid="us-open-perm" @click="onOpenPermission">前往系统设置</button>
+      <button class="hf-btn hf-btn--ghost" data-testid="us-disable" @click="onDisable">关闭</button>
     </div>
 
     <!-- 已授权：当日时长排行（本地私有） -->
@@ -52,7 +52,7 @@
 
       <div class="us-summary">
         <span>今日已记录 <b>{{ totalMinutes.toFixed(0) }}</b> 分钟 · {{ items.length }} 个应用</span>
-        <button class="us-btn us-btn--ghost us-btn--sm" data-testid="us-refresh" @click="load">刷新</button>
+        <button class="hf-btn hf-btn--ghost" data-testid="us-refresh" @click="load">刷新</button>
       </div>
 
       <ul v-if="items.length" class="us-list" :class="{ 'us-list--nudge': nudgeOn }" data-testid="us-list">
@@ -73,7 +73,7 @@
 
       <div class="us-trend-toggle">
         <button
-          class="us-btn us-btn--ghost us-btn--sm"
+          class="hf-btn hf-btn--ghost"
           data-testid="us-trend-toggle"
           :aria-pressed="trendOn ? 'true' : 'false'"
           @click="onToggleTrend"
@@ -83,7 +83,7 @@
 
       <div class="us-nudge-toggle">
         <button
-          class="us-btn us-btn--ghost us-btn--sm"
+          class="hf-btn hf-btn--ghost"
           data-testid="us-nudge-toggle"
           :aria-pressed="nudgeOn ? 'true' : 'false'"
           @click="onToggleNudge"
@@ -92,7 +92,7 @@
       </div>
 
       <p class="us-note">来源：Android 使用情况访问权（系统级）。数据仅存本机，Heartflow 不联网、不上报。</p>
-      <button class="us-btn us-btn--ghost" data-testid="us-disable" @click="onDisable">关闭并停止读取</button>
+      <button class="hf-btn hf-btn--ghost" data-testid="us-disable" @click="onDisable">关闭并停止读取</button>
     </div>
   </section>
 </template>

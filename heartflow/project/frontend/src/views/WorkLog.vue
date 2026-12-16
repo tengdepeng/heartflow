@@ -130,7 +130,7 @@
           <input v-model="form.start" type="time" class="wl-time"  aria-label="上班时间"/>
           <span>→</span>
           <input v-model="form.end" type="time" class="wl-time"  aria-label="下班时间"/>
-          <button class="wl-btn" :disabled="!formValid" @click="addShift">记录</button>
+          <button class="hf-btn" :disabled="!formValid" @click="addShift">记录</button>
         </div>
         <div class="wl-record-row">
           <input v-model="form.note" placeholder="备注（可选）" class="wl-note-input" maxlength="60" />
@@ -422,8 +422,8 @@
             <span class="wl-edit-sep">→</span>
             <input v-model="editForm.end" type="time" class="wl-time wl-edit-time"  aria-label="下班时间"/>
             <span class="wl-edit-hours">{{ calcHours(editForm.start, editForm.end) }}h</span>
-            <button class="wl-btn-save" @click.stop="saveEdit(s.id)">保存</button>
-            <button class="wl-btn-cancel" @click.stop="cancelEdit">取消</button>
+            <button class="hf-btn" @click.stop="saveEdit(s.id)">保存</button>
+            <button class="hf-btn" @click.stop="cancelEdit">取消</button>
           </template>
           <!-- 显示模式 -->
           <template v-else>
@@ -438,7 +438,7 @@
       </div>
       <!-- 加载更多 -->
       <div class="wl-load-more" v-if="hasMore">
-        <button class="wl-btn wl-btn-more" @click="loadMoreCount += 15">显示更多 ({{ filteredShifts.length - paginatedShifts.length }} 条)</button>
+        <button class="hf-btn" @click="loadMoreCount += 15">显示更多 ({{ filteredShifts.length - paginatedShifts.length }} 条)</button>
       </div>
     </section>
 

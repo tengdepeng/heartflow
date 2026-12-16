@@ -184,8 +184,8 @@
           <input v-model="formDesc" placeholder="印记描述（如：久坐腰酸）" class="sc-input" :maxlength="displayCfg.noteMaxLength" />
         </div>
         <div class="sc-form-row sc-form-actions">
-          <button v-if="editingMark" class="sc-btn sc-btn--cancel" @click="cancelEdit">取消</button>
-          <button class="sc-btn sc-btn--primary" @click="saveMark" :disabled="!formValid">
+          <button v-if="editingMark" class="hf-btn" @click="cancelEdit">取消</button>
+          <button class="hf-btn hf-btn--primary" @click="saveMark" :disabled="!formValid">
             {{ editingMark ? '更新' : '记录' }}
           </button>
         </div>

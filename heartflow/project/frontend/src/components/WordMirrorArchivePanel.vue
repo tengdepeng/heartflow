@@ -2,9 +2,9 @@
   <section class="wmap-archive" aria-label="字镜档案">
     <!-- 空态（无词汇且无分析历史） -->
     <template v-if="!hasData">
-      <div class="wmap-head">
-        <span class="wmap-title">✨ 字镜档案</span>
-        <span class="wmap-badge wmap-badge-neutral">字镜未启</span>
+      <div class="hf-panel-head wmap-head">
+        <span class="hf-panel-title wmap-title">✨ 字镜档案</span>
+        <span class="hf-panel-status wmap-badge wmap-badge-neutral">字镜未启</span>
       </div>
       <p class="wmap-empty">
         字镜还是空的。记下第一个词，或映照第一段文字——字里行间会在这面墙上显影成习得的余温。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="wmap-head">
-        <span class="wmap-title">✨ 字镜档案</span>
-        <span class="wmap-badge wmap-badge-gold">{{ health?.label }}</span>
+      <div class="hf-panel-head wmap-head">
+        <span class="hf-panel-title wmap-title">✨ 字镜档案</span>
+        <span class="hf-panel-status wmap-badge wmap-badge-gold">{{ health?.label }}</span>
       </div>
 
       <!-- 字镜概览 -->

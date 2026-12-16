@@ -49,7 +49,7 @@
           <option value="html">HTML 报告</option>
           <option value="txt">纯文本</option>
         </select>
-        <button class="ar-btn export-btn" @click="handleExport">
+        <button class="hf-btn export-btn" @click="handleExport">
           <span class="btn-icon">↓</span>
           导出数据
         </button>
@@ -61,7 +61,7 @@
       <h2>📥 导入数据</h2>
       <p class="section-desc">从之前导出的文件恢复数据，新记录会自动合并，不会覆盖已有内容。</p>
       <div class="import-row">
-        <button class="ar-btn import-btn" @click="openImportFilePicker">
+        <button class="hf-btn import-btn" @click="openImportFilePicker">
           <span class="btn-icon">↑</span>
           选择文件并导入
         </button>

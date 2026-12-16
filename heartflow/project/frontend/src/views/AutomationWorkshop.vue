@@ -62,9 +62,9 @@
         </div>
       </div>
       <div class="flow-actions" v-if="flowSteps.length">
-        <button class="aw-btn" @click="previewFlow">▶ 预览</button>
-        <button class="aw-btn save-btn" @click="saveFlow">保存流程</button>
-        <button class="aw-btn danger-btn" @click="flowSteps=[]">清空</button>
+        <button class="hf-btn" @click="previewFlow">▶ 预览</button>
+        <button class="hf-btn save-btn" @click="saveFlow">保存流程</button>
+        <button class="hf-btn danger-btn" @click="flowSteps=[]">清空</button>
         <label class="timer-label">
           <span class="timer-icon">⏱</span>
           <input class="timer-input" type="number" min="0" placeholder="0" v-model.number="cronInterval" />

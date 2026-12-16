@@ -189,12 +189,12 @@
         </div>
         <div class="rest-form-actions">
           <button
-            class="rfa-btn rfa-btn--primary"
+            class="hf-btn hf-btn--primary"
             :disabled="!newBreak.activity"
             @click="addBreakRecord"
           >保存记录</button>
           <button
-            class="rfa-btn rfa-btn--cancel"
+            class="hf-btn"
             @click="showForm = false"
           >取消</button>
         </div>
@@ -442,8 +442,8 @@
             </div>
           </div>
           <div class="rest-modal-actions">
-            <button class="rma-btn rma-btn--primary" @click="savePractice">保存</button>
-            <button class="rma-btn rma-btn--cancel" @click="editingPractice = null">取消</button>
+            <button class="hf-btn hf-btn--primary" @click="savePractice">保存</button>
+            <button class="hf-btn" @click="editingPractice = null">取消</button>
           </div>
         </div>
       </div>

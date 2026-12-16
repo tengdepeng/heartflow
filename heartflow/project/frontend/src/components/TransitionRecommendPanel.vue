@@ -1,8 +1,8 @@
 <template>
   <section class="trp-panel" aria-label="转业 · 转型推荐">
-    <header class="trp-head">
-      <span class="trp-title">◈ 转业 · 转型推荐</span>
-      <span class="trp-sub">技能 · 人脉 · 里程碑 综合评估的可行转型方向</span>
+    <header class="hf-panel-head trp-head">
+      <span class="hf-panel-title trp-title">◈ 转业 · 转型推荐</span>
+      <span class="hf-panel-sub trp-sub">技能 · 人脉 · 里程碑 综合评估的可行转型方向</span>
     </header>
 
     <!-- 当前角色 + 生成 -->

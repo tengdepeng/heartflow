@@ -1,8 +1,8 @@
 <template>
   <section class="we-panel" aria-label="更漏导出">
-    <div class="we-panel-head">
-      <span class="we-panel-title">📤 导出留档</span>
-      <span class="we-panel-sub">多格式导出 · 报告生成</span>
+    <div class="hf-panel-head we-panel-head">
+      <span class="hf-panel-title we-panel-title">📤 导出留档</span>
+      <span class="hf-panel-sub we-panel-sub">多格式导出 · 报告生成</span>
     </div>
 
     <!-- 概览 -->
@@ -39,9 +39,9 @@
         <input v-model="entryOpts.dateRange.end" type="date" class="we-input we-date" />
       </div>
       <div class="we-row">
-        <button class="we-btn we-btn-primary" @click="doExport">导出</button>
-        <button class="we-btn" @click="doCopy">复制</button>
-        <button class="we-btn" @click="doDownload">下载</button>
+        <button class="hf-btn hf-btn--primary" @click="doExport">导出</button>
+        <button class="hf-btn" @click="doCopy">复制</button>
+        <button class="hf-btn" @click="doDownload">下载</button>
       </div>
       <p v-if="exportResult" class="we-result">已导出 {{ exportResult.entryCount }} 条 → {{ exportResult.filename }}</p>
     </div>
@@ -59,8 +59,8 @@
       </div>
       <div class="we-row">
         <input v-model="reportPeriod" type="text" class="we-input" placeholder="周期（如 2026-08 / 2026）" />
-        <button class="we-btn we-btn-primary" @click="doReport">生成</button>
-        <button class="we-btn" @click="doReportCopy">复制</button>
+        <button class="hf-btn hf-btn--primary" @click="doReport">生成</button>
+        <button class="hf-btn" @click="doReportCopy">复制</button>
       </div>
       <p v-if="reportResult" class="we-result">已生成 {{ reportResult.entryCount }} 条 → {{ reportResult.filename }}</p>
     </div>

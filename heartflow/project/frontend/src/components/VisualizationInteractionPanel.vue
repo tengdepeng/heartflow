@@ -1,9 +1,9 @@
 <template>
   <section class="vip-panel">
-    <header class="vip-head">
+    <header class="hf-panel-head vip-head">
       <div class="vip-head-text">
-        <h3 class="vip-title">可视化交互</h3>
-        <p class="vip-sub">图表交互 · 可配置仪表盘布局</p>
+        <h3 class="hf-panel-title vip-title">可视化交互</h3>
+        <p class="hf-panel-sub vip-sub">图表交互 · 可配置仪表盘布局</p>
       </div>
     </header>
 
@@ -17,9 +17,9 @@
           <span class="vip-stat">断点 {{ currentBreakpoint || '—' }}</span>
         </div>
         <div class="vip-actions">
-          <button class="vip-btn" type="button" @click="chart.zoomIn()">放大</button>
-          <button class="vip-btn" type="button" @click="chart.zoomOut()">缩小</button>
-          <button class="vip-btn" type="button" @click="chart.resetView()">复位视图</button>
+          <button class="hf-btn" type="button" @click="chart.zoomIn()">放大</button>
+          <button class="hf-btn" type="button" @click="chart.zoomOut()">缩小</button>
+          <button class="hf-btn" type="button" @click="chart.resetView()">复位视图</button>
         </div>
       </div>
 
@@ -32,8 +32,8 @@
           <span class="vip-stat" :class="{ 'vip-dirty': isDirty }">{{ isDirty ? '已修改' : '未修改' }}</span>
         </div>
         <div class="vip-actions">
-          <button class="vip-btn" type="button" @click="layout.resetLayout()">重置布局</button>
-          <button class="vip-btn" type="button" @click="layout.clearPanels()">清空面板</button>
+          <button class="hf-btn" type="button" @click="layout.resetLayout()">重置布局</button>
+          <button class="hf-btn" type="button" @click="layout.clearPanels()">清空面板</button>
         </div>
       </div>
     </div>

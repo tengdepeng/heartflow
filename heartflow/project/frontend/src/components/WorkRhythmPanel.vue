@@ -1,8 +1,8 @@
 <template>
   <section class="wrh" aria-label="工作节律">
-    <div class="wrh-head">
-      <span class="wrh-title">🌗 工作节律</span>
-      <span class="wrh-sub">时段生产力 · 焦点时段 · 习惯节奏，找到你的工作韵律</span>
+    <div class="hf-panel-head wrh-head">
+      <span class="hf-panel-title wrh-title">🌗 工作节律</span>
+      <span class="hf-panel-sub wrh-sub">时段生产力 · 焦点时段 · 习惯节奏，找到你的工作韵律</span>
     </div>
 
     <div v-if="entries.length === 0" class="wrh-empty">

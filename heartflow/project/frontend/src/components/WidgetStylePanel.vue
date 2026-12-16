@@ -11,10 +11,10 @@ function variantOf(kindId: string) {
 
 <template>
   <section class="wsp-panel">
-    <header class="wsp-head">
+    <header class="hf-panel-head wsp-head">
       <span class="wsp-kicker">触角 · 组件外观</span>
-      <h3 class="wsp-title">组件款式 / 皮肤矩阵</h3>
-      <p class="wsp-sub">为每个触角组件挑选一套外观款式（简约 / 拟物 / 像素）</p>
+      <h3 class="hf-panel-title wsp-title">组件款式 / 皮肤矩阵</h3>
+      <p class="hf-panel-sub wsp-sub">为每个触角组件挑选一套外观款式（简约 / 拟物 / 像素）</p>
     </header>
 
     <div class="wsp-grid">

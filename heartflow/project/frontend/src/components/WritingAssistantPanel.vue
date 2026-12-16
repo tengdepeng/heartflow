@@ -1,8 +1,8 @@
 <template>
   <section class="wa-panel" aria-label="写作辅助">
-    <div class="wa-panel-head">
-      <span class="wa-panel-title">✍️ 写作辅助</span>
-      <span class="wa-panel-sub">每日提示 · 写作记录 · 生词沉淀</span>
+    <div class="hf-panel-head wa-panel-head">
+      <span class="hf-panel-title wa-panel-title">✍️ 写作辅助</span>
+      <span class="hf-panel-sub wa-panel-sub">每日提示 · 写作记录 · 生词沉淀</span>
     </div>
 
     <!-- 概览 -->
@@ -45,7 +45,7 @@
       <textarea v-model="content" class="wa-textarea" rows="4" placeholder="写下你的文字…"></textarea>
       <div class="wa-row">
         <input v-model.number="duration" type="number" min="0" class="wa-input wa-num" placeholder="时长(分)" />
-        <button class="wa-btn wa-btn-primary" :disabled="!content.trim()" @click="record">记录</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!content.trim()" @click="record">记录</button>
       </div>
     </div>
 
@@ -85,7 +85,7 @@
         </select>
         <input v-model.number="promptForm.suggestedLength" type="number" min="0" class="wa-input wa-num" placeholder="字数" />
       </div>
-      <button class="wa-btn" :disabled="!promptForm.title.trim()" @click="addPrompt">添加提示</button>
+      <button class="hf-btn" :disabled="!promptForm.title.trim()" @click="addPrompt">添加提示</button>
     </div>
   </section>
 </template>

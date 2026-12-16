@@ -1,8 +1,8 @@
 <template>
   <section class="vt-panel" aria-label="根脉可视化">
-    <div class="vt-panel-head">
-      <span class="vt-panel-title">🌿 根脉可视化</span>
-      <span class="vt-panel-sub">四种布局 · 世代统计</span>
+    <div class="hf-panel-head vt-panel-head">
+      <span class="hf-panel-title vt-panel-title">🌿 根脉可视化</span>
+      <span class="hf-panel-sub vt-panel-sub">四种布局 · 世代统计</span>
     </div>
 
     <!-- 布局选择 -->
@@ -16,7 +16,7 @@
           :class="{ 'vt-layout-btn--active': layoutType === l.value }"
           @click="layoutType = l.value"
         >{{ l.label }}</button>
-        <button class="vt-btn vt-btn-primary" @click="buildTree">生成视图</button>
+        <button class="hf-btn hf-btn--primary" @click="buildTree">生成视图</button>
       </div>
     </div>
 
@@ -24,7 +24,7 @@
     <div v-if="currentTree" class="vt-block">
       <div class="vt-tree-head">
         <span class="vt-block-label">{{ currentTree.title }} · {{ currentTree.totalNodes }} 节点 · {{ currentTree.edges.length }} 连线</span>
-        <button class="vt-btn vt-btn-danger" @click="removeTree">移除</button>
+        <button class="hf-btn hf-btn--danger" @click="removeTree">移除</button>
       </div>
       <svg :viewBox="viewBox" class="vt-svg">
         <path

@@ -2,8 +2,8 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance ev-view">
     <RoomLayout :headless="shellProps.embedded" title="条目多视图" subtitle="同一批记录，四种看法 · 本地属性查询" size="hero">
       <template #actions>
-        <button type="button" class="ev-btn" @click="router.push('/study')">思绪书房</button>
-        <button type="button" class="ev-btn" @click="router.push('/knowledge')">经略阁</button>
+        <button type="button" class="hf-btn" @click="router.push('/study')">思绪书房</button>
+        <button type="button" class="hf-btn" @click="router.push('/knowledge')">经略阁</button>
       </template>
 
       <!-- 视图切换：同一数据源，四种投影 -->
@@ -36,7 +36,7 @@
           <option value="">全部状态</option>
           <option v-for="s in STATUSES" :key="s" :value="s">{{ s }}</option>
         </select>
-        <button type="button" class="ev-btn" data-test="clear-query" @click="clearQuery">清空</button>
+        <button type="button" class="hf-btn" data-test="clear-query" @click="clearQuery">清空</button>
       </section>
 
       <EmptyState v-if="entries.length === 0" title="还没有条目" hint="条目统一在此汇聚——先去思绪书房或逐日心锚写点什么"

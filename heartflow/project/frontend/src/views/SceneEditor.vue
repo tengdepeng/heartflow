@@ -11,7 +11,7 @@
       <section data-enter class="se-section">
         <div class="se-section-header">
           <h3 class="se-section-title">场景列表 ({{ scenes.length }})</h3>
-          <button class="se-btn" @click="addScene">+ 新建场景</button>
+          <button class="hf-btn" @click="addScene">+ 新建场景</button>
         </div>
         <EmptyState
           v-if="scenes.length === 0"
@@ -74,8 +74,8 @@
             </select>
           </div>
           <div class="se-actions">
-            <button class="se-btn primary" @click="saveScene">保存</button>
-            <button class="se-btn danger" @click="removeScene">删除场景</button>
+            <button class="hf-btn primary" @click="saveScene">保存</button>
+            <button class="hf-btn danger" @click="removeScene">删除场景</button>
           </div>
         </div>
       </section>

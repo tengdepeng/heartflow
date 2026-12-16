@@ -1,12 +1,12 @@
 <template>
   <section class="wmp" aria-label="世界融合">
     <!-- 面板头 -->
-    <div class="wmp-head">
+    <div class="hf-panel-head wmp-head">
       <div class="wmp-head-left">
-        <span class="wmp-title">🧬 世界融合</span>
-        <span class="wmp-sub">分支合并 · 遗产继承 · 回滚</span>
+        <span class="hf-panel-title wmp-title">🧬 世界融合</span>
+        <span class="hf-panel-sub wmp-sub">分支合并 · 遗产继承 · 回滚</span>
       </div>
-      <span class="wmp-badge">{{ merge.successfulMergeCount.value }} 次融合 · {{ merge.rollbackCount.value }} 回滚</span>
+      <span class="hf-panel-status wmp-badge">{{ merge.successfulMergeCount.value }} 次融合 · {{ merge.rollbackCount.value }} 回滚</span>
     </div>
 
     <!-- 空态 -->
@@ -24,8 +24,8 @@
         <select v-model="targetId" class="wmp-input" aria-label="目标分支">
           <option v-for="b in branches" :key="'t-' + b.id" :value="b.id">{{ b.name }}</option>
         </select>
-        <button class="wmp-btn" :disabled="!canMerge" @click="previewMerge">预览</button>
-        <button class="wmp-btn wmp-run" :disabled="!canMerge" @click="execute">执行融合</button>
+        <button class="hf-btn" :disabled="!canMerge" @click="previewMerge">预览</button>
+        <button class="hf-btn wmp-run" :disabled="!canMerge" @click="execute">执行融合</button>
       </div>
 
       <!-- 策略推荐 -->
@@ -59,13 +59,13 @@
           <div v-for="c in preview.conflicts" :key="c.id" class="wmp-conflict">
             <span class="wmp-conflict-sev" :class="'sev-' + c.severity">{{ SEV_LABELS[c.severity] }}</span>
             <span class="wmp-conflict-desc">{{ c.description }}</span>
-            <button v-if="!c.resolved" class="wmp-btn wmp-mini" @click="resolve(c.id, 'keep-source')">保留源</button>
-            <button v-if="!c.resolved" class="wmp-btn wmp-mini" @click="resolve(c.id, 'keep-target')">保留目标</button>
-            <button v-if="!c.resolved" class="wmp-btn wmp-mini wmp-merge" @click="resolve(c.id, 'merge')">合并</button>
+            <button v-if="!c.resolved" class="hf-btn wmp-mini" @click="resolve(c.id, 'keep-source')">保留源</button>
+            <button v-if="!c.resolved" class="hf-btn wmp-mini" @click="resolve(c.id, 'keep-target')">保留目标</button>
+            <button v-if="!c.resolved" class="hf-btn wmp-mini wmp-merge" @click="resolve(c.id, 'merge')">合并</button>
             <span v-else class="wmp-conflict-done">✓ 已解决</span>
           </div>
         </div>
-        <button v-if="preview.conflicts.length" class="wmp-btn wmp-mini wmp-auto" @click="autoResolve">自动解决非关键</button>
+        <button v-if="preview.conflicts.length" class="hf-btn wmp-mini wmp-auto" @click="autoResolve">自动解决非关键</button>
       </div>
 
       <!-- 融合结果 -->

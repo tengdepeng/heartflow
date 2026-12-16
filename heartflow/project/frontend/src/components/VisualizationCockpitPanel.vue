@@ -1,11 +1,11 @@
 <template>
   <section class="vzp" data-test="visualization-cockpit-panel" aria-label="可视化·驾驶舱总览">
-    <header class="vzp-head">
+    <header class="hf-panel-head vzp-head">
       <div class="vzp-head-text">
-        <h3 class="vzp-title">🛰️ 可视化·驾驶舱总览</h3>
-        <p class="vzp-sub">渲染性能 · 数据源健康 · 图表交互 · 仪表盘布局 — 一屏守望视觉工坊的运转</p>
+        <h3 class="hf-panel-title vzp-title">🛰️ 可视化·驾驶舱总览</h3>
+        <p class="hf-panel-sub vzp-sub">渲染性能 · 数据源健康 · 图表交互 · 仪表盘布局 — 一屏守望视觉工坊的运转</p>
       </div>
-      <div class="vzp-badge" data-test="vzp-badge">
+      <div class="hf-panel-status vzp-badge" data-test="vzp-badge">
         <span class="vzp-badge-dot" :class="statusKey" data-test="vzp-status"></span>
         <span class="vzp-badge-label">{{ statusLabel }}</span>
       </div>

@@ -1,15 +1,15 @@
 <template>
   <section class="ss-panel" aria-label="日出日落自动启停">
-    <div class="ss-panel-head">
-      <span class="ss-panel-title">🌅 日出日落自动启停</span>
-      <span class="ss-panel-sub">NOAA 太阳算法 · 本地计算</span>
-      <span class="ss-status" :class="{ on: autoEnabled }">{{ autoEnabled ? '自动已开' : '自动未开' }}</span>
+    <div class="hf-panel-head ss-panel-head">
+      <span class="hf-panel-title ss-panel-title">🌅 日出日落自动启停</span>
+      <span class="hf-panel-sub ss-panel-sub">NOAA 太阳算法 · 本地计算</span>
+      <span class="hf-panel-status ss-status" :class="{ on: autoEnabled }">{{ autoEnabled ? '自动已开' : '自动未开' }}</span>
     </div>
 
     <div class="ss-block">
       <span class="ss-block-label">自动启停</span>
       <div class="ss-row">
-        <button class="ss-btn ss-btn-primary" @click="setAutoEnabled(!autoEnabled)">
+        <button class="hf-btn hf-btn--primary" @click="setAutoEnabled(!autoEnabled)">
           {{ autoEnabled ? '关闭自动启停' : '开启自动启停' }}
         </button>
         <span class="ss-hint">{{ nightNow ? '当前处于夜间，护眼应开启' : '当前处于白天，护眼应关闭' }}</span>
@@ -21,8 +21,8 @@
       <div class="ss-row">
         <input v-model.number="latInput" type="number" step="0.01" min="-90" max="90" class="ss-input ss-num" placeholder="纬度" />
         <input v-model.number="lngInput" type="number" step="0.01" min="-180" max="180" class="ss-input ss-num" placeholder="经度" />
-        <button class="ss-btn" :disabled="latInput === null || lngInput === null || !isFinite(latInput) || !isFinite(lngInput)" @click="applyLocation">定位</button>
-        <button class="ss-btn" :disabled="lat === null && lng === null" @click="clearLocation()">清除</button>
+        <button class="hf-btn" :disabled="latInput === null || lngInput === null || !isFinite(latInput) || !isFinite(lngInput)" @click="applyLocation">定位</button>
+        <button class="hf-btn" :disabled="lat === null && lng === null" @click="clearLocation()">清除</button>
       </div>
       <p v-if="lat === null || lng === null" class="ss-hint">未设置位置，将使用自定义夜间时段判断。</p>
       <div v-else class="ss-times">

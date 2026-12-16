@@ -44,7 +44,7 @@
           <span class="tp-section-desc">显示系统级原生通知推送</span>
         </div>
         <div class="setting-controls">
-          <button class="test-btn" @click="testNotification">测试</button>
+          <button class="hf-btn" @click="testNotification">测试</button>
           <label class="tp-toggle">
             <input type="checkbox" v-model="notificationEnabled" />
             <span class="toggle-track"><span class="toggle-thumb" /></span>
@@ -244,7 +244,7 @@
           :key="ch.type"
           :class="['channel-card', { disabled: !ch.available }]"
         >
-          <div class="channel-header">
+          <div class="hf-panel-head channel-header">
             <span class="channel-icon">{{ ch.icon }}</span>
             <span class="channel-name">{{ ch.label }}</span>
             <span :class="['channel-status', ch.available ? 'status-ok' : 'status-off']">
@@ -268,7 +268,7 @@
             </label>
             <button
               v-if="ch.permission === 'prompt'"
-              class="channel-btn"
+              class="hf-btn"
               @click="requestChannelPermission(ch.type)"
             >授权</button>
           </div>

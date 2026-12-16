@@ -2,9 +2,9 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance kb-view">
     <RoomLayout :headless="shellProps.embedded" title="知识白板" subtitle="同一张卡片，摆进多块板，各自保留布局" size="hero">
       <template #actions>
-        <button type="button" class="kb-btn" @click="router.push('/knowledge')">经略阁</button>
-        <button type="button" class="kb-btn" @click="router.push('/star-map')">知识星图</button>
-        <button type="button" class="kb-btn" @click="router.push('/knowledge-graph')">关系图谱</button>
+        <button type="button" class="hf-btn" @click="router.push('/knowledge')">经略阁</button>
+        <button type="button" class="hf-btn" @click="router.push('/star-map')">知识星图</button>
+        <button type="button" class="hf-btn" @click="router.push('/knowledge-graph')">关系图谱</button>
       </template>
 
       <!-- 板列表 -->
@@ -19,15 +19,15 @@
         <div class="kb-board-add">
           <input v-model="newBoardName" class="kb-input" placeholder="新白板名称" data-test="new-board-name"
             @keyup.enter="createBoard" />
-          <button type="button" class="kb-btn kb-btn-primary" data-test="create-board" @click="createBoard">＋ 新建</button>
+          <button type="button" class="hf-btn hf-btn--primary" data-test="create-board" @click="createBoard">＋ 新建</button>
         </div>
       </section>
 
       <!-- 当前板操作 -->
       <section v-if="currentBoard" data-enter class="kb-board-tools">
         <input v-model="renameDraft" class="kb-input" data-test="rename-input" @keyup.enter="renameBoard" />
-        <button type="button" class="kb-btn" data-test="rename-board" @click="renameBoard">重命名</button>
-        <button type="button" class="kb-btn kb-btn-danger" data-test="remove-board" @click="removeBoard">删除此板</button>
+        <button type="button" class="hf-btn" data-test="rename-board" @click="renameBoard">重命名</button>
+        <button type="button" class="hf-btn hf-btn--danger" data-test="remove-board" @click="removeBoard">删除此板</button>
         <span class="kb-card-count">{{ cards.length }} 张卡片</span>
       </section>
 
@@ -76,9 +76,9 @@
           <div class="kb-detail-meta">分类：{{ selectedCard.cat || '未分类' }}</div>
           <div class="kb-detail-boards">此卡也在：{{ otherBoards.join('、') || '仅此板' }}</div>
           <div class="kb-detail-links">
-            <button type="button" class="kb-btn" data-test="go-knowledge" @click="router.push('/knowledge')">在经略阁编辑</button>
-            <button type="button" class="kb-btn" data-test="go-starmap" @click="router.push('/star-map')">知识星图</button>
-            <button type="button" class="kb-btn" data-test="go-graph" @click="router.push('/knowledge-graph')">关系图谱</button>
+            <button type="button" class="hf-btn" data-test="go-knowledge" @click="router.push('/knowledge')">在经略阁编辑</button>
+            <button type="button" class="hf-btn" data-test="go-starmap" @click="router.push('/star-map')">知识星图</button>
+            <button type="button" class="hf-btn" data-test="go-graph" @click="router.push('/knowledge-graph')">关系图谱</button>
           </div>
         </aside>
       </div>

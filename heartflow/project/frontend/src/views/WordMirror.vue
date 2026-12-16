@@ -25,7 +25,7 @@
     <template v-if="activeTab === 'analyze'">
     <div data-enter class="analyze-box">
       <textarea v-model="text" placeholder="粘贴一段文字…" rows="4" class="wm-input"/>
-      <button @click="analyze" class="wm-btn" :disabled="!text.trim()">映照</button>
+      <button @click="analyze" class="hf-btn" :disabled="!text.trim()">映照</button>
     </div>
 
     <div data-enter v-if="analysis.words.length">
@@ -158,7 +158,7 @@
       <div class="wm-add-row">
         <input v-model="newWord" placeholder="词汇" class="wm-form-input" @keydown.enter="addWord" />
         <input v-model="newDef" placeholder="释义" class="wm-form-input" @keydown.enter="addWord" />
-        <button @click="addWord" class="wm-btn" :disabled="!newWord.trim()">添加</button>
+        <button @click="addWord" class="hf-btn" :disabled="!newWord.trim()">添加</button>
       </div>
     </section>
 
@@ -249,7 +249,7 @@
             placeholder="输入一个词作为种子…"
             @keydown.enter="buildAssocGraph"
           />
-          <button class="wm-btn" @click="buildAssocGraph" :disabled="!assocSeed.trim()">构建网络</button>
+          <button class="hf-btn" @click="buildAssocGraph" :disabled="!assocSeed.trim()">构建网络</button>
         </div>
       </section>
 
@@ -352,7 +352,7 @@
         <h3>写作分析</h3>
         <div class="analyze-box">
           <textarea v-model="writingText" placeholder="输入写作内容进行分析…" rows="4" class="wm-input" />
-          <button @click="analyzeWriting" class="wm-btn" :disabled="!writingText.trim()">分析</button>
+          <button @click="analyzeWriting" class="hf-btn" :disabled="!writingText.trim()">分析</button>
         </div>
       </section>
 

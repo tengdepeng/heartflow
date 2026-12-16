@@ -1,9 +1,9 @@
 <template>
   <section class="tlp" aria-label="时间去向账">
-    <div class="tlp-head">
+    <div class="hf-panel-head tlp-head">
       <div class="tlp-titles">
-        <span class="tlp-title">◍ 时间去向账</span>
-        <span class="tlp-sub">时间都去了哪儿 · 只记账，不评判</span>
+        <span class="hf-panel-title tlp-title">◍ 时间去向账</span>
+        <span class="hf-panel-sub tlp-sub">时间都去了哪儿 · 只记账，不评判</span>
       </div>
       <button type="button" class="tlp-ghost" :class="{ active: composing }" @click="composing = !composing">
         {{ composing ? '收起' : '记一笔' }}

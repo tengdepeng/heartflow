@@ -19,7 +19,7 @@
     </div>
 
     <!-- Header -->
-    <header data-enter class="vs-header">
+    <header data-enter class="hf-panel-head vs-header">
       <div class="breadcrumb-row">
         <button class="breadcrumb-link" @click="nav.enterRoom('home-space')">
           <RoomGlyph class="breadcrumb-home-icon" room-id="home-space" fallback="🏠" />
@@ -36,8 +36,8 @@
         <span class="orn-diamond">✦</span>
         <span class="orn-line"></span>
       </div>
-      <h1 class="vs-title">{{ roomData?.name }}</h1>
-      <p class="vs-subtitle">{{ roomData?.description }}</p>
+      <h1 class="hf-panel-title vs-title">{{ roomData?.name }}</h1>
+      <p class="hf-panel-sub vs-subtitle">{{ roomData?.description }}</p>
       <p class="vs-kicker">一扇门向外：请人进来，也把能力接出去</p>
     </header>
 
@@ -91,7 +91,7 @@
           <option v-for="(label, role) in VISITOR_ROLE_LABELS" :key="role" :value="role">{{ roleIcon(role) }} {{ label }}</option>
         </select>
         <input v-model.number="sessionForm.duration" class="vs-input vs-num" type="number" min="1" max="720" placeholder="时长(时)" />
-        <button class="vs-btn" :disabled="!sessionForm.name.trim()" @click="createSession">创建会话</button>
+        <button class="hf-btn" :disabled="!sessionForm.name.trim()" @click="createSession">创建会话</button>
       </div>
       <VisitorRoomPicker v-model="sessionForm.allowedRooms" />
       <div v-if="visitor.sessions.value.length" class="vs-list">
@@ -109,8 +109,8 @@
             <span v-if="s.allowedRooms.length">· 可访问 {{ s.allowedRooms.length }} 房</span>
           </div>
           <div class="vs-item-ctrl">
-            <button v-if="s.active" class="vs-btn vs-btn--ghost" @click="deactivate(s.id)">停用</button>
-            <button class="vs-btn vs-btn--danger" @click="remove(s.id)">删除</button>
+            <button v-if="s.active" class="hf-btn hf-btn--ghost" @click="deactivate(s.id)">停用</button>
+            <button class="hf-btn hf-btn--danger" @click="remove(s.id)">删除</button>
           </div>
         </div>
       </div>
@@ -125,7 +125,7 @@
           <option v-for="(label, role) in VISITOR_ROLE_LABELS" :key="role" :value="role">{{ roleIcon(role) }} {{ label }}</option>
         </select>
         <label class="vs-check"><input v-model="inviteForm.oneTime" type="checkbox" /> 一次性</label>
-        <button class="vs-btn" @click="createInvite">生成邀请码</button>
+        <button class="hf-btn" @click="createInvite">生成邀请码</button>
       </div>
       <VisitorRoomPicker v-model="inviteForm.allowedRooms" />
       <div v-if="visitor.invitations.value.length" class="vs-list">
@@ -141,7 +141,7 @@
             <span>· 过期 {{ fmtDate(i.expiresAt) }}</span>
           </div>
           <div class="vs-item-ctrl">
-            <button v-if="i.valid" class="vs-btn vs-btn--ghost" @click="revoke(i.id)">撤销</button>
+            <button v-if="i.valid" class="hf-btn hf-btn--ghost" @click="revoke(i.id)">撤销</button>
           </div>
         </div>
       </div>
@@ -159,7 +159,7 @@
         <select v-model="ruleForm.minRole" class="vs-select">
           <option v-for="(label, role) in VISITOR_ROLE_LABELS" :key="role" :value="role">{{ label }}</option>
         </select>
-        <button class="vs-btn" :disabled="!ruleForm.name.trim()" @click="addRule">添加规则</button>
+        <button class="hf-btn" :disabled="!ruleForm.name.trim()" @click="addRule">添加规则</button>
       </div>
       <div v-if="visitor.rules.value.length" class="vs-list">
         <div v-for="r in visitor.rules.value" :key="r.id" class="vs-item" :class="{ inactive: !r.enabled }">
@@ -170,8 +170,8 @@
             <span class="vs-item-state" :class="{ off: !r.enabled }">{{ r.enabled ? '启用' : '停用' }}</span>
           </div>
           <div class="vs-item-ctrl">
-            <button class="vs-btn vs-btn--ghost" @click="toggleRule(r.id)">{{ r.enabled ? '停用' : '启用' }}</button>
-            <button class="vs-btn vs-btn--danger" @click="removeRule(r.id)">删除</button>
+            <button class="hf-btn hf-btn--ghost" @click="toggleRule(r.id)">{{ r.enabled ? '停用' : '启用' }}</button>
+            <button class="hf-btn hf-btn--danger" @click="removeRule(r.id)">删除</button>
           </div>
         </div>
       </div>

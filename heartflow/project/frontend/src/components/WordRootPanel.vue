@@ -1,8 +1,8 @@
 <template>
   <section class="wroot">
-    <div class="wroot-head">
-      <span class="wroot-title">🔍 词根词缀拆解</span>
-      <span class="wroot-sub">不背单词 / 无痛单词 借鉴</span>
+    <div class="hf-panel-head wroot-head">
+      <span class="hf-panel-title wroot-title">🔍 词根词缀拆解</span>
+      <span class="hf-panel-sub wroot-sub">不背单词 / 无痛单词 借鉴</span>
     </div>
 
     <!-- 输入 -->
@@ -13,7 +13,7 @@
         placeholder="输入一个英文单词，如 transport…"
         @keyup.enter="analyze"
       />
-      <button class="wroot-btn" @click="analyze" :disabled="!wordInput.trim()">拆解</button>
+      <button class="hf-btn" @click="analyze" :disabled="!wordInput.trim()">拆解</button>
     </div>
 
     <!-- 拆解结果 -->

@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="sleep-panel">
-    <header class="sp-head">
-      <span class="sp-title">😴 睡眠分期与债务</span>
+    <header class="hf-panel-head sp-head">
+      <span class="hf-panel-title sp-title">😴 睡眠分期与债务</span>
       <span class="sp-hint">分期构成 · 目标对照</span>
     </header>
     <p class="sp-note">

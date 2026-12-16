@@ -57,11 +57,11 @@
 
     <!-- 核心条款 · 基石四柱 -->
     <section data-enter class="core-section">
-      <div class="section-header">
+      <div class="hf-panel-head section-header">
         <div class="section-header-icon">▣</div>
         <div>
-          <h2 class="section-title">核心条款</h2>
-          <span class="section-subtitle">不可动摇 · 硬编码于世界根基</span>
+          <h2 class="hf-panel-title section-title">核心条款</h2>
+          <span class="hf-panel-sub section-subtitle">不可动摇 · 硬编码于世界根基</span>
         </div>
       </div>
       <div class="pillars-grid">
@@ -88,24 +88,24 @@
 
     <!-- 弹性宪法 · 戒律之书 -->
     <section class="mutable-section">
-      <div class="section-header">
+      <div class="hf-panel-head section-header">
         <div class="section-header-icon">☰</div>
         <div>
-          <h2 class="section-title">弹性宪法</h2>
-          <span class="section-subtitle">
+          <h2 class="hf-panel-title section-title">弹性宪法</h2>
+          <span class="hf-panel-sub section-subtitle">
             {{ store.enabledMutableCount }} / {{ store.totalMutableCount }} 条生效
           </span>
         </div>
         <div class="section-header-actions">
-          <RouterLink to="/constitution/editor" class="stylus-btn stylus-btn-primary" title="打开宪法编辑器，按条序编辑第3-52条定义">
+          <RouterLink to="/constitution/editor" class="hf-btn hf-btn--primary" title="打开宪法编辑器，按条序编辑第3-52条定义">
             <span class="stylus-icon">✎</span>
             <span class="stylus-label">宪法编辑器</span>
           </RouterLink>
-          <button class="stylus-btn" @click="handleExport" title="导出宪法">
+          <button class="hf-btn" @click="handleExport" title="导出宪法">
             <span class="stylus-icon">↓</span>
             <span class="stylus-label">导出</span>
           </button>
-          <button class="stylus-btn" @click="triggerImport" title="导入宪法">
+          <button class="hf-btn" @click="triggerImport" title="导入宪法">
             <span class="stylus-icon">↑</span>
             <span class="stylus-label">导入</span>
           </button>
@@ -116,7 +116,7 @@
             class="hidden-input"
             @change="handleImport"
           />
-          <button class="stylus-btn stylus-btn-primary" @click="openAddModal">
+          <button class="hf-btn hf-btn--primary" @click="openAddModal">
             <span class="stylus-icon">+</span>
             <span class="stylus-label">添加戒律</span>
           </button>
@@ -241,7 +241,7 @@
               <span class="tracking-target">{{ rule.tracking.target }}</span>
               <span class="tracking-period">{{ trackingLabel(rule.tracking.period) }}</span>
               <button
-                class="track-btn"
+                class="hf-btn"
                 title="记录一次"
                 @click="store.trackOnce(rule.id)"
               >+</button>
@@ -299,11 +299,11 @@
 
     <!-- 超级自定义 · 合规覆盖 -->
     <section class="override-section">
-      <div class="section-header">
+      <div class="hf-panel-head section-header">
         <div class="section-header-icon">⚙</div>
         <div>
-          <h2 class="section-title">超级自定义</h2>
-          <span class="section-subtitle">宪法第 II 条 · 合规覆盖层 — 开启后跳过对应合规检测</span>
+          <h2 class="hf-panel-title section-title">超级自定义</h2>
+          <span class="hf-panel-sub section-subtitle">宪法第 II 条 · 合规覆盖层 — 开启后跳过对应合规检测</span>
         </div>
       </div>
 
@@ -516,11 +516,11 @@
 
     <!-- 中性检测词表·本地扩展（C2-EXT · 第2条超级自定义 + 零外网） -->
     <section class="parchment-section neutral-ext-section" data-enter>
-      <div class="section-header">
+      <div class="hf-panel-head section-header">
         <div class="section-header-icon">✶</div>
         <div>
-          <h2 class="section-title">中性检测词表 · 本地扩展</h2>
-          <span class="section-subtitle">第8条·中性呈现 — 在系统内置基线之上追加你的本地词，绝不触网</span>
+          <h2 class="hf-panel-title section-title">中性检测词表 · 本地扩展</h2>
+          <span class="hf-panel-sub section-subtitle">第8条·中性呈现 — 在系统内置基线之上追加你的本地词，绝不触网</span>
         </div>
       </div>
 
@@ -653,8 +653,8 @@
             </div>
 
             <div class="modal-actions">
-              <button type="button" class="stylus-btn" @click="closeModal">取消</button>
-              <button type="submit" class="stylus-btn stylus-btn-primary">
+              <button type="button" class="hf-btn" @click="closeModal">取消</button>
+              <button type="submit" class="hf-btn hf-btn--primary">
                 {{ isEditing ? '保存修改' : '添加戒律' }}
               </button>
             </div>
@@ -677,8 +677,8 @@
             确定要删除「<strong>{{ deletingRule?.title }}</strong>」吗？此操作不可撤销。
           </p>
           <div class="modal-actions">
-            <button class="stylus-btn" @click="showDeleteConfirm = false">取消</button>
-            <button class="stylus-btn stylus-btn-danger" @click="doDelete">删除</button>
+            <button class="hf-btn" @click="showDeleteConfirm = false">取消</button>
+            <button class="hf-btn hf-btn--danger" @click="doDelete">删除</button>
           </div>
         </div>
       </div>

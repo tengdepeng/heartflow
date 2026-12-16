@@ -1,8 +1,8 @@
 <template>
   <section class="syc syc-panel" :class="{ 'syc--busy': syncStatus === 'syncing' }">
-    <header class="syc-head">
-      <h3 class="syc-title">🔄 同步中心</h3>
-      <p class="syc-sub">多端同步 · 冲突协调 · 快照备份</p>
+    <header class="hf-panel-head syc-head">
+      <h3 class="hf-panel-title syc-title">🔄 同步中心</h3>
+      <p class="hf-panel-sub syc-sub">多端同步 · 冲突协调 · 快照备份</p>
     </header>
 
     <nav class="syc-tabs" role="tablist">
@@ -56,7 +56,7 @@
             <option value="local">本地</option>
             <option value="file">文件</option>
           </select>
-          <button class="syc-btn syc-btn--primary" @click="onAddTarget">添加</button>
+          <button class="hf-btn hf-btn--primary" @click="onAddTarget">添加</button>
         </div>
       </div>
 
@@ -64,14 +64,14 @@
         <li v-for="t in targets" :key="t.id" class="syc-item" :class="`syc-item--${t.lastSyncStatus || 'idle'}`">
           <div class="syc-item-main">
             <span class="syc-item-name">{{ t.name }}</span>
-            <span class="syc-badge">{{ typeLabel(t.type) }}</span>
-            <span class="syc-badge" :class="`syc-badge--${t.lastSyncStatus || 'idle'}`">{{ statusLabel(t.lastSyncStatus) }}</span>
+            <span class="hf-panel-status syc-badge">{{ typeLabel(t.type) }}</span>
+            <span class="hf-panel-status syc-badge" :class="`syc-badge--${t.lastSyncStatus || 'idle'}`">{{ statusLabel(t.lastSyncStatus) }}</span>
           </div>
           <div class="syc-item-actions">
-            <button class="syc-btn" :disabled="syncing" @click="onSync(t.id, 'export')">导出</button>
-            <button class="syc-btn" :disabled="syncing" @click="onSync(t.id, 'import')">导入</button>
-            <button class="syc-btn" :disabled="syncing" @click="onSync(t.id, 'bidirectional')">双向</button>
-            <button class="syc-btn syc-btn--danger" @click="onRemoveTarget(t.id)">删除</button>
+            <button class="hf-btn" :disabled="syncing" @click="onSync(t.id, 'export')">导出</button>
+            <button class="hf-btn" :disabled="syncing" @click="onSync(t.id, 'import')">导入</button>
+            <button class="hf-btn" :disabled="syncing" @click="onSync(t.id, 'bidirectional')">双向</button>
+            <button class="hf-btn hf-btn--danger" @click="onRemoveTarget(t.id)">删除</button>
           </div>
         </li>
         <li v-if="targets.length === 0" class="syc-empty">暂无同步目标</li>
@@ -89,18 +89,18 @@
         <div class="syc-stat"><span class="syc-stat-n">{{ unresolvedConflictCount }}</span><span class="syc-stat-l">未解决冲突</span></div>
       </div>
       <div v-if="unresolvedConflictCount > 0" class="syc-row syc-row--end">
-        <button class="syc-btn" @click="onResolveAll('local')">全部保留本地</button>
-        <button class="syc-btn" @click="onResolveAll('remote')">全部采用远端</button>
+        <button class="hf-btn" @click="onResolveAll('local')">全部保留本地</button>
+        <button class="hf-btn" @click="onResolveAll('remote')">全部采用远端</button>
       </div>
       <ul class="syc-list">
         <li v-for="c in conflicts" :key="c.id" class="syc-item" :class="{ 'syc-item--conflict': c.resolution === null }">
           <div class="syc-item-main">
-            <span class="syc-badge">{{ c.domain }}</span>
+            <span class="hf-panel-status syc-badge">{{ c.domain }}</span>
             <span class="syc-item-name">{{ c.entryId }}</span>
           </div>
           <div v-if="c.resolution === null" class="syc-item-actions">
-            <button class="syc-btn" @click="onResolve(c.id, 'local')">保留本地</button>
-            <button class="syc-btn" @click="onResolve(c.id, 'remote')">采用远端</button>
+            <button class="hf-btn" @click="onResolve(c.id, 'local')">保留本地</button>
+            <button class="hf-btn" @click="onResolve(c.id, 'remote')">采用远端</button>
           </div>
           <span v-else class="syc-resolved">已{{ c.resolution === 'local' ? '保留本地' : '采用远端' }}</span>
         </li>
@@ -111,16 +111,16 @@
     <!-- 快照备份 -->
     <div v-show="activeTab === 'snapshots'" class="syc-body">
       <div class="syc-row syc-row--end">
-        <button class="syc-btn syc-btn--primary" @click="onCreateSnapshot">创建快照</button>
+        <button class="hf-btn hf-btn--primary" @click="onCreateSnapshot">创建快照</button>
       </div>
       <ul class="syc-list">
         <li v-for="s in recentSnapshots" :key="s.id" class="syc-item">
           <div class="syc-item-main">
             <span class="syc-item-name">{{ formatTime(s.createdAt) }}</span>
-            <span class="syc-badge">{{ s.totalEntries }} 条 / {{ formatBytes(s.sizeBytes) }}</span>
+            <span class="hf-panel-status syc-badge">{{ s.totalEntries }} 条 / {{ formatBytes(s.sizeBytes) }}</span>
           </div>
           <div class="syc-item-actions">
-            <button class="syc-btn" @click="onRestore(s.id)">恢复</button>
+            <button class="hf-btn" @click="onRestore(s.id)">恢复</button>
           </div>
         </li>
         <li v-if="snapshots.length === 0" class="syc-empty">暂无快照</li>
@@ -130,15 +130,15 @@
     <!-- 日志·迁移 -->
     <div v-show="activeTab === 'logs'" class="syc-body">
       <div class="syc-row syc-row--end">
-        <button class="syc-btn" @click="onExportFile">导出数据文件</button>
-        <button class="syc-btn" @click="fileInput?.click()">导入同步文件</button>
+        <button class="hf-btn" @click="onExportFile">导出数据文件</button>
+        <button class="hf-btn" @click="fileInput?.click()">导入同步文件</button>
         <input ref="fileInput" type="file" accept="application/json" hidden @change="onImportFile" />
       </div>
       <p v-if="importError" class="syc-error">导入失败：{{ importError }}</p>
       <ul class="syc-list">
         <li v-for="log in recentLogs" :key="log.id" class="syc-item">
           <div class="syc-item-main">
-            <span class="syc-badge" :class="`syc-badge--${log.status}`">{{ statusLabel(log.status) }}</span>
+            <span class="hf-panel-status syc-badge" :class="`syc-badge--${log.status}`">{{ statusLabel(log.status) }}</span>
             <span class="syc-item-name">{{ formatTime(log.timestamp) }}</span>
             <span class="syc-muted">出 {{ log.exportedCount }} / 入 {{ log.importedCount }} / 冲突 {{ log.conflictCount }}</span>
           </div>

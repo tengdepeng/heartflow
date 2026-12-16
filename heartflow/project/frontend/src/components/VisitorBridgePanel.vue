@@ -1,11 +1,11 @@
 <template>
   <section class="vbp" data-test="visitor-bridge-panel" aria-label="访客·桥接总览">
-    <header class="vbp-head">
+    <header class="hf-panel-head vbp-head">
       <div class="vbp-head-text">
-        <h3 class="vbp-title">🚪 访客·桥接总览</h3>
-        <p class="vbp-sub">门禁概览 · 会话剩余 · 足迹留痕 — 一屏守望访客与殿堂的每一次相遇</p>
+        <h3 class="hf-panel-title vbp-title">🚪 访客·桥接总览</h3>
+        <p class="hf-panel-sub vbp-sub">门禁概览 · 会话剩余 · 足迹留痕 — 一屏守望访客与殿堂的每一次相遇</p>
       </div>
-      <div class="vbp-badge">
+      <div class="hf-panel-status vbp-badge">
         <span class="vbp-badge-dot" :class="statusKey" data-test="vbp-status"></span>
         <span class="vbp-badge-label">{{ statusLabel }}</span>
       </div>

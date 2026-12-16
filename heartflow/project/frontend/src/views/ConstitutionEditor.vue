@@ -9,11 +9,11 @@
 
     <!-- 序言 / 第1-2条（只读，锁定） -->
     <section data-enter class="ce-preamble-section">
-      <div class="section-header">
+      <div class="hf-panel-head section-header">
         <div class="section-header-icon">&#9878;</div>
         <div>
-          <h2 class="section-title">序言</h2>
-          <span class="section-subtitle">内核级宪法 · 第1-2条 · 强制·不可关闭</span>
+          <h2 class="hf-panel-title section-title">序言</h2>
+          <span class="hf-panel-sub section-subtitle">内核级宪法 · 第1-2条 · 强制·不可关闭</span>
         </div>
       </div>
       <div class="locked-articles">
@@ -37,24 +37,24 @@
 
     <!-- 弹性条款 · 第3-52条（可编辑） -->
     <section class="ce-editable-section">
-      <div class="section-header">
+      <div class="hf-panel-head section-header">
         <div class="section-header-icon">&#9776;</div>
         <div>
-          <h2 class="section-title">弹性条款</h2>
-            <span class="section-subtitle">
+          <h2 class="hf-panel-title section-title">弹性条款</h2>
+            <span class="hf-panel-sub section-subtitle">
               第3条 — 第52条 · 可编辑 · 可选·可关闭
             </span>
         </div>
         <div class="section-header-actions">
           <button
-            class="stylus-btn stylus-btn-secondary"
+            class="hf-btn hf-btn--secondary"
             type="button"
             data-test="literary-titles-toggle"
             :aria-pressed="literaryTitlesVisible"
             @click="toggleLiteraryTitles"
           >{{ literaryTitlesVisible ? '隐藏文学名' : '显示文学名' }}</button>
           <button
-            class="stylus-btn stylus-btn-primary"
+            class="hf-btn hf-btn--primary"
             :disabled="saving"
             @click="handleSave"
           >
@@ -117,11 +117,11 @@
 
     <!-- 外观定制 · 设计令牌（宪法第二条超级自定义：全局 / 分组 / 房间 三层刻度） -->
     <section data-enter class="ce-design-tokens">
-      <div class="section-header">
+      <div class="hf-panel-head section-header">
         <div class="section-header-icon">&#9635;</div>
         <div>
-          <h2 class="section-title">外观定制</h2>
-          <span class="section-subtitle">
+          <h2 class="hf-panel-title section-title">外观定制</h2>
+          <span class="hf-panel-sub section-subtitle">
             统一刻度 · 全局 / 分组 / 房间 三层自定义 · 即时生效
           </span>
         </div>
@@ -132,7 +132,7 @@
     <!-- 底部保存栏 -->
     <footer data-enter class="ce-footer">
       <button
-        class="stylus-btn stylus-btn-save"
+        class="hf-btn"
         :disabled="saving"
         @click="handleSave"
       >

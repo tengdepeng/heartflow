@@ -48,9 +48,9 @@
         <option value="active">活跃</option>
         <option value="archived">已归档</option>
       </select>
-      <button class="bm-btn" @click="openAddForm">+ 新书签</button>
-      <button class="bm-btn bm-ghost-btn" @click="exportBookmarks">导出</button>
-      <button class="bm-btn bm-ghost-btn" @click="triggerImport">导入</button>
+      <button class="hf-btn" @click="openAddForm">+ 新书签</button>
+      <button class="hf-btn bm-ghost-btn" @click="exportBookmarks">导出</button>
+      <button class="hf-btn bm-ghost-btn" @click="triggerImport">导入</button>
       <input ref="importInput" type="file" accept=".json,.txt" style="display:none" @change="importBookmarks" />
     </div>
 
@@ -74,8 +74,8 @@
         <textarea class="form-textarea" v-model="editNote" placeholder="私人备注（可选）" rows="2" />
       </div>
       <div class="form-actions">
-        <button class="bm-btn" @click="saveBookmark">{{ editingId ? '更新' : '放入抽屉' }}</button>
-        <button class="bm-btn bm-ghost-btn" @click="cancelEdit">取消</button>
+        <button class="hf-btn" @click="saveBookmark">{{ editingId ? '更新' : '放入抽屉' }}</button>
+        <button class="hf-btn bm-ghost-btn" @click="cancelEdit">取消</button>
       </div>
     </div>
 
@@ -103,7 +103,7 @@
               <div class="card-front">
                 <span class="bm-icon">{{ b.favicon || '📎' }}</span>
                 <div class="bm-info">
-                  <span class="bm-title">{{ b.title || b.url }}</span>
+                  <span class="hf-panel-title bm-title">{{ b.title || b.url }}</span>
                   <span class="bm-url">{{ b.url }}</span>
                 </div>
                 <span v-if="b.folder" class="bm-folder" :style="{ background: folderColor(b.folder) + '20', color: folderColor(b.folder) }">{{ b.folder }}</span>
@@ -122,11 +122,11 @@
                     <span v-for="t in b.tags" :key="t" class="back-tag">{{ t }}</span>
                   </div>
                   <div class="back-actions">
-                    <button class="bm-btn bm-btn-sm" @click.stop="openBookmark(b)">打开</button>
-                    <button class="bm-btn bm-btn-sm bm-ghost-btn" @click.stop="editBookmark(b)">编辑</button>
-                    <button v-if="b.status !== 'archived'" class="bm-btn bm-btn-sm bm-ghost-btn" @click.stop="archiveBookmark(b.bookmark_id)">归档</button>
-                    <button v-else class="bm-btn bm-btn-sm bm-ghost-btn" @click.stop="unarchiveBookmark(b.bookmark_id)">取回</button>
-                    <button class="bm-btn bm-btn-sm del-btn-text" @click.stop="deleteBookmark(b.bookmark_id)">删除</button>
+                    <button class="hf-btn hf-btn--sm" @click.stop="openBookmark(b)">打开</button>
+                    <button class="hf-btn hf-btn--sm bm-ghost-btn" @click.stop="editBookmark(b)">编辑</button>
+                    <button v-if="b.status !== 'archived'" class="hf-btn hf-btn--sm bm-ghost-btn" @click.stop="archiveBookmark(b.bookmark_id)">归档</button>
+                    <button v-else class="hf-btn hf-btn--sm bm-ghost-btn" @click.stop="unarchiveBookmark(b.bookmark_id)">取回</button>
+                    <button class="hf-btn hf-btn--sm del-btn-text" @click.stop="deleteBookmark(b.bookmark_id)">删除</button>
                   </div>
                 </div>
               </div>
@@ -160,16 +160,16 @@
       </div>
       <div v-if="filterTag" class="tag-filter-label">
         筛选标签: <strong>{{ filterTag }}</strong>
-        <button class="bm-btn bm-btn-sm bm-ghost-btn" @click="filterTag = ''">清除</button>
+        <button class="hf-btn hf-btn--sm bm-ghost-btn" @click="filterTag = ''">清除</button>
       </div>
       <div v-if="tagFilteredBookmarks.length" class="tag-results">
         <div v-for="b in tagFilteredBookmarks" :key="b.bookmark_id" class="bookmark-card" :class="cardClass(b)">
           <span class="bm-icon">{{ b.favicon || '📎' }}</span>
           <div class="bm-info">
-            <span class="bm-title">{{ b.title || b.url }}</span>
+            <span class="hf-panel-title bm-title">{{ b.title || b.url }}</span>
             <span class="bm-url">{{ b.url }}</span>
           </div>
-          <button class="bm-btn bm-btn-sm" @click.stop="openBookmark(b)">打开</button>
+          <button class="hf-btn hf-btn--sm" @click.stop="openBookmark(b)">打开</button>
         </div>
       </div>
       <EmptyState v-else-if="filterTag" icon="" title="没有匹配的书签" :glow="false" cta-label="" />
@@ -187,10 +187,10 @@
         <div v-for="b in archivedBookmarks" :key="b.bookmark_id" class="bookmark-card archived-card">
           <span class="bm-icon">{{ b.favicon || '📎' }}</span>
           <div class="bm-info">
-            <span class="bm-title">{{ b.title || b.url }}</span>
+            <span class="hf-panel-title bm-title">{{ b.title || b.url }}</span>
             <span class="bm-url">{{ b.url }}</span>
           </div>
-          <button class="bm-btn bm-btn-sm bm-ghost-btn" @click.stop="unarchiveBookmark(b.bookmark_id)">取回</button>
+          <button class="hf-btn hf-btn--sm bm-ghost-btn" @click.stop="unarchiveBookmark(b.bookmark_id)">取回</button>
         </div>
       </div>
     </div>

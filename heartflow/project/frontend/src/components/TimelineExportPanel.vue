@@ -1,9 +1,9 @@
 <template>
   <section class="tep" data-test="timeline-export" aria-label="时光导出">
-    <header class="tep-head">
+    <header class="hf-panel-head tep-head">
       <div class="tep-head-titles">
-        <span class="tep-title">📤 时光导出</span>
-        <span class="tep-sub">叙事报告 · 年度回顾 · 情感曲线 · 数据雷达 · 原始数据</span>
+        <span class="hf-panel-title tep-title">📤 时光导出</span>
+        <span class="hf-panel-sub tep-sub">叙事报告 · 年度回顾 · 情感曲线 · 数据雷达 · 原始数据</span>
       </div>
       <span class="tep-year-chip">{{ year }} 年</span>
     </header>
@@ -29,7 +29,7 @@
           <select v-model="formats[t.id]" class="tep-select" :data-test="`fmt-${t.id}`">
             <option v-for="f in t.formats" :key="f" :value="f">{{ formatLabel(f) }}</option>
           </select>
-          <button class="tep-btn" :data-test="`run-${t.id}`" @click="doExport(t.id)">
+          <button class="hf-btn" :data-test="`run-${t.id}`" @click="doExport(t.id)">
             导出
           </button>
         </div>

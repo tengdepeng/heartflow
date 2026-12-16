@@ -1,8 +1,8 @@
 <template>
   <section class="tls-panel" aria-label="时光检索" data-test="timeline-search">
-    <header class="tls-head">
-      <span class="tls-title">🔎 时光检索</span>
-      <span class="tls-sub">高级搜索 · 搜索历史 · 保存的搜索</span>
+    <header class="hf-panel-head tls-head">
+      <span class="hf-panel-title tls-title">🔎 时光检索</span>
+      <span class="hf-panel-sub tls-sub">高级搜索 · 搜索历史 · 保存的搜索</span>
     </header>
 
     <!-- 搜索框 + 选项 -->
@@ -15,7 +15,7 @@
           data-test="tls-input"
           @keyup.enter="runSearch"
         />
-        <button class="tls-btn tls-btn-primary" :disabled="!query.trim()" data-test="tls-run" @click="runSearch">搜索</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!query.trim()" data-test="tls-run" @click="runSearch">搜索</button>
       </div>
 
       <div class="tls-field-row">
@@ -54,7 +54,7 @@
 
       <div class="tls-row">
         <input v-model="saveName" class="tls-input tls-input-sm" placeholder="给这次搜索起个名字（可留空）" data-test="tls-save-name" />
-        <button class="tls-btn" :disabled="!query.trim()" data-test="tls-save" @click="saveCurrent">保存搜索</button>
+        <button class="hf-btn" :disabled="!query.trim()" data-test="tls-save" @click="saveCurrent">保存搜索</button>
       </div>
     </div>
 
@@ -100,7 +100,7 @@
     <div class="tls-block">
       <div class="tls-block-head">
         <span class="tls-block-label">搜索历史（{{ history.length }} / 50）</span>
-        <button v-if="history.length" class="tls-btn tls-btn-ghost" data-test="tls-history-clear" @click="clearHistory">清空</button>
+        <button v-if="history.length" class="hf-btn hf-btn--ghost" data-test="tls-history-clear" @click="clearHistory">清空</button>
       </div>
       <div v-if="history.length" class="tls-list">
         <div v-for="e in history" :key="e.id" class="tls-item" data-test="tls-history-item">

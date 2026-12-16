@@ -40,9 +40,9 @@
 
     <!-- 跨房间共鸣联动（接收其他房间的光痕，过滤本房回声） -->
     <section v-if="externalFeed.length > 0" data-enter class="cross-room-strip">
-      <div class="crs-head">
+      <div class="hf-panel-head crs-head">
         <span class="crs-icon">🌗</span>
-        <span class="crs-title">其他房间的光痕</span>
+        <span class="hf-panel-title crs-title">其他房间的光痕</span>
         <span class="crs-count">{{ externalFeed.length }}</span>
       </div>
       <ul class="crs-list">
@@ -71,9 +71,9 @@
         </div>
       </div>
       <div class="pool-actions" v-if="poolItems.length > 0">
-        <button class="pool-btn must" @click="anchorAll('must')">都放到必锚</button>
-        <button class="pool-btn can" @click="anchorAll('can')">都放到可锚</button>
-        <button class="pool-btn float" @click="anchorAll('float')">都放到浮锚</button>
+        <button class="hf-btn must" @click="anchorAll('must')">都放到必锚</button>
+        <button class="hf-btn can" @click="anchorAll('can')">都放到可锚</button>
+        <button class="hf-btn float" @click="anchorAll('float')">都放到浮锚</button>
       </div>
     </div>
 

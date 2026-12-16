@@ -1,8 +1,8 @@
 <template>
   <section class="ssp" aria-label="专注声场">
-    <div class="ssp-head">
-      <span class="ssp-title">🎧 专注声场</span>
-      <span class="ssp-sub">白噪音 / 自然声素材库 · 按场景推荐 · 音量与淡入配置</span>
+    <div class="hf-panel-head ssp-head">
+      <span class="hf-panel-title ssp-title">🎧 专注声场</span>
+      <span class="hf-panel-sub ssp-sub">白噪音 / 自然声素材库 · 按场景推荐 · 音量与淡入配置</span>
     </div>
     <!-- 场景切换 -->
     <div class="ssp-scenes">

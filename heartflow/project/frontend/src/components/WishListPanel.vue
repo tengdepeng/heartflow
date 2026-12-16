@@ -1,8 +1,8 @@
 <template>
   <section class="wlp-panel">
-    <div class="wlp-header">
-      <h4 class="wlp-title">✨ 心愿清单</h4>
-      <p class="wlp-subtitle">习惯联动解锁 · 点亮所愿</p>
+    <div class="hf-panel-head wlp-header">
+      <h4 class="hf-panel-title wlp-title">✨ 心愿清单</h4>
+      <p class="hf-panel-sub wlp-subtitle">习惯联动解锁 · 点亮所愿</p>
     </div>
 
     <!-- 统计概览 -->
@@ -30,7 +30,7 @@
       <div class="wlp-add-row">
         <input v-model="newTitle" placeholder="心愿标题（如：去一次远方旅行）" class="wlp-input" />
         <input v-model="newIcon" placeholder="✨" class="wlp-input wlp-icon-input" />
-        <button class="wlp-btn" :disabled="!newTitle.trim()">点亮心愿</button>
+        <button class="hf-btn" :disabled="!newTitle.trim()">点亮心愿</button>
       </div>
       <div v-if="habits.length" class="wlp-habit-picker">
         <p class="wlp-picker-label">关联习惯（完成指定次数后点亮）：</p>

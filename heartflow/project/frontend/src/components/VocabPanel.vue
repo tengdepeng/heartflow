@@ -1,8 +1,8 @@
 <template>
   <section class="vb-panel" aria-label="词书背单词">
-    <div class="vb-panel-head">
-      <span class="vb-panel-title">📚 词书背单词</span>
-      <span class="vb-panel-sub">词书 · 三档反馈 · SM-2 记忆</span>
+    <div class="hf-panel-head vb-panel-head">
+      <span class="hf-panel-title vb-panel-title">📚 词书背单词</span>
+      <span class="hf-panel-sub vb-panel-sub">词书 · 三档反馈 · SM-2 记忆</span>
     </div>
     <!-- 总览 -->
     <div class="vb-block">
@@ -33,11 +33,11 @@
         <select v-model="activeBookId" class="vb-select">
           <option v-for="b in books" :key="b.id" :value="b.id">{{ b.name }}（{{ b.words.length }}）</option>
         </select>
-        <button class="vb-btn vb-btn-danger" :disabled="!activeBook" @click="removeActiveBook">删书</button>
+        <button class="hf-btn hf-btn--danger" :disabled="!activeBook" @click="removeActiveBook">删书</button>
       </div>
       <div class="vb-row">
         <input v-model="newBookName" class="vb-input" placeholder="新词书名称" @keyup.enter="doCreateBook" />
-        <button class="vb-btn vb-btn-primary" :disabled="!newBookName.trim()" @click="doCreateBook">新建</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!newBookName.trim()" @click="doCreateBook">新建</button>
       </div>
     </div>
     <!-- 添加单词 -->
@@ -49,7 +49,7 @@
       </div>
       <input v-model="wordForm.definition" class="vb-input" placeholder="释义" />
       <input v-model="wordForm.example" class="vb-input" placeholder="例句（可选）" />
-      <button class="vb-btn vb-btn-primary" :disabled="!wordForm.term.trim() || !wordForm.definition.trim()" @click="doAddWord">添加</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!wordForm.term.trim() || !wordForm.definition.trim()" @click="doAddWord">添加</button>
     </div>
     <!-- 单词列表 -->
     <div v-if="activeBook && activeBook.words.length" class="vb-block">
@@ -64,9 +64,9 @@
         <p class="vb-word-def">{{ w.definition }}</p>
         <p v-if="w.example" class="vb-word-ex">{{ w.example }}</p>
         <div class="vb-review">
-          <button class="vb-btn vb-btn-forget" @click="review(w.id, 0)">忘记</button>
-          <button class="vb-btn vb-btn-fuzzy" @click="review(w.id, 1)">模糊</button>
-          <button class="vb-btn vb-btn-know" @click="review(w.id, 2)">认识</button>
+          <button class="hf-btn" @click="review(w.id, 0)">忘记</button>
+          <button class="hf-btn" @click="review(w.id, 1)">模糊</button>
+          <button class="hf-btn" @click="review(w.id, 2)">认识</button>
           <span class="vb-review-meta">复习 {{ w.reviewCount }} · 忘 {{ w.wrongCount }}</span>
         </div>
       </div>

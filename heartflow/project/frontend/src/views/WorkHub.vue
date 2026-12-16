@@ -123,7 +123,7 @@
             <option value="moderate">中等</option>
             <option value="severe">严重</option>
           </select>
-          <button @click="addMark" class="wh-btn" aria-label="添加身体印记">+</button>
+          <button @click="addMark" class="hf-btn" aria-label="添加身体印记">+</button>
         </div>
       </section>
     </div>
@@ -180,7 +180,7 @@
             <option value="gain">获得</option>
             <option value="loss">损失</option>
           </select>
-          <button @click="addValue" class="wh-btn" aria-label="添加价值">+</button>
+          <button @click="addValue" class="hf-btn" aria-label="添加价值">+</button>
         </div>
       </section>
     </div>
@@ -219,7 +219,7 @@
         <div class="add-row">
           <input v-model="workForm.title" placeholder="成果名称" class="wh-input" />
           <input v-model="workForm.desc" placeholder="描述" class="wh-input" />
-          <button @click="addWork" class="wh-btn" aria-label="添加成果">+</button>
+          <button @click="addWork" class="hf-btn" aria-label="添加成果">+</button>
         </div>
       </section>
     </div>
@@ -266,7 +266,7 @@
             <option value="boss">上级</option>
             <option value="client">客户</option>
           </select>
-          <button @click="addNet" class="wh-btn" aria-label="添加关系">+</button>
+          <button @click="addNet" class="hf-btn" aria-label="添加关系">+</button>
         </div>
       </section>
     </div>
@@ -305,7 +305,7 @@
             <option value="2">掌握</option>
             <option value="1">学习中</option>
           </select>
-          <button @click="addSkill" class="wh-btn" aria-label="添加技能">+</button>
+          <button @click="addSkill" class="hf-btn" aria-label="添加技能">+</button>
         </div>
       </section>
     </div>
@@ -347,7 +347,7 @@
             <option value="vacation">年假</option>
             <option value="other">其他</option>
           </select>
-          <button @click="addBreak" class="wh-btn" aria-label="添加间歇">+</button>
+          <button @click="addBreak" class="hf-btn" aria-label="添加间歇">+</button>
         </div>
       </section>
     </div>

@@ -64,8 +64,8 @@ function discard(itemId: string) {
 
 <template>
   <section v-if="visible" class="trace-weave" aria-label="迹 · 编织">
-    <div class="tw-head">
-      <div class="tw-title">
+    <div class="hf-panel-head tw-head">
+      <div class="hf-panel-title tw-title">
         <span class="tw-seal" aria-hidden="true">迹</span>
         <div>
           <h2>编织</h2>
@@ -86,7 +86,7 @@ function discard(itemId: string) {
       <div class="tw-create">
         <input v-model="newName" class="tw-input" placeholder="给这段故事起个名字…"
           aria-label="故事束名称" @keyup.enter="createFromVisible" />
-        <button class="tw-btn primary" @click="createFromVisible">编织成束</button>
+        <button class="hf-btn primary" @click="createFromVisible">编织成束</button>
       </div>
       <p class="tw-hint">故事束是软分组：删掉束不会删除照片；一张照片可同时属于多个束。</p>
 
@@ -107,10 +107,10 @@ function discard(itemId: string) {
             </ol>
             <p v-else class="tw-hint">这一束还没有片段。</p>
             <div class="tw-bundle-actions">
-              <button class="tw-btn subtle" @click="story.updateBundle(b.id, { status: b.status === 'done' ? 'ongoing' : 'done' })">
+              <button class="hf-btn subtle" @click="story.updateBundle(b.id, { status: b.status === 'done' ? 'ongoing' : 'done' })">
                 {{ b.status === 'done' ? '重新开启' : '标记完结' }}
               </button>
-              <button class="tw-btn danger" @click="story.deleteBundle(b.id)">删束（照片保留）</button>
+              <button class="hf-btn danger" @click="story.deleteBundle(b.id)">删束（照片保留）</button>
             </div>
           </div>
         </li>
@@ -129,8 +129,8 @@ function discard(itemId: string) {
             <span class="tw-qdate">{{ item.suggestedDate || '未定日期' }}</span>
           </div>
           <div class="tw-qactions">
-            <button class="tw-btn primary" @click="admit(item.id)">入库</button>
-            <button class="tw-btn subtle" @click="discard(item.id)">丢弃</button>
+            <button class="hf-btn primary" @click="admit(item.id)">入库</button>
+            <button class="hf-btn subtle" @click="discard(item.id)">丢弃</button>
           </div>
         </li>
       </ul>

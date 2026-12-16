@@ -1,8 +1,8 @@
 <template>
   <section class="vhp-panel" data-enter aria-label="版本历史">
-    <header class="vhp-header">
-      <h4 class="vhp-title">📜 版本历史</h4>
-      <p class="vhp-subtitle">自动保存 · 对比 · 恢复</p>
+    <header class="hf-panel-head vhp-header">
+      <h4 class="hf-panel-title vhp-title">📜 版本历史</h4>
+      <p class="hf-panel-sub vhp-subtitle">自动保存 · 对比 · 恢复</p>
     </header>
 
     <!-- 概览 -->
@@ -39,8 +39,8 @@
       <div class="vhp-versions-head">
         <span class="vhp-block-label">版本（{{ noteVersions.length }}）</span>
         <div class="vhp-head-actions">
-          <button class="vhp-btn vhp-btn-mini" @click="saveMilestone">★ 存为里程碑</button>
-          <button class="vhp-btn vhp-btn-mini vhp-btn-danger" @click="deleteAll">清空本笔记版本</button>
+          <button class="hf-btn" @click="saveMilestone">★ 存为里程碑</button>
+          <button class="hf-btn hf-btn--danger" @click="deleteAll">清空本笔记版本</button>
         </div>
       </div>
       <input v-model="milestoneLabel" class="vhp-input" placeholder="里程碑标签（可选）" />
@@ -56,17 +56,17 @@
             <span class="vhp-version-num">v{{ v.versionNumber }}</span>
             <span class="vhp-version-desc">{{ v.description }}</span>
             <span class="vhp-version-meta">{{ fmtTime(v.createdAt) }} · +{{ v.changeSize }} 字</span>
-            <span v-if="v.isMilestone" class="vhp-badge">★ {{ v.milestoneLabel || '里程碑' }}</span>
+            <span v-if="v.isMilestone" class="hf-panel-status vhp-badge">★ {{ v.milestoneLabel || '里程碑' }}</span>
           </div>
           <div class="vhp-version-actions">
-            <button class="vhp-btn vhp-btn-mini" @click="toggleMilestone(v.id)">
+            <button class="hf-btn" @click="toggleMilestone(v.id)">
               {{ v.isMilestone ? '取消里程碑' : '标记里程碑' }}
             </button>
-            <button class="vhp-btn vhp-btn-mini" @click="selectVersion(v.id)">
+            <button class="hf-btn" @click="selectVersion(v.id)">
               {{ selectedVersionId === v.id ? '收起差异' : '查看差异' }}
             </button>
-            <button class="vhp-btn vhp-btn-mini" @click="restore(v.id)">恢复此版本</button>
-            <button class="vhp-btn vhp-btn-mini vhp-btn-danger" @click="removeVersion(v.id)">删除</button>
+            <button class="hf-btn" @click="restore(v.id)">恢复此版本</button>
+            <button class="hf-btn hf-btn--danger" @click="removeVersion(v.id)">删除</button>
           </div>
 
           <!-- 差异视图 -->
@@ -135,7 +135,7 @@
           />
           <span>清理时保留里程碑</span>
         </label>
-        <button class="vhp-btn vhp-btn-mini" @click="resetConfig">恢复默认设置</button>
+        <button class="hf-btn" @click="resetConfig">恢复默认设置</button>
       </div>
     </div>
   </section>

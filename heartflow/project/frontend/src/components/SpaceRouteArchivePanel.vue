@@ -1,13 +1,13 @@
 <template>
   <section class="spr-panel" aria-label="空间 · 路线谱">
-    <header class="spr-head">
+    <header class="hf-panel-head spr-head">
       <div>
-        <span class="spr-title">◈ 空间 · 路线谱</span>
-        <span class="spr-sub">基于空间模板与编排规则的路由构成与访问分析</span>
+        <span class="hf-panel-title spr-title">◈ 空间 · 路线谱</span>
+        <span class="hf-panel-sub spr-sub">基于空间模板与编排规则的路由构成与访问分析</span>
       </div>
       <div class="spr-actions">
-        <button class="spr-btn" @click="syncFromGraph">⟳ 同步房间布线</button>
-        <button class="spr-btn spr-btn--ghost" @click="resetAll">重置</button>
+        <button class="hf-btn" @click="syncFromGraph">⟳ 同步房间布线</button>
+        <button class="hf-btn hf-btn--ghost" @click="resetAll">重置</button>
       </div>
     </header>
 

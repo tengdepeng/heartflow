@@ -69,9 +69,9 @@
 
     <!-- 今日触达（INCR-541）只读清单：节奏逾期/到点 + 纪念日临近 + 长期疏远 -->
     <section class="rh-reachout" aria-label="今日触达">
-      <div class="ro-head">
-        <span class="ro-title">&#x1F4E8; 今日触达</span>
-        <span class="ro-sub">该联系谁 · 只读提醒</span>
+      <div class="hf-panel-head ro-head">
+        <span class="hf-panel-title ro-title">&#x1F4E8; 今日触达</span>
+        <span class="hf-panel-sub ro-sub">该联系谁 · 只读提醒</span>
         <span v-if="reachOutBoard.total > 0" class="ro-count">{{ reachOutBoard.total }}</span>
       </div>
 
@@ -164,9 +164,9 @@
       data-test="dupe-section"
       aria-label="可能的重复联系人"
     >
-      <div class="rd-head">
-        <span class="rd-title">&#x1F50D; 可能的重复</span>
-        <span class="rd-sub">同名或资料相近，确认后合并</span>
+      <div class="hf-panel-head rd-head">
+        <span class="hf-panel-title rd-title">&#x1F50D; 可能的重复</span>
+        <span class="hf-panel-sub rd-sub">同名或资料相近，确认后合并</span>
         <span class="rd-count">{{ duplicateCandidates.length }}</span>
       </div>
       <div class="rd-list">
@@ -466,14 +466,14 @@
             <label class="form-block-label">联系节奏</label>
             <div class="cadence-pick">
               <button
-                class="cadence-btn"
+                class="hf-btn"
                 :class="{ active: form.contactCadenceDays === 0 }"
                 @click="form.contactCadenceDays = 0"
               >不设</button>
               <button
                 v-for="preset in CADENCE_PRESETS"
                 :key="preset.days"
-                class="cadence-btn"
+                class="hf-btn"
                 :class="{ active: form.contactCadenceDays === preset.days }"
                 @click="form.contactCadenceDays = preset.days"
               >{{ preset.label }}</button>

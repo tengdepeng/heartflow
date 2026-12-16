@@ -1,8 +1,8 @@
 <template>
   <section class="vfp" aria-label="访客足迹">
-    <div class="vfp-head">
-      <span class="vfp-title">🐾 访客足迹</span>
-      <span class="vfp-sub">访客 · 足迹 · 问候</span>
+    <div class="hf-panel-head vfp-head">
+      <span class="hf-panel-title vfp-title">🐾 访客足迹</span>
+      <span class="hf-panel-sub vfp-sub">访客 · 足迹 · 问候</span>
     </div>
 
     <!-- 访客统计 -->
@@ -52,7 +52,7 @@
           maxlength="40"
         />
       </div>
-      <button class="vfp-btn vfp-btn--primary" :disabled="!visitorName.trim()" @click="addVisit">添加访客足迹</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!visitorName.trim()" @click="addVisit">添加访客足迹</button>
     </div>
 
     <!-- 足迹列表 -->
@@ -74,7 +74,7 @@
             maxlength="30"
           />
           <button
-            class="vfp-btn"
+            class="hf-btn"
             :disabled="!hasReply(f.id)"
             @click="reply(f.id)"
           >回复</button>

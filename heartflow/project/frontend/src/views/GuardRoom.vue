@@ -30,8 +30,8 @@
     >
       <!-- 数据流出日志（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="guard-btn" @click="setEmbedded('data-outflow')">数据流出日志</button>
-        <button type="button" class="guard-btn" data-test="link-vault" @click="setEmbedded('vault')">→ 保险库</button>
+        <button type="button" class="hf-btn" @click="setEmbedded('data-outflow')">数据流出日志</button>
+        <button type="button" class="hf-btn" data-test="link-vault" @click="setEmbedded('vault')">→ 保险库</button>
       </template>
       <template #meta>
         <p class="guard-positioning" data-test="positioning">守护室 = 安全 / 隐私总控中心；保险库 = 加密私密存储。</p>

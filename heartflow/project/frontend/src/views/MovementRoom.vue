@@ -42,7 +42,7 @@
             <input type="checkbox" v-model="form.isMoment" />
             <span class="mv-moment-label">🌟 标记为运动时刻</span>
           </label>
-          <button @click="addMove" class="mv-btn" :disabled="!form.duration">💾 记录</button>
+          <button @click="addMove" class="hf-btn" :disabled="!form.duration">💾 记录</button>
         </div>
       </div>
     </section>

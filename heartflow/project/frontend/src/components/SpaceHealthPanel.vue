@@ -1,8 +1,8 @@
 <template>
   <section class="shp" aria-label="空间健康">
-    <div class="shp-head">
-      <span class="shp-title">🩺 空间健康</span>
-      <span class="shp-sub">报告 · 问题 · 告警 · 趋势</span>
+    <div class="hf-panel-head shp-head">
+      <span class="hf-panel-title shp-title">🩺 空间健康</span>
+      <span class="hf-panel-sub shp-sub">报告 · 问题 · 告警 · 趋势</span>
     </div>
 
     <div class="shp-tabs">
@@ -54,7 +54,7 @@
         </div>
       </div>
       <p v-else class="shp-empty">尚未生成健康报告。点击下方按钮，为各空间把脉。</p>
-      <button class="shp-btn" @click="handleGenerateAll">生成全部报告</button>
+      <button class="hf-btn" @click="handleGenerateAll">生成全部报告</button>
     </template>
 
     <!-- 报告 -->
@@ -78,7 +78,7 @@
         </div>
       </div>
       <p v-else class="shp-empty">暂无健康报告。</p>
-      <button class="shp-btn" @click="handleGenerateAll">生成全部报告</button>
+      <button class="hf-btn" @click="handleGenerateAll">生成全部报告</button>
     </template>
 
     <!-- 问题 -->
@@ -93,7 +93,7 @@
           </div>
           <p class="shp-issue-desc">{{ issue.description }}</p>
           <p v-if="issue.suggestion" class="shp-issue-suggestion">建议：{{ issue.suggestion }}</p>
-          <button class="shp-btn--small" @click="handleResolveIssue(issue.id)">标记已解决</button>
+          <button class="hf-btn hf-btn--sm" @click="handleResolveIssue(issue.id)">标记已解决</button>
         </div>
       </div>
       <p v-else class="shp-empty">没有活跃问题，各空间运转良好。</p>
@@ -109,8 +109,8 @@
           </div>
           <p class="shp-alert-desc">{{ a.description }}</p>
           <div class="shp-alert-actions">
-            <button class="shp-btn--small" @click="handleMarkRead(a.id)">标为已读</button>
-            <button class="shp-btn--small" @click="handleResolveAlert(a.id)">解除</button>
+            <button class="hf-btn hf-btn--sm" @click="handleMarkRead(a.id)">标为已读</button>
+            <button class="hf-btn hf-btn--sm" @click="handleResolveAlert(a.id)">解除</button>
           </div>
         </div>
       </div>

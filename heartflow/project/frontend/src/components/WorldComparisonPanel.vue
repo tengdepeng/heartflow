@@ -1,12 +1,12 @@
 <template>
   <section class="wcp" aria-label="世界对照">
     <!-- 面板头 -->
-    <div class="wcp-head">
+    <div class="hf-panel-head wcp-head">
       <div class="wcp-head-left">
-        <span class="wcp-title">🪞 世界对照</span>
-        <span class="wcp-sub">分支对比 · 相似度 · 分歧识别</span>
+        <span class="hf-panel-title wcp-title">🪞 世界对照</span>
+        <span class="hf-panel-sub wcp-sub">分支对比 · 相似度 · 分歧识别</span>
       </div>
-      <span class="wcp-badge">{{ engine.totalComparisons.value }} 次对比</span>
+      <span class="hf-panel-status wcp-badge">{{ engine.totalComparisons.value }} 次对比</span>
     </div>
 
     <!-- 空态 -->
@@ -24,8 +24,8 @@
         <select v-model="branchBId" class="wcp-input" aria-label="分支 B">
           <option v-for="b in branches" :key="'b-' + b.id" :value="b.id">{{ b.name }}</option>
         </select>
-        <button class="wcp-btn wcp-run" :disabled="!canCompare" @click="compare">对照</button>
-        <button class="wcp-btn" :disabled="branches.length < 2" @click="generateReport">生成报告</button>
+        <button class="hf-btn wcp-run" :disabled="!canCompare" @click="compare">对照</button>
+        <button class="hf-btn" :disabled="branches.length < 2" @click="generateReport">生成报告</button>
       </div>
 
       <!-- 对比结果 -->

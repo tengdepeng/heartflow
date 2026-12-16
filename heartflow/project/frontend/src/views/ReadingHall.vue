@@ -50,8 +50,8 @@
           rows="12"
         ></textarea>
         <div class="rh-actions">
-          <button class="rh-btn" :disabled="!pastedText.trim()" @click="loadPastedText">载入</button>
-          <label class="rh-btn rh-upload-label">
+          <button class="hf-btn" :disabled="!pastedText.trim()" @click="loadPastedText">载入</button>
+          <label class="hf-btn rh-upload-label">
             上传 TXT / ePub / PDF / MD / HTML / DOCX / FB2 / ZIP
             <input type="file" :accept="BOOK_ACCEPT" hidden @change="handleFileUpload" />
           </label>
@@ -92,9 +92,9 @@
         <!-- 选中文本后的摘录按钮 -->
         <div v-if="pendingText" class="excerpt-float-bar">
           <span class="float-preview">"{{ pendingText.slice(0, 60) }}{{ pendingText.length > 60 ? '…' : '' }}"</span>
-          <button class="rh-btn excerpt-btn" @click="openExcerptDialog">摘录</button>
-          <button class="rh-btn excerpt-btn flow-btn" @click="flowHighlight">流入思绪书房</button>
-          <button class="rh-btn excerpt-btn ask-btn" @click="openAskBook">问书</button>
+          <button class="hf-btn excerpt-btn" @click="openExcerptDialog">摘录</button>
+          <button class="hf-btn excerpt-btn flow-btn" @click="flowHighlight">流入思绪书房</button>
+          <button class="hf-btn excerpt-btn ask-btn" @click="openAskBook">问书</button>
           <span v-if="flowedHint" class="flow-hint">已归入思绪书房</span>
         </div>
         <!-- AI 问书（读书 #5）：就选中原文提问，本地模型作答，不外发 -->
@@ -126,9 +126,9 @@
         <div class="rh-export-bar">
           <span class="rh-export-hint">本地私有 · 仅存于本机</span>
           <div class="rh-export-actions">
-            <button class="rh-btn rh-export-btn" data-test="export-excerpts" @click="readingExport.exportExcerpts">导出摘录(MD)</button>
+            <button class="hf-btn rh-export-btn" data-test="export-excerpts" @click="readingExport.exportExcerpts">导出摘录(MD)</button>
             <button
-              class="rh-btn rh-export-btn"
+              class="hf-btn rh-export-btn"
               data-test="export-all-json"
               :disabled="!excerpts.length && !readingExport.memoCount.value"
               @click="readingExport.exportAllJson"
@@ -352,7 +352,7 @@
         ></textarea>
         <div class="rh-dialog-actions">
           <button class="text-btn" @click="closeDialog">取消</button>
-          <button class="rh-btn" @click="confirmExcerpt">保存</button>
+          <button class="hf-btn" @click="confirmExcerpt">保存</button>
         </div>
       </div>
     </div>

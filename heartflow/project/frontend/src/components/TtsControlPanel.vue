@@ -1,11 +1,11 @@
 <template>
   <section class="ttp-panel">
-    <h4 class="ttp-title">🎧 听书</h4>
+    <h4 class="hf-panel-title ttp-title">🎧 听书</h4>
     <p v-if="!supported" class="ttp-unsupported">当前环境不支持语音朗读（需 Web Speech API）。</p>
     <template v-else>
       <div class="ttp-controls">
-        <button class="ttp-btn ttp-btn-primary" @click="onToggle">{{ toggleLabel }}</button>
-        <button class="ttp-btn ttp-btn-stop" :disabled="state === 'idle'" @click="onStop">⏹ 停止</button>
+        <button class="hf-btn hf-btn--primary" @click="onToggle">{{ toggleLabel }}</button>
+        <button class="hf-btn" :disabled="state === 'idle'" @click="onStop">⏹ 停止</button>
         <div class="ttp-rate">
           <span class="ttp-rate-label">倍速</span>
           <div class="ttp-rate-btns">
@@ -18,7 +18,7 @@
           </div>
         </div>
         <button
-          class="ttp-btn ttp-follow-btn"
+          class="hf-btn ttp-follow-btn"
           :class="{ active: follow }"
           :title="follow ? '朗读时阅读器自动跟读定位（点此关闭）' : '开启后朗读时阅读器自动跟随（读↔听续接）'"
           @click="emit('update:follow', !follow)"

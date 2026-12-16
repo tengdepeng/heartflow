@@ -1,8 +1,8 @@
 <template>
   <section class="tap-panel" aria-label="时光档案">
-    <header class="tap-head">
-      <span class="tap-title">🗓️ 时光档案</span>
-      <span class="tap-sub">概览 · 情绪曲线 · 规律雷达 · 年度回顾 · 叙事 · 温和洞察</span>
+    <header class="hf-panel-head tap-head">
+      <span class="hf-panel-title tap-title">🗓️ 时光档案</span>
+      <span class="hf-panel-sub tap-sub">概览 · 情绪曲线 · 规律雷达 · 年度回顾 · 叙事 · 温和洞察</span>
     </header>
 
     <div v-if="empty" class="tap-empty">

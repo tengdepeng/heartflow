@@ -18,7 +18,7 @@
           placeholder="搜索名称、描述、标签或地区"
           @input="onSearch"
         />
-        <button class="trad-btn trad-btn--primary" @click="toggleForm">
+        <button class="hf-btn hf-btn--primary" @click="toggleForm">
           {{ showForm ? '收起' : '新增根系' }}
         </button>
       </div>
@@ -75,10 +75,10 @@
           <span>标记为濒危</span>
         </label>
         <div class="trad-form-actions">
-          <button class="trad-btn trad-btn--primary" @click="submitEntry">
+          <button class="hf-btn hf-btn--primary" @click="submitEntry">
             {{ editingId ? '保存修改' : '创建记录' }}
           </button>
-          <button class="trad-btn" @click="cancelEdit">取消</button>
+          <button class="hf-btn" @click="cancelEdit">取消</button>
         </div>
       </div>
 
@@ -87,8 +87,8 @@
         <li v-for="entry in displayedEntries" :key="entry.id" class="trad-card trad-entry">
           <div class="trad-card-head">
             <h3 class="trad-card-title">{{ entry.name }}</h3>
-            <span class="trad-badge">{{ catLabel(entry.category) }}</span>
-            <span v-if="entry.endangered" class="trad-badge trad-badge--warn">濒危</span>
+            <span class="hf-panel-status trad-badge">{{ catLabel(entry.category) }}</span>
+            <span v-if="entry.endangered" class="hf-panel-status trad-badge trad-badge--warn">濒危</span>
           </div>
           <p class="trad-card-meta">
             {{ entry.region || '未知地区' }} · 来源 {{ sourceLabel(entry.source) }} ·
@@ -99,18 +99,18 @@
             <span v-for="t in entry.tags" :key="t" class="trad-tag">#{{ t }}</span>
           </div>
           <div class="trad-card-actions">
-            <button class="trad-btn trad-btn--sm" @click="practiceAction(entry.id)">实践 +1</button>
-            <button class="trad-btn trad-btn--sm" @click="toggleEndangeredAction(entry)">
+            <button class="hf-btn hf-btn--sm" @click="practiceAction(entry.id)">实践 +1</button>
+            <button class="hf-btn hf-btn--sm" @click="toggleEndangeredAction(entry)">
               {{ entry.endangered ? '取消濒危' : '标记濒危' }}
             </button>
-            <button class="trad-btn trad-btn--sm" @click="editEntry(entry)">编辑</button>
-            <button class="trad-btn trad-btn--sm" data-test="toggle-lineage" @click="toggleLineage(entry.id)">
+            <button class="hf-btn hf-btn--sm" @click="editEntry(entry)">编辑</button>
+            <button class="hf-btn hf-btn--sm" data-test="toggle-lineage" @click="toggleLineage(entry.id)">
               {{ lineageEntryId === entry.id ? '收起师承' : '师承' }}
             </button>
-            <button class="trad-btn trad-btn--sm" @click="toggleLinkEntry(entry.id)">
+            <button class="hf-btn hf-btn--sm" @click="toggleLinkEntry(entry.id)">
               {{ linkingEntryId === entry.id ? '收起' : '收入收藏' }}
             </button>
-            <button class="trad-btn trad-btn--sm trad-btn--danger" @click="removeEntryAction(entry.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="removeEntryAction(entry.id)">删除</button>
           </div>
           <!-- 师徒传承录入：师傅→徒弟，仅本地，removeEntry 级联清理 -->
           <div v-if="lineageEntryId === entry.id" class="trad-lineage-picker" data-test="lineage-picker">
@@ -124,7 +124,7 @@
               <input v-model="lineageForm.fromName" class="trad-input" type="text" placeholder="师傅" data-test="lineage-from" />
               <span class="trad-lineage-arrow">→</span>
               <input v-model="lineageForm.toName" class="trad-input" type="text" placeholder="徒弟" data-test="lineage-to" />
-              <button type="button" class="trad-btn trad-btn--sm trad-btn--primary" data-test="lineage-add" @click="addLineageAction(entry.id)">记下师承</button>
+              <button type="button" class="hf-btn hf-btn--sm" data-test="lineage-add" @click="addLineageAction(entry.id)">记下师承</button>
             </div>
           </div>
           <!-- 收录目标选择：仅本地收藏，公开标记不可改、零上传 -->
@@ -166,12 +166,12 @@
 
     <!-- 个人文明收藏 -->
     <section class="trad-block">
-      <header class="trad-head">
-        <h2 class="trad-title trad-title--sm">个人文明收藏</h2>
-        <p class="trad-sub">把零散的根系收拢成一段文明的切片，仅存于本设备，是你私人的收藏</p>
+      <header class="hf-panel-head trad-head">
+        <h2 class="hf-panel-title trad-title trad-title--sm">个人文明收藏</h2>
+        <p class="hf-panel-sub trad-sub">把零散的根系收拢成一段文明的切片，仅存于本设备，是你私人的收藏</p>
       </header>
 
-      <button class="trad-btn trad-btn--primary trad-mirror-add" @click="toggleMirrorForm">
+      <button class="hf-btn hf-btn--primary trad-mirror-add" @click="toggleMirrorForm">
         {{ showMirrorForm ? '收起' : '新建收藏' }}
       </button>
 
@@ -199,8 +199,8 @@
           <input v-model="mirrorForm.tagsText" class="trad-input" type="text" placeholder="岁时, 宗族" />
         </label>
         <div class="trad-form-actions">
-          <button class="trad-btn trad-btn--primary" @click="submitMirror">创建收藏</button>
-          <button class="trad-btn" @click="toggleMirrorForm">取消</button>
+          <button class="hf-btn hf-btn--primary" @click="submitMirror">创建收藏</button>
+          <button class="hf-btn" @click="toggleMirrorForm">取消</button>
         </div>
       </div>
 
@@ -208,7 +208,7 @@
         <li v-for="m in mirrors" :key="m.id" class="trad-card trad-mirror">
           <div class="trad-card-head">
             <h3 class="trad-card-title">{{ m.name }}</h3>
-            <span class="trad-badge">{{ m.entryCount }} 条根系</span>
+            <span class="hf-panel-status trad-badge">{{ m.entryCount }} 条根系</span>
           </div>
           <p class="trad-card-meta">{{ m.region || '未知地区' }} · {{ m.period || '不限时期' }}</p>
           <p v-if="m.description" class="trad-card-desc">{{ m.description }}</p>
@@ -221,7 +221,7 @@
             <span v-for="t in m.tags" :key="t" class="trad-tag">#{{ t }}</span>
           </div>
           <div class="trad-card-actions">
-            <button class="trad-btn trad-btn--sm trad-btn--danger" @click="removeMirrorAction(m.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="removeMirrorAction(m.id)">删除</button>
           </div>
         </li>
       </ul>

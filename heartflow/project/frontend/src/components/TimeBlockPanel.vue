@@ -1,8 +1,8 @@
 <template>
   <section class="tbp" :class="{ 'tbp--focus-mode': anyRunning }" aria-label="更漏 · 时间块日规划">
-    <div class="tbp-head">
-      <span class="tbp-title">🗓 时间块日规划</span>
-      <span class="tbp-sub">待办排入时间轴 · 轻量自动排程</span>
+    <div class="hf-panel-head tbp-head">
+      <span class="hf-panel-title tbp-title">🗓 时间块日规划</span>
+      <span class="hf-panel-sub tbp-sub">待办排入时间轴 · 轻量自动排程</span>
     </div>
 
     <!-- 专注屏护横幅（INCR-424）：专注期间常驻顶部，弱化其余规划区，实时计时 -->
@@ -15,7 +15,7 @@
       <span class="tbp-focus-timer">{{ formatSeconds(focusElapsedSec) }}</span>
       <button
         type="button"
-        class="tbp-btn tbp-btn--focus-end"
+        class="hf-btn"
         title="结束专注会话并标记完成"
         @click="endFocusSession"
       >结束</button>
@@ -58,7 +58,7 @@
         <option v-for="c in categoryOptions" :key="c.key" :value="c.key">{{ c.icon }} {{ c.label }}</option>
       </select>
       <input v-model.number="newEst" type="number" min="5" step="5" class="tbp-input tbp-input--num" title="预估分钟" />
-      <button type="button" class="tbp-btn tbp-btn--primary" :disabled="!newTitle.trim()" @click="addTask">添加</button>
+      <button type="button" class="hf-btn hf-btn--primary" :disabled="!newTitle.trim()" @click="addTask">添加</button>
     </div>
 
     <!-- 待规划池 -->
@@ -67,7 +67,7 @@
         <span>待规划 · {{ unscheduled.length }}</span>
         <button
           type="button"
-          class="tbp-btn tbp-btn--auto"
+          class="hf-btn"
           :disabled="unscheduled.length === 0"
           @click="runAutoSchedule"
         >⚡ 自动排程</button>
@@ -96,7 +96,7 @@
         <input v-model="tplName" class="tbp-input tbp-input--tpl" placeholder="模板名，如：工作日" />
         <button
           type="button"
-          class="tbp-btn tbp-btn--primary"
+          class="hf-btn hf-btn--primary"
           :disabled="!canSaveTemplate"
           @click="saveCurrentAsTemplate"
         >另存当前日为模板</button>
@@ -122,7 +122,7 @@
         <span>当日时间轴</span>
         <span class="tbp-coverage">已排 {{ Math.round(scheduledMin / 60 * 10) / 10 }}h · 覆盖率 {{ Math.round(coverage * 100) }}%</span>
         <span v-if="overlapCount > 0" class="tbp-overlap-note">⚠ {{ overlapCount }} 个时间块重叠</span>
-        <button v-if="overlapCount > 0" type="button" class="tbp-btn tbp-btn--auto" @click="runResolveConflicts">🧹 消除冲突</button>
+        <button v-if="overlapCount > 0" type="button" class="hf-btn" @click="runResolveConflicts">🧹 消除冲突</button>
       </div>
       <p v-if="lastResolvedMsg" class="tbp-auto-note">{{ lastResolvedMsg }}</p>
 
@@ -203,7 +203,7 @@
         <span>周视图 · 拖拽块改起止 · 跨列改日期 · 底部手柄拉时长 · 空白框选新建</span>
         <span class="tbp-coverage">本周已排 {{ Math.round(weekScheduledMin / 60 * 10) / 10 }}h · 覆盖率 {{ weekCoveragePct }}%</span>
         <span v-if="overlapCount > 0" class="tbp-overlap-note">⚠ {{ overlapCount }} 个时间块重叠</span>
-        <button v-if="overlapCount > 0" type="button" class="tbp-btn tbp-btn--auto" @click="runResolveConflicts">🧹 消除冲突</button>
+        <button v-if="overlapCount > 0" type="button" class="hf-btn" @click="runResolveConflicts">🧹 消除冲突</button>
       </div>
       <p v-if="lastResolvedMsg" class="tbp-auto-note">{{ lastResolvedMsg }}</p>
 
@@ -308,7 +308,7 @@
           <option v-for="c in categoryOptions" :key="c.key" :value="c.key">{{ c.icon }} {{ c.label }}</option>
         </select>
         <input v-model="mbTitle" class="tbp-input" placeholder="标题" @keyup.enter="addManualBlock" />
-        <button type="button" class="tbp-btn tbp-btn--primary" :disabled="!mbTitle.trim()" @click="addManualBlock">建块</button>
+        <button type="button" class="hf-btn hf-btn--primary" :disabled="!mbTitle.trim()" @click="addManualBlock">建块</button>
       </div>
       <p v-if="mbError" class="tbp-form-error">{{ mbError }}</p>
     </div>
@@ -328,9 +328,9 @@
           <span class="tbp-replan-time">{{ minutesToLabel(item.block.startMin) }}–{{ minutesToLabel(item.block.startMin + item.block.durationMin) }}</span>
           <span class="tbp-replan-title-cell">{{ item.block.title }}</span>
           <span class="tbp-replan-actions">
-            <button type="button" class="tbp-btn tbp-btn--ghost" title="顺延到明日同一时刻" @click="replanTomorrow(item)">顺延</button>
-            <button v-if="item.hasTask" type="button" class="tbp-btn tbp-btn--ghost" title="移除块并把待办顺延到明日（回到待办池）" @click="replanToPool(item)">待办池</button>
-            <button type="button" class="tbp-btn tbp-btn--danger" title="删除该块" @click="replanDrop(item)">删除</button>
+            <button type="button" class="hf-btn hf-btn--ghost" title="顺延到明日同一时刻" @click="replanTomorrow(item)">顺延</button>
+            <button v-if="item.hasTask" type="button" class="hf-btn hf-btn--ghost" title="移除块并把待办顺延到明日（回到待办池）" @click="replanToPool(item)">待办池</button>
+            <button type="button" class="hf-btn hf-btn--danger" title="删除该块" @click="replanDrop(item)">删除</button>
           </span>
         </div>
       </div>

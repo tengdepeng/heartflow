@@ -41,9 +41,9 @@ function formatDate(iso: string | null): string {
 
 <template>
   <section class="wap-panel" data-enter aria-label="知微档案">
-    <header class="wap-head">
-      <span class="wap-title">🕯 知微档案</span>
-      <span class="wap-sub">档案概览 · 领域 · 标签 · 月度 · 回看节律 · 知微健康 · 温和洞察</span>
+    <header class="hf-panel-head wap-head">
+      <span class="hf-panel-title wap-title">🕯 知微档案</span>
+      <span class="hf-panel-sub wap-sub">档案概览 · 领域 · 标签 · 月度 · 回看节律 · 知微健康 · 温和洞察</span>
     </header>
 
     <div v-if="empty" class="wap-empty">

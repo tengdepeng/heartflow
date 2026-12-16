@@ -1,8 +1,8 @@
 <template>
   <section class="slk-panel">
-    <header class="slk-head">
+    <header class="hf-panel-head slk-head">
       <div>
-        <h4 class="slk-title">🐟 摸鱼计算机 · 下班倒计时</h4>
+        <h4 class="hf-panel-title slk-title">🐟 摸鱼计算机 · 下班倒计时</h4>
         <p class="slk-hint">把「上班挣的钱」和「摸的鱼」都摊开给自己看</p>
       </div>
       <span class="slk-phase" :class="phaseClass">{{ phaseText }}</span>
@@ -30,9 +30,9 @@
 
     <!-- 摸鱼计时控制 -->
     <div class="slk-controls">
-      <button v-if="!isSlacking" class="slk-btn" @click="startSlacking">开始摸鱼</button>
-      <button v-else class="slk-btn slk-btn-stop" @click="stopSlacking">收手（记账）</button>
-      <button class="slk-btn slk-btn-ghost" :disabled="slackingMs === 0 && !isSlacking" @click="resetSlacking">清零</button>
+      <button v-if="!isSlacking" class="hf-btn" @click="startSlacking">开始摸鱼</button>
+      <button v-else class="hf-btn" @click="stopSlacking">收手（记账）</button>
+      <button class="hf-btn hf-btn--ghost" :disabled="slackingMs === 0 && !isSlacking" @click="resetSlacking">清零</button>
     </div>
 
     <!-- 设置 -->

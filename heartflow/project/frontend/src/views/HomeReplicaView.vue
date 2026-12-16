@@ -62,8 +62,8 @@
     <!-- WebGL 不可用：降级说明 -->
     <div v-else data-enter class="hr-placeholder">
       <span class="hr-glyph">🏠</span>
-      <h1 class="hr-title">家 · 1:1 3D 复刻</h1>
-      <p class="hr-sub">蓝图 M3 · 程序化生成</p>
+      <h1 class="hf-panel-title hr-title">家 · 1:1 3D 复刻</h1>
+      <p class="hf-panel-sub hr-sub">蓝图 M3 · 程序化生成</p>
       <p class="hr-note">
         当前环境不支持 WebGL，无法渲染 3D 家空间。请使用支持 WebGL 的现代浏览器访问。
       </p>

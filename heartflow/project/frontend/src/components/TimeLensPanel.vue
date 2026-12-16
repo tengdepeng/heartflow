@@ -1,9 +1,9 @@
 <template>
   <section data-enter class="time-lens">
-    <header class="tl-head">
+    <header class="hf-panel-head tl-head">
       <span class="tl-icon">🔭</span>
       <div>
-        <h3 class="tl-title">时间 · 透视</h3>
+        <h3 class="hf-panel-title tl-title">时间 · 透视</h3>
         <p class="tl-desc">把流淌的时间折叠成一面透镜——活动构成 / 活跃节律 / 专注窗口 / 情感曲线 / 年度回顾</p>
       </div>
     </header>
@@ -68,7 +68,7 @@
           <p class="tl-kpi">最活跃：<b>周{{ DAYS[report.heatmap.mostActiveDay] }}</b> · 峰值
             <b>{{ hh(report.heatmap.mostActiveHour) }}</b> · 工作日/周末
             <b>{{ fmtRatio(report.heatmap.weekdayFocusRatio) }}</b></p>
-          <h4 class="tl-card-title tl-sub">巅峰时段</h4>
+          <h4 class="hf-panel-sub tl-card-title tl-sub">巅峰时段</h4>
           <ul class="tl-peak">
             <li v-for="p in report.heatmap.peakHours.slice(0, 4)" :key="p.dayOfWeek + '-' + p.hour">
               周{{ DAYS[p.dayOfWeek] }} {{ hh(p.hour) }} · {{ Math.round(p.focusMinutes) }} 分钟

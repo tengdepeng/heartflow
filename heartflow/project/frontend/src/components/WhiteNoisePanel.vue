@@ -1,9 +1,9 @@
 <template>
   <section class="wn-panel" aria-label="白噪音">
-    <div class="wn-panel-head">
-      <span class="wn-panel-title">🎧 白噪音</span>
-      <span class="wn-panel-sub">Web Audio 本地合成 · 不联网</span>
-      <span class="wn-status" :class="{ on: playing }">{{ playing ? '播放中' : '已停止' }}</span>
+    <div class="hf-panel-head wn-panel-head">
+      <span class="hf-panel-title wn-panel-title">🎧 白噪音</span>
+      <span class="hf-panel-sub wn-panel-sub">Web Audio 本地合成 · 不联网</span>
+      <span class="hf-panel-status wn-status" :class="{ on: playing }">{{ playing ? '播放中' : '已停止' }}</span>
     </div>
 
     <div class="wn-block">
@@ -23,7 +23,7 @@
         </button>
       </div>
       <div class="wn-row">
-        <button class="wn-btn" @click="stopAll()">全部停止</button>
+        <button class="hf-btn" @click="stopAll()">全部停止</button>
       </div>
     </div>
 

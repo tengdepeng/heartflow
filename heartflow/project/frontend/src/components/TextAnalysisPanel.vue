@@ -1,13 +1,13 @@
 <template>
   <section class="ta-panel" aria-label="文字分析">
-    <div class="ta-panel-head">
-      <span class="ta-panel-title">🔍 文字分析</span>
-      <span class="ta-panel-sub">词频 · 情绪 · 节奏 · 风格</span>
+    <div class="hf-panel-head ta-panel-head">
+      <span class="hf-panel-title ta-panel-title">🔍 文字分析</span>
+      <span class="hf-panel-sub ta-panel-sub">词频 · 情绪 · 节奏 · 风格</span>
     </div>
 
     <div class="ta-block">
       <textarea v-model="text" class="ta-textarea" placeholder="粘贴一段文字，分析词频、情绪、节奏与写作风格…" rows="4"></textarea>
-      <button class="ta-btn ta-btn-primary" :disabled="!text.trim()" @click="analyze">分析</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!text.trim()" @click="analyze">分析</button>
     </div>
 
     <template v-if="analysis">

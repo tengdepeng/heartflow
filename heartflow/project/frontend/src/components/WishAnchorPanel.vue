@@ -1,8 +1,8 @@
 <template>
   <section class="wa-panel" aria-label="心愿锚">
-    <div class="wa-panel-head">
-      <span class="wa-panel-title">🎯 心愿锚</span>
-      <span class="wa-panel-sub">心愿单 · 倒计时 · 达成</span>
+    <div class="hf-panel-head wa-panel-head">
+      <span class="hf-panel-title wa-panel-title">🎯 心愿锚</span>
+      <span class="hf-panel-sub wa-panel-sub">心愿单 · 倒计时 · 达成</span>
     </div>
 
     <!-- 概览 -->
@@ -22,10 +22,10 @@
       <div class="wa-row">
         <input v-model="form.title" class="wa-input" placeholder="心愿内容" @keyup.enter="create" />
         <input v-model="form.targetDate" type="date" class="wa-input wa-date" />
-        <button class="wa-btn" @click="recommend">推荐</button>
+        <button class="hf-btn" @click="recommend">推荐</button>
       </div>
       <input v-model="form.note" class="wa-input" placeholder="备注（可选）" />
-      <button class="wa-btn wa-btn-primary" @click="create" :disabled="!form.title.trim() || !form.targetDate">立愿</button>
+      <button class="hf-btn hf-btn--primary" @click="create" :disabled="!form.title.trim() || !form.targetDate">立愿</button>
     </div>
 
     <!-- 心愿清单 -->
@@ -41,7 +41,7 @@
               <span v-if="w.note"> · {{ w.note }}</span>
             </span>
           </span>
-          <span class="wa-badge" :style="{ color: urgencyColor(w.urgency), borderColor: urgencyColor(w.urgency) + '55' }">{{ w.urgencyLabel }}</span>
+          <span class="hf-panel-status wa-badge" :style="{ color: urgencyColor(w.urgency), borderColor: urgencyColor(w.urgency) + '55' }">{{ w.urgencyLabel }}</span>
           <button class="wa-del" @click="remove(w.id)" aria-label="删除这个心愿">×</button>
         </li>
       </ul>

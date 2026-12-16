@@ -83,9 +83,9 @@ function fmtHour(h: number): string {
 
 <template>
   <section class="tcp-panel" data-enter aria-label="经络穴位典籍">
-    <header class="tcp-header">
-      <h4 class="tcp-title">🧘 经络穴位典籍</h4>
-      <p class="tcp-subtitle">经络 · 穴位 · 子午流注</p>
+    <header class="hf-panel-head tcp-header">
+      <h4 class="hf-panel-title tcp-title">🧘 经络穴位典籍</h4>
+      <p class="hf-panel-sub tcp-subtitle">经络 · 穴位 · 子午流注</p>
     </header>
 
     <!-- 子午流注钟 -->
@@ -131,7 +131,7 @@ function fmtHour(h: number): string {
           <div v-if="expandedMeridianId === m.id" class="tcp-meridian-detail">
             <p class="tcp-meridian-path"><span class="tcp-detail-label">循行</span>{{ m.path }}</p>
             <p class="tcp-meridian-ind"><span class="tcp-detail-label">主治</span>{{ m.indications }}</p>
-            <button class="tcp-btn tcp-btn-mini" @click="filterByMeridian(m.id)">查看本经穴位（{{ listAcupoints(m.id).length }}）</button>
+            <button class="hf-btn" @click="filterByMeridian(m.id)">查看本经穴位（{{ listAcupoints(m.id).length }}）</button>
           </div>
         </div>
       </div>

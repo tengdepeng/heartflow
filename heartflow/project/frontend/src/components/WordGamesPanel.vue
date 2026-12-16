@@ -1,8 +1,8 @@
 <template>
   <section class="wgp" aria-label="词汇游戏">
-    <div class="wgp-head">
-      <span class="wgp-title">🎮 词汇游戏</span>
-      <span class="wgp-sub">闪卡 · 配对 · 填空 · 词源</span>
+    <div class="hf-panel-head wgp-head">
+      <span class="hf-panel-title wgp-title">🎮 词汇游戏</span>
+      <span class="hf-panel-sub wgp-sub">闪卡 · 配对 · 填空 · 词源</span>
     </div>
 
     <!-- 统计 -->
@@ -33,8 +33,8 @@
         </div>
       </div>
       <div class="wgp-add-row">
-        <button class="wgp-btn wgp-btn--primary" @click="startGame">再来一局</button>
-        <button class="wgp-btn" @click="exitGame">关闭</button>
+        <button class="hf-btn hf-btn--primary" @click="startGame">再来一局</button>
+        <button class="hf-btn" @click="exitGame">关闭</button>
       </div>
     </div>
 
@@ -60,7 +60,7 @@
       <p v-if="shownRound.hint" class="wgp-play-hint">{{ shownRound.hint }}</p>
       <div v-if="answered" class="wgp-play-feedback" :class="lastCorrect ? 'ok' : 'bad'">
         {{ lastCorrect ? '✓ 回答正确' : '✗ 答错了' }}
-        <button class="wgp-btn wgp-btn--small" @click="next">下一题 →</button>
+        <button class="hf-btn hf-btn--sm" @click="next">下一题 →</button>
       </div>
     </div>
 
@@ -77,7 +77,7 @@
         >{{ GAME_TYPE_META[t].icon }} {{ GAME_TYPE_META[t].label }}</button>
       </div>
       <div class="wgp-add-row">
-        <button class="wgp-btn wgp-btn--primary" :disabled="!canStart" @click="startGame">开始游戏</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!canStart" @click="startGame">开始游戏</button>
       </div>
       <p v-if="!words.length" class="wgp-empty">还没有可用的词汇。先在字镜墙中收集词语，再来挑战。</p>
     </div>
@@ -89,7 +89,7 @@
           <span class="wgp-item-type">{{ GAME_TYPE_META[s.gameType].icon }} {{ GAME_TYPE_META[s.gameType].label }}</span>
           <span class="wgp-item-score">{{ s.correctCount }}/{{ s.totalCount }}</span>
           <span class="wgp-item-state" :class="{ done: s.completedAt }">{{ s.completedAt ? '已完成' : '进行中' }}</span>
-          <button class="wgp-btn wgp-btn--small" @click="remove(s.id)">删除</button>
+          <button class="hf-btn hf-btn--sm" @click="remove(s.id)">删除</button>
         </div>
       </div>
     </div>

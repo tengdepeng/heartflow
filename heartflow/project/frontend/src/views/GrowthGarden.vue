@@ -18,7 +18,7 @@
     <RoomLayout v-else title="成长庭院" kicker="播下种子，培育习惯，收获成长" size="hero" data-enter>
       <!-- 蜕变回廊（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="gw-btn" @click="router.push('/transform-gallery')">蜕变回廊</button>
+        <button type="button" class="hf-btn" @click="router.push('/transform-gallery')">蜕变回廊</button>
       </template>
       <template #meta>
         <p class="gw-tended">🌰 {{ seedCount }} 颗种子 · 🔄 {{ habitCount }} 个习惯 · 🌀 {{ cocoonCount }} 枚蜕变光茧</p>
@@ -46,8 +46,8 @@
 
     <!-- 导出/导入 -->
     <div data-enter class="gw-io-row">
-      <button class="gw-btn gw-ghost-btn" @click="exportAll">导出</button>
-      <button class="gw-btn gw-ghost-btn" @click="triggerImport">导入</button>
+      <button class="hf-btn gw-ghost-btn" @click="exportAll">导出</button>
+      <button class="hf-btn gw-ghost-btn" @click="triggerImport">导入</button>
       <input ref="importInput" type="file" accept=".json" style="display:none" @change="importAll" />
     </div>
 
@@ -62,7 +62,7 @@
           <select v-model="newTargetDomain" class="gw-input gw-goal-domain-input">
             <option v-for="d in DOMAINS" :key="d" :value="d">{{ DOMAIN_LABELS[d] }}</option>
           </select>
-          <button @click="addTarget" class="gw-btn">种下</button>
+          <button @click="addTarget" class="hf-btn">种下</button>
         </div>
       </div>
 
@@ -120,7 +120,7 @@
       <h3>🌱 种子</h3>
       <div class="gw-seed-row">
         <input v-model="seedText" placeholder="我想试试…" @keyup.enter="plantSeed" class="gw-input" />
-        <button @click="plantSeed" class="gw-btn">种下</button>
+        <button @click="plantSeed" class="hf-btn">种下</button>
       </div>
       <div class="gw-seed-grid" v-if="flourish.seeds.value.length">
         <div v-for="s in flourish.seeds.value" :key="s.id" class="gw-seed-card" :class="{ sprouted: s.sprouted }" role="button" tabindex="0" :aria-pressed="s.sprouted" :aria-label="'切换种子 ' + s.text + ' 的发芽状态'" @click="toggleSprout(s.id)" @keydown.enter.prevent="toggleSprout(s.id)" @keydown.space.prevent="toggleSprout(s.id)">
@@ -138,7 +138,7 @@
       <h3>🔄 习惯追踪</h3>
       <div class="gw-seed-row">
         <input v-model="habitText" placeholder="新习惯…" @keyup.enter="addHabit" class="gw-input" />
-        <button @click="addHabit" class="gw-btn">添加</button>
+        <button @click="addHabit" class="hf-btn">添加</button>
       </div>
       <div v-if="flourish.habits.value.length" class="gw-habit-list">
         <div v-for="h in flourish.habits.value" :key="h.id" class="gw-habit-row">
@@ -162,7 +162,7 @@
       </div>
       <div class="gw-seed-row">
         <input v-model="compassText" placeholder="例如：自由、创造、家庭…" @keyup.enter="addCompass" class="gw-input" />
-        <button @click="addCompass" class="gw-btn">+</button>
+        <button @click="addCompass" class="hf-btn">+</button>
       </div>
     </section>
 

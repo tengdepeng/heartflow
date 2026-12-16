@@ -1,9 +1,9 @@
 <template>
   <section class="sr-panel" aria-label="智能提醒">
-    <div class="sr-panel-head">
-      <span class="sr-panel-title">⏰ 智能提醒</span>
-      <span class="sr-panel-sub">本地规则 · 宪法门控 · 不诱导</span>
-      <button class="sr-btn sr-btn-primary" @click="runCheck">检查提醒</button>
+    <div class="hf-panel-head sr-panel-head">
+      <span class="hf-panel-title sr-panel-title">⏰ 智能提醒</span>
+      <span class="hf-panel-sub sr-panel-sub">本地规则 · 宪法门控 · 不诱导</span>
+      <button class="hf-btn hf-btn--primary" @click="runCheck">检查提醒</button>
     </div>
 
     <!-- 待确认提醒 -->
@@ -12,7 +12,7 @@
       <div v-for="r in pendingReminders" :key="r.id" class="sr-pending">
         <span class="sr-pending-msg">{{ r.message }}</span>
         <span class="sr-pending-time">{{ fmtTime(r.triggeredAt) }}</span>
-        <button class="sr-btn" @click="ack(r.id)">确认</button>
+        <button class="hf-btn" @click="ack(r.id)">确认</button>
       </div>
     </div>
 

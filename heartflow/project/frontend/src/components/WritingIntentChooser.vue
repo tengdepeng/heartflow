@@ -112,10 +112,10 @@ function finish() {
         <section ref="dialogEl" class="wi-dialog" role="dialog" aria-modal="true" aria-label="想写点什么">
           <!-- 视图切换播报：对齐终稿 aria-live 通道，陈述「没有默认也没有推荐」。 -->
           <p class="wi-sr-only" role="status" aria-live="polite" data-test="chooser-live">{{ liveMsg }}</p>
-          <header class="wi-head">
+          <header class="hf-panel-head wi-head">
             <div>
               <p class="wi-kicker-top">写点什么 · 四条路都在</p>
-              <h2 class="wi-title">想写点什么？选哪条由你</h2>
+              <h2 class="hf-panel-title wi-title">想写点什么？选哪条由你</h2>
             </div>
             <button class="wi-close" type="button" aria-label="先不写" data-test="chooser-close" @click="close">×</button>
           </header>

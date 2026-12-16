@@ -1,15 +1,15 @@
 <template>
   <div class="widget-box">
-    <header class="wb-head">
-      <span class="wb-title">🧩 桌面小组件</span>
-      <span class="wb-sub">轻量信息盒子 · 拖动标题可移动 · 本地记忆</span>
+    <header class="hf-panel-head wb-head">
+      <span class="hf-panel-title wb-title">🧩 桌面小组件</span>
+      <span class="hf-panel-sub wb-sub">轻量信息盒子 · 拖动标题可移动 · 本地记忆</span>
       <div class="wb-head-actions">
-        <button v-if="isTauri" class="wb-btn" :class="{ 'wb-btn-active': pinned }"
+        <button v-if="isTauri" class="hf-btn" :class="{ 'wb-btn-active': pinned }"
           :title="pinned ? '取消固定系统桌面小组件' : '把小组件固定到系统桌面（置顶浮窗）'"
           @click="togglePin">{{ pinned ? '📌 已固定' : '📌 固定到桌面' }}</button>
-        <button class="wb-btn" @click="toggleAll(true)" title="显示所有小组件">全部显示</button>
-        <button class="wb-btn" @click="toggleAll(false)" title="隐藏所有小组件">全部隐藏</button>
-        <button class="wb-btn" @click="resetLayout" title="重置默认布局">重置</button>
+        <button class="hf-btn" @click="toggleAll(true)" title="显示所有小组件">全部显示</button>
+        <button class="hf-btn" @click="toggleAll(false)" title="隐藏所有小组件">全部隐藏</button>
+        <button class="hf-btn" @click="resetLayout" title="重置默认布局">重置</button>
       </div>
     </header>
 
@@ -27,7 +27,7 @@
 
     <!-- 主题包工具条：一键套用全部 / 存为自定义包（对标 Color Widgets） -->
     <div class="wb-themepack">
-      <button class="wb-btn" @click="showThemePacks = !showThemePacks">
+      <button class="hf-btn" @click="showThemePacks = !showThemePacks">
         {{ showThemePacks ? '▾' : '▸' }} 主题包
       </button>
       <span class="wb-themepack-hint">一键套用全部小组件外观</span>
@@ -42,7 +42,7 @@
         </div>
         <div class="wb-themepack-row">
           <input v-model="packName" class="wb-pack-input" maxlength="40" placeholder="给当前外观起个名字…" />
-          <button class="wb-btn" :disabled="!packName.trim()" @click="savePack">存为我的主题</button>
+          <button class="hf-btn" :disabled="!packName.trim()" @click="savePack">存为我的主题</button>
           <button v-for="p in manager.customThemePacks.value" :key="p.id"
             class="wb-icon-btn wb-icon-danger" :title="`删除「${p.name}」`" @click="manager.removeThemePack(p.id)">✕{{ p.name }}</button>
         </div>

@@ -1,12 +1,12 @@
 <template>
   <div class="mg-view" :class="[`mg-density--${prefs.density}`, `mg-accent--${prefs.accent}`]" :style="accentStyle">
     <!-- 顶部标题 + 刷新（手动，不轮询） -->
-    <header class="mg-head">
+    <header class="hf-panel-head mg-head">
       <div class="mg-head-row">
-        <h1 class="mg-title">动机图谱</h1>
-        <button type="button" class="mg-btn" title="重新读取本地图谱" @click="refresh">刷新</button>
+        <h1 class="hf-panel-title mg-title">动机图谱</h1>
+        <button type="button" class="hf-btn" title="重新读取本地图谱" @click="refresh">刷新</button>
       </div>
-      <p class="mg-sub">只读呈现 · 四视图同源 · 拓扑版本 v{{ topologyVersion }}</p>
+      <p class="hf-panel-sub mg-sub">只读呈现 · 四视图同源 · 拓扑版本 v{{ topologyVersion }}</p>
 
       <!-- 视图呈现偏好（超级自定义：顺序/显隐/默认/密度/强调色；内容仍只读） -->
       <MotivationViewPrefs :prefs="prefs" @update="onPrefsUpdate" />
@@ -41,7 +41,7 @@
         <p v-if="aspiration.origin" class="mg-note">来源：{{ aspiration.origin }}</p>
 
         <div v-if="pairsOf(aspiration.id).length > 0" class="mg-subsection">
-          <p class="mg-subtitle">志向对 · 撕裂度</p>
+          <p class="hf-panel-sub mg-subtitle">志向对 · 撕裂度</p>
           <div v-for="pair in pairsOf(aspiration.id)" :key="`${pair.a}::${pair.b}`" class="mg-row">
             <span class="mg-row-main">{{ titleOf(pair.a) }} ↔ {{ titleOf(pair.b) }}</span>
             <span class="mg-metric">撕裂度：{{ bandLabel(pair.tension.band) }}</span>

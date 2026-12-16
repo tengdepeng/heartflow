@@ -117,7 +117,7 @@
           <input v-model="forkForm.alternative" placeholder="没选…" class="pw-input" />
           <input v-model="forkForm.date" type="date" class="pw-input pw-input-date" />
         </div>
-        <button @click="addFork" class="pw-btn pw-fork-add-btn" :disabled="!forkForm.chosen.trim()||!forkForm.alternative.trim()">种下分叉</button>
+        <button @click="addFork" class="hf-btn pw-fork-add-btn" :disabled="!forkForm.chosen.trim()||!forkForm.alternative.trim()">种下分叉</button>
       </div>
     </section>
 
@@ -181,7 +181,7 @@
       <div class="pw-add-row">
         <input v-model="capForm.message" placeholder="给未来的自己写一段话…" class="pw-input" @keydown.enter.prevent="addCapsule()" />
           <input v-model="capForm.openDate" type="date" class="pw-input pw-input-date" />
-          <button @click="addCapsule()" class="pw-btn" :disabled="!capForm.message||!capForm.openDate">封存</button>
+          <button @click="addCapsule()" class="hf-btn" :disabled="!capForm.message||!capForm.openDate">封存</button>
       </div>
     </section>
 
@@ -220,7 +220,7 @@
         </div>
       </div>
       <div class="pw-self-actions">
-        <button @click="generateAlt" class="pw-btn">映照另一个你</button>
+        <button @click="generateAlt" class="hf-btn">映照另一个你</button>
         <span class="pw-self-date" v-if="altSelves.length">最多 6 个平行自我 · 点击展开详情</span>
       </div>
     </section>

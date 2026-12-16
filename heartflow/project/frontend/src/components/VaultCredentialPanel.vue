@@ -1,9 +1,9 @@
 <template>
   <section class="vcp" data-test="vault-credential" aria-label="凭证保险箱">
-    <header class="vcp-head">
+    <header class="hf-panel-head vcp-head">
       <div class="vcp-head-titles">
-        <span class="vcp-title">🗝️ 凭证保险箱</span>
-        <span class="vcp-sub">密码条目 · 弱密审计 · 重复口令</span>
+        <span class="hf-panel-title vcp-title">🗝️ 凭证保险箱</span>
+        <span class="hf-panel-sub vcp-sub">密码条目 · 弱密审计 · 重复口令</span>
       </div>
     </header>
 
@@ -41,7 +41,7 @@
           <option v-for="c in CATEGORIES" :key="c.id" :value="c.id">{{ c.icon }} {{ c.name }}</option>
         </select>
         <input v-model="form.notes" class="vcp-input vcp-input--wide" data-test="vcp-notes" placeholder="备注（可选）" />
-        <button class="vcp-btn" data-test="vcp-create" type="submit">{{ editingId ? '保存修改' : '存入' }}</button>
+        <button class="hf-btn" data-test="vcp-create" type="submit">{{ editingId ? '保存修改' : '存入' }}</button>
       </form>
       <p v-if="editingId" class="vcp-editing-hint" data-test="vcp-editing-hint">正在编辑「{{ editingTitle }}」，保存后将刷新更新时间。</p>
     </div>
@@ -53,7 +53,7 @@
         <input v-model.trim="query" class="vcp-input vcp-input--grow" data-test="vcp-query" placeholder="搜索标题 / 账号 / 网址" />
         <button
           v-if="webauthn.available && webauthn.platformAvailable"
-          class="vcp-btn vcp-btn--wh"
+          class="hf-btn"
           :data-test="'vcp-' + (webauthn.registered ? 'wh-unlock' : 'wh-register')"
           @click="webauthn.registered ? handleAuthenticate() : handleRegister()"
           :title="whMsg || (webauthn.registered ? '用 Windows Hello 验证身份' : '注册 Windows Hello 生物识别')"
@@ -62,7 +62,7 @@
         </button>
         <button
           v-if="webauthn.registered"
-          class="vcp-btn vcp-btn--danger"
+          class="hf-btn hf-btn--danger"
           data-test="vcp-wh-clear"
           title="注销 Windows Hello"
           @click="handleClearWebAuthn()"

@@ -2,7 +2,7 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance tg">
     <RoomLayout :headless="shellProps.embedded" title="蜕变回廊" kicker="记录身体与心灵的每一次蜕变" size="hero" data-enter>
       <template #meta>
-        <button class="tg-btn-new" @click="openCreate">+ 记录蜕变</button>
+        <button class="hf-btn" @click="openCreate">+ 记录蜕变</button>
         <p class="tg-summary" v-if="stats.totalRecords > 0">🦋 {{ stats.totalRecords }} 次蜕变 · ⏱ {{ stats.totalDurationText }} · 最近 {{ stats.lastChangeText }}</p>
       </template>
 
@@ -163,8 +163,8 @@
                   :style="form.type === t.type ? { borderColor: t.color, background: t.color + '18' } : {}"
                   @click="form.type = t.type"
                 >
-                  <span class="type-btn-icon">{{ t.icon }}</span>
-                  <span class="type-btn-label">{{ t.label }}</span>
+                  <span class="hf-btn">{{ t.icon }}</span>
+                  <span class="hf-btn">{{ t.label }}</span>
                 </button>
               </div>
             </div>
@@ -194,9 +194,9 @@
             </div>
 
             <div class="tg-modal-actions">
-              <button class="tg-btn-cancel" @click="showModal = false">取消</button>
+              <button class="hf-btn" @click="showModal = false">取消</button>
               <button
-                class="tg-btn-save"
+                class="hf-btn"
                 @click="saveRecord"
                 :disabled="!form.description.trim()"
               >

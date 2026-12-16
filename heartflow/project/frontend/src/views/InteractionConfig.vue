@@ -13,7 +13,7 @@
       <span class="orn-line"></span>
     </div>
     <div data-enter class="header-kicker">定义空间中每一处交互的韵律</div>
-    <h1 class="ic-title">交互配置</h1>
+    <h1 class="hf-panel-title ic-title">交互配置</h1>
 
     <!-- 概览 -->
     <div class="overview-cards" :class="{ 'overview-cards--empty': !hasAnyStats }">
@@ -37,12 +37,12 @@
     </div>
 
     <!-- 顶栏操作 -->
-    <header data-enter class="ic-header">
+    <header data-enter class="hf-panel-head ic-header">
       <div class="header-actions">
-        <button class="ic-btn-primary" @click="openCreateConfig">+ 新建配置</button>
+        <button class="hf-btn hf-btn--primary" @click="openCreateConfig">+ 新建配置</button>
         <div class="header-right">
-          <button class="ic-btn-ghost" @click="triggerImport">📥 导入</button>
-          <button class="ic-btn-ghost" @click="exportAll">📤 导出全部</button>
+          <button class="hf-btn hf-btn--ghost" @click="triggerImport">📥 导入</button>
+          <button class="hf-btn hf-btn--ghost" @click="exportAll">📤 导出全部</button>
         </div>
       </div>
     </header>
@@ -65,7 +65,7 @@
         :class="['config-card', { active: config.active }]"
       >
         <!-- 配置头部 -->
-        <div class="config-header" role="button" tabindex="0" :aria-expanded="expandedConfigs.has(config.id)" :aria-label="'展开或收起配置 ' + config.name" @click="toggleExpand(config.id)" @keydown.enter.prevent="toggleExpand(config.id)" @keydown.space.prevent="toggleExpand(config.id)">
+        <div class="hf-panel-head config-header" role="button" tabindex="0" :aria-expanded="expandedConfigs.has(config.id)" :aria-label="'展开或收起配置 ' + config.name" @click="toggleExpand(config.id)" @keydown.enter.prevent="toggleExpand(config.id)" @keydown.space.prevent="toggleExpand(config.id)">
           <div class="config-info">
             <h3 class="config-name">{{ config.name }}</h3>
             <p class="config-desc" v-if="config.description">{{ config.description }}</p>
@@ -78,13 +78,13 @@
           </div>
           <div class="config-actions">
             <button
-              class="config-btn"
+              class="hf-btn"
               :title="config.active ? '停用' : '激活'"
               @click.stop="toggleActive(config.id)"
             >{{ config.active ? '⏸' : '▶' }}</button>
-            <button class="config-btn" title="编辑" @click.stop="openEditConfig(config)">✏</button>
-            <button class="config-btn" title="导出" @click.stop="exportOne(config)">📤</button>
-            <button class="config-btn config-btn-del" title="删除" @click.stop="confirmDelete(config)">🗑</button>
+            <button class="hf-btn" title="编辑" @click.stop="openEditConfig(config)">✏</button>
+            <button class="hf-btn" title="导出" @click.stop="exportOne(config)">📤</button>
+            <button class="hf-btn" title="删除" @click.stop="confirmDelete(config)">🗑</button>
             <span class="expand-icon">{{ expandedConfigs.has(config.id) ? '▾' : '▸' }}</span>
           </div>
         </div>
@@ -116,8 +116,8 @@
               </label>
             </div>
             <div class="modal-actions">
-              <button class="ic-btn-cancel" @click="closeEditor">取消</button>
-              <button class="ic-btn-primary" @click="saveConfig" :disabled="!editForm.name.trim()">保存</button>
+              <button class="hf-btn" @click="closeEditor">取消</button>
+              <button class="hf-btn hf-btn--primary" @click="saveConfig" :disabled="!editForm.name.trim()">保存</button>
             </div>
           </div>
         </div>
@@ -166,8 +166,8 @@
               </label>
             </div>
             <div class="modal-actions">
-              <button class="ic-btn-cancel" @click="closeRuleEditor">取消</button>
-              <button class="ic-btn-primary" @click="saveRule" :disabled="!ruleForm.name.trim() || !ruleForm.target.trim()">保存</button>
+              <button class="hf-btn" @click="closeRuleEditor">取消</button>
+              <button class="hf-btn hf-btn--primary" @click="saveRule" :disabled="!ruleForm.name.trim() || !ruleForm.target.trim()">保存</button>
             </div>
           </div>
         </div>
@@ -181,8 +181,8 @@
           <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-label="确认删除">
             <p class="confirm-text">删除配置「{{ deleteTarget.name }}」？此操作不可撤销。</p>
             <div class="modal-actions">
-              <button class="ic-btn-cancel" @click="deleteTarget = null">取消</button>
-              <button class="ic-btn-danger" @click="doDelete">删除</button>
+              <button class="hf-btn" @click="deleteTarget = null">取消</button>
+              <button class="hf-btn hf-btn--danger" @click="doDelete">删除</button>
             </div>
           </div>
         </div>

@@ -1,8 +1,8 @@
 <template>
   <section class="va-panel" aria-label="保险库安全审计">
-    <header class="va-head">
-      <span class="va-title">🛡️ 安全审计</span>
-      <span class="va-sub">资产集中度 · 完整度 · 陈旧记录 · 温和洞察</span>
+    <header class="hf-panel-head va-head">
+      <span class="hf-panel-title va-title">🛡️ 安全审计</span>
+      <span class="hf-panel-sub va-sub">资产集中度 · 完整度 · 陈旧记录 · 温和洞察</span>
     </header>
 
     <!-- 概览卡 -->

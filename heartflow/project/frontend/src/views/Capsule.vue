@@ -14,7 +14,7 @@
 
     <!-- 新建胶囊 -->
     <section data-enter class="capsule-create">
-      <button class="cap-btn-new" @click="showForm = !showForm">
+      <button class="hf-btn" @click="showForm = !showForm">
         {{ showForm ? '收起' : '+ 封存新胶囊' }}
       </button>
 
@@ -92,8 +92,8 @@
           </div>
         </div>
         <div class="cap-form-actions">
-          <button class="cap-btn-cancel" @click="resetForm">清空</button>
-          <button class="cap-btn-save" :disabled="!canCreate" @click="create">封存</button>
+          <button class="hf-btn" @click="resetForm">清空</button>
+          <button class="hf-btn" :disabled="!canCreate" @click="create">封存</button>
         </div>
       </div>
     </section>
@@ -105,7 +105,7 @@
       <div v-for="c in sealed" :key="c.id" class="cap-card sealed">
         <div class="cap-card-head">
           <span class="cap-card-title">{{ c.title }}</span>
-          <button class="cap-btn-remove" @click="remove(c.id)" title="删除">×</button>
+          <button class="hf-btn" @click="remove(c.id)" title="删除">×</button>
         </div>
         <p v-if="c.note" class="cap-card-note">{{ c.note }}</p>
         <div class="cap-card-meta">
@@ -115,7 +115,7 @@
           <span class="cap-open-date">开启日 {{ c.openDate }}</span>
         </div>
         <button
-          class="cap-btn-open"
+          class="hf-btn"
           :disabled="!capsule.isOpenable(c)"
           @click="open(c.id)"
         >{{ capsule.isOpenable(c) ? '开启胶囊' : '未到开启日' }}</button>
@@ -130,8 +130,8 @@
         <div class="cap-card-head">
           <span class="cap-card-title">{{ c.title }}</span>
           <div class="cap-card-head-actions">
-            <button class="cap-btn-reseal" @click="reseal(c.id)" title="重新封存">封存</button>
-            <button class="cap-btn-remove" @click="remove(c.id)" title="删除">×</button>
+            <button class="hf-btn" @click="reseal(c.id)" title="重新封存">封存</button>
+            <button class="hf-btn" @click="remove(c.id)" title="删除">×</button>
           </div>
         </div>
         <p v-if="c.note" class="cap-card-note">{{ c.note }}</p>

@@ -1,11 +1,11 @@
 <template>
   <section class="wbp" data-test="worklog-bridge-panel" aria-label="更漏·桥接总览">
-    <header class="wbp-head">
+    <header class="hf-panel-head wbp-head">
       <div class="wbp-head-text">
-        <h3 class="wbp-title">🧭 更漏·桥接总览</h3>
-        <p class="wbp-sub">工作日志 · 统计 · 节律 — 一处放眼时间织机的运转</p>
+        <h3 class="hf-panel-title wbp-title">🧭 更漏·桥接总览</h3>
+        <p class="hf-panel-sub wbp-sub">工作日志 · 统计 · 节律 — 一处放眼时间织机的运转</p>
       </div>
-      <div class="wbp-badge" data-test="wbp-badge">
+      <div class="hf-panel-status wbp-badge" data-test="wbp-badge">
         <span class="wbp-badge-dot" :class="statusKey" data-test="wbp-status"></span>
         <span class="wbp-badge-label">{{ statusLabel }}</span>
       </div>

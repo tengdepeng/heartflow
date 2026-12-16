@@ -208,9 +208,9 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
 
 <template>
   <section class="tpp" aria-label="数据变换流水线">
-    <header class="tpp-head">
-      <h3 class="tpp-title">数据变换流水线</h3>
-      <p class="tpp-sub">对原始心流数据逐级变换：过滤 · 排序 · 截取 · 投影，为视觉转译备好精炼数据集</p>
+    <header class="hf-panel-head tpp-head">
+      <h3 class="hf-panel-title tpp-title">数据变换流水线</h3>
+      <p class="hf-panel-sub tpp-sub">对原始心流数据逐级变换：过滤 · 排序 · 截取 · 投影，为视觉转译备好精炼数据集</p>
     </header>
 
     <!-- 统计条 -->
@@ -299,8 +299,8 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
       </template>
 
       <div class="tpp-form-actions">
-        <button class="tpp-btn tpp-btn--primary" type="submit">添加</button>
-        <button class="tpp-btn" type="button" @click="closeQuick">取消</button>
+        <button class="hf-btn hf-btn--primary" type="submit">添加</button>
+        <button class="hf-btn" type="button" @click="closeQuick">取消</button>
       </div>
     </form>
 
@@ -320,8 +320,8 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
 
     <!-- 执行区 -->
     <div class="tpp-run">
-      <button class="tpp-btn tpp-btn--primary" type="button" @click="run">执行变换</button>
-      <button class="tpp-btn" type="button" @click="clearPipeline">清空管线</button>
+      <button class="hf-btn hf-btn--primary" type="button" @click="run">执行变换</button>
+      <button class="hf-btn" type="button" @click="clearPipeline">清空管线</button>
       <span v-if="executed" class="tpp-run-hint">输入 {{ inputCount }} 行 → 输出 {{ resultRows.length }} 行</span>
     </div>
 

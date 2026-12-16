@@ -1,8 +1,8 @@
 <template>
   <section class="wa-panel" aria-label="布局与快照">
-    <div class="wa-panel-head">
-      <span class="wa-panel-title">📐 布局与快照</span>
-      <span class="wa-panel-sub">布局模板 · 深度主题 · 快照对比</span>
+    <div class="hf-panel-head wa-panel-head">
+      <span class="hf-panel-title wa-panel-title">📐 布局与快照</span>
+      <span class="hf-panel-sub wa-panel-sub">布局模板 · 深度主题 · 快照对比</span>
     </div>
 
     <!-- 布局模板 -->
@@ -27,7 +27,7 @@
         <select v-model="paletteKey" class="wa-select">
           <option v-for="key in Object.keys(PRESET_PALETTES)" :key="key" :value="key">{{ paletteLabel(key) }}</option>
         </select>
-        <button class="wa-btn wa-btn-primary" @click="addTheme" :disabled="!themeName.trim()">创建</button>
+        <button class="hf-btn hf-btn--primary" @click="addTheme" :disabled="!themeName.trim()">创建</button>
       </div>
       <ul v-if="themes.length" class="wa-list">
         <li v-for="t in themes" :key="t.id" class="wa-item" :class="{ active: t.active }">
@@ -52,7 +52,7 @@
           <option value="">快照 B</option>
           <option v-for="s in snapshots" :key="s.id" :value="s.id">{{ s.name }}</option>
         </select>
-        <button class="wa-btn wa-btn-primary" @click="compare" :disabled="!snapA || !snapB || snapA === snapB">对比</button>
+        <button class="hf-btn hf-btn--primary" @click="compare" :disabled="!snapA || !snapB || snapA === snapB">对比</button>
       </div>
       <div v-if="lastDiff" class="wa-diffs">
         <span class="wa-diff-count">{{ lastDiff.differences.length }} 处差异</span>
@@ -65,7 +65,7 @@
       <span class="wa-block-label">快照管理 · {{ snapshots.length }}</span>
       <div class="wa-row">
         <input v-model="snapName" class="wa-input" placeholder="快照名称" />
-        <button class="wa-btn wa-btn-primary" @click="addSnapshot" :disabled="!snapName.trim()">存档</button>
+        <button class="hf-btn hf-btn--primary" @click="addSnapshot" :disabled="!snapName.trim()">存档</button>
       </div>
       <ul v-if="snapshots.length" class="wa-list">
         <li v-for="s in snapshots" :key="s.id" class="wa-item">

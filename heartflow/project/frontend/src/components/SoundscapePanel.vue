@@ -1,8 +1,8 @@
 <template>
   <section class="scp" aria-label="环境音景">
-    <div class="scp-head">
-      <span class="scp-title">🔊 环境音景</span>
-      <span class="scp-sub">音景 · 环境 · 氛围</span>
+    <div class="hf-panel-head scp-head">
+      <span class="hf-panel-title scp-title">🔊 环境音景</span>
+      <span class="hf-panel-sub scp-sub">音景 · 环境 · 氛围</span>
     </div>
 
     <!-- 音景选择 -->
@@ -71,10 +71,10 @@
         <div class="scp-volume-fill" :style="{ width: `${Math.round(masterVolume * 100)}%` }"></div>
       </div>
       <div class="scp-volume-btns">
-        <button class="scp-btn" @click="setVolume(masterVolume - 0.1)" aria-label="减小音量">−</button>
-        <button class="scp-btn" @click="setVolume(0)">静音</button>
-        <button class="scp-btn" @click="setVolume(1)">最大</button>
-        <button class="scp-btn" @click="setVolume(masterVolume + 0.1)" aria-label="增大音量">+</button>
+        <button class="hf-btn" @click="setVolume(masterVolume - 0.1)" aria-label="减小音量">−</button>
+        <button class="hf-btn" @click="setVolume(0)">静音</button>
+        <button class="hf-btn" @click="setVolume(1)">最大</button>
+        <button class="hf-btn" @click="setVolume(masterVolume + 0.1)" aria-label="增大音量">+</button>
       </div>
     </div>
   </section>

@@ -69,10 +69,10 @@ function onCanvasUp() {
 
 <template>
   <section class="whz-panel">
-    <header class="whz-head">
+    <header class="hf-panel-head whz-head">
       <span class="whz-kicker">触角 · 组件交互</span>
-      <h3 class="whz-title">组件自定义点击热区</h3>
-      <p class="whz-sub">在组件上划定可点击区域（拖拽移动 / 方向键微调 / 缩放）</p>
+      <h3 class="hf-panel-title whz-title">组件自定义点击热区</h3>
+      <p class="hf-panel-sub whz-sub">在组件上划定可点击区域（拖拽移动 / 方向键微调 / 缩放）</p>
     </header>
 
     <div

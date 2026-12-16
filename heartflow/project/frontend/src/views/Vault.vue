@@ -8,7 +8,7 @@
           <span class="orn-diamond">✦</span>
           <span class="orn-line"></span>
         </div>
-        <h1 class="vt-title">{{ phase === 'locked' ? '保险库已锁定' : '创建保险库口令' }}</h1>
+        <h1 class="hf-panel-title vt-title">{{ phase === 'locked' ? '保险库已锁定' : '创建保险库口令' }}</h1>
         <p class="vt-lock-kicker">{{ phase === 'locked' ? '输入口令以解密你的资产与档案' : '设置口令后，资产与档案将以 AES-GCM 本地加密存储' }}</p>
 
         <template v-if="phase === 'setup'">
@@ -16,13 +16,13 @@
           <input v-model="passConfirm" type="password" placeholder="确认口令" class="vt-input vt-lock-input" />
           <p v-if="hasLegacy" class="vt-lock-hint">检测到已有明文数据，设置口令后将自动加密迁移。</p>
           <p v-if="setupError" class="vt-lock-error">{{ setupError }}</p>
-          <button class="vt-btn vt-lock-btn" type="button" :disabled="busy" @click="setupVault">启用加密保险库</button>
+          <button class="hf-btn vt-lock-btn" type="button" :disabled="busy" @click="setupVault">启用加密保险库</button>
         </template>
 
         <template v-else>
           <input v-model="unlockInput" type="password" placeholder="保险库口令" class="vt-input vt-lock-input" @keyup.enter="unlockVault" />
           <p v-if="unlockError" class="vt-lock-error">{{ unlockError }}</p>
-          <button class="vt-btn vt-lock-btn" type="button" :disabled="busy" @click="unlockVault">解锁</button>
+          <button class="hf-btn vt-lock-btn" type="button" :disabled="busy" @click="unlockVault">解锁</button>
         </template>
       </div>
     </div>
@@ -36,11 +36,11 @@
       data-enter
     >
       <template #actions>
-        <button type="button" class="vt-btn" data-test="link-guard" @click="navigateToRoom('guard')">→ 守护室</button>
+        <button type="button" class="hf-btn" data-test="link-guard" @click="navigateToRoom('guard')">→ 守护室</button>
       </template>
       <template #meta>
         <p class="vt-positioning" data-test="positioning">保险库 = 加密私密存储；守护室 = 安全 / 隐私总控中心。</p>
-        <div class="vt-lock-row"><button class="vt-btn vt-lock-btn--ghost" type="button" @click="lockVault">🔒 锁定保险库</button></div>
+        <div class="vt-lock-row"><button class="hf-btn vt-lock-btn--ghost" type="button" @click="lockVault">🔒 锁定保险库</button></div>
         <div class="vt-overview">
           <div class="vt-ov-card">
             <span class="vt-ov-value">{{ totalValue }}</span>
@@ -92,7 +92,7 @@
           <option value="digital">💻 数字</option><option value="physical">📦 实物</option>
           <option value="intangible">✨ 无形</option><option value="other">📋 其他</option>
         </select>
-        <button @click="addAsset" class="vt-btn" :disabled="!form.name">+</button>
+        <button @click="addAsset" class="hf-btn" :disabled="!form.name">+</button>
       </div>
       <input v-model="form.note" placeholder="备注（可选）" class="vt-input" style="margin-top:var(--hf-s-sm);width:100%" />
     </section>
@@ -128,7 +128,7 @@
         </div>
         <div class="vt-add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="archiveForm.name" placeholder="档案名称" class="vt-input" />
-          <button @click="addArchive" class="vt-btn" :disabled="!archiveForm.name">+</button>
+          <button @click="addArchive" class="hf-btn" :disabled="!archiveForm.name">+</button>
         </div>
         <input v-model="archiveForm.detail" placeholder="备注（存放位置、密码提示等）" class="vt-input" style="margin-top:var(--hf-s-xs);width:100%" />
       </div>

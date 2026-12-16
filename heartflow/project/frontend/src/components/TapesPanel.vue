@@ -1,8 +1,8 @@
 <template>
   <section class="tp-panel" aria-label="通话磁带">
-    <div class="tp-panel-head">
-      <span class="tp-panel-title">📼 通话磁带</span>
-      <span class="tp-panel-sub">老式磁带盒 · 本地陈列</span>
+    <div class="hf-panel-head tp-panel-head">
+      <span class="hf-panel-title tp-panel-title">📼 通话磁带</span>
+      <span class="hf-panel-sub tp-panel-sub">老式磁带盒 · 本地陈列</span>
     </div>
 
     <!-- 概览 -->
@@ -36,12 +36,12 @@
     <div class="tp-block">
       <span class="tp-block-label">导入磁带</span>
       <div class="tp-import-row">
-        <input v-model="title" class="tp-input tp-title" placeholder="磁带标题" />
+        <input v-model="title" class="hf-panel-title tp-input tp-title" placeholder="磁带标题" />
         <input v-model="participants" class="tp-input tp-participants" placeholder="参与人（逗号分隔）" />
         <input v-model.number="duration" type="number" min="0" class="tp-input tp-duration" placeholder="时长(秒)" />
       </div>
       <textarea v-model="transcript" class="tp-input tp-textarea" placeholder="转录文本（可选）" />
-      <button class="tp-btn tp-btn-primary" :disabled="!title.trim()" @click="importTape">导入</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!title.trim()" @click="importTape">导入</button>
     </div>
 
     <!-- 列表 -->
@@ -54,7 +54,7 @@
         <div class="tp-tape-head">
           <span class="tp-tape-title">{{ t.title }}</span>
           <span class="tp-tape-duration">{{ formatTapeDuration(t.durationSeconds) }}</span>
-          <button class="tp-btn tp-btn-danger" @click="remove(t.id)">删除</button>
+          <button class="hf-btn hf-btn--danger" @click="remove(t.id)">删除</button>
         </div>
         <div class="tp-tape-meta">
           <span>{{ t.participants.join('、') || '—' }}</span>

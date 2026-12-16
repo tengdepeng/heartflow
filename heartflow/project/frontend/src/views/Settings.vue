@@ -275,12 +275,12 @@
       <p class="field-desc seg-desc">默认 0% 与现状完全一致。调高会逐渐减弱壁纸上方的暗色遮罩与压暗，到 100% 时自定义壁纸原样透出，如同看相册；对「回到默认」的暖宣纸背景不生效。</p>
 
       <div class="bg-presets">
-        <h3 class="preset-title">预设场景</h3>
+        <h3 class="hf-panel-title preset-title">预设场景</h3>
         <div class="preset-grid">
           <button
             v-for="s in presetScenes"
             :key="s.value"
-            class="preset-btn"
+            class="hf-btn"
             :class="{ 'preset-btn--active': currentBackground.type === 'preset' && currentBackground.presetScene === s.value }"
             type="button"
             :disabled="backgroundBusy"
@@ -293,7 +293,7 @@
       </div>
 
       <div v-if="currentBackground.type === 'gradient'" class="bg-gradient-edit">
-        <h3 class="preset-title">渐变编辑</h3>
+        <h3 class="hf-panel-title preset-title">渐变编辑</h3>
         <GradientEditor :model-value="currentGradient" @update:model-value="onGradientEdit" />
       </div>
 
@@ -360,7 +360,7 @@
               <button
                 v-for="s in presetScenes"
                 :key="s.value"
-                class="preset-btn"
+                class="hf-btn"
                 :class="{ 'preset-btn--active': roomCurrentBg && roomCurrentBg.type === 'preset' && roomCurrentBg.presetScene === s.value }"
                 type="button"
                 :disabled="roomBgBusy"
@@ -433,7 +433,7 @@
               v-for="t in TAXONOMY_ORDER"
               :key="t"
               type="button"
-              class="seg-btn hf-press"
+              class="hf-btn hf-press"
               :class="{ active: selectedTaxonomy === t }"
               @click="setTaxonomy(t)"
             >{{ TAXONOMY_LABELS[t] }}</button>

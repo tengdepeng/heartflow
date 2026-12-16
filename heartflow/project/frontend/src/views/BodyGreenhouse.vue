@@ -24,7 +24,7 @@
     >
       <!-- 藏象阁（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="bh-btn bh-btn-primary" @click="enterFourDiagnosis">藏象阁·四诊</button>
+        <button type="button" class="hf-btn hf-btn--primary" @click="enterFourDiagnosis">藏象阁·四诊</button>
       </template>
       <template #meta>
     <!-- 统计概览行 -->
@@ -108,14 +108,14 @@
         <span class="bel-icon">🌿</span>
         <div class="bel-body">
           <p class="bel-line">身体和情绪常常一起起伏。今天身体有些疲惫，如果愿意，去花房放下一朵，不用解释。</p>
-          <button class="bel-btn" @click="goEmotionGarden">去情绪花房</button>
+          <button class="hf-btn" @click="goEmotionGarden">去情绪花房</button>
         </div>
       </section>
     </transition>
 
     <!-- 快速记录 -->
     <section data-enter class="quick-log">
-      <div class="log-row"><span>😴 睡眠</span><input v-model.number="sleepForm.hours" type="number" min="0" max="24" step="0.5" placeholder="小时" class="bh-input"/><button class="bh-btn" @click="logSleep">记录</button><button class="bh-btn bh-btn-ghost" @click="sleepStageOpen = !sleepStageOpen">{{ sleepStageOpen ? '收起分期' : '分期' }}</button></div>
+      <div class="log-row"><span>😴 睡眠</span><input v-model.number="sleepForm.hours" type="number" min="0" max="24" step="0.5" placeholder="小时" class="bh-input"/><button class="hf-btn" @click="logSleep">记录</button><button class="hf-btn hf-btn--ghost" @click="sleepStageOpen = !sleepStageOpen">{{ sleepStageOpen ? '收起分期' : '分期' }}</button></div>
       <div v-if="sleepStageOpen" class="sleep-stage-form">
         <div class="ssf-row">
           <label class="ssf-field">浅睡<input v-model.number="sleepStageForm.light" type="number" min="0" step="5" class="bh-input" aria-label="浅睡分钟"/></label>
@@ -132,13 +132,13 @@
           <span v-if="stageMinutes > 0">当前分期合计 {{ (stageMinutes / 60).toFixed(1) }}h。</span>
         </p>
       </div>
-      <div class="log-row"><span>🏃 运动</span><input v-model.number="exerciseForm.minutes" type="number" min="0" step="5" placeholder="分钟" class="bh-input"/><input v-model="exerciseForm.type" placeholder="类型…" class="bh-input"/><button class="bh-btn" @click="logExercise">记录</button></div>
-      <div class="log-row"><span>🍽 饮食</span><input v-model="mealForm.note" placeholder="吃了什么…" class="bh-input" style="flex:2"/><button class="bh-btn" @click="logMeal">记录</button></div>
+      <div class="log-row"><span>🏃 运动</span><input v-model.number="exerciseForm.minutes" type="number" min="0" step="5" placeholder="分钟" class="bh-input"/><input v-model="exerciseForm.type" placeholder="类型…" class="bh-input"/><button class="hf-btn" @click="logExercise">记录</button></div>
+      <div class="log-row"><span>🍽 饮食</span><input v-model="mealForm.note" placeholder="吃了什么…" class="bh-input" style="flex:2"/><button class="hf-btn" @click="logMeal">记录</button></div>
       <div class="log-row water-row">
         <span>💧 饮水</span>
         <input v-model.number="waterForm.ml" type="number" min="0" step="50" placeholder="ml" class="bh-input"/>
-        <button class="bh-btn" @click="logWater">记录</button>
-        <button v-for="q in WATER_QUICK" :key="q" class="bh-btn" @click="quickWater(q)">+{{ q }}</button>
+        <button class="hf-btn" @click="logWater">记录</button>
+        <button v-for="q in WATER_QUICK" :key="q" class="hf-btn" @click="quickWater(q)">+{{ q }}</button>
       </div>
     </section>
 
@@ -165,7 +165,7 @@
         <span>持续</span>
         <input v-model.number="cycleForm.duration" type="number" min="1" max="10" class="bh-input" style="width:50px" />
         <span>天</span>
-        <button class="bh-btn" @click="logCycle">记录</button>
+        <button class="hf-btn" @click="logCycle">记录</button>
       </div>
     </div>
 

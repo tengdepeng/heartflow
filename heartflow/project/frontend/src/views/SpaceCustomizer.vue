@@ -131,7 +131,7 @@
       <h3 class="sc-section-title">🖼️ 每日壁纸轮换</h3>
       <p class="sc-section-desc">选择本地图片目录，每隔 N 分钟自动轮换桌面背景</p>
       <div style="display:flex; flex-wrap:wrap; gap:var(--hf-s-sm); align-items:center;">
-        <button class="sc-btn" @click="wrPickDir" :disabled="wrScanning">
+        <button class="hf-btn" @click="wrPickDir" :disabled="wrScanning">
           {{ wrScanning ? '扫描中…' : (wrConfig.dirPath ? '📁 更换目录' : '📁 选择图片目录') }}
         </button>
         <span v-if="wrImages.length" style="font-size:var(--hf-f-xs); color:var(--text-low);">{{ wrImages.length }} 张 · 当前 #{{ wrConfig.currentIndex + 1 }}</span>
@@ -147,7 +147,7 @@
           <input type="number" v-model.number="wrConfig.intervalMinutes" min="1" style="width:56px; padding:var(--hf-s-xxs) var(--hf-s-xs); border-radius:var(--hf-r-xs); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:var(--text-bright); font-size:var(--hf-f-xs); text-align:center;" />
           分钟
         </label>
-        <button class="sc-btn" @click="wrNext" :disabled="!wrImages.length" style="font-size:var(--hf-f-xs); padding:var(--hf-s-xxs) var(--hf-s-sm);">下一张 →</button>
+        <button class="hf-btn" @click="wrNext" :disabled="!wrImages.length" style="font-size:var(--hf-f-xs); padding:var(--hf-s-xxs) var(--hf-s-sm);">下一张 →</button>
       </div>
       <div v-if="wrCurrentUrl" style="margin-top:var(--hf-s-sm); padding:var(--hf-s-xs); border-radius:var(--hf-r-xs); background:rgba(255,255,255,0.03);">
         <img :src="wrCurrentUrl" style="max-width:100%; max-height:120px; object-fit:cover; border-radius:var(--hf-r-xs);" alt="壁纸预览" />
@@ -161,7 +161,7 @@
       <div class="sc-section-header">
         <h3 class="sc-section-title">编辑维度 &#8250; {{ editingConfig.name }}</h3>
         <div class="sc-dim-actions">
-          <button class="sc-btn" @click="saveDimensionChanges">保存修改</button>
+          <button class="hf-btn" @click="saveDimensionChanges">保存修改</button>
           <button class="sc-config-btn" @click="stopEditing">取消</button>
         </div>
       </div>
@@ -400,7 +400,7 @@
     <section class="sc-section">
       <div class="sc-section-header">
         <h3 class="sc-section-title">我的配置 ({{ spaceConfigs.length }})</h3>
-        <button class="sc-btn" @click="createNewConfig">+ 新建配置</button>
+        <button class="hf-btn" @click="createNewConfig">+ 新建配置</button>
       </div>
       <div v-if="spaceConfigs.length === 0" class="sc-empty">
         <p>还没有保存的配置，可以从预置模板创建或新建空白配置</p>

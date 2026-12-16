@@ -1,9 +1,9 @@
 <template>
   <section class="wol" aria-label="生命之轮">
-    <div class="wol-head">
+    <div class="hf-panel-head wol-head">
       <div class="wol-titles">
-        <span class="wol-title">◍ 生命之轮</span>
-        <span class="wol-sub">你自己标的刻度 · 画成一个轮</span>
+        <span class="hf-panel-title wol-title">◍ 生命之轮</span>
+        <span class="hf-panel-sub wol-sub">你自己标的刻度 · 画成一个轮</span>
       </div>
       <button type="button" class="wol-ghost" @click="onSnapshot">记一次</button>
     </div>

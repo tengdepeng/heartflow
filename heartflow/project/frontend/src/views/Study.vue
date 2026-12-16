@@ -49,8 +49,8 @@
             >{{ item.hasChildren ? (isTagExpanded(item.node.path) ? '▾ ' : '▸ ') : '' }}{{ item.node.name }}</button>
           </template>
         </div>
-        <button class="st-btn-new" @click="openCreate">+ 新笔记</button>
-        <button class="st-btn-random" @click="randomRecall">🎲 随机回顾</button>
+        <button class="hf-btn" @click="openCreate">+ 新笔记</button>
+        <button class="hf-btn" @click="randomRecall">🎲 随机回顾</button>
         <RouterLink class="filter-chip" to="/entry-views" title="同一批条目，四种看法 + 属性查询">📊 多视图</RouterLink>
         <button
           :class="['filter-chip', 'archive-toggle', { active: showArchived }]"
@@ -89,8 +89,8 @@
 
     <!-- H18: 域选择批量导入 — 从备份文件导入指定数据域（借鉴 H11 restoreFromBackup + data-port domains 参数） -->
     <section class="panel h18-import-panel">
-      <header class="panel-head">
-        <span class="panel-title">📥 从备份导入</span>
+      <header class="hf-panel-head panel-head">
+        <span class="hf-panel-title panel-title">📥 从备份导入</span>
         <button class="btn-ghost" @click="importOpen = !importOpen">{{ importOpen ? '收起' : '展开' }}</button>
       </header>
       <div v-if="importOpen" class="panel-body">
@@ -174,8 +174,8 @@
 
     <!-- 每日随机回顾：flomo 式 3 条历史笔记偶遇 -->
     <section v-if="dailySerendipity.length > 0" class="serendipity-section">
-      <div class="serendipity-head">
-        <span class="serendipity-title">今日偶遇</span>
+      <div class="hf-panel-head serendipity-head">
+        <span class="hf-panel-title serendipity-title">今日偶遇</span>
         <span class="serendipity-hint">每天随机遇到 3 条过去的思绪</span>
         <button class="serendipity-refresh hf-touch-target" @click="refreshSerendipity" title="换一批">↻</button>
       </div>
@@ -238,7 +238,7 @@
           <div class="book-spine" />
           <!-- 封面信息 -->
           <div class="book-cover">
-            <h3 class="book-title">
+            <h3 class="hf-panel-title book-title">
               {{ note.title || '未命名' }}
               <span v-if="note.isAtomic" class="book-atomic" title="原子笔记：每篇只装一个想法">⚛</span>
             </h3>
@@ -256,7 +256,7 @@
               </span>
             </div>
             <!-- G9 状态徽标 + 切换（仅状态机开启时显示） -->
-            <div v-if="statusMachine" class="book-status">
+            <div v-if="statusMachine" class="hf-panel-status book-status">
               <span class="status-badge">{{ STATUS_LABELS[statusMap[note.id] ?? 'draft'] }}</span>
               <select
                 class="status-select"
@@ -299,8 +299,8 @@
           <div class="confirm-card" role="dialog" aria-modal="true" aria-label="删除确认">
             <p>删除「{{ deleteTarget.title }}」？</p>
             <div class="confirm-actions">
-              <button class="st-btn-cancel" @click="deleteTarget = null">取消</button>
-              <button class="st-btn-danger" @click="doDelete">删除</button>
+              <button class="hf-btn" @click="deleteTarget = null">取消</button>
+              <button class="hf-btn hf-btn--danger" @click="doDelete">删除</button>
             </div>
           </div>
         </div>
@@ -314,7 +314,7 @@
           <div class="recall-card" role="dialog" aria-modal="true" aria-label="随机回顾">
             <button class="recall-close" @click="recallNote = null" aria-label="关闭">×</button>
             <div class="recall-spine" :style="{ '--spine-color': getSpineColor(recallNote.tags) }" />
-            <h3 class="recall-title">{{ recallNote.title || '未命名' }}</h3>
+            <h3 class="hf-panel-title recall-title">{{ recallNote.title || '未命名' }}</h3>
             <p class="recall-content" v-if="recallNote.content">{{ recallNote.content }}</p>
             <p v-else class="recall-content recall-content--empty">（这条没有正文）</p>
             <div class="recall-meta">
@@ -337,8 +337,8 @@
               <p v-if="recallBacklinks.length === 0 && recallOutgoing.length === 0" class="recall-links-empty">这篇笔记还没有双向链接。</p>
             </div>
             <div class="recall-actions">
-              <button class="recall-btn" @click="randomRecall">🎲 再抽一条</button>
-              <button class="recall-btn recall-btn--open" @click="openRecallTarget">打开编辑</button>
+              <button class="hf-btn" @click="randomRecall">🎲 再抽一条</button>
+              <button class="hf-btn" @click="openRecallTarget">打开编辑</button>
             </div>
           </div>
         </div>

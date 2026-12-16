@@ -1,8 +1,8 @@
 <template>
   <section class="tlr" data-enter aria-label="数据雷达">
-    <header class="tlr-head">
-      <span class="tlr-title">📡 数据雷达</span>
-      <span class="tlr-sub">综合雷达 · 日时热力 · 情绪热力 · 标签雷达 · 专注雷达</span>
+    <header class="hf-panel-head tlr-head">
+      <span class="hf-panel-title tlr-title">📡 数据雷达</span>
+      <span class="hf-panel-sub tlr-sub">综合雷达 · 日时热力 · 情绪热力 · 标签雷达 · 专注雷达</span>
     </header>
 
     <!-- 空态 -->

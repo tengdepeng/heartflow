@@ -64,7 +64,7 @@
       data-enter
     >
       <template #actions>
-        <button type="button" class="lp-btn lp-room-link" @click="navigateToRoom('growth-garden')">成长庭院</button>
+        <button type="button" class="hf-btn lp-room-link" @click="navigateToRoom('growth-garden')">成长庭院</button>
       </template>
       <template #meta>
       <!-- 统计概览卡片：手机端收成一行摘要，点击才展开四格（2026-12-16 渐进式披露） -->
@@ -265,8 +265,8 @@
           <!-- 子计划数 -->
           <span class="child-count" v-if="goal.childrenOf(t.id).length">{{ goal.childrenOf(t.id).length }} 计划</span>
           <div class="card-actions">
-            <button class="act-btn" @click="goal.toggleDormant(t.id)">{{t.status==='dormant'?'🌱':'💤'}}</button>
-            <button class="act-btn del" @click="requestDelete(t)">×</button>
+            <button class="hf-btn" @click="goal.toggleDormant(t.id)">{{t.status==='dormant'?'🌱':'💤'}}</button>
+            <button class="hf-btn del" @click="requestDelete(t)">×</button>
           </div>
         </div>
       </div>
@@ -307,7 +307,7 @@
       <h3>💰 财富规划</h3>
       <div class="add-row">
         <input v-model="wealthGoal" type="number" placeholder="储蓄目标" class="lp-input"/>
-        <button class="lp-btn" @click="saveWealthGoal">设定</button>
+        <button class="hf-btn" @click="saveWealthGoal">设定</button>
       </div>
       <div v-if="wealthTarget>0" class="wealth-bar-wrap">
         <div class="wealth-bar"><div class="wealth-fill" :style="{width:wealthPct+'%'}"/></div>

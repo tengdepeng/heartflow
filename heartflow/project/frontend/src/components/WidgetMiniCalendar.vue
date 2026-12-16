@@ -2,9 +2,9 @@
   <div class="wcal" :class="['wcal-' + variant, { 'wcal-compact': compact }]">
     <!-- 月历：整月网格，可切月，今日高亮 + 有纪录日标点 -->
     <template v-if="variant === 'calendar'">
-      <header class="wcal-head">
+      <header class="hf-panel-head wcal-head">
         <button class="wcal-nav" aria-label="上个月" @click.stop="shift(-1)">‹</button>
-        <span class="wcal-title">{{ viewYear }}年{{ viewMonth + 1 }}月</span>
+        <span class="hf-panel-title wcal-title">{{ viewYear }}年{{ viewMonth + 1 }}月</span>
         <button class="wcal-nav" aria-label="下个月" @click.stop="shift(1)">›</button>
       </header>
       <div class="wcal-week">
@@ -30,9 +30,9 @@
 
     <!-- 热力图：滚动 N 周，每格按活跃度着色 -->
     <template v-else>
-      <header class="wcal-head">
-        <span class="wcal-title">近 {{ weeks }} 周活跃</span>
-        <span class="wcal-sub">{{ total }} 次 · 峰值 {{ maxCount }}</span>
+      <header class="hf-panel-head wcal-head">
+        <span class="hf-panel-title wcal-title">近 {{ weeks }} 周活跃</span>
+        <span class="hf-panel-sub wcal-sub">{{ total }} 次 · 峰值 {{ maxCount }}</span>
       </header>
       <div class="wcal-heat">
         <div v-for="w in weeks" :key="w" class="wcal-heat-week">

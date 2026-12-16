@@ -62,8 +62,8 @@ async function fetchLive() {
 
 <template>
   <section class="weather-panel" data-test="weather-panel">
-    <header class="wp-head">
-      <h3 class="wp-title">天气</h3>
+    <header class="hf-panel-head wp-head">
+      <h3 class="hf-panel-title wp-title">天气</h3>
       <label class="wp-toggle">
         <input v-model="panelOn" type="checkbox" data-test="wp-toggle" />
         <span>启用天气</span>
@@ -101,7 +101,7 @@ async function fetchLive() {
         <p class="wp-hint">按当前节气给出常见天气，仅作气候参考，不是实时观测。</p>
         <div class="wp-season-row">
           <span class="wp-season-name">{{ seasonal.label }}</span>
-          <button type="button" class="wp-btn" data-test="wp-adopt" @click="adoptSeasonal">采用</button>
+          <button type="button" class="hf-btn" data-test="wp-adopt" @click="adoptSeasonal">采用</button>
         </div>
       </div>
 
@@ -113,11 +113,11 @@ async function fetchLive() {
         </label>
         <div class="wp-live-row">
           <input v-model="location" type="text" placeholder="纬度,经度（如 39.9,116.4）" data-test="wp-location" />
-          <button type="button" class="wp-btn" data-test="wp-fetch" @click="fetchLive">获取</button>
+          <button type="button" class="hf-btn" data-test="wp-fetch" @click="fetchLive">获取</button>
         </div>
       </div>
 
-      <p v-if="status" class="wp-status" data-test="wp-status">{{ status }}</p>
+      <p v-if="status" class="hf-panel-status wp-status" data-test="wp-status">{{ status }}</p>
     </template>
     <p v-else class="wp-off" data-test="wp-off">天气可手动选、按节气推演；联网实时默认关闭。</p>
   </section>

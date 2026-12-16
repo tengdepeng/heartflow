@@ -62,8 +62,8 @@
 
           <!-- 操作按钮 -->
           <div class="aar-card-actions">
-            <button class="aar-btn-witness" @click="viewWitness(a.id)">📜 见证记录</button>
-            <button class="aar-btn-unretire" @click="handleUnretire(a.id)">🌱 唤醒</button>
+            <button class="hf-btn" @click="viewWitness(a.id)">📜 见证记录</button>
+            <button class="hf-btn" @click="handleUnretire(a.id)">🌱 唤醒</button>
           </div>
         </div>
       </div>

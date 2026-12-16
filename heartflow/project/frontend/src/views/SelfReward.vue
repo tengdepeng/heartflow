@@ -95,8 +95,8 @@
           </div>
 
           <div class="sr-form-actions">
-            <button class="sr-btn sr-btn--ghost" @click="resetForm">清空</button>
-            <button class="sr-btn sr-btn--primary" :disabled="!canSubmit" @click="submit">创建</button>
+            <button class="hf-btn hf-btn--ghost" @click="resetForm">清空</button>
+            <button class="hf-btn hf-btn--primary" :disabled="!canSubmit" @click="submit">创建</button>
           </div>
           <p v-if="form.triggerType !== 'manual'" class="sr-form-hint">{{ triggerHint }}</p>
         </div>

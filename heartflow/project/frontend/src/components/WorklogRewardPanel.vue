@@ -1,9 +1,9 @@
 <template>
   <section class="wrp" aria-label="劳酬联动">
-    <div class="wrp-head">
+    <div class="hf-panel-head wrp-head">
       <div class="wrp-title-wrap">
-        <span class="wrp-title">劳酬联动</span>
-        <span class="wrp-sub">工作日志 · 自动变现，让每一次记录都有回响</span>
+        <span class="hf-panel-title wrp-title">劳酬联动</span>
+        <span class="hf-panel-sub wrp-sub">工作日志 · 自动变现，让每一次记录都有回响</span>
       </div>
       <span class="wrp-tag" :class="{ off: !bridge.config.value.enabled }">
         {{ bridge.config.value.enabled ? '已开启' : '已停用' }}
@@ -29,7 +29,7 @@
       </div>
       <button
         type="button"
-        class="wrp-btn"
+        class="hf-btn"
         :disabled="!bridge.config.value.enabled || estimate.count === 0 || bridging"
         @click="bridgeAll"
       >
@@ -57,7 +57,7 @@
         <b>每个 +{{ bridge.config.value.tagBonusRate }}</b>
       </div>
       <div class="wrp-config-actions">
-        <button type="button" class="wrp-btn wrp-btn--sm wrp-btn--ghost" @click="toggleEnabled">
+        <button type="button" class="hf-btn hf-btn--sm" @click="toggleEnabled">
           {{ bridge.config.value.enabled ? '停用' : '启用' }}
         </button>
       </div>

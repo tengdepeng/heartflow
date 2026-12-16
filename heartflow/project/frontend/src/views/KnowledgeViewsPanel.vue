@@ -11,7 +11,7 @@
           @click="mode = m.value"
         >{{ m.label }}</button>
         <span class="kv-count">{{ filtered.length }} / {{ nodes.length }} 条</span>
-        <button type="button" class="kv-btn" data-test="refresh" @click="refresh">刷新</button>
+        <button type="button" class="hf-btn" data-test="refresh" @click="refresh">刷新</button>
       </section>
 
       <!-- 属性查询：关键词 / 标签 / 分类 / 优先级 / 房间 / 截止时间 -->
@@ -45,7 +45,7 @@
           <span>→</span>
           <input v-model="dueTo" type="date" class="kv-input" data-test="due-to" aria-label="截止上界" />
         </label>
-        <button type="button" class="kv-btn" data-test="clear-query" @click="clearQuery">清空</button>
+        <button type="button" class="hf-btn" data-test="clear-query" @click="clearQuery">清空</button>
       </section>
 
       <EmptyState v-if="nodes.length === 0" title="经略阁还没有知识节点" hint="先去经略阁添加节点——查询视图不会替你编造内容"

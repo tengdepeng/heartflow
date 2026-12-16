@@ -1,8 +1,8 @@
 <template>
   <section class="will-panel" aria-label="遗志谱系">
-    <div class="will-panel-head">
-      <span class="will-panel-title">📜 遗志谱系</span>
-      <span class="will-panel-sub">载体退休 · 传承留痕</span>
+    <div class="hf-panel-head will-panel-head">
+      <span class="hf-panel-title will-panel-title">📜 遗志谱系</span>
+      <span class="hf-panel-sub will-panel-sub">载体退休 · 传承留痕</span>
     </div>
 
     <!-- 谱系概览 -->
@@ -36,10 +36,10 @@
             </span>
             <span v-if="w.insights.length" class="will-item-meta">洞见 {{ w.insights.length }} 条</span>
           </span>
-          <span class="will-badge" :style="{ color: gradeMeta(w.grade).color, borderColor: gradeMeta(w.grade).color + '55' }">{{ gradeMeta(w.grade).label }}</span>
+          <span class="hf-panel-status will-badge" :style="{ color: gradeMeta(w.grade).color, borderColor: gradeMeta(w.grade).color + '55' }">{{ gradeMeta(w.grade).label }}</span>
           <span v-if="w.inheritedByCarrierId" class="will-chip">已继承</span>
-          <button class="will-btn" @click="toggleChain(w.id)">{{ expandedId === w.id ? '收起' : '谱系' }}</button>
-          <button class="will-btn danger" @click="removeWill(w.id)">删除</button>
+          <button class="hf-btn" @click="toggleChain(w.id)">{{ expandedId === w.id ? '收起' : '谱系' }}</button>
+          <button class="hf-btn danger" @click="removeWill(w.id)">删除</button>
         </li>
       </ul>
       <EmptyState
@@ -65,7 +65,7 @@
 
     <!-- 清空 -->
     <div v-if="allWills.length" class="will-row">
-      <button class="will-btn danger" @click="clearAll">清空全部遗志</button>
+      <button class="hf-btn danger" @click="clearAll">清空全部遗志</button>
     </div>
   </section>
 </template>

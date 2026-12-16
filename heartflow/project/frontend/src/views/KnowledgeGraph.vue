@@ -311,8 +311,8 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
       :ornament="true"
     >
       <template #actions>
-        <button type="button" class="kg-btn" data-test="relayout" @click="relayout">重新布局</button>
-        <button type="button" class="kg-btn" data-test="reset" @click="resetLayout">复位</button>
+        <button type="button" class="hf-btn" data-test="relayout" @click="relayout">重新布局</button>
+        <button type="button" class="hf-btn" data-test="reset" @click="resetLayout">复位</button>
       </template>
       <template #meta>
         <p class="kg-meta">节点 {{ display.nodes.length }} · 关系 {{ display.edges.length }}</p>
@@ -442,7 +442,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
           <div class="kg-rel-head">
             <span>关联关系 <em>{{ selectedRelationRows.length }}</em></span>
             <button
-              type="button" class="kg-btn kg-btn--tiny" data-test="kg-link-toggle"
+              type="button" class="hf-btn" data-test="kg-link-toggle"
               :disabled="!linkCandidates.length && !linkMode" @click="toggleLinkMode"
             >{{ linkMode ? '取消' : '＋ 新建关系' }}</button>
           </div>
@@ -457,7 +457,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
             </select>
             <input v-model="linkLabel" type="text" maxlength="24" placeholder="关系备注（可选）" data-test="kg-link-label" />
             <button
-              type="button" class="kg-btn kg-btn--tiny" data-test="kg-link-submit"
+              type="button" class="hf-btn" data-test="kg-link-submit"
               :disabled="!linkTargetId" @click="submitLink"
             >连接</button>
           </div>
@@ -480,9 +480,9 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
         </div>
 
         <div class="kg-detail-actions">
-          <button type="button" class="kg-btn" @click="router.push('/knowledge')">在经略阁编辑</button>
-          <button type="button" class="kg-btn" @click="router.push('/star-map')">查看知识星图</button>
-          <button type="button" class="kg-btn" data-test="add-to-board" @click="addToBoard">加入白板</button>
+          <button type="button" class="hf-btn" @click="router.push('/knowledge')">在经略阁编辑</button>
+          <button type="button" class="hf-btn" @click="router.push('/star-map')">查看知识星图</button>
+          <button type="button" class="hf-btn" data-test="add-to-board" @click="addToBoard">加入白板</button>
         </div>
       </aside>
     </RoomLayout>

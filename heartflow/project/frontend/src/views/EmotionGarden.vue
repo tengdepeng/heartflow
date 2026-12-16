@@ -147,7 +147,7 @@
           <div class="sp-body">
             <p class="sp-line">最近花房有些收暗。那里有一处没有灯、也没有人催你说话的地方。</p>
             <p class="sp-scroll">如果此刻很难熬，点一下，会有人陪着你——这里不会报警，也不会把你的话告诉任何人。</p>
-            <button class="sp-btn" @click="goSanctuary">去安全岛走走</button>
+            <button class="hf-btn" @click="goSanctuary">去安全岛走走</button>
           </div>
         </section>
       </transition>
@@ -167,9 +167,9 @@
       <!-- INCR-554：思维陷阱温和提示（保存备注后检测，仅提供换视角，不评判不评分） -->
       <transition name="care-fade">
         <div v-if="showThinkingTraps && thinkingTraps.length" class="thinking-traps">
-          <div class="tt-head">
+          <div class="hf-panel-head tt-head">
             <span class="tt-icon">🪞</span>
-            <span class="tt-title">刚才那句话里，似乎有几种常见的思维习惯</span>
+            <span class="hf-panel-title tt-title">刚才那句话里，似乎有几种常见的思维习惯</span>
             <button class="tt-close" type="button" @click="showThinkingTraps = false" aria-label="关闭提示">×</button>
           </div>
           <ul class="tt-list">
@@ -328,9 +328,9 @@
             <ul class="fa-list">
               <li v-for="(s, i) in firstAid.coping" :key="'c'+i">{{ s }}</li>
             </ul>
-            <p v-if="firstAid.happyBox.length" class="fa-sub">快乐盒子：{{ firstAid.happyBox.join('、') }}</p>
-            <p v-if="firstAid.soundscape" class="fa-sub">可以听听：{{ firstAid.soundscape.name }}</p>
-            <button class="fa-btn" @click="goSanctuary">{{ firstAid.sanctuary.label }}，去走走</button>
+            <p v-if="firstAid.happyBox.length" class="hf-panel-sub fa-sub">快乐盒子：{{ firstAid.happyBox.join('、') }}</p>
+            <p v-if="firstAid.soundscape" class="hf-panel-sub fa-sub">可以听听：{{ firstAid.soundscape.name }}</p>
+            <button class="hf-btn" @click="goSanctuary">{{ firstAid.sanctuary.label }}，去走走</button>
           </div>
         </section>
       </transition>
@@ -392,7 +392,7 @@
           @keyup.enter="plantFlower"
         />
         <button
-          class="plant-btn"
+          class="hf-btn"
           :style="{ background: EMOTION_FLOWERS[selectedType].color }"
           @click="plantFlower"
         >种下</button>
@@ -429,26 +429,26 @@
       <div class="env-controls">
         <div class="env-item">
           <span class="env-label">🌡️ 温度</span>
-          <button class="env-btn" @click="adjustParam('temperature', -1)">−</button>
+          <button class="hf-btn" @click="adjustParam('temperature', -1)">−</button>
           <span class="env-value">{{ greenhouseParams.temperature }}°C</span>
-          <button class="env-btn" @click="adjustParam('temperature', 1)">+</button>
+          <button class="hf-btn" @click="adjustParam('temperature', 1)">+</button>
         </div>
         <div class="env-item">
           <span class="env-label">💧 湿度</span>
-          <button class="env-btn" @click="adjustParam('humidity', -5)">−</button>
+          <button class="hf-btn" @click="adjustParam('humidity', -5)">−</button>
           <span class="env-value">{{ greenhouseParams.humidity }}%</span>
-          <button class="env-btn" @click="adjustParam('humidity', 5)">+</button>
+          <button class="hf-btn" @click="adjustParam('humidity', 5)">+</button>
         </div>
         <div class="env-item">
           <span class="env-label">☀️ 光照</span>
-          <button class="env-btn" @click="adjustParam('light', -10)">−</button>
+          <button class="hf-btn" @click="adjustParam('light', -10)">−</button>
           <span class="env-value">{{ greenhouseParams.light }}%</span>
-          <button class="env-btn" @click="adjustParam('light', 10)">+</button>
+          <button class="hf-btn" @click="adjustParam('light', 10)">+</button>
         </div>
       </div>
 
       <!-- 环境评分 -->
-      <div class="env-status" :data-env-mood="ambientMoodByEnv">
+      <div class="hf-panel-status env-status" :data-env-mood="ambientMoodByEnv">
         <div class="env-status-bar">
           <div
             class="env-status-fill"
@@ -692,7 +692,7 @@
 
       <!-- 导出 -->
       <section class="export-section">
-        <button class="export-btn" @click="toggleExport">
+        <button class="hf-btn" @click="toggleExport">
           <span class="export-icon">📋</span>
           导出数据
         </button>

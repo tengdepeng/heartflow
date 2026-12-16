@@ -50,11 +50,11 @@
 
     <!-- 导出/导入 -->
     <div data-enter class="dn-io-row">
-      <button class="dn-btn dn-ghost-btn" @click="exportDreams">导出</button>
-      <button class="dn-btn dn-ghost-btn" @click="triggerImport">导入</button>
+      <button class="hf-btn dn-ghost-btn" @click="exportDreams">导出</button>
+      <button class="hf-btn dn-ghost-btn" @click="triggerImport">导入</button>
       <input ref="importInput" type="file" accept=".json" style="display:none" @change="importDreams" />
       <button
-        class="dn-btn dn-ghost-btn"
+        class="hf-btn dn-ghost-btn"
         @click="showArchived = !showArchived"
         v-if="store.archivedDreams.length"
       >{{ showArchived ? '活跃' : '归档' }} ({{ store.archivedDreams.length }})</button>
@@ -78,12 +78,12 @@
         </div>
         <div class="form-row">
           <input v-model="form.tagInput" placeholder="添加标签" class="dn-input" style="flex:1" @keydown.enter.prevent="addTag" />
-          <button @click="addTag" class="tag-btn" aria-label="添加标签">+</button>
+          <button @click="addTag" class="hf-btn" aria-label="添加标签">+</button>
         </div>
         <div class="tag-list">
           <span v-for="(t, i) in form.tags" :key="i" class="tag-pill">{{ t }} <button @click="form.tags.splice(i,1)" class="tag-remove" aria-label="删除这个标签">×</button></span>
         </div>
-        <button @click="saveDream" class="dn-btn" :disabled="!form.content.trim()" style="margin-top:var(--hf-s-sm)">💾 保存梦境</button>
+        <button @click="saveDream" class="hf-btn" :disabled="!form.content.trim()" style="margin-top:var(--hf-s-sm)">💾 保存梦境</button>
       </div>
     </section>
 
@@ -123,10 +123,10 @@
             </div>
             <div class="dream-actions">
               <span class="dream-date">{{ fmt(d.at) }}</span>
-              <button v-if="!d.archived" @click.stop="archiveDream(d.id)" class="tiny-btn archive-btn">归档</button>
-              <button v-else @click.stop="unarchiveDream(d.id)" class="tiny-btn restore-btn">恢复</button>
-              <button v-if="!d.archived" @click.stop="toggleDreamRealm(d)" class="tiny-btn send-btn" :class="{ linked: isDreamLinked(d) }">{{ isDreamLinked(d) ? '✓ 已映照' : '→ 梦境区' }}</button>
-              <button @click.stop="deleteDream(d.id)" class="tiny-btn">删除</button>
+              <button v-if="!d.archived" @click.stop="archiveDream(d.id)" class="hf-btn archive-btn">归档</button>
+              <button v-else @click.stop="unarchiveDream(d.id)" class="hf-btn restore-btn">恢复</button>
+              <button v-if="!d.archived" @click.stop="toggleDreamRealm(d)" class="hf-btn send-btn" :class="{ linked: isDreamLinked(d) }">{{ isDreamLinked(d) ? '✓ 已映照' : '→ 梦境区' }}</button>
+              <button @click.stop="deleteDream(d.id)" class="hf-btn">删除</button>
             </div>
           </div>
         </div>

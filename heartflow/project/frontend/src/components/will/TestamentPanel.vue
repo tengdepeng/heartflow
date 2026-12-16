@@ -1,8 +1,8 @@
 <template>
   <section class="will-panel" aria-label="殿堂遗嘱">
-    <div class="will-panel-head">
-      <span class="will-panel-title">🏛️ 殿堂遗嘱</span>
-      <span class="will-panel-sub">立嘱 · 封印 · 执行</span>
+    <div class="hf-panel-head will-panel-head">
+      <span class="hf-panel-title will-panel-title">🏛️ 殿堂遗嘱</span>
+      <span class="hf-panel-sub will-panel-sub">立嘱 · 封印 · 执行</span>
     </div>
 
     <!-- 遗嘱统计 -->
@@ -35,7 +35,7 @@
         <select v-model="form.trigger" class="will-select">
           <option v-for="(label, key) in TRIGGER_LABELS" :key="key" :value="key">{{ label }}</option>
         </select>
-        <button class="will-btn" @click="create">立嘱</button>
+        <button class="hf-btn" @click="create">立嘱</button>
       </div>
     </div>
 
@@ -51,8 +51,8 @@
             </span>
             <span class="will-item-meta">条款 {{ t.clauses.length }} · 受益人 {{ t.beneficiaries.length }}</span>
           </span>
-          <span class="will-badge" :style="{ color: statusColor(t.status), borderColor: statusColor(t.status) + '55' }">{{ TESTAMENT_STATUS_LABELS[t.status] }}</span>
-          <button class="will-btn" @click="toggleExpand(t.id)">{{ expandedId === t.id ? '收起' : '详情' }}</button>
+          <span class="hf-panel-status will-badge" :style="{ color: statusColor(t.status), borderColor: statusColor(t.status) + '55' }">{{ TESTAMENT_STATUS_LABELS[t.status] }}</span>
+          <button class="hf-btn" @click="toggleExpand(t.id)">{{ expandedId === t.id ? '收起' : '详情' }}</button>
         </li>
       </ul>
       <EmptyState
@@ -70,17 +70,17 @@
       <span class="will-block-label">{{ expanded.name }} · 详情</span>
 
       <div class="will-row">
-        <button class="will-btn" :disabled="expanded.status !== 'draft'" @click="seal(expanded.id)">封印</button>
-        <button class="will-btn" :disabled="expanded.status !== 'sealed'" @click="activate(expanded.id)">生效</button>
-        <button class="will-btn" :disabled="expanded.status !== 'active'" @click="execute(expanded.id)">执行仪式</button>
-        <button class="will-btn danger" :disabled="expanded.status === 'executed'" @click="revoke(expanded.id)">撤销</button>
+        <button class="hf-btn" :disabled="expanded.status !== 'draft'" @click="seal(expanded.id)">封印</button>
+        <button class="hf-btn" :disabled="expanded.status !== 'sealed'" @click="activate(expanded.id)">生效</button>
+        <button class="hf-btn" :disabled="expanded.status !== 'active'" @click="execute(expanded.id)">执行仪式</button>
+        <button class="hf-btn danger" :disabled="expanded.status === 'executed'" @click="revoke(expanded.id)">撤销</button>
       </div>
 
       <!-- 条款 -->
       <div class="will-row">
         <input v-model="clauseForm.title" class="will-input" placeholder="条款标题" />
         <input v-model="clauseForm.content" class="will-input" placeholder="条款内容" />
-        <button class="will-btn" @click="addClause(expanded.id)">加条款</button>
+        <button class="hf-btn" @click="addClause(expanded.id)">加条款</button>
       </div>
       <ul v-if="expanded.clauses.length" class="will-list">
         <li v-for="c in expanded.clauses" :key="c.id" class="will-item">
@@ -89,7 +89,7 @@
             <span class="will-item-meta">{{ c.content }}</span>
           </span>
           <span class="will-chip">{{ TESTAMENT_TYPE_ICONS[c.type] }}</span>
-          <button class="will-btn danger" @click="removeClause(expanded.id, c.id)" aria-label="删除这条遗嘱条款">×</button>
+          <button class="hf-btn danger" @click="removeClause(expanded.id, c.id)" aria-label="删除这条遗嘱条款">×</button>
         </li>
       </ul>
       <EmptyState
@@ -105,7 +105,7 @@
       <div class="will-row">
         <input v-model="beneficiaryForm.name" class="will-input" placeholder="受益人" />
         <input v-model="beneficiaryForm.relationship" class="will-input" placeholder="关系" />
-        <button class="will-btn" @click="addBeneficiary(expanded.id)">加受益人</button>
+        <button class="hf-btn" @click="addBeneficiary(expanded.id)">加受益人</button>
       </div>
       <ul v-if="expanded.beneficiaries.length" class="will-list">
         <li v-for="b in expanded.beneficiaries" :key="b.id" class="will-item">
@@ -114,7 +114,7 @@
             <span class="will-item-meta">{{ b.relationship }} · 优先级 {{ b.priority }}</span>
           </span>
           <span v-if="b.received" class="will-chip">已接收</span>
-          <button class="will-btn danger" @click="removeBeneficiary(expanded.id, b.id)" aria-label="删除这位受益人">×</button>
+          <button class="hf-btn danger" @click="removeBeneficiary(expanded.id, b.id)" aria-label="删除这位受益人">×</button>
         </li>
       </ul>
       <EmptyState

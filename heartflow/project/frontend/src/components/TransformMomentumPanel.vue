@@ -1,8 +1,8 @@
 <template>
   <section class="tmp-panel" data-enter aria-label="蜕变势能档案">
-    <header class="tmp-head">
-      <span class="tmp-title">🦋 蜕变势能</span>
-      <span class="tmp-sub">势能 · 节奏 · 类型热度 · 温和洞察</span>
+    <header class="hf-panel-head tmp-head">
+      <span class="hf-panel-title tmp-title">🦋 蜕变势能</span>
+      <span class="hf-panel-sub tmp-sub">势能 · 节奏 · 类型热度 · 温和洞察</span>
     </header>
 
     <div v-if="!records.length" class="tmp-empty">

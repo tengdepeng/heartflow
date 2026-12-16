@@ -79,7 +79,7 @@
           <span class="wl-switch-track"></span>
           <span class="wl-switch-label">启用昼夜循环</span>
         </label>
-        <span v-if="day.overridePhase.value" class="wl-badge">手动覆盖：{{ day.phaseInfo.value.label }}</span>
+        <span v-if="day.overridePhase.value" class="hf-panel-status wl-badge">手动覆盖：{{ day.phaseInfo.value.label }}</span>
       </div>
       <div class="wl-phases">
         <button
@@ -100,7 +100,7 @@
         <span class="wl-progress-label">本时段进度 {{ Math.round(day.phaseProgress.value * 100) }}% · 下一时段 {{ day.nextPhase.value.icon }} {{ day.nextPhase.value.label }}</span>
       </div>
       <div class="wl-ctrl-row">
-        <button v-if="day.overridePhase.value" class="wl-btn wl-btn--ghost" @click="clearOverride">恢复跟随实际时间</button>
+        <button v-if="day.overridePhase.value" class="hf-btn hf-btn--ghost" @click="clearOverride">恢复跟随实际时间</button>
       </div>
     </section>
 
@@ -113,8 +113,8 @@
           <span class="wl-switch-track"></span>
           <span class="wl-switch-label">自动循环天气</span>
         </label>
-        <button class="wl-btn wl-btn--ghost" @click="randomWeather">🎲 随机天气</button>
-        <button class="wl-btn wl-btn--ghost" @click="nextWeather">⏭ 下一个</button>
+        <button class="hf-btn hf-btn--ghost" @click="randomWeather">🎲 随机天气</button>
+        <button class="hf-btn hf-btn--ghost" @click="nextWeather">⏭ 下一个</button>
       </div>
       <div class="wl-weathers">
         <button
@@ -152,7 +152,7 @@
             <span class="wl-seasonal-note">本地历法推演 · 非实时观测 · 采纳后才生效</span>
           </div>
         </div>
-        <button class="wl-btn" @click="adoptSeasonal">采纳此天气</button>
+        <button class="hf-btn" @click="adoptSeasonal">采纳此天气</button>
       </div>
     </section>
 
@@ -205,7 +205,7 @@
             <option value="">选择一位真实载体…</option>
             <option v-for="c in availableCarriers" :key="c.id" :value="c.id">{{ c.name }} · {{ c.beadCount }} 珠</option>
           </select>
-          <button class="wl-btn" data-test="wl-newgen-btn" :disabled="needsCarrierGuide || !legacyCarrierId" @click="openNewGeneration">诞生新世代</button>
+          <button class="hf-btn" data-test="wl-newgen-btn" :disabled="needsCarrierGuide || !legacyCarrierId" @click="openNewGeneration">诞生新世代</button>
         </div>
         <p v-if="needsCarrierGuide" class="wl-newgen-guide">尚未有载体。请先在念珠载体页创建一位真实载体，再来开启传承。</p>
         <p v-else class="wl-newgen-note">新世代会继承当前未传承的遗志（只读引用做快照，不改原数据）。</p>

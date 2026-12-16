@@ -42,7 +42,7 @@
     <!-- 提问 -->
     <div data-enter class="wp-ask-box">
       <textarea v-model="question" placeholder="输入一个想回看的问题或一段想再看一眼的话…" rows="2" class="wp-input"/>
-      <button @click="ask" class="wp-btn" :disabled="!question.trim()||thinking">查看</button>
+      <button @click="ask" class="hf-btn" :disabled="!question.trim()||thinking">查看</button>
     </div>
 
     <!-- 回答：光点卡片并置，无连接词 -->
@@ -68,7 +68,7 @@
     <!-- 定音锤 -->
     <section data-enter><h3>🔨 定音锤</h3>
       <p class="hint">当你想回看近况时，这里会并置几段已经留下的记录。</p>
-      <button class="wp-btn" @click="hammer" :disabled="hammering">{{ hammering ? '整理中…' : '查看片段' }}</button>
+      <button class="hf-btn" @click="hammer" :disabled="hammering">{{ hammering ? '整理中…' : '查看片段' }}</button>
       <div v-if="hammerActs.length" class="wp-hammer-acts">
         <div
           v-for="(act,i) in hammerActs"
@@ -90,7 +90,7 @@
 
     <!-- 年度信 -->
     <section data-enter><h3>📜 年度信</h3>
-      <button class="wp-btn" @click="annualLetter">查看年度回看</button>
+      <button class="hf-btn" @click="annualLetter">查看年度回看</button>
       <div v-if="annualText" class="wp-letter-card"><p class="letter-text">{{ annualText }}</p></div>
     </section>
 
@@ -101,7 +101,7 @@
         <input v-model="newRecordQuestion" placeholder="输入问题…" class="wp-input record-input" />
         <textarea v-model="newRecordAnswer" placeholder="输入回答…" rows="3" class="wp-input record-textarea"></textarea>
         <input v-model="newRecordTags" placeholder="标签，逗号分隔（可选）" class="wp-input record-input" />
-        <button @click="saveRecord" class="wp-btn" :disabled="!newRecordQuestion.trim() || !newRecordAnswer.trim()">保存记录</button>
+        <button @click="saveRecord" class="hf-btn" :disabled="!newRecordQuestion.trim() || !newRecordAnswer.trim()">保存记录</button>
       </div>
     </section>
 
@@ -144,7 +144,7 @@
             <span v-for="t in record.tags" :key="t" class="record-tag">{{ t }}</span>
           </div>
           <div class="record-actions">
-            <button class="wp-btn wp-btn-sm" @click="deleteRecord(record.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="deleteRecord(record.id)">删除</button>
           </div>
         </div>
       </div>

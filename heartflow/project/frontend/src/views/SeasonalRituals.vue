@@ -302,7 +302,7 @@
           <option value="winter">❄️ 冬</option>
         </select>
         <input v-model="form.description" placeholder="描述（可选）" class="sr-input" />
-        <button @click="handleAddRitual" class="sr-btn" :disabled="!form.name">添加</button>
+        <button @click="handleAddRitual" class="hf-btn" :disabled="!form.name">添加</button>
       </div>
     </section>
 
@@ -344,7 +344,7 @@
         <select v-model="lform.type" class="sr-select"><option value="诞生">👶 诞生</option><option value="成人礼">🎓 成人礼</option><option value="毕业">📜 毕业</option><option value="婚礼">💒 婚礼</option><option value="葬礼">🕊 葬礼</option><option value="other">✨ 其他</option></select>
         <input v-model="lform.date" type="date" class="sr-input" style="width:130px"/>
         <input v-model="lform.note" placeholder="备注" class="sr-input"/>
-        <button @click="handleAddLifeRitual" class="sr-btn" :disabled="!lform.date">+</button>
+        <button @click="handleAddLifeRitual" class="hf-btn" :disabled="!lform.date">+</button>
       </div>
     </section>
 
@@ -438,7 +438,7 @@
       <div class="sr-add-row">
         <input v-model="rform.name" placeholder="仪式名称" class="sr-input"/>
         <input v-model="rform.date" type="date" class="sr-input" style="width:130px"/>
-        <button @click="handleAddRitualLegacy" class="sr-btn" :disabled="!rform.name">+</button>
+        <button @click="handleAddRitualLegacy" class="hf-btn" :disabled="!rform.name">+</button>
       </div>
     </section>
 

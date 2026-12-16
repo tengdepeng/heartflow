@@ -1,8 +1,8 @@
 <template>
   <section class="wnp" aria-label="词源与语义网络">
-    <div class="wnp-head">
-      <span class="wnp-title">🌐 词源与语义网络</span>
-      <span class="wnp-sub">词源追溯 · 同根发现 · 语义关联</span>
+    <div class="hf-panel-head wnp-head">
+      <span class="hf-panel-title wnp-title">🌐 词源与语义网络</span>
+      <span class="hf-panel-sub wnp-sub">词源追溯 · 同根发现 · 语义关联</span>
     </div>
 
     <!-- 统计 -->
@@ -26,7 +26,7 @@
       <div class="wnp-block-title">🔍 词源查询</div>
       <div class="wnp-row">
         <input v-model="queryWord" class="wnp-input" placeholder="输入一个字或词，如「心」" @keyup.enter="lookup" />
-        <button class="wnp-btn wnp-btn--primary" :disabled="!queryWord.trim()" @click="lookup">查询</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!queryWord.trim()" @click="lookup">查询</button>
       </div>
       <div v-if="etymologyResult" class="wnp-etymology">
         <div class="wnp-etymology-word">{{ etymologyResult.word }}</div>
@@ -83,7 +83,7 @@
       </div>
       <div class="wnp-row">
         <input v-model="formComponents" class="wnp-input" placeholder="构词（逗号分隔）" />
-        <button class="wnp-btn wnp-btn--primary" :disabled="!canAdd" @click="addCustom">添加</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!canAdd" @click="addCustom">添加</button>
       </div>
     </div>
 
@@ -92,7 +92,7 @@
       <div class="wnp-block-title">🕸️ 语义网络</div>
       <div class="wnp-row">
         <input v-model="centerWord" class="wnp-input" placeholder="输入中心词，如「思考」" @keyup.enter="build" />
-        <button class="wnp-btn wnp-btn--primary" :disabled="!centerWord.trim()" @click="build">构建</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!centerWord.trim()" @click="build">构建</button>
       </div>
       <div v-if="builtNetwork" class="wnp-network">
         <div class="wnp-network-nodes">
@@ -101,7 +101,7 @@
         <div class="wnp-network-edges">
           <div v-for="(e, i) in builtNetwork.edges" :key="i" class="wnp-edge">{{ describeRelation(e) }}</div>
         </div>
-        <button class="wnp-btn" @click="saveBuilt">保存网络</button>
+        <button class="hf-btn" @click="saveBuilt">保存网络</button>
       </div>
     </div>
 
@@ -110,7 +110,7 @@
       <div class="wnp-block-title">🧩 关联推荐</div>
       <div class="wnp-row">
         <input v-model="relWord" class="wnp-input" placeholder="输入词汇，如「专注」" @keyup.enter="suggest" />
-        <button class="wnp-btn wnp-btn--primary" :disabled="!relWord.trim()" @click="suggest">推荐</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!relWord.trim()" @click="suggest">推荐</button>
       </div>
       <div v-if="relatedSuggestions.length" class="wnp-suggest-list">
         <div v-for="(s, i) in relatedSuggestions" :key="i" class="wnp-suggest-item">

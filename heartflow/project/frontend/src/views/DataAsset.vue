@@ -102,14 +102,14 @@
     <section data-enter class="da-section">
       <div class="da-two-col">
         <div class="da-panel">
-          <h3 class="da-panel-title">💾 存储使用</h3>
+          <h3 class="hf-panel-title da-panel-title">💾 存储使用</h3>
           <div class="da-storage">
             <span class="da-storage-size">{{ usage.formatSize }}</span>
             <span class="da-storage-meta">{{ usage.kvEntries }} 个 KV 条目 · Schema v{{ overview.schemaVersion }}</span>
           </div>
         </div>
         <div class="da-panel">
-          <h3 class="da-panel-title">📈 增长趋势</h3>
+          <h3 class="hf-panel-title da-panel-title">📈 增长趋势</h3>
           <div class="da-trend">
             <span class="da-trend-badge" :class="trendClass">{{ trendLabel }}</span>
             <div class="da-trend-stats">
@@ -126,7 +126,7 @@
     <!-- H13 备份文件磁盘占用 -->
     <section data-enter class="da-section">
       <div class="da-panel">
-        <h3 class="da-panel-title">📂 备份文件占用</h3>
+        <h3 class="hf-panel-title da-panel-title">📂 备份文件占用</h3>
         <div class="da-storage">
           <span class="da-storage-size">{{ biResult?.totalFormatted || '—' }}</span>
           <span class="da-storage-meta" v-if="biResult">
@@ -145,14 +145,14 @@
           </div>
         </div>
         <div class="da-export-ctrl" style="margin-top: var(--hf-s-md);">
-          <button class="da-btn da-btn--ghost" @click="biPickScan" :disabled="biScanning">
+          <button class="hf-btn hf-btn--ghost" @click="biPickScan" :disabled="biScanning">
             {{ biScanning ? '扫描中…' : '📁 选目录扫描' }}
           </button>
-          <button v-if="biLastDir" class="da-btn da-btn--ghost" @click="biRescan" :disabled="biScanning">🔄 重扫</button>
+          <button v-if="biLastDir" class="hf-btn hf-btn--ghost" @click="biRescan" :disabled="biScanning">🔄 重扫</button>
           <template v-if="biLastDir">
             <input v-model.number="biCleanDays" type="number" min="1" placeholder="保留天数"
               style="width:96px;padding:var(--hf-s-xs) var(--hf-s-sm);border-radius:var(--hf-r-xs);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--text-high,#e8e0d8);font-size:var(--hf-f-xs);font-family:inherit;text-align:center;" />
-            <button class="da-btn" @click="biCleanExpired(biCleanDays)" :disabled="biCleaning || !biCleanDays"
+            <button class="hf-btn" @click="biCleanExpired(biCleanDays)" :disabled="biCleaning || !biCleanDays"
               style="border-color:rgba(196,106,90,0.4);background:rgba(196,106,90,0.12);color:#c46a5a;">
               {{ biCleaning ? '清理中…' : '🧹 清理过期' }}
             </button>
@@ -180,7 +180,7 @@
 
     <!-- 数据域健康度 -->
     <section data-enter class="da-section">
-      <h3 class="da-panel-title">🩺 数据域健康度</h3>
+      <h3 class="hf-panel-title da-panel-title">🩺 数据域健康度</h3>
       <div class="da-health">
         <div v-for="d in health" :key="d.key" class="da-health-item" :class="'da-health--' + d.integrity">
           <span class="da-health-name">{{ d.name }}</span>
@@ -192,7 +192,7 @@
 
     <!-- 完整性检查 -->
     <section data-enter class="da-section">
-      <h3 class="da-panel-title">🧩 数据完整性</h3>
+      <h3 class="hf-panel-title da-panel-title">🧩 数据完整性</h3>
       <div v-if="integrity.overallHealthy" class="da-ok">
         <span class="da-ok-icon">✓</span>
         <span>全部 {{ integrity.domains.length }} 个数据域完整健康</span>
@@ -207,7 +207,7 @@
 
     <!-- 导出就绪 -->
     <section data-enter class="da-section">
-      <h3 class="da-panel-title">📤 导出就绪</h3>
+      <h3 class="hf-panel-title da-panel-title">📤 导出就绪</h3>
       <div class="da-export">
         <div class="da-export-meta">
           <span v-if="exportReady.hasData">{{ exportReady.domainCount }}/{{ exportReady.totalDomainCount }} 个域有数据</span>
@@ -215,15 +215,15 @@
           <span>· 估算大小 {{ exportReady.estimatedExportSize }}</span>
         </div>
         <div class="da-export-ctrl">
-          <button class="da-btn" :disabled="!exportReady.hasData" @click="doExport">导出全部数据</button>
-          <button class="da-btn da-btn--ghost" @click="doRefresh">刷新</button>
+          <button class="hf-btn" :disabled="!exportReady.hasData" @click="doExport">导出全部数据</button>
+          <button class="hf-btn hf-btn--ghost" @click="doRefresh">刷新</button>
         </div>
       </div>
     </section>
 
     <!-- 建议 -->
     <section data-enter class="da-section">
-      <h3 class="da-panel-title">💡 数据资产建议</h3>
+      <h3 class="hf-panel-title da-panel-title">💡 数据资产建议</h3>
       <div v-if="recommendations.length" class="da-recs">
         <div v-for="r in recommendations" :key="r.id" class="da-rec" :class="'da-rec--' + r.priority">
           <span class="da-rec-pri">{{ priLabel(r.priority) }}</span>

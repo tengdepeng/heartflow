@@ -2,11 +2,11 @@
   <div :class="entranceClass" ref="entranceRef" class="view-entrance sg-view">
     <RoomLayout title="宽容阁" subtitle="连续宽容 · 休息日与冻结卡，全由你决定" size="hero">
       <template #actions>
-        <button type="button" class="sg-btn" data-test="go-light" @click="router.push('/goals')">留光阁</button>
+        <button type="button" class="hf-btn" data-test="go-light" @click="router.push('/goals')">留光阁</button>
       </template>
 
       <!-- 状态摘要 -->
-      <section data-enter class="sg-status">
+      <section data-enter class="hf-panel-status sg-status">
         <div class="sg-status-item">
           <span class="sg-status-k">宽容机制</span>
           <span class="sg-status-v">{{ enabled ? '已开启' : '已关闭' }}</span>
@@ -27,7 +27,7 @@
           <span class="sg-label">🛡 连续宽容</span>
           <button
             type="button"
-            class="sg-btn sg-btn-primary"
+            class="hf-btn hf-btn--primary"
             data-test="toggle-grace"
             :aria-pressed="enabled"
             @click="toggleGrace"
@@ -65,7 +65,7 @@
             class="sg-input" data-test="freeze-quota" @change="commitQuota"
           />
           <button
-            type="button" class="sg-btn" data-test="freeze-today"
+            type="button" class="hf-btn" data-test="freeze-today"
             :disabled="remaining <= 0" @click="freezeToday"
           >冻结今天</button>
         </div>
@@ -75,14 +75,14 @@
         </div>
 
         <div class="sg-row sg-row-foot">
-          <button type="button" class="sg-btn sg-btn-danger" data-test="reset-grace" @click="reset">恢复默认</button>
+          <button type="button" class="hf-btn hf-btn--danger" data-test="reset-grace" @click="reset">恢复默认</button>
           <span class="sg-hint">恢复默认 = 关闭并清空全部配置</span>
         </div>
       </section>
 
       <section data-enter class="sg-card sg-foot">
         <span>想看宽容规则下的连续天数与光痕热力图？</span>
-        <button type="button" class="sg-btn" data-test="go-streak" @click="router.push('/goals')">到留光阁查看光痕</button>
+        <button type="button" class="hf-btn" data-test="go-streak" @click="router.push('/goals')">到留光阁查看光痕</button>
       </section>
     </RoomLayout>
   </div>
