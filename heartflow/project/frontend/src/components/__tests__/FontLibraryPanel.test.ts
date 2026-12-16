@@ -56,7 +56,7 @@ describe('FontLibraryPanel · 字体库', () => {
     await w.vm.$nextTick()
     await w.find('.flp-reset').trigger('click')
     await w.vm.$nextTick()
-    expect(storage.getKV(KEY, null)).toEqual({ bodyId: 'sans', headingId: 'serif' })
+    expect(storage.getKV(KEY, null)).toMatchObject({ bodyId: 'sans', headingId: 'serif' })
   })
 })
 

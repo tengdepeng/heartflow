@@ -179,8 +179,8 @@ function del(id: string): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   align-self: flex-start;
 }
 .sc-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
@@ -190,7 +190,7 @@ function del(id: string): void {
 .sc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .sc-stat {
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
-  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
 }
 .sc-stat .num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--accent); }
@@ -202,7 +202,7 @@ function del(id: string): void {
 .sc-row {
   display: flex; align-items: center; gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
 }
 .sc-row.off { opacity: 0.5; }
 .sc-ic { font-size: var(--hf-f-lg); flex: none; }
@@ -214,8 +214,8 @@ function del(id: string): void {
 
 .sc-toggle {
   flex: none; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-xs); cursor: pointer;
-  background: rgba(255, 255, 255, 0.05); color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); color: var(--text-primary);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sc-toggle.on { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.2); color: var(--accent); border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.4); }
 
@@ -230,7 +230,7 @@ function del(id: string): void {
 .sc-form { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
 .sc-input {
   flex: 1 1 200px; min-width: 0; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm);
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   color: var(--text-primary); font-family: inherit;
 }
 .sc-input--icon { flex: 1 1 90px; }

@@ -316,7 +316,7 @@ onMounted(() => {
    仅把承载 tab 的 .brp-tabs 翻浅面（active 态叠加后仍是浅面），文字色不动；
    卡片其余白字通道仍压中灰，保持原有 4.58+ 读数；深底 base 一字不改。 */
 [data-bg="light"] .brp-tabs {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
   border-radius: var(--hf-r-lg);
 }
 </style>

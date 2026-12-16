@@ -288,8 +288,8 @@ onUnmounted(() => {
 /* W2 A4 中灰卡变体：.slk-panel rgba(--bg-card-rgb,0.5) / .slk-cell 0.6 在浅底未翻浅面，
    实测中灰 rgb(146,145,145) / 深灰 rgb(87,86,88) 卡；卡上 accent-text 深靛与低 α 暖墨物理无解。
    浅底翻高不透明浅面 + 文字翻深墨；深底 base 规则一字不改（值守恒）。 */
-[data-bg="light"] .slk-panel { background: rgba(255, 255, 255, 0.92); }
-[data-bg="light"] .slk-cell { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .slk-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
+[data-bg="light"] .slk-cell { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 
 [data-bg="light"] .slk-hint,
 [data-bg="light"] .slk-label,

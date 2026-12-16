@@ -452,7 +452,7 @@ function isFav(id: string): boolean {
 
 /* 第64批 A4：.pcp-panel rgba(--bg-card-rgb,0.45) 浅底叠中灰 ⇒ 翻浅面；
    卡上低α深墨/苔绿状态色逐类加深；已有 hint/result-meta/btn 覆写不动 */
-[data-bg="light"] .pcp-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .pcp-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.88); }
 [data-bg="light"] .pcp-subtitle,
 [data-bg="light"] .pcp-poem-line,
 [data-bg="light"] .pcp-poem-meta,

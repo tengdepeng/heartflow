@@ -128,7 +128,7 @@ const { tours, isCompleted, start, reset } = useGuideTour()
 
 /* 第63批 A4：.gtp-panel rgba(--bg-card-rgb,0.45) 浅底叠中灰 ⇒ 翻浅面；
    accent 原色/低α暖白逐类翻深墨；深底既有低α（3.39~3.72）用 html:not 提亮 */
-[data-bg="light"] .gtp-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .gtp-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.88); }
 [data-bg="light"] .gtp-kicker,
 [data-bg="light"] .gtp-meta { color: rgb(15,9,56); }
 [data-bg="light"] .gtp-sub,

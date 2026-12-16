@@ -310,8 +310,8 @@ const showFinish = computed(() =>
   margin-bottom: 0;
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-white-3);
-  border: 1px solid rgba(255, 255, 255, 0);
-  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.78);
   backdrop-filter: blur(12px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
   opacity: 0;
@@ -337,19 +337,19 @@ const showFinish = computed(() =>
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.42);
   box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.06);
 }
 
 .timer-status__label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
 }
 
 .timer-status__meta {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.52);
 }
 
 .timer-status--running .timer-status__dot {
@@ -367,7 +367,7 @@ const showFinish = computed(() =>
   display: flex;
   width: 100%;
   gap: var(--hf-s-xs);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.045);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs);
   border: 1px solid var(--hf-overlay-white-6);
@@ -395,14 +395,14 @@ const showFinish = computed(() =>
 }
 
 .mode-tab:hover {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.84);
   background: var(--hf-overlay-white-4);
   transform: translateY(-1px);
 }
 
 .mode-tab.active {
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.16));
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
   box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.22);
 }
 
@@ -416,17 +416,17 @@ const showFinish = computed(() =>
   flex: 0 0 auto;
   min-width: 60px;
   background: var(--hf-overlay-white-2);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
 }
 
 .mode-tab--more:hover {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.82);
   background: var(--hf-overlay-white-4);
 }
 
 .mode-tab--more.open {
-  background: rgba(255, 255, 255, 0.09);
-  color: rgba(255, 255, 255, 0.82);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.09);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.82);
   box-shadow: none;
 }
 
@@ -448,7 +448,7 @@ const showFinish = computed(() =>
   font-size: var(--hf-f-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
 }
 
 .time {
@@ -456,12 +456,12 @@ const showFinish = computed(() =>
   font-weight: var(--hf-fw-light);
   letter-spacing: 3px;
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
 }
 
 .time-progress {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.56);
 }
 
 /* ── Progress Ring ── */
@@ -493,7 +493,7 @@ const showFinish = computed(() =>
   width: 56px;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
   text-align: center;
@@ -503,7 +503,7 @@ const showFinish = computed(() =>
 
 .countdown-input__unit {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.6);
 }
 
 /* ── 溢出模式开关 ── */
@@ -514,8 +514,8 @@ const showFinish = computed(() =>
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-7);
-  background: rgba(255, 255, 255, 0.045);
-  color: rgba(255, 255, 255, 0.62);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.045);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.62);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   cursor: pointer;
@@ -524,7 +524,7 @@ const showFinish = computed(() =>
 }
 
 .overflow-toggle:hover {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.86);
   background: var(--hf-overlay-white-5);
   transform: translateY(-1px);
 }
@@ -532,7 +532,7 @@ const showFinish = computed(() =>
 .overflow-toggle.active {
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.16));
   border-color: rgba(var(--accent-rgb), 0.32);
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.94);
   box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.22);
 }
 
@@ -565,7 +565,7 @@ const showFinish = computed(() =>
 .btn-primary {
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.14));
   border-color: rgba(var(--accent-rgb), 0.26);
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
 }
 
 .btn-primary:hover {

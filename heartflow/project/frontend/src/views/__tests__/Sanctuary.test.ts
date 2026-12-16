@@ -12,6 +12,7 @@ const mockReplace = vi.fn()
 
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: mockPush, back: mockBack, replace: mockReplace }),
+  useRoute: () => ({ query: {}, path: '/sanctuary' }),
 }))
 
 // ---- 模拟 storage ----

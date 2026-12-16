@@ -11,6 +11,18 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import { ref } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { ROUTE_TRANSITION_DONE_KEY } from '../../composables/useViewEntrance'
+import { setMediaBlobBackend, type IMediaBlobBackend } from '../../modules/settings/media-blob-store'
+
+// happy-dom 无原生 IndexedDB：PerfDebugPanel 等 onMounted 里调 listMediaBlobs() 会产生
+// 未捕获的异步 rejection，污染「挂载冒烟」这个可用性底线测试。注入内存后端让异步副作用
+// 安全返回空，不掩盖真实渲染错误（本测试只关心 setup/渲染/onMounted 是否同步抛错）。
+const memoryMediaBackend: IMediaBlobBackend = {
+  put: async () => 'm_test',
+  get: async () => null,
+  remove: async () => {},
+  list: async () => [],
+}
+setMediaBlobBackend(memoryMediaBackend)
 
 // ---- 浏览器 API 垫片（happy-dom 缺失项） ----
 // 所有赋值均显式 `as unknown as` 目标类型，避免依赖 @ts-expect-error：

@@ -162,7 +162,7 @@ defineExpose({ playing, activeIndex, start, pause, replay })
   width: 100%;
   max-width: 220px;
   aspect-ratio: 1 / 1;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.03);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   padding: var(--hf-s-xs);

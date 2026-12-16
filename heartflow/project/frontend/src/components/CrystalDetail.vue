@@ -324,7 +324,7 @@ function clearCustom() {
 .intensity-bar {
   width: 160px;
   height: 4px;
-  background: rgba(255,255,255,0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
@@ -416,16 +416,16 @@ function clearCustom() {
   padding: var(--hf-s-sm) var(--hf-s-xs) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.03);
   color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   cursor: pointer;
   transition: all 0.18s var(--hf-ease-base);
 }
 .custom-cell:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
 }
 .custom-cell.active {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
 }
 .custom-cell span {
   font-size: var(--hf-f-micro);
@@ -441,14 +441,14 @@ function clearCustom() {
   padding: var(--hf-s-sm) 0;
   border-radius: var(--hf-r-md);
   border: none;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.18s var(--hf-ease-base);
 }
 .custom-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.16);
 }
 .custom-btn.ghost {
   background: transparent;
@@ -463,7 +463,7 @@ function clearCustom() {
 
 /* 感悟 */
 .crystal-insight {
-  background: rgba(255,255,255,0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-lg);
   margin-bottom: var(--hf-s-sm);
@@ -485,7 +485,7 @@ function clearCustom() {
   height: 32px;
   border-radius: 50%;
   border: none;
-  background: rgba(255,255,255,0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
   font-size: var(--hf-f-base);
   cursor: pointer;
@@ -496,7 +496,7 @@ function clearCustom() {
 }
 
 .close-btn:hover {
-  background: rgba(255,255,255,0.12);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   color: var(--text-primary);
 }
 

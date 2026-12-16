@@ -342,7 +342,7 @@ function statusLabel(s: WordStatus) {
 
 /* 第64批 A4：.vb-panel rgba(20,24,20,0.35) 浅底叠 rgb211 中灰 ⇒ 翻浅面；
    卡上暖白文字（sub/label/insight）与浅绿 stat-num 逐类翻深墨；深底 stat-label α 提亮 */
-[data-bg="light"] .vb-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .vb-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.88); }
 [data-bg="light"] .vb-panel-sub,
 [data-bg="light"] .vb-block-label,
 [data-bg="light"] .vb-stat-label,

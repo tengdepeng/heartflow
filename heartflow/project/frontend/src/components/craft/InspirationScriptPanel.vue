@@ -343,7 +343,7 @@ defineExpose({ script })
 .isp-field--full { grid-column: 1 / -1; }
 .isp-field > span { opacity: 0.7; }
 .isp-field input, .isp-field textarea {
-  width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.04);
+  width: 100%; box-sizing: border-box; background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   border: 1px solid var(--hf-border, rgba(232, 192, 96, 0.14)); border-radius: 6px;
   color: inherit; font-size: 13px; padding: 5px 8px; font-family: inherit; resize: vertical;
 }

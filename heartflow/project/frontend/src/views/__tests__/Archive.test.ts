@@ -6,6 +6,21 @@ import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 
+// ---- mock vue-router ----
+// Archive 在 setup 顶层调用 useRoute()/useRouter()（route.query?.view 读内嵌视图），
+// 且 RoomLayout 等子组件渲染 RouterLink。无 router plugin 时二者均 undefined：
+// useRoute() 返回 undefined ⇒ route.query 抛 TypeError；RouterLink 解析为 undefined ⇒ Invalid vnode。
+// 照 BodyWisdom.test.ts 范例保留 actual，仅覆写 hook 与 Link。
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual<typeof import('vue-router')>('vue-router')
+  return {
+    ...actual,
+    useRoute: () => ({ query: {}, params: {}, path: '/archive' }),
+    useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+    RouterLink: { template: '<a><slot /></a>' },
+  }
+})
+
 // ---- mock storage ----
 const mockStore: Record<string, any> = {}
 const mockStorageVersion = ref(0)

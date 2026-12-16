@@ -368,7 +368,7 @@ function formatDate(iso: string | null): string {
 .header-kicker {
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.52);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-2xl);
 }
@@ -380,7 +380,7 @@ function formatDate(iso: string | null): string {
   border: 1px dashed rgba(124, 108, 240, 0.4);
   border-radius: var(--hf-r-md);
   background: rgba(124, 108, 240, 0.06);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.8);
   cursor: pointer;
   font-size: var(--hf-f-base);
   transition: background var(--hf-motion-md);
@@ -390,9 +390,9 @@ function formatDate(iso: string | null): string {
 .cap-form {
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-lg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
@@ -400,16 +400,16 @@ function formatDate(iso: string | null): string {
 .cap-input, .cap-textarea {
   width: 100%;
   padding: var(--hf-s-sm) var(--hf-s-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.25);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.9);
   font-size: var(--hf-f-base);
   box-sizing: border-box;
 }
 .cap-textarea { resize: vertical; }
 .cap-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.cap-label { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.45); }
+.cap-label { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.45); }
 
 .cap-note-picker {
   max-height: 160px;
@@ -418,7 +418,7 @@ function formatDate(iso: string | null): string {
   flex-direction: column;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
 }
@@ -427,7 +427,7 @@ function formatDate(iso: string | null): string {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7);
   cursor: pointer;
 }
 .cap-note-title {
@@ -444,7 +444,7 @@ function formatDate(iso: string | null): string {
   cursor: pointer;
   font-size: var(--hf-f-base);
 }
-.cap-btn-cancel { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); }
+.cap-btn-cancel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7); }
 .cap-btn-save { background: var(--accent-purple); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 .cap-btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -452,18 +452,18 @@ function formatDate(iso: string | null): string {
 .cap-section-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
   letter-spacing: 1px;
   margin: 0 0 var(--hf-s-md);
   padding-bottom: var(--hf-s-xs);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 
 .cap-card {
   padding: var(--hf-s-md) var(--hf-s-lg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
   margin-bottom: var(--hf-s-md);
 }
 .cap-card.sealed { border-color: rgba(124, 108, 240, 0.25); }
@@ -475,9 +475,9 @@ function formatDate(iso: string | null): string {
   justify-content: space-between;
   gap: var(--hf-s-sm);
 }
-.cap-card-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(255, 255, 255, 0.9); }
+.cap-card-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.9); }
 .cap-card-head-actions { display: flex; gap: var(--hf-s-sm); }
-.cap-card-note { font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.5); margin: var(--hf-s-sm) 0 0; }
+.cap-card-note { font-size: var(--hf-f-sm); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5); margin: var(--hf-s-sm) 0 0; }
 
 .cap-card-meta {
   display: flex;
@@ -485,9 +485,9 @@ function formatDate(iso: string | null): string {
   justify-content: space-between;
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55);
 }
-.cap-countdown { color: rgba(255, 255, 255, 0.55); }
+.cap-countdown { color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55); }
 .cap-countdown.ready { color: var(--success); }
 
 .cap-btn-open {
@@ -501,11 +501,11 @@ function formatDate(iso: string | null): string {
   cursor: pointer;
   font-size: var(--hf-f-base);
 }
-.cap-btn-open:disabled { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.35); cursor: not-allowed; }
+.cap-btn-open:disabled { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.35); cursor: not-allowed; }
 
 .cap-btn-reseal {
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--hf-surface);
@@ -515,21 +515,21 @@ function formatDate(iso: string | null): string {
 .cap-btn-remove {
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.35);
   font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .cap-btn-remove:hover { color: #f87171; }
 
 .cap-items { margin-top: var(--hf-s-sm); }
-.cap-items-label { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.55); }
+.cap-items-label { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55); }
 .cap-item-list { list-style: none; margin: var(--hf-s-xs) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .cap-item {
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: var(--bg-surface);
@@ -538,23 +538,23 @@ function formatDate(iso: string | null): string {
 .cap-item-remove {
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
   cursor: pointer;
   font-size: var(--hf-f-base);
 }
 .cap-item-remove:hover { color: #f87171; }
-.cap-opened-at { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.4); }
+.cap-opened-at { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.4); }
 
 /* 封存照片选择器 */
-.cap-photo-picker { display: flex; flex-direction: column; gap: var(--hf-s-sm); max-height: 220px; overflow-y: auto; padding: var(--hf-s-sm); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--hf-r-sm); background: rgba(0, 0, 0, 0.2); }
+.cap-photo-picker { display: flex; flex-direction: column; gap: var(--hf-s-sm); max-height: 220px; overflow-y: auto; padding: var(--hf-s-sm); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); border-radius: var(--hf-r-sm); background: rgba(0, 0, 0, 0.2); }
 .cap-photo-day { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.cap-photo-day-label { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.45); }
+.cap-photo-day-label { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.45); }
 .cap-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: var(--hf-s-xs); }
 .cap-photo-chip {
   padding: 0;
   border: 2px solid transparent;
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   cursor: pointer;
   overflow: hidden;
   aspect-ratio: 1 / 1;

@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
   flex: none;
 }
 .anp-dot.is-paused {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.35);
 }
 .anp-timer {
   font-size: 20px;
@@ -324,9 +324,9 @@ onBeforeUnmount(() => {
   border-radius: 9px;
   font-size: 13px;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   color: var(--text-primary, #e9e0d0);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   transition: border-color 0.2s var(--hf-ease-base), background 0.2s var(--hf-ease-base);
 }
 .anp-btn:hover:not(:disabled) {
@@ -359,8 +359,8 @@ onBeforeUnmount(() => {
   border-radius: 9px;
   font-size: 13px;
   font-family: inherit;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   color: var(--text-primary, #e9e0d0);
 }
 .anp-input::placeholder {
@@ -381,12 +381,12 @@ onBeforeUnmount(() => {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   font-variant-numeric: tabular-nums;
 }
 .anp-mark--btn {
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   color: var(--text-primary, #e9e0d0);
 }
 .anp-mark--btn:hover {
@@ -404,8 +404,8 @@ onBeforeUnmount(() => {
   gap: 8px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.035);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   transition: border-color 0.2s var(--hf-ease-base);
 }
 .anp-card:hover {

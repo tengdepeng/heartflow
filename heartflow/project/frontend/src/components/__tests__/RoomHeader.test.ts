@@ -55,10 +55,13 @@ describe('RoomHeader · 窄屏防挤压布局', () => {
     expect(block).toMatch(/\.rh-titles\s*\{[^}]*width:\s*100%[^}]*flex:\s*0 0 auto/s)
   })
 
-  it('窄屏下操作区独占一行且可横向滑动，邻接导航不被压扁', () => {
+  it('窄屏下操作区独占一行，邻接导航换行而非横滑（末位按钮不被裁出屏）', () => {
     const block = src.match(/@media \(max-width: 720px\)[\s\S]*?\n\}/)![0]
     expect(block).toMatch(/\.rh-actions\s*\{[^}]*overflow-x:\s*auto/s)
-    expect(block).toMatch(/\.rh-actions \.adj-nav\s*\{[^}]*width:\s*max-content/s)
+    // 2026-12-16 P0-2：原 width:max-content + nowrap 横滑把末位「成长庭院」裁出 390px 视口，
+    // 改为占满父宽并 wrap，所有按钮默认可达。
+    expect(block).toMatch(/\.rh-actions \.adj-nav\s*\{[^}]*flex-wrap:\s*wrap/s)
+    expect(block).toMatch(/\.rh-actions \.adj-nav\s*\{[^}]*width:\s*100%/s)
   })
 })
 

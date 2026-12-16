@@ -350,7 +350,7 @@ function fmtTime(iso: string) {
    .cgp-block/.cgp-key 低 α 叠成 rgb(145~200) 中灰；彩色原色按钮（#3498db/#e74c3c）
    压浅底物理无解。仅浅底翻浅面 + 前景走令牌深墨通道，深底 base 一字不动。 */
 [data-bg="light"] .cgp-block,
-[data-bg="light"] .cgp-key { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .cgp-key { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 
 [data-bg="light"] .cgp-rsa-btn,
 [data-bg="light"] .cgp-rotate-btn { color: rgb(var(--hf-ink-azure-122-138-184-rgb)); }

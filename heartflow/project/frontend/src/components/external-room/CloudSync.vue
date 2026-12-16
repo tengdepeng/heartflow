@@ -261,8 +261,8 @@ async function onFile(e: Event): Promise<void> {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   align-self: flex-start;
 }
 .cs-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
@@ -276,15 +276,15 @@ async function onFile(e: Event): Promise<void> {
 .cs-input {
   flex: 1 1 240px; min-width: 0;
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm);
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   color: var(--text-primary); font-family: inherit;
 }
 .cs-input::placeholder { opacity: 0.4; }
 
 .cs-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
-  background: rgba(255, 255, 255, 0.05); color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); color: var(--text-primary);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
   white-space: nowrap;
 }
 .cs-btn:hover:not(:disabled) { border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
@@ -297,7 +297,7 @@ async function onFile(e: Event): Promise<void> {
 .cs-status {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 .cs-stat { display: flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); }
 .cs-stat > span { opacity: 0.5; }

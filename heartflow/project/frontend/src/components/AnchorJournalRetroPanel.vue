@@ -397,7 +397,7 @@ const searched = computed(() =>
   max-width: 92vw;
   max-height: 82vh;
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.16);
   object-fit: contain;
 }
 </style>

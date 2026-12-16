@@ -615,7 +615,7 @@ function runPredict() {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   overflow: hidden;
 }
 .pmp-score-fill {
@@ -632,7 +632,7 @@ function runPredict() {
 .pmp-score-tone {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   font-size: var(--hf-f-xs);
 }
 .pmp-score-tone.good { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
@@ -930,7 +930,7 @@ function runPredict() {
   flex: 1;
   height: 5px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   overflow: hidden;
 }
 .pmp-source-fill {

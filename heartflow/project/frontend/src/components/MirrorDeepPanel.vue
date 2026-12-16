@@ -294,7 +294,7 @@ function intentLabel(i: TaskIntent): string {
   width: 100%;
   max-width: 520px;
   background: rgba(12, 14, 22, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
   backdrop-filter: blur(14px);
@@ -318,9 +318,9 @@ function intentLabel(i: TaskIntent): string {
   flex-wrap: wrap;
 }
 .mdp-tab {
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.09);
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -328,7 +328,7 @@ function intentLabel(i: TaskIntent): string {
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
-.mdp-tab:hover { color: rgba(255, 255, 255, 0.78); }
+.mdp-tab:hover { color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.78); }
 .mdp-tab.is-active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.3);
@@ -336,11 +336,11 @@ function intentLabel(i: TaskIntent): string {
 }
 .mdp-body { display: flex; flex-direction: column; gap: var(--hf-s-md); }
 .mdp-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.mdp-field-label { font-size: var(--hf-f-micro); color: rgba(255, 255, 255, 0.45); letter-spacing: 1px; }
+.mdp-field-label { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.45); letter-spacing: 1px; }
 .mdp-select-label { margin-top: var(--hf-s-xs); }
 .mdp-input {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   color: rgba(240, 242, 255, 0.9);
@@ -363,28 +363,28 @@ function intentLabel(i: TaskIntent): string {
 .mdp-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.16); }
 .mdp-btn:disabled { opacity: 0.35; cursor: default; }
 .mdp-btn-sm { padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); }
-.mdp-btn-ghost { background: transparent; border-color: rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.55); }
-.mdp-empty { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.4); }
+.mdp-btn-ghost { background: transparent; border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.15); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55); }
+.mdp-empty { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.4); }
 
 /* ---- 年度对话 ---- */
 .mdp-annual-ctrl { display: flex; align-items: flex-end; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .mdp-annual-ctrl .mdp-input { width: 90px; }
 .mdp-letter {
-  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  border-top: 1px dashed rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   padding-top: var(--hf-s-md);
   font-size: var(--hf-f-sm);
   color: rgba(235, 238, 252, 0.85);
   line-height: 1.7;
 }
 .mdp-letter-open, .mdp-letter-close { opacity: 0.75; font-style: italic; }
-.mdp-letter-empty { text-align: center; padding: var(--hf-s-lg) 0; color: rgba(255, 255, 255, 0.4); }
+.mdp-letter-empty { text-align: center; padding: var(--hf-s-lg) 0; color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.4); }
 .mdp-letter-months { margin: var(--hf-s-md) 0; }
 .mdp-letter-month { margin-bottom: var(--hf-s-md); }
 .mdp-letter-month-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--accent); display: block; margin-bottom: var(--hf-s-xs); }
 .mdp-letter-notes { margin: 0; padding-left: var(--hf-s-xs); list-style: none; }
 .mdp-letter-notes li { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) 0; border-left: 2px solid rgba(var(--accent-rgb), 0.2); padding-left: var(--hf-s-sm); }
 .mdp-letter-milestones { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin: var(--hf-s-sm) 0; }
-.mdp-letter-milestone-tag { font-size: var(--hf-f-xs); background: rgba(var(--accent-rgb), 0.1); border: 1px solid rgba(var(--accent-rgb), 0.2); border-radius: var(--hf-r-md); padding: var(--hf-s-xxs) var(--hf-s-sm); color: rgba(255, 255, 255, 0.75); }
+.mdp-letter-milestone-tag { font-size: var(--hf-f-xs); background: rgba(var(--accent-rgb), 0.1); border: 1px solid rgba(var(--accent-rgb), 0.2); border-radius: var(--hf-r-md); padding: var(--hf-s-xxs) var(--hf-s-sm); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.75); }
 
 /* ---- 幕僚调度 ---- */
 .mdp-dispatch-form { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -394,7 +394,7 @@ function intentLabel(i: TaskIntent): string {
   align-items: center;
   justify-content: center;
   
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   background: transparent;
   color: var(--hf-surface);
   font-size: var(--hf-f-xs);
@@ -408,10 +408,10 @@ function intentLabel(i: TaskIntent): string {
 }
 .mdp-chip.is-on { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.85); color: var(--accent); }
 .mdp-dispatch-actions { display: flex; align-items: center; gap: var(--hf-s-md); }
-.mdp-strategy { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); }
+.mdp-strategy { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5); }
 .mdp-dispatch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .mdp-dispatch-item {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -419,12 +419,12 @@ function intentLabel(i: TaskIntent): string {
 .mdp-dispatch-top { display: flex; justify-content: space-between; align-items: center; gap: var(--hf-s-sm); }
 .mdp-dispatch-order { font-size: var(--hf-f-sm); color: rgba(240, 242, 255, 0.9); }
 .mdp-dispatch-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); flex-shrink: 0; }
-.st-queued { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.55); }
+.st-queued { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55); }
 .st-running { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
 .st-done { background: rgba(120, 200, 150, 0.15); color: #8fdc9d; }
 .st-halted { background: rgba(230, 130, 120, 0.15); color: #f0a288; }
 .mdp-dispatch-steps { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin: var(--hf-s-sm) 0 var(--hf-s-xs); }
-.mdp-step-pill { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.05); color: var(--hf-surface); }
+.mdp-step-pill { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); color: var(--hf-surface); }
 .mdp-step-pill.st-working { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
 .mdp-step-pill.st-done { background: rgba(120, 200, 150, 0.12); color: rgba(140, 220, 160, 0.9); }
 .mdp-dispatch-ctrl { display: flex; gap: var(--hf-s-xs); justify-content: flex-end; }
@@ -434,17 +434,17 @@ function intentLabel(i: TaskIntent): string {
 .mdp-decompose-form .mdp-input { flex: 1; min-width: 160px;
 }
 .mdp-plan-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-md); }
-.mdp-plan-item { border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: var(--bg-surface); }
+.mdp-plan-item { border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: var(--bg-surface); }
 .mdp-plan-top { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .mdp-plan-task { font-size: var(--hf-f-sm); color: rgba(240, 242, 255, 0.92); flex: 1; }
-.mdp-plan-intent { font-size: var(--hf-f-micro); color: rgba(255, 255, 255, 0.42); }
-.mdp-plan-remove { border: none; background: none; color: rgba(255, 255, 255, 0.4); font-size: var(--hf-f-md); cursor: pointer; line-height: 1; }
-.mdp-plan-remove:hover { color: rgba(255, 255, 255, 0.8); }
+.mdp-plan-intent { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.42); }
+.mdp-plan-remove { border: none; background: none; color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.4); font-size: var(--hf-f-md); cursor: pointer; line-height: 1; }
+.mdp-plan-remove:hover { color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.8); }
 .mdp-plan-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .mdp-plan-step { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; }
 .mdp-step-check {
   width: 18px; height: 18px; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.2);
   background: transparent; color: var(--accent);
   font-size: var(--hf-f-xs); line-height: 1; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -456,7 +456,7 @@ function intentLabel(i: TaskIntent): string {
 .mdp-plan-step.st-done .mdp-step-title { opacity: 0.5; text-decoration: line-through; }
 .mdp-plan-step.st-done .mdp-step-check { background: rgba(120, 200, 150, 0.16); border-color: rgba(120, 200, 150, 0.5); }
 .mdp-step-title { flex: 1; font-size: var(--hf-f-xs); color: rgba(240, 242, 255, 0.88); }
-.mdp-step-est { font-size: var(--hf-f-micro); color: rgba(255, 255, 255, 0.35); }
+.mdp-step-est { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.35); }
 .mdp-step-prio { font-size: var(--hf-f-micro); color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: var(--hf-r-sm); padding: 0 var(--hf-s-xs); }
 
 /* ===== W2 A4 第74批：浅底整卡翻浅面 + 全前景深墨（深底 base 一字未改）=====
@@ -467,7 +467,7 @@ function intentLabel(i: TaskIntent): string {
 
 /* 卡片翻浅面 */
 [data-bg="light"] .mirror-deep {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
   border-color: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.12);
 }
 

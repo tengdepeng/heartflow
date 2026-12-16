@@ -557,7 +557,7 @@ onMounted(() => {
 
 /* 第67批 A4：.rna-panel rgba(--bg-card-rgb,0.5) 浅底叠中灰 ⇒ 翻浅面，
    badge/empty 的 var(--text-secondary) 随之达标；绕过令牌的变体同步翻深，防翻底新回归。 */
-[data-bg="light"] .rna-panel { background: rgba(255, 255, 255, 0.6); }
+[data-bg="light"] .rna-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.6); }
 [data-bg="light"] .rna-badge-positive { color: #4a6b3a; }
 [data-bg="light"] .rna-mode--active { color: #6b5410; }
 </style>

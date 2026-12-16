@@ -208,22 +208,22 @@ function toggle(e: HanziEntry) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.14); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; 
+   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; 
   min-height: var(--hf-ctrl-mini);
 }
 .hz-mode.on { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.85); }
 
 .hz-inputbox { margin-bottom: var(--hf-s-md); }
-.hz-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: var(--hf-f-sm); }
+.hz-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); color: inherit; font-size: var(--hf-f-sm); }
 
 .hz-ox { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
-.hz-o { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.1); background: transparent; color: inherit; font-size: var(--hf-f-sm); cursor: pointer; }
+.hz-o { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); background: transparent; color: inherit; font-size: var(--hf-f-sm); cursor: pointer; }
 .hz-o.on { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.85); }
 .hz-o-c { font-size: var(--hf-f-micro); opacity: 0.5; margin-left: var(--hf-s-xxs); }
 
 .hz-stroke { margin-bottom: var(--hf-s-md); }
 .hz-hist { display: flex; align-items: flex-end; gap: var(--hf-s-xxs); height: 44px; margin-bottom: var(--hf-s-sm); padding: 0 var(--hf-s-xxs); }
-.hz-bar { flex: 1; min-width: 2px; background: rgba(255,255,255,0.12); border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; transition: background var(--hf-motion-sm) var(--hf-ease-base); }
+.hz-bar { flex: 1; min-width: 2px; background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12); border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; transition: background var(--hf-motion-sm) var(--hf-ease-base); }
 .hz-bar.on { background: rgba(var(--accent-rgb), 0.55); }
 .hz-range { display: flex; align-items: center; gap: var(--hf-s-sm); margin: var(--hf-s-xs) 0; }
 .hz-range-lab { font-size: var(--hf-f-xs); opacity: 0.7; min-width: 56px; }
@@ -243,7 +243,7 @@ function toggle(e: HanziEntry) {
 .hz-card-btn.solo .hz-char { font-size: var(--hf-f-xl); width: 34px; }
 
 .hz-results { display: flex; flex-direction: column; gap: var(--hf-s-sm); max-height: 320px; overflow: auto; }
-.hz-card { display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: var(--bg-surface); cursor: pointer; }
+.hz-card { display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07); background: var(--bg-surface); cursor: pointer; }
 .hz-card:hover { background: rgba(var(--accent-rgb), 0.08); }
 .hz-card:active { transform: translateY(1px); }
 .hz-char { font-size: var(--hf-f-3xl); color: #e8dcc8; width: 44px; text-align: center; flex-shrink: 0; }

@@ -373,7 +373,7 @@ void props
 /* ---- 水晶球 ---- */
 .wcb-stage { display: flex; align-items: center; justify-content: center; height: 88px; }
 .wcb-ball { position: relative; width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(200, 220, 255, 0.9), rgba(120, 150, 220, 0.5) 45%, rgba(60, 80, 140, 0.7)); box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35); overflow: hidden; }
-.wcb-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); animation: wcb-shimmer 3.6s var(--hf-ease-in-out) infinite; }
+.wcb-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55) 50%, transparent 60%); animation: wcb-shimmer 3.6s var(--hf-ease-in-out) infinite; }
 .wcb-base { position: absolute; left: 50%; bottom: -8px; width: 34px; height: 12px; margin-left: -17px; border-radius: 0 0 var(--hf-r-sm) var(--hf-r-sm); background: linear-gradient(180deg, #6b5a3a, #3f3524); }
 @keyframes wcb-shimmer {
   0%, 100% { transform: translateX(-40%); opacity: 0.4; }

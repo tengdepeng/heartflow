@@ -1576,7 +1576,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+  background: linear-gradient(180deg, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08) 0%, transparent 50%);
   border-radius: var(--hf-r-sm);
 }
 .seed-progress-text {

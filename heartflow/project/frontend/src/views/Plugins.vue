@@ -529,7 +529,7 @@ function uninstall(id: string) {
   height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: rgba(232, 221, 208, 0.25);
+  background: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.25);
 }
 
 .cap-dot.ready {
@@ -542,7 +542,7 @@ function uninstall(id: string) {
 }
 
 .cap-dot.disabled {
-  background: rgba(232, 221, 208, 0.2);
+  background: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.2);
 }
 
 .cap-label {
@@ -608,7 +608,7 @@ function uninstall(id: string) {
 .perm-revoke-all:disabled {
   opacity: 0.35;
   cursor: default;
-  border-color: rgba(232, 221, 208, 0.12);
+  border-color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.12);
   color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3);
 }
 
@@ -641,7 +641,7 @@ function uninstall(id: string) {
   height: 20px;
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  background: rgba(232, 221, 208, 0.08);
+  background: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.08);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
@@ -659,7 +659,7 @@ function uninstall(id: string) {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: rgba(232, 221, 208, 0.55);
+  background: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   transition: all var(--hf-motion-lg);
 }
 

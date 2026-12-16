@@ -237,7 +237,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-empty span { display: block; font-size: var(--hf-f-3xl); margin-bottom: var(--hf-s-xs); }
 .hrp-empty p { margin: 0; line-height: 1.6; }
 .hrp-card {
-  margin: var(--hf-s-sm) 0; padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(255, 255, 255, 0.7);
+  margin: var(--hf-s-sm) 0; padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7);
   border: 1px solid rgba(107, 159, 196, 0.2); border-radius: var(--hf-r-md); cursor: pointer;
 }
 .hrp-card.unread { border-left: 3px solid var(--accent-blue); }
@@ -268,7 +268,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-section-title { padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: #3d7ea6; background: rgba(107, 159, 196, 0.08); cursor: pointer; }
 .hrp-section-content {
   margin: 0; padding: var(--hf-s-sm) var(--hf-s-sm); font-size: var(--hf-f-xs); line-height: 1.7; color: #4a5a6a;
-  white-space: pre-wrap; font-family: inherit; background: rgba(255, 255, 255, 0.5);
+  white-space: pre-wrap; font-family: inherit; background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
 }
 .hrp-recs { margin-top: var(--hf-s-sm); }
 .hrp-recs-title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); color: #1a1a2e; }

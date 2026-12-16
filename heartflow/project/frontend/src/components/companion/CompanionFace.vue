@@ -112,7 +112,7 @@ const ariaLabel = computed(() =>
   );
 }
 .cf-face--light {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.4);
   box-shadow: inset 0 0 0 1px rgba(120, 90, 50, 0.24);
 }
 </style>

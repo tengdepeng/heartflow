@@ -231,14 +231,14 @@ function duplicate(b: AIPromptTemplate): void {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
 }
 .pt-card--mine { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.06); border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.28); }
 .pt-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .pt-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); }
 .pt-tag {
   font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.07); opacity: 0.6;
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07); opacity: 0.6;
 }
 .pt-tag--cnt { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.16); color: var(--accent); opacity: 1; }
 .pt-card-meta { margin: 0; font-size: var(--hf-f-xs); opacity: 0.45; line-height: 1.5; word-break: break-all; }
@@ -247,8 +247,8 @@ function duplicate(b: AIPromptTemplate): void {
 
 .pt-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
-  background: rgba(255, 255, 255, 0.05); color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); color: var(--text-primary);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .pt-btn:hover { border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
 .pt-btn--primary { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.18); color: var(--accent); border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
@@ -272,11 +272,11 @@ function duplicate(b: AIPromptTemplate): void {
 .pt-label { font-size: var(--hf-f-xs); opacity: 0.6; }
 .pt-input {
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm);
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   color: var(--text-primary); font-family: inherit;
 }
 .pt-area { resize: vertical; line-height: 1.6; }
-.pt-vars { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06); }
+.pt-vars { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); }
 .pt-var { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .pt-var-name { font-size: var(--hf-f-xs); opacity: 0.7; min-width: 72px; font-family: var(--font-mono, ui-monospace, monospace); }
 

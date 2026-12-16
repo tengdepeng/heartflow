@@ -176,8 +176,8 @@ function del(id: string): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   align-self: flex-start;
 }
 .rc-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
@@ -193,7 +193,7 @@ function del(id: string): void {
 .rc-input {
   flex: 1 1 220px; min-width: 0;
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm);
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   color: var(--text-primary); font-family: inherit;
 }
 .rc-input:disabled { opacity: 0.4; cursor: default; }
@@ -202,8 +202,8 @@ function del(id: string): void {
 
 .rc-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
-  background: rgba(255, 255, 255, 0.05); color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); color: var(--text-primary);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
   white-space: nowrap;
 }
 .rc-btn:hover:not(:disabled) { border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
@@ -214,7 +214,7 @@ function del(id: string): void {
 
 .rc-switch {
   position: relative; width: 46px; height: 26px; border-radius: var(--hf-r-md); cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   transition: background var(--hf-motion-md) var(--hf-ease-base), border-color var(--hf-motion-md) var(--hf-ease-base); flex: none;
 }
 .rc-switch.is-on { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.5); }
@@ -229,7 +229,7 @@ function del(id: string): void {
 .rc-card {
   display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
 }
 .rc-card-main { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .rc-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); }

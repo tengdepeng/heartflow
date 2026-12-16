@@ -203,7 +203,7 @@ onMounted(() => {
 /* 第69批 A4 浅底中灰卡：.gsp-panel 硬深卡 rgba(14,16,24,0.42) 在浅底叠成
    rgb(146~149)；.gsp-btn 深靛 3.94、.gsp-stat em 金色 1.78。
    浅底翻浅面 + 前景走令牌深墨通道；es-panel 的 em/chip 属别文件，不动。 */
-[data-bg="light"] .gsp-panel { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .gsp-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 [data-bg="light"] .gsp-btn { color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85); }
 [data-bg="light"] .gsp-stat em { color: rgb(var(--hf-ink-warm-232-192-96-rgb)); }
 </style>

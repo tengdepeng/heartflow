@@ -78,7 +78,7 @@ function onSelectAll() {
   flex-direction: column;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
 }
@@ -88,13 +88,13 @@ function onSelectAll() {
   justify-content: space-between;
   gap: var(--hf-s-sm);
 }
-.lip-head-title { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); }
+.lip-head-title { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5); }
 .lip-select-all {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(160, 124, 140, 0.4);
   border-radius: var(--hf-r-xs);
   background: rgba(160, 124, 140, 0.1);
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.75);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -119,11 +119,11 @@ function onSelectAll() {
   border-radius: var(--hf-r-xs);
   background: var(--bg-surface);
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7);
   cursor: pointer;
   transition: border-color var(--hf-motion-sm), background var(--hf-motion-sm);
 }
-.lip-item:hover { background: rgba(255, 255, 255, 0.06); }
+.lip-item:hover { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); }
 .lip-item.selected { border-color: var(--accent-purple); background: rgba(160, 124, 140, 0.14); }
 
 .lip-badge {
@@ -141,6 +141,6 @@ function onSelectAll() {
 .lip-archived {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.35);
 }
 </style>

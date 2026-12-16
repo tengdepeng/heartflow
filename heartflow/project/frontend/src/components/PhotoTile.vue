@@ -47,12 +47,12 @@ withDefaults(
   display: block;
   overflow: hidden;
   /* 与 MirrorSelf .ms-orb / JadeBead .bead-glass 完全同源的净透琉璃配方 */
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.4);
   background:
-    linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 24%, rgba(255, 255, 255, 0) 44%),
-    radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 74%),
+    linear-gradient(178deg, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.26) 0%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07) 24%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0) 44%),
+    radial-gradient(ellipse 80% 32% at 50% 97%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.26), rgba(var(--hf-ink-gray-255-255-255-rgb), 0) 74%),
     radial-gradient(circle at 74% 66%, rgba(150, 176, 216, 0.15), rgba(150, 176, 216, 0) 58%),
-    radial-gradient(circle at 40% 34%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 56%, rgba(255, 255, 255, 0.008) 100%);
+    radial-gradient(circle at 40% 34%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.09), rgba(var(--hf-ink-gray-255-255-255-rgb), 0.025) 56%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.008) 100%);
   backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
   -webkit-backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
   box-shadow:
@@ -79,7 +79,7 @@ withDefaults(
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 24% 15% at 30% 21%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 38% 20% at 34% 29%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 76%);
+    radial-gradient(ellipse 24% 15% at 30% 21%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.6), rgba(var(--hf-ink-gray-255-255-255-rgb), 0) 72%),
+    radial-gradient(ellipse 38% 20% at 34% 29%, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.22), rgba(var(--hf-ink-gray-255-255-255-rgb), 0) 76%);
 }
 </style>

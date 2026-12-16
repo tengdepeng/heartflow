@@ -366,8 +366,8 @@ function syncReminders() {
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
 }
 .mp-head {
   display: flex;
@@ -389,7 +389,7 @@ function syncReminders() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   margin-bottom: var(--hf-s-md);
 }
 .mp-form-row {
@@ -402,8 +402,8 @@ function syncReminders() {
 .mp-input {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   color: inherit;
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -433,7 +433,7 @@ function syncReminders() {
   width: 26px;
   height: 26px;
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -478,7 +478,7 @@ function syncReminders() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   margin-bottom: var(--hf-s-md);
 }
 .mp-slot-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -504,7 +504,7 @@ function syncReminders() {
   cursor: pointer;
 }
 .mp-slot-btn-ghost {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
   background: transparent;
   color: inherit;
   opacity: 0.7;
@@ -513,7 +513,7 @@ function syncReminders() {
   margin-top: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -527,12 +527,12 @@ function syncReminders() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   margin-bottom: var(--hf-s-md);
 }
 .mp-item {
   padding: var(--hf-s-sm) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 .mp-item:last-of-type { border-bottom: none; }
 .mp-item.off { opacity: 0.5; }
@@ -551,7 +551,7 @@ function syncReminders() {
 .mp-item-toggle {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -587,7 +587,7 @@ function syncReminders() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   margin-bottom: var(--hf-s-md);
 }
 .mp-bars {
@@ -616,7 +616,7 @@ function syncReminders() {
   max-width: 18px;
   height: 2px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
 }
 
 /* 副作用 */
@@ -624,13 +624,13 @@ function syncReminders() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 .mp-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .mp-chip {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -647,7 +647,7 @@ function syncReminders() {
 .mp-add-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -659,14 +659,14 @@ function syncReminders() {
 .mp-sev {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
   background: transparent;
   color: var(--w2-mp-sev-fg, var(--sev-src, inherit));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
-.mp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: var(--hf-fw-semibold); }
+.mp-sev.is-on { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); font-weight: var(--hf-fw-semibold); }
 .mp-se-stats { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
 .mp-se-stat { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .mp-stat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
@@ -677,7 +677,7 @@ function syncReminders() {
 .mp-se-tag {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   font-size: var(--hf-f-xs);
   opacity: 0.75;
 }

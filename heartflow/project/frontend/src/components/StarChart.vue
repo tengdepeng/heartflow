@@ -532,7 +532,7 @@ const enclosures = THREE_ENCLOSURES
 }
 .sc-asteroid-dot:hover {
   fill: rgba(185, 242, 195, 1);
-  stroke: rgba(255, 255, 255, 0.9);
+  stroke: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.9);
   stroke-width: 1.3;
 }
 .sc-asteroid-label {

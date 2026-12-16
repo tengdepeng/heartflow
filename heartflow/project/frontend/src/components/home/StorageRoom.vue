@@ -320,7 +320,7 @@ onMounted(() => {
   font-variant-numeric: tabular-nums;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
 }
 
 /* ---- 存放的旧物 ---- */
@@ -336,7 +336,7 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
   border: 1px solid rgba(184, 168, 144, 0.08);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
@@ -459,7 +459,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
   border: 1px dashed rgba(184, 168, 144, 0.12);
 }
 
@@ -599,7 +599,7 @@ onMounted(() => {
   height: 28px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   color: var(--text-secondary);
   font-size: var(--hf-f-lg);
   line-height: 1;
@@ -647,8 +647,8 @@ onMounted(() => {
   color: var(--text-secondary);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
 }
 
 .detail-fade-enter-active,

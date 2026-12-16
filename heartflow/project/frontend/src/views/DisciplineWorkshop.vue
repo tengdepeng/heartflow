@@ -846,15 +846,15 @@ onMounted(() => {
 
 /* 完成率 */
 /* 连击段位 · 排行榜（INCR-434） */
-.dw-streak-board { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.07); }
+.dw-streak-board { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07); }
 .dw-streak-board-head { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.6rem; }
 .dw-streak-board-title { font-size: 0.98rem; font-weight: var(--hf-fw-semibold); color: var(--text-primary); }
 .dw-streak-board-sub { font-size: 0.75rem; color: var(--text-secondary, #9a9088); }
 .dw-streak-row {
   display: flex; align-items: center; gap: 0.6rem;
   padding: 0.5rem 0.65rem; margin-bottom: 0.4rem;
-  border-radius: 0.6rem; background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 0.6rem; background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 .dw-streak-emoji { font-size: 1.25rem; flex: 0 0 auto; }
 .dw-streak-main { flex: 1; min-width: 0; }
@@ -876,7 +876,7 @@ onMounted(() => {
   border: 1px solid transparent; opacity: 0.45;
   background: var(--bg-surface);
 }
-.dw-ladder-step.dw-ladder--reached { opacity: 1; background: rgba(255,255,255,0.06); }
+.dw-ladder-step.dw-ladder--reached { opacity: 1; background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); }
 
 .completion-rate { margin: 0.5rem 0; }
 .rate-number { font-size: 2.5rem; font-weight: var(--hf-fw-bold); color: var(--text-primary); display: block; }
@@ -941,7 +941,7 @@ onMounted(() => {
 .pc-bars { display: flex; flex-direction: column; gap: 0.35rem; }
 .pc-bar-row { display: grid; grid-template-columns: 52px 1fr 28px; align-items: center; gap: 0.5rem; }
 .pc-bar-label { font-size: 0.72rem; color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.7)); text-align: right; }
-.pc-bar-track { height: 8px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.pc-bar-track { height: 8px; border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); overflow: hidden; }
 .pc-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: var(--accent, #d4a574); transition: width var(--hf-motion-2xl) var(--hf-ease-base); }
 .pc-bar-count { font-size: 0.72rem; color: var(--text-primary); text-align: right; font-variant-numeric: tabular-nums; }
 .perception-empty { font-size: 0.8rem; color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.5)); text-align: center; padding: 1.5rem 0; }

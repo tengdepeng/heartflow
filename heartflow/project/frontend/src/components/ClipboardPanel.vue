@@ -361,7 +361,7 @@ function fmtTime(iso: string): string {
 [data-bg="light"] .clp-btn-clean { color: #8a3a2a; }
 /* 第62批 A4：.clp-panel 用 rgba(--bg-card-rgb,0.45) 浅底叠中灰 rgb150 ⇒ 翻浅面；
    卡上状态原色/低α深墨随之重算，逐类补覆写 */
-[data-bg="light"] .clp-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .clp-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.88); }
 [data-bg="light"] .clp-stat-num { color: rgba(var(--hf-ink-warm-36-31-24-rgb), 1); }
 [data-bg="light"] .clp-stat-pinned { color: #6b5410; }
 [data-bg="light"] .clp-stat-top { color: #4a6b3a; }

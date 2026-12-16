@@ -388,7 +388,7 @@ function remove(id: string) {
   color: var(--accent);
   font-size: var(--hf-f-micro);
 }
-.ex-band-insufficient { color: var(--text-secondary); border-color: rgba(255, 255, 255, 0.14); }
+.ex-band-insufficient { color: var(--text-secondary); border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14); }
 .ex-band-lower { color: var(--accent-text); border-color: rgba(107, 159, 196, 0.4); }
 .ex-band-higher { color: #c8a24a; border-color: rgba(200, 162, 74, 0.4); }
 .ex-band-steady { color: var(--accent); }

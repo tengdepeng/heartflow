@@ -905,7 +905,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 /* W2 A4 第75批：.tg-type-chip 用 rgba(var(--bg-card-rgb),0.3) 浅底叠 rgb182 中灰；
    .type-count 品红 rgb(160,124,140) 压中灰 1.71。浅底翻 chip 浅面 + 同卡前景走深墨；
    深底 base 不动（值守恒）。type-count 同名也在 InsightPanel，本条仅作用于 tg-type-chip 内。 */
-[data-bg="light"] .tg-type-chip { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .tg-type-chip { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 [data-bg="light"] .tg-type-chip .type-label,
 [data-bg="light"] .tg-type-chip .type-count { color: rgba(43, 38, 32, 0.85); }
 [data-bg="light"] .tg-type-chip.active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.22); }

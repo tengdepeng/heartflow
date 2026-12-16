@@ -8,6 +8,20 @@ import type { Anchor } from '../../modules/anchor/types'
 import { emitRoomSignal, clearRoomSignals, getSignals } from '../../modules/room-resonance'
 import { todayKey } from '../../modules/anchor/photo-diary'
 
+// ---- mock vue-router ----
+// DailyAnchor.vue:544 useRoute().query.journal + useRoomNavigation.ts:100 watch(() => route.path)；
+// 无 router plugin 时 useRoute()/useRouter() 均 undefined ⇒ route.path/query 抛 TypeError（整文件挂载即崩）。
+// 照 BodyWisdom.test.ts / Archive.test.ts 范例保留 actual，仅覆写 hook 与 Link。
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual<typeof import('vue-router')>('vue-router')
+  return {
+    ...actual,
+    useRoute: () => ({ query: {}, params: {}, path: '/daily-anchor' }),
+    useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+    RouterLink: { template: '<a><slot /></a>' },
+  }
+})
+
 // ---- 模拟锚点数据 ----
 const mockAnchorData = ref<Anchor[]>([])
 
@@ -152,7 +166,14 @@ vi.mock('../../modules/anchor/types', () => ({
 }))
 
 const mockKVStore: Record<string, any> = {}
+const mockStorageVersion = ref(0)
 vi.mock('../../engine/storage', () => ({
+  // PhotoMemoryPanel/多个 home 卡片在 computed getter 内调 trackStorage() 建响应式依赖边，
+  // 不导出会在挂载时抛 [vitest] No "trackStorage" export is defined（整文件崩）。
+  // 照 Archive.test.ts 范例：trackStorage 读 storageVersion.value 即可。
+  trackStorage: () => { void mockStorageVersion.value },
+  // getter 延迟读取：vi.mock 被 hoist，直接写 storageVersion: mockStorageVersion 会 TDZ 崩
+  get storageVersion() { return mockStorageVersion },
   storage: {
     getKV: vi.fn((key: string, defaultValue: any) => {
       return key in mockKVStore ? mockKVStore[key] : defaultValue

@@ -104,8 +104,8 @@ function sizeLabel(variety: FlowerVariety | null): string {
   margin: var(--hf-s-lg) 0;
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   backdrop-filter: blur(6px);
 }
 .ghp-head {
@@ -119,7 +119,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92);
 }
 .ghp-season {
   display: inline-flex;
@@ -129,8 +129,8 @@ function sizeLabel(variety: FlowerVariety | null): string {
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-sm);
   color: var(--bg-elevated);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
 }
 .ghp-season--spring { color: #f3a6c0; }
 .ghp-season--summer { color: var(--warning); }
@@ -149,27 +149,27 @@ function sizeLabel(variety: FlowerVariety | null): string {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 .ghp-metric-num {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-bold);
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.95);
   line-height: 1.1;
 }
 .ghp-metric-num i {
   font-size: var(--hf-f-base);
   font-style: normal;
   margin-left: var(--hf-s-xxs);
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55);
 }
 .ghp-metric-label {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.8);
 }
 .ghp-metric-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
 }
 .ghp-varieties {
   list-style: none;
@@ -185,7 +185,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.025);
 }
 .ghp-var-icon {
   font-size: var(--hf-icon-sm);
@@ -194,7 +194,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
 }
 .ghp-var-label {
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.8);
   width: 52px;
   flex-shrink: 0;
 }
@@ -207,7 +207,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
 }
 .ghp-var-name {
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.9);
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -217,7 +217,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   color: var(--hf-surface);
 }
 .ghp-rarity--rare .ghp-rarity-tag { color: #9fc6ff; background: rgba(159, 198, 255, 0.14); }
@@ -226,14 +226,14 @@ function sizeLabel(variety: FlowerVariety | null): string {
 .ghp-var-empty {
   font-size: var(--hf-f-xs);
   /* W2 第47批：alpha 0.35 ⇒ 深底 3.22；提到 0.75（实测深 10.21）。 */
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.75);
   font-style: italic;
 }
 .ghp-var-size {
   margin-left: auto;
   padding-left: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.4);
   flex-shrink: 0;
 }
 /* W2 第十四批：健康度等级色改由「语义类 + CSS 令牌」承载。

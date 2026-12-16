@@ -32,6 +32,13 @@ vi.mock('pinia', () => ({
   createPinia: () => ({}),
 }))
 
+// 书架「藏书」分区内的 FeatureBookShelf 用 useRouter/useRoute，mock 掉消除注入告警
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }),
+  useRoute: () => ({ query: {}, params: {}, path: '/reading' }),
+  RouterLink: { template: '<a><slot /></a>' },
+}))
+
 // ---- Mock TTS 环境 ----
 const spoken: string[] = []
 let endHandlers: (() => void)[] = []
@@ -61,6 +68,14 @@ const SEED_BOOK = {
   status: 'reading', tags: [], quotes: [], totalReadingTime: 0, lastPosition: 1,
 }
 
+/** 按标签文案找入口，避免新增「著书」等 tab 后索引漂移造成假挂 */
+async function clickHallTab(wrapper: any, label: string): Promise<void> {
+  const tab = wrapper.findAll('.rh-tab').find((t: any) => t.text().includes(label))
+  expect(tab, `阅览殿应有「${label}」标签`).toBeTruthy()
+  await tab!.trigger('click')
+  await wrapper.vm.$nextTick()
+}
+
 async function getWrapper() {
   const { default: ReadingHall } = await import('../ReadingHall.vue')
   return mount(ReadingHall, {
@@ -86,13 +101,18 @@ async function getWrapper() {
 
 // 切到书架 → 打开有正文的书 → 进入书卷 tab 的沉浸阅读器 + 听书面板
   async function openSeededBook(wrapper: any) {
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[5].trigger('click')
+    await clickHallTab(wrapper, '书架')
+    // 书架 tab 现渲染 UnifiedShelfPanel，默认在「功能书」分区；
+    // 「打开阅读」按钮(.bsf-read)在「藏书」分区(BookShelfPanel)下，须先切分区。
+    // 这是历史书架重构后的真实入口路径，缺这步 ⇒  guarding 断言必挂。
+    const booksSection = wrapper.find('[data-test="shelf-section-books"]')
+    expect(booksSection.exists(), '书架应有「藏书」分区').toBe(true)
+    await booksSection.trigger('click')
     await wrapper.vm.$nextTick()
     // 入口守卫：「打开阅读」按钮不存在 ⇒ 后面全部操作都是空转，
     // 而空转不会报错，只会静默产生假绿。必须在这里就断言出来。
     const readBtn = wrapper.find('.bsf-read')
-    expect(readBtn.exists(), '书架应渲染「打开阅读」按钮').toBe(true)
+    expect(readBtn.exists(), '书架藏书分区应渲染「打开阅读」按钮').toBe(true)
     await readBtn.trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()

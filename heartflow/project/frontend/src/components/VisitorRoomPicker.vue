@@ -86,7 +86,7 @@ function pickNone(): void {
 .vrp-toggle {
   display: flex; align-items: center; gap: var(--hf-s-sm); width: 100%;
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); font-size: var(--hf-f-xs);
   font-family: inherit; cursor: pointer; text-align: left;
 }
@@ -95,13 +95,13 @@ function pickNone(): void {
 .vrp-summary { color: var(--text-mid, rgba(232, 221, 208, 0.65)); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vrp-chevron { color: var(--text-mid, rgba(232, 221, 208, 0.65)); transition: transform var(--hf-motion-md); }
 .vrp-chevron.open { transform: rotate(180deg); }
-.vrp-panel { margin-top: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(255,255,255,0.025); }
+.vrp-panel { margin-top: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.025); }
 .vrp-quick { display: flex; align-items: center; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
-.vrp-mini { padding: 2px 8px; border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.12); background: transparent; color: var(--text-mid, rgba(232, 221, 208, 0.65)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
+.vrp-mini { padding: 2px 8px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12); background: transparent; color: var(--text-mid, rgba(232, 221, 208, 0.65)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .vrp-mini:hover { border-color: rgba(var(--accent-rgb), 0.85); color: var(--accent-text, var(--accent)); }
 .vrp-hint-text { margin-left: auto; color: var(--text-low, rgba(232, 221, 208, 0.4)); font-size: var(--hf-f-xs); }
 .vrp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; max-height: 240px; overflow-y: auto; }
-.vrp-item { display: flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); cursor: pointer; font-size: var(--hf-f-xs); color: var(--text-mid, rgba(232, 221, 208, 0.65)); min-width: 0; }
+.vrp-item { display: flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02); cursor: pointer; font-size: var(--hf-f-xs); color: var(--text-mid, rgba(232, 221, 208, 0.65)); min-width: 0; }
 .vrp-item:hover { border-color: rgba(var(--accent-rgb), 0.4); }
 .vrp-item.on { border-color: rgba(var(--accent-rgb), 0.6); background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text, var(--accent)); }
 .vrp-item input { accent-color: var(--accent); margin: 0; flex: none; }

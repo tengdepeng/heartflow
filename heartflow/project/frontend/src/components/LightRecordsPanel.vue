@@ -183,7 +183,7 @@ const { activeMeditations, archivedMeditations, activeReleases, archivedReleases
 /* W2 A4 第68批：.lr-section rgba(--bg-card-rgb,0.5) 浅底未翻浅面，实测 rgb(146,145,145) 中灰卡，
    .lr-count / .lr-empty 的 --text-secondary（浅底暖墨 α0.85）仅 4.37:1。
    浅底翻浅面 + 文字翻深墨；深底 base 一字不改（值守恒）。 */
-[data-bg="light"] .lr-section { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .lr-section { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 [data-bg="light"] .lr-count,
 [data-bg="light"] .lr-empty { color: #2b2620; }
 </style>

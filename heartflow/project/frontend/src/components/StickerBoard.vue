@@ -336,7 +336,7 @@ function onReset(): void {
 .sb-note-input {
   width: 100%; height: 80%; font-family: var(--hf-font-hand, 'Comic Sans MS', cursive);
   font-size: 11px; border: 0.5px solid var(--accent); border-radius: 2px;
-  background: rgba(255, 255, 255, 0.08); color: inherit; padding: 2px; resize: none;
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); color: inherit; padding: 2px; resize: none;
 }
 .sb-tape {
   position: absolute; top: -6px; left: 50%; width: 40%; height: 13px;

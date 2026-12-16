@@ -353,8 +353,8 @@ onUnmounted(stopCamera)
   background: var(--hf-overlay-black-12);
 }
 .gcap-idle-icon { font-size: var(--hf-icon-xl); }
-.gcap-idle-title { margin: 0; font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.9); }
-.gcap-idle-sub { margin: 0; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.55); }
+.gcap-idle-title { margin: 0; font-size: var(--hf-f-sm); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.9); }
+.gcap-idle-sub { margin: 0; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55); }
 
 .gcap-result-overlay {
   position: absolute;

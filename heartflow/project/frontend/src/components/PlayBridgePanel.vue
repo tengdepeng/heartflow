@@ -144,8 +144,8 @@ function priLabel(p: PlayRecommendation['priority']): string {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06), rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02));
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
 }
@@ -165,8 +165,8 @@ function priLabel(p: PlayRecommendation['priority']): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
   color: var(--text-soft, #c9c5bc);
 }
 .pbp-card {
@@ -176,7 +176,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
 }
 .pbp-card-t {
   font-size: var(--hf-f-xs);
@@ -212,8 +212,8 @@ function priLabel(p: PlayRecommendation['priority']): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
 }
 .pbp-roi-list {
   display: flex;
@@ -234,7 +234,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
   flex: 1;
   height: 5px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   overflow: hidden;
 }
 .pbp-roi-fill {
@@ -297,7 +297,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
   flex: 1;
   height: 5px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   overflow: hidden;
 }
 .pbp-profile-fill {

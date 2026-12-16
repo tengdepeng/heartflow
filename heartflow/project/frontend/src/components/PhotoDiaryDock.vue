@@ -88,7 +88,7 @@ function goAlbum() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   font-size: var(--hf-f-sm);
 }
 .pd-dock-badge {

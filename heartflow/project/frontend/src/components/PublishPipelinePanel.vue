@@ -390,7 +390,7 @@ function formatDuration(ms: number) {
 .ppl-panel {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(180deg, var(--bg-surface), rgba(255, 255, 255, 0.01));
+  background: linear-gradient(180deg, var(--bg-surface), rgba(var(--hf-ink-gray-255-255-255-rgb), 0.01));
   padding: var(--hf-s-lg);
   margin-bottom: var(--hf-s-lg);
 }
@@ -432,7 +432,7 @@ function formatDuration(ms: number) {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
 }
 
 .ppl-stat b {
@@ -459,7 +459,7 @@ function formatDuration(ms: number) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
@@ -493,7 +493,7 @@ function formatDuration(ms: number) {
 }
 
 .ppl-item {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
@@ -501,11 +501,11 @@ function formatDuration(ms: number) {
 }
 
 .ppl-item:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.16);
 }
 
 .ppl-item.active {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.25);
   background: var(--bg-surface);
 }
 
@@ -520,7 +520,7 @@ function formatDuration(ms: number) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
@@ -541,7 +541,7 @@ function formatDuration(ms: number) {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   color: var(--text-secondary, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55));
 }
 
@@ -572,14 +572,14 @@ function formatDuration(ms: number) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   color: var(--text-primary);
   cursor: pointer;
 }
 
 .panel-btn.small:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
 }
 
 .panel-btn.small.danger {
@@ -594,7 +594,7 @@ function formatDuration(ms: number) {
 .ppl-history {
   margin-top: var(--hf-s-sm);
   padding-top: var(--hf-s-sm);
-  border-top: 1px dashed rgba(255, 255, 255, 0.09);
+  border-top: 1px dashed rgba(var(--hf-ink-gray-255-255-255-rgb), 0.09);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
@@ -630,7 +630,7 @@ function formatDuration(ms: number) {
 }
 
 .ppl-version {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
 }
@@ -674,7 +674,7 @@ function formatDuration(ms: number) {
 
 .ppl-diff {
   margin-top: var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm);
 }
@@ -734,7 +734,7 @@ function formatDuration(ms: number) {
 }
 
 .ppl-stat-card {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm);
 }

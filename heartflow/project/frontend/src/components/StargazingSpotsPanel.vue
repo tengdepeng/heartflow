@@ -77,7 +77,7 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 
 <style scoped>
 .sgs-panel {
-  margin-top: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  margin-top: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px dashed rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
 }
 .sgs-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
 .sgs-title { margin: 0; }
@@ -87,12 +87,12 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 .sgs-search {
   flex: 1 1 200px; min-width: 160px; padding: var(--hf-s-sm) var(--hf-s-md); font-size: var(--hf-f-sm);
   border: 1px solid rgba(148, 163, 184, 0.28); border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04); color: inherit;
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); color: inherit;
 }
 .sgs-prov {
   padding: var(--hf-s-sm) var(--hf-s-md); font-size: var(--hf-f-xs);
   border: 1px solid rgba(148, 163, 184, 0.28); border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04); color: var(--w2-sgs-prov-fg, inherit);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); color: var(--w2-sgs-prov-fg, inherit);
 }
 .sgs-current {
   margin: 0 0 var(--hf-s-md); font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-138-180-255-rgb)); opacity: 0.92;

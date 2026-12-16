@@ -339,7 +339,7 @@ function saveBudget() {
   background: rgba(var(--accent-rgb), 0.85);
 }
 .pd-storage-seg.thumb {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.35);
 }
 .pd-storage-seg.meta {
   background: var(--hf-overlay-white-9);
@@ -366,7 +366,7 @@ function saveBudget() {
   background: rgba(var(--accent-rgb), 0.85);
 }
 .pd-storage-dot.thumb {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.35);
 }
 .pd-storage-dot.meta {
   background: var(--hf-overlay-white-9);
@@ -394,7 +394,7 @@ function saveBudget() {
   flex-direction: column;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.03);
   border: 1px solid var(--hf-overlay-white-4);
   border-radius: var(--hf-r-md);
 }

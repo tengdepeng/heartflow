@@ -272,5 +272,5 @@ function onSchedEnd(e: Event) {
 }
 
 /* W2 guard 路由浅底对比度收编：浅底主按钮实为深靛底，文字须翻浅；深底 base 不动。 */
-[data-bg="light"] .ec-btn-primary { --w2-ec-primary-bg: var(--accent); color: rgba(255, 255, 255, 0.95); }
+[data-bg="light"] .ec-btn-primary { --w2-ec-primary-bg: var(--accent); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.95); }
 </style>

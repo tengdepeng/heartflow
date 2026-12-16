@@ -128,7 +128,7 @@ const segments = computed(() => graph.value.edges.map(edge => {
 .lt2-node .lt2-dot { filter: drop-shadow(0 0 5px currentColor); }
 .lt2-node.teacher .lt2-dot { filter: drop-shadow(0 0 9px rgba(240, 201, 138, 0.8)); }
 .lt2-label { fill: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); font-size: 11px; }
-.lt2-node.faded .lt2-label { fill: rgba(232, 221, 208, 0.45); }
+.lt2-node.faded .lt2-label { fill: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45); }
 .lt2-legend { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; margin-top: var(--hf-s-sm); }
 .lt2-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: var(--hf-f-micro); color: var(--text-mid, rgba(232, 221, 208, 0.65)); }
 .lt2-dot-inline { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }

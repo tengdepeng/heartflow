@@ -107,15 +107,15 @@ function contentHtml(r: SearchResult): string {
 [data-bg="light"] .nsearch-stats { opacity: 0.8; } /* 0.45 稀释 2.82→8.72 */
 
 .nsearch-inputbox { position: relative; }
-.nsearch-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: var(--hf-f-sm); }
+.nsearch-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); color: inherit; font-size: var(--hf-f-sm); }
 .nsearch-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: inherit; opacity: 0.5; cursor: pointer; }
 
 .nsearch-suggest { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
-.nsearch-suggestion { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.1); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.nsearch-suggestion { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
 .nsearch-sug-meta { font-size: var(--hf-f-micro); opacity: 0.45; }
 
 .nsearch-results { margin-top: var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.nsearch-result { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: var(--bg-surface); cursor: pointer; }
+.nsearch-result { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07); background: var(--bg-surface); cursor: pointer; }
 .nsearch-result:hover { background: rgba(var(--accent-rgb), 0.08); }
 .nsearch-result-title { font-size: var(--hf-f-sm); color: #e8dcc8; }
 .nsearch-result-title :deep(mark) { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.3); color: inherit; border-radius: var(--hf-r-hair); }

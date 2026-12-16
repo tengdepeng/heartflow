@@ -5,6 +5,20 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { getLocalDateKey } from '../../utils/time'
 
+// ---- mock vue-router ----
+// KnowledgeTower.vue:491 useRouter()/useRoute()，第502行 route.query.view 读内嵌视图；
+// 无 router plugin 时二者 undefined ⇒ route.query 抛 TypeError（整文件挂载即崩）。
+// 照 BodyWisdom.test.ts / Archive.test.ts 范例保留 actual，仅覆写 hook 与 Link。
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual<typeof import('vue-router')>('vue-router')
+  return {
+    ...actual,
+    useRoute: () => ({ query: {}, params: {}, path: '/knowledge-tower' }),
+    useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+    RouterLink: { template: '<a><slot /></a>' },
+  }
+})
+
 const mockStore: Record<string, any> = {}
 const mockGetKV = vi.fn((_key: string, def: any) => mockStore[_key] ?? def)
 const mockSetKV = vi.fn((key: string, val: any) => { mockStore[key] = val })

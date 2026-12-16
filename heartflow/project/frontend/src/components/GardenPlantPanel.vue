@@ -399,7 +399,7 @@ function onInkInput(id: string, ev: Event): void {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.28);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 

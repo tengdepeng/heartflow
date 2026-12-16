@@ -201,9 +201,9 @@ function formatTime(iso: string) {
 /* W2 A4 第72批：与 AggregationPanel 同构中灰簇 —— 深底卡 rgba(20,24,20,0.35) 在浅底
    泄漏叠成 rgb(166,166,162)，卡上低 α 暖墨压中灰物理无解。浅底翻浅面 + 同卡前景逐一翻深墨；
    深底 base 一字不改（值守恒）。 */
-[data-bg="light"] .fts-panel { background: rgba(255, 255, 255, 0.92); }
-[data-bg="light"] .fts-block { background: rgba(255, 255, 255, 0.92); }
-[data-bg="light"] .fts-input { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .fts-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
+[data-bg="light"] .fts-block { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
+[data-bg="light"] .fts-input { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 
 [data-bg="light"] .fts-panel-title,
 [data-bg="light"] .fts-panel-sub,

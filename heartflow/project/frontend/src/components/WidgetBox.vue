@@ -242,7 +242,7 @@ onUnmounted(() => {
 [data-bg="light"] .wb-btn-active { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
 
 [data-bg="light"] .wb-add,
-[data-bg="light"] .wb-canvas { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .wb-canvas { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.88); }
 [data-bg="light"] .wb-add-label,
 [data-bg="light"] .wb-empty { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
 [data-bg="light"] .wb-add-chip { color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }

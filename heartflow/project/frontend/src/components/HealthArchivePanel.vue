@@ -278,7 +278,7 @@ function generate() {
    卡内文字全面崩；中灰块上暗字无解（需近白 L>=0.841 才达 4.5），故翻卡片底色。
    深底 base 逐字节零改动，以下全部限定 [data-bg="light"]。 */
 [data-bg="light"] .hcarch {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.65);
 }
 [data-bg="light"] .hcarch-date,
 [data-bg="light"] .hcarch-dim-label,

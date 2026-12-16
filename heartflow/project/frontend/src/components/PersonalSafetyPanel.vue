@@ -159,7 +159,7 @@ function fmtTime(ts: number) {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   backdrop-filter: blur(10px);
 }
 .ps-panel-head {
@@ -186,7 +186,7 @@ function fmtTime(ts: number) {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
 }
 .ps-block-head {
   display: flex;
@@ -209,9 +209,9 @@ function fmtTime(ts: number) {
 .ps-select,
 .ps-input {
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -223,15 +223,15 @@ function fmtTime(ts: number) {
 .ps-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
-.ps-btn:hover { background: rgba(255, 255, 255, 0.09); }
+.ps-btn:hover { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.09); }
 .ps-btn-primary {
   background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
@@ -252,7 +252,7 @@ function fmtTime(ts: number) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   color: var(--text-medium);
 }
 .ps-status-sent { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.2); color: #e0a090; }
@@ -293,8 +293,8 @@ function fmtTime(ts: number) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.025);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   font-size: var(--hf-f-xs);
 }
 .ps-item-icon { flex: none; }
@@ -302,7 +302,7 @@ function fmtTime(ts: number) {
 .ps-item-relation { font-size: var(--hf-f-xs); color: var(--text-low); }
 /* 第69批 A4 浅底中灰卡：.ps-panel 硬深卡在浅底叠成 rgb(148)，标题暖白 2.55。
    浅底翻浅面 + 标题走深墨通道；ps-btn 彩色原色属 A5/GENERIC，登记下批不动。 */
-[data-bg="light"] .ps-panel { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .ps-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 [data-bg="light"] .ps-panel-title { color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92); }
 /* W2 guard 路由：上批登记的 ps-btn 彩色原色本批实测真失败，深底 base 照旧不动。 */
 [data-bg="light"] .ps-btn { color: rgba(62, 52, 40, 0.9); }

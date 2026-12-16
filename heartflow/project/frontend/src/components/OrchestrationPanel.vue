@@ -530,7 +530,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   color: var(--text-primary);
   font-size: var(--hf-f-xs);
   width: 110px;
@@ -578,7 +578,7 @@ function formatTime(ts: string): string {
   width: 34px;
   height: 18px;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
   position: relative;
   transition: background var(--hf-motion-md);
 }
@@ -640,7 +640,7 @@ function formatTime(ts: string): string {
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   overflow: hidden;
 }
 .ocp-type-fill {

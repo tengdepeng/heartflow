@@ -1011,9 +1011,9 @@ watch(() => timer.isCompleted, (done) => {
 .immersive-mode {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.66);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
@@ -1022,20 +1022,20 @@ watch(() => timer.isCompleted, (done) => {
 .immersive-mode.active {
   background: rgba(226, 236, 252, 0.16);
   border-color: rgba(226, 236, 252, 0.34);
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.95);
 }
 .immersive-enter {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.72);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
-.immersive-enter:hover { background: rgba(255, 255, 255, 0.1); }
+.immersive-enter:hover { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); }
 
 /* TimerControls 紧凑化 */
 .orb-controls :deep(.timer-controls) {

@@ -262,7 +262,7 @@ function tlPct(count: number): string {
      html 部分保持全局、scope 属性落在组件类上 ⇒ 既限定深底又保住 scoped 隔离，
      浅底（html[data-bg="light"]）不匹配 ⇒ 浅底零影响。 */
 html:not([data-bg="light"]) .hbp { color: var(--text-primary); }
-html:not([data-bg="light"]) .hbp-heat { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.08); }
+html:not([data-bg="light"]) .hbp-heat { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); }
 
 /* 主文字层：opacity 归 1，颜色用不透明暖白 */
 html:not([data-bg="light"]) .hbp-sub { --w2-hbp-sub-op: 1; --w2-hbp-sub-fg: rgba(232, 224, 216, 0.85); }
@@ -283,14 +283,14 @@ html:not([data-bg="light"]) .hbp-deco-count i { --w2-hbp-unit-op: 1; --w2-hbp-un
 
 /* 进度条轨道：深底下 rgba(black,0.07) 几乎不可见 ⇒ 改用半透明白（与卡底同族） */
 html:not([data-bg="light"]) .hbp-dim-bar,
-html:not([data-bg="light"]) .hbp-tl-bar { background: rgba(255, 255, 255, 0.1); }
+html:not([data-bg="light"]) .hbp-tl-bar { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); }
 
 /* 第二十一批 · 收口第19批遗漏的容器背景（home-space 深底实测：block/recs 仍半透明白→中灰/浅灰，
    致内部文字对比崩塌）。仅动深底，浅底逐字节不变。 */
-html:not([data-bg="light"]) .hbp-block { background: rgba(255, 255, 255, 0.06); }
+html:not([data-bg="light"]) .hbp-block { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); }
 html:not([data-bg="light"]) .hbp-recs-item {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
+  border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
 }
 /* recs-tag 标签：深底改用更深的优先级色背景（backgroundColor 改变，主探针可识别），白字达标 */
 html:not([data-bg="light"]) .hbp-recs-tag.tag-high { background: #a8503f; }
@@ -299,7 +299,7 @@ html:not([data-bg="light"]) .hbp-recs-tag.tag-low { background: #3f444c; }
 /* heat-icon 首字母块：深底用 !important 暗底覆盖 inline 房间色（backgroundColor 改变，主探针可识别），白字达标 */
 html:not([data-bg="light"]) .hbp-heat-icon { background: rgba(0, 0, 0, 0.4) !important; }
 /* 健康药丸：深底背景原为浅透明白（叠深底=中灰），致文字对比崩塌 ⇒ 改深卡底 */
-html:not([data-bg="light"]) .hbp-health { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08); }
+html:not([data-bg="light"]) .hbp-health { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); border-color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); }
 /* 健康状态色：深底提亮版（原色在深卡底仅 ~1.3:1） */
 html:not([data-bg="light"]) .hbp-health--flourish { color: #8fbf8f; }
 html:not([data-bg="light"]) .hbp-health--stable { color: #dcbb6a; }

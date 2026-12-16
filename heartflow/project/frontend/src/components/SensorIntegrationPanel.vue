@@ -144,7 +144,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   backdrop-filter: blur(10px);
 }
 .si-panel-head {
@@ -171,7 +171,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
 }
 .si-block-label {
   font-size: var(--hf-f-xs);
@@ -188,8 +188,8 @@ function severityLabel(sev: SafetyAlert['severity']) {
 .si-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -197,7 +197,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .si-btn:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.09);
 }
 .si-btn:disabled {
   opacity: 0.5;
@@ -226,9 +226,9 @@ function severityLabel(sev: SafetyAlert['severity']) {
 .si-select,
 .si-input {
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -254,8 +254,8 @@ function severityLabel(sev: SafetyAlert['severity']) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.025);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04);
   font-size: var(--hf-f-xs);
 }
 .si-icon {
@@ -264,7 +264,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   display: grid;
   place-items: center;
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   flex: none;
 }
 .si-name {
@@ -296,8 +296,8 @@ function severityLabel(sev: SafetyAlert['severity']) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.025);
 }
 .si-alert-head {
   display: flex;
@@ -311,12 +311,12 @@ function severityLabel(sev: SafetyAlert['severity']) {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
 }
 .si-lv-critical .si-alert-sev { background: rgba(224, 122, 106, 0.22); color: #e07a6a; }
 .si-lv-high .si-alert-sev { background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.18); color: var(--warning); }
 .si-lv-medium .si-alert-sev { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); color: #b8c4a0; }
-.si-lv-low .si-alert-sev { background: rgba(255, 255, 255, 0.08); color: var(--text-low); }
+.si-lv-low .si-alert-sev { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08); color: var(--text-low); }
 .si-alert-desc {
   margin: 0;
   font-size: var(--hf-f-xs);

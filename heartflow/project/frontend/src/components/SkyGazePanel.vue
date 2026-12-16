@@ -186,7 +186,7 @@ function hoverSeasonLabel(c: Constellation): string {
 
 <style scoped>
 .sg-panel {
-  margin-top: var(--hf-s-xl); padding-top: var(--hf-s-lg); border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  margin-top: var(--hf-s-xl); padding-top: var(--hf-s-lg); border-top: 1px dashed rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
 }
 .sg-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
 .sg-title { margin: 0; }
@@ -208,7 +208,7 @@ function hoverSeasonLabel(c: Constellation): string {
 .sg-svg { width: 100%; height: auto; display: block; }
 .sg-cardinal { font-size: var(--hf-f-xs); fill: rgba(226, 232, 240, 0.5); }
 .sg-link { fill: none; stroke: rgba(138, 180, 255, 0.5); stroke-width: 1; }
-.sg-star { fill: #eaf0ff; stroke: rgba(255, 255, 255, 0.25); stroke-width: 0.4; filter: drop-shadow(0 0 2px rgba(160, 190, 255, 0.5)); cursor: pointer; }
+.sg-star { fill: #eaf0ff; stroke: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.25); stroke-width: 0.4; filter: drop-shadow(0 0 2px rgba(160, 190, 255, 0.5)); cursor: pointer; }
 .sg-star.dim { opacity: 0.62; }
 .sg-star-label { font-size: var(--hf-f-micro); fill: rgba(200, 214, 240, 0.75); pointer-events: none; }
 .sg-ladle { margin: var(--hf-s-md) 0 var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-138-180-255-rgb)); opacity: 0.9; }

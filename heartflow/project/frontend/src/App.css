@@ -1002,15 +1002,18 @@
   /* 四边吸附定位（拖动松手后由 JS 设定 sidebarFloatEdge，CSS 接管）
      四边独立判定，支持角落：tl/tr/bl/br 同时贴两边；单边 l/r/t/b 仅贴该边、另一轴自由；
      free 为任意位置（内联 left/top 由 JS 设）。高度由内容自适应（短），不再铺满。 */
+  /* 贴左/贴右四角圆角统一（滕 12-13 反馈「左右做成一样」）：
+     原实现按贴边方向镜像（左 0 C C 0 / 右 C 0 0 C），两态形状看起来不一样。
+     改为两态同用四角圆角，悬浮窗左右视觉一致；仍消费 --sidebar-corner，尊重装修工坊自定义。 */
   .nav-bar.float-edge-left {
     left: 0; top: 50%; bottom: auto; right: auto;
     transform: translateY(-50%);
-    border-radius: 0 var(--sidebar-corner, var(--hf-r-lg)) var(--sidebar-corner, var(--hf-r-lg)) 0;
+    border-radius: var(--sidebar-corner, var(--hf-r-lg));
   }
   .nav-bar.float-edge-right {
     right: 0; top: 50%; bottom: auto; left: auto;
     transform: translateY(-50%);
-    border-radius: var(--sidebar-corner, var(--hf-r-lg)) 0 0 var(--sidebar-corner, var(--hf-r-lg));
+    border-radius: var(--sidebar-corner, var(--hf-r-lg));
     box-shadow: var(--hf-shadow-drawer);
   }
   .nav-bar.float-edge-top {

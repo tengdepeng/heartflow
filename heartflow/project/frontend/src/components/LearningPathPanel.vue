@@ -260,7 +260,7 @@ onMounted(() => {
 .lpp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .lpp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .lpp-metric b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); font-variant-numeric: tabular-nums; }
-.lpp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); }
+.lpp-metric span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
 /* 浅底：暖墨 0.4 压白卡仅 1.11 ⇒ 深墨 0.9 抬到 8.79；深底 base 不动 */
 [data-bg="light"] .lpp-metric span { color: rgba(62, 52, 40, 0.9); }
 
@@ -276,7 +276,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(255,255,255,0.08));
-  background: rgba(255,255,255,0.02);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
   color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -285,14 +285,14 @@ onMounted(() => {
   box-sizing: border-box;
 }
 .lpp-input--sm { flex: 0 0 150px; }
-.lpp-input::placeholder { color: rgba(232, 221, 208, 0.35); }
+.lpp-input::placeholder { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35); }
 .lpp-input:focus { border-color: rgba(var(--accent-rgb), 0.3); }
 .lpp-select {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(255,255,255,0.08));
-  background: rgba(255,255,255,0.02);
-  color: rgba(232, 221, 208, 0.7);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -315,10 +315,10 @@ onMounted(() => {
 .lpp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 /* 浅底：暖墨 0.6 压白卡仅 1.16 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
 [data-bg="light"] .lpp-btn:not(.lpp-btn--ghost):not(.lpp-btn--primary) { color: rgba(62, 52, 40, 0.9); }
-.lpp-btn--ghost { background: transparent; color: rgba(232, 221, 208, 0.6); }
+.lpp-btn--ghost { background: transparent; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
 /* 浅底：ghost 按钮暖墨 0.6 压白卡仅 1.16 ⇒ 深墨 0.9 抬到 8.66 */
 [data-bg="light"] .lpp-btn--ghost { color: rgba(62, 52, 40, 0.9); }
-.lpp-btn--ghost:hover:not(:disabled) { color: rgba(232, 221, 208, 0.85); background: rgba(255,255,255,0.04); }
+.lpp-btn--ghost:hover:not(:disabled) { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.85); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); }
 .lpp-btn--primary { background: rgba(var(--accent-rgb), 0.16); color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); }
 
 .lpp-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
@@ -329,31 +329,31 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
 }
 .lpp-chip-x {
   border: none;
   background: none;
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
   font-size: var(--hf-f-micro);
   cursor: pointer;
   padding: 0;
   line-height: 1;
 }
-.lpp-chip-x:hover { color: rgba(232, 221, 208, 0.85); }
-.lpp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.6); margin: 0; } /* W2: 0.35 deep 2.72 -> 0.6; light override 0.9 unchanged */
+.lpp-chip-x:hover { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.85); }
+.lpp-hint { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); margin: 0; } /* W2: 0.35 deep 2.72 -> 0.6; light override 0.9 unchanged */
 /* 浅底：暖墨 0.35 仅 1.09 ⇒ 深墨 0.9 抬到 8.66；深底 base 不动 */
 [data-bg="light"] .lpp-hint { color: rgba(62, 52, 40, 0.9); }
 
-.lpp-gaps { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.06); }
+.lpp-gaps { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06); }
 .lpp-gap { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .lpp-gap-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .lpp-gap-name { font-size: var(--hf-f-xs); color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); flex: 1; }
-.lpp-gap-level { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.5); }
+.lpp-gap-level { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); }
 .lpp-gap-hours { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); font-variant-numeric: tabular-nums; }
-.lpp-gap-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
+.lpp-gap-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); overflow: hidden; }
 .lpp-gap-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, rgb(var(--hf-ink-moss-138-154-122-rgb)), rgb(var(--hf-ink-warm-196-106-90-rgb))); }
 .lpp-gen-row { display: flex; gap: var(--hf-s-sm); align-items: center; justify-content: flex-end; margin-top: var(--hf-s-xs); }
 
@@ -362,7 +362,7 @@ onMounted(() => {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -371,9 +371,9 @@ onMounted(() => {
 .lpp-path-icon { font-size: var(--hf-icon-md); flex-shrink: 0; }
 .lpp-path-title-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .lpp-path-name { font-size: var(--hf-f-sm); color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); font-weight: var(--hf-fw-medium); }
-.lpp-path-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.lpp-path-meta { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45); }
 .lpp-path-pct { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--path-accent, rgb(var(--hf-ink-moss-138-154-122-rgb))); font-variant-numeric: tabular-nums; }
-.lpp-path-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
+.lpp-path-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); overflow: hidden; }
 .lpp-path-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: var(--path-accent, #8a9a7a); transition: width var(--hf-motion-2xl) var(--hf-ease-base); }
 .lpp-path-foot { display: flex; align-items: center; justify-content: space-between; }
 .lpp-path-toggle {
@@ -386,7 +386,7 @@ onMounted(() => {
   font-family: inherit;
 }
 .lpp-path-toggle:hover { color: rgba(var(--accent-rgb), 0.9); }
-.lpp-path-done { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); font-variant-numeric: tabular-nums; }
+.lpp-path-done { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); font-variant-numeric: tabular-nums; }
 
 .lpp-nodes { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding-top: var(--hf-s-xs); }
 .lpp-node {
@@ -395,7 +395,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255,255,255,0.02);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .lpp-node.done { opacity: 0.55; }
@@ -424,6 +424,6 @@ onMounted(() => {
 .lpp-node-body { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--hf-s-sm); }
 .lpp-node-name { font-size: var(--hf-f-xs); color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); }
 .lpp-node.done .lpp-node-name { text-decoration: line-through; }
-.lpp-node-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
-.lpp-node-date { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.3); }
+.lpp-node-meta { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); }
+.lpp-node-date { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3); }
 </style>

@@ -269,9 +269,9 @@ function typeLabel(type: string): string {
 /* W2 A4 第72批：浅底无覆写，深底卡 rgba(20,24,20,0.35) /gran-btn rgba(10,12,10,0.5) /
    block var(--bg-surface) 泄漏叠成中灰 rgb(166,166,162) /深灰 rgb(110,111,109) /浅灰 rgb(211,211,208)；
    卡上低 α 暖墨与 active 暖白字压深卡物理无解。浅底翻浅面 + 同卡前景逐一翻深墨；深底 base 一字不改（值守恒）。 */
-[data-bg="light"] .ag-panel { background: rgba(255, 255, 255, 0.92); }
-[data-bg="light"] .ag-block { background: rgba(255, 255, 255, 0.92); }
-[data-bg="light"] .ag-gran-btn { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .ag-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
+[data-bg="light"] .ag-block { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
+[data-bg="light"] .ag-gran-btn { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 
 [data-bg="light"] .ag-panel-title,
 [data-bg="light"] .ag-panel-sub,

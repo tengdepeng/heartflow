@@ -245,7 +245,7 @@ function barPct(p: number): string {
 .cbp-bar-track {
   height: 8px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
   border: 1px solid var(--border-color);
   overflow: hidden;
 }

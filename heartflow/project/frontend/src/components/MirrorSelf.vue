@@ -504,7 +504,7 @@ function onBeadClick() {
 /* ========== 气泡 ========== */
 .ms-bubble {
   background: rgba(var(--hf-ink-moss-22-26-21-rgb), 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-md) var(--hf-s-md);
   max-width: 220px;
@@ -559,19 +559,19 @@ function onBeadClick() {
 
 .ms-tooltip-label {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.45);
   flex-shrink: 0;
 }
 
 .ms-tooltip-value {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.75);
   font-weight: var(--hf-fw-medium);
 }
 
 .ms-tooltip-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   margin: var(--hf-s-xs) 0;
 }
 
@@ -587,7 +587,7 @@ function onBeadClick() {
   width: 48px;
   height: 3px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.08);
   overflow: hidden;
 }
 
@@ -601,7 +601,7 @@ function onBeadClick() {
 
 .ms-progress-text {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.52);
   min-width: 32px;
   text-align: right;
 }
@@ -612,7 +612,7 @@ function onBeadClick() {
 }
 .ms-timeline-title {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55);
   letter-spacing: 1px;
   margin-bottom: var(--hf-s-xs);
 }
@@ -635,7 +635,7 @@ function onBeadClick() {
   justify-content: center;
 }
 .ms-timeline-seg.is-empty {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 .ms-timeline-count {
   font-size: var(--hf-f-micro);
@@ -652,7 +652,7 @@ function onBeadClick() {
   flex: 1;
   text-align: center;
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
   letter-spacing: 0.5px;
 }
 
@@ -713,9 +713,9 @@ function onBeadClick() {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7);
   font-size: var(--hf-f-sm);
   line-height: 1;
   cursor: pointer;
@@ -742,7 +742,7 @@ function onBeadClick() {
 .ms-swipe-hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.5);
   text-align: center;
   letter-spacing: 0.5px;
 }

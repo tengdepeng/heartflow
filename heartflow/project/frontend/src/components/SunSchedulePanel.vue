@@ -240,5 +240,5 @@ function onPresetChange(e: Event) {
 
 /* W2 guard 路由浅底对比度收编：浅底主按钮实为深靛底，文字须翻浅；深底 base 不动。 */
 [data-bg="light"] .ss-panel { --w2-ss-primary-bg: var(--accent); }
-[data-bg="light"] .ss-btn-primary { color: rgba(255, 255, 255, 0.95); }
+[data-bg="light"] .ss-btn-primary { color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.95); }
 </style>

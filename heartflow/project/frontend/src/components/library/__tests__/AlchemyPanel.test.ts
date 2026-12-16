@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 
-const { alchemize, ingest, ingestFileContent, commitArtifacts, setOcrEnabled, recognizeImages } = vi.hoisted(() => ({
+const { alchemize, ingest, ingestFileContent, commitArtifacts, setOcrEnabled, setOcrLang, recognizeImages } = vi.hoisted(() => ({
   alchemize: vi.fn(() => ({
     outline: [{ level: 0, text: '标题' }],
     entities: [{ name: '实体甲', count: 3, firstAt: 0, source: 'heading' as const }],
@@ -17,6 +17,7 @@ const { alchemize, ingest, ingestFileContent, commitArtifacts, setOcrEnabled, re
     targets: {}, errors: [] as string[],
   })),
   setOcrEnabled: vi.fn(),
+  setOcrLang: vi.fn(),
   recognizeImages: vi.fn(async () => ({ ok: true, text: '识别文字', elapsedMs: 12, confidence: 90, errors: [] as string[] })),
 }))
 
@@ -31,6 +32,12 @@ vi.mock('../../../modules/knowledge/alchemy', () => ({
   isLocalTextFile: (s: string) => /\.md$/.test(s),
   recognizeImages,
   setOcrEnabled,
+  getOcrLang: () => 'chi_sim',
+  setOcrLang,
+  OCR_LANG_LABELS: {
+    chi_sim: '简体横排', chi_tra: '繁体横排', chi_sim_vert: '简体竖排', chi_tra_vert: '繁体竖排', eng: '英文',
+    handwrite: '手写增强 · 横排（PP-OCRv5）', handwrite_vert: '手写增强 · 竖排（PP-OCRv5）',
+  },
   EMPTY_TARGETS: { mindMap: false, knowledgeGraph: false, cards: false, shelf: false },
 }))
 
@@ -42,6 +49,7 @@ beforeEach(() => {
   ingestFileContent.mockClear()
   commitArtifacts.mockClear()
   setOcrEnabled.mockClear()
+  setOcrLang.mockClear()
   recognizeImages.mockClear()
 })
 
@@ -130,8 +138,27 @@ describe('AlchemyPanel', () => {
     expect(ocrBtn).toBeDefined()
     await ocrBtn!.trigger('click')
     await flushPromises()
-    expect(recognizeImages).toHaveBeenCalledWith(files)
+    expect(recognizeImages).toHaveBeenCalledWith(files, 'chi_sim')
     expect(w.text()).toContain('OCR 完成')
+  })
+
+  it('识别类型可切到竖排手写并持久化，OCR 调用透传该语言', async () => {
+    const w = mountPanel()
+    await w.find('button.alchemy-switch').trigger('click')
+    const select = w.find('[data-test="alchemy-ocr-lang"]')
+    expect(select.exists()).toBe(true)
+    expect(select.findAll('option').length).toBe(7)
+    await select.setValue('handwrite_vert')
+    expect(setOcrLang).toHaveBeenCalledWith('handwrite_vert')
+    expect(w.find('[data-test="alchemy-handwrite-note"]').exists()).toBe(true)
+    const fileInput = w.findAll('input[type="file"]')[1]
+    Object.defineProperty(fileInput.element, 'files', { value: [{ name: 'v.png' }], configurable: true })
+    await fileInput.trigger('change')
+    await flushPromises()
+    const ocrBtn = w.findAll('button').find((b) => b.text().includes('识别所选图片'))
+    await ocrBtn!.trigger('click')
+    await flushPromises()
+    expect(recognizeImages).toHaveBeenCalledWith([{ name: 'v.png' }], 'handwrite_vert')
   })
 
   it('清空按钮复位输入与产物', async () => {

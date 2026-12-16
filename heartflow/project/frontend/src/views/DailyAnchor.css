@@ -2137,3 +2137,58 @@
 [data-bg="light"] .ov-label { color: rgba(62, 52, 40, 0.9); } /* α0.38 浅底 2.35→8.6 */
 [data-bg="light"] .ov-note { color: rgba(62, 52, 40, 0.9); } /* α0.28 浅底 1.83→8.6 */
 [data-bg="light"] .orn-diamond { opacity: 0.85; } /* 装饰菱形 0.45 稀释，同 career 批次修法 */
+
+/* ============================================================
+   视觉增强层（12-12）：深底专属 · 只加装饰，不碰任何文字色令牌。
+   偏平根因：原环境光 α0.03~0.08、卡片边框/高光 α0.08 太淡 ⇒ 像素层次弱。
+   全部用 :root:not([data-bg="light"]) 门控 ⇒ 浅底零改动、对比度零风险。
+   纯静态渐变/阴影，不动画 backdrop-filter、不刷实底、无新 keyframes（防 scoped 重命名）。
+   ============================================================ */
+:root:not([data-bg="light"]) .anchor-page {
+  background:
+    radial-gradient(ellipse 70% 46% at 18% 8%, rgba(var(--accent-rgb), 0.075) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 40% at 88% 30%, rgba(90, 184, 160, 0.045) 0%, transparent 60%),
+    radial-gradient(ellipse 120% 70% at 50% 108%, rgba(180, 140, 100, 0.06) 0%, transparent 68%);
+}
+/* 微尘粒子随背景提亮同步微增，保住颗粒细节不被渐变冲平 */
+:root:not([data-bg="light"]) .anchor-dust-particles {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(var(--accent-rgb), 0.16), transparent),
+    radial-gradient(1px 1px at 40% 20%, rgba(var(--accent-rgb), 0.13), transparent),
+    radial-gradient(1.5px 1.5px at 60% 35%, rgba(var(--accent-rgb), 0.14), transparent),
+    radial-gradient(1px 1px at 80% 25%, rgba(var(--accent-rgb), 0.11), transparent),
+    radial-gradient(1px 1px at 15% 55%, rgba(var(--accent-rgb), 0.13), transparent),
+    radial-gradient(1.5px 1.5px at 50% 50%, rgba(var(--accent-rgb), 0.12), transparent),
+    radial-gradient(1px 1px at 70% 60%, rgba(var(--accent-rgb), 0.1), transparent),
+    radial-gradient(1px 1px at 30% 70%, rgba(var(--accent-rgb), 0.12), transparent);
+}
+:root:not([data-bg="light"]) .anchor-glow-left {
+  background: radial-gradient(ellipse 60% 50% at 30% 20%, rgba(var(--accent-rgb), 0.14), transparent 66%);
+}
+:root:not([data-bg="light"]) .anchor-glow-right {
+  background: radial-gradient(ellipse 60% 50% at 70% 80%, rgba(90, 184, 160, 0.08), transparent 66%);
+}
+:root:not([data-bg="light"]) .anchor-spotlight {
+  background: radial-gradient(ellipse 70% 80% at 30% 10%, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.04) 35%, transparent 66%);
+}
+:root:not([data-bg="light"]) .anchor-desk-glow {
+  background: radial-gradient(ellipse 50% 40% at 50% 50%, rgba(var(--accent-rgb), 0.09) 0%, rgba(var(--accent-rgb), 0.03) 30%, transparent 66%);
+}
+:root:not([data-bg="light"]) .overview-card {
+  border-color: rgba(var(--accent-rgb), 0.16);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(var(--accent-rgb), 0.06);
+}
+:root:not([data-bg="light"]) .overview-card::before {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, transparent 55%);
+}
+:root:not([data-bg="light"]) .overview-card::after {
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.2), transparent);
+}
+:root:not([data-bg="light"]) .pool-item {
+  border-color: rgba(var(--accent-rgb), 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(var(--accent-rgb), 0.05);
+}
+:root:not([data-bg="light"]) .cross-room-strip {
+  border-color: rgba(var(--accent-rgb), 0.14);
+  box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), 0.06);
+}

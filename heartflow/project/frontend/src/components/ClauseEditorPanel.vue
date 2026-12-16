@@ -808,11 +808,11 @@ function conflictSeverityLabel(s: string): string {
 /* 第53批 A4：.cep 根卡 rgba(--bg-card-rgb,0.35) 浅底叠出 rgb(137,136,136) 中灰卡，
      深墨 α 标签与状态原色双向失败。浅底翻卡底为浅面 + 状态色按语义翻深墨；深底值守恒。 */
 
-[data-bg="light"] .cep { background: rgba(255, 255, 255, 0.88); border-color: rgba(43, 38, 32, 0.16); }
+[data-bg="light"] .cep { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.88); border-color: rgba(43, 38, 32, 0.16); }
 
 [data-bg="light"] .cep-stat,
 [data-bg="light"] .cep-amendment,
-[data-bg="light"] .cep-clause { background: rgba(255, 255, 255, 0.7); }
+[data-bg="light"] .cep-clause { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7); }
 
 [data-bg="light"] .cep-subtitle,
 [data-bg="light"] .cep-chapter-count,

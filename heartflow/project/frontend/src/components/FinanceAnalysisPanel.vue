@@ -579,7 +579,7 @@ watch(adaptedRecords, () => {
 /* 第68批 A4：整组件硬编码金/暖白、无浅底覆写 ⇒ 深卡底在浅底叠成 rgb116 中灰卡。
    .fap 翻浅面，卡上全部前景走墨色通道（浅底自动翻深墨）；含变体与隐藏 tab、
    输入/下拉/占位，防翻底新回归。深底 base 一字不动。 */
-[data-bg="light"] .fap { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .fap { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.92); }
 
 [data-bg="light"] .fap-title,
 [data-bg="light"] .fap-preset-name,
@@ -628,7 +628,7 @@ watch(adaptedRecords, () => {
 [data-bg="light"] .fap-period-meta .neg { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
 
 [data-bg="light"] .fap-input,
-[data-bg="light"] .fap-select { background: rgba(255, 255, 255, 0.7); color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
+[data-bg="light"] .fap-select { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7); color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
 [data-bg="light"] .fap-input::placeholder { color: rgba(var(--hf-ink-warm-255-246-224-rgb), 0.85); }
 [data-bg="light"] .fap-select option { background: #fffdf8; color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
 </style>

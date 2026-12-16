@@ -237,7 +237,7 @@ function onCfg(e: Event) {
 }
 .tts-hint code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
   padding: 1px 5px;
   border-radius: 4px;
 }

@@ -243,7 +243,7 @@ function layerLabel(layer: string): string {
 
 /* 第67批 A4：浅底无覆写，暖墨低 α 与深卡背景泄漏到浅底中灰卡。
    .vt-panel/.vt-block 翻浅面；卡上标题/说明/按钮统一走暖墨通道（浅底自动翻深墨）。 */
-[data-bg="light"] .vt-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .vt-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.88); }
 [data-bg="light"] .vt-block { background: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.05); }
 [data-bg="light"] .vt-layout-btn:not(.vt-layout-btn--active) { background: rgba(var(--hf-ink-warm-36-31-24-rgb), 0.05); }
 

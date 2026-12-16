@@ -295,7 +295,7 @@ function resetAll(): void {
 
 /* 第56批 A4：.spr-panel rgba(--,0.4) 浅底叠出 rgb(157,158,152) 中灰卡；苔绿原色与 opacity 弱化全崩。
    浅底翻卡底为浅面 + 去 opacity 改深墨 + 苔绿翻深绿；深底值守恒。 */
-[data-bg="light"] .spr-panel { background: rgba(255, 255, 255, 0.85); border-color: rgba(43, 38, 32, 0.16); }
+[data-bg="light"] .spr-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.85); border-color: rgba(43, 38, 32, 0.16); }
 [data-bg="light"] .spr-btn,
 [data-bg="light"] .spr-stat-num,
 [data-bg="light"] .spr-rank,

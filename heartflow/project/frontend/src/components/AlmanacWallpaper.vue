@@ -276,7 +276,7 @@ async function toggleFullscreen() {
 .wpp-sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: calc(11px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--wp-accent); margin-bottom: 7px; }
 .wpp-sec-meta { font-size: calc(10px * var(--hf-font-scale, 1)); font-weight: 400; opacity: 0.65; }
 .wpp-yao-list { display: grid; gap: 2px; }
-.wpp-yao { display: grid; grid-template-columns: 48px 40px 44px 1fr auto; align-items: center; gap: 6px; padding: 2px 6px 2px 0; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.82; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.wpp-yao { display: grid; grid-template-columns: 48px 40px 44px 1fr auto; align-items: center; gap: 6px; padding: 2px 6px 2px 0; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.82; border-bottom: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); }
 .wpp-yao-sym { letter-spacing: -1px; opacity: 0.7; }
 .wpp-yao-sixqin { color: var(--wp-accent); }
 .wpp-yao-na { opacity: 0.9; }
@@ -295,7 +295,7 @@ async function toggleFullscreen() {
 /* 大六壬天地盘：4×4 网格，中宫为三传核心 */
 .wpp-liuren { position: relative; margin: 16px 0; }
 .wpp-liuren-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.wpp-palace { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 46px; padding: 3px; border: 1px solid rgba(var(--wp-accent-rgb), 0.2); border-radius: 6px; background: rgba(255,255,255,0.03); }
+.wpp-palace { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 46px; padding: 3px; border: 1px solid rgba(var(--wp-accent-rgb), 0.2); border-radius: 6px; background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.03); }
 .wpp-palace.is-noble { border-color: var(--wp-accent); background: rgba(var(--wp-accent-rgb), 0.14); }
 .wpp-palace-god { font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.7; }
 .wpp-palace-heaven { font-size: calc(15px * var(--hf-font-scale, 1)); font-weight: 600; color: var(--wp-accent); line-height: 1.05; }
@@ -313,7 +313,7 @@ async function toggleFullscreen() {
 .wpp-cell {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
   min-height: 68px; padding: 5px; border-radius: 8px;
-  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(var(--wp-accent-rgb), 0.18);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.045); border: 1px solid rgba(var(--wp-accent-rgb), 0.18);
 }
 .wpp-cell.mid { background: rgba(var(--wp-accent-rgb), 0.12); }
 .wpp-cell.is-zhifu { border-color: var(--wp-accent); background: rgba(var(--wp-accent-rgb), 0.16); }
@@ -333,13 +333,13 @@ async function toggleFullscreen() {
 .wpp-almanac {
   position: relative; margin-top: 14px; padding: 10px 12px;
   border: 1px solid rgba(var(--wp-accent-rgb), 0.22); border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.03);
 }
 .wpp-yiji { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: calc(11px * var(--hf-font-scale, 1)); line-height: 1.5; }
 .wpp-yiji > span { display: block; min-width: 0; }
 .wpp-yiji b { display: inline-block; margin-right: 5px; padding: 0 4px; border-radius: 4px; font-size: calc(10px * var(--hf-font-scale, 1)); }
 .wpp-yi b { background: rgba(var(--wp-accent-rgb), 0.28); }
-.wpp-ji b { background: rgba(255, 255, 255, 0.14); }
+.wpp-ji b { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.14); }
 .wpp-fields { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.8; }
 .wpp-disclaimer { margin-top: 8px; font-size: calc(10px * var(--hf-font-scale, 1)); opacity: 0.55; }
 @media (max-width: 560px) { .wpp-yiji { grid-template-columns: 1fr; } }

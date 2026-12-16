@@ -171,7 +171,7 @@ function goRoom(room: FeatureRoom): void {
   position: relative;
   width: 34px;
   flex: 0 0 34px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.18);
   border-radius: 3px 5px 2px 2px;
   padding: 0;
   cursor: pointer;
@@ -189,7 +189,7 @@ function goRoom(room: FeatureRoom): void {
   bottom: 12px;
   left: 4px;
   width: 2px;
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.42);
 }
 
 .fbs-spine-title {

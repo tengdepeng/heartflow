@@ -635,16 +635,16 @@ function fmtHour(h: number): string {
    未翻转（仍是暗色 rgb）→ 浅底渲染成中灰块，暗色低 alpha 文字全部崩。
    此处仅对 [data-bg="light"] 显式翻浅，深底(base)零改动、浅底值守恒。
    实色点缀（绿/金/红）在浅底加深以满足 WCAG AA。 */
-[data-bg="light"] .tcp-panel { background: rgba(255, 255, 255, 0.7); }
+[data-bg="light"] .tcp-panel { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7); }
 [data-bg="light"] .tcp-clock-active { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18); }
-[data-bg="light"] .tcp-clock-slot { background: rgba(255, 255, 255, 0.6); }
+[data-bg="light"] .tcp-clock-slot { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.6); }
 [data-bg="light"] .tcp-clock-slot.is-active { color: #4d5a3e; }
 [data-bg="light"] .tcp-insights { background: rgba(217, 164, 65, 0.12); }
-[data-bg="light"] .tcp-meridian { background: rgba(255, 255, 255, 0.6); }
-[data-bg="light"] .tcp-input { background: rgba(255, 255, 255, 0.85); }
+[data-bg="light"] .tcp-meridian { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.6); }
+[data-bg="light"] .tcp-input { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.85); }
 [data-bg="light"] .tcp-result.is-active { background: rgba(var(--accent-rgb), 0.14); }
 [data-bg="light"] .tcp-detail { background: rgba(var(--accent-rgb), 0.1); }
-[data-bg="light"] .tcp-excerpt { background: rgba(255, 255, 255, 0.6); }
+[data-bg="light"] .tcp-excerpt { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.6); }
 [data-bg="light"] .tcp-song { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.16); }
 /* 实色点缀：浅底加深 */
 [data-bg="light"] .tcp-clock-period,

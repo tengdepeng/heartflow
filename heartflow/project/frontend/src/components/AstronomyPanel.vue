@@ -79,13 +79,13 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 .astro-moon {
   display: flex; align-items: center; gap: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   margin-bottom: var(--hf-s-md);
 }
 .astro-moon-icon { font-size: var(--hf-icon-2xl); line-height: 1; }
 .astro-moon-body { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xs); min-width: 0; }
 .astro-moon-label { font-size: var(--hf-f-sm); color: #e8dcc8; }
-.astro-moon-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.astro-moon-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); overflow: hidden; }
 .astro-moon-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-2xl); }
 .astro-moon-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
@@ -94,7 +94,7 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 .astro-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .astro-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md);
-  border-radius: var(--hf-r-sm); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--hf-r-sm); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
 }
 .astro-item-icon { font-size: var(--hf-icon-sm); }
 .astro-item-main { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
