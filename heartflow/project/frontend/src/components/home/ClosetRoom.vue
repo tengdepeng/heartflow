@@ -56,7 +56,7 @@
     <Transition name="point-expand">
       <div v-if="selectedPoint" class="point-detail-overlay" @click="selectedPoint = null">
         <div class="point-detail" role="dialog" aria-modal="true" aria-label="记忆详情" @click.stop>
-          <button class="close-btn" @click="selectedPoint = null" aria-label="关闭">&times;</button>
+          <button class="hf-btn" @click="selectedPoint = null" aria-label="关闭">&times;</button>
           <div class="detail-header">
             <span class="detail-type">{{ typeLabel(selectedPoint.type) }}</span>
             <span class="detail-date">{{ formatDate(selectedPoint.createdAt) }}</span>
@@ -74,7 +74,7 @@
     <Transition name="point-expand">
       <div v-if="showMemoryForm" class="memory-form-overlay" @click="showMemoryForm = false">
         <div class="memory-form" role="dialog" aria-modal="true" aria-label="悬挂一段记忆" @click.stop>
-          <button class="close-btn" @click="showMemoryForm = false" aria-label="关闭">&times;</button>
+          <button class="hf-btn" @click="showMemoryForm = false" aria-label="关闭">&times;</button>
           <h3 class="form-title">悬挂一段记忆</h3>
           <input
             v-model="memoryForm.title"
@@ -98,12 +98,12 @@
 
     <!-- 底部导航 -->
     <div class="room-footer">
-      <button class="add-btn" @click="showMemoryForm = true">
-        <span class="add-btn-icon">&#10010;</span>
+      <button class="hf-btn" @click="showMemoryForm = true">
+        <span class="hf-btn">&#10010;</span>
         添加记忆
       </button>
-      <button class="nav-btn" @click="emit('navigate', 'bedroom')">
-        <span class="nav-btn-icon">&#8594;</span>
+      <button class="hf-btn" @click="emit('navigate', 'bedroom')">
+        <span class="hf-btn">&#8594;</span>
         走向卧室
       </button>
     </div>

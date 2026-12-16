@@ -26,7 +26,7 @@
           <template v-if="step"> · {{ step.durationMinutes }} 分钟</template>
         </span>
       </div>
-      <button class="msql-btn-ghost" data-testid="msql-exit" @click="exitPlayer">退出</button>
+      <button class="hf-btn hf-btn--ghost" data-testid="msql-exit" @click="exitPlayer">退出</button>
     </header>
 
     <div v-if="step" class="msql-step">
@@ -57,10 +57,10 @@
     </div>
 
     <footer class="msql-pfoot">
-      <button class="msql-btn-ghost" data-testid="msql-prev" :disabled="stepIndex === 0" @click="prevStep">
+      <button class="hf-btn hf-btn--ghost" data-testid="msql-prev" :disabled="stepIndex === 0" @click="prevStep">
         ‹ 上一步
       </button>
-      <button class="msql-btn-primary" data-testid="msql-next" @click="nextStep">
+      <button class="hf-btn hf-btn--primary" data-testid="msql-next" @click="nextStep">
         {{ isLast ? '完成' : '下一步 ›' }}
       </button>
     </footer>

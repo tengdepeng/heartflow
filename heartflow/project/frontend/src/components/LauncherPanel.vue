@@ -1,8 +1,8 @@
 <template>
   <section class="lcp" aria-label="外部应用启动台">
-    <div class="lcp-head">
-      <span class="lcp-title">🚀 启动台</span>
-      <span class="lcp-sub">外部应用 · 启动 · 管理</span>
+    <div class="hf-panel-head lcp-head">
+      <span class="hf-panel-title lcp-title">🚀 启动台</span>
+      <span class="hf-panel-sub lcp-sub">外部应用 · 启动 · 管理</span>
     </div>
 
     <!-- 添加 / 编辑表单 -->
@@ -47,11 +47,11 @@
       </div>
       <div class="lcp-form-actions">
         <button
-          class="lcp-btn lcp-btn--primary"
+          class="hf-btn hf-btn--primary"
           :disabled="!form.name.trim() || !form.launch.trim()"
           @click="submit"
         >{{ editingId ? '保存更新' : '添加' }}</button>
-        <button v-if="editingId" class="lcp-btn" @click="resetForm">取消</button>
+        <button v-if="editingId" class="hf-btn" @click="resetForm">取消</button>
       </div>
     </div>
 
@@ -68,13 +68,13 @@
               @keyup.enter="doRenameCat(cat)"
               aria-label="重命名分类"
             />
-            <button class="lcp-btn lcp-btn--sm" @click="doRenameCat(cat)">确定</button>
-            <button class="lcp-btn lcp-btn--sm" @click="renamingCat = null; catRenameInput = ''">取消</button>
+            <button class="hf-btn hf-btn--sm" @click="doRenameCat(cat)">确定</button>
+            <button class="hf-btn hf-btn--sm" @click="renamingCat = null; catRenameInput = ''">取消</button>
           </template>
           <template v-else>
             <span class="lcp-group-cat">{{ cat }}</span>
             <span class="lcp-group-count">{{ list.length }} 项</span>
-            <button class="lcp-btn lcp-btn--sm lcp-btn--ghost" @click="startRenameCat(cat)">重命名</button>
+            <button class="hf-btn hf-btn--sm" @click="startRenameCat(cat)">重命名</button>
           </template>
         </div>
         <div class="lcp-list">
@@ -84,11 +84,11 @@
               <span class="lcp-item-name">{{ entry.name }}</span>
               <span class="lcp-item-meta">启动 {{ entry.launchCount }} 次{{ entry.lastLaunchedAt ? ' · ' + shortTime(entry.lastLaunchedAt) : '' }}</span>
             </div>
-            <button class="lcp-btn lcp-btn--sm lcp-btn--up" :disabled="idx === 0" @click="moveUp(cat, entry.id, idx)">↑</button>
-            <button class="lcp-btn lcp-btn--sm lcp-btn--down" :disabled="idx === list.length - 1" @click="moveDown(cat, entry.id, idx)">↓</button>
-            <button class="lcp-btn lcp-btn--sm" @click="startEdit(entry, cat)">编辑</button>
-            <button class="lcp-btn lcp-btn--sm lcp-btn--danger" @click="doDelete(entry.id)">删除</button>
-            <button class="lcp-btn lcp-btn--sm lcp-btn--launch" @click="doLaunch(entry)">启动</button>
+            <button class="hf-btn hf-btn--sm" :disabled="idx === 0" @click="moveUp(cat, entry.id, idx)">↑</button>
+            <button class="hf-btn hf-btn--sm" :disabled="idx === list.length - 1" @click="moveDown(cat, entry.id, idx)">↓</button>
+            <button class="hf-btn hf-btn--sm" @click="startEdit(entry, cat)">编辑</button>
+            <button class="hf-btn hf-btn--sm" @click="doDelete(entry.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" @click="doLaunch(entry)">启动</button>
           </div>
         </div>
       </div>

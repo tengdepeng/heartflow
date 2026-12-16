@@ -1,12 +1,12 @@
 <template>
   <section class="lep" aria-label="生命刻度">
-    <div class="lep-head">
-      <span class="lep-title">⏳ 生命刻度</span>
-      <span class="lep-sub">生之时 · 死之时 · 里程碑</span>
+    <div class="hf-panel-head lep-head">
+      <span class="hf-panel-title lep-title">⏳ 生命刻度</span>
+      <span class="hf-panel-sub lep-sub">生之时 · 死之时 · 里程碑</span>
     </div>
 
     <!-- 生之时 · 已流逝 -->
-    <p class="lep-subtitle">生之时 · 已流逝</p>
+    <p class="hf-panel-sub lep-subtitle">生之时 · 已流逝</p>
     <div class="lep-elapsed">
       <div class="lep-elapsed-item">
         <span class="lep-elapsed-value">{{ overview.elapsed.years }}</span>
@@ -35,7 +35,7 @@
     </div>
 
     <!-- 生命进度 -->
-    <p class="lep-subtitle">生命进度</p>
+    <p class="hf-panel-sub lep-subtitle">生命进度</p>
     <div class="lep-progress">
       <div class="lep-progress-bar">
         <div class="lep-progress-fill" :style="{ width: overview.progress + '%' }"></div>
@@ -45,7 +45,7 @@
     <p class="lep-remaining">剩余：{{ overview.remaining }}</p>
 
     <!-- 里程碑 -->
-    <p class="lep-subtitle">里程碑</p>
+    <p class="hf-panel-sub lep-subtitle">里程碑</p>
     <div v-if="overview.milestones.length" class="lep-milestones">
       <div
         v-for="m in overview.milestones"
@@ -61,7 +61,7 @@
     <p v-else class="lep-empty">暂无里程碑。</p>
 
     <!-- 配置 -->
-    <p class="lep-subtitle">配置</p>
+    <p class="hf-panel-sub lep-subtitle">配置</p>
     <div class="lep-config">
       <label class="lep-field">
         <span>出生日期</span>
@@ -94,7 +94,7 @@
           max="150"
           placeholder="第 N 年"
         />
-        <button class="lep-btn" type="submit" :disabled="!canAddMilestone">添加</button>
+        <button class="hf-btn" type="submit" :disabled="!canAddMilestone">添加</button>
       </form>
 
       <div v-if="config.milestones.length" class="lep-remove">
@@ -102,7 +102,7 @@
         <button
           v-for="m in config.milestones"
           :key="m.name"
-          class="lep-btn--small"
+          class="hf-btn hf-btn--sm"
           @click="removeMilestone(m.name)"
         >
           {{ m.name }}

@@ -1,8 +1,8 @@
 <template>
   <section class="lmt-panel" aria-label="成就路线">
-    <div class="lmt-head">
-      <span class="lmt-title">🏅 成就路线</span>
-      <span class="lmt-sub">长期目标的发光轨迹</span>
+    <div class="hf-panel-head lmt-head">
+      <span class="hf-panel-title lmt-title">🏅 成就路线</span>
+      <span class="hf-panel-sub lmt-sub">长期目标的发光轨迹</span>
     </div>
 
     <!-- 已达成 -->
@@ -41,7 +41,7 @@
     <div class="lmt-history">
       <div class="lmt-history-head">
         <span class="lmt-group-label">进度快照 · 趋势：{{ trendLabel }}</span>
-        <button class="lmt-btn lmt-snap-btn" @click="shootSnapshot">拍摄快照</button>
+        <button class="hf-btn lmt-snap-btn" @click="shootSnapshot">拍摄快照</button>
       </div>
       <div v-if="trend.dates.length" class="lmt-trend">
         <div v-for="(d, i) in trend.dates" :key="d" class="lmt-trend-col">
@@ -53,7 +53,7 @@
     </div>
 
     <div class="lmt-actions">
-      <button class="lmt-btn lmt-sync-btn" @click="syncRoute">同步成就路线</button>
+      <button class="hf-btn lmt-sync-btn" @click="syncRoute">同步成就路线</button>
     </div>
   </section>
 </template>

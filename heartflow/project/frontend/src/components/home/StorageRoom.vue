@@ -9,14 +9,14 @@
     <!-- 主内容区 -->
     <div class="storage-content">
       <!-- 头部 -->
-      <header class="storage-header">
+      <header class="hf-panel-head storage-header">
         <div class="header-ornament">
           <span class="orn-line"></span>
           <span class="orn-box">&#128230;</span>
           <span class="orn-line"></span>
         </div>
-        <h1 class="storage-title">储藏室</h1>
-        <p class="storage-subtitle">旧物与未整理的思绪，都收在这里</p>
+        <h1 class="hf-panel-title storage-title">储藏室</h1>
+        <p class="hf-panel-sub storage-subtitle">旧物与未整理的思绪，都收在这里</p>
       </header>
 
       <!-- 存放的旧物（真实归档数据）-->
@@ -86,9 +86,9 @@
 
       <!-- 导航 -->
       <section class="navigation-panel">
-        <button class="nav-btn" @click="emit('navigate', 'wardrobe')">
-          <span class="nav-btn-icon">&#128084;</span>
-          <span class="nav-btn-label">走向衣帽间</span>
+        <button class="hf-btn" @click="emit('navigate', 'wardrobe')">
+          <span class="hf-btn">&#128084;</span>
+          <span class="hf-btn">走向衣帽间</span>
         </button>
       </section>
     </div>

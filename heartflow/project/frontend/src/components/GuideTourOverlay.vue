@@ -86,12 +86,12 @@ const spotStyle = computed<Record<string, string>>(() => {
           <span class="gt-count">{{ index + 1 }} / {{ total }}</span>
           <button class="gt-close" type="button" aria-label="关闭引导" @click="skip">✕</button>
         </div>
-        <h4 class="gt-title">{{ activeStep.title }}</h4>
+        <h4 class="hf-panel-title gt-title">{{ activeStep.title }}</h4>
         <p class="gt-content">{{ activeStep.content }}</p>
         <div class="gt-actions">
-          <button v-if="index > 0" class="gt-btn" type="button" @click="prev">上一步</button>
-          <button class="gt-btn gt-btn--ghost" type="button" @click="skip">跳过</button>
-          <button class="gt-btn gt-btn--primary" type="button" @click="next">
+          <button v-if="index > 0" class="hf-btn" type="button" @click="prev">上一步</button>
+          <button class="hf-btn hf-btn--ghost" type="button" @click="skip">跳过</button>
+          <button class="hf-btn hf-btn--primary" type="button" @click="next">
             {{ isLast ? '完成' : '下一步' }}
           </button>
         </div>

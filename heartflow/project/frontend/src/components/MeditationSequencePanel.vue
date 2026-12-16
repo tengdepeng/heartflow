@@ -14,12 +14,12 @@
 -->
 <template>
   <section class="msq-panel" aria-label="冥想序列">
-    <header class="msq-head">
+    <header class="hf-panel-head msq-head">
       <div class="msq-head-row">
-        <span class="msq-title">🧭 冥想序列</span>
+        <span class="hf-panel-title msq-title">🧭 冥想序列</span>
         <span class="msq-count">{{ sequences.length }} 条</span>
       </div>
-      <span class="msq-sub">由引擎预设的多步课程，含每步引导指令</span>
+      <span class="hf-panel-sub msq-sub">由引擎预设的多步课程，含每步引导指令</span>
       <span class="msq-hint">逐步播放，走完全部步骤才记一次练习：使用次数 +1，练习时长计入澄明追踪</span>
     </header>
 

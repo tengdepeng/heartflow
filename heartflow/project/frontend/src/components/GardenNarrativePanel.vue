@@ -5,10 +5,10 @@
   ============================================================ -->
 <template>
   <section class="gnp" data-enter aria-label="花园叙事">
-    <header class="gnp-head">
+    <header class="hf-panel-head gnp-head">
       <div class="gnp-head-titles">
-        <span class="gnp-title">🌻 花园叙事</span>
-        <span class="gnp-sub">花语故事 · 成长日记 · 季节相册 · 花园分享</span>
+        <span class="hf-panel-title gnp-title">🌻 花园叙事</span>
+        <span class="hf-panel-sub gnp-sub">花语故事 · 成长日记 · 季节相册 · 花园分享</span>
       </div>
       <button v-if="records.length && mode === 'narrative'" class="gnp-refresh" @click="regenerate">重新生成</button>
       <div class="gnp-tabs">
@@ -37,7 +37,7 @@
               class="gnp-story"
               :class="{ 'gnp-story--milestone': s.isMilestone }"
             >
-              <span class="gnp-badge" :style="{ background: emotionColor(s.emotionType) }">
+              <span class="hf-panel-status gnp-badge" :style="{ background: emotionColor(s.emotionType) }">
                 {{ emotionLabel(s.emotionType) }}
               </span>
               <div class="gnp-story-body">

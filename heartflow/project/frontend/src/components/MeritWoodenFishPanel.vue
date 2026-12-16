@@ -6,10 +6,10 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 
 <template>
   <section class="mwf-panel">
-    <header class="mwf-head">
+    <header class="hf-panel-head mwf-head">
       <div class="mwf-head-text">
         <span class="mwf-kicker">息壤 · 静心</span>
-        <h3 class="mwf-title">电子木鱼 · 功德计数器</h3>
+        <h3 class="hf-panel-title mwf-title">电子木鱼 · 功德计数器</h3>
       </div>
       <button
         class="mwf-sound"

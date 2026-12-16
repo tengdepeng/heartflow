@@ -1,8 +1,8 @@
 <template>
   <section class="ifp" aria-label="意图反馈学习">
-    <div class="ifp-head">
-      <span class="ifp-title">🧠 意图反馈学习</span>
-      <span class="ifp-sub">学习 · 反馈 · 权重</span>
+    <div class="hf-panel-head ifp-head">
+      <span class="hf-panel-title ifp-title">🧠 意图反馈学习</span>
+      <span class="hf-panel-sub ifp-sub">学习 · 反馈 · 权重</span>
     </div>
 
     <!-- 学习统计 -->
@@ -72,7 +72,7 @@
     </div>
 
     <div class="ifp-foot">
-      <button class="ifp-btn ifp-btn--danger" :disabled="!stats.totalFeedback" @click="resetNow">重置学习</button>
+      <button class="hf-btn hf-btn--danger" :disabled="!stats.totalFeedback" @click="resetNow">重置学习</button>
     </div>
   </section>
 </template>

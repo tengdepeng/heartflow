@@ -1,9 +1,9 @@
 <template>
   <section data-enter class="meridian-check">
-    <header class="mc-head">
+    <header class="hf-panel-head mc-head">
       <span class="mc-icon">🧭</span>
       <div>
-        <h3 class="mc-title">经络自检 · 藏象体检</h3>
+        <h3 class="hf-panel-title mc-title">经络自检 · 藏象体检</h3>
         <p class="mc-desc">依据你记录的经络感受，推演薄弱经络与调理出路（子午流注借鉴）</p>
       </div>
     </header>
@@ -14,7 +14,7 @@
         <span class="mc-source-dot"></span>
         已积累 {{ records.length }} 条经络感受记录
       </div>
-      <button class="mc-btn" :disabled="!hasRecords" @click="runCheck">
+      <button class="hf-btn" :disabled="!hasRecords" @click="runCheck">
         开始经络自检
       </button>
     </div>

@@ -125,11 +125,11 @@ onBeforeUnmount(() => {
 <template>
   <section class="arp" :data-theme="theme" aria-label="文章阅读">
     <div class="arp-bar">
-      <button class="arp-btn" type="button" title="关闭阅读" @click="emit('close')">✕ 返回</button>
-      <div class="arp-title" :title="article.title">{{ article.title || '（无标题）' }}</div>
+      <button class="hf-btn" type="button" title="关闭阅读" @click="emit('close')">✕ 返回</button>
+      <div class="hf-panel-title arp-title" :title="article.title">{{ article.title || '（无标题）' }}</div>
       <div class="arp-tools">
-        <button class="arp-btn" type="button" title="缩小字号" @click="smaller">A−</button>
-        <button class="arp-btn" type="button" title="放大字号" @click="bigger">A＋</button>
+        <button class="hf-btn" type="button" title="缩小字号" @click="smaller">A−</button>
+        <button class="hf-btn" type="button" title="放大字号" @click="bigger">A＋</button>
         <button
           v-for="t in THEMES"
           :key="t.key"
@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
 
     <!-- 朗读条 -->
     <div v-if="ttsSupported" class="arp-tts">
-      <button class="arp-btn arp-btn--tts" type="button" @click="toggleSpeak">
+      <button class="hf-btn" type="button" @click="toggleSpeak">
         {{
           tts.state.value === 'playing'
             ? '⏸ 暂停'
@@ -152,8 +152,8 @@ onBeforeUnmount(() => {
               : '▶ 朗读'
         }}
       </button>
-      <button class="arp-btn" type="button" title="停止" @click="stopSpeak">⏹</button>
-      <button class="arp-btn" type="button" title="切换语速" @click="cycleRate">
+      <button class="hf-btn" type="button" title="停止" @click="stopSpeak">⏹</button>
+      <button class="hf-btn" type="button" title="切换语速" @click="cycleRate">
         {{ tts.rate.value }}×
       </button>
       <span class="arp-tts-pos">
@@ -172,7 +172,7 @@ onBeforeUnmount(() => {
     <!-- C5 ③：仅摘要条目提示 + 回源重抓入口 -->
     <div v-if="article.contentSource === 'feed_summary'" class="arp-summary-notice">
       <span class="arp-summary-text">源站抓取全文失败，当前为订阅源提供的摘要。</span>
-      <button class="arp-btn" type="button" :disabled="retryBusy" @click="retryFetchFullText">
+      <button class="hf-btn" type="button" :disabled="retryBusy" @click="retryFetchFullText">
         {{ retryBusy ? '重新抓取中…' : '尝试重新抓取全文' }}
       </button>
       <span v-if="retryError" class="arp-summary-error">{{ retryError }}</span>
@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
         aria-label="划线想法"
         @keyup.enter="saveHighlight('mark')"
       />
-      <button class="arp-btn" type="button" @click="pending = null">取消</button>
+      <button class="hf-btn" type="button" @click="pending = null">取消</button>
     </div>
 
     <!-- 划线清单 -->
@@ -256,7 +256,7 @@ onBeforeUnmount(() => {
     <div class="arp-foot">
       <div class="arp-nav">
         <button
-          class="arp-btn"
+          class="hf-btn"
           type="button"
           :disabled="!prevArticle"
           @click="prevArticle && emit('open-article', prevArticle)"
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
           {{ siblingIndex + 1 }} / {{ (siblings ?? []).length }}
         </span>
         <button
-          class="arp-btn"
+          class="hf-btn"
           type="button"
           :disabled="!nextArticle"
           @click="nextArticle && emit('open-article', nextArticle)"
@@ -276,15 +276,15 @@ onBeforeUnmount(() => {
         </button>
       </div>
       <div class="arp-ops">
-        <button class="arp-btn" type="button" @click="markRead">标记已读</button>
+        <button class="hf-btn" type="button" @click="markRead">标记已读</button>
         <select v-model="copyTarget" class="arp-select" aria-label="归架到其它文集">
           <option value="">归架到…</option>
           <option v-for="c in targetCollections" :key="c.id" :value="c.id">{{ c.title }}</option>
         </select>
-        <button class="arp-btn" type="button" :disabled="!copyTarget" @click="copyTo">归架</button>
+        <button class="hf-btn" type="button" :disabled="!copyTarget" @click="copyTo">归架</button>
         <button
           v-if="collectionId"
-          class="arp-btn arp-btn--danger"
+          class="hf-btn hf-btn--danger"
           type="button"
           title="只移出本书，原文保留"
           @click="detachFromCurrent"

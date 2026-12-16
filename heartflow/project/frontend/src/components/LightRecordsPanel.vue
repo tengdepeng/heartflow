@@ -12,15 +12,15 @@
           <span class="lr-icon">{{ MEDITATION_TYPE_META[m.type]?.icon || '🧘' }}</span>
           <div class="lr-body">
             <div class="lr-line">
-              <span class="lr-title">{{ MEDITATION_TYPE_META[m.type]?.label || m.type }}</span>
+              <span class="hf-panel-title lr-title">{{ MEDITATION_TYPE_META[m.type]?.label || m.type }}</span>
               <span class="lr-meta">{{ m.duration }} 分钟 · {{ m.date }}</span>
             </div>
-            <div v-if="m.stateBefore || m.stateAfter" class="lr-sub">
+            <div v-if="m.stateBefore || m.stateAfter" class="hf-panel-sub lr-sub">
               {{ m.stateBefore || '—' }} → {{ m.stateAfter || '—' }}
             </div>
             <div v-if="m.insight" class="lr-insight">💡 {{ m.insight }}</div>
           </div>
-          <button class="lr-btn" @click="pavilion.archiveMeditation(m.id)">归档</button>
+          <button class="hf-btn" @click="pavilion.archiveMeditation(m.id)">归档</button>
         </div>
       </div>
       <p v-else-if="!archivedMeditations.length" class="lr-empty">还没有冥想记录</p>
@@ -30,11 +30,11 @@
           <span class="lr-icon">{{ MEDITATION_TYPE_META[m.type]?.icon || '🧘' }}</span>
           <div class="lr-body">
             <div class="lr-line">
-              <span class="lr-title">{{ MEDITATION_TYPE_META[m.type]?.label || m.type }}</span>
+              <span class="hf-panel-title lr-title">{{ MEDITATION_TYPE_META[m.type]?.label || m.type }}</span>
               <span class="lr-meta">{{ m.duration }} 分钟 · {{ m.date }}</span>
             </div>
           </div>
-          <button class="lr-btn lr-btn-restore" @click="pavilion.restoreMeditation(m.id)">恢复</button>
+          <button class="hf-btn" @click="pavilion.restoreMeditation(m.id)">恢复</button>
         </div>
       </div>
     </section>
@@ -51,13 +51,13 @@
           <span class="lr-icon">{{ RELEASE_METHOD_META[r.method]?.icon || '🌊' }}</span>
           <div class="lr-body">
             <div class="lr-line">
-              <span class="lr-title">{{ RELEASE_METHOD_META[r.method]?.label || r.method }}</span>
+              <span class="hf-panel-title lr-title">{{ RELEASE_METHOD_META[r.method]?.label || r.method }}</span>
               <span class="lr-meta">{{ r.date }}</span>
             </div>
-            <div class="lr-sub lr-clamp">{{ r.content }}</div>
+            <div class="hf-panel-sub lr-sub lr-clamp">{{ r.content }}</div>
             <div v-if="r.feelingAfter" class="lr-insight">释怀后：{{ r.feelingAfter }}</div>
           </div>
-          <button class="lr-btn" @click="pavilion.archiveRelease(r.id)">归档</button>
+          <button class="hf-btn" @click="pavilion.archiveRelease(r.id)">归档</button>
         </div>
       </div>
       <p v-else-if="!archivedReleases.length" class="lr-empty">还没有释怀记录</p>
@@ -67,12 +67,12 @@
           <span class="lr-icon">{{ RELEASE_METHOD_META[r.method]?.icon || '🌊' }}</span>
           <div class="lr-body">
             <div class="lr-line">
-              <span class="lr-title">{{ RELEASE_METHOD_META[r.method]?.label || r.method }}</span>
+              <span class="hf-panel-title lr-title">{{ RELEASE_METHOD_META[r.method]?.label || r.method }}</span>
               <span class="lr-meta">{{ r.date }}</span>
             </div>
-            <div class="lr-sub lr-clamp">{{ r.content }}</div>
+            <div class="hf-panel-sub lr-sub lr-clamp">{{ r.content }}</div>
           </div>
-          <button class="lr-btn lr-btn-restore" @click="pavilion.restoreRelease(r.id)">恢复</button>
+          <button class="hf-btn" @click="pavilion.restoreRelease(r.id)">恢复</button>
         </div>
       </div>
     </section>

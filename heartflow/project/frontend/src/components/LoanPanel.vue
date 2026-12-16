@@ -1,8 +1,8 @@
 <template>
   <section class="lnp-panel" aria-label="借贷往来">
-    <header class="lnp-head">
-      <span class="lnp-title">⭕ 借贷往来</span>
-      <span class="lnp-sub">借出借入记录 · 还款/收债状态 · 应收应付净额</span>
+    <header class="hf-panel-head lnp-head">
+      <span class="hf-panel-title lnp-title">⭕ 借贷往来</span>
+      <span class="hf-panel-sub lnp-sub">借出借入记录 · 还款/收债状态 · 应收应付净额</span>
     </header>
 
     <!-- 应收应付净额 -->
@@ -42,12 +42,12 @@
             {{ l.dueAt }}{{ overdueDays(l, today) > 0 ? ` 逾期${overdueDays(l, today)}天` : '' }}
           </span>
           <span v-if="l.note" class="lnp-note">{{ l.note }}</span>
-          <span class="lnp-badge" :class="'lnp-badge--' + loanStatus(l)">
+          <span class="hf-panel-status lnp-badge" :class="'lnp-badge--' + loanStatus(l)">
             {{ loanStatus(l) === 'settled' ? '已结清' : '未结清' }}
           </span>
         </div>
         <div class="lnp-row-ops">
-          <button v-if="loanStatus(l) === 'outstanding'" class="lnp-btn lnp-btn--ghost" @click="toggleSettle(l.id)">💱 结算</button>
+          <button v-if="loanStatus(l) === 'outstanding'" class="hf-btn hf-btn--ghost" @click="toggleSettle(l.id)">💱 结算</button>
           <button class="lnp-del" :title="'删除' + l.counterparty" @click="emit('remove', l.id)">✕</button>
         </div>
 
@@ -56,7 +56,7 @@
           <input v-model.number="settleAmount" type="number" min="0" step="0.01" placeholder="金额" class="lnp-input lnp-input--num" />
           <input v-model="settleDate" type="date" class="lnp-input lnp-input--date" :title="'结算日期（留空今天）'" />
           <input v-model="settleNote" class="lnp-input" placeholder="备注(可空)" />
-          <button class="lnp-btn lnp-btn--primary" :disabled="!(settleAmount > 0)" @click="doSettle(l.id)">✓ 记一笔</button>
+          <button class="hf-btn hf-btn--primary" :disabled="!(settleAmount > 0)" @click="doSettle(l.id)">✓ 记一笔</button>
         </div>
       </div>
       <p v-if="!visible.length" class="lnp-empty">暂无{{ dir === 'lend' ? '借出' : '借入' }}记录，可在下方新建。</p>
@@ -82,7 +82,7 @@
       </div>
       <div class="lnp-form-actions">
         <input v-model="form.note" class="lnp-input" placeholder="备注（可空）" />
-        <button class="lnp-btn lnp-btn--primary" :disabled="!formValid">➕ 记一笔</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!formValid">➕ 记一笔</button>
       </div>
     </form>
   </section>

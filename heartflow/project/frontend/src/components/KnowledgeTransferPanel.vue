@@ -1,12 +1,12 @@
 <template>
   <section class="ktp" aria-label="知识迁移">
     <!-- 面板头 -->
-    <div class="ktp-head">
+    <div class="hf-panel-head ktp-head">
       <div class="ktp-head-left">
-        <span class="ktp-title">📤 知识迁移</span>
-        <span class="ktp-sub">跨分支经验传递 · 应用与沉淀</span>
+        <span class="hf-panel-title ktp-title">📤 知识迁移</span>
+        <span class="hf-panel-sub ktp-sub">跨分支经验传递 · 应用与沉淀</span>
       </div>
-      <span class="ktp-badge">成功率 {{ Math.round(successRate * 100) }}%</span>
+      <span class="hf-panel-status ktp-badge">成功率 {{ Math.round(successRate * 100) }}%</span>
     </div>
 
     <!-- 空态 -->
@@ -28,7 +28,7 @@
         <select v-model="type" class="ktp-input ktp-narrow" aria-label="知识类型">
           <option v-for="(label, key) in TYPE_LABELS" :key="key" :value="key">{{ label }}</option>
         </select>
-        <button class="ktp-btn ktp-add" :disabled="!canCreate" @click="create">迁移</button>
+        <button class="hf-btn ktp-add" :disabled="!canCreate" @click="create">迁移</button>
       </div>
 
       <!-- 迁移列表 -->
@@ -49,9 +49,9 @@
             <span v-if="t.feedback" class="ktp-card-feedback">反馈：{{ t.feedback }}</span>
           </div>
           <div v-if="t.result === 'pending'" class="ktp-card-actions">
-            <button class="ktp-btn ktp-mini ktp-apply" @click="apply(t.id)">应用</button>
-            <button class="ktp-btn ktp-mini ktp-reject" @click="reject(t.id)">拒绝</button>
-            <button class="ktp-btn ktp-mini ktp-adapt" @click="adapt(t.id)">改写应用</button>
+            <button class="hf-btn ktp-mini ktp-apply" @click="apply(t.id)">应用</button>
+            <button class="hf-btn ktp-mini ktp-reject" @click="reject(t.id)">拒绝</button>
+            <button class="hf-btn ktp-mini ktp-adapt" @click="adapt(t.id)">改写应用</button>
           </div>
         </div>
       </div>

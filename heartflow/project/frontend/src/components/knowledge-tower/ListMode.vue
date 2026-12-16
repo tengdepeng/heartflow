@@ -4,7 +4,7 @@
       <div class="kt-input-row">
         <input v-model="form.title" placeholder="知识节点…" @keyup.enter="addNode" class="kt-input"/>
         <select v-model="form.cat" class="kt-select"><option value="concept">概念</option><option value="rule">法则</option><option value="frame">框架</option><option value="insight">直觉</option><option value="pitfall">误区</option><option value="metaphor">比喻</option></select>
-        <button @click="addNode" class="kt-btn" :disabled="!form.title" aria-label="添加知识节点">+</button>
+        <button @click="addNode" class="hf-btn" :disabled="!form.title" aria-label="添加知识节点">+</button>
       </div>
       <div class="kt-list-count" v-if="searchQuery && filteredNodes.length < nodes.length">
         搜索到 {{ filteredNodes.length }} / {{ nodes.length }} 个节点

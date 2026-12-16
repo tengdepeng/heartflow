@@ -10,14 +10,14 @@
     <!-- 主内容区 -->
     <div class="balcony-content">
       <!-- 头部 -->
-      <header class="balcony-header">
+      <header class="hf-panel-head balcony-header">
         <div class="header-ornament">
           <span class="orn-line"></span>
           <span class="orn-sun">&#127769;</span>
           <span class="orn-line"></span>
         </div>
-        <h1 class="balcony-title">阳台</h1>
-        <p class="balcony-subtitle">推开窗 · 让夜色落进眼里</p>
+        <h1 class="hf-panel-title balcony-title">阳台</h1>
+        <p class="hf-panel-sub balcony-subtitle">推开窗 · 让夜色落进眼里</p>
       </header>
 
       <!-- 此刻时分 -->
@@ -81,9 +81,9 @@
 
       <!-- 导航 -->
       <section class="navigation-panel">
-        <button class="nav-btn" @click="emit('navigate', 'courtyard')">
-          <span class="nav-btn-icon">&#127807;</span>
-          <span class="nav-btn-label">走向庭院</span>
+        <button class="hf-btn" @click="emit('navigate', 'courtyard')">
+          <span class="hf-btn">&#127807;</span>
+          <span class="hf-btn">走向庭院</span>
         </button>
       </section>
     </div>

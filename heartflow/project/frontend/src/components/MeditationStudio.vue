@@ -1,9 +1,9 @@
 <template>
   <div class="med-studio">
     <section class="ms-card ms-hero">
-      <header class="ms-head">
-        <span class="ms-title">🧘 冥想工坊</span>
-        <span class="ms-sub">引导冥想 · 释怀仪式 · 澄明仪表（本地播放，无碍打扰）</span>
+      <header class="hf-panel-head ms-head">
+        <span class="hf-panel-title ms-title">🧘 冥想工坊</span>
+        <span class="hf-panel-sub ms-sub">引导冥想 · 释怀仪式 · 澄明仪表（本地播放，无碍打扰）</span>
         <div class="ms-clarity" v-if="clarity">
           <span class="ms-clarity-icon">{{ clarityIcon }}</span>
           <span class="ms-clarity-label">{{ clarityLabel }}</span>
@@ -60,7 +60,7 @@
               <h3 class="ms-ptitle">{{ active.title }}</h3>
               <span class="ms-psub">{{ MEDITATION_TYPE_META[active.type]?.label }} · 第 {{ stepIndex + 1 }} / {{ active.steps.length }} 步</span>
             </div>
-            <button class="ms-btn-ghost" @click="exitPlayer">退出</button>
+            <button class="hf-btn hf-btn--ghost" @click="exitPlayer">退出</button>
           </header>
 
           <div class="ms-step" v-if="step">
@@ -72,8 +72,8 @@
           </div>
 
           <footer class="ms-pfoot">
-            <button class="ms-btn-ghost" @click="prevStep" :disabled="stepIndex === 0">‹ 上一步</button>
-            <button class="ms-btn-primary" @click="nextStep">
+            <button class="hf-btn hf-btn--ghost" @click="prevStep" :disabled="stepIndex === 0">‹ 上一步</button>
+            <button class="hf-btn hf-btn--primary" @click="nextStep">
               {{ isLast ? '完成' : '下一步 ›' }}
             </button>
           </footer>
@@ -109,7 +109,7 @@
               <h3 class="ms-ptitle">{{ ritualDetail.name }}</h3>
               <span class="ms-psub">{{ methodMeta(ritualDetail) }} · 预计 {{ ritualDetail.duration }} 分钟</span>
             </div>
-            <button class="ms-btn-ghost" @click="ritualDetail = null">返回</button>
+            <button class="hf-btn hf-btn--ghost" @click="ritualDetail = null">返回</button>
           </header>
 
           <div v-if="ritualDetail.preparations.length" class="ms-prep">
@@ -129,7 +129,7 @@
           </ol>
 
           <div class="ms-ritual-actions">
-            <button class="ms-btn-primary" :disabled="!allChecked" @click="completeRitual">
+            <button class="hf-btn hf-btn--primary" :disabled="!allChecked" @click="completeRitual">
               {{ allChecked ? '完成仪式，记入释怀清单' : '按步骤完成后即可提交' }}
             </button>
           </div>

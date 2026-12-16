@@ -10,8 +10,8 @@ const failures = computed(() => props.bridge.failures?.value ?? [])
 
 <template>
   <section class="hfa">
-    <h3 class="hfa-title">🙏 失败分析</h3>
-    <p class="hfa-sub">中断复盘 · 恢复建议 · 重新出发</p>
+    <h3 class="hf-panel-title hfa-title">🙏 失败分析</h3>
+    <p class="hf-panel-sub hfa-sub">中断复盘 · 恢复建议 · 重新出发</p>
 
     <h4 class="hfa-rec-title">失败记录</h4>
     <ul v-if="failures.length" class="hfa-list">

@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="medication-panel">
-    <header class="mp-head">
-      <span class="mp-title">💊 用药与补剂</span>
+    <header class="hf-panel-head mp-head">
+      <span class="hf-panel-title mp-title">💊 用药与补剂</span>
       <span class="mp-hint">记录 · 时点 · 只呈现不评判</span>
     </header>
     <p class="mp-note">{{ disclaimer }} 记录仅存本机，可随时删除。</p>

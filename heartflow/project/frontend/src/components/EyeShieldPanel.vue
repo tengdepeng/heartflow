@@ -1,8 +1,8 @@
 <template>
   <section class="es-panel" aria-label="护眼盾">
-    <div class="es-panel-head">
-      <span class="es-panel-title">🫐 护眼盾</span>
-      <span class="es-panel-sub">昼夜分时 · 蓝光过滤 · 用眼休息</span>
+    <div class="hf-panel-head es-panel-head">
+      <span class="hf-panel-title es-panel-title">🫐 护眼盾</span>
+      <span class="hf-panel-sub es-panel-sub">昼夜分时 · 蓝光过滤 · 用眼休息</span>
     </div>
 
     <!-- 当前状态 -->

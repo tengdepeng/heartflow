@@ -11,10 +11,10 @@ const { tours, isCompleted, start, reset } = useGuideTour()
 
 <template>
   <section class="gtp-panel">
-    <header class="gtp-head">
+    <header class="hf-panel-head gtp-head">
       <span class="gtp-kicker">引导 · 蒙层</span>
-      <h4 class="gtp-title">分步引导</h4>
-      <p class="gtp-sub">逐目标高亮 + 气泡说明，第一次也能快速上手</p>
+      <h4 class="hf-panel-title gtp-title">分步引导</h4>
+      <p class="hf-panel-sub gtp-sub">逐目标高亮 + 气泡说明，第一次也能快速上手</p>
     </header>
 
     <div class="gtp-list">
@@ -33,8 +33,8 @@ const { tours, isCompleted, start, reset } = useGuideTour()
           <span class="gtp-meta">{{ t.steps.length }} 步</span>
         </div>
         <div class="gtp-item-actions">
-          <button class="gtp-btn gtp-btn--primary" type="button" @click="start(t.id)">开始引导</button>
-          <button v-if="isCompleted(t.id)" class="gtp-btn" type="button" @click="reset(t.id)">重置</button>
+          <button class="hf-btn hf-btn--primary" type="button" @click="start(t.id)">开始引导</button>
+          <button v-if="isCompleted(t.id)" class="hf-btn" type="button" @click="reset(t.id)">重置</button>
         </div>
       </div>
     </div>

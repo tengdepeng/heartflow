@@ -1,15 +1,15 @@
 <template>
   <section class="ma-panel" aria-label="运动分析">
-    <div class="ma-panel-head">
-      <span class="ma-panel-title">📊 运动分析</span>
-      <span class="ma-panel-sub">统计 · 体能 · 恢复 · 建议</span>
+    <div class="hf-panel-head ma-panel-head">
+      <span class="hf-panel-title ma-panel-title">📊 运动分析</span>
+      <span class="hf-panel-sub ma-panel-sub">统计 · 体能 · 恢复 · 建议</span>
     </div>
 
     <!-- 运动统计 -->
     <div class="ma-block">
       <div class="ma-block-head">
         <span class="ma-block-label">📈 运动统计</span>
-        <button class="ma-btn ma-btn-sm" @click="refreshStats">刷新</button>
+        <button class="hf-btn hf-btn--sm" @click="refreshStats">刷新</button>
       </div>
       <div class="ma-ov-grid">
         <div class="ma-ov"><span class="ma-ov-num">{{ analytics.totalSessions }}</span><span class="ma-ov-label">总次数</span></div>
@@ -26,7 +26,7 @@
     <div class="ma-block">
       <div class="ma-block-head">
         <span class="ma-block-label">💪 体能评估</span>
-        <button class="ma-btn ma-btn-sm" @click="runAssess">评估</button>
+        <button class="hf-btn hf-btn--sm" @click="runAssess">评估</button>
       </div>
       <div class="ma-fitness">
         <div class="ma-fitness-score">
@@ -59,7 +59,7 @@
     <!-- 运动建议 -->
     <div class="ma-block">
       <span class="ma-block-label">🧭 运动建议</span>
-      <button class="ma-btn ma-btn-sm" @click="runRecommend">生成建议</button>
+      <button class="hf-btn hf-btn--sm" @click="runRecommend">生成建议</button>
       <ul v-if="recommendations.length" class="ma-list">
         <li v-for="r in recommendations" :key="r.id" class="ma-rec" :class="`ma-pri-${r.priority}`">
           <span class="ma-rec-icon">{{ typeIcon(r.type) }}</span>

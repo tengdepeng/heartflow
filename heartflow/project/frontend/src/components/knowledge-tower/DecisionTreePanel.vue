@@ -1,8 +1,8 @@
 <template>
   <section class="dtp" aria-label="决策树">
-    <div class="dtp-head">
-      <span class="dtp-title">🌳 决策树</span>
-      <span class="dtp-sub">期望值计算 · 路径分析 · 灵敏度测试</span>
+    <div class="hf-panel-head dtp-head">
+      <span class="hf-panel-title dtp-title">🌳 决策树</span>
+      <span class="hf-panel-sub dtp-sub">期望值计算 · 路径分析 · 灵敏度测试</span>
     </div>
 
     <!-- 统计总览 -->
@@ -23,8 +23,8 @@
       <span class="dtp-block-label">创建决策树</span>
       <div class="dtp-create">
         <input v-model="newName" class="dtp-input" placeholder="决策主题，如「是否跳槽」" type="text" />
-        <button class="dtp-btn dtp-btn--primary" @click="createBlank">＋ 空白树</button>
-        <button v-if="nodes.length" class="dtp-btn" @click="createFromKnowledge">✦ 从知识节点生成</button>
+        <button class="hf-btn hf-btn--primary" @click="createBlank">＋ 空白树</button>
+        <button v-if="nodes.length" class="hf-btn" @click="createFromKnowledge">✦ 从知识节点生成</button>
       </div>
     </div>
 
@@ -49,9 +49,9 @@
       <div class="dtp-tree-head">
         <span class="dtp-tree-name">{{ current.name }}</span>
         <div class="dtp-tree-actions">
-          <button class="dtp-btn" @click="runStats">📊 统计</button>
-          <button class="dtp-btn" @click="runReport">📄 报告</button>
-          <button class="dtp-btn dtp-btn--danger" @click="removeTree(current.id)">删除</button>
+          <button class="hf-btn" @click="runStats">📊 统计</button>
+          <button class="hf-btn" @click="runReport">📄 报告</button>
+          <button class="hf-btn hf-btn--danger" @click="removeTree(current.id)">删除</button>
         </div>
       </div>
       <p v-if="current.description" class="dtp-tree-desc">{{ current.description }}</p>
@@ -85,8 +85,8 @@
             </select>
             <input v-if="addType === 'outcome'" v-model="addValue" class="dtp-input dtp-input--sm" placeholder="结果值" type="number" />
             <input v-else v-model="addProb" class="dtp-input dtp-input--sm" placeholder="概率 0-1" type="number" min="0" max="1" step="0.1" />
-            <button class="dtp-btn dtp-btn--primary" @click="confirmAdd" aria-label="确认添加节点">✓</button>
-            <button class="dtp-btn" @click="addingTo = null" aria-label="取消添加节点">✕</button>
+            <button class="hf-btn hf-btn--primary" @click="confirmAdd" aria-label="确认添加节点">✓</button>
+            <button class="hf-btn" @click="addingTo = null" aria-label="取消添加节点">✕</button>
           </div>
         </div>
       </div>

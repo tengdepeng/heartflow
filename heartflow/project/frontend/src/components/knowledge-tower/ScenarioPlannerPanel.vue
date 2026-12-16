@@ -1,8 +1,8 @@
 <template>
   <section class="scp" aria-label="场景规划">
-    <div class="scp-head">
-      <span class="scp-title">🔭 场景规划</span>
-      <span class="scp-sub">驱动因素 · What-If · 对比矩阵</span>
+    <div class="hf-panel-head scp-head">
+      <span class="hf-panel-title scp-title">🔭 场景规划</span>
+      <span class="hf-panel-sub scp-sub">驱动因素 · What-If · 对比矩阵</span>
     </div>
 
     <!-- 统计总览 -->
@@ -27,7 +27,7 @@
           <option value="">空白场景</option>
           <option v-for="t in templates" :key="t.id" :value="t.id">{{ t.name }}</option>
         </select>
-        <button class="scp-btn scp-btn--primary" @click="createScenario">＋ 创建</button>
+        <button class="hf-btn hf-btn--primary" @click="createScenario">＋ 创建</button>
       </div>
     </div>
 
@@ -52,9 +52,9 @@
       <div class="scp-scenario-head">
         <span class="scp-scenario-name">{{ typeIcon(current.type) }} {{ current.name }}</span>
         <div class="scp-scenario-actions">
-          <button class="scp-btn" @click="assess">📊 评估影响</button>
-          <button class="scp-btn" @click="narrate">📝 生成叙事</button>
-          <button class="scp-btn scp-btn--danger" @click="removeScenario(current.id)">删除</button>
+          <button class="hf-btn" @click="assess">📊 评估影响</button>
+          <button class="hf-btn" @click="narrate">📝 生成叙事</button>
+          <button class="hf-btn hf-btn--danger" @click="removeScenario(current.id)">删除</button>
         </div>
       </div>
       <p v-if="current.description" class="scp-scenario-desc">{{ current.description }}</p>
@@ -93,7 +93,7 @@
         </div>
         <div class="scp-add-row">
           <input v-model="newDriver" class="scp-input scp-input--sm" placeholder="添加驱动因素…" type="text" />
-          <button class="scp-btn" @click="addDriver">＋ 添加</button>
+          <button class="hf-btn" @click="addDriver">＋ 添加</button>
         </div>
       </div>
 
@@ -114,7 +114,7 @@
         </div>
         <div class="scp-add-row">
           <input v-model="newFactor" class="scp-input scp-input--sm" placeholder="添加因子…" type="text" />
-          <button class="scp-btn" @click="addFactor">＋ 添加</button>
+          <button class="hf-btn" @click="addFactor">＋ 添加</button>
         </div>
       </div>
 
@@ -154,7 +154,7 @@
     <!-- 对比矩阵 -->
     <div v-if="scenarios.length >= 2" class="scp-block">
       <span class="scp-block-label">场景对比</span>
-      <button class="scp-btn scp-btn--primary" @click="compare">📊 生成对比矩阵</button>
+      <button class="hf-btn hf-btn--primary" @click="compare">📊 生成对比矩阵</button>
       <div v-if="matrix" class="scp-matrix">
         <p class="scp-matrix-rec">{{ matrix.overallRecommendation }}</p>
         <div class="scp-matrix-table">

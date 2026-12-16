@@ -180,12 +180,12 @@ function doImport() {
 
 <template>
   <section class="hi" data-test="health-import">
-    <header class="hi-head">
+    <header class="hf-panel-head hi-head">
       <div>
         <span class="hi-kicker">数据入口</span>
         <h3>健康数据导入</h3>
       </div>
-      <span class="hi-badge">本地解析</span>
+      <span class="hf-panel-status hi-badge">本地解析</span>
     </header>
 
     <p class="hi-note">
@@ -255,7 +255,7 @@ function doImport() {
     </p>
 
     <div class="hi-actions">
-      <button type="button" class="hi-btn" :disabled="!canImport" data-test="import-submit" @click="doImport">
+      <button type="button" class="hf-btn" :disabled="!canImport" data-test="import-submit" @click="doImport">
         导入并留审计
       </button>
       <span v-if="message" class="hi-msg" data-test="import-result">{{ message }}</span>

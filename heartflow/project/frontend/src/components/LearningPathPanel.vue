@@ -1,9 +1,9 @@
 <template>
   <section class="lpp">
-    <div class="lpp-head">
+    <div class="hf-panel-head lpp-head">
       <div class="lpp-title-wrap">
-        <span class="lpp-title">🧭 学习路径</span>
-        <span class="lpp-sub">把技能缺口拆成可执行的路径，一步步走完</span>
+        <span class="hf-panel-title lpp-title">🧭 学习路径</span>
+        <span class="hf-panel-sub lpp-sub">把技能缺口拆成可执行的路径，一步步走完</span>
       </div>
       <span v-if="paths.length" class="lpp-tag">{{ paths.length }} 条路径</span>
     </div>
@@ -40,7 +40,7 @@
             placeholder="目标角色，如：技术负责人"
           />
           <button
-            class="lpp-btn"
+            class="hf-btn"
             :disabled="!requiredSkills.length"
             @click="runAnalysis"
           >分析缺口</button>
@@ -59,7 +59,7 @@
           <select v-model="reqLevel" class="lpp-select">
             <option v-for="(m, k) in PROFICIENCY_META" :key="k" :value="k">{{ m.label }}</option>
           </select>
-          <button class="lpp-btn lpp-btn--ghost" @click="addRequiredSkill">＋ 添加</button>
+          <button class="hf-btn hf-btn--ghost" @click="addRequiredSkill">＋ 添加</button>
         </div>
         <div v-if="requiredSkills.length" class="lpp-chips">
           <span v-for="(r, i) in requiredSkills" :key="i" class="lpp-chip">
@@ -88,7 +88,7 @@
           <select v-model="genType" class="lpp-select">
             <option v-for="(m, k) in LEARNING_PATH_TYPE_META" :key="k" :value="k">{{ m.label }}</option>
           </select>
-          <button class="lpp-btn lpp-btn--primary" @click="generatePath">生成学习路径</button>
+          <button class="hf-btn hf-btn--primary" @click="generatePath">生成学习路径</button>
         </div>
       </div>
     </div>

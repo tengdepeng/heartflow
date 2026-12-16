@@ -1,8 +1,8 @@
 <template>
   <section class="gbp" data-test="goal-bridge-panel" aria-label="留光阁 · 桥接总览">
-    <div class="gbp-head">
-      <span class="gbp-title">🧭 留光阁 · 桥接总览</span>
-      <span class="gbp-badge" data-test="gbp-badge">
+    <div class="hf-panel-head gbp-head">
+      <span class="hf-panel-title gbp-title">🧭 留光阁 · 桥接总览</span>
+      <span class="hf-panel-status gbp-badge" data-test="gbp-badge">
         共 {{ summary.total }} 个目标 · 完成 {{ summary.completionRate }}%
       </span>
     </div>

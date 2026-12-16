@@ -73,21 +73,21 @@
         <!-- 控制按钮 -->
         <div class="mt-controls">
           <template v-if="timer.state.value === 'idle' || timer.state.value === 'completed'">
-            <button class="mt-btn mt-btn-primary" @click="timer.start()">
+            <button class="hf-btn hf-btn--primary" @click="timer.start()">
               开始冥想
             </button>
           </template>
           <template v-else-if="timer.state.value === 'running'">
-            <button class="mt-btn mt-btn-primary" @click="timer.pause()">暂停</button>
-            <button class="mt-btn mt-btn-ghost" @click="timer.stop()">停止</button>
+            <button class="hf-btn hf-btn--primary" @click="timer.pause()">暂停</button>
+            <button class="hf-btn hf-btn--ghost" @click="timer.stop()">停止</button>
           </template>
           <template v-else-if="timer.state.value === 'paused'">
-            <button class="mt-btn mt-btn-primary" @click="timer.resume()">继续</button>
-            <button class="mt-btn mt-btn-ghost" @click="timer.stop()">停止</button>
+            <button class="hf-btn hf-btn--primary" @click="timer.resume()">继续</button>
+            <button class="hf-btn hf-btn--ghost" @click="timer.stop()">停止</button>
           </template>
           <button
             v-if="timer.state.value !== 'idle' && timer.state.value !== 'completed'"
-            class="mt-btn mt-btn-skip"
+            class="hf-btn"
             @click="timer.skipToEnd()"
           >结束</button>
         </div>

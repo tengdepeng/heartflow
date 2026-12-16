@@ -1,8 +1,8 @@
 <template>
   <section class="hmr">
-    <header class="hmr-head">
-      <h3 class="hmr-title">⏰ 健康提醒</h3>
-      <p class="hmr-sub">提醒 · 节律 · 护身</p>
+    <header class="hf-panel-head hmr-head">
+      <h3 class="hf-panel-title hmr-title">⏰ 健康提醒</h3>
+      <p class="hf-panel-sub hmr-sub">提醒 · 节律 · 护身</p>
     </header>
 
     <!-- 三格统计 -->

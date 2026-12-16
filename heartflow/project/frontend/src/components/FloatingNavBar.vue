@@ -15,7 +15,7 @@
       <button class="bar-grip" @pointerdown.stop.prevent="startDrag" title="拖动以自由摆放（单击切换贴边/悬浮）" aria-label="拖动导航栏">⠿</button>
 
       <!-- 汉堡：开/合侧栏（侧栏含全部房间树） -->
-      <button class="bar-btn bar-menu" @click="$emit('toggle-sidebar')" title="空间导航" aria-label="空间导航">
+      <button class="hf-btn bar-menu" @click="$emit('toggle-sidebar')" title="空间导航" aria-label="空间导航">
         <span class="bar-menu-line"></span>
         <span class="bar-menu-line"></span>
         <span class="bar-menu-line"></span>
@@ -46,13 +46,13 @@
       <!-- 主链路前后切换（仅非心流页出现；心流页左岛仅 ≡ + 房间） -->
       <div v-if="!isFocus" class="bar-nav-cluster">
         <button
-          class="bar-btn"
+          class="hf-btn"
           :disabled="!nav.previousOnMainPath.value"
           @click="nav.goPreviousOnMainPath()"
           :title="nav.previousOnMainPath.value ? '← ' + nav.previousOnMainPath.value.name : '已在最前'"
         >‹</button>
         <button
-          class="bar-btn"
+          class="hf-btn"
           :disabled="!nav.nextOnMainPath.value"
           @click="nav.goNextOnMainPath()"
           :title="nav.nextOnMainPath.value ? nav.nextOnMainPath.value.name + ' →' : '已在最后'"
@@ -62,7 +62,7 @@
       <!-- 星盘入口（仅非心流页；心流页左岛保持极简 3 键） -->
       <button
         v-if="!isFocus"
-        class="bar-btn bar-astro"
+        class="hf-btn bar-astro"
         @click="astrolabe.open('bar')"
         title="打开星盘（命令面板搜「星盘」）"
         aria-label="打开星盘"
@@ -73,7 +73,7 @@
       <!-- 边缘面板：相邻房间 / 快捷操作 / 风格（常驻左浮岛，与侧栏、星盘同源；App 已 provide edgePanelVisible） -->
       <button
         v-if="!isFocus"
-        class="bar-btn bar-edge"
+        class="hf-btn bar-edge"
         :class="{ 'is-on': edgePanelVisible }"
         @click="toggleEdgePanel"
         :title="edgePanelVisible ? '关闭侧边入口' : '打开侧边入口（相邻房间 / 快捷操作 / 风格）'"
@@ -89,14 +89,14 @@
       <!-- 画布控制：仅在「首页」或「已有结晶」的语境下出现，避免常驻按键过多 -->
       <div v-if="showCanvasControls" class="bar-canvas-controls">
         <button
-          class="bar-btn bar-opacity"
+          class="hf-btn bar-opacity"
           :title="`画布透明度 ${canvasAlphaValue}%`"
           @click="cycleCanvasAlpha"
         >
           <span class="bar-glyph">{{ opacityGlyph }}</span>
         </button>
         <button
-          class="bar-btn bar-layout"
+          class="hf-btn bar-layout"
           :class="{ 'is-pending': canvasCrystalsCount <= 1 }"
           :title="canvasLayoutMode === 'gravity' ? '切为网格布局' : '切为引力布局'"
           @click="toggleCanvasLayout"
@@ -126,7 +126,7 @@
 
       <!-- 世界壳三态循环键：3D 正厅 → 2D 宅院 → 全隐藏 → 3D（写 surfaceState 单一真源） -->
       <button
-        class="bar-btn bar-mode"
+        class="hf-btn bar-mode"
         :class="{ 'is-3d': is3dHighlight }"
         @click="cycleSurface"
         :title="currentMeta.tip"
@@ -149,13 +149,13 @@
       </button>
 
       <!-- 返回 -->
-      <button class="bar-btn bar-back" @click="nav.goBack()" title="返回上一间" aria-label="返回">
+      <button class="hf-btn bar-back" @click="nav.goBack()" title="返回上一间" aria-label="返回">
         <span class="bar-back-icon">↩</span>
       </button>
 
       <!-- 添加：仅非心流页出现（心流页右岛仅留返回，遵循不打断沉浸） -->
       <div v-if="!isFocus" class="bar-add-wrap">
-        <button class="bar-btn bar-add" :class="{ 'is-on': showAdd }" @click="showAdd = !showAdd" title="快速新建" aria-label="快速新建">
+        <button class="hf-btn bar-add" :class="{ 'is-on': showAdd }" @click="showAdd = !showAdd" title="快速新建" aria-label="快速新建">
           <span class="bar-add-icon">＋</span>
         </button>
 

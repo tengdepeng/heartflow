@@ -1,9 +1,9 @@
 <template>
   <section data-enter class="health-analysis">
-    <header class="ha-head">
+    <header class="hf-panel-head ha-head">
       <span class="ha-icon">🩺</span>
       <div>
-        <h3 class="ha-title">健康分析 · 藏象体检单</h3>
+        <h3 class="hf-panel-title ha-title">健康分析 · 藏象体检单</h3>
         <p class="ha-desc">把经络记录、体质趋势与情绪印记，汇成一纸可读的身心体检单</p>
       </div>
     </header>
@@ -14,7 +14,7 @@
         <span class="ha-source-dot"></span>
         {{ sourceSummary }}
       </div>
-      <button class="ha-btn" :disabled="!hasSources" @click="runAnalysis">
+      <button class="hf-btn" :disabled="!hasSources" @click="runAnalysis">
         {{ report ? '重新生成报告' : '生成健康报告' }}
       </button>
     </div>

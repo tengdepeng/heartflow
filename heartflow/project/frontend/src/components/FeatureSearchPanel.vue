@@ -35,7 +35,7 @@ function onChip(entry: { route: string }) {
 
 <template>
   <section class="fs">
-    <h3 class="fs-title">功能直达</h3>
+    <h3 class="hf-panel-title fs-title">功能直达</h3>
     <p class="fs-hint">说不出功能叫什么？输入关键词，直达真实存在的空间。</p>
     <input
       v-model="query"
@@ -57,7 +57,7 @@ function onChip(entry: { route: string }) {
 
     <div v-if="direct" class="fs-direct">
       <span class="fs-direct-text">直达：{{ direct.name }}</span>
-      <button class="fs-btn--direct" type="button" @click="onDirect">前往</button>
+      <button class="hf-btn" type="button" @click="onDirect">前往</button>
     </div>
     <ul v-else-if="hits.length" class="fs-suggest">
       <li v-for="hit in hits" :key="hit.route" class="fs-suggest__item">

@@ -73,9 +73,9 @@ function pick(f: LunarFeature): void {
 
 <template>
   <section class="mna-panel">
-    <header class="mna-head">
+    <header class="hf-panel-head mna-head">
       <div>
-        <h4 class="mna-title">🌕 月面地名导览</h4>
+        <h4 class="hf-panel-title mna-title">🌕 月面地名导览</h4>
         <p class="mna-hint">正交投影 · 月海/环形山/山脉标注 · 近地面 {{ nearSideCount }} / 共 {{ LUNAR_FEATURES.length }}</p>
       </div>
       <button class="mna-sort" type="button" @click="desc = !desc">

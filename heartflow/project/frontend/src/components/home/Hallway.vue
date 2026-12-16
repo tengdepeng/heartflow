@@ -8,14 +8,14 @@
     </div>
 
     <!-- 走廊顶部装饰 -->
-    <header class="hallway-header">
+    <header class="hf-panel-head hallway-header">
       <div class="header-ornament">
         <span class="orn-line"></span>
         <span class="orn-lamp">◈</span>
         <span class="orn-line"></span>
       </div>
-      <h1 class="hallway-title">走廊</h1>
-      <p class="hallway-subtitle">深夜食堂 · 九间暖室</p>
+      <h1 class="hf-panel-title hallway-title">走廊</h1>
+      <p class="hf-panel-sub hallway-subtitle">深夜食堂 · 九间暖室</p>
     </header>
 
     <!-- 房间走廊网格 -->

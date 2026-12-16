@@ -1,8 +1,8 @@
 <template>
   <section class="hb-panel" aria-label="快乐盒子">
-    <div class="hb-panel-head">
-      <span class="hb-panel-title">🎁 快乐盒子</span>
-      <span class="hb-panel-sub">收进微小而确定的快乐</span>
+    <div class="hf-panel-head hb-panel-head">
+      <span class="hf-panel-title hb-panel-title">🎁 快乐盒子</span>
+      <span class="hf-panel-sub hb-panel-sub">收进微小而确定的快乐</span>
       <span class="hb-count">{{ total }} 件</span>
     </div>
 
@@ -15,8 +15,8 @@
         </span>
       </div>
       <div class="hb-row">
-        <button class="hb-btn hb-btn-primary" :disabled="!text.trim()" @click="captureNow">收进盒子</button>
-        <button class="hb-btn" :disabled="!items.length" @click="recallNow">随机回顾</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!text.trim()" @click="captureNow">收进盒子</button>
+        <button class="hf-btn" :disabled="!items.length" @click="recallNow">随机回顾</button>
         <span v-if="todayCount > 0" class="hb-hint">今日已收集 {{ todayCount }} 条</span>
       </div>
       <div v-if="recalled" class="hb-recalled">

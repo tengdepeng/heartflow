@@ -231,8 +231,8 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
     <!-- 提供商列表 -->
     <div class="ai-block">
       <div class="ai-block-head">
-        <span class="ai-title">提供商</span>
-        <button class="ai-btn ai-btn--primary" @click="openAdd">+ 新增</button>
+        <span class="hf-panel-title ai-title">提供商</span>
+        <button class="hf-btn hf-btn--primary" @click="openAdd">+ 新增</button>
       </div>
 
       <div v-if="providers.length === 0" class="ai-empty">
@@ -258,18 +258,18 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
         </div>
 
         <div class="ai-card-actions">
-          <button class="ai-btn" :disabled="testingId === row.id" @click="test(row)">
+          <button class="hf-btn" :disabled="testingId === row.id" @click="test(row)">
             {{ testingId === row.id ? '测试中' : '测试连接' }}
           </button>
           <button
             v-if="cfg.activeProviderId !== row.id"
-            class="ai-btn"
+            class="hf-btn"
             @click="activate(row)"
           >
             设为当前
           </button>
-          <button class="ai-btn ai-btn--ghost" @click="openEdit(row)">编辑</button>
-          <button class="ai-btn ai-btn--ghost ai-btn--danger" @click="del(row)">删除</button>
+          <button class="hf-btn hf-btn--ghost" @click="openEdit(row)">编辑</button>
+          <button class="hf-btn hf-btn--ghost" @click="del(row)">删除</button>
         </div>
 
         <p
@@ -284,7 +284,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 
     <!-- 对话记忆 -->
     <div class="ai-block">
-      <span class="ai-title">对话记忆</span>
+      <span class="hf-panel-title ai-title">对话记忆</span>
       <label class="ai-row">
         <span class="ai-label">保留最近轮数</span>
         <input
@@ -350,7 +350,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
           </label>
 
           <div class="ai-row ai-row--split">
-            <label class="ai-sub">
+            <label class="hf-panel-sub ai-sub">
               <span class="ai-label">温度</span>
               <input
                 v-model.number="form.model.temperature"
@@ -361,7 +361,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
                 class="ai-input ai-input--num"
               />
             </label>
-            <label class="ai-sub">
+            <label class="hf-panel-sub ai-sub">
               <span class="ai-label">最大输出</span>
               <input
                 v-model.number="form.model.maxTokens"
@@ -380,8 +380,8 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
         </div>
 
         <div class="ai-modal-foot">
-          <button class="ai-btn ai-btn--ghost" @click="closeForm">取消</button>
-          <button class="ai-btn ai-btn--primary" @click="save">保存</button>
+          <button class="hf-btn hf-btn--ghost" @click="closeForm">取消</button>
+          <button class="hf-btn hf-btn--primary" @click="save">保存</button>
         </div>
       </div>
     </div>

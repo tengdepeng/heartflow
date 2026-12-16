@@ -1,8 +1,8 @@
 <template>
   <section class="mm-panel" aria-label="思维导图">
-    <div class="mm-panel-head">
-      <span class="mm-panel-title">🧠 思维导图</span>
-      <span class="mm-panel-sub">笔记结构化 · 层级展开</span>
+    <div class="hf-panel-head mm-panel-head">
+      <span class="hf-panel-title mm-panel-title">🧠 思维导图</span>
+      <span class="hf-panel-sub mm-panel-sub">笔记结构化 · 层级展开</span>
     </div>
 
     <!-- 统计 -->
@@ -34,10 +34,10 @@
       <div class="mm-row">
         <input v-model="form.title" class="mm-input" placeholder="导图标题" @keyup.enter="createMap" />
         <input v-model="form.rootLabel" class="mm-input" placeholder="根节点（可选）" @keyup.enter="createMap" />
-        <button class="mm-btn mm-btn-primary" @click="createMap" :disabled="!form.title.trim()">创建</button>
+        <button class="hf-btn hf-btn--primary" @click="createMap" :disabled="!form.title.trim()">创建</button>
       </div>
       <div class="mm-row">
-        <button class="mm-btn" @click="generateFromNotes" :disabled="noteCount === 0">
+        <button class="hf-btn" @click="generateFromNotes" :disabled="noteCount === 0">
           ✨ 从 {{ noteCount }} 条笔记生成
         </button>
         <span v-if="noteCount === 0" class="mm-hint">书架为空，先写笔记</span>
@@ -88,10 +88,10 @@
           @input="outlineDirty = true"
         ></textarea>
         <div class="mm-row">
-          <button type="button" class="mm-btn mm-btn-primary" :disabled="!outlineDirty" @click="applyOutline">确认修改</button>
+          <button type="button" class="hf-btn hf-btn--primary" :disabled="!outlineDirty" @click="applyOutline">确认修改</button>
           <button
             type="button"
-            class="mm-btn"
+            class="hf-btn"
             :disabled="!outlineDirty"
             @click="outlineDraft = selectedMap ? mapToOutline(selectedMap.rootNode) : ''; outlineDirty = false"
           >还原</button>
@@ -128,8 +128,8 @@
       <!-- 添加子节点 -->
       <div v-if="addingTo" class="mm-add-child">
         <input v-model="childLabel" class="mm-input" :placeholder="`在「${addingTo.label}」下添加`" @keyup.enter="confirmAddChild" />
-        <button class="mm-btn mm-btn-primary" @click="confirmAddChild" :disabled="!childLabel.trim()">添加</button>
-        <button class="mm-btn" @click="addingTo = null">取消</button>
+        <button class="hf-btn hf-btn--primary" @click="confirmAddChild" :disabled="!childLabel.trim()">添加</button>
+        <button class="hf-btn" @click="addingTo = null">取消</button>
       </div>
     </div>
 

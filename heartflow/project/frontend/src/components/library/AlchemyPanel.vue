@@ -248,10 +248,10 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
 
 <template>
   <section class="alchemy-panel" aria-label="知识炼金">
-    <header class="alchemy-head">
+    <header class="hf-panel-head alchemy-head">
       <div>
-        <h2 class="alchemy-title">知识炼金</h2>
-        <p class="alchemy-sub">链接 / 文字 / 文件 / 图片 → 思维导图 · 知识图谱 · 知识卡 · 书架</p>
+        <h2 class="hf-panel-title alchemy-title">知识炼金</h2>
+        <p class="hf-panel-sub alchemy-sub">链接 / 文字 / 文件 / 图片 → 思维导图 · 知识图谱 · 知识卡 · 书架</p>
       </div>
       <button type="button" class="alchemy-reset" @click="reset">清空</button>
     </header>
@@ -271,7 +271,7 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
             rows="7"
             placeholder="粘贴公众号/网页链接、任意文字或 Markdown，或填本地 md/txt 路径…"
           ></textarea>
-          <button type="button" class="alchemy-btn alchemy-btn-ghost" @click="textFileInput && textFileInput.click()">
+          <button type="button" class="hf-btn hf-btn--ghost" @click="textFileInput && textFileInput.click()">
             选择 md / txt 文件
           </button>
           <input
@@ -281,7 +281,7 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
             class="alchemy-file-input"
             @change="onTextFilePicked"
           />
-          <button type="button" class="alchemy-btn alchemy-btn-primary" :disabled="busy || !input.trim()" @click="doRefine">
+          <button type="button" class="hf-btn hf-btn--primary" :disabled="busy || !input.trim()" @click="doRefine">
             {{ busy ? '炼化中…' : '炼化提取' }}
           </button>
         </div>
@@ -304,12 +304,12 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
             手写增强首次识别需加载约 60MB 本地模型与运行时，仅本机运行
           </span>
           <div class="alchemy-file-row">
-            <button type="button" class="alchemy-btn alchemy-btn-ghost" @click="imageFileInput && imageFileInput.click()">
+            <button type="button" class="hf-btn hf-btn--ghost" @click="imageFileInput && imageFileInput.click()">
               选择图片（可多选）
             </button>
             <button
               type="button"
-              class="alchemy-btn alchemy-btn-ghost"
+              class="hf-btn hf-btn--ghost"
               :disabled="busy || !ocrOn || !pickedImages.length"
               @click="doPickedOcr"
             >
@@ -333,7 +333,7 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
           ></textarea>
           <button
             type="button"
-            class="alchemy-btn"
+            class="hf-btn"
             :disabled="busy || !ocrOn || !imagePathsText.trim()"
             @click="doOcrRefine"
           >
@@ -360,7 +360,7 @@ const targetItems: Array<{ key: keyof ArtifactTargets; label: string; desc: stri
                 <small>{{ item.desc }}</small>
               </span>
             </label>
-            <button type="button" class="alchemy-btn alchemy-btn-primary" :disabled="busy || committed" @click="doCommit">
+            <button type="button" class="hf-btn hf-btn--primary" :disabled="busy || committed" @click="doCommit">
               {{ committed ? '已生成' : '一键生成' }}
             </button>
           </template>

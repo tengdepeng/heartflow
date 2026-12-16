@@ -1,8 +1,8 @@
 <template>
   <section class="sm-panel" aria-label="四柱画像">
-    <div class="sm-panel-head">
-      <span class="sm-panel-title">🧭 四柱画像</span>
-      <span class="sm-panel-sub">自我映射 · 非命理</span>
+    <div class="hf-panel-head sm-panel-head">
+      <span class="hf-panel-title sm-panel-title">🧭 四柱画像</span>
+      <span class="hf-panel-sub sm-panel-sub">自我映射 · 非命理</span>
     </div>
 
     <!-- 出生信息 -->
@@ -13,7 +13,7 @@
         <input v-model.number="birth.month" type="number" min="1" max="12" class="sm-input sm-num" placeholder="月" />
         <input v-model.number="birth.day" type="number" min="1" max="31" class="sm-input sm-num" placeholder="日" />
         <input v-model.number="birth.hour" type="number" min="0" max="23" class="sm-input sm-num" placeholder="时" />
-        <button class="sm-btn" @click="resetBirth">重置</button>
+        <button class="hf-btn" @click="resetBirth">重置</button>
       </div>
       <div class="sm-row">
         <span class="sm-chip">生肖 {{ zodiac }}</span>

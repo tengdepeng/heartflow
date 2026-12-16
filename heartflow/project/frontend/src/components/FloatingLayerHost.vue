@@ -34,14 +34,14 @@ function onRemove(layer: FloatingLayerState) {
       role="dialog"
       :aria-label="layer.title || '浮层'"
     >
-      <header class="fl-head">
-        <span class="fl-title">{{ layer.title || '浮层' }}</span>
+      <header class="hf-panel-head fl-head">
+        <span class="hf-panel-title fl-title">{{ layer.title || '浮层' }}</span>
         <div class="fl-actions">
-          <button class="fl-btn" type="button" title="关闭" aria-label="关闭浮层" @click="onClose(layer)">
+          <button class="hf-btn" type="button" title="关闭" aria-label="关闭浮层" @click="onClose(layer)">
             ✕
           </button>
           <button
-            class="fl-btn fl-remove"
+            class="hf-btn fl-remove"
             type="button"
             title="移除实例"
             aria-label="移除浮层实例"

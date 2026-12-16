@@ -17,7 +17,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
       <span class="mpb-icon" :class="{ 'is-playing': playing }">🎧</span>
 
       <div class="mpb-meta">
-        <span class="mpb-title">{{ title || '听书' }}</span>
+        <span class="hf-panel-title mpb-title">{{ title || '听书' }}</span>
         <div class="mpb-progress">
           <span class="mpb-fill" :style="{ width: progressPct + '%' }" />
         </div>
@@ -27,11 +27,11 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
         {{ Math.min(progress.index + 1, progress.total) }}/{{ progress.total }}
       </span>
 
-      <button class="mpb-btn mpb-toggle" type="button" :title="playing ? '暂停' : '播放'" @click="toggle">
+      <button class="hf-btn mpb-toggle" type="button" :title="playing ? '暂停' : '播放'" @click="toggle">
         {{ playing ? '⏸' : '▶' }}
       </button>
-      <button class="mpb-btn mpb-dismiss" type="button" title="收起" @click="dismiss">⌄</button>
-      <button class="mpb-btn mpb-close" type="button" title="关闭并停止" @click="close">✕</button>
+      <button class="hf-btn mpb-dismiss" type="button" title="收起" @click="dismiss">⌄</button>
+      <button class="hf-btn mpb-close" type="button" title="关闭并停止" @click="close">✕</button>
     </div>
   </Transition>
 </template>

@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="ex-panel">
-    <header class="ex-head">
-      <span class="ex-title">🏃 身体数据接入 · 运动手记</span>
+    <header class="hf-panel-head ex-head">
+      <span class="hf-panel-title ex-title">🏃 身体数据接入 · 运动手记</span>
       <span class="ex-hint">手动录入，聚合回望</span>
     </header>
 

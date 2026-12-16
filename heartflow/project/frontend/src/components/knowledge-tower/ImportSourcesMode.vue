@@ -3,7 +3,7 @@
     <div data-enter class="kt-panel">
       <div class="kt-import-toolbar">
         <span class="kt-import-label">已导入 {{ importSources.length }} 条内容</span>
-        <button class="kt-btn" @click="showImportModal=true">📥 新导入</button>
+        <button class="hf-btn" @click="showImportModal=true">📥 新导入</button>
       </div>
       <div v-if="importSources.length" class="kt-import-list">
         <div v-for="s in importSources" :key="s.id" class="kt-import-item">

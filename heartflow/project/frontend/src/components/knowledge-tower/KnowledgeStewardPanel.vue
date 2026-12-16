@@ -1,8 +1,8 @@
 <template>
   <section class="ksp" aria-label="AI管家·连接与追问">
-    <div class="ksp-head">
-      <span class="ksp-title">🧭 AI 管家 · 连接与追问</span>
-      <span class="ksp-sub">把知识串成网 · 发现隐藏联系 · 苏格拉底式追问</span>
+    <div class="hf-panel-head ksp-head">
+      <span class="hf-panel-title ksp-title">🧭 AI 管家 · 连接与追问</span>
+      <span class="hf-panel-sub ksp-sub">把知识串成网 · 发现隐藏联系 · 苏格拉底式追问</span>
     </div>
 
     <!-- 空态 -->

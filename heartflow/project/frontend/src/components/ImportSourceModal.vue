@@ -1,7 +1,7 @@
 <template>
   <div class="ism-overlay" @click.self="$emit('close')">
     <div class="ism-card" role="dialog" aria-modal="true" aria-label="导入内容">
-      <h2 class="ism-title">导入内容</h2>
+      <h2 class="hf-panel-title ism-title">导入内容</h2>
 
       <!-- 导入类型选择 -->
       <div class="ism-type-grid">
@@ -29,8 +29,8 @@
       </div>
 
       <div class="ism-actions">
-        <button class="ism-btn-cancel" @click="$emit('close')">取消</button>
-        <button class="ism-btn-import" @click="handleImport" :disabled="!formTitle || !formContent">导入</button>
+        <button class="hf-btn" @click="$emit('close')">取消</button>
+        <button class="hf-btn" @click="handleImport" :disabled="!formTitle || !formContent">导入</button>
       </div>
     </div>
   </div>

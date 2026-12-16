@@ -1,9 +1,9 @@
 <template>
   <section class="fap" aria-label="财务分析">
-    <div class="fap-head">
+    <div class="hf-panel-head fap-head">
       <div class="fap-title-wrap">
-        <span class="fap-title">财务分析</span>
-        <span class="fap-sub">筛选 · 周期 · 图表，把每一笔酬劳看透</span>
+        <span class="hf-panel-title fap-title">财务分析</span>
+        <span class="hf-panel-sub fap-sub">筛选 · 周期 · 图表，把每一笔酬劳看透</span>
       </div>
     </div>
 
@@ -48,11 +48,11 @@
           <input v-model="dateEnd" type="date" class="fap-input" />
         </div>
         <div class="fap-form-actions">
-          <button type="button" class="fap-btn" @click="applyFilter">应用筛选</button>
-          <button type="button" class="fap-btn fap-btn--ghost" @click="resetFilter">重置</button>
+          <button type="button" class="hf-btn" @click="applyFilter">应用筛选</button>
+          <button type="button" class="hf-btn hf-btn--ghost" @click="resetFilter">重置</button>
           <div class="fap-preset-save">
             <input v-model="presetName" type="text" class="fap-input" placeholder="预设名称" />
-            <button type="button" class="fap-btn fap-btn--ghost" :disabled="!presetName.trim()" @click="savePreset">保存预设</button>
+            <button type="button" class="hf-btn hf-btn--ghost" :disabled="!presetName.trim()" @click="savePreset">保存预设</button>
           </div>
         </div>
       </div>
@@ -62,8 +62,8 @@
         <div v-for="p in presets" :key="p.id" class="fap-preset">
           <span class="fap-preset-name">{{ p.name }}</span>
           <div class="fap-preset-actions">
-            <button type="button" class="fap-btn fap-btn--sm" @click="applyPreset(p.id)">应用</button>
-            <button type="button" class="fap-btn fap-btn--sm fap-btn--ghost" @click="deletePreset(p.id)">删除</button>
+            <button type="button" class="hf-btn hf-btn--sm" @click="applyPreset(p.id)">应用</button>
+            <button type="button" class="hf-btn hf-btn--sm" @click="deletePreset(p.id)">删除</button>
           </div>
         </div>
       </div>

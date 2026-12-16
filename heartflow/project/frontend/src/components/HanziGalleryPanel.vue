@@ -1,8 +1,8 @@
 <template>
   <section class="hgp">
-    <div class="hgp-head">
-      <span class="hgp-title">🔍 查字台</span>
-      <span class="hgp-sub">拼音 / 部首 / 笔画，一字三入口 · 本地离线</span>
+    <div class="hf-panel-head hgp-head">
+      <span class="hf-panel-title hgp-title">🔍 查字台</span>
+      <span class="hf-panel-sub hgp-sub">拼音 / 部首 / 笔画，一字三入口 · 本地离线</span>
     </div>
 
     <!-- 查询方式切换 -->

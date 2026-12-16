@@ -109,7 +109,7 @@ function removeRule(ruleId: string) {
         :key="rule.id"
         :class="['rule-item', { disabled: !rule.enabled }]"
       >
-        <div class="rule-header">
+        <div class="hf-panel-head rule-header">
           <span class="rule-name">{{ rule.name }}</span>
           <div class="rule-actions">
             <button
@@ -117,8 +117,8 @@ function removeRule(ruleId: string) {
               @click="toggleRule(rule.id)"
               :title="rule.enabled ? '禁用' : '启用'"
             >{{ rule.enabled ? '●' : '○' }}</button>
-            <button class="rule-btn" @click="emit('editRule', rule)" title="编辑">✏</button>
-            <button class="rule-btn rule-btn-del" @click="removeRule(rule.id)" title="删除">×</button>
+            <button class="hf-btn" @click="emit('editRule', rule)" title="编辑">✏</button>
+            <button class="hf-btn" @click="removeRule(rule.id)" title="删除">×</button>
           </div>
         </div>
         <div class="rule-detail">

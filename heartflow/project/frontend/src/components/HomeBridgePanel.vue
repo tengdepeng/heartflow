@@ -1,9 +1,9 @@
 <template>
   <section class="hbp" data-test="home-bridge-panel" aria-label="家·桥接总览">
-    <header class="hbp-head">
+    <header class="hf-panel-head hbp-head">
       <div class="hbp-head-text">
-        <h3 class="hbp-title">🏠 家·桥接总览</h3>
-        <p class="hbp-sub">健康度 · 房间热力 · 活动节律 · 装饰留痕 · 归家指引 — 一屏守望家的每个房间</p>
+        <h3 class="hf-panel-title hbp-title">🏠 家·桥接总览</h3>
+        <p class="hf-panel-sub hbp-sub">健康度 · 房间热力 · 活动节律 · 装饰留痕 · 归家指引 — 一屏守望家的每个房间</p>
       </div>
       <span class="hbp-health" :class="`hbp-health--${healthKey}`" data-test="hbp-health">
         {{ health.score }} · {{ healthLabel }}

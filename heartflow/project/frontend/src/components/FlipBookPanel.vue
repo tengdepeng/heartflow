@@ -1,9 +1,9 @@
 <template>
   <section class="fbk-panel" aria-label="可翻阅成书">
-    <header class="fbk-head">
+    <header class="hf-panel-head fbk-head">
       <div class="fbk-head-main">
-        <span class="fbk-title">📖 成书</span>
-        <span class="fbk-sub">把这一年装订成一本可翻阅的书</span>
+        <span class="hf-panel-title fbk-title">📖 成书</span>
+        <span class="hf-panel-sub fbk-sub">把这一年装订成一本可翻阅的书</span>
       </div>
       <div class="fbk-tools">
         <div class="fbk-year">
@@ -127,7 +127,7 @@
     </div>
 
     <div class="fbk-foot2">
-      <button class="fbk-btn" type="button" @click="onCopy">复制成书</button>
+      <button class="hf-btn" type="button" @click="onCopy">复制成书</button>
       <span v-if="copied" class="fbk-copied">已复制到剪贴板</span>
       <span class="fbk-meta">{{ summary.pages }} 页 · {{ summary.photos }} 张照片</span>
     </div>

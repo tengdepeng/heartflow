@@ -1,8 +1,8 @@
 <template>
   <section class="jn-panel" aria-label="季节日志">
-    <div class="jn-panel-head">
-      <span class="jn-panel-title">📔 季节日志</span>
-      <span class="jn-panel-sub">情绪追踪 · 季节反思 · 年度回顾</span>
+    <div class="hf-panel-head jn-panel-head">
+      <span class="hf-panel-title jn-panel-title">📔 季节日志</span>
+      <span class="hf-panel-sub jn-panel-sub">情绪追踪 · 季节反思 · 年度回顾</span>
     </div>
     <!-- 概览 -->
     <div class="jn-block">
@@ -38,7 +38,7 @@
       </div>
       <input v-model="form.title" class="jn-input" placeholder="标题（如：这个春天的感悟）" />
       <textarea v-model="form.content" class="jn-textarea" rows="3" placeholder="写下此刻的心情与思考…"></textarea>
-      <button class="jn-btn jn-btn-primary" :disabled="!form.title.trim() || !form.content.trim()" @click="doCreate">记录</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!form.title.trim() || !form.content.trim()" @click="doCreate">记录</button>
       <div v-if="prompts.length" class="jn-prompts">
         <span class="jn-prompt-hint">季节反思提示：</span>
         <p v-for="p in prompts" :key="p.id" class="jn-prompt">「{{ p.question }}」<span class="jn-prompt-hint">（{{ p.hint }}）</span></p>

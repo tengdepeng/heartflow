@@ -6,8 +6,8 @@
       </span>
       <span v-else class="ip-preview ip-preview-glyph">{{ modelValue || '✦' }}</span>
       <div class="ip-actions">
-        <button type="button" class="ip-btn" @click="triggerUpload">上传图片</button>
-        <button type="button" class="ip-btn ip-btn-ghost" @click="onClear">清除</button>
+        <button type="button" class="hf-btn" @click="triggerUpload">上传图片</button>
+        <button type="button" class="hf-btn hf-btn--ghost" @click="onClear">清除</button>
       </div>
       <input
         ref="fileInput"

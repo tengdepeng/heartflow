@@ -1,7 +1,7 @@
 <template>
   <section class="mirror-deep" aria-label="镜我深度能力">
-    <div class="mdp-head">
-      <h2 class="mdp-title">镜我深处</h2>
+    <div class="hf-panel-head mdp-head">
+      <h2 class="hf-panel-title mdp-title">镜我深处</h2>
       <div class="mdp-tabs" role="tablist">
         <button
           v-for="t in TABS"
@@ -25,7 +25,7 @@
           <span class="mdp-field-label">年份</span>
           <input v-model.number="annualYear" type="number" class="mdp-input" min="2000" :max="currentYear" />
         </label>
-        <button type="button" class="mdp-btn" @click="generateAnnual">展开这一年</button>
+        <button type="button" class="hf-btn" @click="generateAnnual">展开这一年</button>
       </div>
 
       <div v-if="letter" class="mdp-letter">
@@ -69,7 +69,7 @@
           </button>
         </div>
         <div class="mdp-dispatch-actions">
-          <button type="submit" class="mdp-btn" :disabled="!dispatchOrder || dispatchAdvisors.length === 0">
+          <button type="submit" class="hf-btn" :disabled="!dispatchOrder || dispatchAdvisors.length === 0">
             下达调令
           </button>
           <span v-if="dispatchAdvisors.length > 0" class="mdp-strategy">
@@ -99,22 +99,22 @@
             </span>
           </div>
           <div class="mdp-dispatch-ctrl">
-            <button v-if="rec.status === 'queued'" type="button" class="mdp-btn mdp-btn-sm" @click="beginDispatch(rec.id)">
+            <button v-if="rec.status === 'queued'" type="button" class="hf-btn hf-btn--sm" @click="beginDispatch(rec.id)">
               开始
             </button>
             <button
               v-if="rec.status === 'running'"
               type="button"
-              class="mdp-btn mdp-btn-sm"
+              class="hf-btn hf-btn--sm"
               :disabled="!pendingWorkingId(rec)"
               @click="finishCurrent(rec.id)"
             >
               完成当前
             </button>
-            <button v-if="rec.status === 'running' || rec.status === 'queued'" type="button" class="mdp-btn mdp-btn-sm mdp-btn-ghost" @click="haltDispatch(rec.id)">
+            <button v-if="rec.status === 'running' || rec.status === 'queued'" type="button" class="hf-btn hf-btn--sm" @click="haltDispatch(rec.id)">
               中止
             </button>
-            <button v-if="rec.status === 'done'" type="button" class="mdp-btn mdp-btn-sm mdp-btn-ghost" @click="removeDispatch(rec.id)">
+            <button v-if="rec.status === 'done'" type="button" class="hf-btn hf-btn--sm" @click="removeDispatch(rec.id)">
               收起
             </button>
           </div>
@@ -129,7 +129,7 @@
           <span class="mdp-field-label">任务一句话</span>
           <input v-model="decomposeInput" type="text" class="mdp-input" placeholder="例：整理房间 / 写一篇论文 / 背单词复习" />
         </label>
-        <button type="submit" class="mdp-btn" :disabled="!decomposeInput.trim()">拆解</button>
+        <button type="submit" class="hf-btn" :disabled="!decomposeInput.trim()">拆解</button>
       </form>
 
       <div v-if="plans.length === 0" class="mdp-empty">

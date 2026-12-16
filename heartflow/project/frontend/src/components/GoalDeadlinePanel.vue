@@ -68,9 +68,9 @@ function onPrune() {
 
 <template>
   <section class="goal-deadline panel">
-    <header class="gd-head">
+    <header class="hf-panel-head gd-head">
       <h3>目标截止日</h3>
-      <p class="gd-sub">只呈现日期事实，不催促、不评分</p>
+      <p class="hf-panel-sub gd-sub">只呈现日期事实，不催促、不评分</p>
     </header>
 
     <!-- 汇总一览 -->
@@ -101,7 +101,7 @@ function onPrune() {
             <span class="gd-date" :class="{ none: !deadlineOf(g.id) }">
               {{ deadlineOf(g.id) ?? '未设' }}
             </span>
-            <button type="button" class="gd-btn" @click="onEdit(g)">
+            <button type="button" class="hf-btn" @click="onEdit(g)">
               {{ deadlineOf(g.id) ? '改' : '设' }}
             </button>
           </template>
@@ -112,8 +112,8 @@ function onPrune() {
               class="gd-input"
               :max="today"
             />
-            <button type="button" class="gd-btn primary" @click="onSave(g)">存</button>
-            <button type="button" class="gd-btn" @click="onCancel">撤</button>
+            <button type="button" class="hf-btn primary" @click="onSave(g)">存</button>
+            <button type="button" class="hf-btn" @click="onCancel">撤</button>
           </template>
         </li>
       </ul>

@@ -1,15 +1,15 @@
 <template>
   <section class="fts-panel" aria-label="全文搜索">
-    <div class="fts-panel-head">
-      <span class="fts-panel-title">🔍 全文搜索</span>
-      <span class="fts-panel-sub">倒排索引 · 模糊匹配 · 高亮</span>
+    <div class="hf-panel-head fts-panel-head">
+      <span class="hf-panel-title fts-panel-title">🔍 全文搜索</span>
+      <span class="hf-panel-sub fts-panel-sub">倒排索引 · 模糊匹配 · 高亮</span>
     </div>
 
     <!-- 搜索框 -->
     <div class="fts-block">
       <div class="fts-row">
         <input v-model="query" class="fts-input" placeholder="搜索时间线内容…" @keyup.enter="doSearch" />
-        <button class="fts-btn fts-btn-primary" :disabled="!query.trim()" @click="doSearch">搜索</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!query.trim()" @click="doSearch">搜索</button>
       </div>
       <p v-if="searchIndex" class="fts-index-note">已索引 {{ searchIndex.entryCount }} 条 · {{ Object.keys(searchIndex.wordToIds).length }} 个词</p>
     </div>

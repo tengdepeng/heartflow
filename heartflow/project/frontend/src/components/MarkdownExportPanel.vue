@@ -1,12 +1,12 @@
 <template>
   <section class="mdx" aria-label="笔记导出">
-    <div class="mdx-head">
-      <span class="mdx-title">📤 笔记导出</span>
-      <span class="mdx-sub">单篇 · 批量 · Markdown / HTML / PDF</span>
+    <div class="hf-panel-head mdx-head">
+      <span class="hf-panel-title mdx-title">📤 笔记导出</span>
+      <span class="hf-panel-sub mdx-sub">单篇 · 批量 · Markdown / HTML / PDF</span>
     </div>
 
     <!-- 笔记选择 -->
-    <p class="mdx-subtitle">选择笔记</p>
+    <p class="hf-panel-sub mdx-subtitle">选择笔记</p>
     <div v-if="notes.length" class="mdx-list">
       <label v-for="n in notes" :key="n.id" class="mdx-item" :class="{ active: selectedIds.includes(n.id) }">
         <input type="checkbox" :checked="selectedIds.includes(n.id)" @change="toggleSelect(n.id)" />
@@ -17,7 +17,7 @@
     <p v-else class="mdx-empty">书架还空着，先写一篇笔记吧。</p>
 
     <!-- 格式与选项 -->
-    <p class="mdx-subtitle">导出设置</p>
+    <p class="hf-panel-sub mdx-subtitle">导出设置</p>
     <div class="mdx-format">
       <button
         v-for="f in formats"
@@ -36,10 +36,10 @@
 
     <!-- 操作 -->
     <div class="mdx-actions">
-      <button class="mdx-btn" :disabled="!selectedNote" @click="doExportSingle">导出单篇</button>
-      <button class="mdx-btn" :disabled="!selectedIds.length" @click="doExportBatch">批量导出</button>
-      <button class="mdx-btn" :disabled="!selectedNote" @click="doCopy">复制</button>
-      <button class="mdx-btn" :disabled="!selectedNote" @click="doPreview">预览</button>
+      <button class="hf-btn" :disabled="!selectedNote" @click="doExportSingle">导出单篇</button>
+      <button class="hf-btn" :disabled="!selectedIds.length" @click="doExportBatch">批量导出</button>
+      <button class="hf-btn" :disabled="!selectedNote" @click="doCopy">复制</button>
+      <button class="hf-btn" :disabled="!selectedNote" @click="doPreview">预览</button>
     </div>
 
     <!-- 结果 -->
@@ -48,7 +48,7 @@
         <span class="mdx-result-name">{{ result.filename }}</span>
         <span class="mdx-result-meta">{{ result.noteCount }} 篇 · {{ result.totalChars }} 字符</span>
       </div>
-      <button class="mdx-btn mdx-btn--small" @click="doDownload">下载</button>
+      <button class="hf-btn hf-btn--sm" @click="doDownload">下载</button>
     </div>
 
     <!-- 预览 -->

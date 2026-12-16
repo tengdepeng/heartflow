@@ -1,8 +1,8 @@
 <template>
   <section class="imp-panel" aria-label="导入账单">
-    <header class="imp-head">
-      <span class="imp-title">📥 导入账单</span>
-      <span class="imp-sub">支持支付宝 / 微信 / 银联官方账单 CSV，导入前可预览去重结果</span>
+    <header class="hf-panel-head imp-head">
+      <span class="hf-panel-title imp-title">📥 导入账单</span>
+      <span class="hf-panel-sub imp-sub">支持支付宝 / 微信 / 银联官方账单 CSV，导入前可预览去重结果</span>
     </header>
 
     <div class="imp-controls">
@@ -29,8 +29,8 @@
     </div>
 
     <div v-if="preview.length" class="imp-actions">
-      <button class="imp-btn" @click="confirm">确认导入 {{ preview.length }} 条</button>
-      <button class="imp-btn imp-btn--ghost" @click="preview = []">清空</button>
+      <button class="hf-btn" @click="confirm">确认导入 {{ preview.length }} 条</button>
+      <button class="hf-btn hf-btn--ghost" @click="preview = []">清空</button>
     </div>
   </section>
 </template>

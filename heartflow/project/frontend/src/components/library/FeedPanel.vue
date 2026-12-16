@@ -236,7 +236,7 @@ function fmt(ts: number | null): string {
         aria-label="订阅源地址"
         @keyup.enter="doAdd"
       />
-      <button class="afs-btn afs-btn-primary" type="button" :disabled="adding || !newUrl.trim()" @click="doAdd">
+      <button class="hf-btn hf-btn--primary" type="button" :disabled="adding || !newUrl.trim()" @click="doAdd">
         {{ adding ? '添加中…' : '添加订阅源' }}
       </button>
     </div>
@@ -244,7 +244,7 @@ function fmt(ts: number | null): string {
     <!-- 公众号链接：按 PRD L954 原文如实告知，只告知不阻止 -->
     <div v-if="isWechatUrl" class="afs-alert afs-alert--info afs-wechat-tip">
       <p class="afs-wechat-text">公众号没有官方 RSS。本应用只订阅标准 RSS/Atom 源。若要追更公众号，请先用 RSSHub / WeRSS 等桥接服务生成 feed 地址再填到这里。桥接服务由你自备，内容会经过那台服务器。你也可以直接粘贴单篇公众号链接手动存入（随时可用，无需任何服务）。</p>
-      <button class="afs-btn" type="button" @click="showBridgeGuide = !showBridgeGuide">
+      <button class="hf-btn" type="button" @click="showBridgeGuide = !showBridgeGuide">
         查看桥接指南
       </button>
       <div v-if="showBridgeGuide" class="afs-guide">
@@ -256,10 +256,10 @@ function fmt(ts: number | null): string {
     </div>
 
     <div class="afs-toolbar">
-      <button class="afs-btn" type="button" :disabled="busyAll || !!busyId" @click="doRefreshAll">
+      <button class="hf-btn" type="button" :disabled="busyAll || !!busyId" @click="doRefreshAll">
         {{ busyAll ? '刷新中…' : '刷新全部' }}
       </button>
-      <button class="afs-btn" type="button" :disabled="busyAll || !!busyId" @click="doMarkAllRead">
+      <button class="hf-btn" type="button" :disabled="busyAll || !!busyId" @click="doMarkAllRead">
         全部标记已读
       </button>
     </div>
@@ -275,12 +275,12 @@ function fmt(ts: number | null): string {
     <ul v-else class="afs-list">
       <li v-for="f in feeds" :key="f.id" class="afs-item">
         <div class="afs-main">
-          <div class="afs-head">
+          <div class="hf-panel-head afs-head">
             <span class="afs-name">{{ displayName(f) }}</span>
-            <span class="afs-badge" :class="statusClass(f.status)">{{ statusLabel(f.status) }}</span>
+            <span class="hf-panel-status afs-badge" :class="statusClass(f.status)">{{ statusLabel(f.status) }}</span>
             <span
               v-if="isThirdParty(f)"
-              class="afs-badge afs-badge--third"
+              class="hf-panel-status afs-badge afs-badge--third"
               :title="thirdPartyTip(f)"
             >第三方</span>
             <span v-if="f.unreadCount > 0" class="afs-unread" :title="`${f.unreadCount} 条未读`">
@@ -314,11 +314,11 @@ function fmt(ts: number | null): string {
             <span class="afs-switch-track"><span class="afs-switch-knob" /></span>
             <span class="afs-switch-text">{{ f.enabled ? '已启用' : '已停用' }}</span>
           </label>
-          <button class="afs-btn" type="button" :disabled="busyId === f.id || busyAll" @click="doRefresh(f)">
+          <button class="hf-btn" type="button" :disabled="busyId === f.id || busyAll" @click="doRefresh(f)">
             立即刷新
           </button>
           <button
-            class="afs-btn"
+            class="hf-btn"
             type="button"
             :disabled="(busyId === f.id || busyAll) || f.unreadCount === 0"
             :title="f.unreadCount === 0 ? '无未读' : '标记该源未读为已读'"
@@ -327,7 +327,7 @@ function fmt(ts: number | null): string {
             标记已读
           </button>
           <button
-            class="afs-btn afs-btn-danger"
+            class="hf-btn hf-btn--danger"
             type="button"
             :disabled="busyId === f.id || busyAll"
             @click="doDelete(f)"

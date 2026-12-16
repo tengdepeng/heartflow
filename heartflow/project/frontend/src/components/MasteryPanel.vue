@@ -1,8 +1,8 @@
 <template>
   <section class="my-panel" aria-label="掌握度">
-    <div class="my-panel-head">
-      <span class="my-panel-title">🌳 掌握度</span>
-      <span class="my-panel-sub">知识点 · 自我测验 · 三态</span>
+    <div class="hf-panel-head my-panel-head">
+      <span class="hf-panel-title my-panel-title">🌳 掌握度</span>
+      <span class="hf-panel-sub my-panel-sub">知识点 · 自我测验 · 三态</span>
     </div>
 
     <!-- 概览 -->
@@ -26,7 +26,7 @@
           <option :value="1.5">较难</option>
           <option :value="2">很难</option>
         </select>
-        <button class="my-btn my-btn-primary" @click="add" :disabled="!form.topic.trim()">添加</button>
+        <button class="hf-btn hf-btn--primary" @click="add" :disabled="!form.topic.trim()">添加</button>
       </div>
     </div>
 
@@ -46,7 +46,7 @@
           </span>
           <span class="my-score-row">
             <input v-model.number="scoreInput[i.id]" type="number" min="0" max="100" class="my-input my-score" placeholder="0-100" />
-            <button class="my-btn my-btn-sm" @click="record(i.id)" :disabled="scoreInput[i.id] === undefined || scoreInput[i.id] === null">记录</button>
+            <button class="hf-btn hf-btn--sm" @click="record(i.id)" :disabled="scoreInput[i.id] === undefined || scoreInput[i.id] === null">记录</button>
           </span>
           <button class="my-del" @click="remove(i.id)">×</button>
         </li>

@@ -18,10 +18,10 @@
             <label>房间 <input v-model="form.roomId" placeholder="关联房间（可选）" class="kt-form-input" data-test="node-room" /></label>
           </div>
           <div class="kt-modal-actions" style="justify-content:space-between;">
-            <button class="kt-btn-relation" @click="openRelationEditor">🔗 关系</button>
+            <button class="hf-btn" @click="openRelationEditor">🔗 关系</button>
             <div>
-              <button class="kt-btn-cancel" @click="showModal=false">取消</button>
-              <button class="kt-btn-save" @click="saveNode" :disabled="!form.title.trim()">保存</button>
+              <button class="hf-btn" @click="showModal=false">取消</button>
+              <button class="hf-btn" @click="saveNode" :disabled="!form.title.trim()">保存</button>
             </div>
           </div>
         </div>

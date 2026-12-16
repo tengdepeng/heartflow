@@ -1,14 +1,14 @@
 <template>
   <section class="mlp">
-    <header class="mlp-header">
-      <h3 class="mlp-title">
+    <header class="hf-panel-head mlp-header">
+      <h3 class="hf-panel-title mlp-title">
         <svg class="mlp-title-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M5.64 18.36l2.12-2.12M16.24 7.76l2.12-2.12" />
           <circle cx="12" cy="12" r="4" />
         </svg>
         材质库
       </h3>
-      <p class="mlp-sub">起点库共 {{ presetTotal }} 种预置材质 · 当前 {{ library.length }} 种 · 全部可拆解、可修改、可删除</p>
+      <p class="hf-panel-sub mlp-sub">起点库共 {{ presetTotal }} 种预置材质 · 当前 {{ library.length }} 种 · 全部可拆解、可修改、可删除</p>
     </header>
 
     <!-- 分类筛选 -->
@@ -81,7 +81,7 @@
       </div>
       <div class="mlp-create-actions">
         <button
-          class="mlp-btn mlp-btn--primary"
+          class="hf-btn hf-btn--primary"
           type="button"
           :disabled="!createForm.name"
           @click="handleCreate"
@@ -192,7 +192,7 @@
 
     <!-- 恢复默认 -->
     <div class="mlp-foot">
-      <button class="mlp-btn" type="button" @click="handleReset">
+      <button class="hf-btn" type="button" @click="handleReset">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M1 4v6h6M23 20v-6h-6" />
           <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" />

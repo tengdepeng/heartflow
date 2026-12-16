@@ -1,8 +1,8 @@
 <template>
   <section class="fp-panel" aria-label="足迹志">
-    <div class="fp-panel-head">
-      <span class="fp-panel-title">📍 足迹志</span>
-      <span class="fp-panel-sub">去过哪 · 标记在哪</span>
+    <div class="hf-panel-head fp-panel-head">
+      <span class="hf-panel-title fp-panel-title">📍 足迹志</span>
+      <span class="hf-panel-sub fp-panel-sub">去过哪 · 标记在哪</span>
     </div>
 
     <!-- 概览 -->
@@ -38,7 +38,7 @@
       </div>
       <div class="fp-row">
         <input v-model="form.companion" class="fp-input" placeholder="同行人" />
-        <button class="fp-btn fp-btn-primary" @click="add" :disabled="!form.name.trim() || !form.region.trim() || !form.date">记录</button>
+        <button class="hf-btn hf-btn--primary" @click="add" :disabled="!form.name.trim() || !form.region.trim() || !form.date">记录</button>
       </div>
     </div>
 

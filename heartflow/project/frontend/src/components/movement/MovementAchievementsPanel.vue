@@ -1,8 +1,8 @@
 <template>
   <section class="map2" aria-label="运动计划与成就">
-    <div class="map2-head">
-      <span class="map2-title">🏅 运动计划与成就</span>
-      <span class="map2-sub">训练计划 · 成就系统 · 节奏分析</span>
+    <div class="hf-panel-head map2-head">
+      <span class="hf-panel-title map2-title">🏅 运动计划与成就</span>
+      <span class="hf-panel-sub map2-sub">训练计划 · 成就系统 · 节奏分析</span>
     </div>
 
     <!-- 运动计划 -->
@@ -13,7 +13,7 @@
           <div class="map2-active-head">
             <strong class="map2-active-name">{{ activePlan.name }}</strong>
             <span class="map2-chip">{{ PLAN_TYPE_META[activePlan.planType].icon }} {{ PLAN_TYPE_META[activePlan.planType].label }}</span>
-            <button class="map2-btn" @click="deactivate">停用</button>
+            <button class="hf-btn" @click="deactivate">停用</button>
           </div>
           <span class="map2-active-meta">第 {{ activePlan.currentWeek }} / {{ activePlan.durationWeeks }} 周 · 每周目标 {{ activePlan.weeklyTarget }} 分钟 · {{ difficultyLabel(activePlan.difficulty) }}</span>
           <div v-if="todayWorkout" class="map2-today">
@@ -36,7 +36,7 @@
             <strong class="map2-plan-name">{{ p.name }}</strong>
             <span class="map2-plan-meta">{{ PLAN_TYPE_META[p.planType].label }} · {{ p.durationWeeks }} 周 · {{ p.weeklyTarget }} 分/周</span>
           </div>
-          <button v-if="!p.active" class="map2-btn" @click="activate(p.id)">启用</button>
+          <button v-if="!p.active" class="hf-btn" @click="activate(p.id)">启用</button>
           <span v-else class="map2-plan-active">✓ 进行中</span>
         </div>
       </div>
@@ -53,7 +53,7 @@
           <option value="hard">困难</option>
         </select>
         <input v-model.number="newPlan.durationWeeks" type="number" min="1" max="16" class="map2-input map2-num" placeholder="周数" />
-        <button class="map2-btn" @click="createPlan">创建</button>
+        <button class="hf-btn" @click="createPlan">创建</button>
       </div>
     </div>
 

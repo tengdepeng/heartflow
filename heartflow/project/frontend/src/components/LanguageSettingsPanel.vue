@@ -1,8 +1,8 @@
 <template>
   <section class="lsp lsp-panel">
-    <header class="lsp-head">
-      <h3 class="lsp-title">🌐 语言设置</h3>
-      <p class="lsp-sub">界面语言 · 翻译状态</p>
+    <header class="hf-panel-head lsp-head">
+      <h3 class="hf-panel-title lsp-title">🌐 语言设置</h3>
+      <p class="hf-panel-sub lsp-sub">界面语言 · 翻译状态</p>
     </header>
 
     <div class="lsp-cards">

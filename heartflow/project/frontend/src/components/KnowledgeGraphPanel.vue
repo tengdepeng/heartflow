@@ -2,9 +2,9 @@
   <section class="kgp-archive" aria-label="知识图谱">
     <!-- 空态（书架为空） -->
     <template v-if="notes.length === 0">
-      <div class="kgp-head">
-        <span class="kgp-title">🕸️ 知识图谱</span>
-        <span class="kgp-badge kgp-badge-neutral">图谱未启</span>
+      <div class="hf-panel-head kgp-head">
+        <span class="hf-panel-title kgp-title">🕸️ 知识图谱</span>
+        <span class="hf-panel-status kgp-badge kgp-badge-neutral">图谱未启</span>
       </div>
       <p class="kgp-empty">
         书架还空着。写下几篇带标签的笔记，知识图谱会在这里织出你的思绪网络——标签是星，笔记是光。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="kgp-head">
-        <span class="kgp-title">🕸️ 知识图谱</span>
-        <span class="kgp-badge kgp-badge-gold">{{ stats.nodeCount }} 节点 · {{ stats.edgeCount }} 关联</span>
+      <div class="hf-panel-head kgp-head">
+        <span class="hf-panel-title kgp-title">🕸️ 知识图谱</span>
+        <span class="hf-panel-status kgp-badge kgp-badge-gold">{{ stats.nodeCount }} 节点 · {{ stats.edgeCount }} 关联</span>
       </div>
 
       <!-- 图谱概览 -->

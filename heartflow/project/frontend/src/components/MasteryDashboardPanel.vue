@@ -1,15 +1,15 @@
 <template>
   <section class="mdp">
-    <div class="mdp-head">
-      <span class="mdp-title">🌳 掌握度</span>
-      <span class="mdp-sub">Khan 式知识掌握追踪 · 按自己的节奏推进</span>
+    <div class="hf-panel-head mdp-head">
+      <span class="hf-panel-title mdp-title">🌳 掌握度</span>
+      <span class="hf-panel-sub mdp-sub">Khan 式知识掌握追踪 · 按自己的节奏推进</span>
     </div>
 
     <!-- 新增知识点 -->
     <div class="mdp-add">
       <input v-model="topic" class="mdp-input" placeholder="记下一个正在琢磨的概念……" @keyup.enter="onAdd" />
       <input v-model.number="difficulty" class="mdp-input mdp-diff" type="number" min="1" max="5" title="难度 1-5" />
-      <button class="mdp-btn" :disabled="!topic.trim()" @click="onAdd">收录</button>
+      <button class="hf-btn" :disabled="!topic.trim()" @click="onAdd">收录</button>
     </div>
 
     <!-- 知识点列表（待加强优先） -->

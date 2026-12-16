@@ -35,9 +35,9 @@
         aria-modal="true"
         tabindex="-1"
       >
-        <header class="gdd-head">
+        <header class="hf-panel-head gdd-head">
           <slot name="title">
-            <span class="gdd-title">{{ label }}</span>
+            <span class="hf-panel-title gdd-title">{{ label }}</span>
           </slot>
           <button class="gdd-close" type="button" :aria-label="`关闭${label}`" @click="close(true)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

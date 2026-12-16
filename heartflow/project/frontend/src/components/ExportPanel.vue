@@ -1,8 +1,8 @@
 <template>
   <section class="ex-panel" aria-label="数据导出">
-    <header class="ex-head">
-      <span class="ex-title">📤 导出账本</span>
-      <span class="ex-sub">Excel(.xls) / CSV · 全量或按时间段</span>
+    <header class="hf-panel-head ex-head">
+      <span class="hf-panel-title ex-title">📤 导出账本</span>
+      <span class="hf-panel-sub ex-sub">Excel(.xls) / CSV · 全量或按时间段</span>
     </header>
 
     <div class="ex-toolbar">
@@ -26,7 +26,7 @@
         <option value="csv">CSV</option>
       </select>
 
-      <button class="ex-btn" :disabled="!canExport" @click="doExport">
+      <button class="hf-btn" :disabled="!canExport" @click="doExport">
         导出 {{ countLabel }}（{{ rowCount }} 条）
       </button>
     </div>

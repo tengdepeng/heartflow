@@ -1,8 +1,8 @@
 <template>
   <section class="msp-panel" aria-label="月结单">
-    <header class="msp-head">
-      <span class="msp-title">📄 月结单</span>
-      <span class="msp-sub">月度收支汇总 · 可导出 Markdown / CSV</span>
+    <header class="hf-panel-head msp-head">
+      <span class="hf-panel-title msp-title">📄 月结单</span>
+      <span class="hf-panel-sub msp-sub">月度收支汇总 · 可导出 Markdown / CSV</span>
     </header>
 
     <div class="msp-toolbar">
@@ -38,8 +38,8 @@
     <p v-if="!hasData" class="msp-empty">该月份暂无记录。</p>
 
     <div v-if="hasData" class="msp-actions">
-      <button class="msp-btn" @click="exportMd">导出 Markdown</button>
-      <button class="msp-btn msp-btn--alt" @click="exportCsv">导出 CSV</button>
+      <button class="hf-btn" @click="exportMd">导出 Markdown</button>
+      <button class="hf-btn" @click="exportCsv">导出 CSV</button>
     </div>
   </section>
 </template>

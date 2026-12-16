@@ -1,9 +1,9 @@
 <template>
   <section class="guardarch">
-    <div class="guardarch-head">
+    <div class="hf-panel-head guardarch-head">
       <div class="guardarch-title-wrap">
-        <span class="guardarch-title">🛡 守护档案</span>
-        <span class="guardarch-sub">把一次次的造访与守护，拢成一册安放</span>
+        <span class="hf-panel-title guardarch-title">🛡 守护档案</span>
+        <span class="hf-panel-sub guardarch-sub">把一次次的造访与守护，拢成一册安放</span>
       </div>
       <span class="guardarch-tag">{{ health.label }}</span>
     </div>

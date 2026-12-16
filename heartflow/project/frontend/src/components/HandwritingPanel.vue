@@ -1,8 +1,8 @@
 <template>
   <section class="hwp">
-    <div class="hwp-head">
-      <span class="hwp-title">✍️ 手写查字</span>
-      <span class="hwp-sub">现代汉语字典 / 中华汉语字典 借鉴 · 本地离线识别</span>
+    <div class="hf-panel-head hwp-head">
+      <span class="hf-panel-title hwp-title">✍️ 手写查字</span>
+      <span class="hf-panel-sub hwp-sub">现代汉语字典 / 中华汉语字典 借鉴 · 本地离线识别</span>
     </div>
 
     <!-- 画板 -->
@@ -18,9 +18,9 @@
         @pointerleave="onPointerUp"
       ></canvas>
       <div class="hwp-board-actions">
-        <button class="hwp-btn" @click="undo">撤销</button>
-        <button class="hwp-btn" @click="clear">清空</button>
-        <button class="hwp-btn hwp-btn-primary" @click="recognize" :disabled="strokes.length === 0">识别</button>
+        <button class="hf-btn" @click="undo">撤销</button>
+        <button class="hf-btn" @click="clear">清空</button>
+        <button class="hf-btn hf-btn--primary" @click="recognize" :disabled="strokes.length === 0">识别</button>
       </div>
     </div>
 

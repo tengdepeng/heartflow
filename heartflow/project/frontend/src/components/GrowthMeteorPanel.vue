@@ -1,8 +1,8 @@
 <template>
   <section class="gmp">
-    <div class="gmp-head">
-      <span class="gmp-title">🌤 成长气象</span>
-      <span class="gmp-sub">把庭院里的目标、种子、习惯与光茧，看成一片生长的天气</span>
+    <div class="hf-panel-head gmp-head">
+      <span class="hf-panel-title gmp-title">🌤 成长气象</span>
+      <span class="hf-panel-sub gmp-sub">把庭院里的目标、种子、习惯与光茧，看成一片生长的天气</span>
     </div>
 
     <!-- 成长势能圆环 -->

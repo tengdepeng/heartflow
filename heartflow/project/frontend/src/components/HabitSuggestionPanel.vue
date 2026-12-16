@@ -18,8 +18,8 @@ function adopt(id: string) {
 
 <template>
   <section class="hsp">
-    <h3 class="hsp-title">💡 习惯建议</h3>
-    <p class="hsp-sub">互补习惯 · 一键采纳 · 自律加码</p>
+    <h3 class="hf-panel-title hsp-title">💡 习惯建议</h3>
+    <p class="hf-panel-sub hsp-sub">互补习惯 · 一键采纳 · 自律加码</p>
 
     <h4 class="hsp-rec-title">为你推荐</h4>
     <ul v-if="suggestions.length" class="hsp-list">
@@ -28,7 +28,7 @@ function adopt(id: string) {
           <span class="hsp-item__name">{{ s.name }}</span>
           <span class="hsp-item__meta">{{ s.reason }}</span>
         </div>
-        <button class="hsp-btn" type="button" @click="adopt(s.id)">采纳</button>
+        <button class="hf-btn" type="button" @click="adopt(s.id)">采纳</button>
       </li>
     </ul>
     <p v-else class="hsp-empty">暂无建议</p>

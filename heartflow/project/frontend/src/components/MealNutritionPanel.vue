@@ -1,8 +1,8 @@
 <template>
   <section class="mn-panel" aria-label="营养分析">
-    <div class="mn-panel-head">
-      <span class="mn-panel-title">🥗 营养分析</span>
-      <span class="mn-panel-sub">饮食解析 · 均衡评分 · 优化建议</span>
+    <div class="hf-panel-head mn-panel-head">
+      <span class="hf-panel-title mn-panel-title">🥗 营养分析</span>
+      <span class="hf-panel-sub mn-panel-sub">饮食解析 · 均衡评分 · 优化建议</span>
     </div>
 
     <div v-if="!score" class="mn-empty">

@@ -1,9 +1,9 @@
 <template>
   <section class="gsp" data-test="garden-social" aria-label="花园社交">
-    <header class="gsp-head">
+    <header class="hf-panel-head gsp-head">
       <div class="gsp-head-titles">
-        <span class="gsp-title">🌸 花园社交</span>
-        <span class="gsp-sub">好友 · 访园 · 礼物 · 动态</span>
+        <span class="hf-panel-title gsp-title">🌸 花园社交</span>
+        <span class="hf-panel-sub gsp-sub">好友 · 访园 · 礼物 · 动态</span>
       </div>
     </header>
 
@@ -46,7 +46,7 @@
       <form class="gsp-add" @submit.prevent="doAddFriend">
         <input v-model="newFriend.name" class="gsp-input" data-test="gsp-name" placeholder="好友昵称" required />
         <input v-model="newFriend.gardenName" class="gsp-input" data-test="gsp-garden" placeholder="花园名称" required />
-        <button class="gsp-btn" data-test="gsp-add-btn" type="submit">添加</button>
+        <button class="hf-btn" data-test="gsp-add-btn" type="submit">添加</button>
       </form>
 
       <!-- 搜索 -->
@@ -65,7 +65,7 @@
             <div class="gsp-friend-body">
               <div class="gsp-friend-name">
                 <strong>{{ f.name }}</strong>
-                <span class="gsp-status" :class="`gsp-status--${f.status}`">{{ statusLabel(f.status) }}</span>
+                <span class="hf-panel-status gsp-status" :class="`gsp-status--${f.status}`">{{ statusLabel(f.status) }}</span>
                 <span v-if="f.isStarred" class="gsp-star">★</span>
               </div>
               <div class="gsp-friend-meta">
@@ -117,7 +117,7 @@
         <select v-model="visitTarget" class="gsp-select" data-test="gsp-visit-target">
           <option v-for="f in s.friends.value" :key="f.id" :value="f.id">{{ f.name }} · {{ f.gardenName }}</option>
         </select>
-        <button class="gsp-btn" data-test="gsp-visit-btn" type="submit">访问花园</button>
+        <button class="hf-btn" data-test="gsp-visit-btn" type="submit">访问花园</button>
       </form>
 
       <div v-if="snap" class="gsp-snap" data-test="gsp-snap">
@@ -161,7 +161,7 @@
           <option disabled value="">选择礼物</option>
           <option v-for="g in s.GIFT_LIBRARY" :key="g.id" :value="g.id">{{ g.icon }} {{ g.name }}</option>
         </select>
-        <button class="gsp-btn" data-test="gsp-gift-send" type="submit" :disabled="!giftTarget || !giftId">送出</button>
+        <button class="hf-btn" data-test="gsp-gift-send" type="submit" :disabled="!giftTarget || !giftId">送出</button>
       </form>
 
       <!-- 收到的礼物 -->

@@ -1,9 +1,9 @@
 <template>
   <section class="hpp" aria-label="愈合预测">
-    <div class="hpp-head">
+    <div class="hf-panel-head hpp-head">
       <div class="hpp-title-wrap">
-        <span class="hpp-title">🩺 愈合预测</span>
-        <span class="hpp-sub">用历史数据与多因子模型，估算每道印痊愈的时间</span>
+        <span class="hf-panel-title hpp-title">🩺 愈合预测</span>
+        <span class="hf-panel-sub hpp-sub">用历史数据与多因子模型，估算每道印痊愈的时间</span>
       </div>
       <span v-if="activePredictions.length" class="hpp-tag">{{ activePredictions.length }} 道在途</span>
     </div>

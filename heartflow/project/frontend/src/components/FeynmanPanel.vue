@@ -1,9 +1,9 @@
 <template>
   <section class="fyn" aria-label="费曼技巧">
-    <div class="fyn-head">
+    <div class="hf-panel-head fyn-head">
       <div class="fyn-titles">
-        <span class="fyn-title">◍ 费曼技巧</span>
-        <span class="fyn-sub">讲一遍 · 卡住的地方就是盲区</span>
+        <span class="hf-panel-title fyn-title">◍ 费曼技巧</span>
+        <span class="hf-panel-sub fyn-sub">讲一遍 · 卡住的地方就是盲区</span>
       </div>
       <button type="button" class="fyn-toggle" :class="{ active: composing }" @click="composing = !composing">
         {{ composing ? '收起' : '讲一个' }}

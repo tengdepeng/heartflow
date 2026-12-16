@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="fast-panel">
-    <header class="fast-head">
-      <span class="fast-title">⏳ 禁食追踪</span>
+    <header class="hf-panel-head fast-head">
+      <span class="hf-panel-title fast-title">⏳ 禁食追踪</span>
       <span class="fast-hint">进食窗口计时 · 非医疗</span>
     </header>
     <p class="fast-note">{{ disclaimer }}计时在后台安静进行，不会弹窗或推送提醒；记录仅存本机。</p>

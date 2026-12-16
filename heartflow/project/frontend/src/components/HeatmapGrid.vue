@@ -1,8 +1,8 @@
 <template>
   <div class="heatmap-wrap">
-    <div class="heatmap-header">
-      <span class="heatmap-title">专注热力</span>
-      <span class="heatmap-subtitle">近 {{ days }} 天 · 24h</span>
+    <div class="hf-panel-head heatmap-header">
+      <span class="hf-panel-title heatmap-title">专注热力</span>
+      <span class="hf-panel-sub heatmap-subtitle">近 {{ days }} 天 · 24h</span>
     </div>
     <div class="heatmap-grid">
       <!-- 时间标签列 -->

@@ -1,8 +1,8 @@
 <template>
   <section class="mvp" aria-label="经络可视化">
-    <div class="mvp-head">
-      <span class="mvp-title">🧭 经络可视化</span>
-      <span class="mvp-sub">子午流注 · 热力 · 五行 · 趋势</span>
+    <div class="hf-panel-head mvp-head">
+      <span class="hf-panel-title mvp-title">🧭 经络可视化</span>
+      <span class="hf-panel-sub mvp-sub">子午流注 · 热力 · 五行 · 趋势</span>
     </div>
 
     <!-- 标签页 -->

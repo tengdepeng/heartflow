@@ -119,7 +119,7 @@ function duplicate(b: AIPromptTemplate): void {
   <div class="pt">
     <!-- 内置模板（只读） -->
     <div class="pt-block">
-      <span class="pt-title">内置模板（只读）</span>
+      <span class="hf-panel-title pt-title">内置模板（只读）</span>
       <div class="pt-list">
         <div v-for="b in builtins" :key="b.id" class="pt-card">
           <div class="pt-card-head">
@@ -127,7 +127,7 @@ function duplicate(b: AIPromptTemplate): void {
             <span class="pt-tag">内置</span>
           </div>
           <p class="pt-card-meta">{{ b.systemTemplate.replace(/\{\{.*?\}\}/g, '…').slice(0, 48) }}…</p>
-          <button class="pt-btn pt-btn--ghost pt-clone" @click="duplicate(b)">复制为起点</button>
+          <button class="hf-btn hf-btn--ghost pt-clone" @click="duplicate(b)">复制为起点</button>
         </div>
       </div>
     </div>
@@ -135,8 +135,8 @@ function duplicate(b: AIPromptTemplate): void {
     <!-- 我的模板 -->
     <div class="pt-block">
       <div class="pt-block-head">
-        <span class="pt-title">我的模板</span>
-        <button class="pt-btn pt-btn--primary" @click="openAdd">+ 新增</button>
+        <span class="hf-panel-title pt-title">我的模板</span>
+        <button class="hf-btn hf-btn--primary" @click="openAdd">+ 新增</button>
       </div>
 
       <div v-if="templates.length === 0" class="pt-empty">
@@ -151,8 +151,8 @@ function duplicate(b: AIPromptTemplate): void {
           </div>
           <p class="pt-card-meta">{{ t.systemTemplate.replace(/\{\{.*?\}\}/g, '…').slice(0, 48) }}…</p>
           <div class="pt-card-actions">
-            <button class="pt-btn pt-btn--ghost" @click="openEdit(t)">编辑</button>
-            <button class="pt-btn pt-btn--ghost pt-danger" @click="del(t)">删除</button>
+            <button class="hf-btn hf-btn--ghost" @click="openEdit(t)">编辑</button>
+            <button class="hf-btn hf-btn--ghost pt-danger" @click="del(t)">删除</button>
           </div>
         </div>
       </div>
@@ -203,8 +203,8 @@ function duplicate(b: AIPromptTemplate): void {
         </div>
 
         <div class="pt-modal-foot">
-          <button class="pt-btn pt-btn--ghost" @click="showForm = false">取消</button>
-          <button class="pt-btn pt-btn--primary" @click="save">保存</button>
+          <button class="hf-btn hf-btn--ghost" @click="showForm = false">取消</button>
+          <button class="hf-btn hf-btn--primary" @click="save">保存</button>
         </div>
       </div>
     </div>

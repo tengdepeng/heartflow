@@ -42,7 +42,7 @@
             <label class="toggle"><input type="checkbox" v-model="dataReflux" /><span class="toggle-slider" /></label>
           </div>
           <div style="margin-top:var(--hf-s-md)">
-            <button class="guard-btn" @click="exportBackup">导出备份</button>
+            <button class="hf-btn" @click="exportBackup">导出备份</button>
           </div>
         </div>
       </div>
@@ -84,7 +84,7 @@
           </div>
           <div class="setting-row">
             <span>数据导出</span>
-            <button class="guard-btn" @click="exportBackup">导出全部</button>
+            <button class="hf-btn" @click="exportBackup">导出全部</button>
           </div>
           <div class="setting-row">
             <span>外部集成状态</span>
@@ -115,11 +115,11 @@
           </div>
           <div class="setting-row">
             <span>清除所有数据</span>
-            <button class="guard-btn" @click="clearAllData">清除</button>
+            <button class="hf-btn" @click="clearAllData">清除</button>
           </div>
           <div class="setting-row">
             <span>导出所有数据</span>
-            <button class="guard-btn" @click="exportBackup">导出</button>
+            <button class="hf-btn" @click="exportBackup">导出</button>
           </div>
         </div>
       </div>
@@ -134,7 +134,7 @@
           </div>
         </div>
         <p v-else class="setting-hint">还没有访问记录</p>
-        <button class="guard-btn" @click="addVisitLog" style="margin-top:var(--hf-s-xs)">记录本次访问</button>
+        <button class="hf-btn" @click="addVisitLog" style="margin-top:var(--hf-s-xs)">记录本次访问</button>
       </section>
     </div>
 
@@ -178,7 +178,7 @@
                 <span>{{ item.icon }} {{ item.name }}</span>
               </label>
             </div>
-            <button class="guard-btn" @click="exportSelected" :disabled="!selectedExportKeys.length" style="margin-top:var(--hf-s-sm)">
+            <button class="hf-btn" @click="exportSelected" :disabled="!selectedExportKeys.length" style="margin-top:var(--hf-s-sm)">
               导出选中 ({{ selectedExportKeys.length }})
             </button>
           </div>
@@ -201,10 +201,10 @@
               </button>
             </div>
             <div class="forget-actions">
-              <button class="guard-btn forget-btn" @click="confirmForgetModule" :disabled="forgetCtrl.isForgetting.value">
+              <button class="hf-btn forget-btn" @click="confirmForgetModule" :disabled="forgetCtrl.isForgetting.value">
                 {{ forgetCtrl.isForgetting.value ? '执行中…' : '确认遗忘' }}
               </button>
-              <button class="guard-btn" @click="cancelForget">取消</button>
+              <button class="hf-btn" @click="cancelForget">取消</button>
             </div>
             <!-- 遗忘结果 -->
             <div v-if="forgetCtrl.lastForgetResult.value" class="forget-result" :class="{ success: forgetCtrl.lastForgetResult.value.success }">
@@ -246,13 +246,13 @@
                 <span class="recoverable-icon">📦</span>
                 <span class="recoverable-name">{{ sealed.moduleKey }} (封存)</span>
                 <span class="recoverable-time">{{ forgetCtrl.formatRecoverableUntil(sealed.expiresAt) }}</span>
-                <button class="guard-btn" @click="recoverSealedData(sealed.id)">恢复</button>
+                <button class="hf-btn" @click="recoverSealedData(sealed.id)">恢复</button>
               </div>
               <div v-for="hibernated in forgetCtrl.hibernatedList.value" :key="hibernated.id" class="recoverable-row">
                 <span class="recoverable-icon">💤</span>
                 <span class="recoverable-name">{{ hibernated.moduleKey }} (休眠)</span>
                 <span class="recoverable-time">{{ forgetCtrl.formatRecoverableUntil(hibernated.expiresAt) }}</span>
-                <button class="guard-btn" @click="recoverHibernatedData(hibernated.id)">恢复</button>
+                <button class="hf-btn" @click="recoverHibernatedData(hibernated.id)">恢复</button>
               </div>
             </div>
           </div>
@@ -294,7 +294,7 @@
                   <span class="toggle-slider" />
                 </label>
               </label>
-              <button class="guard-btn" @click="previewExitTransition" style="margin-top:var(--hf-s-sm)">
+              <button class="hf-btn" @click="previewExitTransition" style="margin-top:var(--hf-s-sm)">
                 预览退出过渡
               </button>
             </div>

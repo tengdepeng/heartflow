@@ -10,14 +10,14 @@
     <!-- 主内容区 -->
     <div class="courtyard-content">
       <!-- 头部 -->
-      <header class="courtyard-header">
+      <header class="hf-panel-head courtyard-header">
         <div class="header-ornament">
           <span class="orn-line"></span>
           <span class="orn-leaf">&#127807;</span>
           <span class="orn-line"></span>
         </div>
-        <h1 class="courtyard-title">庭院</h1>
-        <p class="courtyard-subtitle">根脉深植 · 心花自开</p>
+        <h1 class="hf-panel-title courtyard-title">庭院</h1>
+        <p class="hf-panel-sub courtyard-subtitle">根脉深植 · 心花自开</p>
       </header>
 
       <!-- 溯源树 — 根脉之庭 -->
@@ -272,9 +272,9 @@
 
       <!-- 导航 -->
       <section class="navigation-panel">
-        <button class="nav-btn" @click="emit('navigate', 'study')">
-          <span class="nav-btn-icon">&#128218;</span>
-          <span class="nav-btn-label">回到书房</span>
+        <button class="hf-btn" @click="emit('navigate', 'study')">
+          <span class="hf-btn">&#128218;</span>
+          <span class="hf-btn">回到书房</span>
         </button>
       </section>
     </div>

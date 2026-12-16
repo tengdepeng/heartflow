@@ -1,8 +1,8 @@
 <template>
   <section class="gsp-panel" aria-label="用眼休息调度">
-    <div class="gsp-panel-head">
-      <span class="gsp-panel-title">🕐 用眼休息调度</span>
-      <span class="gsp-panel-sub">20-20-20 · 专注休息节律</span>
+    <div class="hf-panel-head gsp-panel-head">
+      <span class="hf-panel-title gsp-panel-title">🕐 用眼休息调度</span>
+      <span class="hf-panel-sub gsp-panel-sub">20-20-20 · 专注休息节律</span>
     </div>
 
     <!-- 关闭态 -->
@@ -22,9 +22,9 @@
 
       <!-- 动作 -->
       <div class="gsp-actions">
-        <button v-if="due" class="gsp-btn gsp-btn--primary" @click="takeBreak">✅ 完成休息</button>
-        <button v-if="due" class="gsp-btn" @click="deferBreak">稍后 5 分钟</button>
-        <button v-else class="gsp-btn" :class="{ active: running }" @click="running ? stop() : start()">
+        <button v-if="due" class="hf-btn hf-btn--primary" @click="takeBreak">✅ 完成休息</button>
+        <button v-if="due" class="hf-btn" @click="deferBreak">稍后 5 分钟</button>
+        <button v-else class="hf-btn" :class="{ active: running }" @click="running ? stop() : start()">
           {{ running ? '⏸ 暂停计时' : '▶ 开始计时' }}
         </button>
       </div>

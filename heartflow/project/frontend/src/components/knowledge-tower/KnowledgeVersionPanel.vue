@@ -1,8 +1,8 @@
 <template>
   <section class="kvp" aria-label="版本留档">
-    <div class="kvp-head">
-      <span class="kvp-title">📜 版本留档</span>
-      <span class="kvp-sub">节点快照 · 变更追踪 · 回滚预览</span>
+    <div class="hf-panel-head kvp-head">
+      <span class="hf-panel-title kvp-title">📜 版本留档</span>
+      <span class="hf-panel-sub kvp-sub">节点快照 · 变更追踪 · 回滚预览</span>
     </div>
 
     <!-- 统计总览 -->
@@ -56,7 +56,7 @@
     <div v-if="currentNode" class="kvp-block">
       <div class="kvp-node-head">
         <span class="kvp-node-title">{{ currentNode.title }}</span>
-        <button class="kvp-btn" @click="captureSnapshot">⧉ 捕获快照</button>
+        <button class="hf-btn" @click="captureSnapshot">⧉ 捕获快照</button>
       </div>
       <p v-if="captureHint" class="kvp-hint">{{ captureHint }}</p>
 
@@ -101,7 +101,7 @@
 
             <!-- 回滚预览 -->
             <div class="kvp-rollback">
-              <button class="kvp-btn kvp-btn--rollback" @click="previewRollback(v)">↩ 回滚到此版本</button>
+              <button class="hf-btn" @click="previewRollback(v)">↩ 回滚到此版本</button>
               <p v-if="rollbackPreview && rollbackPreview.versionId === v.id" class="kvp-rollback-preview">
                 将恢复标题「{{ rollbackPreview.title }}」、描述与 {{ rollbackPreview.tags.length }} 个标签（分类保持不变）
               </p>

@@ -1,8 +1,8 @@
 <template>
   <section class="lvp-panel" aria-label="光之脉络">
-    <div class="lvp-head">
-      <span class="lvp-title">✨ 光之脉络</span>
-      <span class="lvp-sub">让长期目标成为可追踪的发光脉络</span>
+    <div class="hf-panel-head lvp-head">
+      <span class="hf-panel-title lvp-title">✨ 光之脉络</span>
+      <span class="hf-panel-sub lvp-sub">让长期目标成为可追踪的发光脉络</span>
     </div>
 
     <!-- 径向目标脉络 -->

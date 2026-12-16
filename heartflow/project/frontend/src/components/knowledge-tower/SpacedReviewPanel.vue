@@ -1,8 +1,8 @@
 <template>
   <section class="srp" aria-label="间隔复习">
-    <div class="srp-head">
-      <span class="srp-title">🕐 间隔复习</span>
-      <span class="srp-sub">艾宾浩斯遗忘曲线 · 到期提醒 · 熟练度追踪</span>
+    <div class="hf-panel-head srp-head">
+      <span class="hf-panel-title srp-title">🕐 间隔复习</span>
+      <span class="hf-panel-sub srp-sub">艾宾浩斯遗忘曲线 · 到期提醒 · 熟练度追踪</span>
     </div>
 
     <!-- 统计总览 -->
@@ -40,7 +40,7 @@
     <!-- 无计划但有节点 -->
     <div v-else-if="!hasPlans && !nodesEmpty" class="srp-block srp-block--cta">
       <p class="srp-cta-text">共 {{ nodeCount }} 个知识节点待纳入复习节奏。</p>
-      <button class="srp-btn srp-btn--primary" @click="createTodayPlan">⚡ 生成今日复习计划</button>
+      <button class="hf-btn hf-btn--primary" @click="createTodayPlan">⚡ 生成今日复习计划</button>
     </div>
 
     <!-- 到期卡片复习 -->
@@ -49,7 +49,7 @@
 
       <!-- 复习区 -->
       <div v-if="currentItem" class="srp-review">
-        <button class="srp-btn srp-btn--ghost" @click="createTodayPlan" title="重新构建今日计划">↻ 重载</button>
+        <button class="hf-btn hf-btn--ghost" @click="createTodayPlan" title="重新构建今日计划">↻ 重载</button>
         <div class="srp-card" :class="{ flipped: showAnswer }" role="button" tabindex="0" :aria-pressed="showAnswer" aria-label="翻转显示答案" @click="showAnswer = !showAnswer" @keydown.enter.prevent="showAnswer = !showAnswer" @keydown.space.prevent="showAnswer = !showAnswer">
           <div class="srp-face srp-front">
             <span class="srp-face-label">复习 {{ currentItem.nodeTitle }}</span>

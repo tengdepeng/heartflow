@@ -1,8 +1,8 @@
 <template>
   <section class="lt-panel" aria-label="信笺">
-    <div class="lt-panel-head">
-      <span class="lt-panel-title">✉️ 信笺</span>
-      <span class="lt-panel-sub">聊天信笺 · 按人分束 · 本地陈列</span>
+    <div class="hf-panel-head lt-panel-head">
+      <span class="hf-panel-title lt-panel-title">✉️ 信笺</span>
+      <span class="hf-panel-sub lt-panel-sub">聊天信笺 · 按人分束 · 本地陈列</span>
     </div>
 
     <!-- 概览 -->
@@ -33,7 +33,7 @@
         <input v-model="correspondent" class="lt-input lt-name" placeholder="信的对象（如：老友）" />
       </div>
       <textarea v-model="messagesText" class="lt-input lt-textarea" placeholder="每行一条消息，格式：时间|发送者|内容&#10;如：2026-08-01 20:00|我|今天过得怎么样？" />
-      <button class="lt-btn lt-btn-primary" :disabled="!canImport" @click="importBundle">导入</button>
+      <button class="hf-btn hf-btn--primary" :disabled="!canImport" @click="importBundle">导入</button>
     </div>
 
     <!-- 列表 -->
@@ -46,7 +46,7 @@
         <div class="lt-bundle-head">
           <span class="lt-bundle-name">{{ b.correspondent }}</span>
           <span class="lt-bundle-meta">{{ bundleMessageCount(b) }} 条 · {{ bundleRange(b) }}</span>
-          <button class="lt-btn lt-btn-danger" @click="remove(b.id)">删除</button>
+          <button class="hf-btn hf-btn--danger" @click="remove(b.id)">删除</button>
         </div>
         <div v-if="expandedId === b.id" class="lt-messages">
           <div v-for="(m, i) in b.messages" :key="i" class="lt-msg">

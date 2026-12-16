@@ -1,8 +1,8 @@
 <template>
   <section class="gp-panel" aria-label="进度统计">
-    <div class="gp-panel-head">
-      <span class="gp-panel-title">📈 进度统计</span>
-      <span class="gp-panel-sub">生长阶段 · 日志 · 快照</span>
+    <div class="hf-panel-head gp-panel-head">
+      <span class="hf-panel-title gp-panel-title">📈 进度统计</span>
+      <span class="hf-panel-sub gp-panel-sub">生长阶段 · 日志 · 快照</span>
     </div>
 
     <!-- 页签切换 -->
@@ -136,7 +136,7 @@
     <div v-if="tab === 'snapshots'" class="gp-block">
       <div class="gp-snap-head">
         <span class="gp-block-label">进度快照</span>
-        <button class="gp-btn gp-btn-primary" :disabled="!selectedGoalId" @click="takeSnapshot">拍摄快照</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!selectedGoalId" @click="takeSnapshot">拍摄快照</button>
       </div>
       <div class="gp-snap-goal">
         <select v-model="selectedGoalId" class="gp-select">

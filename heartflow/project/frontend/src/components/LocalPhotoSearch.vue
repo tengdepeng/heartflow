@@ -14,16 +14,16 @@
         <input v-model="query" class="pd-input pd-caption" data-test="ls-query"
           placeholder="搜说明、标签、图内文字、地点…" @keyup.enter="onSearch" />
         <button
-          class="pd-btn pd-mini"
+          class="hf-btn pd-mini"
           type="button"
           data-test="ls-voice-toggle"
           :disabled="!voiceGate.allowed"
           :title="voiceGateText"
           @click="onVoiceToggle"
         >{{ voiceListening ? '停止语音' : '语音输入' }}</button>
-        <button class="pd-btn pd-mini" data-test="ls-search" @click="onSearch">搜索</button>
-        <button class="pd-btn pd-mini" data-test="ls-rebuild" @click="onRebuild">重建索引</button>
-        <button class="pd-btn pd-mini" data-test="ls-ocr" :disabled="ocrRunning" @click="onOcr">
+        <button class="hf-btn pd-mini" data-test="ls-search" @click="onSearch">搜索</button>
+        <button class="hf-btn pd-mini" data-test="ls-rebuild" @click="onRebuild">重建索引</button>
+        <button class="hf-btn pd-mini" data-test="ls-ocr" :disabled="ocrRunning" @click="onOcr">
           {{ ocrRunning ? '识别中…' : '识别图中文字' }}
         </button>
       </div>

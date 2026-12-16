@@ -102,7 +102,7 @@ function del(id: string): void {
     <!-- 启用开关 -->
     <div class="rc-block">
       <div class="rc-row">
-        <span class="rc-title">启用榜单通道</span>
+        <span class="hf-panel-title rc-title">启用榜单通道</span>
         <button
           class="rc-switch"
           :class="{ 'is-on': enabled }"
@@ -120,7 +120,7 @@ function del(id: string): void {
 
     <!-- 外部数据源接入位 -->
     <div class="rc-block">
-      <span class="rc-title">① 外部数据源接入位</span>
+      <span class="hf-panel-title rc-title">① 外部数据源接入位</span>
       <p class="rc-hint">
         填一个外部源地址（RSS / JSON feed / 自建 API）。接进来后<strong>不呈现排行</strong>，
         仅作下游参照供给。关闭或未经出口闸同意时不可编辑、不发起请求。
@@ -138,7 +138,7 @@ function del(id: string): void {
           :disabled="!canEdit"
           placeholder="备注（可空）"
         />
-        <button class="rc-btn rc-btn--primary" :disabled="!canEdit" @click="add">添加</button>
+        <button class="hf-btn hf-btn--primary" :disabled="!canEdit" @click="add">添加</button>
       </div>
 
       <div v-if="sources.length === 0" class="rc-empty">
@@ -150,7 +150,7 @@ function del(id: string): void {
             <span class="rc-name">{{ s.label }}</span>
             <span class="rc-url">{{ s.url }}</span>
           </div>
-          <button class="rc-btn rc-btn--ghost rc-danger" :disabled="!canEdit" @click="del(s.id)">移除</button>
+          <button class="hf-btn hf-btn--ghost rc-danger" :disabled="!canEdit" @click="del(s.id)">移除</button>
         </div>
         <p class="rc-count">已接入 {{ sources.length }} 个源（仅供下游参照，不在本面板排名）</p>
       </div>

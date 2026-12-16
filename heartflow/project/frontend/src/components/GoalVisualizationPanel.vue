@@ -1,8 +1,8 @@
 <template>
   <section class="gv-panel" aria-label="目标可视化">
-    <div class="gv-panel-head">
-      <span class="gv-panel-title">🌳 目标可视化</span>
-      <span class="gv-panel-sub">生长树 · 领域 · 历史 · 里程碑</span>
+    <div class="hf-panel-head gv-panel-head">
+      <span class="hf-panel-title gv-panel-title">🌳 目标可视化</span>
+      <span class="hf-panel-sub gv-panel-sub">生长树 · 领域 · 历史 · 里程碑</span>
     </div>
 
     <!-- 标签切换 -->
@@ -79,7 +79,7 @@
     <div v-if="tab === 'history'" class="gv-block">
       <div class="gv-history-head">
         <span class="gv-block-label">进度历史 · 趋势：{{ historyTrend }}</span>
-        <button class="gv-btn gv-btn-primary" @click="takeSnapshot">拍摄快照</button>
+        <button class="hf-btn hf-btn--primary" @click="takeSnapshot">拍摄快照</button>
       </div>
       <div v-if="trend.dates.length" class="gv-trend">
         <div v-for="(date, i) in trend.dates" :key="date" class="gv-trend-col">
@@ -94,7 +94,7 @@
     <div v-if="tab === 'milestone'" class="gv-block">
       <div class="gv-history-head">
         <span class="gv-block-label">里程碑</span>
-        <button class="gv-btn gv-btn-primary" @click="autoGenerateAll">自动生成</button>
+        <button class="hf-btn hf-btn--primary" @click="autoGenerateAll">自动生成</button>
       </div>
       <div v-if="achievedMilestones.length" class="gv-ms-group">
         <span class="gv-ms-group-label">已达成（{{ achievedMilestones.length }}）</span>

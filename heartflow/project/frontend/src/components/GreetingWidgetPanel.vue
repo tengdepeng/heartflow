@@ -1,8 +1,8 @@
 <template>
   <section class="gwp" aria-label="问候浮窗与桌面小组件">
-    <div class="gwp-head">
-      <span class="gwp-title">👋 问候浮窗与桌面小组件</span>
-      <span class="gwp-sub">幕僚问候 · 浮窗配置 · 桌面小组件</span>
+    <div class="hf-panel-head gwp-head">
+      <span class="hf-panel-title gwp-title">👋 问候浮窗与桌面小组件</span>
+      <span class="hf-panel-sub gwp-sub">幕僚问候 · 浮窗配置 · 桌面小组件</span>
     </div>
 
     <!-- 幕僚问候浮窗 -->
@@ -69,10 +69,10 @@
         <div class="gwp-preview-sub">{{ previewGreeting.subtitle }}</div>
       </div>
       <div class="gwp-row">
-        <button class="gwp-btn gwp-btn--primary" @click="preview">预览问候</button>
-        <button class="gwp-btn" @click="show">显示浮窗</button>
-        <button class="gwp-btn" @click="hide">隐藏浮窗</button>
-        <button class="gwp-btn gwp-btn--danger" @click="resetAll">重置</button>
+        <button class="hf-btn hf-btn--primary" @click="preview">预览问候</button>
+        <button class="hf-btn" @click="show">显示浮窗</button>
+        <button class="hf-btn" @click="hide">隐藏浮窗</button>
+        <button class="hf-btn hf-btn--danger" @click="resetAll">重置</button>
       </div>
     </div>
 
@@ -100,7 +100,7 @@
             @click="selectedWidgetType = w.type"
           >{{ w.icon }} {{ w.label }}</button>
         </div>
-        <button class="gwp-btn gwp-btn--primary" @click="add">添加</button>
+        <button class="hf-btn hf-btn--primary" @click="add">添加</button>
       </div>
       <div v-if="widgets.length" class="gwp-widget-list">
         <div v-for="w in widgets" :key="w.id" class="gwp-widget">
@@ -119,12 +119,12 @@
               <input type="checkbox" :checked="w.enabled" @change="toggleWidgetState(w)" />
               <span class="gwp-toggle-track"><span class="gwp-toggle-thumb" /></span>
             </label>
-            <button class="gwp-btn gwp-btn--danger" @click="remove(w)">删除</button>
+            <button class="hf-btn hf-btn--danger" @click="remove(w)">删除</button>
           </div>
         </div>
       </div>
       <div v-else class="gwp-empty">暂无小组件，点击上方类型添加。</div>
-      <button class="gwp-btn" @click="resetWidgets">重置默认布局</button>
+      <button class="hf-btn" @click="resetWidgets">重置默认布局</button>
     </div>
   </section>
 </template>

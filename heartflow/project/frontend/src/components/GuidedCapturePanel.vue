@@ -139,10 +139,10 @@ onUnmounted(stopCamera)
 
 <template>
   <section class="gcap-panel">
-    <header class="gcap-head">
+    <header class="hf-panel-head gcap-head">
       <span class="gcap-kicker">藏象阁 · 三诊取景</span>
-      <h3 class="gcap-title">AI 拍照引导取景</h3>
-      <p class="gcap-sub">按引导对齐取景，拍摄后本地评估画质，图像不留存</p>
+      <h3 class="hf-panel-title gcap-title">AI 拍照引导取景</h3>
+      <p class="hf-panel-sub gcap-sub">按引导对齐取景，拍摄后本地评估画质，图像不留存</p>
     </header>
 
     <div class="gcap-scenes">
@@ -205,12 +205,12 @@ onUnmounted(stopCamera)
     <div class="gcap-actions">
       <button
         v-if="!isLive && phase !== 'result'"
-        class="gcap-btn gcap-btn--primary"
+        class="hf-btn hf-btn--primary"
         type="button"
         @click="startCamera"
       >开启取景</button>
-      <button v-else-if="isLive" class="gcap-btn" type="button" @click="stopCamera(); reset()">停止</button>
-      <button v-else class="gcap-btn" type="button" @click="retake">重拍</button>
+      <button v-else-if="isLive" class="hf-btn" type="button" @click="stopCamera(); reset()">停止</button>
+      <button v-else class="hf-btn" type="button" @click="retake">重拍</button>
     </div>
 
     <!-- 评估结果 -->

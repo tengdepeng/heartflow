@@ -193,7 +193,7 @@ async function onFile(e: Event): Promise<void> {
 
     <!-- 同步目录 -->
     <div class="cs-block">
-      <span class="cs-title">① 同步文件夹</span>
+      <span class="hf-panel-title cs-title">① 同步文件夹</span>
       <p class="cs-hint">选一个你自己的本地目录（建议放在 OneDrive / 坚果云同步盘里）。数据只落这个目录，零后端。</p>
       <div class="cs-row">
         <input
@@ -201,29 +201,29 @@ async function onFile(e: Event): Promise<void> {
           class="cs-input"
           :placeholder="supported ? '点击右侧选择，或粘贴路径' : '手动粘贴同步目录路径'"
         />
-        <button v-if="supported" class="cs-btn cs-btn--ghost" @click="chooseDir">选择目录</button>
-        <button class="cs-btn cs-btn--ghost" @click="applyDirInput">保存路径</button>
+        <button v-if="supported" class="hf-btn hf-btn--ghost" @click="chooseDir">选择目录</button>
+        <button class="hf-btn hf-btn--ghost" @click="applyDirInput">保存路径</button>
       </div>
     </div>
 
     <!-- 同步口令 -->
     <div class="cs-block">
-      <span class="cs-title">② 同步口令</span>
+      <span class="hf-panel-title cs-title">② 同步口令</span>
       <p class="cs-hint">快照用此口令 AES-GCM 加密。换设备时填<strong>同一个口令</strong>才能解密——它不存服务器，忘了无法找回。</p>
       <input v-model="passphrase" type="password" class="cs-input" placeholder="输入同步口令" />
     </div>
 
     <!-- 操作 -->
     <div class="cs-block">
-      <span class="cs-title">③ 同步</span>
+      <span class="hf-panel-title cs-title">③ 同步</span>
       <div class="cs-actions">
-        <button class="cs-btn cs-btn--primary" :disabled="busy" @click="push">⬆ 立即同步（推送）</button>
-        <button class="cs-btn cs-btn--primary" :disabled="busy" @click="pull">⬇ 拉取合并</button>
+        <button class="hf-btn hf-btn--primary" :disabled="busy" @click="push">⬆ 立即同步（推送）</button>
+        <button class="hf-btn hf-btn--primary" :disabled="busy" @click="pull">⬇ 拉取合并</button>
       </div>
     </div>
 
     <!-- 状态条 -->
-    <div class="cs-status">
+    <div class="hf-panel-status cs-status">
       <div class="cs-stat"><span>最近推送</span><b>{{ lastPush }}</b></div>
       <div class="cs-stat"><span>最近拉取</span><b>{{ lastPull }}</b></div>
       <div class="cs-stat"><span>已知远端</span><b>{{ lastRemote }}</b></div>
@@ -232,11 +232,11 @@ async function onFile(e: Event): Promise<void> {
 
     <!-- 浏览器降级 -->
     <div v-if="!supported" class="cs-fallback">
-      <span class="cs-title">手动导出 / 导入（降级）</span>
+      <span class="hf-panel-title cs-title">手动导出 / 导入（降级）</span>
       <p class="cs-hint">把加密快照文件存进你的同步盘，在另一台设备用「导入」读回。</p>
       <div class="cs-actions">
-        <button class="cs-btn cs-btn--ghost" @click="exportManual">⬇ 导出加密快照</button>
-        <button class="cs-btn cs-btn--ghost" @click="triggerImport">⬆ 导入加密快照</button>
+        <button class="hf-btn hf-btn--ghost" @click="exportManual">⬇ 导出加密快照</button>
+        <button class="hf-btn hf-btn--ghost" @click="triggerImport">⬆ 导入加密快照</button>
         <input ref="fileInput" type="file" accept=".json,application/json" hidden @change="onFile" />
       </div>
     </div>

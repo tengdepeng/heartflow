@@ -1,8 +1,8 @@
 <template>
   <section class="gsc" data-testid="gsc-panel" aria-label="种子库闭环">
-    <header class="gsc-head">
+    <header class="hf-panel-head gsc-head">
       <span class="gsc-kicker">🌱 种子库闭环</span>
-      <span class="gsc-badge">默认关 · 本地私有</span>
+      <span class="hf-panel-status gsc-badge">默认关 · 本地私有</span>
     </header>
 
     <div v-if="!enabled" class="gsc-off">
@@ -10,13 +10,13 @@
         把逸趣阁的心情种子播种为心流花园的花株；本轮专注走完后，再把花株收成新种子。
         只在本机流转，不联网、不上报。
       </p>
-      <button class="gsc-btn" data-testid="gsc-enable" @click="setEnabled(true)">开启种子库闭环</button>
+      <button class="hf-btn" data-testid="gsc-enable" @click="setEnabled(true)">开启种子库闭环</button>
     </div>
 
     <template v-else>
       <div class="gsc-bar">
         <span class="gsc-note">种子 {{ seeds.length }} 颗 · 本轮 {{ progressValue }}%</span>
-        <button class="gsc-btn gsc-btn--ghost" data-testid="gsc-disable" @click="setEnabled(false)">关闭</button>
+        <button class="hf-btn hf-btn--ghost" data-testid="gsc-disable" @click="setEnabled(false)">关闭</button>
       </div>
 
       <div class="gsc-grid">

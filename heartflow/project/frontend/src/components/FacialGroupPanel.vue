@@ -16,7 +16,7 @@
             :value="data.threshold" @change="onThreshold" />
           <b>{{ data.threshold.toFixed(2) }}</b>
         </label>
-        <button class="pd-btn pd-mini" data-test="fg-scan" :disabled="scanning" @click="onScan">
+        <button class="hf-btn pd-mini" data-test="fg-scan" :disabled="scanning" @click="onScan">
           {{ scanning ? `扫描中 ${done}/${total}` : '扫描本地照片' }}
         </button>
       </div>
@@ -32,7 +32,7 @@
           <input class="pd-input pd-caption" data-test="fg-name" :value="g.name" placeholder="未命名（如：家人）"
             @change="onRename(g.id, ($event.target as HTMLInputElement).value)" />
           <span class="fg-count">{{ g.members.length }} 张</span>
-          <button class="pd-btn pd-mini" data-test="fg-remove" @click="onRemoveGroup(g)">移除全部</button>
+          <button class="hf-btn pd-mini" data-test="fg-remove" @click="onRemoveGroup(g)">移除全部</button>
         </div>
         <div class="fg-thumbs">
           <span v-for="m in g.members" :key="m.key" class="fg-thumb" data-test="fg-member">
@@ -42,7 +42,7 @@
         </div>
       </div>
 
-      <button class="pd-btn pd-mini" data-test="fg-merge" :disabled="selected.length < 2" @click="onMerge">合并选中组</button>
+      <button class="hf-btn pd-mini" data-test="fg-merge" :disabled="selected.length < 2" @click="onMerge">合并选中组</button>
       <p v-if="report" class="fg-report" data-test="fg-report">{{ report }}</p>
     </template>
   </div>

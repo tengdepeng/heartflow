@@ -33,11 +33,11 @@ const GATED: Row[] = [
 
 <template>
   <section class="gsp">
-    <header class="gsp-head">
-      <h3 class="gsp-title">⚙ 成长维度</h3>
+    <header class="hf-panel-head gsp-head">
+      <h3 class="hf-panel-title gsp-title">⚙ 成长维度</h3>
       <button type="button" class="gsp-reset" @click="resetToggles">恢复默认</button>
     </header>
-    <p class="gsp-sub">这些是「抄作业」借来的增强能力。默认只保留不评判的部分；带 ⚠ 的项偏游戏化，由你决定要不要。</p>
+    <p class="hf-panel-sub gsp-sub">这些是「抄作业」借来的增强能力。默认只保留不评判的部分；带 ⚠ 的项偏游戏化，由你决定要不要。</p>
 
     <ul class="gsp-list">
       <li v-for="r in COMPLIANT" :key="r.key" class="gsp-row">

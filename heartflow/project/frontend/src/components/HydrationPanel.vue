@@ -1,7 +1,7 @@
 <template>
   <section data-enter class="hydration-panel">
-    <header class="hp-head">
-      <span class="hp-title">💧 补水追踪</span>
+    <header class="hf-panel-head hp-head">
+      <span class="hf-panel-title hp-title">💧 补水追踪</span>
       <span class="hp-hint">今日进度 · 参考目标</span>
     </header>
     <p class="hp-note">

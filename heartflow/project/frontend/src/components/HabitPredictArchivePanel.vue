@@ -2,9 +2,9 @@
   <section class="hpap-archive" aria-label="习惯预测档案">
     <!-- 空态（无习惯） -->
     <template v-if="!hasData">
-      <div class="hpap-head">
-        <span class="hpap-title">✨ 习惯预测档案</span>
-        <span class="hpap-badge hpap-badge-neutral">工坊未启</span>
+      <div class="hf-panel-head hpap-head">
+        <span class="hf-panel-title hpap-title">✨ 习惯预测档案</span>
+        <span class="hf-panel-status hpap-badge hpap-badge-neutral">工坊未启</span>
       </div>
       <p class="hpap-empty">
         工坊还空着。立下第一个习惯，每日打卡——预测引擎会为每份坚持把脉：连续、完成、中断风险，逐一显影。
@@ -13,9 +13,9 @@
 
     <!-- 填充态 -->
     <template v-else>
-      <div class="hpap-head">
-        <span class="hpap-title">✨ 习惯预测档案</span>
-        <span class="hpap-badge hpap-badge-gold">{{ healthGradeLabel(health?.grade) }}</span>
+      <div class="hf-panel-head hpap-head">
+        <span class="hf-panel-title hpap-title">✨ 习惯预测档案</span>
+        <span class="hf-panel-status hpap-badge hpap-badge-gold">{{ healthGradeLabel(health?.grade) }}</span>
       </div>
 
       <!-- 健康度评分 -->

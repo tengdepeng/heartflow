@@ -1,8 +1,8 @@
 <template>
   <section class="iv-panel" aria-label="投资持仓收益">
-    <header class="iv-head">
-      <span class="iv-title">📈 投资持仓收益</span>
-      <span class="iv-sub">股票 · 基金 · 加密 · 其他 → 市值盈亏 · 按 {{ base }} 计价</span>
+    <header class="hf-panel-head iv-head">
+      <span class="hf-panel-title iv-title">📈 投资持仓收益</span>
+      <span class="hf-panel-sub iv-sub">股票 · 基金 · 加密 · 其他 → 市值盈亏 · 按 {{ base }} 计价</span>
     </header>
 
     <!-- 组合汇总 -->
@@ -44,7 +44,7 @@
         <input v-model.number="form.costPrice" type="number" min="0" step="any" class="iv-input" placeholder="成本价" />
         <input v-model.number="form.currentPrice" type="number" min="0" step="any" class="iv-input" placeholder="最新价" />
       </div>
-      <button class="iv-btn" :disabled="!createValid">添加</button>
+      <button class="hf-btn" :disabled="!createValid">添加</button>
     </form>
 
     <!-- 持仓列表 -->

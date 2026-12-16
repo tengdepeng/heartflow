@@ -1,7 +1,7 @@
 <template>
   <section class="fdhist" aria-label="四诊历史回溯">
-    <div class="fdhist-head">
-      <h4 class="fdhist-title">历史回溯</h4>
+    <div class="hf-panel-head fdhist-head">
+      <h4 class="hf-panel-title fdhist-title">历史回溯</h4>
       <div class="fdhist-tools">
         <select v-model="filter" class="fdhist-select" aria-label="按诊类筛选">
           <option value="all">全部诊类</option>

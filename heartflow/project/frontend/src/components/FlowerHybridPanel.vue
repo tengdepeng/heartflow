@@ -1,8 +1,8 @@
 <template>
   <section class="cbp" aria-label="花种杂交">
-    <div class="cbp-head">
-      <span class="cbp-title">🌼 花种杂交</span>
-      <span class="cbp-sub">配方 · 季候 · 变异</span>
+    <div class="hf-panel-head cbp-head">
+      <span class="hf-panel-title cbp-title">🌼 花种杂交</span>
+      <span class="hf-panel-sub cbp-sub">配方 · 季候 · 变异</span>
     </div>
 
     <!-- 季候选择 -->
@@ -75,7 +75,7 @@
             <span v-if="r.requiredEmotion" class="cbp-recipe-tag">{{ MOOD_LABELS[r.requiredEmotion] }}心境</span>
           </span>
         </div>
-        <button class="cbp-btn cbp-btn--primary" @click="hybrid(r)">杂交</button>
+        <button class="hf-btn hf-btn--primary" @click="hybrid(r)">杂交</button>
       </div>
     </div>
     <p v-else class="cbp-empty">暂无杂交配方。</p>

@@ -1,9 +1,9 @@
 <template>
   <section class="hgp" aria-label="健康目标">
-    <div class="hgp-head">
+    <div class="hf-panel-head hgp-head">
       <div class="hgp-title-wrap">
-        <span class="hgp-title">健康目标</span>
-        <span class="hgp-sub">立目标 · 追进度 · 看达成</span>
+        <span class="hf-panel-title hgp-title">健康目标</span>
+        <span class="hf-panel-sub hgp-sub">立目标 · 追进度 · 看达成</span>
       </div>
       <span class="hgp-count">{{ goals.length }} 个目标</span>
     </div>
@@ -40,7 +40,7 @@
           <select v-model="goalForm.reminderFrequency" class="hgp-select">
             <option v-for="(m, k) in FREQ_META" :key="k" :value="k">{{ m }}</option>
           </select>
-          <button type="submit" class="hgp-btn" :disabled="!goalForm.name.trim() || !goalForm.targetValue">设定目标</button>
+          <button type="submit" class="hf-btn" :disabled="!goalForm.name.trim() || !goalForm.targetValue">设定目标</button>
         </div>
       </template>
     </form>
@@ -79,12 +79,12 @@
           <span class="hgp-goal-progress">{{ g.currentValue }}/{{ g.targetValue }} {{ g.unit }} · {{ Math.round(g.progress * 100) }}%</span>
           <div class="hgp-goal-actions">
             <input v-model.number="progressInputs[g.id]" type="number" min="0" class="hgp-input hgp-input--num" placeholder="当前值" />
-            <button type="button" class="hgp-btn hgp-btn--sm" @click="updateGoal(g.id)">更新</button>
-            <button type="button" class="hgp-btn hgp-btn--sm" @click="syncFromMetrics(g.id)">同步</button>
-            <button type="button" class="hgp-btn hgp-btn--sm" @click="toggleGoal(g.id)">
+            <button type="button" class="hf-btn hf-btn--sm" @click="updateGoal(g.id)">更新</button>
+            <button type="button" class="hf-btn hf-btn--sm" @click="syncFromMetrics(g.id)">同步</button>
+            <button type="button" class="hf-btn hf-btn--sm" @click="toggleGoal(g.id)">
               {{ g.status === 'active' ? '暂停' : '恢复' }}
             </button>
-            <button type="button" class="hgp-btn hgp-btn--sm hgp-btn--danger" @click="removeGoal(g.id)">删除</button>
+            <button type="button" class="hf-btn hf-btn--sm" @click="removeGoal(g.id)">删除</button>
           </div>
         </div>
       </div>
