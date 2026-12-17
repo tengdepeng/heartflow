@@ -27,13 +27,13 @@ import java.net.URLEncoder
  *   │   (用 hash 而非 CustomEvent：冷启动时 hash 是 WebView 原生 URL 状态，
  *   │    CustomEvent 会因 Vue listener 未注册而丢失)
  *   │
- *   └─ image/* / application/pdf / text/markdown → EXTRA_STREAM (content:// URI)
+ *   └─ 图片 MIME / application/pdf / text/markdown → EXTRA_STREAM (content:// URI)
  *       → ContentResolver.openInputStream → base64
  *       → webView.evaluateJavascript → dispatchEvent('hf://files-dropped', { detail: { files: [...] } })
  *       → 前端 useGlobalFileDrop + useDropImport 已监听，零改动
  *       (此时 webView 必然已 ready — 分享进来时 Activity 已经启动)
  *
- * 借鉴源：OneNote / 微信读书 / 纯纯写作 / Obsidian 都注册 SEND text/plain + image/*
+ * 借鉴源：OneNote / 微信读书 / 纯纯写作 / Obsidian 都注册 SEND text/plain + 图片 MIME
  */
 class MainActivity : TauriActivity() {
 
@@ -61,14 +61,39 @@ class MainActivity : TauriActivity() {
 
     private fun handleIntent(intent: Intent?) {
         if (intent == null) return
-        if (intent.action != Intent.ACTION_SEND) return
-
+        val action = intent.action ?: return
         val type = intent.type ?: return
         when {
-            type == "text/plain" -> handleTextPlain(intent)
-            type.startsWith("image/") || type == "application/pdf" || type == "text/markdown" ->
-                handleFileShare(intent, type)
-            else -> Log.d(TAG, "SEND $type → 忽略（未注册的 mime）")
+            action == Intent.ACTION_SEND && type == "text/plain" -> handleTextPlain(intent)
+            action == Intent.ACTION_SEND && (
+                type.startsWith("image/") || type == "application/pdf" ||
+                type == "text/markdown" || type == "*/*"
+            ) -> handleFileShare(intent, type)
+            action == Intent.ACTION_SEND_MULTIPLE -> handleMultipleShare(intent, type)
+            else -> Log.d(TAG, "$action $type → 忽略")
+        }
+    }
+
+    /**
+     * Phase 3 SEND_MULTIPLE: 用户从相册选多张图/文件批量分享进来
+     * 竞品独有: OneNote/时光序 都注册 SEND_MULTIPLE
+     * 复用 handleFileShare 单文件逻辑, 循环 EXTRA_STREAM ArrayList<Uri>
+     */
+    private fun handleMultipleShare(intent: Intent, mimeType: String) {
+        val uris = intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM) ?: run {
+            Log.w(TAG, "SEND_MULTIPLE $mimeType → 无 EXTRA_STREAM")
+            return
+        }
+        Log.i(TAG, "SEND_MULTIPLE $mimeType → ${uris.size} files")
+        for (uri in uris) {
+            // 构造一个"伪 SEND intent"复用现有 handleFileShare 单文件逻辑
+            val single = Intent(Intent.ACTION_SEND).apply {
+                setType(mimeType)
+                putExtra(Intent.EXTRA_STREAM, uri)
+                // EXTRA_TITLE 用作文件名 fallback (handleFileShare.resolveFileName 已支持)
+                intent.getStringExtra(Intent.EXTRA_TITLE)?.let { putExtra(Intent.EXTRA_TITLE, it) }
+            }
+            handleFileShare(single, mimeType)
         }
     }
 
@@ -108,7 +133,7 @@ class MainActivity : TauriActivity() {
         }
     }
 
-    // ---- 分支 B：image/* / pdf / md → EXTRA_STREAM content:// URI → files-dropped ----
+    // ---- 分支 B：图片 MIME / pdf / md → EXTRA_STREAM content:// URI → files-dropped ----
     private fun handleFileShare(intent: Intent, mimeType: String) {
         val uri: Uri = intent.getParcelableExtra(Intent.EXTRA_STREAM) ?: run {
             Log.w(TAG, "SEND $mimeType → 无 EXTRA_STREAM URI")

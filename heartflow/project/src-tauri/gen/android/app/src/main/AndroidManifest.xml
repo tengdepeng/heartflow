@@ -100,6 +100,19 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/pdf" />
             </intent-filter>
+            <!-- Phase 3 SEND_MULTIPLE: 批量分享多张图片/多个文件 → 全部导入心流 -->
+            <!-- 竞品 OneNote/时光序独有: 用户相册选 3 张图分享时系统面板只出现批量支持的 app -->
+            <!-- 复用 handleFileShare 循环处理 ArrayList<Uri>，ContentResolver + base64 逻辑不变 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
         </activity>
 
         <provider
