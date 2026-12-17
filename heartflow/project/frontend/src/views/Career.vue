@@ -199,7 +199,12 @@
               v-for="contact in tier.contacts"
               :key="contact.id"
               class="tier-contact-tag"
+              role="button"
+              tabindex="0"
+              :aria-label="'编辑联系人 ' + contact.name"
               @click="openContactForm(contact)"
+              @keydown.enter.prevent="openContactForm(contact)"
+              @keydown.space.prevent="openContactForm(contact)"
             >
               <span class="tier-contact-name">{{ contact.name }}</span>
               <span class="tier-contact-affinity" :style="{ '--affinity-pct': (contact.affinity / 10) * 100 + '%' }"></span>

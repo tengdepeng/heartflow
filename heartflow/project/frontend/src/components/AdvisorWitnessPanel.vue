@@ -39,7 +39,18 @@
 
       <!-- 见证列表 -->
       <div v-if="witnesses.length" class="awp-list">
-        <div v-for="w in sortedWitnesses" :key="w.id" class="awp-item" :class="{ unviewed: !w.viewed }" @click="markViewed(w.id)">
+        <div
+          v-for="w in sortedWitnesses"
+          :key="w.id"
+          class="awp-item"
+          :class="{ unviewed: !w.viewed }"
+          role="button"
+          tabindex="0"
+          :aria-label="(w.viewed ? '已读见证：' : '标记已读见证：') + w.title"
+          @click="markViewed(w.id)"
+          @keydown.enter.prevent="markViewed(w.id)"
+          @keydown.space.prevent="markViewed(w.id)"
+        >
           <div class="awp-item-head">
             <span class="awp-item-icon">{{ eventIcon(w.eventType) }}</span>
             <span class="awp-item-name">{{ nameOf(w.advisorId) }}</span>

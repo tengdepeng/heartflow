@@ -61,7 +61,12 @@
             :key="s.contactId"
             class="iap-rank-row"
             :class="{ selected: selectedId === s.contactId }"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedId === s.contactId"
             @click="selectContact(s.contactId)"
+            @keydown.enter.prevent="selectContact(s.contactId)"
+            @keydown.space.prevent="selectContact(s.contactId)"
           >
             <span class="iap-rank-idx" :class="{ top: s.rank <= 3 }">{{ s.rank }}</span>
             <div class="iap-rank-body">
