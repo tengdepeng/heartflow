@@ -161,6 +161,7 @@
               class="form-input"
               type="text"
               placeholder="风格包名称"
+              aria-label="风格包名称"
               maxlength="20"
             />
           </div>
@@ -172,12 +173,14 @@
                 class="form-input form-input--color-text"
                 type="text"
                 placeholder="#b8a080"
+                aria-label="基础色色值"
                 maxlength="7"
               />
               <input
                 v-model="createForm.color"
                 class="form-input form-input--color-picker"
                 type="color"
+                aria-label="选择基础色"
               />
             </div>
           </div>
@@ -406,6 +409,7 @@
               :value="entry.value"
               class="form-input form-input--color-text form-input--sm"
               type="text"
+              :aria-label="`${PALETTE_KEY_LABELS[entry.key] || entry.key}色值`"
               maxlength="7"
               @input="handlePaletteChange(entry.key, ($event.target as HTMLInputElement).value)"
             />
@@ -413,6 +417,7 @@
               :value="entry.value"
               class="form-input form-input--color-picker form-input--sm"
               type="color"
+              :aria-label="`选择${PALETTE_KEY_LABELS[entry.key] || entry.key}颜色`"
               @input="handlePaletteChange(entry.key, ($event.target as HTMLInputElement).value)"
             />
           </div>
@@ -488,12 +493,14 @@
                   class="form-input form-input--color-text form-input--sm"
                   type="text"
                   maxlength="7"
+                  aria-label="房间主色色值"
                   :value="roomStyle.getRoomOverride(room.id).accent"
                   @input="updateRoomColor(room.id, 'accent', ($event.target as HTMLInputElement).value)"
                 />
                 <input
                   class="form-input form-input--color-picker form-input--sm"
                   type="color"
+                  aria-label="选择房间主色"
                   :value="roomStyle.getRoomOverride(room.id).accent"
                   @input="updateRoomColor(room.id, 'accent', ($event.target as HTMLInputElement).value)"
                 />
@@ -507,12 +514,14 @@
                   class="form-input form-input--color-text form-input--sm"
                   type="text"
                   maxlength="7"
+                  aria-label="房间底色色值"
                   :value="roomStyle.getRoomOverride(room.id).bgPrimary"
                   @input="updateRoomColor(room.id, 'bgPrimary', ($event.target as HTMLInputElement).value)"
                 />
                 <input
                   class="form-input form-input--color-picker form-input--sm"
                   type="color"
+                  aria-label="选择房间底色"
                   :value="roomStyle.getRoomOverride(room.id).bgPrimary"
                   @input="updateRoomColor(room.id, 'bgPrimary', ($event.target as HTMLInputElement).value)"
                 />
@@ -523,6 +532,7 @@
               <label class="form-label">背景场景</label>
               <select
                 class="form-input form-input--sm ro-select"
+                aria-label="房间背景场景"
                 :value="roomStyle.getRoomOverride(room.id).presetScene"
                 @change="updateRoomScene(room.id, ($event.target as HTMLSelectElement).value)"
               >
@@ -552,6 +562,7 @@
       <div class="tpl-filter-bar">
         <select
           class="form-input form-input--sm tpl-filter-select"
+          aria-label="按模板风格筛选"
           :value="mwTpl.flavorFilter.value"
           @change="mwTpl.flavorFilter.value = ($event.target as HTMLSelectElement).value as any"
         >
@@ -559,6 +570,7 @@
         </select>
         <select
           class="form-input form-input--sm tpl-filter-select"
+          aria-label="按模板领域筛选"
           :value="mwTpl.domainFilter.value"
           @change="mwTpl.domainFilter.value = ($event.target as HTMLSelectElement).value as any"
         >
@@ -566,6 +578,7 @@
         </select>
         <select
           class="form-input form-input--sm tpl-filter-select"
+          aria-label="按模板来源筛选"
           :value="mwTpl.sourceFilter.value"
           @change="mwTpl.sourceFilter.value = ($event.target as HTMLSelectElement).value as any"
         >
@@ -578,6 +591,7 @@
           class="form-input form-input--sm tpl-filter-search"
           type="text"
           placeholder="搜索模板..."
+          aria-label="搜索模板"
         />
         <button
           class="mw-btn mw-btn--primary"

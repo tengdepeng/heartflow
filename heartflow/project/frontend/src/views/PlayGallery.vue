@@ -139,10 +139,10 @@
     <section data-enter v-if="pg.tab === 'game'" class="panel">
       <!-- 添加表单 -->
       <div class="add-row">
-        <input v-model="pg.gameForm.name" placeholder="游戏名称" class="pg-input" />
-        <input v-model="pg.gameForm.platform" placeholder="平台" class="pg-input" style="width: 80px" />
-        <input v-model.number="pg.gameForm.hours" type="number" min="0" placeholder="小时" class="pg-input" style="width: 70px" />
-        <button aria-label="添加游戏" @click="pg.addGame" class="pg-btn">+</button>
+        <input v-model="pg.gameForm.name" placeholder="游戏名称" aria-label="游戏名称" class="pg-input" />
+        <input v-model="pg.gameForm.platform" placeholder="平台" aria-label="游戏平台" class="pg-input" style="width: 80px" />
+        <input v-model.number="pg.gameForm.hours" type="number" min="0" placeholder="小时" aria-label="游玩小时数" class="pg-input" style="width: 70px" />
+        <button type="button" aria-label="添加游戏" @click="pg.addGame" class="pg-btn">+</button>
       </div>
 
       <!-- 月度统计柱状图 -->
@@ -196,7 +196,7 @@
             @click="pg.setSort(s.key as 'name' | 'hours' | 'date')"
           >{{ s.label }}<span v-if="pg.sortField === s.key" class="sort-arrow">{{ pg.sortOrder === 'desc' ? '↓' : '↑' }}</span></button>
         </div>
-        <input v-model="pg.searchQuery" placeholder="搜索游戏…" class="search-input pg-input" />
+        <input v-model="pg.searchQuery" placeholder="搜索游戏…" aria-label="搜索游戏" class="search-input pg-input" />
       </div>
 
       <!-- 游戏列表（自适应网格：宽屏多列减滚屏，窄屏自动单列） -->
@@ -214,7 +214,7 @@
           </div>
           <span class="game-hours">{{ g.hours }}h</span>
           <span class="game-date">{{ pg.fmt(g.at) }}</span>
-          <button class="pg-del" @click="pg.removeGame(g.id)">x</button>
+          <button type="button" class="pg-del" :aria-label="`删除游戏 ${g.name}`" @click="pg.removeGame(g.id)">x</button>
         </div>
       </div>
 
@@ -229,15 +229,15 @@
     <section v-if="pg.tab === 'toy'" class="panel">
       <!-- 添加表单 -->
       <div class="add-row">
-        <input v-model="pg.toyForm.name" placeholder="玩具名称" class="pg-input" />
-        <input v-model="pg.toyForm.note" placeholder="故事…" class="pg-input" />
-        <select v-model="pg.toyForm.value" class="pg-select">
+        <input v-model="pg.toyForm.name" placeholder="玩具名称" aria-label="玩具名称" class="pg-input" />
+        <input v-model="pg.toyForm.note" placeholder="故事…" aria-label="玩具来源或故事" class="pg-input" />
+        <select v-model="pg.toyForm.value" aria-label="玩具新旧状态" class="pg-select">
           <option value="mint">全新</option>
           <option value="light">轻微</option>
           <option value="used">常用</option>
           <option value="display">展示</option>
         </select>
-        <button aria-label="添加玩具" @click="pg.addToy" class="pg-btn">+</button>
+        <button type="button" aria-label="添加玩具" @click="pg.addToy" class="pg-btn">+</button>
       </div>
 
       <!-- 收藏状态筛选 -->
@@ -260,7 +260,7 @@
           </div>
           <span :class="['value-tag', 'value-tag--' + t.value]">{{ pg.valueLabel(t.value) }}</span>
           <span class="item-date">{{ pg.fmt(t.at) }}</span>
-          <button class="pg-del" @click="pg.removeToy(t.id)">x</button>
+          <button type="button" class="pg-del" :aria-label="`删除玩具 ${t.name}`" @click="pg.removeToy(t.id)">x</button>
         </div>
       </div>
       <EmptyState v-else-if="pg.toys.length" icon="" title="当前筛选条件下无结果" :glow="false" cta-label="" />
@@ -270,14 +270,14 @@
     <section v-if="pg.tab === 'model'" class="panel">
       <!-- 添加表单 -->
       <div class="add-row">
-        <input v-model="pg.modelForm.name" placeholder="模型名称" class="pg-input" />
-        <input v-model="pg.modelForm.series" placeholder="系列/IP" class="pg-input" />
-        <select v-model="pg.modelForm.status" class="pg-select">
+        <input v-model="pg.modelForm.name" placeholder="模型名称" aria-label="模型名称" class="pg-input" />
+        <input v-model="pg.modelForm.series" placeholder="系列/IP" aria-label="模型系列或 IP" class="pg-input" />
+        <select v-model="pg.modelForm.status" aria-label="模型状态" class="pg-select">
           <option value="sealed">未开封</option>
           <option value="display">展示</option>
           <option value="opened">拆盒</option>
         </select>
-        <button aria-label="添加模型" @click="pg.addModel" class="pg-btn">+</button>
+        <button type="button" aria-label="添加模型" @click="pg.addModel" class="pg-btn">+</button>
       </div>
 
       <!-- 系列分组显示 -->
@@ -296,7 +296,7 @@
               </div>
               <span :class="['status-badge', 'status-badge--' + m.status]">{{ pg.statusLabel(m.status) }}</span>
               <span class="item-date">{{ pg.fmt(m.at) }}</span>
-              <button class="pg-del" @click="pg.removeModel(m.id)">x</button>
+              <button type="button" class="pg-del" :aria-label="`删除模型 ${m.name}`" @click="pg.removeModel(m.id)">x</button>
             </div>
           </div>
         </div>
@@ -307,14 +307,14 @@
     <section v-if="pg.tab === 'other'" class="panel">
       <!-- 添加表单 -->
       <div class="add-row">
-        <input v-model="pg.otherForm.name" placeholder="藏品名称" class="pg-input" />
-        <input v-model="pg.otherForm.cat" placeholder="类别" class="pg-input" style="width: 80px" />
-        <button aria-label="添加其他" @click="pg.addOther" class="pg-btn">+</button>
+        <input v-model="pg.otherForm.name" placeholder="藏品名称" aria-label="藏品名称" class="pg-input" />
+        <input v-model="pg.otherForm.cat" placeholder="类别" aria-label="藏品类别" class="pg-input" style="width: 80px" />
+        <button type="button" aria-label="添加藏品" @click="pg.addOther" class="pg-btn">+</button>
       </div>
 
       <!-- 搜索 -->
       <div v-if="pg.others.length" class="search-row">
-        <input v-model="pg.otherSearch" placeholder="搜索藏品…" class="pg-input search-input" />
+        <input v-model="pg.otherSearch" placeholder="搜索藏品…" aria-label="搜索藏品" class="pg-input search-input" />
       </div>
 
       <!-- 其他列表 -->
@@ -351,7 +351,7 @@
       <p class="seeds-desc">种下一颗种子，记录此刻的心情与状态。随时间生长，每日可浇水一次。</p>
 
       <div class="seed-form">
-        <input v-model="seedForm.content" placeholder="记录此刻的心情…" class="pg-input" />
+        <input v-model="seedForm.content" placeholder="记录此刻的心情…" aria-label="种子内容：记录此刻的心情" class="pg-input" />
         <div class="mood-picker">
           <button
             v-for="(emoji, mood) in MOOD_ICONS"
@@ -359,6 +359,8 @@
             :class="['mood-btn', { active: seedForm.mood === mood }]"
             @click="seedForm.mood = mood as TimeSeed['mood']"
             :title="MOOD_LABELS[mood]"
+            :aria-label="`心情：${MOOD_LABELS[mood]}`"
+            :aria-pressed="seedForm.mood === mood"
           >{{ emoji }}</button>
         </div>
         <button @click="plantSeed" class="pg-btn">种下</button>
