@@ -55,7 +55,7 @@
           rows="2"
           @keydown.enter.exact="handleSend"
           :disabled="sending || !advisorProfile"
-        ></textarea>
+        aria-label="输入与幕僚对话的消息" ></textarea>
         <button
           class="achat-send-btn"
           @click="handleSend"

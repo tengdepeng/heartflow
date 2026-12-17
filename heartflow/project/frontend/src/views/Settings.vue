@@ -46,7 +46,7 @@
             placeholder="搜索设置项…"
             :value="sectionFilter"
             @input="sectionFilter = ($event.target as HTMLInputElement).value"
-          />
+          aria-label="搜索设置项" />
         </div>
 
     <RoomHeader
@@ -1628,7 +1628,7 @@
 <script lang="ts">
 // 分组导航真源：放普通 script 块导出，供单元测试派生分组数与索引。
 // <script setup>
-import UiIcon from '../components/ui/UiIcon.vue' 内的顶层绑定虽可在同 SFC 内引用，但无法被外部 import，
+// import UiIcon from '../components/ui/UiIcon.vue' 内的顶层绑定虽可在同 SFC 内引用，但无法被外部 import，
 // 放这里才能让测试断言 DOM 数量 === NAV_ITEMS.length（防止新增分组时测试静默腐烂）。
 export const SETTINGS_NAV_ITEMS = [
   { key: 'bg', label: '背景介质' },

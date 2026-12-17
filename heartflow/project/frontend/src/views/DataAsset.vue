@@ -151,7 +151,7 @@
           <button v-if="biLastDir" class="hf-btn hf-btn--ghost" @click="biRescan" :disabled="biScanning">🔄 重扫</button>
           <template v-if="biLastDir">
             <input v-model.number="biCleanDays" type="number" min="1" placeholder="保留天数"
-              style="width:96px;padding:var(--hf-s-xs) var(--hf-s-sm);border-radius:var(--hf-r-xs);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--text-high,#e8e0d8);font-size:var(--hf-f-xs);font-family:inherit;text-align:center;" />
+              style="width:96px;padding:var(--hf-s-xs) var(--hf-s-sm);border-radius:var(--hf-r-xs);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--text-high,#e8e0d8);font-size:var(--hf-f-xs);font-family:inherit;text-align:center;" aria-label="保留天数" />
             <button class="hf-btn" @click="biCleanExpired(biCleanDays)" :disabled="biCleaning || !biCleanDays"
               style="border-color:rgba(196,106,90,0.4);background:rgba(196,106,90,0.12);color:#c46a5a;">
               {{ biCleaning ? '清理中…' : '🧹 清理过期' }}

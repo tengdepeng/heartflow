@@ -153,7 +153,7 @@
       <h3 class="sc-section-label">{{ editingMark ? '✏ 编辑印记' : '🔨 新印记' }}</h3>
       <div class="sc-form">
         <div class="sc-form-row">
-          <select v-model="formPart" class="sc-input sc-select">
+          <select v-model="formPart" class="sc-input sc-select" aria-label="印记部位" >
             <option value="" disabled>选择部位</option>
             <option v-for="p in bodyParts" :key="p" :value="p">{{ p }}</option>
           </select>
@@ -181,7 +181,7 @@
           </div>
         </div>
         <div class="sc-form-row">
-          <input v-model="formDesc" placeholder="印记描述（如：久坐腰酸）" class="sc-input" :maxlength="displayCfg.noteMaxLength" />
+          <input v-model="formDesc" placeholder="印记描述（如：久坐腰酸）" class="sc-input" :maxlength="displayCfg.noteMaxLength" aria-label="印记描述（如：久坐腰酸）" />
         </div>
         <div class="sc-form-row sc-form-actions">
           <button v-if="editingMark" class="hf-btn sc-btn--cancel" @click="cancelEdit">取消</button>
@@ -199,9 +199,9 @@
           v-model="searchQuery"
           class="sc-search-input"
           placeholder="搜索描述或部位…"
-        />
+        aria-label="搜索描述或部位" />
       </div>
-      <select v-model="filterPart" class="sc-filter-select">
+      <select v-model="filterPart" class="sc-filter-select" aria-label="按部位筛选印记" >
         <option value="">全部部位</option>
         <option v-for="p in bodyParts" :key="p" :value="p">{{ p }}</option>
       </select>
@@ -224,7 +224,7 @@
           @click="filterSeverityMin = 4; filterSeverityMax = 5"
         >4-5重</button>
       </div>
-      <select v-model="sortBy" class="sc-filter-select">
+      <select v-model="sortBy" class="sc-filter-select" aria-label="印记排序方式" >
         <option value="date-newest">最新优先</option>
         <option value="date-oldest">最早优先</option>
         <option value="severity-desc">严重度最高</option>

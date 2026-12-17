@@ -278,12 +278,12 @@
         <span class="activity-hint">心情格（可选）</span>
         <div class="mm-row">
           <label class="mm-label">能量</label>
-          <input class="mm-slider" type="range" min="1" max="5" step="1" v-model.number="selectedEnergy" />
+          <input class="mm-slider" type="range" min="1" max="5" step="1" v-model.number="selectedEnergy" aria-label="心情能量" />
           <span class="mm-val">{{ selectedEnergy }}</span>
         </div>
         <div class="mm-row">
           <label class="mm-label">愉悦</label>
-          <input class="mm-slider" type="range" min="1" max="5" step="1" v-model.number="selectedPleasantness" />
+          <input class="mm-slider" type="range" min="1" max="5" step="1" v-model.number="selectedPleasantness" aria-label="心情愉悦度" />
           <span class="mm-val">{{ selectedPleasantness }}</span>
         </div>
         <p class="mm-quadrant" v-if="moodQuadrantLabel">此刻定位：{{ moodQuadrantLabel }}</p>
@@ -390,7 +390,7 @@
           class="note-input"
           placeholder="如果想留一句话，可以放在这里…"
           @keyup.enter="plantFlower"
-        />
+        aria-label="如果想留一句话，可以放在这里" />
         <button
           class="plant-btn"
           :style="{ background: EMOTION_FLOWERS[selectedType].color }"

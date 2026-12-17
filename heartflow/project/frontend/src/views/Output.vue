@@ -86,10 +86,10 @@
             placeholder="搜索输出内容…"
             class="output-search"
             @input="applySearch"
-          />
+          aria-label="搜索输出内容" />
         </div>
         <div class="filter-group">
-          <select v-model="typeFilter" class="output-select" @change="applyFilters">
+          <select v-model="typeFilter" class="output-select" @change="applyFilters" aria-label="按输出类型筛选" >
             <option value="">全部类型</option>
             <option value="note">📝 笔记</option>
             <option value="emotion">💭 情绪</option>
@@ -97,13 +97,13 @@
             <option value="crystal">💎 结晶</option>
             <option value="session">⏱ 会话</option>
           </select>
-          <select v-model="statusFilter" class="output-select" @change="applyFilters">
+          <select v-model="statusFilter" class="output-select" @change="applyFilters" aria-label="按输出状态筛选" >
             <option value="">全部状态</option>
             <option value="published">已发布</option>
             <option value="draft">草稿</option>
             <option value="archived">已归档</option>
           </select>
-          <select v-model="sortOrder" class="output-select" @change="applyFilters">
+          <select v-model="sortOrder" class="output-select" @change="applyFilters" aria-label="输出排序方式" >
             <option value="newest">最新优先</option>
             <option value="oldest">最早优先</option>
             <option value="type">按类型</option>

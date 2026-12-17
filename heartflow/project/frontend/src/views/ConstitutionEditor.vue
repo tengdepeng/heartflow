@@ -97,7 +97,7 @@
             @input="handleArticleChange(article.id, $event)"
             rows="4"
             placeholder="输入条款内容..."
-          ></textarea>
+          aria-label="输入条款内容" ></textarea>
         </div>
       </div>
 

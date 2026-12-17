@@ -163,7 +163,7 @@
           class="career-search-input"
           type="text"
           placeholder="搜索联系人姓名…"
-        />
+        aria-label="搜索联系人姓名" />
         <div class="career-tier-filters">
           <button
             class="tier-filter-btn hf-press"
@@ -376,11 +376,11 @@
           <div class="career-modal-body hf-stagger">
             <div class="form-group">
               <label class="form-label">姓名</label>
-              <input v-model="contactForm.name" class="form-input" type="text" placeholder="联系人姓名" />
+              <input v-model="contactForm.name" class="form-input" type="text" placeholder="联系人姓名" aria-label="联系人姓名" />
             </div>
             <div class="form-group">
               <label class="form-label">角色 / 职位</label>
-              <input v-model="contactForm.role" class="form-input" type="text" placeholder="如：前端工程师" />
+              <input v-model="contactForm.role" class="form-input" type="text" placeholder="如：前端工程师" aria-label="联系人角色或职位" />
             </div>
             <div class="form-group">
               <label class="form-label">所属圈层</label>
@@ -416,7 +416,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">亲密度 <span class="form-label-hint">{{ contactForm.affinity }} / 10</span></label>
-              <input v-model.number="contactForm.affinity" class="form-slider" type="range" min="1" max="10" step="1" />
+              <input v-model.number="contactForm.affinity" class="form-slider" type="range" min="1" max="10" step="1" aria-label="亲密度" />
               <div class="form-slider-labels">
                 <span>疏远</span>
                 <span>紧密</span>
@@ -424,11 +424,11 @@
             </div>
             <div class="form-group">
               <label class="form-label">标签 <span class="form-label-hint">用逗号分隔</span></label>
-              <input v-model="contactFormTags" class="form-input" type="text" placeholder="如：技术指导, 项目管理" />
+              <input v-model="contactFormTags" class="form-input" type="text" placeholder="如：技术指导, 项目管理" aria-label="联系人标签，逗号分隔" />
             </div>
             <div class="form-group">
               <label class="form-label">备注</label>
-              <textarea v-model="contactForm.note" class="form-textarea" rows="3" placeholder="可选备注信息"></textarea>
+              <textarea v-model="contactForm.note" class="form-textarea" rows="3" placeholder="可选备注信息" aria-label="可选备注信息" ></textarea>
             </div>
           </div>
           <div class="career-modal-footer">
@@ -452,11 +452,11 @@
           <div class="career-modal-body hf-stagger">
             <div class="form-group">
               <label class="form-label">项目名称</label>
-              <input v-model="projectForm.name" class="form-input" type="text" placeholder="项目名称" />
+              <input v-model="projectForm.name" class="form-input" type="text" placeholder="项目名称" aria-label="项目名称" />
             </div>
             <div class="form-group">
               <label class="form-label">描述</label>
-              <textarea v-model="projectForm.description" class="form-textarea" rows="3" placeholder="项目描述"></textarea>
+              <textarea v-model="projectForm.description" class="form-textarea" rows="3" placeholder="项目描述" aria-label="项目描述" ></textarea>
             </div>
             <div class="form-group">
               <label class="form-label">状态</label>
@@ -472,11 +472,11 @@
             </div>
             <div class="form-group">
               <label class="form-label">合作者</label>
-              <input v-model="projectForm.partners" class="form-input" type="text" placeholder="如：李工、王组长" />
+              <input v-model="projectForm.partners" class="form-input" type="text" placeholder="如：李工、王组长" aria-label="合作者" />
             </div>
             <div class="form-group">
               <label class="form-label">日期</label>
-              <input v-model="projectForm.date" class="form-input" type="text" placeholder="如：2026-07" />
+              <input v-model="projectForm.date" class="form-input" type="text" placeholder="如：2026-07" aria-label="联系日期" />
             </div>
           </div>
           <div class="career-modal-footer">

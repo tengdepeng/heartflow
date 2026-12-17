@@ -134,7 +134,7 @@
             @click="selectMood(m.value)"
           >{{m.emoji}}<span class="bw-mood-label">{{m.label}}</span></button>
         </div>
-        <textarea v-model="todayInsight" class="bw-text-input" placeholder="写下此刻的感悟…" rows="3"></textarea>
+        <textarea v-model="todayInsight" class="bw-text-input" placeholder="写下此刻的感悟…" rows="3" aria-label="写下此刻的感悟" ></textarea>
         <button class="bw-save-btn" @click="saveWisdomLog">记录今日</button>
       </section>
       <section v-if="wisdomLogs.length">
@@ -168,7 +168,7 @@
         </div>
         <div v-if="activeSutra" class="bw-answer-card"><p class="bw-sutra-text">{{ sutraContent }}</p></div>
         <div v-if="activeSutra" class="bw-excerpt-area">
-          <textarea v-model="excerptText" class="bw-text-input" placeholder="记录摘录或感悟…" rows="2"></textarea>
+          <textarea v-model="excerptText" class="bw-text-input" placeholder="记录摘录或感悟…" rows="2" aria-label="记录摘录或感悟" ></textarea>
           <button class="bw-save-btn" @click="saveExcerpt">保存摘录</button>
         </div>
       </section>
@@ -201,7 +201,7 @@
     <div data-enter v-if="noteTarget" class="bw-note-overlay" @click.self="closeNote">
       <div class="bw-note-dialog">
         <h4 class="bw-note-dialog-title">{{noteTarget==='body'?'身体层':noteTarget==='sense'?'感知层':'护持层'}} · 笔记</h4>
-        <textarea v-model="noteText" class="bw-text-input" placeholder="写下你的想法…" rows="4"></textarea>
+        <textarea v-model="noteText" class="bw-text-input" placeholder="写下你的想法…" rows="4" aria-label="写下你的想法" ></textarea>
         <div class="bw-note-actions">
           <button class="bw-save-btn" @click="saveNote">保存</button>
           <button class="bw-cancel-btn" @click="closeNote">取消</button>

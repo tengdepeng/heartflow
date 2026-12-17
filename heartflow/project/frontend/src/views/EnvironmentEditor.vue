@@ -5,7 +5,7 @@
         <!-- 背景氛围 -->
         <div class="ee-field">
           <label class="ee-label">背景氛围</label>
-          <select v-model="form.background" class="ee-select">
+          <select v-model="form.background" class="ee-select" aria-label="背景氛围" >
             <option value="default">默认暖色</option>
             <option value="dark">深色静谧</option>
             <option value="light">明亮清新</option>
@@ -18,7 +18,7 @@
         <div class="ee-field">
           <label class="ee-label">环境光色</label>
           <div class="ee-color-row">
-            <input v-model="form.accentColor" type="color" class="ee-color-picker" />
+            <input v-model="form.accentColor" type="color" class="ee-color-picker" aria-label="环境光色" />
             <span class="ee-color-value">{{ form.accentColor }}</span>
           </div>
         </div>
@@ -43,7 +43,7 @@
         <!-- 字体偏好 -->
         <div class="ee-field">
           <label class="ee-label">字体偏好</label>
-          <select v-model="form.fontFamily" class="ee-select">
+          <select v-model="form.fontFamily" class="ee-select" aria-label="字体偏好" >
             <option value="serif">衬线体 (Serif)</option>
             <option value="sans-serif">无衬线体 (Sans)</option>
             <option value="monospace">等宽体 (Mono)</option>
@@ -53,7 +53,7 @@
         <!-- 过渡动画 -->
         <div class="ee-field">
           <label class="ee-label">页面过渡动画</label>
-          <select v-model="form.transition" class="ee-select">
+          <select v-model="form.transition" class="ee-select" aria-label="页面过渡动画" >
             <option value="fade">淡入淡出</option>
             <option value="slide">滑动</option>
             <option value="none">无</option>

@@ -190,7 +190,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
             type="text"
             placeholder="我追这个女生的概率多大…"
             @keyup.enter="runAnalysis"
-          />
+          aria-label="我追这个女生的概率多大" />
           <button class="mh-analyze-btn" :disabled="analyzing" @click="runAnalysis">分析</button>
         </div>
 

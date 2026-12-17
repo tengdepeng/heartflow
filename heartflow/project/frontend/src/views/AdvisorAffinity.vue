@@ -104,7 +104,7 @@
               data-test="note-input"
               type="text"
               placeholder="只记本月，不写入见证"
-            />
+            aria-label="只记本月，不写入见证" />
             <button type="button" class="af-write-btn" data-test="save-note" @click="onSaveNote(a.id)">保存备注</button>
             <p v-if="noteFor(a)" class="af-note-current" data-test="monthly-note">{{ noteFor(a)!.text }}</p>
           </div>

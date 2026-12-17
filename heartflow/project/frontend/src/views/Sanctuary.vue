@@ -210,7 +210,7 @@
           placeholder="如果想释放一点什么，可以留在这里&#8230;"
           rows="4"
           autofocus
-        />
+        aria-label="如果想释放一点什么，可以留在这里" />
         <div class="release-actions">
           <button class="release-btn dissolve-btn" @click="dissolveNote">缓缓放下</button>
           <button class="release-btn keep-btn" @click="keepNote">留在这里</button>

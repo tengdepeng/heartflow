@@ -18,14 +18,14 @@
         >{{ b.name }}</button>
         <div class="kb-board-add">
           <input v-model="newBoardName" class="kb-input" placeholder="新白板名称" data-test="new-board-name"
-            @keyup.enter="createBoard" />
+            @keyup.enter="createBoard" aria-label="新白板名称" />
           <button type="button" class="hf-btn hf-btn--primary" data-test="create-board" @click="createBoard">＋ 新建</button>
         </div>
       </section>
 
       <!-- 当前板操作 -->
       <section v-if="currentBoard" data-enter class="kb-board-tools">
-        <input v-model="renameDraft" class="kb-input" data-test="rename-input" @keyup.enter="renameBoard" />
+        <input v-model="renameDraft" class="kb-input" data-test="rename-input" @keyup.enter="renameBoard" aria-label="重命名白板名称" />
         <button type="button" class="hf-btn" data-test="rename-board" @click="renameBoard">重命名</button>
         <button type="button" class="hf-btn hf-btn--danger" data-test="remove-board" @click="removeBoard">删除此板</button>
         <span class="kb-card-count">{{ cards.length }} 张卡片</span>

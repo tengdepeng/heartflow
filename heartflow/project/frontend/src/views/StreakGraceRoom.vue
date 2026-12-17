@@ -63,7 +63,7 @@
           <input
             v-model.number="quotaDraft" type="number" min="0" max="31"
             class="sg-input" data-test="freeze-quota" @change="commitQuota"
-          />
+          aria-label="本月冻结额度" />
           <button
             type="button" class="hf-btn" data-test="freeze-today"
             :disabled="remaining <= 0" @click="freezeToday"

@@ -179,7 +179,7 @@
         <!-- 载体名称 -->
         <div class="ce-field">
           <label class="ce-field-label">载体名称</label>
-          <input v-model="form.name" placeholder="为你的载体命名..." class="ce-field-input" maxlength="20" />
+          <input v-model="form.name" placeholder="为你的载体命名..." class="ce-field-input" maxlength="20" aria-label="为你的载体命名" />
         </div>
 
         <!-- 形态选择 -->
@@ -217,7 +217,7 @@
         <div class="ce-field">
           <label class="ce-field-label">大小 <span class="ce-field-hint">({{ sizeLabel }})</span></label>
           <div class="ce-size-row">
-            <input type="range" v-model.number="form.size" min="1" max="3" step="1" class="ce-size-slider" />
+            <input type="range" v-model.number="form.size" min="1" max="3" step="1" class="ce-size-slider" aria-label="载体大小" />
             <div class="ce-size-indicator">
               <span v-for="i in 3" :key="i" :class="['ce-size-dot', { fill: i <= form.size }]" :style="i <= form.size ? { background: '#d4a574' } : {}" />
             </div>
@@ -241,7 +241,7 @@
         <!-- 绑定专注类型 -->
         <div class="ce-field">
           <label class="ce-field-label">绑定专注类型</label>
-          <select v-model="form.focusType" class="ce-field-select">
+          <select v-model="form.focusType" class="ce-field-select" aria-label="绑定专注类型" >
             <option v-for="ft in focusTypes" :key="ft.value" :value="ft.value">{{ ft.label }}</option>
           </select>
         </div>

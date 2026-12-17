@@ -133,7 +133,7 @@
         <input
           type="range" min="0" max="100" :value="Math.round(weather.weatherIntensity.value * 100)"
           class="wl-range" @input="setIntensity(Number(($event.target as HTMLInputElement).value) / 100)"
-        />
+        aria-label="世界生命强度" />
         <span class="wl-intensity-value">{{ Math.round(weather.weatherIntensity.value * 100) }}%</span>
       </div>
       <!-- 节气气候参考：本地历法推演（非实时观测）。默认开可关；采纳须用户主动，绝不自动覆盖手动天气 -->
@@ -201,7 +201,7 @@
       <div class="wl-newgen" data-test="wl-newgen">
         <div class="wl-newgen-title">🌱 开启新世代</div>
         <div class="wl-newgen-row">
-          <select v-model="legacyCarrierId" class="wl-newgen-select" data-test="wl-newgen-carrier">
+          <select v-model="legacyCarrierId" class="wl-newgen-select" data-test="wl-newgen-carrier" aria-label="新世代继承载体" >
             <option value="">选择一位真实载体…</option>
             <option v-for="c in availableCarriers" :key="c.id" :value="c.id">{{ c.name }} · {{ c.beadCount }} 珠</option>
           </select>

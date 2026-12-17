@@ -41,7 +41,7 @@
       <h2>📤 导出数据</h2>
       <p class="section-desc">将全部数据导出为 PDF 报告、JSON、Markdown 或 CSV 格式，方便备份或迁移。PDF 为本地生成的中文报告。</p>
       <div class="export-row">
-        <select v-model="exportFormat" class="ar-select">
+        <select v-model="exportFormat" class="ar-select" aria-label="导出格式">
           <option value="pdf">PDF 报告</option>
           <option value="json">JSON</option>
           <option value="md">Markdown</option>
@@ -67,7 +67,7 @@
         </button>
         <span v-if="selectedFileName" class="file-name">{{ selectedFileName }}</span>
       </div>
-      <input ref="importFileInput" class="ar-file-input" type="file" accept=".json,.md,.csv,.txt,.html" @change="handleImportFileChange">
+      <input ref="importFileInput" class="ar-file-input" type="file" accept=".json,.md,.csv,.txt,.html" aria-label="选择要导入的归档文件" @change="handleImportFileChange">
       <p class="import-hint">支持 JSON、Markdown、CSV、TXT 格式导入。</p>
       <div v-if="importFeedback" class="import-feedback" :class="`is-${importFeedback.kind}`">
         <template v-if="importFeedback.kind === 'success'">

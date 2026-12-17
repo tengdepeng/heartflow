@@ -199,7 +199,7 @@
           type="file"
           accept=".hf-template.json,.json"
           @change="handleImport"
-        />
+        aria-label="导入模板文件" />
         <button class="tm-import-btn" @click="fileInputRef?.click()">
           选择文件并导入
         </button>

@@ -263,7 +263,7 @@
                 :value="statusMap[note.id] ?? 'draft'"
                 @change="onStatusChange($event, note)"
                 title="设置写作状态"
-              >
+              aria-label="写作状态" >
                 <option v-for="s in STATUS_ORDER" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
               </select>
             </div>

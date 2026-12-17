@@ -79,7 +79,7 @@
 
     <!-- 快速输入 -->
     <div class="anchor-input-row">
-      <input v-model="newText" class="anchor-input" placeholder="想记下一件什么…" @keyup.enter="captureToPool" />
+      <input v-model="newText" class="anchor-input" placeholder="想记下一件什么…" @keyup.enter="captureToPool" aria-label="想记下一件什么" />
       <button class="btn-add" @click="captureToPool">入池</button>
     </div>
 
@@ -267,12 +267,12 @@
           v-model="batchTagInput"
           class="batch-input"
           placeholder="标签名（用于添加/移除标签）"
-        />
+        aria-label="标签名（用于添加/移除标签）" />
         <input
           v-model="batchCategoryInput"
           class="batch-input"
           placeholder="分类名（用于设置分类）"
-        />
+        aria-label="分类名（用于设置分类）" />
       </div>
 
       <!-- 删除确认 -->
@@ -436,7 +436,7 @@
         <span class="journal-anchor-text">{{ activeJournalAnchorText }}</span>
         <button class="journal-close" @click="selectedJournalAnchorId = null">&times;</button>
       </div>
-      <textarea v-model="journalDraft" class="journal-textarea" placeholder="写下与这个锚点相关的思绪…" rows="4"></textarea>
+      <textarea v-model="journalDraft" class="journal-textarea" placeholder="写下与这个锚点相关的思绪…" rows="4" aria-label="写下与这个锚点相关的思绪" ></textarea>
       <div class="journal-location-row">
         <label class="journal-location-label" for="journal-place">关联地点</label>
         <select id="journal-place" v-model="journalLocationId" class="journal-location-select">

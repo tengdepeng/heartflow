@@ -357,19 +357,19 @@
               @click="formType = 'expense'"
             >📤 支出</button>
           </div>
-          <input v-model.number="formAmount" type="number" min="0" step="0.01" placeholder="数值" class="rw-input rw-input--num" />
+          <input v-model.number="formAmount" type="number" min="0" step="0.01" placeholder="数值" class="rw-input rw-input--num" aria-label="数值" />
         </div>
         <div class="rw-form-row">
-          <select v-model="formCategory" class="rw-input rw-select">
+          <select v-model="formCategory" class="rw-input rw-select" aria-label="收支类别" >
             <option value="" disabled>选择类别</option>
             <option v-for="c in formCategories" :key="c.value" :value="c.value">{{ c.icon }} {{ c.label }}</option>
           </select>
         </div>
         <div class="rw-form-row">
-          <input v-model="formDesc" placeholder="备注（如：月度项目奖金）" class="rw-input" :maxlength="displayCfg.noteMaxLength" />
+          <input v-model="formDesc" placeholder="备注（如：月度项目奖金）" class="rw-input" :maxlength="displayCfg.noteMaxLength" aria-label="备注（如：月度项目奖金）" />
         </div>
         <div class="rw-form-row">
-          <input v-model="formDate" type="date" class="rw-input rw-input--date" :title="'记账日期（留空记今天：' + todayForHint + '）'" />
+          <input v-model="formDate" type="date" class="rw-input rw-input--date" :title="'记账日期（留空记今天：' + todayForHint + '）'" aria-label="记账日期" />
           <span class="rw-date-hint">留空记为今天</span>
         </div>
         <div class="rw-form-row rw-form-actions">
@@ -388,14 +388,14 @@
           v-model="searchQuery"
           class="rw-search-input"
           placeholder="搜索备注、类别或金额…"
-        />
+        aria-label="搜索备注、类别或金额" />
       </div>
-      <select v-model="filterType" class="rw-filter-select">
+      <select v-model="filterType" class="rw-filter-select" aria-label="按收支类型筛选" >
         <option value="">全部类型</option>
         <option value="income">收入</option>
         <option value="expense">支出</option>
       </select>
-      <select v-model="filterCategory" class="rw-filter-select">
+      <select v-model="filterCategory" class="rw-filter-select" aria-label="按收支类别筛选" >
         <option value="">全部类别</option>
         <optgroup label="收入">
           <option v-for="c in filterIncomeOptions" :key="c.value" :value="c.value">{{ c.icon }} {{ c.label }}</option>

@@ -17,7 +17,7 @@
           type="text"
           placeholder="搜索名称、描述、标签或地区"
           @input="onSearch"
-        />
+        aria-label="搜索名称、描述、标签或地区" />
         <button class="hf-btn hf-btn--primary" @click="toggleForm">
           {{ showForm ? '收起' : '新增根系' }}
         </button>
@@ -121,9 +121,9 @@
               </span>
             </div>
             <div class="trad-lineage-form">
-              <input v-model="lineageForm.fromName" class="trad-input" type="text" placeholder="师傅" data-test="lineage-from" />
+              <input v-model="lineageForm.fromName" class="trad-input" type="text" placeholder="师傅" data-test="lineage-from" aria-label="师傅" />
               <span class="trad-lineage-arrow">→</span>
-              <input v-model="lineageForm.toName" class="trad-input" type="text" placeholder="徒弟" data-test="lineage-to" />
+              <input v-model="lineageForm.toName" class="trad-input" type="text" placeholder="徒弟" data-test="lineage-to" aria-label="徒弟" />
               <button type="button" class="hf-btn hf-btn--primary" data-test="lineage-add" @click="addLineageAction(entry.id)">记下师承</button>
             </div>
           </div>

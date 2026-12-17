@@ -23,20 +23,20 @@
     <section data-enter><h3>✏️ 记录运动</h3>
       <div class="mv-form-card">
         <div class="mv-form-row">
-          <select v-model="form.type" class="mv-select">
+          <select v-model="form.type" class="mv-select" aria-label="运动类型" >
             <option value="run">🏃 跑步</option><option value="swim">🏊 游泳</option>
             <option value="bike">🚴 骑行</option><option value="yoga">🧘 瑜伽</option>
             <option value="hike">🥾 爬山</option><option value="gym">🏋️ 力量</option>
             <option value="dance">💃 跳舞</option><option value="climb">🧗 攀岩</option>
             <option value="other">💪 其他</option>
           </select>
-          <input v-model.number="form.duration" type="number" min="1" placeholder="分钟" class="mv-input" style="width:70px" />
+          <input v-model.number="form.duration" type="number" min="1" placeholder="分钟" class="mv-input" style="width:70px" aria-label="分钟" />
         </div>
         <div class="mv-form-row">
-          <input v-model="form.withWhom" placeholder="和谁一起（可选）" class="mv-input" />
-          <input v-model="form.location" placeholder="在哪里（可选）" class="mv-input" />
+          <input v-model="form.withWhom" placeholder="和谁一起（可选）" class="mv-input" aria-label="和谁一起" />
+          <input v-model="form.location" placeholder="在哪里（可选）" class="mv-input" aria-label="在哪里" />
         </div>
-        <textarea v-model="form.note" placeholder="感觉怎么样？" class="mv-textarea" rows="2" />
+        <textarea v-model="form.note" placeholder="感觉怎么样？" class="mv-textarea" rows="2" aria-label="感觉怎么样？" />
         <div class="mv-form-footer">
           <label class="mv-moment-toggle">
             <input type="checkbox" v-model="form.isMoment" />
@@ -86,7 +86,7 @@
     <!-- 运动记录列表 -->
     <section data-enter><h3>📜 运动记录</h3>
       <div class="mv-search-bar" v-if="moves.length">
-        <input v-model="searchQuery" class="mv-search-input" placeholder="搜索运动记录..." />
+        <input v-model="searchQuery" class="mv-search-input" placeholder="搜索运动记录..." aria-label="搜索运动记录" />
       </div>
       <div class="mv-type-filters" v-if="moves.length">
         <button

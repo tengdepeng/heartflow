@@ -68,8 +68,8 @@
 
     <!-- 搜索与排序 -->
     <section data-enter class="tg-controls">
-      <input v-model="searchQuery" class="tg-search-input" placeholder="搜索蜕变记录..." />
-      <select v-model="sortOrder" class="tg-sort-select">
+      <input v-model="searchQuery" class="tg-search-input" placeholder="搜索蜕变记录..." aria-label="搜索蜕变记录" />
+      <select v-model="sortOrder" class="tg-sort-select" aria-label="蜕变记录排序方式" >
         <option value="newest">最新优先</option>
         <option value="oldest">最早优先</option>
       </select>
@@ -176,7 +176,7 @@
                 class="form-input form-textarea"
                 placeholder="描述你经历的变化，比如：坚持跑步一个月，体能明显提升…"
                 rows="3"
-              />
+              aria-label="变化描述" />
             </div>
 
             <div class="form-group">
@@ -188,7 +188,7 @@
                   class="form-input duration-input"
                   placeholder="0"
                   min="0"
-                />
+                aria-label="持续天数" />
                 <span class="duration-unit">分钟</span>
               </div>
             </div>

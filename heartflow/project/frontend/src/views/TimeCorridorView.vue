@@ -231,8 +231,8 @@
               type="text"
               placeholder="给未来的自己写点什么…"
               maxlength="60"
-            />
-            <input class="tcv-capsule-date" v-model="newCapsuleDate" type="date" />
+            aria-label="给未来的自己写点什么" />
+            <input class="tcv-capsule-date" v-model="newCapsuleDate" type="date" aria-label="时光胶囊开启日期" />
             <button
               class="tcv-capsule-submit"
               type="submit"

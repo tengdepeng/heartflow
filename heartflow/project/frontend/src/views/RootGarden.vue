@@ -282,16 +282,16 @@
 
     <!-- 添加表单 -->
     <div data-enter class="add-box">
-      <select v-model="form.layer" class="rt-select">
+      <select v-model="form.layer" class="rt-select" aria-label="根谱层级" >
         <option value="soil">🌳 根系 · 原生土壤</option>
         <option value="era">🪵 树干 · 时代与成长</option>
         <option value="branch">🌿 枝桠 · 分化与选择</option>
       </select>
-      <input v-model="form.text" placeholder="一句话描述…" class="rt-input" />
-      <input v-model="form.era" placeholder="时期（如「小时候」「大学」）" class="rt-input" style="width:140px" />
+      <input v-model="form.text" placeholder="一句话描述…" class="rt-input" aria-label="一句话描述" />
+      <input v-model="form.era" placeholder="时期（如「小时候」「大学」）" class="rt-input" style="width:140px" aria-label="时期（如「小时候」「大学」）" />
       <button aria-label="添加溯源条目" @click="addRoot" class="rt-btn" :disabled="!form.text">+</button>
     </div>
-    <textarea v-model="form.detail" placeholder="展开详情（可选）——一个片段、一段回忆、一句话…" class="rt-textarea" rows="2" />
+    <textarea v-model="form.detail" placeholder="展开详情（可选）——一个片段、一段回忆、一句话…" class="rt-textarea" rows="2" aria-label="展开详情——一个片段、一段回忆、一句话" />
 
     <!-- 溯源树生长提示 -->
     <EmptyState v-if="!roots.length" icon="🌳" title="溯源树还在等待生长" hint="在时间长廊里偶遇一段旧记忆时，来这里种下一个根系节点" :glow="false" cta-label="" />

@@ -86,11 +86,11 @@
     <section data-enter class="vs-section">
       <h3 class="vs-section-title">🪪 访客会话</h3>
       <div class="vs-add">
-        <input v-model="sessionForm.name" class="vs-input" placeholder="访客名称" />
-        <select v-model="sessionForm.role" class="vs-select">
+        <input v-model="sessionForm.name" class="vs-input" placeholder="访客名称" aria-label="访客名称" />
+        <select v-model="sessionForm.role" class="vs-select" aria-label="访客角色" >
           <option v-for="(label, role) in VISITOR_ROLE_LABELS" :key="role" :value="role">{{ roleIcon(role) }} {{ label }}</option>
         </select>
-        <input v-model.number="sessionForm.duration" class="vs-input vs-num" type="number" min="1" max="720" placeholder="时长(时)" />
+        <input v-model.number="sessionForm.duration" class="vs-input vs-num" type="number" min="1" max="720" placeholder="时长(时)" aria-label="时长(时)" />
         <button class="hf-btn" :disabled="!sessionForm.name.trim()" @click="createSession">创建会话</button>
       </div>
       <VisitorRoomPicker v-model="sessionForm.allowedRooms" />
@@ -121,7 +121,7 @@
     <section data-enter class="vs-section">
       <h3 class="vs-section-title">📨 邀请码</h3>
       <div class="vs-add">
-        <select v-model="inviteForm.role" class="vs-select">
+        <select v-model="inviteForm.role" class="vs-select" aria-label="邀请码角色" >
           <option v-for="(label, role) in VISITOR_ROLE_LABELS" :key="role" :value="role">{{ roleIcon(role) }} {{ label }}</option>
         </select>
         <label class="vs-check"><input v-model="inviteForm.oneTime" type="checkbox" /> 一次性</label>
@@ -152,11 +152,11 @@
     <section data-enter class="vs-section">
       <h3 class="vs-section-title">🛡 访问控制</h3>
       <div class="vs-add">
-        <input v-model="ruleForm.name" class="vs-input" placeholder="规则名称" />
-        <select v-model="ruleForm.targetRoom" class="vs-select">
+        <input v-model="ruleForm.name" class="vs-input" placeholder="规则名称" aria-label="规则名称" />
+        <select v-model="ruleForm.targetRoom" class="vs-select" aria-label="访问规则目标房间" >
           <option v-for="r in rooms" :key="r.id" :value="r.id">{{ r.name }}</option>
         </select>
-        <select v-model="ruleForm.minRole" class="vs-select">
+        <select v-model="ruleForm.minRole" class="vs-select" aria-label="访问规则最低角色" >
           <option v-for="(label, role) in VISITOR_ROLE_LABELS" :key="role" :value="role">{{ label }}</option>
         </select>
         <button class="hf-btn" :disabled="!ruleForm.name.trim()" @click="addRule">添加规则</button>

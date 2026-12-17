@@ -42,8 +42,8 @@
 
     <!-- 搜索 + 分类筛选 + 排序 + 视图切换 -->
     <div v-if="!activeEmbedded" data-enter class="toolbar">
-      <input class="search-input" v-model="searchQuery" placeholder="搜索词条或释义…" />
-      <select class="cat-select" v-model="filterCategory">
+      <input class="search-input" v-model="searchQuery" placeholder="搜索词条或释义…" aria-label="搜索词条或释义" />
+      <select class="cat-select" v-model="filterCategory" aria-label="按词条分类筛选" >
         <option value="">全部分类</option>
         <option v-for="cat in store.categories" :key="cat" :value="cat">{{ cat }}</option>
       </select>
@@ -58,7 +58,7 @@
       <button class="hf-btn" @click="showEditor=true">+ 新词条</button>
       <button class="hf-btn dc-ghost-btn" @click="exportDict">导出</button>
       <button class="hf-btn dc-ghost-btn" @click="triggerImport">导入</button>
-      <input ref="importInput" type="file" accept=".json,.txt" style="display:none" @change="importDict" />
+      <input ref="importInput" type="file" accept=".json,.txt" style="display:none" @change="importDict" aria-label="导入词典文件" />
     </div>
 
     <!-- 词典视图 -->
@@ -167,16 +167,16 @@
     <div data-enter v-if="showEditor" class="modal-overlay" @click.self="closeEditor">
       <div class="modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑词条' : '新词条'">
         <h3>{{ editingId ? '编辑词条' : '新词条' }}</h3>
-        <input class="modal-input" v-model="editWord" placeholder="词条名称" />
-        <textarea class="modal-textarea" v-model="editDef" placeholder="释义…" rows="4"></textarea>
+        <input class="modal-input" v-model="editWord" placeholder="词条名称" aria-label="词条名称" />
+        <textarea class="modal-textarea" v-model="editDef" placeholder="释义…" rows="4" aria-label="释义" ></textarea>
         <div class="modal-row">
-          <input class="modal-input" v-model="editCategory" placeholder="分类（可选）" list="cat-suggestions" />
+          <input class="modal-input" v-model="editCategory" placeholder="分类（可选）" list="cat-suggestions" aria-label="分类" />
           <datalist id="cat-suggestions">
             <option v-for="cat in store.categories" :key="cat">{{ cat }}</option>
           </datalist>
         </div>
         <div class="modal-row tag-row">
-          <input class="modal-input" v-model="editTagInput" placeholder="添加标签（回车确认）" @keydown.enter.prevent="addEditTag" />
+          <input class="modal-input" v-model="editTagInput" placeholder="添加标签（回车确认）" @keydown.enter.prevent="addEditTag" aria-label="添加标签（回车确认）" />
         </div>
         <div class="tag-list" v-if="editTags.length">
           <span v-for="(t, i) in editTags" :key="i" class="tag-pill">{{ t }} <button aria-label="移除标签" @click="editTags.splice(i,1)" class="tag-remove"><UiIcon name="close" /></button></span>

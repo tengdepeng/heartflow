@@ -120,7 +120,7 @@
             class="sm-form-input"
             placeholder="输入风格包名称"
             type="text"
-          />
+          aria-label="输入风格包名称" />
         </div>
         <div class="sm-form-row">
           <label class="sm-form-label">基础色</label>
@@ -156,7 +156,7 @@
           type="file"
           accept=".hf-style.json,.json"
           @change="handleImport"
-        />
+        aria-label="导入风格包文件" />
         <button class="sm-import-btn" @click="fileInputRef?.click()">
           选择文件并导入
         </button>
@@ -188,11 +188,11 @@
           </div>
           <div class="sm-form-row">
             <label class="sm-form-label">呼吸速度（breathingSpeed）</label>
-            <input v-model.number="editBreathing" class="sm-form-input" type="number" step="0.1" min="0.1" max="5" />
+            <input v-model.number="editBreathing" class="sm-form-input" type="number" step="0.1" min="0.1" max="5" aria-label="呼吸速度" />
           </div>
           <div class="sm-form-row">
             <label class="sm-form-label">粒子密度（particleDensity）</label>
-            <input v-model.number="editDensity" class="sm-form-input" type="number" step="0.1" min="0" max="5" />
+            <input v-model.number="editDensity" class="sm-form-input" type="number" step="0.1" min="0" max="5" aria-label="粒子密度" />
           </div>
           <p v-if="editError" class="sm-empty-hint sm-empty-hint--error">{{ editError }}</p>
         </div>

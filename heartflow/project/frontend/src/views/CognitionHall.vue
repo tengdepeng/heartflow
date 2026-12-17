@@ -130,7 +130,7 @@
     <section data-enter>
       <h3>🔦 释光仪</h3>
       <p class="cog-hint">放上一件你想回看的事，从四个角度把它陈列出来。</p>
-      <textarea v-model="subject" placeholder="例如：这件事在最近几次记录里反复出现…" class="cog-input" rows="2" />
+      <textarea v-model="subject" placeholder="例如：这件事在最近几次记录里反复出现…" class="cog-input" rows="2" aria-label="想回看的事件" />
       <div class="cog-light-btns">
         <button v-for="l in lights" :key="l.key" @click="activeLight=l.key" :class="['cog-light-btn',{active:activeLight===l.key}]" :style="activeLight===l.key?{borderColor:'#d4a574',background:'#d4a57422'}:{}">{{l.icon}} {{l.label}}</button>
       </div>
@@ -169,7 +169,7 @@
     <!-- 素镜 · 回看 -->
     <section data-enter>
       <h3>🪞 素镜 · 回看</h3>
-      <textarea v-model="behavior" placeholder="例如：我反复刷手机，然后又停下来…" class="cog-input" rows="2" />
+      <textarea v-model="behavior" placeholder="例如：我反复刷手机，然后又停下来…" class="cog-input" rows="2" aria-label="素镜回看内容" />
       <button @click="translateB" class="cog-btn" :disabled="!behavior.trim()" style="margin-top:var(--hf-s-sm)">查看记录</button>
       <div v-if="translation" class="cog-light-result" style="border-color:rgba(var(--accent-rgb), 0.2)"><p>{{ translation }}</p></div>
     </section>
@@ -189,8 +189,8 @@
     <section data-enter>
       <h3>📝 反思笔记</h3>
       <div class="cog-reflection-input">
-        <input v-model="reflectionTitle" placeholder="标题" class="cog-input" style="margin-bottom:var(--hf-s-xs)" />
-        <textarea v-model="reflectionBody" placeholder="写下你的反思…" class="cog-input" rows="3" />
+        <input v-model="reflectionTitle" placeholder="标题" class="cog-input" style="margin-bottom:var(--hf-s-xs)" aria-label="标题" />
+        <textarea v-model="reflectionBody" placeholder="写下你的反思…" class="cog-input" rows="3" aria-label="写下你的反思" />
         <button @click="saveReflection" class="cog-btn" :disabled="!reflectionBody.trim()" style="margin-top:var(--hf-s-sm)">📌 保存反思</button>
       </div>
       <div v-if="reflections.length" class="cog-reflection-list">

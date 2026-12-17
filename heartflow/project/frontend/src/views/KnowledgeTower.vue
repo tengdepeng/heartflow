@@ -358,7 +358,7 @@
         class="kt-search-input"
         placeholder="搜索知识节点…"
         type="text"
-      />
+      aria-label="搜索知识节点" />
       <button aria-label="清空搜索"
         v-if="searchQuery"
         class="kt-search-clear"

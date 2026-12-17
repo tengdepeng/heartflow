@@ -62,7 +62,7 @@
         </button>
       </div>
       <div v-if="editMode" class="asm-toolcards-add">
-        <select v-model="newCategory" class="asm-toolcard-select">
+        <select v-model="newCategory" class="asm-toolcard-select" aria-label="选择要添加的工具卡片" >
           <option v-for="opt in availableCategories" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
         </select>
         <button class="asm-toolcard-add-btn" :disabled="!availableCategories.length" @click="onAddToolCard">
@@ -143,7 +143,7 @@
     <!-- 自我对话 -->
     <section class="asm-talk-area">
       <h3>自我对话</h3>
-      <textarea v-model="talkText" placeholder="写下此刻想对自己说的话…" class="asm-talk-input" rows="2" />
+      <textarea v-model="talkText" placeholder="写下此刻想对自己说的话…" class="asm-talk-input" rows="2" aria-label="写下此刻想对自己说的话" />
       <button @click="saveTalk" class="asm-talk-btn" :disabled="!talkText.trim()">记录</button>
       <div v-if="talks.length" class="asm-talk-list">
         <div v-for="t in talks" :key="t.id" class="asm-talk-item">

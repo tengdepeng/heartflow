@@ -24,7 +24,7 @@
     <!-- ============== Tab 1: 文字分析 ============== -->
     <template v-if="activeTab === 'analyze'">
     <div data-enter class="analyze-box">
-      <textarea v-model="text" placeholder="粘贴一段文字…" rows="4" class="wm-input"/>
+      <textarea v-model="text" placeholder="粘贴一段文字…" rows="4" class="wm-input" aria-label="粘贴一段文字" />
       <button @click="analyze" class="hf-btn" :disabled="!text.trim()">映照</button>
     </div>
 
@@ -156,8 +156,8 @@
     <!-- 添加词汇表单 -->
     <section data-enter class="wm-add-section">
       <div class="wm-add-row">
-        <input v-model="newWord" placeholder="词汇" class="wm-form-input" @keydown.enter="addWord" />
-        <input v-model="newDef" placeholder="释义" class="wm-form-input" @keydown.enter="addWord" />
+        <input v-model="newWord" placeholder="词汇" class="wm-form-input" @keydown.enter="addWord" aria-label="词汇" />
+        <input v-model="newDef" placeholder="释义" class="wm-form-input" @keydown.enter="addWord" aria-label="释义" />
         <button @click="addWord" class="hf-btn" :disabled="!newWord.trim()">添加</button>
       </div>
     </section>
@@ -165,8 +165,8 @@
     <!-- 搜索和筛选 -->
     <section data-enter class="wm-search-section">
       <div class="wm-toolbar">
-        <input v-model="searchQuery" class="wm-search-input" placeholder="搜索词汇或释义…" />
-        <select v-model="filterProficiency" class="wm-filter-select">
+        <input v-model="searchQuery" class="wm-search-input" placeholder="搜索词汇或释义…" aria-label="搜索词汇或释义" />
+        <select v-model="filterProficiency" class="wm-filter-select" aria-label="按熟练度筛选词汇" >
           <option value="">全部熟练度</option>
           <option value="learning">学习中</option>
           <option value="memorized">熟记</option>
@@ -257,7 +257,7 @@
             class="wm-form-input"
             placeholder="输入一个词作为种子…"
             @keydown.enter="buildAssocGraph"
-          />
+          aria-label="输入一个词作为种子" />
           <button class="hf-btn" @click="buildAssocGraph" :disabled="!assocSeed.trim()">构建网络</button>
         </div>
       </section>
@@ -360,7 +360,7 @@
       <section data-enter>
         <h3>写作分析</h3>
         <div class="analyze-box">
-          <textarea v-model="writingText" placeholder="输入写作内容进行分析…" rows="4" class="wm-input" />
+          <textarea v-model="writingText" placeholder="输入写作内容进行分析…" rows="4" class="wm-input" aria-label="输入写作内容进行分析" />
           <button @click="analyzeWriting" class="hf-btn" :disabled="!writingText.trim()">分析</button>
         </div>
       </section>

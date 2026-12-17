@@ -116,7 +116,7 @@
     <!-- 搜索与筛选栏（tab-bar） -->
     <section data-enter class="filter-bar">
       <div class="search-row">
-        <input v-model="searchQuery" class="search-input" placeholder="搜索目标标题…" />
+        <input v-model="searchQuery" class="search-input" placeholder="搜索目标标题…" aria-label="搜索目标标题" />
       </div>
       <div class="tab-bar">
         <button v-for="s in statusFilterOptions" :key="s.key"
@@ -306,7 +306,7 @@
     <section data-enter class="wealth-zone">
       <h3>💰 财富规划</h3>
       <div class="add-row">
-        <input v-model="wealthGoal" type="number" placeholder="储蓄目标" class="lp-input"/>
+        <input v-model="wealthGoal" type="number" placeholder="储蓄目标" class="lp-input" aria-label="储蓄目标" />
         <button class="hf-btn" @click="saveWealthGoal">设定</button>
       </div>
       <div v-if="wealthTarget>0" class="wealth-bar-wrap">
@@ -350,7 +350,7 @@
                 <span class="ms-label">{{ ms.label }}</span>
               </div>
               <div class="milestone-add-row">
-                <input v-model="newMilestoneLabel" class="ms-input" placeholder="添加里程碑…" @keyup.enter="addMilestone(plan.id, newMilestoneLabel); newMilestoneLabel = ''" />
+                <input v-model="newMilestoneLabel" class="ms-input" placeholder="添加里程碑…" @keyup.enter="addMilestone(plan.id, newMilestoneLabel); newMilestoneLabel = ''" aria-label="添加里程碑" />
                 <button aria-label="添加里程碑" class="ms-add-btn" @click="addMilestone(plan.id, newMilestoneLabel); newMilestoneLabel = ''">+</button>
               </div>
               <div class="plan-card-actions">
@@ -520,8 +520,8 @@
       <div v-if="showSpecialPlanModal" class="modal-overlay" @click.self="showSpecialPlanModal = false">
         <div class="modal-card" role="dialog" aria-modal="true" aria-label="新建专项规划">
           <h3>新建专项规划</h3>
-          <input v-model="specialPlanForm.title" class="form-input" placeholder="规划名称…" @keyup.enter="saveSpecialPlan" autofocus />
-          <input v-model="specialPlanForm.description" class="form-input" placeholder="规划描述（可选）…" />
+          <input v-model="specialPlanForm.title" class="form-input" placeholder="规划名称…" @keyup.enter="saveSpecialPlan" autofocus aria-label="规划名称" />
+          <input v-model="specialPlanForm.description" class="form-input" placeholder="规划描述（可选）…" aria-label="规划描述" />
           <div class="goal-pick" v-if="goal.targets.value.length">
             <span class="goal-pick-label">关联目标（可选）：</span>
             <div class="goal-pick-list">
@@ -546,7 +546,7 @@
       <div v-if="showModal" class="modal-overlay" @click.self="showModal=false">
         <div class="modal-card" role="dialog" aria-modal="true" :aria-label="`新建${tierLabel(createTier)}`">
           <h3>新建{{tierLabel(createTier)}}</h3>
-          <input v-model="form.title" class="form-input" placeholder="名称…" @keyup.enter="saveGoal" autofocus/>
+          <input v-model="form.title" class="form-input" placeholder="名称…" @keyup.enter="saveGoal" autofocus aria-label="名称" />
           <div class="domain-pick">
             <button v-for="d in domains" :key="d.key" :class="['domain-btn','hf-press',{active:form.domain===d.key}]"
               :style="form.domain===d.key?{background:DOMAIN_COLORS[d.key]+'22',borderColor:DOMAIN_COLORS[d.key]}:{}"

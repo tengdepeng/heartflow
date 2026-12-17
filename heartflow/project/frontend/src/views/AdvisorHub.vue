@@ -51,7 +51,7 @@
             class="ah-command-input"
             placeholder="例如：帮我查一下最近三个月的工作记录，看看加班最密集的是哪段"
             @keyup.enter="sendCommand"
-          />
+          aria-label="向镜我下达调令" />
           <button class="ah-command-send" :disabled="!commandText.trim()" @click="sendCommand">下达</button>
         </div>
         <!-- 执行策略判定（dispatch·detectStrategy 独有维度，INCR-360：实时预览单幕僚/并行/串行决策） -->
@@ -279,12 +279,12 @@
         <div v-if="showModal" class="ah-dialog-overlay" @click.self="showModal = false">
           <div class="ah-dialog-card" role="dialog" aria-modal="true" :aria-label="editing ? '编辑幕僚' : '创建幕僚'">
             <h3 class="ah-dialog-title">{{ editing ? '编辑幕僚' : '创建幕僚' }}</h3>
-            <input v-model="form.name" placeholder="名字" class="ah-form-input" />
+            <input v-model="form.name" placeholder="名字" class="ah-form-input" aria-label="名字" />
             <div class="ah-form-row">
-              <select v-model="form.role" class="ah-select">
+              <select v-model="form.role" class="ah-select" aria-label="幕僚角色" >
                 <option v-for="o in ROLE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
               </select>
-              <select v-model="form.personality" class="ah-select">
+              <select v-model="form.personality" class="ah-select" aria-label="幕僚性格" >
                 <option v-for="o in PERSONALITY_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
               </select>
             </div>
@@ -292,7 +292,7 @@
               <AdvisorCarrierEditor v-model="form.carrier" />
             </div>
             <div class="ah-form-row">
-              <select v-model="form.color" class="ah-select">
+              <select v-model="form.color" class="ah-select" aria-label="幕僚配色" >
                 <option value="">默认色</option>
                 <option v-for="c in COLORS" :key="c" :value="c" :style="{ color: c }">● 配色</option>
               </select>

@@ -455,7 +455,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
             <select v-model="linkType" data-test="kg-link-type" aria-label="关系类型">
               <option v-for="t in RELATION_TYPES" :key="t" :value="t">{{ RELATION_TYPE_META[t].icon }} {{ RELATION_TYPE_META[t].label }}</option>
             </select>
-            <input v-model="linkLabel" type="text" maxlength="24" placeholder="关系备注（可选）" data-test="kg-link-label" />
+            <input v-model="linkLabel" type="text" maxlength="24" placeholder="关系备注（可选）" data-test="kg-link-label" aria-label="关系备注" />
             <button
               type="button" class="hf-btn kg-btn--tiny" data-test="kg-link-submit"
               :disabled="!linkTargetId" @click="submitLink"

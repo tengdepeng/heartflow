@@ -48,7 +48,7 @@
           class="rh-textarea"
           placeholder="在此粘贴文本内容……"
           rows="12"
-        ></textarea>
+        aria-label="在此粘贴文本内容" ></textarea>
         <div class="rh-actions">
           <button class="hf-btn" :disabled="!pastedText.trim()" @click="loadPastedText">载入</button>
           <label class="hf-btn rh-upload-label">
@@ -349,7 +349,7 @@
           class="dialog-input"
           placeholder="添加批注感悟……"
           rows="4"
-        ></textarea>
+        aria-label="添加批注感悟" ></textarea>
         <div class="rh-dialog-actions">
           <button class="text-btn" @click="closeDialog">取消</button>
           <button class="hf-btn" @click="confirmExcerpt">保存</button>

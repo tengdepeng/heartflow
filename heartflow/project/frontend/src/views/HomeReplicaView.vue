@@ -85,7 +85,7 @@
           v-model="importText"
           rows="4"
           placeholder='{"version":1,"unit":"m","rooms":[{"id":"living-room","name":"客厅","model":"/home-replica/living-room.glb"}]}'
-        ></textarea>
+        aria-label="{&quot;version&quot;:1,&quot;unit&quot;:&quot;m&quot;,&quot;rooms&quot;:[{&quot;id&quot;:&quot;living-room&quot;,&quot;name&quot;:&quot;客厅&quot;,&quot;model&quot;:&quot;/home-replica/living-room.glb&quot;}]}" ></textarea>
         <div class="hr-import__actions">
           <button class="hr-import__btn" type="button" @click="onImport">导入清单</button>
           <button class="hr-import__file" type="button" @click="onPickFile">选择 .json 文件</button>
@@ -95,7 +95,7 @@
             type="file"
             accept=".json,application/json"
             @change="onFile"
-          />
+          aria-label="导入配置清单文件" />
         </div>
         <p v-if="importError" class="hr-import__error">{{ importError }}</p>
       </div>

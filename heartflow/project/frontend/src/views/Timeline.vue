@@ -67,7 +67,7 @@
                <button class="river-filter-btn export-btn" @click="dataPort.downloadMarkdown(30)">↓ MD</button>
                <button class="river-filter-btn export-btn" @click="dataPort.downloadJSON()">↓ JSON</button>
                <button class="river-filter-btn export-btn" @click="openImportFilePicker">↑ 导入 JSON</button>
-               <input ref="importFileInput" class="import-file-input" type="file" accept="application/json,.json" @change="handleImportFileChange">
+               <input ref="importFileInput" class="import-file-input" type="file" accept="application/json,.json" aria-label="选择要导入的时间线文件" @change="handleImportFileChange">
              </div>
              <div v-if="importFeedback" class="import-feedback" :class="`is-${importFeedback.kind}`" :role="importFeedback.kind==='error'?'alert':'status'">
                <template v-if="importFeedback.kind==='success'">

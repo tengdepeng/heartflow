@@ -17,9 +17,9 @@
       <!-- 属性查询：关键词 / 标签 / 分类 / 优先级 / 房间 / 截止时间 -->
       <section data-enter class="kv-querybar">
         <input v-model="keyword" class="kv-input" placeholder="关键词（标题 / 描述 / 标签）"
-          data-test="keyword-input" />
+          data-test="keyword-input" aria-label="关键词（标题 / 描述 / 标签）" />
         <input v-model="tagDraft" class="kv-input" placeholder="标签（回车加入）"
-          data-test="tag-input" @keyup.enter="addTag" />
+          data-test="tag-input" @keyup.enter="addTag" aria-label="标签（回车加入）" />
         <span class="kv-chips">
           <button v-for="t in activeTags" :key="t" type="button" class="kv-chip" :data-test="'tag-chip-' + t" @click="removeTag(t)">
             {{ t }} ×

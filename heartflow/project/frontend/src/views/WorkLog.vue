@@ -133,7 +133,7 @@
           <button class="hf-btn" :disabled="!formValid" @click="addShift">记录</button>
         </div>
         <div class="wl-record-row">
-          <input v-model="form.note" placeholder="备注（可选）" class="wl-note-input" maxlength="60" />
+          <input v-model="form.note" placeholder="备注（可选）" class="wl-note-input" maxlength="60" aria-label="备注" />
         </div>
         <div class="wl-rate-row">
           <span>时薪 ¥</span>

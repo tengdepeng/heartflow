@@ -62,7 +62,7 @@
     <!-- 开了头的书 -->
     <section data-enter><h3>📖 开了头的书</h3>
       <div class="add-row">
-        <input v-model="bookText" placeholder="留下一本书的名字…" @keyup.enter="addBook" class="uf-input" />
+        <input v-model="bookText" placeholder="留下一本书的名字…" @keyup.enter="addBook" class="uf-input" aria-label="留下一本书的名字" />
         <button aria-label="添加书" @click="addBook" class="uf-btn">+</button>
       </div>
       <div v-if="sortedBooks.length" class="item-list">
@@ -119,7 +119,7 @@
               @blur="finishInlineEdit(d)"
               @keyup.enter="finishInlineEdit(d)"
               @keyup.escape="cancelInlineEdit"
-            />
+            aria-label="编辑未完成事项内容" />
             <span class="item-date">{{ fmt(d.at) }}</span>
           </div>
           <button class="status-toggle" :class="{ done: d.completed }" @click="toggleDraftComplete(d)" :title="d.completed ? '标记为未完成' : '标记为已完成'">
@@ -129,7 +129,7 @@
         </div>
       </div>
       <div class="add-row">
-        <input v-model="draftText" placeholder="留下一点片段…" @keyup.enter="addDraft" class="uf-input" />
+        <input v-model="draftText" placeholder="留下一点片段…" @keyup.enter="addDraft" class="uf-input" aria-label="留下一点片段" />
         <button aria-label="添加草稿" @click="addDraft" class="uf-btn">+</button>
       </div>
     </section>
@@ -158,12 +158,12 @@
     <!-- 手动放入未完成花园（蓝图附录E：任意房间入口） -->
     <div class="place-row">
       <span class="place-label">放入未完成花园</span>
-      <select v-model="placeType" class="uf-place-select">
+      <select v-model="placeType" class="uf-place-select" aria-label="放入未完成花园的类型" >
         <option value="seed">种子</option>
         <option value="book">书</option>
         <option value="draft">笔记</option>
       </select>
-      <input v-model="placeText" class="uf-place-input" placeholder="写下一件未完成的事…" @keyup.enter="placeItem" />
+      <input v-model="placeText" class="uf-place-input" placeholder="写下一件未完成的事…" @keyup.enter="placeItem" aria-label="写下一件未完成的事" />
       <button class="uf-place-btn" @click="placeItem">放入</button>
     </div>
     </RoomLayout>

@@ -22,7 +22,7 @@
       <section data-enter class="ev-querybar">
         <span class="ev-label">查询</span>
         <input v-model="tagDraft" class="ev-input" placeholder="标签值（回车加入，如：阅读）"
-          data-test="tag-input" @keyup.enter="addTag" />
+          data-test="tag-input" @keyup.enter="addTag" aria-label="查询标签值" />
         <span class="ev-chips">
           <button v-for="t in activeTags" :key="t" type="button" class="ev-chip" :data-test="'tag-chip-' + t" @click="removeTag(t)">
             {{ t }} ×

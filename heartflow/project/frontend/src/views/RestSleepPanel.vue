@@ -82,11 +82,11 @@
         <div class="rest-form-row">
           <div class="rest-form-field rest-form-field--half">
             <label class="rff-label">入睡时间</label>
-            <input v-model="newSleep.bedtime" type="time" class="rff-input" />
+            <input v-model="newSleep.bedtime" type="time" class="rff-input" aria-label="入睡时间" />
           </div>
           <div class="rest-form-field rest-form-field--half">
             <label class="rff-label">起床时间</label>
-            <input v-model="newSleep.wakeTime" type="time" class="rff-input" />
+            <input v-model="newSleep.wakeTime" type="time" class="rff-input" aria-label="起床时间" />
           </div>
         </div>
         <div class="rest-form-row">
@@ -104,13 +104,13 @@
           </div>
           <div class="rest-form-field rest-form-field--half">
             <label class="rff-label">入睡耗时（分钟）</label>
-            <input v-model.number="newSleep.sleepLatency" type="number" min="0" max="120" class="rff-input" />
+            <input v-model.number="newSleep.sleepLatency" type="number" min="0" max="120" class="rff-input" aria-label="入睡耗时（分钟）" />
           </div>
         </div>
         <div class="rest-form-row">
           <div class="rest-form-field rest-form-field--half">
             <label class="rff-label">醒来感受</label>
-            <select v-model="newSleep.wakeFeeling" class="rff-select">
+            <select v-model="newSleep.wakeFeeling" class="rff-select" aria-label="醒来感受" >
               <option value="refreshed">精神饱满</option>
               <option value="ok">一般</option>
               <option value="groggy">昏沉</option>
@@ -119,7 +119,7 @@
           </div>
           <div class="rest-form-field rest-form-field--half">
             <label class="rff-label">备注（可选）</label>
-            <input v-model="newSleep.note" type="text" class="rff-input" placeholder="如：睡前喝了咖啡..." maxlength="60" />
+            <input v-model="newSleep.note" type="text" class="rff-input" placeholder="如：睡前喝了咖啡..." maxlength="60" aria-label="睡眠备注（可选）" />
           </div>
         </div>
         <div class="rest-form-actions">
@@ -188,7 +188,7 @@
         <div class="scalc-row">
           <div class="scalc-field">
             <label class="rff-label">计划入睡时间</label>
-            <input v-model="calcBedtime" type="time" class="rff-input" @change="updateWakeTimes" />
+            <input v-model="calcBedtime" type="time" class="rff-input" @change="updateWakeTimes" aria-label="计划入睡时间" />
           </div>
           <div class="scalc-results" v-if="wakeTimes.length > 0">
             <span class="scalc-label">建议起床时间：</span>
@@ -202,7 +202,7 @@
         <div class="scalc-row">
           <div class="scalc-field">
             <label class="rff-label">目标起床时间</label>
-            <input v-model="calcWakeTime" type="time" class="rff-input" @change="updateBedtimes" />
+            <input v-model="calcWakeTime" type="time" class="rff-input" @change="updateBedtimes" aria-label="目标起床时间" />
           </div>
           <div class="scalc-results" v-if="bedtimes.length > 0">
             <span class="scalc-label">建议入睡时间：</span>

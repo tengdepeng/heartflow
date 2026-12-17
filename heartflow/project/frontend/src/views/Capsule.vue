@@ -23,7 +23,7 @@
           v-model="form.title"
           class="cap-input"
           placeholder="胶囊标题，如「给明年今日的我」"
-        />
+        aria-label="胶囊标题，如「给明年今日的我」" />
         <label class="cap-field">
           <span class="cap-label">开启日</span>
           <input v-model="form.openDate" type="date" class="cap-input" />
@@ -33,7 +33,7 @@
           class="cap-textarea"
           rows="2"
           placeholder="封存寄语（可选）"
-        />
+        aria-label="封存寄语" />
         <div class="cap-field">
           <span class="cap-label">封存笔记（可选）</span>
           <div class="cap-note-picker">
@@ -54,7 +54,7 @@
         </div>
         <div class="cap-field">
           <span class="cap-label">连链封藏（可选 · 由起点笔记聚合出链/反链）</span>
-          <select v-model="chainRootId" class="cap-input" data-test="cap-chain-root">
+          <select v-model="chainRootId" class="cap-input" data-test="cap-chain-root" aria-label="连链封藏方式" >
             <option value="">选择起点笔记…</option>
             <option v-for="n in recentNotes" :key="n.id" :value="n.id">
               {{ n.title || '未命名笔记' }}

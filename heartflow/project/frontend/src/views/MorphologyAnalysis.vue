@@ -197,7 +197,7 @@
               placeholder="变形体（如 esti）"
               aria-label="自定义变形体"
             />
-            <select v-model="draft.language" class="mc-select" @change="resetDraftEnums()">
+            <select v-model="draft.language" class="mc-select" @change="resetDraftEnums()" aria-label="形态分析语言" >
               <option value="greek">古希腊语</option>
               <option value="sanskrit">梵语</option>
             </select>

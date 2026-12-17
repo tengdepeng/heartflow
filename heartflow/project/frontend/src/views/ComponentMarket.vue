@@ -234,7 +234,7 @@
                   :value="configComp.size"
                   @change="onSizeChange"
                   class="cm-config-select"
-                >
+                aria-label="组件尺寸" >
                   <option value="small">小</option>
                   <option value="medium">中</option>
                   <option value="large">大</option>

@@ -112,10 +112,10 @@
       <!-- 添加分叉表单 -->
       <div class="pw-fork-form">
         <div class="pw-fork-form-grid">
-          <input v-model="forkForm.description" placeholder="这个决定的背景…" class="pw-input pw-fork-desc" />
-          <input v-model="forkForm.chosen" placeholder="你选了…" class="pw-input" />
-          <input v-model="forkForm.alternative" placeholder="没选…" class="pw-input" />
-          <input v-model="forkForm.date" type="date" class="pw-input pw-input-date" />
+          <input v-model="forkForm.description" placeholder="这个决定的背景…" class="pw-input pw-fork-desc" aria-label="这个决定的背景" />
+          <input v-model="forkForm.chosen" placeholder="你选了…" class="pw-input" aria-label="你选了" />
+          <input v-model="forkForm.alternative" placeholder="没选…" class="pw-input" aria-label="没选" />
+          <input v-model="forkForm.date" type="date" class="pw-input pw-input-date" aria-label="分叉决定日期" />
         </div>
         <button @click="addFork" class="hf-btn pw-fork-add-btn" :disabled="!forkForm.chosen.trim()||!forkForm.alternative.trim()">种下分叉</button>
       </div>
@@ -179,8 +179,8 @@
       <EmptyState v-else icon="" title="还没有时间胶囊。给未来的自己写一段话，让它穿越时光吧。" :glow="false" cta-label="" />
 
       <div class="pw-add-row">
-        <input v-model="capForm.message" placeholder="给未来的自己写一段话…" class="pw-input" @keydown.enter.prevent="addCapsule()" />
-          <input v-model="capForm.openDate" type="date" class="pw-input pw-input-date" />
+        <input v-model="capForm.message" placeholder="给未来的自己写一段话…" class="pw-input" @keydown.enter.prevent="addCapsule()" aria-label="给未来的自己写一段话" />
+          <input v-model="capForm.openDate" type="date" class="pw-input pw-input-date" aria-label="时光胶囊开启日期" />
           <button @click="addCapsule()" class="hf-btn" :disabled="!capForm.message||!capForm.openDate">封存</button>
       </div>
     </section>

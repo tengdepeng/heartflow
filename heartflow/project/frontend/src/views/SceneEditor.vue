@@ -51,22 +51,22 @@
         <div class="se-edit-form">
           <div class="se-field">
             <label class="se-label">场景名称</label>
-            <input v-model="editForm.name" class="se-input" />
+            <input v-model="editForm.name" class="se-input" aria-label="场景名称" />
           </div>
           <div class="se-field">
             <label class="se-label">描述</label>
-            <textarea v-model="editForm.description" class="se-textarea" rows="2"></textarea>
+            <textarea v-model="editForm.description" class="se-textarea" rows="2" aria-label="场景描述" ></textarea>
           </div>
           <div class="se-field">
             <label class="se-label">氛围光色</label>
             <div class="se-color-row">
-              <input v-model="editForm.atmosphereColor" type="color" class="se-color-picker" />
+              <input v-model="editForm.atmosphereColor" type="color" class="se-color-picker" aria-label="氛围光色" />
               <span class="se-color-value">{{ editForm.atmosphereColor }}</span>
             </div>
           </div>
           <div class="se-field">
             <label class="se-label">过渡动画</label>
-            <select v-model="editForm.transition" class="se-select">
+            <select v-model="editForm.transition" class="se-select" aria-label="过渡动画" >
               <option value="fade">淡入淡出</option>
               <option value="slide">滑动</option>
               <option value="dissolve">溶解</option>

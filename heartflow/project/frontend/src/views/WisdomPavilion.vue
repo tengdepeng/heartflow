@@ -41,7 +41,7 @@
 
     <!-- 提问 -->
     <div data-enter class="wp-ask-box">
-      <textarea v-model="question" placeholder="输入一个想回看的问题或一段想再看一眼的话…" rows="2" class="wp-input"/>
+      <textarea v-model="question" placeholder="输入一个想回看的问题或一段想再看一眼的话…" rows="2" class="wp-input" aria-label="输入一个想回看的问题或一段想再看一眼的话" />
       <button @click="ask" class="wp-btn" :disabled="!question.trim()||thinking">查看</button>
     </div>
 
@@ -98,9 +98,9 @@
     <section data-enter class="wp-add-section">
       <h3>📝 添加记录</h3>
       <div class="wp-record-form">
-        <input v-model="newRecordQuestion" placeholder="输入问题…" class="wp-input record-input" />
-        <textarea v-model="newRecordAnswer" placeholder="输入回答…" rows="3" class="wp-input record-textarea"></textarea>
-        <input v-model="newRecordTags" placeholder="标签，逗号分隔（可选）" class="wp-input record-input" />
+        <input v-model="newRecordQuestion" placeholder="输入问题…" class="wp-input record-input" aria-label="输入问题" />
+        <textarea v-model="newRecordAnswer" placeholder="输入回答…" rows="3" class="wp-input record-textarea" aria-label="输入回答" ></textarea>
+        <input v-model="newRecordTags" placeholder="标签，逗号分隔（可选）" class="wp-input record-input" aria-label="标签，逗号分隔" />
         <button @click="saveRecord" class="wp-btn" :disabled="!newRecordQuestion.trim() || !newRecordAnswer.trim()">保存记录</button>
       </div>
     </section>
@@ -109,7 +109,7 @@
     <section data-enter class="wp-search-section">
       <h3>🔍 搜索记录</h3>
       <div class="search-box">
-        <input v-model="searchQuery" placeholder="按问题、回答或标签搜索…" class="wp-input search-input" @input="onSearchInput" />
+        <input v-model="searchQuery" placeholder="按问题、回答或标签搜索…" class="wp-input search-input" @input="onSearchInput" aria-label="按问题、回答或标签搜索" />
       </div>
     </section>
 
