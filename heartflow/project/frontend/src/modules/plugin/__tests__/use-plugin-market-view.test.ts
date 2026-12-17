@@ -5,6 +5,7 @@ import { ref } from 'vue'
 import { usePmDocs } from '../use-pm-docs'
 import { usePmSandbox } from '../use-pm-sandbox'
 import { usePmMarket } from '../use-pm-market'
+import { useToast } from '../../toast'
 
 function pluginBridgeFixture() {
   const b: any = {
@@ -92,12 +93,11 @@ describe('usePmMarket', () => {
     const m = usePmMarket(b as any, { refreshSandbox: vi.fn(), refreshDocs: vi.fn() } as any)
     const entry = m.availablePlugins.value[1] // b 依赖 a（已装）
     b.marketplace.resolveDependencies = vi.fn(() => ({ resolved: false, installOrder: [], conflicts: ['x'], cycles: [] }))
-    ;(globalThis as any).alert = vi.fn()
-    const alertSpy = vi.spyOn(globalThis, 'alert')
+    const { toasts } = useToast()
+    toasts.value.length = 0
     m.install(entry)
     expect(b.installPlugin).not.toHaveBeenCalled()
-    expect(alertSpy).toHaveBeenCalled()
-    alertSpy.mockRestore()
+    expect(toasts.value.some(t => t.text.includes('无法安装'))).toBe(true)
   })
 
   it('启停/卸载同步沙箱，tier 标签', async () => {

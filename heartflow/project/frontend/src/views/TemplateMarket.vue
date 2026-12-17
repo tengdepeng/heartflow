@@ -297,6 +297,7 @@
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, onMounted } from 'vue'
+import { showToast } from '../modules/toast'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { askConfirm } from '../composables/useConfirm'
@@ -479,9 +480,9 @@ async function applyTemplate(tmpl: RoomTemplate) {
       advisorMarket.applyAdvisor(advisorData)
     }
     tplStore.applyTemplate(tmpl.id)
-    alert(`模板「${tmpl.name}」已应用`)
+    showToast(`模板「${tmpl.name}」已应用`)
   } catch {
-    alert('应用模板失败，请稍后重试')
+    showToast('应用模板失败，请稍后重试', 'error')
   }
 }
 

@@ -173,6 +173,7 @@
 <script setup lang="ts">
 import { ref, computed, nextTick, onMounted } from 'vue'
 import { askConfirm } from '../composables/useConfirm'
+import { showToast } from '../modules/toast'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useGoal } from '../modules/goal'
@@ -439,7 +440,7 @@ async function confirmCleanup() {
     i => i.type === 'seed' && !i.completed && daysSince(i.dormantSince || i.at) > 30
   )
   if (targets.length === 0) {
-    alert('没有需要清理的搁置种子')
+    showToast('没有需要清理的搁置种子', 'info')
     return
   }
   const names = targets.map(t => `「${t.text}」`).join('、')

@@ -139,6 +139,7 @@
 
 <script setup lang="ts">
 import { ref, computed, reactive } from 'vue'
+import { showToast } from '../modules/toast'
 import { getLocalDateKey } from '../utils/time'
 import { useDreamNookStore, DREAM_REALM_ID } from '../stores/dreamNook'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -265,8 +266,8 @@ function importDreams(e: Event) {
   reader.onload = () => {
     try {
       const result = store.importDreams(reader.result as string)
-      alert(`导入完成，新增 ${result.added} 条梦境`)
-    } catch { alert('导入失败：文件格式不正确') }
+      showToast(`导入完成，新增 ${result.added} 条梦境`)
+    } catch { showToast('导入失败：文件格式不正确', 'error') }
   }
   reader.readAsText(file)
   input.value = ''

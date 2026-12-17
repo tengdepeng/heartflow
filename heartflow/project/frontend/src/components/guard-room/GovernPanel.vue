@@ -326,6 +326,7 @@
 
 <script setup lang="ts">
 import { getLocalDateKey } from '../../utils/time'
+import { showToast } from '../../modules/toast'
 import { ref, computed } from 'vue'
 import { askConfirm } from '../../composables/useConfirm'
 import { useConfig } from '../../resonance/bridges/config'
@@ -508,9 +509,9 @@ async function confirmForgetModule() {
   } else {
     const result = await forgetCtrl.forget(key, name, prefix, method)
     if (result.success) {
-      alert(`已遗忘「${name}」\n方法: ${FORGET_METHODS.find(m => m.id === method)?.label}\n释放: ${forgetCtrl.formatBytes(result.freedBytes)}\n影响: ${result.affectedCount} 项数据`)
+      showToast(`已遗忘「${name}」· ${FORGET_METHODS.find(m => m.id === method)?.label} · 释放 ${forgetCtrl.formatBytes(result.freedBytes)} · 影响 ${result.affectedCount} 项数据`)
     } else {
-      alert(`遗忘失败: ${result.error}`)
+      showToast(`遗忘失败: ${result.error}`, 'error')
     }
   }
   forgetTarget.value = null
@@ -520,9 +521,9 @@ async function recoverSealedData(sealId: string) {
   if (await askConfirm('确定要恢复此封存数据吗？')) {
     const success = forgetCtrl.recoverSealed(sealId)
     if (success) {
-      alert('数据已恢复！')
+      showToast('数据已恢复！')
     } else {
-      alert('恢复失败，数据可能已过期。')
+      showToast('恢复失败，数据可能已过期。', 'error')
     }
   }
 }
@@ -531,9 +532,9 @@ async function recoverHibernatedData(hibernateId: string) {
   if (await askConfirm('确定要恢复此休眠数据吗？')) {
     const success = forgetCtrl.recoverHibernated(hibernateId)
     if (success) {
-      alert('数据已恢复！')
+      showToast('数据已恢复！')
     } else {
-      alert('恢复失败，数据可能已过期。')
+      showToast('恢复失败，数据可能已过期。', 'error')
     }
   }
 }
@@ -580,7 +581,7 @@ async function clearAllData() {
     guard.visitLogs.value = []
     guard.contacts.value = []
     guard.sessionActivity.value = []
-    alert('所有本地数据已清除。')
+    showToast('所有本地数据已清除。')
   }
 }
 </script>

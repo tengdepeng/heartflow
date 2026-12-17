@@ -1,4 +1,5 @@
 import { ref, type Ref } from 'vue'
+import { showToast } from '../toast'
 import { getLocalDateKey } from '../../utils/time'
 import { isExternalLinkBlocked } from '../../engine/compliance-gate'
 import type { Bookmark } from './bookmarks'
@@ -104,14 +105,14 @@ export function useBookmarkActions(deps: TBookmarkActionDeps) {
     const file = input.files?.[0]
     if (!file) return
     if (file.size > 10 * 1024 * 1024) {
-      alert('文件过大，请检查是否选择了正确的文件'); input.value = ''; return
+      showToast('文件过大，请检查是否选择了正确的文件', 'error'); input.value = ''; return
     }
     const reader = new FileReader()
     reader.onload = () => {
       try {
         const imported = JSON.parse(reader.result as string)
         if (!Array.isArray(imported)) {
-          alert('文件格式不兼容，请使用心流工坊导出的书签文件'); return
+          showToast('文件格式不兼容，请使用心流工坊导出的书签文件', 'error'); return
         }
         const existing = new Set(bookmarks.value.map(b => b.url))
         let added = 0; let skipped = 0
@@ -131,8 +132,8 @@ export function useBookmarkActions(deps: TBookmarkActionDeps) {
           } else { skipped++ }
         }
         save()
-        alert(`导入完成，新增 ${added} 条${skipped ? `，${skipped} 条已存在被跳过` : ''}`)
-      } catch { alert('导入失败：文件格式不正确') }
+        showToast(`导入完成，新增 ${added} 条${skipped ? `，${skipped} 条已存在被跳过` : ''}`)
+      } catch { showToast('导入失败：文件格式不正确', 'error') }
     }
     reader.readAsText(file)
     input.value = ''

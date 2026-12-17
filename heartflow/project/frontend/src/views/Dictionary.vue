@@ -193,6 +193,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
+import { showToast } from '../modules/toast'
 import { usePersistedView } from '../modules/customization/room-layout-prefs'
 import { useRouter, useRoute } from 'vue-router'
 import { getKV, setKV } from '../engine/storage/kv'
@@ -435,8 +436,8 @@ function importDict(e: Event) {
       } else {
         result = store.importDict(text)
       }
-      alert(`导入完成，新增 ${result.added} 条词条`)
-    } catch { alert('导入失败：文件格式不正确') }
+      showToast(`导入完成，新增 ${result.added} 条词条`)
+    } catch { showToast('导入失败：文件格式不正确', 'error') }
   }
   reader.readAsText(file)
   input.value = ''

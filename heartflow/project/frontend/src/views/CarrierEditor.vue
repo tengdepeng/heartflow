@@ -291,6 +291,7 @@
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
+import { showToast } from '../modules/toast'
 import { storage } from '../engine/storage'
 import type { JadeBeadCarrier } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -441,7 +442,7 @@ function saveCarrier() {
   } else {
     // 限制最多6个
     if (all.length >= 6) {
-      alert('最多保存 6 个载体')
+      showToast('最多保存 6 个载体', 'info')
       return
     }
     // 创建新载体

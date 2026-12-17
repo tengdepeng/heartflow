@@ -2,6 +2,7 @@
 // 依赖 sandbox 簇的 refreshSandbox 与 docs 簇的 refreshDocs 以参数注入，保留原调用序。
 import { computed, ref } from 'vue'
 import { askConfirm } from '../../composables/useConfirm'
+import { showToast } from '../toast'
 import type { PluginManifest, PluginTier } from './types'
 import type { MarketplaceEntry, PluginCategoryId } from './plugin-registry'
 import type { MarketplaceUpdate } from '../../resonance/bridges/plugin'
@@ -69,7 +70,7 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
       }
       if (resolution.conflicts.length) reasons.push('存在依赖版本冲突')
       if (resolution.cycles.length) reasons.push('存在循环依赖')
-      alert(`无法安装「${entry.manifest.meta.name}」：\n` + (reasons.join('\n') || '依赖解析失败'))
+      showToast(`无法安装「${entry.manifest.meta.name}」：` + (reasons.join('；') || '依赖解析失败'), 'error')
       return
     }
 
@@ -86,7 +87,7 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
       const e = marketplace.getAll().find((item: MarketplaceEntry) => item.manifest.meta.id === pid)
       if (!e) continue
       if (!pluginBridge.installPlugin(e.manifest)) {
-        alert(`安装失败：${depName(pid)}`)
+        showToast(`安装失败：${depName(pid)}`, 'error')
         return
       }
       pluginBridge.sandboxRuntime.install(e.manifest)
@@ -126,7 +127,7 @@ export function usePmMarket(pluginBridge: any, deps: { refreshSandbox: () => voi
       }
     }
     refreshSandbox()
-    if (ok > 0) alert(`已更新 ${ok} 个插件`)
+    if (ok > 0) showToast(`已更新 ${ok} 个插件`)
   }
 
   async function uninstall(id: string) {

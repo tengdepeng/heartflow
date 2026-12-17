@@ -194,6 +194,7 @@
 <script setup lang="ts">
 defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
+import { showToast } from '../modules/toast'
 import { getLocalDateKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
@@ -351,7 +352,7 @@ function triggerImport() {
         configs.value.push(result)
         save()
       } else {
-        alert('导入失败：无效的配置文件格式')
+        showToast('导入失败：无效的配置文件格式', 'error')
       }
     }
     reader.readAsText(file)

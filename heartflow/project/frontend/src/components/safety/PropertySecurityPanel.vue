@@ -73,6 +73,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { showToast } from '../../modules/toast'
 import { useViewEntrance } from '../../composables/useViewEntrance'
 import { getSafetyConfig, updatePropertySecurity } from '../../modules/safety'
 import { storage } from '../../engine/storage'
@@ -114,26 +115,26 @@ function handleVerify() {
 
 function triggerSOS() {
   if (!propertySecurity.value.sosEnabled) {
-    alert('SOS 功能未启用，请在设置中开启。')
+    showToast('SOS 功能未启用，请在设置中开启。', 'info')
     return
   }
-  alert('SOS 已触发！将向紧急联系人发送位置和求救消息。\n（此功能需设备权限）')
+  showToast('SOS 已触发！将向紧急联系人发送位置和求救消息。（此功能需设备权限）', 'info')
 }
 
 function triggerFakeCall() {
   if (!propertySecurity.value.fakeCallEnabled) {
-    alert('假来电功能未启用，请在设置中开启。')
+    showToast('假来电功能未启用，请在设置中开启。', 'info')
     return
   }
-  alert('模拟来电将在 5 秒后触发…')
+  showToast('模拟来电将在 5 秒后触发…', 'info')
 }
 
 function triggerCheckin() {
   if (!propertySecurity.value.safetyCheckinEnabled) {
-    alert('报平安功能未启用，请在设置中开启。')
+    showToast('报平安功能未启用，请在设置中开启。', 'info')
     return
   }
-  alert('报平安消息已发送给紧急联系人。')
+  showToast('报平安消息已发送给紧急联系人。')
   // 更新心理安全签到时间
   try {
     const full = storage.getKV<Record<string, any>>('hf:safety_config', {})

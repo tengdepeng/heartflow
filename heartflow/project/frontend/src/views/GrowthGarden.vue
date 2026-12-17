@@ -212,6 +212,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import { askConfirm } from '../composables/useConfirm'
+import { showToast } from '../modules/toast'
 import { getLocalDateKey } from '../utils/time'
 import { useGoal, DOMAIN_LABELS, STATUS_LABELS } from '../modules/goal'
 import { useGardenFlourish } from '../modules/garden'
@@ -408,8 +409,8 @@ function importAll(e: Event) {
       if (result.seeds) parts.push(`${result.seeds} 颗种子`)
       if (result.habits) parts.push(`${result.habits} 个习惯`)
       if (result.compass) parts.push(`${result.compass} 个方向`)
-      alert(`导入完成：${parts.join('、')}`)
-    } catch { alert('导入失败：文件格式不正确') }
+      showToast(`导入完成：${parts.join('、')}`)
+    } catch { showToast('导入失败：文件格式不正确', 'error') }
   }
   reader.readAsText(file)
   input.value = ''

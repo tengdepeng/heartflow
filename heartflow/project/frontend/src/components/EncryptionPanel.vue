@@ -46,6 +46,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useDataEncryption } from '../modules/reward/data-encryption'
+import { showToast } from '../modules/toast'
 import { askConfirm } from '../composables/useConfirm'
 import type { RewardRecord } from '../modules/reward/reward-list'
 
@@ -63,7 +64,7 @@ const restored = ref<number | null>(null)
 function doSave(): void {
   if (!pwd.value) return
   if (!props.records.length) {
-    alert('当前账本还没有记录，无需加密备份')
+    showToast('当前账本还没有记录，无需加密备份', 'info')
     return
   }
   enc.saveBackup(props.records, pwd.value, label.value.trim() || undefined)

@@ -347,6 +347,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { showToast } from '../../modules/toast'
 import { useGuard } from '../../modules/guard'
 import { useConfig } from '../../resonance/bridges/config'
 import { usePerceptionStore } from '../../stores/perception'
@@ -477,9 +478,9 @@ function clearSessionActivity() {
 const verifyText = ref('')
 const verified = ref('')
 
-function triggerSOS() { alert('SOS 已触发！将向紧急联系人发送位置。\n（此功能需设备权限）') }
-function triggerFakeCall() { alert('假来电将在 5 秒后触发…') }
-function triggerCheckin() { alert('报平安消息已发送给紧急联系人。') }
+function triggerSOS() { showToast('SOS 已触发！将向紧急联系人发送位置。（此功能需设备权限）', 'info') }
+function triggerFakeCall() { showToast('假来电将在 5 秒后触发…', 'info') }
+function triggerCheckin() { showToast('报平安消息已发送给紧急联系人。') }
 </script>
 
 <!-- guard-shared.css 由视图全局 import 一次，此处不再 scoped 重复编译。 -->

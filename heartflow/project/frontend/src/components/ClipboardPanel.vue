@@ -109,6 +109,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { showToast } from '../modules/toast'
 import { useClipboard } from '../modules/output/clipboard'
 import type { ClipItem, Snippet } from '../modules/output/clipboard'
 
@@ -184,9 +185,9 @@ function cleanNow() {
   const policy = clip.getPolicy()
   lastCleaned.value = policy.lastCleanedAt ? fmtTime(policy.lastCleanedAt) : ''
   if (removed > 0) {
-    alert(`已清理 ${removed} 条过期剪贴板内容。`)
+    showToast(`已清理 ${removed} 条过期剪贴板内容。`)
   } else {
-    alert('没有需要清理的内容。')
+    showToast('没有需要清理的内容。', 'info')
   }
 }
 
