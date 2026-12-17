@@ -5,6 +5,7 @@
 // ============================================================
 
 import { ref } from 'vue'
+import { askConfirm } from '../../composables/useConfirm'
 import type { Ref } from 'vue'
 import type { CustomGroup, NavTaxonomy } from '../room-taxonomy'
 
@@ -34,8 +35,8 @@ export function useSettingsTaxonomy(taxonomy: ITaxonomyDeps) {
   } = taxonomy
 
   // 删除自定义分组（仅解除归属，房间保留）
-  function deleteGroup(id: string) {
-    if (window.confirm('删除该分组？组内房间将回到「未分组」（不会删除房间）。')) {
+  async function deleteGroup(id: string) {
+    if (await askConfirm('删除该分组？组内房间将回到「未分组」（不会删除房间）。', { danger: true })) {
       deleteCustomGroup(id)
     }
   }

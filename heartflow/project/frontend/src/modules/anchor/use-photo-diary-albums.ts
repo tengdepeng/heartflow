@@ -1,4 +1,5 @@
 import { computed, ref, type Ref } from 'vue'
+import { askConfirm } from '../../composables/useConfirm'
 import type { usePhotoDiary, PhotoEntry } from './photo-diary'
 import { sortAlbums } from './photo-diary-analytics'
 import { useAlbumCustomOrder } from './anchor-feature-flags'
@@ -122,9 +123,9 @@ export function usePhotoDiaryAlbums(deps: IAlbumsDeps) {
   function renameCurrentAlbum() {
     if (selectedAlbumId.value) diary.renameAlbum(selectedAlbumId.value, renameAlbumName.value)
   }
-  function deleteCurrentAlbum() {
+  async function deleteCurrentAlbum() {
     if (!selectedAlbumId.value) return
-    if (typeof window !== 'undefined' && !window.confirm('删除相册会将其下照片归为「未分类」，确定？')) return
+    if (!(await askConfirm('删除相册会将其下照片归为「未分类」，确定？', { danger: true }))) return
     diary.removeAlbum(selectedAlbumId.value)
     selectedAlbumId.value = null
     renameAlbumName.value = ''

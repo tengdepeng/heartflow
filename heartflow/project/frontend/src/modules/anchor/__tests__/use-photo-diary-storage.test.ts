@@ -42,20 +42,20 @@ describe('usePhotoDiaryStorage', () => {
     expect(api.retentionDays.value).toBeGreaterThan(0)
   })
 
-  it('恢复/永久删除/清空均透传 diary', () => {
+  it('恢复/永久删除/清空均透传 diary', async () => {
     const { api, diary } = setup()
     api.restoreTrash('t1')
     expect(diary.restoreTrashItem).toHaveBeenCalledWith('t1')
     api.purgeTrash('t2')
     expect(diary.purgeTrashItem).toHaveBeenCalledWith('t2')
-    api.emptyTrashAll()
+    await api.emptyTrashAll()
     expect(diary.emptyTrash).toHaveBeenCalled()
   })
 
-  it('清空前 confirm 取消则不调用 diary', () => {
+  it('清空前 confirm 取消则不调用 diary', async () => {
     const { api, diary } = setup()
     ;(window.confirm as ReturnType<typeof vi.fn>).mockReturnValue(false)
-    api.emptyTrashAll()
+    await api.emptyTrashAll()
     expect(diary.emptyTrash).not.toHaveBeenCalled()
   })
 

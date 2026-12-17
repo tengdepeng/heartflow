@@ -5,6 +5,7 @@
 // 宪法红线：纯本地（文件选择器读取，不联网、不上传）；二进制资料只登记元数据。
 // ============================================================
 import { ref, computed } from 'vue'
+import { askConfirm } from '../composables/useConfirm'
 import {
   addSubject,
   renameSubject,
@@ -72,8 +73,8 @@ function onCommitRename() {
 }
 
 /** 删除学科（资料回到未归类，不连带删除） */
-function onRemoveSubject(id: string, name: string) {
-  if (!window.confirm(`删除学科「${name}」？其资料会回到未归类，不会被删除。`)) return
+async function onRemoveSubject(id: string, name: string) {
+  if (!(await askConfirm(`删除学科「${name}」？其资料会回到未归类，不会被删除。`, { danger: true }))) return
   removeSubject(id)
   if (activeId.value === id) activeId.value = null
 }
@@ -107,8 +108,8 @@ function onMove(materialId: string, e: Event) {
 }
 
 /** 删除资料 */
-function onRemoveMaterial(id: string, name: string) {
-  if (!window.confirm(`删除资料「${name}」？`)) return
+async function onRemoveMaterial(id: string, name: string) {
+  if (!(await askConfirm(`删除资料「${name}」？`, { danger: true }))) return
   removeMaterial(id)
 }
 </script>

@@ -152,6 +152,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
+import { askConfirm } from '../../composables/useConfirm'
 import {
   useCraftMaterials,
   MATERIAL_RARITY_META,
@@ -243,8 +244,8 @@ function adjustQuantity(m: Material, delta: number) {
   updateMaterial(m.id, { quantity: next })
 }
 
-function handleRemove(m: Material) {
-  if (window.confirm(`确定移除材料「${m.name}」吗？`)) {
+async function handleRemove(m: Material) {
+  if (await askConfirm(`确定移除材料「${m.name}」吗？`)) {
     removeMaterial(m.id)
   }
 }

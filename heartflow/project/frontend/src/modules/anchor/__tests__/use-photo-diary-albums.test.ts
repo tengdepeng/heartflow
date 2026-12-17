@@ -151,7 +151,7 @@ describe('usePhotoDiaryAlbums', () => {
     expect(api.renameAlbumName.value).toBe('旅行')
   })
 
-  it('重命名 / 删除 / 归入相册：删除取消不动数据，确认后清空选中', () => {
+  it('重命名 / 删除 / 归入相册：删除取消不动数据，确认后清空选中', async () => {
     const { api, diary, e } = setup()
     api.selectedAlbumId.value = 'a1'
     api.renameAlbumName.value = '新名字'
@@ -160,10 +160,10 @@ describe('usePhotoDiaryAlbums', () => {
     api.onAssignAlbum(entry('2026-12-01'), e)
     expect(diary.setEntryAlbum).toHaveBeenCalledWith('2026-12-01', 'a1')
     ;(window.confirm as ReturnType<typeof vi.fn>).mockReturnValue(false)
-    api.deleteCurrentAlbum()
+    await api.deleteCurrentAlbum()
     expect(diary.removeAlbum).not.toHaveBeenCalled()
     ;(window.confirm as ReturnType<typeof vi.fn>).mockReturnValue(true)
-    api.deleteCurrentAlbum()
+    await api.deleteCurrentAlbum()
     expect(diary.removeAlbum).toHaveBeenCalledWith('a1')
     expect(api.selectedAlbumId.value).toBeNull()
     expect(api.renameAlbumName.value).toBe('')

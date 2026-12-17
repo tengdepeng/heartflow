@@ -11,6 +11,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import * as api from '../../engine/feeds/api'
+import { askConfirm } from '../../composables/useConfirm'
 import type { Feed, FeedListItem, FeedStatus } from '../../engine/feeds/types'
 import { formatDateTime } from '../../utils/time'
 
@@ -110,7 +111,7 @@ async function doRefresh(f: FeedListItem): Promise<void> {
 /** 删除订阅源 */
 async function doDelete(f: FeedListItem): Promise<void> {
   if (busyId.value) return
-  if (!window.confirm(`确定删除订阅源「${displayName(f)}」？\n已收录的文章会保留。`)) return
+  if (!(await askConfirm(`确定删除订阅源「${displayName(f)}」？\n已收录的文章会保留。`))) return
   busyId.value = f.id
   error.value = ''
   notice.value = ''
@@ -162,7 +163,7 @@ async function doMarkRead(f: FeedListItem): Promise<void> {
 /** 全部源的未读标记为已读 */
 async function doMarkAllRead(): Promise<void> {
   if (busyAll.value || busyId.value) return
-  if (!window.confirm('将全部订阅源的未读标记为已读？')) return
+  if (!(await askConfirm('将全部订阅源的未读标记为已读？'))) return
   busyAll.value = true
   error.value = ''
   notice.value = ''

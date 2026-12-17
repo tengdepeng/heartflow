@@ -1,4 +1,5 @@
 import { computed, ref, watch } from 'vue'
+import { askConfirm } from '../../composables/useConfirm'
 import {
   getTrashRetentionDays,
   setTrashRetentionDays,
@@ -37,8 +38,8 @@ export function usePhotoDiaryStorage(deps: IStorageDeps) {
   function purgeTrash(id: string) {
     diary.purgeTrashItem(id)
   }
-  function emptyTrashAll() {
-    if (typeof window !== 'undefined' && !window.confirm('清空回收站将永久删除其中的照片，确定？')) return
+  async function emptyTrashAll() {
+    if (!(await askConfirm('清空回收站将永久删除其中的照片，确定？', { danger: true }))) return
     diary.emptyTrash()
   }
 

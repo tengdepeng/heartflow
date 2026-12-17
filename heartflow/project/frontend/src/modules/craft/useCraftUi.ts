@@ -1,4 +1,5 @@
 import { computed, ref, nextTick, inject, type InjectionKey } from 'vue'
+import { askConfirm } from '../../composables/useConfirm'
 import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
 import { getRoom } from '../../engine/room-graph'
 import { useRoomNavigation } from '../../composables/useRoomNavigation'
@@ -227,8 +228,8 @@ function handleSaveWork() {
   closeModal()
 }
 
-function handleDeleteWork(work: CraftWork) {
-  if (window.confirm(`确定删除作品「${work.name}」吗？`)) {
+async function handleDeleteWork(work: CraftWork) {
+  if (await askConfirm(`确定删除作品「${work.name}」吗？`, { danger: true })) {
     store.removeWork(work.id)
   }
 }

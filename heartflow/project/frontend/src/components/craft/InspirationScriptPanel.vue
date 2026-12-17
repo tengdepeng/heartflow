@@ -179,6 +179,7 @@
 <script setup lang="ts">
 import { reactive, ref, computed } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
+import { askConfirm } from '../../composables/useConfirm'
 import { useInspirationScript } from '../../modules/craft/inspiration-script'
 import { useCraftAdvanced, type InspirationEntry } from '../../modules/craft/craft-advanced'
 
@@ -266,8 +267,8 @@ function handleExport(projectId: string) {
   showToast(`已导出 ${result.charCount} 字`)
 }
 
-function handleDeleteProject(projectId: string) {
-  if (!window.confirm('确定删除这个剧本及其全部节拍与分场吗？')) return
+async function handleDeleteProject(projectId: string) {
+  if (!(await askConfirm('确定删除这个剧本及其全部节拍与分场吗？'))) return
   script.deleteProject(projectId)
   showToast('剧本已删除')
 }

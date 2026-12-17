@@ -43,16 +43,16 @@ describe('useSettingsTaxonomy · 透传与删除', () => {
     expect(t.createCustomGroup).toHaveBeenCalledWith('丙')
   })
 
-  it('删除确认后调用 deleteCustomGroup，取消则不调', () => {
+  it('删除确认后调用 deleteCustomGroup，取消则不调', async () => {
     const t = makeTaxonomy()
     const u = useSettingsTaxonomy(t)
     const yes = vi.fn(() => true)
     window.confirm = yes as unknown as typeof window.confirm
-    u.deleteGroup('g1')
+    await u.deleteGroup('g1')
     expect(t.deleteCustomGroup).toHaveBeenCalledWith('g1')
     yes.mockReturnValue(false)
     t.deleteCustomGroup.mockClear()
-    u.deleteGroup('g2')
+    await u.deleteGroup('g2')
     expect(t.deleteCustomGroup).not.toHaveBeenCalled()
   })
 })

@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue'
+import { askConfirm } from '../../composables/useConfirm'
 import type { usePhotoDiary } from './photo-diary'
 
 type TDiaryApi = ReturnType<typeof usePhotoDiary>
@@ -63,10 +64,10 @@ export function usePhotoDiaryBatch(
     }
     return m
   }
-  function batchDelete() {
+  async function batchDelete() {
     const refs = selectedRefs()
     if (!refs.length) return
-    if (typeof window !== 'undefined' && !window.confirm(`将 ${refs.length} 张照片移入回收站，确定？`)) return
+    if (!(await askConfirm(`将 ${refs.length} 张照片移入回收站，确定？`, { danger: true }))) return
     for (const [date, imgSet] of selectedByDate()) {
       const e = diary.getByDate(date)
       if (!e) continue

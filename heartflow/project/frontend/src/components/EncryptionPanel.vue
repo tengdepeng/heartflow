@@ -46,6 +46,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useDataEncryption } from '../modules/reward/data-encryption'
+import { askConfirm } from '../composables/useConfirm'
 import type { RewardRecord } from '../modules/reward/reward-list'
 
 const props = defineProps<{ records: RewardRecord[] }>()
@@ -90,8 +91,8 @@ function download(): void {
   a.click()
   URL.revokeObjectURL(url)
 }
-function clear(): void {
-  if (window.confirm('清除加密备份？该操作不可撤销。')) {
+async function clear(): Promise<void> {
+  if (await askConfirm('清除加密备份？该操作不可撤销。', { danger: true })) {
     enc.clearBackup()
     restored.value = null
     restorePwd.value = ''

@@ -110,6 +110,7 @@
 
 <script setup lang="ts">
 import { getLocalDateKey } from '../utils/time'
+import { askConfirm } from '../composables/useConfirm'
 import { computed, ref } from 'vue'
 import {
   useSavingPlans,
@@ -223,8 +224,8 @@ function onDeposit(id: string): void {
 function onMarkWeek(id: string, w: number): void {
   store.markWeek(id, w)
 }
-function onRemove(id: string): void {
-  if (window.confirm('删除该存钱计划？其存款记录一并清除。')) store.remove(id)
+async function onRemove(id: string): Promise<void> {
+  if (await askConfirm('删除该存钱计划？其存款记录一并清除。', { danger: true })) store.remove(id)
 }
 </script>
 

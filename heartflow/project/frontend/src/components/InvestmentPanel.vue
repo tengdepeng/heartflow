@@ -83,6 +83,7 @@ import {
   type HoldingKind,
 } from '../modules/reward/investment'
 import { useMultiCurrency, CURRENCY_LIST } from '../modules/reward/multi-currency'
+import { askConfirm } from '../composables/useConfirm'
 
 const KINDS: { value: HoldingKind; label: string }[] = [
   { value: 'stock', label: '股票' },
@@ -164,8 +165,8 @@ function promptPrice(h: Holding): void {
   if (isNaN(n) || n < 0) return
   store.updatePrice(h.id, n)
 }
-function onRemove(id: string): void {
-  if (window.confirm('删除该持仓？')) store.remove(id)
+async function onRemove(id: string): Promise<void> {
+  if (await askConfirm('删除该持仓？', { danger: true })) store.remove(id)
 }
 </script>
 

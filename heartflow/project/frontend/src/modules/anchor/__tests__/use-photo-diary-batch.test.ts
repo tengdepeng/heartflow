@@ -61,28 +61,28 @@ describe('usePhotoDiaryBatch', () => {
   })
 
   describe('批量删除', () => {
-    it('按日期归组后倒序删除，结束清空选择', () => {
+    it('按日期归组后倒序删除，结束清空选择', async () => {
       const ctx = setup()
       ctx.api.toggleSelect('2026-12-01', 'img1')
       ctx.api.toggleSelect('2026-12-01', 'img2')
-      ctx.api.batchDelete()
+      await ctx.api.batchDelete()
       // e.images = ['img1','img2'] ⇒ 倒序索引 1 先删
       expect(ctx.trashImage.mock.calls.map(c => c[1])).toEqual([1, 0])
       expect(ctx.api.selectedCount.value).toBe(0)
     })
 
-    it('用户取消确认时不删除', () => {
+    it('用户取消确认时不删除', async () => {
       const ctx = setup()
       vi.mocked(window.confirm).mockReturnValueOnce(false)
       ctx.api.toggleSelect('2026-12-01', 'img1')
-      ctx.api.batchDelete()
+      await ctx.api.batchDelete()
       expect(ctx.trashImage).not.toHaveBeenCalled()
       expect(ctx.api.selectedCount.value).toBe(1)
     })
 
-    it('空选择直接返回', () => {
+    it('空选择直接返回', async () => {
       const ctx = setup()
-      ctx.api.batchDelete()
+      await ctx.api.batchDelete()
       expect(window.confirm).not.toHaveBeenCalled()
     })
   })
