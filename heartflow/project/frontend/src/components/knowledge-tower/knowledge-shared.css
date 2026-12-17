@@ -1358,8 +1358,6 @@
   border-radius: var(--hf-r-badge);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(20, 16, 12, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   color: var(--text-medium);
   font-size: var(--hf-f-xs);
   font-family: inherit;

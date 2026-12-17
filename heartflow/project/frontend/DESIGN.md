@@ -368,7 +368,7 @@ Heartflow 是**可换肤**系统，不是单一主色产品。两套事实来源
 | 项 | 预算（必须 ≤） | 说明 |
 | --- | --- | --- |
 | `infinite` 动画声明总数 | **315** | 现为 315。新增常驻循环一律先抵掉旧的 |
-| `backdrop-filter` 声明总数 | **246** | 现为 246。毛玻璃只留给顶/底常驻 chrome 与模态；背景不透明度 ≥0.88 的元素不再叠 blur，内容卡片优先半透明纯色 |
+| `backdrop-filter` 声明总数 | **236** | 现为 236。毛玻璃只留给顶/底常驻 chrome 与模态；背景不透明度 ≥0.82 的元素不再叠 blur，内容卡片优先半透明纯色 |
 | 常驻无限动画可动属性 | transform / opacity / color / background-color / fill / stroke / stroke-opacity / stroke-dash* / visibility | 覆盖 `box-shadow`、`filter`、`text-shadow`、`background-position`、`width/height`、SVG `r`、`top/left` 的无限循环属于违规 |
 | 高开销 infinite 例外 | 4 条白名单 | 骨架屏 `hf-shimmer-move`、路由进度 `rp-shimmer`、扫码线 `lqs-scan`、庆祝事件 `celebRipple`；不新增常驻氛围例外 |
 

@@ -461,7 +461,7 @@ watch(() => route.query.desk, (id) => {
   display: flex; align-items: center; gap: var(--hf-s-sm);
   margin: 0 var(--hf-s-lg) var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md); border: 1px solid rgba(150, 170, 210, .26);
-  background: rgba(24, 30, 48, .82); backdrop-filter: blur(8px);
+  background: rgba(24, 30, 48, .82);
   font-size: var(--hf-f-xs); color: var(--text-primary, #e8edf5);
 }
 .ds-undo-btn {

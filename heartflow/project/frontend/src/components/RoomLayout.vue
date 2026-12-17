@@ -642,8 +642,6 @@ html:not([data-bg="light"]) .room-layout {
      浅底回落原 rgba(--bg-primary-rgb,0.85) 保持零行为变化 */
   background: rgba(var(--bg-primary-rgb, 20, 16, 12), 0.85);
   border: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 html:not([data-bg="light"]) .quickstart-card {
   background: var(--bg-surface);

@@ -65,7 +65,6 @@ function goAlbum() {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: rgba(20, 18, 16, 0.82);
-  backdrop-filter: blur(8px);
 }
 .pd-dock-thumb {
   position: relative;

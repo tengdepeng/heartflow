@@ -149,8 +149,6 @@ onUnmounted(() => {
   cursor: pointer;
   user-select: none;
   background: rgba(5, 3, 2, 0.85);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 /* ---- 暗角 vignette ---- */

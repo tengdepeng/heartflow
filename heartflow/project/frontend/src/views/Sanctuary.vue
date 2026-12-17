@@ -1294,8 +1294,6 @@ onUnmounted(() => {
   line-height: 1.6;
   resize: none;
   outline: none;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
   transition: border-color var(--hf-motion-2xl) var(--hf-ease-base), box-shadow var(--hf-motion-2xl) var(--hf-ease-base);
 }
