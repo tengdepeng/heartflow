@@ -8,7 +8,7 @@
         'rail-text': sidebarCollapseMode === 'rail-text',
         'rail-three': sidebarCollapseMode === 'three-state',
         'chrome-hidden': chromeHidden, 'immersive-timer': immersiveTimer, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass',
-        'tile-lite': tileLiteMode !== 'off', 'tile-lite-deep': tileLiteMode === 'performance'
+        'tile-lite': tileLiteMode !== 'off', 'tile-lite-deep': tileLiteMode === 'performance', 'route-home': currentRoomId === 'home'
       }" :style="shellStyle">
     <!-- 全局自定义背景层：垫在画布之下，跨路由持久化 -->
     <!-- effectiveBackground 已注入单房间覆盖的背景场景（否则跟随全局） -->

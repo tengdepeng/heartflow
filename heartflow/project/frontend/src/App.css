@@ -803,6 +803,14 @@
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* 底部悬浮双浮岛避让（≥640px）：非首页视图在滚动末尾预留留白，
+   避免最后一行按钮/卡片被 fixed 的双浮岛压住（首页主计时器居上，不需要也不应被压缩）。 */
+@media (min-width: 640px) {
+  .app-shell:not(.route-home):not(.immersive-timer):not(.chrome-hidden) .main-content {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* 侧边栏遮罩：z-index 必须高于 .main-content（1），低于 .nav-bar(--z-navbar=40)，
    否则点击遮罩区域实际命中主内容、抽屉无法关闭。消费 --z-drawer-backdrop 令牌。 */
 .sidebar-overlay {
@@ -1214,7 +1222,7 @@
   }
 
   .main-content {
-    padding-bottom: calc(var(--edge-bar-h, 56px) + 16px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--edge-bar-h, 56px) + 32px + env(safe-area-inset-bottom, 0px));
   }
 
   /* 移动端：星盘浮动按钮上移避开底部悬浮窗 */

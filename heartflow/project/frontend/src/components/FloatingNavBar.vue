@@ -880,12 +880,15 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
      与 P0 的 .bar-btn 44px 一致，靠 --tap-target 令牌驱动。 */
   .bar-grip { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
   .bar-room { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
-  /* 移动端单行等高：隐藏左侧冗余的 ‹ › 前后键（返回已在右岛），左岛变
-     4 键（手柄/≡/房间/星盘）、右岛 3 键（形态/返回/新建），两岛都单行、
-     同高（约 60px），不再换行高低不齐。 */
+  /* 移动端减负：隐藏左侧的拖拽手柄与边缘面板键（拖拽自由摆放只服务桌面大屏；
+     边缘面板内容与侧栏/星盘重叠），左岛收为 3 键（≡/房间/星盘），
+     与右岛 3 键（形态/返回/新建）等宽等高；在 360px 屏上两岛合计约 320px，不再挤压相撞。 */
+  .bar-grip,
+  .bar-edge { display: none; }
+  /* 移动端单行等高：隐藏左侧冗余的 ‹ › 前后键（返回已在右岛），左岛与右岛都单行、同高（约 60px），不再换行高低不齐。 */
   .bar-nav-cluster { display: none; }
-  /* 左岛不换行，限宽放宽到放下 4 键单行（不越中线撞右岛） */
-  .bar-cluster { max-width: calc(52vw - 12px); flex-wrap: nowrap; justify-content: flex-start; }
+  /* 左右各占半屏，各含 3 个 44px 命中区 + 内边距不会越过中线 */
+  .bar-cluster { max-width: calc(50vw - 12px); flex-wrap: nowrap; justify-content: flex-start; }
   .bar-room-name { display: none; }
   /* 右岛同样单行、按内容宽，与左岛等高 */
   .bar-cluster--right { flex-wrap: nowrap; }
