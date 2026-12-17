@@ -32,7 +32,16 @@
       </div>
 
       <!-- 内容（展开时） -->
-      <div v-if="note.displayMode !== 'minimized'" class="cn-body" @click.stop="openEditor(note)">
+      <div
+        v-if="note.displayMode !== 'minimized'"
+        class="cn-body"
+        role="button"
+        tabindex="0"
+        aria-label="编辑笔记"
+        @click.stop="openEditor(note)"
+        @keydown.enter.self.prevent.stop="openEditor(note)"
+        @keydown.space.self.prevent.stop="openEditor(note)"
+      >
         <div class="cn-text" v-html="rendered(note)" />
         <div class="cn-footer" v-if="note.tags.length">
           <span v-for="t in note.tags" :key="t" class="cn-tag">{{ t }}</span>

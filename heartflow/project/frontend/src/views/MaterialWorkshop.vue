@@ -699,7 +699,15 @@
                 :key="i"
                 class="tpl-note-card"
               >
-                <div class="tpl-note-head" @click="mwTpl.toggleNoteExpand(mwTpl.selectedTemplate.value!.roomId + ':' + i)">
+                <div
+                  class="tpl-note-head"
+                  role="button"
+                  tabindex="0"
+                  :aria-expanded="mwTpl.isNoteExpanded(mwTpl.selectedTemplate.value!.roomId + ':' + i)"
+                  @click="mwTpl.toggleNoteExpand(mwTpl.selectedTemplate.value!.roomId + ':' + i)"
+                  @keydown.enter.self.prevent="mwTpl.toggleNoteExpand(mwTpl.selectedTemplate.value!.roomId + ':' + i)"
+                  @keydown.space.self.prevent="mwTpl.toggleNoteExpand(mwTpl.selectedTemplate.value!.roomId + ':' + i)"
+                >
                   <span class="tpl-note-title">{{ note.title }}</span>
                   <span class="tpl-note-arrow" :class="{ expanded: mwTpl.isNoteExpanded(mwTpl.selectedTemplate.value!.roomId + ':' + i) }">›</span>
                 </div>

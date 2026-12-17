@@ -28,7 +28,16 @@
     </div>
 
     <!-- 便签内容（展开时显示） -->
-    <div v-if="note.displayMode !== 'minimized'" class="sticky-body" @click.stop="openEditor">
+    <div
+      v-if="note.displayMode !== 'minimized'"
+      class="sticky-body"
+      role="button"
+      tabindex="0"
+      aria-label="编辑便签"
+      @click.stop="openEditor"
+      @keydown.enter.self.prevent.stop="openEditor"
+      @keydown.space.self.prevent.stop="openEditor"
+    >
       <div class="sticky-text" v-html="renderedContent || '点击编辑内容…'" />
       <div class="sticky-footer">
         <span class="sticky-tags" v-if="note.tags.length">

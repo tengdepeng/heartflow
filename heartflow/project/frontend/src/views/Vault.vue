@@ -138,7 +138,20 @@
     <section data-enter class="vt-section">
       <h3 class="vt-section-title">📜 资产清单</h3>
       <div class="vt-asset-list">
-        <div v-for="a in sortedAssets" :key="a.id" class="vt-asset-card" :class="{ expanded: a._expanded }" :style="{ borderLeftColor: catColor(a.category) }" @click="a._expanded = !a._expanded">
+        <div
+          v-for="a in sortedAssets"
+          :key="a.id"
+          class="vt-asset-card"
+          :class="{ expanded: a._expanded }"
+          :style="{ borderLeftColor: catColor(a.category) }"
+          role="button"
+          tabindex="0"
+          :aria-expanded="a._expanded"
+          :aria-label="(a._expanded ? '收起' : '展开') + '资产 ' + a.name"
+          @click="a._expanded = !a._expanded"
+          @keydown.enter.self.prevent="a._expanded = !a._expanded"
+          @keydown.space.self.prevent="a._expanded = !a._expanded"
+        >
           <div class="vt-asset-card-header">
             <span class="vt-asset-icon">{{ catIcon(a.category) }}</span>
             <div class="vt-asset-info">

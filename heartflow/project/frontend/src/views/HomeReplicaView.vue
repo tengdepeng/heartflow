@@ -38,7 +38,13 @@
             :key="r.id"
             class="hr-rooms__item"
             :class="{ active: r.id === currentRoomId }"
+            role="button"
+            tabindex="0"
+            :aria-current="r.id === currentRoomId ? 'page' : undefined"
+            :aria-label="'前往 ' + r.name"
             @click="onRoomClick(r.id)"
+            @keydown.enter.self.prevent="onRoomClick(r.id)"
+            @keydown.space.self.prevent="onRoomClick(r.id)"
           >
             <RoomGlyph class="hr-rooms__item-icon" :room-id="r.id" :fallback="r.icon" />
             <span class="hr-rooms__item-name">{{ r.name }}</span>
