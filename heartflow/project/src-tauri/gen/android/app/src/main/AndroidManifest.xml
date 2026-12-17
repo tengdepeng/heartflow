@@ -40,6 +40,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="heartflow" />
             </intent-filter>
+            <!-- 系统分享接收（text/plain）：浏览器/便签/IM 选中文字后"分享"可选心流，文本直达思绪书房快速捕获 -->
+            <!-- 借鉴源：OneNote/微信读书/纯纯写作/Obsidian 都注册 SEND text/plain -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
 
         <provider

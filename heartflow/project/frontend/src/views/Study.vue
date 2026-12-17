@@ -372,7 +372,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useStudy } from '../modules/study'
 import { getSpineColor, formatNoteDate } from '../modules/study/types'
 import { useDropImport } from '../modules/study/useDropImport'
@@ -416,6 +417,23 @@ const study = useStudy()
 const hasAnyStats = computed(() => study.notes.value.length > 0)
 // 全局文件拖入自动导入监听：进入思绪书房时激活，离开时自动解绑
 useDropImport()
+
+// Android 系统分享接收：Kotlin MainActivity 把 ACTION_SEND 文本通过 hash `#/study?share=...` 送到这里
+// watch route.query.share → quickCapture 速记落库 → replace 清掉 query 避免重复落库
+// 借鉴源：OneNote/微信读书/纯纯写作/Obsidian 都注册 SEND text/plain
+const route = useRoute()
+const router = useRouter()
+watch(
+  () => route.query.share,
+  (q) => {
+    const text = typeof q === 'string' ? q : null
+    if (!text || !text.trim()) return
+    study.quickCapture(text.trim())
+    // replace 清 query，避免 Kotlin onResume 下次再 eval hash 时触发第二次落库
+    router.replace({ path: '/study' })
+  },
+  { immediate: true },  // 冷启动时 Vue Router 从 hash 读初始 query → 立即触发
+)
 
 const { externalFeed, roomLabel } = useStudyResonance(study.notes, () => study.load())
 
