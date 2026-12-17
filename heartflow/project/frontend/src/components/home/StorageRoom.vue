@@ -32,7 +32,12 @@
             v-for="note in archivedNotes"
             :key="note.id"
             class="archive-item"
+            role="button"
+            tabindex="0"
+            :aria-label="'打开旧物 ' + (note.title || '无标题的旧物')"
             @click="openNote(note)"
+            @keydown.enter.self.prevent="openNote(note)"
+            @keydown.space.self.prevent="openNote(note)"
           >
             <span class="archive-icon">&#128220;</span>
             <div class="archive-info">

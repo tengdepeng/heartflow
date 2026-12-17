@@ -44,7 +44,12 @@
           'memory-point--crystal': point.type === 'crystal',
         }"
         :style="point.style"
+        role="button"
+        tabindex="0"
+        :aria-label="'查看记忆光点 ' + (index + 1)"
         @click="selectPoint(point)"
+        @keydown.enter.self.prevent="selectPoint(point)"
+        @keydown.space.self.prevent="selectPoint(point)"
       >
         <div class="point-glow"></div>
         <div class="point-core"></div>

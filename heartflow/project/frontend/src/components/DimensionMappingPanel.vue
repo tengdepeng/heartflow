@@ -12,7 +12,12 @@
           :key="m.dataDimension"
           class="dmp-item"
           :class="{ 'dmp-item--active': selected === m.dataDimension }"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selected === m.dataDimension"
           @click="select(m.dataDimension)"
+          @keydown.enter.self.prevent="select(m.dataDimension)"
+          @keydown.space.self.prevent="select(m.dataDimension)"
         >
           <span class="dmp-item-icon">{{ iconOf(m.visualDimension) }}</span>
           <div class="dmp-item-main">

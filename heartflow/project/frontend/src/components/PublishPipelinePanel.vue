@@ -55,7 +55,12 @@
           class="ppl-item"
           :class="{ active: selectedId === p.recordId }"
           :data-testid="'ppl-item-' + p.recordId"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedId === p.recordId"
           @click="selectRecord(p.recordId)"
+          @keydown.enter.self.prevent="selectRecord(p.recordId)"
+          @keydown.space.self.prevent="selectRecord(p.recordId)"
         >
           <div class="ppl-item-top">
             <span class="ppl-type-chip" :class="'ppl-type-' + recordOf(p.recordId)?.type">{{ typeLabel(recordOf(p.recordId)?.type) }}</span>

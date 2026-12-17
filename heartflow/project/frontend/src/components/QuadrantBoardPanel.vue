@@ -58,7 +58,12 @@
               :key="t.id"
               class="qbp-task"
               :class="{ done: t.status === 'done' }"
+              role="checkbox"
+              :aria-checked="t.status === 'done'"
+              tabindex="0"
               @click="toggleTask(t.id)"
+              @keydown.enter.self.prevent="toggleTask(t.id)"
+              @keydown.space.self.prevent="toggleTask(t.id)"
               :title="t.status === 'done' ? '点击恢复为待办' : '点击推进状态'"
             >
               <span class="qbp-task-title">{{ t.title }}</span>

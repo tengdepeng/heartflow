@@ -13,7 +13,13 @@
           v-for="b in cv.books.value"
           :key="b.id"
           :class="['cv-book', { active: selectedId === b.id }]"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedId === b.id"
+          :aria-label="'阅读 ' + b.title"
           @click="selectBook(b.id)"
+          @keydown.enter.self.prevent="selectBook(b.id)"
+          @keydown.space.self.prevent="selectBook(b.id)"
         >
           <span class="cv-book-title">{{ b.title }}</span>
           <span class="cv-book-meta">{{ b.author }} · {{ b.dynasty }} · {{ b.annotations.length }} 注</span>
