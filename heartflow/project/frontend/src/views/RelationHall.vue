@@ -16,7 +16,7 @@
           </div>
           <div class="overview-card">
             <span class="ov-label">最高亲密度</span>
-            <strong class="ov-value">{{ rel.persons.value.length ? Math.round(Math.max(...rel.persons.value.map(p => p.closeness || 0)) * 100) + '%%' : '—' }}</strong>
+            <strong class="ov-value">{{ rel.persons.value.length ? Math.round(Math.max(...rel.persons.value.map(p => p.closeness || 0)) * 100) + '%' : '—' }}</strong>
             <span class="ov-note">最亲近的关系</span>
           </div>
           <div class="overview-card">

@@ -68,12 +68,17 @@ describe('computeObservingScore', () => {
 
 describe('tipForScore', () => {
   it('云厚时提醒改期', () => {
-    const factors = { time: 100, moon: 50, light: 50, cloud: 80, eventBonus: 0 }
+    const factors = { time: 100, moon: 50, light: 50, cloud: 20, eventBonus: 0 }
     expect(tipForScore(40, factors)).toContain('改期')
   })
 
+  it('晴空时提示能见度高', () => {
+    const factors = { time: 100, moon: 50, light: 50, cloud: 80, eventBonus: 0 }
+    expect(tipForScore(80, factors)).toContain('能见度高')
+  })
+
   it('月明时建议观月', () => {
-    const factors = { time: 100, moon: 80, light: 50, cloud: 20, eventBonus: 0 }
+    const factors = { time: 100, moon: 80, light: 50, cloud: 80, eventBonus: 0 }
     expect(tipForScore(70, factors)).toContain('观月')
   })
 })

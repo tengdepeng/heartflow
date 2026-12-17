@@ -71,6 +71,7 @@
             保存手札
           </button>
         </div>
+        <p v-if="!canCreate" class="ajp-hint">选择关联锚点并写下内容后即可保存。</p>
       </div>
     </div>
 
@@ -382,6 +383,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   resize: vertical;
   font-family: inherit;
 }
+.ajp-hint { margin: 6px 0 0; font-size: 12px; color: var(--text-muted, #8a857c); }
 .ajp-textarea::placeholder {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }

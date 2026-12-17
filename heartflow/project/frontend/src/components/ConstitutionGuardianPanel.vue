@@ -35,7 +35,7 @@
           <li v-if="conflicts.length === 0" class="cgr-empty">未发现规则冲突</li>
           <li v-for="(c, i) in conflicts" :key="i" class="cgr-conflict-item">
             <span class="cgr-conflict-type">{{ c.type }}</span>
-            <span class="cgr-conflict-desc">{{ c.description }}</span>
+            <span class="cgr-conflict-desc">{{ c.description }}（{{ c.ruleA.title }} ↔ {{ c.ruleB.title }}）</span>
           </li>
         </ul>
       </div>

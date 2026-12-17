@@ -126,9 +126,9 @@ export function ratingForScore(score: number): ObservingRating {
 
 /** 短建议文案（按优先级：厚云 → 满月 → 晴空 → 高分 → 兜底） */
 export function tipForScore(score: number, factors: ObservingFactors): string {
-  if (factors.cloud >= 70) return '云量较多，建议改期。'
+  if (factors.cloud < 30) return '云量较多，建议改期。'
   if (factors.moon >= 60) return '月光明朗，适合观月而非深空。'
-  if (factors.cloud < 30) return '云层稀薄，能见度高。'
+  if (factors.cloud >= 70) return '云层稀薄，能见度高。'
   if (score >= 70) return '夜色澄澈，宜带星图。'
   return '可尝试观察亮星与行星。'
 }
