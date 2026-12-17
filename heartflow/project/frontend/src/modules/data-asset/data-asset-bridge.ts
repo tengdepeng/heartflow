@@ -117,6 +117,9 @@ export function useDataAssetBridge() {
   /** 上次刷新时间戳 */
   const lastRefreshedAt = ref<string | null>(null)
 
+  /** 上次备份时间（导出 JSON 后写入，供备份建议判断） */
+  const lastBackupAt = ref<string>(getKV<string>('data-asset:lastBackupDate', ''))
+
   // ============================================================
   // 1. dataOverview — 数据资产总览
   // ============================================================
@@ -414,7 +417,7 @@ export function useDataAssetBridge() {
 
     // 1. 备份建议 —— 数据量较大时建议备份
     if (overview.totalItems > 50) {
-      const lastBackup = getKV<string>('data-asset:lastBackupDate', '')
+      const lastBackup = lastBackupAt.value
       const daysSinceBackup = lastBackup
         ? Math.floor((Date.now() - new Date(lastBackup).getTime()) / 86_400_000)
         : Infinity
@@ -532,6 +535,14 @@ export function useDataAssetBridge() {
   }
 
   /**
+   * 记录一次成功的备份（导出 JSON 后调用）
+   */
+  function markBackupDone(iso: string = new Date().toISOString()): void {
+    lastBackupAt.value = iso
+    setKV('data-asset:lastBackupDate', iso)
+  }
+
+  /**
    * 导出所有数据为 JSON 字符串
    */
   function exportAllData(): string {
@@ -629,6 +640,7 @@ export function useDataAssetBridge() {
     // 状态
     isRefreshing,
     lastRefreshedAt,
+    lastBackupAt,
 
     // 聚合计算属性
     dataOverview,
@@ -641,6 +653,7 @@ export function useDataAssetBridge() {
 
     // 操作方法
     refreshAll,
+    markBackupDone,
     exportAllData,
     getDomainStats,
     getDataSize,

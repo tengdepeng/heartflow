@@ -559,6 +559,13 @@ describe('P23 数据资产视图桥接层', () => {
         expect(parsed.exportedAt).toBeDefined()
       })
 
+      it('markBackupDone 写入备份时间', () => {
+        const iso = '2026-07-29T00:00:00.000Z'
+        bridge.markBackupDone(iso)
+        expect(bridge.lastBackupAt.value).toBe(iso)
+        expect(getKvStore()['data-asset:lastBackupDate']).toBe(iso)
+      })
+
       it('getDomainStats 返回域统计', () => {
         const stats = bridge.getDomainStats('sessions')
         expect(stats).not.toBeNull()

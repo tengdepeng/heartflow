@@ -315,6 +315,7 @@ function doExport() {
   a.download = `heartflow-data-${getLocalDateKey()}.json`
   a.click()
   URL.revokeObjectURL(url)
+  asset.markBackupDone()
 }
 
 onMounted(() => {
