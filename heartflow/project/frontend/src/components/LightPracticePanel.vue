@@ -190,7 +190,8 @@ onMounted(() => {
   align-items: center;
   gap: var(--hf-s-xs);
 }
-.lp-featured-dot {
+.lp-featured-dot,
+.lp-card-pulse {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -286,14 +287,6 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: rgba(100, 200, 140, 0.8);
 }
-.lp-card-pulse {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent, #c8b48c);
-  animation: lp-pulse 2s var(--hf-ease-in-out) infinite;
-}
-
 .lp-card-period {
   font-size: var(--hf-f-micro);
   color: var(--w2-lp-card-period-fg, rgba(var(--hf-ink-white-rgb), 0.65));

@@ -1070,6 +1070,9 @@ onUnmounted(() => {
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 70%
   );
+}
+.orb-core::after,
+.orb-glow {
   animation: sanctuary-glow 6s var(--hf-ease-in-out) infinite;
 }
 
@@ -1098,7 +1101,6 @@ onUnmounted(() => {
     rgba(var(--accent-rgb), 0.03) 30%,
     transparent 70%
   );
-  animation: sanctuary-glow 6s var(--hf-ease-in-out) infinite;
   filter: blur(4px);
 }
 

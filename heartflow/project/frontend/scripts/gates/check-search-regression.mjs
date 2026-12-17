@@ -60,8 +60,12 @@ const advisorText = readIf(path.join(ROOT, 'src/stores/advisor.ts'))
 check('W1.4', '幕僚 AI 分支消费 collectEncryptedKnowledge',
   /await\s+collectEncryptedKnowledge\(/.test(advisorText))
 
-const bridgeText = readIf(path.join(ROOT, 'src/engine/tauri-bridge.ts'))
-const cachedPromise = /_invokePromise\s*=\s*import\(/.test(bridgeText) && /return\s+_invokePromise/.test(bridgeText)
+// getInvoke 已抽离到 engine/tauri-invoke.ts 以避免 storage 循环依赖；检查真实实现文件。
+const invokeText = readIf(path.join(ROOT, 'src/engine/tauri-invoke.ts'))
+const cachedPromise = /let\s+invokePromise\s*:\s*Promise<[^>]+>\s*\|\s*null\s*=\s*null/.test(invokeText)
+  && /if\s*\(!invokePromise\)/.test(invokeText)
+  && /invokePromise\s*=\s*import\(/.test(invokeText)
+  && /return\s+invokePromise\b/.test(invokeText)
 check('W1.5', 'getInvoke 缓存 Promise（并发输入竞态修复）', cachedPromise)
 
 const libText = readIf(path.join(TAURI, 'src/lib.rs'))

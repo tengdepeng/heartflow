@@ -207,6 +207,9 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
     radial-gradient(1.5px 1.5px at 40% 80%, var(--hf-overlay-white-12), transparent),
     radial-gradient(1.5px 1.5px at 85% 20%, rgba(var(--hf-white-rgb), 0.5), transparent);
   background-size: 120px 120px;
+}
+.sbs-scene.is-snow::before,
+.sbs-overlay-scene.is-snow::before {
   animation: sbs-snow 9s var(--hf-ease-linear) infinite;
 }
 
@@ -353,7 +356,6 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
     radial-gradient(3px 3px at 70% 60%, rgba(var(--hf-white-rgb), 0.6), transparent),
     radial-gradient(2px 2px at 40% 80%, var(--hf-overlay-white-12), transparent);
   background-size: 160px 160px;
-  animation: sbs-snow 9s var(--hf-ease-linear) infinite;
 }
 
 .sbs-overlay-scene.is-aurora::before {

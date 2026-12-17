@@ -77,7 +77,15 @@ export function scan() {
   for (const p of files) {
     const s = fs.readFileSync(p, 'utf8')
     const r = rel(p)
-    backdropCount += (s.match(/backdrop-filter\s*:/g) || []).length
+    // 仅统计真正启用毛玻璃的声明：排除 -webkit- 同规则重复前缀、backdrop-filter: none
+    // 重置值，以及 @supports 能力查询里的探测表达式（三者都不产生常驻模糊开销）。
+    for (const m of s.matchAll(/(^|[^\w-])backdrop-filter\s*:\s*([^;{}]+)/g)) {
+      const value = m[2].trim().toLowerCase()
+      if (value === 'none' || value.startsWith('none ')) continue
+      const lineStart = s.lastIndexOf('\n', m.index) + 1
+      if (/@supports/.test(s.slice(lineStart, m.index))) continue
+      backdropCount++
+    }
     for (const m of s.matchAll(/animation(?:-name)?\s*:\s*([^;{}]+)/g)) {
       const decl = m[1]
       if (!/infinite/.test(decl)) continue

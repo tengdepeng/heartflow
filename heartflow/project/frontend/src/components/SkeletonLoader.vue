@@ -155,6 +155,9 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 .sk-block {
   border-radius: var(--radius-sm, 6px);
   height: 14px;
+}
+.sk-block,
+.sk-circle {
   animation: sk-pulse calc(1.8s / var(--hf-animate-speed, 1)) var(--hf-ease-in-out) infinite;
 }
 
@@ -234,7 +237,6 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  animation: sk-pulse calc(1.8s / var(--hf-animate-speed, 1)) var(--hf-ease-in-out) infinite;
 }
 .skeleton--warm .sk-circle {
   background: rgba(var(--accent-rgb), 0.4);

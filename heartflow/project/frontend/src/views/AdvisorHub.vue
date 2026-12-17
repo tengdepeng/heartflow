@@ -555,7 +555,6 @@ onMounted(() => crud.migrateLegacyAdvisors())
   font-size: var(--hf-icon-lg);
   display: inline-block;
   transform-origin: 50% 85%;
-  animation: ah-avatar-idle 4.8s ease-in-out infinite;
 }
 .a-avatar-img {
   width: 100%;
@@ -563,6 +562,9 @@ onMounted(() => crud.migrateLegacyAdvisors())
   object-fit: cover;
   border-radius: 50%;
   transform-origin: 50% 85%;
+}
+.a-icon,
+.a-avatar-img {
   animation: ah-avatar-idle 4.8s ease-in-out infinite;
 }
 .ah-advisor-card:nth-child(3n+2) .a-icon,
