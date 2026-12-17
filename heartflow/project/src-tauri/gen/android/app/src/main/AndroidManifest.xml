@@ -13,6 +13,10 @@
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <!-- Android 14 (API 34+) 用户可选部分图片授权 — 更安全默认，系统选择器让用户自选 -->
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <!-- INCR-499: 竞品静读天下/微信读书同时声明 IMAGES + VIDEO + AUDIO 三件套 -->
+    <!-- 系统分享视频/音频文件 content:// URI 需要 READ_MEDIA_VIDEO/AUDIO URI grant 兼容 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
 
     <!-- AndroidTV support -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -20,6 +24,10 @@
         <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- INCR-499: 竞品纯纯写作/微信读书/Keep 都声明 MEDIA_PLAYBACK + DATA_SYNC -->
+    <!-- 守护室前台服务播放 ASMR 时需要 MEDIA_PLAYBACK type；云端同步需要 DATA_SYNC -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
 <application
         android:icon="@mipmap/ic_launcher"
@@ -71,6 +79,26 @@
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/markdown" />
+            </intent-filter>
+            <!-- INCR-495a: 通配兜底：其他未注册 mime 的文件都能进心流，避免某些 app 导出非标格式时分享面板找不到心流 -->
+            <!-- 竞品纯纯写作/OneNote/识典古籍/静读天下 都注册 android:mimeType="*/*" -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <!-- INCR-496: GET_CONTENT 让心流出现在系统文件选择器中，app 内点"导入文件"可再选回心流自身持有文件 URI -->
+            <!-- 竞品独有：纯纯写作 GET_CONTENT + image/* + application/pdf，自家 App 内文件选择器可回头选回自己已导入的内容 -->
+            <!-- 复用 MainActivity.handleFileShare() 现有 ContentResolver + base64 逻辑，零 Kotlin 改动 -->
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
             </intent-filter>
         </activity>
 
