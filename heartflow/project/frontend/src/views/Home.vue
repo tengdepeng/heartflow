@@ -119,7 +119,7 @@
               :pomodoro-phase="pomodoroPhase"
               :overflow="overflowEnabled"
               :isOverflowing="isOverflowing"
-              :force-reveal="noHover"
+              :force-reveal="noHover || isFirstRunIdle"
               @toggle="toggle"
               @reset="reset"
               @switchMode="switchMode"
@@ -600,6 +600,10 @@ function toggleImmersive() {
 
 /** 无 hover 设备（手机/平板）：控件无法靠悬停浮现 → 强制常显；桌面（有 hover）→ 恢复悬停自动隐藏 */
 const noHover = ref(false)
+/** 首次进入且当天从未开始过专注：桌面端也常显控件，避免「看不到开始按钮」的发现性问题 */
+const isFirstRunIdle = computed(
+  () => !isRunning.value && !isPaused.value && timer.todayCompletedCount === 0 && focusElapsedSeconds.value === 0,
+)
 onMounted(() => {
   const mq = window.matchMedia('(hover: none)')
   noHover.value = mq.matches
