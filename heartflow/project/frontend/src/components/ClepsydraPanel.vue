@@ -382,9 +382,9 @@
             <span class="clp-cd-meta">{{ countdownRepeatLabel(t.repeat) }} · {{ formatSeconds(t.totalSeconds) }}</span>
           </div>
           <div class="clp-cd-actions">
-            <button aria-label="开始或继续计时" v-if="t.status === 'idle' || t.status === 'paused'" type="button" class="hf-btn" @click="cdStart(t.id)">▶</button>
-            <button aria-label="暂停计时" v-else-if="t.status === 'running'" type="button" class="hf-btn" @click="cdPause(t.id)">⏸</button>
-            <button aria-label="重置计时" v-if="t.status !== 'idle'" type="button" class="hf-btn" @click="cdReset(t.id)">↺</button>
+            <button aria-label="开始或继续计时" v-if="t.status === 'idle' || t.status === 'paused'" type="button" class="hf-btn" @click="cdStart(t.id)"><UiIcon name="play" /></button>
+            <button aria-label="暂停计时" v-else-if="t.status === 'running'" type="button" class="hf-btn" @click="cdPause(t.id)"><UiIcon name="pause" /></button>
+            <button aria-label="重置计时" v-if="t.status !== 'idle'" type="button" class="hf-btn" @click="cdReset(t.id)"><UiIcon name="reset" /></button>
             <button aria-label="删除计时记录" type="button" class="hf-btn hf-btn--danger" @click="cdRemove(t.id)"><UiIcon name="close" /></button>
           </div>
         </div>

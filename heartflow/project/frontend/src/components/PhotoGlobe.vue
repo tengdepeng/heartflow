@@ -31,14 +31,15 @@
     </svg>
 
     <div class="pgb-controls">
-      <button type="button" class="pgb-btn" data-test="pgb-rotate-left" @click="rotate(-20)" aria-label="向左旋转">◀</button>
+      <button type="button" class="pgb-btn" data-test="pgb-rotate-left" @click="rotate(-20)" aria-label="向左旋转"><UiIcon name="rotate-left" /></button>
       <button type="button" class="pgb-btn pgb-btn--wide" data-test="pgb-recenter" @click="recenter">回到数据</button>
-      <button type="button" class="pgb-btn" data-test="pgb-rotate-right" @click="rotate(20)" aria-label="向右旋转">▶</button>
+      <button type="button" class="pgb-btn" data-test="pgb-rotate-right" @click="rotate(20)" aria-label="向右旋转"><UiIcon name="rotate-right" /></button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { projectGeo } from '../modules/map/geo-projection'
 import type { PhotoMapPin } from '../modules/anchor/photo-map'

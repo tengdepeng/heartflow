@@ -26,9 +26,9 @@
 
         <!-- 导航按钮 -->
         <div class="hr-nav">
-          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navPrev" aria-label="上一个">◀</button>
+          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navPrev" aria-label="上一个"><UiIcon name="previous" /></button>
           <span class="hr-nav__count">{{ roomIndex + 1 }} / {{ roomList.length }}</span>
-          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navNext" aria-label="下一个">▶</button>
+          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navNext" aria-label="下一个"><UiIcon name="next" /></button>
         </div>
 
         <!-- 房间列表 -->
@@ -111,6 +111,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import RoomGlyph from '../components/RoomGlyph.vue'
 import { onMounted, onUnmounted, ref, computed, nextTick } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'

@@ -2,12 +2,12 @@
   <div class="calendar-view">
     <!-- 月份导航 -->
     <div class="calendar-header">
-      <button class="nav-btn" @click="prevMonth" title="上个月">◀</button>
+      <button class="nav-btn" @click="prevMonth" title="上个月"><UiIcon name="previous" /></button>
       <div class="month-title" @click="goToday">
         {{ year }}年{{ month + 1 }}月
         <span v-if="isCurrentMonth && prefs.showTodayBadge" class="today-badge">今天</span>
       </div>
-      <button class="nav-btn" @click="nextMonth" title="下个月">▶</button>
+      <button class="nav-btn" @click="nextMonth" title="下个月"><UiIcon name="next" /></button>
       <button
         class="prefs-toggle-btn"
         :class="{ 'is-active': showPrefs }"

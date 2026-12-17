@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import ShichenYiJiPanel from './ShichenYiJiPanel.vue'
 import DirectionCompass from './DirectionCompass.vue'
 import BaziPanel from './BaziPanel.vue'
@@ -59,11 +60,11 @@ const tradStyle = computed(() =>
     <!-- 顶部：年月切换 + 显示开关 -->
     <header class="ac-head">
       <div class="ac-nav">
-        <button class="ac-nav-btn" type="button" aria-label="上一年" data-test="ac-prev-year" @click="prevYear">«</button>
-        <button class="ac-nav-btn" type="button" aria-label="上一月" @click="prev">‹</button>
+        <button class="ac-nav-btn" type="button" aria-label="上一年" data-test="ac-prev-year" @click="prevYear"><UiIcon name="chevrons-left" /></button>
+        <button class="ac-nav-btn" type="button" aria-label="上一月" @click="prev"><UiIcon name="previous" /></button>
         <span class="ac-title" data-test="ac-title">{{ year }} 年 {{ month }} 月</span>
-        <button class="ac-nav-btn" type="button" aria-label="下一月" @click="next">›</button>
-        <button class="ac-nav-btn" type="button" aria-label="下一年" data-test="ac-next-year" @click="nextYear">»</button>
+        <button class="ac-nav-btn" type="button" aria-label="下一月" @click="next"><UiIcon name="next" /></button>
+        <button class="ac-nav-btn" type="button" aria-label="下一年" data-test="ac-next-year" @click="nextYear"><UiIcon name="chevrons-right" /></button>
         <select
           class="ac-year-select"
           v-model.number="year"

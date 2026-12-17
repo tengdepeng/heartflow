@@ -7,7 +7,7 @@
       </div>
       <div class="fbk-tools">
         <div class="fbk-year">
-          <button class="fbk-year-btn" type="button" aria-label="上一年" @click="shiftYear(-1)">‹</button>
+          <button class="fbk-year-btn" type="button" aria-label="上一年" @click="shiftYear(-1)"><UiIcon name="previous" /></button>
           <span class="fbk-year-val">{{ viewYear }}</span>
           <button
             class="fbk-year-btn"
@@ -135,6 +135,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import PhotoTile from './PhotoTile.vue'
 import {

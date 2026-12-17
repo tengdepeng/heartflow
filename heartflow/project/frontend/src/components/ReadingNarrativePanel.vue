@@ -6,9 +6,9 @@
         <span class="hf-panel-sub rdn-sub">把这一年的阅读讲成一段故事</span>
       </div>
       <div class="rdn-year">
-        <button class="rdn-year-btn" type="button" aria-label="上一年" @click="shiftYear(-1)">‹</button>
+        <button class="rdn-year-btn" type="button" aria-label="上一年" @click="shiftYear(-1)"><UiIcon name="previous" /></button>
         <span class="rdn-year-val">{{ viewYear }}</span>
-        <button class="rdn-year-btn" type="button" aria-label="下一年" :disabled="viewYear >= thisYear" @click="shiftYear(1)">›</button>
+        <button class="rdn-year-btn" type="button" aria-label="下一年" :disabled="viewYear >= thisYear" @click="shiftYear(1)"><UiIcon name="next" /></button>
       </div>
     </div>
 
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref } from 'vue'
 import { useReadingNarrative, buildNarrativeMarkdown } from '../modules/reading'
 

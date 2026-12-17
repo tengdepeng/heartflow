@@ -7,9 +7,9 @@
 
     <!-- 月导航 -->
     <div class="rcp-nav">
-      <button class="rcp-nav-btn" type="button" @click="prevMonth" aria-label="上一月">‹</button>
+      <button class="rcp-nav-btn" type="button" @click="prevMonth" aria-label="上一月"><UiIcon name="previous" /></button>
       <span class="rcp-nav-label">{{ viewYear }} 年 {{ viewMonth }} 月</span>
-      <button class="rcp-nav-btn" type="button" @click="nextMonth" aria-label="下一月">›</button>
+      <button class="rcp-nav-btn" type="button" @click="nextMonth" aria-label="下一月"><UiIcon name="next" /></button>
     </div>
 
     <!-- 星期表头 -->
@@ -54,6 +54,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed } from 'vue'
 import { useReadingCalendar } from '../modules/reading'
 import type { MonthCell } from '../modules/reading'

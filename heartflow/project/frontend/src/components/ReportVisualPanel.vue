@@ -131,9 +131,9 @@
           <button :class="['rv-kind-btn', { on: heat === 'income' }]" @click="heat = 'income'">收入强度</button>
         </div>
         <div class="rv-year-nav">
-          <button class="rv-year-btn" @click="shiftYear(-1)" aria-label="上一年">‹</button>
+          <button class="rv-year-btn" @click="shiftYear(-1)" aria-label="上一年"><UiIcon name="previous" /></button>
           <span class="rv-year-val">{{ heatYear }} 年</span>
-          <button aria-label="下一个" class="rv-year-btn" @click="shiftYear(1)" :disabled="heatYear >= currentYear">›</button>
+          <button aria-label="下一个" class="rv-year-btn" @click="shiftYear(1)" :disabled="heatYear >= currentYear"><UiIcon name="next" /></button>
         </div>
       </div>
       <div v-if="heatMap.weeks.length" class="rv-heat">
@@ -162,6 +162,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import type { RewardRecord } from '../modules/reward/reward-list'
 import {

@@ -10,9 +10,9 @@
     </header>
 
     <div class="ats-nav">
-      <button class="ats-nav-btn" @click="goPrev" aria-label="上一时间段">‹</button>
+      <button class="ats-nav-btn" @click="goPrev" aria-label="上一时间段"><UiIcon name="previous" /></button>
       <button class="ats-nav-label" @click="resetToday">{{ rangeLabel }}</button>
-      <button class="ats-nav-btn" @click="goNext" :disabled="!canGoNext" aria-label="下一时间段">›</button>
+      <button class="ats-nav-btn" @click="goNext" :disabled="!canGoNext" aria-label="下一时间段"><UiIcon name="next" /></button>
     </div>
 
     <!-- 统计摘要 -->
@@ -53,6 +53,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import type { Anchor } from '../modules/anchor/types'
 import {

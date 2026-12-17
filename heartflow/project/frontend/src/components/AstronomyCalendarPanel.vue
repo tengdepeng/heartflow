@@ -7,9 +7,9 @@
 
     <!-- 月份切换 -->
     <div class="acld-nav">
-      <button class="acld-nav-btn" title="上个月" @click="prevMonth">‹</button>
+      <button class="acld-nav-btn" title="上个月" @click="prevMonth"><UiIcon name="previous" /></button>
       <span class="acld-nav-value">{{ year }} 年 {{ month }} 月</span>
-      <button class="acld-nav-btn" title="下个月" @click="nextMonth">›</button>
+      <button class="acld-nav-btn" title="下个月" @click="nextMonth"><UiIcon name="next" /></button>
       <button
         v-if="!isCurrentMonth"
         class="acld-nav-today"
@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { getMonthPhases, getMeteorShowersInMonth } from '../modules/timeline/astronomy'
 import type { MoonPhaseName, MeteorShower } from '../modules/timeline/astronomy'

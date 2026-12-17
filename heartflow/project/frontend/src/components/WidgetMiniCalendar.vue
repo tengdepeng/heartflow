@@ -3,9 +3,9 @@
     <!-- 月历：整月网格，可切月，今日高亮 + 有纪录日标点 -->
     <template v-if="variant === 'calendar'">
       <header class="wcal-head">
-        <button class="wcal-nav" aria-label="上个月" @click.stop="shift(-1)">‹</button>
+        <button class="wcal-nav" aria-label="上个月" @click.stop="shift(-1)"><UiIcon name="previous" /></button>
         <span class="wcal-title">{{ viewYear }}年{{ viewMonth + 1 }}月</span>
-        <button class="wcal-nav" aria-label="下个月" @click.stop="shift(1)">›</button>
+        <button class="wcal-nav" aria-label="下个月" @click.stop="shift(1)"><UiIcon name="next" /></button>
       </header>
       <div class="wcal-week">
         <span v-for="w in WEEKDAYS" :key="w" class="wcal-week-cell">{{ w }}</span>
@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 小组件卡片 · 月历 / 热力图（供 WidgetCard 的 calendar / calendar-heatmap 两类复用）
 // 纯展示：数据由 marks 注入（父组件 activityMarks()），逻辑在 widget-calendar.ts。

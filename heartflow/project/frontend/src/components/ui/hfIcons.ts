@@ -26,6 +26,16 @@ export const UI_ICONS = {
   anchor: 'M12 8v13M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 13a7 7 0 0 0 14 0M3 13h4M17 13h4',
   crystal: 'M12 4l2 5 5 3-5 3-2 5-2-5-5-3 5-3Z',
   room: 'M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3Z',
+  'chevrons-left': 'M11 6l-6 6 6 6M19 6l-6 6 6 6',
+  'chevrons-right': 'M5 6l6 6-6 6M13 6l6 6-6 6',
+  up: 'M12 19V5M6 11l6-6 6 6',
+  down: 'M12 5v14M6 13l6 6 6-6',
+  left: 'M19 12H5M11 6l-6 6 6 6',
+  right: 'M5 12h14M13 6l6 6-6 6',
+  play: 'M8 5v14l11-7Z',
+  pause: 'M8 5v14M16 5v14',
+  'rotate-left': 'M4 12a8 8 0 1 1 2.4 5.7M4 5v4h4',
+  'rotate-right': 'M20 12a8 8 0 1 0-2.4 5.7M20 5v4h-4',
 } as const
 
 export type UiIconName = keyof typeof UI_ICONS

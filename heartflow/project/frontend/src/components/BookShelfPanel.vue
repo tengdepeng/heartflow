@@ -88,8 +88,8 @@
             <span class="bsf-merge-idx">{{ i + 1 }}</span>
             <span class="bsf-merge-name" :title="part.name">{{ part.name }}</span>
             <span class="bsf-merge-len">{{ part.text.length }} 字</span>
-            <button type="button" class="bsf-merge-mv" :disabled="i === 0" title="上移" @click="moveMergePart(i, -1)">↑</button>
-            <button type="button" class="bsf-merge-mv" :disabled="i === mergeParts.length - 1" title="下移" @click="moveMergePart(i, 1)">↓</button>
+            <button type="button" class="bsf-merge-mv" :disabled="i === 0" title="上移" @click="moveMergePart(i, -1)"><UiIcon name="up" /></button>
+            <button type="button" class="bsf-merge-mv" :disabled="i === mergeParts.length - 1" title="下移" @click="moveMergePart(i, 1)"><UiIcon name="down" /></button>
             <button type="button" class="bsf-merge-mv" title="移除" @click="removeMergePart(i)"><UiIcon name="close" /></button>
           </li>
         </ul>
