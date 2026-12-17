@@ -27,10 +27,8 @@
       <svg
       class="bead-svg"
       viewBox="0 0 200 200"
+      aria-hidden="true"
       @click="$emit('toggle')"
-      @pointerdown="onPointerDown"
-      @pointerup="onPointerUp"
-      @pointerleave="onPointerUp"
     >
       <defs>
         <!-- 玉质径向渐变 -->
@@ -117,7 +115,7 @@
       class="bead-timer"
       role="button"
       tabindex="0"
-      :aria-label="isRunning || isFocusing ? '暂停专注计时' : '开始专注计时'"
+      :aria-label="timerAriaLabel"
       @click="$emit('toggle')"
       @keydown.enter.prevent="$emit('toggle')"
       @keydown.space.prevent="$emit('toggle')"
@@ -128,7 +126,7 @@
     <!-- 微珠粒子 -->
     <div class="bead-particles">
       <span
-        v-for="i in beadCount"
+        v-for="i in particleCount"
         :key="i"
         class="bead-particle"
         :style="particleStyle(i)"
@@ -143,7 +141,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onUnmounted } from 'vue'
 import OrbShell from './OrbShell.vue'
 
 const props = defineProps<{
@@ -212,35 +210,44 @@ const bodyColor = computed(() => cs.value.body)
 const edgeColor = computed(() => cs.value.edge)
 const ringColor = computed(() => cs.value.ring)
 
-// 进度环
+// 进度环（夹 0–1，异常 progress 不把弧拉出整圆）
 const progressCircumference = 2 * Math.PI * 72
-const progressOffset = computed(() => progressCircumference * (1 - props.progress))
+const progressOffset = computed(() => {
+  const p = Number(props.progress)
+  const clamped = Number.isFinite(p) ? Math.max(0, Math.min(1, p)) : 0
+  return progressCircumference * (1 - clamped)
+})
+
+/** 装饰微珠最多 12 颗：完成次数再多也不会堆出几十个动画节点拖慢低端机 */
+const particleCount = computed(() => {
+  const n = Number(props.beadCount)
+  return Number.isFinite(n) ? Math.max(0, Math.min(12, Math.floor(n))) : 0
+})
+
+const timerAriaLabel = computed(() => {
+  const action = props.isFocusing || props.isRunning ? '暂停专注计时' : props.isPaused ? '继续专注计时' : '开始专注计时'
+  return `专注计时 ${props.displayTime}，点击${action}`
+})
 
 // 脉冲（专注完成时触发）
 const pulseActive = ref(false)
+let pulseTimer: ReturnType<typeof setTimeout> | null = null
 
 watch(() => props.beadCount, (next, prev) => {
   if (next > prev) {
     pulseActive.value = true
-    setTimeout(() => { pulseActive.value = false }, 1800)
+    if (pulseTimer) clearTimeout(pulseTimer)
+    pulseTimer = setTimeout(() => { pulseActive.value = false }, 1800)
   }
 })
 
-// 按压状态
-const pressing = ref(false)
-let pressTimer: ReturnType<typeof setTimeout> | null = null
-
-function onPointerDown() {
-  pressing.value = true
-}
-function onPointerUp() {
-  pressing.value = false
-  if (pressTimer) clearTimeout(pressTimer)
-}
+onUnmounted(() => {
+  if (pulseTimer) clearTimeout(pulseTimer)
+})
 
 // 微珠粒子样式
 function particleStyle(i: number) {
-  const angle = (i / Math.max(props.beadCount, 1)) * Math.PI * 2 + Date.now() / 8000
+  const angle = (i / Math.max(particleCount.value, 1)) * Math.PI * 2 + Date.now() / 8000
   const orbitRadius = 100 + Math.sin(i * 2.5) * 15
   const size = 3 + Math.sin(i * 3.1) * 1.5
   return {

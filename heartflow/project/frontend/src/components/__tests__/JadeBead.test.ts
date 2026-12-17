@@ -85,4 +85,21 @@ describe('JadeBead', () => {
     await wrapper.find('svg').trigger('click')
     expect(wrapper.emitted('toggle')).toHaveLength(1)
   })
+
+  it('计时区键盘可达且朗读文案随时长与状态变化', async () => {
+    const wrapper = mount(JadeBead, { props: baseProps })
+    const timer = wrapper.find('.bead-timer')
+    expect(timer.attributes('aria-label')).toContain('25:00')
+    expect(timer.attributes('aria-label')).toContain('开始专注计时')
+    await timer.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('toggle')).toHaveLength(1)
+
+    const paused = mount(JadeBead, { props: { ...baseProps, isPaused: true, displayTime: '12:00' } })
+    expect(paused.find('.bead-timer').attributes('aria-label')).toContain('继续专注计时')
+  })
+
+  it('装饰微珠最多渲染 12 颗，完成次数再多也不无限堆节点', () => {
+    const wrapper = mount(JadeBead, { props: { ...baseProps, beadCount: 40 } })
+    expect(wrapper.findAll('.bead-particle')).toHaveLength(12)
+  })
 })
