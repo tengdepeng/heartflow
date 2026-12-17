@@ -1196,6 +1196,7 @@ const {
   border-radius: var(--hf-r-md);
   background: radial-gradient(ellipse at 30% 50%, rgba(var(--accent-rgb), 0.04), transparent 70%);
   opacity: 0;
+  pointer-events: none; /* 纯装饰光晕：不得拦截目标卡/计划行的点击 */
   transition: opacity var(--hf-motion-xl);
 }
 .goal-card:hover {

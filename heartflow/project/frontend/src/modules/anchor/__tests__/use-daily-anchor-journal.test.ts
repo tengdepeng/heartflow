@@ -1,6 +1,7 @@
 import { ref, nextTick } from 'vue'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { useDailyAnchorJournal } from '../use-daily-anchor-journal'
+import { useAnchorJournal } from '../anchor-journal'
 import type { Anchor } from '../types'
 import type { AnchorJournal } from '../anchor-journals'
 
@@ -170,5 +171,23 @@ describe('useDailyAnchorJournal', () => {
     ctx.api.onSendPhotoToJournal({ date: '2020-01-01', index: 0 })
     expect(ctx.api.journals.value).toHaveLength(1)
     expect(ctx.journalStore.save).toHaveBeenCalledOnce()
+  })
+
+  it('retroJournals 同时汇总完整手札面板与旧版手札数据', () => {
+    const modern = useAnchorJournal()
+    const created = modern.create({ anchorId: 'a1', title: '新版手札', content: '新版内容', mood: '开心' })
+    try {
+      const ctx = setup([{
+        anchorId: 'a1',
+        content: '旧版手札',
+        createdAt: '2026-11-29T00:00:00.000Z',
+        updatedAt: '2026-11-29T00:00:00.000Z',
+      }])
+      const list = ctx.api.retroJournals.value
+      expect(list.some(j => j.title === '新版手札' && j.mood === '开心' && j.content === '新版内容')).toBe(true)
+      expect(list.some(j => j.content === '旧版手札')).toBe(true)
+    } finally {
+      modern.remove(created.id)
+    }
   })
 })

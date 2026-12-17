@@ -546,18 +546,26 @@ export function useSmartReminder() {
     const pendingAnchors = anchors.filter(a => !a.done && a.stage !== 'pool')
 
     const reminderActive = isTargetActive('behavior:reminder')
+    const todayKey = getLocalDateKey(now)
     rules.value
       .filter(r => r.enabled)
       .filter(r => !isReminderSuppressedByConstitution(r, reminderActive))
       .forEach(rule => {
-        let shouldTrigger = false
-        let context: Record<string, string | number> = {}
+        // 一次检查可能命中多个锚点（截止/漂移），逐条生成并分别去重
+        const triggers: Array<{
+          anchorId: string
+          anchorText: string
+          context: Record<string, string | number>
+        }> = []
 
         switch (rule.type) {
           case 'time':
             if (rule.condition.timeOfDay === currentTime) {
-              shouldTrigger = true
-              context = { count: pendingAnchors.length }
+              triggers.push({
+                anchorId: '',
+                anchorText: '',
+                context: { count: pendingAnchors.length },
+              })
             }
             break
 
@@ -569,8 +577,11 @@ export function useSmartReminder() {
                   const dueMinutes = dueH * 60 + dueM
                   const currentMinutes = now.getHours() * 60 + now.getMinutes()
                   if (dueMinutes - currentMinutes === rule.condition.advanceMinutes) {
-                    shouldTrigger = true
-                    context = { anchorText: anchor.text }
+                    triggers.push({
+                      anchorId: anchor.id,
+                      anchorText: anchor.text,
+                      context: { anchorText: anchor.text },
+                    })
                   }
                 }
               })
@@ -581,14 +592,11 @@ export function useSmartReminder() {
             if (rule.condition.maxDriftCount) {
               pendingAnchors.forEach(anchor => {
                 if (anchor.driftCount >= rule.condition.maxDriftCount!) {
-                  // 避免重复提醒
-                  const alreadyReminded = records.value.some(
-                    r => r.anchorId === anchor.id && r.ruleId === rule.id,
-                  )
-                  if (!alreadyReminded) {
-                    shouldTrigger = true
-                    context = { anchorText: anchor.text, count: anchor.driftCount }
-                  }
+                  triggers.push({
+                    anchorId: anchor.id,
+                    anchorText: anchor.text,
+                    context: { anchorText: anchor.text, count: anchor.driftCount },
+                  })
                 }
               })
             }
@@ -605,8 +613,7 @@ export function useSmartReminder() {
                   (now.getTime() - new Date(lastDone.doneAt).getTime()) / 86400000,
                 )
                 if (daysSince >= rule.condition.idleDays) {
-                  shouldTrigger = true
-                  context = { days: daysSince }
+                  triggers.push({ anchorId: '', anchorText: '', context: { days: daysSince } })
                 }
               }
             }
@@ -616,8 +623,7 @@ export function useSmartReminder() {
             if (rule.condition.streakDays) {
               const streak = checkStreak(anchors)
               if (streak >= rule.condition.streakDays) {
-                shouldTrigger = true
-                context = { days: streak }
+                triggers.push({ anchorId: '', anchorText: '', context: { days: streak } })
               }
             }
             break
@@ -628,25 +634,42 @@ export function useSmartReminder() {
                 a => rule.condition.anchorPriority!.includes(a.priority),
               )
               if (mustPendings.length > 0) {
-                shouldTrigger = true
-                context = { count: mustPendings.length }
+                triggers.push({ anchorId: '', anchorText: '', context: { count: mustPendings.length } })
               }
             }
             break
         }
 
-        if (shouldTrigger && Object.keys(context).length > 0) {
-          const record: ReminderRecord = {
+        triggers.forEach(trigger => {
+          const message = formatMessage(rule.messageTemplate, trigger.context)
+          const allRecords = [...records.value, ...newRecords]
+          const duplicated = allRecords.some(record => {
+            if (record.ruleId !== rule.id) return false
+            // daily：同一规则同一本地日历日最多一条（含已确认记录，避免反复点「检查提醒」刷屏）
+            if (rule.repeat === 'daily') {
+              return getLocalDateKey(new Date(record.triggeredAt)) === todayKey
+            }
+            // once：绑定锚点的规则按锚点终身只提醒一次，避免每次检查重复生成
+            if (rule.repeat === 'once') {
+              return trigger.anchorId
+                ? record.anchorId === trigger.anchorId
+                : record.message === message
+            }
+            // until_done 或缺省：同文案仍有未确认记录时不重复生成
+            return record.message === message && !record.acknowledged
+          })
+          if (duplicated) return
+
+          newRecords.push({
             id: `reminder-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
             ruleId: rule.id,
-            anchorId: '',
-            anchorText: '',
-            message: formatMessage(rule.messageTemplate, context),
+            anchorId: trigger.anchorId,
+            anchorText: trigger.anchorText,
+            message,
             triggeredAt: now.toISOString(),
             acknowledged: false,
-          }
-          newRecords.push(record)
-        }
+          })
+        })
       })
 
     if (newRecords.length > 0) {
@@ -677,9 +700,17 @@ export function useSmartReminder() {
     }
   }
 
-  /** 获取未确认的提醒 */
+  /** 获取未确认的提醒（同规则同文案同日期的历史重复记录只展示一次） */
   function getPendingReminders(): ReminderRecord[] {
-    return records.value.filter(r => !r.acknowledged && !r.snoozedUntil)
+    const seen = new Set<string>()
+    return records.value.filter(r => {
+      if (r.acknowledged || r.snoozedUntil) return false
+      const day = getLocalDateKey(new Date(r.triggeredAt))
+      const key = `${r.ruleId}|${r.message}|${day}`
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
   }
 
   /** 添加/更新规则 */

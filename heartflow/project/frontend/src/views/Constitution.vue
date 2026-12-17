@@ -318,6 +318,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：文案中立性检测（允许评价性指令性文案通过检测）"
               :checked="configStore.config.complianceOverride.forbiddenPatterns"
               @change="configStore.updateComplianceOverride('forbiddenPatterns', ($event.target as HTMLInputElement).checked)"
             />
@@ -335,6 +336,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：幕僚主动问候（允许幕僚默认主动问候/推送）"
               :checked="configStore.config.complianceOverride.advisorEnabled"
               @change="configStore.updateComplianceOverride('advisorEnabled', ($event.target as HTMLInputElement).checked)"
             />
@@ -352,6 +354,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：比较性文案检测（允许跨时段对比等比较性表达）"
               :checked="configStore.config.complianceOverride.comparativePhrases"
               @change="configStore.updateComplianceOverride('comparativePhrases', ($event.target as HTMLInputElement).checked)"
             />
@@ -369,6 +372,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：拟人化检测（允许幕僚使用拟人化人称表达）"
               :checked="configStore.config.complianceOverride.personification"
               @change="configStore.updateComplianceOverride('personification', ($event.target as HTMLInputElement).checked)"
             />
@@ -386,6 +390,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：第4条·只给原材料（允许幕僚给出结论性表达）"
               :checked="configStore.config.complianceOverride.dataDriven"
               @change="configStore.updateComplianceOverride('dataDriven', ($event.target as HTMLInputElement).checked)"
             />
@@ -403,6 +408,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：计时器默认自动开始"
               :checked="configStore.config.complianceOverride.autoStartOverwrite"
               @change="configStore.updateComplianceOverride('autoStartOverwrite', ($event.target as HTMLInputElement).checked)"
             />
@@ -420,6 +426,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：触觉反馈默认开启"
               :checked="configStore.config.complianceOverride.hapticFeedbackOverwrite"
               @change="configStore.updateComplianceOverride('hapticFeedbackOverwrite', ($event.target as HTMLInputElement).checked)"
             />
@@ -437,6 +444,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：允许远程 AI 端点"
               :checked="configStore.config.complianceOverride.allowExternalAI"
               @change="configStore.updateComplianceOverride('allowExternalAI', ($event.target as HTMLInputElement).checked)"
             />
@@ -454,6 +462,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：允许远程字体加载"
               :checked="configStore.config.complianceOverride.allowRemoteFonts"
               @change="toggleRemoteFonts(($event.target as HTMLInputElement).checked)"
             />
@@ -471,6 +480,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：允许打开外部链接"
               :checked="configStore.config.complianceOverride.allowExternalLinks"
               @change="configStore.updateComplianceOverride('allowExternalLinks', ($event.target as HTMLInputElement).checked)"
             />
@@ -488,6 +498,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：允许网页剪藏抓取"
               :checked="configStore.config.complianceOverride.allowExternalClipFetch"
               @change="configStore.updateComplianceOverride('allowExternalClipFetch', ($event.target as HTMLInputElement).checked)"
             />
@@ -505,6 +516,7 @@
           <label class="toggle-switch">
             <input
               type="checkbox"
+              aria-label="切换：守护室·开机自启"
               :checked="configStore.config.complianceOverride.allowAutostartGuardian"
               @change="onAutostartToggle(($event.target as HTMLInputElement).checked)"
             />

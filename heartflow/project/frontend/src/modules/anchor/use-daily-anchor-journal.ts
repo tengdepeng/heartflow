@@ -1,7 +1,8 @@
 import { ref, computed } from 'vue'
 import type { useAnchor } from './index'
 import type { Anchor } from './types'
-import { useAnchorJournals } from './anchor-journals'
+import { useAnchorJournals, type AnchorJournal as LegacyJournal } from './anchor-journals'
+import { useAnchorJournal } from './anchor-journal'
 
 type TAnchorApi = ReturnType<typeof useAnchor>
 type TJournalStore = ReturnType<typeof useAnchorJournals>
@@ -19,6 +20,22 @@ export function useDailyAnchorJournal(
 ) {
   const journals = journalStore.items
   journalStore.load()
+  // 「手札回溯」需同时看到两套手札数据：旧版精简手札（anchor_journals）
+  // 与 AnchorJournalPanel 使用的完整手札（hf:anchor_journals），否则新写的手札永远不出现在回溯里。
+  const modernJournalApi = useAnchorJournal()
+  const retroJournals = computed<LegacyJournal[]>(() => {
+    const modern: LegacyJournal[] = modernJournalApi.getAll().map(j => ({
+      anchorId: j.anchorId,
+      content: j.content,
+      createdAt: j.createdAt,
+      updatedAt: j.updatedAt,
+      ...(j.title ? { title: j.title } : {}),
+      ...(j.mood ? { mood: j.mood } : {}),
+    }))
+    const seen = new Set(modern.map(j => `${j.anchorId}|${j.createdAt}`))
+    const legacy = journals.value.filter(j => !seen.has(`${j.anchorId}|${j.createdAt}`))
+    return [...modern, ...legacy]
+  })
   const selectedJournalAnchorId = ref<string | null>(null)
   const journalDraft = ref('')
   const journalSavedHint = ref('')
@@ -90,6 +107,7 @@ export function useDailyAnchorJournal(
 
   return {
     journals,
+    retroJournals,
     selectedJournalAnchorId,
     journalDraft,
     journalSavedHint,

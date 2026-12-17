@@ -489,7 +489,7 @@
     <!-- ============================================================ -->
     <!-- 手札回溯（INCR-378 补挂载孤儿引擎 anchor-journals 查询纯函数 + anchor-journal-templates：那年今日/心情分布/组合检索/书写脚手架，薄委托） -->
     <!-- ============================================================ -->
-    <AnchorJournalRetroPanel :journals="journals" />
+    <AnchorJournalRetroPanel :journals="retroJournals" />
 
     <!-- 光丝串联（INCR-412 补挂载孤儿引擎 anchor-threads：锚点间光丝 · 锚点↔留光阁联动 · 完成推进预览 · 锚点池倒入预览，薄委托） -->
     <AnchorThreadsPanel :anchors="anchor.allAnchors.value" />
@@ -627,6 +627,7 @@ const {
 // ---- 手札日记（Journal → composable，逻辑零变化） ----
 const {
   journals,
+  retroJournals,
   selectedJournalAnchorId,
   journalDraft,
   journalSavedHint,

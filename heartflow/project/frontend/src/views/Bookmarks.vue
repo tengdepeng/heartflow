@@ -97,7 +97,7 @@
           <span class="drawer-arrow" :class="{ open: openDrawers.has(folder.name) }">▼</span>
         </div>
         <div v-if="openDrawers.has(folder.name)" class="drawer-content">
-          <div v-for="b in folder.bookmarks" :key="b.bookmark_id" class="bookmark-card" :class="cardClass(b)" role="button" tabindex="0" :aria-label="'翻转书签 ' + b.title" @click="toggleCardFlip(b.bookmark_id)" @keydown.enter.prevent="toggleCardFlip(b.bookmark_id)" @keydown.space.prevent="toggleCardFlip(b.bookmark_id)">
+          <div v-for="b in folder.bookmarks" :key="b.bookmark_id" class="bookmark-card" :class="cardClass(b)" role="button" tabindex="0" :aria-label="'翻转书签 ' + b.title" :aria-pressed="flippedCards.has(b.bookmark_id)" @click="toggleCardFlip(b.bookmark_id)" @keydown.enter.self.prevent="toggleCardFlip(b.bookmark_id)" @keydown.space.self.prevent="toggleCardFlip(b.bookmark_id)">
             <div class="card-inner" :class="{ flipped: flippedCards.has(b.bookmark_id) }">
               <!-- 正面 -->
               <div class="card-front">
@@ -655,6 +655,7 @@ function fmt(iso: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: var(--bg-card);
   transition: all var(--hf-motion-lg);
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 .card-front {
@@ -666,6 +667,23 @@ function fmt(iso: string) {
   transform: rotateY(180deg);
   padding: var(--hf-s-sm) var(--hf-s-md);
   overflow-y: auto;
+  /* 未翻转时背面不参与命中测试，避免覆盖正面或抢占键盘焦点 */
+  visibility: hidden;
+  pointer-events: none;
+}
+/* 翻转后由背面撑开高度，正面完全退出交互与可读层 */
+.card-inner.flipped .card-front {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.card-inner.flipped .card-back {
+  position: relative;
+  inset: auto;
+  overflow-y: visible;
+  visibility: visible;
+  pointer-events: auto;
 }
 .card-back-content {
   width: 100%;

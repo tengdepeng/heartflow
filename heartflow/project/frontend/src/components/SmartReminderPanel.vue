@@ -24,7 +24,7 @@
           <span class="sr-rule-type" :style="{ color: RULE_TYPE_META[rule.type].color }">
             {{ RULE_TYPE_META[rule.type].icon }} {{ RULE_TYPE_META[rule.type].label }}
           </span>
-          <span class="sr-rule-msg">{{ rule.messageTemplate }}</span>
+          <span class="sr-rule-msg">{{ rulePreview(rule) }}</span>
           <span class="sr-rule-prio" :class="`prio-${rule.priority}`">{{ PRIORITY_LABELS[rule.priority] }}</span>
         </div>
         <button
@@ -79,6 +79,19 @@ const records = computed(() => reminder.records.value)
 
 function runCheck() {
   reminder.checkReminders(props.anchors)
+}
+
+/** 规则列表展示示例文案：把运行期占位符替换成条件阈值，避免界面出现原始 {days}/{count}。 */
+function rulePreview(rule: ReminderRule): string {
+  const { condition } = rule
+  const values: Record<string, string | number | undefined> = {
+    anchorText: '锚点',
+    days: rule.type === 'streak' ? condition.streakDays : condition.idleDays,
+    count: rule.type === 'drift' ? condition.maxDriftCount : 'N',
+  }
+  return rule.messageTemplate.replace(/\{(\w+)\}/g, (_, key: string) =>
+    String(values[key] ?? '…'),
+  )
 }
 
 function ack(id: string) {

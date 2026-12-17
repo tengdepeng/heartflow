@@ -74,6 +74,51 @@ describe('SmartReminderPanel 智能提醒', () => {
     expect(wrapper.text()).toContain('待确认')
   })
 
+  it('规则列表展示可读示例文案，不暴露 {days}/{count} 等原始占位符', async () => {
+    const wrapper = await mountPanel()
+    const ruleText = wrapper.findAll('.sr-rule').map(r => r.text()).join('\n')
+    expect(ruleText).not.toMatch(/\{[a-zA-Z_]+\}/)
+    expect(ruleText).toContain('连续 5 天')
+    expect(ruleText).toContain('3 天没有完成锚点')
+  })
+
+  it('同一天重复检查提醒不重复生成同一条待确认', async () => {
+    const wrapper = await mountPanel([anchor({ priority: 'must' })])
+    const btn = wrapper.find('.hf-btn--primary')
+    await btn.trigger('click')
+    await wrapper.vm.$nextTick()
+    await btn.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('.sr-pending')).toHaveLength(1)
+  })
+
+  it('漂移规则按锚点分别生成提醒，重复检查不累加', async () => {
+    const rules = [{
+      id: 'drift-rule',
+      type: 'drift',
+      enabled: true,
+      condition: { maxDriftCount: 2 },
+      messageTemplate: '"{anchorText}" 已经漂移了 {count} 次',
+      priority: 'medium',
+      repeat: 'once',
+    }]
+    const wrapper = await mountPanel(
+      [
+        anchor({ id: 'a1', text: '甲', driftCount: 3 }),
+        anchor({ id: 'a2', text: '乙', driftCount: 4 }),
+      ],
+      { 'hf:anchor:reminder_rules': rules },
+    )
+    const btn = wrapper.find('.hf-btn--primary')
+    await btn.trigger('click')
+    await wrapper.vm.$nextTick()
+    await btn.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('.sr-pending')).toHaveLength(2)
+    expect(wrapper.text()).toContain('"甲" 已经漂移了 3 次')
+    expect(wrapper.text()).toContain('"乙" 已经漂移了 4 次')
+  })
+
   it('确认提醒后不再待确认', async () => {
     const wrapper = await mountPanel([anchor({ priority: 'must' })])
     await wrapper.find('.hf-btn--primary').trigger('click')
