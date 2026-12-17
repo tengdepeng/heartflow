@@ -114,6 +114,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { storage, trackStorage } from '../../engine/storage'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 
 const emit = defineEmits<{
   (e: 'navigate', roomId: string): void
@@ -156,6 +157,7 @@ const memoryForm = ref({ title: '', content: '' })
 // Esc 关闭契约：详情浮层与记忆表单可叠（表单更晚渲染 ⇒ 处于栈顶）
 useEscapeDismiss(() => !!selectedPoint.value, () => { selectedPoint.value = null })
 useEscapeDismiss(() => showMemoryForm.value, () => { showMemoryForm.value = false })
+useBodyScrollLock(() => !!selectedPoint.value || showMemoryForm.value)
 
 // ---- 记忆藏量（真实数据联动）----
 // trackStorage() 必须写在 getter 内：loadSchema 不碰任何 ref，

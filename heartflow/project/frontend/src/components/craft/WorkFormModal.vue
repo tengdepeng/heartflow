@@ -79,11 +79,13 @@
 import { useCraftUi } from '../../modules/craft/useCraftUi'
 import { STATUS_LABEL, TYPE_LABEL } from '../../modules/craft/types'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 const ui = useCraftUi()
 const { showModal, isEditing, form, closeModal, handleSaveWork, lightForms } = ui
 
 // Esc 关闭（浮层统一契约：仅打开时响应）
 useEscapeDismiss(() => showModal.value, closeModal)
+useBodyScrollLock(() => showModal.value)
 </script>
 
 <!-- craft-shared.css 由视图全局 import 一次，此处不再 scoped 重复编译。 -->

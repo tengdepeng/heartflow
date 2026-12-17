@@ -31,6 +31,7 @@
 <script setup lang="ts">
 import { useKtUi } from '../../modules/knowledge/useKnowledgeTowerUi'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 const {
   showModal,
   editing,
@@ -41,6 +42,7 @@ const {
 
 // Esc 关闭（浮层统一契约：仅打开时响应）
 useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
+useBodyScrollLock(() => showModal.value)
 </script>
 <!-- knowledge-shared.css 由 KnowledgeTower.vue 全局 import 一次，此处只定义新增的元数据行布局。 -->
 <style scoped>

@@ -258,6 +258,7 @@ import {
 } from '../modules/anchor/photo-filter-presets'
 import type { TPhotoEditOp } from '../modules/anchor/photo-diary'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 const props = defineProps<{
   date: string
@@ -276,6 +277,7 @@ const emit = defineEmits<{
 // 本组件由父级 v-if 条件渲染 ⇒ 挂载即打开；Esc 关掉工具条（比它更下层的
 // 查看器在栈里更靠前，故一次 Esc 只关最上层的工具条）
 useEscapeDismiss(() => true, () => emit('close'))
+useBodyScrollLock(() => true)
 
 // 本地预览态：面板是持久化唯一真源（点一下 → emit → 面板 store 更新 →  prop 回传）；
 // 这里本地乐观更新是为了「连点旋转」时预览不卡帧，watch 负责与 prop 最终对齐。

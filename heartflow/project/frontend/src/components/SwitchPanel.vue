@@ -11,6 +11,7 @@
 import { computed } from 'vue'
 import { useLayerSwitch } from '../composables/useLayerSwitch'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useConfigStore } from '../stores/config'
 import type { WorldShellType, SurfaceState } from '../types'
 
@@ -19,6 +20,7 @@ const configStore = useConfigStore()
 
 // Esc 关闭契约：只有打开中才响应，嵌套时仅最上层响应
 useEscapeDismiss(() => isOpen.value, close)
+useBodyScrollLock(() => isOpen.value)
 
 const shells: { value: WorldShellType; label: string }[] = [
   { value: 'solid', label: '纯色' },

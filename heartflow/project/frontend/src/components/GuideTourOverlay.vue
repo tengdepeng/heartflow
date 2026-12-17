@@ -7,8 +7,13 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useGuideTour, computeTooltip } from '../modules/guide-tour/guide-tour'
 import type { Rect } from '../modules/guide-tour/guide-tour'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 const { isActive, activeStep, index, total, isLast, next, prev, skip } = useGuideTour()
+// 引导蒙层：Esc 跳过 + 背景滚动锁（覆盖层打开期间底页不滚动）
+useEscapeDismiss(() => isActive.value && !!activeStep.value, skip)
+useBodyScrollLock(() => isActive.value && !!activeStep.value)
 
 const targetRect = ref<Rect>({ left: 0, top: 0, width: 0, height: 0 })
 const tooltipStyle = ref<Record<string, string>>({})

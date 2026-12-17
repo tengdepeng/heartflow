@@ -41,6 +41,7 @@ import { ref, reactive } from 'vue'
 import { IMPORT_SOURCE_TYPES, createImportSource } from '../modules/knowledge/importer'
 import type { ImportSourceType } from '../modules/knowledge/importer'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 const emit = defineEmits<{
   close: []
@@ -49,6 +50,7 @@ const emit = defineEmits<{
 
 // Esc 关闭：本浮层由父级 v-if 控制挂载，挂着即「打开」
 useEscapeDismiss(() => true, () => emit('close'))
+useBodyScrollLock(() => true)
 
 const selectedType = ref<ImportSourceType>('book')
 const formTitle = ref('')

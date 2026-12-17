@@ -851,6 +851,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref, onUnmounted, watch } from 'vue'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import {
   usePhotoDiary,
   todayKey,
@@ -1341,6 +1342,8 @@ const {
 } = usePhotoDiaryCalendar({ diary, openViewer: (d, i) => openViewer(d, i) })
 
 const viewerEntry = computed(() => (viewer.open ? diary.getByDate(viewer.date) : undefined))
+// 全屏照片查看器打开期间锁住背景滚动
+useBodyScrollLock(() => viewer.open && !!viewerEntry.value)
 
 // ---- I1 · 照片设为壁纸：显式点击才写 KV，取消即恢复 launcher 背景 ----
 const launcherSpace = useLauncherSpace()

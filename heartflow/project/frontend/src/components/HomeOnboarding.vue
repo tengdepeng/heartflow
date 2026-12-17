@@ -48,6 +48,7 @@
 // 首次体验引导 · 呈现层：纯逻辑在 modules/customization/home-onboarding.ts。
 // 宪法第二条：总开关默认关、一次展示持久化、勾选才写 KV、跳过零强制。
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import {
   ONBOARDING_ITEMS,
   useHomeOnboarding,
@@ -60,6 +61,7 @@ const { enabled, shown } = useHomeOnboarding()
 const items = ONBOARDING_ITEMS
 const picked = ref<Set<string>>(new Set())
 const visible = computed(() => shouldShowOnboarding(enabled.value, shown.value))
+useBodyScrollLock(visible)
 const cardRef = ref<HTMLElement | null>(null)
 
 function toggle(key: string, checked: boolean): void {
