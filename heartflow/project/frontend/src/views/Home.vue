@@ -111,6 +111,7 @@
           <button
             v-if="gardenPoster && orbPos && pocketOpen"
             class="orb-reset-pos"
+            :class="{ 'is-below': orbResetBelow }"
             type="button"
             aria-label="计时器归位"
             title="计时器归位"
@@ -532,6 +533,8 @@ const orbStyle = computed((): Record<string, string> => {
   if (!gardenPoster.value || !orbPos.value) return {}
   return { left: `${orbPos.value.x}px`, top: `${orbPos.value.y}px`, right: 'auto', bottom: 'auto' }
 })
+/** 球贴近视口顶部时“归位”按钮改挂球下方，避免 top:-30px 被甩出屏幕点不到 */
+const orbResetBelow = computed(() => !!orbPos.value && orbPos.value.y < 40)
 
 function onOrbPointerDown(e: PointerEvent) {
   if (!gardenPoster.value || e.button !== 0 || !focusOrbEl.value) return
@@ -1372,6 +1375,10 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   cursor: pointer;
   z-index: 8;
 }
+.garden-poster .orb-reset-pos.is-below {
+  top: auto;
+  bottom: -30px;
+}
 [data-bg="light"] .garden-poster .orb-reset-pos {
   background: rgba(255, 250, 240, 0.92);
   color: #7a4a13;
@@ -1394,141 +1401,6 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 .garden-poster .focus-orb :deep(.bead-aura) {
   inset: -22px;
 }
-/* 功能面板：默认收进珠子，点击珠子（.pocket-open）才浮出。不用 hover ⇒ 触屏可点。
-   hover/focus-within 仍保留为键盘与桌面快捷路径，功能一条不丢。
-
-   ★ 真机修复：面板不再相对可拖动的球定位。原实现 right:0/bottom:186px 相对
-   .focus-orb（仅 92px 宽），内部 .timer-panel 274px 用 left:50% 居中会向两边
-   各伸 91px ⇒ 球拖到左边 x=-91（按钮全裁）、球在右下 right=465>390（右侧裁）。
-   球可被拖到任意角落，「贴球定位」无解。改为 fixed 锚定视口安全区 + 水平居中
-   + 宽度钳制，任意球位/任意视口都完整可见；球本身（计时/拖拽/归位）不受影响。
-   祖先链 .view-entrance.enter-to 终态 transform:none、非沉浸 .focus-orb 无
-   transform，故 fixed 相对视口（已用真机 DOM 探针验证）。 */
-/* ★ 2026-12-09 重新设计：不再是一堆深色半透明控件散在宣纸/黑底交界（白字在浅底
-   看不清、与场景割裂）。整块收进一张「宣纸笺」——暖白纸面 + 细褐边 + 柔和投影，
-   内部控件全部换成墨褐配色。定位仍 fixed 居中（保留防裁切修复），与球位置解耦。 */
-.garden-poster .orb-controls {
-  position: fixed;
-  left: 50%;
-  bottom: clamp(96px, 16vh, 160px);
-  transform: translateX(-50%);
-  width: min(320px, calc(100vw - 32px));
-  max-height: 64dvh;
-  overflow-y: auto;
-  z-index: calc(var(--hf-z-raised) + 3);
-  /* 宣纸笺卡面 */
-  padding: 16px 16px 14px;
-  border: 1px solid rgba(122, 74, 19, 0.26);
-  border-radius: 18px;
-  background: linear-gradient(160deg, rgba(255, 252, 244, 0.97), rgba(246, 237, 219, 0.96));
-  box-shadow: 0 18px 50px rgba(66, 42, 18, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms);
-}
-.garden-poster.pocket-open .orb-controls {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-/* 宣纸笺内部：把 TimerControls 的深底白字整套换肤为墨褐字，浅底可读、与花园同调 */
-.garden-poster .orb-controls :deep(.timer-controls) { gap: 10px; }
-.garden-poster .orb-controls :deep(.timer-status) {
-  background: rgba(122, 74, 19, 0.08);
-  border-color: rgba(122, 74, 19, 0.16);
-  color: #6b4a24;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-.garden-poster .orb-controls :deep(.timer-status__label) { color: #5c3d19; }
-.garden-poster .orb-controls :deep(.timer-status__meta) { color: rgba(92, 61, 25, 0.6); }
-.garden-poster .orb-controls :deep(.timer-status--running .timer-status__dot) {
-  background: #4f9d6c;
-  box-shadow: 0 0 0 5px rgba(79, 157, 108, 0.16);
-}
-.garden-poster .orb-controls :deep(.timer-status--paused .timer-status__dot) {
-  background: #c8912f;
-  box-shadow: 0 0 0 5px rgba(200, 145, 47, 0.16);
-}
-.garden-poster .orb-controls :deep(.mode-tabs) {
-  background: rgba(122, 74, 19, 0.07);
-  border-color: rgba(122, 74, 19, 0.16);
-  box-shadow: none;
-  backdrop-filter: none;
-}
-.garden-poster .orb-controls :deep(.mode-tab) { color: #7a5630; }
-.garden-poster .orb-controls :deep(.mode-tab:hover) { color: #5c3d19; background: rgba(122, 74, 19, 0.1); }
-.garden-poster .orb-controls :deep(.mode-tab.active) {
-  background: linear-gradient(180deg, #8a5a22, #6b4216);
-  color: #fff6e6;
-  box-shadow: 0 6px 14px rgba(107, 66, 22, 0.3);
-}
-.garden-poster .orb-controls :deep(.mode-tab--more) { background: transparent; color: #7a5630; }
-.garden-poster .orb-controls :deep(.mode-tab--more:hover),
-.garden-poster .orb-controls :deep(.mode-tab--more.open) { background: rgba(122, 74, 19, 0.1); color: #5c3d19; }
-.garden-poster .orb-controls :deep(.overflow-toggle) {
-  background: rgba(122, 74, 19, 0.06);
-  border-color: rgba(122, 74, 19, 0.16);
-  color: #7a5630;
-  backdrop-filter: none;
-}
-.garden-poster .orb-controls :deep(.overflow-toggle:hover) { color: #5c3d19; background: rgba(122, 74, 19, 0.12); }
-.garden-poster .orb-controls :deep(.overflow-toggle.active) {
-  background: linear-gradient(180deg, #8a5a22, #6b4216);
-  border-color: #6b4216;
-  color: #fff6e6;
-  box-shadow: 0 6px 14px rgba(107, 66, 22, 0.26);
-}
-.garden-poster .orb-controls :deep(.countdown-input) {
-  background: rgba(122, 74, 19, 0.06);
-  border-color: rgba(122, 74, 19, 0.18);
-  backdrop-filter: none;
-}
-.garden-poster .orb-controls :deep(.countdown-input__field) { color: #5c3d19; }
-.garden-poster .orb-controls :deep(.countdown-input__unit) { color: rgba(92, 61, 25, 0.7); }
-.garden-poster .orb-controls :deep(.btn-primary) {
-  background: linear-gradient(180deg, #8a5a22, #6b4216);
-  border-color: #5c3812;
-  color: #fff6e6;
-  box-shadow: 0 6px 16px rgba(107, 66, 22, 0.3);
-}
-.garden-poster .orb-controls :deep(.btn-primary:hover) { background: linear-gradient(180deg, #98652a, #77491a); }
-.garden-poster .orb-controls :deep(.btn-secondary) {
-  background: rgba(122, 74, 19, 0.08);
-  border-color: rgba(122, 74, 19, 0.22);
-  color: #6b4216;
-  box-shadow: none;
-}
-.garden-poster .orb-controls :deep(.btn-secondary:hover) { background: rgba(122, 74, 19, 0.15); }
-.garden-poster .orb-controls :deep(.btn-finish) {
-  background: linear-gradient(180deg, #4f9d6c, #3d7d55);
-  border-color: #3d7d55;
-  color: #f2fff7;
-  box-shadow: 0 6px 14px rgba(61, 125, 85, 0.28);
-}
-/* 时钟形态切换：同样固定在视口（顶部安全区），避免随球拖到边缘被裁。
-   不再用 bottom，否则与 top 同时存在会把 fixed 元素纵向拉伸。 */
-.garden-poster .immersive-bar {
-  position: fixed;
-  left: 50%;
-  top: max(14px, env(safe-area-inset-top, 0px));
-  bottom: auto;
-  transform: translateX(-50%);
-  width: min(300px, calc(100vw - 24px));
-  justify-content: center;
-  z-index: calc(var(--hf-z-raised) + 3);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms);
-}
-.garden-poster.pocket-open .immersive-bar {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
 /* 右下角计时器换皮：暖金发光环 + 琥珀实心盘 + 白字（复刻样图金线圆）。
    JadeBead 全局复用，不动组件本身，只在样图构图下隐藏白瓷玻璃层、垫琥珀盘。
    点击 toggle 仍由 JadeBead 的 svg 承担，功能不变。 */
@@ -1681,25 +1553,6 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 .garden-poster :deep(.gsc-harvest) { color: #6b4216; border-color: rgba(122, 74, 19, 0.28); }
 .garden-poster :deep(.gsc-btn) { background: #c8912f; color: #3a2408; border-color: #a9751f; }
 .garden-poster :deep(.gsc-harvest--ready) { color: #8a5a22; border-color: #8a5a22; }
-/* 沉浸条：深底白字 → 宣纸墨字 */
-.garden-poster .immersive-bar {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-.garden-poster :deep(.immersive-enter),
-.garden-poster :deep(.immersive-mode) {
-  background: rgba(255, 250, 240, 0.94);
-  border: 1px solid rgba(122, 74, 19, 0.24);
-  color: #6b4216;
-  box-shadow: 0 6px 16px rgba(66, 42, 18, 0.16);
-}
-.garden-poster :deep(.immersive-mode.active) {
-  background: #8a5a22;
-  color: #fff6e6;
-  border-color: #6b4216;
-}
-
 /* poster 宣纸底上的深主题卡片（今日决策台 / 陪伴条 / 专注小结）文字发灰：
    这些卡片浮在浅宣纸上却沿用深主题的 --text-* 浅色变量，截图实测近不可读。
    局部重定义文字令牌为深墨褐（与 .gsc / 沉浸条同套路），一处覆盖全部后代；
@@ -1769,9 +1622,6 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
     right: 16px;
     bottom: calc(104px + env(safe-area-inset-bottom, 0px));
   }
-  /* 面板已改 fixed 视口居中宣纸笺（见主规则），窄屏保持同一锚点只微调；
-     不再用相对球的 right:0，避免拖到边缘被裁 */
-  .garden-poster .orb-controls { bottom: clamp(84px, 14vh, 120px); }
   .garden-poster :deep(.gsc) { bottom: 330px; }
   .garden-poster .focus-orb :deep(.bead-svg) {
     width: 92px;
