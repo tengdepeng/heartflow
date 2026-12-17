@@ -1225,7 +1225,8 @@
       "key": "hf:craft:works",
       "files": [
         "src/modules/career/career-growth-loop.ts",
-        "src/modules/craft/craft-store.ts"
+        "src/modules/craft/craft-store.ts",
+        "src/modules/worklog/use-shift-analytics.ts"
       ]
     },
     {
@@ -3981,12 +3982,6 @@
       "files": [
         "src/components/guard-room/GovernPanel.vue",
         "src/modules/data-sovereignty/composables/useDataExtradition.ts"
-      ]
-    },
-    {
-      "key": "hf:timer:today-completed",
-      "files": [
-        "src/components/PosterStatsCard.vue"
       ]
     },
     {
@@ -9038,6 +9033,14 @@
     {
       "file": "src/views/GuardRoom.vue",
       "expr": "EMBEDDED_KEY"
+    },
+    {
+      "file": "src/views/Home.vue",
+      "expr": "ORB_POS_KEY"
+    },
+    {
+      "file": "src/views/Home.vue",
+      "expr": "ORB_POS_KEY"
     },
     {
       "file": "src/views/Home.vue",
