@@ -52,7 +52,7 @@
           <span class="jn-entry-mood">{{ MOOD_ICONS[e.mood] }}</span>
           <span class="jn-entry-title">{{ e.title }}</span>
           <span class="jn-entry-season">{{ seasonLabel(e.season) }} {{ e.year }}</span>
-          <button class="jn-entry-del" @click="removeEntry(e.id)" aria-label="删除这条日志">×</button>
+          <button class="jn-entry-del" @click="removeEntry(e.id)" aria-label="删除这条日志"><UiIcon name="close" /></button>
         </div>
         <p class="jn-entry-content">{{ e.content }}</p>
         <div class="jn-entry-meta">
@@ -83,6 +83,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive } from 'vue'
 import { useJournalStore } from '../modules/seasonal/journal-store'
 import {

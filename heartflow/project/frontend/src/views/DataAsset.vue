@@ -166,7 +166,7 @@
             <div class="bi-preview-head">
               <span class="bi-preview-title">{{ biPreview.name }}</span>
               <span class="bi-preview-meta">{{ biPreview.kind }} · {{ biPreview.size }} bytes</span>
-              <button aria-label="关闭预览" class="bi-preview-close" @click="biClosePreview">✕</button>
+              <button aria-label="关闭预览" class="bi-preview-close" @click="biClosePreview"><UiIcon name="close" /></button>
             </div>
             <div class="bi-preview-body">
               <img v-if="biPreview.kind === 'image'" :src="biPreview.content" class="bi-preview-img" :alt="biPreview.name" />
@@ -246,6 +246,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 const shellProps = defineProps<{ embedded?: boolean }>()
 import RoomGlyph from '../components/RoomGlyph.vue'
 import { ref, computed, onMounted } from 'vue'

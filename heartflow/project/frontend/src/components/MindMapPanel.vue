@@ -120,7 +120,7 @@
               <span v-for="t in node.tags.slice(0, 2)" :key="t" class="mm-node-tag">{{ t }}</span>
             </span>
             <button class="mm-node-add" title="添加子节点" @click="startAddChild(node)">＋</button>
-            <button v-if="!node.isRoot" class="mm-node-del" title="删除" @click="removeNode(node)">✕</button>
+            <button v-if="!node.isRoot" class="mm-node-del" title="删除" @click="removeNode(node)"><UiIcon name="close" /></button>
           </div>
         </div>
       </template>
@@ -138,6 +138,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { getLocalDateKey } from '../utils/time'
 import { computed, reactive, ref, watch } from 'vue'
 import { useMindMap, mapToOutline, outlineTextToNodes } from '../modules/note'

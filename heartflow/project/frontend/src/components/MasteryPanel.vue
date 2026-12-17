@@ -48,7 +48,7 @@
             <input v-model.number="scoreInput[i.id]" type="number" min="0" max="100" class="my-input my-score" placeholder="0-100" />
             <button class="hf-btn hf-btn--sm" @click="record(i.id)" :disabled="scoreInput[i.id] === undefined || scoreInput[i.id] === null">记录</button>
           </span>
-          <button aria-label="删除" class="my-del" @click="remove(i.id)">×</button>
+          <button aria-label="删除" class="my-del" @click="remove(i.id)"><UiIcon name="close" /></button>
         </li>
       </ul>
       <p v-else class="my-empty">暂无知识点。添加一个想掌握的主题。</p>
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive } from 'vue'
 import { useMastery, MASTERY_STATE_META } from '../modules/mastery'
 

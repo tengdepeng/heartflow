@@ -270,7 +270,7 @@
 
         <!-- 聚焦卡：点世界节点后转到面前的大图标 + 房间名；再点一次或按按钮才进房间 -->
         <div v-if="focusedRoom" class="astrolabe-focus-card" role="dialog" aria-label="房间焦点">
-          <button class="afc-close" @click="clearFocus" aria-label="返回星盘">✕</button>
+          <button class="afc-close" @click="clearFocus" aria-label="返回星盘"><UiIcon name="close" /></button>
           <div class="afc-glyph">
             <RoomGlyph :room-id="focusedRoom.id" :fallback="focusedRoom.icon" size="2.6rem" />
           </div>
@@ -289,6 +289,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../../components/ui/UiIcon.vue'
 import { ref, computed, watch, inject, onMounted, onUnmounted } from 'vue'
 import { useAstrolabe } from './useAstrolabe'
 import { useAstrolabeTheme } from './useAstrolabeTheme'

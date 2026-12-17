@@ -48,7 +48,7 @@
         </div>
         <div class="lnp-row-ops">
           <button v-if="loanStatus(l) === 'outstanding'" class="hf-btn hf-btn--ghost" @click="toggleSettle(l.id)">💱 结算</button>
-          <button class="lnp-del" :title="'删除' + l.counterparty" @click="emit('remove', l.id)">✕</button>
+          <button class="lnp-del" :title="'删除' + l.counterparty" @click="emit('remove', l.id)"><UiIcon name="close" /></button>
         </div>
 
         <!-- 结算（还款/收债）内联表单 -->
@@ -89,6 +89,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref } from 'vue'
 import {
   loanStatus,

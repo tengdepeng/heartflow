@@ -23,7 +23,7 @@
           :title="note.displayMode === 'minimized' ? '展开' : '最小化'"
           @click.stop="toggleMinimize"
         >{{ note.displayMode === 'minimized' ? '🔽' : '🔼' }}</button>
-        <button class="sticky-btn close-btn" title="关闭便签" @click.stop="close">✕</button>
+        <button class="sticky-btn close-btn" title="关闭便签" @click.stop="close"><UiIcon name="close" /></button>
       </div>
     </div>
 
@@ -41,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed } from 'vue'
 import type { StickyNote } from '../modules/note'
 import { renderMarkdown } from '../utils/markdown'

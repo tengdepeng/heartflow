@@ -64,7 +64,7 @@
         <div v-if="requiredSkills.length" class="lpp-chips">
           <span v-for="(r, i) in requiredSkills" :key="i" class="lpp-chip">
             {{ r.name }} · {{ SKILL_CATEGORY_META[r.category].label }} → {{ PROFICIENCY_META[r.targetProficiency].label }}
-            <button class="lpp-chip-x" @click="removeRequiredSkill(i)" title="移除">✕</button>
+            <button class="lpp-chip-x" @click="removeRequiredSkill(i)" title="移除"><UiIcon name="close" /></button>
           </span>
         </div>
         <p v-if="!requiredSkills.length" class="lpp-hint">添加目标技能与期望熟练度，对照现有技能图谱测算缺口</p>
@@ -145,6 +145,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useLearningPath, LEARNING_PATH_TYPE_META } from '../modules/career/skill-path'

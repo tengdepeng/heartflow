@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 // ============================================================
 // 外链房 · AI 模型与接口设置
 //
@@ -313,7 +314,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
       <div class="ai-modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑提供商' : '新增提供商'">
         <div class="ai-modal-head">
           <span>{{ editingId ? '编辑提供商' : '新增提供商' }}</span>
-          <button class="ai-x" @click="closeForm" aria-label="关闭">✕</button>
+          <button class="ai-x" @click="closeForm" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
 
         <div class="ai-form">

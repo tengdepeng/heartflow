@@ -54,7 +54,7 @@
           <span class="iv-kind-tag" :style="{ background: meta(h.kind).color + '22', color: meta(h.kind).color }">{{ meta(h.kind).icon }} {{ meta(h.kind).label }}</span>
           <span class="iv-name">{{ h.name }}</span>
           <span class="iv-cur">{{ h.currency || base }}</span>
-          <button class="iv-del" @click="onRemove(h.id)" title="删除持仓">✕</button>
+          <button class="iv-del" @click="onRemove(h.id)" title="删除持仓"><UiIcon name="close" /></button>
         </div>
         <div class="iv-rows">
           <div class="iv-rmeta"><span>数量</span><b>{{ fmt(h.quantity) }}</b></div>
@@ -73,6 +73,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import {
   useHoldings,

@@ -39,7 +39,7 @@
           </div>
           <button v-if="!b.isActive" class="hf-btn hf-btn--sm bmp-switch-btn" @click="switchTo(b.id)">切换</button>
           <span v-else class="bmp-branch-active">当前</span>
-          <button v-if="b.id !== 'pw_trunk' && !b.isActive" class="hf-btn hf-btn--sm bmp-del-btn" @click="removeBranch(b.id)" aria-label="删除这条分支">✕</button>
+          <button v-if="b.id !== 'pw_trunk' && !b.isActive" class="hf-btn hf-btn--sm bmp-del-btn" @click="removeBranch(b.id)" aria-label="删除这条分支"><UiIcon name="close" /></button>
         </div>
       </div>
       <div v-else class="bmp-empty">还没有分支。</div>
@@ -65,7 +65,7 @@
             <span class="bmp-cp-meta">{{ cp.description || '无描述' }} · {{ fmtDate(cp.createdAt) }}</span>
             <span v-if="cp.tags.length" class="bmp-cp-tags">{{ cp.tags.join(' · ') }}</span>
           </div>
-          <button class="hf-btn hf-btn--sm bmp-del-btn" @click="removeCheckpoint(cp.id)" aria-label="删除这个检查点">✕</button>
+          <button class="hf-btn hf-btn--sm bmp-del-btn" @click="removeCheckpoint(cp.id)" aria-label="删除这个检查点"><UiIcon name="close" /></button>
         </div>
       </div>
       <div v-else class="bmp-empty">当前分支还没有检查点。</div>
@@ -95,6 +95,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, reactive } from 'vue'
 import { useParallelWorld, BRANCH_COLORS } from '../modules/parallel-world'
 

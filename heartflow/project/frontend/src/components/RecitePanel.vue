@@ -30,7 +30,7 @@
             <span class="rc-chip">最佳 {{ c.bestAccuracy }}%</span>
             <span class="rc-chip">练习 {{ c.attempts }} 次</span>
             <button class="hf-btn hf-btn--sm" @click="togglePractice(c.id)">{{ practiceId === c.id ? '收起' : '背诵' }}</button>
-            <button class="rc-del" @click="remove(c.id)" aria-label="删除这条练习">×</button>
+            <button class="rc-del" @click="remove(c.id)" aria-label="删除这条练习"><UiIcon name="close" /></button>
           </div>
           <div v-if="practiceId === c.id" class="rc-practice">
             <div class="rc-masked">{{ maskedText(c) }}</div>
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref } from 'vue'
 import { useRecite, reciteOverview, reciteStepDistribution, reciteRhythm } from '../modules/recite'
 import type { ReciteCard, ReciteResult, TextLang } from '../modules/recite'

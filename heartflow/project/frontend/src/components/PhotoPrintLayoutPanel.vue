@@ -68,7 +68,7 @@
             @dragstart="onDragStart(i)" @dragover.prevent @drop="onDrop(i)">
             <span class="pl-order">{{ i + 1 }}</span>
             <span class="pl-item-name">{{ key }}</span>
-            <button class="pl-del" :data-test="`pl-remove-${i}`" @click="removeAt(i)" aria-label="移除">×</button>
+            <button class="pl-del" :data-test="`pl-remove-${i}`" @click="removeAt(i)" aria-label="移除"><UiIcon name="close" /></button>
           </div>
         </div>
       </div>
@@ -84,6 +84,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import type { PhotoEntry, PhotoAlbum } from '../modules/anchor/photo-diary'
 import {

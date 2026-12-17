@@ -87,7 +87,7 @@
           class="bag-search-input"
           placeholder="搜索物品或标签..."
         />
-        <button aria-label="清空搜索" v-if="searchQuery" class="bag-search-clear" @click="searchQuery = ''">✕</button>
+        <button aria-label="清空搜索" v-if="searchQuery" class="bag-search-clear" @click="searchQuery = ''"><UiIcon name="close" /></button>
       </div>
     </section>
 
@@ -254,7 +254,7 @@
           <span class="bag-modal-title">
             {{ editingCategory.icon }} {{ editingCategory.name }} — 编辑物品
           </span>
-          <button class="bag-modal-close" @click="closeModal" aria-label="关闭">✕</button>
+          <button class="bag-modal-close" @click="closeModal" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
         <div class="bag-modal-body">
           <div
@@ -292,7 +292,7 @@
                 placeholder="备注（可选）"
               />
             </div>
-            <button class="bmir-remove" @click="removeItemFromEdit(idx)" title="移除物品">✕</button>
+            <button class="bmir-remove" @click="removeItemFromEdit(idx)" title="移除物品"><UiIcon name="close" /></button>
           </div>
           <button class="bag-modal-add-item" @click="addItemToEdit">+ 添加物品</button>
         </div>
@@ -308,7 +308,7 @@
       <div class="bag-modal bag-modal--evo" role="dialog" aria-modal="true" aria-label="添加成长轨迹">
         <div class="bag-modal-header">
           <span class="bag-modal-title">🌱 添加成长轨迹</span>
-          <button class="bag-modal-close" @click="showAddEvolution = false" aria-label="关闭">✕</button>
+          <button class="bag-modal-close" @click="showAddEvolution = false" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
         <div class="bag-modal-body">
           <div class="bag-evo-form">
@@ -346,6 +346,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { useBagStore } from '../modules/bag'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'

@@ -61,7 +61,7 @@
           <span class="dtp-detail-name">{{ active.name }}</span>
           <span class="dtp-detail-desc">{{ active.description }}</span>
         </div>
-        <button class="dtp-close" @click="active = null" title="收起">×</button>
+        <button class="dtp-close" @click="active = null" title="收起"><UiIcon name="close" /></button>
       </div>
       <div class="dtp-prompts">
         <p v-for="(p, i) in active.prompts" :key="i" class="dtp-prompt">
@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { useDialogueTemplates, useIntentFeedbackLearning } from '../modules/mirror/dialogue-persistence'
 import { INTENT_INFO } from '../modules/mirror/intents'

@@ -11,7 +11,7 @@
           placeholder="搜索标签或备注..."
           class="search-input"
         />
-        <button v-if="searchQuery" class="clear-btn" @click="searchQuery = ''" aria-label="清空搜索">✕</button>
+        <button v-if="searchQuery" class="clear-btn" @click="searchQuery = ''" aria-label="清空搜索"><UiIcon name="close" /></button>
       </div>
 
       <!-- 日期筛选器 -->
@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed } from 'vue'
 import type { FocusSession } from '../types'
 import { storage } from '../engine/storage'

@@ -54,7 +54,7 @@
                 @click="toggleStuck(n.id, s.id)"
               >{{ s.resolved ? '✓' : '○' }}</button>
               <span class="fyn-stuck-text">{{ s.text }}</span>
-              <button type="button" class="fyn-x" :aria-label="`删除卡点：${s.text}`" @click="removeStuck(n.id, s.id)">×</button>
+              <button type="button" class="fyn-x" :aria-label="`删除卡点：${s.text}`" @click="removeStuck(n.id, s.id)"><UiIcon name="close" /></button>
             </li>
           </ul>
           <p v-else class="fyn-none">暂未标记卡点</p>
@@ -96,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { onMounted, ref } from 'vue'
 import { useFeynman } from '../modules/study/feynman'
 

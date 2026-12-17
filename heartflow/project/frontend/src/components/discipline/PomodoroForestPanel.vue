@@ -128,7 +128,7 @@
           <span class="pfp-intr-icon">{{ INTERRUPTION_CATEGORY_META[r.category].icon }}</span>
           <span class="pfp-intr-text">{{ r.reason || INTERRUPTION_CATEGORY_META[r.category].label }}</span>
           <span class="pfp-intr-date">{{ fmtDate(r.occurredAt) }}</span>
-          <button class="pfp-del" @click="removeIntr(r.id)" aria-label="删除这条中断记录">×</button>
+          <button class="pfp-del" @click="removeIntr(r.id)" aria-label="删除这条中断记录"><UiIcon name="close" /></button>
         </div>
       </div>
     </div>
@@ -136,6 +136,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import { usePomodoroForest } from '../../modules/discipline/pomodoro-forest'
 import {

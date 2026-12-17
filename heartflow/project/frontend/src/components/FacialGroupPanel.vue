@@ -37,7 +37,7 @@
         <div class="fg-thumbs">
           <span v-for="m in g.members" :key="m.key" class="fg-thumb" data-test="fg-member">
             <img :src="photoOf(m.key)?.thumb" :alt="m.key" />
-            <button type="button" class="fg-thumb-x" :aria-label="`从分组移除 ${m.key}`" @click="onRemoveMember(m.key)">×</button>
+            <button type="button" class="fg-thumb-x" :aria-label="`从分组移除 ${m.key}`" @click="onRemoveMember(m.key)"><UiIcon name="close" /></button>
           </span>
         </div>
       </div>
@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import {
   loadPhotoFaces,

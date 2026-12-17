@@ -80,7 +80,7 @@
           <div class="gsp-friend-ops">
             <button class="gsp-mini" :data-test="`gsp-star-${f.id}`" title="星标" @click="toggleStar(f.id)">{{ f.isStarred ? '☆' : '★' }}</button>
             <button class="gsp-mini" title="访问花园" @click="visit(f.id)">访</button>
-            <button class="gsp-mini" :data-test="`gsp-remove-${f.id}`" title="移除好友" @click="removeFriend(f.id)">×</button>
+            <button class="gsp-mini" :data-test="`gsp-remove-${f.id}`" title="移除好友" @click="removeFriend(f.id)"><UiIcon name="close" /></button>
           </div>
         </li>
       </ul>
@@ -209,6 +209,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed } from 'vue'
 import { useGardenSocial } from '../modules/emotion/garden-social'
 import type { FriendStatus } from '../modules/emotion/garden-social'

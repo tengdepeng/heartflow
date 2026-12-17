@@ -615,7 +615,7 @@
                 @click="openViewer(entry.date, i)"
               />
               <span class="pd-img-order">{{ i + 1 }}</span>
-              <button aria-label="移除图片" class="pd-img-remove" @click="removeImage(entry.date, i)">×</button>
+              <button aria-label="移除图片" class="pd-img-remove" @click="removeImage(entry.date, i)"><UiIcon name="close" /></button>
               <p v-if="entry.captions[i]" class="pd-img-caption">{{ entry.captions[i] }}</p>
             </div>
           </div>
@@ -850,6 +850,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref, onUnmounted, watch } from 'vue'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import {

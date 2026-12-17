@@ -43,7 +43,7 @@
             <button type="button" class="bbe-mini" :title="'向上移动'" :data-test="`bbe-up-${idx}`" :disabled="idx === 0" @click="moveUp(b.id)">↑</button>
             <button type="button" class="bbe-mini" :title="'向下移动'" :data-test="`bbe-down-${idx}`" :disabled="idx === blocks.length - 1" @click="moveDown(b.id)">↓</button>
             <button type="button" class="bbe-mini" title="复制此块" :data-test="`bbe-dup-${idx}`" @click="dup(b.id)">⧉</button>
-            <button type="button" class="bbe-mini bbe-danger" title="删除此块" :data-test="`bbe-del-${idx}`" @click="del(b.id)">×</button>
+            <button type="button" class="bbe-mini bbe-danger" title="删除此块" :data-test="`bbe-del-${idx}`" @click="del(b.id)"><UiIcon name="close" /></button>
           </span>
         </div>
 
@@ -75,7 +75,7 @@
           <div v-for="(item, i) in b.items" :key="i" class="bbe-list-row">
             <span class="bbe-list-mark">{{ b.ordered ? `${i + 1}.` : '·' }}</span>
             <input class="bbe-input" placeholder="条目" :value="item" :data-test="`bbe-list-${idx}-${i}`" @input="onListItem(b.id, i, ($event.target as HTMLInputElement).value)" />
-            <button aria-label="删除列表项" type="button" class="bbe-mini bbe-danger" :data-test="`bbe-list-del-${idx}-${i}`" @click="removeListItem(b.id, i)">×</button>
+            <button aria-label="删除列表项" type="button" class="bbe-mini bbe-danger" :data-test="`bbe-list-del-${idx}-${i}`" @click="removeListItem(b.id, i)"><UiIcon name="close" /></button>
           </div>
           <button type="button" class="bbe-add-row" :data-test="`bbe-list-add-${idx}`" @click="addListItem(b.id)">+ 条目</button>
           <label class="bbe-toggle"><input type="checkbox" :checked="!!b.ordered" :data-test="`bbe-list-ordered-${idx}`" @change="onOrdered(b.id, ($event.target as HTMLInputElement).checked)" /> 有序</label>
@@ -98,7 +98,7 @@
                   <td v-for="(cell, ci) in row" :key="ci">
                     <input class="bbe-cell-input" :value="cell" :data-test="`bbe-td-${idx}-${ri}-${ci}`" @input="onTableCell(b.id, ri, ci, ($event.target as HTMLInputElement).value)" />
                   </td>
-                  <td class="bbe-table-ctrl"><button aria-label="删除行" type="button" class="bbe-mini bbe-danger" :data-test="`bbe-row-del-${idx}-${ri}`" @click="removeRow(b.id, ri)">×</button></td>
+                  <td class="bbe-table-ctrl"><button aria-label="删除行" type="button" class="bbe-mini bbe-danger" :data-test="`bbe-row-del-${idx}-${ri}`" @click="removeRow(b.id, ri)"><UiIcon name="close" /></button></td>
                 </tr>
               </tbody>
             </table>
@@ -162,6 +162,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import {
   BLOCK_TYPE_META, deleteBlock, duplicateBlock, loadBlocks, loadEditPos,

@@ -41,7 +41,7 @@
             <span v-for="w in c.words" :key="w" class="chp-word">{{ w }}</span>
           </div>
         </div>
-        <button class="chp-del" title="移出字库" @click="remove(c.char)">×</button>
+        <button class="chp-del" title="移出字库" @click="remove(c.char)"><UiIcon name="close" /></button>
       </div>
     </div>
     <p v-else class="chp-none">字库还是空的。输入一个字，收入你的字库。</p>
@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { loadHanziAll, addHanzi, removeHanzi } from '../modules/hanzi'
 import type { HanziEntry } from '../modules/hanzi'

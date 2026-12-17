@@ -7,6 +7,7 @@
   - 单例 useLightAudio：isLoading 互斥防连点 + AudioContext.resume 后再 start
 -->
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useLightAudio, recommendSoundForMeditation } from '../modules/light/light-audio'
 import { SOURCE_LIBRARY, SOUND_CATEGORY_META } from '../modules/sound-scene/sound-scene'
@@ -241,7 +242,7 @@ watch(recommendedId, (id) => {
             <span class="custom-item-name">{{ item.name }}</span>
             <span class="custom-item-meta">{{ formatFileSize(item.size) }} · {{ new Date(item.createdAt).toLocaleDateString() }}</span>
           </div>
-          <button class="custom-del-btn" @click="deleteCustom(item.id)" title="删除">×</button>
+          <button class="custom-del-btn" @click="deleteCustom(item.id)" title="删除"><UiIcon name="close" /></button>
         </div>
       </div>
       <p v-else-if="isDB" class="custom-empty">还没有音频。点上面的按钮添加一个吧。</p>

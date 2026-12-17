@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref } from 'vue'
 import { useRadialMenu } from '../modules/radial-menu'
 import type { RadialAction } from '../modules/radial-menu'
@@ -111,7 +112,7 @@ function onAdd() {
       <ul class="rdm-chips">
         <li v-for="a in actions" :key="a.id" class="rdm-chip">
           <span class="rdm-chip-text">{{ a.icon }} {{ a.label }}</span>
-          <button class="rdm-chip-del" type="button" aria-label="移除动作" @click="removeAction(a.id)">×</button>
+          <button class="rdm-chip-del" type="button" aria-label="移除动作" @click="removeAction(a.id)"><UiIcon name="close" /></button>
         </li>
       </ul>
       <button class="rdm-reset" type="button" @click="resetActions">恢复默认动作</button>

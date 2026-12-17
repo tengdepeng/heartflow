@@ -74,7 +74,7 @@
                   @click.stop="linkFocus(t.id)"
                 >关联专注</button>
               </div>
-              <button class="qbp-task-del" @click.stop="deleteTask(t.id)" title="删除">✕</button>
+              <button class="qbp-task-del" @click.stop="deleteTask(t.id)" title="删除"><UiIcon name="close" /></button>
             </div>
           </div>
           <p v-else class="qbp-col-empty">这一格还空着</p>
@@ -93,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { useTaskManager, buildQuadrantBoard, computeQuadrantStats, dueMeta, linkLatestFocus, hasLinkableSession } from '../modules/tasks'
 import type { Task, TaskStatus } from '../modules/tasks'

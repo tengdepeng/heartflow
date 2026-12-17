@@ -98,7 +98,7 @@
             class="tg-record-card"
             :style="{ borderColor: typeMap[r.type].color + '33', '--card-accent': typeMap[r.type].color }"
           >
-            <button class="tg-del" @click="remove(r.id)" title="删除记录">×</button>
+            <button class="tg-del" @click="remove(r.id)" title="删除记录"><UiIcon name="close" /></button>
             <div class="record-body">
               <p class="record-desc">{{ r.description }}</p>
               <div class="tg-record-meta">
@@ -212,6 +212,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { getLocalMonthKey } from '../utils/time'

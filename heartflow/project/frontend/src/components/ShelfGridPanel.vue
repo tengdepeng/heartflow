@@ -41,7 +41,7 @@
             <div class="sgp-author">{{ b.author || '佚名' }}</div>
             <div class="sgp-tags">
               <span v-for="t in b.tags" :key="t" class="sgp-tag">
-                {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
+                {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)"><UiIcon name="close" /></button>
               </span>
               <template v-if="tagEditId === b.id">
                 <input
@@ -123,7 +123,7 @@
             <div class="sgp-author">{{ b.author || '佚名' }}</div>
             <div class="sgp-tags">
               <span v-for="t in b.tags" :key="t" class="sgp-tag">
-                {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
+                {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)"><UiIcon name="close" /></button>
               </span>
               <template v-if="tagEditId === b.id">
                 <input
@@ -178,6 +178,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import type { Book } from '../modules/reading/types'
 import type { ShelfSort } from '../modules/reading/shelf-organizer'

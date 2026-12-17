@@ -72,7 +72,7 @@
         <div class="rrl-card-dialog" role="dialog" aria-modal="true" aria-label="恢复建议长图">
           <div class="rrl-card-head">
             <span class="rrl-card-title">恢复建议长图</span>
-            <button ref="closeBtnRef" class="rrl-card-close hf-touch-target" aria-label="关闭长图预览" @click="closeCard">✕</button>
+            <button ref="closeBtnRef" class="rrl-card-close hf-touch-target" aria-label="关闭长图预览" @click="closeCard"><UiIcon name="close" /></button>
           </div>
           <img class="rrl-card-preview" :src="cardDataUrl" alt="恢复建议长图，可长按保存或分享" />
           <p class="rrl-card-hint">手机端长按图片可保存到相册或直接发给朋友</p>
@@ -88,6 +88,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRecoveryLoop, type SuggestionKind } from '../modules/rest/recovery-loop'
 import { renderRecoveryCard, dataUrlToBytes } from '../modules/rest/recovery-share-card'

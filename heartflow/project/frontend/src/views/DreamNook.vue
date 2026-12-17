@@ -81,7 +81,7 @@
           <button @click="addTag" class="tag-btn" aria-label="添加标签">+</button>
         </div>
         <div class="tag-list">
-          <span v-for="(t, i) in form.tags" :key="i" class="tag-pill">{{ t }} <button @click="form.tags.splice(i,1)" class="tag-remove" aria-label="删除这个标签">×</button></span>
+          <span v-for="(t, i) in form.tags" :key="i" class="tag-pill">{{ t }} <button @click="form.tags.splice(i,1)" class="tag-remove" aria-label="删除这个标签"><UiIcon name="close" /></button></span>
         </div>
         <button @click="saveDream" class="dn-btn" :disabled="!form.content.trim()" style="margin-top:var(--hf-s-sm)">💾 保存梦境</button>
       </div>
@@ -138,6 +138,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, reactive } from 'vue'
 import { showToast } from '../modules/toast'
 import { getLocalDateKey } from '../utils/time'

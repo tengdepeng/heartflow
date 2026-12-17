@@ -38,7 +38,7 @@
         <div class="os-snap-head">
           <span class="os-snap-label">{{ s.label }}</span>
           <span class="os-snap-count">{{ s.recordCount }} 条</span>
-          <button class="os-snap-del" @click="removeSnapshot(s.id)" aria-label="删除这个快照">×</button>
+          <button class="os-snap-del" @click="removeSnapshot(s.id)" aria-label="删除这个快照"><UiIcon name="close" /></button>
         </div>
         <span class="os-snap-time">{{ formatTime(s.createdAt) }}</span>
         <div class="os-snap-actions">
@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import { askConfirm } from '../composables/useConfirm'
 import { storage } from '../engine/storage'

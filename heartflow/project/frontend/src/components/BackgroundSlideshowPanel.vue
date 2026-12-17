@@ -43,7 +43,7 @@
             @click="slideshow.moveDown(i)"
           >↓</button>
         </template>
-        <button type="button" class="bss-item-del" :aria-label="`移除 ${s.fileName}`" @click="slideshow.removeAt(i)">✕</button>
+        <button type="button" class="bss-item-del" :aria-label="`移除 ${s.fileName}`" @click="slideshow.removeAt(i)"><UiIcon name="close" /></button>
       </div>
     </div>
     <p v-else class="bss-empty">还没有媒体。导入几张，让首页自己慢慢放映。</p>
@@ -93,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { useBackgroundSlideshow, type BackgroundPlaybackMode } from '../modules/background'
 

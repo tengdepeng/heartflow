@@ -106,7 +106,7 @@
               <span class="mv-move-date">{{ fmt(m.at) }}</span>
             </div>
             <span v-if="m.isMoment" class="mv-moment-badge">🌟 运动时刻</span>
-            <button class="mv-del" @click="removeMove(m.id)" aria-label="删除这条运动记录">×</button>
+            <button class="mv-del" @click="removeMove(m.id)" aria-label="删除这条运动记录"><UiIcon name="close" /></button>
           </div>
           <div class="mv-move-details" v-if="m.withWhom || m.location || m.note">
             <span v-if="m.withWhom" class="mv-move-detail">👤 {{ m.withWhom }}</span>
@@ -142,6 +142,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'

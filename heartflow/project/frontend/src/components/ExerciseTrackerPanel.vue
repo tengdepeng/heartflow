@@ -115,13 +115,14 @@
           <span class="ex-item-name">{{ r.name }}</span>
           <span class="ex-item-meta">{{ r.duration }} 分钟 · {{ intensityLabel(r.intensity) }} · {{ r.date }}</span>
         </div>
-        <button class="ex-del" title="删除" @click="remove(r.id)">×</button>
+        <button class="ex-del" title="删除" @click="remove(r.id)"><UiIcon name="close" /></button>
       </li>
     </ul>
   </section>
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { reactive, ref, computed } from 'vue'
 import { useExerciseTracker } from '../modules/body/exercise-tracker'
 import type { ExerciseIntensity, ExerciseType } from '../modules/body/exercise-tracker'

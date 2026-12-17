@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 全局 UI · 分步引导蒙层 · 覆盖层（INCR-500）
 // 逐目标高亮（聚光挖洞）+ 气泡说明，支持上/下一步、跳过、完成。
@@ -89,7 +90,7 @@ const spotStyle = computed<Record<string, string>>(() => {
       <div ref="bubbleRef" class="gt-bubble" :style="tooltipStyle">
         <div class="gt-bubble-head">
           <span class="gt-count">{{ index + 1 }} / {{ total }}</span>
-          <button class="gt-close" type="button" aria-label="关闭引导" @click="skip">✕</button>
+          <button class="gt-close" type="button" aria-label="关闭引导" @click="skip"><UiIcon name="close" /></button>
         </div>
         <h4 class="hf-panel-title gt-title">{{ activeStep.title }}</h4>
         <p class="gt-content">{{ activeStep.content }}</p>

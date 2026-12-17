@@ -19,6 +19,7 @@
   赤经赤纬为 J2000 近似值（源 App 提供），精度约 0.01°。
 -->
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref } from 'vue'
 import { XINGGUAN, THREE_ENCLOSURES } from '../modules/civilization/xingguan-data'
 import { DEFAULT_CENTER_RA, DEFAULT_LATITUDE, MAX_FOV_DEG } from '../modules/civilization/starchart'
@@ -242,7 +243,7 @@ const enclosures = THREE_ENCLOSURES
         <div class="sc-d-head">
           <b>{{ selectedDetail.name }}</b>
           <span class="sc-d-mansion">{{ selectedMansionLabel }}</span>
-          <button class="sc-d-close" aria-label="关闭详情" data-test="sc-close" @click="closeDetail()">×</button>
+          <button class="sc-d-close" aria-label="关闭详情" data-test="sc-close" @click="closeDetail()"><UiIcon name="close" /></button>
         </div>
         <dl class="sc-d-rows">
           <div><dt>高度角</dt><dd>{{ selectedDetail.altitude.toFixed(1) }}°</dd></div>

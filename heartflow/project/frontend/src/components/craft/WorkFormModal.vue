@@ -9,7 +9,7 @@
         >
           <div class="modal-header">
             <h3 class="modal-title">{{ isEditing ? '编辑作品' : '新作品' }}</h3>
-            <button class="modal-close" type="button" @click="closeModal" aria-label="关闭工坊表单">✕</button>
+            <button class="modal-close" type="button" @click="closeModal" aria-label="关闭工坊表单"><UiIcon name="close" /></button>
           </div>
           <div class="modal-body">
             <div class="form-group">
@@ -76,6 +76,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { useCraftUi } from '../../modules/craft/useCraftUi'
 import { STATUS_LABEL, TYPE_LABEL } from '../../modules/craft/types'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'

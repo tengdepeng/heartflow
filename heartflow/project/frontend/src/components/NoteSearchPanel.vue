@@ -7,7 +7,7 @@
 
     <div class="nsearch-inputbox">
       <input v-model="q" class="nsearch-input" type="text" placeholder="在思绪书房的全部笔记中查找…" />
-      <button v-if="q" class="nsearch-clear" @click="q = ''" aria-label="清空搜索">✕</button>
+      <button v-if="q" class="nsearch-clear" @click="q = ''" aria-label="清空搜索"><UiIcon name="close" /></button>
     </div>
 
     <!-- 建议 -->
@@ -35,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed } from 'vue'
 import type { Note } from '../types'
 import { useFulltextSearch, type SearchResult } from '../modules/note/fulltext-search'

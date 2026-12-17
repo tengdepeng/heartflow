@@ -76,7 +76,7 @@
             class="unsorted-item"
           >
             <span class="unsorted-text">{{ t.text }}</span>
-            <button class="unsorted-del" @click="removeThought(idx)" aria-label="取出">×</button>
+            <button class="unsorted-del" @click="removeThought(idx)" aria-label="取出"><UiIcon name="close" /></button>
           </div>
           <div v-if="unsorted.length === 0" class="unsorted-empty">
             思绪都整理得井井有条，这里很空
@@ -99,7 +99,7 @@
         <div class="note-detail">
           <div class="detail-header">
             <span class="detail-type">归档旧物</span>
-            <button class="detail-close" @click="closeNote" aria-label="关闭旧物详情">×</button>
+            <button class="detail-close" @click="closeNote" aria-label="关闭旧物详情"><UiIcon name="close" /></button>
           </div>
           <h3 class="detail-title">{{ selectedNote.title || '无标题的旧物' }}</h3>
           <p class="detail-date">{{ fmtDate(selectedNote.createdAt) }}</p>
@@ -114,6 +114,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { ref, onMounted } from 'vue'
 import { storage } from '../../engine/storage'
 

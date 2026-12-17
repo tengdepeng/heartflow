@@ -52,7 +52,7 @@
         <div class="rin-item-side">
           <button class="rin-link" type="button" @click="$emit('open-item', it.id)">打开阅读</button>
           <button class="rin-link" type="button" @click="onPromote(it)">转正书架</button>
-          <button class="rin-del" type="button" :title="`移除《${it.title}》`" @click="onRemove(it)">✕</button>
+          <button class="rin-del" type="button" :title="`移除《${it.title}》`" @click="onRemove(it)"><UiIcon name="close" /></button>
         </div>
       </div>
     </div>
@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { reactive, ref } from 'vue'
 import { useReadingInbox, parseBookFile, BOOK_ACCEPT } from '../modules/reading'
 import type { InboxItem } from '../modules/reading'

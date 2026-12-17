@@ -458,7 +458,7 @@
                 @change="renameCustomGroup(g.id, ($event.target as HTMLInputElement).value)"
                aria-label="分组名称"/>
               <span class="tax-group-count">{{ g.roomIds.length }}</span>
-              <button type="button" class="tax-group-del" title="删除分组" @click="deleteGroup(g.id)">×</button>
+              <button type="button" class="tax-group-del" title="删除分组" @click="deleteGroup(g.id)"><UiIcon name="close" /></button>
             </div>
             <p v-if="customGroups.length === 0" class="sub-desc">尚无自定义分组，点击下方新建。按住左侧 ⠿ 上下拖动可调整分组顺序。</p>
             <button type="button" class="tax-group-add" @click="createCustomGroup()">＋ 新建分组</button>
@@ -1627,7 +1627,8 @@
 
 <script lang="ts">
 // 分组导航真源：放普通 script 块导出，供单元测试派生分组数与索引。
-// <script setup> 内的顶层绑定虽可在同 SFC 内引用，但无法被外部 import，
+// <script setup>
+import UiIcon from '../components/ui/UiIcon.vue' 内的顶层绑定虽可在同 SFC 内引用，但无法被外部 import，
 // 放这里才能让测试断言 DOM 数量 === NAV_ITEMS.length（防止新增分组时测试静默腐烂）。
 export const SETTINGS_NAV_ITEMS = [
   { key: 'bg', label: '背景介质' },

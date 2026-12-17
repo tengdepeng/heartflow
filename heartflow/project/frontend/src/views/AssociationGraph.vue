@@ -133,7 +133,7 @@
         <!-- 节点详情（含真实记录下钻） -->
         <transition name="ag-detail-fade">
           <aside v-if="selected" class="ag-detail">
-            <button class="ag-detail-close" @click="selectedKey = ''" title="关闭">×</button>
+            <button class="ag-detail-close" @click="selectedKey = ''" title="关闭"><UiIcon name="close" /></button>
             <h3 class="ag-detail-title">{{ selected.label }}</h3>
             <span class="ag-detail-domain" :style="{ color: domainColor(selected.domain) }">{{ domainLabel(selected.domain) }}</span>
             <div class="ag-detail-raw" v-if="selected.record">
@@ -174,6 +174,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'

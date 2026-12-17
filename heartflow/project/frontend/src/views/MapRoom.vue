@@ -133,7 +133,7 @@
             </button>
             <span class="place-date">{{ fmt(p.at) }}</span>
             <button v-if="p._expanded && editingId !== p.id" class="mr-btn mr-edit" @click.stop="startEdit(p)">编辑</button>
-            <button aria-label="删除地点" class="mr-del" @click.stop="removePlace(p.id)">×</button>
+            <button aria-label="删除地点" class="mr-del" @click.stop="removePlace(p.id)"><UiIcon name="close" /></button>
           </div>
           <div v-if="p._expanded && editingId !== p.id && p.note" class="place-detail"><p>{{ p.note }}</p></div>
           <div v-if="p._expanded && editingId !== p.id && journalsAt(p.id).length" class="place-journals">
@@ -175,7 +175,7 @@
             <strong>{{ n.text }}</strong>
             <p v-if="n.detail">{{ n.detail }}</p>
           </div>
-          <button aria-label="删除节点" class="mr-del" @click.stop="removeNode(n.id)">×</button>
+          <button aria-label="删除节点" class="mr-del" @click.stop="removeNode(n.id)"><UiIcon name="close" /></button>
         </div>
         <div class="add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
@@ -231,6 +231,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { useViewEntrance } from '../composables/useViewEntrance'

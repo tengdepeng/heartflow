@@ -83,7 +83,7 @@
               @click="bringTop(w)">⬆︎</button>
             <button class="wb-icon-btn" :title="w.enabled ? '隐藏' : '显示'"
               @click="manager.setWidgetEnabled(w.id, !w.enabled)">{{ w.enabled ? '👁' : '🚫' }}</button>
-            <button class="wb-icon-btn wb-icon-danger" title="移除" @click="manager.removeWidget(w.id)">✕</button>
+            <button class="wb-icon-btn wb-icon-danger" title="移除" @click="manager.removeWidget(w.id)"><UiIcon name="close" /></button>
           </div>
           <WidgetThemeControls :instance="w" />
         </footer>
@@ -93,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onUnmounted } from 'vue'
 import { useWidgetManager, WIDGET_META, widgetThemeVars, BUILTIN_WIDGET_THEME_PACKS, NATIVE_WIDGET_TYPES } from '../modules/touchpoints'
 import type { WidgetType, WidgetSize, WidgetInstance, WidgetThemePack } from '../modules/touchpoints'

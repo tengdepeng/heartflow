@@ -266,7 +266,7 @@
           <span class="child-count" v-if="goal.childrenOf(t.id).length">{{ goal.childrenOf(t.id).length }} 计划</span>
           <div class="card-actions">
             <button class="act-btn" @click="goal.toggleDormant(t.id)">{{t.status==='dormant'?'🌱':'💤'}}</button>
-            <button aria-label="删除此条目" class="act-btn del" @click="requestDelete(t)">×</button>
+            <button aria-label="删除此条目" class="act-btn del" @click="requestDelete(t)"><UiIcon name="close" /></button>
           </div>
         </div>
       </div>
@@ -288,7 +288,7 @@
           <span class="plan-check" role="checkbox" tabindex="0" :aria-checked="p.status==='bloom'" :aria-label="'标记计划 ' + p.title + (p.status==='bloom' ? ' 为未完成' : ' 完成')" @click="goal.markPlanDone(p.id)" @keydown.enter.prevent="goal.markPlanDone(p.id)" @keydown.space.prevent="goal.markPlanDone(p.id)">{{p.status==='bloom'?'⚓':'○'}}</span>
           <span class="card-title" :class="{'line-through':p.status==='bloom'}">{{p.title}}</span>
           <span class="plan-progress">{{p.anchorDone}}/{{p.anchorCount||'?'}}</span>
-          <button aria-label="删除计划" class="lp-del" @click="goal.remove(p.id)">×</button>
+          <button aria-label="删除计划" class="lp-del" @click="goal.remove(p.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <EmptyState v-else icon="" title="具体的下一步…" :glow="false" cta-label="" />
@@ -575,6 +575,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { onMounted, ref } from 'vue'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from '../../components/ui/UiIcon.vue'
 // ============================================================
 // Launcher · 外部应用启动台视图（路由 /launcher）
 // 呈现用户 App 库，按 category 分组；支持增 / 改 / 删 / 启动 / 深链。
@@ -303,7 +304,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
         <div class="ln-modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑应用' : '添加应用'">
           <div class="ln-modal-head">
             <span>{{ editingId ? '编辑应用' : '添加应用' }}</span>
-            <button class="ln-x" @click="closeForm" aria-label="关闭">✕</button>
+            <button class="ln-x" @click="closeForm" aria-label="关闭"><UiIcon name="close" /></button>
           </div>
           <div class="ln-form">
             <label class="ln-row">

@@ -56,7 +56,7 @@
           :aria-pressed="c.slot.enabled"
           @click="toggle(c.slot.id)"
         >{{ c.slot.enabled ? '已开' : '已关' }}</button>
-        <button class="mpr-del" title="删除时段" @click="remove(c.slot.id)">✕</button>
+        <button class="mpr-del" title="删除时段" @click="remove(c.slot.id)"><UiIcon name="close" /></button>
       </li>
       <li v-if="classified.length === 0" class="mpr-empty">还没有时段，先在下面加一个吧。</li>
     </ul>
@@ -87,6 +87,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import {
   useMultiReminder,

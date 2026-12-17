@@ -160,7 +160,7 @@
             <p class="care-message">{{ careMessage }}</p>
             <p class="care-sub">花房会一直在这里，不急</p>
           </div>
-          <button class="care-close" type="button" @click="showCare = false" aria-label="关闭关怀提示">×</button>
+          <button class="care-close" type="button" @click="showCare = false" aria-label="关闭关怀提示"><UiIcon name="close" /></button>
         </div>
       </transition>
 
@@ -170,7 +170,7 @@
           <div class="tt-head">
             <span class="tt-icon">🪞</span>
             <span class="tt-title">刚才那句话里，似乎有几种常见的思维习惯</span>
-            <button class="tt-close" type="button" @click="showThinkingTraps = false" aria-label="关闭提示">×</button>
+            <button class="tt-close" type="button" @click="showThinkingTraps = false" aria-label="关闭提示"><UiIcon name="close" /></button>
           </div>
           <ul class="tt-list">
             <li v-for="t in thinkingTraps" :key="t.id" class="tt-item">
@@ -345,7 +345,7 @@
         <div v-else class="self-check" data-enter>
           <header class="sc-head">
             <strong>过去两周的感受</strong>
-            <button aria-label="关闭自检" class="sc-close" @click="selfCheckOpen = false">×</button>
+            <button aria-label="关闭自检" class="sc-close" @click="selfCheckOpen = false"><UiIcon name="close" /></button>
           </header>
 
           <!-- 表单 -->
@@ -856,6 +856,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { computed, onMounted } from 'vue'
 import { useEmotionGarden } from '../modules/emotion'
 import {

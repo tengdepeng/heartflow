@@ -49,7 +49,7 @@
         <div class="cd-token-box">
           <span class="cd-token-label">接续令牌</span>
           <span class="cd-token">{{ cd.formatToken(activeSession.token) }}</span>
-          <button class="guard-del" @click="cancelActive" title="取消接续">×</button>
+          <button class="guard-del" @click="cancelActive" title="取消接续"><UiIcon name="close" /></button>
         </div>
         <div class="cd-qr-data">
           <p class="setting-hint">用目标端扫码即可配对（仅含令牌/设备/房间，零外网）：</p>
@@ -226,7 +226,7 @@
           <span class="cd-device-icon">📱</span>
           <span class="cd-device-name">{{ d.name }}</span>
           <span class="cd-device-os">{{ d.os }}</span>
-          <button class="guard-del" @click="removeDevice(d.id)" title="移除信任">×</button>
+          <button class="guard-del" @click="removeDevice(d.id)" title="移除信任"><UiIcon name="close" /></button>
         </div>
       </div>
     </div>
@@ -261,6 +261,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { ref, computed, onUnmounted } from 'vue'
 import { useCrossDevice } from '../../modules/data-sovereignty/composables/useCrossDevice'
 import type { ContinuitySession } from '../../modules/data-sovereignty/types'

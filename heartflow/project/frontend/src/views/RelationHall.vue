@@ -350,7 +350,7 @@
             <span v-for="(t, i) in card.topics" :key="'t' + i" class="cp-chip" data-test="prompt-topic">{{ t.text }}</span>
           </div>
         </div>
-        <button aria-label="删除联系人" class="card-del" @click.stop="rel.remove(card.person.id)">×</button>
+        <button aria-label="删除联系人" class="card-del" @click.stop="rel.remove(card.person.id)"><UiIcon name="close" /></button>
       </div>
     </div>
 
@@ -520,7 +520,7 @@
             </div>
             <div v-if="form.circles.length > 0" class="circle-chips" data-test="circle-chips">
               <span v-for="c in form.circles" :key="c" class="circle-chip">
-                {{ c }}<button class="circle-chip-x" :aria-label="'移除 ' + c" @click="removeCircle(c)">×</button>
+                {{ c }}<button class="circle-chip-x" :aria-label="'移除 ' + c" @click="removeCircle(c)"><UiIcon name="close" /></button>
               </span>
             </div>
           </div>
@@ -650,6 +650,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useRelation } from '../modules/relation'
 import { useMemorialSeats } from '../modules/relation/memorial-seats'

@@ -100,7 +100,7 @@
             <!-- 底部操作 -->
             <div class="pw-fork-branch-footer">
               <button class="pw-fork-gen-btn" @click="generateAltFromFork(f)" title="基于这个分叉生成平行自我">映照平行自我</button>
-              <button class="pw-del pw-fork-del" aria-label="删除该抉择分叉" @click="removeFork(f.id)">×</button>
+              <button class="pw-del pw-fork-del" aria-label="删除该抉择分叉" @click="removeFork(f.id)"><UiIcon name="close" /></button>
             </div>
           </div>
         </div>
@@ -171,7 +171,7 @@
           <div class="pw-capsule-right">
             <span v-if="!c.opened && checkReady(c)" class="pw-capsule-ready-badge">可开启</span>
             <span v-else-if="!c.opened" class="pw-capsule-countdown">{{ daysUntil(c.openDate) }}天</span>
-            <button v-if="c.opened" class="pw-del" aria-label="删除该时间胶囊" @click.stop="removeCapsule(c.id)">×</button>
+            <button v-if="c.opened" class="pw-del" aria-label="删除该时间胶囊" @click.stop="removeCapsule(c.id)"><UiIcon name="close" /></button>
           </div>
         </div>
       </div>
@@ -216,7 +216,7 @@
               {{ getOriginForkLabel(alt.originForkId) }}
             </span>
           </div>
-          <button class="pw-del" aria-label="删除该平行自我" @click.stop="removeAlt(alt.id)">×</button>
+          <button class="pw-del" aria-label="删除该平行自我" @click.stop="removeAlt(alt.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <div class="pw-self-actions">
@@ -360,6 +360,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { } from 'vue-router'
 import { storage } from '../engine/storage'

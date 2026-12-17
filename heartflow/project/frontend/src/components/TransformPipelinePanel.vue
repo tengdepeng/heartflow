@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 数据视觉工坊 · 数据变换流水线（INCR-129）
 // 薄委托面板：直接消费 modules/visualization/datasource-connector.ts
@@ -313,7 +314,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
         <button class="tpp-step-toggle" type="button" :aria-label="step.enabled ? '停用' : '启用'" @click="toggleStep(step.id)">
           {{ step.enabled ? '启用' : '停用' }}
         </button>
-        <button class="tpp-step-remove" type="button" aria-label="移除" @click="removeStep(step.id)">×</button>
+        <button class="tpp-step-remove" type="button" aria-label="移除" @click="removeStep(step.id)"><UiIcon name="close" /></button>
       </li>
     </ol>
     <p v-else class="tpp-empty">管线为空——点上方按钮添加变换步骤。</p>

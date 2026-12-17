@@ -78,7 +78,7 @@
           <div v-for="meal in todayMeals" :key="meal.id" class="meal-chip">
             <span class="meal-chip__type" :class="mealTypeClass(meal.type)">{{ meal.type }}</span>
             <span class="meal-chip__name">{{ meal.name }}</span>
-            <button class="meal-chip__remove" title="移除" @click="removeMeal(meal.id)">×</button>
+            <button class="meal-chip__remove" title="移除" @click="removeMeal(meal.id)"><UiIcon name="close" /></button>
           </div>
         </div>
         <div class="meal-add-row">
@@ -132,6 +132,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { getLocalDateKey } from '../../utils/time'
 import { computed, ref, onMounted } from 'vue'
 import { storage, trackStorage } from '../../engine/storage'

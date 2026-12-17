@@ -8,7 +8,7 @@
             <path d="M12 16v-4M12 8h.01" />
           </svg>
           <span>AI管家 · 知识洞察</span>
-          <button class="steward-close" @click="showSteward=false" aria-label="关闭 AI 管家">✕</button>
+          <button class="steward-close" @click="showSteward=false" aria-label="关闭 AI 管家"><UiIcon name="close" /></button>
         </div>
         <div class="steward-body">
           <div class="steward-section">
@@ -120,6 +120,7 @@
     </Transition>
 </template>
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { computed, ref, watch } from 'vue'
 import { useKtUi } from '../../modules/knowledge/useKnowledgeTowerUi'
 import {

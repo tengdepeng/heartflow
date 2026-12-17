@@ -366,7 +366,7 @@
         <div class="career-modal" role="dialog" aria-modal="true" :aria-label="editingContactId ? '编辑联系人' : '添加联系人'">
           <div class="career-modal-header">
             <h3 class="career-modal-title">{{ editingContactId ? '编辑联系人' : '添加联系人' }}</h3>
-            <button class="career-modal-close" @click="closeContactForm" aria-label="关闭">✕</button>
+            <button class="career-modal-close" @click="closeContactForm" aria-label="关闭"><UiIcon name="close" /></button>
           </div>
           <div class="career-modal-body hf-stagger">
             <div class="form-group">
@@ -442,7 +442,7 @@
         <div class="career-modal" role="dialog" aria-modal="true" :aria-label="editingProjectId ? '编辑项目' : '添加项目'">
           <div class="career-modal-header">
             <h3 class="career-modal-title">{{ editingProjectId ? '编辑项目' : '添加项目' }}</h3>
-            <button class="career-modal-close" @click="closeProjectForm" aria-label="关闭">✕</button>
+            <button class="career-modal-close" @click="closeProjectForm" aria-label="关闭"><UiIcon name="close" /></button>
           </div>
           <div class="career-modal-body hf-stagger">
             <div class="form-group">
@@ -486,6 +486,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import RoomGlyph from '../components/RoomGlyph.vue'
 import { computed } from 'vue'
 import { getRoom } from '../engine/room-graph'

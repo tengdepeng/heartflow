@@ -95,7 +95,7 @@
     <div v-if="videoFloat" class="cp-vfloat" data-test="cp-vfloat" role="dialog" aria-label="视频小窗">
       <div class="cp-vfloat-bar">
         <span class="cp-vfloat-title">▷ 视频小窗</span>
-        <button type="button" class="cp-vfloat-close" title="关闭小窗" data-test="cp-vfloat-close" @click="closeVideo">×</button>
+        <button type="button" class="cp-vfloat-close" title="关闭小窗" data-test="cp-vfloat-close" @click="closeVideo"><UiIcon name="close" /></button>
       </div>
       <video :src="videoFloat.src" controls autoplay playsinline class="cp-vfloat-video" data-test="cp-vfloat-video"></video>
       <p class="cp-vfloat-hint">小窗播放不影响编辑。声音随视频。</p>
@@ -104,6 +104,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref, watch } from 'vue'
 import BookBlockEditor from './BookBlockEditor.vue'
 import BookStructureView from './BookStructureView.vue'

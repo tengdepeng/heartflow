@@ -214,7 +214,7 @@
       <div class="tm-modal" role="dialog" aria-modal="true" aria-label="编辑内置模板">
         <div class="tm-modal-head">
           <span>编辑内置模板</span>
-          <button class="tm-modal-x" aria-label="关闭" @click="editingTmpl = null">✕</button>
+          <button class="tm-modal-x" aria-label="关闭" @click="editingTmpl = null"><UiIcon name="close" /></button>
         </div>
         <div class="tm-modal-body">
           <label class="tm-create-field">
@@ -294,6 +294,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, onMounted } from 'vue'

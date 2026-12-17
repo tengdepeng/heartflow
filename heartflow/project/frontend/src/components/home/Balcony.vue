@@ -58,7 +58,7 @@
             <p class="moment-text">{{ m.text }}</p>
             <div class="moment-meta">
               <span class="moment-time">{{ m.at }}</span>
-              <button class="moment-del" @click="removeMoment(idx)" aria-label="删除">×</button>
+              <button class="moment-del" @click="removeMoment(idx)" aria-label="删除"><UiIcon name="close" /></button>
             </div>
           </div>
           <div v-if="moments.length === 0" class="moment-empty">
@@ -91,6 +91,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
 import { storage, trackStorage } from '../../engine/storage'

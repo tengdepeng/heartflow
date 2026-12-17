@@ -127,7 +127,7 @@
           <span>{{ s.sprouted ? '🌿' : '🌰' }}</span>
           <span>{{ s.text }}</span>
           <span class="gw-seed-date">{{ fmt(s.at) }}</span>
-          <button aria-label="删除种子" class="gw-del" @click.stop="removeSeed(s.id)">×</button>
+          <button aria-label="删除种子" class="gw-del" @click.stop="removeSeed(s.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <EmptyState v-else icon="" title="还没有种下种子" :glow="false" cta-label="" />
@@ -147,7 +147,7 @@
           </div>
           <span class="gw-habit-name">{{ h.text }}</span>
           <span class="gw-habit-streak">{{ h.streak }}天</span>
-          <button aria-label="删除习惯" class="gw-del" @click.stop="removeHabit(h.id)">×</button>
+          <button aria-label="删除习惯" class="gw-del" @click.stop="removeHabit(h.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <EmptyState v-else icon="" title="还没有追踪的习惯" :glow="false" cta-label="" />
@@ -210,6 +210,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import { askConfirm } from '../composables/useConfirm'
 import { showToast } from '../modules/toast'

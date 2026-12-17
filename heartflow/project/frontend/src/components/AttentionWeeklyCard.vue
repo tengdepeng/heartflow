@@ -10,7 +10,7 @@
         <div class="awc-dialog" role="dialog" aria-modal="true" aria-label="数字健康周报长图">
           <div class="hf-panel-head awc-head">
             <span class="hf-panel-title awc-title">数字健康周报</span>
-            <button ref="closeRef" class="awc-close hf-touch-target" aria-label="关闭周报长图" @click="close">✕</button>
+            <button ref="closeRef" class="awc-close hf-touch-target" aria-label="关闭周报长图" @click="close"><UiIcon name="close" /></button>
           </div>
           <img class="awc-img" :src="dataUrl" alt="数字健康周报长图，可长按保存或分享" />
           <p class="awc-note">手机端长按图片可保存到相册或直接发给朋友</p>
@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, nextTick, ref } from 'vue'
 import type { AttentionWeeklyReport, AttentionTrend } from '../modules/attention/attention-model'
 import type { RoomUsageRanking } from '../modules/attention/room-usage'

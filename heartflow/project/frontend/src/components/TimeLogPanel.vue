@@ -65,7 +65,7 @@
               <span class="tlp-act">{{ e.activity }}</span>
               <span class="tlp-cat">{{ labelOf(e.categoryId) }}</span>
               <span class="tlp-min">{{ e.minutes }} 分</span>
-              <button type="button" class="tlp-x" :aria-label="`删除：${e.activity}`" @click="remove(e.id)">×</button>
+              <button type="button" class="tlp-x" :aria-label="`删除：${e.activity}`" @click="remove(e.id)"><UiIcon name="close" /></button>
             </li>
           </ul>
         </div>
@@ -78,7 +78,7 @@
       <div class="tlp-cats-body">
         <span v-for="c in categories" :key="c.id" class="tlp-chip">
           {{ c.label }}
-          <button type="button" class="tlp-chip-x" :aria-label="`删除类别 ${c.label}`" @click="removeCategory(c.id)">×</button>
+          <button type="button" class="tlp-chip-x" :aria-label="`删除类别 ${c.label}`" @click="removeCategory(c.id)"><UiIcon name="close" /></button>
         </span>
         <div class="tlp-add">
           <input v-model="newCat" type="text" placeholder="加一个类别…" @keyup.enter="onAddCat" />
@@ -91,6 +91,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useTimeLog, todayKey } from '../modules/worklog/time-log'
 

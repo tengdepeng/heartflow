@@ -51,7 +51,7 @@
       <div v-if="search.presets.value.length" class="oa-presets">
         <span v-for="p in search.presets.value" :key="p.id" class="oa-preset" :class="{ active: activePresetId === p.id }" role="button" tabindex="0" :aria-pressed="activePresetId === p.id" :aria-label="'应用预设：' + p.name" @click="applyPreset(p.id)" @keydown.enter.prevent="applyPreset(p.id)" @keydown.space.prevent="applyPreset(p.id)">
           {{ p.name }}
-          <button class="oa-preset-del" @click.stop="deletePreset(p.id)" aria-label="删除这个预设">×</button>
+          <button class="oa-preset-del" @click.stop="deletePreset(p.id)" aria-label="删除这个预设"><UiIcon name="close" /></button>
         </span>
       </div>
       <p class="oa-hint">命中 {{ filtered.length }} / {{ props.records.length }} 条</p>
@@ -116,6 +116,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { askConfirm } from '../composables/useConfirm'
 import { useSearchFilter, useBatchOperations, useExport } from '../modules/output/advanced'

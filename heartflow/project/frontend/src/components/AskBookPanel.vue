@@ -8,7 +8,7 @@
       <div class="abk-head-tools">
         <span v-if="available" class="abk-badge on">本地推理 · 不外发</span>
         <span v-else class="abk-badge off">本地模型未就绪</span>
-        <button class="abk-close" type="button" title="关闭" @click="emit('close')">×</button>
+        <button class="abk-close" type="button" title="关闭" @click="emit('close')"><UiIcon name="close" /></button>
       </div>
     </header>
 
@@ -61,6 +61,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, onMounted } from 'vue'
 import { useAskBook, ASK_BOOK_QUICK_QUESTIONS } from '../modules/reading/ask-book'
 

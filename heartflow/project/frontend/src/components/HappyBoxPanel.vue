@@ -34,7 +34,7 @@
           <div class="hb-item-foot">
             <span class="hb-item-date">{{ dayOf(item.createdAt) }}</span>
             <span class="hb-item-tags">{{ item.tags.join(' · ') }}</span>
-            <button class="hb-del" @click="remove(item.id)" aria-label="删除这件快乐">×</button>
+            <button class="hb-del" @click="remove(item.id)" aria-label="删除这件快乐"><UiIcon name="close" /></button>
           </div>
         </li>
       </ul>
@@ -58,6 +58,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { getLocalDateKey } from '../utils/time'
 import { onMounted, ref, computed } from 'vue'
 import { useHappyBox, HAPPY_TAGS, findOnThisDay } from '../modules/emotion/happy-box'

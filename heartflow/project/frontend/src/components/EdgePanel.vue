@@ -14,7 +14,7 @@
         <div class="panel-card">
           <div class="panel-header">
             <span class="panel-title">侧边入口</span>
-            <button class="panel-close" @click="$emit('close')" aria-label="关闭侧边入口">✕</button>
+            <button class="panel-close" @click="$emit('close')" aria-label="关闭侧边入口"><UiIcon name="close" /></button>
           </div>
 
           <!-- 相邻房间（基于 room-graph 动态数据） -->
@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import RoomGlyph from './RoomGlyph.vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoomNavigation, navigateToRoom } from '../composables/useRoomNavigation'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 // ============================================================
 // 外链房 · 写作提示词（用户模板）面板
 // 内置模板只读；用户模板可增改删；编辑时自动解析 {{变量}} 并实时预览。
@@ -165,7 +166,7 @@ function duplicate(b: AIPromptTemplate): void {
       <div class="pt-modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑模板' : '新增模板'">
         <div class="pt-modal-head">
           <span>{{ editingId ? '编辑模板' : '新增模板' }}</span>
-          <button class="pt-x" aria-label="关闭" @click="showForm = false">✕</button>
+          <button class="pt-x" aria-label="关闭" @click="showForm = false"><UiIcon name="close" /></button>
         </div>
 
         <div class="pt-form">

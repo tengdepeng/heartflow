@@ -197,7 +197,7 @@
         <div v-for="r in reflections" :key="r.id" class="cog-reflection-card">
           <div class="cog-reflection-header">
             <strong>{{ r.title || '无标题反思' }}</strong>
-            <button @click="deleteReflection(r.id)" class="cog-tiny-btn" title="删除">✕</button>
+            <button @click="deleteReflection(r.id)" class="cog-tiny-btn" title="删除"><UiIcon name="close" /></button>
           </div>
           <p class="cog-reflection-body">{{ r.body }}</p>
           <span class="cog-reflection-date">{{ fmt(r.at) }}</span>
@@ -358,6 +358,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { usePersistedView } from '../modules/customization/room-layout-prefs'
 import { storage, trackStorage } from '../engine/storage'

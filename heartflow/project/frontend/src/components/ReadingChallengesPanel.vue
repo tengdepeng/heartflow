@@ -79,7 +79,7 @@
             <button type="button" class="rcp-inc" @click="onIncrement(c.id)">✓ 增进度 +1</button>
             <button type="button" class="rcp-finish" @click="onFinish(c.id)">完成</button>
           </div>
-          <button type="button" class="rcp-del" aria-label="删除挑战" @click="onRemove(c.id)">✕</button>
+          <button type="button" class="rcp-del" aria-label="删除挑战" @click="onRemove(c.id)"><UiIcon name="close" /></button>
         </div>
       </template>
       <p v-else class="rcp-empty">暂无挑战，在下方创建第一个阅读挑战。</p>
@@ -88,6 +88,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive } from 'vue'
 import {
   useReadingChallenges,

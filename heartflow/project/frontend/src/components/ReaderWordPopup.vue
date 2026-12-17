@@ -8,7 +8,7 @@
   >
     <div class="rwp-head">
       <span class="rwp-query">{{ query }}</span>
-      <button class="rwp-close" type="button" title="关闭" @click="$emit('close')">×</button>
+      <button class="rwp-close" type="button" title="关闭" @click="$emit('close')"><UiIcon name="close" /></button>
     </div>
 
     <div class="rwp-body">
@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref, watch } from 'vue'
 import { lookupGuzidian, GUZIDIAN_NAME, type GuzidianResult } from '../modules/guzidian'
 import { loadHanziAll } from '../modules/hanzi/hanzi-data'

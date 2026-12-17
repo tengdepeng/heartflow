@@ -121,7 +121,7 @@
           <div class="vt-archive-header">
             <span class="vt-archive-icon">📄</span>
             <strong>{{ a.name }}</strong>
-            <button aria-label="删除归档" class="vt-del" @click="removeArchive(a.id)">×</button>
+            <button aria-label="删除归档" class="vt-del" @click="removeArchive(a.id)"><UiIcon name="close" /></button>
           </div>
           <p v-if="a.detail">{{ a.detail }}</p>
           <span class="vt-archive-date">{{ a.at }}</span>
@@ -146,7 +146,7 @@
               <span class="vt-asset-cat">{{ a.category }}</span>
             </div>
             <span class="vt-asset-value">{{ a.value }}</span>
-            <button aria-label="删除资产" class="vt-del" @click.stop="removeAsset(a.id)">×</button>
+            <button aria-label="删除资产" class="vt-del" @click.stop="removeAsset(a.id)"><UiIcon name="close" /></button>
           </div>
           <div v-if="a._expanded && a.note" class="vt-asset-detail"><p>{{ a.note }}</p><span class="vt-asset-date">{{ fmt(a.at) }}</span></div>
         </div>
@@ -163,6 +163,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted, watch, onUnmounted } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'

@@ -2,7 +2,7 @@
   <aside class="pd-detail" data-test="pd-detail" @click.stop>
     <div class="pd-detail-head">
       <p class="pd-detail-title">照片详情</p>
-      <button class="pd-detail-close" data-test="pd-detail-close" @click="emit('close')" aria-label="关闭照片详情">✕</button>
+      <button class="pd-detail-close" data-test="pd-detail-close" @click="emit('close')" aria-label="关闭照片详情"><UiIcon name="close" /></button>
     </div>
 
     <!-- 尺寸需运行时解码，加载前占位，解码失败/无法解码显「未知」 -->
@@ -61,6 +61,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { formatPhotoBytes } from '../modules/anchor/photo-diary-analytics'
 import type { IPhotoImageEdit } from '../modules/anchor/photo-diary'

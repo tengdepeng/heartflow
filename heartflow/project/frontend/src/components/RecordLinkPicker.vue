@@ -2,7 +2,7 @@
   <div class="rlp" data-test="rlp-root">
     <div class="rlp-head">
       <span class="rlp-title">🔗 关联到记录</span>
-      <button class="rlp-close" type="button" data-test="rlp-close" aria-label="关闭关联选择" @click="emit('close')">✕</button>
+      <button class="rlp-close" type="button" data-test="rlp-close" aria-label="关闭关联选择" @click="emit('close')"><UiIcon name="close" /></button>
     </div>
     <div class="rlp-list" data-test="rlp-list">
       <button
@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted } from 'vue'
 import { useAnchorJournal } from '../modules/anchor/anchor-journal'
 import { useStudy } from '../modules/study'

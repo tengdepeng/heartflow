@@ -279,7 +279,7 @@
             <span class="ce-cc-name">{{ c.name }}</span>
             <span class="ce-cc-meta">{{ shapeLabelFor(c.shape) }} | {{ focusTypeLabel(c.focusType) }}</span>
           </div>
-          <button class="ce-cc-delete" @click.stop="deleteCarrier(c.id)" title="删除">×</button>
+          <button class="ce-cc-delete" @click.stop="deleteCarrier(c.id)" title="删除"><UiIcon name="close" /></button>
         </div>
       </div>
     </section>
@@ -288,6 +288,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'

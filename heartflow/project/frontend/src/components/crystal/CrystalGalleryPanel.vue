@@ -32,7 +32,7 @@
             <span v-if="c.insight" class="cry-gem-insight">{{ c.insight }}</span>
             <router-link class="cry-gem-timeline" :to="{ path: '/timeline', query: { date: localDay(c.createdAt) } }" :title="`在时间线查看 ${localDay(c.createdAt)}`">在时间线看这天 →</router-link>
           </div>
-          <button class="hf-btn danger" @click="removeCrystal(c.id)" aria-label="删除这颗结晶">×</button>
+          <button class="hf-btn danger" @click="removeCrystal(c.id)" aria-label="删除这颗结晶"><UiIcon name="close" /></button>
         </div>
       </div>
     </div>
@@ -40,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import { storage } from '../../engine/storage'
 import { remove } from '../../modules/crystal'

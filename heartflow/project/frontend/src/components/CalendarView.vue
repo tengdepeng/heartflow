@@ -89,7 +89,7 @@
             📋 {{ formatDateFull(selectedDate) }}
             <span class="day-total">共 {{ formatDuration(selectedDayTotal) }}</span>
           </span>
-          <button aria-label="关闭日期详情" class="close-btn" @click="selectedDate = null">✕</button>
+          <button aria-label="关闭日期详情" class="close-btn" @click="selectedDate = null"><UiIcon name="close" /></button>
         </div>
         <div class="day-record-list">
           <div
@@ -114,6 +114,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed } from 'vue'
 import type { FocusSession } from '../types'
 import { storage } from '../engine/storage'

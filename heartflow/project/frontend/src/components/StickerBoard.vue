@@ -107,7 +107,7 @@
             :aria-label="`胶带色 ${c}`"
             @click="placements.update(item.roomId, { tape: c })"
           ></button>
-          <button type="button" class="sb-tool-btn sb-tool-btn--danger" :aria-label="'删除贴纸'" title="删除" @click="placements.remove(item.roomId)">×</button>
+          <button type="button" class="sb-tool-btn sb-tool-btn--danger" :aria-label="'删除贴纸'" title="删除" @click="placements.remove(item.roomId)"><UiIcon name="close" /></button>
         </div>
       </div>
     </div>
@@ -116,6 +116,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { LAYOUT_CANVAS } from '../modules/customization/layout-geometry'
 import { useStickerPlacements, type StickerPlacement } from '../modules/customization/sticker-placements'

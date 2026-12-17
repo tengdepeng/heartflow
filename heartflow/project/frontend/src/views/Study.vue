@@ -269,7 +269,7 @@
             </div>
           </div>
           <!-- 删除 -->
-          <button class="book-delete" @click.stop="confirmDelete(note)" title="删除">×</button>
+          <button class="book-delete" @click.stop="confirmDelete(note)" title="删除"><UiIcon name="close" /></button>
           <!-- 归档 -->
           <button
             class="book-archive"
@@ -312,7 +312,7 @@
       <Transition name="modal">
         <div v-if="recallNote" class="recall-overlay" @click.self="recallNote = null">
           <div class="recall-card" role="dialog" aria-modal="true" aria-label="随机回顾">
-            <button class="recall-close" @click="recallNote = null" aria-label="关闭">×</button>
+            <button class="recall-close" @click="recallNote = null" aria-label="关闭"><UiIcon name="close" /></button>
             <div class="recall-spine" :style="{ '--spine-color': getSpineColor(recallNote.tags) }" />
             <h3 class="hf-panel-title recall-title">{{ recallNote.title || '未命名' }}</h3>
             <p class="recall-content" v-if="recallNote.content">{{ recallNote.content }}</p>
@@ -372,6 +372,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useStudy } from '../modules/study'

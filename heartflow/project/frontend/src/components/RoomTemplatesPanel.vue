@@ -121,7 +121,7 @@
       <div class="rtp-modal" role="dialog" aria-modal="true" aria-label="新建模板">
         <div class="rtp-modal-head">
           <span>新建模板</span>
-          <button class="rtp-x" @click="showCreate = false" aria-label="关闭">✕</button>
+          <button class="rtp-x" @click="showCreate = false" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
         <div class="rtp-form">
           <label class="rtp-field">
@@ -151,7 +151,7 @@
       <div class="rtp-modal" role="dialog" aria-modal="true" aria-label="新建布局">
         <div class="rtp-modal-head">
           <span>新建布局</span>
-          <button class="rtp-x" @click="showCreateLayout = false" aria-label="关闭">✕</button>
+          <button class="rtp-x" @click="showCreateLayout = false" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
         <div class="rtp-form">
           <label class="rtp-field">
@@ -181,7 +181,7 @@
       <div class="rtp-modal" role="dialog" aria-modal="true" aria-label="新建场景">
         <div class="rtp-modal-head">
           <span>新建场景</span>
-          <button class="rtp-x" @click="showCreateScene = false" aria-label="关闭">✕</button>
+          <button class="rtp-x" @click="showCreateScene = false" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
         <div class="rtp-form">
           <label class="rtp-field">
@@ -203,6 +203,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed } from 'vue'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'

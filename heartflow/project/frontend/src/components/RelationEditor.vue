@@ -14,7 +14,7 @@
           <span class="re-rel-arrow">→</span>
           <span class="re-rel-target">{{ getNodeTitle(rel.targetId === nodeId ? rel.sourceId : rel.targetId) }}</span>
           <span class="re-rel-desc" v-if="rel.label">「{{ rel.label }}」</span>
-          <button class="re-del-btn" @click="removeRelation(rel.id)" aria-label="删除这条关系">×</button>
+          <button class="re-del-btn" @click="removeRelation(rel.id)" aria-label="删除这条关系"><UiIcon name="close" /></button>
         </div>
       </div>
 
@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { reactive, computed } from 'vue'
 import { RELATION_TYPE_META, createRelation, deleteRelation, getNodeRelations, getKnowledgeNodes, loadNodes } from '../modules/knowledge/index'
 import type { RelationType } from '../modules/knowledge/types'

@@ -25,7 +25,7 @@
         <span class="amp-row-bal" :class="s.balance < 0 ? 'neg' : 'pos'">
           ¥{{ s.balance.toLocaleString() }}
         </span>
-        <button class="amp-del hf-touch-target" :title="'删除 ' + s.account.name" @click="removeAccount(s.account.id)">✕</button>
+        <button class="amp-del hf-touch-target" :title="'删除 ' + s.account.name" @click="removeAccount(s.account.id)"><UiIcon name="close" /></button>
       </li>
     </ul>
     <p v-else class="amp-empty">
@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref, watch } from 'vue'
 import { useAccounts, type AccountSummary, type AccountType } from '../modules/reward/accounts'
 import type { RewardRecord } from '../modules/reward/reward-list'

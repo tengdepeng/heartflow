@@ -26,7 +26,7 @@
     <div v-if="undoState" class="ds-undo" role="status">
       <span>已删除「{{ undoState.space.name }}」</span>
       <button type="button" class="ds-undo-btn" @click="undoDelete">撤销</button>
-      <button type="button" class="ds-undo-close" aria-label="关闭撤销提示" @click="clearUndo">✕</button>
+      <button type="button" class="ds-undo-close" aria-label="关闭撤销提示" @click="clearUndo"><UiIcon name="close" /></button>
     </div>
 
     <!-- 打开的空间：气泡面板 / 全屏空间（游戏空间式） -->
@@ -54,7 +54,7 @@
             {{ full ? '⤡' : '⛶' }}
           </button>
           <button class="hf-btn hf-btn--danger" title="删除空间" aria-label="删除空间" @click="askDelete">🗑</button>
-          <button class="hf-btn" title="关闭" aria-label="关闭空间" @click="close">✕</button>
+          <button class="hf-btn" title="关闭" aria-label="关闭空间" @click="close"><UiIcon name="close" /></button>
         </header>
 
         <!-- 删除二次确认：删除是不可逆操作，且会连带移除桌面快捷方式 -->
@@ -168,7 +168,7 @@
         <div v-if="configItem" class="ds-config">
           <div class="ds-config-head">
             <strong>配置「{{ configItem.name }}」</strong>
-            <button class="hf-btn" title="关闭" @click="configItem = null">✕</button>
+            <button class="hf-btn" title="关闭" @click="configItem = null"><UiIcon name="close" /></button>
           </div>
           <div class="ds-config-row">
             <span class="ds-style-label">置顶</span>
@@ -198,6 +198,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 桌面收纳空间（DeskSpaces）
 // 安卓桌面文件夹 / 「游戏空间」式：桌面一排收纳图标，点开是只装着

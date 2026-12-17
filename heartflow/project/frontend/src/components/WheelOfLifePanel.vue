@@ -78,7 +78,7 @@
             @input="onScore(d.id, $event)"
           />
           <span class="wol-score">{{ current[d.id] ?? 5 }}</span>
-          <button type="button" class="wol-x" :aria-label="`删除维度 ${d.label}`" @click="removeDim(d.id)">×</button>
+          <button type="button" class="wol-x" :aria-label="`删除维度 ${d.label}`" @click="removeDim(d.id)"><UiIcon name="close" /></button>
         </div>
 
         <div class="wol-add">
@@ -106,7 +106,7 @@
         <ul class="wol-snaps">
           <li v-for="s in items.slice(0, 5)" :key="s.id">
             <span>{{ fmt(s.at) }}</span>
-            <button type="button" class="wol-x" :aria-label="`删除 ${fmt(s.at)} 的记录`" @click="removeSnapshot(s.id)">×</button>
+            <button type="button" class="wol-x" :aria-label="`删除 ${fmt(s.at)} 的记录`" @click="removeSnapshot(s.id)"><UiIcon name="close" /></button>
           </li>
         </ul>
       </div>
@@ -115,6 +115,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import {
   useWheelOfLife,

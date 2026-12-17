@@ -59,7 +59,7 @@
               <span v-for="t in r.reason.matchedTags.slice(0, 3)" :key="t" class="brp-rec-tag">{{ t }}</span>
             </div>
             <span class="brp-rec-meta">{{ r.estimatedReadingTime }} 分 · 难度 {{ '●'.repeat(r.difficulty) }}{{ '○'.repeat(5 - r.difficulty) }}</span>
-            <button type="button" class="brp-rec-dismiss" @click="dismiss(r.id)" title="移除">✕</button>
+            <button type="button" class="brp-rec-dismiss" @click="dismiss(r.id)" title="移除"><UiIcon name="close" /></button>
           </div>
         </div>
       </div>
@@ -111,11 +111,11 @@
         <div class="brp-exclusions">
           <span v-for="t in preferences.excludedTags" :key="'t' + t" class="brp-exclusion">
             {{ t }}
-            <button aria-label="取消排除标签" type="button" class="brp-exclusion-x" @click="unexclude('tag', t)">✕</button>
+            <button aria-label="取消排除标签" type="button" class="brp-exclusion-x" @click="unexclude('tag', t)"><UiIcon name="close" /></button>
           </span>
           <span v-for="a in preferences.excludedAuthors" :key="'a' + a" class="brp-exclusion">
             {{ a }}
-            <button aria-label="取消排除作者" type="button" class="brp-exclusion-x" @click="unexclude('author', a)">✕</button>
+            <button aria-label="取消排除作者" type="button" class="brp-exclusion-x" @click="unexclude('author', a)"><UiIcon name="close" /></button>
           </span>
         </div>
       </div>
@@ -124,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useReadingHall } from '../modules/reading/hall'
 import { useBookRecommendations } from '../modules/reading/book-recommendations'

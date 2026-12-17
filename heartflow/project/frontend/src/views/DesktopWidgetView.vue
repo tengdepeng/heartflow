@@ -9,7 +9,7 @@
           title="添加小组件" @click="showAdd = !showAdd">＋</button>
         <button class="dw-act" :class="{ 'is-spin': refreshing }" data-tauri-drag-region="false"
           title="立即刷新（同步到手机桌面小组件）" @click="refresh">↻</button>
-        <button class="dw-close" data-tauri-drag-region="false" title="隐藏小组件" @click="dismiss">✕</button>
+        <button class="dw-close" data-tauri-drag-region="false" title="隐藏小组件" @click="dismiss"><UiIcon name="close" /></button>
       </div>
     </header>
 
@@ -42,7 +42,7 @@
           <span class="dw-card-title">{{ WIDGET_META[w.type].label }}</span>
           <div class="dw-card-actions">
             <button class="dw-card-btn" title="隐藏（回主窗可恢复）" @click="hide(w.id)">👁</button>
-            <button class="dw-card-btn dw-card-btn-danger" title="移除" @click="remove(w.id)">✕</button>
+            <button class="dw-card-btn dw-card-btn-danger" title="移除" @click="remove(w.id)"><UiIcon name="close" /></button>
           </div>
         </header>
         <WidgetCard :instance="w" compact />
@@ -53,6 +53,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useWidgetManager, WIDGET_META, widgetThemeVars } from '../modules/touchpoints'
 import type { WidgetType, WidgetInstance } from '../modules/touchpoints'

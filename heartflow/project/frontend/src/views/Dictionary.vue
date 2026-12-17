@@ -88,7 +88,7 @@
             <button class="archive-btn" v-if="e.status !== 'archived'" @click.stop="archiveEntry(e.id)">归档</button>
             <button class="archive-btn restore-btn" v-else @click.stop="unarchiveEntry(e.id)">恢复</button>
             <button class="tts-btn" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>
-            <button aria-label="删除词条" class="del-btn" @click.stop="deleteEntry(e.id)">×</button>
+            <button aria-label="删除词条" class="del-btn" @click.stop="deleteEntry(e.id)"><UiIcon name="close" /></button>
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@
           <input class="modal-input" v-model="editTagInput" placeholder="添加标签（回车确认）" @keydown.enter.prevent="addEditTag" />
         </div>
         <div class="tag-list" v-if="editTags.length">
-          <span v-for="(t, i) in editTags" :key="i" class="tag-pill">{{ t }} <button aria-label="移除标签" @click="editTags.splice(i,1)" class="tag-remove">×</button></span>
+          <span v-for="(t, i) in editTags" :key="i" class="tag-pill">{{ t }} <button aria-label="移除标签" @click="editTags.splice(i,1)" class="tag-remove"><UiIcon name="close" /></button></span>
         </div>
         <div class="modal-actions">
           <button class="hf-btn" @click="saveEntry">保存</button>
@@ -192,6 +192,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import { showToast } from '../modules/toast'
 import { usePersistedView } from '../modules/customization/room-layout-prefs'

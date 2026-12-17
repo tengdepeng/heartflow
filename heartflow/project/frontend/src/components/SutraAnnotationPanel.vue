@@ -89,7 +89,7 @@
           <div v-for="(step, i) in guide.steps" :key="i" class="sap-step">
             <input v-model="step.instruction" type="text" class="sap-input sap-input--wide" :placeholder="`步骤 ${i + 1} 指令`" aria-label="步骤指令" />
             <input v-model.number="step.durationMinutes" type="number" min="1" max="60" class="sap-input" placeholder="分钟" aria-label="步骤时长" />
-            <button aria-label="删除步骤" type="button" class="sap-step-del" @click="removeStep(i)">✕</button>
+            <button aria-label="删除步骤" type="button" class="sap-step-del" @click="removeStep(i)"><UiIcon name="close" /></button>
           </div>
         </div>
         <button type="button" class="sap-add-step" @click="addStep">+ 添加步骤</button>
@@ -111,6 +111,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useSutraAnnotations, ANNOTATION_TYPE_META } from '../modules/body-wisdom'
 import { getLocalDateKey } from '../utils/time'

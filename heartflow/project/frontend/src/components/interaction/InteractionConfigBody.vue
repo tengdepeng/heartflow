@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { computed, defineProps, defineEmits } from 'vue'
 import {
   detectConflicts,
@@ -118,7 +119,7 @@ function removeRule(ruleId: string) {
               :title="rule.enabled ? '禁用' : '启用'"
             >{{ rule.enabled ? '●' : '○' }}</button>
             <button class="rule-btn" @click="emit('editRule', rule)" title="编辑">✏</button>
-            <button class="rule-btn rule-btn-del" @click="removeRule(rule.id)" title="删除">×</button>
+            <button class="rule-btn rule-btn-del" @click="removeRule(rule.id)" title="删除"><UiIcon name="close" /></button>
           </div>
         </div>
         <div class="rule-detail">

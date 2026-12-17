@@ -11,7 +11,7 @@
               placeholder="笔记标题…"
               autofocus
             />
-            <button class="close-btn" @click="cancel" aria-label="关闭笔记编辑器">✕</button>
+            <button class="close-btn" @click="cancel" aria-label="关闭笔记编辑器"><UiIcon name="close" /></button>
           </div>
 
           <!-- 标签 -->
@@ -24,7 +24,7 @@
                 :style="chipStyle(t)"
               >
                 {{ t }}
-                <button class="tag-remove" :aria-label="'移除标签 ' + t" @click="removeTag(t)">×</button>
+                <button class="tag-remove" :aria-label="'移除标签 ' + t" @click="removeTag(t)"><UiIcon name="close" /></button>
               </span>
             </div>
             <input
@@ -139,7 +139,7 @@
               <aside v-if="outlineOn" class="outline-sidebar" aria-label="文档大纲">
                 <div class="outline-head">
                   <span class="outline-title">大纲</span>
-                  <button class="outline-close" @click="outlineOn = false" aria-label="关闭大纲">✕</button>
+                  <button class="outline-close" @click="outlineOn = false" aria-label="关闭大纲"><UiIcon name="close" /></button>
                 </div>
                 <div class="outline-list" v-if="visibleOutline.length">
                   <div
@@ -170,7 +170,7 @@
               <aside v-if="characterCardsOn" class="outline-sidebar character-cards-sidebar" aria-label="角色/场景卡">
                 <div class="outline-head">
                   <span class="outline-title">角色/场景卡</span>
-                  <button class="outline-close" @click="characterCardsOn = false" aria-label="关闭角色卡">✕</button>
+                  <button class="outline-close" @click="characterCardsOn = false" aria-label="关闭角色卡"><UiIcon name="close" /></button>
                 </div>
                 <div class="cc-body">
                   <button class="cc-add" @click="addCharacterCard">+ 新增卡片</button>
@@ -192,7 +192,7 @@
                       <div v-if="card.relatedNoteIds.length" class="cc-links">
                         <span v-for="rid in card.relatedNoteIds" :key="rid" class="cc-link-chip">
                           {{ noteTitleById(rid) }}
-                          <button class="cc-link-x" @click="unlinkNote(card, rid)" :aria-label="'取消关联 ' + rid">×</button>
+                          <button class="cc-link-x" @click="unlinkNote(card, rid)" :aria-label="'取消关联 ' + rid"><UiIcon name="close" /></button>
                         </span>
                       </div>
                     </div>
@@ -218,7 +218,7 @@
               <div class="link-picker" role="dialog" aria-modal="true" aria-label="插入双链 · 选择目标笔记">
                 <div class="lp-head">
                   <span>插入双链 · 选择目标笔记</span>
-                  <button class="lp-close" @click="closeLinkPicker" aria-label="关闭">✕</button>
+                  <button class="lp-close" @click="closeLinkPicker" aria-label="关闭"><UiIcon name="close" /></button>
                 </div>
                 <input
                   v-model="linkQuery"
@@ -289,6 +289,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, reactive, watch, computed, nextTick } from 'vue'
 import type { Note } from '../types'
 import { SPINE_COLORS } from '../modules/study/types'

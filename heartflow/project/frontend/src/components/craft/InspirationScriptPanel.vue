@@ -103,7 +103,7 @@
                   <button class="craft-btn isp-icon-btn" type="button" title="上移" :disabled="idx === 0" @click="script.moveBeat(project.id, beat.id, -1)">↑</button>
                   <button class="craft-btn isp-icon-btn" type="button" title="下移" :disabled="idx === project.beats.length - 1" @click="script.moveBeat(project.id, beat.id, 1)">↓</button>
                   <button class="craft-btn isp-icon-btn isp-icon-btn--to-scene" type="button" title="转成一场戏" @click="script.addSceneFromBeat(project.id, beat.id)">场</button>
-                  <button class="craft-btn isp-icon-btn" type="button" title="删除节拍" @click="script.removeBeat(project.id, beat.id)">×</button>
+                  <button class="craft-btn isp-icon-btn" type="button" title="删除节拍" @click="script.removeBeat(project.id, beat.id)"><UiIcon name="close" /></button>
                 </div>
               </div>
             </div>
@@ -125,7 +125,7 @@
                   <div class="isp-row-actions">
                     <button class="craft-btn isp-icon-btn" type="button" title="上移" :disabled="idx === 0" @click="script.moveScene(project.id, scene.id, -1)">↑</button>
                     <button class="craft-btn isp-icon-btn" type="button" title="下移" :disabled="idx === project.scenes.length - 1" @click="script.moveScene(project.id, scene.id, 1)">↓</button>
-                    <button class="craft-btn isp-icon-btn" type="button" title="删除场次" @click="script.removeScene(project.id, scene.id)">×</button>
+                    <button class="craft-btn isp-icon-btn" type="button" title="删除场次" @click="script.removeScene(project.id, scene.id)"><UiIcon name="close" /></button>
                   </div>
                 </header>
                 <div class="isp-scene-grid">
@@ -177,6 +177,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { reactive, ref, computed } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
 import { askConfirm } from '../../composables/useConfirm'

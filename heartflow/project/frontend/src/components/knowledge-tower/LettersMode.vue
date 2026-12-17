@@ -27,7 +27,7 @@
             <h4 class="kl-letter-title">{{ s.title }}</h4>
             <p class="kl-letter-content">{{ s.content }}</p>
           </div>
-          <button class="kl-del-btn" @click.stop="deleteImportSource(s.id)" title="移除">×</button>
+          <button class="kl-del-btn" @click.stop="deleteImportSource(s.id)" title="移除"><UiIcon name="close" /></button>
         </div>
       </div>
       <div v-else class="kt-empty">
@@ -38,6 +38,7 @@
     </div>
 </template>
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { useKtUi } from '../../modules/knowledge/useKnowledgeTowerUi'
 const {
   chatSources,

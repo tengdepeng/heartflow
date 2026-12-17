@@ -193,7 +193,7 @@
               <span class="root-text">{{ r.text }}</span>
               <span class="root-date">{{ r.era || '' }}</span>
             </div>
-            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)">×</button>
+            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)"><UiIcon name="close" /></button>
           </div>
           <div v-if="r._expanded && r.detail" class="root-detail">
             <p>{{ r.detail }}</p>
@@ -214,7 +214,7 @@
               <span class="root-text">{{ r.text }}</span>
               <span class="root-date">{{ r.era || '' }}</span>
             </div>
-            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)">×</button>
+            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)"><UiIcon name="close" /></button>
           </div>
           <div v-if="r._expanded && r.detail" class="root-detail">
             <p>{{ r.detail }}</p>
@@ -235,7 +235,7 @@
               <span class="root-text">{{ r.text }}</span>
               <span class="root-date">{{ r.era || '' }}</span>
             </div>
-            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)">×</button>
+            <button aria-label="删除溯源条目" class="root-del" @click.stop="removeRoot(r.id)"><UiIcon name="close" /></button>
           </div>
           <div v-if="r._expanded && r.detail" class="root-detail">
             <p>{{ r.detail }}</p>
@@ -311,6 +311,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { ref, reactive, computed, watch, defineAsyncComponent, onMounted } from 'vue'

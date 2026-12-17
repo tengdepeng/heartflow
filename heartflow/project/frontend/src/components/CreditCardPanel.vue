@@ -58,7 +58,7 @@
         <div class="ccd-row-ops">
           <button v-if="!cleared(c)" class="hf-btn hf-btn--ghost" @click="toggleRepay(c.id)">💰 还款</button>
           <button class="hf-btn hf-btn--ghost ccd-btn--plan" @click="togglePlan(c.id)">📅 计划</button>
-          <button class="ccd-del" :title="'删除' + c.name" @click="emit('remove', c.id)">✕</button>
+          <button class="ccd-del" :title="'删除' + c.name" @click="emit('remove', c.id)"><UiIcon name="close" /></button>
         </div>
 
         <!-- 还款内联表单 -->
@@ -103,6 +103,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref } from 'vue'
 import EmptyState from './EmptyState.vue'
 import {

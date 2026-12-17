@@ -23,11 +23,12 @@
     <Transition name="dcw-status">
       <div v-if="statusShow" class="dcw-status" role="status">{{ statusText }}</div>
     </Transition>
-    <button class="dcw-close" data-tauri-drag-region="false" title="关闭幕僚球（双端总闸一并关闭）" aria-label="关闭幕僚球" @click="onClose">✕</button>
+    <button class="dcw-close" data-tauri-drag-region="false" title="关闭幕僚球（双端总闸一并关闭）" aria-label="关闭幕僚球" @click="onClose"><UiIcon name="close" /></button>
   </div>
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import CompanionSprite from '../components/companion/CompanionSprite.vue'
 import CompanionMeteorMenu from '../components/companion/CompanionMeteorMenu.vue'

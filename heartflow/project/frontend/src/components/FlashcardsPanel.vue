@@ -81,7 +81,7 @@
             <span class="fc-manage-deck">{{ c.deck }}</span>
             <span class="fc-manage-interval">{{ c.sm2.interval }}天</span>
           </span>
-          <button class="fc-del-btn" @click="removeCard(c.id)" title="删除">×</button>
+          <button class="fc-del-btn" @click="removeCard(c.id)" title="删除"><UiIcon name="close" /></button>
         </div>
       </div>
       <p v-else class="fc-empty">还没有卡片，添加一张吧。</p>
@@ -90,6 +90,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref, withDefaults } from 'vue'
 import {
   useFlashcards,

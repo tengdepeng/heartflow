@@ -59,7 +59,7 @@
           <span class="vb-word-term">{{ w.term }}</span>
           <span v-if="w.phonetic" class="vb-word-phonetic">{{ w.phonetic }}</span>
           <span :class="['vb-status', 'st-' + w.status]">{{ statusLabel(w.status) }}</span>
-          <button class="vb-word-del" @click="removeWord(w.id)" aria-label="删除这个词条">×</button>
+          <button class="vb-word-del" @click="removeWord(w.id)" aria-label="删除这个词条"><UiIcon name="close" /></button>
         </div>
         <p class="vb-word-def">{{ w.definition }}</p>
         <p v-if="w.example" class="vb-word-ex">{{ w.example }}</p>
@@ -80,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useVocab } from '../modules/wisdom/vocab'
 import type { WordStatus } from '../modules/wisdom/vocab'

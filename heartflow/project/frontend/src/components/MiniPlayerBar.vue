@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 阅览殿 · 悬浮迷你播放器（INCR-502）
 // 听书/朗读时浮出的常驻迷你条：标题 + 播放/暂停 + 进度 + 收起/关闭。
@@ -31,7 +32,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
         {{ playing ? '⏸' : '▶' }}
       </button>
       <button class="hf-btn mpb-dismiss" type="button" title="收起" @click="dismiss">⌄</button>
-      <button class="hf-btn mpb-close" type="button" title="关闭并停止" @click="close">✕</button>
+      <button class="hf-btn mpb-close" type="button" title="关闭并停止" @click="close"><UiIcon name="close" /></button>
     </div>
   </Transition>
 </template>

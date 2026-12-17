@@ -140,7 +140,7 @@
           <div class="mdp-plan-top">
             <span class="mdp-plan-task">{{ plan.task }}</span>
             <span class="mdp-plan-intent">{{ intentLabel(plan.intent) }} · {{ plan.source === 'explicit' ? '分行拆解' : '模板补齐' }}</span>
-            <button type="button" class="mdp-plan-remove" title="移除" @click="removePlan(plan.id)">×</button>
+            <button type="button" class="mdp-plan-remove" title="移除" @click="removePlan(plan.id)"><UiIcon name="close" /></button>
           </div>
           <ul class="mdp-plan-steps">
             <li v-for="s in plan.steps" :key="s.id" class="mdp-plan-step" :class="'st-' + s.status">
@@ -159,6 +159,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import { storage } from '../engine/storage'
 import { collectAnnual } from '../modules/annual-review'

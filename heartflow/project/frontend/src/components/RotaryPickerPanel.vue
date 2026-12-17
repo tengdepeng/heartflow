@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useRotaryPicker } from '../modules/rotary-picker'
 
@@ -147,7 +148,7 @@ const tickMarks = computed(() =>
         >
           {{ p.label }}<small>{{ p.value }}</small>
         </button>
-        <button class="rot-preset-del" type="button" aria-label="删除预设" @click="removePreset(p.id)">×</button>
+        <button class="rot-preset-del" type="button" aria-label="删除预设" @click="removePreset(p.id)"><UiIcon name="close" /></button>
       </span>
     </div>
 

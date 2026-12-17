@@ -100,7 +100,7 @@
                 <span>{{ m.part }}</span>
                 <span class="mark-desc">{{ m.desc }}</span>
                 <span class="mark-date">{{ fmt(m.at) }}</span>
-                <button class="wh-del" @click="removeMark(m.id)" aria-label="删除这条身体印记">×</button>
+                <button class="wh-del" @click="removeMark(m.id)" aria-label="删除这条身体印记"><UiIcon name="close" /></button>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@
           <div v-for="v in filteredValues" :key="v.id" class="val-card">
             <span :class="v.type==='gain'?'gain':'loss'">{{ v.type==='gain' ? '+' : '-' }}</span>
             <span>{{ v.text }}</span>
-            <button class="wh-del" @click="removeVal(v.id)" aria-label="删除这个价值">×</button>
+            <button class="wh-del" @click="removeVal(v.id)" aria-label="删除这个价值"><UiIcon name="close" /></button>
           </div>
         </div>
         <EmptyState
@@ -202,7 +202,7 @@
                 <p>{{ w.desc }}</p>
               </div>
               <span class="work-date">{{ fmt(w.at) }}</span>
-              <button class="wh-del" @click="removeWork(w.id)" aria-label="删除这项成果">×</button>
+              <button class="wh-del" @click="removeWork(w.id)" aria-label="删除这项成果"><UiIcon name="close" /></button>
             </div>
           </div>
         </div>
@@ -244,7 +244,7 @@
             </div>
             <div v-for="n in rg.items" :key="n.id" :class="['net-card',`role-${n.role}`]">
               {{ roleIcon(n.role) }} {{ n.name }} · {{ roleLabel(n.role) }}
-              <button class="wh-del" @click="removeNet(n.id)" aria-label="删除这段关系">×</button>
+              <button class="wh-del" @click="removeNet(n.id)" aria-label="删除这段关系"><UiIcon name="close" /></button>
             </div>
           </div>
         </div>
@@ -284,7 +284,7 @@
             <div v-for="s in lg.items" :key="s.id" class="skill-row">
               <span class="skill-dots">{{ '●'.repeat(s.level) }}{{ '○'.repeat(3 - s.level) }}</span>
               <span>{{ s.name }}</span>
-              <button class="wh-del" @click="removeSkill(s.id)" aria-label="删除这项技能">×</button>
+              <button class="wh-del" @click="removeSkill(s.id)" aria-label="删除这项技能"><UiIcon name="close" /></button>
             </div>
           </div>
         </div>
@@ -324,7 +324,7 @@
               <span>☕</span>
               <span>{{ b.text }}</span>
               <span class="break-date">{{ fmt(b.at) }}</span>
-              <button class="wh-del" @click="removeBreak(b.id)" aria-label="删除这次间歇">×</button>
+              <button class="wh-del" @click="removeBreak(b.id)" aria-label="删除这次间歇"><UiIcon name="close" /></button>
             </div>
           </div>
         </div>
@@ -356,6 +356,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getKV, setKV } from '../engine/storage/kv'

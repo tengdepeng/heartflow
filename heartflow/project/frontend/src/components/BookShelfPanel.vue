@@ -90,7 +90,7 @@
             <span class="bsf-merge-len">{{ part.text.length }} 字</span>
             <button type="button" class="bsf-merge-mv" :disabled="i === 0" title="上移" @click="moveMergePart(i, -1)">↑</button>
             <button type="button" class="bsf-merge-mv" :disabled="i === mergeParts.length - 1" title="下移" @click="moveMergePart(i, 1)">↓</button>
-            <button type="button" class="bsf-merge-mv" title="移除" @click="removeMergePart(i)">✕</button>
+            <button type="button" class="bsf-merge-mv" title="移除" @click="removeMergePart(i)"><UiIcon name="close" /></button>
           </li>
         </ul>
         <p v-if="mergeErrors.length" class="bsf-merge-errors">
@@ -236,7 +236,7 @@
             </div>
             <div class="bsf-tags">
               <span v-for="t in b.tags" :key="t" class="bsf-tag">
-                {{ t }}<button class="bsf-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
+                {{ t }}<button class="bsf-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)"><UiIcon name="close" /></button>
               </span>
               <template v-if="tagEditId === b.id">
                 <input
@@ -311,7 +311,7 @@
               @click="togglePrivate(b.id)"
             >{{ shelfPrivate.includes(b.id) ? '🔒' : '🔓' }}</button>
 
-            <button type="button" class="bsf-del" :title="`移除《${b.title}》`" @click="onRemove(b)">✕</button>
+            <button type="button" class="bsf-del" :title="`移除《${b.title}》`" @click="onRemove(b)"><UiIcon name="close" /></button>
           </div>
 
           <!-- 阅读会话录入 -->
@@ -355,6 +355,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref } from 'vue'
 import { useReadingBridge } from '../modules/reading/reading-bridge'
 import { READING_STATUS_META } from '../modules/reading/types'

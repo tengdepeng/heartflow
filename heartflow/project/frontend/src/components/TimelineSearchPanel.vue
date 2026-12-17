@@ -108,7 +108,7 @@
             <span class="tls-item-text">{{ e.query }}</span>
             <span class="tls-item-meta">{{ e.hitCount }} 命中 · {{ formatTime(e.timestamp) }}</span>
           </button>
-          <button class="tls-item-x" aria-label="删除这条历史" data-test="tls-history-remove" @click="removeHistory(e.id)">×</button>
+          <button class="tls-item-x" aria-label="删除这条历史" data-test="tls-history-remove" @click="removeHistory(e.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <EmptyState
@@ -131,7 +131,7 @@
             <span class="tls-item-text">{{ s.name }}</span>
             <span class="tls-item-meta">{{ s.query }} · 上次 {{ s.lastHitCount }} 命中</span>
           </button>
-          <button class="tls-item-x" aria-label="删除这条保存的搜索" data-test="tls-saved-remove" @click="removeSaved(s.id)">×</button>
+          <button class="tls-item-x" aria-label="删除这条保存的搜索" data-test="tls-saved-remove" @click="removeSaved(s.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <EmptyState
@@ -148,6 +148,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, ref } from 'vue'
 import EmptyState from './EmptyState.vue'
 import { useTimelineBridge } from '../modules/timeline/timeline-bridge'

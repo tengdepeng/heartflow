@@ -79,7 +79,7 @@
           <span class="tbp-task-title">{{ t.title }}</span>
           <span class="tbp-task-est">{{ t.estimatedMinutes }}′</span>
           <button type="button" class="tbp-task-place" title="排入下一空档" @click="placeTask(t.id)">排入</button>
-          <button type="button" class="tbp-task-del" title="删除" @click="tb.removeTask(t.id)">✕</button>
+          <button type="button" class="tbp-task-del" title="删除" @click="tb.removeTask(t.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <p v-else class="tbp-empty">当天的待办都已排上时间轴，或暂无待办。</p>
@@ -109,7 +109,7 @@
           </div>
           <div class="tbp-template-actions">
             <button type="button" class="tbp-template-apply" @click="applyTpl(tpl.id)">套用到今天</button>
-            <button type="button" class="tbp-template-del" title="删除模板" @click="tb.removeTemplate(tpl.id)">✕</button>
+            <button type="button" class="tbp-template-del" title="删除模板" @click="tb.removeTemplate(tpl.id)"><UiIcon name="close" /></button>
           </div>
         </div>
       </div>
@@ -178,7 +178,7 @@
             </button>
             <button type="button" class="tbp-block-btn" title="前移 15 分钟" @click="tb.moveBlock(b.id, b.startMin - 15)">−</button>
             <button type="button" class="tbp-block-btn" title="后移 15 分钟" @click="tb.moveBlock(b.id, b.startMin + 15)">+</button>
-            <button type="button" class="tbp-block-btn tbp-block-btn--del" title="移除" @click="tb.removeBlock(b.id)">✕</button>
+            <button type="button" class="tbp-block-btn tbp-block-btn--del" title="移除" @click="tb.removeBlock(b.id)"><UiIcon name="close" /></button>
           </div>
           <div class="tbp-block-resize" title="拖拽改变时长" @pointerdown="onResizePointerDown($event, b)"></div>
         </div>
@@ -276,7 +276,7 @@
                 @click="toggleFocus(b)"
               >{{ isBlockRunning(b) ? '■' : '🎯' }}</button>
               <button type="button" class="tbp-block-btn" :title="b.done ? '标记未完成（已移出更漏光仪）' : '标记完成并汇入更漏光仪'" @click="tb.toggleBlock(b.id)">{{ b.done ? '↺' : '✓' }}</button>
-              <button type="button" class="tbp-block-btn tbp-block-btn--del" title="移除" @click="tb.removeBlock(b.id)">✕</button>
+              <button type="button" class="tbp-block-btn tbp-block-btn--del" title="移除" @click="tb.removeBlock(b.id)"><UiIcon name="close" /></button>
             </div>
             <div v-if="dragPreview && dragPreview.id === b.id" class="tbp-block-preview">
               周{{ weekdayLabel(dragPreview.date) }} {{ minutesToLabel(dragPreview.startMin) }}·{{ dragPreview.durationMin }}′
@@ -374,6 +374,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import {
   useTimeBlock,
   useClepsydra,

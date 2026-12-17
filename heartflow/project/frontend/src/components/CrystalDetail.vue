@@ -121,7 +121,7 @@
           </div>
 
           <!-- 关闭按钮 -->
-          <button class="close-btn" aria-label="关闭" @click="$emit('close')">✕</button>
+          <button class="close-btn" aria-label="关闭" @click="$emit('close')"><UiIcon name="close" /></button>
         </div>
       </div>
     </Transition>
@@ -129,6 +129,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import type { TimeCrystal, FocusSession } from '../types'
 import { formatDate, formatDuration } from '../utils/time'

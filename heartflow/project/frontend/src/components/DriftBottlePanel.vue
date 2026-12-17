@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed } from 'vue'
 import { useDriftBottle, BOTTLE_MOODS } from '../modules/drift-bottle'
 import type { BottleMood, DriftBottle } from '../modules/drift-bottle'
@@ -129,7 +130,7 @@ function onPick() {
             <span class="db-archive-mood">{{ b.mood }}</span>
             <span class="db-archive-text">{{ b.text }}</span>
           </div>
-          <button class="db-archive-del" type="button" aria-label="删除记录" @click="removeBottle(b.id)">×</button>
+          <button class="db-archive-del" type="button" aria-label="删除记录" @click="removeBottle(b.id)"><UiIcon name="close" /></button>
         </li>
       </ul>
     </div>

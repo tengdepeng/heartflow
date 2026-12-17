@@ -117,7 +117,7 @@
             <div v-if="entryLineage(entry).length" class="trad-lineage-list">
               <span v-for="link in entryLineage(entry)" :key="link.id" class="trad-lineage-item">
                 {{ link.fromName }} → {{ link.toName }}
-                <button type="button" class="trad-lineage-del" :aria-label="`删除师承 ${link.fromName} 到 ${link.toName}`" @click="removeLineageAction(entry.id, link.id)">×</button>
+                <button type="button" class="trad-lineage-del" :aria-label="`删除师承 ${link.fromName} 到 ${link.toName}`" @click="removeLineageAction(entry.id, link.id)"><UiIcon name="close" /></button>
               </span>
             </div>
             <div class="trad-lineage-form">
@@ -232,6 +232,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useTraditionsBridge } from '../modules/traditions/traditions-bridge'
 import { CRAFT_CATEGORY_LABELS, RITUAL_TYPE_LABELS } from '../modules/traditions'

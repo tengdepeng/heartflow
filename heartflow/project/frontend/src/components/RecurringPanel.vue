@@ -31,7 +31,7 @@
         <button class="hf-btn rcp-btn--icon" :title="r.active ? '停用' : '启用'" @click="toggle(r)">
           {{ r.active ? '⏸ 停用' : '▶ 启用' }}
         </button>
-        <button class="rcp-del" :title="'删除 ' + r.name" @click="emit('remove:rule', r.id)">✕</button>
+        <button class="rcp-del" :title="'删除 ' + r.name" @click="emit('remove:rule', r.id)"><UiIcon name="close" /></button>
       </div>
     </div>
     <p v-else class="rcp-empty">还没有周期规则 —— 在下方为固定收支（房租、工资、订阅等）建一条自动出账规则。</p>
@@ -69,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { getLocalDateKey } from '../utils/time'
 import { computed, reactive, watch } from 'vue'
 import { dueRules, type RecurFreq, type RecurringRule } from '../modules/reward/recurring'

@@ -262,7 +262,7 @@
       <!-- 仪式卡片列表 -->
       <div class="sr-ritual-cards" v-if="sortedRituals.length > 0">
         <div v-for="(r, index) in sortedRituals" :key="r.id" class="sr-ritual-card" :style="{ animationDelay: `${index * 0.05}s` }">
-          <button class="sr-ritual-card-del" @click="srCtx.deleteRitual(r.id)" title="删除仪式">×</button>
+          <button class="sr-ritual-card-del" @click="srCtx.deleteRitual(r.id)" title="删除仪式"><UiIcon name="close" /></button>
           <div class="sr-ritual-card-body">
             <div class="sr-ritual-card-top">
               <span class="sr-ritual-card-name">{{ r.name }}</span>
@@ -336,7 +336,7 @@
           <div class="sr-life-actions">
             <button v-if="!r.done" class="sr-life-complete-btn" @click="handleCompleteLifeRitual(r.id)" title="完成仪礼">🦋</button>
             <span v-else class="sr-life-done-badge">✓ 已蜕变</span>
-            <button aria-label="删除生活仪式" class="sr-del" @click="prCtx.removeLifeRitual(r.id)">×</button>
+            <button aria-label="删除生活仪式" class="sr-del" @click="prCtx.removeLifeRitual(r.id)"><UiIcon name="close" /></button>
           </div>
         </div>
       </div>
@@ -432,7 +432,7 @@
         <div v-for="r in prCtx.rituals.value" :key="r.id" class="sr-ritual-card" role="button" tabindex="0" :aria-label="'编辑仪式 ' + r.name" @click="handleEditRitual(r)" @keydown.enter.prevent="handleEditRitual(r)" @keydown.space.prevent="handleEditRitual(r)">
           <span>{{r.icon||'🕯'}}</span>
           <div class="sr-ritual-info"><span class="sr-ritual-name">{{r.name}}</span><span class="sr-ritual-date">{{r.date}} · {{r.note||'待记录'}}</span></div>
-          <button aria-label="删除仪式" class="sr-del" @click.stop="prCtx.removeRitual(r.id)">×</button>
+          <button aria-label="删除仪式" class="sr-del" @click.stop="prCtx.removeRitual(r.id)"><UiIcon name="close" /></button>
         </div>
       </div>
       <div class="sr-add-row">
@@ -529,6 +529,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { getLocalDateKey } from '../utils/time'

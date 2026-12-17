@@ -60,7 +60,7 @@
           <span class="fast-entry-preset">{{ e.presetLabel }}</span>
           <span class="fast-entry-date">{{ e.date }}</span>
           <span class="fast-entry-hours">{{ e.actualText }} / 计划 {{ e.plannedHours }}h</span>
-          <button class="fast-entry-del" @click="$emit('remove', e.id)" aria-label="删除这条记录">×</button>
+          <button class="fast-entry-del" @click="$emit('remove', e.id)" aria-label="删除这条记录"><UiIcon name="close" /></button>
         </div>
         <template v-if="editingId === e.id">
           <textarea class="fast-reflect" v-model="editDraft" :maxlength="reflectMax" placeholder="记一句感受"></textarea>
@@ -80,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { FastingPresetKey, FastingSession } from '../modules/body'
 import {

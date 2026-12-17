@@ -145,7 +145,7 @@
           <div class="src-right">
             <span class="src-duration">{{ Math.floor(r.duration / 60) }}h{{ r.duration % 60 > 0 ? ' ' + r.duration % 60 + 'm' : '' }}</span>
             <span class="src-quality">{{ '★'.repeat(r.quality) }}{{ '☆'.repeat(5 - r.quality) }}</span>
-            <button class="src-delete" @click="sleepQuality.deleteSleepRecord(r.id)" title="删除">✕</button>
+            <button class="src-delete" @click="sleepQuality.deleteSleepRecord(r.id)" title="删除"><UiIcon name="close" /></button>
           </div>
         </div>
         <EmptyState v-if="sleepQuality.recentRecords.value.length === 0" icon="🌙" title="尚未记录睡眠数据" :glow="false" cta-label="" />
@@ -251,6 +251,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useSleepQuality } from '../modules/rest/sleep-quality'
 import { getLocalDateKey } from '../utils/time'

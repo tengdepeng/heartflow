@@ -4,6 +4,7 @@
   复述这条路的会得到 / 不会得到，可关闭；不推断、不评分、不自动换房间。
 -->
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, ref, watch } from 'vue'
 import { getWritingIntent, type WritingIntentId } from '../modules/writing-intent'
 
@@ -29,7 +30,7 @@ watch(() => props.intent, () => { dismissed.value = false })
       <p class="ibh-row"><span>不会得到</span>{{ intent.doesNot }}</p>
       <p class="ibh-note">这只是你选的那条路；随时可以从快速新建重选。</p>
     </div>
-    <button class="ibh-close" type="button" aria-label="收起边界说明" data-test="intent-hint-close" @click="dismissed = true">×</button>
+    <button class="ibh-close" type="button" aria-label="收起边界说明" data-test="intent-hint-close" @click="dismissed = true"><UiIcon name="close" /></button>
   </aside>
 </template>
 

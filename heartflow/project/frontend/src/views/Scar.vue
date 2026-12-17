@@ -282,7 +282,7 @@
             </div>
             <div class="sc-timeline-actions">
               <button aria-label="编辑标记" class="sc-timeline-btn" @click="editMark(m)">✏</button>
-              <button aria-label="删除标记" class="sc-timeline-btn sc-timeline-btn--del" @click="deleteMark(m.id)">✕</button>
+              <button aria-label="删除标记" class="sc-timeline-btn sc-timeline-btn--del" @click="deleteMark(m.id)"><UiIcon name="close" /></button>
             </div>
           </div>
         </div>
@@ -452,6 +452,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { ref, computed, onMounted } from 'vue'

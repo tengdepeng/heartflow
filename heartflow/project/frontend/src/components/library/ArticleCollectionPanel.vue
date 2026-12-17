@@ -8,6 +8,7 @@
     - 多归属角标：同时属于 N 本文集
 -->
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import EmptyState from '../EmptyState.vue'
 import { useArticleShelf } from '../../engine/library/useArticleShelf'
@@ -241,7 +242,7 @@ function sourceLabel(a: Article): string {
         <div class="acp-tags">
           <span v-for="t in a.tags ?? []" :key="t" class="acp-tag">
             {{ t }}
-            <button class="acp-tag-x" type="button" title="移除标签" @click.stop="removeTag(a, t)">×</button>
+            <button class="acp-tag-x" type="button" title="移除标签" @click.stop="removeTag(a, t)"><UiIcon name="close" /></button>
           </span>
           <input
             v-if="tagEditingId === a.id"

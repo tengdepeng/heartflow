@@ -42,7 +42,7 @@
             </span>
           </span>
           <span class="hf-panel-status wa-badge" :style="{ color: urgencyColor(w.urgency), borderColor: urgencyColor(w.urgency) + '55' }">{{ w.urgencyLabel }}</span>
-          <button class="wa-del" @click="remove(w.id)" aria-label="删除这个心愿">×</button>
+          <button class="wa-del" @click="remove(w.id)" aria-label="删除这个心愿"><UiIcon name="close" /></button>
         </li>
       </ul>
       <p v-else class="wa-empty">尚无心愿。立一个想达成的事，给它一个日期。</p>
@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive } from 'vue'
 import { useWishAnchor, URGENCY_META, recommendTargetDate } from '../modules/wish-anchor'
 import type { WishUrgency } from '../modules/wish-anchor'

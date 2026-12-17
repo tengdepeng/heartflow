@@ -27,7 +27,7 @@
             :title="note.displayMode === 'minimized' ? '展开' : '最小化'"
             @click.stop="toggleMinimize(note)"
           >{{ note.displayMode === 'minimized' ? '🔽' : '🔼' }}</button>
-          <button class="hf-btn cn-btn-close" title="关闭" @click.stop="closeNote(note.id)">✕</button>
+          <button class="hf-btn cn-btn-close" title="关闭" @click.stop="closeNote(note.id)"><UiIcon name="close" /></button>
         </div>
       </div>
 
@@ -55,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getNoteStore } from '../modules/note'
 import type { StickyNote } from '../modules/note'

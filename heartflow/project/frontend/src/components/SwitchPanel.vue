@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 三层空间 · 切换面板（键盘/长按空白触发）
 // 重建件：原文件被循环删除进程清除且从未进 git，按 App.vue 接口契约
@@ -59,7 +60,7 @@ function pickSurface(v: SurfaceState) {
       <div class="switch-panel" role="dialog" aria-modal="true" aria-label="三层空间切换面板">
         <header class="sp-head">
           <span class="sp-title">空间切换</span>
-          <button class="sp-close" type="button" aria-label="关闭" @click="close">✕</button>
+          <button class="sp-close" type="button" aria-label="关闭" @click="close"><UiIcon name="close" /></button>
         </header>
 
         <section class="sp-group">

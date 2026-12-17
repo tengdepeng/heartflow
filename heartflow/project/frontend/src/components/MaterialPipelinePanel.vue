@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 思绪书房 · 学习材料流水线闭环面板（OCTA 真缺口：Materials → Active Recall 主干）
 // 复用 subjects 资料库 + SM-2 闪卡引擎，本面板只负责「理解」抽取、「生成练习」编排与「听音辨义」。
@@ -326,7 +327,7 @@ function addTerm(id: string) {
                     :value="t.def"
                     @change="saveTerm(row.m.id, t.term, 'def', ($event.target as HTMLInputElement).value)"
                   />
-                  <button type="button" class="g-del" title="删除术语" @click="delTerm(row.m.id, t.term)">×</button>
+                  <button type="button" class="g-del" title="删除术语" @click="delTerm(row.m.id, t.term)"><UiIcon name="close" /></button>
                 </li>
               </ul>
               <p v-else class="empty-sm">还没有术语，用下面添加。</p>

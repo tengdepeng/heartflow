@@ -171,7 +171,7 @@
       <div class="sm-modal" role="dialog" aria-modal="true" aria-label="编辑内置风格包">
         <div class="sm-modal-head">
           <span>编辑内置风格包</span>
-          <button class="sm-modal-x" aria-label="关闭" @click="editingPack = null">✕</button>
+          <button class="sm-modal-x" aria-label="关闭" @click="editingPack = null"><UiIcon name="close" /></button>
         </div>
         <div class="sm-modal-body">
           <label class="sm-form-row">
@@ -206,6 +206,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 // B 批造物工坊内嵌：true 时隐藏原房间头，由父房间提供统一头部
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { ref, reactive } from 'vue'

@@ -193,7 +193,7 @@
         </div>
         <div v-if="group.expanded" class="group-body">
           <div v-for="item in group.items" :key="item.id" class="wm-word-card" :class="{ 'wm-word-card--stale': dimStale && isStale(item, Date.now()) }">
-            <button aria-label="删除词条" class="wm-del-btn" @click="deleteWord(item.id)">×</button>
+            <button aria-label="删除词条" class="wm-del-btn" @click="deleteWord(item.id)"><UiIcon name="close" /></button>
             <div class="card-top">
               <span class="card-word">{{ item.word }}</span>
               <span v-if="item.favorite" class="fav-badge">♥</span>
@@ -411,6 +411,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { ref, onMounted, watch } from 'vue'

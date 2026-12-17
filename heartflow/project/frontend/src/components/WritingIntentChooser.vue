@@ -7,6 +7,7 @@
   写完后是否保存也由用户自己点，绝不自作主张落库。
 -->
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
@@ -119,7 +120,7 @@ function finish() {
               <p class="wi-kicker-top">写点什么 · 四条路都在</p>
               <h2 class="wi-title">想写点什么？选哪条由你</h2>
             </div>
-            <button class="wi-close" type="button" aria-label="先不写" data-test="chooser-close" @click="close">×</button>
+            <button class="wi-close" type="button" aria-label="先不写" data-test="chooser-close" @click="close"><UiIcon name="close" /></button>
           </header>
 
           <template v-if="stage === 'cards'">

@@ -35,7 +35,7 @@
           <span class="wa-item-name">{{ t.name }}</span>
           <span class="wa-item-meta">{{ t.palette.primary }}</span>
           <button class="wa-mini" @click="activateTheme(t.id)">启用</button>
-          <button class="wa-mini" @click="removeTheme(t.id)" aria-label="删除这套主题">×</button>
+          <button class="wa-mini" @click="removeTheme(t.id)" aria-label="删除这套主题"><UiIcon name="close" /></button>
         </li>
       </ul>
     </div>
@@ -72,7 +72,7 @@
           <span class="wa-item-name">{{ s.name }}<template v-if="s.isMilestone"> 🏁</template></span>
           <span class="wa-item-meta">{{ dayOf(s.createdAt) }}</span>
           <button class="wa-mini" @click="restoreSnapshot(s.id)">恢复</button>
-          <button aria-label="删除快照" class="wa-mini" @click="removeSnapshot(s.id)">×</button>
+          <button aria-label="删除快照" class="wa-mini" @click="removeSnapshot(s.id)"><UiIcon name="close" /></button>
         </li>
       </ul>
     </div>
@@ -80,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { getLocalDateKey } from '../utils/time'
 import { ref, computed } from 'vue'
 import {

@@ -59,7 +59,7 @@
           </span>
           <span class="sv-name">{{ p.name }}</span>
           <span v-if="p.done" class="sv-done-badge">已达成 🎉</span>
-          <button class="sv-del" @click="onRemove(p.id)" title="删除计划">✕</button>
+          <button class="sv-del" @click="onRemove(p.id)" title="删除计划"><UiIcon name="close" /></button>
         </div>
 
         <div class="sv-progress">
@@ -109,6 +109,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { getLocalDateKey } from '../utils/time'
 import { askConfirm } from '../composables/useConfirm'
 import { computed, ref } from 'vue'

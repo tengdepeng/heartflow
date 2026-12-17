@@ -105,7 +105,7 @@
       <div v-for="c in sealed" :key="c.id" class="cap-card sealed">
         <div class="cap-card-head">
           <span class="cap-card-title">{{ c.title }}</span>
-          <button class="hf-btn cap-btn-remove" @click="remove(c.id)" title="删除">×</button>
+          <button class="hf-btn cap-btn-remove" @click="remove(c.id)" title="删除"><UiIcon name="close" /></button>
         </div>
         <p v-if="c.note" class="cap-card-note">{{ c.note }}</p>
         <div class="cap-card-meta">
@@ -131,7 +131,7 @@
           <span class="cap-card-title">{{ c.title }}</span>
           <div class="cap-card-head-actions">
             <button class="hf-btn cap-btn-reseal" @click="reseal(c.id)" title="重新封存">封存</button>
-            <button class="hf-btn cap-btn-remove" @click="remove(c.id)" title="删除">×</button>
+            <button class="hf-btn cap-btn-remove" @click="remove(c.id)" title="删除"><UiIcon name="close" /></button>
           </div>
         </div>
         <p v-if="c.note" class="cap-card-note">{{ c.note }}</p>
@@ -178,6 +178,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 const shellProps = defineProps<{ embedded?: boolean }>()
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'

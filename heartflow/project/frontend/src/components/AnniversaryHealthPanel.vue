@@ -89,7 +89,7 @@
           <span class="ahp-ann-person">{{ personName(a.personId) }}</span>
           <span class="ahp-ann-date">{{ a.date }}</span>
           <span v-if="a.recurring" class="ahp-ann-recur">每年</span>
-          <button type="button" class="ahp-ann-del" aria-label="删除纪念日" @click="onRemove(a.id)">✕</button>
+          <button type="button" class="ahp-ann-del" aria-label="删除纪念日" @click="onRemove(a.id)"><UiIcon name="close" /></button>
         </div>
       </template>
       <EmptyState v-else icon="📅" title="暂无纪念日" hint="在下方添加第一个纪念日。" />
@@ -124,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { reactive, computed, onMounted } from 'vue'
 import EmptyState from './EmptyState.vue'
 import type { Person } from '../modules/relation/types'

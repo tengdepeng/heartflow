@@ -92,7 +92,7 @@
             <span v-if="r.recommendationScore" class="brv-rec-score">推荐 {{ r.recommendationScore }}/10</span>
             <span v-if="r.readingTime" class="brv-reading-time">{{ r.readingTime }}</span>
             <span class="brv-review-date">{{ fmt(r.timestamp) }}</span>
-            <button type="button" class="brv-del" @click="removeReview(r.id)" title="删除">✕</button>
+            <button type="button" class="brv-del" @click="removeReview(r.id)" title="删除"><UiIcon name="close" /></button>
           </div>
           <div v-if="r.tags.length" class="brv-review-tags">
             <span v-for="t in r.tags" :key="t" class="brv-tag">{{ t }}</span>
@@ -153,7 +153,7 @@
               <b class="brv-note-book">{{ bookTitle(n.bookId) }}</b>
               <span class="brv-note-meta">{{ NOTE_TYPE_META[n.type].label }}{{ n.chapter ? ' · ' + n.chapter : '' }}{{ n.page ? ' · P' + n.page : '' }}</span>
             </div>
-            <button type="button" class="brv-del" @click="removeNote(n.id)" title="删除">✕</button>
+            <button type="button" class="brv-del" @click="removeNote(n.id)" title="删除"><UiIcon name="close" /></button>
           </div>
           <p class="brv-note-content">{{ n.content }}</p>
           <span class="brv-note-date">{{ fmt(n.timestamp) }}</span>
@@ -164,6 +164,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useBookReviews, useReadingNotes, NOTE_TYPE_META } from '../modules/reading/challenges'
 import type { ReadingNote } from '../modules/reading/challenges'
