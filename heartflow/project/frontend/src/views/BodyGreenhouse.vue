@@ -115,7 +115,7 @@
 
     <!-- 快速记录 -->
     <section data-enter class="quick-log">
-      <div class="log-row"><span>😴 睡眠</span><input v-model.number="sleepForm.hours" type="number" min="0" max="24" step="0.5" placeholder="小时" class="bh-input"/><button class="hf-btn" @click="logSleep">记录</button><button class="hf-btn hf-btn--ghost" @click="sleepStageOpen = !sleepStageOpen">{{ sleepStageOpen ? '收起分期' : '分期' }}</button></div>
+      <div class="log-row"><span>😴 睡眠</span><input v-model.number="sleepForm.hours" type="number" min="0" max="24" step="0.5" placeholder="小时" aria-label="昨晚睡眠小时数" class="bh-input"/><button class="hf-btn" @click="logSleep">记录</button><button class="hf-btn hf-btn--ghost" @click="sleepStageOpen = !sleepStageOpen">{{ sleepStageOpen ? '收起分期' : '分期' }}</button></div>
       <div v-if="sleepStageOpen" class="sleep-stage-form">
         <div class="ssf-row">
           <label class="ssf-field">浅睡<input v-model.number="sleepStageForm.light" type="number" min="0" step="5" class="bh-input" aria-label="浅睡分钟"/></label>
@@ -132,11 +132,11 @@
           <span v-if="stageMinutes > 0">当前分期合计 {{ (stageMinutes / 60).toFixed(1) }}h。</span>
         </p>
       </div>
-      <div class="log-row"><span>🏃 运动</span><input v-model.number="exerciseForm.minutes" type="number" min="0" step="5" placeholder="分钟" class="bh-input"/><input v-model="exerciseForm.type" placeholder="类型…" class="bh-input"/><button class="hf-btn" @click="logExercise">记录</button></div>
-      <div class="log-row"><span>🍽 饮食</span><input v-model="mealForm.note" placeholder="吃了什么…" class="bh-input" style="flex:2"/><button class="hf-btn" @click="logMeal">记录</button></div>
+      <div class="log-row"><span>🏃 运动</span><input v-model.number="exerciseForm.minutes" type="number" min="0" step="5" placeholder="分钟" aria-label="运动分钟数" class="bh-input"/><input v-model="exerciseForm.type" placeholder="类型…" aria-label="运动类型" class="bh-input"/><button class="hf-btn" @click="logExercise">记录</button></div>
+      <div class="log-row"><span>🍽 饮食</span><input v-model="mealForm.note" placeholder="吃了什么…" aria-label="饮食内容" class="bh-input" style="flex:2"/><button class="hf-btn" @click="logMeal">记录</button></div>
       <div class="log-row water-row">
         <span>💧 饮水</span>
-        <input v-model.number="waterForm.ml" type="number" min="0" step="50" placeholder="ml" class="bh-input"/>
+        <input v-model.number="waterForm.ml" type="number" min="0" step="50" placeholder="ml" aria-label="饮水毫升数" class="bh-input"/>
         <button class="hf-btn" @click="logWater">记录</button>
         <button v-for="q in WATER_QUICK" :key="q" class="hf-btn" @click="quickWater(q)">+{{ q }}</button>
       </div>
@@ -161,9 +161,9 @@
     <div data-enter v-if="cycleShowForm" class="quick-log" style="margin-bottom:var(--hf-s-sm);margin-top:-8px">
       <div class="log-row">
         <span>🌸 开始日</span>
-        <input v-model="cycleForm.start" type="date" class="bh-input" style="flex:1" />
+        <input v-model="cycleForm.start" type="date" aria-label="经期开始日期" class="bh-input" style="flex:1" />
         <span>持续</span>
-        <input v-model.number="cycleForm.duration" type="number" min="1" max="10" class="bh-input" style="width:50px" />
+        <input v-model.number="cycleForm.duration" type="number" min="1" max="10" aria-label="经期持续天数" class="bh-input" style="width:50px" />
         <span>天</span>
         <button class="hf-btn" @click="logCycle">记录</button>
       </div>
@@ -171,8 +171,8 @@
 
     <!-- 搜索与筛选 -->
     <div data-enter class="gh-search-bar">
-      <input v-model="searchQuery" class="gh-search-input" placeholder="搜索记录..." />
-      <select v-model="filterType" class="gh-filter-select">
+      <input v-model="searchQuery" class="gh-search-input" placeholder="搜索记录..." aria-label="搜索身体记录" />
+      <select v-model="filterType" class="gh-filter-select" aria-label="按记录类型筛选">
         <option value="">全部类型</option>
         <option value="sleep">睡眠</option>
         <option value="exercise">运动</option>

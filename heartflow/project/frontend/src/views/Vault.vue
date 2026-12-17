@@ -12,15 +12,15 @@
         <p class="vt-lock-kicker">{{ phase === 'locked' ? '输入口令以解密你的资产与档案' : '设置口令后，资产与档案将以 AES-GCM 本地加密存储' }}</p>
 
         <template v-if="phase === 'setup'">
-          <input v-model="passInput" type="password" placeholder="口令（至少 4 位）" class="vt-input vt-lock-input" />
-          <input v-model="passConfirm" type="password" placeholder="确认口令" class="vt-input vt-lock-input" />
+          <input v-model="passInput" type="password" placeholder="口令（至少 4 位）" aria-label="设置保险库口令" class="vt-input vt-lock-input" />
+          <input v-model="passConfirm" type="password" placeholder="确认口令" aria-label="确认保险库口令" class="vt-input vt-lock-input" />
           <p v-if="hasLegacy" class="vt-lock-hint">检测到已有明文数据，设置口令后将自动加密迁移。</p>
           <p v-if="setupError" class="vt-lock-error">{{ setupError }}</p>
           <button class="hf-btn vt-lock-btn" type="button" :disabled="busy" @click="setupVault">启用加密保险库</button>
         </template>
 
         <template v-else>
-          <input v-model="unlockInput" type="password" placeholder="保险库口令" class="vt-input vt-lock-input" @keyup.enter="unlockVault" />
+          <input v-model="unlockInput" type="password" placeholder="保险库口令" aria-label="保险库口令" class="vt-input vt-lock-input" @keyup.enter="unlockVault" />
           <p v-if="unlockError" class="vt-lock-error">{{ unlockError }}</p>
           <button class="hf-btn vt-lock-btn" type="button" :disabled="busy" @click="unlockVault">解锁</button>
         </template>
@@ -85,16 +85,16 @@
     <section data-enter class="vt-section">
       <h3 class="vt-section-title">✏️ 记录资产</h3>
       <div class="vt-add-row">
-        <input v-model="form.name" placeholder="资产名称" class="vt-input" />
-        <input v-model="form.value" type="number" min="0" placeholder="价值" class="vt-input" style="width:70px" />
-        <select v-model="form.category" class="vt-select">
+        <input v-model="form.name" placeholder="资产名称" aria-label="资产名称" class="vt-input" />
+        <input v-model="form.value" type="number" min="0" placeholder="价值" aria-label="资产价值" class="vt-input" style="width:70px" />
+        <select v-model="form.category" aria-label="资产类别" class="vt-select">
           <option value="financial">💰 金融</option><option value="realestate">🏠 房产</option>
           <option value="digital">💻 数字</option><option value="physical">📦 实物</option>
           <option value="intangible">✨ 无形</option><option value="other">📋 其他</option>
         </select>
-        <button aria-label="添加资产" @click="addAsset" class="hf-btn" :disabled="!form.name">+</button>
+        <button type="button" aria-label="添加资产" @click="addAsset" class="hf-btn" :disabled="!form.name">+</button>
       </div>
-      <input v-model="form.note" placeholder="备注（可选）" class="vt-input" style="margin-top:var(--hf-s-sm);width:100%" />
+      <input v-model="form.note" placeholder="备注（可选）" aria-label="资产备注（可选）" class="vt-input" style="margin-top:var(--hf-s-sm);width:100%" />
     </section>
 
     <!-- 月度趋势 -->
@@ -127,10 +127,10 @@
           <span class="vt-archive-date">{{ a.at }}</span>
         </div>
         <div class="vt-add-row" style="margin-top:var(--hf-s-sm)">
-          <input v-model="archiveForm.name" placeholder="档案名称" class="vt-input" />
-          <button aria-label="添加归档" @click="addArchive" class="hf-btn" :disabled="!archiveForm.name">+</button>
+          <input v-model="archiveForm.name" placeholder="档案名称" aria-label="重要档案名称" class="vt-input" />
+          <button type="button" aria-label="添加归档" @click="addArchive" class="hf-btn" :disabled="!archiveForm.name">+</button>
         </div>
-        <input v-model="archiveForm.detail" placeholder="备注（存放位置、密码提示等）" class="vt-input" style="margin-top:var(--hf-s-xs);width:100%" />
+        <input v-model="archiveForm.detail" placeholder="备注（存放位置、密码提示等）" aria-label="档案备注" class="vt-input" style="margin-top:var(--hf-s-xs);width:100%" />
       </div>
     </section>
 

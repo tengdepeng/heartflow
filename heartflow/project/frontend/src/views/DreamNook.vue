@@ -52,7 +52,7 @@
     <div data-enter class="dn-io-row">
       <button class="dn-btn dn-ghost-btn" @click="exportDreams">导出</button>
       <button class="dn-btn dn-ghost-btn" @click="triggerImport">导入</button>
-      <input ref="importInput" type="file" accept=".json" style="display:none" @change="importDreams" />
+      <input ref="importInput" type="file" accept=".json" style="display:none" aria-label="导入梦角文件" @change="importDreams" />
       <button
         class="dn-btn dn-ghost-btn"
         @click="showArchived = !showArchived"
@@ -63,10 +63,10 @@
     <!-- 记录梦境 -->
     <section data-enter><h3>✏️ 记录梦境</h3>
       <div class="dream-form">
-        <input v-model="form.title" placeholder="梦境标题（可选）" class="dn-input" />
-        <textarea v-model="form.content" placeholder="描述你的梦境…" class="dn-input dn-textarea" rows="3" />
+        <input v-model="form.title" placeholder="梦境标题（可选）" aria-label="梦境标题（可选）" class="dn-input" />
+        <textarea v-model="form.content" placeholder="描述你的梦境…" aria-label="梦境内容" class="dn-input dn-textarea" rows="3" />
         <div class="form-row">
-          <select v-model="form.mood" class="dn-select">
+          <select v-model="form.mood" aria-label="梦境情绪" class="dn-select">
             <option value="neutral">☁️ 平常</option>
             <option value="happy">😊 愉快</option>
             <option value="fear">😨 恐惧</option>
@@ -74,10 +74,10 @@
             <option value="curious">🤔 好奇</option>
             <option value="confused">🌀 困惑</option>
           </select>
-          <input v-model="form.dreamDate" type="date" class="dn-input" style="width:140px;flex:none" title="梦境发生日期（可选）" />
+          <input v-model="form.dreamDate" type="date" class="dn-input" style="width:140px;flex:none" title="梦境发生日期（可选）" aria-label="梦境发生日期（可选）" />
         </div>
         <div class="form-row">
-          <input v-model="form.tagInput" placeholder="添加标签" class="dn-input" style="flex:1" @keydown.enter.prevent="addTag" />
+          <input v-model="form.tagInput" placeholder="添加标签" aria-label="添加梦境标签" class="dn-input" style="flex:1" @keydown.enter.prevent="addTag" />
           <button @click="addTag" class="tag-btn" aria-label="添加标签"><UiIcon name="plus" /></button>
         </div>
         <div class="tag-list">
@@ -90,8 +90,8 @@
     <!-- 搜索与过滤 -->
     <section data-enter><h3>🔍 搜索梦境</h3>
       <div class="filter-row">
-        <input v-model="searchQuery" placeholder="搜索标题或内容…" class="dn-input" style="flex:1" />
-        <select v-model="moodFilter" class="dn-select">
+        <input v-model="searchQuery" placeholder="搜索标题或内容…" aria-label="搜索梦境标题或内容" class="dn-input" style="flex:1" />
+        <select v-model="moodFilter" aria-label="按梦境情绪筛选" class="dn-select">
           <option value="">全部情绪</option>
           <option value="happy">😊 愉快</option>
           <option value="fear">😨 恐惧</option>
@@ -100,7 +100,7 @@
           <option value="confused">🌀 困惑</option>
           <option value="neutral">☁️ 平常</option>
         </select>
-        <select v-model="tagFilter" class="dn-select">
+        <select v-model="tagFilter" aria-label="按梦境标签筛选" class="dn-select">
           <option value="">全部标签</option>
           <option v-for="t in allTags" :key="t" :value="t">{{ t }} ({{ tagCount(t) }})</option>
         </select>
