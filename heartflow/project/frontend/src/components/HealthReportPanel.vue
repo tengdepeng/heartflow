@@ -37,7 +37,12 @@
         :key="r.id"
         class="hrp-card"
         :class="{ open: selectedId === r.id, unread: !r.read }"
+        role="button"
+        tabindex="0"
+        :aria-expanded="selectedId === r.id"
         @click="toggleDetail(r.id)"
+        @keydown.enter.self.prevent="toggleDetail(r.id)"
+        @keydown.space.self.prevent="toggleDetail(r.id)"
       >
         <div class="hrp-card-head">
           <div class="hrp-card-main">

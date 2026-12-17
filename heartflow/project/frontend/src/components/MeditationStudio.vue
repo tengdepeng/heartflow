@@ -37,7 +37,12 @@
 
         <div v-if="filtered.length" class="ms-grid">
           <article v-for="m in filtered" :key="m.id" class="ms-item"
-            @click="selectMeditation(m)">
+            role="button"
+            tabindex="0"
+            :aria-label="'选择冥想 ' + m.title"
+            @click="selectMeditation(m)"
+            @keydown.enter.self.prevent="selectMeditation(m)"
+            @keydown.space.self.prevent="selectMeditation(m)">
             <div class="ms-item-top">
               <span class="ms-item-icon">{{ MEDITATION_TYPE_META[m.type]?.icon || '🧘' }}</span>
               <span class="ms-item-dur">{{ m.duration }} 分钟</span>

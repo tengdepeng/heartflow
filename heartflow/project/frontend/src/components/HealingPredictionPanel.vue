@@ -42,7 +42,12 @@
             :key="p.mark.id"
             class="hpp-card"
             :class="{ selected: selectedId === p.mark.id }"
+            role="button"
+            tabindex="0"
+            :aria-pressed="selectedId === p.mark.id"
             @click="select(p.mark.id)"
+            @keydown.enter.self.prevent="select(p.mark.id)"
+            @keydown.space.self.prevent="select(p.mark.id)"
           >
             <div class="hpp-card-head">
               <span class="hpp-card-part">{{ partLabel(p.mark.bodyPart) }}</span>

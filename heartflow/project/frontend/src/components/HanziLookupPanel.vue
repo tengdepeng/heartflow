@@ -88,7 +88,18 @@
     <!-- 其他模式：扁平结果 -->
     <template v-else>
       <div v-if="results.length" class="hz-results">
-        <div v-for="e in results" :key="e.char" class="hz-card" @click="toggle(e)">
+        <div
+          v-for="e in results"
+          :key="e.char"
+          class="hz-card"
+          role="button"
+          tabindex="0"
+          :aria-expanded="openChar === e.char"
+          :aria-label="'查看 ' + e.char + ' 的详情'"
+          @click="toggle(e)"
+          @keydown.enter.self.prevent="toggle(e)"
+          @keydown.space.self.prevent="toggle(e)"
+        >
           <span class="hz-char">{{ e.char }}</span>
           <div class="hz-info">
             <span class="hz-pinyin">{{ e.pinyin }}</span>

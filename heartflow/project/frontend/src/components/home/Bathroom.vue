@@ -115,7 +115,12 @@
             :key="idx"
             class="care-card"
             :class="{ 'care-card--done': habit.done }"
+            role="checkbox"
+            :aria-checked="habit.done"
+            tabindex="0"
             @click="toggleHabit(idx)"
+            @keydown.enter.self.prevent="toggleHabit(idx)"
+            @keydown.space.self.prevent="toggleHabit(idx)"
           >
             <span class="care-icon">{{ habit.icon }}</span>
             <span class="care-label">{{ habit.label }}</span>
