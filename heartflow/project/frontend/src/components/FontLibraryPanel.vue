@@ -103,8 +103,11 @@ const SAMPLE_EN = 'Mind in flow'
             v-if="isCustom(p.id)"
             class="flp-card-del"
             role="button"
+            tabindex="0"
             :aria-label="'删除字体 ' + p.label"
             @click.stop="onRemoveFont(customMetaId(p.id))"
+            @keydown.enter.prevent.stop="onRemoveFont(customMetaId(p.id))"
+            @keydown.space.prevent.stop="onRemoveFont(customMetaId(p.id))"
           >×</span>
         </button>
       </div>
