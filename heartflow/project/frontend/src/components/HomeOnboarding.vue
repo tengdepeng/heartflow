@@ -49,6 +49,7 @@
 // 宪法第二条：总开关默认关、一次展示持久化、勾选才写 KV、跳过零强制。
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import {
   ONBOARDING_ITEMS,
   useHomeOnboarding,
@@ -101,7 +102,6 @@ function restoreFocus(): void {
 }
 function onKey(e: KeyboardEvent): void {
   if (!visible.value) return
-  if (e.key === 'Escape') skip()
   if (e.key !== 'Tab') return
   // 简易焦点围栏：只在本卡片内循环，避免 tab 落到被遮挡的首页控件。
   const card = cardRef.value
@@ -130,6 +130,9 @@ watch(visible, async (on) => {
     first?.focus?.()
   }
 }, { immediate: true })
+
+// Esc 走全站浮层栈（同跳过），只关最上层
+useEscapeDismiss(() => visible.value, skip)
 
 onMounted(() => { window.addEventListener('keydown', onKey) })
 onUnmounted(() => { window.removeEventListener('keydown', onKey) })

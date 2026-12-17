@@ -74,6 +74,7 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
+import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 type PocketTab = 'stat' | 'today' | 'timer'
 
@@ -179,6 +180,8 @@ watch(() => props.open, async (open, wasOpen) => {
 
 // Esc 走全站浮层栈：只关最上层，避免同一次 Esc 连关小笺和压在上面的弹窗
 useEscapeDismiss(() => props.open, close)
+// 小笺是模态浮层：打开期间锁住底页滚动，避免手机上滚穿列表
+useBodyScrollLock(() => props.open)
 
 onMounted(() => {
   window.addEventListener('keydown', onWindowKeydown)
