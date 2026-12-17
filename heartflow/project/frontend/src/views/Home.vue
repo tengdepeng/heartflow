@@ -15,9 +15,17 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18 L8 8 L12 14 L16 6 L22 18 Z" /></svg>
         <span>山间晨景</span>
       </div>
-      <div class="poster-bloom-count" aria-label="今日开花进度">
+      <div
+        class="poster-bloom-count"
+        role="progressbar"
+        aria-label="今日开花进度"
+        aria-valuemin="0"
+        aria-valuemax="10"
+        :aria-valuenow="Math.min(timer.todayCompletedCount, 10)"
+        :aria-valuetext="`今日已开花 ${timer.todayCompletedCount} 朵`"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 6 3 6 8 0 4-3 7-6 7s-6-3-6-7c0-5 4-5 6-8z" /><circle cx="12" cy="12" r="2.5" /></svg>
-        <span>{{ timer.todayCompletedCount }}/10</span>
+        <span>{{ Math.min(timer.todayCompletedCount, 10) }}/10</span>
       </div>
     </template>
 
@@ -45,13 +53,16 @@
     <main class="home-focus">
       <!-- 用机洞察 → 行动：一次性确认条（默认无意图时不渲染，零 DOM） -->
       <div v-if="focusIntent" class="hf-focus-nudge" role="status" data-testid="hf-focus-nudge">
-        <span class="hf-focus-nudge-text">
+        <span v-if="isFocusing || isPaused" class="hf-focus-nudge-text">
+          正在专注中，等这一轮结束再决定要不要另起一段 {{ focusIntent.suggestedMinutes }} 分钟的专注吧。
+        </span>
+        <span v-else class="hf-focus-nudge-text">
           刚在 <b>{{ focusIntent.label }}</b> 待了 {{ focusIntent.minutes.toFixed(0) }} 分钟。
           要不要用 {{ focusIntent.suggestedMinutes }} 分钟，安静待一会儿？
         </span>
         <span class="hf-focus-nudge-actions">
-          <button class="hf-focus-nudge-accept" data-testid="hf-focus-nudge-accept" @click="acceptFocusIntent">开始 {{ focusIntent.suggestedMinutes }} 分钟</button>
-          <button class="hf-focus-nudge-dismiss" data-testid="hf-focus-nudge-dismiss" @click="dismissFocusIntent">不用了</button>
+          <button v-if="!isFocusing && !isPaused" class="hf-focus-nudge-accept" data-testid="hf-focus-nudge-accept" @click="acceptFocusIntent">开始 {{ focusIntent.suggestedMinutes }} 分钟</button>
+          <button class="hf-focus-nudge-dismiss" data-testid="hf-focus-nudge-dismiss" @click="dismissFocusIntent">{{ isFocusing || isPaused ? '知道了' : '不用了' }}</button>
         </span>
       </div>
 
@@ -226,7 +237,7 @@
             <span class="pocket-stat-note">保持得刚好</span>
           </div>
         </div>
-        <div class="pocket-week" v-if="todayWeekBars.length">
+        <div class="pocket-week" v-if="todayWeekBars.length" role="img" aria-label="近 7 日专注趋势">
           <span
             v-for="(bar, i) in todayWeekBars" :key="i"
             class="pocket-week-bar"
@@ -506,7 +517,7 @@ interface IOrbPos { x: number; y: number }
 const focusOrbEl = ref<HTMLElement | null>(null)
 const orbPos = ref<IOrbPos | null>(storage.getKV<IOrbPos | null>(ORB_POS_KEY, null))
 const orbDragging = ref(false)
-let orbDrag: { px: number; py: number; ox: number; oy: number } | null = null
+let orbDrag: { px: number; py: number; ox: number; oy: number; maxX: number; maxY: number } | null = null
 let orbDragged = false
 let lastOrbDragEnd = 0
 
@@ -518,13 +529,14 @@ const orbStyle = computed((): Record<string, string> => {
 function onOrbPointerDown(e: PointerEvent) {
   if (!gardenPoster.value || e.button !== 0 || !focusOrbEl.value) return
   const el = focusOrbEl.value
-  const host = el.offsetParent as HTMLElement | null
   const r = el.getBoundingClientRect()
-  const hr = host?.getBoundingClientRect()
+  const maxX = Math.max(0, window.innerWidth - r.width)
+  const maxY = Math.max(0, window.innerHeight - r.height)
   orbDrag = {
     px: e.clientX, py: e.clientY,
-    ox: orbPos.value?.x ?? r.left - (hr?.left ?? 0),
-    oy: orbPos.value?.y ?? r.top - (hr?.top ?? 0),
+    ox: orbPos.value?.x ?? r.left,
+    oy: orbPos.value?.y ?? r.top,
+    maxX, maxY,
   }
   orbDragged = false
   // 不能在 pointerdown 就捕获：捕获会让 click 的共同祖先上移到 gesture-surface，
@@ -539,15 +551,9 @@ function onOrbPointerMove(e: PointerEvent) {
   if (!orbDragged) (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
   orbDragged = true
   orbDragging.value = true
-  const host = focusOrbEl.value.offsetParent as HTMLElement | null
-  if (!host) return
-  const hr = host.getBoundingClientRect()
-  const er = focusOrbEl.value.getBoundingClientRect()
-  const maxX = Math.max(0, hr.width - er.width)
-  const maxY = Math.max(0, hr.height - er.height)
   const next: IOrbPos = {
-    x: Math.round(Math.min(maxX, Math.max(0, orbDrag.ox + dx))),
-    y: Math.round(Math.min(maxY, Math.max(0, orbDrag.oy + dy))),
+    x: Math.round(Math.min(orbDrag.maxX, Math.max(0, orbDrag.ox + dx))),
+    y: Math.round(Math.min(orbDrag.maxY, Math.max(0, orbDrag.oy + dy))),
   }
   if (next.x !== orbPos.value?.x || next.y !== orbPos.value?.y) orbPos.value = next
 }
@@ -605,15 +611,12 @@ function toggleImmersive() {
   else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
 }
 
-/** 把已持久化的球位钳回当前宿主（窗口缩放/转屏后不丢球）；位置不变时不写存储 */
+/** 把已持久化的球位钳回当前视口（窗口缩放/转屏后不丢球）；位置不变时不写存储 */
 function clampOrbPos() {
   if (!gardenPoster.value || !orbPos.value || !focusOrbEl.value) return
-  const host = focusOrbEl.value.offsetParent as HTMLElement | null
-  if (!host) return
-  const hr = host.getBoundingClientRect()
   const er = focusOrbEl.value.getBoundingClientRect()
-  const maxX = Math.max(0, hr.width - er.width)
-  const maxY = Math.max(0, hr.height - er.height)
+  const maxX = Math.max(0, window.innerWidth - er.width)
+  const maxY = Math.max(0, window.innerHeight - er.height)
   const x = Math.round(Math.min(maxX, Math.max(0, orbPos.value.x)))
   const y = Math.round(Math.min(maxY, Math.max(0, orbPos.value.y)))
   if (x !== orbPos.value.x || y !== orbPos.value.y) {
@@ -746,8 +749,10 @@ function acceptFocusIntent(): void {
   const intent = focusIntent.value
   if (!intent) return
   focusIntent.value = null
+  // 已有专注在跑/暂停时不得被洞察条切模式重置（旧实现会先 switchMode 再判断，直接丢掉当前一轮）
+  if (isFocusing.value || isPaused.value) return
   switchMode('countdown', intent.suggestedMinutes)
-  if (!isFocusing.value && !isPaused.value) timer.start()
+  timer.start()
 }
 
 function dismissFocusIntent(): void {
@@ -1293,9 +1298,11 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   pointer-events: none;
 }
 
-/* 大玉盘 → 右下角小计时器，保留点击开始/暂停（图标与时间在珠内仍可点） */
+/* 大玉盘 → 右下角小计时器，保留点击开始/暂停（图标与时间在珠内仍可点）。
+   固定视口而非 absolute 挂在 .home-focus（内容可高于一屏，旧实现横屏/小窗会随页面滚出首屏）；
+   拖动坐标与边界钳制同步改为视口坐标系。 */
 .garden-poster .focus-orb {
-  position: absolute;
+  position: fixed;
   right: clamp(16px, 3vw, 44px);
   bottom: clamp(150px, 24vh, 230px);
   margin: 0;
@@ -1751,7 +1758,8 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 /* 样图构图窄屏适配：小计时器再缩一档、三株回到原比例避免溢出 */
 @media (max-width: 639px) {
   .garden-poster .focus-orb {
-    bottom: clamp(56px, 10vh, 96px);
+    right: 16px;
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
   }
   /* 面板已改 fixed 视口居中宣纸笺（见主规则），窄屏保持同一锚点只微调；
      不再用相对球的 right:0，避免拖到边缘被裁 */
@@ -1804,9 +1812,11 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
    只露半颗（滕 2026-12-16「感觉好怪」）。复用手机端 92px 档并抬高，完整进视口。
    胶囊放到珠子上方避免重叠。与 useBreakpoint.isLandscapeShort 同口径。 */
 @media (orientation: landscape) and (max-height: 500px) {
-  /* 珠子是 absolute 到 .home-focus（offsetParent 非视口，高约 1116px），改 bottom 无法
-     把它塞进 390px 视口；只缩尺寸避免「半颗 190px 大珠」的怪异。它随内容流在下方，
-     横屏已恢复滚动，滚一下即可到达；fixed 化会牵动拖动坐标换算，属更大改动，暂不做。 */
+  /* 已 fixed 到视口：矮横屏也能稳定停在右下角，不再随长页滚出首屏 */
+  .garden-poster .focus-orb {
+    right: 20px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
   .garden-poster .focus-orb :deep(.bead-svg) {
     width: 96px;
     height: 96px;
