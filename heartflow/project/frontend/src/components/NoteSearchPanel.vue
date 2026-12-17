@@ -20,7 +20,17 @@
 
     <!-- 结果 -->
     <div v-if="results.length" class="nsearch-results">
-      <div v-for="r in results" :key="r.note.id" class="nsearch-result" @click="emitOpen(r.note.id)">
+      <div
+        v-for="r in results"
+        :key="r.note.id"
+        class="nsearch-result"
+        role="button"
+        tabindex="0"
+        :aria-label="'打开笔记：' + (r.note.title || '未命名笔记')"
+        @click="emitOpen(r.note.id)"
+        @keydown.enter.prevent="emitOpen(r.note.id)"
+        @keydown.space.prevent="emitOpen(r.note.id)"
+      >
         <div class="nsearch-result-title" v-html="titleHtml(r)"></div>
         <div class="nsearch-result-snippet" v-if="contentSnippet(r)" v-html="contentHtml(r)"></div>
         <div class="nsearch-result-meta">

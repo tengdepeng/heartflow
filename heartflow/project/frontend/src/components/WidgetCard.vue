@@ -12,7 +12,14 @@
     <template v-else-if="instance.type === 'daily-anchor'">
       <p v-if="!anchors.length" class="wb-note-empty">还没有心锚，去逐日心锚房间许一个吧。</p>
       <div v-for="a in anchors.slice(0, 3)" :key="a.id"
-        :class="['wanc', { done: a.done }]" @click="toggleAnchor(a.id)">
+        :class="['wanc', { done: a.done }]"
+        role="checkbox"
+        :aria-checked="a.done"
+        :aria-label="a.title + '（' + a.daysLeft + ' 天）'"
+        tabindex="0"
+        @click="toggleAnchor(a.id)"
+        @keydown.enter.prevent.stop="toggleAnchor(a.id)"
+        @keydown.space.prevent.stop="toggleAnchor(a.id)">
         <span class="wanc-check">{{ a.done ? '✓' : '○' }}</span>
         <span class="wanc-title">{{ a.title }}</span>
         <span class="wanc-days">{{ a.daysLeft }} 天</span>

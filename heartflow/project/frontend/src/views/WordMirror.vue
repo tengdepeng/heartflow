@@ -200,7 +200,16 @@
             </div>
             <p class="card-def">{{ item.definition }}</p>
             <div class="card-bottom">
-              <div class="star-row" @click="upgradeProficiency(item.id)" :title="'熟练度 ' + item.proficiency + '/5'">
+              <div
+                class="star-row"
+                role="button"
+                tabindex="0"
+                :aria-label="'熟练度 ' + item.proficiency + '/5，点击提升'"
+                @click="upgradeProficiency(item.id)"
+                @keydown.enter.prevent="upgradeProficiency(item.id)"
+                @keydown.space.prevent="upgradeProficiency(item.id)"
+                :title="'熟练度 ' + item.proficiency + '/5'"
+              >
                 <span v-for="s in 5" :key="s" class="star" :class="{ filled: s <= item.proficiency }">★</span>
               </div>
               <span class="card-time">{{ fmt(item.createdAt) }}</span>

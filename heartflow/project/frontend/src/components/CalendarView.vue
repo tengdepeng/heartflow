@@ -3,7 +3,7 @@
     <!-- 月份导航 -->
     <div class="calendar-header">
       <button class="nav-btn" @click="prevMonth" title="上个月"><UiIcon name="previous" /></button>
-      <div class="month-title" @click="goToday">
+      <div class="month-title" role="button" tabindex="0" title="回到今天" aria-label="回到今天" @click="goToday" @keydown.enter.prevent="goToday" @keydown.space.prevent="goToday">
         {{ year }}年{{ month + 1 }}月
         <span v-if="isCurrentMonth && prefs.showTodayBadge" class="today-badge">今天</span>
       </div>
