@@ -202,7 +202,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
    视觉保持纤细（4px）不压画面，但触控区撑到 28px 以满足 WCAG 2.2 SC 2.5.8（≥24×24） */
 .gdd-grip {
   position: fixed;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   width: 104px;
   height: 28px;
   padding: var(--hf-s-sm) 0 0;
@@ -218,8 +218,8 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   transition: opacity calc(var(--hf-motion-md) + 40ms) var(--hf-ease-base), transform calc(var(--hf-motion-md) + 40ms) var(--hf-ease-base);
 }
 .gdd-grip:active { cursor: grabbing; }
-.gdd-grip--left { left: var(--hf-s-md); }
-.gdd-grip--right { right: var(--hf-s-md); }
+.gdd-grip--left { left: calc(var(--hf-s-md) + env(safe-area-inset-left, 0px)); }
+.gdd-grip--right { right: calc(var(--hf-s-md) + env(safe-area-inset-right, 0px)); }
 /* 展开时对应侧把手：轻微上移 + 淡出，避免生硬消失 */
 .gdd-grip.is-hidden { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 

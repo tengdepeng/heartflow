@@ -1271,6 +1271,12 @@
 
   .nav-brand {
     padding: var(--hf-s-xl) var(--hf-s-lg) var(--hf-s-lg);
+    padding-top: calc(var(--hf-s-xl) + env(safe-area-inset-top, 0px));
+  }
+
+  /* 抽屉关闭键同步避开 edge-to-edge 状态栏（与海报页顶栏同口径） */
+  .nav-drawer-close {
+    top: calc(14px + env(safe-area-inset-top, 0px));
   }
 
   .brand-text strong {
