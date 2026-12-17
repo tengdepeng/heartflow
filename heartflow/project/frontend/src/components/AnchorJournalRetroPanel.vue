@@ -73,8 +73,13 @@
             :src="thumbOf(j)"
             class="ajr-photo"
             :alt="j.content"
+            role="button"
+            tabindex="0"
+            :aria-label="`查看照片 ${j.content}`"
             data-test="ajr-photo"
             @click="openPhoto(fullOf(j))"
+            @keydown.enter.prevent="openPhoto(fullOf(j))"
+            @keydown.space.prevent="openPhoto(fullOf(j))"
           />
           <figcaption class="ajr-photo-cap">{{ j.content }}</figcaption>
         </figure>
@@ -98,7 +103,7 @@
     </div>
     <!-- 照片手札大图 -->
     <Teleport to="body">
-      <div v-if="photoViewer.open" class="ajr-photo-viewer" @click="closePhoto">
+      <div v-if="photoViewer.open" class="ajr-photo-viewer" role="dialog" aria-modal="true" aria-label="照片手札预览" @click="closePhoto">
         <img :src="photoViewer.src" class="ajr-photo-viewer-img" alt="照片手札" @click.stop />
       </div>
     </Teleport>
@@ -115,6 +120,7 @@ import {
 } from '../modules/anchor/anchor-journals'
 import type { AnchorJournal } from '../modules/anchor/anchor-journals'
 import { usePhotoDiary } from '../modules/anchor/photo-diary'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { resolvePhotoRef } from '../modules/anchor/photo-diary-ref'
 import {
   JOURNAL_TEMPLATES,
@@ -152,6 +158,7 @@ function openPhoto(src: string) {
 function closePhoto() {
   photoViewer.open = false
 }
+useEscapeDismiss(() => photoViewer.open, closePhoto)
 
 // ---- 那年今日 ----
 const thisDayItems = computed(() => journalsOnThisDay(props.journals, new Date()))

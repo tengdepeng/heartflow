@@ -57,7 +57,12 @@
               :transform="`translate(${n.x}, ${n.y})`"
               class="rvp-tree-node"
               :class="{ 'rvp-tree-node--selected': selectedId === n.id }"
+              role="button"
+              tabindex="0"
+              :aria-label="`根节点 ${n.label}`"
               @click="selectedId = n.id"
+              @keydown.enter.prevent.stop="selectedId = n.id"
+              @keydown.space.prevent.stop="selectedId = n.id"
             >
               <circle
                 :r="n.radius"
@@ -189,6 +194,8 @@ function nodeY(id: string): number {
 .rvp-tree { display: flex; justify-content: center; }
 .rvp-tree-svg { width: 100%; max-width: 520px; max-height: 460px; }
 .rvp-tree-node { cursor: pointer; }
+.rvp-tree-node:focus-visible { outline: none; }
+.rvp-tree-node:focus-visible circle { stroke-width: 3; }
 .rvp-tree-node--selected circle { stroke-width: 2.5; }
 .rvp-tree-text { font-size: var(--hf-f-micro); }
 .rvp-legend { display: flex; gap: var(--hf-s-md); flex-wrap: wrap; }

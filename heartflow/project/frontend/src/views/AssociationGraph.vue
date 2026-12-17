@@ -100,8 +100,13 @@
                 'ag-node-cluster': clusterCount > 1,
               }"
               :transform="`translate(${nodePos(n.key).x},${nodePos(n.key).y})`"
+              role="button"
+              tabindex="0"
+              :aria-label="`关系节点 ${n.label || n.key}`"
               @pointerdown.stop="onNodePointerDown($event, n.key)"
               @click.stop="onNodeClick(n.key)"
+              @keydown.enter.prevent.stop="onNodeClick(n.key)"
+              @keydown.space.prevent.stop="onNodeClick(n.key)"
             >
               <circle
                 v-if="clusterCount > 1"
@@ -381,6 +386,15 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-node:active {
   cursor: grabbing;
+}
+.ag-node:focus-visible { outline: none; }
+.ag-node:focus-visible circle:last-of-type {
+  stroke: var(--text-primary);
+  stroke-width: 2.5;
+}
+.ag-node:focus-visible .ag-node-label {
+  fill: var(--text-primary);
+  font-weight: 600;
 }
 .ag-node-label {
   font-size: var(--hf-f-micro);

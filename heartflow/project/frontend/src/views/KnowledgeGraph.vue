@@ -206,6 +206,9 @@ function active(id: string): boolean {
   const f = focusId()
   return f === id || (f != null && neighborsOf(f).has(id))
 }
+function toggleSelected(id: string): void {
+  selectedId.value = selectedId.value === id ? null : id
+}
 function edgeLabel(label: string, type: string): string {
   return label || RELATION_TYPE_META[type as keyof typeof RELATION_TYPE_META]?.label || '关联'
 }
@@ -405,10 +408,15 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
         class="kg-node"
         :class="{ active: active(n.id), dim: dim(n.id), selected: selectedId === n.id }"
         :style="{ transform: `translate(${n.x}px, ${n.y}px)` }"
+        role="button"
+        tabindex="0"
+        :aria-label="`知识节点 ${n.label}`"
         @pointerdown.stop
         @mouseenter="hoveredId = n.id"
         @mouseleave="hoveredId = null"
-        @click="selectedId = selectedId === n.id ? null : n.id"
+        @click="toggleSelected(n.id)"
+        @keydown.enter.prevent.stop="toggleSelected(n.id)"
+        @keydown.space.prevent.stop="toggleSelected(n.id)"
       >
         <circle v-if="selectedId === n.id" class="kg-halo" :r="n.radius + 10" :stroke="n.color" />
         <circle class="kg-node-imp" :r="n.radius + 3" :stroke="n.color" :style="{ opacity: 0.15 + n.importance * 0.45 }" />
@@ -572,6 +580,9 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
   transition: transform var(--hf-motion-lg, 420ms) var(--hf-ease-base), opacity var(--hf-motion-sm, 180ms) var(--hf-ease-base);
 }
 .kg-node.dim { opacity: 0.2; }
+.kg-node:focus-visible { outline: none; }
+.kg-node:focus-visible .kg-node-core { stroke: var(--hf-white, #fff); stroke-width: 2.5; }
+.kg-node:focus-visible .kg-label { font-weight: 600; }
 .kg-node-core { stroke: rgba(var(--hf-black-rgb), 0.28); stroke-width: 1; }
 .kg-node.active .kg-node-core { stroke: var(--hf-white, #fff); stroke-width: 2; }
 .kg-node-imp { fill: none; stroke-width: 1; pointer-events: none; }

@@ -39,7 +39,12 @@
             :key="n.id"
             :transform="`translate(${n.x}, ${n.y})`"
             class="bvp-node"
+            role="button"
+            tabindex="0"
+            :aria-label="`分支 ${n.label}，概率 ${Math.round(n.metadata.probability * 100)}%`"
             @click="selectBranch(n.branchId)"
+            @keydown.enter.prevent.stop="selectBranch(n.branchId)"
+            @keydown.space.prevent.stop="selectBranch(n.branchId)"
           >
             <rect
               :width="n.width" :height="n.height" rx="8"
@@ -342,6 +347,8 @@ function runPredict() {
 .bvp-node {
   cursor: pointer;
 }
+.bvp-node:focus-visible { outline: none; }
+.bvp-node:focus-visible rect { stroke-width: 3; }
 
 .bvp-node-label {
   font-size: var(--hf-f-xs);

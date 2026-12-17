@@ -240,7 +240,12 @@ const {
           :key="g.id"
           class="dt-group-item"
           :class="{ 'is-active': g.id === activeGroupId }"
+          role="button"
+          tabindex="0"
+          :aria-label="`切换分组 ${g.name}`"
           @click="activeGroupId = g.id"
+          @keydown.enter.self.prevent="activeGroupId = g.id"
+          @keydown.space.self.prevent="activeGroupId = g.id"
         >
           <span class="dt-group-name">{{ g.name }}</span>
           <span class="dt-group-count">{{ g.rooms.length }} 间</span>
@@ -529,6 +534,7 @@ const {
   color: var(--text-medium);
 }
 .dt-group-item.is-active { border-color: var(--accent-dim); color: var(--text-primary); }
+.dt-group-item:focus-visible { outline: 2px solid var(--accent-dim); outline-offset: 1px; }
 .dt-group-name { flex: 1; }
 .dt-group-count { font-size: var(--hf-f-xs, 12px); color: var(--text-faint); }
 

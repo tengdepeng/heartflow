@@ -140,7 +140,7 @@
           <ul class="cap-item-list">
             <li v-for="it in c.items" :key="it.type + it.id" class="cap-item" :data-test="`cap-item-row-${it.type}`">
               <template v-if="it.type === 'photo'">
-                <PhotoTile v-if="photoThumbOf(it)" :src="photoThumbOf(it)" class="cap-item-photo" :alt="it.title" data-test="cap-item-photo" @click="openPhoto(photoFullOf(it))" />
+                <PhotoTile v-if="photoThumbOf(it)" :src="photoThumbOf(it)" class="cap-item-photo" :alt="it.title" role="button" tabindex="0" :aria-label="`查看照片 ${it.title || ''}`" data-test="cap-item-photo" @click="openPhoto(photoFullOf(it))" @keydown.enter.prevent="openPhoto(photoFullOf(it))" @keydown.space.prevent="openPhoto(photoFullOf(it))" />
                 <span v-else class="cap-item-type">📷</span>
                 <span class="cap-item-title">{{ it.title || '（无标题）' }}</span>
                 <button
@@ -169,7 +169,7 @@
     </section>
 
     <Teleport to="body">
-      <div v-if="photoViewer.open" class="cap-photo-viewer" @click="closePhoto">
+      <div v-if="photoViewer.open" class="cap-photo-viewer" role="dialog" aria-modal="true" aria-label="照片预览" @click="closePhoto">
         <img :src="photoViewer.src" class="cap-photo-viewer-img" alt="照片胶囊" @click.stop />
       </div>
     </Teleport>
@@ -184,6 +184,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { ref, computed, reactive } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useTimeCapsule, type CapsuleItemRef, type CapsuleItemType } from '../modules/capsule'
 import { getNoteStore } from '../modules/note'
 import { usePhotoDiary } from '../modules/anchor/photo-diary'
@@ -331,6 +332,7 @@ function openPhoto(src: string) {
 function closePhoto() {
   photoViewer.open = false
 }
+useEscapeDismiss(() => photoViewer.open, closePhoto)
 
 function formatDate(iso: string | null): string {
   if (!iso) return '—'

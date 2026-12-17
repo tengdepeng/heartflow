@@ -619,6 +619,8 @@
           role="button"
           tabindex="0"
           @click="mwTpl.selectRoom(tpl.roomId)"
+          @keydown.enter.self.prevent="mwTpl.selectRoom(tpl.roomId)"
+          @keydown.space.self.prevent="mwTpl.selectRoom(tpl.roomId)"
         >
           <div class="tpl-card-accent" :style="{ background: getRoomColor(tpl.roomId) }"></div>
           <div class="tpl-card-body">
@@ -2074,6 +2076,10 @@ function doAbsorbAllHandwritten() {
   transform: translateY(-1px);
   border-color: var(--mw-accent, #b8a080);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.tpl-card:focus-visible {
+  outline: 2px solid var(--mw-accent, #b8a080);
+  outline-offset: 2px;
 }
 
 .tpl-card--handwritten {

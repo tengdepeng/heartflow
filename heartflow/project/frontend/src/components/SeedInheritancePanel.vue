@@ -256,7 +256,12 @@ function toggleLog(id: string) {
           v-for="log in logs"
           :key="log.id"
           :class="{ 'log-item': true, revoked: revokedIds.has(log.id) }"
+          :role="isTransferViewable(log) ? 'button' : undefined"
+          :tabindex="isTransferViewable(log) ? 0 : undefined"
+          :aria-label="isTransferViewable(log) ? `展开或收起传递记录 ${new Date(log.sentAt).toLocaleString()}` : undefined"
           @click="isTransferViewable(log) && toggleLog(log.id)"
+          @keydown.enter.self.prevent="isTransferViewable(log) && toggleLog(log.id)"
+          @keydown.space.self.prevent="isTransferViewable(log) && toggleLog(log.id)"
         >
           <div class="log-row">
             <span class="log-types">{{ log.types.map(t => TRANSFER_TYPE_LABELS[t]).join('·') }}</span>
@@ -429,6 +434,7 @@ function toggleLog(id: string) {
   transition: all var(--hf-motion-md);
 }
 .log-item:hover { background: var(--bg-card-hover); }
+.log-item:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.6); outline-offset: 2px; }
 .log-item.revoked {
   opacity: 0.45;
   cursor: default;

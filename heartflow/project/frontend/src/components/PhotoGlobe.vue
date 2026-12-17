@@ -3,7 +3,7 @@
     <svg
       class="pgb-svg"
       :viewBox="`0 0 ${SIZE} ${SIZE}`"
-      role="img"
+      role="group"
       aria-label="照片地图地球"
       @pointerdown="onDown"
       @pointermove="onMove"
@@ -21,7 +21,12 @@
         :transform="`translate(${pin.x.toFixed(1)} ${pin.y.toFixed(1)})`"
         :style="{ opacity: pin.opacity }"
         :data-test="`pgb-pin-${pin.placeId}`"
+        role="button"
+        tabindex="0"
+        :aria-label="`照片地点 ${pin.name}，${pin.count} 张`"
         @click.stop="emit('select', pin.placeId)"
+        @keydown.enter.prevent.stop="emit('select', pin.placeId)"
+        @keydown.space.prevent.stop="emit('select', pin.placeId)"
       >
         <circle class="pgb-pin-halo" :r="pin.r + 4" />
         <circle class="pgb-pin-dot" :r="pin.r" />
@@ -217,6 +222,8 @@ function recenter(): void {
 .pgb-pin {
   cursor: pointer;
 }
+.pgb-pin:focus-visible { outline: none; }
+.pgb-pin:focus-visible .pgb-pin-dot { stroke: var(--hf-white, #fff); stroke-width: 2; }
 
 .pgb-pin-halo {
   fill: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);

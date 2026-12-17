@@ -148,9 +148,14 @@ function pick(f: LunarFeature): void {
             :key="f.id"
             class="mna-item"
             :class="{ 'is-active': active?.id === f.id, 'is-far': isFarSide(f) }"
+            role="button"
+            tabindex="0"
+            :aria-label="`月面地貌 ${f.name}，${typeLabel(f.type)}，直径 ${f.diameter} 公里`"
             @mouseenter="hover = f"
             @mouseleave="hover = null"
             @click="pick(f)"
+            @keydown.enter.prevent.stop="pick(f)"
+            @keydown.space.prevent.stop="pick(f)"
           >
             <span class="mna-dot" :class="'mna-' + f.type" />
             <span class="mna-item-name">{{ f.nameZh }}</span>
@@ -223,6 +228,7 @@ function pick(f: LunarFeature): void {
    现值 is-far 0.75 × d 自身 0.9：非远侧 opTotal 0.9（深底 13.1 / 浅底 11.2），
    远侧 opTotal 0.675（深底 7.6 / 浅底 5.3），双主题双态均 ≥4.5，层级弱化语义保留。 */
 .mna-item.is-far { opacity: 0.75; }
+.mna-item:focus-visible { outline: 2px solid rgba(138, 180, 255, 0.6); outline-offset: 2px; }
 .mna-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(214, 208, 190, 0.5); }
 .mna-item-name { flex: 1; }
 .mna-item-d { font-size: var(--hf-f-xs); opacity: 0.9; font-variant-numeric: tabular-nums; }
