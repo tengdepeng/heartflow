@@ -748,6 +748,21 @@
   padding: var(--hf-s-sm) var(--hf-s-lg) var(--hf-s-md);
   flex-shrink: 0;
 }
+.nav-shortcut-hint--btn {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--hf-r-sm);
+  transition: background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
+}
+.nav-shortcut-hint--btn:hover,
+.nav-shortcut-hint--btn:focus-visible {
+  background: rgba(var(--accent-rgb), 0.08);
+}
 
 .hint-key {
   font-size: var(--hf-f-xs);

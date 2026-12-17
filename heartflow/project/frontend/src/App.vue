@@ -188,11 +188,11 @@
            另 SwitchPanel(全局常驻) + 命令面板「切换2D/3D视图」动作 + 反引号/长按空白手势。
            下方补「反引号」快捷键提示，提升可发现性（评估 P1-2）。 -->
 
-      <!-- 快捷键提示 -->
-      <div class="nav-shortcut-hint">
+      <!-- 快捷键提示（命令面板提示可直接点击打开，鼠标/触屏用户无需记快捷键） -->
+      <button type="button" class="nav-shortcut-hint nav-shortcut-hint--btn" aria-label="打开命令面板" title="打开命令面板" @click="cmdOpen = true">
         <span class="hint-key">Ctrl+K</span>
         <span class="hint-label">命令面板</span>
-      </div>
+      </button>
       <div v-if="switchTriggerKeyLabel" class="nav-shortcut-hint">
         <span class="hint-key">{{ switchTriggerKeyLabel }}</span>
         <span class="hint-label">切换 2D / 3D 视图</span>
