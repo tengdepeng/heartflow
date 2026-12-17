@@ -33,7 +33,7 @@
           <span class="lp-room__tape" aria-hidden="true"></span>
         </template>
         <template v-else>
-          <span class="lp-room__icon">{{ iconOf(pos.roomId) }}</span>
+          <RoomGlyph class="lp-room__icon" :room-id="realRoomId(pos.roomId) ?? undefined" :fallback="iconOf(pos.roomId)" />
           <span class="lp-room__label">{{ labelOf(pos.roomId) }}</span>
           <span v-if="isSticker(pos)" class="lp-room__tape" aria-hidden="true"></span>
         </template>
@@ -49,6 +49,7 @@ import { computed } from 'vue'
 import type { RoomPosition } from '../modules/customization/layouts'
 import { LAYOUT_CANVAS } from '../modules/customization/layout-geometry'
 import { navigateToRoom } from '../composables/useRoomNavigation'
+import RoomGlyph from './RoomGlyph.vue'
 
 const props = defineProps<{
   positions: RoomPosition[]

@@ -8,7 +8,7 @@
       :title="isOpen ? '收起房间面板' : '探索房间'"
       aria-label="切换房间面板"
     >
-      <span class="toggle-icon">{{ currentRoom.icon }}</span>
+      <RoomGlyph class="toggle-icon" :room-id="currentRoom.id" :fallback="currentRoom.icon" />
       <span class="toggle-label">{{ currentRoom.name }}</span>
     </button>
 
@@ -47,7 +47,7 @@
         <!-- 当前房间大图预览（R5） -->
         <div class="room-info">
           <div class="room-preview">
-            <span class="preview-icon">{{ currentRoom.icon }}</span>
+            <RoomGlyph class="preview-icon" :room-id="currentRoom.id" :fallback="currentRoom.icon" />
             <div class="preview-text">
               <span class="preview-name">{{ currentRoom.name }}</span>
               <p class="room-description">{{ currentRoom.description }}</p>

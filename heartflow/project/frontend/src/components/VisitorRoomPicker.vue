@@ -31,7 +31,7 @@
             :aria-label="`允许访客进入${r.name}`"
             @change="toggle(r.id)"
           />
-          <span class="vrp-item-icon" aria-hidden="true">{{ r.icon }}</span>
+          <RoomGlyph class="vrp-item-icon" aria-hidden="true" :room-id="r.id" :fallback="r.icon" />
           <span class="vrp-item-name">{{ r.name }}</span>
         </label>
       </div>
@@ -42,6 +42,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { getAllRooms } from '../engine/room-graph'
+import RoomGlyph from './RoomGlyph.vue'
 
 const props = defineProps<{
   modelValue: string[]

@@ -31,7 +31,7 @@
             :to="`/${room.id}`"
             class="adj-btn adj-btn--adj"
             :title="room.description"
-          >{{ room.icon }}</router-link>
+          ><RoomGlyph :room-id="room.id" :fallback="room.icon" /></router-link>
           <router-link
             v-if="nav.nextOnMainPath.value"
             :to="`/${nav.nextOnMainPath.value.id}`"
@@ -45,7 +45,7 @@
             :to="`/${room.id}`"
             class="adj-btn adj-btn--hint"
             :title="`模板推荐：前往 ${room.name}`"
-          >{{ room.icon }}</router-link>
+          ><RoomGlyph :room-id="room.id" :fallback="room.icon" /></router-link>
           <button
             class="adj-btn adj-btn--focus"
             title="进入专注模式"
@@ -231,6 +231,7 @@
 
 <script setup lang="ts">
 import RoomHeader, { type BreadcrumbItem } from './RoomHeader.vue'
+import RoomGlyph from './RoomGlyph.vue'
 import { useRoomShellAppearance } from '../modules/customization/useRoomShellAppearance'
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'

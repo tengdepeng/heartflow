@@ -27,7 +27,7 @@
           :data-test="`sb-room-option-${r.id}`"
           @click="onAddRoom(r.id)"
         >
-          <span class="sb-room-option__icon">{{ r.icon }}</span>
+          <RoomGlyph class="sb-room-option__icon" :room-id="r.id" :fallback="r.icon" />
           <span class="sb-room-option__name">{{ r.name }}</span>
         </button>
         <p v-if="filteredRooms.length === 0" class="sb-room-empty">没有匹配的房间（可能都已贴上）</p>
@@ -79,7 +79,7 @@
             <span class="sb-note-text">{{ item.text ?? '便签' }}</span>
           </template>
           <template v-else>
-            <span class="sb-sticker__icon">{{ iconOf(item.roomId) }}</span>
+            <RoomGlyph class="sb-sticker__icon" :room-id="realRoomId(item.roomId) ?? undefined" :fallback="iconOf(item.roomId)" />
             <span class="sb-sticker__label">{{ labelOf(item.roomId) }}</span>
           </template>
         </template>
@@ -117,6 +117,7 @@
 
 <script setup lang="ts">
 import UiIcon from './ui/UiIcon.vue'
+import RoomGlyph from './RoomGlyph.vue'
 import { computed, ref } from 'vue'
 import { LAYOUT_CANVAS } from '../modules/customization/layout-geometry'
 import { useStickerPlacements, type StickerPlacement } from '../modules/customization/sticker-placements'
