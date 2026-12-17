@@ -478,6 +478,18 @@
       ]
     },
     {
+      "key": "hf:app-lock:shelf",
+      "files": [
+        "src/modules/app-lock/index.ts"
+      ]
+    },
+    {
+      "key": "hf:app-lock:startup",
+      "files": [
+        "src/modules/app-lock/index.ts"
+      ]
+    },
+    {
       "key": "hf:applied_advisor_template",
       "files": [
         "src/modules/template/index.ts"
@@ -2937,6 +2949,7 @@
     {
       "key": "hf:reading:books",
       "files": [
+        "src/modules/desktop-widget/bookshelf.ts",
         "src/modules/mirror/dingyin-engine.ts",
         "src/modules/reading/types.ts"
       ]
@@ -2957,6 +2970,12 @@
       "key": "hf:reading:compose_last_book",
       "files": [
         "src/components/ComposePanel.vue"
+      ]
+    },
+    {
+      "key": "hf:reading:extra-formats-on",
+      "files": [
+        "src/modules/reading/extra-formats.ts"
       ]
     },
     {
@@ -5223,6 +5242,12 @@
       "files": [
         "src/modules/customization/useAppearance.ts"
       ]
+    },
+    {
+      "key": "ui:widget-shelf-on",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
     }
   ],
   "dynamic": [
@@ -5753,6 +5778,14 @@
     {
       "file": "src/modules/anchor/record-links.ts",
       "expr": "RECORD_LINKS_KEY"
+    },
+    {
+      "file": "src/modules/app-lock/index.ts",
+      "expr": "APP_LOCK_KEYS[kind]"
+    },
+    {
+      "file": "src/modules/app-lock/index.ts",
+      "expr": "APP_LOCK_KEYS[kind]"
     },
     {
       "file": "src/modules/aquarium/aquarium.ts",
@@ -7605,6 +7638,10 @@
     {
       "file": "src/modules/reading/classical-vertical.ts",
       "expr": "STORAGE_KEY_BOOKS"
+    },
+    {
+      "file": "src/modules/reading/extra-formats.ts",
+      "expr": "EXTRA_FORMAT_ON_KEY"
     },
     {
       "file": "src/modules/reading/hall.ts",

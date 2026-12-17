@@ -27,6 +27,7 @@ import { startWidgetActionSync, type WidgetActionHandler } from './actions'
 import { readHealthTimeline } from '../body/health-timeline'
 import { decideFromTimeline } from '../body/today-decision'
 import { verdictForHud } from '../body/today-dashboard'
+import { readWidgetShelf } from './bookshelf'
 
 /** 便签存储键（与 WidgetBox 原实现同键，迁移不改数据结构） */
 export const WIDGET_NOTE_KEY = 'hf:touchpoints:newnote'
@@ -38,6 +39,9 @@ let started = false
 export function readWidgetNote(): string {
   return storage.getKV<string>(WIDGET_NOTE_KEY, '')
 }
+
+// 书架卡数据（默认关时不下发）：实现在 bookshelf.ts，re-export 供现有调用方兼容
+export { readWidgetShelf } from './bookshelf'
 
 /** 组合并推送一次快照（Android AppWidgetProvider 读的就是这份 JSON） */
 export function pushWidgetSnapshotNow(throttled = false): void {
@@ -74,6 +78,8 @@ export function pushWidgetSnapshotNow(throttled = false): void {
         verdict: verdictForHud(decideFromTimeline(readHealthTimeline())),
       })
     : undefined
+  // 书架卡：默认关时不下发 shelf 字段，原生维持既有 10 卡（零行为变化）
+  const shelf = useAppearance().widgetShelfOn.value ? readWidgetShelf() : undefined
 
   pushSystemWidgetSnapshot(
     composeWidgetSnapshot.build({
@@ -81,6 +87,7 @@ export function pushWidgetSnapshotNow(throttled = false): void {
       timer: timerPayload,
       emotion: emotionPayload,
       hud,
+      shelf,
       note: readWidgetNote(),
       quadrant: buildQuadrantBoard(useTaskManager().tasks.value)
         .map(c => ({ label: c.label, active: c.stats.active })),
@@ -150,6 +157,8 @@ export function startWidgetSnapshotSync(): void {
       () => useAppearance().widgetPeriodSwap.value,
       // 常驻状态条开关：开/关即时重推快照（关时 hud 字段消失，原生回落旧行为）
       () => useAppearance().persistentHudOn.value,
+      // 书架卡开关：开/关即时重推快照（关时 shelf 字段消失，原生注销第 11 卡）
+      () => useAppearance().widgetShelfOn.value,
       // 柔光玻璃开关：开/关即时重推快照，桌面卡片柔光层随之立即出现/消失，
       // 不必等番茄钟 tick 或切主题才顺带刷新（theme.ts 读同一 KV 下发 softGlass）
       () => useSoftGlass().softGlassEnabled.value,

@@ -1723,6 +1723,8 @@ const embeddedViews = [
   { id: 'scene-editor', label: '场景编辑', icon: '🎬', comp: defineAsyncComponent(() => import('./SceneEditor.vue')) },
   { id: 'environment-editor', label: '环境编辑', icon: '🌤', comp: defineAsyncComponent(() => import('./EnvironmentEditor.vue')) },
   { id: 'widgets', label: '小组件', icon: '🧩', comp: defineAsyncComponent(() => import('./WidgetsManage.vue')) },
+  // 静读天下借鉴清单 P3：更多格式 / 应用锁 / 书架小组件（全部默认关）
+  { id: 'p3-extras', label: '扩展功能', icon: '🔐', comp: defineAsyncComponent(() => import('../components/P3ExtrasPanel.vue')) },
 ] as const
 const isValidEmbedded = (v: unknown): v is string => typeof v === 'string' && embeddedViews.some((x) => x.id === v)
 const initEmbedded = (route.query?.view ?? getKV<string>(EMBEDDED_KEY, ''))

@@ -312,9 +312,20 @@ export const BOOK_ACCEPT = SUPPORTED_BOOK_EXTENSIONS.map(e => `.${e}`).join(',')
 /**
  * 按扩展名分发解析。新增格式全部本地解析、零网络；
  * 未知扩展名回退为纯文本读取（保持历史行为）。
+ *
+ * CBZ（P3 扩展格式，默认关）：开关关闭时回退纯文本二进制读取——但这会产生乱码，
+ * 因此关闭态改为友好提示；开启态才走 jszip 解析。既有格式分支完全不动。
+ * 用动态 import 避免 extra-formats 与 book-import 形成静态循环依赖。
  */
 export async function parseBookFile(file: File): Promise<ParsedBook> {
   const name = file.name.toLowerCase()
+  if (name.endsWith('.cbz')) {
+    const extra = await import('./extra-formats')
+    if (!extra.isExtraFormatsEnabled()) {
+      return { title: '', text: extra.cbzDisabledText(file.name) }
+    }
+    return extra.parseCbz(file)
+  }
   if (name.endsWith('.epub')) return parseEpub(file)
   if (name.endsWith('.pdf')) return parsePdf(file)
   if (/\.(html?|mhtml?)$/.test(name)) return parseHtml(file)

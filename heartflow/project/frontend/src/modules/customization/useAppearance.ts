@@ -363,6 +363,11 @@ const deskEnterAnimCtrl = createSimple<boolean>('ui:desk-enter-anim', false)
 // 关闭时 quoteText/quoteAuthor 保持原有「按日期取一言」，行为不变。
 const widgetPeriodSwapCtrl = createSimple<boolean>('ui:widget-period-swap', false)
 
+// ---- 小组件书架卡（静读天下借鉴清单 P3 · 默认关闭，零行为变化）----
+// 开启后向 widget_data.json 下发 shelf 字段（最近 3 本在读），原生注册第 11 张卡；
+// 关闭时不下发该字段，原生与旧包体零兼容负担。
+const widgetShelfOnCtrl = createSimple<boolean>('ui:widget-shelf-on', false)
+
 // ---- 手机端氛围画布（默认关闭挂载；可开回）----
 // 真机证据：手机端 ambient 画布在侧栏开合时触发 103 次布局 / 导航时新增 1214 DOM 节点，
 // 而瓦片减负隐藏画布后同动作仅 2 次布局、+3 节点。它是纯装饰背景，
@@ -427,6 +432,7 @@ export function useAppearance() {
     crystalStyle: crystalStyleCtrl.state,
     deskEnterAnim: deskEnterAnimCtrl.state,
     widgetPeriodSwap: widgetPeriodSwapCtrl.state,
+    widgetShelfOn: widgetShelfOnCtrl.state,
     mobileAmbientCanvas: mobileAmbientCanvasCtrl.state,
     // ---- 设置器（写入 CSS 变量 + 持久化） ----
     setCanvasAlpha: canvasAlphaCtrl.set,
@@ -484,6 +490,7 @@ export function useAppearance() {
     setCrystalStyle: crystalStyleCtrl.set,
     setDeskEnterAnim: deskEnterAnimCtrl.set,
     setWidgetPeriodSwap: widgetPeriodSwapCtrl.set,
+    setWidgetShelfOn: widgetShelfOnCtrl.set,
     setMobileAmbientCanvas: mobileAmbientCanvasCtrl.set,
   }
 }

@@ -1,4 +1,7 @@
 <template>
+  <!-- 全局启动锁（静读天下 P3 · 默认关）：独立节点不打断 UnlockGate/app-shell 条件链；
+       未配置时组件内部不渲染任何内容，零行为变化 -->
+  <AppLockGate :suspended="showUnlock" />
   <UnlockGate v-if="showUnlock" />
   <div v-else-if="!isAuraWindow && !isDesktopWidgetWindow && !isARBubbleWindow && !isDesktopCompanionWindow" class="app-shell" :class="{
         'sidebar-collapsed': appearance === 'hidden',
@@ -219,6 +222,8 @@
       </router-view>
       <!-- 房间级锁 · 进入遮罩（INCR-469）：当前房间上锁且本会话未解锁时覆盖全屏 -->
       <RoomLockGate v-if="!showUnlock" :room-id="currentRoomId" />
+      <!-- 书架锁（静读天下 P3 · 默认关）：仅阅览殿 + 已配置书架锁时覆盖，与房间锁互不干扰 -->
+      <ShelfLockGate v-if="!showUnlock" :room-id="currentRoomId" />
     </main>
 
     <!-- 全局介质呼吸层 -->
@@ -324,6 +329,9 @@ import { useUnlockStore } from './stores/unlock'
 // 首屏体积优化：默认不渲染的条件组件改为异步，仅条件满足时才下载+实例化
 // （首屏不请求这些 chunk；v-if=false 时行为零变化）
 const UnlockGate = defineAsyncComponent(() => import('./components/safety/UnlockGate.vue'))
+// 静读天下 P3 · 应用锁（默认关）：未配置时组件内部零渲染，异步加载不进首屏关键包
+const AppLockGate = defineAsyncComponent(() => import('./components/AppLockGate.vue'))
+const ShelfLockGate = defineAsyncComponent(() => import('./components/ShelfLockGate.vue'))
 import { useRoomNavigation } from './composables/useRoomNavigation'
 import { getAllRooms, getRoomByPath, type RoomNode, type RoomGroup, type RoomSlot, type RoomDomain } from './engine/room-graph'
 import { getRoomTemplate } from './engine/room-template'

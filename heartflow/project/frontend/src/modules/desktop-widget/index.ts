@@ -166,6 +166,12 @@ export interface SystemWidgetSnapshot {
    */
   /** verdict 为可选第四行；老包体只读前三行，忽略该字段 */
   hud?: { focus: string; anchor: string; emotion: string; verdict?: string }
+  /**
+   * 书架卡（静读天下借鉴清单 P3，默认关；由 ui:widget-shelf-on 门控下发）。
+   * 至多 3 本最近在读：书名 + 进度百分比。原生 absence 时不注册该卡，
+   * 旧包体零兼容负担；开关关闭时不下发本字段。
+   */
+  shelf?: { title: string; progress: number }[]
   updatedAt: number
 }
 

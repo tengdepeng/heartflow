@@ -127,6 +127,8 @@ function build(input: {
   companion?: SystemWidgetSnapshot['companion']
   /** 常驻状态条三行（调用侧由 composeHud 生成，缺省时原生维持旧行为） */
   hud?: SystemWidgetSnapshot['hud']
+  /** 书架卡数据（默认关时调用侧不下发；缺省时原生不注册该卡） */
+  shelf?: SystemWidgetSnapshot['shelf']
 }): SystemWidgetSnapshot {
   const quote = resolveQuote({ periodSwap: input.periodSwap ?? false })
   const season = seasonOf()
@@ -157,6 +159,7 @@ function build(input: {
     theme: input.theme,
     companion: input.companion,
     hud: input.hud,
+    shelf: input.shelf,
     updatedAt: Date.now(),
   }
 }

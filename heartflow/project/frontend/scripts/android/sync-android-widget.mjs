@@ -27,7 +27,7 @@ const dry = process.argv.includes('--dry')
 const LAYOUTS = [
   'widget_heartflow', 'widget_anchors', 'widget_countdown', 'widget_focus',
   'widget_calendar', 'widget_emotion', 'widget_note', 'widget_quadrant',
-  'widget_heatmap', 'widget_overview',
+  'widget_heatmap', 'widget_overview', 'widget_shelf',
 ]
 const DRAWABLES = [
   'widget_bg', 'widget_today_bg',
@@ -35,7 +35,7 @@ const DRAWABLES = [
   'widget_preview_heartflow', 'widget_preview_anchors', 'widget_preview_countdown',
   'widget_preview_focus', 'widget_preview_calendar', 'widget_preview_emotion',
   'widget_preview_note', 'widget_preview_quadrant', 'widget_preview_heatmap',
-  'widget_preview_overview',
+  'widget_preview_overview', 'widget_preview_shelf',
 ]
 
 /** Provider 类名 → widget 元数据 → 桌面显示名 */
@@ -50,6 +50,7 @@ const RECEIVERS = [
   ['HeartflowQuadrantWidgetProvider', 'widget_quadrant_info', '心流 · 四象限'],
   ['HeartflowHeatmapWidgetProvider', 'widget_heatmap_info', '心流 · 热力图'],
   ['HeartflowOverviewWidgetProvider', 'widget_overview_info', '心流 · 今日总览'],
+  ['HeartflowShelfWidgetProvider', 'widget_shelf_info', '心流 · 书架'],
 ]
 
 if (!fs.existsSync(SRC)) {
