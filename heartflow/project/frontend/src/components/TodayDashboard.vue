@@ -96,6 +96,8 @@ defineExpose({ refresh })
         :key="dial[0]"
         class="tdb-dial"
         :data-tone="dial[1].tone"
+        role="group"
+        :aria-label="`${dial[0]}：${dial[1].display}，${dial[1].label}`"
         :title="`${dial[0]}：${dial[1].label}`"
       >
         <svg viewBox="0 0 88 88" aria-hidden="true">
@@ -281,6 +283,7 @@ defineExpose({ refresh })
 
 .tdb-missing { margin-top: 12px; font-size: 12px; color: var(--hf-text-dim, #9aa7ba); }
 .tdb-missing summary { cursor: pointer; }
+.tdb-missing summary:focus-visible { outline: 2px solid var(--tdb-accent); outline-offset: 3px; border-radius: 4px; }
 .tdb-missing ul { margin: 6px 0 0; padding-left: 20px; }
 
 .tdb-links {
@@ -302,6 +305,7 @@ defineExpose({ refresh })
 }
 .tdb-link small { font-size: 12px; color: var(--hf-text-dim, #9aa7ba); }
 .tdb-link:hover { border-color: var(--tdb-accent); }
+.tdb-link:focus-visible { outline: 2px solid var(--tdb-accent); outline-offset: 2px; }
 .tdb-disclaimer {
   margin: 12px 0 0;
   font-size: 11px;

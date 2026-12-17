@@ -112,6 +112,10 @@ const nudge = computed(() => {
   transition: background .18s ease;
 }
 .gnb-action:hover { background: color-mix(in srgb, var(--gnb-accent) 12%, transparent); }
+.gnb-action:focus-visible {
+  outline: 2px solid var(--gnb-accent);
+  outline-offset: 2px;
+}
 
 @media (max-width: 480px) {
   .gnb { flex-wrap: wrap; }
