@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import UiIcon from './UiIcon.vue'
+import type { UiIconName } from './hfIcons'
 import { computed } from 'vue'
 
 const props = withDefaults(
@@ -22,15 +23,14 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
-const defaultIcon = computed(() => {
+const defaultIcon = computed<UiIconName>(() => {
   switch (props.tone) {
-    case 'info': return 'ℹ'
-    case 'success': return '✓'
-    case 'warning': return '!'
-    case 'error': return '✕'
+    case 'info': return 'info'
+    case 'success': return 'check'
+    case 'warning': return 'warning'
+    case 'error': return 'close'
   }
 })
-const displayIcon = computed(() => props.icon || defaultIcon.value)
 
 // auto-hide
 let hideTimer: ReturnType<typeof setTimeout> | null = null
@@ -57,7 +57,10 @@ function onClose() {
     role="alert"
     :aria-live="tone === 'error' ? 'assertive' : 'polite'"
   >
-    <span class="hf-alert__icon" aria-hidden="true">{{ displayIcon }}</span>
+    <span class="hf-alert__icon" aria-hidden="true">
+    <template v-if="icon">{{ icon }}</template>
+    <UiIcon v-else :name="defaultIcon" />
+  </span>
     <div class="hf-alert__content">
       <slot />
     </div>

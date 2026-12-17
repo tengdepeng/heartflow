@@ -77,6 +77,7 @@ watch(
         :style="{ transformOrigin: origin, '--cgm-dur': durationMs + 'ms', '--cgm-scale': String(scaleFrom) }"
         role="dialog"
         aria-modal="true"
+        aria-label="角落成长弹窗"
       >
         <slot />
         <button class="cgm-close" type="button" @click="emit('close')">关闭</button>

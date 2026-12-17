@@ -44,6 +44,8 @@ export const UI_ICONS = {
   stop: 'M7 7h10v10H7Z',
   eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
   upload: 'M12 16V4M7 9l5-5 5 5M4 17v3h16v-3',
+  info: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 11v5M12 8v.2',
+  warning: 'M12 4l9 16H3ZM12 10v4M12 17v.2',
 } as const
 
 export type UiIconName = keyof typeof UI_ICONS

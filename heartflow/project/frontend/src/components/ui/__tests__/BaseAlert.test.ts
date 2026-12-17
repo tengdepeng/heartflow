@@ -11,7 +11,7 @@ describe('BaseAlert', () => {
     expect(w.classes()).toContain('hf-alert--info')
     expect(w.attributes('role')).toBe('alert')
     expect(w.text()).toContain('信息内容')
-    expect(w.find('.hf-alert__icon').text()).toContain('ℹ')
+    expect(w.find('.hf-alert__icon svg').exists()).toBe(true)
   })
 
   it('error 语义 aria-live="assertive"', () => {
@@ -20,7 +20,7 @@ describe('BaseAlert', () => {
       slots: { default: '错误' },
     })
     expect(w.attributes('aria-live')).toBe('assertive')
-    expect(w.find('.hf-alert__icon').text()).toBe('✕')
+    expect(w.find('.hf-alert__icon svg').exists()).toBe(true)
   })
 
   it('closable=true 渲染关闭按钮，点击触发 close emit', async () => {

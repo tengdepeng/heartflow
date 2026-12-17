@@ -43,7 +43,7 @@ describe('ToastContainer', () => {
       { id: '1', type: 'success', text: '操作成功' },
     ])
     expect(document.body.textContent).toContain('操作成功')
-    expect(document.body.textContent).toContain('✓')
+    expect(document.querySelector('.toast--success svg.toast-icon')).toBeTruthy()
   })
 
   it('渲染 error 类型 toast', async () => {
@@ -51,7 +51,7 @@ describe('ToastContainer', () => {
       { id: '2', type: 'error', text: '出错了' },
     ])
     expect(document.body.textContent).toContain('出错了')
-    expect(document.body.textContent).toContain('✕')
+    expect(document.querySelector('.toast--error svg.toast-icon')).toBeTruthy()
   })
 
   it('渲染 info 类型 toast', async () => {
@@ -59,7 +59,7 @@ describe('ToastContainer', () => {
       { id: '3', type: 'info', text: '提示信息' },
     ])
     expect(document.body.textContent).toContain('提示信息')
-    expect(document.body.textContent).toContain('ℹ')
+    expect(document.querySelector('.toast--info svg.toast-icon')).toBeTruthy()
   })
 
   it('渲染多条 toast', async () => {

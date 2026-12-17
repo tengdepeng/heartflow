@@ -1,7 +1,7 @@
 <template>
   <!-- 锁定遮罩：覆盖全屏隐藏敏感内容 -->
   <div v-if="locked && store.isConfigured()" class="pl-lockmask" @click.self="nothing">
-    <div class="pl-lockcard" role="dialog" aria-label="隐私锁已锁定">
+    <div class="pl-lockcard" role="dialog" aria-modal="true" aria-label="隐私锁已锁定">
       <div class="pl-lock-icon">🔒</div>
       <h3 class="pl-lock-title">{{ label }}已锁定</h3>
       <p class="pl-lock-sub">输入主密码以查看{{ label }}明细</p>

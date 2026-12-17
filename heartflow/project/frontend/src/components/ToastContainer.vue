@@ -9,7 +9,7 @@
           :class="`toast--${t.type}`"
           @click="dismiss(t.id)"
         >
-          <span class="toast-icon" aria-hidden="true">{{ iconMap[t.type] }}</span>
+          <UiIcon class="toast-icon" :name="iconMap[t.type] ?? 'info'" />
           <span class="toast-text">{{ t.text }}</span>
           <button class="toast-close" aria-label="关闭提示" @click.stop="dismiss(t.id)"><UiIcon name="close" /></button>
         </div>
@@ -21,13 +21,14 @@
 <script setup lang="ts">
 import UiIcon from './ui/UiIcon.vue'
 import { useToast } from '../modules/toast'
+import type { UiIconName } from './ui/hfIcons'
 
 const { toasts, dismiss } = useToast()
 
-const iconMap: Record<string, string> = {
-  success: '✓',
-  error: '✕',
-  info: 'ℹ',
+const iconMap: Record<string, UiIconName> = {
+  success: 'check',
+  error: 'close',
+  info: 'info',
 }
 </script>
 

@@ -1,6 +1,6 @@
 <template>
   <div class="pd-edit-mask" @click.stop.self="$emit('close')">
-    <div class="pd-edit-card" role="dialog" aria-label="编辑照片">
+    <div class="pd-edit-card" role="dialog" aria-modal="true" aria-label="编辑照片">
       <div class="pd-edit-head">
         <span class="pd-edit-title">✎ 编辑照片</span>
         <button class="pd-edit-x" data-test="pd-edit-close" @click="$emit('close')" aria-label="关闭照片编辑"><UiIcon name="close" /></button>
