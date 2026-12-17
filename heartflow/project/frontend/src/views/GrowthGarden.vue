@@ -48,7 +48,7 @@
     <div data-enter class="gw-io-row">
       <button class="hf-btn gw-ghost-btn" @click="exportAll">导出</button>
       <button class="hf-btn gw-ghost-btn" @click="triggerImport">导入</button>
-      <input ref="importInput" type="file" accept=".json" style="display:none" @change="importAll" />
+      <input ref="importInput" type="file" accept=".json" style="display:none" aria-label="导入成长花园文件" @change="importAll" />
     </div>
 
     <!-- 目标花园（蓝图：留光阁目标的可视化） -->
@@ -58,8 +58,8 @@
       <!-- 添加目标表单 -->
       <div class="gw-goal-form">
         <div class="gw-goal-form-row">
-          <input v-model="newTargetName" placeholder="一个想培育的目标…" class="gw-input" @keyup.enter="addTarget" />
-          <select v-model="newTargetDomain" class="gw-input gw-goal-domain-input">
+          <input v-model="newTargetName" placeholder="一个想培育的目标…" aria-label="新目标名称" class="gw-input" @keyup.enter="addTarget" />
+          <select v-model="newTargetDomain" aria-label="目标所属领域" class="gw-input gw-goal-domain-input">
             <option v-for="d in DOMAINS" :key="d" :value="d">{{ DOMAIN_LABELS[d] }}</option>
           </select>
           <button @click="addTarget" class="hf-btn">种下</button>
@@ -99,8 +99,8 @@
             <p class="gw-cocoon-hint">🌸 已开花，可记录为岁时阁的一枚蜕变光茧</p>
             <button v-if="cocoonTargetId !== g.id" class="gw-mini-btn gw-cocoon-open" @click="openCocoon(g)">记录蜕变光茧</button>
             <div v-else class="gw-cocoon-form">
-              <input v-model="cocoonName" placeholder="蜕变主题（默认用目标名）" class="gw-input" />
-              <select v-model="cocoonDriving" class="gw-input">
+              <input v-model="cocoonName" placeholder="蜕变主题（默认用目标名）" aria-label="蜕变主题" class="gw-input" />
+              <select v-model="cocoonDriving" aria-label="蜕变驱动力量" class="gw-input">
                 <option v-for="(label, key) in DRIVING_FORCE_LABELS" :key="key" :value="key">{{ label }}</option>
               </select>
               <button class="gw-mini-btn" @click="submitCocoon">生成</button>
@@ -119,7 +119,7 @@
     <section data-enter>
       <h3>🌱 种子</h3>
       <div class="gw-seed-row">
-        <input v-model="seedText" placeholder="我想试试…" @keyup.enter="plantSeed" class="gw-input" />
+        <input v-model="seedText" placeholder="我想试试…" aria-label="新种子内容" @keyup.enter="plantSeed" class="gw-input" />
         <button @click="plantSeed" class="hf-btn">种下</button>
       </div>
       <div class="gw-seed-grid" v-if="flourish.seeds.value.length">
@@ -137,7 +137,7 @@
     <section data-enter>
       <h3>🔄 习惯追踪</h3>
       <div class="gw-seed-row">
-        <input v-model="habitText" placeholder="新习惯…" @keyup.enter="addHabit" class="gw-input" />
+        <input v-model="habitText" placeholder="新习惯…" aria-label="新习惯名称" @keyup.enter="addHabit" class="gw-input" />
         <button @click="addHabit" class="hf-btn">添加</button>
       </div>
       <div v-if="flourish.habits.value.length" class="gw-habit-list">
@@ -161,7 +161,7 @@
         <span v-for="c in flourish.compass.value" :key="c" class="gw-compass-chip" role="button" tabindex="0" :aria-label="'移除罗盘方向 ' + c" @click="removeCompass(c)" @keydown.enter.prevent="removeCompass(c)" @keydown.space.prevent="removeCompass(c)">{{ c }} ×</span>
       </div>
       <div class="gw-seed-row">
-        <input v-model="compassText" placeholder="例如：自由、创造、家庭…" @keyup.enter="addCompass" class="gw-input" />
+        <input v-model="compassText" placeholder="例如：自由、创造、家庭…" aria-label="人生罗盘方向" @keyup.enter="addCompass" class="gw-input" />
         <button aria-label="添加罗盘方向" @click="addCompass" class="hf-btn">+</button>
       </div>
     </section>

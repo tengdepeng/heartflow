@@ -85,6 +85,7 @@
           v-model="searchQuery"
           type="text"
           class="bag-search-input"
+          aria-label="搜索物品或标签"
           placeholder="搜索物品或标签..."
         />
         <button aria-label="清空搜索" v-if="searchQuery" class="bag-search-clear" @click="searchQuery = ''"><UiIcon name="close" /></button>
@@ -267,6 +268,7 @@
                 v-model="item.name"
                 type="text"
                 class="bmir-input"
+                :aria-label="`物品 ${idx + 1} 名称`"
                 placeholder="物品名称"
               />
               <div class="bmir-proficiency">
@@ -289,6 +291,7 @@
                 v-model="item.note"
                 type="text"
                 class="bmir-note"
+                :aria-label="`物品 ${idx + 1} 备注（可选）`"
                 placeholder="备注（可选）"
               />
             </div>
@@ -314,19 +317,19 @@
           <div class="bag-evo-form">
             <div class="bef-field">
               <label class="bef-label">图标</label>
-              <input v-model="newEvoForm.icon" type="text" class="bef-input" placeholder="🌟" />
+              <input v-model="newEvoForm.icon" type="text" class="bef-input" aria-label="成长轨迹图标" placeholder="🌟" />
             </div>
             <div class="bef-field">
               <label class="bef-label">标题</label>
-              <input v-model="newEvoForm.title" type="text" class="bef-input" placeholder="如：掌握 TypeScript 高级类型" />
+              <input v-model="newEvoForm.title" type="text" class="bef-input" aria-label="成长轨迹标题" placeholder="如：掌握 TypeScript 高级类型" />
             </div>
             <div class="bef-field">
               <label class="bef-label">日期</label>
-              <input v-model="newEvoForm.date" type="date" class="bef-input" />
+              <input v-model="newEvoForm.date" type="date" class="bef-input" aria-label="成长轨迹日期" />
             </div>
             <div class="bef-field">
               <label class="bef-label">等级</label>
-              <select v-model="newEvoForm.levelLabel" class="bef-input" @change="syncLevelClass">
+              <select v-model="newEvoForm.levelLabel" class="bef-input" aria-label="成长轨迹等级" @change="syncLevelClass">
                 <option value="精通">精通</option>
                 <option value="进阶">进阶</option>
                 <option value="入门">入门</option>

@@ -114,6 +114,7 @@
             type="file"
             accept=".json"
             class="hidden-input"
+            aria-label="导入宪法文件"
             @change="handleImport"
           />
           <button class="stylus-btn stylus-btn-primary" @click="openAddModal">
@@ -131,6 +132,7 @@
             v-model="searchQuery"
             class="filter-search"
             type="text"
+            aria-label="搜索条款名称或描述"
             placeholder="搜索条款名称或描述…"
           />
         </div>
@@ -575,6 +577,7 @@
               class="neutral-ext-input"
               type="text"
               :placeholder="cat.placeholder"
+              :aria-label="`添加${cat.label}`"
               v-model="extInput[cat.key]"
             />
             <button class="neutral-ext-add-btn" type="submit">添加</button>
@@ -600,6 +603,7 @@
                 v-model="form.title"
                 class="form-input"
                 placeholder="例如：每日冥想"
+                aria-label="戒律标题"
                 required
               />
             </div>
@@ -609,6 +613,7 @@
                 v-model="form.description"
                 class="form-textarea"
                 placeholder="描述这条戒律的意义和具体要求"
+                aria-label="戒律描述"
                 rows="3"
               />
             </div>
@@ -638,12 +643,13 @@
                     min="1"
                     max="999"
                     class="form-input"
+                    aria-label="目标次数"
                     placeholder="1"
                   />
                 </div>
                 <div class="form-group flex-1">
                   <label class="form-label">周期</label>
-                  <select v-model="form.trackingPeriod" class="form-select">
+                  <select v-model="form.trackingPeriod" class="form-select" aria-label="追踪周期">
                     <option value="daily">每天</option>
                     <option value="weekly">每周</option>
                     <option value="monthly">每月</option>
