@@ -606,18 +606,24 @@ describe('跨房间联动 (Cross-Room Linkage)', () => {
   })
 
   it('从 storage 读取各房间数据并显示数值', async () => {
-    mockStore['heartflow:scars'] = [{ id: 's1' }, { id: 's2' }, { id: 's3' }]
-    mockStore['heartflow:rewards'] = [{ amount: 500 }, { amount: 300 }]
-    mockStore['heartflow:craft-works'] = [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }, { id: 'w4' }]
-    mockStore['heartflow:career-contacts'] = [{ id: 'c1' }, { id: 'c2' }]
-    mockStore['heartflow:bag-items'] = [{ id: 'b1' }, { id: 'b2' }, { id: 'b3' }]
-    mockStore['heartflow:rest-records'] = [{ id: 'r1' }]
+    const nowIso = new Date().toISOString()
+    mockStore['scars'] = [{ id: 's1' }, { id: 's2' }, { id: 's3' }]
+    mockStore['rewards'] = [
+      { id: 'rw1', type: 'income', amount: 500, recordedAt: nowIso },
+      { id: 'rw2', type: 'expense', amount: 999, recordedAt: nowIso },
+      { id: 'rw3', type: 'income', amount: 300, recordedAt: '2020-01-01T00:00:00.000Z' },
+    ]
+    mockStore['hf:craft:works'] = [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }, { id: 'w4' }]
+    mockStore['career:contacts'] = [{ id: 'c1' }, { id: 'c2' }]
+    mockStore['bag:categories'] = [{ items: [{ name: 'a' }, { name: 'b' }, { name: 'c' }] }]
+    mockStore['rest:break_records'] = [{ id: 'r1' }]
 
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
 
     const cards = wrapper.findAll('.wl-cross-card')
     expect(cards[0].text()).toContain('3')  // scars count
+    expect(cards[1].text()).toContain('¥500')  // 本月收入只计本月 income
     expect(cards[2].text()).toContain('4')  // craft works count
     expect(cards[3].text()).toContain('2')  // contacts count
     expect(cards[4].text()).toContain('3')  // bag items count

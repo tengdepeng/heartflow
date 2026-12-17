@@ -1,6 +1,9 @@
 import { computed, type Ref } from 'vue'
 import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
 import { storage } from '../../engine/storage'
+import { SCAR_STORAGE_KEYS } from '../scar/types'
+import { REWARD_STORAGE_KEYS } from '../reward/types'
+import { REST_STORAGE_KEYS } from '../rest/types'
 import { useClepsydra, workRhythmPerception } from '../clepsydra'
 import { useWorklogAnalytics } from './index'
 import type { WorkShift } from './index'
@@ -123,19 +126,25 @@ export function useShiftAnalytics(deps: TShiftAnalyticsDeps) {
     return weeks.map(w => ({ ...w, percent: Math.round((w.hours / maxHours) * 100), ratio: w.hours / maxHours }))
   })
   const crossRoomStats = computed(() => {
-    const scars = storage.getKV<any[]>('heartflow:scars', [])
-    const rewards = storage.getKV<any[]>('heartflow:rewards', [])
-    const craftWorks = storage.getKV<any[]>('heartflow:craft-works', [])
-    const careerContacts = storage.getKV<any[]>('heartflow:career-contacts', [])
-    const bagItems = storage.getKV<any[]>('heartflow:bag-items', [])
-    const restRecords = storage.getKV<any[]>('heartflow:rest-records', [])
-    const monthTotal = rewards.reduce((sum, r) => sum + (r.amount || 0), 0)
+    const scars = storage.getKV<any[]>(SCAR_STORAGE_KEYS.MARKS, [])
+    const rewards = storage.getKV<any[]>(REWARD_STORAGE_KEYS.RECORDS, [])
+    const craftWorks = storage.getKV<any[]>('hf:craft:works', [])
+    const careerContacts = storage.getKV<any[]>('career:contacts', [])
+    const bagCategories = storage.getKV<any[]>('bag:categories', [])
+    const restRecords = storage.getKV<any[]>(REST_STORAGE_KEYS.RECORDS, [])
+    const currentMonth = getLocalMonthKey()
+    const monthIncome = rewards
+      .filter((r: any) => r?.type === 'income' && getLocalMonthKey(r?.recordedAt) === currentMonth)
+      .reduce((sum: number, r: any) => sum + (Number(r?.amount) || 0), 0)
+    const bagItemsCount = Array.isArray(bagCategories)
+      ? bagCategories.reduce((sum: number, c: any) => sum + (Array.isArray(c?.items) ? c.items.length : 0), 0)
+      : 0
     return [
       { key: 'scar', icon: '🩸', name: '工痕', label: '工痕印记', value: scars.length },
-      { key: 'reward', icon: '💰', name: '劳酬', label: '本月收入', value: `¥${monthTotal}` },
+      { key: 'reward', icon: '💰', name: '劳酬', label: '本月收入', value: `¥${monthIncome}` },
       { key: 'craft', icon: '🔨', name: '匠庐', label: '作品数', value: craftWorks.length },
       { key: 'career', icon: '📇', name: '业脉', label: '联系人', value: careerContacts.length },
-      { key: 'bag', icon: '🎒', name: '行囊', label: '物品数', value: bagItems.length },
+      { key: 'bag', icon: '🎒', name: '行囊', label: '物品数', value: bagItemsCount },
       { key: 'rest', icon: '🛌', name: '息壤', label: '休息天数', value: restRecords.length },
     ]
   })
