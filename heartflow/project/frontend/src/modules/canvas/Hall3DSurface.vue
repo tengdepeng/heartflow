@@ -162,11 +162,72 @@ function setHovered(id: ZoneId | null) {
 }
 
 // ---------- 场景搭建 ----------
+// 宋式庭院：粉墙黛瓦、木构檐廊、格扇门窗、翘角垂脊、曲池太湖石、松竹石灯。
+// 全部程序化几何 + 一张 128px 瓦垄纹理，无外部资源；总面数低，静止零渲染。
 
-const WALL = 0x9a8c76
-const WOOD = 0x4a3427
-const ROOF = 0x232a32
-const STONE = 0x5c5952
+const WALL = 0xd3c9b6
+const WALL_DADO = 0x7b7263
+const WOOD = 0x402b20
+const WOOD_LIGHT = 0x5a4030
+const ROOF = 0x27313a
+const RIDGE = 0x5d6a75
+const BRONZE = 0x9a7c54
+const STONE = 0x726d63
+const STONE_LIGHT = 0x918a7c
+const STONE_DARK = 0x4d4a43
+const PAPER = 0xf3d095
+const MOSS = 0x3d5644
+
+let roofTexShared: THREE.CanvasTexture | null = null
+let roofMatShared: THREE.MeshStandardMaterial | null = null
+
+function getRoofTexture() {
+  if (roofTexShared) return roofTexShared
+  const c = document.createElement('canvas')
+  c.width = 128
+  c.height = 128
+  const ctx = c.getContext('2d')
+  if (ctx) {
+    ctx.fillStyle = '#28323b'
+    ctx.fillRect(0, 0, 128, 128)
+    // 瓦垄：竖向筒瓦明暗条纹
+    for (let x = 0; x < 128; x += 8) {
+      const g = ctx.createLinearGradient(x, 0, x + 8, 0)
+      g.addColorStop(0, '#1b232b')
+      g.addColorStop(0.4, '#3b4752')
+      g.addColorStop(0.65, '#323d47')
+      g.addColorStop(1, '#1b232b')
+      ctx.fillStyle = g
+      ctx.fillRect(x, 0, 8, 128)
+    }
+    // 瓦片叠压横线
+    ctx.strokeStyle = 'rgba(8, 12, 16, 0.42)'
+    ctx.lineWidth = 1.5
+    for (let y = 4; y < 128; y += 24) {
+      ctx.beginPath()
+      ctx.moveTo(0, y)
+      ctx.lineTo(128, y)
+      ctx.stroke()
+    }
+  }
+  roofTexShared = new THREE.CanvasTexture(c)
+  roofTexShared.wrapS = roofTexShared.wrapT = THREE.RepeatWrapping
+  roofTexShared.colorSpace = THREE.SRGBColorSpace
+  roofTexShared.anisotropy = 2
+  return roofTexShared
+}
+
+function getRoofMaterial() {
+  if (roofMatShared) return roofMatShared
+  roofMatShared = new THREE.MeshStandardMaterial({
+    map: getRoofTexture(),
+    roughness: 0.8,
+    metalness: 0.06,
+    side: THREE.DoubleSide,
+    flatShading: true,
+  })
+  return roofMatShared
+}
 
 const MAT_CACHE = new Map<string, THREE.MeshStandardMaterial>()
 function std(
@@ -217,256 +278,621 @@ function cylinder(
   return mesh
 }
 
-/** 四坡屋顶（梯形谷面 + 正脊）：宋明深灰瓦 + 浅木正脊 */
+function rock(
+  parent: THREE.Object3D,
+  x: number, y: number, z: number,
+  sx: number, sy: number, sz: number,
+  color = STONE_LIGHT,
+  rotY = 0,
+) {
+  const mesh = new THREE.Mesh(
+    new THREE.DodecahedronGeometry(1, 0),
+    std(color, { roughness: 0.96, flatShading: true }),
+  )
+  mesh.position.set(x, y, z)
+  mesh.scale.set(sx, sy, sz)
+  mesh.rotation.y = rotY
+  parent.add(mesh)
+  return mesh
+}
+
+/** 四坡宋式屋顶：程序化瓦垄纹理 + 浅色正脊 + 四角起翘垂脊 */
 function hipRoof(
   parent: THREE.Object3D,
   w: number,
   d: number,
   h: number,
   x: number, y: number, z: number,
-  color = ROOF,
+  upturn = true,
 ) {
   const hw = w / 2
   const hd = d / 2
-  const rw = w * 0.3
-  const pos = new Float32Array([
+  const rw = w * 0.31
+  const verts: [number, number, number][] = [
     // 后坡
-    -hw, 0, -hd, hw, 0, -hd, rw, h, 0,
-    -hw, 0, -hd, rw, h, 0, -rw, h, 0,
+    [-hw, 0, -hd], [hw, 0, -hd], [rw, h, 0],
+    [-hw, 0, -hd], [rw, h, 0], [-rw, h, 0],
     // 前坡
-    hw, 0, hd, -hw, 0, hd, -rw, h, 0,
-    hw, 0, hd, -rw, h, 0, rw, h, 0,
+    [hw, 0, hd], [-hw, 0, hd], [-rw, h, 0],
+    [hw, 0, hd], [-rw, h, 0], [rw, h, 0],
     // 左坡
-    -hw, 0, hd, -hw, 0, -hd, -rw, h, 0,
+    [-hw, 0, hd], [-hw, 0, -hd], [-rw, h, 0],
     // 右坡
-    hw, 0, -hd, hw, 0, hd, rw, h, 0,
-  ])
+    [hw, 0, -hd], [hw, 0, hd], [rw, h, 0],
+  ]
+  const pos = new Float32Array(verts.length * 3)
+  const uv = new Float32Array(verts.length * 2)
+  verts.forEach(([vx, vy, vz], i) => {
+    pos[i * 3] = vx
+    pos[i * 3 + 1] = vy
+    pos[i * 3 + 2] = vz
+    uv[i * 2] = (vx + hw) / (2 * hw)
+    uv[i * 2 + 1] = (vz + hd) / (2 * hd)
+  })
   const geo = new THREE.BufferGeometry()
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
   geo.computeVertexNormals()
-  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-    color,
-    roughness: 0.92,
-    metalness: 0.03,
-    side: THREE.DoubleSide,
-    flatShading: true,
-  }))
+  const mesh = new THREE.Mesh(geo, getRoofMaterial())
   mesh.position.set(x, y, z)
   parent.add(mesh)
-  // 正脊与两端吻兽意象
-  box(parent, rw * 2 + 0.28, 0.12, 0.16, 0x8b7659, x, y + h + 0.02, z)
-  box(parent, 0.16, 0.22, 0.16, 0x8b7659, x - rw - 0.12, y + h + 0.08, z)
-  box(parent, 0.16, 0.22, 0.16, 0x8b7659, x + rw + 0.12, y + h + 0.08, z)
+
+  // 正脊 + 两端鸱尾意象（青铜色小件）
+  box(parent, rw * 2 + 0.34, 0.15, 0.2, RIDGE, x, y + h + 0.03, z, { roughness: 0.7, metalness: 0.08 })
+  box(parent, 0.18, 0.28, 0.18, BRONZE, x - rw - 0.14, y + h + 0.1, z, { roughness: 0.55, metalness: 0.35 })
+  box(parent, 0.18, 0.28, 0.18, BRONZE, x + rw + 0.14, y + h + 0.1, z, { roughness: 0.55, metalness: 0.35 })
+
+  // 檐下木枋（前后左右一圈，压住瓦口）
+  box(parent, w + 0.05, 0.09, 0.1, WOOD, x, y - 0.03, z + d / 2 - 0.03)
+  box(parent, w + 0.05, 0.09, 0.1, WOOD, x, y - 0.03, z - d / 2 + 0.03)
+  box(parent, 0.1, 0.09, d + 0.05, WOOD, x + w / 2 - 0.03, y - 0.03, z)
+  box(parent, 0.1, 0.09, d + 0.05, WOOD, x - w / 2 + 0.03, y - 0.03, z)
+
+  // 四角垂脊 + 檐角起翘
+  if (upturn) {
+    const ridgeMat = std(0x4c5964, { roughness: 0.68, metalness: 0.1 })
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        const tipPts = [
+          new THREE.Vector3(sx * rw, h + 0.09, 0),
+          new THREE.Vector3(sx * (hw * 0.7), h * 0.58 + 0.08, sz * hd * 0.62),
+          new THREE.Vector3(sx * hw, 0.09, sz * hd),
+          new THREE.Vector3(sx * (hw + 0.13), 0.15, sz * (hd + 0.13)),
+          new THREE.Vector3(sx * (hw + 0.24), 0.31, sz * (hd + 0.24)),
+        ]
+        const curve = new THREE.CatmullRomCurve3(tipPts, false, 'catmullrom', 0.45)
+        const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 8, 0.058, 4, false), ridgeMat)
+        tube.position.set(x, y, z)
+        parent.add(tube)
+      }
+    }
+  }
   return mesh
 }
 
-/** 发光纸窗 + 木棂格（位于局部 +z 立面） */
-function paperPanel(
+/** 格扇门窗：发暖光纸面 + 细木棂格（cols×rows 小格） */
+function latticePanel(
   parent: THREE.Object3D,
   x: number, y: number, w: number, h: number, z: number,
-  door = false,
+  cols = 2,
+  rows = 4,
+  dark = false,
 ) {
-  const glow = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ color: 0xf1cf96, transparent: true, opacity: door ? 0.9 : 0.8 }),
-  )
+  const glowMat = dark
+    ? new THREE.MeshBasicMaterial({ color: 0x18232a })
+    : new THREE.MeshBasicMaterial({ color: PAPER, transparent: true, opacity: 0.92 })
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glowMat)
   glow.position.set(x, y, z)
   parent.add(glow)
-  const barZ = z + 0.015
-  if (door) {
-    box(parent, 0.035, h, 0.035, WOOD, x, y, barZ)
-    box(parent, w, 0.035, 0.035, WOOD, x, y + h * 0.18, barZ)
-  } else {
-    box(parent, 0.03, h, 0.03, WOOD, x, y, barZ)
-    box(parent, w, 0.03, 0.03, WOOD, x, y, barZ)
+
+  const ft = 0.045
+  const fz = z + 0.028
+  const frameColor = WOOD
+  // 外框
+  box(parent, w + ft, ft, 0.055, frameColor, x, y + h / 2, fz)
+  box(parent, w + ft, ft, 0.055, frameColor, x, y - h / 2, fz)
+  box(parent, ft, h + ft, 0.055, frameColor, x - w / 2, y, fz)
+  box(parent, ft, h + ft, 0.055, frameColor, x + w / 2, y, fz)
+  // 内棂
+  const bar = 0.022
+  for (let c = 1; c < cols; c++) {
+    const bx = x - w / 2 + (w * c) / cols
+    box(parent, bar, h, 0.032, WOOD_LIGHT, bx, y, z + 0.018)
+  }
+  for (let r = 1; r < rows; r++) {
+    const by = y - h / 2 + (h * r) / rows
+    box(parent, w, bar, 0.032, WOOD_LIGHT, x, by, z + 0.018)
   }
 }
 
-/** 通用屋舍：石台基 + 台阶 + 墙身 + 木柱 + 发暖光纸窗/门 + 四坡顶 */
+/** 檐下简化的宋式斗拱：小坐斗 + 横栱 */
+function bracketRow(parent: THREE.Object3D, count: number, span: number, y: number, z: number) {
+  for (let i = 0; i < count; i++) {
+    const px = count === 1 ? 0 : -span / 2 + (span * i) / (count - 1)
+    box(parent, 0.14, 0.1, 0.13, WOOD, px, y, z)
+    box(parent, 0.32, 0.06, 0.15, WOOD_LIGHT, px, y + 0.08, z)
+    box(parent, 0.2, 0.05, 0.17, WOOD, px, y + 0.135, z)
+  }
+}
+
+/** 檐下纸灯笼（暖光小点） */
+function lantern(parent: THREE.Object3D, x: number, topY: number, z: number) {
+  cylinder(parent, 0.012, 0.012, 0.24, 5, 0x2a201a, x, topY - 0.12, z)
+  cylinder(parent, 0.09, 0.1, 0.06, 8, WOOD, x, topY - 0.25, z)
+  cylinder(parent, 0.12, 0.12, 0.26, 8, 0xffb168, x, topY - 0.42, z, {
+    emissive: 0xff9a45,
+    emissiveIntensity: 1.25,
+    roughness: 0.62,
+  })
+  cylinder(parent, 0.09, 0.08, 0.05, 8, WOOD, x, topY - 0.57, z)
+  box(parent, 0.025, 0.13, 0.025, 0x8a3f2c, x, topY - 0.66, z)
+}
+
+/** 宋式厅堂/厢房：石台基 + 前阶 + 檐廊木柱 + 格扇 + 斗拱 + 瓦顶 */
 function house(
   parent: THREE.Object3D,
-  x: number,
-  z: number,
-  w: number,
-  d: number,
-  bodyH: number,
-  roofH: number,
-  rotY = 0,
+  cfg: {
+    x: number
+    z: number
+    w: number
+    d: number
+    bodyH: number
+    roofH: number
+    rotY?: number
+    kind?: 'main' | 'wing'
+  },
 ) {
+  const { x, z, w, d, bodyH, roofH, rotY = 0, kind = 'wing' } = cfg
   const g = new THREE.Group()
   g.position.set(x, 0, z)
   g.rotation.y = rotY
   parent.add(g)
 
-  // 石台基 + 前阶
-  box(g, w + 0.7, 0.24, d + 0.7, 0x4f4c46, 0, 0.12, 0)
-  box(g, Math.min(1.5, w * 0.34), 0.12, 0.34, 0x6b665c, 0, 0.06, d / 2 + 0.5)
-  box(g, Math.min(1.2, w * 0.28), 0.12, 0.24, 0x7a7468, 0, 0.18, d / 2 + 0.34)
+  const baseY = 0.26
+  // 台基（前出檐廊） + 压边石
+  box(g, w + 0.98, baseY, d + 0.96, STONE, 0, baseY / 2, 0.16)
+  box(g, w + 1.02, 0.045, 0.1, STONE_LIGHT, 0, baseY, d / 2 + 0.62)
+  // 前阶两级
+  box(g, Math.min(1.65, w * 0.34), 0.09, 0.3, 0x7e786d, 0, 0.045, d / 2 + 0.8)
+  box(g, Math.min(1.38, w * 0.29), 0.1, 0.26, 0x8b8477, 0, 0.13, d / 2 + 0.61)
 
-  const baseY = 0.24
-  // 墙身
-  box(g, w, bodyH, d, WALL, 0, baseY + bodyH / 2, 0)
-  // 墙裙
-  box(g, w + 0.03, bodyH * 0.28, d + 0.03, 0x6f6250, 0, baseY + bodyH * 0.14, 0)
-  // 四角木柱 + 前檐枋
+  // 墙身：石墙裙 + 粉墙
+  const dadoH = 0.3
+  box(g, w + 0.04, dadoH, d + 0.04, WALL_DADO, 0, baseY + dadoH / 2, 0)
+  box(g, w, bodyH - dadoH, d, WALL, 0, baseY + dadoH + (bodyH - dadoH) / 2, 0)
+
+  // 四角木柱 + 上下枋 + 墙裙木线
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
-      box(g, 0.14, bodyH + 0.12, 0.14, WOOD, sx * (w / 2 - 0.02), baseY + bodyH / 2, sz * (d / 2 - 0.02))
+      box(g, 0.15, bodyH + 0.06, 0.15, WOOD, sx * (w / 2 - 0.02), baseY + bodyH / 2, sz * (d / 2 - 0.02))
     }
   }
-  box(g, w + 0.16, 0.13, 0.16, WOOD, 0, baseY + bodyH - 0.02, d / 2 + 0.02)
-  box(g, w + 0.16, 0.13, 0.16, WOOD, 0, baseY + bodyH - 0.02, -d / 2 - 0.02)
+  box(g, w + 0.16, 0.12, 0.14, WOOD, 0, baseY + bodyH - 0.04, d / 2 + 0.02)
+  box(g, w + 0.16, 0.12, 0.14, WOOD, 0, baseY + bodyH - 0.04, -d / 2 - 0.02)
+  box(g, w + 0.06, 0.07, d + 0.06, WOOD, 0, baseY + dadoH + 0.03, 0)
 
-  // 门（居中）+ 两侧纸窗（局部 +z 面向院内）
-  const doorW = Math.min(1.0, w * 0.26)
-  const doorH = bodyH * 0.62
-  paperPanel(g, 0, baseY + doorH / 2 + 0.02, doorW, doorH, d / 2 + 0.012, true)
-  // 门框
-  box(g, doorW + 0.16, 0.08, 0.07, WOOD, 0, baseY + doorH + 0.06, d / 2 + 0.03)
-  box(g, 0.08, doorH + 0.08, 0.07, WOOD, -doorW / 2 - 0.04, baseY + doorH / 2, d / 2 + 0.03)
-  box(g, 0.08, doorH + 0.08, 0.07, WOOD, doorW / 2 + 0.04, baseY + doorH / 2, d / 2 + 0.03)
-  const sideW = Math.min(0.72, (w - doorW) * 0.22)
-  const sideH = bodyH * 0.4
-  if (sideW > 0.25) {
-    paperPanel(g, -w * 0.3, baseY + bodyH * 0.56, sideW, sideH, d / 2 + 0.012, false)
-    paperPanel(g, w * 0.3, baseY + bodyH * 0.56, sideW, sideH, d / 2 + 0.012, false)
+  // 檐廊：四根木柱落在台基上，撑起出檐
+  const porchZ = d / 2 + 0.36
+  const colXs = [-w / 2 + 0.24, -w * 0.17, w * 0.17, w / 2 - 0.24]
+  for (const cx of colXs) {
+    cylinder(g, 0.12, 0.14, 0.09, 8, STONE_LIGHT, cx, baseY + 0.045, porchZ)
+    cylinder(g, 0.07, 0.082, bodyH - 0.02, 8, WOOD, cx, baseY + (bodyH - 0.02) / 2 + 0.04, porchZ)
+  }
+  box(g, w + 0.04, 0.15, 0.16, WOOD, 0, baseY + bodyH - 0.08, porchZ)
+  // 廊内挂落（细木条）
+  box(g, w - 0.5, 0.035, 0.035, WOOD_LIGHT, 0, baseY + bodyH - 0.34, porchZ)
+  for (let i = 0; i < 6; i++) {
+    const bx = -w / 2 + 0.5 + ((w - 1.0) * i) / 5
+    box(g, 0.03, 0.24, 0.03, WOOD_LIGHT, bx, baseY + bodyH - 0.22, porchZ)
   }
 
-  // 檐下横木 + 四坡屋顶
+  // 格扇门窗
+  const faceZ = d / 2 + 0.032
+  const panelCount = kind === 'main' ? 4 : 3
+  const panelW = kind === 'main' ? 0.45 : 0.43
+  const gap = 0.045
+  const panelH = Math.min(1.42, bodyH * 0.72)
+  const totalW = panelCount * panelW + (panelCount - 1) * gap
+  const baseDoorY = baseY + 0.16 + panelH / 2
+  for (let i = 0; i < panelCount; i++) {
+    const px = -totalW / 2 + panelW / 2 + i * (panelW + gap)
+    latticePanel(g, px, baseDoorY, panelW, panelH, faceZ, 2, 4)
+    // 门裙板
+    box(g, panelW - 0.02, 0.2, 0.045, WOOD, px, baseY + 0.2, faceZ + 0.02)
+  }
+  // 门框横楣
+  box(g, totalW + 0.22, 0.1, 0.08, WOOD, 0, baseY + 0.16 + panelH + 0.09, faceZ + 0.02)
+
+  // 两侧直棂窗
+  const sideWinW = kind === 'main' ? 1.05 : 0.68
+  const sideWinH = kind === 'main' ? 0.86 : 0.66
+  const sideX = w / 2 - sideWinW / 2 - 0.4
+  if (sideX > totalW / 2 + 0.18) {
+    for (const sx of [-1, 1]) {
+      latticePanel(g, sx * sideX, baseY + bodyH * 0.6, sideWinW, sideWinH, faceZ, 3, 3)
+      box(g, sideWinW + 0.14, 0.07, 0.11, STONE_LIGHT, sx * sideX, baseY + bodyH * 0.6 - sideWinH / 2 - 0.045, faceZ + 0.03)
+    }
+  }
+
+  // 檐下斗拱
   const roofY = baseY + bodyH
-  box(g, w + 0.7, 0.08, d + 0.74, 0x3a2a20, 0, roofY + 0.01, 0)
-  hipRoof(g, w + 0.9, d + 0.94, roofH, 0, roofY + 0.04, 0)
+  bracketRow(g, kind === 'main' ? 5 : 3, w - 0.6, roofY - 0.15, d / 2 + 0.72)
+
+  // 屋顶（前出檐盖住檐廊）
+  const roofOffZ = 0.2
+  hipRoof(g, w + 1.12, d + 1.46, roofH, 0, roofY, roofOffZ)
+
+  // 正堂檐下两盏灯笼
+  if (kind === 'main') {
+    lantern(g, -1.55, roofY - 0.16, d / 2 + 0.66)
+    lantern(g, 1.55, roofY - 0.16, d / 2 + 0.66)
+  }
   return g
+}
+
+/** 宋式松：弯曲主干 + 层叠平展松云 */
+function pine(parent: THREE.Object3D, x: number, z: number) {
+  // 石砌树池 + 土面 + 苔
+  cylinder(parent, 0.68, 0.78, 0.22, 10, STONE, x, 0.11, z)
+  cylinder(parent, 0.58, 0.58, 0.05, 10, 0x3a4638, x, 0.235, z)
+  // 主干两段微弯
+  const t1 = cylinder(parent, 0.09, 0.16, 0.95, 8, 0x4b3627, x, 0.72, z)
+  t1.rotation.z = 0.08
+  const t2 = cylinder(parent, 0.065, 0.1, 0.85, 8, 0x4b3627, x - 0.1, 1.55, z + 0.04)
+  t2.rotation.z = -0.28
+  const b1 = cylinder(parent, 0.045, 0.075, 0.8, 6, 0x4b3627, x + 0.32, 1.62, z + 0.02)
+  b1.rotation.z = -0.85
+  const b2 = cylinder(parent, 0.04, 0.065, 0.65, 6, 0x4b3627, x - 0.38, 1.72, z - 0.02)
+  b2.rotation.z = 0.75
+  // 松云：扁平多面体分层
+  const pad = (px: number, py: number, pz: number, sx: number, sy: number, sz: number, color: number, rotY = 0) => {
+    const m = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1, 1),
+      std(color, { roughness: 0.95, flatShading: true }),
+    )
+    m.position.set(px, py, pz)
+    m.scale.set(sx, sy, sz)
+    m.rotation.y = rotY
+    parent.add(m)
+  }
+  pad(x - 0.62, 2.1, z + 0.04, 0.8, 0.26, 0.66, 0x3a5644, 0.3)
+  pad(x + 0.1, 2.38, z, 0.92, 0.28, 0.74, 0x446251, 0.6)
+  pad(x + 0.74, 1.98, z + 0.02, 0.68, 0.22, 0.6, 0x395341, -0.4)
+  pad(x - 0.18, 1.78, z - 0.26, 0.62, 0.2, 0.5, 0x3f5c49, 0.9)
+  pad(x + 0.35, 1.68, z + 0.28, 0.52, 0.18, 0.46, 0x36503f, -0.2)
+  // 松下置石
+  rock(parent, x - 0.78, 0.16, z + 0.52, 0.32, 0.22, 0.26, 0x6d685e, 0.5)
+  rock(parent, x - 0.48, 0.11, z + 0.68, 0.2, 0.14, 0.18, 0x7d766a, 1.1)
+}
+
+/** 庭院石桌石凳（左前松旁，宋人煮茶小景） */
+function stoneTable(parent: THREE.Object3D, x: number, z: number) {
+  // 石墩 + 石桌面
+  cylinder(parent, 0.28, 0.34, 0.44, 8, STONE, x, 0.22, z)
+  cylinder(parent, 0.44, 0.4, 0.09, 10, STONE_LIGHT, x, 0.48, z)
+  // 茶壶与两只小杯
+  cylinder(parent, 0.08, 0.1, 0.1, 8, 0x46574f, x - 0.1, 0.575, z + 0.04, { roughness: 0.5 })
+  cylinder(parent, 0.06, 0.06, 0.035, 8, 0x46574f, x - 0.1, 0.645, z + 0.04, { roughness: 0.5 })
+  cylinder(parent, 0.022, 0.025, 0.07, 6, 0x46574f, x - 0.2, 0.585, z + 0.04).rotation.z = 1.05
+  cylinder(parent, 0.045, 0.035, 0.05, 7, 0x59665c, x + 0.12, 0.55, z - 0.08, { roughness: 0.5 })
+  cylinder(parent, 0.045, 0.035, 0.05, 7, 0x59665c, x + 0.05, 0.55, z + 0.16, { roughness: 0.5 })
+  // 两只石凳
+  cylinder(parent, 0.19, 0.23, 0.34, 8, STONE, x + 0.78, 0.17, z + 0.06)
+  cylinder(parent, 0.19, 0.23, 0.34, 8, STONE, x - 0.5, 0.17, z + 0.58)
+}
+
+/** 后院竹丛：竹节 + 顶部扁平叶簇 */
+function bamboo(parent: THREE.Object3D, x: number, z: number, h: number, lean: number) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  g.rotation.z = lean
+  g.rotation.x = lean * 0.45
+  parent.add(g)
+  const culmColor = 0x5c7658
+  cylinder(g, 0.038, 0.055, h, 6, culmColor, 0, h / 2 + 0.03, 0)
+  // 竹节
+  for (let y = 0.55; y < h - 0.2; y += 0.55) {
+    cylinder(g, 0.058, 0.058, 0.035, 6, 0x3f5a44, 0, y, 0)
+  }
+  const leaf = (lx: number, ly: number, lz: number, s: number, ry: number) => {
+    const m = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1, 0),
+      std(0x4a6953, { roughness: 0.95, flatShading: true }),
+    )
+    m.position.set(lx, ly, lz)
+    m.scale.set(0.34 * s, 0.07 * s, 0.15 * s)
+    m.rotation.y = ry
+    g.add(m)
+  }
+  leaf(0.12, h - 0.12, 0.04, 1.15, 0.4)
+  leaf(-0.2, h - 0.28, -0.06, 0.95, -0.7)
+  leaf(0.28, h - 0.46, -0.04, 0.8, 0.2)
+  leaf(-0.06, h - 0.64, 0.16, 0.75, 1.2)
+}
+
+/** 曲池 · 太湖石 · 汀步 · 睡莲 */
+function pond(parent: THREE.Object3D, cx: number, cz: number, rx: number, rz: number) {
+  const flat = (geo: THREE.BufferGeometry, color: number, y: number, opacity?: number) => {
+    const mat = std(color, {
+      roughness: color === 0x1e464d ? 0.14 : 0.9,
+      metalness: color === 0x1e464d ? 0.42 : 0.02,
+      transparent: opacity !== undefined,
+      opacity: opacity ?? 1,
+      side: THREE.DoubleSide,
+    })
+    const m = new THREE.Mesh(geo, mat)
+    m.rotation.x = -Math.PI / 2
+    m.position.set(cx, y, cz)
+    m.scale.set(rx, rz, 1)
+    parent.add(m)
+    return m
+  }
+  // 石岸 + 暗色水岸 + 水面
+  flat(new THREE.RingGeometry(0.93, 1.16, 48), 0x777268, 0.058)
+  flat(new THREE.RingGeometry(0.82, 0.95, 48), 0x36443a, 0.062)
+  flat(new THREE.CircleGeometry(0.85, 48), 0x1e464d, 0.066)
+  // 水面两道微光涟漪
+  flat(new THREE.RingGeometry(0.28, 0.31, 28), 0x739894, 0.071, 0.28)
+  flat(new THREE.RingGeometry(0.55, 0.57, 36), 0x5e8380, 0.07, 0.18)
+  // 池岸散石
+  const rimStones: [number, number, number, number, number, number][] = [
+    [-0.95, -0.45, 0.26, 0.16, 0.2, 0.3],
+    [-0.55, -0.82, 0.2, 0.12, 0.15, 0.9],
+    [0.35, -0.86, 0.3, 0.18, 0.22, 1.6],
+    [0.95, -0.42, 0.24, 0.15, 0.2, 2.2],
+    [1.05, 0.34, 0.22, 0.14, 0.18, 0.7],
+    [0.5, 0.84, 0.26, 0.15, 0.2, 1.2],
+    [-0.35, 0.86, 0.22, 0.13, 0.18, 2.6],
+    [-0.92, 0.4, 0.25, 0.16, 0.2, 0.1],
+  ]
+  for (const [ox, oz, sx, sy, sz, ry] of rimStones) {
+    rock(parent, cx + ox * rx, sy, cz + oz * rz, sx, sy, sz, 0x736e64, ry)
+  }
+  // 汀步三块
+  const steps: [number, number, number][] = [
+    [cx - 0.78, cz + 0.14, 0.22],
+    [cx - 0.12, cz - 0.06, 0.24],
+    [cx + 0.52, cz + 0.1, 0.21],
+  ]
+  for (const [sx, sz, r] of steps) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.08, 0.065, 7), std(0x928b7d, { roughness: 0.92, flatShading: true }))
+    m.position.set(sx, 0.078, sz)
+    m.rotation.y = r * 7
+    parent.add(m)
+  }
+  // 睡莲叶
+  for (const [dx, dz, r] of [[0.35, 0.3, 0.17], [0.6, 0.12, 0.13], [-0.3, -0.38, 0.12], [0.62, 0.52, 0.1]] as const) {
+    const pad = new THREE.Mesh(new THREE.CircleGeometry(r, 10, 0.35, Math.PI * 1.72), std(0x4e6f58, { roughness: 0.85, side: THREE.DoubleSide }))
+    pad.rotation.x = -Math.PI / 2
+    pad.position.set(cx + dx, 0.076, cz + dz)
+    parent.add(pad)
+  }
+  // 太湖石（瘦皱漏透意象）：叠石成峰
+  const tx = cx + rx * 0.72
+  const tz = cz - rz * 0.5
+  rock(parent, tx, 0.42, tz, 0.34, 0.46, 0.3, 0x807b70, 0.4)
+  rock(parent, tx + 0.08, 0.86, tz + 0.06, 0.25, 0.4, 0.22, 0x8d877b, 1.1)
+  rock(parent, tx - 0.06, 1.22, tz - 0.02, 0.17, 0.34, 0.16, 0x767166, 0.7)
+  rock(parent, tx - 0.34, 0.24, tz + 0.28, 0.22, 0.24, 0.2, 0x6e6a61, 1.6)
+}
+
+/** 石灯：石座 + 暖光灯室 + 四坡小顶 */
+function stoneLantern(parent: THREE.Object3D, x: number, z: number) {
+  cylinder(parent, 0.24, 0.32, 0.14, 6, STONE, x, 0.07, z)
+  cylinder(parent, 0.09, 0.13, 0.56, 6, STONE_LIGHT, x, 0.42, z)
+  box(parent, 0.32, 0.34, 0.32, 0xffc27a, x, 0.86, z, {
+    emissive: 0xffa24c,
+    emissiveIntensity: 1.15,
+    roughness: 0.62,
+  })
+  // 灯室四角小木框
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      box(parent, 0.035, 0.36, 0.035, WOOD, x + sx * 0.17, 0.86, z + sz * 0.17)
+    }
+  }
+  box(parent, 0.46, 0.07, 0.46, ROOF, x, 1.06, z, { roughness: 0.8 })
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.2, 4), std(0x3a4650, { roughness: 0.8, flatShading: true }))
+  cap.rotation.y = Math.PI / 4
+  cap.position.set(x, 1.19, z)
+  parent.add(cap)
+  cylinder(parent, 0.03, 0.04, 0.1, 5, BRONZE, x, 1.33, z, { metalness: 0.4, roughness: 0.5 })
+}
+
+/** 影壁：须弥座 + 粉墙 + 圆光砖雕 + 瓦顶翘角 */
+function screenWall(parent: THREE.Object3D, x: number, z: number) {
+  box(parent, 2.9, 0.18, 0.68, STONE, x, 0.09, z)
+  box(parent, 2.55, 0.14, 0.5, STONE_LIGHT, x, 0.25, z)
+  box(parent, 2.15, 0.32, 0.26, WALL_DADO, x, 0.48, z)
+  box(parent, 2.1, 0.96, 0.22, WALL, x, 1.1, z)
+  // 中央圆光（正面 + 背面）
+  for (const sz of [1, -1]) {
+    const zz = z + sz * 0.125
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.27, 20), std(0x243238, { roughness: 0.7 }))
+    disc.position.set(x, 1.1, zz + sz * 0.004)
+    if (sz < 0) disc.rotation.y = Math.PI
+    parent.add(disc)
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.035, 6, 24), std(BRONZE, { roughness: 0.5, metalness: 0.35 }))
+    ring.position.set(x, 1.1, zz)
+    parent.add(ring)
+  }
+  // 瓦顶压檐 + 两端小翘角
+  box(parent, 2.52, 0.13, 0.46, ROOF, x, 1.67, z, { roughness: 0.82 })
+  box(parent, 2.3, 0.08, 0.12, RIDGE, x, 1.77, z, { roughness: 0.7, metalness: 0.08 })
+  for (const sx of [-1, 1]) {
+    box(parent, 0.14, 0.16, 0.44, BRONZE, x + sx * 1.27, 1.73, z, { roughness: 0.55, metalness: 0.35 })
+  }
+}
+
+/** 角门：石门枕 + 木门楼 + 门簪 + 格心横披 + 翘角小顶 */
+function cornerGate(parent: THREE.Object3D, x: number, z: number) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  g.rotation.y = Math.PI / 2
+  parent.add(g)
+  box(g, 1.95, 0.2, 0.78, STONE, 0, 0.1, 0)
+  box(g, 1.35, 0.08, 0.28, STONE_LIGHT, 0, 0.04, 0.46)
+  // 门枕石 / 抱鼓石
+  for (const sx of [-1, 1]) {
+    cylinder(g, 0.2, 0.2, 0.16, 10, STONE_LIGHT, sx * 0.92, 0.28, 0).rotation.z = Math.PI / 2
+    box(g, 0.22, 0.18, 0.32, STONE, sx * 0.92, 0.1, 0)
+  }
+  // 立柱 + 门槛 + 额枋
+  for (const sx of [-1, 1]) {
+    box(g, 0.16, 1.78, 0.18, WOOD, sx * 0.72, 0.98, 0)
+    box(g, 0.22, 0.08, 0.24, STONE_LIGHT, sx * 0.72, 0.12, 0)
+  }
+  box(g, 1.8, 0.18, 0.24, WOOD, 0, 1.8, 0)
+  box(g, 1.45, 0.1, 0.24, WOOD_LIGHT, 0, 1.58, 0)
+  box(g, 1.26, 0.12, 0.2, STONE, 0, 0.14, 0)
+  // 两扇木门 + 门钉 + 铺首
+  for (const sx of [-1, 1]) {
+    box(g, 0.55, 1.34, 0.1, 0x5e3f2c, sx * 0.3, 0.83, 0)
+    box(g, 0.5, 0.025, 0.115, 0x4a3122, sx * 0.3, 1.26, 0)
+    box(g, 0.5, 0.025, 0.115, 0x4a3122, sx * 0.3, 0.44, 0)
+    for (const [dx, dy] of [[-0.12, 0.96], [0.12, 0.96], [-0.12, 0.76], [0.12, 0.76]] as const) {
+      cylinder(g, 0.03, 0.03, 0.03, 6, BRONZE, sx * 0.3 + dx, dy, 0.065, { metalness: 0.45, roughness: 0.45 })
+    }
+  }
+  const pull = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.018, 5, 12), std(BRONZE, { metalness: 0.5, roughness: 0.4 }))
+  pull.position.set(0.07, 0.82, 0.065)
+  g.add(pull)
+  // 门楣上方横披格心（暖光）
+  latticePanel(g, 0, 1.7, 1.12, 0.17, 0.02, 4, 1)
+  // 门楼屋顶
+  hipRoof(g, 2.0, 1.26, 0.5, 0, 1.9, 0)
+  lantern(g, -0.98, 1.94, 0.32)
+}
+
+/** 月洞门（后院粉墙上的圆洞意象） */
+function moonGate(parent: THREE.Object3D, x: number, y: number, z: number) {
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.56, 24), new THREE.MeshBasicMaterial({ color: 0x0a0f14 }))
+  hole.position.set(x, y, z + 0.005)
+  parent.add(hole)
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.055, 6, 28), std(0xa39b8b, { roughness: 0.85 }))
+  ring.position.set(x, y, z + 0.02)
+  parent.add(ring)
+}
+
+/** 粉墙：石墙裙 + 白粉墙 + 瓦顶压檐 */
+function wallRun(
+  parent: THREE.Object3D,
+  len: number,
+  x: number, z: number,
+  rotY = 0,
+  h = 1.85,
+) {
+  const g = new THREE.Group()
+  g.position.set(x, 0, z)
+  g.rotation.y = rotY
+  parent.add(g)
+  const dadoH = Math.min(0.42, h * 0.26)
+  box(g, len, dadoH, 0.28, WALL_DADO, 0, dadoH / 2, 0)
+  box(g, len, h - dadoH, 0.24, WALL, 0, dadoH + (h - dadoH) / 2, 0)
+  // 瓦顶压檐 + 脊
+  box(g, len + 0.14, 0.13, 0.52, ROOF, 0, h + 0.065, 0, { roughness: 0.82 })
+  box(g, len + 0.1, 0.07, 0.12, RIDGE, 0, h + 0.16, 0, { roughness: 0.7, metalness: 0.08 })
+  return g
+}
+
+/** 墙面漏窗（暗色格心，仅装饰） */
+function wallLattice(parent: THREE.Object3D, x: number, y: number, z: number, rotY: number) {
+  const g = new THREE.Group()
+  g.position.set(x, y, z)
+  g.rotation.y = rotY
+  parent.add(g)
+  latticePanel(g, 0, 0, 0.92, 0.56, 0, 3, 2, true)
+  box(g, 1.04, 0.06, 0.1, WOOD, 0, -0.33, 0.03)
 }
 
 function buildCourtyard() {
   const s = new THREE.Scene()
   s.background = null
 
-  // 灯光：暮色冷月主光 + 暖灯窗点光（无阴影，省 GPU）
-  s.add(new THREE.HemisphereLight(0xc4d0dc, 0x17130f, 0.95))
-  const moon = new THREE.DirectionalLight(0xd6e2f0, 1.45)
-  moon.position.set(-5, 7, 4)
+  // 暮色冷月主光 + 暖灯点光（无阴影，单帧成本低）
+  s.add(new THREE.HemisphereLight(0xdfe9f4, 0x2b2118, 1.22))
+  const moon = new THREE.DirectionalLight(0xe2ecf8, 1.35)
+  moon.position.set(-5.5, 7.5, 4.5)
   s.add(moon)
-  const hallGlow = new THREE.PointLight(0xffb066, 6.5, 9, 2)
-  hallGlow.position.set(0, 2.0, -1.4)
+  const hallGlow = new THREE.PointLight(0xffbe7c, 6.8, 8.5, 2)
+  hallGlow.position.set(0, 2.0, -1.35)
   s.add(hallGlow)
-  const courtGlow = new THREE.PointLight(0xffb066, 4.2, 6, 2)
-  courtGlow.position.set(2.9, 1.05, 1.9)
+  const courtGlow = new THREE.PointLight(0xffb570, 4.0, 5.5, 2)
+  courtGlow.position.set(1.25, 1.05, 1.85)
   s.add(courtGlow)
+  const gateGlow = new THREE.PointLight(0xffb570, 2.6, 4.5, 2)
+  gateGlow.position.set(4.35, 1.45, 4.1)
+  s.add(gateGlow)
 
-  // 大地台 + 院内地面
-  box(s, 13.6, 0.4, 12.2, 0x17140f, 0, -0.2, 0, { roughness: 1 })
-  box(s, 12.9, 0.04, 11.5, 0x322e27, 0, 0.0, 0, { roughness: 1 })
+  // 胡桃木托盘底座 + 铜线压边 + 院内地面
+  box(s, 14.0, 0.46, 12.6, 0x1e1813, 0, -0.23, 0, { roughness: 0.82 })
+  box(s, 13.56, 0.03, 0.07, 0x8a7051, 0, 0.005, 6.02, { metalness: 0.3, roughness: 0.55 })
+  box(s, 13.56, 0.03, 0.07, 0x8a7051, 0, 0.005, -6.02, { metalness: 0.3, roughness: 0.55 })
+  box(s, 0.07, 0.03, 12.0, 0x8a7051, 6.74, 0.005, 0, { metalness: 0.3, roughness: 0.55 })
+  box(s, 0.07, 0.03, 12.0, 0x8a7051, -6.74, 0.005, 0, { metalness: 0.3, roughness: 0.55 })
+  box(s, 13.2, 0.05, 11.9, 0x413b32, 0, -0.005, 0, { roughness: 1 })
+  // 墙根与庭角苔痕
+  box(s, 10.6, 0.025, 0.42, MOSS, -0.4, 0.026, -5.18)
+  box(s, 0.42, 0.025, 9.8, MOSS, -5.9, 0.026, 0)
+  box(s, 2.3, 0.025, 0.34, MOSS, 3.2, 0.026, -1.68)
 
-  // ---- 围墙：后墙 / 左墙 / 右墙（留角门）/ 前矮墙（剖切便于看清院内） ----
-  box(s, 12.4, 1.85, 0.26, WALL, 0, 0.925, -5.55)
-  box(s, 12.7, 0.13, 0.4, ROOF, 0, 1.9, -5.55)
-  box(s, 0.26, 1.55, 10.7, WALL, -6.2, 0.775, 0)
-  box(s, 0.4, 0.12, 10.9, ROOF, -6.2, 1.6, 0)
-  // 右墙：z ∈ [-5.6, 2.85] 与 [4.15, 5.6] 两段，中间留角门
-  box(s, 0.26, 1.55, 8.45, WALL, 6.2, 0.775, -1.375)
-  box(s, 0.4, 0.12, 8.6, ROOF, 6.2, 1.6, -1.375)
-  box(s, 0.26, 1.55, 1.45, WALL, 6.2, 0.775, 4.875)
-  box(s, 0.4, 0.12, 1.6, ROOF, 6.2, 1.6, 4.875)
-  // 前矮墙（剖切）：高 0.95，不挡院内视野
-  box(s, 12.7, 0.95, 0.26, WALL, 0, 0.475, 5.55)
-  box(s, 12.9, 0.12, 0.38, ROOF, 0, 1.0, 5.55)
+  // ---- 围墙（粉墙黛瓦）：后墙 / 左墙 / 右墙（留角门）/ 前矮墙剖切 ----
+  wallRun(s, 12.5, 0, -5.55, 0, 1.95)
+  wallRun(s, 10.9, -6.2, 0, Math.PI / 2, 1.72)
+  // 右墙两段，中间留角门 z∈[2.85,4.15]
+  wallRun(s, 8.45, 6.2, -1.375, Math.PI / 2, 1.72)
+  wallRun(s, 1.45, 6.2, 4.875, Math.PI / 2, 1.72)
+  // 前矮墙（剖切，不挡院内）
+  wallRun(s, 12.5, 0, 5.55, 0, 0.98)
+  // 左墙漏窗 + 后院月洞门
+  wallLattice(s, -6.05, 1.02, 3.75, Math.PI / 2)
+  moonGate(s, 4.15, 0.98, -5.4)
 
-  // ---- 建筑布局 ----
-  // 中轴正堂（面向庭院 +z）
-  house(s, 0, -3.55, 5.4, 2.35, 1.85, 1.05, 0)
-  // 西厢（左侧，面向院内 → local +z 转 +x，rotY=+90°）
-  house(s, -4.95, -0.3, 3.4, 1.8, 1.45, 0.72, Math.PI / 2)
-  // 东侧留白：不建东厢，避免右前景高屋顶挡住影壁/角门/后院，并让庭院更疏朗
+  // ---- 建筑：中轴正堂 / 西厢 ----
+  house(s, { x: 0, z: -3.55, w: 5.4, d: 2.35, bodyH: 1.9, roofH: 1.12, kind: 'main' })
+  house(s, { x: -4.95, z: -0.3, w: 3.4, d: 1.8, bodyH: 1.5, roofH: 0.78, rotY: Math.PI / 2, kind: 'wing' })
 
-  // ---- 前院：石板庭院 + 中轴甬道 + 砖缝 ----
-  box(s, 4.8, 0.03, 4.1, 0x5d5950, 0, 0.035, 1.0)
-  box(s, 1.05, 0.03, 4.4, 0x767064, 0, 0.045, 0.45)
-  // 砖缝：横向 4 条 / 纵向 3 条（细而克制）
+  // ---- 前院：方砖庭院 + 中轴石径 + 砖缝 ----
+  box(s, 5.1, 0.035, 4.15, 0x6d685f, 0, 0.04, 1.0)
+  box(s, 1.12, 0.03, 4.5, 0x8d8374, 0, 0.058, 0.42)
+  box(s, 0.07, 0.025, 4.5, 0x5c574e, -0.63, 0.064, 0.42)
+  box(s, 0.07, 0.025, 4.5, 0x5c574e, 0.63, 0.064, 0.42)
+  // 方砖缝：横向 5 条 / 纵向 4 条
   for (const gz of [-0.9, 0.1, 1.1, 2.1, 3.0]) {
-    box(s, 4.74, 0.012, 0.028, 0x46433d, 0, 0.052, gz)
+    box(s, 5.02, 0.012, 0.025, 0x4b4741, 0, 0.06, gz)
   }
-  for (const gx of [-1.6, -0.55, 0.55, 1.6]) {
-    box(s, 0.028, 0.012, 4.04, 0x46433d, gx, 0.052, 1.0)
+  for (const gx of [-1.85, -0.75, 0.75, 1.85]) {
+    box(s, 0.025, 0.012, 4.08, 0x4b4741, gx, 0.06, 1.0)
   }
 
-  // ---- 影壁（右前角门内，面迎角门） ----
-  box(s, 2.55, 0.22, 0.52, STONE, 3.2, 0.11, 4.15)
-  box(s, 2.1, 1.18, 0.22, WALL, 3.2, 0.8, 4.15)
-  box(s, 2.5, 0.12, 0.44, ROOF, 3.2, 1.45, 4.15)
-  box(s, 2.2, 0.09, 0.1, 0x8b7659, 3.2, 1.54, 4.15)
-  // 影壁中心木框装饰
-  box(s, 0.48, 0.2, 0.04, 0x3b2b20, 3.2, 0.84, 4.275)
-  box(s, 0.36, 0.1, 0.03, 0x9a7a54, 3.2, 0.84, 4.3)
+  // ---- 影壁（右前角门内，面对角门） ----
+  screenWall(s, 3.2, 4.15)
 
-  // ---- 角门（右侧围墙中部，屋顶小门楼 + 闭合木门） ----
-  const gate = new THREE.Group()
-  gate.position.set(6.2, 0, 3.5)
-  gate.rotation.y = Math.PI / 2
-  s.add(gate)
-  box(gate, 1.85, 0.2, 0.72, STONE, 0, 0.1, 0)
-  box(gate, 0.18, 1.75, 0.2, WOOD, -0.72, 0.95, 0)
-  box(gate, 0.18, 1.75, 0.2, WOOD, 0.72, 0.95, 0)
-  box(gate, 1.8, 0.18, 0.26, WOOD, 0, 1.78, 0)
-  // 两扇闭合木门 + 门钉
-  box(gate, 0.56, 1.45, 0.1, 0x5a3b29, -0.3, 0.8, 0)
-  box(gate, 0.56, 1.45, 0.1, 0x5a3b29, 0.3, 0.8, 0)
-  box(gate, 0.05, 0.05, 0.14, 0x9a7a54, -0.1, 0.92, 0)
-  box(gate, 0.05, 0.05, 0.14, 0x9a7a54, 0.1, 0.92, 0)
-  hipRoof(gate, 1.9, 1.25, 0.5, 0, 1.86, 0)
+  // ---- 角门（右侧围墙，小门楼） ----
+  cornerGate(s, 6.2, 3.5)
 
-  // ---- 庭院松树（左前，石砌树池 + 低多边形松冠） ----
-  cylinder(s, 0.62, 0.7, 0.26, 10, 0x55524b, -2.65, 0.13, 2.25)
-  cylinder(s, 0.1, 0.17, 1.4, 8, 0x4a3628, -2.65, 0.88, 2.25)
-  const branch = cylinder(s, 0.06, 0.09, 0.8, 6, 0x4a3628, -2.25, 1.35, 2.2)
-  branch.rotation.z = -0.55
-  const foliageMat = { roughness: 0.95, flatShading: true }
-  const canopy = (x: number, y: number, z: number, rx: number, ry: number, rz: number, color: number) => {
-    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), std(color, foliageMat))
-    m.position.set(x, y, z)
-    m.scale.set(rx, ry, rz)
-    s.add(m)
-  }
-  canopy(-2.65, 2.2, 2.25, 0.95, 0.55, 0.85, 0x3c5845)
-  canopy(-2.12, 1.78, 2.2, 0.62, 0.36, 0.58, 0x456650)
-  canopy(-3.18, 1.86, 2.15, 0.56, 0.34, 0.55, 0x36503f)
-  // 树下矮石与草
-  box(s, 0.48, 0.22, 0.36, 0x5a5750, -3.35, 0.11, 2.75)
-  box(s, 0.3, 0.15, 0.26, 0x67635b, -3.12, 0.075, 2.45)
+  // ---- 庭院松树（左前）+ 曲池（右中）+ 石灯 ----
+  pine(s, -2.65, 2.2)
+  stoneTable(s, -4.2, 3.35)
+  pond(s, 2.75, 0.5, 1.42, 0.98)
+  stoneLantern(s, 1.25, 1.85)
 
-  // ---- 石灯（右中庭院，暖光小点） ----
-  cylinder(s, 0.24, 0.3, 0.14, 6, STONE, 2.9, 0.07, 1.95)
-  cylinder(s, 0.09, 0.12, 0.55, 6, 0x67635b, 2.9, 0.4, 1.95)
-  box(s, 0.36, 0.34, 0.36, 0xffc27a, 2.9, 0.83, 1.95, { emissive: 0xffa24c, emissiveIntensity: 1.1, roughness: 0.6 })
-  box(s, 0.5, 0.08, 0.5, ROOF, 2.9, 1.04, 1.95)
-  box(s, 0.18, 0.12, 0.18, 0x8b7659, 2.9, 1.13, 1.95)
-
-  // 庭院水缸（右侧，陶色小景）
-  cylinder(s, 0.26, 0.3, 0.46, 10, 0x4f5d5a, 3.15, 0.25, 0.35, { roughness: 0.7 })
-  cylinder(s, 0.24, 0.24, 0.03, 10, 0x3b6a68, 3.15, 0.49, 0.35, { roughness: 0.25, metalness: 0.15 })
-  // 东侧矮花池（贴右侧围墙，低矮不遮视线）
-  box(s, 0.62, 0.28, 2.0, 0x55524b, 5.62, 0.14, 0.9)
-  box(s, 0.5, 0.06, 1.86, 0x35463a, 5.62, 0.3, 0.9)
-  canopy(5.62, 0.52, 0.35, 0.34, 0.24, 0.34, 0x42604a)
-  canopy(5.62, 0.46, 1.05, 0.28, 0.2, 0.28, 0x3a5643)
-  canopy(5.62, 0.5, 1.55, 0.3, 0.22, 0.3, 0x486b4e)
-
-  // ---- 后院（右后，竹丛 + 石水钵 + 苔地） ----
-  box(s, 2.55, 0.03, 2.7, 0x36483b, 4.15, 0.04, -3.55)
-  for (const [bx, bz, bh] of [[4.0, -4.1, 2.2], [4.3, -4.25, 2.5], [4.55, -4.05, 2.0], [4.75, -4.3, 2.35]] as const) {
-    cylinder(s, 0.035, 0.05, bh, 6, 0x5c7a5a, bx, bh / 2 + 0.05, bz)
-    canopy(bx, bh + 0.12, bz, 0.28, 0.2, 0.28, 0x486b4e)
-  }
-  cylinder(s, 0.42, 0.48, 0.38, 8, 0x5c5952, 4.55, 0.21, -2.75)
-  cylinder(s, 0.34, 0.34, 0.03, 8, 0x356463, 4.55, 0.41, -2.75, { roughness: 0.25, metalness: 0.15 })
-  box(s, 0.36, 0.18, 0.3, 0x5a5750, 3.4, 0.09, -3.1)
-  // 后院小径
-  box(s, 0.55, 0.025, 2.0, 0x6b665c, 3.15, 0.05, -2.2)
+  // ---- 后院：竹丛 + 石水钵 + 苔地 + 小径 ----
+  box(s, 2.55, 0.035, 2.7, 0x35493b, 4.15, 0.042, -3.55)
+  box(s, 1.5, 0.025, 2.2, 0x777065, 3.35, 0.048, -2.9)
+  bamboo(s, 3.95, -4.18, 2.35, -0.04)
+  bamboo(s, 4.22, -4.34, 2.6, 0.03)
+  bamboo(s, 4.48, -4.08, 2.15, 0.06)
+  bamboo(s, 4.72, -4.32, 2.45, -0.02)
+  bamboo(s, 4.06, -3.86, 1.85, 0.08)
+  // 石水钵
+  cylinder(s, 0.42, 0.48, 0.36, 9, STONE, 4.55, 0.2, -2.72)
+  cylinder(s, 0.35, 0.35, 0.03, 9, 0x2f5b5e, 4.55, 0.39, -2.72, { roughness: 0.18, metalness: 0.35 })
+  box(s, 0.55, 0.045, 0.055, WOOD_LIGHT, 4.55, 0.46, -2.72).rotation.z = 0.25
+  rock(s, 3.35, 0.14, -3.1, 0.26, 0.2, 0.22, 0x6f6a60, 0.8)
 
   return s
 }
-
 function addPickTargets(s: THREE.Scene) {
   // 透明命中盒：只给 Raycaster 用，不参与观感
   const pickMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
@@ -645,7 +1071,7 @@ onMounted(() => {
     renderer.setSize(w, h, false)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.08
+    renderer.toneMappingExposure = 1.12
 
     scene = buildCourtyard()
     addPickTargets(scene)
@@ -718,6 +1144,10 @@ function cleanup() {
   }
   MAT_CACHE.forEach(m => m.dispose())
   MAT_CACHE.clear()
+  roofMatShared?.dispose()
+  roofMatShared = null
+  roofTexShared?.dispose()
+  roofTexShared = null
   renderer?.dispose()
   renderer = null
   scene = null
@@ -740,7 +1170,8 @@ onUnmounted(cleanup)
   user-select: none;
   -webkit-user-select: none;
   background:
-    radial-gradient(120% 90% at 30% 8%, #20262d 0%, #12151a 52%, #07090c 100%);
+    radial-gradient(62% 46% at 70% 4%, rgba(170, 192, 214, 0.14), transparent 68%),
+    radial-gradient(120% 90% at 30% 8%, #28323d 0%, #141b23 52%, #070a0e 100%);
 }
 .hall-3d-canvas {
   position: fixed;
