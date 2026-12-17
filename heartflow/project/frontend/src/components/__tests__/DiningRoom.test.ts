@@ -132,7 +132,7 @@ describe('DiningRoom 餐厅组件', () => {
     expect(wrapper.emitted('navigate')![1]).toEqual(['living-room'])
 
     await navBtns[2].trigger('click')
-    expect(wrapper.emitted('navigate')![2]).toEqual(['yard'])
+    expect(wrapper.emitted('navigate')![2]).toEqual(['courtyard'])
   })
 
   it('去厨房看看按钮触发导航', async () => {

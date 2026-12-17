@@ -122,7 +122,7 @@
           <span class="nav-icon">🛋</span>
           <span class="nav-label">走向客厅</span>
         </button>
-        <button class="nav-btn" @click="navigateTo('yard')">
+        <button class="nav-btn" @click="navigateTo('courtyard')">
           <span class="nav-icon">🌿</span>
           <span class="nav-label">走向庭院</span>
         </button>
