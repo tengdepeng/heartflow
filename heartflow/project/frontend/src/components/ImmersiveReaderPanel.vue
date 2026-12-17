@@ -86,7 +86,7 @@
             <span class="ird-bm-label">{{ b.label }}</span>
             <span class="ird-bm-pos">第 {{ b.paragraphIndex + 1 }} 段</span>
           </button>
-          <button class="ird-bm-del" type="button" title="删除书签" :data-test="`bookmark-del-${b.paragraphIndex}`" @click="removeBookmarkById(b.id)">×</button>
+          <button class="ird-bm-del" type="button" title="删除书签" :data-test="`bookmark-del-${b.paragraphIndex}`" @click="removeBookmarkById(b.id)"><UiIcon name="close" /></button>
         </div>
       </div>
     </div>
@@ -442,6 +442,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, type CSSProperties } from 'vue'
 import {
   useImmersiveReader,

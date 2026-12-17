@@ -363,7 +363,7 @@
         v-if="searchQuery"
         class="kt-search-clear"
         @click="searchQuery = ''"
-      >✕</button>
+      ><UiIcon name="close" /></button>
     </div>
 
     <!-- 各展示模式（子组件自带回 data-enter / .kt-panel 根，按 mode 条件挂载） -->
@@ -429,6 +429,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 import '../components/knowledge-tower/knowledge-shared.css'
 import { provide, ref, computed, watch, defineAsyncComponent } from 'vue'
 import { useRouter, useRoute } from 'vue-router'

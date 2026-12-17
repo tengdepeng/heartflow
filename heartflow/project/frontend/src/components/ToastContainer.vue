@@ -11,7 +11,7 @@
         >
           <span class="toast-icon" aria-hidden="true">{{ iconMap[t.type] }}</span>
           <span class="toast-text">{{ t.text }}</span>
-          <button class="toast-close" aria-label="关闭提示" @click.stop="dismiss(t.id)">×</button>
+          <button class="toast-close" aria-label="关闭提示" @click.stop="dismiss(t.id)"><UiIcon name="close" /></button>
         </div>
       </TransitionGroup>
     </div>
@@ -19,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { useToast } from '../modules/toast'
 
 const { toasts, dismiss } = useToast()

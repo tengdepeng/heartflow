@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './UiIcon.vue'
 import { computed } from 'vue'
 
 const props = withDefaults(
@@ -66,7 +67,7 @@ function onClose() {
       class="hf-alert__close"
       aria-label="关闭"
       @click="onClose"
-    >×</button>
+    ><UiIcon name="close" /></button>
   </div>
 </template>
 

@@ -66,7 +66,7 @@
           data-test="vcp-wh-clear"
           title="注销 Windows Hello"
           @click="handleClearWebAuthn()"
-        >✕</button>
+        ><UiIcon name="close" /></button>
       </div>
       <p v-if="whMsg" class="vcp-wh-msg">{{ whMsg }}</p>
 
@@ -127,6 +127,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { storage } from '../engine/storage'
 import { createCredential, updateCredential, searchCredentials, credentialsByCategory, maskPassword, DEFAULT_VAULT_CATEGORIES } from '../modules/vault/vault-entries'

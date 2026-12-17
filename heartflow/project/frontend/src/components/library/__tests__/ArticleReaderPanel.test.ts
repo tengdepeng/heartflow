@@ -163,7 +163,7 @@ describe('阅读层 ArticleReaderPanel', () => {
     })
     apiMock.deleteAnnotation.mockResolvedValue({ success: true, data: undefined })
     const wrapper = await mountPanel()
-    const del = wrapper.findAll('button').find((b) => b.text() === '✕')
+    const del = wrapper.find('button.arp-anno-del')
     await del!.trigger('click')
     await flushPromises()
     expect(apiMock.deleteAnnotation).toHaveBeenCalledWith('anno_1')

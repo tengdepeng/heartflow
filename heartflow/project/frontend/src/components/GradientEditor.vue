@@ -45,7 +45,7 @@
           :title="modelValue.stops.length <= 2 ? '至少保留两个色标' : '移除该色标'"
           @click="removeStop(i)"
         >
-          ×
+          <UiIcon name="close" />
         </button>
       </div>
     </div>
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed } from 'vue'
 import type { GradientConfig } from '../types'
 

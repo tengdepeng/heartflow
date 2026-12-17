@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './UiIcon.vue'
 withDefaults(
   defineProps<{
     /** pill（胶囊）| square（方角）| dot（小圆点） */
@@ -59,7 +60,7 @@ function onClose(e: MouseEvent) {
       aria-label="关闭"
       @click="onClose"
     >
-      ×
+      <UiIcon name="close" />
     </button>
   </span>
 </template>

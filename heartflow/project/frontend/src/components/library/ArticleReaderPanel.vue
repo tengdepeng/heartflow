@@ -9,6 +9,7 @@
   直接喂 Markdown 会丢失图片与行内格式，故此处自建轻量阅读面。
 -->
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useArticleShelf } from '../../engine/library/useArticleShelf'
 import { useReadingTts } from '../../modules/reading/tts'
@@ -247,7 +248,7 @@ onBeforeUnmount(() => {
             @click="saveNote(a)"
           >存</button>
           <button class="arp-anno-del" type="button" title="删除划线" @click="removeHighlight(a.id)">
-            ✕
+            <UiIcon name="close" />
           </button>
         </div>
       </div>

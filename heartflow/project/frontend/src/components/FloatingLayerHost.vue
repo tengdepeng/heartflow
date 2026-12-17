@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 三层空间 · 上层浮层宿主（从物件激活、可关闭）
 // 重建件：原文件被循环删除进程清除且从未进 git，按 App.vue 接口契约
@@ -38,7 +39,7 @@ function onRemove(layer: FloatingLayerState) {
         <span class="hf-panel-title fl-title">{{ layer.title || '浮层' }}</span>
         <div class="fl-actions">
           <button class="hf-btn" type="button" title="关闭" aria-label="关闭浮层" @click="onClose(layer)">
-            ✕
+            <UiIcon name="close" />
           </button>
           <button
             class="hf-btn fl-remove"

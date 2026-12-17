@@ -30,7 +30,7 @@
         @input="onSearchInput"
       />
       <button aria-label="清空搜索" v-if="searchQuery" class="rm-search-clear" @click="searchQuery = ''" type="button">
-        ✕
+        <UiIcon name="close" />
       </button>
     </div>
 
@@ -285,6 +285,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useRoomManager } from '../modules/room-manager'
 import type { RoomNode, RoomConfig } from '../modules/room-manager'

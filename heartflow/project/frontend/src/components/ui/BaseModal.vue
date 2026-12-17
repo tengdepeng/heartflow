@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './UiIcon.vue'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 import { useBodyScrollLock } from '../../composables/useBodyScrollLock'
 
@@ -34,7 +35,7 @@ useBodyScrollLock(() => props.modelValue)
               <h3 class="hf-modal__title">{{ title }}</h3>
             </slot>
             <button class="hf-modal__close" aria-label="关闭" type="button" @click="close">
-              ×
+              <UiIcon name="close" />
             </button>
           </header>
           <div class="hf-modal__body">
