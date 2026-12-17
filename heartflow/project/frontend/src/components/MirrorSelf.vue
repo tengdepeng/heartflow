@@ -35,15 +35,21 @@
         <!-- 默认载体改为林晓满小人立绘（复刻桌面独立窗形象），不再是玻璃球；
              拖拽/点击/流星/气泡全在外层 button，立绘只作视觉，pointer-events:none 让手势穿透。
              用户在幕僚设置导入了自定义载体图，或显式选了几何形态时，仍回落到 OrbShell 尊重自定义。 -->
-        <img
+        <span
           v-if="personaMode"
           class="ms-persona"
           :class="tapReaction"
-          :src="PERSONA_IMAGE"
-          alt="幕僚"
-          draggable="false"
           aria-hidden="true"
-        />
+        >
+          <img
+            class="ms-persona-frame"
+            :class="personaPoseClass"
+            :src="personaFrameSrc"
+            alt=""
+            draggable="false"
+            aria-hidden="true"
+          />
+        </span>
         <OrbShell
           v-else
           :form="form"
@@ -184,6 +190,7 @@ import {
   TAP_FEEDBACK_HINT,
 } from '../modules/companion/tap-feedback'
 import { useCompanionInteraction } from '../modules/companion/use-companion-interaction'
+import { useCompanionFigure } from './companion/useCompanionFigure'
 import { listenCompanionCommand, type CompanionCommandKey } from '../modules/companion/cross-window'
 
 const router = useRouter()
@@ -295,15 +302,28 @@ const {
    轻点 → 气质台词气泡（2.6s 淡出）+ 460ms 一次性动作，再展开流星作为「更多功能」；
    连点按会话内序号轮换台词，不写 KV；prefers-reduced-motion 下只留气泡不抖动。 */
 const {
-  tapLine, tapLineShow, tapReaction, triggerTap,
+  tapLine, tapLineShow, tapReaction, tapMood, triggerTap,
 } = useCompanionInteraction({
   preferredMood: () => carrier.companion.value?.care?.temperament,
   orbState,
 })
 
+/* 幕僚小人动作状态机：待机眨眼/招手/伸懒腰/踱步/按气质定格，低频 setTimeout 调度；
+   自定义载体图或几何形态时 personaMode=false，自动回落到原样（零影响）。 */
+const {
+  frameSrc: personaFrameSrc,
+  poseClass: personaPoseClass,
+  react: reactPersona,
+} = useCompanionFigure({
+  mood: tapMood,
+  enabled: personaMode,
+  baseImage: PERSONA_IMAGE,
+})
+
 function onBeadClick() {
   if (widget.onBeadClick()) {
     triggerTap()
+    reactPersona()
     toggleMeteors()
   }
 }
@@ -386,14 +406,23 @@ function onBeadClick() {
   display: block;
   width: 54px;
   height: 81px;
-  object-fit: contain;
-  object-position: bottom center;
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32));
   animation: ms-persona-breathe 4.8s var(--hf-ease-in-out) infinite;
   will-change: transform;
+}
+.ms-persona-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: 50% 100%;
 }
 .mirror-self:hover .ms-persona { transform: scale(1.06); }
 .mirror-self:active .ms-persona { transform: scale(0.96); }

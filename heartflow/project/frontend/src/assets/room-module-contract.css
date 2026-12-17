@@ -1,0 +1,62 @@
+/* ============================================================
+   房间模块尺寸统一契约（2026-12-18）
+   ------------------------------------------------------------
+   用户诉求：「每个房间的模块要统一大小」。
+
+   现状根因（浏览器实测）：
+   1) 各视图根 .view-entrance 各自设 max-width / 左右 margin / padding
+      （bookmarks 720+20、advisors 600+20、goals 560+20、reading 600、
+      rest 860、world-life 860…），同一窗口下 RoomLayout 宽度从 510 到 778
+      不等，同一种模块在不同房间大小漂移。
+   2) 房间内部直接子模块残留 max-width（.wa-panel 520、.rrp-panel 640、
+      .swp-archive 640、.rhp-panel 720）或 margin-inline:auto / 32px
+      （.bm-archive、.tag-cloud-section、.mindmap-mount、.sub-view-container），
+      外加花园 :deep(.room-layout__body) align-items:center 把面板压成内容宽，
+      导致主模块宽度参差。
+
+   统一原则：
+   - 外层交给 RoomLayout：视图根不再抢宽、不再叠第二层左右 padding；
+     RoomLayout body 的 --room-content-pad（默认 24px / 手机 16px）是唯一
+     水平内边距真源，header 复用同一刻度对齐。
+   - 模块铺满内容列：房间正文里的模块（section/article/面板/卡片/容器）
+     统一 width:100% + max-width:100% + margin-inline:0；只剔除浮动按钮、
+     行内小徽章与右对齐操作行等非模块控件。
+   - 保留各房间内部视觉（配色/圆角/内边距/栅格），不碰自定义主题；
+     特例房间若把 padding 写在视图根（body padding:0），由各自 scoped
+     规则把 padding 移回 body，优先级高于本文件。
+   ============================================================ */
+
+/* 1) 视图根：只做全宽容器，不再二次限宽/二次留白（保留 bottom padding 以维持滚动留白） */
+.main-content .view-entrance:has(> .room-layout) {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-top: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+}
+
+/* 2) 房间头与正文共用同一内容刻度，左右边缘严格对齐 */
+.room-layout > .room-header {
+  box-sizing: border-box;
+  padding: var(--room-content-pad, 24px) var(--room-content-pad, 24px) 0;
+}
+
+/* 3) 正文模块统一铺满内容列（只剔除浮动按钮、行内徽章、右对齐操作行与浮层） */
+.room-layout__body > :not(.focus-exit-fab):not([class*='fab']):not(button):not(.garden-summary):not(.lod-indicator):not(.env-status):not(.rh-actions):not([class*='toast']):not([class*='modal']):not([class*='popover']):not([class*='drawer']):not([class*='overlay']) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+}
+
+/* 4) 手机端与 RoomLayout body 同刻度（16px） */
+@media (max-width: 639px) {
+  .room-layout > .room-header {
+    padding: var(--hf-s-lg, 16px) var(--hf-s-lg, 16px) 0;
+  }
+}

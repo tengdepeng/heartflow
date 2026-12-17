@@ -1,0 +1,104 @@
+/* ============================================================
+   幕僚小人姿态动画（useCompanionFigure.ts 配套）
+   ------------------------------------------------------------
+   仅驱动 transform / opacity，交由合成层执行；动作结束即移除 class，
+   无常驻多实例 rAF，CPU 占用与 CSS 静态悬停动画同一量级。
+   外层现有呼吸（ms-persona-breathe）与轻点反馈（ms-tap-*）保持不变，
+   本层叠加在立绘/姿态帧内层（.ms-persona-frame / .cs-pose）上。
+   ============================================================ */
+
+.cf-pose--blink {
+  animation: cf-figure-blink 0.17s ease-out both;
+}
+
+.cf-pose--wave {
+  animation: cf-figure-wave 1.25s ease-in-out both;
+}
+
+.cf-pose--hop {
+  animation: cf-figure-hop 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cf-pose--stretch-mid {
+  animation: cf-figure-stretch-mid 0.42s ease-out both;
+}
+
+.cf-pose--stretch-high {
+  animation: cf-figure-stretch-high 0.9s ease-in-out both;
+}
+
+.cf-pose--walk-left {
+  animation: cf-figure-walk-left 0.28s ease-in-out infinite;
+}
+
+.cf-pose--walk-right {
+  animation: cf-figure-walk-right 0.28s ease-in-out infinite;
+}
+
+.cf-pose--hold {
+  animation: cf-figure-hold 1.35s ease-in-out both;
+}
+
+@keyframes cf-figure-blink {
+  0% { transform: scaleY(1) translateY(0); }
+  45% { transform: scaleY(0.94) translateY(1px); }
+  100% { transform: scaleY(1) translateY(0); }
+}
+
+@keyframes cf-figure-wave {
+  0% { transform: rotate(0deg) translateY(0) scale(1); }
+  18% { transform: rotate(-3.5deg) translateY(-2px) scale(1.02); }
+  38% { transform: rotate(3deg) translateY(0) scale(1.01); }
+  58% { transform: rotate(-2.5deg) translateY(-2px) scale(1.02); }
+  78% { transform: rotate(1.5deg) translateY(0) scale(1); }
+  100% { transform: rotate(0deg) translateY(0) scale(1); }
+}
+
+@keyframes cf-figure-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  22% { transform: translateY(2px) scale(1.04, 0.95); }
+  52% { transform: translateY(-9px) scale(0.97, 1.04); }
+  78% { transform: translateY(1px) scale(1.02, 0.98); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes cf-figure-stretch-mid {
+  0% { transform: scale(1, 1) translateY(0); }
+  100% { transform: scale(1.03, 0.97) translateY(1px); }
+}
+
+@keyframes cf-figure-stretch-high {
+  0% { transform: scale(1.03, 0.97) translateY(1px); }
+  35% { transform: scale(0.96, 1.07) translateY(-4px); }
+  62% { transform: scale(0.98, 1.04) translateY(-2px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+
+@keyframes cf-figure-walk-left {
+  0%, 100% { transform: translateX(2px) translateY(0) rotate(-1.2deg); }
+  50% { transform: translateX(-4px) translateY(-2px) rotate(1.4deg); }
+}
+
+@keyframes cf-figure-walk-right {
+  0%, 100% { transform: translateX(-2px) translateY(0) rotate(1.2deg); }
+  50% { transform: translateX(4px) translateY(-2px) rotate(-1.4deg); }
+}
+
+@keyframes cf-figure-hold {
+  0% { transform: rotate(0deg) scale(1); }
+  40% { transform: rotate(-1.2deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-pose--blink,
+  .cf-pose--wave,
+  .cf-pose--hop,
+  .cf-pose--stretch-mid,
+  .cf-pose--stretch-high,
+  .cf-pose--walk-left,
+  .cf-pose--walk-right,
+  .cf-pose--hold {
+    animation: none !important;
+  }
+}

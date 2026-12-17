@@ -600,7 +600,8 @@ function onToggleSpaceCustomizerNav(): void {
 .orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
 /* 统一壳层接入（RoomLayout）：头部居中堆叠，间距由元素自身 margin 驱动以守恒旧布局 */
 .sc :deep(.room-layout__body) {
-  padding: 0;
+  /* 房间模块尺寸统一契约：水平/顶部 padding 从视图根移交 body */
+  padding: var(--hf-s-4xl) var(--hf-s-3xl) 0;
   gap: 0;
   margin-top: var(--hf-s-xl);
 }

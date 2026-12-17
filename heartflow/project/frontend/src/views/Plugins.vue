@@ -282,7 +282,8 @@ async function uninstall(id: string) {
 }
 
 .pl :deep(.room-layout__body) {
-  padding: 0;
+  /* 房间模块尺寸统一契约：水平/顶部 padding 从视图根移交 body（外层不再二次限宽/留白） */
+  padding: var(--hf-s-5xl) var(--hf-s-2xl) 0;
   gap: 0;
 }
 

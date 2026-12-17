@@ -117,7 +117,8 @@ onMounted(() => {
   z-index: var(--hf-z-raised);
 }
 .data-outflow-room :deep(.room-layout__body) {
-  padding: 0;
+  /* 房间模块尺寸统一契约：水平/顶部 padding 从视图根移交 body（根只留底部留白） */
+  padding: var(--hf-s-5xl) var(--hf-s-xl) 0;
   gap: var(--hf-s-2xl);
   align-items: center;
 }

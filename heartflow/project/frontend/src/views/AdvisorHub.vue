@@ -524,6 +524,8 @@ onMounted(() => crud.migrateLegacyAdvisors())
 .ah-advisor-card:hover {
   background: rgba(var(--accent-rgb), 0.06);
   border-color: rgba(var(--accent-rgb), 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
 }
 .ah-advisor-card:focus-visible {
   outline: 2px solid var(--accent);
@@ -544,15 +546,45 @@ onMounted(() => crud.migrateLegacyAdvisors())
   align-items: center;
   justify-content: center;
   position: relative;
+  transition: transform var(--hf-motion-md, .28s) var(--hf-ease-base, ease),
+    box-shadow var(--hf-motion-md, .28s) var(--hf-ease-base, ease);
 }
+/* 幕僚小人活灵活现：头像轻微呼吸晃动（不同卡片错相，避免六人整齐划一），
+   悬停时头像放大偏头 + 图标轻跳；自定义载体图与预设 glyph 同样生效，不改素材。 */
 .a-icon {
   font-size: var(--hf-icon-lg);
+  display: inline-block;
+  transform-origin: 50% 85%;
+  animation: ah-avatar-idle 4.8s ease-in-out infinite;
 }
 .a-avatar-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  transform-origin: 50% 85%;
+  animation: ah-avatar-idle 4.8s ease-in-out infinite;
+}
+.ah-advisor-card:nth-child(3n+2) .a-icon,
+.ah-advisor-card:nth-child(3n+2) .a-avatar-img {
+  animation-delay: -1.6s;
+}
+.ah-advisor-card:nth-child(3n) .a-icon,
+.ah-advisor-card:nth-child(3n) .a-avatar-img {
+  animation-delay: -3.1s;
+}
+.ah-advisor-card:hover .a-avatar {
+  transform: scale(1.06) rotate(-2deg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+.ah-advisor-card:hover .a-icon,
+.ah-advisor-card:hover .a-avatar-img {
+  animation: ah-avatar-hop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ah-advisor-card.dormant .a-icon,
+.ah-advisor-card.dormant .a-avatar-img {
+  animation-duration: 8.5s;
+  filter: saturate(0.6);
 }
 .a-status {
   position: absolute;
@@ -566,8 +598,41 @@ onMounted(() => crud.migrateLegacyAdvisors())
 .a-status.active {
   background: var(--success);
 }
+.a-status.active::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--success);
+  opacity: 0.55;
+  animation: ah-status-pulse 2.8s ease-out infinite;
+}
 .a-status.dormant {
   background: #555;
+}
+@keyframes ah-avatar-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-1.5px) rotate(-1.4deg) scale(1.02); }
+}
+@keyframes ah-avatar-hop {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  30% { transform: translateY(-4px) scale(1.06, 0.96) rotate(4deg); }
+  58% { transform: translateY(1px) scale(0.97, 1.04) rotate(-2deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes ah-status-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a-icon,
+  .a-avatar-img,
+  .a-status.active::after {
+    animation: none !important;
+  }
+  .ah-advisor-card:hover {
+    transform: none;
+  }
 }
 
 /* ---- Info lines ---- */

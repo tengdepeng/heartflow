@@ -6,6 +6,8 @@ import router from './router'
 // 先于 design-tokens 加载：默认字族栈里的 'Noto Serif SC'/'Noto Sans SC' 立即命中。
 import './assets/fonts-local.css'
 import './assets/design-tokens.css'
+// 幕僚小人姿态动画层（useCompanionFigure 配套：眨眼/招手/伸懒腰/踱步）
+import './assets/companion-figure.css'
 // 岁时阁房间级强调色轴（--sr-* 族）。作用域限定在 .room-seasonal 子树，
 // 该 class 目前尚未挂载到任何视图 ⇒ 本导入零影响；Step 2 挂类后仅在岁时阁生效，
 // 全局 --accent（紫）与其它房间不受影响。
@@ -17,6 +19,8 @@ import './assets/animations.css'
 import './assets/popover-unify.css'
 import './assets/layout-contract.css'
 import './assets/room-adaptive.css'
+// 房间模块尺寸统一契约：外层全宽、header/body 同刻度、正文模块铺满内容列
+import './assets/room-module-contract.css'
 import './assets/glass-fallback.css'
 // 深底硬编码面板去黑补丁：仅 html:not([data-bg="light"]) 生效，浅底零变化
 import './assets/panel-scrim-unify.css'

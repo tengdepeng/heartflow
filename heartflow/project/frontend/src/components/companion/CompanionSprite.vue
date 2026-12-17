@@ -32,7 +32,9 @@
       <!-- cs-react 独立层挂一次性点击动作：cs-img 的 transform 由 rAF 每帧写 inline，
            CSS animation 加同层会被 inline 覆盖；此层无 inline transform，动画叠加在呼吸之上。 -->
       <div class="cs-react" :class="tapReaction">
-        <img ref="imgEl" class="cs-img" :src="src" :alt="alt" draggable="false" />
+        <div class="cs-pose" :class="figurePoseClass">
+          <img ref="imgEl" class="cs-img" :src="figureFrameSrc" :alt="alt" draggable="false" />
+        </div>
       </div>
     </div>
     <div
@@ -52,6 +54,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { COMPANION_MOODS, type CompanionMood } from './companion-moods'
 import CompanionFace from './CompanionFace.vue'
 import { useCompanionInteraction } from '../../modules/companion/use-companion-interaction'
+import { useCompanionFigure, DEFAULT_FIGURE_SKIN } from './useCompanionFigure'
 
 const props = withDefaults(
   defineProps<{
@@ -109,9 +112,23 @@ const {
   orbState: () => '',
 })
 
+/* 默认林晓满皮肤启用姿态帧状态机（眨眼/招手/伸懒腰/踱步/按气质定格）；
+   自定义皮肤 src 或非默认资源时 enabled=false，原样显示自定义立绘，零影响。 */
+const {
+  frameSrc: figureFrameSrc,
+  poseClass: figurePoseClass,
+  react: reactFigure,
+} = useCompanionFigure({
+  mood: () => props.mood,
+  enabled: () => props.src === DEFAULT_FIGURE_SKIN,
+  baseImage: () => props.src,
+  settleDelay: 260,
+})
+
 function showBubble(text: string): void {
   // props.line 是宿主定制 ⇒ 保留原传值优先；否则共享层已按 mood 填好台词，直接用。
   triggerTap(text || undefined)
+  reactFigure()
 }
 
 let rafId = 0
@@ -312,6 +329,12 @@ onBeforeUnmount(() => {
 /* 一次性点击动作层：无 inline transform（rAF 只写 .cs-wrap/.cs-img），故全局
    .ms-tap-react--<mood> 动画生效，叠加在呼吸/悬浮之上；460ms 后 class 移除。 */
 .cs-react {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+/* 姿态帧内层：无 inline transform，cf-pose--* 动画叠在 rAF 呼吸/悬浮之上 */
+.cs-pose {
   position: absolute;
   inset: 0;
   transform-origin: 50% 100%;
