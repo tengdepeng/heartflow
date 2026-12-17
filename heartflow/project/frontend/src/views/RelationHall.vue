@@ -126,8 +126,8 @@
     <!-- 搜索与筛选 -->
     <div class="rh-controls" v-if="rel.persons.value.length > 0">
       <div class="rh-control-row">
-        <input v-model="searchQuery" class="rh-search-input" placeholder="搜索姓名、备注、标签..." />
-        <select v-model="sortOrder" class="rh-sort-select">
+        <input v-model="searchQuery" class="rh-search-input" aria-label="搜索联系人" placeholder="搜索姓名、备注、标签..." />
+        <select v-model="sortOrder" class="rh-sort-select" aria-label="联系人排序方式">
           <option value="closeness-desc">亲密度降序</option>
           <option value="closeness-asc">亲密度升序</option>
         </select>
@@ -232,7 +232,7 @@
         <circle cx="200" cy="200" :r="networkLayout.length > 0 ? 140 : 0" fill="none" stroke="rgba(var(--accent-rgb), 0.05)" stroke-width="0.5" stroke-dasharray="2,6" />
 
         <!-- 人物节点 -->
-        <g v-for="p in networkLayout" :key="p.id" class="net-node-group" @click="editPerson(p.person)" @mouseenter="hoveredPerson = p" @mouseleave="hoveredPerson = null">
+        <g v-for="p in networkLayout" :key="p.id" class="net-node-group" role="button" tabindex="0" :aria-label="`编辑联系人 ${p.person.name}`" @click="editPerson(p.person)" @keydown.enter.prevent="editPerson(p.person)" @keydown.space.prevent="editPerson(p.person)" @mouseenter="hoveredPerson = p" @mouseleave="hoveredPerson = null">
           <!-- 节点光晕 -->
           <circle :cx="p.x" :cy="p.y" r="16" :fill="p.color" opacity="0.08" filter="url(#net-glow-filter)">
             <animate attributeName="r" values="14;18;14" dur="3s" repeatCount="indefinite" />
@@ -428,8 +428,8 @@
         <!-- 添加留座 -->
         <div class="ms-form">
           <h3 class="ms-form-title">添加留座</h3>
-          <input v-model="newMemorial.name" class="ms-input" placeholder="姓名" />
-          <input v-model="newMemorial.relation" class="ms-input" placeholder="关系（如：好友、导师）" />
+          <input v-model="newMemorial.name" class="ms-input" placeholder="姓名" aria-label="留座联系人姓名" />
+          <input v-model="newMemorial.relation" class="ms-input" placeholder="关系（如：好友、导师）" aria-label="留座联系人与你的关系" />
           <div class="ms-reason-pick">
             <button
               v-for="opt in MEMORIAL_REASONS"
@@ -439,7 +439,7 @@
               @click="newMemorial.reason = opt.value"
             >{{ opt.label }}</button>
           </div>
-          <textarea v-model="newMemorial.message" class="ms-textarea" placeholder="想对ta说的话…" rows="3" />
+          <textarea v-model="newMemorial.message" class="ms-textarea" aria-label="想对 ta 说的话" placeholder="想对ta说的话…" rows="3" />
           <button class="ms-submit" @click="addMemorial" :disabled="!newMemorial.name.trim()">留下座位</button>
         </div>
       </div>
@@ -450,16 +450,16 @@
       <div v-if="showModal" class="modal-overlay" @click.self="showModal=false">
         <div class="modal-card" role="dialog" aria-modal="true" :aria-label="editing ? '编辑联系人' : '添加联系人'">
           <h3>{{ editing ? '编辑' : '添加' }}</h3>
-          <input v-model="form.name" class="form-input" placeholder="姓名" />
+          <input v-model="form.name" class="form-input" placeholder="姓名" aria-label="联系人姓名" />
           <div class="rel-pick">
             <button v-for="(label, key) in RELATION_LABELS" :key="key"
               :class="['rel-btn', { active: form.relation === key }]"
               @click="form.relation = key as Person['relation']">{{ label }}</button>
           </div>
-          <textarea v-model="form.notes" class="form-textarea" placeholder="关于ta…" rows="3" />
+          <textarea v-model="form.notes" class="form-textarea" placeholder="关于ta…" aria-label="关于 ta 的备注" rows="3" />
           <div class="form-row">
             <label>亲密度</label>
-            <input v-model.number="form.closeness" type="range" min="0" max="1" step="0.1" />
+            <input v-model.number="form.closeness" type="range" min="0" max="1" step="0.1" aria-label="亲密度" />
             <span>{{ Math.round(form.closeness * 100) }}%</span>
           </div>
           <div class="form-block">
@@ -513,6 +513,7 @@
                 v-model="newCircle"
                 class="form-input circle-input"
                 placeholder="自定义圈子，回车添加"
+                aria-label="自定义圈子，回车添加"
                 data-test="circle-input"
                 @keydown.enter.prevent="addCircle"
               />
@@ -598,6 +599,7 @@
               class="ql-summary"
               data-test="quicklog-summary"
               rows="2"
+              aria-label="一句话记录本次互动"
               placeholder="聊了些什么？（例如：聊到最近换了工作）"
               @input="quickSaved = false"
             />

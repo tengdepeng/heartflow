@@ -1800,3 +1800,9 @@
 .rh-subroom-arrow {
   opacity: 0.7;
 }
+.net-node-group { cursor: pointer; }
+.net-node-group:focus-visible { outline: none; }
+.net-node-group:focus-visible circle:nth-of-type(2) {
+  stroke: var(--accent, #d4a15a);
+  stroke-width: 1.6;
+}
