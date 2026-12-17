@@ -2,9 +2,10 @@
   <!-- 中层交互面：仅在非「屏风功能面」态整屏接管屏幕；屏风态交由路由 Home（底层氛围壳透出） -->
   <transition name="surface-fade" mode="out-in">
     <div v-if="normalizedSurface !== 'screen'" class="surface-stage" :class="`state-${normalizedSurface}`">
-      <!-- 共享空间递进命中层：2D 宅院俯瞰点触进房间 -->
+      <!-- 共享空间命中层：3D 拖拽环视 / 2D 点触（z 在表面组件之下、交互内容之上） -->
       <div class="shell-hit-layer"></div>
       <Map2DSurface v-if="normalizedSurface === 'map-2d'" />
+      <Hall3DSurface v-else-if="normalizedSurface === 'hall-3d'" />
     </div>
   </transition>
 </template>
@@ -12,23 +13,23 @@
 <script setup lang="ts">
 // ============================================================
 // 中层交互面容器（三层架构之中层）
-// 两态整屏互斥：屏风功能面(screen) / 2D 宅院俯瞰(map-2d)。
-// 3D 正厅（hall-3d）已下线：存量配置若仍为 hall-3d，统一回落为 map-2d（不丢用户的「展开世界」意图）。
+// 三态整屏互斥：屏风功能面(screen) / 3D 正厅(hall-3d) / 2D 宅院俯瞰(map-2d)。
 // screen 态不渲染此处（交给路由 Home，底层氛围壳透出）；其余态整屏覆盖、互不干扰。
-// 自供 .shell-hit-layer 作为 2D 表面的统一交互面（底层已按 screen 态隐藏其命中层）。
+// 自供 .shell-hit-layer 作为统一交互面（底层已按 screen 态隐藏其命中层）。
+// 2D/3D 表面组件均异步加载：默认态 screen 不渲染 ⇒ 首屏不携带 three.js 与地图壳代码。
 // ============================================================
 
 import { computed, defineAsyncComponent } from 'vue'
 import { useConfigStore } from '../../stores/config'
 
-// ★ 2D 交互面改为异步组件：默认态 surfaceState='screen' 不渲染 ⇒ 首屏不携带其代码。
 const Map2DSurface = defineAsyncComponent(() => import('./Map2DSurface.vue'))
+const Hall3DSurface = defineAsyncComponent(() => import('./Hall3DSurface.vue'))
 
 const configStore = useConfigStore()
-/** 归一化表面态：hall-3d 已下线（用户不满意其整屏俯瞰 3D 模型），回落 2D 宅院俯瞰 */
-const normalizedSurface = computed<'screen' | 'map-2d'>(() => {
+/** 当前中层交互面（单一真源 worldShell.surfaceState；非法值回落 screen） */
+const normalizedSurface = computed<'screen' | 'hall-3d' | 'map-2d'>(() => {
   const raw = configStore.config.worldShell.surfaceState
-  return raw === 'map-2d' || raw === 'hall-3d' ? 'map-2d' : 'screen'
+  return raw === 'map-2d' || raw === 'hall-3d' ? raw : 'screen'
 })
 </script>
 
@@ -41,7 +42,7 @@ const normalizedSurface = computed<'screen' | 'map-2d'>(() => {
      （CSS over-constrained），而 100vh 在移动端 > 100dvh（含可折叠地址栏/工具栏）
      → 底部实裁一段且无法滚动。删掉 vw/vh 即恢复整屏自适应。 */
 }
-/* 共享命中层：透明、全屏、可接收指针（3D 拖拽/滚轮 + 2D 点触均经此） */
+/* 共享命中层：透明、全屏、可接收指针（3D 拖拽 + 2D 点触均经此） */
 .shell-hit-layer {
   position: fixed;
   inset: 0;

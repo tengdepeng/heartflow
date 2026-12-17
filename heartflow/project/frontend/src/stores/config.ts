@@ -188,8 +188,7 @@ export const useConfigStore = defineStore('config', () => {
   }
 
   function setSurfaceState(value: SurfaceState) {
-    // 3D 正厅已下线：写入 hall-3d 时自动归一化为 2D 宅院俯瞰
-    config.value.worldShell.surfaceState = value === 'hall-3d' ? 'map-2d' : value
+    config.value.worldShell.surfaceState = value
   }
 
   function setActiveShell(value: WorldShellType) {

@@ -10,7 +10,7 @@
         'rail-expand': sidebarCollapseMode === 'rail-expand',
         'rail-text': sidebarCollapseMode === 'rail-text',
         'rail-three': sidebarCollapseMode === 'three-state',
-        'chrome-hidden': chromeHidden, 'immersive-timer': immersiveTimer, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'sidebar-glass': sidebarBgMode === 'glass',
+        'chrome-hidden': chromeHidden, 'immersive-timer': immersiveTimer, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass',
         'tile-lite': tileLiteMode !== 'off', 'tile-lite-deep': tileLiteMode === 'performance', 'route-home': currentRoomId === 'home'
       }" :style="shellStyle">
     <!-- 全局自定义背景层：垫在画布之下，跨路由持久化 -->
@@ -41,7 +41,7 @@
          是「点侧栏卡」的根因（瓦片减负开时不卡正因它隐藏了本层）。设置可开回。 -->
     <CanvasRoom v-if="mountAmbientCanvas" :intensity="canvasIntensity" render-mode="ambient" />
 
-    <!-- 中层交互面容器：整屏两态（屏风/2D宅院俯瞰），非屏风态整屏接管屏幕 -->
+    <!-- 中层交互面容器：整屏三态（屏风/3D正厅/2D宅院俯瞰），非屏风态整屏接管屏幕 -->
     <SurfaceStage />
 
     <!-- 画布轻量笔记层：编辑器 / 笔记板 / 新建入口（浮动便签本身由 CanvasRoom 内的 CanvasNotes 渲染） -->
@@ -205,7 +205,7 @@
         <div class="nav-footer-light"></div>
       </div>
 
-      <!-- 2D 宅院地图切换：floating 模式有 FloatingNavBar 常驻两态循环键(bar-mode)；
+      <!-- 2D/3D 切换：floating 模式有 FloatingNavBar 常驻三态循环键(bar-mode)；
            另 SwitchPanel(空间切换面板) + 命令面板动作 + 反引号/长按空白手势。 -->
       <!-- 快捷键提示（命令面板提示可直接点击打开，鼠标/触屏用户无需记快捷键） -->
       <button type="button" class="nav-shortcut-hint nav-shortcut-hint--btn" aria-label="打开命令面板" title="打开命令面板" @click="cmdOpen = true">
@@ -214,7 +214,7 @@
       </button>
       <div v-if="switchTriggerKeyLabel" class="nav-shortcut-hint">
         <span class="hint-key">{{ switchTriggerKeyLabel }}</span>
-        <span class="hint-label">空间切换面板（2D 地图 / 屏风 / 氛围壳）</span>
+        <span class="hint-label">切换 2D / 3D 视图与氛围壳</span>
       </div>
     </nav>
 
@@ -555,7 +555,7 @@ const commandItems = computed<CommandItem[]>(() => {
     })
   const actions: CommandItem[] = [
     { id: 'act:astrolabe', kind: 'action', label: '星盘导航', keywords: 'astrolabe star map 星盘 导航', run: () => astrolabe.open('keyboard') },
-    { id: 'act:switch-view', kind: 'action', label: '打开空间切换面板', keywords: 'switch 2d 3d view 视图 三维 二维 切换 屏风 地图 氛围壳', run: () => openLayerSwitch() },
+    { id: 'act:switch-view', kind: 'action', label: '切换 2D/3D 视图', keywords: 'switch 2d 3d view 视图 三维 二维 正厅 房间 切换 屏风 地图 氛围壳', run: () => openLayerSwitch() },
     { id: 'act:settings', kind: 'action', label: '打开设置', keywords: 'settings 设置 偏好 配置', hint: '/settings', run: () => safePush(router, '/settings') },
     { id: 'act:room-shell', kind: 'action', label: '房间外观设置', keywords: 'room shell appearance 房间 外观 统一 壳层 排版 设置', hint: '悬浮窗', run: () => { roomShellOpen.value = true } },
     { id: 'act:edge-panel', kind: 'action', label: '打开边缘面板', keywords: 'edge panel 边缘 相邻 房间 adjacent 导航', hint: '相邻房', run: () => { panelVisible.value = true } },
@@ -832,8 +832,9 @@ if (bootRoute.matched.length === 0) {
 const configBridge = useConfig()
 const { config: appConfig } = configBridge
 
-// 3D 正厅（hall-3d）已下线：表面态只余屏风 / 2D 宅院俯瞰两态，不再有 3D 壳降级分支
+// 三态表面态：3D 正厅时驱动 .nav-bar 自动降级，避免侧栏顶部吸附态压住镜我顾问球（2026-08-26 补）
 const configStore = useConfigStore()
+const is3dShell = computed(() => configStore.config.worldShell.surfaceState === 'hall-3d')
 // ---- 层切换快捷键提示（侧栏提示区；键位用户可在装修工坊自定义，故动态读取而非硬编码 Backquote）----
 const SWITCH_KEY_LABELS: Record<string, string> = {
   Backquote: '`',
@@ -844,6 +845,9 @@ const switchTriggerKeyLabel = computed(() => {
   const k = configStore.config.worldShell.switchTrigger?.key
   return k ? (SWITCH_KEY_LABELS[k] ?? k) : ''
 })
+// 模板 :class 已消费 is3dShell；显式 void 让 vue-tsc 视为「已使用」（避免 TS6133 误报）
+void is3dShell.value
+
 // 应用品牌图标（app 自身 logo）：侧栏品牌徽标 + 运行时 favicon 同步
 const appBrandIcon = computed(() => configStore.config.appBrandIcon ?? null)
 

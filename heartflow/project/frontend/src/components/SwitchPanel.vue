@@ -33,9 +33,10 @@ const shells: { value: WorldShellType; label: string }[] = [
   { value: 'custom', label: '自定义' },
 ]
 
-// 3D 正厅已下线：只保留屏风功能面与 2D 宅院俯瞰
+// 中层交互面三态：屏风 / 3D 正厅（单间可点触）/ 2D 宅院地图
 const surfaces: { value: SurfaceState; label: string }[] = [
   { value: 'screen', label: '屏风' },
+  { value: 'hall-3d', label: '正厅 3D' },
   { value: 'map-2d', label: '地图 2D' },
 ]
 
@@ -44,7 +45,7 @@ const activeShell = computed<WorldShellType>(
 )
 const activeSurface = computed<SurfaceState>(() => {
   const raw = configStore.config.worldShell.surfaceState
-  return raw === 'map-2d' || raw === 'hall-3d' ? 'map-2d' : 'screen'
+  return raw === 'hall-3d' || raw === 'map-2d' ? raw : 'screen'
 })
 function pickShell(v: WorldShellType) {
   configStore.setActiveShell(v)
