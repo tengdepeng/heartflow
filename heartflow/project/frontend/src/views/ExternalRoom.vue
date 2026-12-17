@@ -2,7 +2,7 @@
 // ============================================================
 // 外链房（/external）· 外部链接与能力接入
 //
-// 五个分区：AI 模型与接口 / 技能 / 云同步 / 写作提示词 / 榜单通道。
+// 六个分区：AI 模型与接口 / 技能 / 云同步 / 写作提示词 / 榜单通道 / WebDAV 备份（主动·默认关）。
 // 「AI 模型与接口」「技能」「写作提示词」「云同步」「榜单通道」均已做实；
 // 写作提示词为用户模板 CRUD + 实时预览，云同步为口令加密快照 + 本地目录直写（零后端），
 // 榜单通道为外部数据源接入位（宪法禁排行 UI：仅接入、不呈现名次，默认关闭、启用需出口闸同意），
@@ -21,11 +21,12 @@ import PromptTemplates from '../components/external-room/PromptTemplates.vue'
 import CloudSync from '../components/external-room/CloudSync.vue'
 import RankChannel from '../components/external-room/RankChannel.vue'
 import SkillChannel from '../components/external-room/SkillChannel.vue'
+import WebDavBackupPanel from '../components/external-room/WebDavBackupPanel.vue'
 
-type SectionId = 'ai' | 'skill' | 'sync' | 'prompt' | 'rank'
+type SectionId = 'ai' | 'skill' | 'sync' | 'prompt' | 'rank' | 'webdav'
 
 const TAB_KEY = 'external:tab'
-const VALID: SectionId[] = ['ai', 'skill', 'sync', 'prompt', 'rank']
+const VALID: SectionId[] = ['ai', 'skill', 'sync', 'prompt', 'rank', 'webdav']
 const stored = storage.getKV<string>(TAB_KEY, 'ai')
 const active = ref<SectionId>((VALID as string[]).includes(stored) ? (stored as SectionId) : 'ai')
 
@@ -40,6 +41,7 @@ const SECTIONS: ReadonlyArray<{ id: SectionId; label: string; ready: boolean }> 
   { id: 'sync', label: '同步盘（本地快照）', ready: true },
   { id: 'prompt', label: '写作提示词', ready: true },
   { id: 'rank', label: '榜单通道', ready: true },
+  { id: 'webdav', label: 'WebDAV 备份（主动·默认关）', ready: true },
 ]
 
 const externalConsented = useExternalAIConsent()
@@ -90,6 +92,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
         <CloudSync v-else-if="active === 'sync'" />
         <PromptTemplates v-else-if="active === 'prompt'" />
         <RankChannel v-else-if="active === 'rank'" />
+        <WebDavBackupPanel v-else-if="active === 'webdav'" />
       </div>
     </RoomLayout>
   </div>

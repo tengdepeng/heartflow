@@ -39,6 +39,7 @@ mod ssrf;
 pub mod sql_guard;
 mod storage;
 mod touchpoints;
+mod webdav;
 mod window_sense;
 #[cfg(desktop)]
 mod shortcuts;
@@ -1023,6 +1024,8 @@ pub fn run() {
             // 书架式文章收藏：抓取层（抓正文 → 去广告 → Markdown → 落盘 → 入库）
             fetcher::cmd_lib_fetch_url,
             fetcher::cmd_lib_retry_fetch,
+            // WebDAV 可选备份：用户主动把加密快照 PUT 到自建 WebDAV（默认关、零后端）
+            webdav::cmd_webdav_put,
             fetcher::cmd_lib_add_note,
             // 书架式文章收藏：文章级划线 / 想法（阅读层）
             library::cmd_lib_list_annotations,

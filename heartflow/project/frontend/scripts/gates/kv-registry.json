@@ -584,9 +584,9 @@
       "key": "hf:body_logs",
       "files": [
         "src/components/FourDiagnosisRecordForm.vue",
+        "src/modules/body/storage-keys.ts",
         "src/modules/mirror/dingyin-engine.ts",
-        "src/stores/advisor.ts",
-        "src/modules/body/storage-keys.ts"
+        "src/stores/advisor.ts"
       ]
     },
     {
@@ -756,7 +756,7 @@
     {
       "key": "hf:body:import_audit",
       "files": [
-        "src/modules/body/import-audit.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -780,7 +780,7 @@
     {
       "key": "hf:body:privacy_consent",
       "files": [
-        "src/modules/body/privacy-consent.ts"
+        "src/modules/body/storage-keys.ts"
       ]
     },
     {
@@ -2929,6 +2929,12 @@
       ]
     },
     {
+      "key": "hf:reading:bookmarks",
+      "files": [
+        "src/modules/reading/book-bookmarks.ts"
+      ]
+    },
+    {
       "key": "hf:reading:books",
       "files": [
         "src/modules/mirror/dingyin-engine.ts",
@@ -2945,6 +2951,12 @@
       "key": "hf:reading:classical_books",
       "files": [
         "src/modules/reading/classical-vertical.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:compose_last_book",
+      "files": [
+        "src/components/ComposePanel.vue"
       ]
     },
     {
@@ -4365,6 +4377,48 @@
       ]
     },
     {
+      "key": "hf:webdav-backup-on",
+      "files": [
+        "src/modules/data-sovereignty/webdav-backup.ts"
+      ]
+    },
+    {
+      "key": "hf:webdav-last-at",
+      "files": [
+        "src/modules/data-sovereignty/webdav-backup.ts"
+      ]
+    },
+    {
+      "key": "hf:webdav-last-error",
+      "files": [
+        "src/modules/data-sovereignty/webdav-backup.ts"
+      ]
+    },
+    {
+      "key": "hf:webdav-pass",
+      "files": [
+        "src/modules/data-sovereignty/webdav-backup.ts"
+      ]
+    },
+    {
+      "key": "hf:webdav-sync-pass",
+      "files": [
+        "src/modules/data-sovereignty/webdav-backup.ts"
+      ]
+    },
+    {
+      "key": "hf:webdav-url",
+      "files": [
+        "src/modules/data-sovereignty/webdav-backup.ts"
+      ]
+    },
+    {
+      "key": "hf:webdav-user",
+      "files": [
+        "src/modules/data-sovereignty/webdav-backup.ts"
+      ]
+    },
+    {
       "key": "hf:wheel_of_life",
       "files": [
         "src/modules/cognition/wheel-of-life.ts"
@@ -5173,10 +5227,6 @@
   ],
   "dynamic": [
     {
-      "file": "src/modules/background/background-slideshow.ts",
-      "expr": "SLIDESHOW_KV"
-    },
-    {
       "file": "src/components/AlmanacGlossaryPanel.vue",
       "expr": "GLOSS_KEY"
     },
@@ -5199,6 +5249,10 @@
     {
       "file": "src/components/companion/use-companion-widget.ts",
       "expr": "WIDGET_KEY"
+    },
+    {
+      "file": "src/components/ComposePanel.vue",
+      "expr": "COMPOSE_LAST_BOOK_KEY"
     },
     {
       "file": "src/components/crystal/GeneBreedingPanel.vue",
@@ -5731,6 +5785,14 @@
     {
       "file": "src/modules/automation/flows.ts",
       "expr": "KEY"
+    },
+    {
+      "file": "src/modules/background/background-slideshow.ts",
+      "expr": "SLIDESHOW_KV"
+    },
+    {
+      "file": "src/modules/background/background-slideshow.ts",
+      "expr": "SLIDESHOW_KV"
     },
     {
       "file": "src/modules/bag/bag-analytics.ts",
@@ -6387,6 +6449,42 @@
     {
       "file": "src/modules/data-sovereignty/sovereignty-engine.ts",
       "expr": "HIBERNATED_DATA_KEY"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_ON"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_URL"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_USER"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_PASS"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_SYNC_PASS"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_LAST_ERROR"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "KV_LAST_AT"
+    },
+    {
+      "file": "src/modules/data-sovereignty/webdav-backup.ts",
+      "expr": "key"
     },
     {
       "file": "src/modules/decision-wheel/decision-wheel.ts",
@@ -7170,10 +7268,6 @@
     },
     {
       "file": "src/modules/note/index.ts",
-      "expr": "STICKY_KV_KEY"
-    },
-    {
-      "file": "src/modules/note/index.ts",
       "expr": "RING_KV_KEY"
     },
     {
@@ -7459,6 +7553,26 @@
     {
       "file": "src/modules/radial-menu/radial-menu.ts",
       "expr": "STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/reading/book-blocks.ts",
+      "expr": "blocksKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-blocks.ts",
+      "expr": "blocksKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-blocks.ts",
+      "expr": "editPosKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-blocks.ts",
+      "expr": "editPosKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-bookmarks.ts",
+      "expr": "BOOK_BOOKMARKS_KEY"
     },
     {
       "file": "src/modules/reading/book-content.ts",
