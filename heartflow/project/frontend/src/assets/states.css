@@ -19,6 +19,7 @@
    仅对「忘了写焦点态」的元素兜底，避免键盘用户丢失定位。
    ------------------------------------------------------------ */
 :where(a, button, [role='button'], [role='radio'], [role='tab'], [role='menuitem'],
+       [role='checkbox'], [role='switch'], [role='option'],
        input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
   outline: 2px solid rgba(var(--accent-rgb), 0.72);
   outline-offset: 2px;
@@ -26,7 +27,7 @@
 }
 
 /* 鼠标点击不应触发焦点环（仅键盘/程序化聚焦显示），减少视觉噪音 */
-:where(button, a, [role='button']):focus:not(:focus-visible) {
+:where(button, a, [role='button'], [role='checkbox'], [role='switch'], [role='tab']):focus:not(:focus-visible) {
   outline: none;
 }
 
