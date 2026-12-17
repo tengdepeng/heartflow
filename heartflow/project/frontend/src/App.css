@@ -476,6 +476,54 @@
 }
 
 /* ---- 导航链接区（可滚动） ---- */
+/* 侧栏房间筛选：52 房间深树下的快速定位入口；空查询时完全退回原树 */
+.nav-filter {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0 var(--hf-s-md) var(--hf-s-xs);
+}
+.nav-filter-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--hf-s-xs) var(--hf-s-2xl) var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  border-radius: var(--hf-r-pill);
+  background: rgba(var(--bg-card-rgb), 0.55);
+  color: var(--text-primary);
+  font-size: var(--hf-f-xs);
+  line-height: 1.5;
+}
+.nav-filter-input::-webkit-search-cancel-button { display: none; }
+.nav-filter-input::placeholder { color: var(--text-medium); }
+.nav-filter-input:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.72);
+  outline-offset: 1px;
+}
+.nav-filter-clear {
+  position: absolute;
+  right: calc(var(--hf-s-md) + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--hf-r-pill);
+  background: transparent;
+  color: var(--text-medium);
+  cursor: pointer;
+}
+.nav-filter-clear:hover,
+.nav-filter-clear:focus-visible { color: var(--text-primary); background: rgba(var(--accent-rgb), 0.1); }
+.nav-filter-empty {
+  margin: var(--hf-s-lg) var(--hf-s-md);
+  color: var(--text-medium);
+  font-size: var(--hf-f-xs);
+  text-align: center;
+}
+
 .nav-scroll {
   flex: 1;
   min-height: 0;

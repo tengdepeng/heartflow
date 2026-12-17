@@ -130,24 +130,42 @@
         </div>
       </div>
 
+      <div class="nav-filter">
+        <input
+          v-model="navQuery"
+          class="nav-filter-input"
+          type="search"
+          placeholder="筛选房间…"
+          aria-label="筛选房间"
+        />
+        <button
+          v-if="navQuery"
+          type="button"
+          class="nav-filter-clear"
+          aria-label="清空筛选"
+          title="清空筛选"
+          @click="navQuery = ''"
+        ><UiIcon name="close" size="14px" /></button>
+      </div>
       <div class="nav-scroll" ref="navScrollRef" @mouseover="onNavItemEnter" @mouseout="onNavItemLeave">
         <!-- 蓝图18空间排布 · 全量导航树（家为原点 → 主链路 → 世界空间七领域 → 系统边界） -->
         <div class="nav-links nav-tree">
           <!-- 激活项滑动指示条：锚定列表内容随滚动同步移动，房间切换/分组展开时垂直+水平滑动（细节交互） -->
           <div class="nav-active-indicator" :class="{ 'is-ready': indicatorReady }" :style="indicatorStyle" aria-hidden="true"></div>
           <NavTreeNode
-            v-for="node in navTree"
+            v-for="node in visibleNavTree"
             :key="node.id"
             :node="node"
             :depth="0"
             :active-id="currentRoomId"
             :adjacent-ids="adjacentIds"
-            :expanded-ids="expandedIds"
+            :expanded-ids="effectiveExpandedIds"
             :toggle-expand="toggleExpand"
-            :draggable="true"
+            :draggable="!navFiltering"
             @move-node="onMoveNode"
             @close="closeMobileDrawer"
           />
+          <p v-if="navFiltering && !visibleNavTree.length" class="nav-filter-empty">没有匹配的房间</p>
         </div>
       </div>
       <!-- 图标栏·悬停浮出标签（rail-flyout）：fixed 定位逃逸 nav-scroll 裁剪，跟随悬停项右侧 -->
@@ -1439,6 +1457,44 @@ function roomToNode(r: RoomNode): NavNode {
   }
 }
 
+// ---- 侧栏房间筛选（查缺补漏：52 房间深树下快速定位，空查询 = 原树零变化） ----
+const navQuery = ref('')
+const navQueryTrimmed = computed(() => navQuery.value.trim().toLowerCase())
+const navFiltering = computed(() => navQueryTrimmed.value.length > 0)
+function filterNavNodes(nodes: NavNode[], q: string): NavNode[] {
+  const result: NavNode[] = []
+  for (const n of nodes) {
+    // 分组自身命中 → 展示整棵子树（如搜「世界」看全组）；否则只保留含命中后代的枝
+    if (n.name.toLowerCase().includes(q)) {
+      result.push(n)
+      continue
+    }
+    if (n.children.length) {
+      const kids = filterNavNodes(n.children, q)
+      if (kids.length) result.push({ ...n, children: kids })
+    }
+  }
+  return result
+}
+const visibleNavTree = computed<NavNode[]>(() =>
+  navFiltering.value ? filterNavNodes(navTree.value, navQueryTrimmed.value) : navTree.value,
+)
+// 筛选时自动展开所有含结果的枝，避免命中房间被折叠藏起来（不改用户原有展开集合）
+const effectiveExpandedIds = computed<Set<string>>(() => {
+  if (!navFiltering.value) return expandedIds.value
+  const set = new Set<string>()
+  const walk = (nodes: NavNode[]): void => {
+    for (const n of nodes) {
+      if (n.children.length) {
+        set.add(n.id)
+        walk(n.children)
+      }
+    }
+  }
+  walk(visibleNavTree.value)
+  return set
+})
+
 // 侧栏全量树展开状态。
 // 默认展开所有「分类分组头」(tax-*)，让房间立即可见、可拖到别的分组
 // （修复：原先仅展开 home-space → 分组全折叠 → 侧栏只渲染分组头、无房间可拖，
@@ -1483,6 +1539,8 @@ function findNavNode(nodes: NavNode[], id: string): NavNode | undefined {
 }
 
 function onMoveNode(draggedId: string, targetId: string) {
+  // 筛选态只读：避免把房间拖进被筛选隐藏的分组/错位重排
+  if (navFiltering.value) return
   // 分组头之间拖动 → 重排分组头顺序（预设分组/自定义分组通用，Item 1）
   if (draggedId.startsWith('tax-') && targetId.startsWith('tax-')) {
     onReorderGroup(draggedId, targetId)
