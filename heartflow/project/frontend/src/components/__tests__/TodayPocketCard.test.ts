@@ -57,4 +57,17 @@ describe('TodayPocketCard 今日小笺', () => {
     expect(src).toMatch(/--hf-panel:\s*#f6eddb/)
     expect(src).toMatch(/--hf-panel-2:\s*#f0e2c8/)
   })
+
+  it('Esc 与点击外部都能收起小笺', async () => {
+    const w = mount(TodayPocketCard, {
+      props: { open: true, tab: 'today' },
+      attachTo: document.body,
+    })
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(w.emitted('update:open')?.[0]).toEqual([false])
+
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    expect(w.emitted('update:open')?.at(-1)).toEqual([false])
+    w.unmount()
+  })
 })

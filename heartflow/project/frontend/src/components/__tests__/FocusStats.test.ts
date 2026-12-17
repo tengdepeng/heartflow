@@ -66,6 +66,24 @@ describe('FocusStats', () => {
     expect(wrapper.text()).toContain('0%')
   })
 
+  it('mini-bar 宽度在越界 progress 下也裁剪在 0–100%', () => {
+    const over = mount(FocusStats, {
+      props: { sessions: 0, currentDuration: 0, progress: 1.5 },
+    })
+    expect(over.find('.mini-bar').attributes('style')).toContain('width: 100%')
+    const under = mount(FocusStats, {
+      props: { sessions: 0, currentDuration: 0, progress: -0.5 },
+    })
+    expect(under.find('.mini-bar').attributes('style')).toContain('width: 0%')
+  })
+
+  it('currentDuration 为负数或非法值时显示 00:00', () => {
+    const wrapper = mount(FocusStats, {
+      props: { sessions: 0, currentDuration: -90, progress: 0 },
+    })
+    expect(wrapper.text()).toContain('00:00')
+  })
+
   it('mini-bar 宽度随 progress 变化', () => {
     const wrapper = mount(FocusStats, {
       props: { sessions: 0, currentDuration: 0, progress: 0.75 },

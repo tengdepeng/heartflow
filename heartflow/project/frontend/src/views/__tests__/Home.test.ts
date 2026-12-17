@@ -1,9 +1,10 @@
 // ============================================================
 // 心流 Home 视图测试
 // ============================================================
-import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { ref } from 'vue'
+import { setGardenShowcase } from '../../modules/emotion/use-garden-plant-custom'
 
 // ---- 模拟 pinia ----
 vi.mock('pinia', () => ({
@@ -262,6 +263,10 @@ describe('Home 心流视图', () => {
   // 集成：专注小结胶囊 FocusStats（INCR-233 补挂载孤儿组件）
   // ==========================================================
   describe('集成：专注小结胶囊 FocusStats', () => {
+    // FocusStats 常驻于非 poster 首页；poster（花园 showcase 默认开）下统计收进今日小笺。
+    beforeEach(() => setGardenShowcase(false))
+    afterEach(() => setGardenShowcase(true))
+
     // 拉取 mockTimer 并设值：todayCompletedCount 为非响应式 number，progress/remainingSeconds 为 ref
     it('挂载 FocusStats 胶囊，接收今日沉淀/本轮流动/脉动进度 props', async () => {
       const { useTimer } = await import('../../resonance/bridges/timer')

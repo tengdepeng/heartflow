@@ -1,7 +1,7 @@
 <template>
   <div
     class="home view-entrance"
-    :class="[entranceClass, { 'immersive-timer': immersiveTimer, 'garden-poster': gardenPoster, 'orb-expanded': gardenPoster && pocketOpen }]"
+    :class="[entranceClass, { 'immersive-timer': immersiveTimer, 'garden-poster': gardenPoster, 'pocket-open': gardenPoster && pocketOpen }]"
     @pointerdown="onAstrolabeLongPressStart"
     @pointermove="onAstrolabeLongPressMove"
     @pointerup="onAstrolabeLongPressEnd"
@@ -107,7 +107,7 @@
             @click.stop="resetOrbPos"
           >↺ 归位</button>
 
-          <!-- 非样图模式：控件仍随球悬停展开；样图模式下控件收进「今日小笺」计时 Tab -->
+          <!-- 非样图模式：控件常驻（不依赖 hover，避免零高度控件区无法被鼠标触发）；样图模式下控件收进「今日小笺」计时 Tab -->
           <div v-if="!gardenPoster" class="orb-controls">
             <TimerControls
               :displayTime="display"
@@ -119,7 +119,7 @@
               :pomodoro-phase="pomodoroPhase"
               :overflow="overflowEnabled"
               :isOverflowing="isOverflowing"
-              :force-reveal="noHover || isFirstRunIdle"
+              :force-reveal="true"
               @toggle="toggle"
               @reset="reset"
               @switchMode="switchMode"
@@ -285,7 +285,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onUnmounted, inject, toRefs } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted, inject, toRefs, nextTick } from 'vue'
 import { HomeRoomAtmosphere, DEFAULT_HOME_ROOM, getHomeRoom } from '../modules/home'
 import { getLocalDateKey } from '../utils/time'
 import type { HomeRoom } from '../modules/home'
@@ -453,8 +453,12 @@ const POSTER_HTML_CLASS = 'hf-garden-poster'
 watch(
   gardenPoster,
   (on) => {
-    if (on) document.documentElement.classList.add(POSTER_HTML_CLASS)
-    else document.documentElement.classList.remove(POSTER_HTML_CLASS)
+    if (on) {
+      document.documentElement.classList.add(POSTER_HTML_CLASS)
+      nextTick(clampOrbPos)
+    } else {
+      document.documentElement.classList.remove(POSTER_HTML_CLASS)
+    }
   },
   { immediate: true },
 )
@@ -465,15 +469,18 @@ onUnmounted(() => document.documentElement.classList.remove(POSTER_HTML_CLASS))
 const pocketOpen = ref(false)
 type PocketTab = 'stat' | 'today' | 'timer'
 const pocketTab = ref<PocketTab>('today')
+// 关闭花园展示时同步收起小笺，避免下次打开展示时旧面板突然弹回来
+watch(gardenPoster, (on) => { if (!on) pocketOpen.value = false })
 
 /* 今日小笺「统计」Tab：复用 dashboard 引擎真实数据，缺数据显示「—」不臆造。
    note 文案与 dashboardStats 同源，保证与普通首页口径一致。 */
-const todayFocusValue = computed(() => `${timer.todayCompletedCount} 次`)
+const todayFocusCard = computed(() => {
+  try { return getTodayCard() } catch { return null }
+})
+const todayFocusValue = computed(() => `${todayFocusCard.value?.focus.totalMinutes ?? 0} 分钟`)
 const todayFocusNote = computed(() => {
-  let card: ReturnType<typeof getTodayCard> | null = null
-  try { card = getTodayCard() } catch { card = null }
-  if (card && card.focus.totalMinutes > 0) return `${card.focus.totalMinutes} 分钟已沉进今天`
-  return '这里暂时还没有新的结晶'
+  const n = timer.todayCompletedCount
+  return n > 0 ? `已完成 ${n} 次专注` : '这里暂时还没有新的结晶'
 })
 const todayStreak = computed(() => {
   try { return getTodayCard()?.focus.streakDays ?? 0 } catch { return 0 }
@@ -598,19 +605,22 @@ function toggleImmersive() {
   else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
 }
 
-/** 无 hover 设备（手机/平板）：控件无法靠悬停浮现 → 强制常显；桌面（有 hover）→ 恢复悬停自动隐藏 */
-const noHover = ref(false)
-/** 首次进入且当天从未开始过专注：桌面端也常显控件，避免「看不到开始按钮」的发现性问题 */
-const isFirstRunIdle = computed(
-  () => !isRunning.value && !isPaused.value && timer.todayCompletedCount === 0 && focusElapsedSeconds.value === 0,
-)
-onMounted(() => {
-  const mq = window.matchMedia('(hover: none)')
-  noHover.value = mq.matches
-  const onChange = (e: MediaQueryListEvent) => { noHover.value = e.matches }
-  mq.addEventListener('change', onChange)
-  onUnmounted(() => mq.removeEventListener('change', onChange))
-})
+/** 把已持久化的球位钳回当前宿主（窗口缩放/转屏后不丢球）；位置不变时不写存储 */
+function clampOrbPos() {
+  if (!gardenPoster.value || !orbPos.value || !focusOrbEl.value) return
+  const host = focusOrbEl.value.offsetParent as HTMLElement | null
+  if (!host) return
+  const hr = host.getBoundingClientRect()
+  const er = focusOrbEl.value.getBoundingClientRect()
+  const maxX = Math.max(0, hr.width - er.width)
+  const maxY = Math.max(0, hr.height - er.height)
+  const x = Math.round(Math.min(maxX, Math.max(0, orbPos.value.x)))
+  const y = Math.round(Math.min(maxY, Math.max(0, orbPos.value.y)))
+  if (x !== orbPos.value.x || y !== orbPos.value.y) {
+    orbPos.value = { x, y }
+    storage.setKV(ORB_POS_KEY, orbPos.value)
+  }
+}
 
 const dispatchGesture = createGestureDispatcher({
   getBindings: () => configRef.gestures.bindings,
@@ -724,8 +734,13 @@ const focusIntent = ref<FocusIntent | null>(null)
 onMounted(() => {
   attach()
   focusIntent.value = takeFocusIntent()
+  nextTick(clampOrbPos)
+  window.addEventListener('resize', clampOrbPos)
 })
-onUnmounted(() => { detach() })
+onUnmounted(() => {
+  detach()
+  window.removeEventListener('resize', clampOrbPos)
+})
 
 function acceptFocusIntent(): void {
   const intent = focusIntent.value
@@ -994,6 +1009,16 @@ watch(() => timer.isCompleted, (done) => {
   margin: 0;
   gap: var(--hf-s-2xl);
 }
+/* 短视口下内容可能高于屏幕：允许在球内滚动，保证「退出沉浸」始终可达 */
+@media (max-height: 720px) {
+  .immersive-timer .focus-orb {
+    max-height: calc(100dvh - 12px);
+    overflow-y: auto;
+    padding: 40px 56px;
+    scrollbar-width: none;
+  }
+  .immersive-timer .focus-orb::-webkit-scrollbar { display: none; }
+}
 
 /* 沉浸控制条：非沉浸在流内（流内居中）；沉浸时吸到时钟下方居中 */
 .immersive-bar {
@@ -1005,10 +1030,8 @@ watch(() => timer.isCompleted, (done) => {
   flex-wrap: wrap;
 }
 .immersive-timer .immersive-bar {
-  position: absolute;
-  bottom: -72px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
+  transform: none;
   margin-top: 0;
 }
 .immersive-bar__modes { display: flex; gap: var(--hf-s-xs); }
@@ -1230,22 +1253,44 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 .garden-poster .home-sr-only {
   display: none;
 }
-/* 用机洞察条有「开始 N 分钟/不用了」按钮 = 交互功能，收进珠子点击展开才显（触屏可点） */
+/* 用机洞察条有「开始 N 分钟/不用了」按钮 = 交互功能：poster 下默认以宣纸条呈现在顶部，
+   不再藏进小笺（否则用户无从发现）；小笺打开时让位隐藏，避免与弹层重叠。 */
 .garden-poster .hf-focus-nudge {
-  position: absolute;
-  right: clamp(16px, 3vw, 44px);
-  bottom: 420px;
-  width: min(320px, 40vw);
+  position: fixed;
+  top: calc(84px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 24px));
   z-index: calc(var(--hf-z-raised) + 3);
+  padding: 10px 14px;
+  border-radius: 14px;
+  border-color: rgba(122, 74, 19, 0.24);
+  background: rgba(255, 250, 240, 0.95);
+  box-shadow: 0 10px 28px rgba(66, 42, 18, 0.16);
+  transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms);
+}
+.garden-poster .hf-focus-nudge-text { color: #3d2b18; font-size: 0.82rem; line-height: 1.5; }
+.garden-poster .hf-focus-nudge-text b { color: #9c3f2e; }
+.garden-poster .hf-focus-nudge-accept {
+  border-color: #7a4a13;
+  background: #7a4a18;
+  color: #fff6e6;
+}
+.garden-poster .hf-focus-nudge-dismiss {
+  border-color: rgba(122, 74, 19, 0.24);
+  color: #6b4216;
+}
+.garden-poster .hf-focus-nudge-accept:focus-visible,
+.garden-poster .hf-focus-nudge-dismiss:focus-visible {
+  outline: 2px solid #9c3f2e;
+  outline-offset: 2px;
+}
+.garden-poster.pocket-open .hf-focus-nudge {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms);
-}
-.garden-poster.orb-expanded .hf-focus-nudge {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
 }
 
 /* 大玉盘 → 右下角小计时器，保留点击开始/暂停（图标与时间在珠内仍可点） */
@@ -1285,7 +1330,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   letter-spacing: 0.08em;
   cursor: pointer;
 }
-.garden-poster.orb-expanded .orb-start-pill { display: none; }
+.garden-poster.pocket-open .orb-start-pill { display: none; }
 [data-bg="light"] .garden-poster .orb-start-pill {
   background: rgba(122, 74, 19, 0.14);
   color: #7a4a13;
@@ -1334,7 +1379,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 .garden-poster .focus-orb :deep(.bead-aura) {
   inset: -22px;
 }
-/* 功能面板：默认收进珠子，点击珠子（.orb-expanded）才浮出。不用 hover ⇒ 触屏可点。
+/* 功能面板：默认收进珠子，点击珠子（.pocket-open）才浮出。不用 hover ⇒ 触屏可点。
    hover/focus-within 仍保留为键盘与桌面快捷路径，功能一条不丢。
 
    ★ 真机修复：面板不再相对可拖动的球定位。原实现 right:0/bottom:186px 相对
@@ -1367,7 +1412,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   pointer-events: none;
   transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms);
 }
-.garden-poster.orb-expanded .orb-controls {
+.garden-poster.pocket-open .orb-controls {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -1463,7 +1508,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   pointer-events: none;
   transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms);
 }
-.garden-poster.orb-expanded .immersive-bar {
+.garden-poster.pocket-open .immersive-bar {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -1594,7 +1639,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   transform: translateY(8px);
   transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms), transform var(--hf-motion-md, 160ms) var(--hf-ease-base, ease);
 }
-.garden-poster.orb-expanded :deep(.gsc),
+.garden-poster.pocket-open :deep(.gsc),
 .garden-poster :deep(.gsc:focus-within) {
   visibility: visible;
   opacity: 1;

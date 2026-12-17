@@ -4,10 +4,12 @@
        三个 Tab 复用现有组件，功能一条不丢；默认只留一枚朱印入口。 -->
   <div class="pocket-root">
     <button
+      ref="sealRef"
       class="pocket-seal"
       :class="{ active: open }"
       type="button"
       :aria-expanded="open"
+      aria-controls="pocket-card-dialog"
       aria-label="今日小笺"
       title="今日小笺"
       data-test="pocket-trigger"
@@ -17,14 +19,18 @@
 
     <section
       v-if="open"
+      id="pocket-card-dialog"
+      ref="cardRef"
       class="pocket-card"
       role="dialog"
-      aria-label="今日小笺"
+      aria-modal="true"
+      aria-labelledby="pocket-card-title"
+      tabindex="-1"
       data-test="pocket-card"
     >
       <header class="pocket-card__head">
-        <span class="pocket-card__brand">◈</span>
-        <span class="pocket-card__title">今日小笺</span>
+        <span class="pocket-card__brand" aria-hidden="true">◈</span>
+        <span id="pocket-card-title" class="pocket-card__title">今日小笺</span>
         <button
           class="pocket-card__close"
           type="button"
@@ -36,18 +42,29 @@
 
       <nav class="pocket-tabs" role="tablist" aria-label="小笺分区">
         <button
-          v-for="t in tabs"
+          v-for="(t, idx) in tabs"
           :key="t.key"
+          :id="`pocket-tab-${t.key}`"
           type="button"
           role="tab"
           :class="['pocket-tab', { active: tab === t.key }]"
           :aria-selected="tab === t.key"
+          :aria-controls="`pocket-pane-${t.key}`"
+          :tabindex="tab === t.key ? 0 : -1"
           :data-test="`pocket-tab-${t.key}`"
           @click="pick(t.key)"
+          @keydown="onTabKeydown($event, idx)"
         >{{ t.label }}</button>
       </nav>
 
-      <div class="pocket-card__body" :data-test="`pocket-pane-${tab}`">
+      <div
+        :id="`pocket-pane-${tab}`"
+        class="pocket-card__body"
+        role="tabpanel"
+        :aria-labelledby="`pocket-tab-${tab}`"
+        tabindex="0"
+        :data-test="`pocket-pane-${tab}`"
+      >
         <slot :name="tab" />
       </div>
     </section>
@@ -55,6 +72,8 @@
 </template>
 
 <script setup lang="ts">
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
+
 type PocketTab = 'stat' | 'today' | 'timer'
 
 const props = defineProps<{
@@ -73,9 +92,103 @@ const tabs: { key: PocketTab; label: string }[] = [
   { key: 'timer', label: '计时' },
 ]
 
+const sealRef = ref<HTMLElement | null>(null)
+const cardRef = ref<HTMLElement | null>(null)
+let lastFocus: HTMLElement | null = null
+
 function toggle() { emit('update:open', !props.open) }
 function close() { emit('update:open', false) }
 function pick(key: PocketTab) { emit('update:tab', key) }
+
+function focusableInCard(): HTMLElement[] {
+  if (!cardRef.value) return []
+  const list = cardRef.value.querySelectorAll<HTMLElement>(
+    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  )
+  return Array.from(list).filter(el => el.getClientRects().length > 0 || el === document.activeElement)
+}
+
+function onWindowKeydown(e: KeyboardEvent) {
+  if (!props.open) return
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    close()
+    return
+  }
+  if (e.key !== 'Tab') return
+  const items = focusableInCard()
+  if (!items.length) {
+    e.preventDefault()
+    cardRef.value?.focus()
+    return
+  }
+  const first = items[0]
+  const last = items[items.length - 1]
+  const active = document.activeElement as HTMLElement | null
+  if (!active || !items.includes(active)) {
+    e.preventDefault()
+    ;(e.shiftKey ? last : first).focus()
+    return
+  }
+  if (e.shiftKey && active === first) {
+    e.preventDefault()
+    last.focus()
+  } else if (!e.shiftKey && active === last) {
+    e.preventDefault()
+    first.focus()
+  }
+}
+
+function onDocPointerDown(e: Event) {
+  if (!props.open) return
+  const target = e.target as Node | null
+  if (!target) return
+  if (cardRef.value?.contains(target)) return
+  if (sealRef.value?.contains(target)) return
+  // 计时球自身是快捷入口（点击会切到计时 Tab），不当成「点外关闭」
+  if (target instanceof Element && target.closest('.focus-orb')) return
+  close()
+}
+
+function onTabKeydown(e: KeyboardEvent, idx: number) {
+  const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End']
+  if (!keys.includes(e.key)) return
+  e.preventDefault()
+  const count = tabs.length
+  let next = idx
+  if (e.key === 'ArrowRight') next = (idx + 1) % count
+  else if (e.key === 'ArrowLeft') next = (idx - 1 + count) % count
+  else if (e.key === 'Home') next = 0
+  else if (e.key === 'End') next = count - 1
+  const key = tabs[next].key
+  emit('update:tab', key)
+  nextTick(() => {
+    cardRef.value?.querySelector<HTMLElement>(`[data-test="pocket-tab-${key}"]`)?.focus()
+  })
+}
+
+watch(() => props.open, async (open, wasOpen) => {
+  if (open) {
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    await nextTick()
+    cardRef.value?.querySelector<HTMLElement>('[data-test="pocket-close"]')?.focus()
+  } else if (wasOpen) {
+    await nextTick()
+    const target = lastFocus
+    lastFocus = null
+    if (target && target.isConnected) target.focus()
+    else sealRef.value?.focus()
+  }
+})
+
+onMounted(() => {
+  window.addEventListener('keydown', onWindowKeydown)
+  document.addEventListener('pointerdown', onDocPointerDown, true)
+})
+onUnmounted(() => {
+  window.removeEventListener('keydown', onWindowKeydown)
+  document.removeEventListener('pointerdown', onDocPointerDown, true)
+})
 </script>
 
 <style scoped>
@@ -114,9 +227,15 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   line-height: 1;
   box-shadow: 0 2px 6px rgba(90, 54, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(4px);
+  transition: transform 160ms ease;
 }
-.pocket-seal:hover,
-.pocket-seal:focus-visible { transform: translateY(-1px); outline: none; }
+.pocket-seal:hover .pocket-seal__glyph { transform: translateY(-1px); }
+.pocket-seal:focus-visible { outline: none; }
+.pocket-seal:focus-visible .pocket-seal__glyph {
+  outline: 2px solid #9c3f2e;
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
 .pocket-seal.active .pocket-seal__glyph {
   background: linear-gradient(145deg, #a3492f, #873422);
   color: #fff3e2;
@@ -141,6 +260,7 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   z-index: 121;
   animation: pocket-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.pocket-card:focus { outline: none; }
 .pocket-card::before {
   content: '';
   position: absolute;
@@ -185,8 +305,12 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   line-height: 1;
   cursor: pointer;
 }
-.pocket-card__close:hover,
-.pocket-card__close:focus-visible { color: #9c3f2e; outline: none; }
+.pocket-card__close:hover { color: #9c3f2e; }
+.pocket-card__close:focus-visible {
+  color: #9c3f2e;
+  outline: 2px solid #9c3f2e;
+  outline-offset: -4px;
+}
 
 /* Tab 回到「笺内小标」：文字 + 朱砂下划线，不再是一排深色药丸 */
 .pocket-tabs {
@@ -210,6 +334,12 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   transition: color 140ms ease;
 }
 .pocket-tab:hover { color: #5c3d19; }
+.pocket-tab:focus-visible {
+  color: #3d2b18;
+  outline: 2px solid #9c3f2e;
+  outline-offset: -3px;
+  border-radius: 6px;
+}
 .pocket-tab.active {
   background: transparent;
   border: 0;
@@ -238,6 +368,11 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   scrollbar-width: none;
 }
 .pocket-card__body::-webkit-scrollbar { display: none; }
+.pocket-card__body:focus-visible {
+  outline: 2px solid rgba(156, 63, 46, 0.45);
+  outline-offset: -4px;
+  border-radius: 0 0 14px 14px;
+}
 
 /* 小笺内容统一浅墨令牌：决策台/陪伴条在深主题下用 --hf-panel 深色底，
    浮在宣纸笺上会变成突兀的深灰块。整块覆写成宣纸浅色，文字令牌一并校验。 */

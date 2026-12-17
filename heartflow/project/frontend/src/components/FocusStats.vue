@@ -20,7 +20,7 @@
         <span class="stat-label">脉动进度</span>
       </div>
       <div class="mini-progress">
-        <div class="mini-bar" :style="{ width: `${progress * 100}%` }" />
+        <div class="mini-bar" :style="{ width: `${clampedProgress * 100}%` }" />
       </div>
     </div>
   </div>
@@ -35,14 +35,20 @@ const props = defineProps<{
   progress: number
 }>()
 
+const clampedProgress = computed(() => {
+  const p = Number(props.progress)
+  return Number.isFinite(p) ? Math.max(0, Math.min(1, p)) : 0
+})
+
 const formattedDuration = computed(() => {
-  const s = props.currentDuration
+  const raw = Number(props.currentDuration)
+  const s = Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0
   const m = Math.floor(s / 60)
   const sec = s % 60
   return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
 })
 
-const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.progress)) * 100))
+const progressPercent = computed(() => Math.round(clampedProgress.value * 100))
 </script>
 
 <style scoped>

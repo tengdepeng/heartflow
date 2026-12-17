@@ -179,8 +179,12 @@ const effectiveRevealed = computed(() => props.forceReveal || revealed.value)
 const moreOpen = computed(() => showMore.value || moreModes.some(m => m.key === props.currentMode))
 
 function onSwitch(m: { key: string; label: string }) {
-  if (m.key === 'countdown') emit('switchMode', 'countdown', customMinutes.value)
-  else emit('switchMode', m.key)
+  if (m.key === 'countdown') {
+    const raw = Number(customMinutes.value)
+    const mins = Number.isFinite(raw) ? Math.min(180, Math.max(1, Math.round(raw))) : 25
+    customMinutes.value = mins
+    emit('switchMode', 'countdown', mins)
+  } else emit('switchMode', m.key)
 }
 
 function formatMMSS(totalSec: number): string {
@@ -500,6 +504,10 @@ const showFinish = computed(() =>
   font-variant-numeric: tabular-nums;
   outline: none;
 }
+.countdown-input:focus-within {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.18);
+}
 
 .countdown-input__unit {
   font-size: var(--hf-f-xs);
@@ -602,5 +610,12 @@ const showFinish = computed(() =>
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
+}
+
+.mode-tab:focus-visible,
+.overflow-toggle:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.75);
+  outline-offset: 2px;
 }
 </style>
