@@ -256,7 +256,7 @@
         </button>
       </div>
       <div class="sr-search-bar">
-        <input v-model="searchQuery" placeholder="搜索仪式名称或描述..." class="sr-input sr-search-input" />
+        <input v-model="searchQuery" placeholder="搜索仪式名称或描述..." aria-label="搜索仪式名称或描述" class="sr-input sr-search-input" />
       </div>
 
       <!-- 仪式卡片列表 -->
@@ -294,14 +294,14 @@
     <section data-enter class="sr-add-section">
       <h2 class="sr-h2">✚ 添加仪式</h2>
       <div class="sr-add-form">
-        <input v-model="form.name" placeholder="仪式名称" class="sr-input" />
-        <select v-model="form.season" class="sr-select">
+        <input v-model="form.name" placeholder="仪式名称" aria-label="仪式名称" class="sr-input" />
+        <select v-model="form.season" aria-label="仪式季节" class="sr-select">
           <option value="spring">🌸 春</option>
           <option value="summer">☀️ 夏</option>
           <option value="autumn">🍂 秋</option>
           <option value="winter">❄️ 冬</option>
         </select>
-        <input v-model="form.description" placeholder="描述（可选）" class="sr-input" />
+        <input v-model="form.description" placeholder="描述（可选）" aria-label="仪式描述（可选）" class="sr-input" />
         <button @click="handleAddRitual" class="hf-btn" :disabled="!form.name">添加</button>
       </div>
     </section>
@@ -341,9 +341,9 @@
         </div>
       </div>
       <div class="sr-add-row">
-        <select v-model="lform.type" class="sr-select"><option value="诞生">👶 诞生</option><option value="成人礼">🎓 成人礼</option><option value="毕业">📜 毕业</option><option value="婚礼">💒 婚礼</option><option value="葬礼">🕊 葬礼</option><option value="other">✨ 其他</option></select>
-        <input v-model="lform.date" type="date" class="sr-input" style="width:130px"/>
-        <input v-model="lform.note" placeholder="备注" class="sr-input"/>
+        <select v-model="lform.type" aria-label="人生仪礼类型" class="sr-select"><option value="诞生">👶 诞生</option><option value="成人礼">🎓 成人礼</option><option value="毕业">📜 毕业</option><option value="婚礼">💒 婚礼</option><option value="葬礼">🕊 葬礼</option><option value="other">✨ 其他</option></select>
+        <input v-model="lform.date" type="date" aria-label="人生仪礼日期" class="sr-input" style="width:130px"/>
+        <input v-model="lform.note" placeholder="备注" aria-label="人生仪礼备注" class="sr-input"/>
         <button aria-label="添加生活仪式" @click="handleAddLifeRitual" class="hf-btn" :disabled="!lform.date">+</button>
       </div>
     </section>
@@ -436,8 +436,8 @@
         </div>
       </div>
       <div class="sr-add-row">
-        <input v-model="rform.name" placeholder="仪式名称" class="sr-input"/>
-        <input v-model="rform.date" type="date" class="sr-input" style="width:130px"/>
+        <input v-model="rform.name" placeholder="仪式名称" aria-label="人生仪式名称" class="sr-input"/>
+        <input v-model="rform.date" type="date" aria-label="人生仪式日期" class="sr-input" style="width:130px"/>
         <button aria-label="添加仪式" @click="handleAddRitualLegacy" class="hf-btn" :disabled="!rform.name">+</button>
       </div>
     </section>

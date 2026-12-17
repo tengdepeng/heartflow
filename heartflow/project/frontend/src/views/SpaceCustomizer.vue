@@ -178,7 +178,7 @@
           <div class="dim-body">
             <div class="dim-row">
               <span class="dim-opt-label">布局</span>
-              <select class="dim-select" :value="getDimOption('structure', 'layout', 'grid')" @change="setDimOption('structure', 'layout', ($event.target as HTMLSelectElement).value)">
+              <select class="dim-select" aria-label="空间布局" :value="getDimOption('structure', 'layout', 'grid')" @change="setDimOption('structure', 'layout', ($event.target as HTMLSelectElement).value)">
                 <option value="grid">网格</option>
                 <option value="list">列表</option>
                 <option value="flow">流式</option>
@@ -241,7 +241,7 @@
           <div class="dim-body">
             <div class="dim-row">
               <span class="dim-opt-label">手势集</span>
-              <select class="dim-select" :value="getDimOption('interaction', 'gestures', 'essential')" @change="setDimOption('interaction', 'gestures', ($event.target as HTMLSelectElement).value)">
+              <select class="dim-select" aria-label="手势集" :value="getDimOption('interaction', 'gestures', 'essential')" @change="setDimOption('interaction', 'gestures', ($event.target as HTMLSelectElement).value)">
                 <option value="minimal">最少</option>
                 <option value="essential">核心</option>
                 <option value="full">完整</option>
@@ -289,14 +289,14 @@
             </div>
             <div class="dim-row">
               <span class="dim-opt-label">风格包</span>
-              <select class="dim-select" :value="getDimOption('style', 'activeStylePack', 'default-gravity')" @change="setDimOption('style', 'activeStylePack', ($event.target as HTMLSelectElement).value)">
+              <select class="dim-select" aria-label="视觉风格包" :value="getDimOption('style', 'activeStylePack', 'default-gravity')" @change="setDimOption('style', 'activeStylePack', ($event.target as HTMLSelectElement).value)">
                 <option value="default-gravity">默认引力</option>
                 <option value="zen">禅意</option>
               </select>
             </div>
             <div class="dim-row">
               <span class="dim-opt-label">过渡速度</span>
-              <input type="range" min="150" max="800" step="50" :value="getDimOption('style', 'transitionDuration', 350)" @input="setDimOption('style', 'transitionDuration', Number(($event.target as HTMLInputElement).value))" class="dim-slider" />
+              <input type="range" aria-label="过渡速度（毫秒）" min="150" max="800" step="50" :value="getDimOption('style', 'transitionDuration', 350)" @input="setDimOption('style', 'transitionDuration', Number(($event.target as HTMLInputElement).value))" class="dim-slider" />
               <span class="dim-slider-val">{{ getDimOption('style', 'transitionDuration', 350) }}ms</span>
             </div>
           </div>
@@ -312,7 +312,7 @@
           <div class="dim-body">
             <div class="dim-row">
               <span class="dim-opt-label">同步模式</span>
-              <select class="dim-select" :value="getDimOption('data', 'sync', 'local')" @change="setDimOption('data', 'sync', ($event.target as HTMLSelectElement).value)">
+              <select class="dim-select" aria-label="同步模式" :value="getDimOption('data', 'sync', 'local')" @change="setDimOption('data', 'sync', ($event.target as HTMLSelectElement).value)">
                 <option value="local">本地</option>
                 <option value="full">全量</option>
               </select>
@@ -323,7 +323,7 @@
             </label>
             <div class="dim-row">
               <span class="dim-opt-label">保留天数</span>
-              <select class="dim-select" :value="getDimOption('data', 'retentionDays', 90)" @change="setDimOption('data', 'retentionDays', Number(($event.target as HTMLSelectElement).value))">
+              <select class="dim-select" aria-label="数据保留天数" :value="getDimOption('data', 'retentionDays', 90)" @change="setDimOption('data', 'retentionDays', Number(($event.target as HTMLSelectElement).value))">
                 <option :value="30">30 天</option>
                 <option :value="60">60 天</option>
                 <option :value="90">90 天</option>
@@ -344,7 +344,7 @@
           <div class="dim-body">
             <div class="dim-row">
               <span class="dim-opt-label">角色</span>
-              <select class="dim-select" :value="getDimOption('permission', 'role', 'owner')" @change="setDimOption('permission', 'role', ($event.target as HTMLSelectElement).value)">
+              <select class="dim-select" aria-label="权限角色" :value="getDimOption('permission', 'role', 'owner')" @change="setDimOption('permission', 'role', ($event.target as HTMLSelectElement).value)">
                 <option value="owner">拥有者</option>
               </select>
             </div>
@@ -354,7 +354,7 @@
             </label>
             <div class="dim-row">
               <span class="dim-opt-label">访问控制</span>
-              <select class="dim-select" :value="getDimOption('permission', 'accessControl', 'basic')" @change="setDimOption('permission', 'accessControl', ($event.target as HTMLSelectElement).value)">
+              <select class="dim-select" aria-label="访问控制级别" :value="getDimOption('permission', 'accessControl', 'basic')" @change="setDimOption('permission', 'accessControl', ($event.target as HTMLSelectElement).value)">
                 <option value="basic">基础</option>
                 <option value="full">完整</option>
               </select>
@@ -372,7 +372,7 @@
           <div class="dim-body">
             <div class="dim-row">
               <span class="dim-opt-label">活跃场景</span>
-              <select class="dim-select" :value="getDimOption('scene', 'activeScene', 'default')" @change="setDimOption('scene', 'activeScene', ($event.target as HTMLSelectElement).value)">
+              <select class="dim-select" aria-label="活跃场景" :value="getDimOption('scene', 'activeScene', 'default')" @change="setDimOption('scene', 'activeScene', ($event.target as HTMLSelectElement).value)">
                 <option v-for="sc in getDimOption('scene', 'presets', ['default'])" :key="sc" :value="sc">{{ sceneLabel(sc) }}</option>
               </select>
             </div>

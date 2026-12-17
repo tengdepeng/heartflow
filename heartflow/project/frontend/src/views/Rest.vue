@@ -86,6 +86,7 @@
           v-model="searchQuery"
           type="text"
           class="rest-search-input"
+          aria-label="搜索休憩方式或记录"
           placeholder="搜索休憩方式或记录..."
         />
         <button aria-label="清空搜索"
@@ -143,7 +144,7 @@
         <div class="rest-form-row">
           <div class="rest-form-field rest-form-field--half">
             <label class="rff-label">活动类型</label>
-            <select v-model="newBreak.activity" class="rff-select">
+            <select v-model="newBreak.activity" aria-label="休憩活动类型" class="rff-select">
               <option value="" disabled>选择活动</option>
               <option
                 v-for="p in practicesData"
@@ -159,6 +160,7 @@
               type="number"
               min="1"
               max="480"
+              aria-label="休憩时长（分钟）"
               class="rff-input"
             />
           </div>
@@ -182,6 +184,7 @@
               v-model="newBreak.note"
               type="text"
               class="rff-input"
+              aria-label="休憩备注（可选）"
               placeholder="记录感受..."
               maxlength="60"
             />
@@ -393,8 +396,8 @@
         <div v-if="hfReminders.length === 0" class="reminder-empty">暂无定时提醒 · 宪法门控默认静默</div>
       </div>
       <div class="reminder-add">
-        <input v-model="hfNewTitle" placeholder="提醒标题（如：护眼休息）" class="hf-input-title" />
-        <input v-model.number="hfNewMinute" type="number" min="0" max="59" placeholder="分钟" class="hf-input-min" />
+        <input v-model="hfNewTitle" placeholder="提醒标题（如：护眼休息）" aria-label="提醒标题" class="hf-input-title" />
+        <input v-model.number="hfNewMinute" type="number" min="0" max="59" placeholder="分钟" aria-label="提醒分钟" class="hf-input-min" />
         <button class="hf-btn-add hf-touch-target" @click="hfAddReminder">+ 添加</button>
       </div>
     </section>
@@ -411,6 +414,7 @@
                 v-model="editingPractice.name"
                 type="text"
                 class="rmf-input"
+                aria-label="休憩方式名称"
                 maxlength="10"
               />
             </div>
@@ -421,6 +425,7 @@
                 type="number"
                 min="0"
                 max="100"
+                aria-label="恢复力（0 到 100）"
                 class="rmf-input"
               />
               <div class="rmf-range-track">
@@ -437,6 +442,7 @@
                 @input="onTagsInput"
                 type="text"
                 class="rmf-input"
+                aria-label="休憩方式标签，逗号分隔"
                 placeholder="标签1、标签2"
               />
             </div>
