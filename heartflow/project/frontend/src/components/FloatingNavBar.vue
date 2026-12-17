@@ -338,7 +338,7 @@ onUnmounted(() => {
 // 不再写废弃的 starsMode/courtyardMode 双写字段。
 const configStore = useConfigStore()
 
-// 三态循环顺序（固定，单击前进一态）：3D 正厅 ↔ 2D 地图 ↔ 收回屏风
+// 三态循环顺序（固定，单击前进一态）：3D 院落 ↔ 2D 地图 ↔ 收回屏风
 const SURFACE_CYCLE = ['hall-3d', 'map-2d', 'screen'] as const
 
 // 当前态 / 下一态（非法值回落 screen）
@@ -356,9 +356,9 @@ const nextSurface = computed(
 
 // 图标 / 文案 / tooltip / aria 映射
 const SURFACE_META: Record<string, { label: string; tip: string; aria: string }> = {
-  'hall-3d': { label: '正厅', tip: '3D 正厅 · 拖拽环视 / 点物件进入', aria: '进入 3D 正厅' },
+  'hall-3d': { label: '院落', tip: '3D 院落 · 拖拽环视 / 点建筑进入', aria: '进入 3D 院落' },
   'map-2d': { label: '2D', tip: '2D 宅院地图 · 点击收起屏风', aria: '进入 2D 宅院地图' },
-  screen: { label: '收起', tip: '已收起 · 点击进入 3D 正厅', aria: '进入 3D 正厅' },
+  screen: { label: '收起', tip: '已收起 · 点击进入 3D 院落', aria: '进入 3D 院落' },
 }
 const currentMeta = computed(() => SURFACE_META[surfaceState.value])
 

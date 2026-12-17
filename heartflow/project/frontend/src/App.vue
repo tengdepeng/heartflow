@@ -555,7 +555,7 @@ const commandItems = computed<CommandItem[]>(() => {
     })
   const actions: CommandItem[] = [
     { id: 'act:astrolabe', kind: 'action', label: '星盘导航', keywords: 'astrolabe star map 星盘 导航', run: () => astrolabe.open('keyboard') },
-    { id: 'act:switch-view', kind: 'action', label: '切换 2D/3D 视图', keywords: 'switch 2d 3d view 视图 三维 二维 正厅 房间 切换 屏风 地图 氛围壳', run: () => openLayerSwitch() },
+    { id: 'act:switch-view', kind: 'action', label: '切换 2D/3D 视图', keywords: 'switch 2d 3d view 视图 三维 二维 正厅 院落 庭院 房间 切换 屏风 地图 氛围壳', run: () => openLayerSwitch() },
     { id: 'act:settings', kind: 'action', label: '打开设置', keywords: 'settings 设置 偏好 配置', hint: '/settings', run: () => safePush(router, '/settings') },
     { id: 'act:room-shell', kind: 'action', label: '房间外观设置', keywords: 'room shell appearance 房间 外观 统一 壳层 排版 设置', hint: '悬浮窗', run: () => { roomShellOpen.value = true } },
     { id: 'act:edge-panel', kind: 'action', label: '打开边缘面板', keywords: 'edge panel 边缘 相邻 房间 adjacent 导航', hint: '相邻房', run: () => { panelVisible.value = true } },

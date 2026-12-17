@@ -53,7 +53,7 @@ describe('SwitchPanel · 三层空间切换面板', () => {
     isOpenRef.value = true
   })
 
-  it('渲染 7 种底层氛围壳 + 3 种中层交互面（含重做后的正厅 3D）', async () => {
+  it('渲染 7 种底层氛围壳 + 3 种中层交互面（含重做后的院落 3D）', async () => {
     const w = await getWrapper()
     expect(w.find('.switch-panel').exists()).toBe(true)
     const chips = w.findAll('.sp-chip')
@@ -62,7 +62,7 @@ describe('SwitchPanel · 三层空间切换面板', () => {
     expect(w.text()).toContain('星辰 3D')
     expect(w.text()).toContain('视频')
     expect(w.text()).toContain('屏风')
-    expect(w.text()).toContain('正厅 3D')
+    expect(w.text()).toContain('院落 3D')
     expect(w.text()).toContain('地图 2D')
   })
 
