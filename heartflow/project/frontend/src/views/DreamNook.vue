@@ -470,6 +470,15 @@ section h3 {
   opacity: 0.35;
   cursor: not-allowed;
 }
+.dn-ghost-btn {
+  background: transparent;
+  border-color: var(--card-border, rgba(var(--accent-rgb), 0.2));
+  color: var(--text-secondary);
+}
+.dn-ghost-btn:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--text-primary);
+}
 
 .filter-row {
   display: flex;

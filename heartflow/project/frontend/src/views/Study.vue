@@ -1612,4 +1612,114 @@ useBodyScrollLock(overlayOpen)
     color: var(--accent-text);
   }
 }
+
+/* ---- H18 从备份导入面板：补齐缺失的布局与按钮样式 ---- */
+.h18-import-panel {
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border: 1px solid var(--card-border, rgba(var(--accent-rgb), 0.16));
+  border-radius: var(--hf-r-md, 10px);
+  background: var(--card-bg, rgba(var(--accent-rgb), 0.04));
+}
+.h18-import-panel .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
+}
+.h18-import-panel .panel-title {
+  font-size: var(--hf-f-base);
+  font-weight: var(--hf-fw-medium);
+  color: var(--text-primary);
+}
+.h18-import-panel .panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+}
+.h18-import-panel .hint {
+  margin: 0;
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+}
+.h18-import-panel .domain-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+}
+.h18-import-panel .domain-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--hf-s-xs);
+  max-height: 200px;
+  overflow: auto;
+  padding: var(--hf-s-sm);
+  border: 1px solid var(--card-border, rgba(var(--accent-rgb), 0.14));
+  border-radius: var(--hf-r-sm);
+  background: var(--hf-overlay-black-7);
+}
+.h18-import-panel .domain-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.h18-import-panel .import-result {
+  margin: 0;
+  font-size: var(--hf-f-xs);
+  color: var(--accent-text);
+}
+.h18-import-panel .btn-ghost,
+.h18-import-panel .btn-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+  border-radius: var(--hf-r-pill, 999px);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  background: transparent;
+  color: var(--text-secondary);
+  transition: all var(--hf-motion-md);
+}
+.h18-import-panel .btn-ghost {
+  min-height: 30px;
+  padding: 4px 12px;
+}
+.h18-import-panel .btn-mini {
+  min-height: 28px;
+  padding: 3px 10px;
+}
+.h18-import-panel .btn-ghost:hover,
+.h18-import-panel .btn-mini:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-rgb), 0.38);
+  color: var(--text-primary);
+}
+.h18-import-panel .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: var(--hf-ctrl-btn, 40px);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md, 10px);
+  border: 1px solid rgba(var(--accent-rgb), 0.42);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.28), rgba(var(--accent-rgb), 0.16));
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--hf-f-sm);
+  font-weight: var(--hf-fw-medium);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.12);
+  transition: all var(--hf-motion-md);
+}
+.h18-import-panel .btn-primary:hover {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.36), rgba(var(--accent-rgb), 0.22));
+  border-color: rgba(var(--accent-rgb), 0.58);
+  transform: translateY(-1px);
+}
 </style>

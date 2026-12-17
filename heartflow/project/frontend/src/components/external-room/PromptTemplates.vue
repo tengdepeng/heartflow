@@ -303,4 +303,15 @@ function duplicate(b: AIPromptTemplate): void {
 
 .pt-fade-enter-active, .pt-fade-leave-active { transition: opacity var(--hf-motion-md) var(--hf-ease-base); }
 .pt-fade-enter-from, .pt-fade-leave-to { opacity: 0; }
+
+/* 删除按钮危险语义 */
+.hf-btn.pt-danger {
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
+}
+.hf-btn.pt-danger:hover:not(:disabled) {
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5);
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
+}
 </style>

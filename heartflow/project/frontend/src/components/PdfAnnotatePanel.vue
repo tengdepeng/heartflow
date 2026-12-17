@@ -320,4 +320,55 @@ const {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* 文档栏与批注列表按钮：此前只有类名无样式，会露出原生灰按钮 */
+.pdf-ann-panel .btn-primary,
+.pdf-ann-panel .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: var(--hf-r-sm, 8px);
+  border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.3);
+  font-family: inherit;
+  font-size: var(--hf-f-sm, 13px);
+  cursor: pointer;
+  transition: all var(--hf-motion-md, 180ms);
+}
+.pdf-ann-panel .btn-primary {
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.18);
+  border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.42);
+  color: var(--accent-text, var(--accent, #7c6cf0));
+}
+.pdf-ann-panel .btn-primary:hover {
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.28);
+  border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.62);
+}
+.pdf-ann-panel .btn-ghost {
+  background: transparent;
+  border-color: var(--hf-border, #2a2d37);
+  color: var(--hf-text-muted, #9a9aa6);
+}
+.pdf-ann-panel .btn-ghost:hover {
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
+  border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.3);
+  color: var(--hf-text, #e8ece4);
+}
+.pdf-annorow .btn-mini {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--hf-r-xs, 6px);
+  border: 1px solid var(--hf-border, #2a2d37);
+  background: transparent;
+  color: var(--hf-text-muted, #9a9aa6);
+  font-family: inherit;
+  font-size: var(--hf-f-xs, 12px);
+  cursor: pointer;
+  transition: all var(--hf-motion-md, 180ms);
+}
+.pdf-annorow .btn-mini:hover {
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb, 196, 106, 90), 0.45);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb, 196, 106, 90));
+}
 </style>

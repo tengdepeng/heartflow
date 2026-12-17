@@ -358,6 +358,180 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* 睡眠面板自身的章节节奏：与 Rest.vue .rest 的 section 间距一致 */
+.sleep-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-3xl);
+}
+
+/* ---- 睡眠记录表单（与 Rest.vue 共用令牌，子组件需自带一份） ---- */
+.rest-form-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  width: 100%;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  background: var(--card-bg);
+  border: 1px dashed var(--card-border);
+  border-radius: var(--hf-r-sm);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--hf-f-sm);
+  letter-spacing: 1px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+  z-index: var(--hf-z-raised);
+  position: relative;
+}
+.rest-form-toggle:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--card-hover-border);
+  color: var(--text-primary);
+}
+.rest-form-toggle--active {
+  border-style: solid;
+  border-color: rgba(122, 184, 122, 0.2);
+  background: rgba(40, 55, 40, 0.5);
+}
+.rft-icon {
+  font-size: var(--hf-icon-sm);
+  font-weight: var(--hf-fw-light);
+  width: 20px;
+  text-align: center;
+}
+.rft-text { font-size: var(--hf-f-xs); }
+.rest-form {
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-xl);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--hf-r-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-md);
+  z-index: var(--hf-z-raised);
+  position: relative;
+  animation: rest-card-in var(--hf-motion-xl) var(--hf-ease-base) both;
+}
+.rest-form-row {
+  display: flex;
+  gap: var(--hf-s-md);
+}
+.rest-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+}
+.rest-form-field--half {
+  flex: 1;
+  min-width: 0;
+}
+.rff-label {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+.rff-input,
+.rff-select {
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  background: var(--hf-overlay-black-7);
+  border: 1px solid var(--card-border);
+  border-radius: var(--hf-r-xs);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--hf-f-sm);
+  outline: none;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+}
+.rff-input:focus,
+.rff-select:focus { border-color: rgba(122, 184, 122, 0.25); }
+.rff-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+.rff-select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0,0 L5,6 L10,0' fill='none' stroke='%23d8e8d8' stroke-width='1' opacity='0.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: var(--hf-s-3xl);
+}
+.rff-select option {
+  background: #0d0b09;
+  color: var(--text-primary);
+}
+.rff-mood-row {
+  display: flex;
+  gap: var(--hf-s-xs);
+}
+.rff-mood-btn {
+  flex: 1;
+  padding: var(--hf-s-sm) 0;
+  background: var(--hf-overlay-black-7);
+  border: 1px solid var(--card-border);
+  border-radius: var(--hf-r-xs);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--hf-f-sm);
+  cursor: pointer;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+  text-align: center;
+}
+.rff-mood-btn:hover {
+  border-color: rgba(122, 184, 122, 0.2);
+  color: var(--text-secondary);
+}
+.rff-mood-btn--active {
+  background: rgba(122, 184, 122, 0.15);
+  border-color: rgba(122, 184, 122, 0.3);
+  color: var(--accent-text);
+}
+.rest-form-actions {
+  display: flex;
+  gap: var(--hf-s-sm);
+  justify-content: flex-end;
+}
+.rfa-btn {
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-xs);
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+  border: 1px solid transparent;
+}
+.rfa-btn--primary {
+  background: rgba(122, 184, 122, 0.15);
+  border-color: rgba(122, 184, 122, 0.25);
+  color: var(--accent-text);
+}
+.rfa-btn--primary:hover:not(:disabled) {
+  background: rgba(122, 184, 122, 0.25);
+  border-color: rgba(122, 184, 122, 0.4);
+}
+.rfa-btn--primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.rfa-btn--cancel {
+  background: transparent;
+  border-color: var(--card-border);
+  color: var(--text-secondary);
+}
+.rfa-btn--cancel:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-secondary);
+}
+@keyframes rest-card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* ---- 睡眠仪表盘 ---- */
 .sleep-dashboard {
   display: grid;
@@ -842,6 +1016,14 @@ onMounted(() => {
   }
 
   .scalc-row {
+    flex-direction: column;
+  }
+
+  .rff-mood-row {
+    flex-wrap: wrap;
+  }
+
+  .rest-form-row {
     flex-direction: column;
   }
 }

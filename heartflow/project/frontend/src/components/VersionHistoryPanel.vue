@@ -469,6 +469,15 @@ function diffText(d: VersionDiff): string {
   color: rgb(var(--hf-ink-warm-196-106-90-rgb));
 }
 
+/* 模板使用 .vhp-btn-mini（与 hf-btn 叠加）：只收紧尺寸与圆角，保留 hf-btn 语义色 */
+.vhp-btn-mini {
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  min-height: var(--hf-ctrl-mini);
+  border-radius: var(--hf-r-pill);
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+}
+
 .vhp-diff {
   margin-top: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);

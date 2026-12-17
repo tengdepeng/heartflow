@@ -12,7 +12,7 @@
     <!-- 未生成今日推荐 -->
     <div v-if="!today" class="drp-empty">
       <p>今天还没有词汇推荐,生成后会按今日日期固定下来。</p>
-      <button class="wm-btn" :disabled="generating" @click="generate">
+      <button class="hf-btn wm-btn" :disabled="generating" @click="generate">
         {{ generating ? '生成中…' : '生成今日推荐' }}
       </button>
     </div>
@@ -50,7 +50,7 @@
 
       <p class="drp-tip">💡 {{ today.studyTip }}</p>
 
-      <button v-if="!completed" class="wm-btn" @click="complete">标记完成 ✓</button>
+      <button v-if="!completed" class="hf-btn wm-btn" @click="complete">标记完成 ✓</button>
       <span v-else class="drp-done">今日已完成 ✓</span>
     </div>
   </section>
@@ -167,4 +167,26 @@ function complete(): void {
 }
 .drp-tip { margin: 0; font-size: var(--hf-f-sm); color: rgb(var(--hf-ink-warm-224-169-109-rgb)); }
 .drp-done { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); font-size: var(--hf-f-sm); }
+/* DailyRecommendationPanel 是子组件，父视图 WordMirror.vue 的 scoped .wm-btn 到不了这里 */
+.wm-btn {
+  align-self: flex-start;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text, var(--accent));
+  font-family: inherit;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--hf-motion-md);
+}
+.wm-btn:hover:not(:disabled) {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: rgba(var(--accent-rgb), 0.85);
+}
+.wm-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
 </style>

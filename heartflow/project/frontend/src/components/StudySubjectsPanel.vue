@@ -129,7 +129,7 @@ async function onRemoveMaterial(id: string, name: string) {
         placeholder="新建学科，如「古希腊语」"
         @keyup.enter="onCreateSubject"
       />
-      <button type="button" @click="onCreateSubject">新建</button>
+      <button type="button" class="hf-btn hf-btn--sm" @click="onCreateSubject">新建</button>
     </div>
 
     <div class="body">

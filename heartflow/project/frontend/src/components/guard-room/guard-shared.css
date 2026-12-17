@@ -488,6 +488,22 @@
   cursor: default;
 }
 
+.guard-btn--sm {
+  padding: 4px 8px;
+  min-height: 28px;
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
+}
+.guard-btn--primary {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-color: rgba(var(--accent-rgb), 0.42);
+  color: var(--text-primary);
+}
+.guard-btn--primary:hover {
+  background: rgba(var(--accent-rgb), 0.28);
+  border-color: rgba(var(--accent-rgb), 0.55);
+}
+
 .guard-del {
   width: 22px;
   height: 22px;
