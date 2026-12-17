@@ -152,7 +152,7 @@ describe('use-note-character-cards', () => {
     const noteId = ref<string | undefined>('n2')
     ;(window as unknown as { prompt: (msg: string, def: string) => string | null }).prompt = () => '哈姆雷特'
     const c = useNoteCharacterCards({ notes, getNoteId: () => noteId.value })
-    c.addCharacterCard()
+    await c.addCharacterCard()
     expect(c.characterCards.value.length).toBe(1)
     const card = c.characterCards.value[0]
     expect(card.name).toBe('哈姆雷特')

@@ -3,6 +3,7 @@
 import { ref, watch, type Ref } from 'vue'
 import { storage } from '../../engine/storage'
 import type { Note } from '../../types'
+import { askPrompt } from '../../composables/usePrompt'
 
 const CARDS_ON_KEY = 'hf:note:character-cards:on'
 const CARDS_KEY = 'hf:note:character-cards'
@@ -29,9 +30,9 @@ export function useNoteCharacterCards(ctx: INoteCardsCtx) {
   const characterCards = ref<ICharacterCard[]>(storage.getKV(CARDS_KEY, []))
   watch(characterCards, (v) => storage.setKV(CARDS_KEY, v), { deep: true })
 
-  /** 新增卡片（名称经 prompt 获取，默认 kind=character） */
-  function addCharacterCard(): void {
-    const raw = window.prompt('卡片名称（角色 / 场景名）', '')
+  /** 新增卡片（名称经站内输入框获取，默认 kind=character） */
+  async function addCharacterCard(): Promise<void> {
+    const raw = await askPrompt('卡片名称（角色 / 场景名）', { title: '新建卡片', defaultValue: '' })
     if (raw === null) return
     const name = raw.trim()
     if (!name) return

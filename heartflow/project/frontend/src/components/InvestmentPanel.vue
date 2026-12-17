@@ -85,6 +85,7 @@ import {
 } from '../modules/reward/investment'
 import { useMultiCurrency, CURRENCY_LIST } from '../modules/reward/multi-currency'
 import { askConfirm } from '../composables/useConfirm'
+import { askPrompt } from '../composables/usePrompt'
 
 const KINDS: { value: HoldingKind; label: string }[] = [
   { value: 'stock', label: '股票' },
@@ -158,9 +159,9 @@ function createHolding(): void {
   form.value = { name: '', kind: 'stock', currency: base, quantity: 0, costPrice: 0, currentPrice: 0 }
   showCreate.value = false
 }
-function promptPrice(h: Holding): void {
+async function promptPrice(h: Holding): Promise<void> {
   const cur = h.currentPrice || h.costPrice || 0
-  const input = window.prompt('更新最新价', String(cur))
+  const input = await askPrompt('更新最新价', { title: '更新最新价', defaultValue: String(cur) })
   if (input === null) return
   const n = parseFloat(input)
   if (isNaN(n) || n < 0) return

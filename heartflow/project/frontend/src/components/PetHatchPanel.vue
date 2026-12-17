@@ -105,6 +105,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { usePetHatch, EGG_FORMS, MATERIAL_META, rewardForHouseLevel } from '../modules/pet-hatch'
 import { useDesktopCompanion } from '../modules/desktop-companion'
+import { askPrompt } from '../composables/usePrompt'
 
 const hatch = usePetHatch()
 const companion = useDesktopCompanion()
@@ -136,10 +137,10 @@ function onWarm() {
 }
 
 /** 孵化产物 → 交给 INCR-488 领养（不重造领养逻辑） */
-function onClaim() {
+async function onClaim() {
   const meta = hatch.claimHatched()
   if (!meta) return
-  const name = window.prompt('给它起个名字', meta.name)
+  const name = await askPrompt('给它起个名字', { title: '领养它', defaultValue: meta.name })
   if (name === null) return
   const finalName = name.trim() || meta.name
   companion.adopt(finalName, meta.companionForm)
