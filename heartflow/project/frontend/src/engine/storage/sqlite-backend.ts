@@ -21,7 +21,7 @@ import {
   sqliteGetKvBatch,
   sqliteSetKvBatch,
   sqliteDeleteKvBatch,
-} from '../tauri-bridge'
+} from './sqlite-kv-ipc'
 
 /**
  * 单键信封在 SQLite kv_store 中的键名。

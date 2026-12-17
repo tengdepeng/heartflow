@@ -8,7 +8,7 @@ import { SQLiteStorageBackend } from '../sqlite-backend'
 // Mock tauri-bridge
 const mockKvStore: Record<string, string> = {}
 
-vi.mock('../../tauri-bridge', () => ({
+vi.mock('../sqlite-kv-ipc', () => ({
   sqliteGetKvBatch: vi.fn(async (keys: string[]) => {
     const result: Record<string, string | null> = {}
     for (const key of keys) {

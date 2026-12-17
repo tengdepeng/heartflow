@@ -6,7 +6,7 @@
 import type { StorageSchema, AppConfig, WorldShellConfig } from '../../types'
 import { ref } from 'vue'
 import { isTauri } from '../../utils/platform'
-import { sqliteGetKv, sqliteSetKv } from '../tauri-bridge'
+import { sqliteGetKv, sqliteSetKv } from './sqlite-kv-ipc'
 import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 import { getSQLiteEnvelopeBackend, STORAGE_ENVELOPE_KEY } from './sqlite-backend'
 import { DEFAULT_GESTURE_BINDINGS } from '../../modules/gesture/defaultBindings'

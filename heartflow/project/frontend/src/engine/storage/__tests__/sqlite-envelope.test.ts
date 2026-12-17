@@ -27,7 +27,7 @@ const h = vi.hoisted(() => {
   }
 })
 
-vi.mock('../../tauri-bridge', () => ({
+vi.mock('../sqlite-kv-ipc', () => ({
   sqliteGetKv: h.sqliteGetKv,
   sqliteSetKv: h.sqliteSetKv,
   sqliteGetKvBatch: h.sqliteGetKvBatch,

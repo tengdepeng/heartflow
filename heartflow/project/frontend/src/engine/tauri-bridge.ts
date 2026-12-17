@@ -5,7 +5,8 @@
 
 // 平台抽象：复用项目统一平台检测。hasCapability('tauriApi') 在非 Tauri 环境（Web/移动端）
 // 恒为 false，用于桌面专属命令的降级（不发起 invoke，返回安全默认值或明确错误）。
-import { hasCapability, getPlatform, isTauriRuntime } from '../utils/platform'
+import { hasCapability, getPlatform } from '../utils/platform'
+import { getTauriInvoke as getInvoke } from './tauri-invoke'
 
 // ---- 类型定义 ----
 
@@ -53,34 +54,7 @@ export interface CommandResult<T = unknown> {
 }
 
 // ---- 内部辅助 ----
-
-type TauriInvoke = <T>(cmd: string, args?: Record<string, unknown>) => Promise<T>
-
-/**
- * 获取 Tauri invoke 函数（懒加载 + 缓存）
- * 仅在 Tauri 环境下可用，否则返回 null。
- *
- * 必须缓存「进行中的 Promise」而不是解析后的函数：首次动态 import 尚未完成时，
- * 若只缓存 initialized 标志，并发调用会读到仍为 null 的 _invoke 并直接判定
- * 非 Tauri 环境，导致后续查询全部静默失败（星盘连续输入即触发此竞态）。
- */
-let _invokePromise: Promise<TauriInvoke | null> | null = null
-
-function getInvoke(): Promise<TauriInvoke | null> {
-  // Web / 移动端无 Tauri runtime：@tauri-apps/api/core 虽可 import，但其 invoke
-  // 内部访问 window.__TAURI_INTERNALS__.invoke 会抛「reading 'invoke'」。
-  // 用统一能力检测提前判定，避免误判为「有 invoke」而绕过本地降级分支。
-  if (!isTauriRuntime()) return Promise.resolve(null)
-  if (!_invokePromise) {
-    _invokePromise = import('@tauri-apps/api/core')
-      // Web 端 @tauri-apps/api/core 已安装但无 Tauri runtime ⇒ mod.invoke 为 undefined。
-      // 必须校验函数类型，否则返回 undefined 会被当成「有 invoke」调用后抛
-      // Cannot read properties of undefined (reading 'invoke')，且绕过本地降级分支。
-      .then((mod) => (mod && typeof mod.invoke === 'function' ? (mod.invoke as TauriInvoke) : null))
-      .catch(() => null)
-  }
-  return _invokePromise
-}
+// getInvoke 来自 tauri-invoke.ts（无 tauri-bridge 依赖，避免存储核心形成循环导入）
 
 /**
  * 安全调用 Tauri 命令，自动处理异常
