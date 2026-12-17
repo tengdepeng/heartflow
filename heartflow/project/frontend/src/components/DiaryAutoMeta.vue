@@ -35,11 +35,12 @@
 
     <!-- 生成按钮 -->
     <button v-if="!meta" class="zim-refresh" @click="collect">此刻记一笔</button>
-    <button v-else class="zim-refresh" @click="collect" title="刷新为当前时刻">↻</button>
+    <button v-else class="zim-refresh" @click="collect" title="刷新为当前时刻"><UiIcon name="rotate-right" /></button>
   </div>
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { ref, computed, onMounted } from 'vue'
 import {
   useZeitgeist,

@@ -78,7 +78,7 @@
         </div>
         <div class="form-row">
           <input v-model="form.tagInput" placeholder="添加标签" class="dn-input" style="flex:1" @keydown.enter.prevent="addTag" />
-          <button @click="addTag" class="tag-btn" aria-label="添加标签">+</button>
+          <button @click="addTag" class="tag-btn" aria-label="添加标签"><UiIcon name="plus" /></button>
         </div>
         <div class="tag-list">
           <span v-for="(t, i) in form.tags" :key="i" class="tag-pill">{{ t }} <button @click="form.tags.splice(i,1)" class="tag-remove" aria-label="删除这个标签"><UiIcon name="close" /></button></span>

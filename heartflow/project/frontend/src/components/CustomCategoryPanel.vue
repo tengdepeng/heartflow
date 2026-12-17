@@ -19,7 +19,7 @@
         <span class="ccp-name">{{ c.label }}</span>
         <span v-if="c.parentLabel" class="ccp-parent">⊂ {{ c.parentLabel }}</span>
         <span v-if="c.builtin" class="hf-panel-status ccp-badge">内置</span>
-        <button class="hf-btn hf-btn--ghost" :title="'编辑 ' + c.label" @click="startEdit(c)">✏</button>
+        <button class="hf-btn hf-btn--ghost" :title="'编辑 ' + c.label" @click="startEdit(c)"><UiIcon name="edit" /></button>
         <button
           class="ccp-del"
           :disabled="c.builtin"
@@ -89,6 +89,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref } from 'vue'
 import { categoryOptions, type CustomCategory } from '../modules/reward/custom-category'
 

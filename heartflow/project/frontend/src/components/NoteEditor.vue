@@ -183,7 +183,7 @@
                         <option value="scene">场景</option>
                         <option value="other">其他</option>
                       </select>
-                      <button class="cc-del" @click="deleteCharacterCard(card.id)" aria-label="删除卡片">🗑</button>
+                      <button class="cc-del" @click="deleteCharacterCard(card.id)" aria-label="删除卡片"><UiIcon name="trash" /></button>
                     </div>
                     <input v-model="card.role" class="cc-field" placeholder="身份/角色（可选）" aria-label="身份" />
                     <textarea v-model="card.desc" class="cc-field cc-desc" placeholder="描述（可选）" aria-label="描述"></textarea>

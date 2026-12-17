@@ -41,7 +41,7 @@
           <span class="dw-card-icon">{{ WIDGET_META[w.type].icon }}</span>
           <span class="dw-card-title">{{ WIDGET_META[w.type].label }}</span>
           <div class="dw-card-actions">
-            <button class="dw-card-btn" title="隐藏（回主窗可恢复）" @click="hide(w.id)">👁</button>
+            <button class="dw-card-btn" title="隐藏（回主窗可恢复）" @click="hide(w.id)"><UiIcon name="eye" /></button>
             <button class="dw-card-btn dw-card-btn-danger" title="移除" @click="remove(w.id)"><UiIcon name="close" /></button>
           </div>
         </header>

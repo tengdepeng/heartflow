@@ -104,7 +104,7 @@
         <div class="exp-transfer-box">
           <span class="exp-transfer-label">传输码</span>
           <span class="exp-transfer-code">{{ exp.currentPackage.value.transferCode }}</span>
-          <button class="guard-del" @click="copyCode" title="复制传输码">⧉</button>
+          <button class="guard-del" @click="copyCode" title="复制传输码"><UiIcon name="copy" /></button>
         </div>
         <p class="exp-result-meta">
           包 {{ exp.currentPackage.value.manifest.packageId }} · 含 {{ exp.currentPackage.value.manifest.modules.length }} 模块 · 引渡密码 {{ exp.currentPackage.value.manifest.passcode }} · {{ expiryText }}
@@ -168,6 +168,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../ui/UiIcon.vue'
 import { computed, ref } from 'vue'
 import {
   useDataExtradition,

@@ -71,16 +71,17 @@
         <div class="scp-volume-fill" :style="{ width: `${Math.round(masterVolume * 100)}%` }"></div>
       </div>
       <div class="scp-volume-btns">
-        <button class="hf-btn" @click="setVolume(masterVolume - 0.1)" aria-label="减小音量">−</button>
+        <button class="hf-btn" @click="setVolume(masterVolume - 0.1)" aria-label="减小音量"><UiIcon name="minus" /></button>
         <button class="hf-btn" @click="setVolume(0)">静音</button>
         <button class="hf-btn" @click="setVolume(1)">最大</button>
-        <button class="hf-btn" @click="setVolume(masterVolume + 0.1)" aria-label="增大音量">+</button>
+        <button class="hf-btn" @click="setVolume(masterVolume + 0.1)" aria-label="增大音量"><UiIcon name="plus" /></button>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 import { computed, onMounted } from 'vue'
 import { useSoundscape } from '../modules/emotion/flower-season'
 import type { Soundscape, Season } from '../modules/emotion/flower-season'

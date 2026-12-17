@@ -165,7 +165,7 @@
                 <span v-else-if="forgetCtrl.getModuleAging(item.key)" class="aging-mark" :title="`自然老化标记 · 衰变等级 ${forgetCtrl.getModuleAging(item.key)!.decayLevel}`">
                   💤 Lv.{{ forgetCtrl.getModuleAging(item.key)!.decayLevel }}
                 </span>
-                <button class="guard-del" @click="showForgetMethodPicker(item.key, item.name, item.prefix)" title="遗忘此模块">🗑</button>
+                <button class="guard-del" @click="showForgetMethodPicker(item.key, item.name, item.prefix)" title="遗忘此模块"><UiIcon name="trash" /></button>
               </div>
             </div>
           </div>

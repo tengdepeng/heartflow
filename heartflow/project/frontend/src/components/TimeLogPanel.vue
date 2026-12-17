@@ -82,7 +82,7 @@
         </span>
         <div class="tlp-add">
           <input v-model="newCat" type="text" placeholder="加一个类别…" @keyup.enter="onAddCat" />
-          <button type="button" class="tlp-ghost" @click="onAddCat" aria-label="添加一个类别">+</button>
+          <button type="button" class="tlp-ghost" @click="onAddCat" aria-label="添加一个类别"><UiIcon name="plus" /></button>
         </div>
         <p v-if="catError" class="tlp-error">{{ catError }}</p>
       </div>

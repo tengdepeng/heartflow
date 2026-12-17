@@ -261,7 +261,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
           @blur="commitRenameCat(cat)"
         />
         <span class="cat-count">{{ list.length }}</span>
-        <button v-if="catEditing !== cat" class="cat-edit" title="重命名分类" @click="startRenameCat(cat)">✎</button>
+        <button v-if="catEditing !== cat" class="cat-edit" title="重命名分类" @click="startRenameCat(cat)"><UiIcon name="edit" /></button>
       </div>
       <div class="app-grid">
         <div

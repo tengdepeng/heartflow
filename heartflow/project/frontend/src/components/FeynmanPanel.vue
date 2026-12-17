@@ -66,7 +66,7 @@
               placeholder="讲不下去的地方…"
               @keyup.enter="onAddStuck(n.id)"
             />
-            <button type="button" class="fyn-ghost" @click="onAddStuck(n.id)" aria-label="添加一个讲不下去的点">+</button>
+            <button type="button" class="fyn-ghost" @click="onAddStuck(n.id)" aria-label="添加一个讲不下去的点"><UiIcon name="plus" /></button>
           </div>
         </div>
 

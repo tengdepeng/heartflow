@@ -153,7 +153,7 @@ onBeforeUnmount(() => {
               : '▶ 朗读'
         }}
       </button>
-      <button class="hf-btn" type="button" title="停止" @click="stopSpeak">⏹</button>
+      <button class="hf-btn" type="button" title="停止" @click="stopSpeak"><UiIcon name="stop" /></button>
       <button class="hf-btn" type="button" title="切换语速" @click="cycleRate">
         {{ tts.rate.value }}×
       </button>

@@ -118,7 +118,7 @@ function removeRule(ruleId: string) {
               @click="toggleRule(rule.id)"
               :title="rule.enabled ? '禁用' : '启用'"
             >{{ rule.enabled ? '●' : '○' }}</button>
-            <button class="rule-btn" @click="emit('editRule', rule)" title="编辑">✏</button>
+            <button class="rule-btn" @click="emit('editRule', rule)" title="编辑"><UiIcon name="edit" /></button>
             <button class="rule-btn rule-btn-del" @click="removeRule(rule.id)" title="删除"><UiIcon name="close" /></button>
           </div>
         </div>

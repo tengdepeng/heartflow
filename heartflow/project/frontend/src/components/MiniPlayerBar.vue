@@ -31,7 +31,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
       <button class="hf-btn mpb-toggle" type="button" :title="playing ? '暂停' : '播放'" @click="toggle">
         {{ playing ? '⏸' : '▶' }}
       </button>
-      <button class="hf-btn mpb-dismiss" type="button" title="收起" @click="dismiss">⌄</button>
+      <button class="hf-btn mpb-dismiss" type="button" title="收起" @click="dismiss"><UiIcon name="caret-down" /></button>
       <button class="hf-btn mpb-close" type="button" title="关闭并停止" @click="close"><UiIcon name="close" /></button>
     </div>
   </Transition>

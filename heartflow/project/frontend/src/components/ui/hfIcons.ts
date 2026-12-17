@@ -36,6 +36,14 @@ export const UI_ICONS = {
   pause: 'M8 5v14M16 5v14',
   'rotate-left': 'M4 12a8 8 0 1 1 2.4 5.7M4 5v4h4',
   'rotate-right': 'M20 12a8 8 0 1 0-2.4 5.7M20 5v4h-4',
+  minus: 'M5 12h14',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+  copy: 'M8 8h11v12H8ZM5 16H4V4h11v1',
+  star: 'M12 4l2.4 5 5.5.8-4 3.9 1 5.5-4.9-2.6-4.9 2.6 1-5.5-4-3.9 5.5-.8Z',
+  check: 'M5 12l5 5 9-10',
+  stop: 'M7 7h10v10H7Z',
+  eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+  upload: 'M12 16V4M7 9l5-5 5 5M4 17v3h16v-3',
 } as const
 
 export type UiIconName = keyof typeof UI_ICONS

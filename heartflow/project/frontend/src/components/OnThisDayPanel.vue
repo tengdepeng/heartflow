@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from './ui/UiIcon.vue'
 // ============================================================
 // 时间长廊 · 历史上的今天面板（INCR-510）
 // 展示「今日历史事件」，支持分类筛选 / 关键词搜索 / 按日期浏览 /
@@ -121,7 +122,7 @@ function rollRandom(): void {
       <div v-for="e in favEvents" :key="'fav-' + e.id" class="otd-item is-fav">
         <span class="otd-year">{{ formatYear(e.year) }}</span>
         <span class="otd-text">{{ e.title }}</span>
-        <button class="otd-star is-on" type="button" aria-label="取消收藏" @click="toggleFav(e.id)">★</button>
+        <button class="otd-star is-on" type="button" aria-label="取消收藏" @click="toggleFav(e.id)"><UiIcon name="star" /></button>
       </div>
     </div>
 

@@ -82,9 +82,9 @@
               :title="config.active ? '停用' : '激活'"
               @click.stop="toggleActive(config.id)"
             >{{ config.active ? '⏸' : '▶' }}</button>
-            <button class="config-btn" title="编辑" @click.stop="openEditConfig(config)">✏</button>
-            <button class="config-btn" title="导出" @click.stop="exportOne(config)">📤</button>
-            <button class="config-btn config-btn-del" title="删除" @click.stop="confirmDelete(config)">🗑</button>
+            <button class="config-btn" title="编辑" @click.stop="openEditConfig(config)"><UiIcon name="edit" /></button>
+            <button class="config-btn" title="导出" @click.stop="exportOne(config)"><UiIcon name="upload" /></button>
+            <button class="config-btn config-btn-del" title="删除" @click.stop="confirmDelete(config)"><UiIcon name="trash" /></button>
             <span class="expand-icon">{{ expandedConfigs.has(config.id) ? '▾' : '▸' }}</span>
           </div>
         </div>
@@ -192,6 +192,7 @@
 </template>
 
 <script setup lang="ts">
+import UiIcon from '../components/ui/UiIcon.vue'
 defineProps<{ embedded?: boolean }>()
 import { ref, reactive, computed, onMounted } from 'vue'
 import { showToast } from '../modules/toast'

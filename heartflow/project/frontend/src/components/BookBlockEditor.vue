@@ -42,7 +42,7 @@
           <span class="bbe-block-actions">
             <button type="button" class="bbe-mini" :title="'向上移动'" :data-test="`bbe-up-${idx}`" :disabled="idx === 0" @click="moveUp(b.id)"><UiIcon name="up" /></button>
             <button type="button" class="bbe-mini" :title="'向下移动'" :data-test="`bbe-down-${idx}`" :disabled="idx === blocks.length - 1" @click="moveDown(b.id)"><UiIcon name="down" /></button>
-            <button type="button" class="bbe-mini" title="复制此块" :data-test="`bbe-dup-${idx}`" @click="dup(b.id)">⧉</button>
+            <button type="button" class="bbe-mini" title="复制此块" :data-test="`bbe-dup-${idx}`" @click="dup(b.id)"><UiIcon name="copy" /></button>
             <button type="button" class="bbe-mini bbe-danger" title="删除此块" :data-test="`bbe-del-${idx}`" @click="del(b.id)"><UiIcon name="close" /></button>
           </span>
         </div>

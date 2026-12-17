@@ -423,7 +423,7 @@
             </div>
             <p class="rw-timeline-desc" v-if="r.description">{{ r.description }}</p>
             <div class="rw-timeline-actions">
-              <button class="rw-timeline-btn" @click="editRecord(r)" aria-label="编辑这条记录">✏</button>
+              <button class="rw-timeline-btn" @click="editRecord(r)" aria-label="编辑这条记录"><UiIcon name="edit" /></button>
               <button class="rw-timeline-btn rw-timeline-btn--del" @click="deleteRecord(r.id)" aria-label="删除这条记录"><UiIcon name="close" /></button>
             </div>
           </div>
