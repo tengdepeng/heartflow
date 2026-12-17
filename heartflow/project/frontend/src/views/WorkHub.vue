@@ -116,14 +116,14 @@
         />
         <!-- 添加工痕 -->
         <div class="add-row">
-          <input v-model="markForm.part" placeholder="部位（颈/肩/腰…）" class="wh-input" />
-          <input v-model="markForm.desc" placeholder="描述" class="wh-input" />
-          <select v-model="markForm.severity" class="wh-select">
+          <input v-model="markForm.part" placeholder="部位（颈/肩/腰…）" aria-label="身体部位" class="wh-input" />
+          <input v-model="markForm.desc" placeholder="描述" aria-label="印记描述" class="wh-input" />
+          <select v-model="markForm.severity" aria-label="印记严重程度" class="wh-select">
             <option value="mild">轻微</option>
             <option value="moderate">中等</option>
             <option value="severe">严重</option>
           </select>
-          <button @click="addMark" class="hf-btn" aria-label="添加身体印记">+</button>
+          <button type="button" @click="addMark" class="hf-btn" aria-label="添加身体印记">+</button>
         </div>
       </section>
     </div>
@@ -175,12 +175,12 @@
         />
         <!-- 添加劳酬 -->
         <div class="add-row">
-          <input v-model="valForm.text" placeholder="这份工作让我学到了/失去了…" class="wh-input" style="flex:2" />
-          <select v-model="valForm.type" class="wh-select">
+          <input v-model="valForm.text" placeholder="这份工作让我学到了/失去了…" aria-label="工作价值内容" class="wh-input" style="flex:2" />
+          <select v-model="valForm.type" aria-label="价值类型：获得或损失" class="wh-select">
             <option value="gain">获得</option>
             <option value="loss">损失</option>
           </select>
-          <button @click="addValue" class="hf-btn" aria-label="添加价值">+</button>
+          <button type="button" @click="addValue" class="hf-btn" aria-label="添加价值">+</button>
         </div>
       </section>
     </div>
@@ -217,9 +217,9 @@
         />
         <!-- 添加成果 -->
         <div class="add-row">
-          <input v-model="workForm.title" placeholder="成果名称" class="wh-input" />
-          <input v-model="workForm.desc" placeholder="描述" class="wh-input" />
-          <button @click="addWork" class="hf-btn" aria-label="添加成果">+</button>
+          <input v-model="workForm.title" placeholder="成果名称" aria-label="工作成果名称" class="wh-input" />
+          <input v-model="workForm.desc" placeholder="描述" aria-label="工作成果描述" class="wh-input" />
+          <button type="button" @click="addWork" class="hf-btn" aria-label="添加成果">+</button>
         </div>
       </section>
     </div>
@@ -259,14 +259,14 @@
         />
         <!-- 添加业脉 -->
         <div class="add-row">
-          <input v-model="netForm.name" placeholder="姓名" class="wh-input" />
-          <select v-model="netForm.role" class="wh-select">
+          <input v-model="netForm.name" placeholder="姓名" aria-label="职业关系联系人姓名" class="wh-input" />
+          <select v-model="netForm.role" aria-label="职业关系角色" class="wh-select">
             <option value="mentor">导师</option>
             <option value="peer">同事</option>
             <option value="boss">上级</option>
             <option value="client">客户</option>
           </select>
-          <button @click="addNet" class="hf-btn" aria-label="添加关系">+</button>
+          <button type="button" @click="addNet" class="hf-btn" aria-label="添加关系">+</button>
         </div>
       </section>
     </div>
@@ -299,13 +299,13 @@
         />
         <!-- 添加行囊 -->
         <div class="add-row">
-          <input v-model="skillForm.name" placeholder="技能/工具名" class="wh-input" />
-          <select v-model="skillForm.level" class="wh-select">
+          <input v-model="skillForm.name" placeholder="技能/工具名" aria-label="技能或工具名称" class="wh-input" />
+          <select v-model="skillForm.level" aria-label="技能熟练程度" class="wh-select">
             <option value="3">熟练</option>
             <option value="2">掌握</option>
             <option value="1">学习中</option>
           </select>
-          <button @click="addSkill" class="hf-btn" aria-label="添加技能">+</button>
+          <button type="button" @click="addSkill" class="hf-btn" aria-label="添加技能">+</button>
         </div>
       </section>
     </div>
@@ -339,15 +339,15 @@
         />
         <!-- 添加息壤 -->
         <div class="add-row">
-          <input v-model="breakForm.text" placeholder="午休/茶歇/摸鱼/年假…" class="wh-input" />
-          <select v-model="breakForm.type" class="wh-select">
+          <input v-model="breakForm.text" placeholder="午休/茶歇/摸鱼/年假…" aria-label="间歇说明" class="wh-input" />
+          <select v-model="breakForm.type" aria-label="间歇类型" class="wh-select">
             <option value="lunch">午休</option>
             <option value="tea">茶歇</option>
             <option value="slack">摸鱼</option>
             <option value="vacation">年假</option>
             <option value="other">其他</option>
           </select>
-          <button @click="addBreak" class="hf-btn" aria-label="添加间歇">+</button>
+          <button type="button" @click="addBreak" class="hf-btn" aria-label="添加间歇">+</button>
         </div>
       </section>
     </div>

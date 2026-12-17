@@ -38,44 +38,44 @@
 
     <!-- 工具栏 -->
     <div data-enter class="toolbar">
-      <input class="search-input" v-model="searchQuery" placeholder="搜索书签…" />
-      <select class="folder-select" v-model="filterFolder">
+      <input class="search-input" v-model="searchQuery" placeholder="搜索书签…" aria-label="搜索书签" />
+      <select class="folder-select" v-model="filterFolder" aria-label="按分类筛选书签">
         <option value="">全部分类</option>
         <option v-for="f in folders" :key="f" :value="f">{{ f }}</option>
       </select>
-      <select class="status-select" v-model="filterStatus">
+      <select class="status-select" v-model="filterStatus" aria-label="按状态筛选书签">
         <option value="all">全部状态</option>
         <option value="active">活跃</option>
         <option value="archived">已归档</option>
       </select>
-      <button class="hf-btn" @click="openAddForm">+ 新书签</button>
-      <button class="hf-btn bm-ghost-btn" @click="exportBookmarks">导出</button>
-      <button class="hf-btn bm-ghost-btn" @click="triggerImport">导入</button>
-      <input ref="importInput" type="file" accept=".json,.txt" style="display:none" @change="importBookmarks" />
+      <button type="button" class="hf-btn" @click="openAddForm">+ 新书签</button>
+      <button type="button" class="hf-btn bm-ghost-btn" @click="exportBookmarks">导出</button>
+      <button type="button" class="hf-btn bm-ghost-btn" @click="triggerImport">导入</button>
+      <input ref="importInput" type="file" accept=".json,.txt" style="display:none" aria-label="导入书签文件" @change="importBookmarks" />
     </div>
 
     <!-- 添加/编辑表单 -->
     <div data-enter v-if="showAddForm" class="add-form">
       <div class="form-row">
-        <input class="form-input" v-model="editUrl" placeholder="URL（必填）" @keydown.enter="saveBookmark" />
-        <input class="form-input" v-model="editTitle" placeholder="标题" @keydown.enter="saveBookmark" />
+        <input class="form-input" v-model="editUrl" placeholder="URL（必填）" aria-label="书签网址 URL" @keydown.enter="saveBookmark" />
+        <input class="form-input" v-model="editTitle" placeholder="标题" aria-label="书签标题" @keydown.enter="saveBookmark" />
       </div>
       <div class="form-row">
-        <input class="form-input" v-model="editFolder" placeholder="分类（可选）" list="folder-suggestions" />
+        <input class="form-input" v-model="editFolder" placeholder="分类（可选）" aria-label="书签分类" list="folder-suggestions" />
         <datalist id="folder-suggestions">
           <option v-for="f in folders" :key="f">{{ f }}</option>
         </datalist>
-        <input class="form-input" v-model="editTags" placeholder="标签，逗号分隔" />
+        <input class="form-input" v-model="editTags" placeholder="标签，逗号分隔" aria-label="书签标签，逗号分隔" />
       </div>
       <div class="form-row">
-        <input class="form-input" v-model="editDescription" placeholder="简短描述（可选）" />
+        <input class="form-input" v-model="editDescription" placeholder="简短描述（可选）" aria-label="书签简短描述" />
       </div>
       <div class="form-row">
-        <textarea class="form-textarea" v-model="editNote" placeholder="私人备注（可选）" rows="2" />
+        <textarea class="form-textarea" v-model="editNote" placeholder="私人备注（可选）" aria-label="书签私人备注" rows="2" />
       </div>
       <div class="form-actions">
-        <button class="hf-btn" @click="saveBookmark">{{ editingId ? '更新' : '放入抽屉' }}</button>
-        <button class="hf-btn bm-ghost-btn" @click="cancelEdit">取消</button>
+        <button type="button" class="hf-btn" @click="saveBookmark">{{ editingId ? '更新' : '放入抽屉' }}</button>
+        <button type="button" class="hf-btn bm-ghost-btn" @click="cancelEdit">取消</button>
       </div>
     </div>
 
