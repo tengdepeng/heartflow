@@ -1921,4 +1921,27 @@ const restTips: RestTip[] = [
 [data-bg="light"] .rest-season-badge { --w2-rest-season-badge-fg: rgb(134, 127, 183); }
 [data-bg="light"] .reminder-empty { --w2-reminder-empty-fg: rgb(134, 127, 120); }
 [data-bg="light"] .hf-btn-add { --w2-hf-btn-add-fg: rgb(141, 135, 188); }
+
+/* 休憩记录导出：此前只有 .btn-primary 类名没有样式，会退化成原生灰按钮 */
+.rest-export-bar { display: flex; justify-content: flex-end; margin-top: var(--hf-s-md); }
+.rest-export-bar .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hf-s-sm, 8px);
+  min-height: var(--hf-ctrl-btn, 40px);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  border-radius: var(--hf-r-md, 10px);
+  background: var(--accent);
+  color: #1a1208;
+  font: inherit;
+  font-size: var(--hf-f-sm);
+  font-weight: var(--hf-fw-semibold, 600);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.15);
+  transition: filter var(--hf-motion-md), transform var(--hf-motion-md);
+}
+.rest-export-bar .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.rest-export-bar .btn-primary:active { transform: translateY(1px) scale(0.98); }
 </style>

@@ -1373,4 +1373,26 @@ onMounted(() => {
     color: var(--accent-text);
   }
 }
+
+/* 频道授权按钮：补齐缺失样式，沿用全站胶囊小按钮语法 */
+.channel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.26);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text, var(--accent));
+  font: inherit;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+  transition: background-color var(--hf-motion-md), border-color var(--hf-motion-md), color var(--hf-motion-md);
+}
+.channel-btn:hover {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  color: var(--text-primary);
+}
 </style>

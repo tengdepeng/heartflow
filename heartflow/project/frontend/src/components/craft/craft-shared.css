@@ -1919,3 +1919,27 @@
 /* W2 deep: ornament glyph base alpha 0.4 fails on both themes. Scoped under .craft root to avoid other routes. */
 .craft .orn-diamond { color: var(--w2-craft-orn-fg, var(--craft-accent, #b8a080)); opacity: 0.9; }
 [data-bg="light"] .craft .orn-diamond { --w2-craft-orn-fg: rgba(62, 52, 40, 0.9); opacity: 1; }
+
+/* 材料库存加减按钮：此前只有 class 没有规则，会露出原生灰按钮 */
+.mat-qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--hf-f-sm);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--hf-motion-md), border-color var(--hf-motion-md), opacity var(--hf-motion-md);
+}
+.mat-qty-btn:hover:not(:disabled) {
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.36);
+}
+.mat-qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }

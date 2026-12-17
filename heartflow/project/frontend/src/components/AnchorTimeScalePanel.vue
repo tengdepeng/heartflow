@@ -141,7 +141,8 @@ function prioLabel(a: Anchor) {
 .ats-nav { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .ats-nav-btn { width: 26px; height: 26px; border-radius: var(--hf-r-sm); border: 1px solid var(--hf-overlay-white-8); background: transparent; color: inherit; cursor: pointer; }
 .ats-nav-btn:disabled { opacity: 0.5; cursor: default; }
-.ats-nav-label { flex: 1; text-align: center; font-size: var(--hf-f-sm); color: #e8dcc8; padding: var(--hf-s-xs); cursor: pointer; }
+.ats-nav-label { flex: 1; text-align: center; font-family: inherit; font-size: var(--hf-f-sm); color: #e8dcc8; padding: var(--hf-s-xs); border: 0; border-radius: var(--hf-r-sm); background: transparent; cursor: pointer; transition: background-color var(--hf-motion-md), color var(--hf-motion-md); }
+.ats-nav-label:hover { background: var(--hf-overlay-white-5); color: var(--accent-text, #e8dcc8); }
 
 .ats-summary { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
 .ats-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: var(--hf-overlay-white-3); border: 1px solid var(--hf-overlay-white-6); opacity: 0.8; }

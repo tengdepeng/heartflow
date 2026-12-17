@@ -10,6 +10,9 @@ import './assets/design-tokens.css'
 // 该 class 目前尚未挂载到任何视图 ⇒ 本导入零影响；Step 2 挂类后仅在岁时阁生效，
 // 全局 --accent（紫）与其它房间不受影响。
 import './assets/seasonal-room.css'
+// 全站按钮与面板共享基线（.hf-btn / .hf-panel / .hf-chip 等）。
+// 600+ 面板只写 class 不 import BaseButton，缺了这行全站 hf-btn 会退化成原生按钮。
+import './assets/panel-system.css'
 import './assets/animations.css'
 import './assets/popover-unify.css'
 import './assets/layout-contract.css'

@@ -4,7 +4,10 @@
  * 可直接用 `.hf-btn .hf-btn--primary` 等 class，无需 import BaseButton 组件。
  * ============================================================ */
 
-/* ---- hf-btn（全局共享按钮 class，不依赖 BaseButton 组件） ---- */
+/* ---- hf-btn（全站唯一按钮基线，不依赖 BaseButton 组件） ----
+   注意：本文件必须在 main.ts 入口导入，否则散落在 600+ 面板里的
+   <button class="hf-btn ..."> 会退化成浏览器原生灰按钮，房间之间各丑各的。
+   旧模板里的 `.primary/.secondary/.ghost/.danger/.small` 作为兼容别名一并收口到同一视觉。 */
 .hf-btn {
   display: inline-flex;
   align-items: center;
@@ -12,22 +15,27 @@
   gap: var(--hf-s-sm, 8px);
   min-height: var(--hf-ctrl-btn, 40px);
   padding: var(--hf-s-md, 12px) var(--hf-s-xl, 20px);
-  border: 1px solid transparent;
+  /* 默认态＝安静玻璃按钮：任何裸 hf-btn 都不再露出浏览器原生灰底 */
+  border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.22);
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
+  color: var(--text-primary, var(--hf-text, #e8edf5));
   border-radius: var(--hf-r-md, 10px);
-  font-family: var(--font-body-zh);
+  font-family: var(--font-body-zh, inherit);
   font-size: var(--hf-f-base, 14px);
-  font-weight: var(--hf-fw-semibold);
+  font-weight: var(--hf-fw-semibold, 600);
   line-height: 1.2;
   cursor: pointer;
   user-select: none;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   transition:
-    background-color var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
-    border-color var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
-    color var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
-    box-shadow var(--hf-motion-md, 180ms) var(--hf-ease-base, ease),
-    transform var(--hf-motion-md, 180ms) var(--hf-ease-base, ease);
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    filter calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
   -webkit-tap-highlight-color: transparent;
 }
 .hf-btn:focus-visible {
@@ -38,39 +46,158 @@
   opacity: 0.45;
   cursor: not-allowed;
   filter: grayscale(0.25);
+  box-shadow: none;
+  transform: none;
 }
-.hf-btn--sm {
+.hf-btn--sm,
+.hf-btn.small {
   min-height: 28px;
   padding: var(--hf-s-xs, 4px) var(--hf-s-sm, 8px);
   font-size: var(--hf-f-xs, 12px);
-  font-weight: var(--hf-fw-medium);
+  font-weight: var(--hf-fw-medium, 500);
   border-radius: var(--hf-r-xs, 4px);
 }
+.hf-btn--sm::before,
+.hf-btn.small::before { display: none; }
 .hf-btn--block { width: 100%; }
-.hf-btn--primary {
+
+/* 光泽扫过：仅悬停 primary/secondary 时掠过一道细高光 */
+.hf-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 32%, rgba(var(--hf-white-rgb), 0.22) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform calc(calc(var(--hf-motion-3xl) - 50ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  /* :where 保持零特异性：只给默认态补悬停，不覆盖 primary/secondary/ghost/danger */
+  :where(.hf-btn:hover:not(:disabled)) {
+    background: rgba(var(--accent-rgb, 212, 165, 116), 0.15);
+    border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.34);
+  }
+  .hf-btn--primary:hover::before,
+  .hf-btn.primary:hover::before,
+  .hf-btn--secondary:hover::before,
+  .hf-btn.secondary:hover::before { transform: translateX(130%); }
+}
+.hf-btn--primary,
+.hf-btn.primary {
   background: var(--accent);
   color: #1a1208;
 }
-.hf-btn--secondary {
+.hf-btn--secondary,
+.hf-btn.secondary {
   background: transparent;
-  color: var(--accent-text);
+  color: var(--accent-text, var(--accent));
   border-color: var(--border-color);
 }
-.hf-btn--ghost {
+.hf-btn--ghost,
+.hf-btn.ghost {
   background: transparent;
-  color: var(--text-medium);
+  color: var(--text-medium, var(--text-secondary));
 }
-.hf-btn--danger {
-  background: var(--danger);
+.hf-btn--danger,
+.hf-btn.danger {
+  background: var(--danger, #e05a5a);
   color: #1a0a0a;
 }
 @media (hover: hover) {
-  .hf-btn--primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-  .hf-btn--secondary:hover:not(:disabled) { background: var(--bg-surface); border-color: var(--accent-dim); }
-  .hf-btn--ghost:hover:not(:disabled) { background: var(--bg-surface); color: var(--text-primary); }
-  .hf-btn--danger:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+  .hf-btn--primary:hover:not(:disabled),
+  .hf-btn.primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+  }
+  .hf-btn--secondary:hover:not(:disabled),
+  .hf-btn.secondary:hover:not(:disabled) {
+    background: var(--bg-surface);
+    border-color: var(--accent-dim, var(--accent));
+  }
+  .hf-btn--ghost:hover:not(:disabled),
+  .hf-btn.ghost:hover:not(:disabled) {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+  .hf-btn--danger:hover:not(:disabled),
+  .hf-btn.danger:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
 }
 .hf-btn:active:not(:disabled) { transform: translateY(1px) scale(0.975); }
+.hf-btn--secondary:active:not(:disabled),
+.hf-btn.secondary:active:not(:disabled) {
+  background: var(--accent-glow, var(--bg-surface));
+  border-color: var(--accent-dim, var(--accent));
+}
+.hf-btn--ghost:active:not(:disabled),
+.hf-btn.ghost:active:not(:disabled) {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* ---- 房间内漏样式按钮兜底 ----
+   一些子组件/插槽按钮只写了 class 没带对应 scoped 规则，会退化成原生灰按钮；
+   这里用全站统一的胶囊/描边语法兜底，已有 scoped 规则的组件仍可覆盖。 */
+.stylus-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xs, 4px);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
+  color: var(--text-secondary, var(--hf-text, #e8edf5));
+  font: inherit;
+  font-size: var(--hf-f-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--hf-motion-md, 180ms) var(--hf-ease-base), border-color var(--hf-motion-md, 180ms) var(--hf-ease-base), color var(--hf-motion-md, 180ms) var(--hf-ease-base);
+}
+.stylus-btn:hover {
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.14);
+  border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.3);
+  color: var(--text-primary);
+}
+.adj-nav > button:not(.adj-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: var(--hf-r-pill);
+  border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.18);
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
+  color: var(--text-secondary, var(--hf-text));
+  font: inherit;
+  font-size: var(--hf-f-xs);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color var(--hf-motion-md, 180ms) var(--hf-ease-base), border-color var(--hf-motion-md, 180ms) var(--hf-ease-base), color var(--hf-motion-md, 180ms) var(--hf-ease-base);
+}
+.adj-nav > button:not(.adj-btn):hover {
+  color: var(--accent-text, var(--accent));
+  border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.34);
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.14);
+}
+button.breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--hf-r-sm);
+  background: transparent;
+  color: var(--accent-text, var(--accent));
+  font: inherit;
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+}
+button.breadcrumb-link:hover {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
+}
 
 /* ---- hf-panel 头部共享 class ---- */
 .hf-panel {
@@ -150,5 +277,15 @@
 .hf-stat-label { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb, 45, 38, 30), 0.5); }
 
 @media (max-width: 639px) {
-  .hf-btn { min-height: 38px; padding: var(--hf-s-sm) var(--hf-s-lg); font-size: var(--hf-f-sm); }
+  .hf-btn {
+    min-height: 38px;
+    padding: var(--hf-s-sm) var(--hf-s-lg);
+    font-size: var(--hf-f-sm);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-btn::before { display: none; }
+  .hf-btn,
+  .hf-btn:hover,
+  .hf-btn:active { transition-duration: 0.01ms !important; transform: none !important; }
 }

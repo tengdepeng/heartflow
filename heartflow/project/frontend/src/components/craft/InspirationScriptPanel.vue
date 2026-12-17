@@ -284,11 +284,22 @@ defineExpose({ script })
 <style scoped>
 .isp-switch {
   margin-left: auto;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  font: inherit;
+  font-size: var(--hf-f-xs, 12px);
   padding: 2px 10px;
-  border-radius: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.26);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text, var(--accent));
   cursor: pointer;
+  transition: background-color var(--hf-motion-md), border-color var(--hf-motion-md), color var(--hf-motion-md);
 }
+.isp-switch:hover { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.4); }
+.isp-switch[aria-pressed="true"] { border-color: rgba(var(--accent-rgb), 0.4); background: rgba(var(--accent-rgb), 0.16); color: var(--text-primary); }
 .isp-off { padding: 24px 0; }
 .isp-stats { margin-bottom: 14px; }
 .isp-create { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }

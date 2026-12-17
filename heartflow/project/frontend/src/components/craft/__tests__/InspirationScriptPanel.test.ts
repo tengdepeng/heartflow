@@ -70,7 +70,7 @@ describe('InspirationScriptPanel', () => {
 
     // 默认进入节拍 tab，加一条节拍
     await w.find('.isp-beats .form-input').setValue('开端')
-    await w.find('.isp-beats .isp-btn-sm').trigger('click')
+    await w.find('.isp-beats .hf-btn--sm').trigger('click')
     await w.vm.$nextTick()
     expect((w.find('.isp-beat-title').element as HTMLInputElement).value).toBe('开端')
 
@@ -99,12 +99,12 @@ describe('InspirationScriptPanel', () => {
     const inspInputs = w.findAll('.isp-inspirations .form-input')
     await inspInputs[0].setValue('梦境残片')
     await inspInputs[1].setValue('雨中站台')
-    await w.find('.isp-inspirations .isp-btn-sm').trigger('click')
+    await w.find('.isp-inspirations .hf-btn--sm').trigger('click')
     await w.vm.$nextTick()
     expect(w.text()).toContain('梦境残片')
 
     // 转为节拍
-    await w.find('.isp-insp .isp-btn-sm').trigger('click')
+    await w.find('.isp-insp .hf-btn--sm').trigger('click')
     await w.vm.$nextTick()
     expect(w.text()).toContain('源自灵感：梦境残片')
   })
