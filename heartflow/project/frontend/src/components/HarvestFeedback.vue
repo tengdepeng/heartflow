@@ -76,6 +76,11 @@ function dismiss(): void {
 }
 .hf-harvest-feedback__close {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
   appearance: none;
   border: none;
   background: transparent;

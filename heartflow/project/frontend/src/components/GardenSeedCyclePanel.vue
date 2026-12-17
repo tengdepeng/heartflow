@@ -10,13 +10,13 @@
         把逸趣阁的心情种子播种为心流花园的花株；本轮专注走完后，再把花株收成新种子。
         只在本机流转，不联网、不上报。
       </p>
-      <button class="hf-btn" data-testid="gsc-enable" @click="setEnabled(true)">开启种子库闭环</button>
+      <button type="button" class="hf-btn" data-testid="gsc-enable" @click="setEnabled(true)">开启种子库闭环</button>
     </div>
 
     <template v-else>
       <div class="gsc-bar">
         <span class="gsc-note">种子 {{ seeds.length }} 颗 · 本轮 {{ progressValue }}%</span>
-        <button class="hf-btn hf-btn--ghost" data-testid="gsc-disable" @click="setEnabled(false)">关闭</button>
+        <button type="button" class="hf-btn hf-btn--ghost" data-testid="gsc-disable" @click="setEnabled(false)">关闭</button>
       </div>
 
       <div class="gsc-grid">
@@ -37,6 +37,7 @@
                   class="gsc-sow"
                   :data-testid="`gsc-sow-${seed.id}-${slotId}`"
                   :title="`播种到 ${slotLabels[slotId] ?? slotId}`"
+                  :aria-label="`播种到 ${slotLabels[slotId] ?? slotId}`"
                   @click="sow(seed, slotId)"
                 >{{ slotShort[slotId] ?? slotId }}</button>
               </div>
@@ -202,5 +203,11 @@ function harvest(slotId: string): void {
 .gsc-harvest { justify-self: start; }
 .gsc-harvest--ready { border-color: var(--hf-accent, rgb(240, 192, 64)); color: var(--hf-accent, rgb(240, 192, 64)); }
 .gsc-sow:disabled, .gsc-harvest:disabled { opacity: 0.5; cursor: not-allowed; }
+.gsc-sow:focus-visible,
+.gsc-harvest:focus-visible,
+.gsc .hf-btn:focus-visible {
+  outline: 2px solid var(--hf-accent, rgb(240, 192, 64));
+  outline-offset: 2px;
+}
 .gsc-empty { margin: 0; font-size: var(--hf-f-xs); opacity: 0.66; }
 </style>
