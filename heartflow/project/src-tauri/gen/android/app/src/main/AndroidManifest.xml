@@ -8,6 +8,12 @@
     <!-- 通知震动 -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Android 13 (API 33+) READ_MEDIA_IMAGES 替代旧版 READ_EXTERNAL_STORAGE -->
+    <!-- 用于系统分享面板把图片文件 content:// URI 转发进来时的 URI grant 兼容 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Android 14 (API 34+) 用户可选部分图片授权 — 更安全默认，系统选择器让用户自选 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+
     <!-- AndroidTV support -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
 
@@ -46,6 +52,25 @@
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- 系统分享接收（image/*）：相册/文件管理器/社交 app 分享图片 → 心流思绪书房自动导入 -->
+            <!-- 借鉴源：OneNote/纯纯写作/Obsidian SEND image/* -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <!-- 系统分享接收（application/pdf）：PDF 阅读器/浏览器分享 PDF → 心流阅览殿导入 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <!-- 系统分享接收（text/markdown）：Markdown 编辑器分享 .md → 心流思绪书房导入 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/markdown" />
             </intent-filter>
         </activity>
 
