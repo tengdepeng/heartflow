@@ -61,8 +61,8 @@
           要不要用 {{ focusIntent.suggestedMinutes }} 分钟，安静待一会儿？
         </span>
         <span class="hf-focus-nudge-actions">
-          <button v-if="!isFocusing && !isPaused" class="hf-focus-nudge-accept" data-testid="hf-focus-nudge-accept" @click="acceptFocusIntent">开始 {{ focusIntent.suggestedMinutes }} 分钟</button>
-          <button class="hf-focus-nudge-dismiss" data-testid="hf-focus-nudge-dismiss" @click="dismissFocusIntent">{{ isFocusing || isPaused ? '知道了' : '不用了' }}</button>
+          <button v-if="!isFocusing && !isPaused" type="button" class="hf-focus-nudge-accept" data-testid="hf-focus-nudge-accept" @click="acceptFocusIntent">开始 {{ focusIntent.suggestedMinutes }} 分钟</button>
+          <button type="button" class="hf-focus-nudge-dismiss" data-testid="hf-focus-nudge-dismiss" @click="dismissFocusIntent">{{ isFocusing || isPaused ? '知道了' : '不用了' }}</button>
         </span>
       </div>
 
@@ -239,7 +239,7 @@
             <span class="pocket-stat-note">保持得刚好</span>
           </div>
         </div>
-        <div class="pocket-week" v-if="todayWeekBars.length" role="img" aria-label="近 7 日专注趋势">
+        <div class="pocket-week" v-if="todayWeekBars.length" role="img" :aria-label="todayWeekSummary">
           <span
             v-for="(bar, i) in todayWeekBars" :key="i"
             class="pocket-week-bar"
@@ -504,13 +504,26 @@ const todayFocusNote = computed(() => {
 const todayStreak = computed(() => {
   try { return getTodayCard()?.focus.streakDays ?? 0 } catch { return 0 }
 })
-const todayWeekBars = computed(() => {
+const todayWeekMinutes = computed(() => {
   try {
     const days = getWeekCard()?.focus.days ?? []
-    const minutes = Array.from({ length: 7 }, (_, i) => days[i]?.totalMinutes ?? 0)
-    const max = Math.max(1, ...minutes)
-    return minutes.map(m => m > 0 ? Math.max(12, Math.round(m / max * 100)) : 0)
+    return Array.from({ length: 7 }, (_, i) => {
+      const m = Number(days[i]?.totalMinutes ?? 0)
+      return Number.isFinite(m) ? Math.max(0, Math.round(m)) : 0
+    })
   } catch { return [] }
+})
+const todayWeekBars = computed(() => {
+  const minutes = todayWeekMinutes.value
+  if (!minutes.length) return []
+  const max = Math.max(1, ...minutes)
+  return minutes.map(m => m > 0 ? Math.max(12, Math.round(m / max * 100)) : 0)
+})
+const todayWeekSummary = computed(() => {
+  const minutes = todayWeekMinutes.value
+  if (!minutes.length) return '近 7 日专注趋势'
+  const labels = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+  return `近 7 日专注：${minutes.map((m, i) => `${labels[i]} ${m} 分钟`).join('，')}`
 })
 const todayWeekIndex = computed(() => {
   const dow = new Date().getDay()
@@ -893,7 +906,7 @@ watch(() => timer.isCompleted, (done) => {
 }
 .hf-focus-nudge-accept,
 .hf-focus-nudge-dismiss {
-  min-height: 34px;
+  min-height: 44px;
   padding: 0 var(--hf-s-md);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-sm);
@@ -909,6 +922,12 @@ watch(() => timer.isCompleted, (done) => {
   border: 1px solid var(--hf-overlay-white-10);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
+}
+.hf-focus-nudge-dismiss:hover { color: var(--text-primary); }
+.hf-focus-nudge-accept:focus-visible,
+.hf-focus-nudge-dismiss:focus-visible {
+  outline: 2px solid var(--accent, #d4a15a);
+  outline-offset: 2px;
 }
 
 .home-focus-stats {
