@@ -115,9 +115,56 @@ function migrateCustomGroups(groups: CustomGroup[]): CustomGroup[] {
   return groups.map((g) => ({ ...g, roomIds: g.roomIds.map(migrateRoomId) }))
 }
 
+/**
+ * 把存储/导入里的自定义分组洗成合法结构，避免旧版本或手工备份缺 roomIds 时
+ * 在设置页渲染 `g.roomIds.length` 直接抛 TypeError 整页白屏（2026-12-18 真机复现）。
+ * - 非数组 → []
+ * - 非对象/缺 id → 丢弃或补稳定唯一 id
+ * - roomIds 非数组 → []；兼容旧字段 rooms/members；过滤非字符串并去重
+ * - 重复 id → 保留首个
+ */
+export function sanitizeCustomGroups(raw: unknown): CustomGroup[] {
+  if (!Array.isArray(raw)) return []
+  const out: CustomGroup[] = []
+  const seenIds = new Set<string>()
+  let seq = 0
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue
+    const rec = item as Record<string, unknown>
+    let id = typeof rec.id === 'string' && rec.id.trim() ? rec.id.trim() : ''
+    if (!id) {
+      do {
+        seq += 1
+        id = `ug-recovered-${seq}`
+      } while (seenIds.has(id))
+    }
+    if (seenIds.has(id)) continue
+    seenIds.add(id)
+    const name = typeof rec.name === 'string' && rec.name.trim() ? rec.name : '未命名分组'
+    const rawRooms = Array.isArray(rec.roomIds)
+      ? rec.roomIds
+      : Array.isArray(rec.rooms)
+        ? rec.rooms
+        : Array.isArray(rec.members)
+          ? rec.members
+          : []
+    const seenRooms = new Set<string>()
+    const roomIds: string[] = []
+    for (const r of rawRooms) {
+      if (typeof r !== 'string') continue
+      const migrated = migrateRoomId(r)
+      if (!migrated || seenRooms.has(migrated)) continue
+      seenRooms.add(migrated)
+      roomIds.push(migrated)
+    }
+    out.push({ id, name, roomIds })
+  }
+  return out
+}
+
 const CUSTOM_GROUPS_KEY = 'hf:nav_custom_groups'
 const customGroups = ref<CustomGroup[]>(
-  migrateCustomGroups(storage.getKV<CustomGroup[]>(CUSTOM_GROUPS_KEY, []) || []),
+  sanitizeCustomGroups(storage.getKV<unknown>(CUSTOM_GROUPS_KEY, [])),
 )
 watch(customGroups, (v) => storage.setKV(CUSTOM_GROUPS_KEY, v), { deep: true })
 
@@ -150,7 +197,7 @@ function setGroupOrder(tax: NavTaxonomy, ordered: string[]): void {
 
 /** 房间所属自定义分组 id（null=未分组） */
 function groupIdOf(roomId: string): string | null {
-  const g = customGroups.value.find((g) => g.roomIds.includes(roomId))
+  const g = customGroups.value.find((g) => Array.isArray(g.roomIds) && g.roomIds.includes(roomId))
   return g ? g.id : null
 }
 
@@ -200,14 +247,19 @@ export function useRoomTaxonomy() {
   /** 把一个房间移入指定分组（自动从其他分组移除） */
   function addRoomToGroup(groupId: string, roomId: string) {
     for (const g of customGroups.value) {
+      if (!Array.isArray(g.roomIds)) g.roomIds = []
       g.roomIds = g.roomIds.filter((r) => r !== roomId)
     }
     const g = customGroups.value.find((g) => g.id === groupId)
-    if (g && !g.roomIds.includes(roomId)) g.roomIds.push(roomId)
+    if (g) {
+      if (!Array.isArray(g.roomIds)) g.roomIds = []
+      if (!g.roomIds.includes(roomId)) g.roomIds.push(roomId)
+    }
   }
   /** 把房间从所有自定义分组移除（回到未分组） */
   function removeRoomFromGroups(roomId: string) {
     for (const g of customGroups.value) {
+      if (!Array.isArray(g.roomIds)) g.roomIds = []
       g.roomIds = g.roomIds.filter((r) => r !== roomId)
     }
   }

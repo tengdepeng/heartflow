@@ -13,6 +13,7 @@ import {
   SLOT_LABELS,
   UNGROUPED_KEY,
   collectTaxonomyKeys,
+  sanitizeCustomGroups,
   useRoomTaxonomy,
 } from '../index'
 
@@ -173,5 +174,36 @@ describe('useRoomTaxonomy · 自定义分组拖拽排序', () => {
     // 顺序变了，但房间仍挂在原组上
     expect(tax.groupIdOf('reward')).toBe(a)
     expect(tax.groupIdOf('garden')).toBe(b)
+  })
+})
+
+describe('sanitizeCustomGroups', () => {
+  it('非数组 / 垃圾项不会让设置页崩溃', () => {
+    expect(sanitizeCustomGroups(undefined)).toEqual([])
+    expect(sanitizeCustomGroups('oops')).toEqual([])
+    expect(sanitizeCustomGroups([null, 42, { name: '缺字段' }])).toEqual([
+      { id: expect.stringMatching(/^ug-recovered-/), name: '缺字段', roomIds: [] },
+    ])
+  })
+
+  it('缺 roomIds 的旧分组被补成空数组，重复 id 只保留首个', () => {
+    const out = sanitizeCustomGroups([
+      { id: 'g1', name: '甲' },
+      { id: 'g1', name: '重复', roomIds: ['study'] },
+      { id: 'g2', name: '乙', roomIds: ['study', 'study', 123, null] },
+    ])
+    expect(out).toEqual([
+      { id: 'g1', name: '甲', roomIds: [] },
+      { id: 'g2', name: '乙', roomIds: ['study'] },
+    ])
+  })
+
+  it('兼容旧字段 rooms / members，并迁移旧房间 id', () => {
+    const out = sanitizeCustomGroups([
+      { id: 'g1', name: '旧字段', rooms: ['study', null] },
+      { id: 'g2', name: '成员', members: ['garden'] },
+    ])
+    expect(out[0].roomIds).toEqual(['study'])
+    expect(out[1].roomIds).toEqual(['garden'])
   })
 })

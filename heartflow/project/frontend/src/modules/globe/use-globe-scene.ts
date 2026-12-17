@@ -1,4 +1,5 @@
 import { onBeforeUnmount, onMounted, watch, type Ref } from 'vue'
+import { useDeferredSceneInit } from '../../composables/useDeferredSceneInit'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import {
@@ -35,7 +36,7 @@ export function useGlobeScene(deps: TGlobeSceneDeps) {
   let earth: THREE.Mesh
   let markers: THREE.Mesh[] = []
   let labelSprites: THREE.Sprite[] = []
-  let animFrameId: number
+  let animFrameId = 0
   let raycaster: THREE.Raycaster
   let mouse: THREE.Vector2
 
@@ -92,6 +93,9 @@ export function useGlobeScene(deps: TGlobeSceneDeps) {
 
     renderer.domElement.addEventListener('click', onCanvasClick)
     window.addEventListener('resize', onResize)
+    // 初始化完成后立即铺一次地点标记：此前只在 places 变化时更新，
+    // 首次进入带地点的房间会「有地球没标记」，要等下次数据变更才出现。
+    updateMarkers()
     animate()
   }
 
@@ -165,12 +169,24 @@ export function useGlobeScene(deps: TGlobeSceneDeps) {
     renderer.render(scene, camera)
   }
 
-  watch(() => places().length, () => { if (earth) updateMarkers() })
-  onMounted(() => { initScene() })
+  // 地点列表变化（新增/删除/备注或到访次数改动）时重建标记；
+  // 每次 updateMarkers 会 dispose 旧几何/材质，不会累积 GPU 资源。
+  watch(
+    () => places().map(p => `${p.id}:${p.lat}:${p.lng}:${p.visitCount}`).join('|'),
+    () => { if (earth) updateMarkers() },
+  )
+
+  // 双 rAF 延迟初始化：先画出页面骨架，再在主线程创建 WebGL 上下文/着色器，
+  // 避免进入地图室时整页同步卡住；sceneReady 供 Globe3D 控制骨架显隐。
+  const { sceneReady, schedule } = useDeferredSceneInit(() => initScene())
+  onMounted(() => { schedule() })
   onBeforeUnmount(() => {
-    cancelAnimationFrame(animFrameId)
+    if (animFrameId) cancelAnimationFrame(animFrameId)
+    if (renderer) renderer.domElement.removeEventListener('click', onCanvasClick)
     controls?.dispose()
     renderer?.dispose()
     window.removeEventListener('resize', onResize)
   })
+
+  return { sceneReady }
 }

@@ -457,7 +457,7 @@
                 :value="g.name"
                 @change="renameCustomGroup(g.id, ($event.target as HTMLInputElement).value)"
                aria-label="分组名称"/>
-              <span class="tax-group-count">{{ g.roomIds.length }}</span>
+              <span class="tax-group-count">{{ g.roomIds?.length ?? 0 }}</span>
               <button type="button" class="tax-group-del" title="删除分组" @click="deleteGroup(g.id)"><UiIcon name="close" /></button>
             </div>
             <p v-if="customGroups.length === 0" class="sub-desc">尚无自定义分组，点击下方新建。按住左侧 ⠿ 上下拖动可调整分组顺序。</p>
