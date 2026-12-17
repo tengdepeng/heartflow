@@ -383,7 +383,7 @@ function getCtx(): WisdomContext {
   return { todayFocus, totalFocus, totalMin, recentSad, recentHappy, recentCalm, recentAnxious, recentAngry, totalNotes, emotionCount: statsStore.emotionCount, pendingAnchors, doneAnchors, monthHours, relations, bodyRecords }
 }
 
-function loadAnchors() { return storage.getKV<any[]>('heartflow:anchors', []) }
+function loadAnchors() { return storage.getAnchors() }
 function loadShifts() { return storage.getKV<any[]>('heartflow:shifts', []) }
 
 // ---------- 导航到房间 ----------
