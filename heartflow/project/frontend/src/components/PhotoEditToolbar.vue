@@ -691,8 +691,6 @@ function reset() {
   width: min(420px, 92vw);
   max-height: 88vh;
   overflow-y: auto;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .pd-edit-head {
   display: flex;

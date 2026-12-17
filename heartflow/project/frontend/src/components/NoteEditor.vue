@@ -1342,7 +1342,6 @@ function chipStyle(tag: string) {
 /* ---- G4 专注/沉浸全屏 ---- */
 .modal-overlay.focus-mode {
   background: rgba(0, 0, 0, 0.96);
-  backdrop-filter: blur(14px);
 }
 .editor-card.focus-mode {
   width: 100vw;

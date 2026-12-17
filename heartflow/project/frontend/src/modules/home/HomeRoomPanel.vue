@@ -224,8 +224,6 @@ function selectRoom(id: string) {
   max-height: 70vh;
   overflow-y: auto;
   background: rgba(16, 13, 10, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-xl);

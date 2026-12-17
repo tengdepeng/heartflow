@@ -104,8 +104,6 @@ function typeLabel(t: string): string {
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-md) var(--hf-s-lg);
   color: rgba(215, 205, 235, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
 }
 .wbp-head {

@@ -52,7 +52,6 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: rgba(18, 22, 32, 0.92);
-  backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   color: var(--text-primary);
 }

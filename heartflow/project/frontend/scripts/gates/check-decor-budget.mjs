@@ -18,7 +18,7 @@ const FRONTEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
 const SRC = path.join(FRONTEND, 'src')
 
 export const INFINITE_BUDGET = 315
-export const BACKDROP_FILTER_BUDGET = 281
+export const BACKDROP_FILTER_BUDGET = 246
 
 /** 允许的高开销 infinite 例外（功能/事件态，非常驻氛围装饰） */
 export const ALLOWED_HIGH_COST = new Set([

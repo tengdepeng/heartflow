@@ -1280,7 +1280,6 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   font-size: 0.82rem;
   letter-spacing: 0.08em;
   cursor: pointer;
-  backdrop-filter: blur(6px);
 }
 .garden-poster.orb-expanded .orb-start-pill { display: none; }
 [data-bg="light"] .garden-poster .orb-start-pill {
@@ -1359,7 +1358,6 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   border-radius: 18px;
   background: linear-gradient(160deg, rgba(255, 252, 244, 0.97), rgba(246, 237, 219, 0.96));
   box-shadow: 0 18px 50px rgba(66, 42, 18, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

@@ -349,8 +349,6 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-3xl);
   background: rgba(6, 10, 18, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   cursor: zoom-out;
 }
 

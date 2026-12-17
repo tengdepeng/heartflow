@@ -1379,8 +1379,6 @@ onUnmounted(() => {
   box-shadow:
     0 18px 48px rgba(var(--hf-black-rgb), 0.28),
     0 0 12px rgba(var(--accent-rgb), 0.03);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   pointer-events: auto;
   overflow: hidden;
   animation: note-card-appear var(--hf-motion-3xl) var(--hf-ease-out);
@@ -1524,8 +1522,6 @@ onUnmounted(() => {
   overflow-y: auto;
   width: 280px;
   text-align: center;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4), var(--glow-soft);
 }
 

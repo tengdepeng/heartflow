@@ -133,7 +133,6 @@ onUnmounted(() => {
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md) var(--hf-s-md);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
 }
 
 .pat-card--suggest {

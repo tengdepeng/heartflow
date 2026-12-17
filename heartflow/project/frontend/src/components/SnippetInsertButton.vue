@@ -105,8 +105,6 @@ function pick(s: Snippet): void {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--hf-border);
   background: rgba(255, 252, 245, 0.96);
-  backdrop-filter: blur(var(--hf-s-sm));
-  -webkit-backdrop-filter: blur(var(--hf-s-sm));
   box-shadow: var(--hf-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.18));
 }
 

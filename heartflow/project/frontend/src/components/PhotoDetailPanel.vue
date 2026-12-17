@@ -146,7 +146,6 @@ const editText = computed(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   background: rgba(20, 18, 15, 0.92);
-  backdrop-filter: blur(8px);
   border-left: 1px solid var(--hf-overlay-white-6);
   overflow-y: auto;
   z-index: calc(var(--hf-z-local) - 5);

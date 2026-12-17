@@ -600,7 +600,6 @@ section h3 {
   background: rgba(76, 29, 149, 0.92);
   border: 1px solid rgba(167, 139, 250, 0.5);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(6px);
 }
 .dn-flash-enter-active, .dn-flash-leave-active { transition: opacity var(--hf-motion-xl) var(--hf-ease-base), transform var(--hf-motion-xl) var(--hf-ease-base); }
 .dn-flash-enter-from, .dn-flash-leave-to { opacity: 0; transform: translateX(-50%) translateY(8px); }

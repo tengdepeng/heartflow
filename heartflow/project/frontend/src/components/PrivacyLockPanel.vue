@@ -133,7 +133,7 @@ function doDisable(): void {
 <style scoped>
 .pl-lockmask {
   position: fixed; inset: 0; z-index: calc(var(--hf-z-toast) - 1);
-  background: rgba(6, 8, 6, 0.88); backdrop-filter: blur(6px);
+  background: rgba(6, 8, 6, 0.88);
   display: flex; align-items: center; justify-content: center; padding: var(--hf-s-2xl);
 }
 .pl-lockcard {

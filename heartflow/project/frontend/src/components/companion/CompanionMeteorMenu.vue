@@ -256,8 +256,6 @@ watch(() => props.open, (now, was) => {
     var(--glass-clear-sheen),
     rgba(26, 24, 30, 0.92);
   border: 1px solid var(--glass-clear-rim);
-  backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
-  -webkit-backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 165, 116, 0.16), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.6));
   transition: color var(--hf-motion-lg) var(--hf-ease-base), border-color var(--hf-motion-lg) var(--hf-ease-base), box-shadow var(--hf-motion-lg) var(--hf-ease-base);
 }

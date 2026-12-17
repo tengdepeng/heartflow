@@ -84,7 +84,6 @@ async function useDevice() {
   justify-content: center;
   background:
     radial-gradient(120% 120% at 50% 30%, rgba(28, 22, 18, 0.92), rgba(10, 8, 14, 0.96));
-  backdrop-filter: blur(16px);
 }
 
 .unlock-card {

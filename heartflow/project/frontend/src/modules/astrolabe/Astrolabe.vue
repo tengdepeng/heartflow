@@ -487,7 +487,6 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
   inset: 0;
   z-index: calc(var(--hf-z-toast) - 1);
   background: radial-gradient(ellipse at center, rgba(8, 6, 4, 0.92) 0%, rgba(4, 3, 2, 0.96) 100%);
-  backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -885,7 +884,6 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
   border-radius: var(--hf-r-sm);
   max-height: 320px;
   overflow-y: auto;
-  backdrop-filter: blur(12px);
 }
 
 .search-result-item,

@@ -65,8 +65,6 @@ const iconMap: Record<string, UiIconName> = {
   background-color: rgba(26, 24, 30, 0.93);
   background-image: var(--glass-clear-sheen);
   border: 1px solid var(--glass-clear-rim);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.5) brightness(1.06);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5) brightness(1.06);
   cursor: pointer;
   pointer-events: auto;
   min-width: 200px;
