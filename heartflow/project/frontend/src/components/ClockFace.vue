@@ -1,11 +1,29 @@
 <template>
   <!-- 极简数字：沉浸下最纯粹的时间 -->
-  <div v-if="mode === 'minimal'" class="cf cf--minimal">
+  <div
+    v-if="mode === 'minimal'"
+    class="cf cf--minimal"
+    role="button"
+    tabindex="0"
+    :aria-label="clockAriaLabel"
+    @click="$emit('click')"
+    @keydown.enter.prevent="$emit('click')"
+    @keydown.space.prevent="$emit('click')"
+  >
     <span class="cf-time" :class="{ 'is-paused': isPaused }">{{ time }}</span>
   </div>
 
   <!-- 环形进度：圆环 + 环内数字，进度一目了然 -->
-  <div v-else-if="mode === 'ring'" class="cf cf--ring">
+  <div
+    v-else-if="mode === 'ring'"
+    class="cf cf--ring"
+    role="button"
+    tabindex="0"
+    :aria-label="clockAriaLabel"
+    @click="$emit('click')"
+    @keydown.enter.prevent="$emit('click')"
+    @keydown.space.prevent="$emit('click')"
+  >
     <svg class="cf-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
       <circle class="cf-ring-track" cx="100" cy="100" :r="RING_R" fill="none" stroke-width="2" />
       <circle
@@ -18,7 +36,16 @@
   </div>
 
   <!-- 指针模拟钟：整圈 = 总时长，剩余时间顺时针回退（剩得越多指针越靠上） -->
-  <div v-else class="cf cf--analog">
+  <div
+    v-else
+    class="cf cf--analog"
+    role="button"
+    tabindex="0"
+    :aria-label="clockAriaLabel"
+    @click="$emit('click')"
+    @keydown.enter.prevent="$emit('click')"
+    @keydown.space.prevent="$emit('click')"
+  >
     <svg class="cf-analog-svg" viewBox="0 0 200 200" aria-hidden="true">
       <circle class="cf-dial" cx="100" cy="100" :r="DIAL_R" fill="none" stroke-width="2" />
       <circle
@@ -53,6 +80,8 @@ const props = defineProps<{
   isPaused?: boolean
 }>()
 
+defineEmits<{ click: [] }>()
+
 const RING_R = 88
 const RING_C = 2 * Math.PI * RING_R
 const DIAL_R = 78
@@ -68,6 +97,9 @@ const frac = computed(() => {
 const ringOffset = computed(() => RING_C * (1 - frac.value))
 const dialOffset = computed(() => DIAL_C * (1 - frac.value))
 const handAngle = computed(() => frac.value * 360)
+const clockAriaLabel = computed(() =>
+  `计时器 ${props.time}，${props.isPaused ? '已暂停，按回车继续' : '按回车或点击开始或暂停'}`,
+)
 </script>
 
 <style scoped>
@@ -77,6 +109,12 @@ const handAngle = computed(() => frac.value * 360)
   align-items: center;
   justify-content: center;
   user-select: none;
+  cursor: pointer;
+}
+.cf:focus-visible {
+  outline: 2px solid rgba(226, 236, 252, 0.85);
+  outline-offset: 6px;
+  border-radius: 14px;
 }
 
 /* 极简数字 */

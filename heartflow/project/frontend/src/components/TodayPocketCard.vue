@@ -73,6 +73,7 @@
 
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
 type PocketTab = 'stat' | 'today' | 'timer'
 
@@ -110,11 +111,6 @@ function focusableInCard(): HTMLElement[] {
 
 function onWindowKeydown(e: KeyboardEvent) {
   if (!props.open) return
-  if (e.key === 'Escape') {
-    e.preventDefault()
-    close()
-    return
-  }
   if (e.key !== 'Tab') return
   const items = focusableInCard()
   if (!items.length) {
@@ -180,6 +176,9 @@ watch(() => props.open, async (open, wasOpen) => {
     else sealRef.value?.focus()
   }
 })
+
+// Esc 走全站浮层栈：只关最上层，避免同一次 Esc 连关小笺和压在上面的弹窗
+useEscapeDismiss(() => props.open, close)
 
 onMounted(() => {
   window.addEventListener('keydown', onWindowKeydown)

@@ -63,7 +63,7 @@ describe('TodayPocketCard 今日小笺', () => {
       props: { open: true, tab: 'today' },
       attachTo: document.body,
     })
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     expect(w.emitted('update:open')?.[0]).toEqual([false])
 
     document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))

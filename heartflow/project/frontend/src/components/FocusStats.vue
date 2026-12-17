@@ -19,7 +19,14 @@
         <span class="stat-value">{{ progressPercent }}%</span>
         <span class="stat-label">脉动进度</span>
       </div>
-      <div class="mini-progress">
+      <div
+        class="mini-progress"
+        role="progressbar"
+        aria-label="本轮专注进度"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-valuenow="progressPercent"
+      >
         <div class="mini-bar" :style="{ width: `${clampedProgress * 100}%` }" />
       </div>
     </div>
