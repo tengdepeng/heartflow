@@ -295,7 +295,7 @@ function handleFragmentClick(item:RiverItem){
   else if(item.type==='emotion')navigateToRoom('garden')
   else if(item.type==='anchor')navigateToRoom('anchor')
   else if(item.type==='body')navigateToRoom('body')
-  else if(item.type==='habit')router.push('/discipline')
+  else if(item.type==='habit')router.push('/discipline-workshop')
   else if(item.type==='movement')router.push('/movement')
   else if(item.type==='rest')navigateToRoom('rest')
   else if(item.type==='dialogue')navigateToRoom('word-mirror')

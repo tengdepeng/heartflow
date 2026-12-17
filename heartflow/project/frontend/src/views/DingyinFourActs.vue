@@ -176,7 +176,7 @@ function toggleExpand(index: number) {
 }
 
 function goBack() {
-  $router.push('/advisor-hub')
+  $router.push('/advisors')
 }
 
 onMounted(() => {

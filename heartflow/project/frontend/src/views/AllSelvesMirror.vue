@@ -268,7 +268,7 @@ function navigateToWisdom() {
 }
 
 function navigateToMirror() {
-  router.push('/mirror')
+  router.push('/mirror-self')
 }
 
 // 意图场景卡分发：专注直达计时器，其余导航至对应房间

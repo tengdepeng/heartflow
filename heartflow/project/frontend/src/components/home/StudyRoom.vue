@@ -183,7 +183,7 @@
           </button>
           <button
             class="nav-btn"
-            @click="emit('navigate', 'yard')"
+            @click="emit('navigate', 'courtyard')"
           >
             <span class="nav-btn-icon">&#x1F3E1;</span>
             <span class="nav-btn-label">走向庭院</span>
@@ -398,7 +398,7 @@ function shapeIcon(shape: string): string {
 
 // ---- 静默深渊入口 ----
 function goSilentAbyss() {
-  emit('navigate', 'abyss')
+  emit('navigate', 'sanctuary')
 }
 
 // ---- 氛围光色 ----

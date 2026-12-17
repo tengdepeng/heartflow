@@ -313,7 +313,8 @@ const skyGlowStyle = computed(() => ({
 
 // ---- 溯源树导航 ----
 function goToRoots() {
-  window.location.href = '/roots'
+  // 走父级房间导航（hash 路由），避免 location.href 绕过 SPA 路由导致落空
+  emit('navigate', 'roots')
 }
 
 // ---- 习惯树数据 ----
@@ -346,7 +347,7 @@ function loadHabitStats() {
 }
 
 function goToHabitTree() {
-  emit('navigate', 'habit-tree')
+  emit('navigate', 'discipline-workshop')
 }
 
 // ---- 花园 / 情绪数据 ----
@@ -429,7 +430,7 @@ function compassLevel(val: number): string {
 }
 
 function goToLifeCompass() {
-  emit('navigate', 'life-compass')
+  emit('navigate', 'body')
 }
 
 // ---- 初始化 ----

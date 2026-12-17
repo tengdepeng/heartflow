@@ -8,7 +8,7 @@
     >
       <!-- 插件市场（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="hf-btn pl-btn-toggle" @click="navigateToRoom('plugin-market')">插件市场</button>
+        <button type="button" class="hf-btn pl-btn-toggle" @click="goPluginMarket">插件市场</button>
       </template>
 
     <!-- Overview Cards -->
@@ -183,6 +183,7 @@
 <script setup lang="ts">
 const shellProps = defineProps<{ embedded?: boolean }>()
 import { computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { askConfirm } from '../composables/useConfirm'
 import { usePlugin } from '../resonance/bridges/plugin'
 import type {
@@ -196,11 +197,16 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import PluginEcosystemPanel from '../components/PluginEcosystemPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
-import { navigateToRoom } from '../composables/useRoomNavigation'
 
+const router = useRouter()
 const { entranceRef, entranceClass } = useViewEntrance()
 const pluginBridge = usePlugin()
 const { plugins, officialPlugins } = pluginBridge
+
+/** 插件市场是独立路由（经 /plugin-market 重定向到造物工坊对应 tab），不是房间图节点 */
+function goPluginMarket(): void {
+  void router.push('/plugin-market')
+}
 
 onMounted(() => {
   pluginBridge.init()

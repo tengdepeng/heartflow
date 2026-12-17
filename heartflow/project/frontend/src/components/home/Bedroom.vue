@@ -260,9 +260,8 @@ const nightLightStyle = computed(() => ({
 
 // ---- 导航 ----
 function goDreamNook() {
-  // 通过 window.location 导航到 /dream-nook
-  // 父组件也可通过 emit('navigate') 实现自定义导航逻辑
-  window.location.href = '/dream-nook'
+  // 走父级房间导航（hash 路由），避免 location.href 绕过 SPA 路由导致落空
+  emit('navigate', 'dream-nook')
 }
 
 // ---- 初始化 ----

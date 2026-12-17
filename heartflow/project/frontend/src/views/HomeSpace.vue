@@ -363,7 +363,14 @@ watch(
 )
 
 /** 外部路由（非家内部房间，走 vue-router） */
-const EXTERNAL_ROUTES = new Set(['habit-tree', 'garden', 'life-compass', 'abyss'])
+const EXTERNAL_ROUTES = new Set([
+  'garden',
+  'roots',
+  'dream-nook',
+  'body',
+  'discipline-workshop',
+  'sanctuary',
+])
 
 /** 当前房间组件 */
 const currentRoomComponent = computed<Component>(() => {
