@@ -140,7 +140,8 @@ onUnmounted(() => {
 .surface-hint {
   position: fixed;
   left: 50%;
-  bottom: 18px;
+  /* 置顶居中：与 3D 院落提示条同一位置，避开底部浮岛 */
+  top: calc(10px + env(safe-area-inset-top, 0px));
   transform: translateX(-50%);
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;

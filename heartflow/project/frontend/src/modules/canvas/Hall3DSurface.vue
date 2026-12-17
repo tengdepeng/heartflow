@@ -36,6 +36,23 @@
     </div>
 
     <div class="surface-hint">3D 院落 · 拖拽环视 ±22° · 点建筑 / 院落进入</div>
+
+    <!-- 拖动环视后出现：一键回正（双击空白也可回正） -->
+    <button
+      v-if="ready && !error && isRotated"
+      type="button"
+      class="hall-reset"
+      aria-label="复位院落视角"
+      @click="resetView"
+    >
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 4v6h6" />
+        <path d="M20 20v-6h-6" />
+        <path d="M5.5 15a7.5 7.5 0 0 0 12.9 2.3" />
+        <path d="M18.5 9A7.5 7.5 0 0 0 5.6 6.7" />
+      </svg>
+      <span>回正</span>
+    </button>
   </div>
 </template>
 
@@ -115,6 +132,7 @@ const canvasRef = ref<HTMLCanvasElement | null>(null)
 const ready = ref(false)
 const error = ref(false)
 const hoveredId = ref<ZoneId | null>(null)
+const isRotated = ref(false)
 const labelPos = reactive<Record<string, { x: number; y: number }>>({})
 
 const router = useRouter()
@@ -132,6 +150,7 @@ let resizeObs: ResizeObserver | null = null
 let disposed = false
 let renderQueued = false
 let rafId = 0
+let boundCanvas: HTMLCanvasElement | null = null
 
 let azimuth = BASE_AZIMUTH
 let polar = BASE_POLAR
@@ -152,6 +171,19 @@ function labelStyle(id: ZoneId) {
 function enter(z: CourtyardZone) {
   configStore.setSurfaceState('screen')
   if (z.path) void router.push(z.path)
+}
+
+function syncRotated() {
+  const changed = Math.abs(azimuth - BASE_AZIMUTH) > 0.015 || Math.abs(polar - BASE_POLAR) > 0.012
+  if (isRotated.value !== changed) isRotated.value = changed
+}
+
+function resetView() {
+  azimuth = BASE_AZIMUTH
+  polar = BASE_POLAR
+  setHovered(null)
+  syncRotated()
+  requestRender()
 }
 
 function setHovered(id: ZoneId | null) {
@@ -667,6 +699,30 @@ function pond(parent: THREE.Object3D, cx: number, cz: number, rx: number, rz: nu
     pad.position.set(cx + dx, 0.076, cz + dz)
     parent.add(pad)
   }
+  // 两朵半开白莲（花瓣耐看点，别抢暖灯）
+  const lotus = (dx: number, dz: number) => {
+    const bx = cx + dx
+    const bz = cz + dz
+    const petalMat = std(0xf0d6cb, { roughness: 0.72, flatShading: true })
+    for (let i = 0; i < 5; i++) {
+      const a = (Math.PI * 2 * i) / 5
+      const petal = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.11, 5), petalMat)
+      petal.position.set(bx + Math.cos(a) * 0.035, 0.14, bz + Math.sin(a) * 0.035)
+      petal.rotation.x = Math.sin(a) * 0.42
+      petal.rotation.z = -Math.cos(a) * 0.42
+      parent.add(petal)
+    }
+    const core = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.085, 5), std(0xe9b7a8, { roughness: 0.7 }))
+    core.position.set(bx, 0.145, bz)
+    parent.add(core)
+  }
+  lotus(0.35, 0.3)
+  lotus(-0.3, -0.38)
+  // 池边菖蒲几茎（细叶，不占地）
+  for (const [dx, dz, h, lean] of [[0.98, -0.62, 0.52, 0.16], [1.1, -0.48, 0.44, 0.22], [-0.82, -0.72, 0.48, -0.18]] as const) {
+    const blade = cylinder(parent, 0.012, 0.024, h, 4, 0x506f52, cx + dx * rx, h / 2 + 0.06, cz + dz * rz)
+    blade.rotation.z = lean
+  }
   // 太湖石（瘦皱漏透意象）：叠石成峰
   const tx = cx + rx * 0.72
   const tz = cz - rz * 0.5
@@ -1005,6 +1061,7 @@ function onPointerDown(e: PointerEvent) {
   if (e.button !== 0 && e.pointerType === 'mouse') return
   drag = { id: e.pointerId, lastX: e.clientX, lastY: e.clientY, moved: false }
   suppressClick = false
+  if (sharedHit) sharedHit.style.cursor = 'grabbing'
   try { sharedHit?.setPointerCapture(e.pointerId) } catch { /* noop */ }
 }
 
@@ -1015,12 +1072,15 @@ function onPointerMove(e: PointerEvent) {
     if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true
     drag.lastX = e.clientX
     drag.lastY = e.clientY
+    if (sharedHit) sharedHit.style.cursor = 'grabbing'
     azimuth = Math.min(BASE_AZIMUTH + MAX_AZIMUTH_DELTA, Math.max(BASE_AZIMUTH - MAX_AZIMUTH_DELTA, azimuth - dx * 0.0038))
     polar = Math.min(BASE_POLAR + MAX_POLAR_DELTA, Math.max(BASE_POLAR - MAX_POLAR_DELTA, polar + dy * 0.0014))
+    syncRotated()
     requestRender()
     return
   }
   const hit = pickAt(e.clientX, e.clientY)
+  if (sharedHit) sharedHit.style.cursor = hit ? 'pointer' : 'grab'
   if (hit !== hoveredId.value) setHovered(hit)
 }
 
@@ -1028,12 +1088,33 @@ function endDrag(e: PointerEvent) {
   if (!drag || drag.id !== e.pointerId) return
   suppressClick = drag.moved
   drag = null
+  if (sharedHit) sharedHit.style.cursor = 'grab'
   try { sharedHit?.releasePointerCapture(e.pointerId) } catch { /* noop */ }
   if (suppressClick) setTimeout(() => { suppressClick = false }, 0)
 }
 
 function onPointerLeave() {
-  if (!drag) setHovered(null)
+  if (!drag) {
+    setHovered(null)
+    if (sharedHit) sharedHit.style.cursor = 'grab'
+  }
+}
+
+/** 双击空白处回正视角（点到物件/标注时不触发，避免误跳转） */
+function onDblClick(e: MouseEvent) {
+  if (pickAt(e.clientX, e.clientY) === null && isRotated.value) resetView()
+}
+
+/** WebGL 上下文丢失：降级到 DOM 入口，避免留一块黑屏且无法操作 */
+function onContextLost(e: Event) {
+  e.preventDefault()
+  if (disposed) return
+  cancelAnimationFrame(rafId)
+  renderQueued = false
+  error.value = true
+  ready.value = false
+  renderer?.dispose()
+  renderer = null
 }
 
 function onClick(e: MouseEvent) {
@@ -1057,6 +1138,8 @@ function onResize() {
 onMounted(() => {
   const canvas = canvasRef.value
   if (!canvas) return
+  boundCanvas = canvas
+  canvas.addEventListener('webglcontextlost', onContextLost)
   const w = window.innerWidth
   const h = window.innerHeight
   const lowPower = w < 768 || (navigator.hardwareConcurrency || 4) <= 4
@@ -1101,12 +1184,14 @@ onMounted(() => {
   if (sharedHit) {
     sharedHit.style.touchAction = 'none'
     sharedHit.style.userSelect = 'none'
+    sharedHit.style.cursor = 'grab'
     sharedHit.addEventListener('pointerdown', onPointerDown)
     sharedHit.addEventListener('pointermove', onPointerMove)
     sharedHit.addEventListener('pointerup', endDrag)
     sharedHit.addEventListener('pointercancel', endDrag)
     sharedHit.addEventListener('pointerleave', onPointerLeave)
     sharedHit.addEventListener('click', onClick)
+    sharedHit.addEventListener('dblclick', onDblClick)
   }
   window.addEventListener('resize', onResize)
   resizeObs = new ResizeObserver(() => onResize())
@@ -1126,10 +1211,14 @@ function cleanup() {
     sharedHit.removeEventListener('pointercancel', endDrag)
     sharedHit.removeEventListener('pointerleave', onPointerLeave)
     sharedHit.removeEventListener('click', onClick)
+    sharedHit.removeEventListener('dblclick', onDblClick)
     sharedHit.style.touchAction = ''
     sharedHit.style.userSelect = ''
+    sharedHit.style.cursor = ''
     sharedHit = null
   }
+  boundCanvas?.removeEventListener('webglcontextlost', onContextLost)
+  boundCanvas = null
   pickMeshes = []
   rings.clear()
   anchorVecs.clear()
@@ -1240,6 +1329,33 @@ onUnmounted(cleanup)
   opacity: 0.62;
   white-space: nowrap;
 }
+.hall-reset {
+  position: fixed;
+  left: calc(14px + env(safe-area-inset-left, 0px));
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--hf-r-pill);
+  border: 1px solid rgba(212, 165, 116, 0.34);
+  background: rgba(10, 12, 16, 0.58);
+  color: color-mix(in srgb, var(--accent-text, var(--accent)) 86%, #fff 14%);
+  font-size: var(--hf-f-xs);
+  line-height: 1;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.78;
+  transition: opacity 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.hall-reset:hover,
+.hall-reset:focus-visible {
+  opacity: 1;
+  border-color: rgba(212, 165, 116, 0.86);
+  background: rgba(34, 25, 18, 0.88);
+  outline: none;
+}
 .hall-fallback {
   position: fixed;
   inset: 0;
@@ -1272,6 +1388,8 @@ onUnmounted(cleanup)
   .hall-label { padding: 5px 8px; }
   .hall-label-hint { display: none; }
   .surface-hint { font-size: 11px; }
+  /* 窄屏顶部提示条变宽，回正键下移一行避免相叠 */
+  .hall-reset { top: calc(42px + env(safe-area-inset-top, 0px)); }
 }
 
 /* 竖屏手机：院落横向较宽、按宽度适配后标注会挤在一起，

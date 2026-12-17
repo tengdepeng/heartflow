@@ -3,7 +3,7 @@
   <transition name="surface-fade" mode="out-in">
     <div v-if="normalizedSurface !== 'screen'" class="surface-stage" :class="`state-${normalizedSurface}`">
       <!-- 共享空间命中层：3D 拖拽环视 / 2D 点触（z 在表面组件之下、交互内容之上） -->
-      <div class="shell-hit-layer"></div>
+      <div class="shell-hit-layer" aria-hidden="true"></div>
       <Map2DSurface v-if="normalizedSurface === 'map-2d'" />
       <Hall3DSurface v-else-if="normalizedSurface === 'hall-3d'" />
     </div>
@@ -13,7 +13,7 @@
 <script setup lang="ts">
 // ============================================================
 // 中层交互面容器（三层架构之中层）
-// 三态整屏互斥：屏风功能面(screen) / 3D 正厅(hall-3d) / 2D 宅院俯瞰(map-2d)。
+// 三态整屏互斥：屏风功能面(screen) / 3D 院落(hall-3d) / 2D 宅院俯瞰(map-2d)。
 // screen 态不渲染此处（交给路由 Home，底层氛围壳透出）；其余态整屏覆盖、互不干扰。
 // 自供 .shell-hit-layer 作为统一交互面（底层已按 screen 态隐藏其命中层）。
 // 2D/3D 表面组件均异步加载：默认态 screen 不渲染 ⇒ 首屏不携带 three.js 与地图壳代码。
