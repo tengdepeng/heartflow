@@ -38,7 +38,7 @@
             <line v-for="y in latLines" :key="'h' + y" :x1="0" :y1="y" x2="360" :y2="y" :class="{ eq: y === 90 }" />
           </g>
           <polyline v-if="plotted.length > 1" class="map-journey" :points="journeyPoints" />
-          <g v-for="p in plotted" :key="p.id" class="map-point" @click.stop="focusPlace(p.id)">
+          <g v-for="p in plotted" :key="p.id" class="map-point" role="button" tabindex="0" :aria-label="`查看地点 ${p.name}${p.city ? '，' + p.city : ''}`" @click.stop="focusPlace(p.id)" @keydown.enter.prevent="focusPlace(p.id)" @keydown.space.prevent="focusPlace(p.id)">
             <circle :cx="ptX(p)" :cy="ptY(p)" :r="2 + Math.sqrt(p.visitCount)" :fill="typeColor(p.type)" :class="{ focused: p.id === focusedId }">
               <title>{{ p.name }} · {{ p.city }}{{ p.visitCount > 1 ? ' · ' + p.visitCount + '次' : '' }}</title>
             </circle>
@@ -64,18 +64,18 @@
     <section data-enter class="mr-section">
       <h3 class="section-title">记录地点</h3>
       <div class="add-row">
-        <input v-model="form.name" placeholder="地点名称" class="mr-input" />
-        <input v-model="form.city" placeholder="城市（可联想）" class="mr-input" list="cityList" />
-        <select v-model="form.type" class="mr-select">
+        <input v-model="form.name" placeholder="地点名称" aria-label="地点名称" class="mr-input" />
+        <input v-model="form.city" placeholder="城市（可联想）" aria-label="城市" class="mr-input" list="cityList" />
+        <select v-model="form.type" aria-label="地点类型" class="mr-select">
           <option value="city">🏙 城市</option><option value="nature">🏔 自然</option>
           <option value="coast">🏖 海岸</option><option value="cultural">🏛 人文</option>
           <option value="abroad">✈ 境外</option>
         </select>
-        <input v-model.number="form.lng" type="number" step="0.01" placeholder="经度" class="mr-input mr-coord" />
-        <input v-model.number="form.lat" type="number" step="0.01" placeholder="纬度" class="mr-input mr-coord" />
-        <button aria-label="添加地点" @click="addPlace" class="mr-btn" :disabled="!form.name">+</button>
+        <input v-model.number="form.lng" type="number" step="0.01" placeholder="经度" aria-label="经度" class="mr-input mr-coord" />
+        <input v-model.number="form.lat" type="number" step="0.01" placeholder="纬度" aria-label="纬度" class="mr-input mr-coord" />
+        <button type="button" aria-label="添加地点" @click="addPlace" class="mr-btn" :disabled="!form.name">+</button>
       </div>
-      <textarea v-model="form.note" placeholder="备注（选填）" class="mr-input mr-note" rows="2"></textarea>
+      <textarea v-model="form.note" placeholder="备注（选填）" aria-label="地点备注（选填）" class="mr-input mr-note" rows="2"></textarea>
       <datalist id="cityList">
         <option v-for="c in cityNames" :key="c" :value="c" />
       </datalist>
@@ -113,13 +113,13 @@
     <section data-enter class="mr-section">
       <h3 class="section-title">地点记录</h3>
       <div class="filter-row">
-        <select v-model="typeFilter" class="mr-select">
+        <select v-model="typeFilter" aria-label="按地点类型筛选" class="mr-select">
           <option value="">全部类型</option>
           <option value="city">🏙 城市</option><option value="nature">🏔 自然</option>
           <option value="coast">🏖 海岸</option><option value="cultural">🏛 人文</option>
           <option value="abroad">✈ 境外</option>
         </select>
-        <input v-model="searchQ" placeholder="搜索地点…" class="mr-input" />
+        <input v-model="searchQ" placeholder="搜索地点…" aria-label="搜索地点" class="mr-input" />
       </div>
       <div class="place-list" v-if="filteredPlaces.length">
         <article v-for="p in filteredPlaces" :key="p.id" class="place-card hf-press hf-lift" :class="{ expanded: p._expanded, focused: p.id === focusedId }">
@@ -145,16 +145,16 @@
             </button>
           </div>
           <div v-if="p._expanded && editingId === p.id" class="edit-form" @click.stop>
-            <input v-model="editForm.name" placeholder="编辑名称" class="mr-input" />
-            <input v-model="editForm.city" placeholder="编辑城市" class="mr-input" list="cityList" />
-            <select v-model="editForm.type" class="mr-select">
+            <input v-model="editForm.name" placeholder="编辑名称" aria-label="编辑地点名称" class="mr-input" />
+            <input v-model="editForm.city" placeholder="编辑城市" aria-label="编辑城市" class="mr-input" list="cityList" />
+            <select v-model="editForm.type" aria-label="编辑地点类型" class="mr-select">
               <option value="city">🏙 城市</option><option value="nature">🏔 自然</option>
               <option value="coast">🏖 海岸</option><option value="cultural">🏛 人文</option>
               <option value="abroad">✈ 境外</option>
             </select>
-            <textarea v-model="editForm.note" placeholder="编辑备注" class="mr-input mr-note" rows="2"></textarea>
-            <input v-model.number="editForm.lng" type="number" step="0.01" placeholder="编辑经度" class="mr-input mr-coord" />
-            <input v-model.number="editForm.lat" type="number" step="0.01" placeholder="编辑纬度" class="mr-input mr-coord" />
+            <textarea v-model="editForm.note" placeholder="编辑备注" aria-label="编辑地点备注" class="mr-input mr-note" rows="2"></textarea>
+            <input v-model.number="editForm.lng" type="number" step="0.01" placeholder="编辑经度" aria-label="编辑经度" class="mr-input mr-coord" />
+            <input v-model.number="editForm.lat" type="number" step="0.01" placeholder="编辑纬度" aria-label="编辑纬度" class="mr-input mr-coord" />
             <div class="edit-actions">
               <button class="mr-btn" @click="saveEdit(p.id)">保存</button>
               <button class="mr-btn" @click="cancelEdit">取消</button>
@@ -178,16 +178,16 @@
           <button aria-label="删除节点" class="mr-del" @click.stop="removeNode(n.id)"><UiIcon name="close" /></button>
         </div>
         <div class="add-row" style="margin-top:var(--hf-s-sm)">
-          <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
-          <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
+          <input v-model="nodeForm.year" placeholder="年份" aria-label="人生节点年份" class="mr-input" style="width:60px" />
+          <input v-model="nodeForm.text" placeholder="事件" aria-label="人生节点事件" class="mr-input" />
           <button aria-label="添加节点" @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
         </div>
       </div>
       <div v-else class="empty-hint">
         <EmptyState title="标记人生中重要的迁居、远行或转折" :glow="false" cta-label="" />
         <div class="add-row" style="margin-top:var(--hf-s-sm)">
-          <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
-          <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
+          <input v-model="nodeForm.year" placeholder="年份" aria-label="人生节点年份" class="mr-input" style="width:60px" />
+          <input v-model="nodeForm.text" placeholder="事件" aria-label="人生节点事件" class="mr-input" />
           <button aria-label="添加节点" @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
         </div>
       </div>
@@ -578,6 +578,8 @@ onBeforeUnmount(() => {
   transition: r var(--hf-motion-md) var(--hf-ease-base);
 }
 .map-point circle.focused { stroke: var(--hf-white); stroke-width: 0.9; }
+.map-point:focus-visible { outline: none; }
+.map-point:focus-visible circle { stroke: var(--accent, #d4a15a); stroke-width: 1.2; }
 .map-hint {
   font-size: var(--hf-f-xs);
   color: var(--text-faint);
