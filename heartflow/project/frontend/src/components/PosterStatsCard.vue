@@ -54,8 +54,10 @@
 import { computed, ref } from 'vue'
 import { getTodayCard, getWeekCard } from '../engine/dashboard'
 import { useBreakpoint } from '../composables/useBreakpoint'
+import { useTimer } from '../resonance/bridges/timer'
 
 const { isPhone } = useBreakpoint()
+const timer = useTimer()
 const expanded = ref(false)
 
 /* 样图复刻专用的右上统计卡：全部读本地真实数据。
@@ -70,10 +72,8 @@ const weekCard = computed(() => {
 
 const focusMinutes = computed(() => todayCard.value?.focus.totalMinutes ?? 0)
 const bloomCount = computed(() => {
-  // 开花数 = 今日完成专注轮次，与花园/计时珠口径一致
-  try {
-    return JSON.parse(localStorage.getItem('hf:timer:today-completed') ?? '0') || 0
-  } catch { return 0 }
+  // 开花数 = 今日完成专注轮次，与花园/计时珠口径一致（读 timer store 真实数据）
+  return timer.todayCompletedCount ?? 0
 })
 const streakDays = computed(() => todayCard.value?.focus.streakDays ?? 0)
 

@@ -12,6 +12,9 @@ vi.mock('../../engine/dashboard', () => ({
   getTodayCard: () => ({ focus: { totalMinutes: 42, streakDays: 3 } }),
   getWeekCard: () => ({ focus: { days: [] } }),
 }))
+vi.mock('../../resonance/bridges/timer', () => ({
+  useTimer: () => ({ todayCompletedCount: 2 }),
+}))
 
 describe('PosterStatsCard 统计摘要渐进披露（P2-1）', () => {
   it('默认显示摘要条、面板隐藏；展开后摘要条让位给面板头部收起行', async () => {
@@ -25,6 +28,7 @@ describe('PosterStatsCard 统计摘要渐进披露（P2-1）', () => {
     expect(w.find('[data-test="poster-stats-peek"]').exists()).toBe(false)
     expect(w.find('[data-test="poster-stats-head"]').exists()).toBe(true)
     expect(w.find('.poster-stats').classes()).toContain('is-expanded')
+    expect(w.text()).toContain('开花：2')
 
     await w.find('[data-test="poster-stats-head"]').trigger('click')
     expect(w.find('[data-test="poster-stats-peek"]').exists()).toBe(true)
