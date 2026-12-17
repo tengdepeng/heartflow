@@ -218,6 +218,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useHealth } from '../resonance/bridges/health'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useCurrentHour } from '../composables/use-current-hour'
 import { derivePassiveHealthImagery } from '../modules/body-wisdom/passive-health-imagery'
 import ConstitutionTrendPanel from '../components/ConstitutionTrendPanel.vue'
@@ -449,6 +450,7 @@ function closeNote() {
   noteTarget.value = null
   noteText.value = ''
 }
+useEscapeDismiss(() => noteTarget.value !== null, closeNote)
 
 function saveNote() {
   if (!noteTarget.value||!noteText.value.trim()) return

@@ -93,6 +93,7 @@
 
 import { computed, onMounted, ref } from 'vue'
 import { useRecall, ageLabel, type RecallMemory } from '../modules/recall'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import PhotoTile from './PhotoTile.vue'
 
 type Mode = 'daily' | 'roam'
@@ -128,6 +129,7 @@ function openViewer(m: RecallMemory): void {
 function closeViewer(): void {
   viewer.value = { open: false, src: '', caption: '' }
 }
+useEscapeDismiss(() => viewer.value.open, closeViewer)
 
 onMounted(() => {
   refresh()

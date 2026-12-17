@@ -18,6 +18,7 @@
 // ============================================================
 
 import { ref } from 'vue'
+import { useEscapeDismiss } from './useEscapeDismiss'
 import { isTauri, grantFsPath } from '../utils/platform'
 
 export interface BackupFile {
@@ -247,6 +248,7 @@ export function useBackupInspector() {
   }
 
   function closePreview() { preview.value = null }
+  useEscapeDismiss(() => preview.value !== null, closePreview)
 
   return {
     result, scanning, error, lastDir, cleaning, cleaned, lastCleanSize,
