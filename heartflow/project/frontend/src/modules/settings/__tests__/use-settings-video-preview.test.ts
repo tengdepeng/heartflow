@@ -9,6 +9,12 @@ const mocks = vi.hoisted(() => ({
   bindPreview: vi.fn(),
   unbindPreview: vi.fn(),
   useVideoRateGuard: vi.fn(),
+  resolveMediaSrc: vi.fn(async (ref: string) => `blob:${ref}`),
+}))
+
+vi.mock('../media-blob-store', () => ({
+  IDB_PREFIX: 'idb:',
+  resolveMediaSrc: (...args: any[]) => (mocks.resolveMediaSrc as any)(...args),
 }))
 
 vi.mock('../../background', () => ({
@@ -28,12 +34,16 @@ vi.mock('../../background/useVideoRateGuard', () => ({ useVideoRateGuard: mocks.
 
 import { useSettingsVideoPreview } from '../use-settings-video-preview'
 
-function mountComposable() {
+function mountComposable(
+  background?: { readonly value: { type?: string; dataUrl?: string | null } | null },
+) {
   const rate = ref(1)
   let api!: ReturnType<typeof useSettingsVideoPreview>
   const wrapperComponent = defineComponent({
     setup() {
-      api = useSettingsVideoPreview(rate)
+      api = background
+        ? useSettingsVideoPreview(rate, background)
+        : useSettingsVideoPreview(rate)
       return () => null
     },
   })
@@ -83,5 +93,33 @@ describe('useSettingsVideoPreview · 速率与跟随开关', () => {
     const { api } = mountComposable()
     api.togglePreviewFollowsGlobal()
     expect(mocks.setPreviewFollows).toHaveBeenCalledWith(true)
+  })
+})
+
+describe('useSettingsVideoPreview · 背景预览地址', () => {
+  it('直接 dataUrl 原样作为预览地址', async () => {
+    const bg = ref<{ type?: string; dataUrl?: string | null }>({
+      type: 'image',
+      dataUrl: 'data:image/png;base64,AA==',
+    })
+    const { api } = mountComposable(bg)
+    await nextTick()
+    expect(api.previewSrc.value).toBe('data:image/png;base64,AA==')
+  })
+
+  it('idb: 本地引用解析为 objectURL，清空背景后预览地址归 null', async () => {
+    const bg = ref<{ type?: string; dataUrl?: string | null }>({
+      type: 'video',
+      dataUrl: 'idb:m_7',
+    })
+    const { api } = mountComposable(bg)
+    await Promise.resolve()
+    await nextTick()
+    expect(mocks.resolveMediaSrc).toHaveBeenCalledWith('idb:m_7')
+    expect(api.previewSrc.value).toBe('blob:idb:m_7')
+
+    bg.value = { type: 'default', dataUrl: null }
+    await nextTick()
+    expect(api.previewSrc.value).toBeNull()
   })
 })

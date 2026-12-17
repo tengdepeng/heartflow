@@ -80,6 +80,32 @@ export async function backupFormat(format: string): Promise<string | null> {
   return saveWithDialog(content, filename, [ext])
 }
 
+/**
+ * PDF 等二进制文件导出：桌面端 dialog.save + fs.writeFile 写字节。
+ * render 延迟到确认桌面端后再执行，避免 Web 端重复渲染；用户取消/非桌面端返回 null，
+ * 由调用方回落浏览器下载。
+ */
+export async function backupPdf(render: () => Uint8Array | Promise<Uint8Array>): Promise<string | null> {
+  if (!isTauri()) return null
+  try {
+    const { save } = await import('@tauri-apps/plugin-dialog')
+    const { writeFile } = await import('@tauri-apps/plugin-fs')
+    const filename = `heartflow-report-${getLocalDateKey()}.pdf`
+    const filePath = await save({
+      defaultPath: filename,
+      filters: [{ name: 'Heartflow Report', extensions: ['pdf'] }],
+    })
+    if (!filePath) return null
+    const bytes = await render()
+    await grantFsPath(filePath)
+    await writeFile(filePath, bytes)
+    return filePath
+  } catch (e) {
+    console.error('[useDataBackup] save pdf failed:', e)
+    return null
+  }
+}
+
 // ============================================================
 // H11: 导入恢复 — dialog.open() + fs.readTextFile()
 // ============================================================
@@ -119,7 +145,7 @@ export async function restoreFromBackup(domains?: ImportDomains): Promise<{ coun
 
 export function useDataBackup() {
   return {
-    backupFullJSON, backupTimelineMarkdown, backupFormat, saveWithDialog,
+    backupFullJSON, backupTimelineMarkdown, backupFormat, backupPdf, saveWithDialog,
     restoreFromBackup, getImportCountEntries,
     exportConfig, importConfig,
   }

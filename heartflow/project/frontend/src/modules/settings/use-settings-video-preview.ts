@@ -1,13 +1,51 @@
 import { ref, watch, onMounted, onUnmounted, type Ref } from 'vue'
 import { useBackgroundPreviewAudio, useBackgroundVideoSync } from '../background'
 import { useVideoRateGuard } from '../background/useVideoRateGuard'
+import { IDB_PREFIX, resolveMediaSrc } from './media-blob-store'
 
-export function useSettingsVideoPreview(bgVideoRate: Ref<number>) {
+export interface PreviewBackgroundLike {
+  type?: string
+  dataUrl?: string | null
+}
+
+export function useSettingsVideoPreview(
+  bgVideoRate: Ref<number>,
+  background?: { readonly value: PreviewBackgroundLike | null | undefined } | (() => PreviewBackgroundLike | null | undefined),
+) {
   // 背景音频互斥路由：进入殿堂设置时，全局背景让出声音，改由预览出声
   const { previewOwnsAudio, setPreviewOwnsAudio } = useBackgroundPreviewAudio()
   // 预览与全局背景视频实时同步（同帧进度 + 播放速度）
   const { previewFollowsGlobal, setPreviewFollows, setPreviewActive, bindPreview, unbindPreview } = useBackgroundVideoSync()
   const previewVideoRef = ref<HTMLVideoElement | null>(null)
+  /** 设置页预览实际可用的资源地址：字符串直通，idb: 本地引用异步解析为 objectURL */
+  const previewSrc = ref<string | null>(null)
+  let resolveSeq = 0
+
+  async function resolvePreviewSrc(): Promise<void> {
+    const bg = typeof background === 'function' ? background() : background?.value
+    const raw = bg && (bg.type === 'image' || bg.type === 'video') ? bg.dataUrl || '' : ''
+    const seq = ++resolveSeq
+    if (!raw) {
+      previewSrc.value = null
+      return
+    }
+    if (!raw.startsWith(IDB_PREFIX)) {
+      previewSrc.value = raw
+      return
+    }
+    const src = await resolveMediaSrc(raw)
+    // 异步解析期间用户可能已换背景/清空：只接受最后一次请求的结果
+    if (seq === resolveSeq) previewSrc.value = src
+  }
+
+  watch(
+    () => {
+      const bg = typeof background === 'function' ? background() : background?.value
+      return bg ? `${bg.type ?? ''}|${bg.dataUrl ?? ''}` : ''
+    },
+    () => { void resolvePreviewSrc() },
+    { immediate: true },
+  )
 
   // 背景视频播放速度实时应用到设置页预览。
   // 此前仅 HomeBackgroundMedia 内的全局视频消费 bgVideoRate，设置页预览 <video> 无绑定，
@@ -23,6 +61,7 @@ export function useSettingsVideoPreview(bgVideoRate: Ref<number>) {
     }
   }
   watch(bgVideoRate, applyPreviewRate)
+  watch(previewVideoRef, applyPreviewRate)
   // 预览视频挂上倍速守卫（对抗 loop 续播/缓冲后浏览器静默复位 playbackRate，已抽为共享 composable）
   useVideoRateGuard(previewVideoRef, bgVideoRate)
 
@@ -40,6 +79,7 @@ export function useSettingsVideoPreview(bgVideoRate: Ref<number>) {
     applyPreviewRate()
   })
   onUnmounted(() => {
+    resolveSeq++
     setPreviewOwnsAudio(false)
     setPreviewActive(false)
     unbindPreview()
@@ -47,6 +87,7 @@ export function useSettingsVideoPreview(bgVideoRate: Ref<number>) {
 
   return {
     previewVideoRef,
+    previewSrc,
     previewOwnsAudio,
     previewFollowsGlobal,
     togglePreviewFollowsGlobal,
