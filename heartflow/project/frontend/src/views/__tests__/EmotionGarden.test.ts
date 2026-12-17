@@ -3,13 +3,19 @@
 // 情绪花房 LOD 降级系统 + 温室环境控制
 // ============================================================
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 
-const { mockRecords, mockRouter } = vi.hoisted(() => {
+const { mockRecords, mockRouter, mockAskConfirm } = vi.hoisted(() => {
   const mockRecords = { value: [] as any[] }
   const mockRouter = { push: vi.fn() }
-  return { mockRecords, mockRouter }
+  const mockAskConfirm = vi.fn(() => Promise.resolve(true))
+  return { mockRecords, mockRouter, mockAskConfirm }
+})
+
+vi.mock('../../composables/useConfirm', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../composables/useConfirm')>()
+  return { ...actual, askConfirm: mockAskConfirm }
 })
 
 vi.mock('../../engine/storage', () => ({
@@ -407,8 +413,10 @@ describe('EmotionGarden 花房空间布局', () => {
     expect(dots.length).toBeGreaterThan(0)
   })
 
-  it('花朵点可点击删除', async () => {
+  it('花朵点是可聚焦按钮，删除前弹确认；确认后才删除', async () => {
     mockRecords.value = createRecords(3)
+    mockAskConfirm.mockClear()
+    mockAskConfirm.mockResolvedValueOnce(true)
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
     const layoutBtn = wrapper.findAll('.toggle-btn')[1]
@@ -416,10 +424,24 @@ describe('EmotionGarden 花房空间布局', () => {
     await wrapper.vm.$nextTick()
     const dots = wrapper.findAll('.zf-dot')
     expect(dots.length).toBe(3)
+    expect(dots[0].element.closest('button')).not.toBeNull()
     await dots[0].trigger('click')
-    await wrapper.vm.$nextTick()
+    await flushPromises()
+    expect(mockAskConfirm).toHaveBeenCalledTimes(1)
     const remainingDots = wrapper.findAll('.zf-dot')
     expect(remainingDots.length).toBe(2)
+  })
+
+  it('取消删除确认时保留花朵', async () => {
+    mockRecords.value = createRecords(3)
+    mockAskConfirm.mockResolvedValueOnce(false)
+    const wrapper = await getWrapper()
+    await wrapper.vm.$nextTick()
+    await wrapper.findAll('.toggle-btn')[1].trigger('click')
+    await wrapper.vm.$nextTick()
+    await wrapper.findAll('.zf-dot')[0].trigger('click')
+    await flushPromises()
+    expect(wrapper.findAll('.zf-dot').length).toBe(3)
   })
 
   it('无情绪记录时不显示切换按钮', async () => {

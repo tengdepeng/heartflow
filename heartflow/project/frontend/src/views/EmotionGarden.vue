@@ -729,9 +729,11 @@
           <div v-for="r in displayRecords" :key="r.id" :class="['flower-item', 'hf-press', `lod-${currentLOD}`]">
             <button
               class="flower-delete-btn"
+              type="button"
               :style="{ '--del-color': EMOTION_FLOWERS[r.type].color }"
-              @click="deleteRecord(r.id)"
+              @click="confirmDeleteRecord(r.id)"
               title="删除此记录"
+              aria-label="删除此记录"
             >✕</button>
             <GardenFlower
               :type="r.type"
@@ -739,7 +741,7 @@
               :createdAt="r.createdAt"
               :envScore="envScore"
               :intensity="r.intensity"
-              @dblclick="garden.remove(r.id)"
+              @dblclick="confirmDeleteRecord(r.id)"
             />
           </div>
         </div>
@@ -757,9 +759,10 @@
             </div>
             <div class="zone-desc">轻快、兴奋在这里生长，温暖明亮</div>
             <div class="zone-flowers" v-if="zoneData.sun.flowers.length > 0">
-              <div
+              <button
                 v-for="f in zoneData.sun.flowers"
                 :key="f.id"
+                type="button"
                 class="zf-item"
                 :style="{
                   '--x': f.x + '%',
@@ -767,11 +770,12 @@
                   '--color': EMOTION_FLOWERS[f.type].color,
                   '--delay': f.delay + 's',
                 }"
-                @click="deleteRecord(f.id)"
+                @click="confirmDeleteRecord(f.id)"
                 :title="zoneFlowerTitle(f)"
+                :aria-label="'删除这朵情绪花：' + zoneFlowerTitle(f)"
               >
                 <span class="zf-dot" :style="{ background: EMOTION_FLOWERS[f.type].color }" />
-              </div>
+              </button>
             </div>
             <EmptyState v-else icon="🌸" title="暂无花朵" :glow="false" cta-label="" />
           </div>
@@ -785,9 +789,10 @@
             </div>
             <div class="zone-desc">平静、低落在这里栖息，自然安宁</div>
             <div class="zone-flowers" v-if="zoneData.meadow.flowers.length > 0">
-              <div
+              <button
                 v-for="f in zoneData.meadow.flowers"
                 :key="f.id"
+                type="button"
                 class="zf-item"
                 :style="{
                   '--x': f.x + '%',
@@ -795,11 +800,12 @@
                   '--color': EMOTION_FLOWERS[f.type].color,
                   '--delay': f.delay + 's',
                 }"
-                @click="deleteRecord(f.id)"
+                @click="confirmDeleteRecord(f.id)"
                 :title="zoneFlowerTitle(f)"
+                :aria-label="'删除这朵情绪花：' + zoneFlowerTitle(f)"
               >
                 <span class="zf-dot" :style="{ background: EMOTION_FLOWERS[f.type].color }" />
-              </div>
+              </button>
             </div>
             <EmptyState v-else icon="🌸" title="暂无花朵" :glow="false" cta-label="" />
           </div>
@@ -813,9 +819,10 @@
             </div>
             <div class="zone-desc">紧绷、烦躁在这里安放，不必自责</div>
             <div class="zone-flowers" v-if="zoneData.shade.flowers.length > 0">
-              <div
+              <button
                 v-for="f in zoneData.shade.flowers"
                 :key="f.id"
+                type="button"
                 class="zf-item"
                 :style="{
                   '--x': f.x + '%',
@@ -823,11 +830,12 @@
                   '--color': EMOTION_FLOWERS[f.type].color,
                   '--delay': f.delay + 's',
                 }"
-                @click="deleteRecord(f.id)"
+                @click="confirmDeleteRecord(f.id)"
                 :title="zoneFlowerTitle(f)"
+                :aria-label="'删除这朵情绪花：' + zoneFlowerTitle(f)"
               >
                 <span class="zf-dot" :style="{ background: EMOTION_FLOWERS[f.type].color }" />
-              </div>
+              </button>
             </div>
             <EmptyState v-else icon="🌸" title="暂无花朵" :glow="false" cta-label="" />
           </div>
@@ -895,6 +903,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEffect } from '../modules/constitution/use-effect'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
+import { askConfirm } from '../composables/useConfirm'
 
 // A2.3 批3：情绪可视化是否展示受宪法「情绪可视化」条款门控
 const emotionViz = useEffect('emotion:visualization')
@@ -991,6 +1000,15 @@ const { showExport, exportText, toggleExport, deleteRecord } = useEmotionExport(
   getRecords: () => garden.records.value,
   remove: (id) => garden.remove(id),
 })
+/** 删除情绪记录统一走站内确认框，避免误点 ✕ / 双击花朵 / 温室圆点直接丢记录 */
+async function confirmDeleteRecord(id: string): Promise<void> {
+  const ok = await askConfirm('删除这朵情绪花？删除后无法恢复。', {
+    title: '删除情绪记录',
+    confirmText: '删除',
+    danger: true,
+  })
+  if (ok) deleteRecord(id)
+}
 const { filterType, viewMode, displayRecords } = useEmotionDisplay(() => garden.records.value)
 const { zoneData } = useEmotionZoneLayout(() => garden.records.value)
 const { currentLOD, lodInfo } = useEmotionLod(() => garden.records.value)

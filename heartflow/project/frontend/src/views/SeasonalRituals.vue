@@ -531,6 +531,8 @@
 <script setup lang="ts">
 import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { askPrompt } from '../composables/usePrompt'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useRouter } from 'vue-router'
 import { getLocalDateKey } from '../utils/time'
 import { useSeasonalRituals, usePrivateRituals, useSolarTerms } from '../modules/seasonal'
@@ -687,8 +689,13 @@ function handleAddRitualLegacy(): void {
   rform.date = ''
 }
 
-function handleEditRitual(r: { id: string; note: string }): void {
-  const n = prompt('记录感受', r.note)
+async function handleEditRitual(r: { id: string; note: string }): Promise<void> {
+  const n = await askPrompt('记录感受', {
+    title: '仪式感受',
+    defaultValue: r.note,
+    placeholder: '写下这一次的感受…',
+    confirmText: '保存',
+  })
   if (n !== null) {
     prCtx.editRitual(r.id, n)
   }
@@ -704,6 +711,10 @@ const {
   cocoonState, hatchingRitualId, cocoonStateLabel,
   handleCompleteLifeRitual, clearCocoonTimers,
 } = useSrCocoon(prCtx)
+useEscapeDismiss(
+  () => cocoonState.value !== 'idle',
+  () => { cocoonState.value = 'idle'; hatchingRitualId.value = null },
+)
 
 // 对外暴露统计（兼容模板引用）
 const srStats = srCtx.stats

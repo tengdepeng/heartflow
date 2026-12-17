@@ -174,6 +174,7 @@
 import UiIcon from '../components/ui/UiIcon.vue'
 import { ref, computed, nextTick, onMounted } from 'vue'
 import { askConfirm } from '../composables/useConfirm'
+import { askPrompt } from '../composables/usePrompt'
 import { showToast } from '../modules/toast'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -340,8 +341,13 @@ function removeBook(id: string) {
   uf.save()
 }
 
-function editProgress(b: UItem) {
-  const n = prompt('更新阅读进度（例如：第3章、45%）：', b.progress || '开头')
+async function editProgress(b: UItem) {
+  const n = await askPrompt('更新阅读进度', {
+    title: `《${b.text}》读到哪了`,
+    defaultValue: b.progress || '开头',
+    placeholder: '例如：第3章、45%',
+    confirmText: '保存',
+  })
   if (n !== null) {
     b.progress = n
     b.updatedAt = new Date().toISOString()
