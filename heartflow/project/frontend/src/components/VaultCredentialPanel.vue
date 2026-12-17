@@ -331,7 +331,7 @@ function strengthTone(password: string): string {
 .vcp-cr-name { display: flex; align-items: center; gap: var(--hf-s-xs); }
 .vcp-cr-name strong { font-size: 0.86rem; color: var(--text, #2b2b35); }
 .vcp-cr-meta, .vcp-cr-note { font-size: 0.74rem; color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); }
-.vcp-strength { font-size: 0.68rem; padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-pill); }
+.vcp-strength { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-pill); }
 .vcp-strength--ok { background: #3aa06a22; color: #2f8a58; }
 .vcp-strength--weak { background: #c46a5a22; color: #b55544; }
 .vcp-strength--empty { background: #9a9aab22; color: #8b8d9a; }

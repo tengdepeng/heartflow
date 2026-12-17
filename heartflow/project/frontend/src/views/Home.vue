@@ -1302,7 +1302,7 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   border: 1px solid rgba(var(--hf-ink-warm-224-169-109-rgb), 0.55);
   background: rgba(24, 18, 14, 0.86);
   color: #ecd6b5;
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.04em;
   line-height: 1.5;
   white-space: nowrap;
@@ -1799,8 +1799,8 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 }
 .pocket-stat-k { font-size: 0.7rem; letter-spacing: 0.04em; color: #7a5630; }
 .pocket-stat-v { font-size: 1.12rem; font-weight: 600; color: #4a3118; line-height: 1.15; }
-.pocket-stat-v small { font-size: 0.68rem; font-weight: 500; color: #7a5630; }
-.pocket-stat-note { font-size: 0.6rem; color: rgba(92, 61, 25, 0.62); line-height: 1.3; }
+.pocket-stat-v small { font-size: var(--hf-f-micro); font-weight: 500; color: #7a5630; }
+.pocket-stat-note { font-size: var(--hf-f-micro); color: rgba(92, 61, 25, 0.62); line-height: 1.3; }
 .pocket-week {
   display: flex;
   align-items: flex-end;

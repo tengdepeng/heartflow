@@ -256,6 +256,6 @@ function onUndo(): void {
   border-radius: 6px; overflow: hidden; cursor: pointer; background: transparent;
 }
 .bp-open img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bp-score { font-size: 0.68rem; color: var(--text-secondary, #8b8d9a); }
-.bp-keep-mark { font-size: 0.68rem; color: var(--accent-text, var(--accent, #7dd3c0)); }
+.bp-score { font-size: var(--hf-f-micro); color: var(--text-secondary, #8b8d9a); }
+.bp-keep-mark { font-size: var(--hf-f-micro); color: var(--accent-text, var(--accent, #7dd3c0)); }
 </style>

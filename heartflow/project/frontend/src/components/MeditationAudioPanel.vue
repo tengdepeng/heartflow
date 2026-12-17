@@ -430,7 +430,7 @@ watch(recommendedId, (id) => {
 }
 .custom-upload-meta {
   display: block;
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted, var(--hf-ink-strong-1));
   margin-top: var(--hf-s-xs);
 }
@@ -483,7 +483,7 @@ watch(recommendedId, (id) => {
 }
 .custom-item-meta {
   display: block;
-  font-size: 0.66rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted, rgba(var(--hf-ink-white-rgb), 0.38));
 }
 .custom-del-btn {

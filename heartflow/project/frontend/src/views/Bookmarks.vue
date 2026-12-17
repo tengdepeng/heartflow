@@ -891,7 +891,7 @@ function fmt(iso: string) {
   border-radius: var(--hf-r-xs);
 }
 .cloud-tag-count {
-  font-size: 0.6em;
+  font-size: var(--hf-f-micro);
   vertical-align: super;
   opacity: 0.5;
   margin-left: var(--hf-s-xxs);

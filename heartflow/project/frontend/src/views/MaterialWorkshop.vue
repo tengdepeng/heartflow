@@ -2112,7 +2112,7 @@ function doAbsorbAllHandwritten() {
 }
 
 .tpl-tag {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   padding: 1px 6px;
   border-radius: 8px;
   background: rgba(184, 160, 128, 0.15);
@@ -2156,7 +2156,7 @@ function doAbsorbAllHandwritten() {
 .tpl-card-meta {
   display: flex;
   gap: 8px;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--mw-muted, #888);
 }
 

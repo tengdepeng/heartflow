@@ -220,7 +220,7 @@ const poeticLine = computed(() => {
 @media (max-width: 480px) {
   .fg-plants { gap: 4px; }
   .fg-label { font-size: 0.78rem; }
-  .fg-stage { font-size: 0.68rem; }
+  .fg-stage { font-size: var(--hf-f-micro); }
   .fg-footnote { font-size: 0.72rem; letter-spacing: 0.1em; }
 }
 </style>

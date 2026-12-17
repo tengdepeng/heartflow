@@ -427,7 +427,7 @@ function tagStyle(tag: string) {
    ⚠️ 9px：容器最窄时 7 等分列宽约 45px，「（星期三）」在 10px 下正好 50px 会溢出。 */
 .weekday-weekday {
   font-style: normal;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   line-height: 1.2;
   opacity: 0.72;
   white-space: nowrap;

@@ -225,5 +225,5 @@ async function onOcr() {
 .ls-hit-top { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-primary, #eee); gap: 8px; }
 .ls-hit-top span { color: var(--hf-text-muted, #9a9a9a); }
 .ls-reasons { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
-.ls-reason { font-size: 0.68rem; padding: 1px 5px; border-radius: 4px; background: var(--bg-surface, rgba(255,255,255,0.06)); color: var(--text-secondary, #bbb); }
+.ls-reason { font-size: var(--hf-f-micro); padding: 1px 5px; border-radius: 4px; background: var(--bg-surface, rgba(255,255,255,0.06)); color: var(--text-secondary, #bbb); }
 </style>

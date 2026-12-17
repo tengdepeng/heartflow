@@ -362,7 +362,7 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   backdrop-filter: none;
 }
 .pocket-card__body :deep(.tdb-kicker) {
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
   color: #9c3f2e;
   letter-spacing: 0.08em;
 }
@@ -378,7 +378,7 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   border-radius: 999px;
   background: rgba(156, 63, 46, 0.08);
   color: #9c3f2e;
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
 }
 .pocket-card__body :deep(.tdb-summary) {
   margin: 3px 0 6px;
@@ -401,7 +401,7 @@ function pick(key: PocketTab) { emit('update:tab', key) }
 }
 .pocket-card__body :deep(.tdb-dial svg) { width: min(44px, 100%); height: auto; }
 .pocket-card__body :deep(.tdb-num) { font-size: 13px; fill: #3d2b18; }
-.pocket-card__body :deep(.tdb-dial-label) { font-size: 8px; fill: #6b5638; }
+.pocket-card__body :deep(.tdb-dial-label) { font-size: var(--hf-f-micro); fill: #6b5638; }
 .pocket-card__body :deep(.tdb-dial-state) { display: none; }
 .pocket-card__body :deep(.tdb-actions) {
   display: grid;
@@ -414,7 +414,7 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   border-radius: 8px;
   font-size: 0.72rem;
 }
-.pocket-card__body :deep(.tdb-missing) { margin-top: 6px; font-size: 0.66rem; }
+.pocket-card__body :deep(.tdb-missing) { margin-top: 6px; font-size: var(--hf-f-micro); }
 .pocket-card__body :deep(.tdb-links) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -427,12 +427,12 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   border-radius: 8px;
   border-color: rgba(122, 74, 19, 0.14);
   background: rgba(122, 74, 19, 0.05);
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
 }
-.pocket-card__body :deep(.tdb-link small) { font-size: 0.6rem; }
+.pocket-card__body :deep(.tdb-link small) { font-size: var(--hf-f-micro); }
 .pocket-card__body :deep(.tdb-disclaimer) {
   margin-top: 6px;
-  font-size: 0.6rem;
+  font-size: var(--hf-f-micro);
   line-height: 1.35;
 }
 .pocket-card__body :deep(.gnb),
@@ -447,11 +447,11 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   font-size: 0.7rem;
 }
 .pocket-card__body :deep(.gnb) { flex-wrap: nowrap; gap: 6px; }
-.pocket-card__body :deep(.gnb-headline) { font-size: 0.68rem; line-height: 1.35; }
+.pocket-card__body :deep(.gnb-headline) { font-size: var(--hf-f-micro); line-height: 1.35; }
 .pocket-card__body :deep(.gnb-action) {
   min-height: 44px;
   padding: 4px 8px;
-  font-size: 0.66rem;
+  font-size: var(--hf-f-micro);
 }
 .pocket-card__body :deep(.gnb-detail),
 .pocket-card__body :deep(.qrb-harvest),
@@ -475,15 +475,15 @@ function pick(key: PocketTab) { emit('update:tab', key) }
   background: transparent;
 }
 .pocket-card__body :deep(.pocket-stat-cell:last-of-type) { border-right: 0; }
-.pocket-card__body :deep(.pocket-stat-k) { font-size: 0.66rem; color: #7a5630; }
+.pocket-card__body :deep(.pocket-stat-k) { font-size: var(--hf-f-micro); color: #7a5630; }
 .pocket-card__body :deep(.pocket-stat-v) {
   font-family: "Songti SC", "STSong", serif;
   font-size: 1.22rem;
   font-weight: 600;
   color: #3d2b18;
 }
-.pocket-card__body :deep(.pocket-stat-v small) { font-size: 0.64rem; color: #7a5630; }
-.pocket-card__body :deep(.pocket-stat-note) { font-size: 0.58rem; line-height: 1.3; }
+.pocket-card__body :deep(.pocket-stat-v small) { font-size: var(--hf-f-micro); color: #7a5630; }
+.pocket-card__body :deep(.pocket-stat-note) { font-size: var(--hf-f-micro); line-height: 1.3; }
 .pocket-card__body :deep(.pocket-week) {
   height: 30px;
   gap: 4px;

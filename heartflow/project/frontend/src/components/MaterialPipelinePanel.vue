@@ -432,14 +432,14 @@ function addTerm(id: string) {
 .meta .kind,
 .meta .date {
   flex-shrink: 0;
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .stage {
   flex-shrink: 0;
   padding: 0.05rem 0.4rem;
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--border-color, var(--hf-overlay-white-8));
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
@@ -496,7 +496,7 @@ function addTerm(id: string) {
 
 .badge {
   padding: 0.02rem 0.35rem;
-  font-size: 0.66rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
   border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-xs);
@@ -544,7 +544,7 @@ function addTerm(id: string) {
 }
 
 .pl-detail .hint {
-  font-size: 0.66rem;
+  font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-regular);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.5));
 }

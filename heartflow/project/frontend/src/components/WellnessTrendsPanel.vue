@@ -249,12 +249,12 @@ const lines = computed<Line[]>(() => {
 .wt-card-axis {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.6;
 }
 .wt-note {
   margin: var(--hf-s-sm) 0 0;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.62;
   line-height: 1.5;
 }

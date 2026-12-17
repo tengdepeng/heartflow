@@ -445,12 +445,12 @@ function onSelectType(t: MeditationType) {
 }
 .mt-hr-unit {
   color: var(--text-muted, rgba(var(--hf-ink-white-rgb), 0.45));
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
 }
 .mt-hr-badge {
   margin-left: var(--hf-s-xxs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
-  font-size: 0.6rem;
+  font-size: var(--hf-f-micro);
   color: rgba(200, 200, 255, 0.8);
   background: rgba(200, 200, 255, 0.08);
   border-radius: var(--hf-r-xs);
@@ -458,7 +458,7 @@ function onSelectType(t: MeditationType) {
 .mt-hr-hint {
   margin-left: auto;
   color: var(--text-muted, rgba(var(--hf-ink-white-rgb), 0.38));
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
 }
 
 /* ============================================================

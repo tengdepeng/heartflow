@@ -286,7 +286,7 @@ function formatDate(dateStr: string): string {
 .drp-ritual-name { font-size: 0.95rem; font-weight: var(--hf-fw-semibold); color: var(--text-primary); }
 .drp-ritual-desc { font-size: 0.74rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); margin-top: 0.1rem; }
 .drp-done-badge {
-  flex: 0 0 auto; font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: var(--hf-r-pill);
+  flex: 0 0 auto; font-size: var(--hf-f-micro); padding: 0.15rem 0.5rem; border-radius: var(--hf-r-pill);
   background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);
 }
 

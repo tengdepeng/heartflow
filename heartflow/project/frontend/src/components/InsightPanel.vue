@@ -435,7 +435,7 @@ const maxMinutes7d = computed(() =>
   min-height: 2px;
 }
 .trend-label {
-  font-size: 0.65rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
 }
 
@@ -598,7 +598,7 @@ const maxMinutes7d = computed(() =>
   border-color: rgba(200, 200, 200, 0.3);
 }
 .heat-label {
-  font-size: 0.6rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
 }
 </style>

@@ -114,18 +114,18 @@ const chart = computed(() => qimenOf(now.value))
 .qp-gate.is-key { font-weight: 700; color: var(--sr-accent-text, var(--accent-text)); }
 .qp-cell-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
 .qp-palace { font-size: 12px; font-weight: 600; color: var(--text-primary); }
-.qp-palace small { margin-left: 3px; font-size: 9px; font-weight: 400; color: var(--text-secondary); }
-.qp-god { font-size: 10px; color: var(--sr-accent-text, var(--accent-text)); white-space: nowrap; }
+.qp-palace small { margin-left: 3px; font-size: var(--hf-f-micro); font-weight: 400; color: var(--text-secondary); }
+.qp-god { font-size: var(--hf-f-micro); color: var(--sr-accent-text, var(--accent-text)); white-space: nowrap; }
 .qp-stems { display: flex; align-items: baseline; gap: 8px; }
 .qp-heaven { font-size: 22px; font-weight: 700; line-height: 1.1; color: var(--sr-accent-text, var(--accent-text)); }
 .qp-earth { font-size: 13px; color: var(--text-secondary); }
 .qp-star { font-size: 11px; color: var(--text-primary); }
 .qp-gate { font-size: 11px; color: var(--text-secondary); }
 .qp-rel {
-  font-size: 10px; line-height: 1.25; color: var(--sr-accent-text, var(--accent-text));
+  font-size: var(--hf-f-micro); line-height: 1.25; color: var(--sr-accent-text, var(--accent-text));
   border-top: 1px solid var(--card-border, var(--border-color)); padding-top: 2px;
 }
-.qp-notes { margin: 12px 0 0; padding-left: 16px; font-size: 10px; line-height: 1.6; color: var(--text-secondary); }
+.qp-notes { margin: 12px 0 0; padding-left: 16px; font-size: var(--hf-f-micro); line-height: 1.6; color: var(--text-secondary); }
 @media (max-width: 560px) {
   .qp-cell { min-height: 78px; padding: 5px 6px; }
   .qp-heaven { font-size: 18px; }

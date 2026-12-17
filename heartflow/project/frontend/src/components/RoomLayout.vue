@@ -984,7 +984,7 @@ html:not([data-bg="light"]) .quickstart-card {
 }
 
 .path-emoji {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
 }
 
@@ -1012,7 +1012,7 @@ html:not([data-bg="light"]) .quickstart-card {
 .rv-tab {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
   border: none;
   background: transparent;
@@ -1053,7 +1053,7 @@ html:not([data-bg="light"]) .quickstart-card {
 }
 
 .rv-icon {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
 }
 

@@ -343,7 +343,7 @@ async function onRemoveMaterial(id: string, name: string) {
 .subj-actions button,
 .mat .ops button {
   padding: 0.05rem 0.3rem;
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
   cursor: pointer;
   background: var(--bg-card, var(--hf-overlay-white-3));
@@ -440,7 +440,7 @@ async function onRemoveMaterial(id: string, name: string) {
 .mat .size,
 .mat .date {
   flex-shrink: 0;
-  font-size: 0.68rem;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 

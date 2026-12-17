@@ -118,7 +118,7 @@ const segments = computed(() => {
 .lt-path-pulse { animation: lt-flow 4s var(--hf-ease-base, ease-in-out) infinite; }
 .lt-node .lt-dot { filter: drop-shadow(0 0 5px currentColor); }
 .lt-node.current .lt-dot { filter: drop-shadow(0 0 9px rgba(240, 201, 138, 0.8)); }
-.lt-label { fill: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); font-size: 10px; }
+.lt-label { fill: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); font-size: var(--hf-f-micro); }
 .lt-node.faded .lt-label { fill: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45); }
 .lt-legend { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; margin-top: var(--hf-s-sm); }
 .lt-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: var(--hf-f-micro); color: var(--text-mid, rgba(232, 221, 208, 0.65)); }

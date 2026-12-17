@@ -585,7 +585,7 @@ function resetView() { zoom.value = 1; pan.value = { x: 0, y: 0 } }
   pointer-events: none; user-select: none;
 }
 .kg-edge-label {
-  font-size: 9px; fill: var(--text-muted, #b9b3a8); opacity: 0.32;
+  font-size: var(--hf-f-micro); fill: var(--text-muted, #b9b3a8); opacity: 0.32;
   paint-order: stroke; stroke: rgba(var(--hf-black-rgb), 0.7); stroke-width: 2.4px;
   pointer-events: none; user-select: none;
   transition: opacity var(--hf-motion-sm, 180ms) var(--hf-ease-base);
