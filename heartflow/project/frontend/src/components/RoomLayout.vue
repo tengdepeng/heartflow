@@ -21,20 +21,20 @@
         <div class="adj-nav">
           <router-link
             v-if="nav.previousOnMainPath.value"
-            :to="`/${nav.previousOnMainPath.value.id}`"
+            :to="nav.previousOnMainPath.value.path"
             class="adj-btn adj-btn--prev"
             :title="`回到 ${nav.previousOnMainPath.value.name}`"
           >‹ {{ nav.previousOnMainPath.value.name }}</router-link>
           <router-link
             v-for="room in nav.adjacentRooms.value"
             :key="room.id"
-            :to="`/${room.id}`"
+            :to="room.path"
             class="adj-btn adj-btn--adj"
             :title="room.description"
           ><RoomGlyph :room-id="room.id" :fallback="room.icon" /></router-link>
           <router-link
             v-if="nav.nextOnMainPath.value"
-            :to="`/${nav.nextOnMainPath.value.id}`"
+            :to="nav.nextOnMainPath.value.path"
             class="adj-btn adj-btn--next"
             :title="`前往 ${nav.nextOnMainPath.value.name}`"
           >{{ nav.nextOnMainPath.value.name }} ›</router-link>
@@ -42,7 +42,7 @@
           <router-link
             v-for="room in effAdjacentHints"
             :key="'hint-' + room.id"
-            :to="`/${room.id}`"
+            :to="room.path"
             class="adj-btn adj-btn--hint"
             :title="`模板推荐：前往 ${room.name}`"
           ><RoomGlyph :room-id="room.id" :fallback="room.icon" /></router-link>
@@ -108,7 +108,7 @@
           <router-link
             v-for="r in rvVisibleRooms"
             :key="r.roomId"
-            :to="`/${r.roomId}`"
+            :to="roomRoute(r.roomId)"
             class="rv-pill"
             :title="`${r.roomName} · 来 ${r.visitCount} 次 · 连 ${r.consecutiveDaysStreak} 天`"
           >
@@ -412,6 +412,11 @@ const _RV_TABS = [
   { id: 'timeSpent' as const, label: '最久' },
 ]
 const rvTab = ref<'recent' | 'active' | 'timeSpent'>('recent')
+
+/** 房间 id → 规范路由路径（home 的路径是 '/' 而非 '/home'） */
+function roomRoute(roomId: string): string {
+  return getRoom(roomId)?.path ?? `/${roomId}`
+}
 
 function _filterExcludeCurrent<T extends { roomId: string }>(list: T[]): T[] {
   const currentRoomId = nav.currentRoomId.value

@@ -77,7 +77,7 @@
               <router-link
                 v-for="item in roomsCard.recent.slice(0, 3)"
                 :key="'r-' + item.roomId"
-                :to="`/${item.roomId}`"
+                :to="roomRoute(item.roomId)"
                 class="ra-item"
               >
                 <span class="ra-item-icon">{{ item.roomIcon }}</span>
@@ -93,7 +93,7 @@
               <router-link
                 v-for="item in roomsCard.active.slice(0, 3)"
                 :key="'a-' + item.roomId"
-                :to="`/${item.roomId}`"
+                :to="roomRoute(item.roomId)"
                 class="ra-item"
               >
                 <span class="ra-item-icon">{{ item.roomIcon }}</span>
@@ -115,6 +115,11 @@ import { HOME_ROOMS, DEFAULT_HOME_ROOM, getHomeRoom } from './rooms'
 import type { HomeRoom } from './rooms'
 import { useRoomActivity } from './useRoomActivity'
 import { getHomeDashboard } from '../../engine/dashboard'
+import { getRoom } from '../../engine/room-graph'
+
+function roomRoute(roomId: string): string {
+  return getRoom(roomId)?.path ?? `/${roomId}`
+}
 
 const props = withDefaults(defineProps<{
   activeRoomId?: string
