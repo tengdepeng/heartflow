@@ -127,16 +127,14 @@
       <!-- 世界壳三态循环键：3D 正厅 → 2D 宅院 → 全隐藏 → 3D（写 surfaceState 单一真源） -->
       <button
         class="bar-btn bar-mode"
-        :class="{ 'is-3d': is3dHighlight }"
         @click="cycleSurface"
         :title="currentMeta.tip"
         :aria-label="currentMeta.aria"
       >
-        <!-- hall-3d / map-2d：水墨同心圆（本地静态资源，替代手机上易丢失的字形圆圈） -->
+        <!-- map-2d：水墨同心圆（本地静态资源，替代手机上易丢失的字形圆圈） -->
         <img
           v-if="surfaceState !== 'screen'"
           class="bar-mode-icon"
-          :class="{ 'is-dim': surfaceState === 'map-2d' }"
           src="/icons/ink-surface.png"
           alt=""
           aria-hidden="true"
@@ -326,37 +324,35 @@ onUnmounted(() => {
   if (navReanchorRaf) cancelAnimationFrame(navReanchorRaf)
 })
 
-// ---- 世界壳三态循环键（hall-3d → map-2d → screen，常驻右浮岛任意 shell，D3） ----
+// ---- 世界壳两态循环键（map-2d → screen，常驻右浮岛任意 shell，D3） ----
+// 3D 正厅（hall-3d）已下线：存量配置 hall-3d 归一化为 2D 地图态，旧用户意图不丢。
 // 单一真源：直接写 config.worldShell.surfaceState，受 store 深层 watch 自动持久化。
 // 与 SwitchPanel / 反引号·长按触发器共用同一真源、天然同步（D2），
 // 不再写废弃的 starsMode/courtyardMode 双写字段。
 const configStore = useConfigStore()
 
-// 三态循环顺序（固定，单击前进一态）
-const SURFACE_CYCLE = ['hall-3d', 'map-2d', 'screen'] as const
+// 两态循环顺序（固定，单击前进一态）：展开 2D 地图 ↔ 收回屏风
+const SURFACE_CYCLE = ['map-2d', 'screen'] as const
 
-// 当前态 / 下一态
-const surfaceState = computed(
-  () => configStore.config.worldShell.surfaceState ?? 'screen',
-)
+// 当前态 / 下一态（hall-3d 归一到 map-2d）
+const surfaceState = computed<'map-2d' | 'screen'>(() => {
+  const raw = configStore.config.worldShell.surfaceState
+  return raw === 'map-2d' || raw === 'hall-3d' ? 'map-2d' : 'screen'
+})
 const cycleIndex = computed(() => {
-  const i = SURFACE_CYCLE.indexOf(surfaceState.value as (typeof SURFACE_CYCLE)[number])
-  return i < 0 ? 2 : i
+  const i = SURFACE_CYCLE.indexOf(surfaceState.value)
+  return i < 0 ? 1 : i
 })
 const nextSurface = computed(
-  () => SURFACE_CYCLE[(cycleIndex.value + 1) % 3],
+  () => SURFACE_CYCLE[(cycleIndex.value + 1) % SURFACE_CYCLE.length],
 )
 
 // 图标 / 文案 / tooltip / aria 映射
 const SURFACE_META: Record<string, { label: string; tip: string; aria: string }> = {
-  'hall-3d': { label: '3D', tip: '3D 壳 · 点击切 2D 平面', aria: '切换为 2D' },
-  'map-2d': { label: '2D', tip: '2D 壳（扁平）· 点击收起全隐藏', aria: '收起世界壳' },
-  screen: { label: '收起', tip: '已收起 · 点击回 3D 壳', aria: '展开 3D 壳' },
+  'map-2d': { label: '2D', tip: '2D 宅院地图 · 点击收回屏风', aria: '收回世界地图' },
+  screen: { label: '收起', tip: '已收起 · 点击展开 2D 宅院地图', aria: '展开 2D 宅院地图' },
 }
 const currentMeta = computed(() => SURFACE_META[surfaceState.value])
-
-// 3D 高亮（复用既有 .is-3d 描金语言，取代旧 is3d）
-const is3dHighlight = computed(() => surfaceState.value === 'hall-3d')
 
 // 单一动作：单击前进一态（深层 watch 自动持久化，不新增 store 方法）
 function cycleSurface() {

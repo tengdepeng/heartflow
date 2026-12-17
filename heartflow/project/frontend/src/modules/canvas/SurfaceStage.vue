@@ -1,11 +1,10 @@
 <template>
   <!-- 中层交互面：仅在非「屏风功能面」态整屏接管屏幕；屏风态交由路由 Home（底层氛围壳透出） -->
   <transition name="surface-fade" mode="out-in">
-    <div v-if="surfaceState !== 'screen'" class="surface-stage" :class="`state-${surfaceState}`">
-      <!-- 共享空间递进命中层：3D 壳 OrbitControls 绑此收拖拽/滚轮；2D 壳点触进房间 -->
+    <div v-if="normalizedSurface !== 'screen'" class="surface-stage" :class="`state-${normalizedSurface}`">
+      <!-- 共享空间递进命中层：2D 宅院俯瞰点触进房间 -->
       <div class="shell-hit-layer"></div>
-      <Hall3DSurface v-if="surfaceState === 'hall-3d'" />
-      <Map2DSurface v-else-if="surfaceState === 'map-2d'" />
+      <Map2DSurface v-if="normalizedSurface === 'map-2d'" />
     </div>
   </transition>
 </template>
@@ -13,23 +12,24 @@
 <script setup lang="ts">
 // ============================================================
 // 中层交互面容器（三层架构之中层）
-// 三态整屏互斥：屏风功能面(screen) / 3D 正厅(hall-3d) / 2D 宅院俯瞰(map-2d)。
+// 两态整屏互斥：屏风功能面(screen) / 2D 宅院俯瞰(map-2d)。
+// 3D 正厅（hall-3d）已下线：存量配置若仍为 hall-3d，统一回落为 map-2d（不丢用户的「展开世界」意图）。
 // screen 态不渲染此处（交给路由 Home，底层氛围壳透出）；其余态整屏覆盖、互不干扰。
-// 自供 .shell-hit-layer 作为 3D/2D 表面的统一交互面（底层已按 screen 态隐藏其命中层）。
+// 自供 .shell-hit-layer 作为 2D 表面的统一交互面（底层已按 screen 态隐藏其命中层）。
 // ============================================================
 
 import { computed, defineAsyncComponent } from 'vue'
 import { useConfigStore } from '../../stores/config'
 
-// ★ 两个交互面改为**异步组件**（2026-11-25 移动端性能收口）：
-//   默认态 surfaceState='screen' 时两者都不渲染 ⇒ 首屏本就不需要它们的代码。
-//   改为 defineAsyncComponent 后，Hall3DSurface（含 three.js 依赖链）与 Map2DSurface
-//   各自成为独立 chunk，仅在真正进入该态时才下载 ⇒ 首屏入口 chunk 不再携带它们。
-const Hall3DSurface = defineAsyncComponent(() => import('./Hall3DSurface.vue'))
+// ★ 2D 交互面改为异步组件：默认态 surfaceState='screen' 不渲染 ⇒ 首屏不携带其代码。
 const Map2DSurface = defineAsyncComponent(() => import('./Map2DSurface.vue'))
 
 const configStore = useConfigStore()
-const surfaceState = computed(() => configStore.config.worldShell.surfaceState ?? 'screen')
+/** 归一化表面态：hall-3d 已下线（用户不满意其整屏俯瞰 3D 模型），回落 2D 宅院俯瞰 */
+const normalizedSurface = computed<'screen' | 'map-2d'>(() => {
+  const raw = configStore.config.worldShell.surfaceState
+  return raw === 'map-2d' || raw === 'hall-3d' ? 'map-2d' : 'screen'
+})
 </script>
 
 <style scoped>
