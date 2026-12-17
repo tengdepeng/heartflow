@@ -616,7 +616,11 @@ describe('跨房间联动 (Cross-Room Linkage)', () => {
     mockStore['hf:craft:works'] = [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }, { id: 'w4' }]
     mockStore['career:contacts'] = [{ id: 'c1' }, { id: 'c2' }]
     mockStore['bag:categories'] = [{ items: [{ name: 'a' }, { name: 'b' }, { name: 'c' }] }]
-    mockStore['rest:break_records'] = [{ id: 'r1' }]
+    mockStore['rest:break_records'] = [
+      { id: 'r1', date: '2026-12-18' },
+      { id: 'r2', date: '2026-12-18' },
+      { id: 'r3', date: '2026-12-17' },
+    ]
 
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
@@ -627,7 +631,7 @@ describe('跨房间联动 (Cross-Room Linkage)', () => {
     expect(cards[2].text()).toContain('4')  // craft works count
     expect(cards[3].text()).toContain('2')  // contacts count
     expect(cards[4].text()).toContain('3')  // bag items count
-    expect(cards[5].text()).toContain('1')  // rest records count
+    expect(cards[5].text()).toContain('2')  // rest days dedupe
   })
 
   it('每个卡片可点击（有 router-link 或 click 事件）', async () => {

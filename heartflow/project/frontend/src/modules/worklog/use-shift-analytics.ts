@@ -4,6 +4,7 @@ import { storage } from '../../engine/storage'
 import { SCAR_STORAGE_KEYS } from '../scar/types'
 import { REWARD_STORAGE_KEYS } from '../reward/types'
 import { REST_STORAGE_KEYS } from '../rest/types'
+import { DEFAULT_CATEGORIES } from '../bag/defaults'
 import { useClepsydra, workRhythmPerception } from '../clepsydra'
 import { useWorklogAnalytics } from './index'
 import type { WorkShift } from './index'
@@ -130,7 +131,7 @@ export function useShiftAnalytics(deps: TShiftAnalyticsDeps) {
     const rewards = storage.getKV<any[]>(REWARD_STORAGE_KEYS.RECORDS, [])
     const craftWorks = storage.getKV<any[]>('hf:craft:works', [])
     const careerContacts = storage.getKV<any[]>('career:contacts', [])
-    const bagCategories = storage.getKV<any[]>('bag:categories', [])
+    const bagCategories = storage.getKV<any[]>('bag:categories', DEFAULT_CATEGORIES)
     const restRecords = storage.getKV<any[]>(REST_STORAGE_KEYS.RECORDS, [])
     const currentMonth = getLocalMonthKey()
     const monthIncome = rewards
@@ -139,13 +140,22 @@ export function useShiftAnalytics(deps: TShiftAnalyticsDeps) {
     const bagItemsCount = Array.isArray(bagCategories)
       ? bagCategories.reduce((sum: number, c: any) => sum + (Array.isArray(c?.items) ? c.items.length : 0), 0)
       : 0
+    // 休息天数按自然日去重：同一天多次休息只算一天。
+    const restDaysCount = new Set(
+      restRecords
+        .map((r: any) => {
+          if (typeof r?.date !== 'string' || !r.date) return ''
+          return /^\d{4}-\d{2}-\d{2}/.test(r.date) ? r.date.slice(0, 10) : getLocalDateKey(new Date(r.date))
+        })
+        .filter(Boolean),
+    ).size
     return [
       { key: 'scar', icon: '🩸', name: '工痕', label: '工痕印记', value: scars.length },
       { key: 'reward', icon: '💰', name: '劳酬', label: '本月收入', value: `¥${monthIncome}` },
       { key: 'craft', icon: '🔨', name: '匠庐', label: '作品数', value: craftWorks.length },
       { key: 'career', icon: '📇', name: '业脉', label: '联系人', value: careerContacts.length },
       { key: 'bag', icon: '🎒', name: '行囊', label: '物品数', value: bagItemsCount },
-      { key: 'rest', icon: '🛌', name: '息壤', label: '休息天数', value: restRecords.length },
+      { key: 'rest', icon: '🛌', name: '息壤', label: '休息天数', value: restDaysCount },
     ]
   })
 
