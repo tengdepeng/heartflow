@@ -146,7 +146,8 @@
           <div v-if="immersiveTimer" class="immersive-bar__modes">
             <button
               v-for="m in CLOCK_MODES" :key="m" type="button" class="immersive-mode"
-              :class="{ active: currentClock === m }" @click="pickClock(m)"
+              :class="{ active: currentClock === m }"
+              :aria-pressed="currentClock === m ? 'true' : 'false'" @click="pickClock(m)"
             >{{ CLOCK_LABELS[m] }}</button>
           </div>
           <button class="immersive-enter" type="button" @click="toggleImmersive">
@@ -277,6 +278,7 @@
             <button
               v-for="m in CLOCK_MODES" :key="m" type="button"
               :class="['pocket-mode-chip', { active: currentClock === m }]"
+              :aria-pressed="currentClock === m ? 'true' : 'false'"
               @click="pickClock(m)"
             >{{ CLOCK_LABELS[m] }}</button>
           </div>
@@ -338,6 +340,7 @@ import QuietRecognitionBar from '../components/QuietRecognitionBar.vue'
 import DeskSpaces from '../components/DeskSpaces.vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { requestPhotoCapture } from '../modules/anchor/photo-diary-bridge'
 
 const { entranceClass } = useViewEntrance()
@@ -387,7 +390,11 @@ function toggle() {
 
 function switchMode(mode: string, minutes?: number) {
   if (session.value.mode === mode) {
-    toggle()
+    // 点击已选中的模式页签不切换启停（启停交给开始/停一停按钮）；
+    // 但倒计时改了分钟数时按新时长重新准备，避免输入框显示 40 实际仍按 25 跑。
+    if (mode === 'countdown' && minutes && Math.round(session.value.plannedDuration / 60000) !== minutes) {
+      timer.setMode('countdown', minutes)
+    }
     return
   }
   // 时长交给 store 按模式取默认值；倒计时传自定义分钟
@@ -574,16 +581,21 @@ function onOrbPointerUp(e: PointerEvent) {
 }
 
 function onOrbPointerCancel() {
+  const wasDragged = orbDragged
   orbDrag = null
   orbDragged = false
   orbDragging.value = false
+  // 触摸被系统手势/来电打断时也落盘新位置，避免拖到一半的球刷新后回原位
+  if (wasDragged) {
+    lastOrbDragEnd = Date.now()
+    if (orbPos.value) storage.setKV(ORB_POS_KEY, orbPos.value)
+  }
 }
 
 function resetOrbPos() {
   orbPos.value = null
   lastOrbDragEnd = Date.now()
   storage.setKV(ORB_POS_KEY, null)
-  pocketOpen.value = false
 }
 
 function onBeadClick() {
@@ -604,12 +616,33 @@ const currentClock = computed<ClockMode>(() => {
   return CLOCK_MODES.includes(m) ? m : 'bead'
 })
 function pickClock(m: ClockMode) { setClockMode(m) }
-function toggleImmersive() {
-  const next = !immersiveTimer.value
-  setImmersiveTimer(next)
-  if (next) document.documentElement.requestFullscreen?.().catch(() => {})
-  else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
+/** 是否真的成功进入过浏览器全屏；用于区分「用户按 Esc 退出全屏」与不支持全屏的端 */
+let immersiveEnteredFullscreen = false
+function exitImmersive() {
+  setImmersiveTimer(false)
+  immersiveEnteredFullscreen = false
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
 }
+function toggleImmersive() {
+  if (immersiveTimer.value) {
+    exitImmersive()
+    return
+  }
+  setImmersiveTimer(true)
+  const req = document.documentElement.requestFullscreen?.()
+  req?.then(() => {
+    if (immersiveTimer.value) immersiveEnteredFullscreen = true
+    else document.exitFullscreen?.().catch(() => {})
+  }).catch(() => { /* 不支持/被拒绝时仍保留纯 CSS 沉浸 */ })
+}
+function onFullscreenChange() {
+  if (immersiveEnteredFullscreen && !document.fullscreenElement && immersiveTimer.value) {
+    immersiveEnteredFullscreen = false
+    setImmersiveTimer(false)
+  }
+}
+// Esc 退出沉浸（全屏下浏览器 Esc 退全屏也同步退出沉浸态，避免“假全屏”残留）
+useEscapeDismiss(() => immersiveTimer.value, exitImmersive)
 
 /** 把已持久化的球位钳回当前视口（窗口缩放/转屏后不丢球）；位置不变时不写存储 */
 function clampOrbPos() {
@@ -739,10 +772,12 @@ onMounted(() => {
   focusIntent.value = takeFocusIntent()
   nextTick(clampOrbPos)
   window.addEventListener('resize', clampOrbPos)
+  document.addEventListener('fullscreenchange', onFullscreenChange)
 })
 onUnmounted(() => {
   detach()
   window.removeEventListener('resize', clampOrbPos)
+  document.removeEventListener('fullscreenchange', onFullscreenChange)
 })
 
 function acceptFocusIntent(): void {
@@ -751,7 +786,8 @@ function acceptFocusIntent(): void {
   focusIntent.value = null
   // 已有专注在跑/暂停时不得被洞察条切模式重置（旧实现会先 switchMode 再判断，直接丢掉当前一轮）
   if (isFocusing.value || isPaused.value) return
-  switchMode('countdown', intent.suggestedMinutes)
+  // 直接按建议分钟准备倒计时，不经过 switchMode 的「同模式」分支（同模式旧逻辑只会 toggle）
+  timer.setMode('countdown', intent.suggestedMinutes)
   timer.start()
 }
 
@@ -1068,6 +1104,11 @@ watch(() => timer.isCompleted, (done) => {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .immersive-enter:hover { background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.1); }
+.immersive-mode:focus-visible,
+.immersive-enter:focus-visible {
+  outline: 2px solid var(--accent, #d4a15a);
+  outline-offset: 2px;
+}
 
 /* TimerControls 紧凑化 */
 .orb-controls :deep(.timer-controls) {
@@ -1315,39 +1356,6 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 }
 .garden-poster .focus-orb.orb-dragging .gesture-surface { cursor: grabbing; }
 .garden-poster .focus-orb.orb-dragging { transition: none; }
-.garden-poster .orb-start-pill {
-  /* 2026-12-16 滕图1 圈注「开始专注那个玩意不要放在那里」：原 left:50% 居中胶囊
-     正压在中间植株（读论文）上。改为靠右下角、与计时珠同一竖列，让三株植物完整露出，
-     观感回到样图（右下计时+启动，中下部只有诗句）。点它仍启动计时、展开后仍隐藏。
-     position:fixed 保持不跟随拖动，球拖到任意角落胶囊都稳定在右下浅色区。 */
-  position: fixed;
-  right: clamp(16px, 3vw, 44px);
-  bottom: clamp(170px, 27vh, 240px);
-  transform: none;
-  z-index: calc(var(--hf-z-raised) + 2);
-  display: block;
-  margin: 0;
-  padding: 7px 22px;
-  border-radius: 999px;
-  /* poster 统一暖宣纸底：胶囊用深褐实底 + 暖白字，浅金半透明底在宣纸上会消失 */
-  border: 1px solid #7a4a13;
-  background: rgba(90, 54, 20, 0.88);
-  color: #fff3dc;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-.garden-poster.pocket-open .orb-start-pill { display: none; }
-[data-bg="light"] .garden-poster .orb-start-pill {
-  background: rgba(122, 74, 19, 0.14);
-  color: #7a4a13;
-  border-color: rgba(122, 74, 19, 0.45);
-}
-.garden-poster .orb-start-pill:hover,
-.garden-poster .orb-start-pill:focus-visible {
-  outline: 2px solid var(--accent, #d4a15a);
-  outline-offset: 2px;
-}
 .garden-poster .orb-reset-pos {
   position: absolute;
   right: -2px;
@@ -1800,17 +1808,10 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
     margin-left: 0;
     text-align: left;
   }
-  .garden-poster .orb-start-pill {
-    bottom: clamp(150px, 22vh, 200px);
-    padding: 5px 16px;
-    font-size: 0.72rem;
-  }
 }
 
 /* 矮横屏（手机横过来，宽>639 但高≤500）：上面 ≤639px 媒体块不命中，
-   计时珠落回桌面 190px + bottom:150px ⇒ 真机量 y303–493 超出 390px 视口、
-   只露半颗（滕 2026-12-16「感觉好怪」）。复用手机端 92px 档并抬高，完整进视口。
-   胶囊放到珠子上方避免重叠。与 useBreakpoint.isLandscapeShort 同口径。 */
+   桌面 190px 珠会只露半颗，这里复用手机端小尺寸档并固定视口右下角。 */
 @media (orientation: landscape) and (max-height: 500px) {
   /* 已 fixed 到视口：矮横屏也能稳定停在右下角，不再随长页滚出首屏 */
   .garden-poster .focus-orb {
@@ -1830,9 +1831,6 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   .garden-poster .focus-orb .gesture-surface {
     width: 96px;
     height: 96px;
-  }
-  .garden-poster .orb-start-pill {
-    bottom: clamp(148px, 40vh, 170px);
   }
 }
 
@@ -1897,6 +1895,11 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   cursor: pointer;
 }
 .pocket-mode-chip.active { background: #8a5a22; color: #fff6e6; border-color: #6b4216; }
+.pocket-mode-chip:focus-visible,
+.pocket-immersive-btn:focus-visible {
+  outline: 2px solid var(--accent, #d4a15a);
+  outline-offset: 2px;
+}
 .pocket-immersive-btn {
   padding: 6px 18px;
   border-radius: 999px;

@@ -223,4 +223,31 @@ describe('TimerControls', () => {
     expect(wrapper.text()).toContain('已流动 27:30')
     expect(wrapper.text()).toContain('不断链')
   })
+
+  it('模式页签带 aria-pressed 选中语义，更多按钮带 aria-expanded', async () => {
+    const wrapper = mount(TimerControls, { props: baseProps })
+    expect(wrapper.find('.mode-tab.active').attributes('aria-pressed')).toBe('true')
+    const more = wrapper.find('.mode-tab--more')
+    expect(more.attributes('aria-expanded')).toBe('false')
+    await more.trigger('click')
+    expect(wrapper.find('.mode-tab--more').attributes('aria-expanded')).toBe('true')
+  })
+
+  it('倒计时输入框修改后按新时长 emit', async () => {
+    const wrapper = mount(TimerControls, { props: { ...baseProps, currentMode: 'countdown' } })
+    const input = wrapper.find('.countdown-input__field')
+    await input.setValue('40') // VTU 的 setValue 同时触发 input 与 change
+    expect(wrapper.emitted('switchMode')).toHaveLength(1)
+    expect(wrapper.emitted('switchMode')![0]).toEqual(['countdown', 40])
+  })
+
+  it('倒计时进行中修改输入框不打断当前一轮', async () => {
+    const wrapper = mount(TimerControls, {
+      props: { ...baseProps, currentMode: 'countdown', isRunning: true, remainingSeconds: 1400 },
+    })
+    const input = wrapper.find('.countdown-input__field')
+    await input.setValue('40')
+    expect(wrapper.emitted('switchMode')).toBeUndefined()
+    expect((input.element as HTMLInputElement).value).toBe('25')
+  })
 })

@@ -21,6 +21,7 @@
         :key="m.key"
         :class="['mode-tab', { active: currentMode === m.key }]"
         type="button"
+        :aria-pressed="currentMode === m.key ? 'true' : 'false'"
         @click="onSwitch(m)"
       >
         {{ m.label }}
@@ -29,6 +30,7 @@
         class="mode-tab mode-tab--more"
         type="button"
         :class="{ open: moreOpen }"
+        :aria-expanded="moreOpen ? 'true' : 'false'"
         @click="showMore = !showMore"
         :title="moreOpen ? '收起更多模式' : '展开更多模式'"
       >{{ moreOpen ? '收起' : '更多' }}</button>
@@ -39,6 +41,7 @@
         :key="m.key"
         :class="['mode-tab', { active: currentMode === m.key }]"
         type="button"
+        :aria-pressed="currentMode === m.key ? 'true' : 'false'"
         @click="onSwitch(m)"
       >
         {{ m.label }}
@@ -55,6 +58,8 @@
         max="180"
         inputmode="numeric"
         aria-label="倒计时分钟"
+        :title="isRunning || isPaused ? '本轮进行中，停止或归零后再修改时长' : '修改后按新时长重新准备倒计时'"
+        @change="commitCustomMinutes"
       />
       <span class="countdown-input__unit">分钟</span>
     </div>
@@ -129,7 +134,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 const props = defineProps<{
   displayTime: string
@@ -170,6 +175,31 @@ const moreModes = [
 
 const customMinutes = ref(25)
 const showMore = ref(false)
+
+/** 倒计时时长输入框与真实会话同步：切入倒计时或切换时长时回填，避免显示 40 实际仍按 25 跑 */
+watch(
+  () => [props.currentMode, props.totalSeconds] as const,
+  ([mode, total]) => {
+    if (mode !== 'countdown' || total <= 0) return
+    if (props.isRunning || props.isPaused) return
+    customMinutes.value = Math.min(180, Math.max(1, Math.round(total / 60)))
+  },
+  { immediate: true },
+)
+
+function commitCustomMinutes() {
+  const raw = Number(customMinutes.value)
+  const mins = Number.isFinite(raw) ? Math.min(180, Math.max(1, Math.round(raw))) : 25
+  customMinutes.value = mins
+  // 进行中不因改输入框直接重置当前一轮，回填为当前会话时长
+  if (props.isRunning || props.isPaused) {
+    if (props.currentMode === 'countdown' && props.totalSeconds > 0) {
+      customMinutes.value = Math.min(180, Math.max(1, Math.round(props.totalSeconds / 60)))
+    }
+    return
+  }
+  if (props.currentMode === 'countdown') emit('switchMode', 'countdown', mins)
+}
 
 /** 鼠标移到计时器上 → 控制面板浮现；移开 → 收起（按键默认隐藏、放大态常显） */
 const revealed = ref(false)
