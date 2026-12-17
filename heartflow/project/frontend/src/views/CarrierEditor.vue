@@ -266,7 +266,7 @@
           :key="c.id"
           :class="['ce-carrier-card', { active: c.id === editingId }]"
           @click="loadCarrier(c)"
-        >
+         role="button" tabindex="0" :aria-pressed="c.id === editingId" @keydown.enter.self.prevent="loadCarrier(c)" @keydown.space.self.prevent="loadCarrier(c)">
           <div class="ce-cc-preview">
             <svg viewBox="0 0 60 60" class="ce-cc-svg">
               <circle v-if="c.shape === 'orb' || !c.shape" cx="30" cy="30" r="18" :fill="c.colors?.primary || '#d4a574'" opacity="0.8" />

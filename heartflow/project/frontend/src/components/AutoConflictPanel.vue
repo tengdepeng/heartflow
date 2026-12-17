@@ -86,7 +86,7 @@
               class="acp-history-item"
               :class="{ active: h.id === selectedHistoryId }"
               @click="selectedHistoryId = h.id"
-            >
+             role="button" tabindex="0" @keydown.enter.self.prevent="selectedHistoryId = h.id" @keydown.space.self.prevent="selectedHistoryId = h.id">
               <span class="acp-history-summary">{{ h.summary }}</span>
               <span class="acp-history-meta">{{ fmtTime(h.resolvedAt) }} · {{ h.allResolved ? '全部解决' : '部分解决' }}</span>
             </div>

@@ -47,7 +47,7 @@
           }"
           @click="handleNodeClick(n.id)"
           :title="n.title"
-        >
+         role="button" tabindex="0" @keydown.enter.self.prevent="handleNodeClick(n.id)" @keydown.space.self.prevent="handleNodeClick(n.id)">
           <div class="sm3d-node-core" />
           <div class="sm3d-node-ring" />
           <span class="sm3d-node-label">{{ n.title.slice(0, 6) }}</span>

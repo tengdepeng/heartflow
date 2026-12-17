@@ -27,7 +27,7 @@
               '--node-scale': n.zSc,
             }"
             @click="openEdit(findNode(n.id))"
-            :title="n.title">
+            :title="n.title" role="button" tabindex="0" @keydown.enter.self.prevent="openEdit(findNode(n.id))" @keydown.space.self.prevent="openEdit(findNode(n.id))">
             <div class="kt-node-3d-core"></div>
             <div class="kt-node-3d-ring"></div>
             <span class="kt-node-3d-label">{{ n.title.slice(0, 6) }}</span>

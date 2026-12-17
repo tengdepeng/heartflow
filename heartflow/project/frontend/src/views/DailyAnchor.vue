@@ -326,7 +326,7 @@
         <template v-if="scale === 'day'">
           <TransitionGroup name="anchor-drift">
             <div v-for="a in pending" :key="a.id" class="anchor-card hf-press hf-lift" :class="`prio-${a.priority}`">
-              <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)">
+              <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)" role="checkbox" :aria-checked="anchorBatch.selection.value.selectedIds.has(a.id)" tabindex="0" @keydown.enter.self.prevent.stop="anchorBatch.toggleSelection(a.id)" @keydown.space.self.prevent.stop="anchorBatch.toggleSelection(a.id)">
                 <span class="batch-checkbox-mark" v-if="anchorBatch.selection.value.selectedIds.has(a.id)">✓</span>
               </span>
               <span class="anchor-priority-dot" :style="{ background: PRIORITY_COLORS[a.priority] }" />
@@ -352,7 +352,7 @@
             <div class="anchor-group-title">{{ formatGroupTitle(group.date) }}</div>
             <TransitionGroup name="anchor-drift">
               <div v-for="a in group.items" :key="a.id" class="anchor-card hf-press hf-lift" :class="`prio-${a.priority}`">
-                <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)">
+                <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)" role="checkbox" :aria-checked="anchorBatch.selection.value.selectedIds.has(a.id)" tabindex="0" @keydown.enter.self.prevent.stop="anchorBatch.toggleSelection(a.id)" @keydown.space.self.prevent.stop="anchorBatch.toggleSelection(a.id)">
                   <span class="batch-checkbox-mark" v-if="anchorBatch.selection.value.selectedIds.has(a.id)">✓</span>
                 </span>
                 <span class="anchor-priority-dot" :style="{ background: PRIORITY_COLORS[a.priority] }" />
@@ -384,7 +384,7 @@
       <div class="anchor-list">
         <template v-if="scale === 'day'">
           <div v-for="a in done" :key="a.id" class="anchor-card done-card hf-press hf-lift">
-            <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)">
+            <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)" role="checkbox" :aria-checked="anchorBatch.selection.value.selectedIds.has(a.id)" tabindex="0" @keydown.enter.self.prevent.stop="anchorBatch.toggleSelection(a.id)" @keydown.space.self.prevent.stop="anchorBatch.toggleSelection(a.id)">
               <span class="batch-checkbox-mark" v-if="anchorBatch.selection.value.selectedIds.has(a.id)">✓</span>
             </span>
             <span class="anchor-done-mark">⚓</span>
@@ -406,7 +406,7 @@
           <div v-for="group in groupedDone" :key="group.date" class="anchor-group">
             <div class="anchor-group-title">{{ formatGroupTitle(group.date) }}</div>
             <div v-for="a in group.items" :key="a.id" class="anchor-card done-card hf-press hf-lift">
-              <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)">
+              <span v-if="batchMode" class="batch-checkbox" @click.stop="anchorBatch.toggleSelection(a.id)" role="checkbox" :aria-checked="anchorBatch.selection.value.selectedIds.has(a.id)" tabindex="0" @keydown.enter.self.prevent.stop="anchorBatch.toggleSelection(a.id)" @keydown.space.self.prevent.stop="anchorBatch.toggleSelection(a.id)">
                 <span class="batch-checkbox-mark" v-if="anchorBatch.selection.value.selectedIds.has(a.id)">✓</span>
               </span>
               <span class="anchor-done-mark">⚓</span>

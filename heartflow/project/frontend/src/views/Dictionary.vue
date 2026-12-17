@@ -104,7 +104,7 @@
           class="shelf-slot"
           :class="{ expanded: expandedShelf === cat.name }"
           @click="expandedShelf = expandedShelf === cat.name ? '' : cat.name"
-        >
+         role="button" tabindex="0" @keydown.enter.self.prevent="expandedShelf = expandedShelf === cat.name ? '' : cat.name" @keydown.space.self.prevent="expandedShelf = expandedShelf === cat.name ? '' : cat.name">
           <div class="shelf-slot-header">
             <span class="shelf-cat-dot" :style="{ background: catColor(cat.name) }"></span>
             <span class="shelf-cat-name">{{ cat.name }}</span>
@@ -117,7 +117,7 @@
               class="shelf-entry-card"
               :class="entryCardClass(e)"
               @click.stop="editEntry(e)"
-            >
+             role="button" tabindex="0" @keydown.enter.self.prevent.stop="editEntry(e)" @keydown.space.self.prevent.stop="editEntry(e)">
               <span class="entry-word">{{ e.word }}</span>
               <span class="entry-def-preview">{{ e.definition.slice(0, 60) }}{{ e.definition.length > 60 ? '…' : '' }}</span>
               <button class="tts-btn tts-btn--mini" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>

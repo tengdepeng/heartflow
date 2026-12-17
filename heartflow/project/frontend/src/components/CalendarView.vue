@@ -68,7 +68,7 @@
           { selected: selectedDate && sameDay(day.date, selectedDate) }
         ]"
         @click="selectDay(day)"
-      >
+       role="button" tabindex="0" @keydown.enter.self.prevent="selectDay(day)" @keydown.space.self.prevent="selectDay(day)">
         <span
           class="day-number"
           :class="{ 'is-bold': prefs.boldNumber, 'is-bg': prefs.numberBackground }"

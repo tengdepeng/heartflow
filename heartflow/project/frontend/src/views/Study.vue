@@ -186,7 +186,7 @@
           class="serendipity-card hf-press"
           :style="{ '--spine-color': getSpineColor(note.tags) }"
           @click="openEdit(note)"
-        >
+         role="button" tabindex="0" @keydown.enter.self.prevent="openEdit(note)" @keydown.space.self.prevent="openEdit(note)">
           <div class="serendipity-spine" />
           <div class="serendipity-body">
             <h4 class="serendipity-note-title">{{ note.title || '未命名' }}</h4>

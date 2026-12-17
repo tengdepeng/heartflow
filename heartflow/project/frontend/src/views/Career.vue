@@ -235,7 +235,7 @@
           class="project-card hf-press hf-lift"
           :style="{ '--project-color': project.color }"
           @click="openProjectForm(project)"
-        >
+         role="button" tabindex="0" @keydown.enter.self.prevent="openProjectForm(project)" @keydown.space.self.prevent="openProjectForm(project)">
           <div class="project-card-header">
             <span class="project-icon">{{ project.icon }}</span>
             <span class="project-status" :class="project.status">{{ project.statusLabel }}</span>

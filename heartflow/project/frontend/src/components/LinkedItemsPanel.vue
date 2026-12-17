@@ -16,7 +16,7 @@
         :data-test="`lip-item-${it.id}`"
         :data-relation="it.relation"
         @click="emit('toggle', it.id)"
-      >
+       role="checkbox" :aria-checked="selectedIds.includes(it.id)" tabindex="0" @keydown.enter.self.prevent="emit('toggle', it.id)" @keydown.space.self.prevent="emit('toggle', it.id)">
         <span class="lip-badge">{{ relationLabel(it.relation) }}</span>
         <span class="lip-title">{{ titleOf(it.id) }}</span>
         <span v-if="it.archived" class="lip-archived">已归档</span>

@@ -82,7 +82,7 @@
             :class="['sv-week', { on: p.weeksDone.includes(w), next: w === nextWeekOf(p) }]"
             :title="`第${w}周 ¥${weekAmt(p.baseAmount, w)}${p.weeksDone.includes(w) ? ' · 已完成' : ''}`"
             @click="p.weeksDone.includes(w) ? null : onMarkWeek(p.id, w)"
-          >{{ w }}</div>
+           role="checkbox" :aria-checked="p.weeksDone.includes(w)" tabindex="0" @keydown.enter.self.prevent="p.weeksDone.includes(w) ? null : onMarkWeek(p.id, w)" @keydown.space.self.prevent="p.weeksDone.includes(w) ? null : onMarkWeek(p.id, w)">{{ w }}</div>
         </div>
 
         <!-- 存款表单 -->

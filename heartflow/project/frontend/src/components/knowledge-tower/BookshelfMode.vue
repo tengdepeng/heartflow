@@ -26,7 +26,7 @@
                     '--book-delay': (i * 0.05) + 's',
                   }"
                   @click="openEdit(n)"
-                  :title="n.title + (n.desc ? ' — ' + n.desc : '')">
+                  :title="n.title + (n.desc ? ' — ' + n.desc : '')" role="button" tabindex="0" @keydown.enter.self.prevent="openEdit(n)" @keydown.space.self.prevent="openEdit(n)">
                   <span class="kt-book-spine"></span>
                   <span class="kt-book-title">{{ n.title.slice(0, 6) }}</span>
                 </div>

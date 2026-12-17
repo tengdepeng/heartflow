@@ -338,7 +338,7 @@
             :key="tpl.id"
             class="wm-template-card"
             @click="selectedTemplate = tpl"
-          >
+           role="button" tabindex="0" :aria-pressed="selectedTemplate === tpl" @keydown.enter.self.prevent="selectedTemplate = tpl" @keydown.space.self.prevent="selectedTemplate = tpl">
             <span class="tpl-name">{{ tpl.name }}</span>
             <span class="tpl-desc">{{ tpl.description }}</span>
             <span class="tpl-difficulty">{{ '★'.repeat(tpl.difficulty) }}{{ '☆'.repeat(5 - tpl.difficulty) }}</span>

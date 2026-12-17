@@ -92,7 +92,7 @@
         <p class="ms-lead">把想放下的心事，交托给一场仪式。结束后可记入释怀清单。</p>
         <div class="ms-grid">
           <article v-for="r in rituals" :key="r.id" class="ms-item"
-            @click="openRitual(r)">
+            @click="openRitual(r)" role="button" tabindex="0" @keydown.enter.self.prevent="openRitual(r)" @keydown.space.self.prevent="openRitual(r)">
             <div class="ms-item-top">
               <span class="ms-item-icon">{{ methodIcon(r.method) }}</span>
               <span class="ms-item-dur">{{ r.duration }} 分钟</span>

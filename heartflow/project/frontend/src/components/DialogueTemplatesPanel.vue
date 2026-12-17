@@ -34,7 +34,7 @@
       <div class="dtp-block-title">全部模板</div>
       <div v-if="templates.length" class="dtp-list">
         <div v-for="t in templates" :key="t.id" class="dtp-tpl">
-          <div class="dtp-tpl-head" @click="openTemplate(t)">
+          <div class="dtp-tpl-head" @click="openTemplate(t)" role="button" tabindex="0" @keydown.enter.self.prevent="openTemplate(t)" @keydown.space.self.prevent="openTemplate(t)">
             <span class="dtp-tpl-icon">{{ t.icon }}</span>
             <span class="dtp-tpl-name">{{ t.name }}</span>
             <span class="dtp-tpl-count">使用 {{ t.usageCount }} 次</span>

@@ -74,7 +74,7 @@
           class="backlog-item"
           :class="{ acked: declared.isAcked(t) }"
           @click="onAckOne(t)"
-        >
+         role="button" tabindex="0" @keydown.enter.self.prevent="onAckOne(t)" @keydown.space.self.prevent="onAckOne(t)">
           <span class="backlog-item-target">{{ t }}</span>
           <span class="backlog-item-state">{{ declared.isAcked(t) ? '已知悉' : '未读' }}</span>
         </li>
@@ -109,7 +109,7 @@
           class="status-card"
           :class="[`status-card--${item.state}`, { 'is-expanded': isExpanded(item.target) }]"
           @click="toggleExpand(item.target)"
-        >
+         role="button" tabindex="0" @keydown.enter.self.prevent="toggleExpand(item.target)" @keydown.space.self.prevent="toggleExpand(item.target)">
           <div class="status-card-top">
             <span class="status-card-label">{{ item.label }}</span>
             <span class="status-card-badge-group">

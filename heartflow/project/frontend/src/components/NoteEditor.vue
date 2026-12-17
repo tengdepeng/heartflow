@@ -149,7 +149,7 @@
                     :class="'lv-' + item.node.level"
                     :style="{ paddingLeft: (item.depth * 14 + 8) + 'px' }"
                     @click="jumpToHeading(item.node)"
-                  >
+                   role="button" tabindex="0" @keydown.enter.self.prevent="jumpToHeading(item.node)" @keydown.space.self.prevent="jumpToHeading(item.node)">
                     <button
                       v-if="item.node.children.length"
                       class="outline-caret"
@@ -233,7 +233,7 @@
                     :key="n.id"
                     class="lp-item"
                     @click="insertLink(n.id)"
-                  >
+                   role="button" tabindex="0" @keydown.enter.self.prevent="insertLink(n.id)" @keydown.space.self.prevent="insertLink(n.id)">
                     <span class="lp-title">{{ n.title || '未命名笔记' }}</span>
                     <span class="lp-id">{{ n.id }}</span>
                   </li>

@@ -73,7 +73,7 @@
       }"
       :style="crystalNodeStyle(cc, renderMode)"
       @click="interactionEnabled && selectCrystal(cc.crystal.id)"
-    >
+     role="button" tabindex="0" @keydown.enter.self.prevent="interactionEnabled && selectCrystal(cc.crystal.id)" @keydown.space.self.prevent="interactionEnabled && selectCrystal(cc.crystal.id)">
       <div class="crystal-float">
       <svg viewBox="0 0 48 48" class="crystal-shape" :class="`crystal-style-${crystalStyle}`">
         <defs>

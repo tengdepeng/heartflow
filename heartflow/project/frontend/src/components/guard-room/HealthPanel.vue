@@ -133,7 +133,7 @@
           class="hd-permission-dot-card"
           :class="perm.status"
           @click="cyclePermissionStatus(perm.key)"
-        >
+         role="button" tabindex="0" @keydown.enter.self.prevent="cyclePermissionStatus(perm.key)" @keydown.space.self.prevent="cyclePermissionStatus(perm.key)">
           <div class="hd-perm-dot" :class="perm.status">
             <span class="hd-perm-dot-inner"></span>
           </div>

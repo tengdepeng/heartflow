@@ -135,7 +135,7 @@
           <span class="da-storage-meta" v-else>桌面端可选目录扫描 .json / .md 备份</span>
         </div>
         <div v-if="biResult?.files?.length" class="bi-file-list">
-          <div v-for="f in biResult.files.slice(0, 5)" :key="f.path" class="bi-file-row bi-clickable" @click="biShowPreview(f)">
+          <div v-for="f in biResult.files.slice(0, 5)" :key="f.path" class="bi-file-row bi-clickable" @click="biShowPreview(f)" role="button" tabindex="0" @keydown.enter.self.prevent="biShowPreview(f)" @keydown.space.self.prevent="biShowPreview(f)">
             <span class="bi-file-name" :title="f.path">{{ f.name }}</span>
             <span class="bi-file-size">{{ f.sizeFormatted }}</span>
             <span class="bi-file-time">{{ f.modifiedAt }}</span>
