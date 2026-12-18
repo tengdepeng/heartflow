@@ -124,7 +124,8 @@ describe('composeAdvisorNudge 幕僚即时对话', () => {
     expect(text).toContain('通用安全提示')
     expect(text).toContain('不是针对你的医嘱')
     expect(text).toContain('没逐条核实')
-    expect(text).toContain('陪你把节奏排成')
+    expect(text).toContain('陪你把通用节奏排成')
+    expect(text).not.toContain('按你现在的身体情况')
     // 不冒充权威、不评价用户
     expect(text).not.toContain('团体标准')
     expect(text).not.toContain('人民网')

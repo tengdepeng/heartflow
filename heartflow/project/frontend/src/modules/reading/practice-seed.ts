@@ -15,6 +15,8 @@
 // 真正的医学口径留给可注入的 guidance（由有来源的数据源提供）。
 // ============================================================
 
+import { getLocalDateKey } from '../../utils/time'
+
 /** 可被聚合的书（只读最小形状，避免耦合完整 Book） */
 export interface IPracticeBook {
   id: string
@@ -222,20 +224,34 @@ export function buildProgressivePlan(seed: IPracticeSeed): IPracticePlanStep[] {
 }
 
 /**
- * 幕僚推荐对话：即时生成，不落盘。
- * stance 固定「陪伴 + 提醒」，不评价用户、不冒充医生。
+ * 把收藏日期说成人话：今天 / 昨天 / 12 月 10 日。
+ * 输入是 seed 里已归一化的本地日期键 YYYY-MM-DD，按本地时间比较，不臆造「昨天」。
  */
-export function composeAdvisorNudge(seed: IPracticeSeed | null): string {
+export function formatCollectedDay(when: string, now: Date = new Date()): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(when ?? '')) return ''
+  if (when === getLocalDateKey(now)) return '今天'
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
+  if (when === getLocalDateKey(yesterday)) return '昨天'
+  const [, m, d] = when.split('-')
+  return `${Number(m)} 月 ${Number(d)} 日`
+}
+
+/**
+ * 幕僚推荐对话：即时生成，不落盘。
+ * stance 固定「陪伴 + 提醒」，不评价用户、不冒充医生、不越界声称「核对过」。
+ */
+export function composeAdvisorNudge(seed: IPracticeSeed | null, now: Date = new Date()): string {
   if (!seed) return ''
   const latest = seed.videos[0]
+  const day = latest ? formatCollectedDay(latest.when, now) : ''
   const anchor = latest
-    ? `你昨天收藏的「${latest.title}」`
+    ? `${day ? `你${day}收藏的` : '你最近收藏的'}「${latest.title}」`
     : `你书架上关于「${seed.topicLabel}」的内容`
   const safety = seed.safety.map(s => `· ${s.text}`).join('\n')
   return [
-    `${anchor}，我把它和书里的内容对了一遍。`,
+    `${anchor}，我按主题把书和这条视频放在一起看了。`,
     '以下是通用安全提示，不是针对你的医嘱；视频里的具体说法我只当线索，没逐条核实。',
     safety,
-    '需要的话，我可以按你现在的身体情况，陪你把节奏排成一份能长期坚持的练习计划。',
+    '需要的话，我可以陪你把通用节奏排成容易坚持的一周。',
   ].join('\n')
 }

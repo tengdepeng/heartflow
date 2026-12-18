@@ -2998,6 +2998,12 @@
       ]
     },
     {
+      "key": "hf:reading:micro_plan_v1",
+      "files": [
+        "src/modules/reading/use-micro-plan.ts"
+      ]
+    },
+    {
       "key": "hf:reading:notes",
       "files": [
         "src/modules/reading/challenges.ts"
