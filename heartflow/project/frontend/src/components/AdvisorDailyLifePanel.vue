@@ -116,7 +116,9 @@ function isActive(id: string) {
   return schedule.some(a => a.advisorId === id)
 }
 function currentActs(id: string): ActivityType[] {
-  return life.getCurrentActivities(id)
+  // 正在进行的活动优先于作息表：列表小人与场景舞台保持一致
+  const active = life.currentActivities.value.find(a => a.advisorId === id)
+  return active ? [active.type] : life.getCurrentActivities(id)
 }
 function sceneHasAdvisors(sceneId: string) {
   return life.getSceneActivities(sceneId).length > 0
