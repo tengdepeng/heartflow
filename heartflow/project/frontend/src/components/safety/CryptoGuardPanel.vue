@@ -13,6 +13,11 @@
       <div class="cgp-stat"><b>{{ status.encryptionCount }}</b><span>加密次数</span></div>
     </div>
 
+    <!-- 环境不支持提示 -->
+    <div v-if="!status.isSupported" class="cgp-unsupported" role="status">
+      当前环境未提供 Web Crypto（需在 Tauri 安全上下文或 HTTPS 下使用），加密功能暂不可用。
+    </div>
+
     <!-- 密钥生成 -->
     <div class="cgp-block">
       <span class="cgp-block-label">密钥生成</span>
@@ -211,6 +216,16 @@ function fmtTime(iso: string) {
   color: var(--text-low);
 }
 .cgp-stat.ok b { color: #2ecc71; }
+.cgp-unsupported {
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.06);
+  font-size: var(--hf-f-xs);
+  line-height: 1.5;
+  color: var(--text-low);
+}
 .cgp-block {
   margin-bottom: var(--hf-s-md);
   padding: var(--hf-s-md);

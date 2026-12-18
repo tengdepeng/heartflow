@@ -127,10 +127,21 @@ function sceneActivities(sceneId: string) {
   return life.getSceneActivities(sceneId)
 }
 
+function sceneForActivity(type: ActivityType): string {
+  const scenes = life.getAllScenes()
+  // 休息保持默认进书房（不打扰已有书桌仪式），其余活动优先去适配且未满的场景
+  if (type !== 'resting') {
+    const fit = scenes.find(s =>
+      s.suitableActivities.includes(type)
+      && life.getSceneActivities(s.id).length < s.maxAdvisors,
+    )
+    if (fit) return fit.id
+  }
+  return scenes[0]?.id ?? 'study-room'
+}
 function start(id: string) {
   const type = form.value[id] ?? 'resting'
-  const sceneId = life.getAllScenes()[0]?.id ?? 'study-room'
-  life.startActivity(id, type, sceneId)
+  life.startActivity(id, type, sceneForActivity(type))
 }
 function end(id: string) {
   life.endActivity(id)

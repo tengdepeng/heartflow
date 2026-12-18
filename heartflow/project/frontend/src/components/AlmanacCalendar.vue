@@ -397,8 +397,10 @@ const tradStyle = computed(() =>
 }
 .ac-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--hf-s-sm);
+  gap: var(--hf-s-xs) var(--hf-s-sm);
+  max-width: 100%;
 }
 .ac-title {
   font-size: var(--hf-f-base);
@@ -508,14 +510,15 @@ const tradStyle = computed(() =>
 }
 
 /* 网格 */
-.ac-grid-wrap { flex: 1 1 420px; min-width: 320px; }
+.ac-grid-wrap { flex: 1 1 420px; min-width: 0; }
 .ac-week {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--hf-s-xs);
   margin-bottom: var(--hf-s-xs);
 }
 .ac-week-cell {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -536,8 +539,10 @@ const tradStyle = computed(() =>
    「（星期三）」在 10px 下正好 50px（零余量），9px 为 45px 留 5px 余量。 */
 .ac-week-weekday {
   font-style: normal;
-  font-size: var(--hf-f-micro);
+  font-size: calc(var(--hf-f-micro) * 0.78);
+  max-width: 100%;
   line-height: 1.2;
+  letter-spacing: -0.02em;
   opacity: 0.72;
   white-space: nowrap;
 }
@@ -545,7 +550,7 @@ const tradStyle = computed(() =>
 
 .ac-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--hf-s-xs);
 }
 .ac-cell {

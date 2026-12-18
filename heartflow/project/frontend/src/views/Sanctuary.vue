@@ -1837,11 +1837,17 @@ onUnmounted(() => {
 
   .stats-overview {
     top: var(--hf-s-5xl);
-    gap: var(--hf-s-md);
+    left: var(--hf-s-md);
+    right: var(--hf-s-md);
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--hf-s-xs);
   }
 
   .stat-item {
-    padding: var(--hf-s-sm) var(--hf-s-sm);
+    min-width: 0;
+    padding: var(--hf-s-xs) var(--hf-s-xxs);
     border-radius: var(--hf-r-md);
   }
 
@@ -1850,7 +1856,11 @@ onUnmounted(() => {
   }
 
   .stat-label {
-    font-size: var(--hf-f-xs);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--hf-f-micro, 10px);
   }
 
   .breath-orb {

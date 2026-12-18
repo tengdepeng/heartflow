@@ -940,6 +940,16 @@ export function useCryptoGuard() {
   async function initialize(): Promise<void> {
     if (status.value.initialized) return
 
+    // 先判定环境能力：非安全上下文（如 http 局域网预览）没有 crypto.subtle，
+    // 此时不能直接生成密钥，否则会抛 TypeError 变成控制台报错；保持「未就绪」由界面给出提示。
+    const supported = typeof crypto !== 'undefined' && !!crypto.subtle
+    status.value.isSupported = supported
+    if (!supported) {
+      status.value.initialized = true
+      saveStatus()
+      return
+    }
+
     // 检查是否已有密钥
     const existingAES = getActiveKeysByAlgorithm('AES-GCM')
     if (existingAES.length === 0) {
@@ -947,7 +957,6 @@ export function useCryptoGuard() {
     }
 
     status.value.initialized = true
-    status.value.isSupported = typeof crypto !== 'undefined' && !!crypto.subtle
     saveStatus()
   }
 
