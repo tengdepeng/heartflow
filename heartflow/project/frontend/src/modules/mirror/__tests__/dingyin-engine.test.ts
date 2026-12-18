@@ -157,6 +157,28 @@ describe('dingyin-engine', () => {
       expect(act4.detailLines.some(l => l.includes('累计运动 30 分钟'))).toBe(true)
     })
 
+    it('工痕/账本/自律/阅览/载体读取真实存储源', () => {
+      const now = new Date().toISOString()
+      storage.setKV('scars', [{ id: 'sc1', at: now }])
+      storage.addLedgerRecord({ id: 'l1', type: 'income', amount: 100, category: 'salary', note: '', at: now } as any)
+      storage.setKV('hf:discipline:habits', [
+        { id: 'h1', title: '晨间阅读', enabled: true, completedDates: [now.slice(0, 10)] },
+        { id: 'h2', title: '已停用', enabled: false, completedDates: [] },
+      ])
+      storage.setKV('hf:reading:books', JSON.stringify([{ id: 'b1', status: 'finished' }]))
+      storage.setKV('hf:reading:sessions', JSON.stringify([{ id: 'rs1', timestamp: now }]))
+      storage.setCarriers([{ id: 'c1', name: '测试载体', active: true } as any])
+
+      const acts = gatherFourActs()
+      const act1 = acts[0].detailLines.join('\n')
+      const act3 = acts[2].detailLines.join('\n')
+      expect(act1).toContain('工痕记录 1 条')
+      expect(act1).toContain('留光阁记账 1 笔')
+      expect(act3).toContain('自律习惯 1 个')
+      expect(act3).toContain('阅览殿 1 本书（读完 1） · 阅读 1 次')
+      expect(act3).toContain('载体 1 个活跃')
+    })
+
     it('有多模块数据时 summary 包含证据来源数', () => {
       const now = new Date().toISOString()
       storage.setSessions([{

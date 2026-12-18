@@ -91,6 +91,19 @@ function fmtRelativeDate(iso: string): string {
   return `${Math.floor(d / 30)} 月前`
 }
 
+/** 读取可能以 JSON 字符串落库的数组（阅览殿 hall 以字符串存 books/sessions） */
+function parseStoredArray(key: string): any[] {
+  const raw = storage.getKV<any>(key, null)
+  if (Array.isArray(raw)) return raw
+  if (typeof raw === 'string') {
+    try {
+      const parsed = JSON.parse(raw)
+      return Array.isArray(parsed) ? parsed : []
+    } catch { return [] }
+  }
+  return []
+}
+
 // ---- 证据采集器 ----
 
 /**
@@ -166,22 +179,22 @@ function gatherActOne(): EvidenceLine[] {
     })
   }
 
-  // 工痕
-  const worklogs = storage.getKV<any[]>('hf:worklog_records', [])
+  // 工痕（scars 为真实存储键；旧键 hf:worklog_records 已无写入）
+  const worklogs = storage.getKV<any[]>('scars', [])
   if (worklogs.length > 0) {
-    const recentWorklogs = worklogs.filter((w: any) => isRecent(w.at || w.createdAt))
+    const recentWorklogs = worklogs.filter((w: any) => w.at || w.createdAt ? isRecent(w.at || w.createdAt) : false)
     lines.push({
       text: `工痕记录 ${worklogs.length} 条`,
       source: 'worklog', weight: worklogs.length, isRecent: recentWorklogs.length > 0,
     })
   }
 
-  // 留光阁
-  const ledger = storage.getKV<any[]>('hf:ledger', [])
+  // 留光阁（真实账本在 storage schema.ledger，旧键 hf:ledger 已无写入）
+  const ledger = storage.getLedger()
   if (ledger.length > 0) {
-    const recentLedger = ledger.filter((l: any) => isRecent(l.at || l.createdAt))
+    const recentLedger = ledger.filter((l: any) => l.at || l.createdAt ? isRecent(l.at || l.createdAt) : false)
     lines.push({
-      text: `留光阁冥想 ${ledger.length} 次`,
+      text: `留光阁记账 ${ledger.length} 笔`,
       source: 'ledger', weight: ledger.length, isRecent: recentLedger.length > 0,
     })
   }
@@ -297,13 +310,13 @@ function gatherActThree(): EvidenceLine[] {
     }
   }
 
-  // 自律工坊
-  const habits = storage.getKV<any[]>('hf:discipline_habits', [])
+  // 自律工坊（真实存储键为 hf:discipline:habits，旧键下划线写法无写入）
+  const habits = storage.getKV<any[]>('hf:discipline:habits', [])
   if (habits.length > 0) {
-    const activeHabits = habits.filter((h: any) => !h.archived)
+    const activeHabits = habits.filter((h: any) => h.enabled !== false)
     const recentStreak = habits.filter((h: any) => {
-      const lastCheck = h.lastCheckIn || h.updatedAt
-      return lastCheck && isRecent(lastCheck)
+      const completed = Array.isArray(h.completedDates) ? h.completedDates : []
+      return completed.some((d: string) => isRecent(d)) || ((h.lastCheckIn || h.updatedAt) && isRecent(h.lastCheckIn || h.updatedAt))
     })
     lines.push({
       text: `自律习惯 ${activeHabits.length} 个`,
@@ -314,8 +327,8 @@ function gatherActThree(): EvidenceLine[] {
   // 阅览殿（真实数据源：hf:reading:books / hf:reading:sessions）
   // ⚠️ 修正错位（2026-09-26）：hf:reading_logs 属于藏象阁（stores/health.ts 的诵经/阅读记录），
   //    此前误标为阅览殿，导致铭音永远读不到阅览殿真数据。
-  const readingBooks = storage.getKV<any[]>('hf:reading:books', [])
-  const readingSessions = storage.getKV<any[]>('hf:reading:sessions', [])
+  const readingBooks = parseStoredArray('hf:reading:books')
+  const readingSessions = parseStoredArray('hf:reading:sessions')
   if (readingBooks.length > 0 || readingSessions.length > 0) {
     const recentReading = readingSessions.filter((s: any) => isRecent(s.timestamp || s.date))
     const finished = readingBooks.filter((b: any) => b.status === 'finished').length
@@ -327,10 +340,10 @@ function gatherActThree(): EvidenceLine[] {
     })
   }
 
-  // 载体
-  const carriers = storage.getKV<any[]>('hf:carriers', [])
+  // 载体（真实载体在 storage schema.carriers，旧键 hf:carriers 已无写入）
+  const carriers = storage.getCarriers()
   if (carriers.length > 0) {
-    const activeCarriers = carriers.filter((c: any) => c.status !== 'retired')
+    const activeCarriers = carriers.filter((c: any) => c.active !== false)
     lines.push({
       text: `载体 ${activeCarriers.length} 个活跃`,
       source: 'carrier', weight: activeCarriers.length, isRecent: false,

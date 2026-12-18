@@ -29,6 +29,7 @@ vi.mock('../../engine/storage', () => ({
   storage: {
     getGoals: (...args: any[]) => (mockGetGoals as any)(...args),
     setGoals: (...args: any[]) => (mockSetGoals as any)(...args),
+    getLedger: () => [],
     getKV: (...args: any[]) => (mockGetKV as any)(...args),
     setKV: (...args: any[]) => (mockSetKV as any)(...args),
   },

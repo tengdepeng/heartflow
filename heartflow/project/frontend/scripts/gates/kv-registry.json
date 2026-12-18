@@ -961,12 +961,6 @@
       ]
     },
     {
-      "key": "hf:carriers",
-      "files": [
-        "src/modules/mirror/dingyin-engine.ts"
-      ]
-    },
-    {
       "key": "hf:civilization_mirrors",
       "files": [
         "src/modules/traditions/traditions-store.ts"
@@ -1427,12 +1421,6 @@
       ]
     },
     {
-      "key": "hf:discipline_habits",
-      "files": [
-        "src/modules/mirror/dingyin-engine.ts"
-      ]
-    },
-    {
       "key": "hf:discipline:badges",
       "files": [
         "src/modules/discipline/workshop-bridge.ts"
@@ -1465,7 +1453,8 @@
     {
       "key": "hf:discipline:habits",
       "files": [
-        "src/modules/discipline/types.ts"
+        "src/modules/discipline/types.ts",
+        "src/modules/mirror/dingyin-engine.ts"
       ]
     },
     {
@@ -2065,13 +2054,6 @@
       "key": "hf:kt_star_positions",
       "files": [
         "src/modules/knowledge/knowledge-tower.ts"
-      ]
-    },
-    {
-      "key": "hf:ledger",
-      "files": [
-        "src/modules/mirror/dingyin-engine.ts",
-        "src/views/LightPavilion.vue"
       ]
     },
     {
@@ -4578,12 +4560,6 @@
       "key": "hf:workhub:active-view",
       "files": [
         "src/views/WorkHub.vue"
-      ]
-    },
-    {
-      "key": "hf:worklog_records",
-      "files": [
-        "src/modules/mirror/dingyin-engine.ts"
       ]
     },
     {

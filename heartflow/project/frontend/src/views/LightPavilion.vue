@@ -652,7 +652,7 @@ const {
   saveWealthGoal,
 } = useLightPavilionWealth(light, () => {
   trackStorage()
-  return storage.getKV<any[]>('hf:ledger', [])
+  return storage.getLedger()
 })
 
 // 目标创建弹窗（Esc = 放弃未填标题）
