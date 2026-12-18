@@ -565,14 +565,24 @@ onMounted(() => crud.migrateLegacyAdvisors())
 }
 .a-icon,
 .a-avatar-img {
-  animation: ah-avatar-idle 4.8s ease-in-out infinite;
+  --ah-anim: ah-avatar-idle;
+  --ah-dur: 4.8s;
+  --ah-ease: ease-in-out;
+}
+/* 头像 / 状态点共用一条动画声明，按卡片错相 + 多种待机动作轮换 */
+.a-icon,
+.a-avatar-img,
+.a-status.active::after {
+  animation: var(--ah-anim) var(--ah-dur) var(--ah-ease) infinite;
 }
 .ah-advisor-card:nth-child(3n+2) .a-icon,
 .ah-advisor-card:nth-child(3n+2) .a-avatar-img {
+  --ah-anim: ah-avatar-sway;
   animation-delay: -1.6s;
 }
 .ah-advisor-card:nth-child(3n) .a-icon,
 .ah-advisor-card:nth-child(3n) .a-avatar-img {
+  --ah-anim: ah-avatar-peek;
   animation-delay: -3.1s;
 }
 .ah-advisor-card:hover .a-avatar {
@@ -601,13 +611,15 @@ onMounted(() => crud.migrateLegacyAdvisors())
   background: var(--success);
 }
 .a-status.active::after {
+  --ah-anim: ah-status-pulse;
+  --ah-dur: 2.8s;
+  --ah-ease: ease-out;
   content: '';
   position: absolute;
   inset: -4px;
   border-radius: 50%;
   border: 1px solid var(--success);
   opacity: 0.55;
-  animation: ah-status-pulse 2.8s ease-out infinite;
 }
 .a-status.dormant {
   background: #555;
@@ -615,6 +627,19 @@ onMounted(() => crud.migrateLegacyAdvisors())
 @keyframes ah-avatar-idle {
   0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
   50% { transform: translateY(-1.5px) rotate(-1.4deg) scale(1.02); }
+}
+@keyframes ah-avatar-sway {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(2.4deg) translateY(-1px) scale(1.015); }
+  55% { transform: rotate(-2deg) translateY(-2px) scale(1.02); }
+  80% { transform: rotate(1deg) translateY(0) scale(1.01); }
+}
+@keyframes ah-avatar-peek {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  18% { transform: translateX(-1.5px) rotate(-4deg) scale(1.015); }
+  36% { transform: translateX(1.5px) rotate(4deg) scale(1.015); }
+  54% { transform: translateY(-3px) rotate(0deg) scale(1.03); }
+  72% { transform: translateY(0) rotate(-1.5deg) scale(1); }
 }
 @keyframes ah-avatar-hop {
   0% { transform: translateY(0) scale(1) rotate(0deg); }

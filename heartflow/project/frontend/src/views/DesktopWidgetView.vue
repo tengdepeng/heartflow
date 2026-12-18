@@ -6,10 +6,10 @@
       <span v-if="stamp" class="dw-stamp" data-tauri-drag-region>{{ stamp }}</span>
       <div class="dw-actions">
         <button class="dw-act" :class="{ 'is-on': showAdd }" data-tauri-drag-region="false"
-          title="添加小组件" @click="showAdd = !showAdd">＋</button>
+          title="添加小组件" aria-label="添加小组件" @click="showAdd = !showAdd">＋</button>
         <button class="dw-act" :class="{ 'is-spin': refreshing }" data-tauri-drag-region="false"
-          title="立即刷新（同步到手机桌面小组件）" @click="refresh">↻</button>
-        <button class="dw-close" data-tauri-drag-region="false" title="隐藏小组件" @click="dismiss"><UiIcon name="close" /></button>
+          title="立即刷新（同步到手机桌面小组件）" aria-label="刷新小组件" @click="refresh">↻</button>
+        <button class="dw-close" data-tauri-drag-region="false" title="隐藏小组件" aria-label="隐藏小组件" @click="dismiss"><UiIcon name="close" /></button>
       </div>
     </header>
 
@@ -41,8 +41,8 @@
           <span class="dw-card-icon">{{ WIDGET_META[w.type].icon }}</span>
           <span class="dw-card-title">{{ WIDGET_META[w.type].label }}</span>
           <div class="dw-card-actions">
-            <button class="dw-card-btn" title="隐藏（回主窗可恢复）" @click="hide(w.id)"><UiIcon name="eye" /></button>
-            <button class="dw-card-btn dw-card-btn-danger" title="移除" @click="remove(w.id)"><UiIcon name="close" /></button>
+            <button class="dw-card-btn" title="隐藏（回主窗可恢复）" aria-label="隐藏小组件" @click="hide(w.id)"><UiIcon name="eye" /></button>
+            <button class="dw-card-btn dw-card-btn-danger" title="移除" aria-label="移除小组件" @click="remove(w.id)"><UiIcon name="close" /></button>
           </div>
         </header>
         <WidgetCard :instance="w" compact />
@@ -100,8 +100,28 @@ const hud = computed(() => {
   })
 })
 
+/** 亮度阈值：自定义浅色背景下自动切换深色文字，避免标题/按钮白字白底 */
+function inkForBg(bg?: string): { ink: string; muted: string } | null {
+  if (!bg || !/^#[0-9a-fA-F]{6}$/.test(bg)) return null
+  const r = parseInt(bg.slice(1, 3), 16)
+  const g = parseInt(bg.slice(3, 5), 16)
+  const b = parseInt(bg.slice(5, 7), 16)
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+  return lum > 0.62
+    ? { ink: '#2f2a24', muted: 'rgba(47, 42, 36, 0.64)' }
+    : { ink: '#dbe3f7', muted: '#9fb0d4' }
+}
+
 /** 把实例主题展开为卡片外壳 CSS 变量（accent/radius/alpha/bg 同源生效） */
-function themeVars(w: WidgetInstance) { return widgetThemeVars(w.theme) }
+function themeVars(w: WidgetInstance) {
+  const vars = widgetThemeVars(w.theme)
+  const ink = inkForBg(w.theme?.bg)
+  if (ink) {
+    vars['--ww-ink'] = ink.ink
+    vars['--ww-muted'] = ink.muted
+  }
+  return vars
+}
 
 /** 小窗内可直接添加的十五类（与首页画布 widgetTypes 同源） */
 const widgetTypes: WidgetType[] = [
@@ -240,20 +260,31 @@ onUnmounted(() => {
   background: var(--ww-bg, rgba(24, 30, 48, var(--ww-alpha, 0.82)));
   border: 1px solid rgba(150, 170, 210, .16);
   border-radius: var(--ww-radius, 12px); padding: var(--hf-s-sm) var(--hf-s-md);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3), inset 2px 0 0 var(--ww-accent, transparent);
   display: flex; flex-direction: column; gap: var(--hf-s-xs);
   backdrop-filter: blur(10px);
 }
 /* 卡片内容样式由 WidgetCard（wcard-compact）承担，此处只留窗口外壳样式 */
 .dw-card-head { display: flex; align-items: center; gap: var(--hf-s-xs); }
-.dw-card-icon { font-size: var(--hf-icon-micro); }
-.dw-card-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: #dbe3f7; }
+.dw-card-icon { font-size: var(--hf-icon-micro); color: var(--ww-accent, inherit); }
+.dw-card-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--ww-ink, #dbe3f7); }
 .dw-card-actions { margin-left: auto; display: flex; gap: var(--hf-s-xs); opacity: 0; transition: opacity var(--hf-motion-sm); }
-.dw-card:hover .dw-card-actions { opacity: 1; }
+.dw-card:hover .dw-card-actions,
+.dw-card:focus-within .dw-card-actions { opacity: 1; }
+@media (hover: none) {
+  .dw-card-actions { opacity: 1; }
+}
 .dw-card-btn {
   width: 20px; height: 20px; border-radius: var(--hf-r-xs); border: 1px solid rgba(150, 170, 210, .16);
-  background: rgba(30, 38, 58, .5); color: #9fb0d4; font-size: var(--hf-f-micro); cursor: pointer; line-height: 1;
+  background: rgba(30, 38, 58, .5); color: var(--ww-muted, #9fb0d4); font-size: var(--hf-f-micro); cursor: pointer; line-height: 1;
 }
-.dw-card-btn:hover { background: rgba(120, 140, 200, .2); color: #dbe3f7; }
+.dw-card-btn:hover { background: rgba(120, 140, 200, .2); color: var(--ww-ink, #dbe3f7); }
+.dw-card-btn:focus-visible,
+.dw-act:focus-visible,
+.dw-close:focus-visible,
+.dw-chip:focus-visible {
+  outline: 2px solid var(--ww-accent, var(--accent, #6b86d8));
+  outline-offset: 2px;
+}
 .dw-card-btn-danger:hover { background: rgba(220, 90, 90, .25); color: #ff9f9f; }
 </style>

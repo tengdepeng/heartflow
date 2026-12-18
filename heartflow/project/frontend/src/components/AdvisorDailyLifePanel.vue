@@ -20,6 +20,15 @@
             <span class="adp-scene-occ">{{ s.presentAdvisors.length }}/{{ s.maxAdvisors }}</span>
           </div>
           <p class="adp-scene-desc">{{ s.description }}</p>
+          <div v-if="sceneHasAdvisors(s.id)" class="adp-stage" aria-hidden="true">
+            <AdvisorFigure
+              v-for="(act, i) in sceneActivities(s.id)"
+              :key="act.id"
+              :advisor="advisorFor(act.advisorId)"
+              :activity="act.type"
+              :delay="i * -0.8"
+            />
+          </div>
           <div v-if="sceneHasAdvisors(s.id)" class="adp-scene-acts">
             <span v-for="act in sceneActivities(s.id)" :key="act.id" class="adp-act-chip">
               {{ actIcon(act.type) }} {{ nameOf(act.advisorId) }} · {{ actLabel(act.type) }}
@@ -31,9 +40,17 @@
 
       <!-- 幕僚作息 -->
       <div class="adp-list">
-        <div v-for="a in advisors" :key="a.id" class="adp-item">
+        <div v-for="(a, idx) in advisors" :key="a.id" class="adp-item">
           <div class="adp-item-head">
-            <span class="adp-item-name">{{ a.name }}</span>
+            <div class="adp-item-person">
+              <AdvisorFigure
+                :advisor="a"
+                :activity="currentActs(a.id)[0] ?? 'resting'"
+                size="sm"
+                :delay="idx * -0.65"
+              />
+              <span class="adp-item-name">{{ a.name }}</span>
+            </div>
             <span class="adp-item-state" :class="{ off: !isActive(a.id) }">{{ isActive(a.id) ? '活跃' : '休眠' }}</span>
           </div>
           <div class="adp-item-acts">
@@ -61,6 +78,7 @@ import { TIME_SLOT_META, ACTIVITY_META } from '../modules/advisor/types'
 import type { ActivityType } from '../modules/advisor/types'
 import type { AdvisorProfile } from '../types/advisor'
 import EmptyState from './EmptyState.vue'
+import AdvisorFigure from './advisor/AdvisorFigure.vue'
 
 const props = defineProps<{ advisors: AdvisorProfile[] }>()
 
@@ -68,7 +86,22 @@ const life = useAdvisorDailyLife()
 const form = ref<Record<string, ActivityType>>({})
 
 function nameOf(id: string) {
-  return props.advisors.find(a => a.id === id)?.name ?? '未知'
+  return advisorFor(id).name
+}
+function advisorFor(id: string): AdvisorProfile {
+  return props.advisors.find(a => a.id === id) ?? ({
+    id,
+    name: '未知',
+    role: 'hermit',
+    personality: 'steady',
+    state: 'awake',
+    affinity: 0,
+    level: 0,
+    totalInteractions: 0,
+    createdAt: '',
+    lastActiveAt: null,
+    unlocked: true,
+  } as AdvisorProfile)
 }
 function actLabel(t: ActivityType) {
   return ACTIVITY_META[t]?.label ?? t
@@ -132,6 +165,7 @@ onMounted(() => {
 .adp-scene-name { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); }
 .adp-scene-occ { font-size: var(--hf-f-xs); color: var(--w2-adp-scene-occ-fg, rgba(232, 221, 208, 0.65)); }
 .adp-scene-desc { font-size: var(--hf-f-xs); color: var(--w2-adp-scene-desc-fg, rgba(232, 221, 208, 0.65)); margin: var(--hf-s-xs) 0; line-height: 1.4; }
+.adp-stage { display: flex; align-items: flex-end; gap: var(--hf-s-sm); min-height: 50px; margin: 0 0 var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.04), rgba(var(--accent-rgb), 0.09)); overflow: hidden; }
 .adp-scene-acts { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .adp-scene-empty { font-size: var(--hf-f-xs); color: var(--w2-adp-scene-empty-fg, rgba(232, 221, 208, 0.65)); }
 /* W2 第39批原锁暖墨 0.4/0.45，实测浅底仅 1.11~1.13（白字白底）⇒ 改深墨 0.9 */
@@ -148,6 +182,7 @@ onMounted(() => {
 .adp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .adp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05); }
 .adp-item-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
+.adp-item-person { display: flex; align-items: center; gap: var(--hf-s-xs); min-width: 0; }
 .adp-item-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.88)); }
 .adp-item-state { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.15); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .adp-item-state.off { background: rgba(148,163,184,0.12); color: #94a3b8; }
