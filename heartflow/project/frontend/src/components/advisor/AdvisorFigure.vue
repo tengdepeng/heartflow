@@ -240,7 +240,6 @@ onBeforeUnmount(() => {
 .adp-doll-accessory,
 .adp-doll-zzz {
   animation: var(--adp-anim) var(--adp-dur) var(--adp-ease) infinite var(--adp-delay);
-  will-change: transform;
 }
 
 .adp-doll.act-reading { --adp-anim: adp-read; --adp-dur: 3.2s; }

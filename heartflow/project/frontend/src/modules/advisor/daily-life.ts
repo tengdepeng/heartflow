@@ -188,7 +188,13 @@ export function useAdvisorDailyLife() {
     }
     currentActivities.value = [...currentActivities.value.filter(a => a.advisorId !== advisorId), activity]
 
-    // 更新场景中幕僚
+    // 更新场景中幕僚：先清掉旧场景的占位，避免换场景/换活动后占用数虚高
+    for (const s of scenes.value) {
+      if (s.id !== sceneId) {
+        const next = s.presentAdvisors.filter(id => id !== advisorId)
+        if (next.length !== s.presentAdvisors.length) s.presentAdvisors = next
+      }
+    }
     const scene = scenes.value.find(s => s.id === sceneId)
     if (scene && !scene.presentAdvisors.includes(advisorId)) {
       scene.presentAdvisors = [...scene.presentAdvisors, advisorId]
