@@ -29,3 +29,4 @@
 本 App 的借鉴点已被 Heartflow 落地为 K17，明细见 `借鉴分析/借鉴落地台账.md`：
 
 - `K17` 高亮 → 笔记草稿一键沉淀 → modules/reading/annotation-layer.ts + components/ReadingQuoteWallPanel.vue（按出处分组生成 Markdown 草稿，原摘录一字不改）（已上盘）
+- `K27` 高亮 → 笔记草稿幂等与已沉淀回显 → modules/reading/annotation-layer.ts + components/ReadingQuoteWallPanel.vue（已上盘）

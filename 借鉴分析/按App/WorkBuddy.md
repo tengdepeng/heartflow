@@ -17,3 +17,8 @@
 ## 落地要点（对应房间）
 - **模块七·镜我**：镜我将用户自然语言心愿拆解为子任务，展示推理与调令结果。
 - **模块二十一·更漏**：任务拆解 / 优先级 / 截止日期落到更漏任务管理。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地，明细见 `借鉴分析/借鉴落地台账.md`：
+- `K28` 录音文字打点 → 笔记草稿出口 → modules/audio-note/mark-sync.ts + components/AudioNotePanel.vue（已上盘）

@@ -20,3 +20,8 @@
 ## 落地要点（对应房间）
 
 - **模块三十二·保险库房间**：本地加密库、主密码解锁、条目分类、强密码生成、自动锁定、加密备份恢复。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地，明细见 `借鉴分析/借鉴落地台账.md`：
+- `K25` 备份恢复前自动安全快照与一键回滚 → modules/safety/backup-recovery.ts + components/BackupRecoveryPanel.vue（已上盘）

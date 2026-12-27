@@ -18,3 +18,8 @@
 - **模块九·思绪书房**：编辑器内嵌 AI（就地续写 / 扩写 / 总结 / 改语气、大纲与表格生成），草案确认后写入，本地执行。
 - **模块十七·字镜阁**：文本增强与措辞。
 - **模块一·输出管理**：生成结果导出。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地，明细见 `借鉴分析/借鉴落地台账.md`：
+- `K27` 高亮 → 笔记草稿幂等与已沉淀回显 → modules/reading/annotation-layer.ts + components/ReadingQuoteWallPanel.vue（已上盘）
