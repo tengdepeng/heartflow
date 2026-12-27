@@ -17,3 +17,8 @@
 ## 落地要点（对应房间）
 - **模块四·情绪花房**：每日情绪打卡（先选心情再写正文）、情绪日历热力图、外部因素维度、多维搜索、图片日记。
 - **模块五·逐日心锚**：情绪锚点与里程碑。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地，明细见 `借鉴分析/借鉴落地台账.md`：
+- `K29` 全文搜索结果多维收窄与分组计数 → modules/timeline-index/search-refine.ts + components/FullTextSearchPanel.vue（已上盘）

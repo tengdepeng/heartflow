@@ -15,3 +15,8 @@ iPad 手写笔记应用，以真实纸张体验、手写识别搜索、笔记本
 ## 落地要点（对应房间）
 - **模块九·思绪书房**：手写转文字识别、纸张模板。
 - **模块十·经略阁**：笔记本组织。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地，明细见 `借鉴分析/借鉴落地台账.md`：
+- `K30` 笔记纸张模板（空白/横线/方格/点阵） → modules/note/paper-template.ts + components/NoteEditor.vue（已上盘）

@@ -17,3 +17,8 @@
 ## 落地要点（对应房间）
 - **模块十·经略阁**：知识检索结果结构化呈现（概述 / 要点 / 来源），一键生成大纲或导图。
 - **模块七·镜我**：镜像地回答基于本地知识库并标注来源。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地，明细见 `借鉴分析/借鉴落地台账.md`：
+- `K29` 全文搜索结果多维收窄与分组计数 → modules/timeline-index/search-refine.ts + components/FullTextSearchPanel.vue（已上盘）
