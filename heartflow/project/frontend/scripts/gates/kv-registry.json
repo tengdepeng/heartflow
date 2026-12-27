@@ -3017,6 +3017,12 @@
       ]
     },
     {
+      "key": "hf:reading:drafted_excerpts",
+      "files": [
+        "src/modules/reading/annotation-layer.ts"
+      ]
+    },
+    {
       "key": "hf:reading:extra-formats-on",
       "files": [
         "src/modules/reading/extra-formats.ts"
@@ -5405,6 +5411,14 @@
     {
       "file": "src/components/QimenPanel.vue",
       "expr": "ENABLED_KEY"
+    },
+    {
+      "file": "src/components/ReadingQuoteWallPanel.vue",
+      "expr": "DRAFTED_EXCERPTS_KEY"
+    },
+    {
+      "file": "src/components/ReadingQuoteWallPanel.vue",
+      "expr": "DRAFTED_EXCERPTS_KEY"
     },
     {
       "file": "src/components/RoomUsagePanel.vue",

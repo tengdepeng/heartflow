@@ -7,6 +7,7 @@ import {
   activeMarkIndex,
   markDisplayText,
   marksToTimelineText,
+  buildDraftFromMarks,
 } from '../mark-sync'
 import type { AudioMark } from '../types'
 
@@ -44,5 +45,30 @@ describe('markDisplayText / marksToTimelineText', () => {
     expect(marksToTimelineText(unsorted)).toBe('- 0:00 · 开头\n- 0:03 · 灵感一闪\n- 0:12')
     expect(JSON.stringify(unsorted)).toBe(snapshot)
     expect(marksToTimelineText([])).toBe('')
+  })
+})
+
+describe('buildDraftFromMarks（K28）', () => {
+  it('只搬运手写文字打点，按时间升序生成可编辑草稿，不改入参', () => {
+    const input = [marks[2], marks[0], marks[1]]
+    const snapshot = JSON.stringify(input)
+    const draft = buildDraftFromMarks(input, { title: '会议打点' })
+    expect(draft).not.toBeNull()
+    expect(draft!.title).toBe('会议打点')
+    expect(draft!.tags).toEqual(['录音打点'])
+    expect(draft!.markCount).toBe(2)
+    expect(draft!.content).toContain('# 会议打点')
+    expect(draft!.content).toContain('- 0:00 · 开头')
+    expect(draft!.content).toContain('- 0:03 · 灵感一闪')
+    expect(draft!.content).not.toContain('0:12')
+    expect(draft!.content).not.toContain('转写')
+    expect(JSON.stringify(input)).toBe(snapshot)
+  })
+
+  it('无文字打点返回 null；默认标题可用', () => {
+    expect(buildDraftFromMarks([])).toBeNull()
+    expect(buildDraftFromMarks([marks[2]])).toBeNull()
+    expect(buildDraftFromMarks([marks[2], { tMs: 1000, label: '  ' }])).toBeNull()
+    expect(buildDraftFromMarks([marks[1]])?.title).toBe('录音打点草稿')
   })
 })

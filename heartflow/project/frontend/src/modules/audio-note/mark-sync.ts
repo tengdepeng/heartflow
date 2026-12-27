@@ -32,3 +32,33 @@ export function marksToTimelineText(marks: AudioMark[]): string {
     .map((m) => `- ${markDisplayText(m)}`)
     .join('\n')
 }
+
+export interface AudioMarkDraft {
+  title: string
+  content: string
+  tags: string[]
+  markCount: number
+}
+
+/**
+ * 第三轮 K28：把用户手写文字打点整理为可编辑的笔记草稿（纯函数）。
+ * 只搬运手写文字与本地音频时刻，不做实时转写或 AI 摘要；无文字打点返回 null。
+ */
+export function buildDraftFromMarks(
+  marks: AudioMark[],
+  options?: { title?: string },
+): AudioMarkDraft | null {
+  const withText = [...marks]
+    .sort((a, b) => a.tMs - b.tMs)
+    .filter((m) => (m.label || '').trim())
+  if (!withText.length) return null
+  const title = options?.title ?? '录音打点草稿'
+  const content = [
+    `# ${title}`,
+    '',
+    `> 由 ${withText.length} 条文字打点整理 · 仅搬运用户手写文字与本地时刻`,
+    '',
+    ...withText.map((m) => `- ${markDisplayText(m)}`),
+  ].join('\n').trimEnd() + '\n'
+  return { title, content, tags: ['录音打点'], markCount: withText.length }
+}

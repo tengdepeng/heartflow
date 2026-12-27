@@ -45,6 +45,13 @@ export interface RestoreResult {
   failed: number
   errors: string[]
   restoredAt: string
+  /** 恢复前自动创建的回滚点 id（仅 opts.createSafetySnapshot 时存在） */
+  rollbackBackupId?: string
+}
+
+export interface RestoreOptions {
+  /** 写入前先建一份全量加密快照；快照失败则中止恢复，避免无回滚点裸恢复 */
+  createSafetySnapshot?: boolean
 }
 
 // ---- 安全报告类型 ----
@@ -257,7 +264,11 @@ export function useBackupRecovery() {
   /**
    * 恢复备份
    */
-  async function restoreBackup(backupId: string, passphrase: string): Promise<RestoreResult> {
+  async function restoreBackup(
+    backupId: string,
+    passphrase: string,
+    opts?: RestoreOptions,
+  ): Promise<RestoreResult> {
     isRestoring.value = true
 
     const result: RestoreResult = {
@@ -292,6 +303,20 @@ export function useBackupRecovery() {
       }
 
       const { data } = snapshot
+
+      // 恢复前安全网：先建一份当前数据的全量加密快照；失败则中止恢复，绝不裸写
+      if (opts?.createSafetySnapshot) {
+        const safety = await createBackup(
+          'full',
+          `恢复前自动快照 · ${new Date().toLocaleString('zh-CN')}`,
+          passphrase,
+        )
+        if (!safety) {
+          result.errors.push('恢复前安全快照创建失败，已取消恢复')
+          return result
+        }
+        result.rollbackBackupId = safety.id
+      }
 
       // 批量恢复：逐键 setKV 会让每键都触发一次 loadSchema+saveSchema 的整库序列化写盘，
       // 备份含全量 kvStore（可达数百键）时是 O(N×库大小)，会把主线程卡死甚至中途超配额

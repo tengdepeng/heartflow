@@ -112,7 +112,11 @@ describe('BackupRecoveryPanel 备份恢复', () => {
     expect(wrapper.text()).toContain('全量备份')
     expect(wrapper.text()).toContain('1 份备份')
 
+    // 第三轮 K25：删除需二次确认，避免误点永久删除备份体
     await wrapper.findAll('button.hf-btn--sm.br-danger').find(b => b.text() === '删除')!.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).toContain('1 份备份')
+    await wrapper.find('[data-test="br-delete-confirm"]').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('0 份备份')
     expect(wrapper.text()).toContain('还没有备份')

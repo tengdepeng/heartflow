@@ -23,7 +23,8 @@ const STORE = 'blobs'
 export type { AudioMark, AudioNoteMeta, LocalRecording, RecorderStatus } from './types'
 export { formatDuration } from './types'
 export { useLocalRecorder, isRecordingSupported } from './recorder'
-export { activeMarkIndex, markDisplayText, marksToTimelineText } from './mark-sync'
+export { activeMarkIndex, markDisplayText, marksToTimelineText, buildDraftFromMarks } from './mark-sync'
+export type { AudioMarkDraft } from './mark-sync'
 
 // ============================================================
 // IndexedDB（音频本体）

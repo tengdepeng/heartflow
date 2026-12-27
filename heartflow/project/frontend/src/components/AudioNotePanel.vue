@@ -24,11 +24,15 @@ import {
   formatBytes,
   activeMarkIndex,
   markDisplayText,
+  buildDraftFromMarks,
   type AudioNoteMeta,
 } from '../modules/audio-note'
+import { getNoteStore } from '../modules/note'
+import { useNoteEditor } from '../modules/note/useNoteEditor'
 import { usePanelGate } from '../modules/constitution/panel-gate'
 
 const rec = useLocalRecorder()
+const { openEdit } = useNoteEditor()
 // 宪法面板门控（第 1 条 本地私有）：显式登记 + 关键动作前校验
 const panelGate = usePanelGate('components/AudioNotePanel.vue')
 const notes = ref<AudioNoteMeta[]>(listNotes())
@@ -161,6 +165,22 @@ function dropMark(n: AudioNoteMeta, index: number): void {
   reload()
 }
 
+/** 把该录音的手写文字打点搬运为可编辑笔记草稿；不改原录音与打点（第三轮 K28） */
+function marksToDraft(n: AudioNoteMeta): void {
+  if (panelGate.blocked(1)) {
+    flash('err', '宪法第 1 条（本地私有）门控未放行，已取消沉淀')
+    return
+  }
+  const draft = buildDraftFromMarks(n.marks, { title: `录音打点草稿 · ${n.title || '未命名录音'}` })
+  if (!draft) {
+    flash('err', '这条录音还没有文字打点，未生成空草稿')
+    return
+  }
+  const note = getNoteStore().create(draft.title, draft.content, draft.tags)
+  openEdit(note)
+  flash('ok', `已沉淀 ${draft.markCount} 条文字打点到思绪书房`)
+}
+
 function fmtTime(ts: number): string {
   if (!ts) return '—'
   const d = new Date(ts)
@@ -264,6 +284,12 @@ onBeforeUnmount(() => {
           <button class="hf-btn hf-btn--sm" @click="play(n)">
             {{ playingId === n.id ? '收起' : '播放' }}
           </button>
+          <button
+            v-if="n.marks.some(m => (m.label || '').trim())"
+            class="hf-btn hf-btn--sm"
+            :data-test="`anp-marks-to-draft-${n.id}`"
+            @click="marksToDraft(n)"
+          >打点转草稿</button>
           <button class="hf-btn hf-btn--ghost" @click="startEdit(n)">重命名</button>
           <button class="hf-btn hf-btn--danger" @click="del(n)">删除</button>
         </div>

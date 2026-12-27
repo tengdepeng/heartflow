@@ -18,6 +18,11 @@
       </div>
     </div>
 
+    <div v-if="lastDeleted" class="rqw-undo" data-test="rqw-undo-delete" role="status">
+      <span>已删除「{{ lastDeleted.item.text.slice(0, 18) }}」</span>
+      <button type="button" class="rqw-undo-btn" @click="undoDelete">撤销</button>
+    </div>
+
     <div v-if="excerpts.length === 0" class="rqw-empty">
       <p>金句墙还空着。</p>
       <p class="rqw-empty-hint">在书卷中阅读时选中文字，即可把心动的句子摘录上墙。</p>
@@ -43,6 +48,7 @@
         <p v-if="ex.note" class="rqw-note">{{ ex.note }}</p>
         <div class="rqw-meta">
           <span class="rqw-source">{{ ex.source || '未命名文本' }}</span>
+          <span v-if="isExcerptDrafted(drafted, ex.id)" class="rqw-drafted" :data-test="'rqw-drafted-' + ex.id">已沉淀</span>
           <span class="rqw-time">{{ formatTime(ex.createdAt) }}</span>
         </div>
         <button class="rqw-del" type="button" :data-test="'rqw-del-' + ex.id" @click="remove(ex.id)">删除</button>
@@ -53,7 +59,12 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useReading, buildDraftFromExcerpts } from '../modules/reading'
+import {
+  useReading, buildDraftFromExcerpts, DRAFTED_EXCERPTS_KEY,
+  normalizeDraftedExcerpts, isExcerptDrafted, markExcerptsDrafted,
+} from '../modules/reading'
+import type { Excerpt } from '../modules/reading'
+import { getKV, setKV } from '../engine/storage/kv'
 import { getNoteStore } from '../modules/note'
 import { useNoteEditor } from '../modules/note/useNoteEditor'
 
@@ -61,6 +72,8 @@ const { excerpts, saveExcerpts } = useReading()
 const { openEdit } = useNoteEditor()
 const selectedIds = ref<string[]>([])
 const draftStatus = ref('')
+const drafted = ref(normalizeDraftedExcerpts(getKV(DRAFTED_EXCERPTS_KEY, [])))
+const lastDeleted = ref<{ item: Excerpt; index: number } | null>(null)
 
 function togglePick(id: string) {
   selectedIds.value = selectedIds.value.includes(id)
@@ -68,20 +81,42 @@ function togglePick(id: string) {
     : [...selectedIds.value, id]
 }
 
-/** 把勾选高亮搬运为可编辑的笔记草稿；原摘录一字不改（Pocket 借鉴） */
+/** 把勾选高亮搬运为可编辑的笔记草稿；已沉淀的不重复创建，原摘录一字不改（Pocket / NotionAI 借鉴） */
 function toDraft() {
-  const picked = excerpts.value.filter(e => selectedIds.value.includes(e.id))
+  const picked = excerpts.value.filter(
+    e => selectedIds.value.includes(e.id) && !isExcerptDrafted(drafted.value, e.id),
+  )
+  if (!picked.length) {
+    draftStatus.value = '所选摘录已沉淀过，未重复创建草稿'
+    return
+  }
   const draft = buildDraftFromExcerpts(picked)
   if (!draft) return
   const note = getNoteStore().create(draft.title, draft.content, draft.tags)
+  drafted.value = markExcerptsDrafted(drafted.value, picked.map(e => e.id), note.id)
+  setKV(DRAFTED_EXCERPTS_KEY, drafted.value)
   draftStatus.value = `已沉淀 ${picked.length} 条到思绪书房，可在编辑器继续加工`
   selectedIds.value = []
   openEdit(note)
 }
 
+/** 删除后保留最近一次缓冲，可一键按原位置撤销（写作安全网） */
 function remove(id: string) {
+  const idx = excerpts.value.findIndex(e => e.id === id)
+  if (idx < 0) return
+  lastDeleted.value = { item: excerpts.value[idx], index: idx }
   excerpts.value = excerpts.value.filter(e => e.id !== id)
   selectedIds.value = selectedIds.value.filter(x => x !== id)
+  saveExcerpts()
+}
+
+function undoDelete() {
+  const d = lastDeleted.value
+  if (!d) return
+  const next = [...excerpts.value]
+  next.splice(Math.min(d.index, next.length), 0, d.item)
+  excerpts.value = next
+  lastDeleted.value = null
   saveExcerpts()
 }
 
@@ -152,6 +187,37 @@ function formatTime(iso: string): string {
 .rqw-status {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
+}
+
+.rqw-undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+}
+
+.rqw-undo-btn {
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  padding: 2px var(--hf-s-sm);
+  cursor: pointer;
+}
+
+.rqw-drafted {
+  padding: 0 6px;
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
 }
 
 .rqw-pick {

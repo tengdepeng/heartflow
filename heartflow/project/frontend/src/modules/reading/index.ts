@@ -327,8 +327,12 @@ export {
   annotationStats,
   buildAnnotationsMarkdown,
   buildDraftFromExcerpts,
+  DRAFTED_EXCERPTS_KEY,
+  normalizeDraftedExcerpts,
+  isExcerptDrafted,
+  markExcerptsDrafted,
 } from './annotation-layer'
-export type { ParagraphAnnotation, AnnotationStats, ExcerptDraft } from './annotation-layer'
+export type { ParagraphAnnotation, AnnotationStats, ExcerptDraft, DraftedExcerpt } from './annotation-layer'
 
 // ---- AI 问书（读书 #5：本地模型伴读，不外发，fail-closed） ----
 export {

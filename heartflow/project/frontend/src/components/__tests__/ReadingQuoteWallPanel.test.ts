@@ -4,8 +4,9 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ReadingQuoteWallPanel from '../ReadingQuoteWallPanel.vue'
-import { useReading } from '../../modules/reading'
+import { useReading, DRAFTED_EXCERPTS_KEY } from '../../modules/reading'
 import type { Excerpt } from '../../modules/reading'
+import { removeKV } from '../../engine/storage/kv'
 
 const createNote = vi.fn((title: string, content: string, tags: string[]) => ({
   id: 'draft-1', title, content, tags, createdAt: '2026-09-26T10:00:00.000Z',
@@ -22,6 +23,7 @@ describe('ReadingQuoteWallPanel 金句墙', () => {
   beforeEach(() => {
     const reading = useReading()
     reading.excerpts.value = []
+    removeKV(DRAFTED_EXCERPTS_KEY)
     createNote.mockClear()
     openEdit.mockClear()
   })
@@ -89,5 +91,39 @@ describe('ReadingQuoteWallPanel 金句墙', () => {
     expect(w.find('[data-test="rqw-draft-status"]').text()).toContain('已沉淀 1 条')
     expect(reading.excerpts.value).toHaveLength(2)
     expect(btn.attributes('disabled')).toBeDefined()
+  })
+
+  it('K27 重复点击不生成重复草稿，已沉淀卡片显示标记', async () => {
+    const reading = useReading()
+    reading.excerpts.value = [makeExcerpt('e1', '给岁月以文明。'), makeExcerpt('e2', '弱小不是障碍。')]
+    const w = mount(ReadingQuoteWallPanel)
+    await w.find('[data-test="rqw-pick-e1"]').setValue(true)
+    await w.find('[data-test="rqw-to-draft"]').trigger('click')
+    expect(createNote).toHaveBeenCalledTimes(1)
+    expect(w.find('[data-test="rqw-drafted-e1"]').exists()).toBe(true)
+    expect(w.find('[data-test="rqw-drafted-e2"]').exists()).toBe(false)
+
+    await w.find('[data-test="rqw-pick-e1"]').setValue(true)
+    await w.find('[data-test="rqw-to-draft"]').trigger('click')
+    expect(createNote).toHaveBeenCalledTimes(1)
+    expect(w.find('[data-test="rqw-draft-status"]').text()).toContain('已沉淀过')
+    expect(reading.excerpts.value).toHaveLength(2)
+  })
+
+  it('K26 删除后可一键按原位置撤销，原摘录一字不改', async () => {
+    const reading = useReading()
+    const a = makeExcerpt('e1', '第一句', '想法', '三体')
+    const b = makeExcerpt('e2', '第二句')
+    reading.excerpts.value = [a, b]
+    const w = mount(ReadingQuoteWallPanel)
+    await w.find('[data-test="rqw-del-e1"]').trigger('click')
+    await w.vm.$nextTick()
+    expect(reading.excerpts.value.map(x => x.id)).toEqual(['e2'])
+    expect(w.find('[data-test="rqw-undo-delete"]').exists()).toBe(true)
+
+    await w.find('[data-test="rqw-undo-delete"] button').trigger('click')
+    await w.vm.$nextTick()
+    expect(reading.excerpts.value).toEqual([a, b])
+    expect(w.find('[data-test="rqw-undo-delete"]').exists()).toBe(false)
   })
 })

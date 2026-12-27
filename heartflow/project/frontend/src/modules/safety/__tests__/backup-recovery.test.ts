@@ -99,6 +99,42 @@ describe('useBackupRecovery 加密落库与恢复', () => {
     expect(result.errors.join('')).toContain('备份口令错误')
   })
 
+  it('restoreBackup 开启安全快照时先建回滚点，并可一键回到恢复前数据', async () => {
+    storage.setKV('hf:note', 'before')
+    const { createBackup, restoreBackup } = useBackupRecovery()
+    const meta = await createBackup('full', '旧备份', 'test-pass')
+    const backupKey = `hf:backup_${meta!.id}`
+    const backupBody = storage.getKV(backupKey, null)
+
+    storage.setKV('hf:note', 'current')
+    const result = await restoreBackup(meta!.id, 'test-pass', { createSafetySnapshot: true })
+    expect(result.success).toBe(true)
+    expect(result.rollbackBackupId).toBeTruthy()
+    expect(result.rollbackBackupId).not.toBe(meta!.id)
+    expect(storage.getKV('hf:note', null)).toBe('before')
+
+    const rollback = await restoreBackup(result.rollbackBackupId!, 'test-pass')
+    expect(rollback.success).toBe(true)
+    expect(storage.getKV('hf:note', null)).toBe('current')
+    expect(backupBody).toBeTruthy()
+  })
+
+  it('restoreBackup 安全快照失败时中止恢复，不裸写业务键', async () => {
+    storage.setKV('hf:note', 'before')
+    const { createBackup, restoreBackup } = useBackupRecovery()
+    const meta = await createBackup('full', '旧备份', 'test-pass')
+
+    storage.setKV('hf:note', 'current')
+    const setSpy = vi.spyOn(storage, 'setKV').mockImplementation(() => {
+      throw new Error('quota')
+    })
+    const result = await restoreBackup(meta!.id, 'test-pass', { createSafetySnapshot: true })
+    setSpy.mockRestore()
+    expect(result.success).toBe(false)
+    expect(result.errors.join('')).toContain('恢复前安全快照创建失败')
+    expect(storage.getKV('hf:note', null)).toBe('current')
+  })
+
   it('deleteBackup 经 storage.removeKV 移除密文载荷', async () => {
     storage.setKV('hf:config', { n: 1 })
     const { createBackup, deleteBackup } = useBackupRecovery()

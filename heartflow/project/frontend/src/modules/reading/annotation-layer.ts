@@ -203,3 +203,55 @@ export function buildDraftFromExcerpts(
     tags: ['阅读摘录'],
   }
 }
+
+// ---- 第三轮 K27：高亮 → 笔记草稿幂等留痕（不改动原摘录一字） ----
+
+export const DRAFTED_EXCERPTS_KEY = 'hf:reading:drafted_excerpts'
+
+export interface DraftedExcerpt {
+  id: string
+  noteId: string
+  draftedAt: string
+}
+
+/** 容错归一化：旧数据/脏字段不崩，按 id 去重 */
+export function normalizeDraftedExcerpts(raw: unknown): DraftedExcerpt[] {
+  if (!Array.isArray(raw)) return []
+  const seen = new Set<string>()
+  const out: DraftedExcerpt[] = []
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue
+    const r = item as Record<string, unknown>
+    const id = typeof r.id === 'string' ? r.id.trim() : ''
+    if (!id || seen.has(id)) continue
+    seen.add(id)
+    out.push({
+      id,
+      noteId: typeof r.noteId === 'string' ? r.noteId : '',
+      draftedAt: typeof r.draftedAt === 'string' ? r.draftedAt : '',
+    })
+  }
+  return out
+}
+
+export function isExcerptDrafted(list: DraftedExcerpt[], id: string): boolean {
+  return list.some(x => x.id === id)
+}
+
+/** 纯追加留痕：已记录 id 不重复写入，返回新数组不改入参 */
+export function markExcerptsDrafted(
+  list: DraftedExcerpt[],
+  ids: string[],
+  noteId: string,
+  now?: string,
+): DraftedExcerpt[] {
+  const exist = new Set(list.map(x => x.id))
+  const at = now ?? new Date().toISOString()
+  const added: DraftedExcerpt[] = []
+  for (const id of ids) {
+    if (!id || exist.has(id)) continue
+    exist.add(id)
+    added.push({ id, noteId, draftedAt: at })
+  }
+  return added.length ? [...list, ...added] : list
+}

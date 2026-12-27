@@ -12,6 +12,10 @@ import {
   annotationStats,
   buildAnnotationsMarkdown,
   buildDraftFromExcerpts,
+  DRAFTED_EXCERPTS_KEY,
+  normalizeDraftedExcerpts,
+  isExcerptDrafted,
+  markExcerptsDrafted,
 } from '../annotation-layer'
 
 function ex(partial: Partial<Excerpt> & { text: string }): Excerpt {
@@ -182,5 +186,24 @@ describe('buildDraftFromExcerpts', () => {
     expect(one?.content).toContain('## 活着')
     expect(buildDraftFromExcerpts([])).toBeNull()
     expect(buildDraftFromExcerpts([ex({ text: '   ' })])).toBeNull()
+  })
+
+  it('K27 草稿幂等留痕：脏数据归一化、按 id 去重、不改入参', () => {
+    expect(DRAFTED_EXCERPTS_KEY).toBe('hf:reading:drafted_excerpts')
+    expect(normalizeDraftedExcerpts(null)).toEqual([])
+    expect(normalizeDraftedExcerpts([null, { id: '' }, { id: 'e1', noteId: 'n1', draftedAt: 't1' }, { id: 'e1' }]))
+      .toEqual([{ id: 'e1', noteId: 'n1', draftedAt: 't1' }])
+
+    const before: any[] = []
+    const once = markExcerptsDrafted(before, ['e1', 'e2', 'e1', ''], 'draft-1', '2026-12-28T00:00:00.000Z')
+    expect(once).toHaveLength(2)
+    expect(before).toEqual([])
+    expect(isExcerptDrafted(once, 'e1')).toBe(true)
+    expect(isExcerptDrafted(once, 'e3')).toBe(false)
+
+    const twice = markExcerptsDrafted(once, ['e1', 'e3'], 'draft-2', '2026-12-28T01:00:00.000Z')
+    expect(twice).toHaveLength(3)
+    expect(twice.find(x => x.id === 'e1')?.noteId).toBe('draft-1')
+    expect(twice.find(x => x.id === 'e3')?.noteId).toBe('draft-2')
   })
 })

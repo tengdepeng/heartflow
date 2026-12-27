@@ -49,12 +49,20 @@
             <span>{{ b.keyCount }} 键</span>
           </div>
           <div class="br-item-actions">
-            <button class="hf-btn hf-btn--sm" @click="doRestore(b.id)" :disabled="isRestoring || !passphrase">恢复</button>
-            <button class="hf-btn hf-btn--sm br-danger" @click="doDelete(b.id)">删除</button>
+            <button class="hf-btn hf-btn--sm" data-test="br-restore" @click="doRestore(b.id)" :disabled="isRestoring || !passphrase">恢复</button>
+            <template v-if="pendingDeleteId === b.id">
+              <button class="hf-btn hf-btn--sm br-danger" data-test="br-delete-confirm" @click="confirmDelete(b.id)">确认删除</button>
+              <button class="hf-btn hf-btn--sm" @click="pendingDeleteId = ''">取消</button>
+            </template>
+            <button v-else class="hf-btn hf-btn--sm br-danger" data-test="br-delete" @click="pendingDeleteId = b.id">删除</button>
           </div>
         </li>
       </ul>
       <p v-else class="br-empty">还没有备份</p>
+      <p v-if="restoreMsg" class="br-msg" data-test="br-restore-msg" role="status">{{ restoreMsg }}</p>
+      <div v-if="rollbackId" class="br-item-actions">
+        <button class="hf-btn hf-btn--sm" data-test="br-rollback" :disabled="isRestoring || !passphrase" @click="doRollback">撤销本次恢复</button>
+      </div>
     </div>
 
     <!-- 安全报告 -->
@@ -95,6 +103,9 @@ const rep = useSecurityReports()
 const backupType = ref<BackupType>('full')
 const backupName = ref('')
 const backupMsg = ref('')
+const restoreMsg = ref('')
+const rollbackId = ref('')
+const pendingDeleteId = ref('')
 const reportPeriod = ref<SecurityReportPeriod>('weekly')
 
 const passphrase = computed(() => props.passphrase)
@@ -115,14 +126,29 @@ async function doBackup() {
 
 async function doRestore(id: string) {
   if (!passphrase.value) return
-  const result = await r.restoreBackup(id, passphrase.value)
-  backupMsg.value = result.success
-    ? `恢复成功（${result.restored} 个键）`
+  pendingDeleteId.value = ''
+  const result = await r.restoreBackup(id, passphrase.value, { createSafetySnapshot: true })
+  rollbackId.value = result.rollbackBackupId || ''
+  restoreMsg.value = result.success
+    ? `恢复成功（${result.restored} 个键）${rollbackId.value ? ' · 已创建恢复前安全快照，可一键撤销' : ''}`
     : `恢复失败：${result.errors[0] ?? '未知错误'}`
 }
 
-function doDelete(id: string) {
+/** 回滚到恢复前自动快照；不再次创建安全快照，避免套娃 */
+async function doRollback() {
+  if (!passphrase.value || !rollbackId.value) return
+  const id = rollbackId.value
+  const result = await r.restoreBackup(id, passphrase.value)
+  rollbackId.value = ''
+  restoreMsg.value = result.success
+    ? `已撤销恢复，回到恢复前状态（${result.restored} 个键）`
+    : `撤销失败：${result.errors[0] ?? '未知错误'}`
+}
+
+function confirmDelete(id: string) {
   r.deleteBackup(id)
+  pendingDeleteId.value = ''
+  if (rollbackId.value === id) rollbackId.value = ''
 }
 
 function genReport() {
