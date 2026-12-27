@@ -97,4 +97,27 @@ describe('EyeCarePanel 护眼模式', () => {
     await wrapper.vm.$nextTick()
     expect((await kvStore())['hf:eye_care_schedule']).toMatchObject({ enabled: true })
   })
+
+  it('临时暂停与恢复持久化，排除房间可增删（K24）', async () => {
+    const wrapper = await mountPanel()
+    await wrapper.find('[data-test="ec-pause-15"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="ec-paused"]').exists()).toBe(true)
+    expect((await kvStore())['hf:eye_care'].pausedUntil).toBeGreaterThan(Date.now())
+
+    await wrapper.find('[data-test="ec-resume"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="ec-paused"]').exists()).toBe(false)
+    expect((await kvStore())['hf:eye_care'].pausedUntil).toBeUndefined()
+
+    await wrapper.find('[data-test="ec-room-select"]').setValue('study')
+    await wrapper.find('[data-test="ec-exclude-add"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="ec-exclude-study"]').exists()).toBe(true)
+    expect((await kvStore())['hf:eye_care'].excludeRooms).toEqual(['study'])
+
+    await wrapper.find('[data-test="ec-exclude-study"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect((await kvStore())['hf:eye_care'].excludeRooms).toBeUndefined()
+  })
 })

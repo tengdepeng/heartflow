@@ -21,7 +21,9 @@ const DB_VERSION = 1
 const STORE = 'blobs'
 
 export type { AudioMark, AudioNoteMeta, LocalRecording, RecorderStatus } from './types'
+export { formatDuration } from './types'
 export { useLocalRecorder, isRecordingSupported } from './recorder'
+export { activeMarkIndex, markDisplayText, marksToTimelineText } from './mark-sync'
 
 // ============================================================
 // IndexedDB（音频本体）
@@ -233,14 +235,6 @@ export async function getNoteBlob(id: string): Promise<Blob | null> {
 // ============================================================
 // 展示用格式化
 // ============================================================
-
-export function formatDuration(ms: number): string {
-  if (!Number.isFinite(ms) || ms < 0) return '0:00'
-  const total = Math.floor(ms / 1000)
-  const m = Math.floor(total / 60)
-  const s = total % 60
-  return `${m}:${String(s).padStart(2, '0')}`
-}
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB'

@@ -3,6 +3,19 @@
     <div class="rqw-head">
       <span class="rqw-title">💬 金句墙</span>
       <span class="rqw-sub">摘录的字句，是阅读留下的回声</span>
+      <div class="rqw-actions">
+        <button
+          v-if="excerpts.length"
+          type="button"
+          class="rqw-draft"
+          data-test="rqw-to-draft"
+          :disabled="!selectedIds.length"
+          @click="toDraft"
+        >
+          转为笔记草稿{{ selectedIds.length ? `（${selectedIds.length}）` : '' }}
+        </button>
+        <span v-if="draftStatus" class="rqw-status" data-test="rqw-draft-status" role="status">{{ draftStatus }}</span>
+      </div>
     </div>
 
     <div v-if="excerpts.length === 0" class="rqw-empty">
@@ -17,6 +30,15 @@
         class="rqw-card"
         :data-test="'rqw-card-' + ex.id"
       >
+        <label class="rqw-pick">
+          <input
+            type="checkbox"
+            :checked="selectedIds.includes(ex.id)"
+            :data-test="'rqw-pick-' + ex.id"
+            :aria-label="`勾选摘录：${ex.text.slice(0, 20)}`"
+            @change="togglePick(ex.id)"
+          />
+        </label>
         <p class="rqw-quote">“{{ ex.text }}”</p>
         <p v-if="ex.note" class="rqw-note">{{ ex.note }}</p>
         <div class="rqw-meta">
@@ -30,12 +52,36 @@
 </template>
 
 <script setup lang="ts">
-import { useReading } from '../modules/reading'
+import { ref } from 'vue'
+import { useReading, buildDraftFromExcerpts } from '../modules/reading'
+import { getNoteStore } from '../modules/note'
+import { useNoteEditor } from '../modules/note/useNoteEditor'
 
 const { excerpts, saveExcerpts } = useReading()
+const { openEdit } = useNoteEditor()
+const selectedIds = ref<string[]>([])
+const draftStatus = ref('')
+
+function togglePick(id: string) {
+  selectedIds.value = selectedIds.value.includes(id)
+    ? selectedIds.value.filter(x => x !== id)
+    : [...selectedIds.value, id]
+}
+
+/** 把勾选高亮搬运为可编辑的笔记草稿；原摘录一字不改（Pocket 借鉴） */
+function toDraft() {
+  const picked = excerpts.value.filter(e => selectedIds.value.includes(e.id))
+  const draft = buildDraftFromExcerpts(picked)
+  if (!draft) return
+  const note = getNoteStore().create(draft.title, draft.content, draft.tags)
+  draftStatus.value = `已沉淀 ${picked.length} 条到思绪书房，可在编辑器继续加工`
+  selectedIds.value = []
+  openEdit(note)
+}
 
 function remove(id: string) {
   excerpts.value = excerpts.value.filter(e => e.id !== id)
+  selectedIds.value = selectedIds.value.filter(x => x !== id)
   saveExcerpts()
 }
 
@@ -77,6 +123,46 @@ function formatTime(iso: string): string {
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
+}
+
+.rqw-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
+}
+
+.rqw-draft {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.rqw-draft:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rqw-status {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+}
+
+.rqw-pick {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--hf-s-xs);
+  cursor: pointer;
+}
+
+.rqw-pick input {
+  accent-color: rgb(var(--accent-rgb));
 }
 
 .rqw-empty {

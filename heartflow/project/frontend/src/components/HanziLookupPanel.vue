@@ -114,10 +114,29 @@
 
     <!-- 单字详解 -->
     <div v-if="detail" class="hz-detail">
-      <p class="hz-detail-char">{{ detail.char }} <span class="hz-detail-py">{{ detail.pinyin }}</span></p>
+      <div class="hz-detail-head">
+        <p class="hz-detail-char">{{ detail.char }} <span class="hz-detail-py">{{ detail.pinyin }}</span></p>
+        <button
+          type="button"
+          class="hz-review-btn"
+          data-test="hz-to-review"
+          :disabled="detailPushed"
+          @click="pushDetailToReview"
+        >
+          {{ detailPushed ? '已加入复习' : '生成复习卡' }}
+        </button>
+      </div>
       <p class="hz-detail-line">部首 <b>{{ detail.radical }}</b>（{{ detail.radicalStrokes }}画）· 总 {{ detail.strokes }} 画 · 构字 <b>{{ detail.structure }}</b></p>
       <p class="hz-detail-line">释义：{{ detail.meaning }}</p>
       <p class="hz-detail-line" v-if="detail.words.length">组词：{{ detail.words.join('、') }}</p>
+      <button
+        type="button"
+        class="hz-sources-toggle"
+        data-test="hz-sources-toggle"
+        :aria-pressed="showSources"
+        @click="showSources = !showSources"
+      >{{ showSources ? '收起来源对照' : '释义来源对照' }}</button>
+      <MeaningSourcesPanel v-if="detail && showSources" :entry="detail" />
       <StrokeOrderPlayer v-if="detail" :char="detail.char" class="hz-stroke-order" />
       <GlyphEvolutionTimeline v-if="detail" :char="detail.char" :etymology="detail.etymology" />
     </div>
@@ -130,6 +149,19 @@ import { loadHanziAll, type HanziEntry } from '../modules/hanzi/hanzi-data'
 import { searchHanzi, byPinyin, byRadical, byStrokeRange, listRadicals, strokeBuckets } from '../modules/hanzi/lookup'
 import StrokeOrderPlayer from './StrokeOrderPlayer.vue'
 import GlyphEvolutionTimeline from './GlyphEvolutionTimeline.vue'
+import MeaningSourcesPanel from './MeaningSourcesPanel.vue'
+import { useFlashcards } from '../modules/knowledge/spaced-repetition'
+import {
+  isHanziPushedToReview, pushHanziToReview,
+} from '../modules/hanzi/hanzi-review-card'
+
+const flashcards = useFlashcards()
+const showSources = ref(false)
+const cardVersion = ref(0)
+const cardList = computed(() => {
+  void cardVersion.value
+  return flashcards.load()
+})
 
 const db = loadHanziAll()
 /** 笔画快捷分桶预设（与 strokeBuckets 的 key 对齐） */
@@ -194,6 +226,17 @@ const results = computed<HanziEntry[]>(() => {
 
 const openChar = ref('')
 const detail = computed(() => results.value.find((e) => e.char === openChar.value) ?? null)
+
+/** 查字 → 复习卡（复用经略阁 SM-2 闪卡，独立牌组，幂等） */
+const detailPushed = computed(() =>
+  detail.value ? isHanziPushedToReview(detail.value.char, cardList.value) : false,
+)
+function pushDetailToReview() {
+  if (!detail.value) return
+  const res = pushHanziToReview(detail.value, cardList.value)
+  if (res.added) flashcards.save(res.cards)
+  cardVersion.value++
+}
 
 function pickMode(m: Mode) {
   mode.value = m
@@ -268,8 +311,32 @@ function toggle(e: HanziEntry) {
 .hz-empty { font-size: var(--hf-f-xs); opacity: 0.5; padding: var(--hf-s-sm) 0; }
 
 .hz-detail { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(var(--accent-rgb), 0.05); }
-.hz-detail-char { font-size: var(--hf-f-4xl); color: #e8dcc8; }
+.hz-detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; }
+.hz-detail-char { font-size: var(--hf-f-4xl); color: #e8dcc8; margin: 0; }
 .hz-detail-py { font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.85); margin-left: var(--hf-s-sm); }
+.hz-review-btn {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.hz-review-btn:disabled { opacity: 0.5; cursor: default; }
+.hz-sources-toggle {
+  margin-top: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: var(--text-medium);
+  font-size: var(--hf-f-xxs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.hz-sources-toggle:hover { border-color: var(--accent); color: var(--text-high); }
 .hz-detail-line { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-sm); line-height: 1.8; opacity: 0.8; }
 /* W2 dictionary 路由浅底对比度收编（深底 base 逐字节不变）。
    hz-count 是 opacity 稀释型：α.95 文字 × 父 opacity.45 ⇒ opTotal.45 仅 2.65；

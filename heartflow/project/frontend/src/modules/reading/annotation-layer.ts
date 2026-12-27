@@ -152,3 +152,54 @@ export function buildAnnotationsMarkdown(
   }
   return out.join('\n').trimEnd() + '\n'
 }
+
+// ---- 高亮 → 笔记草稿（Pocket「高亮转笔记草稿」） ----
+
+/** 由勾选高亮生成的笔记草稿（可直接交给 noteStore.create 与 NoteEditor） */
+export interface ExcerptDraft {
+  title: string
+  content: string
+  tags: string[]
+}
+
+/**
+ * 把用户勾选的高亮聚合成一篇可编辑的 Markdown 笔记草稿。
+ * 按出处分组、组内按时间升序；只搬运用户自己划的原文与想法，不做总结。
+ * 空选择返回 null（不生成空草稿）。纯函数，注入 now 便于确定性单测。
+ */
+export function buildDraftFromExcerpts(
+  excerpts: Excerpt[],
+  options?: { title?: string; now?: string },
+): ExcerptDraft | null {
+  const picked = excerpts.filter((ex) => (ex.text || '').trim())
+  if (!picked.length) return null
+  const sources = [...new Set(picked.map((ex) => (ex.source || '未命名文本').trim()))]
+  const title = options?.title ?? (sources.length === 1 ? `阅读草稿 · ${sources[0]}` : '阅读摘录草稿')
+  const thoughts = picked.filter((ex) => (ex.note || '').trim()).length
+  const out: string[] = [
+    `# ${title}`,
+    '',
+    `> 由 ${picked.length} 条高亮沉淀 · 想法 ${thoughts} 条 · 生成时间：${formatExportDate(options?.now ?? new Date().toISOString())}`,
+    '',
+  ]
+  for (const source of sources) {
+    out.push(`## ${source}`)
+    out.push('')
+    const group = picked
+      .filter((ex) => (ex.source || '未命名文本').trim() === source)
+      .sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''))
+    for (const ex of group) {
+      out.push(toQuoteBlock(ex.text.trim()))
+      if (ex.note?.trim()) {
+        out.push('')
+        out.push(`**想法：** ${ex.note.trim()}`)
+      }
+      out.push('')
+    }
+  }
+  return {
+    title,
+    content: out.join('\n').trimEnd() + '\n',
+    tags: ['阅读摘录'],
+  }
+}

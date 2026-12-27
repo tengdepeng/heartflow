@@ -318,6 +318,7 @@
           <span v-else class="badge-locked-overlay">🔒</span>
         </div>
       </div>
+      <RewardShopPanel />
     </section>
 
     <!-- 统计 -->
@@ -484,6 +485,7 @@ import MeditationStudio from '../components/MeditationStudio.vue'
 import ChallengeAdvisorPanel from '../components/ChallengeAdvisorPanel.vue'
 import QuadrantBoardPanel from '../components/QuadrantBoardPanel.vue'
 import MultiPeriodReminderPanel from '../components/MultiPeriodReminderPanel.vue'
+import RewardShopPanel from '../components/RewardShopPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 

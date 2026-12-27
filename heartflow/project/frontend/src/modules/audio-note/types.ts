@@ -33,3 +33,12 @@ export interface LocalRecording {
 }
 
 export type RecorderStatus = 'idle' | 'recording' | 'paused'
+
+/** 毫秒 → m:ss（与打点时间轴共用，避免 mark-sync 反向依赖 index） */
+export function formatDuration(ms: number): string {
+  if (!Number.isFinite(ms) || ms < 0) return '0:00'
+  const total = Math.floor(ms / 1000)
+  const m = Math.floor(total / 60)
+  const s = total % 60
+  return `${m}:${String(s).padStart(2, '0')}`
+}

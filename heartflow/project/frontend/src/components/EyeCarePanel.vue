@@ -62,12 +62,66 @@
         覆盖夜间；跨午夜窗口自动识别。护眼强度由上方微调决定。
       </p>
     </div>
+
+    <div class="ec-block">
+      <span class="ec-block-label">临时暂停与排除房间</span>
+      <div class="ec-row ec-wrap">
+        <button
+          v-for="m in PAUSE_OPTIONS"
+          :key="m"
+          type="button"
+          class="ec-chip"
+          :data-test="'ec-pause-' + m"
+          @click="pauseEyeCare(m)"
+        >暂停 {{ m }} 分钟</button>
+        <button
+          v-if="pausedUntil > Date.now()"
+          type="button"
+          class="ec-chip"
+          data-test="ec-resume"
+          @click="resumeEyeCare()"
+        >立即恢复</button>
+        <span v-if="pausedUntil > Date.now()" class="ec-status" data-test="ec-paused">暂停中</span>
+      </div>
+      <div class="ec-row ec-wrap ec-pause-add">
+        <select v-model="roomToExclude" class="ec-room-select" data-test="ec-room-select" aria-label="选择排除护眼的房间">
+          <option value="">选择要排除的房间…</option>
+          <option v-for="r in allRooms" :key="r.id" :value="r.id">{{ r.name }}（{{ r.id }}）</option>
+        </select>
+        <button
+          type="button"
+          class="hf-btn hf-btn--sm"
+          data-test="ec-exclude-add"
+          :disabled="!roomToExclude || excludeRooms.includes(roomToExclude)"
+          @click="addExcludedRoom"
+        >加入排除</button>
+      </div>
+      <div v-if="excludeRooms.length" class="ec-row ec-wrap ec-exclude-list">
+        <button
+          v-for="id in excludeRooms"
+          :key="id"
+          type="button"
+          class="ec-chip"
+          :data-test="'ec-exclude-' + id"
+          :title="'点击移出排除清单：' + roomName(id)"
+          @click="toggleExcludedRoom(id)"
+        >{{ roomName(id) }} ✕</button>
+      </div>
+      <p class="ec-hint">
+        暂停期间定时调度不会覆盖状态，到期自动恢复；排除房间内不叠加护眼层。
+        这是应用内场景等价，不是系统级色温或应用白名单（需 Android 权限，不触碰）。
+      </p>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useEyeCare, EYE_PRESETS } from '../modules/guard/eye-care'
+import { getAllRooms } from '../engine/room-graph'
+
+const PAUSE_OPTIONS = [15, 30, 60]
+const allRooms = getAllRooms()
 
 const {
   enabled,
@@ -77,6 +131,8 @@ const {
   scheduleEnabled,
   scheduleStart,
   scheduleEnd,
+  pausedUntil,
+  excludeRooms,
   load,
   toggleEnabled,
   setBlueLight,
@@ -87,9 +143,23 @@ const {
   setScheduleEnabled,
   setScheduleStart,
   setScheduleEnd,
+  pauseEyeCare,
+  resumeEyeCare,
+  toggleExcludedRoom,
 } = useEyeCare()
 
+const roomToExclude = ref('')
+
 onMounted(() => load())
+
+function roomName(id: string): string {
+  return allRooms.find(r => r.id === id)?.name ?? id
+}
+function addExcludedRoom() {
+  if (!roomToExclude.value) return
+  toggleExcludedRoom(roomToExclude.value)
+  roomToExclude.value = ''
+}
 
 function onBlueLight(e: Event) {
   setBlueLight(Number((e.target as HTMLInputElement).value))
@@ -257,6 +327,17 @@ function onSchedEnd(e: Event) {
   color: var(--text-high);
   font-size: var(--hf-f-xs);
   cursor: pointer;
+}
+.ec-pause-add, .ec-exclude-list { margin-top: var(--hf-s-sm); }
+.ec-room-select {
+  flex: 1;
+  min-width: 160px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-high);
+  font-size: var(--hf-f-xs);
 }
 .ec-hint {
   margin: var(--hf-s-sm) 0 0;

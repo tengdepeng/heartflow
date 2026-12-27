@@ -1,11 +1,18 @@
 // ============================================================
 // 阅览殿 · 金句墙 组件测试
 // ============================================================
-import { describe, expect, it, beforeEach } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ReadingQuoteWallPanel from '../ReadingQuoteWallPanel.vue'
 import { useReading } from '../../modules/reading'
 import type { Excerpt } from '../../modules/reading'
+
+const createNote = vi.fn((title: string, content: string, tags: string[]) => ({
+  id: 'draft-1', title, content, tags, createdAt: '2026-09-26T10:00:00.000Z',
+}))
+const openEdit = vi.fn()
+vi.mock('../../modules/note', () => ({ getNoteStore: () => ({ create: createNote }) }))
+vi.mock('../../modules/note/useNoteEditor', () => ({ useNoteEditor: () => ({ openEdit }) }))
 
 function makeExcerpt(id: string, text: string, note = '', source = '三体'): Excerpt {
   return { id, source, text, note, createdAt: '2026-09-26T10:00:00.000Z' }
@@ -15,6 +22,8 @@ describe('ReadingQuoteWallPanel 金句墙', () => {
   beforeEach(() => {
     const reading = useReading()
     reading.excerpts.value = []
+    createNote.mockClear()
+    openEdit.mockClear()
   })
 
   it('空摘录时显示空状态', () => {
@@ -53,5 +62,32 @@ describe('ReadingQuoteWallPanel 金句墙', () => {
     expect(w.find('[data-test="rqw-card-e1"]').exists()).toBe(false)
     expect(reading.excerpts.value).toHaveLength(1)
     expect(reading.excerpts.value[0].id).toBe('e2')
+  })
+
+  it('勾选高亮可转为笔记草稿并打开编辑器，原摘录不变', async () => {
+    const reading = useReading()
+    reading.excerpts.value = [
+      makeExcerpt('e1', '给岁月以文明。', '宇宙级浪漫', '三体'),
+      makeExcerpt('e2', '弱小和无知不是障碍。'),
+    ]
+    const w = mount(ReadingQuoteWallPanel)
+    const btn = w.find('[data-test="rqw-to-draft"]')
+    expect(btn.attributes('disabled')).toBeDefined()
+
+    await w.find('[data-test="rqw-pick-e1"]').setValue(true)
+    expect(btn.attributes('disabled')).toBeUndefined()
+    await btn.trigger('click')
+
+    expect(createNote).toHaveBeenCalledTimes(1)
+    const [title, content, tags] = createNote.mock.calls[0]
+    expect(title).toBe('阅读草稿 · 三体')
+    expect(content).toContain('> 给岁月以文明。')
+    expect(content).toContain('**想法：** 宇宙级浪漫')
+    expect(content).not.toContain('弱小和无知不是障碍')
+    expect(tags).toEqual(['阅读摘录'])
+    expect(openEdit).toHaveBeenCalledWith(expect.objectContaining({ id: 'draft-1' }))
+    expect(w.find('[data-test="rqw-draft-status"]').text()).toContain('已沉淀 1 条')
+    expect(reading.excerpts.value).toHaveLength(2)
+    expect(btn.attributes('disabled')).toBeDefined()
   })
 })

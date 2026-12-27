@@ -22,3 +22,10 @@
 - **模块十八·释光阁**：收藏资产化、长期检索。
 - **模块十九·阅览殿**：纯净阅读环境、沉浸排版与续读。
 - **模块九·思绪书房**：高亮与批注沉淀为笔记草稿。
+
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地为 K17，明细见 `借鉴分析/借鉴落地台账.md`：
+
+- `K17` 高亮 → 笔记草稿一键沉淀 → modules/reading/annotation-layer.ts + components/ReadingQuoteWallPanel.vue（按出处分组生成 Markdown 草稿，原摘录一字不改）（已上盘）

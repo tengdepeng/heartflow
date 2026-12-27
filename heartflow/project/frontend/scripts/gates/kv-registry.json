@@ -1464,6 +1464,12 @@
       ]
     },
     {
+      "key": "hf:discipline:reward_shop",
+      "files": [
+        "src/modules/discipline/reward-shop.ts"
+      ]
+    },
+    {
       "key": "hf:discipline:rituals",
       "files": [
         "src/modules/discipline/types.ts"
@@ -2968,6 +2974,12 @@
       "key": "hf:reading:analytics",
       "files": [
         "src/modules/reading/reading-insights.ts"
+      ]
+    },
+    {
+      "key": "hf:reading:book_lists",
+      "files": [
+        "src/modules/reading/book-lists.ts"
       ]
     },
     {
@@ -7729,6 +7741,18 @@
     {
       "file": "src/modules/reading/book-content.ts",
       "expr": "structureKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-lists.ts",
+      "expr": "BOOK_LISTS_KEY"
+    },
+    {
+      "file": "src/modules/reading/book-lists.ts",
+      "expr": "BOOK_LISTS_KEY"
+    },
+    {
+      "file": "src/modules/reading/book-lists.ts",
+      "expr": "BOOK_LISTS_KEY"
     },
     {
       "file": "src/modules/reading/book-recommendations.ts",

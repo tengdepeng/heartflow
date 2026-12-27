@@ -37,6 +37,8 @@ export interface Sm2State {
   lastReviewedAt: string | null
   /** 下次复习时间（ISO） */
   nextReviewAt: string | null
+  /** 累计未完成消解的答错次数（困难卡派生视图用，可选以兼容旧数据） */
+  lapses?: number
 }
 
 /** 复习结果 */
@@ -87,6 +89,7 @@ export function createFlashcard(
       interval: 0,
       lastReviewedAt: null,
       nextReviewAt: now,
+      lapses: 0,
     },
   }
 }
@@ -118,7 +121,9 @@ export function sm2Schedule(state: Sm2State, quality: Sm2Quality, now = new Date
 
   const lastReviewedAt = now.toISOString()
   const nextReviewAt = new Date(now.getTime() + interval * 86400000).toISOString()
-  return { repetitions, easiness, interval, lastReviewedAt, nextReviewAt }
+  // 困难卡派生用：答错 +1，答对 -1（下限 0）；不参与既有调度计算
+  const lapses = Math.max(0, (state.lapses ?? 0) + (q >= 3 ? -1 : 1))
+  return { repetitions, easiness, interval, lastReviewedAt, nextReviewAt, lapses }
 }
 
 export function useFlashcards() {

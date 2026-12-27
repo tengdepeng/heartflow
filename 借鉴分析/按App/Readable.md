@@ -17,3 +17,10 @@
 ## 落地要点（对应房间）
 - **模块三十四·知微阁**：分级阅读推荐、水平测评、阅读中查词、文章难度标注、生词纳入间隔复习。
 - **模块十·经略阁**：阅读素材与知识条目关联。
+
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地为 K18，明细见 `借鉴分析/借鉴落地台账.md`：
+
+- `K18` 查字 → 复习卡一键生成 → modules/hanzi/hanzi-review-card.ts + components/HanziLookupPanel.vue（复用 hf:knowledge_flashcards 与独立牌组，幂等去重；词形分析→复习已由 morphology-srs.ts 落地，本项仅补汉字详情入口）（已上盘）

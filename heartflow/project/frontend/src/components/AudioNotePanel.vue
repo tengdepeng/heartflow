@@ -22,6 +22,8 @@ import {
   getNoteUrl,
   formatDuration,
   formatBytes,
+  activeMarkIndex,
+  markDisplayText,
   type AudioNoteMeta,
 } from '../modules/audio-note'
 import { usePanelGate } from '../modules/constitution/panel-gate'
@@ -37,6 +39,9 @@ const playUrl = ref<string | null>(null)
 const audioEl = ref<HTMLAudioElement | null>(null)
 const editingId = ref<string | null>(null)
 const editingTitle = ref('')
+const markText = ref('')
+const activeMarkIdx = ref(-1)
+const playingNote = computed(() => notes.value.find((n) => n.id === playingId.value) ?? null)
 
 const isBusy = computed(() => rec.status.value !== 'idle')
 const elapsed = computed(() => formatDuration(rec.elapsedMs.value))
@@ -97,6 +102,19 @@ function releaseUrl(): void {
   }
   playUrl.value = null
   playingId.value = null
+  activeMarkIdx.value = -1
+}
+
+/** 录制中打点，可附一句文字（复用 AudioMark.label，零 schema 变更） */
+function onMark(): void {
+  rec.mark(markText.value)
+  markText.value = ''
+}
+
+function onTimeUpdate(e: Event): void {
+  const el = e.target as HTMLAudioElement | null
+  if (!el || !playingNote.value) return
+  activeMarkIdx.value = activeMarkIndex(playingNote.value.marks, el.currentTime * 1000)
 }
 
 async function play(n: AudioNoteMeta): Promise<void> {
@@ -114,8 +132,9 @@ async function play(n: AudioNoteMeta): Promise<void> {
   playingId.value = n.id
 }
 
-function seek(tMs: number): void {
+function seek(tMs: number, idx?: number): void {
   if (audioEl.value) audioEl.value.currentTime = tMs / 1000
+  if (idx !== undefined) activeMarkIdx.value = idx
 }
 
 async function del(n: AudioNoteMeta): Promise<void> {
@@ -174,16 +193,22 @@ onBeforeUnmount(() => {
         <span class="anp-state">{{ rec.status.value === 'paused' ? '已暂停' : '录制中' }}</span>
       </div>
       <input v-model="titleInput" class="anp-input" placeholder="给这段录音起个名（可选）" />
+      <input
+        v-model="markText"
+        class="anp-input anp-mark-input"
+        data-test="anp-mark-text"
+        placeholder="打点文字（可选，如：此处记一下灵感）"
+      />
       <div class="anp-actions">
         <button v-if="rec.status.value === 'recording'" class="hf-btn" @click="rec.pause()">暂停</button>
         <button v-else class="hf-btn" @click="rec.resume()">继续</button>
-        <button class="hf-btn" :disabled="rec.status.value === 'paused'" @click="rec.mark('')">打点</button>
+        <button class="hf-btn" data-test="anp-add-mark" :disabled="rec.status.value === 'paused'" @click="onMark">打点</button>
         <button class="hf-btn hf-btn--primary" @click="onStop">停止并保存</button>
         <button class="hf-btn hf-btn--ghost" @click="onCancel">放弃</button>
       </div>
       <div v-if="rec.marks.value.length" class="anp-marks">
         <span v-for="(m, i) in rec.marks.value" :key="i" class="anp-mark">
-          {{ formatDuration(m.tMs) }}
+          {{ markDisplayText(m) }}
         </span>
       </div>
     </div>
@@ -194,7 +219,7 @@ onBeforeUnmount(() => {
         开始录音
       </button>
       <span class="anp-hint">
-        录音中可随时「打点」，回放时点击标记即可跳到那一刻。
+        录音中可随时「打点」并附文字；回放时当前打点自动高亮，点击可跳到那一刻。
       </span>
     </div>
 
@@ -225,11 +250,13 @@ onBeforeUnmount(() => {
             v-for="(m, i) in n.marks"
             :key="i"
             class="anp-mark anp-mark--btn"
+            :class="{ 'is-active': playingId === n.id && activeMarkIdx === i }"
+            :data-test="`anp-mark-${n.id}-${i}`"
             :title="m.label || '跳转到该打点'"
-            @click="seek(m.tMs)"
+            @click="seek(m.tMs, i)"
             @contextmenu.prevent="dropMark(n, i)"
           >
-            {{ formatDuration(m.tMs) }}
+            {{ markDisplayText(m) }}
           </button>
         </div>
 
@@ -246,8 +273,8 @@ onBeforeUnmount(() => {
 
     <!-- 单一播放器：不放进 v-for，避免模板 ref 被收集成数组导致 seek 失效 -->
     <div v-if="playUrl" class="anp-player">
-      <audio ref="audioEl" controls :src="playUrl" class="anp-audio" />
-      <span class="anp-hint">点上方标记可跳到对应时刻；右键标记可删除该打点。</span>
+      <audio ref="audioEl" controls :src="playUrl" class="anp-audio" @timeupdate="onTimeUpdate" />
+      <span class="anp-hint">回放时当前文字打点自动高亮；点标记可跳转，右键可删除该打点。</span>
     </div>
     <p v-else class="anp-hint">还没有录音。点「开始录音」，声音只留在这台设备上。</p>
 
@@ -404,6 +431,15 @@ onBeforeUnmount(() => {
 }
 .anp-mark--btn:hover {
   border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.4);
+}
+.anp-mark--btn.is-active {
+  border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.75);
+  background: rgba(var(--hf-accent-rgb, 212,165,116), 0.18);
+  color: rgb(var(--hf-accent-rgb, 212,165,116));
+  font-weight: 600;
+}
+.anp-mark-input {
+  font-size: 0.85em;
 }
 
 .anp-list {

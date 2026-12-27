@@ -11,6 +11,7 @@ import {
   popularParagraphs,
   annotationStats,
   buildAnnotationsMarkdown,
+  buildDraftFromExcerpts,
 } from '../annotation-layer'
 
 function ex(partial: Partial<Excerpt> & { text: string }): Excerpt {
@@ -151,5 +152,35 @@ describe('buildAnnotationsMarkdown', () => {
     const md = buildAnnotationsMarkdown(new Map(), { title: '我的划线' })
     expect(md).toContain('# 我的划线')
     expect(md).toContain('_暂无划线或想法。_')
+  })
+})
+
+describe('buildDraftFromExcerpts', () => {
+  it('按出处分组、组内按时间升序，保留原文与想法', () => {
+    const draft = buildDraftFromExcerpts(
+      [
+        ex({ id: 'b', source: '书乙', text: '第二句', createdAt: '2026-10-05T02:00:00.000Z' }),
+        ex({ id: 'a', source: '书甲', text: '第一行\n第二行', note: '我的想法', createdAt: '2026-10-05T01:00:00.000Z' }),
+        ex({ id: 'c', source: '书甲', text: '第一句', createdAt: '2026-10-05T00:00:00.000Z' }),
+      ],
+      { now: '2026-10-06T10:30:00.000Z' },
+    )
+    expect(draft).not.toBeNull()
+    expect(draft!.title).toBe('阅读摘录草稿')
+    expect(draft!.tags).toEqual(['阅读摘录'])
+    expect(draft!.content).toContain('由 3 条高亮沉淀 · 想法 1 条')
+    expect(draft!.content).toContain('## 书甲')
+    expect(draft!.content.indexOf('> 第一句')).toBeLessThan(draft!.content.indexOf('> 第一行'))
+    expect(draft!.content).toContain('> 第一行\n> 第二行')
+    expect(draft!.content).toContain('**想法：** 我的想法')
+    expect(draft!.content).toContain('## 书乙')
+  })
+
+  it('单一出处时以书名命名；空选择返回 null', () => {
+    const one = buildDraftFromExcerpts([ex({ source: '活着', text: '人是为活着本身而活着' })])
+    expect(one?.title).toBe('阅读草稿 · 活着')
+    expect(one?.content).toContain('## 活着')
+    expect(buildDraftFromExcerpts([])).toBeNull()
+    expect(buildDraftFromExcerpts([ex({ text: '   ' })])).toBeNull()
   })
 })

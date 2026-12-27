@@ -172,10 +172,13 @@
       >{{ t.tag }} {{ t.count }}</button>
     </div>
 
+    <!-- 分类书单（默认关；启用后按书单顺序/集合筛选，不改原书与摘录） -->
+    <BookListsPanel :books="books" @filter-change="onListFilter" />
+
     <!-- 封面网格视图 -->
     <ShelfGridPanel
       v-if="shelfPrefs.view === 'grid'"
-      :books="tagFilteredBooks"
+      :books="listFilteredBooks"
       :pinned-ids="shelfPinned"
       :private-ids="shelfPrivate"
       :sort="shelfPrefs.sort"
@@ -381,6 +384,7 @@ import {
 import type { ShelfSort, ShelfView } from '../modules/reading/shelf-organizer'
 import type { Book, ReadingStatus } from '../modules/reading/types'
 import ShelfGridPanel from './ShelfGridPanel.vue'
+import BookListsPanel from './BookListsPanel.vue'
 
 const bridge = useReadingBridge()
 const emit = defineEmits<{ (e: 'open-reading', id: string): void }>()
@@ -435,6 +439,17 @@ const tagFilteredBooks = computed(() =>
 )
 const allTagList = computed(() => allTags(queryFilteredBooks.value))
 
+// ---- 分类书单筛选（K22）：默认关，未启用时与 tagFilteredBooks 完全一致 ----
+const activeListIds = ref<string[] | null>(null)
+const listFilteredBooks = computed(() => {
+  if (!activeListIds.value) return tagFilteredBooks.value
+  const allowed = new Set(activeListIds.value)
+  return tagFilteredBooks.value.filter(b => allowed.has(b.id))
+})
+function onListFilter(ids: string[] | null) {
+  activeListIds.value = ids
+}
+
 /** 被隐藏的私密藏书数量（供提示文案） */
 const hiddenPrivate = computed(() => {
   if (shelfPrefs.value.showPrivate) return 0
@@ -449,7 +464,7 @@ const listByStatus = computed<Record<ReadingStatus, Book[]>>(() => {
   const out = {} as Record<ReadingStatus, Book[]>
   for (const st of STATUS_ORDER) {
     out[st] = orderBooks(
-      tagFilteredBooks.value.filter((b) => b.status === st),
+      listFilteredBooks.value.filter((b) => b.status === st),
       shelfPinned.value,
       shelfPrefs.value.sort,
     )

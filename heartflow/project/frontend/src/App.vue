@@ -434,7 +434,7 @@ import { useDigitalSabbath } from './composables/useDigitalSabbath'
 import { useLongDormancy } from './composables/useLongDormancy'
 import { useRustShortcutEvents } from './composables/useRustShortcutEvents'
 import { useNotificationScheduler } from './composables/useNotificationScheduler'
-import { useEyeCareScheduler } from './modules/guard/eye-care'
+import { useEyeCareScheduler, setEyeCareRoom } from './modules/guard/eye-care'
 import { initAppearance } from './modules/customization/useAppearance'
 import { ROUTE_TRANSITION_DONE_KEY } from './composables/useViewEntrance'
 import { useConfig } from './resonance/bridges/config'
@@ -841,6 +841,8 @@ let companionCmdUnsub: (() => void) | null = null
 // - 其余路由 0.35：弱化到环境级（粒子数、连线、帧率、透明度随 intensity 缩放，语义不变）。
 const $router = useRouter()
 const route = useRoute()
+// 护眼排除房间：随路由房间 id 下发当前场景（K24，应用内场景等价，非系统级白名单）
+watch(() => route.meta?.roomId, (id) => setEyeCareRoom(typeof id === 'string' ? id : ''), { immediate: true })
 // .main-content 是唯一的纵向滚动容器：切换房间/路由时若不复位，新房间会沿用上一个
 // 房间的 scrollTop（真机实测：从书架滚到 1354px 再切花房，花房直接从半页开始、顶部标题全跳过）。
 const mainContentRef = ref<HTMLElement | null>(null)

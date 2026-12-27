@@ -19,7 +19,10 @@ vi.mock('../../../engine/storage', () => ({
   },
 }))
 
-import { useEyeCare, EYE_PRESETS, isInWindow, useEyeCareScheduler } from '../eye-care'
+import {
+  useEyeCare, EYE_PRESETS, isInWindow, useEyeCareScheduler,
+  isEyeCarePaused, isEyeCareRoomExcluded, isEyeCareEffective,
+} from '../eye-care'
 import { useWhiteNoise, NOISE_SCENES } from '../white-noise'
 
 describe('护眼模式 eye-care', () => {
@@ -241,5 +244,95 @@ describe('护眼定时启停', () => {
       const h2 = useEyeCareScheduler()
       h2.stop()
     })
+  })
+})
+
+// ============================================================
+// 第二轮 P2-8 / K24：临时暂停与排除房间
+// ============================================================
+describe('护眼临时暂停与排除清单', () => {
+  let schedHandle: { stop: () => void } | null = null
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 5, 15, 23, 30))
+    const api = useEyeCare()
+    api.reset()
+    api.setExcludedRooms([])
+    api.setActiveRoom('')
+    api.setScheduleEnabled(false)
+  })
+  afterEach(() => {
+    schedHandle?.stop()
+    schedHandle = null
+    useEyeCare().resumeEyeCare()
+    vi.useRealTimers()
+  })
+
+  it('暂停期间定时 tick 不覆盖 enabled，到期自动恢复', () => {
+    const api = useEyeCare()
+    api.applyPreset('night')
+    api.setScheduleEnabled(true)
+    api.setScheduleStart('22:00')
+    api.setScheduleEnd('07:00')
+    schedHandle = useEyeCareScheduler()
+    expect(isEyeCareEffective()).toBe(true)
+
+    api.pauseEyeCare(15)
+    expect(isEyeCarePaused()).toBe(true)
+    expect(isEyeCareEffective()).toBe(false)
+    expect(store['hf:eye_care'].pausedUntil).toBe(Date.now() + 15 * 60_000)
+    // 暂停期间即便窗口切换也不覆盖 enabled
+    vi.advanceTimersByTime(60_000)
+    expect(api.enabled.value).toBe(true)
+    expect(isEyeCareEffective()).toBe(false)
+
+    vi.advanceTimersByTime(14 * 60_000)
+    expect(isEyeCarePaused()).toBe(false)
+    expect(isEyeCareEffective()).toBe(true)
+  })
+
+  it('立即恢复清空暂停，保留原有 enabled 与排除清单', () => {
+    const api = useEyeCare()
+    api.applyPreset('night')
+    api.pauseEyeCare(30)
+    api.setExcludedRooms(['study'])
+    api.resumeEyeCare()
+    expect(isEyeCarePaused()).toBe(false)
+    expect(api.enabled.value).toBe(true)
+    expect(api.excludeRooms.value).toEqual(['study'])
+  })
+
+  it('排除房间内不叠加护眼层，切到其他房间恢复', () => {
+    const api = useEyeCare()
+    api.applyPreset('night')
+    api.toggleExcludedRoom('reading')
+    expect(isEyeCareRoomExcluded('reading')).toBe(true)
+    api.setActiveRoom('reading')
+    expect(isEyeCareEffective()).toBe(false)
+    api.setActiveRoom('study')
+    expect(isEyeCareEffective()).toBe(true)
+    api.toggleExcludedRoom('reading')
+    expect(api.excludeRooms.value).toEqual([])
+  })
+
+  it('加载旧配置（无新字段）行为完全不变', () => {
+    store['hf:eye_care'] = { enabled: true, blueLight: 40, grayscale: 0, brightness: 20 }
+    const api = useEyeCare()
+    api.load()
+    expect(isEyeCarePaused()).toBe(false)
+    expect(api.excludeRooms.value).toEqual([])
+    expect(isEyeCareEffective()).toBe(true)
+  })
+
+  it('加载已过期暂停自动归零', () => {
+    store['hf:eye_care'] = {
+      enabled: true, blueLight: 40, grayscale: 0, brightness: 20,
+      pausedUntil: Date.now() - 1000, excludeRooms: ['study', 'study', ''],
+    }
+    const api = useEyeCare()
+    api.load()
+    expect(isEyeCarePaused()).toBe(false)
+    expect(api.excludeRooms.value).toEqual(['study'])
+    expect(isEyeCareEffective()).toBe(true)
   })
 })

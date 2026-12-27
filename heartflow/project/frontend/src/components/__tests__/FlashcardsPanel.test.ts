@@ -179,4 +179,21 @@ describe('FlashcardsPanel 间隔复习', () => {
     })
     expect(wrapper.text()).toContain('当前没有到期的卡片')
   })
+
+  it('困难卡视图默认关，勾选后只复习反复答错的卡', async () => {
+    const hardCard = card({
+      front: '困难卡正面',
+      sm2: { repetitions: 0, easiness: 1.7, interval: 1, lastReviewedAt: null, nextReviewAt: '2026-08-20T08:00:00.000Z', lapses: 2 },
+    })
+    const easyCard = card({ front: '普通卡正面' })
+    const wrapper = await mountPanel({ [CARDS_KEY]: [easyCard, hardCard] })
+    expect(wrapper.find('[data-test="fc-hard-count"]').text()).toBe('1')
+    expect(wrapper.find('[data-test="fc-hard-only"]').attributes('checked')).toBeUndefined()
+
+    await wrapper.find('[data-test="fc-hard-only"]').setValue(true)
+    await wrapper.find('button.fc-start-btn').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.fc-flip-front').text()).toBe('困难卡正面')
+    expect(wrapper.find('.fc-progress-text').text()).toBe('1 / 1')
+  })
 })

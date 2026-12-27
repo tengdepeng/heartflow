@@ -18,6 +18,10 @@ export interface EyeCareState {
   grayscale: number
   /** 亮度遮罩 0-80（半透明黑色遮罩不透明度） */
   brightness: number
+  /** 临时暂停到期时间戳（ms）；<= 当前时间视为未暂停。纯追加，旧配置无此字段 */
+  pausedUntil?: number
+  /** 排除护眼层的房间 id 列表（应用内场景等价，非系统级应用白名单） */
+  excludeRooms?: string[]
 }
 
 export interface EyeCareSchedule {
@@ -57,6 +61,27 @@ const scheduleEnabled = ref(false)
 const scheduleStart = ref('22:00')
 const scheduleEnd = ref('07:00')
 
+// ---- 临时暂停 / 排除房间（第二轮 P2-8 / K24） ----
+const pausedUntil = ref(0)
+const excludeRooms = ref<string[]>([])
+const activeRoom = ref('')
+let pauseTimer: ReturnType<typeof setTimeout> | null = null
+
+/** 暂停是否生效（纯判断，便于单测） */
+export function isEyeCarePaused(now = Date.now()): boolean {
+  return pausedUntil.value > now
+}
+
+/** 当前房间是否被排除 */
+export function isEyeCareRoomExcluded(room = activeRoom.value): boolean {
+  return !!room && excludeRooms.value.includes(room)
+}
+
+/** 护眼层最终是否生效：开关开 + 未暂停 + 当前房间未被排除 */
+export function isEyeCareEffective(now = Date.now()): boolean {
+  return enabled.value && !isEyeCarePaused(now) && !isEyeCareRoomExcluded()
+}
+
 // 亮度遮罩层 DOM（模块级单例，避免重复创建）
 let overlayEl: HTMLDivElement | null = null
 
@@ -80,13 +105,14 @@ function ensureOverlay(): HTMLDivElement | null {
 function applyFilter() {
   if (typeof document === 'undefined') return
   const root = document.documentElement
-  const active = enabled.value && (blueLight.value > 0 || grayscale.value > 0)
+  const effective = isEyeCareEffective()
+  const active = effective && (blueLight.value > 0 || grayscale.value > 0)
   root.style.filter = active
     ? `sepia(${blueLight.value / 100}) grayscale(${grayscale.value / 100})`
     : ''
   const overlay = ensureOverlay()
   if (overlay) {
-    const show = enabled.value && brightness.value > 0
+    const show = effective && brightness.value > 0
     overlay.style.background = show ? `rgba(0, 0, 0, ${brightness.value / 100})` : 'rgba(0, 0, 0, 0)'
     overlay.style.display = show ? 'block' : 'none'
   }
@@ -98,6 +124,8 @@ function save() {
     blueLight: blueLight.value,
     grayscale: grayscale.value,
     brightness: brightness.value,
+    pausedUntil: pausedUntil.value || undefined,
+    excludeRooms: excludeRooms.value.length ? [...excludeRooms.value] : undefined,
   } satisfies EyeCareState)
 }
 
@@ -117,10 +145,15 @@ function load() {
       blueLight.value = s.blueLight ?? 0
       grayscale.value = s.grayscale ?? 0
       brightness.value = s.brightness ?? 0
+      pausedUntil.value = typeof s.pausedUntil === 'number' && s.pausedUntil > Date.now() ? s.pausedUntil : 0
+      excludeRooms.value = Array.isArray(s.excludeRooms)
+        ? [...new Set(s.excludeRooms.filter((x): x is string => typeof x === 'string' && !!x.trim()))]
+        : []
     }
   } catch {
     /* 默认关闭 */
   }
+  armPauseTimer()
   loadSchedule()
   applyFilter()
 }
@@ -178,8 +211,72 @@ function reset() {
   blueLight.value = 0
   grayscale.value = 0
   brightness.value = 0
+  clearPauseTimer()
+  pausedUntil.value = 0
   save()
   applyFilter()
+}
+
+/** 临时暂停（分钟），到期自动恢复生效判定；不改动 enabled 与强度参数 */
+function armPauseTimer() {
+  clearPauseTimer()
+  const left = pausedUntil.value - Date.now()
+  if (left <= 0) return
+  pauseTimer = setTimeout(() => {
+    pauseTimer = null
+    pausedUntil.value = 0
+    save()
+    applyFilter()
+  }, Math.min(left, 2_147_483_647))
+}
+
+function clearPauseTimer() {
+  if (pauseTimer !== null) {
+    clearTimeout(pauseTimer)
+    pauseTimer = null
+  }
+}
+
+function pauseEyeCare(minutes: number, now = Date.now()): number {
+  const mins = Math.min(240, Math.max(1, Math.floor(Number(minutes) || 0)))
+  pausedUntil.value = now + mins * 60_000
+  save()
+  armPauseTimer()
+  applyFilter()
+  return pausedUntil.value
+}
+
+function resumeEyeCare() {
+  clearPauseTimer()
+  pausedUntil.value = 0
+  save()
+  applyFilter()
+}
+
+function setExcludedRooms(rooms: string[]) {
+  excludeRooms.value = [...new Set(rooms.filter(r => typeof r === 'string' && r.trim()))]
+  save()
+  applyFilter()
+}
+
+function toggleExcludedRoom(room: string) {
+  if (!room.trim()) return
+  setExcludedRooms(
+    excludeRooms.value.includes(room)
+      ? excludeRooms.value.filter(r => r !== room)
+      : [...excludeRooms.value, room],
+  )
+}
+
+/** 由根组件路由监听下发当前房间 id，用于排除清单判定 */
+function setActiveRoom(room: string) {
+  activeRoom.value = room || ''
+  applyFilter()
+}
+
+/** App.vue 路由监听直接调用的接口别名 */
+export function setEyeCareRoom(room: string) {
+  setActiveRoom(room)
 }
 
 // ---- 定时启停 ----
@@ -207,7 +304,7 @@ let schedTimer: ReturnType<typeof setInterval> | null = null
 
 /** 定时 tick：启用定时时，按窗口自动开关护眼（不触碰 blueLight/grayscale/brightness） */
 function applyScheduleTick() {
-  if (!scheduleEnabled.value) return
+  if (!scheduleEnabled.value || isEyeCarePaused()) return
   enabled.value = isInWindow(new Date(), scheduleStart.value, scheduleEnd.value)
   applyFilter()
 }
@@ -253,6 +350,9 @@ export function useEyeCare() {
     scheduleEnabled,
     scheduleStart,
     scheduleEnd,
+    pausedUntil,
+    excludeRooms,
+    activeRoom,
     load,
     toggleEnabled,
     setBlueLight,
@@ -263,5 +363,10 @@ export function useEyeCare() {
     setScheduleEnabled,
     setScheduleStart,
     setScheduleEnd,
+    pauseEyeCare,
+    resumeEyeCare,
+    setExcludedRooms,
+    toggleExcludedRoom,
+    setActiveRoom,
   }
 }

@@ -26,6 +26,10 @@
           <span class="fc-stat-num">{{ stats.newCards }}</span>
           <span class="fc-stat-label">新卡</span>
         </div>
+        <div class="fc-stat">
+          <span class="fc-stat-num" data-test="fc-hard-count">{{ hardCount }}</span>
+          <span class="fc-stat-label">困难卡</span>
+        </div>
       </div>
       <p class="fc-easiness">平均易度因子 {{ stats.avgEasiness.toFixed(2) }}</p>
       <div v-if="forecast.some(d => d.due > 0)" class="fc-forecast" aria-label="未来 7 天复习负载">
@@ -73,6 +77,15 @@
         >{{ m.label }}</button>
       </div>
       <p class="fc-mode-hint">{{ currentModeHint }}</p>
+      <label class="fc-hard-toggle" v-if="!practiceActive">
+        <input
+          type="checkbox"
+          data-test="fc-hard-only"
+          :checked="hardOnly"
+          @change="hardOnly = ($event.target as HTMLInputElement).checked"
+        />
+        <span>只看困难卡（{{ hardCount }} 张 · 答错累计 ≥2 次）</span>
+      </label>
 
       <!-- 未开始：入口 -->
       <template v-if="!practiceActive">
@@ -329,8 +342,11 @@ import {
   type QuizPaperResult,
 } from '../modules/knowledge/flashcard-modes'
 import { buildReviewForecast } from '../modules/knowledge/review-forecast'
+import { buildHardCards, hardCardStats } from '../modules/knowledge/hard-cards'
 
 const flashcards = useFlashcards()
+/** 困难卡视图默认关（P1-5：一键只复习反复答错的卡） */
+const hardOnly = ref(false)
 
 /** 调度算法：默认 SM-2（零行为变化）；用户显式切换 FSRS 可更少复习次数 */
 const algorithm = ref<SrsAlgorithm>(getSrsAlgorithm())
@@ -371,6 +387,7 @@ const allCards = computed<Flashcard[]>(() => {
   void version.value
   return flashcards.load()
 })
+const hardCount = computed(() => hardCardStats(allCards.value).hard)
 const visibleCards = computed<Flashcard[]>(() =>
   deckFilter.value === '全部'
     ? allCards.value
@@ -486,7 +503,8 @@ const practicePool = computed<Flashcard[]>(() => {
     deckFilter.value === '全部'
       ? due.value
       : due.value.filter(c => c.deck === deckFilter.value)
-  return dueInDeck.length ? dueInDeck : visibleCards.value
+  const pool = dueInDeck.length ? dueInDeck : visibleCards.value
+  return hardOnly.value ? buildHardCards(pool) : pool
 })
 const practiceTotal = computed(() => practiceCards.value.length)
 const currentCard = computed<Flashcard | null>(() => practiceCards.value[practiceIndex.value] ?? null)
@@ -1078,6 +1096,16 @@ onBeforeUnmount(() => {
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin: 0 0 var(--hf-s-sm);
 }
+.fc-hard-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
+  cursor: pointer;
+}
+.fc-hard-toggle input { accent-color: rgb(var(--accent-rgb)); }
 .fc-start-btn { min-height: 44px; }
 .fc-progress {
   display: flex;
