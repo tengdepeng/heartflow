@@ -16,3 +16,10 @@
 ## 落地要点（对应房间）
 - **模块二十一·更漏**：NLP 解析添加任务、项目 / 标签 / 优先级、过滤器（智能清单）。
 - **模块十六·自律工坊**：任务组织与上下文过滤（拒绝积分与排名）。
+
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地为 K15，明细见 `借鉴分析/借鉴落地台账.md`：
+
+- `K15` 智能清单自动分组 → modules/clepsydra/smart-lists.ts + components/SmartListPanel.vue（默认关，纯派生四视图，勾选写回原任务）（已上盘）

@@ -20,3 +20,6 @@
 - **模块三十四·知微阁**：天文知识库、星座故事。
 - **模块六·守护室**：天文护眼（夜间 / 红光）。
 - **感知层**：天文姿态（GPS + 陀螺仪本地处理）。
+## Heartflow 回流
+- 设备朝向 / 姿态感知（DeviceOrientationEvent 绝对朝向 + 俯仰/横滚 + 8 方位文案 + 视线单位向量）→ `modules/safety/device-orientation.ts` + `components/SensorIntegrationPanel.vue`「实时姿态」（已上盘，2026-12-27；纯本地、用户手动开启）
+- 姿态 → 星图视野投影（方位 + 俯仰 → 等距鱼眼视场，`starToViewCanvas` / `skyMapAt({ view })`）→ `modules/sky/starfield.ts` + `components/SkyGazePanel.vue`「AR 姿态（跟随手机朝向）」（已上盘，2026-12-27；视场 90° 本地三角计算，手动开启、离场移除监听）

@@ -17,3 +17,10 @@
 ## 落地要点（对应房间）
 - **模块三十四·知微阁**：探索星图（技能树）、探索深度标尺（皇冠等级，每节点 5 级掌握度）、微探索、多种回顾模式交替、知识场景。
 - **模块十六·自律工坊**：学习路径与进度追踪（克制游戏化，拒绝排行压力）。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地（明细见 `借鉴分析/借鉴落地台账.md`）：
+
+- `R2` 桌面角标连续学习天数 → `study/index.ts` + `composables/useTrayBadge.ts`（已上盘）
+- `K2` 多种回顾模式交替（翻转 / 选择 / 默写 / 听写 / 配对） → `modules/knowledge/flashcard-modes.ts` + `components/FlashcardsPanel.vue`（已上盘，2026-12-27）

@@ -17,3 +17,5 @@
 ## 落地要点（对应房间）
 - **模块七·镜我**：吸收「深度思考模式」，镜我回答前展示推理路径（定音锤四幕）；文件上传后可基于本地资料作答。
 - **模块十·经略阁**：长文本理解用于知识库条目的摘要与问答。
+## Heartflow 回流
+- Android Quick Settings Tile（BIND_QUICK_SETTINGS_TILE 下拉磁贴一键唤起今日心锚）→ `HeartflowTileService.kt` + `requestAddQuickTile` + `Settings.vue`「安卓下拉快捷开关」（已上盘，2026-12-27）

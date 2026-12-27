@@ -17,3 +17,10 @@
 ## 落地要点（对应房间）
 - **模块三十四·知微阁**：双面闪卡 + 富文本 + 3D 翻转、多模式练习引擎、智能学习路径、间隔调度、自动生成测试卷。
 - **模块十·经略阁**：卡片知识库组织。
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地（明细见 `借鉴分析/借鉴落地台账.md`）：
+
+- `K2` 闪卡多模式练习引擎（翻转 / 选择 / 默写 / 听写 / 配对） → `modules/knowledge/flashcard-modes.ts` + `components/FlashcardsPanel.vue`（已上盘，2026-12-27）
+- `K3` 测验卷自动生成（选择 / 判断 / 默写混排，单卷 ≤20 题） → `modules/knowledge/flashcard-modes.ts` + `components/FlashcardsPanel.vue`（已上盘，2026-12-27）

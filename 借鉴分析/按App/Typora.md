@@ -14,3 +14,10 @@
 
 ## 落地要点（对应房间）
 - **模块九·思绪书房**：所见即所得实时渲染、大纲面板导航、可换肤主题系统。
+
+
+## Heartflow 回流
+
+本 App 的借鉴点已被 Heartflow 落地为 K12，明细见 `借鉴分析/借鉴落地台账.md`：
+
+- `K12` WYSIWYG 所见即所得编辑 → modules/note/wysiwyg.ts + components/NoteEditor.vue（默认关，块级就地渲染，Markdown 原文唯一真源）（已上盘）
