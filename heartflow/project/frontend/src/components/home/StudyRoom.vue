@@ -632,7 +632,7 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: none;
   background: transparent;
-  color: rgba(240, 213, 176, 0.4);
+  color: rgba(var(--accent-rgb), .4);
   border-radius: var(--hf-r-sm);
   cursor: pointer;
   font-family: inherit;
@@ -643,7 +643,7 @@ onMounted(() => {
 }
 
 .view-toggle__btn.on {
-  background: rgba(240, 213, 176, 0.12);
+  background: rgba(var(--accent-rgb), .12);
   color: var(--amber-100);
 }
 
@@ -857,7 +857,7 @@ onMounted(() => {
   padding: var(--hf-s-lg) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(240, 213, 176, 0.04);
+  border: 1px solid rgba(var(--accent-rgb), .04);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
   cursor: pointer;
@@ -865,7 +865,7 @@ onMounted(() => {
 
 .crystal-card:hover {
   background: var(--hf-overlay-black-9);
-  border-color: rgba(240, 213, 176, 0.08);
+  border-color: rgba(var(--accent-rgb), .08);
   transform: translateY(-2px);
 }
 
@@ -962,12 +962,12 @@ onMounted(() => {
   gap: var(--hf-s-md);
   width: 100%;
   padding: var(--hf-s-lg) var(--hf-s-xl);
-  border: 1px solid rgba(240, 213, 176, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), .1);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(
     135deg,
-    rgba(240, 213, 176, 0.06) 0%,
-    rgba(240, 213, 176, 0.02) 100%
+    rgba(var(--accent-rgb), .06) 0%,
+    rgba(var(--accent-rgb), .02) 100%
   );
   color: var(--text-primary);
   cursor: pointer;
@@ -979,10 +979,10 @@ onMounted(() => {
 .action-btn:hover {
   background: linear-gradient(
     135deg,
-    rgba(240, 213, 176, 0.1) 0%,
-    rgba(240, 213, 176, 0.04) 100%
+    rgba(var(--accent-rgb), .1) 0%,
+    rgba(var(--accent-rgb), .04) 100%
   );
-  border-color: rgba(240, 213, 176, 0.2);
+  border-color: rgba(var(--accent-rgb), .2);
   transform: translateY(-1px);
   box-shadow: 0 4px 20px rgba(240, 213, 176, 0.04);
 }
@@ -1031,7 +1031,7 @@ onMounted(() => {
 
 /* 静默深渊特殊样式 */
 .abyss-btn {
-  border-color: rgba(240, 213, 176, 0.12);
+  border-color: rgba(var(--accent-rgb), .12);
   background: linear-gradient(
     135deg,
     rgba(var(--text-primary-rgb), 0.04) 0%,
@@ -1040,7 +1040,7 @@ onMounted(() => {
 }
 
 .abyss-btn:hover {
-  border-color: rgba(240, 213, 176, 0.22);
+  border-color: rgba(var(--accent-rgb), .22);
   background: linear-gradient(
     135deg,
     rgba(var(--text-primary-rgb), 0.08) 0%,
@@ -1051,20 +1051,20 @@ onMounted(() => {
 
 /* ---- R3 房间内快速记录入口 ---- */
 .quick-record-btn {
-  border-color: rgba(240, 213, 176, 0.22);
+  border-color: rgba(var(--accent-rgb), .22);
   background: linear-gradient(
     135deg,
-    rgba(240, 213, 176, 0.14) 0%,
-    rgba(240, 213, 176, 0.05) 100%
+    rgba(var(--accent-rgb), .14) 0%,
+    rgba(var(--accent-rgb), .05) 100%
   );
 }
 
 .quick-record-btn:hover {
-  border-color: rgba(240, 213, 176, 0.3);
+  border-color: rgba(var(--accent-rgb), .3);
   background: linear-gradient(
     135deg,
-    rgba(240, 213, 176, 0.18) 0%,
-    rgba(240, 213, 176, 0.07) 100%
+    rgba(var(--accent-rgb), .18) 0%,
+    rgba(var(--accent-rgb), .07) 100%
   );
 }
 
@@ -1106,7 +1106,7 @@ onMounted(() => {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--hf-overlay-white-1);
-  border: 1px solid rgba(240, 213, 176, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), .06);
 }
 
 .nav-buttons {
@@ -1122,7 +1122,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(240, 213, 176, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), .08);
   background: var(--hf-overlay-black-4);
   color: var(--text-primary);
   cursor: pointer;
@@ -1131,8 +1131,8 @@ onMounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(240, 213, 176, 0.06);
-  border-color: rgba(240, 213, 176, 0.15);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .15);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(240, 213, 176, 0.03);
 }
@@ -1176,7 +1176,7 @@ onMounted(() => {
   max-height: 72vh;
   overflow-y: auto;
   background: rgba(18, 14, 10, 0.97);
-  border: 1px solid rgba(240, 213, 176, 0.14);
+  border: 1px solid rgba(var(--accent-rgb), .14);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-2xl) var(--hf-s-xl) var(--hf-s-xl);
   box-shadow: var(--hf-shadow-xl);

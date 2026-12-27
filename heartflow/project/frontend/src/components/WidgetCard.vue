@@ -317,7 +317,7 @@ void props
 .wqn-input { width: 100%; box-sizing: border-box; background: rgba(10, 16, 28, 0.5); border: 1px solid rgba(140, 160, 200, 0.18); border-radius: var(--hf-r-sm); color: #dbe3f7; font-size: var(--hf-f-sm); font-family: inherit; padding: var(--hf-s-sm); resize: none; }
 .wqn-input:focus { outline: none; border-color: #6b86d8; }
 .wqn-actions { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.wqn-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); font-size: var(--hf-f-xs); cursor: pointer; font-weight: var(--hf-fw-semibold); }
+.wqn-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, var(--accent), var(--accent)); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); font-size: var(--hf-f-xs); cursor: pointer; font-weight: var(--hf-fw-semibold); }
 .wqn-saved { font-size: var(--hf-f-xs); color: #6fd39a; }
 .wqn-readonly { white-space: pre-wrap; line-height: 1.6; font-size: var(--hf-f-xs); }
 
@@ -365,8 +365,8 @@ void props
 .wwd-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(90, 150, 200, 0.16); overflow: hidden; }
 .wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, var(--accent-blue)); transition: width var(--hf-motion-lg) var(--hf-ease-base); }
 .wwd-actions { display: flex; gap: var(--hf-s-sm); }
-.wwd-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.24); background: rgba(90, 160, 200, 0.14); color: #c6d0e8; font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
-.wwd-btn:hover { background: rgba(90, 160, 200, 0.26); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
+.wwd-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--accent-rgb), .24); background: rgba(var(--accent-rgb), .14); color: var(--accent-text); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
+.wwd-btn:hover { background: rgba(var(--accent-rgb), .26); color: rgb(var(--hf-ink-gray-255-255-255-rgb)); }
 .wwd-undo { background: transparent; color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 
 /* ---- 摩天轮 ---- */

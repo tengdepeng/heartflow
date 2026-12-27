@@ -113,7 +113,7 @@ describe('KnowledgeTower 经略阁视图', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.kt-storm-area').exists()).toBe(true)
     // 应有"转为节点"按钮，且初始为禁用状态
-    const addBtns = wrapper.findAll('button.hf-btn')
+    const addBtns = wrapper.findAll('button.kt-btn')
     const convertBtn = addBtns.filter(b => b.text().includes('转为节点'))
     expect(convertBtn[0].attributes('disabled')).toBeDefined()
   })
@@ -135,7 +135,7 @@ describe('KnowledgeTower 经略阁视图', () => {
       await inputs[inputs.length - 1].setValue('测试想法')
     }
     // 点击 → 按钮添加
-    const addBtns = wrapper.findAll('button.hf-btn')
+    const addBtns = wrapper.findAll('button.kt-btn')
     const arrowBtn = addBtns.filter(b => b.text() === '→')
     await arrowBtn[0].trigger('click')
     await wrapper.vm.$nextTick()
@@ -226,9 +226,8 @@ describe('KnowledgeTower 经略阁视图', () => {
     } else {
       await inputs[0].setValue('新知识节点')
     }
-    const addBtns = wrapper.findAll('button.hf-btn')
-    const plusBtn = addBtns.filter(b => b.text() === '+')
-    await plusBtn[0].trigger('click')
+    const plusBtn = wrapper.find('button[aria-label="添加知识节点"]')
+    await plusBtn.trigger('click')
     await wrapper.vm.$nextTick()
     expect(mockSetKV).toHaveBeenCalled()
     expect(mockStore['hf:knowledge']).toHaveLength(1)

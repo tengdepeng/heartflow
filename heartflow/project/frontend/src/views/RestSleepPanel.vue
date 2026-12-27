@@ -482,12 +482,12 @@ onMounted(() => {
   text-align: center;
 }
 .rff-mood-btn:hover {
-  border-color: rgba(122, 184, 122, 0.2);
+  border-color: rgba(var(--success-rgb), .2);
   color: var(--text-secondary);
 }
 .rff-mood-btn--active {
-  background: rgba(122, 184, 122, 0.15);
-  border-color: rgba(122, 184, 122, 0.3);
+  background: rgba(var(--success-rgb), .15);
+  border-color: rgba(var(--success-rgb), .3);
   color: var(--accent-text);
 }
 .rest-form-actions {
@@ -506,13 +506,13 @@ onMounted(() => {
   border: 1px solid transparent;
 }
 .rfa-btn--primary {
-  background: rgba(122, 184, 122, 0.15);
-  border-color: rgba(122, 184, 122, 0.25);
+  background: rgba(var(--success-rgb), .15);
+  border-color: rgba(var(--success-rgb), .25);
   color: var(--accent-text);
 }
 .rfa-btn--primary:hover:not(:disabled) {
-  background: rgba(122, 184, 122, 0.25);
-  border-color: rgba(122, 184, 122, 0.4);
+  background: rgba(var(--success-rgb), .25);
+  border-color: rgba(var(--success-rgb), .4);
 }
 .rfa-btn--primary:disabled {
   opacity: 0.3;
@@ -594,8 +594,8 @@ onMounted(() => {
 
 .sde-btn {
   padding: var(--hf-s-sm) var(--hf-s-xl);
-  background: rgba(122, 184, 122, 0.1);
-  border: 1px solid rgba(122, 184, 122, 0.2);
+  background: rgba(var(--success-rgb), .1);
+  border: 1px solid rgba(var(--success-rgb), .2);
   border-radius: var(--hf-r-xs);
   color: var(--accent-text);
   font-size: var(--hf-f-xs);
@@ -606,8 +606,8 @@ onMounted(() => {
 }
 
 .sde-btn:hover {
-  background: rgba(122, 184, 122, 0.2);
-  border-color: rgba(122, 184, 122, 0.35);
+  background: rgba(var(--success-rgb), .2);
+  border-color: rgba(var(--success-rgb), .35);
 }
 
 /* ---- 周趋势 ---- */

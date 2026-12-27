@@ -12,8 +12,16 @@ const mockTouchpoints = {
   pinToDesktop: vi.fn(),
   getLockScreenGlow: vi.fn(() => false),
   setLockScreenGlow: vi.fn(),
+  getGlowColor: vi.fn(() => 'purple'),
+  setGlowColor: vi.fn(),
   getGreetingFloating: vi.fn(() => true),
   setGreetingFloating: vi.fn(),
+  getGreetingFloatingSize: vi.fn(() => 'medium'),
+  setGreetingFloatingSize: vi.fn(),
+  getGreetingFloatingPosition: vi.fn(() => 'bottom-right'),
+  setGreetingFloatingPosition: vi.fn(),
+  getOverlayMode: vi.fn(() => 'none'),
+  setOverlayMode: vi.fn(),
 }
 
 vi.mock('../../composables/useDesktopTouchpoints', () => ({

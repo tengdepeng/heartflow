@@ -379,17 +379,17 @@ function handleClear() {
   width: 100%;
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(212,106,106,0.15);
-  background: rgba(212,106,106,0.04);
-  color: rgba(212,106,106,0.55);
+  border: 1px solid rgba(var(--danger-rgb), .15);
+  background: rgba(var(--danger-rgb), .04);
+  color: rgba(var(--danger-rgb), .55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .awl-clear-btn:hover:not(:disabled) {
-  background: rgba(212,106,106,0.08);
-  border-color: rgba(212,106,106,0.25);
+  background: rgba(var(--danger-rgb), .08);
+  border-color: rgba(var(--danger-rgb), .25);
   color: var(--danger);
 }
 .awl-clear-btn:disabled {

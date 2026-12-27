@@ -562,7 +562,7 @@ onMounted(() => {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--hf-overlay-white-1);
-  border: 1px solid rgba(200, 232, 240, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), .06);
   backdrop-filter: blur(8px);
 }
 
@@ -740,9 +740,9 @@ onMounted(() => {
   flex: 1;
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(200, 232, 240, 0.15);
-  background: rgba(200, 232, 240, 0.06);
-  color: #c8e8f0;
+  border: 1px solid rgba(var(--accent-rgb), .15);
+  background: rgba(var(--accent-rgb), .06);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -751,8 +751,8 @@ onMounted(() => {
 }
 
 .relax-add-btn:hover {
-  background: rgba(200, 232, 240, 0.12);
-  border-color: rgba(200, 232, 240, 0.28);
+  background: rgba(var(--accent-rgb), .12);
+  border-color: rgba(var(--accent-rgb), .28);
 }
 
 .relax-add-btn:active {
@@ -779,7 +779,7 @@ onMounted(() => {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--hf-overlay-white-1);
-  border: 1px solid rgba(200, 232, 240, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), .06);
   backdrop-filter: blur(8px);
 }
 
@@ -798,7 +798,7 @@ onMounted(() => {
   padding: var(--hf-s-lg) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(200, 232, 240, 0.04);
+  border: 1px solid rgba(var(--accent-rgb), .04);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
@@ -807,7 +807,7 @@ onMounted(() => {
 
 .care-card:hover {
   background: var(--hf-overlay-black-9);
-  border-color: rgba(200, 232, 240, 0.1);
+  border-color: rgba(var(--accent-rgb), .1);
   transform: translateY(-1px);
 }
 
@@ -888,7 +888,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-3xl);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(200, 232, 240, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), .1);
   background: var(--hf-overlay-black-7);
   color: var(--text-disabled);
   cursor: pointer;
@@ -898,8 +898,8 @@ onMounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(200, 232, 240, 0.06);
-  border-color: rgba(200, 232, 240, 0.2);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .2);
   transform: translateY(-2px);
   box-shadow: 0 4px 20px rgba(200, 232, 240, 0.03);
 }
@@ -921,7 +921,7 @@ onMounted(() => {
 }
 
 .nav-btn:hover .nav-btn-label {
-  color: #c8e8f0;
+  color: var(--accent-text);
 }
 
 /* ---- 响应式 ---- */

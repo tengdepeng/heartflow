@@ -747,6 +747,14 @@ html:not([data-bg="light"]) .quickstart-card {
   border-top: 1px solid rgba(var(--accent-rgb, 184, 160, 128), 0.08);
 }
 
+/* 宽屏右下有固定的幕僚立绘（108×162 @ right32/bottom80），仪式卡尾部按钮必须让位，
+   否则「打完勾就不再打扰你 / 好，开始了」会被立绘压掉右半截（桌面实测）。 */
+@media (min-width: 1024px) {
+  .quickstart-card .qs-footer {
+    padding-right: 140px;
+  }
+}
+
 .qs-progress {
   font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.4));

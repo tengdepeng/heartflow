@@ -471,7 +471,7 @@ onUnmounted(() => {
 }
 
 .ritual-btn--start:hover {
-  background: #c89560;
+  background: var(--accent);
 }
 
 .ritual-btn--cancel {
@@ -489,7 +489,7 @@ onUnmounted(() => {
 }
 
 .ritual-btn--done:hover {
-  background: #c89560;
+  background: var(--accent);
 }
 
 /* 过渡动画 */

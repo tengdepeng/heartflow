@@ -110,7 +110,7 @@
             :style="{ '--swatch-color': c.value }"
             :aria-label="colorCn(c.key)"
             :aria-pressed="selectedGlowColor === c.key"
-            @click="selectedGlowColor = c.key"
+            @click="onGlowColorChange(c.key)"
           >
             <span class="swatch-inner" />
           </button>
@@ -174,7 +174,7 @@
               :key="s.value"
               class="tp-seg-option"
               :class="{ active: floatingSize === s.value }"
-              @click="floatingSize = s.value"
+              @click="onFloatingSizeChange(s.value)"
             >{{ s.label }}</button>
           </div>
         </div>
@@ -192,7 +192,7 @@
               :key="p.value"
               class="tp-seg-option"
               :class="{ active: floatingPosition === p.value }"
-              @click="floatingPosition = p.value"
+              @click="onFloatingPositionChange(p.value)"
             >{{ p.label }}</button>
           </div>
         </div>
@@ -578,7 +578,12 @@ function colorCn(key: string): string {
 }
 
 const lockScreenGlowEnabled = ref(touchpoints.getLockScreenGlow())
-const selectedGlowColor = ref('purple')
+const selectedGlowColor = ref(touchpoints.getGlowColor())
+
+function onGlowColorChange(key: string) {
+  selectedGlowColor.value = key
+  touchpoints.setGlowColor(key)
+}
 
 function onLockScreenGlowChange() {
   touchpoints.setLockScreenGlow(lockScreenGlowEnabled.value)
@@ -621,8 +626,18 @@ const positionOptions = [
   { value: 'bottom-right', label: '右下' },
 ]
 
-const floatingSize = ref('medium')
-const floatingPosition = ref('bottom-right')
+const floatingSize = ref(touchpoints.getGreetingFloatingSize())
+const floatingPosition = ref(touchpoints.getGreetingFloatingPosition())
+
+function onFloatingSizeChange(value: string) {
+  floatingSize.value = value
+  touchpoints.setGreetingFloatingSize(value)
+}
+
+function onFloatingPositionChange(value: string) {
+  floatingPosition.value = value
+  touchpoints.setGreetingFloatingPosition(value)
+}
 
 function onGreetingFloatingChange() {
   touchpoints.setGreetingFloating(greetingFloatingEnabled.value)

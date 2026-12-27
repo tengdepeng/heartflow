@@ -75,7 +75,8 @@ describe('buildReadingToday 阅读今日台聚合', () => {
       ],
     }))
     expect(s.currentBook?.title).toBe('续读中的书')
-    expect(s.currentPercent).toBe(50)
+    expect(s.currentPosition).toBe(12)
+    expect(s.currentPercent).toBe(4)
     expect(s.finishedBooks).toBe(1)
     expect(s.totalBooks).toBe(3)
   })

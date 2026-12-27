@@ -337,8 +337,8 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .ritual-cat-btn--active {
-  background: rgba(122, 184, 122, 0.1);
-  border-color: rgba(122, 184, 122, 0.25);
+  background: rgba(var(--success-rgb), .1);
+  border-color: rgba(var(--success-rgb), .25);
   color: var(--accent-text);
 }
 
@@ -451,8 +451,8 @@ function soundscapeLabel(soundscape: string): string {
   
   margin-left: var(--hf-s-md);
   padding: var(--hf-s-xs) var(--hf-s-md);
-  background: rgba(122, 184, 122, 0.15);
-  border: 1px solid rgba(122, 184, 122, 0.25);
+  background: rgba(var(--success-rgb), .15);
+  border: 1px solid rgba(var(--success-rgb), .25);
   border-radius: var(--hf-r-xs);
   color: var(--accent-text);
   font-size: var(--hf-f-xs);
@@ -465,8 +465,8 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .ritual-execute-btn:hover {
-  background: rgba(122, 184, 122, 0.25);
-  border-color: rgba(122, 184, 122, 0.4);
+  background: rgba(var(--success-rgb), .25);
+  border-color: rgba(var(--success-rgb), .4);
 }
 
 .ritual-steps {

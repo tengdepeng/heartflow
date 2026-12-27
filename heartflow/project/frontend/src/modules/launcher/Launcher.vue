@@ -477,11 +477,12 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .app-actions .ln-btn { padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); }
 
 .ln-mask {
-  position: fixed; inset: 0; z-index: calc(var(--hf-z-panel) + 100); display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: calc(var(--hf-z-panel) + 100); display: flex; align-items: flex-start; justify-content: center;
+  overflow-y: auto; padding: var(--hf-s-md) var(--hf-s-sm);
   background: rgba(var(--bg-deepest-rgb), 0.55); backdrop-filter: blur(2px);
 }
 .ln-modal {
-  width: min(440px, 92vw); border-radius: var(--hf-r-lg); padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
+  width: min(440px, 92vw); margin: auto; border-radius: var(--hf-r-lg); padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   background: #1f1b16; border: 1px solid rgba(var(--accent-rgb), 0.25);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }

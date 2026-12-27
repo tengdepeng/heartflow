@@ -114,6 +114,18 @@ describe('SensorIntegrationPanel 传感器感知', () => {
     expect(alerts[0].actionTaken).toContain('用户确认已处理')
   })
 
+  it('实时姿态区块渲染；点击可开启/停止，关闭后回到初始态', async () => {
+    const wrapper = await mountPanel({})
+    expect(wrapper.text()).toContain('实时姿态')
+    const findBtn = (label: string) => wrapper.findAll('button.hf-btn').find(b => b.text().includes(label))!
+    await findBtn('开启姿态感知').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).toContain('停止姿态感知')
+    await findBtn('停止姿态感知').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).toContain('已停止姿态感知')
+  })
+
   it('展示已保存的传感器状态', async () => {
     const statuses = [
       { sensorType: 'heart_rate', available: true, permissionRequired: true, permissionGranted: true, lastReadingAt: '2026-08-01T08:00:00.000Z', readingCount: 3 },

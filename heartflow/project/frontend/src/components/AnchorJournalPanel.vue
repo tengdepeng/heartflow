@@ -540,8 +540,8 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   white-space: nowrap;
 }
 .ajp-btn--link {
-  border-color: rgba(140, 170, 255, 0.45);
-  color: #aebfff;
+  border-color: rgba(var(--accent-rgb), .45);
+  color: var(--accent-text);
 }
 .ajp-item-content {
   margin: 0;

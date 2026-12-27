@@ -1257,7 +1257,7 @@ const {
   transition: all var(--hf-motion-sm);
 }
 .act-btn:hover { opacity: 0.8; background: rgba(var(--accent-rgb), 0.08); }
-.act-btn.del:hover { color: #e07050; }
+.act-btn.del:hover { color: var(--danger); }
 
 /* ---- 完成度进度条 ---- */
 .progress-wrap {
@@ -1507,19 +1507,19 @@ const {
   font-weight: var(--hf-fw-medium);
   transition: background var(--hf-motion-md);
 }
-.btn-save:hover { background: #c49560; }
+.btn-save:hover { background: var(--accent); }
 .btn-save:disabled { opacity: 0.35; cursor: not-allowed; }
 .btn-danger {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
   border: none;
-  background: rgba(224, 112, 80, 0.8);
+  background: rgba(var(--danger-rgb), .8);
   color: var(--hf-white);
   font-family: inherit;
   cursor: pointer;
   transition: background var(--hf-motion-md);
 }
-.btn-danger:hover { background: #e07050; }
+.btn-danger:hover { background: var(--danger); }
 
 /* ---- 删除确认弹窗 ---- */
 .confirm-dialog .confirm-text {
@@ -1939,15 +1939,15 @@ const {
   border-radius: var(--hf-r-xs);
   border: none;
   background: transparent;
-  color: rgba(224, 112, 80, 0.5);
+  color: rgba(var(--danger-rgb), .5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-sm);
 }
 .plan-delete-btn:hover {
-  color: #e07050;
-  background: rgba(224, 112, 80, 0.08);
+  color: var(--danger);
+  background: rgba(var(--danger-rgb), .08);
 }
 
 /* ---- 专项规划目标选择 ---- */

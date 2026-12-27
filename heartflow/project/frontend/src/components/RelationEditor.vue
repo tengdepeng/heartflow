@@ -148,7 +148,7 @@ function removeRelation(id: string) {
   min-height: 24px;
   min-width: 24px;
 }
-.re-del-btn:hover { color: rgba(224,112,80,0.7); }
+.re-del-btn:hover { color: rgba(var(--danger-rgb), .7); }
 .re-form { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .re-select, .re-input {
   padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12);

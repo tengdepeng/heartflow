@@ -14,6 +14,7 @@ import { useLayerSwitch } from '../composables/useLayerSwitch'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useConfigStore } from '../stores/config'
+import { rememberFourDSpaceMode, rememberLegacySpaceMode } from '../modules/canvas/space-mode'
 import type { WorldShellType, SurfaceState } from '../types'
 
 const { isOpen, close } = useLayerSwitch()
@@ -52,6 +53,14 @@ function pickShell(v: WorldShellType) {
 }
 function pickSurface(v: SurfaceState) {
   configStore.setSurfaceState(v)
+  // 选「屏风」= 明确退出 3D 院落/地图，旧版完整工作台内继续点房间不再被自动拽回 4D；
+  // 选「院落 3D / 地图 2D」= 明确回到 3D/地图壳层，恢复主路由进 4D 房间的默认行为。
+  if (v === 'screen') {
+    rememberLegacySpaceMode()
+    close()
+  } else {
+    rememberFourDSpaceMode()
+  }
 }
 </script>
 
@@ -107,23 +116,21 @@ function pickSurface(v: SurfaceState) {
   z-index: var(--z-modal);
   display: grid;
   place-items: center;
-  background: rgba(var(--hf-black-rgb), 0.32);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: rgba(20, 16, 11, 0.38);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
+/* 纸白面板：与书页 / 底部白色浮岛同族，不再用深色玻璃 + 冷紫 */
 .switch-panel {
-  width: min(440px, calc(100vw - 32px));
-  padding: var(--glass-pad-sm) 20px calc(var(--glass-pad-sm) + 8px);
-  background:
-    var(--glass-clear-sheen),
-    rgba(26, 24, 30, var(--glass-clear-a-surface));
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.5) brightness(1.06);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5) brightness(1.06);
-  border: 1px solid var(--glass-clear-rim);
-  border-radius: var(--glass-radius);
-  box-shadow: var(--glass-shadow);
-  color: var(--text-primary);
+  width: min(420px, calc(100vw - 32px));
+  padding: 16px 20px 20px;
+  background: rgba(250, 247, 240, 0.98);
+  border: 1px solid rgba(47, 42, 36, 0.1);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(20, 16, 11, 0.34), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  color: #2f2a24;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 .sp-head {
@@ -134,68 +141,70 @@ function pickSurface(v: SurfaceState) {
 }
 
 .sp-title {
-  font-size: var(--hf-f-base);
-  font-weight: var(--hf-fw-semibold);
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--accent-text, var(--accent));
+  color: #2f2a24;
 }
 
 .sp-close {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   border: 1px solid transparent;
-  border-radius: var(--hf-r-sm);
+  border-radius: 999px;
   background: transparent;
-  color: var(--text-secondary);
+  color: rgba(47, 42, 36, 0.62);
   cursor: pointer;
   transition: background calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), color calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base);
 }
 .sp-close:hover {
-  background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent-text, var(--accent));
+  background: rgba(196, 106, 90, 0.12);
+  color: #a34c3e;
 }
 
 .sp-group + .sp-group {
-  margin-top: var(--hf-s-lg);
+  margin-top: 18px;
 }
 
 .sp-group-title {
-  margin: 0 0 var(--hf-s-sm);
-  font-size: var(--hf-f-xs);
-  font-weight: var(--hf-fw-medium);
-  letter-spacing: 0.08em;
-  color: #9b9079;
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: rgba(47, 42, 36, 0.5);
   text-transform: none;
 }
 
 .sp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-  gap: var(--hf-s-sm);
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 8px;
 }
 
 .sp-chip {
-  padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(212, 175, 116, 0.22);
-  border-radius: var(--hf-r-md);
-  background: rgba(212, 175, 116, 0.06);
-  color: #d8cdb6;
-  font-size: var(--hf-f-sm);
+  padding: 9px 10px;
+  border: 1px solid rgba(47, 42, 36, 0.14);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #3a332c;
+  font-size: 13px;
+  font-family: inherit;
   cursor: pointer;
-  transition: background calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), border-color calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), color calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base),
-    transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
+  transition: background calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), border-color calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), color calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }
 .sp-chip:hover {
-  background: rgba(212, 175, 116, 0.16);
+  background: #fff;
+  border-color: rgba(196, 106, 90, 0.4);
   transform: translateY(-1px);
 }
 .sp-chip.active {
-  background: rgba(212, 175, 116, 0.28);
-  border-color: var(--accent);
-  color: #fff4e0;
-  box-shadow: 0 0 0 1px rgba(212, 175, 116, 0.4) inset;
+  background: rgba(196, 106, 90, 0.14);
+  border-color: #c46a5a;
+  color: #8f3f32;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(196, 106, 90, 0.28) inset;
 }
 
 .sp-fade-enter-active,

@@ -92,7 +92,7 @@ describe('CrystalGalleryPanel 结晶画廊', () => {
 
   it('删除结晶并持久化', async () => {
     const wrapper = await mountPanel([crystal({ id: 'c_del' })])
-    const delBtn = wrapper.find('.cry-btn.danger')
+    const delBtn = wrapper.find('.hf-btn.danger')
     await delBtn.trigger('click')
     await wrapper.vm.$nextTick()
     expect((await storedCrystals()).length).toBe(0)

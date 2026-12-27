@@ -1,8 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-bg="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="pwa/icon-192.png" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="心流工坊" />
     <!-- viewport-fit=cover 让 env(safe-area-inset-*) 在刘海/挖孔设备上返回真实内缩值，
          否则 GlowOverlay/MirrorSelf/Sanctuary 等已写的安全区内边距会静默失效、内容被状态栏/凹槽遮挡 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -23,10 +29,10 @@
       ★ 静态 HTML 零外链（宪法第 1 条本地私有）。
     -->
     <style>
-      html,body{margin:0;height:100%;background:#0d0b09;color:#e8e0d8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+      html,body{margin:0;height:100%;background:#f7f5ef;color:#2f2a24;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
       .hf-boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;letter-spacing:.08em}
-      .hf-boot-mark{font-size:40px;line-height:1;color:#d4a574}
-      .hf-boot-title{font-size:20px;font-weight:600;color:#e8e0d8}
+      .hf-boot-mark{font-size:40px;line-height:1;color:#c46a5a}
+      .hf-boot-title{font-size:20px;font-weight:600;color:#2f2a24}
     </style>
   </head>
 

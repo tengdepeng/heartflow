@@ -130,7 +130,7 @@ async function onScan() {
 </script>
 
 <style scoped>
-.fg-panel { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--hf-border, rgba(255,255,255,0.12)); border-radius: 10px; }
+.fg-panel { margin-top: 12px; padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid var(--hf-border, rgba(255,255,255,0.12)); border-radius: var(--hf-r-md); }
 .fg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .fg-toggle, .fg-hint { font-size: 0.78rem; color: var(--hf-text-muted, #9a9a9a); display: inline-flex; align-items: center; gap: 6px; }
 .fg-note { margin: 6px 0 0; font-size: 0.72rem; color: var(--hf-text-muted, #9a9a9a); line-height: 1.5; }

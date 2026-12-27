@@ -125,7 +125,7 @@ describe('WorkLog 更漏工时管理', () => {
     expect(wrapper.find('.wl-note-input').exists()).toBe(true)
 
     // 记录按钮
-    const recordBtn = wrapper.find('.hf-btn')
+    const recordBtn = wrapper.find('.wl-quick-record .hf-btn')
     expect(recordBtn.exists()).toBe(true)
     expect(recordBtn.text()).toContain('记录')
   })
@@ -135,7 +135,7 @@ describe('WorkLog 更漏工时管理', () => {
   // ============================================================
   it('快速记录表单验证通过', async () => {
     const wrapper = await getWrapper()
-    const btn = wrapper.find('.hf-btn')
+    const btn = wrapper.find('.wl-quick-record .hf-btn')
 
     // 默认表单: start=09:00, end=18:00 → calcHours=9 → 有效
     expect((btn.element as HTMLButtonElement).disabled).toBe(false)
@@ -160,7 +160,7 @@ describe('WorkLog 更漏工时管理', () => {
     const dateInput = wrapper.find('.wl-date')
     const select = wrapper.find('.wl-select')
     const timeInputs = wrapper.findAll('.wl-time')
-    const btn = wrapper.find('.hf-btn')
+    const btn = wrapper.find('.wl-quick-record .hf-btn')
 
     // 设置表单: 加班 18:00-21:00
     await dateInput.setValue('2026-07-27')
@@ -665,7 +665,7 @@ describe('集成：劳酬联动面板', () => {
   it('空日志时无可桥接项且一键桥接按钮禁用', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.text()).toContain('没有可桥接的日志')
-    expect(wrapper.find('.hf-btn').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('.wrp .hf-btn').attributes('disabled')).toBeDefined()
   })
 
   it('有长工时时预估待桥接条数并启用一键桥接', async () => {
@@ -675,7 +675,7 @@ describe('集成：劳酬联动面板', () => {
     const wrapper = await getWrapper()
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('预估 1 条')
-    expect(wrapper.find('.hf-btn').attributes('disabled')).toBeUndefined()
+    expect(wrapper.find('.wrp .hf-btn').attributes('disabled')).toBeUndefined()
   })
 
   // ---- 批量收口：生产效率预测 + 工时节奏面板（INCR-174）----
@@ -734,7 +734,7 @@ describe('集成：任务拆解面板', () => {
     const wrapper = await getWrapper()
     // 拆解输入框与按钮
     expect(wrapper.find('.tdp-input').exists()).toBe(true)
-    expect(wrapper.find('.hf-btn--primary').exists()).toBe(true)
+    expect(wrapper.find('.tdp-panel .hf-btn--primary').exists()).toBe(true)
     // 空态
     expect(wrapper.find('.tdp-empty').text()).toContain('还没有拆解计划')
   })
@@ -742,7 +742,7 @@ describe('集成：任务拆解面板', () => {
   it('输入自然语言任务后拆解出预览步骤与意图', async () => {
     const wrapper = await getWrapper()
     await (wrapper.find('.tdp-input') as any).setValue('写一篇季度复盘报告')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.tdp-panel .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.tdp-preview').exists()).toBe(true)
     // 意图识别为写作产出，预览任务回显输入
@@ -759,7 +759,7 @@ describe('集成：任务拆解面板', () => {
   it('拆分含显式分句的任务直接陈列子步骤', async () => {
     const wrapper = await getWrapper()
     await (wrapper.find('.tdp-input') as any).setValue('整理房间，收拾衣物，打扫卫生')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.tdp-panel .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     const steps = wrapper.findAll('.tdp-step')
     expect(steps.length).toBe(3)
@@ -771,7 +771,7 @@ describe('集成：任务拆解面板', () => {
   it('保存计划写入列表并持久化到存储', async () => {
     const wrapper = await getWrapper()
     await (wrapper.find('.tdp-input') as any).setValue('写一篇季度复盘报告')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.tdp-panel .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     await wrapper.find('.tdp-preview .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
@@ -888,7 +888,7 @@ describe('集成：时间块日规划面板', () => {
   it('在视图内新增待办并自动排程生成时间块', async () => {
     const wrapper = await getWrapper()
     await wrapper.find('.tbp-input').setValue('撰写蓝图归档')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.tbp .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     // 待规划池出现该待办
     expect(wrapper.find('.tbp-task').text()).toContain('撰写蓝图归档')

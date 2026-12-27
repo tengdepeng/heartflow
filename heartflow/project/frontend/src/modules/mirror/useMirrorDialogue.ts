@@ -32,6 +32,7 @@ import { INTENT_INFO } from './intents'
 import { collectKnowledgeCitations } from './knowledge-citation'
 import type { KnowledgeCitation } from './knowledge-citation'
 import { appendVariant, createVariant } from './dialogue-branches'
+import { applyActiveDialoguePresetTone } from './dialogue-presets'
 
 // ---- 默认 Action Handler 工厂 ----
 
@@ -439,12 +440,14 @@ export function useMirrorDialogue() {
       executionResult?: ExecutionResult
       sources?: KnowledgeCitation[]
     }): DialogueEntry {
+      // 本地对话风格预设（默认无预设）：只影响本条新回应，不改历史记录
+      const text = applyActiveDialoguePresetTone(payload.text)
       if (branchInto) {
         const idx = dialogue.value.findIndex(e => e.id === branchInto)
         if (idx >= 0) {
           const updated = appendVariant(
             dialogue.value[idx],
-            createVariant(payload.text, {
+            createVariant(text, {
               executionResult: payload.executionResult,
               sources: payload.sources,
             }),
@@ -456,7 +459,7 @@ export function useMirrorDialogue() {
       const entry: DialogueEntry = {
         id: generateDialogueId(),
         role: 'mirror',
-        text: payload.text,
+        text,
         timestamp: Date.now(),
         ...(payload.executionResult ? { executionResult: payload.executionResult } : {}),
         ...(payload.sources ? { sources: payload.sources } : {}),

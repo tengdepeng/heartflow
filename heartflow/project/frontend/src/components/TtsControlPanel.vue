@@ -41,6 +41,14 @@
         >{{ s }}</p>
       </div>
     </template>
+
+    <!-- 跟读评分：对当前句做本地声学节律估计（不上传、不落盘）
+         放在 TTS 支持分支之外——真机 WebView 无 speechSynthesis 时仍可跟读评分 -->
+    <ShadowReadingPanel
+      v-if="shadowTarget"
+      :target="shadowTarget"
+      :alternatives="shadowAlternatives"
+    />
   </section>
 </template>
 
@@ -56,6 +64,8 @@ import {
 } from '../modules/reading/tts'
 import { useVoiceLibrary, resolvePresetVoiceURI } from '../modules/reading/voice-library'
 import { useMiniPlayer } from '../modules/reading/mini-player'
+import { pickShadowTargets, pickIdleShadowTarget } from '../modules/reading/shadow-target'
+import ShadowReadingPanel from './ShadowReadingPanel.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -103,6 +113,18 @@ const activeIndex = computed(() => {
   if (state.value === 'idle' || progress.value.total === 0) return -1
   return Math.min(progress.value.index, progress.value.total - 1)
 })
+
+/** 跟读评分的目标句：朗读中取正在读的那句；待机时挑一句像人话的短句（跳过版权页/标题） */
+const shadowTarget = computed(() => {
+  const list = sentences.value
+  const i = activeIndex.value
+  if (state.value !== 'idle' && list.length && i >= 0 && i < list.length) return list[i]
+  if (!props.text) return ''
+  return pickIdleShadowTarget(props.text)
+})
+
+/** 候选句（「换一句」轮换；自然句优先，版权/声明页已排除） */
+const shadowAlternatives = computed(() => pickShadowTargets(props.text))
 
 /** 把当前朗读位置（段落 + 段内句块偏移 + 句内进度）回报给上层（INCR-526 听→读续接） */
 function emitProgress() {

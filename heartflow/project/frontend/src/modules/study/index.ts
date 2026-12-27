@@ -157,6 +157,7 @@ export function useStudy() {
   function remove(id: string) {
     notes.value = notes.value.filter(n => n.id !== id)
     removeLinksForNote(id)
+    useNote().removeRing(id)
     persist()
   }
 

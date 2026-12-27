@@ -726,7 +726,7 @@ function onToggleSpaceCustomizerNav(): void {
 .sc-config-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.12); background: transparent; color: var(--text-medium); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-md); }
 .sc-config-btn:hover { background: var(--card-bg); color: var(--text-bright); }
 .sc-config-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-.sc-config-btn.danger:hover { color: rgba(224,112,80,0.7); }
+.sc-config-btn.danger:hover { color: rgba(var(--danger-rgb), .7); }
 .sc-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-md); }
 .sc-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 

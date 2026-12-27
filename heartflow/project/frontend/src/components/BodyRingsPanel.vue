@@ -230,13 +230,13 @@ function trendHeight(tier: number): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: none;
-  background: rgba(107, 159, 196, 0.18);
+  background: rgba(var(--accent-rgb), .18);
   color: var(--w2-ring-btn-fg, #cfe0ff);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .ring-btn:hover {
-  background: rgba(107, 159, 196, 0.3);
+  background: rgba(var(--accent-rgb), .3);
 }
 .ring-btn--auto {
   flex: 1 1 100%;

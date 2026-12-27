@@ -4,7 +4,7 @@
       <span class="hf-panel-title wb-title">🧩 桌面小组件</span>
       <span class="hf-panel-sub wb-sub">轻量信息盒子 · 拖动标题可移动 · 本地记忆</span>
       <div class="wb-head-actions">
-        <button v-if="isTauri" class="hf-btn" :class="{ 'wb-btn-active': pinned }"
+        <button v-if="isTauri && !isAndroid" class="hf-btn" :class="{ 'wb-btn-active': pinned }"
           :title="pinned ? '取消固定系统桌面小组件' : '把小组件固定到系统桌面（置顶浮窗）'"
           @click="togglePin">{{ pinned ? '📌 已固定' : '📌 固定到桌面' }}</button>
         <button class="hf-btn" @click="toggleAll(true)" title="显示所有小组件">全部显示</button>
@@ -12,6 +12,21 @@
         <button class="hf-btn" @click="resetLayout" title="重置默认布局">重置</button>
       </div>
     </header>
+
+    <!-- 安卓原生桌面卡片：不走系统「全部小部件」列表，直接向桌面请求固定 -->
+    <div v-if="isAndroid" class="wb-android-pin">
+      <div class="wb-android-pin-head">
+        <span class="wb-android-pin-title">📲 添加到手机桌面</span>
+        <span class="wb-android-pin-sub">部分桌面支持一键添加；小米/红米请走：桌面长按 → 小部件 → 全部应用 → 安卓小部件 → Heartflow</span>
+      </div>
+      <div class="wb-android-pin-grid">
+        <button v-for="w in ANDROID_WIDGETS" :key="w.key" class="wb-android-pin-chip"
+          :title="`把「心流 · ${w.label}」添加到手机桌面`" @click="pinAndroidWidget(w.key, w.label)">
+          {{ w.label }}
+        </button>
+      </div>
+      <p v-if="pinHint" class="wb-android-pin-hint">{{ pinHint }}</p>
+    </div>
 
     <!-- 添加栏 -->
     <div class="wb-add">
@@ -101,13 +116,43 @@ import { pushWidgetSnapshotNow } from '../modules/desktop-widget/sync'
 import WidgetCard from './WidgetCard.vue'
 import WidgetThemeControls from './WidgetThemeControls.vue'
 import { useDesktopWidget } from '../modules/desktop-widget'
+import { getTauriInvoke } from '../engine/tauri-invoke'
 
 const manager = useWidgetManager()
 
 // ---- 系统桌面小组件（Tauri 置顶透明浮窗） ----
 const { pinned, togglePinned } = useDesktopWidget()
 const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
+const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
 function togglePin() { togglePinned() }
+
+/** 安卓 11 张原生桌面卡片（key 与 Kotlin requestPinWidget 映射一一对应） */
+const ANDROID_WIDGETS = [
+  { key: 'heartflow', label: '一言' },
+  { key: 'anchors', label: '心锚' },
+  { key: 'overview', label: '今日总览' },
+  { key: 'shelf', label: '书架' },
+  { key: 'quadrant', label: '四象限' },
+  { key: 'countdown', label: '倒数日' },
+  { key: 'focus', label: '专注' },
+  { key: 'calendar', label: '月历' },
+  { key: 'emotion', label: '情绪' },
+  { key: 'note', label: '便签' },
+  { key: 'heatmap', label: '热力图' },
+] as const
+const pinHint = ref('')
+async function pinAndroidWidget(key: string, label: string) {
+  const invoke = await getTauriInvoke()
+  if (!invoke) { pinHint.value = '当前环境不支持添加到手机桌面'; return }
+  try {
+    const res = await invoke<{ ok?: boolean; message?: string }>('plugin:heartflowWidgets|requestPinWidget', { key })
+    pinHint.value = res?.ok
+      ? `已请求添加「心流 · ${label}」。若桌面没反应（小米/红米常见），请长按桌面空白 → 小部件 → 全部应用 → 安卓小部件 → Heartflow 里选这张卡`
+      : (res?.message || '系统没有接受添加请求，请稍后重试')
+  } catch (e) {
+    pinHint.value = `添加失败：${e instanceof Error ? e.message : String(e)}`
+  }
+}
 
 const widgetTypes: WidgetType[] = ['pomodoro', 'daily-anchor', 'emotion-check', 'quick-note', 'weather', 'quote', 'quadrant', 'calendar', 'calendar-heatmap', 'flip-clock', 'life-scale', 'aquarium', 'water-drink', 'ferris-wheel', 'crystal-ball']
 const SIZES: { value: WidgetSize; label: string }[] = [
@@ -193,9 +238,9 @@ onUnmounted(() => {
 .wb-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #e8edf5; letter-spacing: 1px; }
 .wb-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
 .wb-head-actions { margin-left: auto; }
-.wb-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: transparent; color: #b6c0d8; font-size: var(--hf-f-xs); cursor: pointer; }
-.wb-btn:hover { background: rgba(120, 140, 200, 0.12); }
-.wb-btn-active { background: rgba(90, 120, 220, 0.22); border-color: #6b86d8; color: var(--hf-white); }
+.wb-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--accent-rgb), .2); background: transparent; color: var(--accent-text); font-size: var(--hf-f-xs); cursor: pointer; }
+.wb-btn:hover { background: rgba(var(--accent-rgb), .12); }
+.wb-btn-active { background: rgba(var(--accent-rgb), .22); border-color: var(--accent); color: var(--hf-white); }
 
 .wb-add { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(20, 26, 40, 0.5); border: 1px dashed rgba(140, 160, 200, 0.2); border-radius: var(--hf-r-md); }
 .wb-add-label { font-size: var(--hf-f-xs); color: #7c86a0; margin-right: var(--hf-s-xs); }
@@ -222,11 +267,11 @@ onUnmounted(() => {
 .wb-item-body { flex: 1; padding: var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); overflow: hidden; }
 .wb-item-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-top: 1px solid rgba(150, 170, 210, 0.1); }
 .wb-size-pick { display: flex; gap: var(--hf-s-xs); }
-.wb-size-btn { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: rgb(var(--hf-ink-warm-138-148-173-rgb)); font-size: var(--hf-f-xs); cursor: pointer; }
-.wb-size-btn.active { background: #5b7bd8; border-color: #5b7bd8; color: var(--hf-white); }
+.wb-size-btn { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), .18); background: transparent; color: rgb(var(--hf-ink-warm-138-148-173-rgb)); font-size: var(--hf-f-xs); cursor: pointer; }
+.wb-size-btn.active { background: var(--accent); border-color: var(--accent); color: var(--hf-white); }
 .wb-item-actions { display: flex; gap: var(--hf-s-xs); }
-.wb-icon-btn { width: 24px; height: 24px; border-radius: var(--hf-r-xs); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #9fb0d4; font-size: var(--hf-icon-micro); cursor: pointer; line-height: 1; }
-.wb-icon-btn:hover { background: rgba(120, 140, 200, 0.14); }
+.wb-icon-btn { width: 24px; height: 24px; border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), .18); background: transparent; color: var(--accent-text); font-size: var(--hf-icon-micro); cursor: pointer; line-height: 1; }
+.wb-icon-btn:hover { background: rgba(var(--accent-rgb), .14); }
 .wb-icon-danger:hover { background: rgba(220, 90, 90, 0.2); color: #ff9f9f; border-color: rgba(220, 90, 90, 0.4); }
 
 /* 卡片内容样式统一由 WidgetCard 承担（首页画布 / 系统小窗同源），此处只留画布外壳样式 */
@@ -266,4 +311,15 @@ onUnmounted(() => {
 [data-bg="light"] .wb-themepack-hint { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); }
 [data-bg="light"] .wb-pack-chip,
 [data-bg="light"] .wb-pack-input { color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
+
+/* ---- 安卓原生桌面卡片固定 ---- */
+.wb-android-pin { padding: var(--hf-s-sm) var(--hf-s-md); background: var(--hf-overlay-white-3); border: 1px solid rgba(var(--accent-rgb), .22); border-radius: var(--hf-r-md); }
+.wb-android-pin-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
+.wb-android-pin-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--accent-text); }
+.wb-android-pin-sub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
+.wb-android-pin-grid { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
+.wb-android-pin-chip { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--accent-rgb), .28); background: rgba(var(--accent-rgb), .10); color: var(--accent-text); font-size: var(--hf-f-xs); cursor: pointer; }
+.wb-android-pin-chip:hover { background: rgba(var(--accent-rgb), .22); color: var(--hf-white); }
+.wb-android-pin-hint { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--accent-text); }
+[data-bg="light"] .wb-android-pin-sub { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); }
 </style>

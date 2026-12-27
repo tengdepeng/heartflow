@@ -7,29 +7,21 @@
           <div v-for="n in 80" :key="'star-' + n" class="star" :style="astrolabe.starStyle(n)" />
         </div>
 
-        <!-- 视图切换：真 3D 星球（默认）/ 2D 星盘（WebGL 失败或无 WebGL 时降级） -->
-        <div class="astrolabe-view-switch" role="group" aria-label="星盘视图切换">
-          <button
-            :class="{ active: viewMode === '3d' }"
-            :disabled="webglFailed"
-            @click="viewMode = '3d'"
-            aria-label="三维星球视图"
-          >◉ 3D</button>
-          <button
-            :class="{ active: viewMode === '2d' }"
-            @click="viewMode = '2d'"
-            aria-label="二维星盘视图"
-          >◎ 2D</button>
+        <!-- 顶部统一 HUD：搜索 / 标题 / 关闭（2D 仅作 WebGL 不可用时的自动降级，不再单独放切换键） -->
+        <div v-if="astrolabe.searchCollapsed.value" class="astro-hud-title" aria-hidden="true">
+          <span class="hud-ornament">✦</span>
+          <span class="hud-title-text">天星盘</span>
+          <span class="hud-ornament">✦</span>
         </div>
 
         <!-- 真 3D 星球：房间分布在球面上，拖拽转动，点节点转到正面放大 -->
-        <div v-if="viewMode === '3d' && !webglFailed" ref="scene3dRef" class="astrolabe-scene-3d" aria-label="三维房间星球">
-          <div class="a3d-tip">拖拽转动星球 · 点房间转到面前 · 再点一次进入</div>
+        <div v-if="!webglFailed" ref="scene3dRef" class="astrolabe-scene-3d" aria-label="三维房间星球">
+          <div class="a3d-tip"><span class="tip-star" aria-hidden="true">✦</span>拖动旋转 · 点选聚焦 · 再点进入</div>
         </div>
 
-        <!-- 星盘舞台：统一居中正方形，罗盘环/节点/连线同坐标系，整体等比缩放 —— 任意屏宽图表完整可见 -->
+        <!-- 2D 罗盘：仅 WebGL 不可用时自动降级显示 -->
         <div
-          v-show="viewMode === '2d' || webglFailed"
+          v-show="webglFailed"
           class="astrolabe-stage"
           :class="{ compact: astrolabe.compact.value, focusing: !!focusedRoomId }"
           :style="{
@@ -192,7 +184,12 @@
             @click="astrolabe.expandSearch()"
             aria-label="搜索房间"
           >
-            <span class="launch-icon">🔍</span>
+            <span class="launch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.8" cy="10.8" r="6.2" />
+                <path d="M15.4 15.4 20 20" />
+              </svg>
+            </span>
           </button>
           <!-- 展开态：搜索框 + 收起按钮 -->
           <div v-else :class="['astrolabe-search', 'search-' + astrolabeTheme.search]">
@@ -281,7 +278,11 @@
 
         <!-- 关闭按钮（覆盖层控件） -->
         <button class="astrolabe-close" @click="astrolabe.close()" aria-label="关闭星盘">
-          <span class="close-cross">✕</span>
+          <span class="close-cross" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </span>
         </button>
       </div>
     </Transition>
@@ -355,7 +356,6 @@ const focusedRoomId = ref<string | null>(null)
 // ---- 真 3D 星球：房间球面分布；WebGL 不可用自动降级 2D ----
 const scene3dRef = ref<HTMLDivElement | undefined>(undefined)
 const webglFailed = ref(false)
-const viewMode = ref<'3d' | '2d'>('3d')
 const nodes3d = computed<Astrolabe3DNode[]>(() => [
   { id: 'home-space', name: astrolabe.homeSpaceRoom.value?.name ?? '家', icon: astrolabe.homeSpaceRoom.value?.icon ?? '⌂', group: 'home' },
   ...astrolabe.mainPathRooms.value.map(r => ({ id: r.id, name: r.name, icon: r.icon ?? '◇', group: 'main' as const })),
@@ -486,7 +486,12 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
   position: fixed;
   inset: 0;
   z-index: calc(var(--hf-z-toast) - 1);
-  background: radial-gradient(ellipse at center, rgba(8, 6, 4, 0.92) 0%, rgba(4, 3, 2, 0.96) 100%);
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 46%, rgba(34, 28, 24, 0.42) 0%, transparent 68%),
+    linear-gradient(180deg, #08080d 0%, #06060a 55%, #09080c 100%);
+  background-color: #06060a;
+  -webkit-backdrop-filter: blur(24px) saturate(1.1);
+  backdrop-filter: blur(24px) saturate(1.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -499,7 +504,11 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
      只需替换这一组变量即可让用户自选星图配色/搜索栏造型。 */
   --accent: #d4af74;
   --accent-rgb: 212, 175, 116;
+  /* 文本强调令牌必须在覆盖层内闭环，否则会继承全局主题导致标题/按钮变紫 */
+  --accent-text: #f2e0bf;
+  --accent-text-rgb: 242, 224, 191;
   --bg-card-rgb: 22, 17, 11;
+  --hf-bg-elevated-rgb: 24, 19, 13;
   --text-primary: #ece0c6;
   --text-secondary: #9c8d70;
   --text-dim: #8a7d63;
@@ -512,6 +521,8 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 .astrolabe-overlay.theme-aurora {
   --accent: #7fe3d4;
   --accent-rgb: 127, 227, 212;
+  --accent-text: #dcf8f3;
+  --accent-text-rgb: 220, 248, 243;
   --bg-card-rgb: 12, 24, 28;
   --text-primary: #d6f3ee;
   --text-secondary: #7fa8a4;
@@ -523,6 +534,8 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 .astrolabe-overlay.theme-cyber {
   --accent: #ff4fd8;
   --accent-rgb: 255, 79, 216;
+  --accent-text: #ffd9f7;
+  --accent-text-rgb: 255, 217, 247;
   --bg-card-rgb: 26, 12, 28;
   --text-primary: #f6d6f0;
   --text-secondary: #c06fb0;
@@ -533,8 +546,10 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 }
 
 .astrolabe-overlay.theme-ink {
-  --accent: #4a6b8a;
-  --accent-rgb: 74, 107, 138;
+  --accent: #8faec8;
+  --accent-rgb: 143, 174, 200;
+  --accent-text: #dbe6ef;
+  --accent-text-rgb: 219, 230, 239;
   --bg-card-rgb: 18, 22, 26;
   --text-primary: #cdd6dd;
   --text-secondary: #7d8c98;
@@ -547,6 +562,8 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 .astrolabe-overlay.theme-nordic {
   --accent: #88c0d0;
   --accent-rgb: 136, 192, 208;
+  --accent-text: #e3f1f6;
+  --accent-text-rgb: 227, 241, 246;
   --bg-card-rgb: 20, 26, 30;
   --text-primary: #dbe9ef;
   --text-secondary: #8aa3ad;
@@ -558,12 +575,84 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 .astrolabe-overlay.theme-rose {
   --accent: #e8a060;
   --accent-rgb: 232, 160, 96;
+  --accent-text: #ffe5cc;
+  --accent-text-rgb: 255, 229, 204;
   --bg-card-rgb: 28, 18, 14;
   --text-primary: #f4ddc8;
   --text-secondary: #b38a6a;
   --text-dim: #9c7858;
   --text-bright: #ffe9d4;
-  background: radial-gradient(ellipse at center, rgba(20, 12, 8, 0.92) 0%, rgba(10, 6, 4, 0.96) 100%);
+  background: radial-gradient(ellipse at center, rgba(20, 12, 8, 0.97) 0%, rgba(10, 6, 4, 0.99) 100%);
+}
+
+/* 主题径向渐变之下再垫一层实底，彻底阻隔背后设置页透出造成视觉杂乱 */
+.astrolabe-overlay.theme-aurora,
+.astrolabe-overlay.theme-cyber,
+.astrolabe-overlay.theme-ink,
+.astrolabe-overlay.theme-nordic,
+.astrolabe-overlay.theme-rose {
+  background-color: #08080b;
+}
+
+/* 深空层次：左上暖金/右下冷蓝的极淡星云 + 四角暗角，避免平涂黑底 */
+.astrolabe-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--hf-z-base);
+  background:
+    radial-gradient(ellipse 46% 40% at 22% 26%, rgba(var(--accent-rgb), 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 38% at 80% 62%, rgba(92, 126, 186, 0.13) 0%, transparent 68%),
+    radial-gradient(ellipse 30% 26% at 68% 18%, rgba(160, 130, 210, 0.07) 0%, transparent 70%);
+}
+
+.astrolabe-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--hf-z-base);
+  background: radial-gradient(ellipse 74% 70% at 50% 48%, transparent 42%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* 统一顶部 HUD：居中标题，与搜索/关闭按钮同排 */
+.astro-hud-title {
+  position: absolute;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 19px;
+  border-radius: 999px;
+  font-family: var(--font-heading-en);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: rgba(var(--accent-text-rgb), 0.94);
+  background: rgba(12, 11, 15, 0.58);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.34);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  pointer-events: none;
+  z-index: calc(var(--hf-z-local) + 2);
+}
+
+.hud-ornament {
+  font-size: 8px;
+  letter-spacing: 0;
+  text-indent: 0;
+  color: rgba(var(--accent-rgb), 0.78);
+  text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.55);
+}
+
+.hud-title-text {
+  text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.3);
 }
 
 /* ---- 星辰背景 ---- */
@@ -714,9 +803,9 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 /* ---- 搜索框 ---- */
 .search-launch-btn-wrap {
   position: absolute;
-  top: var(--hf-s-xl);
-  left: var(--hf-s-xl);
-  z-index: var(--hf-z-local);
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: 16px;
+  z-index: calc(var(--hf-z-local) + 3);
   display: flex;
   justify-content: flex-start;
 }
@@ -730,31 +819,35 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 
 /* 收起态启动按钮：仅一个 🔍，不遮挡星盘节点 */
 .search-launch-btn {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.25);
-  background: rgba(var(--bg-card-rgb), 0.7);
-  color: rgba(var(--accent-text-rgb), 0.85);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.3);
+  background: rgba(14, 13, 18, 0.6);
+  color: rgba(var(--accent-text-rgb), 0.92);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.12);
-  transition: all var(--hf-motion-xl) var(--hf-ease-base);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   animation: fade-in var(--hf-motion-2xl) var(--hf-ease-out) backwards;
 }
 
 .search-launch-btn:hover {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.85);
-  box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.22);
+  border-color: rgba(var(--accent-rgb), 0.72);
+  background: rgba(var(--accent-rgb), 0.12);
+  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transform: scale(1.06);
 }
 
 .launch-icon {
-  font-size: var(--hf-f-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
 }
 
@@ -1036,57 +1129,47 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
   color: var(--text-bright);
 }
 
-/* ---- 关闭按钮 ---- */
-/* ---- 视图切换 + 3D 星球容器 ---- */
-.astrolabe-view-switch {
+/* ---- 3D 星球容器：避开顶部 HUD 与底部提示条，整屏居中 ---- */
+.astrolabe-scene-3d {
   position: absolute;
-  top: 18px;
+  left: 0;
+  right: 0;
+  top: calc(58px + env(safe-area-inset-top, 0px));
+  bottom: 46px;
+  z-index: calc(var(--hf-z-local) - 7);
+  cursor: grab;
+  touch-action: none;
+}
+.astrolabe-scene-3d:active { cursor: grabbing; }
+.astrolabe-scene-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.a3d-tip {
+  position: absolute;
+  bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid rgba(var(--accent-rgb), 0.18);
-  background: rgba(var(--hf-bg-elevated-rgb, 20, 17, 14), 0.96);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-  z-index: calc(var(--hf-z-local) + 6);
-}
-.astrolabe-view-switch button {
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 14px;
-  background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.6);
-  font-size: 12px;
-  cursor: pointer;
-}
-.astrolabe-view-switch button.active {
-  background: rgba(var(--accent-rgb), 0.24);
-  color: var(--accent-text);
-}
-.astrolabe-view-switch button:disabled { opacity: 0.35; cursor: not-allowed; }
-.astrolabe-scene-3d {
-  position: absolute;
-  inset: 0;
-  z-index: calc(var(--hf-z-local) - 7);
-  cursor: grab;
-}
-.astrolabe-scene-3d:active { cursor: grabbing; }
-.astrolabe-scene-3d canvas { display: block; }
-.a3d-tip {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
+  align-items: center;
+  gap: 7px;
   white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   font-size: 11px;
-  color: rgba(var(--accent-text-rgb), 0.72);
-  padding: 4px 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(var(--accent-text-rgb), 0.62);
+  padding: 6px 15px;
   border-radius: 999px;
-  background: rgba(var(--hf-bg-elevated-rgb, 20, 17, 14), 0.94);
+  background: rgba(11, 10, 14, 0.62);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   pointer-events: none;
   z-index: calc(var(--hf-z-local) + 6);
+}
+
+.tip-star {
+  font-size: 8px;
+  color: rgba(var(--accent-rgb), 0.88);
 }
 
 /* 聚焦卡：点开房间后的大图标 + 名称 + 明确的进入动作 */
@@ -1095,8 +1178,8 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
   right: 32px;
   bottom: 32px;
   width: 218px;
-  padding: 16px 14px 14px;
-  border-radius: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.32);
   background: rgba(var(--hf-bg-elevated-rgb, 24, 20, 16), 0.92);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
@@ -1144,34 +1227,42 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
 }
 .afc-enter:hover { background: rgba(var(--accent-rgb), 0.28); }
 
+/* 搜索 / 关闭与标题同高（44px 命中区） */
+.astrolabe-close,
+.search-launch-btn { width: 44px; height: 44px; }
+
 .astrolabe-close {
   position: absolute;
-  top: var(--hf-s-xl);
-  right: var(--hf-s-xl);
-  z-index: var(--hf-z-local);
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(var(--accent-rgb), 0.15);
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  z-index: calc(var(--hf-z-local) + 3);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.3);
   border-radius: 50%;
-  background: rgba(var(--bg-card-rgb), 0.5);
-  color: rgba(var(--accent-text-rgb), 0.85);
+  background: rgba(14, 13, 18, 0.6);
+  color: rgba(var(--accent-text-rgb), 0.92);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--hf-motion-xl) var(--hf-ease-base);
-  animation: fade-in calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) backwards;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: fade-in var(--hf-motion-2xl) var(--hf-ease-out) backwards;
   animation-delay: calc(var(--hf-motion-md) - 20ms);
 }
 
 .astrolabe-close:hover {
-  background: rgba(var(--accent-rgb), 0.1);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.3);
+  border-color: rgba(var(--accent-rgb), 0.72);
+  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .close-cross {
-  font-size: var(--hf-f-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
 }
 
@@ -1300,6 +1391,19 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
   transition: transform var(--hf-motion-xl) var(--hf-ease-base), opacity var(--hf-motion-xl) var(--hf-ease-base);
   animation: node-appear calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) backwards;
   animation-delay: var(--node-delay, 0s);
+}
+
+/* 透明命中层：按缩放反向补偿，保证降级 2D 下每个节点至少 ~46px 好点 */
+.astrolabe-node::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(46px * var(--stage-scale, 1));
+  height: calc(46px * var(--stage-scale, 1));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
 }
 
 /* 节点内容层：反向自转抵消父层公转，保持图标与文字始终正立 */
@@ -1593,20 +1697,26 @@ useBodyScrollLock(() => astrolabe.visibility.value.visible)
    无需再按断点收缩节点字号，避免小屏标签过小难以辨认。 */
 @media (max-width: 520px) {
   .astrolabe-caption {
-    white-space: normal;
-    width: min(78vw, 320px);
-    text-align: center;
-    line-height: 1.5;
-    /* 舞台整体有缩放，必须保留反缩放：固定 11px 会被缩到约 5px 看不清 */
-    font-size: calc(10px * var(--inv-scale, 1));
+    display: none;
   }
   .astrolabe-focus-card {
-    left: 7vw;
-    right: 7vw;
-    bottom: 12px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
     width: auto;
   }
+  .astrolabe-search {
+    width: calc(100vw - 88px);
+  }
+  .astro-hud-title {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+  }
 }
+
+/* 聚焦卡出现时隐藏底部操作提示，避免相互遮挡 */
+.astrolabe-overlay:has(.astrolabe-focus-card) .a3d-tip { display: none; }
 
 /* 尊重「减少动态效果」系统偏好：关闭公转/呼吸等持续动画，避免眩晕并省电 */
 @media (prefers-reduced-motion: reduce) {

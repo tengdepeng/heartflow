@@ -67,6 +67,13 @@ let _isTauri: boolean | null = null
 /** 检测是否运行在 Tauri 环境 */
 async function detectTauri(): Promise<boolean> {
   if (_isTauri !== null) return _isTauri
+  // ★ 先看 Tauri v2 runtime 注入的 __TAURI_INTERNALS__：
+  //   @tauri-apps/api 2.12 的 isTauri() 只读 globalThis.isTauri，未开 withGlobalTauri
+  //   的 release WebView 里恒为 false ⇒ 曾把桌面端整体误判为 web（存储回落 localStorage）。
+  if (isTauriRuntime()) {
+    _isTauri = true
+    return true
+  }
   try {
     // Tauri v2 通过 @tauri-apps/api 的 check 方式
     const { isTauri } = await import('@tauri-apps/api/core')
@@ -180,10 +187,16 @@ function getCapabilities(type: PlatformType, os: OSPlatform): PlatformCapabiliti
     }
   }
 
+  const navigatorWithStorage = navigator as Navigator & {
+    storage?: { getDirectory?: () => Promise<FileSystemDirectoryHandle> }
+  }
+  const hasOpfs = typeof navigatorWithStorage.storage?.getDirectory === 'function'
+
   if (type === 'pwa') {
     return {
       ...base,
-      fileSystem: 'showDirectoryPicker' in window,
+      // 沙箱文件系统：FS Access 目录授权或 OPFS 大书分块存储任一可用
+      fileSystem: 'showDirectoryPicker' in window || hasOpfs,
       nativeNotification: 'Notification' in window && 'serviceWorker' in navigator,
       backgroundTimer: 'serviceWorker' in navigator,
       hapticFeedback: os === 'ios' || os === 'android',
@@ -192,10 +205,10 @@ function getCapabilities(type: PlatformType, os: OSPlatform): PlatformCapabiliti
     }
   }
 
-  // web (browser)
+  // web (browser)：不伪装原生能力；OPFS 可用时开放沙箱文件系统（大书分块正文）
   return {
     ...base,
-    nativeNotification: 'Notification' in window,
+    fileSystem: hasOpfs,
     nativeClipboard: 'clipboard' in navigator,
     hapticFeedback: os === 'ios' || os === 'android',
   }
@@ -237,10 +250,11 @@ export async function initPlatform(): Promise<PlatformInfo> {
 /** 获取已缓存平台信息（必须在 initPlatform 之后调用） */
 export function getPlatform(): PlatformInfo {
   if (!_cached) {
-    // 兜底：同步构造一个基础检测（非 Tauri 环境）
+    // 兜底：同步构造一个基础检测；Tauri runtime 已存在时直接判为 tauri，
+    // 避免模块初始化顺序早于 initPlatform() 时把缓存固定成 web。
     const os = detectOS()
     const device = detectDevice()
-    const type: PlatformType = detectPWA() ? 'pwa' : 'web'
+    const type: PlatformType = isTauriRuntime() ? 'tauri' : detectPWA() ? 'pwa' : 'web'
     _cached = {
       type,
       os,

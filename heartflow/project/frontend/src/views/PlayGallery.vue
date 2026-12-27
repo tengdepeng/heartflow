@@ -1532,7 +1532,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1px solid rgba(107, 159, 196, 0.15);
+  border: 1px solid rgba(var(--accent-rgb), .15);
   background: transparent;
   cursor: pointer;
   display: flex;
@@ -1543,8 +1543,8 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   padding: 0;
 }
 .seed-water-btn:hover:not(:disabled) {
-  border-color: rgba(96, 165, 250, 0.4);
-  background: rgba(96, 165, 250, 0.08);
+  border-color: rgba(var(--accent-rgb), .4);
+  background: rgba(var(--accent-rgb), .08);
   transform: scale(1.15);
 }
 .seed-water-btn:active:not(:disabled) {
@@ -1555,8 +1555,8 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   cursor: not-allowed;
 }
 .seed-water-btn.watered {
-  border-color: rgba(96, 165, 250, 0.3);
-  background: rgba(96, 165, 250, 0.06);
+  border-color: rgba(var(--accent-rgb), .3);
+  background: rgba(var(--accent-rgb), .06);
 }
 /* 生长进度条 */
 .seed-progress-bar {

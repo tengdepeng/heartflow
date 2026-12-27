@@ -150,6 +150,9 @@ const wideContentWidthCtrl = createCssNumberControl('ui:wide-content-width', '--
 // 统一消费 --hf-bottom-safe（默认 80px = 原最多房间用的值），用户可调 40-160px。
 const bottomSafeSpaceCtrl = createCssNumberControl('ui:bottom-safe-space', '--hf-bottom-safe', 80, 'px', 40, 160)
 
+// ---- 幕僚小人大小（超级自定义 · 80%–320%，默认 200% 解决手机/桌面都过小，可自由缩放）----
+const companionSizeCtrl = createCssNumberControl('ui:companion-size', '--hf-companion-size', 200, '', 80, 320)
+
 // ---- 预置模板卡桌面版式（超级自定义 · 六版全做、可关回现状）----
 // 仅 >=1024px 生效；窄屏固定两列纵向（390px 破版修复后的形态），不受此设置影响。
 // flex = 原始自然排布（关闭态，零行为变化），其余五版由 :root 的
@@ -391,6 +394,7 @@ export function useAppearance() {
     glassMulWhite: glassMulWhiteCtrl.state,
     wideContentWidth: wideContentWidthCtrl.state,
     bottomSafeSpace: bottomSafeSpaceCtrl.state,
+    companionSize: companionSizeCtrl.state,
     presetCardLayout: presetCardLayoutCtrl.state,
     tileLiteMode: tileLiteModeCtrl.state,
     tileLiteBgAlpha: tileLiteBgAlphaCtrl.state,
@@ -449,6 +453,7 @@ export function useAppearance() {
     setGlassMulWhite: glassMulWhiteCtrl.set,
     setWideContentWidth: wideContentWidthCtrl.set,
     setBottomSafeSpace: bottomSafeSpaceCtrl.set,
+    setCompanionSize: companionSizeCtrl.set,
     setPresetCardLayout: presetCardLayoutCtrl.set,
     setTileLiteMode: tileLiteModeCtrl.set,
     setTileLiteBgAlpha: tileLiteBgAlphaCtrl.set,
@@ -512,6 +517,7 @@ export function initAppearance(): void {
   glassMulWhiteCtrl.set(glassMulWhiteCtrl.state.value)
   wideContentWidthCtrl.set(wideContentWidthCtrl.state.value)
   bottomSafeSpaceCtrl.set(bottomSafeSpaceCtrl.state.value)
+  companionSizeCtrl.set(companionSizeCtrl.state.value)
   // 版式只重放 dataset，不重复写 KV（模块加载已 apply 一次）
   if (typeof document !== 'undefined') document.documentElement.dataset.presetLayout = presetCardLayoutCtrl.state.value
   tileLiteBgAlphaCtrl.set(tileLiteBgAlphaCtrl.state.value)

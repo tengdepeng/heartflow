@@ -76,7 +76,7 @@ const roam = computed(() => pickRandomWithContext(recall.memories.value, Date.no
 </template>
 
 <style scoped>
-.anniv-panel { padding: var(--hf-s-lg, 20px); border: 1px solid var(--hf-line, var(--border)); border-radius: 14px; background: var(--hf-surface-1, var(--card)); color: var(--foreground); }
+.anniv-panel { padding: var(--hf-s-lg, 20px); border: 1px solid var(--hf-line, var(--border)); border-radius: var(--hf-r-lg); background: var(--hf-surface-1, var(--card)); color: var(--foreground); }
 .ap-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .ap-head h2 { margin: 0; font-size: 16px; font-weight: 500; }
 .ap-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted-foreground); }

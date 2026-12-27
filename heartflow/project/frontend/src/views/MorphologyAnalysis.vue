@@ -20,10 +20,11 @@
         <div class="mc-hint">
           <label class="mc-hint-label" for="mc-hint-select">语言提示</label>
           <select id="mc-hint-select" v-model="hint" class="mc-select">
-            <option value="">自动判别</option>
-            <option value="greek">古希腊语</option>
-            <option value="sanskrit">梵语</option>
-          </select>
+          <option value="">自动判别</option>
+          <option value="greek">古希腊语</option>
+          <option value="sanskrit">梵语</option>
+          <option value="arabic">阿拉伯语</option>
+        </select>
         </div>
       </div>
 
@@ -106,7 +107,7 @@
 
       <!-- 说明 -->
       <div class="mc-help">
-        当前覆盖：古希腊语（εἰμί / εἶμι / φημί / δίδωμι / 异相动词…）· 梵语（√as / √bhū / √kṛ / √vid，含连声）。
+        当前覆盖：古希腊语（εἰμί / εἶμι / φημί / δίδωμι / 异相动词…）· 梵语（√as / √bhū / √kṛ / √vid，含连声）· 阿拉伯语（كَتَبَ / ذَهَبَ，原生脚本直判）。
         拉丁语引擎已独立落地，接线路径另计。
       </div>
 

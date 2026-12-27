@@ -218,4 +218,31 @@ describe('TtsControlPanel 听书控制', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.ttp-sentence.is-active').exists()).toBe(false)
   })
+
+  it('待机时也挂出跟读评分面板，目标句取文本第一句', async () => {
+    setupSupported()
+    const wrapper = await mountPanel('春眠不觉晓。处处闻啼鸟。')
+    expect(wrapper.find('.srp').exists()).toBe(true)
+    expect(wrapper.find('.srp-quote').text()).toBe('春眠不觉晓。')
+  })
+
+  it('空文本不挂跟读评分面板', async () => {
+    setupSupported()
+    const wrapper = await mountPanel('')
+    expect(wrapper.find('.srp').exists()).toBe(false)
+  })
+
+  it('待机目标句跳过无标点的书名/标题，挑一句带标点的短句', async () => {
+    setupSupported()
+    const wrapper = await mountPanel('书名\n第一章 前言 我一直在想，这本书到底要写成什么样。')
+    expect(wrapper.find('.srp-quote').text()).toBe('第一章 前言 我一直在想，这本书到底要写成什么样。')
+  })
+
+  it('不支持 TTS 时仍挂跟读评分面板（真机 WebView 无 speechSynthesis 也能跟读）', async () => {
+    setupUnsupported()
+    const wrapper = await mountPanel('第一句。第二句。')
+    expect(wrapper.text()).toContain('不支持语音朗读')
+    expect(wrapper.find('.srp').exists()).toBe(true)
+    expect(wrapper.find('.srp-quote').text()).toBe('第一句。')
+  })
 })

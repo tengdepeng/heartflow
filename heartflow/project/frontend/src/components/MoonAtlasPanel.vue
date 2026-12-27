@@ -195,7 +195,7 @@ function pick(f: LunarFeature): void {
 .mna-basin { fill: rgba(160, 130, 190, 0.28); }
 .mna-rupes { fill: rgba(220, 180, 140, 0.32); }
 .mna-card {
-  margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(138, 180, 255, 0.35);
+  margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), .35);
   border-radius: var(--hf-r-md); background: rgba(14, 18, 34, 0.5);
 }
 .mna-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }

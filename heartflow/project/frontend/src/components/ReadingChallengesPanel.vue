@@ -182,7 +182,7 @@ function onRemove(id: string): void {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(6, 182, 212, 0.07), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
-  border: 1px solid rgba(6, 182, 212, 0.16);
+  border: 1px solid rgba(var(--accent-rgb), .16);
 }
 
 .rcp-head {
@@ -275,16 +275,16 @@ function onRemove(id: string): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(6, 182, 212, 0.25);
-  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), .25);
+  background: rgba(var(--accent-rgb), .08);
   color: #a89e90;
   cursor: pointer;
 }
 
 .rcp-type-btn--on {
-  border-color: rgba(125, 211, 252, 0.5);
-  background: rgba(125, 211, 252, 0.16);
-  color: #7dd3fc;
+  border-color: rgba(var(--accent-rgb), .5);
+  background: rgba(var(--accent-rgb), .16);
+  color: var(--accent-text);
 }
 
 .rcp-form-row {

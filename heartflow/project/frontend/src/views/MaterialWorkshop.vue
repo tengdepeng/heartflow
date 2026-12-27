@@ -111,10 +111,10 @@
           v-for="pack in packs"
           :key="pack.id"
           class="pack-card"
-          :class="{ 'pack-card--active': pack.id === activeId }"
+          :class="{ 'pack-card--active': pack.id === style.activeId }"
           role="button"
           tabindex="0"
-          :aria-pressed="pack.id === activeId"
+          :aria-pressed="pack.id === style.activeId"
           :aria-label="'切换风格包 ' + pack.name"
           @click="handleActivatePack(pack.id)"
           @keydown.enter.prevent="handleActivatePack(pack.id)"
@@ -130,8 +130,16 @@
             </div>
             <h3 class="pack-card-name">{{ pack.name }}</h3>
             <span class="pack-card-mode">{{ pack.theme.mode === 'dark' ? '暗色' : '亮色' }}</span>
+            <button
+              v-if="!style.isBuiltinPack(pack.id)"
+              type="button"
+              class="pack-card-remove"
+              :aria-label="'卸载风格包 ' + pack.name"
+              title="卸载这个风格包（恢复默认内置主题）"
+              @click.stop="handleRemovePack(pack.id)"
+            >卸载</button>
           </div>
-          <div class="pack-card-active-badge" v-if="pack.id === activeId">
+          <div class="pack-card-active-badge" v-if="pack.id === style.activeId">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M20 6L9 17l-5-5" />
             </svg>
@@ -847,7 +855,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 const { entranceRef, entranceClass } = useViewEntrance()
 const nav = useRoomNavigation()
 const style = useStyle()
-const { packs, activeId } = style
+const { packs } = style
 const configBridge = useConfig()
 const { config: configRef } = configBridge
 
@@ -862,9 +870,9 @@ const {
   handlePaletteChange, handleResetPalette, handleApplyPalette, handleSelectMetaphor,
 } = useMwPalette(configRef, configBridge)
 const {
-  createForm, handleCreatePack, handleActivatePack,
+  createForm, handleCreatePack, handleActivatePack, handleRemovePack,
   fileInputRef, importMessage, importMessageType, handleExportPack, handleImportPack,
-} = useMwPack(style, activeId)
+} = useMwPack(style)
 
 // ---- 房间模板市场 ----
 const mwTpl = useMwRoomTemplates()
@@ -1259,6 +1267,24 @@ function doAbsorbAllHandwritten() {
   letter-spacing: 0.5px;
 }
 
+.pack-card-remove {
+  align-self: flex-start;
+  margin-top: var(--hf-s-xxs);
+  padding: 2px 8px;
+  border-radius: var(--hf-r-pill, 999px);
+  border: 1px solid var(--mw-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--hf-f-micro);
+  cursor: pointer;
+  transition: all var(--hf-motion-sm, 0.15s) ease;
+}
+
+.pack-card-remove:hover {
+  color: var(--danger, #f56c6c);
+  border-color: var(--danger, #f56c6c);
+}
+
 .pack-card-active-badge {
   position: absolute;
   top: var(--hf-s-sm);
@@ -1399,7 +1425,7 @@ function doAbsorbAllHandwritten() {
 }
 
 .mode-btn.active {
-  background: rgba(184, 160, 128, 0.15);
+  background: rgba(var(--accent-rgb), .15);
   color: var(--mw-accent-text, #b8a080);
 }
 
@@ -1463,14 +1489,14 @@ function doAbsorbAllHandwritten() {
 }
 
 .mw-btn--primary {
-  background: rgba(184, 160, 128, 0.15);
-  border-color: rgba(184, 160, 128, 0.2);
+  background: rgba(var(--accent-rgb), .15);
+  border-color: rgba(var(--accent-rgb), .2);
   color: var(--mw-accent-text, #b8a080);
 }
 
 .mw-btn--primary:hover:not(:disabled) {
-  background: rgba(184, 160, 128, 0.25);
-  border-color: rgba(184, 160, 128, 0.35);
+  background: rgba(var(--accent-rgb), .25);
+  border-color: rgba(var(--accent-rgb), .35);
 }
 
 .mw-btn--file {
@@ -2064,10 +2090,10 @@ function doAbsorbAllHandwritten() {
 .tpl-card {
   position: relative;
   display: flex;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   overflow: hidden;
   cursor: pointer;
-  border: 1px solid rgba(184, 160, 128, 0.15);
+  border: 1px solid rgba(var(--accent-rgb), .15);
   background: var(--mw-surface, rgba(255, 255, 255, 0.04));
   transition: all 0.18s var(--hf-ease-base);
 }
@@ -2280,7 +2306,7 @@ function doAbsorbAllHandwritten() {
 /* ---- 笔记骨架卡 ---- */
 .tpl-note-card {
   background: rgba(0, 0, 0, 0.15);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   margin-bottom: 6px;
   overflow: hidden;
 }

@@ -81,7 +81,7 @@ describe('TestamentPanel 殿堂遗嘱', () => {
     const inputs = wrapper.findAll('.will-input')
     await inputs[0].setValue('传家之嘱')
     await inputs[1].setValue('我')
-    const createBtn = wrapper.findAll('.will-btn').find(b => b.text() === '立嘱')
+    const createBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '立嘱')
     await createBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     const records = (await storedKV())[TESTAMENTS_KEY]
@@ -94,26 +94,26 @@ describe('TestamentPanel 殿堂遗嘱', () => {
     const t = testament({ id: 't_flow', status: 'active', clauses: [{ id: 'c1', title: '条款', content: '内容', type: 'spiritual', beneficiaryIds: [], isCore: true, order: 1 }] })
     const wrapper = await mountPanel({ [TESTAMENTS_KEY]: [t] })
     // 展开详情
-    const detailBtn = wrapper.findAll('.will-btn').find(b => b.text() === '详情')
+    const detailBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '详情')
     await detailBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('详情')
     // 生效中的遗嘱可执行（未禁用）
-    const executeBtn = wrapper.findAll('.will-btn').find(b => b.text() === '执行仪式')
+    const executeBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '执行仪式')
     expect(executeBtn!.attributes('disabled')).toBeUndefined()
   })
 
   it('添加条款', async () => {
     const t = testament({ id: 't_clause' })
     const wrapper = await mountPanel({ [TESTAMENTS_KEY]: [t] })
-    const detailBtn = wrapper.findAll('.will-btn').find(b => b.text() === '详情')
+    const detailBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '详情')
     await detailBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     // 输入框顺序：立嘱表单[0,1] → 条款表单[2,3] → 受益人表单[4,5]
     const inputs = wrapper.findAll('.will-input')
     await inputs[2].setValue('第一条')
     await inputs[3].setValue('把书留给小明')
-    const addBtn = wrapper.findAll('.will-btn').find(b => b.text() === '加条款')
+    const addBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '加条款')
     await addBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('第一条')
@@ -124,14 +124,14 @@ describe('TestamentPanel 殿堂遗嘱', () => {
   it('添加受益人', async () => {
     const t = testament({ id: 't_ben' })
     const wrapper = await mountPanel({ [TESTAMENTS_KEY]: [t] })
-    const detailBtn = wrapper.findAll('.will-btn').find(b => b.text() === '详情')
+    const detailBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '详情')
     await detailBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     // 输入框顺序：立嘱表单[0,1] → 条款表单[2,3] → 受益人表单[4,5]
     const inputs = wrapper.findAll('.will-input')
     await inputs[4].setValue('小红')
     await inputs[5].setValue('挚友')
-    const addBtn = wrapper.findAll('.will-btn').find(b => b.text() === '加受益人')
+    const addBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '加受益人')
     await addBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('小红')
@@ -142,10 +142,10 @@ describe('TestamentPanel 殿堂遗嘱', () => {
   it('封印草稿遗嘱', async () => {
     const t = testament({ id: 't_seal', clauses: [{ id: 'c1', title: '条款', content: '内容', type: 'spiritual', beneficiaryIds: [], isCore: true, order: 1 }] })
     const wrapper = await mountPanel({ [TESTAMENTS_KEY]: [t] })
-    const detailBtn = wrapper.findAll('.will-btn').find(b => b.text() === '详情')
+    const detailBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '详情')
     await detailBtn!.trigger('click')
     await wrapper.vm.$nextTick()
-    const sealBtn = wrapper.findAll('.will-btn').find(b => b.text() === '封印')
+    const sealBtn = wrapper.findAll('.hf-btn').find(b => b.text() === '封印')
     await sealBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     const records = (await storedKV())[TESTAMENTS_KEY]

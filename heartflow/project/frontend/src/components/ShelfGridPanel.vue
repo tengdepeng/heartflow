@@ -346,7 +346,7 @@ function openCompose(b: Book): void {
 
 .sgp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: var(--hf-s-md);
 }
 
@@ -396,7 +396,7 @@ function openCompose(b: Book): void {
   justify-content: center;
   width: 100%;
   height: 100%;
-  font-size: var(--hf-f-xl);
+  font-size: clamp(28px, 5vw, 40px);
   font-weight: var(--hf-fw-medium);
   color: rgba(var(--hf-ink-white-rgb), 0.82);
   letter-spacing: 2px;
@@ -449,16 +449,20 @@ function openCompose(b: Book): void {
 }
 
 .sgp-name {
-  font-size: var(--hf-f-xs);
+  font-size: var(--hf-f-sm);
+  line-height: 1.4;
   color: rgba(var(--text-primary-rgb), 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  min-height: 2.8em;
 }
 
 .sgp-author {
-  font-size: var(--hf-f-micro);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--text-primary-rgb), 0.45);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -605,10 +609,25 @@ function openCompose(b: Book): void {
   text-align: center;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .sgp-grid {
-    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-    gap: var(--hf-s-sm);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sgp-card {
+    padding: 6px;
+  }
+  .sgp-name {
+    font-size: var(--hf-f-base);
+  }
+  .sgp-read {
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-xs) var(--hf-s-sm);
+  }
+  .sgp-ring,
+  .sgp-ring-val {
+    width: 32px;
+    height: 32px;
   }
 }
 </style>

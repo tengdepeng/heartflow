@@ -103,7 +103,7 @@ onMounted(() => {
 .cgl-panel {
   border: 1px solid var(--color-border-tertiary);
   border-radius: var(--border-radius-lg);
-  padding: 18px 20px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   margin: 20px 0;
   background: var(--color-background-secondary);
 }

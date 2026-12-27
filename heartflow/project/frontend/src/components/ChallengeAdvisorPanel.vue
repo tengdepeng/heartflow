@@ -205,13 +205,13 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
 .cap-btn {
   margin-left: auto;
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), .3);
+  background: rgba(var(--accent-rgb), .1);
   color: var(--accent-text, var(--accent));
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
   transition: all var(--hf-motion-md);
 }
-.cap-btn:hover { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); }
+.cap-btn:hover { background: rgba(var(--accent-rgb), .18); border-color: rgba(var(--accent-rgb), .45); }
 
 .cap-insights { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .cap-insights li { font-size: var(--hf-f-xs); color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); line-height: 1.5; }

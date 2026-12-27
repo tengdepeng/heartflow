@@ -179,7 +179,7 @@ const lastActiveLabel = computed(() => {
   flex-direction: column;
   gap: var(--hf-s-lg);
   padding: var(--hf-s-lg) var(--hf-s-lg);
-  border: 1px solid rgba(196, 138, 106, 0.18);
+  border: 1px solid rgba(var(--accent-rgb), .18);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(196, 138, 106, 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
 }

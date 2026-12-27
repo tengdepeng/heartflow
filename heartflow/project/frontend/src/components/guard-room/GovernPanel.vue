@@ -182,6 +182,8 @@
               导出选中 ({{ selectedExportKeys.length }})
             </button>
           </div>
+          <!-- 逻辑文件树 / 目录浏览（默认关，复用模块目录口径） -->
+          <LogicalFileTreePanel />
           <!-- 遗忘方法选择 -->
           <div class="sub-card-section" v-if="forgetTarget">
             <h5 class="sub-card-section-title">遗忘「{{ forgetTarget.name }}」</h5>
@@ -337,6 +339,8 @@ import { useHallExit } from '../../modules/data-sovereignty/composables/useHallE
 import { FORGET_METHODS } from '../../modules/data-sovereignty'
 import ForgettingRitual from '../../components/data-sovereignty/ForgettingRitual.vue'
 import HallExitTransition from '../../components/data-sovereignty/HallExitTransition.vue'
+import LogicalFileTreePanel from './LogicalFileTreePanel.vue'
+import { MODULE_CATALOG, fullPrefix } from '../../modules/guard/logical-file-tree'
 import CrossDevicePanel from '../../components/data-sovereignty/CrossDevicePanel.vue'
 import ExtraditionPanel from '../../components/data-sovereignty/ExtraditionPanel.vue'
 
@@ -427,37 +431,20 @@ interface DataInventoryItem {
   rawSize: number
 }
 
-const MODULE_CATALOG: { key: string; name: string; icon: string; prefix: string }[] = [
-  { key: 'knowledge', name: '知识节点', icon: '📚', prefix: 'hf:knowledge' },
-  { key: 'mood', name: '情绪记录', icon: '📝', prefix: 'hf:mood' },
-  { key: 'anchor', name: '锚点数据', icon: '⚓', prefix: 'hf:anchor' },
-  { key: 'goal', name: '目标', icon: '🎯', prefix: 'hf:goal' },
-  { key: 'contact', name: '联系人', icon: '👤', prefix: 'hf:contacts' },
-  { key: 'guard', name: '访问记录', icon: '🔐', prefix: 'hf:guard' },
-  { key: 'timer', name: '计时数据', icon: '⏱', prefix: 'hf:timer' },
-  { key: 'note', name: '笔记', icon: '📓', prefix: 'hf:note' },
-  { key: 'constitution', name: '宪法配置', icon: '⚖', prefix: 'hf:constitution' },
-  { key: 'plugin', name: '插件', icon: '🧩', prefix: 'hf:plugin' },
-  { key: 'carrier', name: '载体', icon: '📦', prefix: 'hf:carrier' },
-  { key: 'emotion', name: '情绪', icon: '💜', prefix: 'hf:emotion' },
-  { key: 'relation', name: '关系', icon: '🔗', prefix: 'hf:relation' },
-  { key: 'scene', name: '场景预设', icon: '🎬', prefix: 'hf:scene' },
-  { key: 'config', name: '系统配置', icon: '⚙', prefix: 'hf:config' },
-]
-
 const dataInventory = computed<DataInventoryItem[]>(() => {
   return MODULE_CATALOG.map(m => {
+    const prefix = fullPrefix(m)
     let total = 0
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i)
-        if (k && k.startsWith(m.prefix)) {
+        if (k && k.startsWith(prefix)) {
           total += localStorage.getItem(k)?.length || 0
         }
       }
     } catch { /* ignore */ }
     const size = total > 1024 ? `${(total / 1024).toFixed(1)}KB` : `${total}B`
-    return { ...m, size, rawSize: total }
+    return { ...m, prefix, size, rawSize: total }
   }).filter(m => m.rawSize > 0)
 })
 
@@ -467,9 +454,10 @@ function exportSelected() {
   const data: Record<string, any> = {}
   for (const m of MODULE_CATALOG) {
     if (!selectedExportKeys.value.includes(m.key)) continue
+    const prefix = fullPrefix(m)
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i)
-      if (k && k.startsWith(m.prefix)) {
+      if (k && k.startsWith(prefix)) {
         try { data[k] = JSON.parse(localStorage.getItem(k) || '') } catch { data[k] = localStorage.getItem(k) }
       }
     }

@@ -174,6 +174,6 @@ onMounted(() => { refreshTick.value++ })
 .aap-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .aap-item-title { font-size: var(--hf-f-sm); color: var(--text-high); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aap-item-meta { font-size: var(--hf-f-xs); color: var(--text-secondary); }
-.aap-restore-btn { flex-shrink: 0; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-xs); cursor: pointer; background: rgba(90, 184, 160, 0.12); border: 1px solid rgba(90, 184, 160, 0.35); color: var(--accent-cyan, #5ab8a0); font-size: var(--hf-f-xs); }
-.aap-restore-btn:hover { background: rgba(90, 184, 160, 0.24); }
+.aap-restore-btn { flex-shrink: 0; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-xs); cursor: pointer; background: rgba(var(--success-rgb), .12); border: 1px solid rgba(var(--success-rgb), .35); color: var(--accent-cyan, #5ab8a0); font-size: var(--hf-f-xs); }
+.aap-restore-btn:hover { background: rgba(var(--success-rgb), .24); }
 </style>

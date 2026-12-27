@@ -56,6 +56,18 @@ describe('ImmersiveReaderPanel', () => {
     expect(wrapper.findAll('.ird-paragraph')).toHaveLength(4)
   })
 
+  it('大书滚动模式按批渲染：首批 120 段，点「继续加载」追加后续批次', async () => {
+    const paragraphs = Array.from({ length: 300 }, (_, i) => `第${i}段` + '字'.repeat(100))
+    const wrapper = await getWrapper(paragraphs)
+    expect(wrapper.findAll('.ird-paragraph')).toHaveLength(120)
+    expect(wrapper.find('[data-test="ird-scroll-more"]').exists()).toBe(true)
+    await wrapper.find('[data-test="ird-scroll-more"]').trigger('click')
+    expect(wrapper.findAll('.ird-paragraph')).toHaveLength(240)
+    await wrapper.find('[data-test="ird-scroll-more"]').trigger('click')
+    expect(wrapper.findAll('.ird-paragraph')).toHaveLength(300)
+    expect(wrapper.find('[data-test="ird-scroll-more"]').exists()).toBe(false)
+  })
+
   it('切到翻页模式仅渲染当前页并显示翻页按钮', async () => {
     const wrapper = await getWrapper()
     await btnByText(wrapper, '翻页').trigger('click')
@@ -63,6 +75,39 @@ describe('ImmersiveReaderPanel', () => {
     expect(wrapper.findAll('.ird-paragraph')).toHaveLength(2)
     expect(wrapper.find('.ird-indicator').text()).toBe('1 / 2')
     expect(btnByText(wrapper, '下一页').attributes('disabled')).toBeUndefined()
+  })
+
+  it('翻页↔滚动切换不会把进度误写成渲染窗最后一段（回归：offsetTop 恒 0）', async () => {
+    const paragraphs = Array.from({ length: 200 }, (_, i) => `第${i}段正文`)
+    const wrapper = await getWrapper(paragraphs)
+    await btnByText(wrapper, '翻页').trigger('click')
+    await new Promise(resolve => setTimeout(resolve, 20))
+    await btnByText(wrapper, '滚动').trigger('click')
+    // 等过程化滚动保护窗口结束后再触发一次滚动事件
+    await new Promise(resolve => setTimeout(resolve, 180))
+    await wrapper.find('.ird-surface').trigger('scroll')
+    const vals = (wrapper.emitted('progress') ?? []).map(e => e[0])
+    expect(vals).not.toContain(199)
+  })
+
+  it('大书字符分页长段跨页切分，首页不只剩标题', async () => {
+    const body = '字'.repeat(1000)
+    const wrapper = await getWrapper(['第一章 超大单章测试', body])
+    await btnByText(wrapper, '翻页').trigger('click')
+    expect(wrapper.find('.ird-indicator').text()).toBe('1 / 3')
+    const page1 = wrapper.findAll('.ird-paragraph')
+    expect(page1).toHaveLength(2)
+    expect(page1[0].text()).toBe('第一章 超大单章测试')
+    expect(page1[1].text().length).toBe(411)
+    expect(page1[1].classes()).toContain('is-first-slice')
+    await btnByText(wrapper, '下一页').trigger('click')
+    const page2 = wrapper.findAll('.ird-paragraph')
+    expect(page2).toHaveLength(1)
+    expect(page2[0].text().length).toBe(420)
+    expect(page2[0].classes()).not.toContain('is-first-slice')
+    await btnByText(wrapper, '下一页').trigger('click')
+    expect(wrapper.find('.ird-indicator').text()).toBe('3 / 3')
+    expect(wrapper.findAll('.ird-paragraph')[0].text().length).toBe(169)
   })
 
   it('翻到下一页更新页码并回传进度', async () => {

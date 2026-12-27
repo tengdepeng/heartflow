@@ -760,9 +760,9 @@ async function uninstall(id: string) {
 }
 
 .pl-btn-uninstall:hover {
-  color: #ef9a9a;
-  border-color: rgba(239, 154, 154, 0.3);
-  background: rgba(239, 154, 154, 0.08);
+  color: var(--danger);
+  border-color: rgba(var(--danger-rgb), .3);
+  background: rgba(var(--danger-rgb), .08);
 }
 
 /* === Entrance Animation === */

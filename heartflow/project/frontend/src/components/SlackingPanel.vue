@@ -228,9 +228,9 @@ onUnmounted(() => {
   background: rgba(var(--accent-rgb), 0.16);
 }
 .slk-btn-stop {
-  border-color: rgba(224, 108, 108, 0.4);
-  background: rgba(224, 108, 108, 0.12);
-  color: #e08c8c;
+  border-color: rgba(var(--danger-rgb), .4);
+  background: rgba(var(--danger-rgb), .12);
+  color: var(--danger);
 }
 .slk-btn-ghost {
   border-color: rgba(var(--accent-rgb), 0.12);

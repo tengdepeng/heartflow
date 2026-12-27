@@ -17,6 +17,37 @@ export interface IReaderDocDeps {
   api: typeof import('../../../engine/library/api')
 }
 
+export function decodeFileTextPayload(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  const trimmed = raw.trim()
+  if (trimmed.length >= 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    try {
+      const parsed = JSON.parse(trimmed)
+      if (typeof parsed === 'string') return parsed
+    } catch {
+      // 不是合法 JSON 字符串就按原文返回（桌面端 Rust 返回裸正文）
+    }
+  }
+  return raw
+}
+
+/** 正文 Markdown 若以与文章标题相同的 H1 开头，去掉重复标题（阅读面自带大标题） */
+export function stripLeadingDuplicateTitle(markdown: string, title: string): string {
+  const target = (title ?? '').replace(/\s+/g, ' ').trim()
+  if (!markdown || !target) return markdown
+  const lines = markdown.split(/\r?\n/)
+  let i = 0
+  while (i < lines.length && !lines[i].trim()) i++
+  if (i >= lines.length) return markdown
+  const m = lines[i].trim().match(/^#\s+(.+?)\s*#*$/)
+  if (!m) return markdown
+  const heading = m[1].replace(/\s+/g, ' ').trim()
+  if (heading !== target) return markdown
+  const rest = lines.slice(i + 1)
+  while (rest.length && !rest[0].trim()) rest.shift()
+  return rest.join('\n')
+}
+
 export function useArticleReaderDocument(deps: IReaderDocDeps) {
   const rawMd = ref('')
   const html = ref('')
@@ -51,7 +82,7 @@ export function useArticleReaderDocument(deps: IReaderDocDeps) {
     if (a.contentTextPath) {
       const r = await deps.api.readTextFile(a.contentTextPath)
       if (r.success && r.data) {
-        plainText.value = r.data
+        plainText.value = decodeFileTextPayload(r.data)
         return
       }
     }
@@ -123,8 +154,10 @@ export function useArticleReaderDocument(deps: IReaderDocDeps) {
       loadError.value = r.error ?? '读取正文失败'
       html.value = renderMarkdown(a.excerpt || '')
     } else {
-      rawMd.value = r.data
-      html.value = renderMarkdown(r.data)
+      // 网页端本地后端把正文 JSON 编码返回，桌面端 Rust 返回裸字符串；统一解成正文
+      const md = stripLeadingDuplicateTitle(decodeFileTextPayload(r.data), a.title)
+      rawMd.value = md
+      html.value = renderMarkdown(md)
     }
     await resolveAssets()
     await loadPlainText(a)

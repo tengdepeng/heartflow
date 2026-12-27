@@ -287,8 +287,8 @@ function fieldLabels(batch: DataAuditBatch): string {
   background: transparent;
 }
 .bdp-btn--danger {
-  border-color: color-mix(in srgb, #c8a24a 55%, transparent);
-  background: color-mix(in srgb, #c8a24a 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
 }
 .bdp-confirm,
 .bdp-msg {

@@ -60,6 +60,7 @@ vi.mock('../../resonance/bridges/style', () => ({
     activate: (id: string) => mockActivate(id),
     exportPack: vi.fn(),
     addPack: vi.fn(),
+    isBuiltinPack: () => false,
   }),
 }))
 

@@ -51,7 +51,7 @@ const INTENSITY_LABELS: Record<TCelebrationIntensity, string> = {
   margin: var(--hf-s-md, 12px) 0;
   padding: var(--hf-s-md, 12px) var(--hf-s-lg, 16px);
   border: 1px solid var(--border-light);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.03);
 }
 .celeb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

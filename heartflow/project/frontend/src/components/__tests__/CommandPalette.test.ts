@@ -164,4 +164,26 @@ describe('CommandPalette 命令面板', () => {
     expect(glyph.exists()).toBe(true)
     expect(glyph.text()).toBe('📖')
   })
+
+  it('书签直达项不污染空查询，输入关键词后命中并可执行', async () => {
+    const run = vi.fn()
+    const withBookmark: CommandItem[] = [
+      ...items(),
+      { id: 'bm:1', kind: 'bookmark', label: 'Amber 原生书签同步', keywords: 'https://example.org/amber 浏览器 书签', hint: 'example.org', run },
+    ]
+    const wrapper = mount(CommandPalette, {
+      props: { visible: true, items: withBookmark },
+      global: { stubs: { teleport: true } },
+    })
+    expect(wrapper.text()).not.toContain('Amber 原生书签同步')
+
+    const input = wrapper.find('.cp-search input')
+    await input.setValue('amber')
+    expect(wrapper.text()).toContain('Amber 原生书签同步')
+    expect(wrapper.text()).toContain('书签')
+    await input.trigger('keydown', { key: 'Enter' })
+    const emitted = wrapper.emitted('select') as CommandItem[][] | undefined
+    expect(emitted?.[0][0].id).toBe('bm:1')
+    expect(emitted?.[0][0].run).toBe(run)
+  })
 })

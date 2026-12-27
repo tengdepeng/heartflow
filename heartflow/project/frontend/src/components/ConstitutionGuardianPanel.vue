@@ -163,7 +163,7 @@ function runCheck() {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border: none;
   border-radius: calc(var(--radius-lg) * 0.6);
-  background: #3b2a8c;
+  background: var(--accent);
   color: var(--hf-white);
   font-size: var(--hf-f-base);
   cursor: pointer;

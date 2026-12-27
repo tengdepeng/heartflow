@@ -25,7 +25,7 @@ export type {
 
 export { useDataSecurity } from './composables/useDataSecurity'
 export { usePsychologicalSafety } from './composables/usePsychologicalSafety'
-export { usePropertySafety } from './composables/usePropertySafety'
+export { usePropertySafety, detectFraud } from './composables/usePropertySafety'
 export { usePersonalSafety } from './composables/usePersonalSafety'
 
 // ---- 安全事件响应与威胁检测 ----
@@ -129,6 +129,19 @@ export type {
   SensorStatus,
   SafetyAlert,
 } from './backup-recovery'
+
+// ---- 设备朝向 / 姿态（AR 姿态闭环：DeviceOrientationEvent 纯本地读取） ----
+export {
+  clamp,
+  wrapHeading,
+  headingFromAlpha,
+  poseFromOrientationEvent,
+  headingLabel,
+  poseToLookVector,
+  isOrientationSupported,
+  subscribeDevicePose,
+} from './device-orientation'
+export type { IDevicePose, IOrientationLike } from './device-orientation'
 
 /** 存储键 */
 const STORAGE_KEY = 'hf:safety_config'

@@ -279,7 +279,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.4);
-  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14); color: #c9d8c4;
+  background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.14); color: var(--success);
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
   transition: background var(--hf-motion-lg), border-color var(--hf-motion-lg);
 }

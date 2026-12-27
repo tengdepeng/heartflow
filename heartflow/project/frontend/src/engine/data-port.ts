@@ -153,6 +153,17 @@ export function download(content: string, filename: string, type: string = 'appl
   URL.revokeObjectURL(url)
 }
 
+/** 二进制字节下载（PDF 报告等二进制导出在 web / 用户取消保存时的回落路径） */
+export function downloadBytes(bytes: Uint8Array, filename: string, mime?: string) {
+  const type = mime || (filename.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream')
+  const blob = new Blob([bytes as BlobPart], { type })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click()
+  URL.revokeObjectURL(url)
+  // 守护室·数据流出日志：二进制数据导出离设备
+  useDataOutflow().recordOutflow('export', '本地文件', filename, '导出二进制数据')
+}
+
 export function downloadJSON() {
   const json = exportAllJSON()
   const filename = `heartflow-full-${getLocalDateKey()}.json`

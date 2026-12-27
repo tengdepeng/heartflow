@@ -19,6 +19,11 @@ import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-rou
 import { getRoomByPath } from '../engine/room-graph'
 import { triggerHaptic } from '../utils/platform'
 import { storage } from '../engine/storage'
+import {
+  buildFourDRouteTarget,
+  consumeFourDRouteRedirectSuppression,
+} from '../modules/canvas/four-d-route-entry'
+import { isLegacySpaceMode } from '../modules/canvas/space-mode'
 
 /**
  * 为路由自动注入 roomId 元数据
@@ -46,6 +51,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/Home.vue'),
     meta: { title: '心流 · 静场' },
   }),
+  // 历史入口 /home 兼容：用重定向而非 alias，避免 Vue Router 为别名生成同名路由记录导致 name 重复
+  { path: '/home', redirect: '/' },
   withRoomMeta({
     path: '/home-space',
     name: 'home-space',
@@ -496,6 +503,22 @@ const routes: RouteRecordRaw[] = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
+})
+
+// 入口层级（2026-12-22）：6 间 4D 房是主体验，默认从主路由进入 4D 对应房间。
+// 旧版完整工作台不删：`?legacy=1` 或任何功能性 query 仍走原 Vue 页；
+// 单测环境跳过 window.location.replace，便于路由单测保持可控。
+router.beforeEach((to) => {
+  if (import.meta.env.MODE === 'test') return true
+  if (typeof window === 'undefined' || !window.location) return true
+  // 用户已明确退出 3D（屏风 / 旧版工作台）：不再自动重定向 4D。
+  if (isLegacySpaceMode()) return true
+  // 3D 院落回 Vue 后抹掉 surface query 的那一次 replace 必须放行，否则会再次跳回 4D。
+  if (consumeFourDRouteRedirectSuppression()) return true
+  const target = buildFourDRouteTarget(to.path, to.query, window.location.href)
+  if (!target) return true
+  window.location.replace(target)
+  return false
 })
 
 // 全局后置守卫：房间切换时触发触觉反馈

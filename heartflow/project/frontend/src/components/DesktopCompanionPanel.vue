@@ -187,7 +187,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   padding: var(--hf-s-xl) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: rgba(255, 252, 245, 0.06);
-  border: 1px solid rgba(180, 160, 130, 0.16);
+  border: 1px solid rgba(var(--accent-rgb), .16);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-lg);
@@ -336,7 +336,7 @@ onBeforeUnmount(() => window.removeEventListener('focus', onWindowFocus))
   gap: 3px;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(180, 160, 130, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), .2);
   background: rgba(255, 252, 245, 0.04);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
   font-size: var(--hf-f-xs);

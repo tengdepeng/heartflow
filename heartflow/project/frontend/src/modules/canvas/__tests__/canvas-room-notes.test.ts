@@ -77,7 +77,7 @@ describe('集成：浮动便签层（CanvasNotes → CanvasRoom）', () => {
     // 初始未置顶
     expect(canvasNote.classes()).not.toContain('canvas-note--pinned')
     // 点击置顶按钮（title=置顶）
-    await canvasNote.find('.cn-btn[title="置顶"]').trigger('click')
+    await canvasNote.find('.cn-actions .hf-btn[title="置顶"]').trigger('click')
     expect(wrapper.find('.canvas-note').classes()).toContain('canvas-note--pinned')
     expect(store.getStickyById(note.id)?.pinned).toBe(true)
     wrapper.unmount()
@@ -89,7 +89,7 @@ describe('集成：浮动便签层（CanvasNotes → CanvasRoom）', () => {
     const wrapper = await mountRoom()
     const canvasNote = wrapper.find('.canvas-note')
     expect(canvasNote.classes()).not.toContain('canvas-note--minimized')
-    await canvasNote.find('.cn-btn[title="最小化"]').trigger('click')
+    await canvasNote.find('.cn-actions .hf-btn[title="最小化"]').trigger('click')
     expect(wrapper.find('.canvas-note').classes()).toContain('canvas-note--minimized')
     wrapper.unmount()
   })

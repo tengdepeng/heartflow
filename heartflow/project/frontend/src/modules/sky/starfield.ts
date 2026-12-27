@@ -54,6 +54,8 @@ export interface ProjectedStar {
   y: number
   /** 是否位于地平线上方（可见） */
   visible: boolean
+  /** 是否落在 AR 视野内（无 view 配置时恒为 true） */
+  inView: boolean
   /** 依据星等的绘制半径（px） */
   size: number
 }
@@ -64,6 +66,26 @@ export interface ProjectedConstellation {
   stars: ProjectedStar[]
   /** 实际可见星数 */
   visibleCount: number
+}
+
+/** AR 视野：由设备姿态（方位 + 俯仰）决定的天球视窗 */
+export interface SkyViewConfig {
+  /** 视线方位角（度，0 = 正北，顺时针） */
+  headingDeg: number
+  /** 视线俯仰角（度，正 = 抬头；缺省 0） */
+  pitchDeg?: number
+  /** 视场角（度，钳制 20–150；缺省 90） */
+  fovDeg?: number
+}
+
+/** 单颗星在 AR 视野中的投影 */
+export interface ArProjection {
+  x: number
+  y: number
+  /** 与视线中心的角距（度） */
+  sepDeg: number
+  /** 是否落在视场圆内 */
+  inView: boolean
 }
 
 /** 星图配置 */
@@ -80,6 +102,8 @@ export interface SkyMapConfig {
   radius?: number
   /** 选定的季节（缺省按当前月份） */
   season?: SeasonKey
+  /** 设备姿态视野（AR 姿态投影；缺省为全天地平投影） */
+  view?: SkyViewConfig
 }
 
 /** 一次完整星图结果 */
@@ -350,6 +374,60 @@ export function starToCanvas(
   }
 }
 
+/** 地平坐标 → 单位向量（x 东 / y 北 / z 天顶） */
+function altAzToVec(altDeg: number, azDeg: number): { x: number; y: number; z: number } {
+  const a = rad(altDeg)
+  const z = rad(azDeg)
+  const ca = Math.cos(a)
+  return { x: ca * Math.sin(z), y: ca * Math.cos(z), z: Math.sin(a) }
+}
+
+/**
+ * AR 视野投影（等距鱼眼）：以设备视线（heading / pitch）为圆心，
+ * 角距线性映射到半径——视线正前方在圆心，视场边缘即画布半径。
+ * 纯本地函数，供 SkyGazePanel 在 AR 姿态模式下投影（借鉴 AR星座 陀螺仪朝向）。
+ * 宪法第 1 条：只做本地三角计算，不联网。
+ */
+export function starToViewCanvas(
+  altDeg: number,
+  azDeg: number,
+  view: SkyViewConfig,
+  cx: number,
+  cy: number,
+  radius: number,
+): ArProjection {
+  const h = rad(normDeg(view.headingDeg))
+  const halfFov = clamp(view.fovDeg ?? 90, 20, 150) / 2
+
+  // 视线基座：v 视线 / r 右向 / u 上向（屏幕右为东侧，上为天顶）
+  const v = altAzToVec(clamp(view.pitchDeg ?? 0, -90, 90), view.headingDeg)
+  const r = { x: Math.cos(h), y: -Math.sin(h), z: 0 }
+  const u = {
+    x: r.y * v.z - r.z * v.y,
+    y: r.z * v.x - r.x * v.z,
+    z: r.x * v.y - r.y * v.x,
+  }
+
+  const s = altAzToVec(altDeg, azDeg)
+  const sx = s.x * r.x + s.y * r.y + s.z * r.z
+  const sy = s.x * u.x + s.y * u.y + s.z * u.z
+  const sz = clamp(s.x * v.x + s.y * v.y + s.z * v.z, -1, 1)
+
+  const sepDeg = deg(Math.acos(sz))
+  const inView = sepDeg <= halfFov
+  if (!inView) return { x: cx, y: cy, sepDeg, inView: false }
+
+  const sinSep = Math.sqrt(Math.max(0, 1 - sz * sz))
+  const k = (sepDeg / halfFov) * radius
+  if (sinSep < 1e-6) return { x: cx, y: cy, sepDeg, inView: true }
+  return {
+    x: cx + (k * sx) / sinSep,
+    y: cy - (k * sy) / sinSep,
+    sepDeg,
+    inView: true,
+  }
+}
+
 // ------------------------------------------------------------
 // 完整星图（组合）
 // ------------------------------------------------------------
@@ -385,8 +463,20 @@ export function skyMapAt(date: Date, config: SkyMapConfig = {}): StarMapResult {
     for (const star of constellation.stars) {
       const raDeg = star.ra * 15
       const { altDeg, azDeg } = altAz(raDeg, star.dec, latDeg, lst)
-      const { x, y } = starToCanvas(altDeg, azDeg, cx, cy, radius)
-      const visible = altDeg > 0
+      let x: number
+      let y: number
+      let inView = true
+      if (config.view) {
+        const proj = starToViewCanvas(altDeg, azDeg, config.view, cx, cy, radius)
+        x = proj.x
+        y = proj.y
+        inView = proj.inView
+      } else {
+        const pt = starToCanvas(altDeg, azDeg, cx, cy, radius)
+        x = pt.x
+        y = pt.y
+      }
+      const visible = altDeg > 0 && inView
       if (visible) visibleStars++
       stars.push({
         star,
@@ -395,6 +485,7 @@ export function skyMapAt(date: Date, config: SkyMapConfig = {}): StarMapResult {
         x,
         y,
         visible,
+        inView,
         size: visible ? sizeForMag(star.mag) : 0,
       })
     }

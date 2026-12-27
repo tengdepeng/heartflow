@@ -167,7 +167,7 @@ function submit(): void {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.14);
-  color: #e6c878;
+  color: var(--warning);
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;

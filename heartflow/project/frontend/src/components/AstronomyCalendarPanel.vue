@@ -203,7 +203,7 @@ function gotoToday() {
 .acld-nav { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .acld-nav-btn {
   width: 26px; height: 26px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.12);
-  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); color: #e8dcc8; font-size: var(--hf-f-md); line-height: 1; cursor: pointer;
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.04); color: var(--accent-text); font-size: var(--hf-f-md); line-height: 1; cursor: pointer;
 }
 .acld-nav-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 .acld-nav-value { font-size: var(--hf-f-sm); color: #e8dcc8; letter-spacing: 1px; }

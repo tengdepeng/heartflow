@@ -458,7 +458,8 @@ describe('集成：此刻时令（DiaryAutoMeta）', () => {
     expect(zim.find('.zim-date').text()).toContain('·')
     expect(zim.find('.zim-bar').exists()).toBe(true)
     expect(zim.findAll('.zim-chip').length).toBeGreaterThanOrEqual(3)
-    expect(zim.find('.zim-refresh').text()).toBe('↻')
+    expect(zim.find('.zim-refresh').exists()).toBe(true)
+    expect(zim.find('.zim-refresh').attributes('title')).toContain('刷新')
   })
 
   it('切换「自动记录时令」开关写入偏好', async () => {

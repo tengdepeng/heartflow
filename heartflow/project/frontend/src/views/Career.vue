@@ -1,4 +1,5 @@
 <template>
+  <!-- 来源：蓝图内部规格 · 业脉（P20-4 业脉视图 / 职业模拟器、P16-7 技能缺口补充与职业转型推荐），非外部 App 借鉴；借鉴台账（E:/Heartflow/借鉴分析/借鉴落地台账.md）无业脉对应外部 App 映射，L1 标注已补。 -->
   <div :class="entranceClass" ref="entranceRef" class="view-entrance career">
     <!-- 氛围背景层：业脉 - 网络脉络 -->
     <div data-enter class="career-ambient" aria-hidden="true">

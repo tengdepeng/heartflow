@@ -14,6 +14,7 @@
 
     <RoomLayout
       class="anchor-room-header"
+      content-first
       data-enter
       size="hero"
       kicker="今日安放台"
@@ -37,6 +38,16 @@
           </article>
         </div>
       </template>
+
+    <!-- 快速输入：主行动紧随标题/说明，避免被统计与共鸣卡片埋到半屏之外 -->
+    <div class="anchor-input-row">
+      <input v-model="newText" class="anchor-input" placeholder="想记下一件什么…" @keyup.enter="captureToPool" aria-label="想记下一件什么" />
+      <button class="btn-add" @click="captureToPool">入池</button>
+    </div>
+
+    <div class="anchor-quickbar">
+      <button v-for="preset in quickPresets" :key="preset" class="quick-pill" @click="newText = preset">{{ preset }}</button>
+    </div>
 
     <!-- 跨房间共鸣联动（接收其他房间的光痕，过滤本房回声） -->
     <section v-if="externalFeed.length > 0" data-enter class="cross-room-strip">
@@ -75,16 +86,6 @@
         <button class="pool-btn can" @click="anchorAll('can')">都放到可锚</button>
         <button class="pool-btn float" @click="anchorAll('float')">都放到浮锚</button>
       </div>
-    </div>
-
-    <!-- 快速输入 -->
-    <div class="anchor-input-row">
-      <input v-model="newText" class="anchor-input" placeholder="想记下一件什么…" @keyup.enter="captureToPool" aria-label="想记下一件什么" />
-      <button class="btn-add" @click="captureToPool">入池</button>
-    </div>
-
-    <div class="anchor-quickbar">
-      <button v-for="preset in quickPresets" :key="preset" class="quick-pill" @click="newText = preset">{{ preset }}</button>
     </div>
 
     <!-- 尺度切换 -->
@@ -626,7 +627,6 @@ const {
 
 // ---- 手札日记（Journal → composable，逻辑零变化） ----
 const {
-  journals,
   retroJournals,
   selectedJournalAnchorId,
   journalDraft,

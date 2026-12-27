@@ -159,7 +159,7 @@ const disabledLabels = computed(() => {
   cursor: pointer;
   scroll-snap-align: start;
   border: 1px solid color-mix(in srgb, var(--psc-accent) 18%, transparent);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: color-mix(in srgb, var(--hf-panel, #1b2230) 88%, transparent);
   color: inherit;
   font: inherit;

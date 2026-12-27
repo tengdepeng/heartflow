@@ -210,6 +210,14 @@ export function useCompanionWidget(deps: ICompanionWidgetDeps) {
       base.transform = 'translate(-50%, -50%)'
       return base
     }
+    // 手机端默认回落左下贴底：inline right/bottom 会覆盖 MirrorSelf.vue 的移动端媒体查询，
+    // 导致 108×162 立绘停在右下压住设置页按钮。bottom 压到浮岛同高带（≈20px），
+    // 使 73px 高的立绘完全落在滚动容器（100dvh - 120px）之下，不再抢分类筛选/按钮的触摸。
+    if (viewport.value.w > 0 && viewport.value.w <= 639) {
+      base.left = 'calc(6px + env(safe-area-inset-left, 0px))'
+      base.bottom = 'calc(20px + env(safe-area-inset-bottom, 0px))'
+      return base
+    }
     base.right = '32px'
     base.bottom = '80px'
     return base

@@ -55,8 +55,10 @@ export { useReadingSrs, SRS_GRADE_LABELS } from './srs'
 export type { SrsGrade, SrsReviewItem } from './srs'
 
 // ---- 阅读内容数据层（正文 + 摘录） ----
-export { useReading } from './reading-content'
+export { useReading, requestOpenBook, consumePendingOpenBook } from './reading-content'
 export type { Excerpt } from './reading-content'
+export { useNativeBookImport, pullNativePendingImports, importBookFileToShelf, dataUrlToNativeFile, hasNativeImportBridge, ensureBookFileName } from './use-native-book-import'
+export type { NativePendingImport } from './use-native-book-import'
 
 // ---- 摘录多色标记（INCR-477） ----
 export {
@@ -73,11 +75,35 @@ export type { ExcerptMarkColor } from './excerpt-mark'
 // ---- 按书正文存储（取代全局单字符串，支持多书 + 续读） ----
 export {
   saveBookContent,
+  saveBookContentAsync,
   getBookContent,
+  loadBookContent,
+  getBookFileMeta,
   removeBookContent,
   hasBookContent,
+  migrateLargeInlineBookContents,
+  saveBookStructure,
+  getBookStructure,
   BOOK_CONTENT_PREFIX,
+  BOOK_STRUCTURE_PREFIX,
+  LARGE_BOOK_CONTENT_CHARS,
 } from './book-content'
+export type { BookFileContentMeta } from './book-content'
+
+// ---- 书籍结构（章节 / 目录；扁平正文 + startParagraph 映射） ----
+export {
+  buildStructuredBook,
+  deriveChaptersFromParagraphs,
+  normalizeChapters,
+  splitParagraphs,
+  splitOversizedParagraph,
+  normalizeBookForReader,
+  READER_MAX_PARAGRAPH_CHARS,
+  structureText,
+  cleanHeadingTitle,
+  detectChapterHeading,
+} from './book-structure'
+export type { BookChapter, BookBlock, ChapterSeed, NormalizedReaderBook } from './book-structure'
 
 // ---- 划线/摘录 回流思绪书房 ----
 export { flowHighlightToStudy } from './highlight-flow'

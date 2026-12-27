@@ -15,6 +15,19 @@
       <div class="hgp-stat"><b>{{ avgProgress }}%</b><span>平均进度</span></div>
     </div>
 
+    <!-- 血氧手工录入（P1-3 · 不提供诊断建议） -->
+    <form class="hgp-form hgp-spo2" @submit.prevent="submitSpo2">
+      <div class="hgp-form-head">
+        <span class="hgp-block-label">🩸 血氧记录</span>
+      </div>
+      <div class="hgp-form-row">
+        <input v-model.number="spo2Input" type="number" min="50" max="100" step="1" class="hgp-input hgp-input--num" placeholder="血氧 %" data-test="spo2-input" />
+        <span class="hgp-unit">%</span>
+        <button type="submit" class="hf-btn" :disabled="!spo2Valid" data-test="spo2-submit">记录</button>
+        <span class="hgp-spo2-hint">仅记录与对照，不构成诊断或医疗建议</span>
+      </div>
+    </form>
+
     <!-- 新建目标 -->
     <form class="hgp-form" @submit.prevent="submitGoal">
       <div class="hgp-form-head">
@@ -148,6 +161,14 @@ const filteredGoals = computed(() => {
   if (tab.value === 'paused') return pausedGoals.value
   return activeGoals.value
 })
+
+const spo2Input = ref<number | undefined>(undefined)
+const spo2Valid = computed(() => typeof spo2Input.value === 'number' && spo2Input.value >= 50 && spo2Input.value <= 100)
+function submitSpo2(): void {
+  if (!spo2Valid.value) return
+  greenhouse.addMetric('spo2', Math.round(spo2Input.value!))
+  spo2Input.value = undefined
+}
 
 const showForm = ref(false)
 const goalForm = reactive({
@@ -499,4 +520,5 @@ function fmt(iso: string): string {
   gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
+.hgp-spo2-hint { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 </style>

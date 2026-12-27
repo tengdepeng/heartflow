@@ -33,7 +33,7 @@ describe('用机洞察→行动 接线', () => {
     expect(home).toMatch(/takeFocusIntent\(\)/)
     expect(home).toMatch(/v-if="focusIntent" class="hf-focus-nudge"/)
     const accept = home.slice(home.indexOf('function acceptFocusIntent'), home.indexOf('function dismissFocusIntent'))
-    expect(accept).toMatch(/switchMode\('countdown', intent\.suggestedMinutes\)/)
+    expect(accept).toMatch(/timer\.setMode\('countdown', intent\.suggestedMinutes\)/)
     expect(accept).toMatch(/timer\.start\(\)/)
   })
 

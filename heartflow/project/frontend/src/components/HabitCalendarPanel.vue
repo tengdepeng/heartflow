@@ -186,7 +186,7 @@ function shortDate(iso: string | null): string {
 .hcp-panel {
   margin-top: var(--hf-s-lg);
   padding: var(--hf-s-lg) var(--hf-s-lg);
-  border: 1px solid rgba(195, 159, 106, 0.25);
+  border: 1px solid rgba(var(--accent-rgb), .25);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
 }

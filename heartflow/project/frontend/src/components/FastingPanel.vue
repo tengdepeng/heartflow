@@ -309,8 +309,8 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
 .fast-entry-add {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(124, 182, 142, 0.5);
-  background: rgba(124, 182, 142, 0.16);
+  border: 1px solid rgba(var(--success-rgb), .5);
+  background: rgba(var(--success-rgb), .16);
   color: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;

@@ -539,13 +539,13 @@ function onSnippetInsert(content: string): void {
 
 .nl-create__override-btn:hover {
   color: var(--hf-white);
-  border-color: rgba(140, 170, 255, 0.5);
+  border-color: rgba(var(--accent-rgb), .5);
 }
 
 .nl-create__override-btn.on {
   color: var(--hf-white);
-  background: rgba(140, 170, 255, 0.18);
-  border-color: rgba(140, 170, 255, 0.6);
+  background: rgba(var(--accent-rgb), .18);
+  border-color: rgba(var(--accent-rgb), .6);
 }
 
 /* ---- 创建反馈（含人格化回应） ---- */

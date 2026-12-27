@@ -29,6 +29,12 @@
         </div>
       </template>
 
+    <!-- 4D 书签房直达导入时的轻量引导：自带选择文件按钮，手机首屏不必再滑一屏找工具栏 -->
+    <div v-if="importIntent" data-enter class="bm-import-intent">
+      <span>从 4D 书签房直达 · 支持浏览器导出的 HTML / Chromium Bookmarks JSON（只读同步，不写回浏览器）</span>
+      <button type="button" class="hf-btn bm-ghost-btn bm-import-intent-btn" @click="triggerImport">选择书签文件</button>
+    </div>
+
     <!-- 视图切换 -->
     <div data-enter class="view-toggle">
       <button :class="['view-btn', { active: viewMode === 'drawer' }]" @click="viewMode = 'drawer'" title="抽屉柜视图">🗄 抽屉柜</button>
@@ -50,8 +56,58 @@
       </select>
       <button type="button" class="hf-btn" @click="openAddForm">+ 新书签</button>
       <button type="button" class="hf-btn bm-ghost-btn" @click="exportBookmarks">导出</button>
-      <button type="button" class="hf-btn bm-ghost-btn" @click="triggerImport">导入</button>
-      <input ref="importInput" type="file" accept=".json,.txt" style="display:none" aria-label="导入书签文件" @change="importBookmarks" />
+      <button ref="importBtnRef" type="button" :class="['hf-btn', 'bm-ghost-btn', { 'bm-import-focus': importIntent }]" @click="triggerImport" title="支持心流工坊 JSON、浏览器导出的书签 HTML 与 Chromium Bookmarks JSON（只读同步，不写回浏览器）">导入 / 同步书签</button>
+      <button type="button" :class="['hf-btn', 'bm-ghost-btn', 'bm-keeper-btn', { 'is-open': keeperOpen }]" @click="toggleKeeper" :title="keeperSupported ? '书签后台保活（点击展开）' : '后台保活需在桌面 / 安卓 App 内运行'">🛡 保活<span v-if="keeperStatus && keeperStatus.queued" class="bm-keeper-dot">{{ keeperStatus.queued }}</span></button>
+      <input ref="importInput" type="file" accept=".json,.txt,.html,.htm" style="display:none" aria-label="导入或同步书签文件" @change="importBookmarks" />
+    </div>
+
+    <!-- 后台保活：点击才展开的紧凑卡 -->
+    <div v-if="keeperOpen" data-enter class="bm-keeper-card" aria-label="书签后台保活">
+      <div class="bm-keeper-head">
+        <div class="bm-keeper-title">
+          <span>🛡 后台保活</span>
+          <span class="bm-keeper-sub">{{ keeperSummary(keeperStatus) }}</span>
+        </div>
+        <button type="button" :class="['bm-switch', { on: keeperStatus?.enabled }]" :disabled="!keeperSupported || keeperBusy" @click="toggleKeeperGlobal" :aria-pressed="!!keeperStatus?.enabled" aria-label="开关后台保活"><span /></button>
+      </div>
+      <div v-if="!keeperSupported" class="bm-keeper-note">当前为浏览器模式，后台保活仅在心流工坊桌面 / 安卓 App 内运行。</div>
+      <template v-else>
+        <div class="bm-keeper-row">
+          <label class="bm-keeper-days">重抓周期
+            <input type="number" min="1" max="365" :value="keeperDays" :disabled="keeperBusy" @change="onKeeperDaysChange" aria-label="后台保活重抓周期（天）" /> 天
+          </label>
+          <span class="bm-keeper-hint">正文有变化才新增本地版本；无变化仅更新检查时间</span>
+        </div>
+        <div v-if="keeperError" class="bm-keeper-err">{{ keeperError }}</div>
+        <div v-if="keeperNotice" class="bm-keeper-notice">{{ keeperNotice }}</div>
+        <div v-if="keeperStatus && keeperStatus.items.length" class="bm-keeper-list">
+          <div v-for="item in keeperStatus.items" :key="item.url" class="bm-keeper-item">
+            <div class="bm-keeper-item-main">
+              <span :class="['bm-k-dot', item.last_error ? 'err' : item.version_count ? 'ok' : 'idle']" />
+              <span class="bm-k-title" :title="item.url">{{ item.title || item.url }}</span>
+              <span class="bm-k-meta">{{ item.version_count ? `${item.version_count} 版` : '未留存' }} · {{ formatKeeperTime(item.last_checked_at) }}</span>
+            </div>
+            <div class="bm-keeper-item-acts">
+              <button type="button" :disabled="keeperBusy" @click="onKeeperRefresh(item.url)" title="立即重抓">重抓</button>
+              <button v-if="item.version_count" type="button" @click="onKeeperVersions(item)" title="离线查看历史快照">版本</button>
+              <button type="button" :disabled="keeperBusy" @click="onKeeperToggleItem(item)" :title="item.enabled ? '暂停此条' : '恢复此条'">{{ item.enabled ? '暂停' : '恢复' }}</button>
+              <button type="button" :disabled="keeperBusy" @click="onKeeperRemove(item)" title="删除此条保活状态与本地快照">删</button>
+            </div>
+          </div>
+        </div>
+        <div v-else class="bm-keeper-empty">还没有保活条目 · 添加书签后会自动纳入</div>
+      </template>
+
+      <div v-if="keeperPreview" class="bm-keeper-preview">
+        <div class="bm-keeper-preview-head">
+          <span>{{ keeperPreview.title }} · 离线快照</span>
+          <div class="bm-keeper-preview-acts">
+            <button v-for="v in keeperPreview.versions" :key="v.version_no" type="button" :class="['bm-v-btn', { active: keeperPreview.current === v.version_no }]" @click="onKeeperSelectVersion(v.version_no)">v{{ v.version_no }}</button>
+            <button type="button" class="bm-v-close" @click="keeperPreview = null" aria-label="关闭离线快照">×</button>
+          </div>
+        </div>
+        <iframe class="bm-keeper-frame" sandbox="" :srcdoc="keeperPreview.html" title="离线快照预览" />
+      </div>
     </div>
 
     <!-- 添加/编辑表单 -->
@@ -210,10 +266,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch, nextTick, inject } from 'vue'
+import { routeLocationKey } from 'vue-router'
 import { usePersistedView } from '../modules/customization/room-layout-prefs'
 import { useBookmarks } from '../modules/bookmarks'
 import type { Bookmark } from '../modules/bookmarks'
+import {
+  clampKeeperDays, formatKeeperTime, keeperSummary,
+  getKeeperStatus, setKeeperGlobal, setKeeperItem, refreshKeeperItem,
+  listKeeperVersions, readKeeperVersion, removeKeeperItem,
+} from '../modules/bookmarks/keeper'
+import type { KeeperState, KeeperStatus, KeeperVersion } from '../modules/bookmarks/keeper'
+import { isTauriRuntime } from '../utils/platform'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useBookmarkViews } from '../modules/bookmarks/use-bookmark-views'
 import { useBookmarkActions } from '../modules/bookmarks/use-bookmark-actions'
@@ -223,8 +287,14 @@ import ClipPanel from '../components/ClipPanel.vue'
 import BookmarkArchivePanel from '../components/BookmarkArchivePanel.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+const route = inject(routeLocationKey, null)
+const importIntent = computed(() => route?.query?.intent === 'import')
+const importBtnRef = ref<HTMLButtonElement | null>(null)
 const { bookmarks, load, save } = useBookmarks()
-onMounted(load)
+onMounted(() => {
+  load()
+  if (importIntent.value) void nextTick(() => importBtnRef.value?.focus({ preventScroll: true }))
+})
 // 手机端把四张 0 值卡降为一行引导；桌面仍显示原始统计，不改变数据口径
 const hasAnyStats = computed(() => bookmarks.value.length > 0)
 
@@ -261,6 +331,12 @@ function toggleDrawer(folder: string) {
   else openDrawers.value.add(folder)
   openDrawers.value = new Set(openDrawers.value)
 }
+// 抽屉柜默认折叠：用户一输入搜索词就自动展开有命中的抽屉，否则「搜到了却看不见」
+watch(searchQuery, (q) => {
+  if (!q.trim()) return
+  const names = folderDrawers.value.filter((d) => d.bookmarks.length).map((d) => d.name)
+  if (names.length) openDrawers.value = new Set([...openDrawers.value, ...names])
+})
 function toggleCardFlip(id: string) {
   if (flippedCards.value.has(id)) flippedCards.value.delete(id)
   else flippedCards.value.add(id)
@@ -287,6 +363,142 @@ function fmt(iso: string) {
   const d = new Date(iso)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
+
+// ---- 后台保活（点击才展开的紧凑卡） ----
+interface KeeperPreview {
+  url: string
+  title: string
+  versions: KeeperVersion[]
+  current: number
+  html: string
+}
+const keeperSupported = computed(() => isTauriRuntime())
+const keeperOpen = ref(false)
+const keeperStatus = ref<KeeperStatus | null>(null)
+const keeperDays = ref(7)
+const keeperBusy = ref(false)
+const keeperError = ref('')
+const keeperNotice = ref('')
+const keeperPreview = ref<KeeperPreview | null>(null)
+let keeperPollTimer: ReturnType<typeof setInterval> | null = null
+
+async function loadKeeperStatus(): Promise<void> {
+  if (!keeperSupported.value) return
+  const status = await getKeeperStatus()
+  keeperStatus.value = status
+  if (status) keeperDays.value = clampKeeperDays(status.interval_days)
+}
+
+function toggleKeeper(): void {
+  keeperOpen.value = !keeperOpen.value
+}
+
+async function toggleKeeperGlobal(): Promise<void> {
+  keeperBusy.value = true
+  keeperError.value = ''
+  keeperNotice.value = ''
+  try {
+    const ok = await setKeeperGlobal({ enabled: !keeperStatus.value?.enabled })
+    if (!ok) keeperError.value = '设置失败，请重试'
+    await loadKeeperStatus()
+  } finally {
+    keeperBusy.value = false
+  }
+}
+
+async function onKeeperDaysChange(e: Event): Promise<void> {
+  const days = clampKeeperDays((e.target as HTMLInputElement).value)
+  keeperDays.value = days
+  keeperBusy.value = true
+  keeperError.value = ''
+  try {
+    const ok = await setKeeperGlobal({ intervalDays: days })
+    if (!ok) keeperError.value = '周期设置失败，请重试'
+    await loadKeeperStatus()
+  } finally {
+    keeperBusy.value = false
+  }
+}
+
+async function onKeeperRefresh(url: string): Promise<void> {
+  keeperBusy.value = true
+  keeperError.value = ''
+  keeperNotice.value = ''
+  try {
+    const res = await refreshKeeperItem(url)
+    if (res) keeperNotice.value = res.message
+    else keeperError.value = '重抓失败（离线或站点不可达时请稍后重试）'
+    await loadKeeperStatus()
+  } finally {
+    keeperBusy.value = false
+  }
+}
+
+async function onKeeperVersions(item: KeeperState): Promise<void> {
+  keeperError.value = ''
+  const versions = await listKeeperVersions(item.url)
+  if (!versions.length) {
+    keeperError.value = '暂无本地快照'
+    return
+  }
+  const html = await readKeeperVersion(item.url, versions[0].version_no)
+  if (html === null) {
+    keeperError.value = '快照读取失败'
+    return
+  }
+  keeperPreview.value = {
+    url: item.url,
+    title: item.title || item.url,
+    versions,
+    current: versions[0].version_no,
+    html,
+  }
+}
+
+async function onKeeperSelectVersion(versionNo: number): Promise<void> {
+  const preview = keeperPreview.value
+  if (!preview) return
+  const html = await readKeeperVersion(preview.url, versionNo)
+  if (html === null) {
+    keeperError.value = '快照读取失败'
+    return
+  }
+  keeperPreview.value = { ...preview, current: versionNo, html }
+}
+
+async function onKeeperToggleItem(item: KeeperState): Promise<void> {
+  keeperBusy.value = true
+  keeperError.value = ''
+  try {
+    await setKeeperItem(item.url, { enabled: !item.enabled })
+    await loadKeeperStatus()
+  } finally {
+    keeperBusy.value = false
+  }
+}
+
+async function onKeeperRemove(item: KeeperState): Promise<void> {
+  keeperBusy.value = true
+  keeperError.value = ''
+  try {
+    await removeKeeperItem(item.url)
+    if (keeperPreview.value?.url === item.url) keeperPreview.value = null
+    await loadKeeperStatus()
+  } finally {
+    keeperBusy.value = false
+  }
+}
+
+watch(keeperOpen, (open) => {
+  if (keeperPollTimer) { clearInterval(keeperPollTimer); keeperPollTimer = null }
+  if (open && keeperSupported.value) {
+    void loadKeeperStatus()
+    keeperPollTimer = setInterval(() => void loadKeeperStatus(), 30000)
+  }
+})
+onUnmounted(() => {
+  if (keeperPollTimer) clearInterval(keeperPollTimer)
+})
 </script>
 
 
@@ -450,6 +662,215 @@ function fmt(iso: string) {
 .bm-ghost-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
   color: var(--text-high);
+}
+.bm-import-focus {
+  border-color: rgba(var(--accent-rgb), 0.72);
+  color: var(--text-high);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.16);
+}
+.bm-import-intent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 9px 14px;
+  border: 1px solid rgba(var(--accent-rgb), 0.36);
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.bm-import-intent-btn { flex: 0 0 auto; }
+
+/* 后台保活：紧凑点击卡 */
+.bm-keeper-btn { position: relative; }
+.bm-keeper-btn.is-open {
+  border-color: var(--glass-border-strong, rgba(var(--accent-rgb), 0.46));
+  color: var(--text-high);
+}
+.bm-keeper-dot {
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--text-high);
+  font-size: 10px;
+}
+.bm-keeper-card {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--glass-border, rgba(var(--accent-rgb), 0.24));
+  border-radius: 12px;
+  background: var(--glass-bg, var(--card-bg));
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.bm-keeper-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bm-keeper-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text-high);
+  font-weight: 600;
+}
+.bm-keeper-sub {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+.bm-switch {
+  flex: none;
+  width: 34px;
+  height: 19px;
+  padding: 2px;
+  border: 1px solid var(--glass-border, rgba(var(--accent-rgb), 0.24));
+  border-radius: 999px;
+  background: var(--glass-surface, rgba(var(--accent-rgb), 0.04));
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.bm-switch span {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.bm-switch.on { background: rgba(var(--accent-rgb), 0.32); }
+.bm-switch.on span { transform: translateX(15px); background: var(--text-high); }
+.bm-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+.bm-keeper-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.bm-keeper-days {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+.bm-keeper-days input {
+  width: 56px;
+  padding: 2px 6px;
+  border: 1px solid var(--glass-border, rgba(var(--accent-rgb), 0.24));
+  border-radius: 6px;
+  background: var(--glass-surface, transparent);
+  color: var(--text-high);
+  font-size: 12px;
+  text-align: center;
+}
+.bm-keeper-hint, .bm-keeper-note, .bm-keeper-empty {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.bm-keeper-note, .bm-keeper-empty { margin-top: 10px; }
+.bm-keeper-err, .bm-keeper-notice { margin-top: 8px; font-size: 11.5px; }
+.bm-keeper-err { color: var(--text-danger, #e8897a); }
+.bm-keeper-notice { color: var(--text-high); }
+.bm-keeper-list {
+  margin-top: 10px;
+  max-height: 232px;
+  overflow-y: auto;
+  border-top: 1px solid var(--glass-border-faint, rgba(var(--accent-rgb), 0.13));
+}
+.bm-keeper-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--glass-border-faint, rgba(var(--accent-rgb), 0.13));
+}
+.bm-keeper-item-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.bm-k-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+.bm-k-dot.ok { background: #6fb89b; }
+.bm-k-dot.err { background: var(--text-danger, #e8897a); }
+.bm-k-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-high);
+  max-width: 48%;
+}
+.bm-k-meta {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.bm-keeper-item-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.bm-keeper-item-acts button, .bm-v-btn, .bm-v-close {
+  padding: 2px 7px;
+  border: 1px solid var(--glass-border-faint, rgba(var(--accent-rgb), 0.13));
+  border-radius: 6px;
+  background: var(--glass-surface, transparent);
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+.bm-keeper-item-acts button:hover, .bm-v-btn:hover, .bm-v-close:hover { color: var(--text-high); }
+.bm-keeper-item-acts button:disabled { opacity: 0.45; cursor: not-allowed; }
+.bm-keeper-preview {
+  margin-top: 12px;
+  border: 1px solid var(--glass-border, rgba(var(--accent-rgb), 0.24));
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bm-keeper-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--glass-surface, rgba(var(--accent-rgb), 0.04));
+  color: var(--text-high);
+  font-size: 11.5px;
+}
+.bm-keeper-preview-acts { display: flex; align-items: center; gap: 4px; }
+.bm-v-btn.active { border-color: rgba(var(--accent-rgb), 0.6); color: var(--text-high); }
+.bm-keeper-frame {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+  background: #fff;
+}
+@media (max-width: 560px) {
+  .bm-keeper-item { flex-wrap: wrap; }
+  .bm-k-title { max-width: 62%; }
+  .bm-keeper-item-acts { margin-left: 13px; }
 }
 .bm-btn-sm {
   display: inline-flex;
@@ -1024,7 +1445,11 @@ function fmt(iso: string) {
 }
 @media (max-width: 639px) {
   .bookmarks { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
-  .overview-cards { flex-wrap: wrap; }
+  /* 概览压成单行数值条：不再让四张统计卡把主行动推到首屏底部 */
+  .overview-cards { flex-wrap: nowrap; gap: 6px; }
+  .overview-card { flex: 1; max-width: none; padding: 6px 4px; }
+  .overview-num { font-size: var(--hf-f-sm); }
+  .overview-label { font-size: 12px; }
   .overview-cards--empty .overview-card { display: none; }
   .overview-empty {
     display: block;
@@ -1034,10 +1459,24 @@ function fmt(iso: string) {
     color: var(--accent-text);
   }
   .header-title { font-size: var(--hf-f-xl); }
-  .toolbar { flex-direction: column; }
-  /* 手机端主行动前置：+ 新书签排在搜索/筛选之前 */
-  .toolbar > .bm-btn:not(.bm-ghost-btn) { order: -1; }
-  .view-toggle { flex-wrap: wrap; }
+  /* 收起房间头装饰性统计/目标/最近访问，把「+ 新书签」与搜索推回首屏 */
+  .bookmarks :deep(.goal-chips),
+  .bookmarks :deep(.recent-visited-bar),
+  .bookmarks :deep(.room-stats),
+  .bookmarks :deep(.path-badge) { display: none; }
+  /* 手机端工具栏两列网格：搜索与主行动占满首行，筛选成对，次级操作收在下方 */
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hf-s-xs);
+  }
+  .toolbar > .search-input { order: 1; grid-column: 1 / -1; width: 100%; }
+  .toolbar > .hf-btn:not(.bm-ghost-btn) { order: 2; grid-column: 1 / -1; }
+  .toolbar > .folder-select { order: 3; width: 100%; }
+  .toolbar > .status-select { order: 4; width: 100%; }
+  .toolbar > .bm-ghost-btn { order: 5; }
+  .view-toggle { flex-wrap: nowrap; }
+  .view-btn { flex: 1; padding: 8px 4px; }
 }
 @media (max-width: 480px) {
   .bookmarks { padding: var(--hf-s-md); }

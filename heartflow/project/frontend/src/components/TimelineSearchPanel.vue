@@ -446,7 +446,7 @@ const hitRows = computed(() =>
   transition: background-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .tls-btn:hover {
-  border-color: #c4a060;
+  border-color: var(--accent);
 }
 .tls-btn:disabled {
   opacity: 0.4;

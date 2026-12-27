@@ -18,7 +18,7 @@
 
 import { computed, ref } from 'vue'
 import { storage } from '../../engine/storage'
-import { STYLE_PACKS, deriveVars } from '../../stores/style'
+import { STYLE_PACKS, deriveVars, paperLightVars } from '../../stores/style'
 
 const PARTITION_KEY = 'hf:style:room-partition'
 const DEFAULT_ON = true
@@ -65,7 +65,8 @@ export function useRoomPalette() {
    */
   function paletteVars(roomId: string): Record<string, string> {
     if (!partitionOn.value || !TRADITIONAL_ROOMS.has(roomId) || !warmPack) return {}
-    return deriveVars(warmPack.theme.colors)
+    // 全局默认纸白：传统房间的暖琥珀同样落到纸白档（深色派生 + 纸白覆盖层）
+    return { ...deriveVars(warmPack.theme.colors), ...paperLightVars(warmPack.theme.colors) }
   }
 
   return { enabled, setPartition, isTraditionalRoom, paletteVars }

@@ -977,7 +977,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-detail-pin-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(150, 170, 210, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), .28);
   background: var(--hf-overlay-white-4);
   color: inherit;
   font-size: var(--hf-f-sm);
@@ -1075,13 +1075,13 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-lock-btn--danger {
-  border-color: rgba(196, 122, 106, 0.3);
-  background: rgba(196, 122, 106, 0.08);
-  color: #c47a6a;
+  border-color: rgba(var(--danger-rgb), .3);
+  background: rgba(var(--danger-rgb), .08);
+  color: var(--danger);
 }
 
 .rm-lock-btn--danger:hover:not(:disabled) {
-  background: rgba(196, 122, 106, 0.16);
+  background: rgba(var(--danger-rgb), .16);
 }
 
 .rm-lock-msg {
@@ -1098,9 +1098,9 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(196, 122, 106, 0.2);
-  background: rgba(196, 122, 106, 0.08);
-  color: #c47a6a;
+  border: 1px solid rgba(var(--accent-rgb), .2);
+  background: rgba(var(--accent-rgb), .08);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1108,8 +1108,8 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-reset-btn:hover {
-  background: rgba(196, 122, 106, 0.15);
-  border-color: rgba(196, 122, 106, 0.35);
+  background: rgba(var(--accent-rgb), .15);
+  border-color: rgba(var(--accent-rgb), .35);
   transform: translateY(-1px);
 }
 

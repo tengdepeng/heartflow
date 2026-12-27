@@ -583,7 +583,7 @@ const enclosures = THREE_ENCLOSURES
   padding: var(--hf-s-xxs) 0;
   text-align: left;
   font-size: var(--hf-f-xs);
-  color: rgba(200, 226, 245, 0.86);
+  color: rgba(var(--accent-rgb), .86);
   background: none;
   border: none;
   cursor: pointer;

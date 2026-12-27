@@ -281,8 +281,8 @@ function onPick() {
 .db-btn:active:not(:disabled) { transform: scale(0.96); }
 .db-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.db-btn--throw { border-color: rgba(122, 178, 150, 0.5); color: #cdeee0; }
-.db-btn--throw:hover:not(:disabled) { background: rgba(122, 178, 150, 0.2); }
+.db-btn--throw { border-color: rgba(var(--success-rgb), .5); color: var(--success); }
+.db-btn--throw:hover:not(:disabled) { background: rgba(var(--success-rgb), .2); }
 
 .db-picked {
   margin-top: var(--hf-s-md);

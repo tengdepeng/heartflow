@@ -1015,7 +1015,7 @@
 }
 
 .btn-save:hover {
-  background: #dbb48a;
+  background: var(--accent);
 }
 
 .btn-save:disabled {

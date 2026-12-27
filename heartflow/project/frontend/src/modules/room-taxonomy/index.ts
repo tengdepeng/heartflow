@@ -110,11 +110,6 @@ export interface CustomGroup {
   roomIds: string[]
 }
 
-/** 自定义分组内的 roomIds 也可能引用已迁移的旧房间 id，一并改写 */
-function migrateCustomGroups(groups: CustomGroup[]): CustomGroup[] {
-  return groups.map((g) => ({ ...g, roomIds: g.roomIds.map(migrateRoomId) }))
-}
-
 /**
  * 把存储/导入里的自定义分组洗成合法结构，避免旧版本或手工备份缺 roomIds 时
  * 在设置页渲染 `g.roomIds.length` 直接抛 TypeError 整页白屏（2026-12-18 真机复现）。

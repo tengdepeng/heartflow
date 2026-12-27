@@ -286,9 +286,9 @@ function commitGoal() {
   transition: all var(--hf-motion-sm);
 }
 .sp-win-btn.on {
-  background: rgba(107, 159, 196, 0.22);
-  border-color: rgba(107, 159, 196, 0.45);
-  color: #cfe0ff;
+  background: rgba(var(--accent-rgb), .22);
+  border-color: rgba(var(--accent-rgb), .45);
+  color: var(--accent-text);
 }
 .sp-goal-row {
   display: flex;

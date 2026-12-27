@@ -45,7 +45,7 @@ export function extractOutline(md: string): IOutlineNode[] {
 
 export interface INoteOutlineCtx {
   getContent: () => string
-  editMode: Ref<'edit' | 'preview'>
+  editMode: Ref<'edit' | 'preview' | 'wysiwyg'>
   contentRef: Ref<HTMLTextAreaElement | null>
   getLineHeightPx: (el: HTMLTextAreaElement) => number
   typewriter: Ref<boolean>

@@ -242,7 +242,7 @@ function saveClip() {
 .cl-btn-primary {
   background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
-  color: #b8c4a0;
+  color: var(--success);
 }
 .cl-msg {
   margin: 0;

@@ -374,7 +374,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 
 <style scoped>
 .med-studio { display: flex; flex-direction: column; gap: var(--hf-s-md); }
-.ms-card { background: rgba(20, 26, 40, 0.62); border: 1px solid rgba(140, 160, 200, 0.16); border-radius: var(--hf-r-lg); padding: var(--hf-s-lg); }
+.ms-card { background: rgba(20, 26, 40, 0.62); border: 1px solid rgba(var(--accent-rgb), .16); border-radius: var(--hf-r-lg); padding: var(--hf-s-lg); }
 .ms-card + .ms-card { margin-top: var(--hf-s-xxs); }
 
 .ms-head { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
@@ -414,10 +414,10 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-phead { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .ms-ptitle { margin: 0; font-size: var(--hf-f-md); color: #e9edf8; }
 .ms-psub { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-warm-138-148-173-rgb)); }
-.ms-btn-ghost { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: transparent; color: #b6c0d8; font-size: var(--hf-f-sm); cursor: pointer; }
-.ms-btn-ghost:hover:not(:disabled) { background: rgba(120, 140, 200, 0.12); }
+.ms-btn-ghost { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--accent-rgb), .2); background: transparent; color: var(--accent-text); font-size: var(--hf-f-sm); cursor: pointer; }
+.ms-btn-ghost:hover:not(:disabled) { background: rgba(var(--accent-rgb), .12); }
 .ms-btn-ghost:disabled { opacity: .4; cursor: not-allowed; }
-.ms-btn-primary { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: var(--hf-white); font-size: var(--hf-f-sm); cursor: pointer; font-weight: var(--hf-fw-semibold); }
+.ms-btn-primary { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, var(--accent), var(--accent)); color: var(--hf-white); font-size: var(--hf-f-sm); cursor: pointer; font-weight: var(--hf-fw-semibold); }
 .ms-btn-primary:disabled { opacity: .45; cursor: not-allowed; }
 
 .ms-step { text-align: center; padding: var(--hf-s-2xl) var(--hf-s-lg); background: rgba(30, 40, 70, 0.5); border-radius: var(--hf-r-lg); display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); }

@@ -70,6 +70,9 @@
   --accent-cyan: #5ab8a0;
   --accent-blue: #6b9fc4;
   --accent-purple: #a07c8c;
+  --accent-cyan-rgb: 90, 184, 160;
+  --accent-blue-rgb: 107, 159, 196;
+  --accent-purple-rgb: 160, 124, 140;
   /* 强调色文字专用通道：深底上把强调色向白提亮以达 WCAG AA（≥4.5:1）；
      浅底上由 JS 翻为加深版（与 --accent 浅底处理一致）。文本/前景专用，
      边框/底/辉光等仍用 --accent，避免填色被整体提亮。默认值 = --accent，
@@ -91,6 +94,16 @@
   --error: #ef4444;
   --error-rgb: 239, 68, 68;             /* 第十七波伴生 */
   --warning: #f0c040;
+  --warning-rgb: 240, 192, 64;
+
+  /* ---- 按钮语义令牌（全站按钮统一基线，panel-system.css 消费） ---- */
+  --hf-btn-bg: rgba(var(--accent-rgb), 0.08);
+  --hf-btn-bg-hover: rgba(var(--accent-rgb), 0.15);
+  --hf-btn-border: rgba(var(--accent-rgb), 0.22);
+  --hf-btn-border-hover: rgba(var(--accent-rgb), 0.34);
+  --hf-btn-text: var(--text-primary);
+  --hf-btn-primary-bg: var(--accent);
+  --hf-btn-primary-text: #1a1208;
 
   /* ---- 半透明叠加阶（--hf-overlay-*）· 第十一波建造 ----
      ⚠️ 此前体系里**没有 alpha 维度**：各组件自行取档，导致
@@ -364,6 +377,15 @@
   --hf-ctrl-btn: 40px;
   --hf-ctrl-input: 40px;
   --hf-ctrl-mini: 26px;
+
+  /* ---- 卡片 ----
+     标准内容卡统一最小高度；圆角/内边距复用 --hf-r-lg / --hf-s-* 刻度。
+     --hf-card-min-h 进入设计令牌面板「卡片」分组，可按全局/分组/房间三层调整。 */
+  --hf-card-radius: var(--hf-r-lg);
+  --hf-card-pad: var(--hf-s-2xl);
+  --hf-card-pad-sm: var(--hf-s-lg);
+  --hf-card-gap: var(--hf-s-lg);
+  --hf-card-min-h: 56px;
 
   /* ---- 图标尺寸 ---- */
   --hf-icon-micro: 14px;
@@ -839,6 +861,14 @@ body {
   overflow: hidden;
 }
 
+/* 纸白默认：html 首帧即带 data-bg="light"（见 index.html），此处兜住背景与默认文字色，
+   避免 JS 注入内联令牌前的深底闪屏。 */
+html[data-bg="light"],
+html[data-bg="light"] body {
+  background: #f7f5ef;
+  color: #2f2a24;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -867,20 +897,19 @@ button {
      左右内边距即可把内容右沿压到 x≈302，清掉浮窗），个别零右内边距的页面可再局部补。 */
   :root { --mirror-self-clear: 78px; }
 
-  /* 唯一滚动容器（.main-content）移动端扣掉底栏竖向占位：内容区整体抬到底栏之上，
-     无论视图长短，最后一个交互钮都不会落到底栏横向带内被盖住/抢点。App.vue 的 scoped
-     .main-content 基线（height/min-height:100dvh）特异性更高，故此处用 !important 仅在
-     ≤639px 覆盖；桌面走左侧 .nav-bar 轨道、无底栏遮挡，不受影响。max-height 扣高度（而非
-     padding-bottom）：短视图若不滚动，padding 落在折页下方、钮仍贴底，扣高度才能同时护住短视图。 */
+  /* 唯一滚动容器（.main-content）移动端保持满屏高（100dvh）：
+     2026-12-27 修「悬浮栏上方割裂」——旧规则把高度压到 100dvh - 120px，内容/玻璃卡片
+     被硬切在底栏上方，形成一条横向接缝（用户实测）。改为满屏高 + 底部 padding 让位：
+     内容与玻璃层自然延伸到底栏背后（Apple 玻璃观感），滚到底时最后一个控件仍被
+     padding 抬到底栏之上、不被盖住/抢点。 */
   .main-content {
-    height: auto !important;
-    min-height: auto !important;
-    max-height: calc(100dvh - var(--nav-safe-bottom, 120px) - env(safe-area-inset-bottom, 0px)) !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
     /* 自适应修正（真机 411px 实测）：不再全页砍 padding-right 给镜我浮窗让位——
        78px 会把内容区压到 333px，是移动端全页面布局变形（卡片挤压/统计条截断/双栏不换行）的
-       第一元凶。改为纵向预留：底部抬升涵盖镜我球高带（bottom:80px + 球高 ~73px ≈ 96px），
-       内容底沿自然落在浮窗上方，右下交互同样不被盖住/抢点，同时保住全屏宽度。 */
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+       第一元凶。改为纵向预留：底部抬升涵盖底栏 + 镜我球高带，内容底沿自然落在浮窗上方。 */
+    padding-bottom: calc(var(--nav-safe-bottom, 120px) + env(safe-area-inset-bottom, 0px) + 16px) !important;
   }
   button,
   a,
@@ -898,6 +927,16 @@ button {
        已 ≥44 的控件不受影响。 */
     min-height: 44px !important;
     min-width: 44px !important;
+  }
+  /* 手机端最小字号基线 12px：设计令牌 micro 默认 11px 且由 JS 内联到 :root，
+     此处对使用 micro 的辅助文字用 max() 兜底，既保证 ≥12px 又尊重用户更大的自定义字号。 */
+  .slider-hints,
+  .ritual-badge-label,
+  .drawer-arrow,
+  .hf-fold-btn,
+  .settings-deck__hint,
+  .settings-deck__count {
+    font-size: max(12px, var(--hf-f-micro, 12px)) !important;
   }
 }
 
@@ -934,8 +973,19 @@ button {
 /* ---- 浅底适配：环境编辑器「明亮清新」背景 ----
    data-bg="light" 时，未被 deriveVars 内联的令牌在此翻转，保证浅底可读。
    被 deriveVars 内联的 --text-primary/--bg-card/--border-color 等由 style.ts JS 翻转。
-   置于 :root 之后，同特异性后定义胜；移除 data-bg 即回退深色默认。 */
-[data-bg="light"] {
+   置于 :root 之后，同特异性后定义胜；移除 data-bg 即回退深色默认。
+   .hf-paper 共用同一套浅底令牌：把某块「纸白表面」子树切到浅底，
+   不改全局主题、不动 data-bg（阅读器听书浮层 / 字镜阁卡片 / 空间切换面板用）。 */
+[data-bg="light"],
+.hf-paper {
+  /* 纸白默认表面（与 .hf-paper / 阅读器 paper 主题同值；JS 未内联前的首帧兜底） */
+  --bg-primary: #f7f5ef;
+  --bg-primary-rgb: 247, 245, 239;
+  --bg-card: rgba(255, 252, 246, 0.62);
+  --bg-card-hover: rgba(255, 255, 255, 0.82);
+  --bg-card-rgb: 255, 252, 246;
+  --bg-card-hover-rgb: 255, 255, 255;
+  --bg-surface: rgba(255, 253, 249, 0.5);
   --text-high: rgba(31, 27, 22, 0.95);
   --text-medium: rgba(31, 27, 22, 0.88);
   --text-medium-rgb: 31, 27, 22;
@@ -1148,4 +1198,87 @@ button {
   --hf-text-danger: #b42318;
   --hf-text-warning: #8a5a00;
   --hf-text-info: #24577a;
+}
+
+/* ---- 纸白局部表面 (.hf-paper) ----
+ * 在 [data-bg="light"] 同一套浅底令牌之上，再补浅底专属值：
+ *  · 底色 / 卡片 / 边框：暖纸白实底（与阅读器纸白主题 #f7f5ef / #2f2a24 同族），
+ *    压在深色氛围壳上不透明，不显灰；
+ *  · 强调色：取阅读器纸白主题的暖赭 #c46a5a（与书页同色系，不再用全局冷紫）；
+ *  · --bg-card-rgb / --bg-card 等被 style.ts deriveVars 内联的令牌在此显式覆盖，
+ *    确保局部子树不必改全局主题也能拿到深墨字 + 纸白底。
+ * 只作用于带 .hf-paper 的元素及其子树，不触碰全局主题。 */
+.hf-paper {
+  /* 玻璃白（Apple 玻璃）：面板为半透纸白 + 背景模糊，自定义壁纸仍可透出 */
+  --bg-primary: rgba(250, 247, 240, 0.76);
+  --bg-primary-rgb: 247, 245, 239;
+  --bg-card-rgb: 255, 252, 246;
+  --bg-card: rgba(255, 252, 246, 0.62);
+  --bg-card-hover: rgba(255, 255, 255, 0.84);
+  --bg-surface: rgba(255, 253, 249, 0.5);
+  --bg-elevated: rgba(255, 253, 249, 0.82);
+  --bg-panel: rgba(255, 252, 246, 0.78);
+  --bg-panel-rgb: 255, 252, 246;
+  --card-bg: rgba(255, 252, 246, 0.72);
+  --card-border: rgba(47, 42, 36, 0.1);
+  --border-color: rgba(47, 42, 36, 0.12);
+  --border: rgba(47, 42, 36, 0.12);
+  --text-primary: #2f2a24;
+  --text-primary-rgb: 47, 42, 36;
+  --text-high: rgba(47, 42, 36, 0.94);
+  --text-medium: rgba(47, 42, 36, 0.82);
+  --text-medium-rgb: 47, 42, 36;
+  --text-bright: rgba(47, 42, 36, 0.9);
+  --text-secondary: rgba(47, 42, 36, 0.78);
+  --text-dim: rgba(47, 42, 36, 0.74);
+  --text-faint: rgba(47, 42, 36, 0.62);
+  --text-low: rgba(47, 42, 36, 0.8);
+  --text-muted: rgba(47, 42, 36, 0.72);
+  --text-disabled: #8a8a8a;
+  --text-muted-alt: #6a6a6a;
+
+  /* 强调色：纸白暖赭（与阅读器 paper 主题一致） */
+  --accent: #c46a5a;
+  --accent-rgb: 196, 106, 90;
+  --accent-text: #a34c3e;
+  --accent-text-rgb: 163, 76, 62;
+  --accent-dim: rgba(196, 106, 90, 0.16);
+  --accent-glow: rgba(196, 106, 90, 0.08);
+  --accent-cyan: #3e8e7e;
+  --accent-cyan-rgb: 62, 142, 126;
+  --accent-blue: #4b7fa8;
+  --accent-blue-rgb: 75, 127, 168;
+  --accent-purple: #8a5f86;
+  --accent-purple-rgb: 138, 95, 134;
+  --accent2: #c96a3f;
+  --accent2-rgb: 201, 106, 63;
+
+  /* 语义色：浅底加深（作为文字/细边在纸白上可读） */
+  --success: #1f7a56;
+  --success-rgb: 31, 122, 86;
+  --danger: #b42318;
+  --danger-rgb: 180, 35, 24;
+  --error: #b42318;
+  --error-rgb: 180, 35, 24;
+  --warning: #8a5a00;
+  --warning-rgb: 138, 90, 0;
+
+  /* 按钮语义（panel-system.css 的 .hf-btn 直接用这几项，避免继承全局深底基色） */
+  --hf-btn-bg: rgba(196, 106, 90, 0.08);
+  --hf-btn-bg-hover: rgba(196, 106, 90, 0.14);
+  --hf-btn-border: rgba(196, 106, 90, 0.26);
+  --hf-btn-border-hover: rgba(196, 106, 90, 0.42);
+  --hf-btn-text: #2f2a24;
+  --hf-btn-primary-bg: #c46a5a;
+  --hf-btn-primary-text: #fffaf4;
+
+  /* 投影：纸白上轻投影，避免深底重阴影显脏 */
+  --shadow: 0 4px 24px rgba(47, 42, 36, 0.08);
+  --hf-shadow-xs: 0 2px 8px rgba(47, 42, 36, 0.06);
+  --hf-shadow-sm: 0 4px 16px rgba(47, 42, 36, 0.08);
+  --hf-shadow-md: 0 6px 24px rgba(47, 42, 36, 0.1);
+  --hf-shadow-lg: 0 8px 32px rgba(47, 42, 36, 0.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  color: #2f2a24;
 }

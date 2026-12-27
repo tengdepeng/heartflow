@@ -3,6 +3,31 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { resolve } from "path";
 import { cpus } from "os";
+import { readFileSync, writeFileSync } from "node:fs";
+
+// PWA Service Worker 缓存版本戳：构建完成后把 public/sw.js 中的占位符替换为本次构建时间，
+// 保证每次发版 activate 时清理旧壳缓存。仅在真正 build 时执行；dev 下不注册 SW。
+function pwaBuildStampPlugin() {
+  let buildId = "";
+  let swPath = resolve(__dirname, "dist/sw.js");
+  return {
+    name: "heartflow-pwa-build-stamp",
+    apply: "build" as const,
+    configResolved(config) {
+      buildId = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
+      swPath = resolve(config.root, config.build.outDir, "sw.js");
+    },
+    closeBundle() {
+      try {
+        const src = readFileSync(swPath, "utf8");
+        const stamped = src.replace(/const BUILD_ID = ['"]__HF_BUILD_ID__['"]/, `const BUILD_ID = '${buildId || String(Date.now())}'`);
+        writeFileSync(swPath, stamped, "utf8");
+      } catch (err) {
+        console.warn("[pwa] 写入 sw.js 构建戳失败：", err);
+      }
+    },
+  };
+}
 
 const host = process.env.TAURI_DEV_HOST;
 // ⚠️ 实测：全量 vitest 在 `maxThreads:16`（= 本机 16 逻辑核满配）下，叠加并发进程抢 CPU
@@ -13,7 +38,7 @@ const maxThreads = Math.max(4, cpus().length - 2);
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  plugins: [vue()],
+  plugins: [vue(), pwaBuildStampPlugin()],
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
@@ -38,6 +63,9 @@ export default defineConfig(async () => ({
       ignored: ["**/project/backend/**"],
     },
   },
+  // 项目无 postcss.config.* / package.json#postcss；不置空会让 Vite 每次首请求
+  // 走 postcss-load-config 向上扫描，实测 index.html 内联 <style> 转换卡 40+s（首页进不去）。
+  css: { postcss: {} },
   resolve: {
     alias: {
       "@": resolve(__dirname, "src"),

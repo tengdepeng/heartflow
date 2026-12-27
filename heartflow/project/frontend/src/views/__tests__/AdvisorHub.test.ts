@@ -878,7 +878,7 @@ describe('集成：作息与场景', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.adp-scene-empty').length).toBe(5)
     // 结束按钮（ghost 变体）
-    await wrapper.find('.hf-btn--ghost').trigger('click')
+    await wrapper.find('.adp-item .hf-btn--ghost').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.adp-scene-empty').length).toBe(6)
     expect(wrapper.find('.adp-scene.active').exists()).toBe(false)

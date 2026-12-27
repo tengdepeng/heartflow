@@ -1,0 +1,63 @@
+/* 移动端长页面折叠块（useMobileFold 驱动） */
+@media (max-width: 767px) {
+  .hf-fold-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    align-self: flex-end;
+    justify-self: end;
+    box-sizing: border-box;
+    margin: 2px 6px 6px auto;
+    padding: 0;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--hf-accent, #9cc4ff) 30%, transparent);
+    background: var(--hf-accent-soft, rgba(120, 160, 220, 0.18));
+    color: var(--hf-accent, #9cc4ff);
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* flex + gap 布局的容器：把按钮行压进原区块间隙，避免每个折叠块多占一整行 */
+  .room-layout__body .hf-fold-btn {
+    margin: -10px 6px -12px auto;
+  }
+
+  .home-space .hf-fold-btn {
+    margin: -14px 6px -20px auto;
+  }
+
+  .hf-fold-btn::after {
+    content: '';
+    position: absolute;
+    inset: -10px 0;
+  }
+
+  .hf-fold-btn:active {
+    transform: scale(0.96);
+  }
+
+  [data-hf-fold][data-hf-collapsed] {
+    max-height: 88px !important;
+    margin-bottom: 0 !important;
+    overflow: hidden !important;
+    cursor: pointer;
+    -webkit-mask-image: linear-gradient(to bottom, #000 56%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 56%, transparent 100%);
+  }
+
+  [data-hf-fold][data-hf-collapsed] + .hf-fold-btn,
+  .hf-fold-btn[aria-expanded="false"] {
+    background: color-mix(in srgb, var(--hf-accent, #8b7cf6) 30%, var(--bg-elevated, #24242a));
+    color: var(--text-primary, #fff);
+    border-color: color-mix(in srgb, var(--hf-accent, #8b7cf6) 50%, transparent);
+  }
+}

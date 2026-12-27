@@ -280,7 +280,7 @@ onMounted(() => {
 }
 .kb-canvas-empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--hf-f-xs); color: var(--text-faint); }
 .kb-card {
-  position: absolute; width: 160px; min-height: 56px; padding: var(--hf-s-sm);
+  position: absolute; width: 160px; min-height: var(--hf-card-min-h, 56px); padding: var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: var(--hf-r-sm);
   background: var(--bg-surface); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   display: flex; flex-direction: column; gap: var(--hf-s-xxs); cursor: grab;

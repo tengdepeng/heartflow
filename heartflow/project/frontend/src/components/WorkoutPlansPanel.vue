@@ -181,13 +181,13 @@ function difficultyLabel(d: string) {
 .wpp-plan-actions { display: flex; gap: var(--hf-s-xs); }
 .wpp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3);
-  background: rgba(var(--accent-rgb), 0.12); color: #e3c08a; font-size: var(--hf-f-xs); font-family: inherit;
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent-text); font-size: var(--hf-f-xs); font-family: inherit;
   cursor: pointer; transition: all var(--hf-motion-md);
 }
 .wpp-btn:hover { background: rgba(var(--accent-rgb), 0.2); }
 .wpp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .wpp-btn--ghost { background: transparent; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); }
-.wpp-btn--ghost:hover { background: rgba(var(--accent-rgb), 0.08); color: #e3c08a; }
+.wpp-btn--ghost:hover { background: rgba(var(--accent-rgb), 0.08); color: var(--accent-text); }
 .wpp-btn--solid { width: 100%; padding: var(--hf-s-sm); }
 
 .wpp-form { display: flex; flex-direction: column; gap: var(--hf-s-sm); }

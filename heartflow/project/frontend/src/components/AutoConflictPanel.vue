@@ -348,7 +348,7 @@ function branchName(id: string): string {
 .acp-panel {
   margin-top: var(--hf-s-xs);
   padding: var(--hf-s-lg) var(--hf-s-lg);
-  border: 1px solid rgba(195, 159, 106, 0.25);
+  border: 1px solid rgba(var(--accent-rgb), .25);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
 }
@@ -383,8 +383,8 @@ function branchName(id: string): string {
 .acp-arrow { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .acp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(195, 159, 106, 0.4); background: rgba(195, 159, 106, 0.14);
-  color: #e8d9a8; font-size: var(--hf-f-xs); cursor: pointer;
+  border: 1px solid rgba(var(--accent-rgb), .4); background: rgba(var(--accent-rgb), .14);
+  color: var(--accent-text); font-size: var(--hf-f-xs); cursor: pointer;
 }
 .acp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .acp-detect { background: rgba(195, 159, 106, 0.2); }

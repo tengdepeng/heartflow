@@ -33,6 +33,8 @@ export function useReadingSignal(deps: TReadingSignalDeps) {
     reading.saveText()
     activeBookId.value = ''
     activeBookTitle.value = item?.title || '待读内容'
+    // 非逐书正文接管当前阅读面：清掉上次书目指针，冷启动优先恢复这篇待读正文
+    try { window.localStorage.removeItem('hf:reading:active-book') } catch { /* 忽略 */ }
     inbox.markInboxRead(id)
   }
 

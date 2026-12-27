@@ -69,7 +69,7 @@ describe('BagOrganizePanel 背包整理', () => {
 
   it('执行单条规则后写入整理记录', async () => {
     const wrapper = await mountPanel({})
-    const runBtn = wrapper.findAll('.bop-rule .bop-btn')[0]
+    const runBtn = wrapper.findAll('.bop-rule .hf-btn')[0]
     await runBtn.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('整理记录 · 1')
@@ -81,7 +81,7 @@ describe('BagOrganizePanel 背包整理', () => {
 
   it('执行全部规则生成多条记录', async () => {
     const wrapper = await mountPanel({})
-    await wrapper.find('.bop-btn.primary').trigger('click')
+    await wrapper.find('.hf-btn.primary').trigger('click')
     await wrapper.vm.$nextTick()
     // 默认 4 条启用规则
     expect(wrapper.text()).toContain('整理记录 · 4')
@@ -93,7 +93,7 @@ describe('BagOrganizePanel 背包整理', () => {
     const wrapper = await mountPanel({})
     await wrapper.find('.bop-input').setValue('我的清理规则')
     await wrapper.find('.bop-add-row .bop-select').setValue('cleanup')
-    await wrapper.find('.bop-add-row .bop-btn').trigger('click')
+    await wrapper.find('.bop-add-row .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('我的清理规则')
     const rules = (await storedKV())[RULES_KEY]
@@ -111,7 +111,7 @@ describe('BagOrganizePanel 背包整理', () => {
 
   it('切换倒序并持久化', async () => {
     const wrapper = await mountPanel({})
-    await wrapper.find('.bop-sort-row .bop-btn').trigger('click')
+    await wrapper.find('.bop-sort-row .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     const sortConfig = (await storedKV())[SORT_KEY]
     expect(sortConfig.reverse).toBe(true)

@@ -26,15 +26,55 @@
       </div>
     </form>
 
+    <!-- 积压清理提醒（Pocket 借鉴）：>7 天未读提示 + 筛选 + 清理已读 -->
+    <div v-if="inbox.length" class="rin-cleanup" data-test="inbox-cleanup">
+      <div class="rin-cleanup-info">
+        <span class="rin-cleanup-counts">待读 {{ cleanup.pending }} · 已读 {{ cleanup.read }}</span>
+        <span v-if="cleanup.stale" class="rin-cleanup-warn" data-test="inbox-stale-count">
+          积压 {{ cleanup.stale }} 条 · 已放置超过 {{ STALE_DAYS }} 天
+        </span>
+        <span v-else-if="cleanup.pending > 0" class="rin-cleanup-ok">没有超过 {{ STALE_DAYS }} 天的积压</span>
+      </div>
+      <div v-if="cleanup.read" class="rin-cleanup-actions">
+        <button
+          type="button"
+          class="rin-clean-btn"
+          :class="{ 'rin-clean-btn--confirm': confirmClearRead }"
+          data-test="inbox-clear-read"
+          @click="onClearReadClick"
+        >{{ confirmClearRead ? `确认清理 ${cleanup.read} 条` : `清理已读 ${cleanup.read}` }}</button>
+        <button
+          v-if="confirmClearRead"
+          type="button"
+          class="rin-link"
+          @click="confirmClearRead = false"
+        >取消</button>
+      </div>
+    </div>
+    <div v-if="inbox.length > 1" class="rin-filter-bar" role="group" aria-label="待读筛选" data-test="inbox-filter">
+      <button
+        v-for="f in filterOptions"
+        :key="f.id"
+        type="button"
+        class="rin-filter-chip"
+        :class="{ active: filterMode === f.id }"
+        @click="filterMode = f.id"
+      >{{ f.label }} {{ f.count }}</button>
+    </div>
+
     <!-- 列表 -->
     <div v-if="inbox.length === 0" class="rin-empty" data-test="inbox-empty">
       <p class="rin-empty-title">先把想读的内容收进来</p>
       <p class="rin-empty-hint">粘贴文字或导入文件，随时打开阅读、转正书架。</p>
       <button type="button" class="hf-btn" data-test="inbox-empty-import" @click="importInput?.click()">导入文件</button>
     </div>
+    <div v-else-if="visibleInbox.length === 0" class="rin-empty rin-empty--filter" data-test="inbox-filter-empty">
+      <p class="rin-empty-title">{{ filterMode === 'stale' ? '积压已清空' : '这里暂时没有条目' }}</p>
+      <button type="button" class="hf-btn" @click="filterMode = 'all'">查看全部</button>
+    </div>
     <div v-else class="rin-list">
       <div
-        v-for="it in inbox"
+        v-for="it in visibleInbox"
         :key="it.id"
         class="rin-item"
         :class="{ read: it.status === 'read' }"
@@ -45,6 +85,11 @@
           <div class="rin-item-meta">
             <span class="hf-panel-status rin-badge" :class="it.status">{{ it.status === 'read' ? '已读' : '待读' }}</span>
             <span class="rin-time">{{ formatTime(it.createdAt) }}</span>
+            <span
+              v-if="it.status === 'pending'"
+              class="rin-age"
+              :class="{ stale: ageDays(it) >= STALE_DAYS }"
+            >已等 {{ ageDays(it) }} 天</span>
             <span v-if="it.source" class="rin-src">· {{ it.source }}</span>
             <span v-if="it.tags.length" class="rin-tags">{{ it.tags.map(t => '#' + t).join(' ') }}</span>
           </div>
@@ -61,16 +106,63 @@
 
 <script setup lang="ts">
 import UiIcon from './ui/UiIcon.vue'
-import { reactive, ref } from 'vue'
-import { useReadingInbox, parseBookFile, BOOK_ACCEPT } from '../modules/reading'
+import { computed, reactive, ref, watch } from 'vue'
+import { useReadingInbox, parseBookFile, BOOK_ACCEPT, structureText } from '../modules/reading'
+import { saveBookStructure } from '../modules/reading/book-content'
+import {
+  INBOX_STALE_DAYS, filterInboxItems, inboxAgeDays, inboxCleanupSummary,
+  type InboxFilterMode,
+} from '../modules/reading/inbox-cleanup'
+import type { BookChapter } from '../modules/reading/book-structure'
 import type { InboxItem } from '../modules/reading'
 
 defineEmits<{ (e: 'open-item', id: string): void }>()
 
 const { inbox, addInboxItem, getInboxContent, removeInboxItem, promoteToBook } = useReadingInbox()
 
+const STALE_DAYS = INBOX_STALE_DAYS
+const now = ref(new Date())
+const filterMode = ref<InboxFilterMode>('all')
+const confirmClearRead = ref(false)
+const cleanup = computed(() => inboxCleanupSummary(inbox.value, now.value))
+const visibleInbox = computed(() => filterInboxItems(inbox.value, filterMode.value, now.value))
+const filterOptions = computed(() => {
+  const out: Array<{ id: InboxFilterMode; label: string; count: number }> = [
+    { id: 'all', label: '全部', count: cleanup.value.total },
+    { id: 'pending', label: '待读', count: cleanup.value.pending },
+  ]
+  if (cleanup.value.stale > 0) out.push({ id: 'stale', label: '积压', count: cleanup.value.stale })
+  out.push({ id: 'read', label: '已读', count: cleanup.value.read })
+  return out
+})
+watch(cleanup, (c) => {
+  if (filterMode.value === 'read' && c.read === 0) filterMode.value = 'all'
+  if (filterMode.value === 'stale' && c.stale === 0) filterMode.value = 'all'
+  if (!c.read) confirmClearRead.value = false
+})
+
+function ageDays(it: InboxItem): number {
+  return inboxAgeDays(it.createdAt, now.value)
+}
+
+function onClearReadClick(): void {
+  if (!confirmClearRead.value) {
+    confirmClearRead.value = true
+    return
+  }
+  const toRemove = inbox.value.filter(i => i.status === 'read')
+  for (const it of toRemove) {
+    delete importedChapters[it.id]
+    removeInboxItem(it.id)
+  }
+  confirmClearRead.value = false
+  if (filterMode.value === 'read') filterMode.value = 'all'
+}
+
 const form = reactive({ title: '', content: '', source: '', tags: '' })
 const importInput = ref<HTMLInputElement | null>(null)
+/** 导入文件时解析出的真实目录，按待读条目 id 暂存，转正书架时一并落盘 */
+const importedChapters = reactive<Record<string, BookChapter[]>>({})
 
 function onAdd() {
   if (!form.content.trim()) return
@@ -92,19 +184,26 @@ async function onImport(e: Event) {
   input.value = '' // 允许重复导入同名文件
   if (!file) return
   try {
-    const { title, text } = await parseBookFile(file)
+    const { title, text, chapters } = await parseBookFile(file)
     if (!text) return
-    addInboxItem({ title: title || file.name.replace(/\.[^.]+$/, ''), content: text })
+    const item = addInboxItem({ title: title || file.name.replace(/\.[^.]+$/, ''), content: text })
+    if (item && chapters?.length) importedChapters[item.id] = chapters
   } catch (err) {
     console.error('[ReadingInboxPanel] 导入失败', err)
   }
 }
 
 function onPromote(it: InboxItem) {
-  promoteToBook(it.id)
+  const chapters = importedChapters[it.id]?.length
+    ? importedChapters[it.id]
+    : structureText(getInboxContent(it.id), it.title).chapters
+  const bookId = promoteToBook(it.id)
+  if (bookId) saveBookStructure(bookId, chapters)
+  delete importedChapters[it.id]
 }
 
 function onRemove(it: InboxItem) {
+  delete importedChapters[it.id]
   removeInboxItem(it.id)
 }
 
@@ -221,6 +320,85 @@ function formatTime(iso: string): string {
 .rin-link:hover { background: rgba(var(--accent-rgb), 0.1); }
 .rin-del { border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.35); cursor: pointer; font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-xs); }
 .rin-del:hover { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+
+/* ---- 积压清理提醒（Pocket 借鉴） ---- */
+.rin-cleanup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  background: rgba(var(--accent-rgb), 0.045);
+}
+.rin-cleanup-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: var(--hf-f-xs);
+}
+.rin-cleanup-counts { color: rgba(var(--text-primary-rgb), 0.7); }
+.rin-cleanup-warn {
+  color: #d9a35f;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(217, 163, 95, 0.12);
+}
+.rin-cleanup-ok { color: rgba(var(--text-primary-rgb), 0.38); font-size: var(--hf-f-micro); }
+.rin-cleanup-actions { display: flex; align-items: center; gap: 8px; }
+.rin-clean-btn {
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.86);
+  font-family: inherit;
+  font-size: var(--hf-f-micro);
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rin-clean-btn:hover { background: rgba(var(--accent-rgb), 0.1); }
+.rin-clean-btn--confirm {
+  border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.55);
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.08);
+}
+.rin-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rin-filter-chip {
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  background: transparent;
+  color: rgba(var(--text-primary-rgb), 0.5);
+  font-family: inherit;
+  font-size: var(--hf-f-micro);
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rin-filter-chip:hover { background: rgba(var(--accent-rgb), 0.06); }
+.rin-filter-chip.active {
+  border-color: rgba(var(--accent-rgb), 0.7);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-text);
+}
+.rin-age {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(var(--text-primary-rgb), 0.06);
+  color: rgba(var(--text-primary-rgb), 0.4);
+}
+.rin-age.stale {
+  color: #d9a35f;
+  background: rgba(217, 163, 95, 0.12);
+}
 
 @media (max-width: 480px) {
   .rin { padding: var(--hf-s-md) var(--hf-s-md); }

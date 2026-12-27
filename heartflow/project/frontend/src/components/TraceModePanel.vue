@@ -47,7 +47,7 @@ const capture = useCaptureQueue()
 </template>
 
 <style scoped>
-.trace-mode-panel { margin: var(--hf-s-lg, 20px) 0; padding: 16px; border: 1px solid var(--hf-line, var(--border)); border-radius: 12px; background: var(--hf-surface-1, var(--card)); color: var(--foreground); }
+.trace-mode-panel { margin: var(--hf-s-lg, 20px) 0; padding: var(--hf-s-lg); border: 1px solid var(--hf-line, var(--border)); border-radius: var(--hf-r-md); background: var(--hf-surface-1, var(--card)); color: var(--foreground); }
 .tmp-head { display: flex; align-items: center; gap: 12px; }
 .tmp-seal { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); font-family: var(--font-serif); font-size: 16px; flex: 0 0 auto; }
 .tmp-titles { flex: 1; min-width: 0; }

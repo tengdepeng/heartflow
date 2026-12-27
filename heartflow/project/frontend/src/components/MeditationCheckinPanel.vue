@@ -164,7 +164,7 @@ function resetAll() {
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border-radius: var(--hf-r-badge);
   /* W2：白字在 #6366f1 上仅 4.48:1（差 0.02），压深底色到 #4f46e5 → 6.29:1 */
-  background: #4f46e5;
+  background: var(--accent);
   color: white;
   border: none;
   cursor: pointer;

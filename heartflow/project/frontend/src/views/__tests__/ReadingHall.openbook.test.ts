@@ -77,6 +77,7 @@ describe('ReadingHall · 书架打开阅读（乙-1b）', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     Object.keys(mockStore).forEach(k => delete mockStore[k])
+    try { window.localStorage.clear() } catch { /* happy-dom 无存储时忽略 */ }
     // books 走 JSON.parse(getKV)，正文 getBookContent 不解析 → 存原始文本
     mockStore['hf:reading:books'] = JSON.stringify([SEED_BOOK])
     mockStore['hf:reading:content:b-open'] = '第一段\n第二段\n第三段'
@@ -127,5 +128,31 @@ describe('ReadingHall · 书架打开阅读（乙-1b）', () => {
     await wrapper.get('[data-test="shelf-section-books"]').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.find('.bsf-read').exists()).toBe(false)
+  })
+
+  it('冷启动恢复上次正文：短书名也能认回原书、续读位置与真实目录', async () => {
+    const content = [
+      '测试书 作者名 版次说明（比书名长得多）',
+      '第 1 页 目录 第一章 起点 ........ 1 第二章 转折 ........ 3 2.1 小节 ........ 4',
+      '第一章 起点 正文从这里开始',
+      '第二章 转折 2.1 小节 正文紧随标题',
+    ].join('\n')
+    mockStore['hf:reading:books'] = JSON.stringify([
+      { ...SEED_BOOK, id: 'b-restore', title: '测试书', totalPages: 4, lastPosition: 3, status: 'want_to_read', totalReadingTime: 0 },
+    ])
+    mockStore['hf:reading:content:b-restore'] = content
+    mockStore['hf:reading_text'] = content
+    vi.resetModules()
+    const wrapper = await getWrapper()
+    await wrapper.vm.$nextTick()
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.text()).toContain('测试书')
+    const reader = wrapper.findComponent({ name: 'ImmersiveReaderPanel' })
+    expect(reader.exists()).toBe(true)
+    expect(reader.props('resumeIndex')).toBe(3)
+    expect((reader.props('chapters') as any[]).map(c => c.title)).toEqual(['卷首', '第一章 起点', '第二章 转折', '2.1 小节'])
+    expect(window.localStorage.getItem('hf:reading:active-book')).toBe('b-restore')
+    wrapper.unmount()
   })
 })

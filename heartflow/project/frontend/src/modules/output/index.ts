@@ -169,7 +169,8 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
     storage.setKV('hf:output_records', records)
   }
 
-  let _records = loadRecords()
+  // 不再缓存模块内快照：多个管理器实例（输出页 / 发布流水线 / 快照恢复）
+  // 共享同一存储源，每次读写都取最新列表，避免彼此看不到对方写入。
 
   // ============================================================
   // 对外接口
@@ -212,8 +213,9 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
     }
 
     // 3. 写入存储
-    _records.push(record)
-    saveRecords(_records)
+    const records = loadRecords()
+    records.push(record)
+    saveRecords(records)
 
     // 4. 发布事件（异步，不影响用户侧反馈）
     const event: OutputEvent = {
@@ -230,21 +232,22 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
 
   /** 更新记录 */
   function update(id: string, updates: Partial<OutputRecord>): boolean {
-    const index = _records.findIndex(r => r.id === id)
+    const records = loadRecords()
+    const index = records.findIndex(r => r.id === id)
     if (index === -1) return false
 
-    _records[index] = {
-      ..._records[index],
+    records[index] = {
+      ...records[index],
       ...updates,
       id, // 确保 ID 不变
       updatedAt: now(),
     }
-    saveRecords(_records)
+    saveRecords(records)
 
     // 发布更新事件
     const event: OutputEvent = {
       type: 'record:updated',
-      record: _records[index],
+      record: records[index],
       timestamp: now(),
     }
     eventBus.emit(event, cfg.eventRetryDelays).catch(() => {})
@@ -254,11 +257,12 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
 
   /** 删除记录 */
   function deleteRecord(id: string): boolean {
-    const index = _records.findIndex(r => r.id === id)
+    const records = loadRecords()
+    const index = records.findIndex(r => r.id === id)
     if (index === -1) return false
 
-    const deleted = _records.splice(index, 1)[0]
-    saveRecords(_records)
+    const deleted = records.splice(index, 1)[0]
+    saveRecords(records)
 
     // 发布删除事件
     const event: OutputEvent = {
@@ -273,17 +277,17 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
 
   /** 获取单条记录 */
   function get(id: string): OutputRecord | undefined {
-    return _records.find(r => r.id === id)
+    return loadRecords().find(r => r.id === id)
   }
 
   /** 获取所有记录 */
   function getAll(): OutputRecord[] {
-    return [..._records]
+    return loadRecords()
   }
 
   /** 按类型获取记录 */
   function getByType(type: OutputRecordType): OutputRecord[] {
-    return _records.filter(r => r.type === type)
+    return loadRecords().filter(r => r.type === type)
   }
 
   /** 按日期范围获取记录 */
@@ -292,7 +296,7 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
     // ISO 时刻边界，避免裸键与 UTC ISO 字典序比较导致结束日整天被漏（TZ）。
     const lo = normalizeRangeBound(start, true)
     const hi = normalizeRangeBound(end, false)
-    return _records.filter(r => r.createdAt >= lo && r.createdAt <= hi)
+    return loadRecords().filter(r => r.createdAt >= lo && r.createdAt <= hi)
   }
 
   // ============================================================
@@ -352,7 +356,7 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
     on,
     off,
     // 数据
-    get records() { return [..._records] },
+    get records() { return loadRecords() },
     getAll,
     getByType,
     getByDateRange,

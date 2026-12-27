@@ -654,7 +654,7 @@ onMounted(() => {
   background: var(--bg-surface, rgba(255, 255, 255, 0.03)); cursor: pointer;
   color: var(--text-primary); font-size: 0.85rem; transition: all var(--hf-motion-md);
 }
-.quick-tpl-btn:hover { border-color: var(--accent); background: rgba(245, 158, 11, 0.1); }
+.quick-tpl-btn:hover { border-color: var(--accent); background: rgba(var(--accent-rgb), .1); }
 
 /* 习惯列表 */
 .habit-list { display: flex; flex-direction: column; gap: 0.75rem; }
@@ -666,7 +666,7 @@ onMounted(() => {
   border: 1px solid var(--border, #334155);
   transition: all var(--hf-motion-md);
 }
-.habit-card.completed { opacity: 0.7; border-color: rgba(16, 185, 129, 0.3); }
+.habit-card.completed { opacity: 0.7; border-color: rgba(var(--success-rgb), .3); }
 .habit-card.skipped { border-color: rgba(148, 163, 184, 0.4); }
 .habit-card.negative { border-left: 3px solid #e07a5f; }
 .habit-info { display: flex; align-items: center; gap: 0.75rem; }
@@ -708,8 +708,8 @@ onMounted(() => {
   background: transparent; cursor: pointer; color: var(--accent);
   font-size: 0.85rem; font-weight: var(--hf-fw-semibold); transition: all var(--hf-motion-md);
 }
-.habit-check-btn:hover:not(:disabled) { background: rgba(245, 158, 11, 0.15); }
-.habit-check-btn.done { background: rgba(16, 185, 129, 0.15); border-color: #10b981; color: #10b981; cursor: default; }
+.habit-check-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), .15); }
+.habit-check-btn.done { background: rgba(var(--success-rgb), .15); border-color: var(--success); color: var(--success); cursor: default; }
 .habit-check-btn:disabled { cursor: not-allowed; }
 .habit-skip-btn {
   padding: 0.5rem 0.9rem; border-radius: var(--hf-r-sm); border: 1px solid var(--border, #334155);
@@ -724,7 +724,7 @@ onMounted(() => {
   background: transparent; cursor: pointer; color: var(--text-muted, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.44));
   font-size: 0.72rem; transition: all var(--hf-motion-md);
 }
-.habit-undo-btn:hover { border-color: #e07a5f; color: #e07a5f; }
+.habit-undo-btn:hover { border-color: var(--accent); color: var(--accent-text); }
 
 .habit-auto {
   display: inline-flex; align-items: center; gap: 0.35rem;

@@ -204,6 +204,6 @@ function removeScene() {
 .se-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all var(--hf-motion-md); }
 .se-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 .se-btn.primary { background: rgba(var(--accent-rgb), 0.12); }
-.se-btn.danger { color: rgba(224,112,80,0.7); border-color: rgba(224,112,80,0.2); }
-.se-btn.danger:hover { background: rgba(224,112,80,0.1); }
+.se-btn.danger { color: rgba(var(--danger-rgb), .7); border-color: rgba(var(--danger-rgb), .2); }
+.se-btn.danger:hover { background: rgba(var(--danger-rgb), .1); }
 </style>

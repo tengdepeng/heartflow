@@ -344,40 +344,55 @@
 }
 
 .style-swatch {
-  width: 16px;
-  height: 16px;
-  /* 不规则轮廓：墨点落在宣纸上的形状，而非规整宝石圆 */
-  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
-  border: 2px solid var(--hf-overlay-white-6);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
   cursor: pointer;
-  transition: all var(--hf-motion-md) var(--hf-ease-base);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, border-color 180ms ease;
   position: relative;
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
-/* 水墨意象色板：按风格包 id 语义上色（不靠 nth-child，用户换顺序/自定义包仍正确） */
+/* 三套主题：柔和双阶渐变（低饱和、去球面高光），像 iOS 圆点而不是玻璃弹珠 */
 .style-swatch.swatch-ink-default-gravity {
-  background: radial-gradient(circle at 42% 38%, #6f5fb8 0%, #4a3c88 60%, transparent 100%);
+  background: linear-gradient(145deg, #9a8cf0, #5d51b8);
 }
 .style-swatch.swatch-ink-warm-amber {
-  background: radial-gradient(circle at 42% 38%, #e0b98a 0%, #b07a3c 60%, transparent 100%);
+  background: linear-gradient(145deg, #f2c690, #c58a45);
 }
 .style-swatch.swatch-ink-deep-ocean {
-  background: radial-gradient(circle at 42% 38%, #6cc4e8 0%, #2b6f9c 60%, transparent 100%);
+  background: linear-gradient(145deg, #7bd0f2, #3479a8);
 }
 /* 自定义包：跟随自身 accent，避免无着色（宪法第二条：可自定义） */
 .style-swatch:not([class*="swatch-ink-"]) {
-  background: radial-gradient(circle at 42% 38%, rgba(var(--accent-rgb), .9), rgba(var(--accent-rgb), .35) 60%, transparent 100%);
+  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.95), rgba(var(--accent-rgb), 0.62));
 }
 
 .style-swatch.active {
-  border-color: var(--accent);
-  transform: scale(1.25);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .08), 0 0 10px rgba(var(--accent-rgb), .22);
+  border-color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .style-swatch:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: scale(1.15);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+.style-swatch.active:hover {
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+/* 移动端保持 44px 命中区，视觉圆点不变 */
+@media (pointer: coarse) {
+  .style-swatch { position: relative; }
+  .style-swatch::before {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+  }
 }
 
 .style-name {
@@ -866,6 +881,14 @@
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* 桌面端无状态栏（env=0），内容会直接顶到窗口上沿；给非首页视图补一小段呼吸留白。
+   首页是整幅山景海报，保持满屏不作位移。 */
+@media (min-width: 720px) {
+  .app-shell:not(.route-home):not(.chrome-hidden) .main-content {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  }
+}
+
 /* 底部悬浮双浮岛避让（≥640px）：非首页视图在滚动末尾预留留白，
    避免最后一行按钮/卡片被 fixed 的双浮岛压住（首页主计时器居上，不需要也不应被压缩）。 */
 @media (min-width: 640px) {
@@ -885,6 +908,42 @@
 /* 沉浸隐藏时不留遮罩（侧栏已滑出，勿盖内容） */
 .app-shell.chrome-hidden .sidebar-overlay {
   display: none;
+}
+/* 移动端抽屉显式展开时：nav-bar 与遮罩都必须保持可见。
+   真机 bug：点 ≡ 打开抽屉 2~3s 后全局空闲计时把 app-shell 切到 chrome-hidden，
+   .nav-bar{opacity:0;pointer-events:none} 与 .sidebar-overlay{display:none} 把刚打开的抽屉吞掉。 */
+.app-shell.mobile-drawer-open .nav-bar,
+.app-shell.mobile-drawer-open.chrome-hidden .nav-bar {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+.app-shell.mobile-drawer-open.chrome-hidden .sidebar-overlay {
+  display: block;
+}
+/* 背景层有可见照片/视频（自定义背景或随机轮播）时，非首页素页的 .main-content 原本全透明：
+   整张满亮度照片透在标题/卡片/徽章下方，真机实测文字几乎不可读。
+   加一层深色 scrim 保证对比度（首页海报与 3D surface 不受影响；默认无媒体背景时零变化）。 */
+.app-shell.has-base-media:not(.route-home):not(.surface-3d) .main-content {
+  background: linear-gradient(180deg, rgba(8, 10, 15, 0.72), rgba(8, 10, 15, 0.80));
+}
+/* 纸白玻璃（Apple 玻璃白）：有自定义背景的非首页——
+   ① 不再给 .main-content 压深色遮罩（它会因主内容区到底栏上方而截断，在悬浮栏附近留出一条割裂接缝）；
+   ② 改为在铺满全屏的 .app-base-bg 上叠一层纸白薄雾 + 背景模糊，壁纸仍清晰可见、文字可读，
+      全屏连续无接缝（悬浮栏、主内容、底边同一层）。 */
+html[data-bg="light"] .app-shell.has-base-media:not(.route-home):not(.surface-3d) .main-content {
+  background: transparent;
+}
+html[data-bg="light"] .app-shell.has-base-media:not(.route-home):not(.surface-3d) .app-base-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* 2026-12-27：0.5 + blur(8px) 把用户自定义壁纸糊成一片灰白（用户反馈「看不到自定义背景」）。
+     改为极薄纸雾（0.18）+ 微模糊（1.5px）：壁纸清晰可见，纸白阅读感由各玻璃卡片自身承担。 */
+  background: rgba(250, 247, 240, 0.18);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.04);
+  backdrop-filter: blur(1.5px) saturate(1.04);
+  pointer-events: none;
 }
 
 /* ---- 侧边栏折叠切换按钮 ---- */

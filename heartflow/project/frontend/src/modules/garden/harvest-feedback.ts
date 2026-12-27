@@ -10,11 +10,13 @@ import { isFactOnlyCopy } from '../customization/positive-feedback-copy'
 
 /**
  * 完成时的一句话反馈；count 为今日完成序号（>0），非法值回落中性叙述。
- * canHarvest=种子闭环是否开启：开则提示可去收成，关则只陈述花园长了一寸。
+ * canHarvest=当前照料的花株是否真的满一轮可收成；plantLabel=当前照料事项名。
+ * 只有当这株真的可收时才提收成，避免指向还没发生的事。
  */
-export function buildHarvestFeedbackCopy(count: number, canHarvest = true): string {
+export function buildHarvestFeedbackCopy(count: number, canHarvest = false, plantLabel?: string): string {
   const n = Number.isInteger(count) && count > 0 ? count : 1
-  const base = `第 ${n} 次专注已落定 · 花园又长了一寸`
-  const copy = canHarvest ? `${base}，此刻可去收成一颗种子` : base
+  const garden = plantLabel ? `「${plantLabel}」又长了一寸` : '花园又长了一寸'
+  const base = `第 ${n} 次专注已落定 · ${garden}`
+  const copy = canHarvest ? `${base}，已可收成一颗种子` : base
   return isFactOnlyCopy(copy) ? copy : '本轮专注已落定 · 花园又长了一寸'
 }

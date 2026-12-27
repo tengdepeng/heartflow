@@ -132,7 +132,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { storageVersion } from '../engine/storage'
+import { storageVersion } from '../engine/storage/version-compat'
 import { getRiverSource } from '../modules/timeline/river'
 import { generateTimelineRadarReport } from '../modules/timeline/timeline-radar'
 

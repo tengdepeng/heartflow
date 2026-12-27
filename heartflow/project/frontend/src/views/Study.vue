@@ -430,8 +430,10 @@ watch(
     const text = typeof q === 'string' ? q : null
     if (!text || !text.trim()) return
     study.quickCapture(text.trim())
-    // replace 清 query，避免 Kotlin onResume 下次再 eval hash 时触发第二次落库
-    router.replace({ path: '/study' })
+    // replace 清 query，避免 Kotlin onResume 下次再 eval hash 时触发第二次落库。
+    // 保留 legacy=1：Android 分享进入的是旧版完整工作台，清掉 query 后不能被主路由
+    // 默认重定向回 4D，否则用户刚分享完就被踢走。
+    router.replace({ path: '/study', query: { legacy: '1' } })
   },
   { immediate: true },  // 冷启动时 Vue Router 从 hash 读初始 query → 立即触发
 )
@@ -481,7 +483,7 @@ const {
 
 // 删除确认 / 随机回顾两处 Teleport 浮层：共用 Esc 关闭（删除确认优先）+ 背景滚动锁
 const overlayOpen = computed(() => !!deleteTarget.value || !!recallNote.value)
-useEscapeDismiss(overlayOpen, () => {
+useEscapeDismiss(() => overlayOpen.value, () => {
   if (deleteTarget.value) deleteTarget.value = null
   else if (recallNote.value) recallNote.value = null
 })
@@ -1515,7 +1517,7 @@ useBodyScrollLock(overlayOpen)
   .overview-card {
     padding: var(--hf-s-xs) var(--hf-s-sm);
     min-width: 0;
-    min-height: 44px;
+    min-height: var(--hf-card-min-h, 56px);
 }
 
   .overview-num {

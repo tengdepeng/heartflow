@@ -279,14 +279,14 @@ function fmtTime(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: none;
   background: none;
-  color: #c8aa5a;
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
 }
 .cga-text-btn:hover {
-  color: #e2cc8f;
+  color: var(--accent-text);
 }
 .cga-text-btn.cga-del {
   color: rgb(var(--hf-ink-warm-196-106-90-rgb));

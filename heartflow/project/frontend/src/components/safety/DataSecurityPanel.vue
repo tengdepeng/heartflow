@@ -496,7 +496,7 @@ async function handleClear() {
 .panel-btn.danger {
   background: rgba(var(--error-rgb), 0.08);
   border-color: rgba(var(--error-rgb), 0.3);
-  color: rgb(239, 90, 90); /* W2: --error #ef4444 only 4.34 on dark card; lifted G/B to 90 => 4.89. light theme keeps #991515 override. */
+  color: var(--danger); /* W2: --error #ef4444 only 4.34 on dark card; lifted G/B to 90 => 4.89. light theme keeps #991515 override. */
 }
 
 .panel-btn.danger:hover {

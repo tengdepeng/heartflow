@@ -87,6 +87,7 @@ const KIND_LABEL: Record<CommandKind, string> = {
   page: '页面',
   action: '动作',
   search: '全局',
+  bookmark: '书签',
 }
 
 function esc(s: string): string {

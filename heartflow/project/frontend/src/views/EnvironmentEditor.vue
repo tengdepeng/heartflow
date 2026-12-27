@@ -6,7 +6,7 @@
         <div class="ee-field">
           <label class="ee-label">背景氛围</label>
           <select v-model="form.background" class="ee-select" aria-label="背景氛围" >
-            <option value="default">默认暖色</option>
+            <option value="default">默认纸白</option>
             <option value="dark">深色静谧</option>
             <option value="light">明亮清新</option>
             <option value="nature">自然绿意</option>
@@ -88,7 +88,7 @@ const densities = [
 
 const form = reactive({
   background: 'default',
-  accentColor: '#d4a574',
+  accentColor: '#c46a5a',
   density: 'normal',
   fontFamily: 'serif',
   transition: 'fade',
@@ -98,7 +98,7 @@ onMounted(() => {
   const config = storage.getConfig()
   if (config) {
     form.background = (config as any).background || 'default'
-    form.accentColor = (config as any).accentColor || '#d4a574'
+    form.accentColor = (config as any).accentColor || '#c46a5a'
     form.density = (config as any).density || 'normal'
     form.fontFamily = (config as any).fontFamily || 'serif'
     form.transition = (config as any).transition || 'fade'
@@ -123,7 +123,7 @@ function saveEnvironment() {
 
 function resetEnvironment() {
   form.background = 'default'
-  form.accentColor = '#d4a574'
+  form.accentColor = '#c46a5a'
   form.density = 'normal'
   form.fontFamily = 'serif'
   form.transition = 'fade'

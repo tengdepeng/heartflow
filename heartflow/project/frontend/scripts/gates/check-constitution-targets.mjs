@@ -16,6 +16,12 @@
 //      → 新增目标漏登记（宪法新增效果却没人审计）
 //   H2 declared 反证：账本标 mechanism:'declared'（声称无运行时门控），
 //      但真码里确实有 isTargetActive('X') → 标注过期，应改标并入 CONSUMED_TARGETS
+//   H3 面板门控显式联动（L3 收口 · 2026-12-27）：PANEL_GATE_BINDINGS 登记的
+//      「面板 → 条款 / EffectTarget → 门控原语」必须四方一致——
+//        ① 面板文件存在；② runtime 原语真的出现在面板源码（剔注释后）；
+//        ③ elastic target 已在 EFFECT_CONSUMER_MAP 且非 declared；
+//        ④ kernel 只允许第 1/2 条内核条款且不得绑 EffectTarget。
+//      防止「账本说面板受宪法门控、面板源码里其实没有这根线」。
 //
 // 检查项（基线豁免，新增即报错）：
 //   B1 module-gate 零命中：声称「直接门控」却在真码里找不到
@@ -154,6 +160,90 @@ for (const [t, mech] of book) {
 for (const t of curModuleGateMiss) if (!allowedModuleGate.has(t)) newIssues.push(`[B1] 标 module-gate 却真码零命 isTargetActive → 接线丢失：${t}`)
 for (const t of curInjectMiss) if (!allowedInject.has(t)) newIssues.push(`[B2] 标 ${book.get(t)} 却在 engine/ 零引用 → 引擎注入丢失：${t}`)
 
+// ---------- H3 面板门控显式联动（L3 收口） ----------
+// 解析 modules/constitution/panel-gate.ts 的 PANEL_GATE_BINDINGS 对象块，
+// 校验「面板 → 条款 / EffectTarget → 门控原语」四方一致。
+const PANEL_GATE_FILE = path.join(SRC, 'modules/constitution/panel-gate.ts')
+const pgText = readIf(PANEL_GATE_FILE)
+const panelBindings = []
+if (pgText) {
+  const pgStart = pgText.indexOf('PANEL_GATE_BINDINGS')
+  const pgBlock = pgStart >= 0 ? pgText.slice(pgStart) : ''
+  const arrOpen = pgBlock.indexOf('[')
+  const arrClose = pgBlock.indexOf('\n]', arrOpen)
+  const pgArr = arrOpen >= 0 && arrClose > arrOpen ? pgBlock.slice(arrOpen, arrClose + 2) : ''
+  const field = (body, key) => {
+    const m = new RegExp(`${key}:\\s*(?:'([^']*)'|(\\d+))`).exec(body)
+    if (!m) return undefined
+    return m[1] !== undefined ? m[1] : Number(m[2])
+  }
+  for (const m of pgArr.matchAll(/\{([\s\S]*?)\}/g)) {
+    panelBindings.push({
+      panel: field(m[1], 'panel'),
+      clause: field(m[1], 'clause'),
+      mode: field(m[1], 'mode'),
+      target: field(m[1], 'target'),
+      runtime: field(m[1], 'runtime'),
+    })
+  }
+  if (panelBindings.length === 0) {
+    errors.push('[H3] 解析 panel-gate.ts 的 PANEL_GATE_BINDINGS 得 0 条（正则失配）')
+  }
+} else {
+  errors.push('[H3] 缺少 modules/constitution/panel-gate.ts（面板门控绑定表）')
+}
+const stripLineComments = (txt) =>
+  txt
+    .split(/\r?\n/)
+    .map((l) => {
+      const i = l.indexOf('//')
+      return i >= 0 ? l.slice(0, i) : l
+    })
+    .filter((l) => {
+      const t = l.trim()
+      return !t.startsWith('*') && !t.startsWith('/*')
+    })
+    .join('\n')
+for (const b of panelBindings) {
+  if (!b.panel || !b.mode || !b.runtime) {
+    errors.push(`[H3] 绑定记录缺字段（panel/mode/runtime）：${JSON.stringify(b)}`)
+    continue
+  }
+  const abs = path.join(SRC, b.panel)
+  if (!fs.existsSync(abs)) {
+    errors.push(`[H3] 登记面板不存在：${b.panel}`)
+    continue
+  }
+  const code = stripLineComments(fs.readFileSync(abs, 'utf8'))
+  const needles =
+    b.runtime === 'usePanelGate'
+      ? [`usePanelGate('${b.panel}')`]
+      : b.runtime === 'useExternalAIConsent'
+        ? ['useExternalAIConsent(']
+        : [`${b.runtime}('${b.target || ''}')`]
+  if (!needles.some((n) => code.includes(n))) {
+    errors.push(`[H3] ${b.panel} 声称经 ${b.runtime} 门控，源码里找不到 ${needles[0]} → 面板消费未接线/已漂移`)
+  }
+  if (b.mode === 'kernel') {
+    if (![1, 2].includes(b.clause)) {
+      errors.push(`[H3] ${b.panel} kernel 绑定必须声明内核条款号 1/2，实际 ${b.clause}`)
+    }
+    if (b.target) {
+      errors.push(`[H3] ${b.panel} kernel 绑定不得绑定 EffectTarget（实际 ${b.target}）`)
+    }
+  } else if (b.mode === 'elastic') {
+    if (!b.target) {
+      errors.push(`[H3] ${b.panel} elastic 绑定缺少 target`)
+    } else if (!book.has(b.target)) {
+      errors.push(`[H3] ${b.panel} 绑定的 target 未在 EFFECT_CONSUMER_MAP 登记：${b.target}`)
+    } else if (book.get(b.target) === 'declared') {
+      errors.push(`[H3] ${b.panel} 绑定的 target 在账本是 declared（无运行时门控）：${b.target}`)
+    }
+  } else {
+    errors.push(`[H3] ${b.panel} mode 非法：${b.mode}`)
+  }
+}
+
 const json = process.argv.includes('--json')
 const ok = errors.length === 0 && newIssues.length === 0
 const hits = [...hitByTarget.values()].reduce((a, b) => a + b.length, 0)
@@ -172,7 +262,7 @@ if (process.argv.includes('--update-baseline')) {
 if (json) {
   console.log(JSON.stringify({ book: book.size, scannedFiles: files.length, hits, errors, newIssues }, null, 2))
 } else {
-  console.log(`宪法目标接线闸门 · 账本 ${book.size} 条 · 扫描 ${files.length} 文件 · 真实门控命中 ${hits} 处`)
+  console.log(`宪法目标接线闸门 · 账本 ${book.size} 条 · 面板门控 ${panelBindings.length} 条 · 扫描 ${files.length} 文件 · 真实门控命中 ${hits} 处`)
   for (const e of errors) console.log('  ✗ ' + e)
   for (const e of newIssues) console.log('  ✗ ' + e)
   if (ok) console.log('✓ 宪法目标接线无漂移')

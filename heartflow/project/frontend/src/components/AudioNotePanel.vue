@@ -5,6 +5,8 @@
 // 宪法第 1 条（本地私有）：MediaRecorder 只在本机采集，Blob 只进 IndexedDB，
 // 零网络端点。与 modules/mirror/voice-input 的云端识别是两条互斥路径——
 // 后者必须经出口闸同意才可用。
+// 显式门控（L3）：经 modules/constitution/panel-gate 登记，录音/保存前
+// 校验 panelGate.blocked(1)，不再只是注释声明。
 //
 // 复用：录音器抽自 PhotoDiaryPanel.vue 的内联实现（原先绑定「按日」条目、
 // 无法复用、无打点），此处上盘为独立可管理的录音笔记。
@@ -22,8 +24,11 @@ import {
   formatBytes,
   type AudioNoteMeta,
 } from '../modules/audio-note'
+import { usePanelGate } from '../modules/constitution/panel-gate'
 
 const rec = useLocalRecorder()
+// 宪法面板门控（第 1 条 本地私有）：显式登记 + 关键动作前校验
+const panelGate = usePanelGate('components/AudioNotePanel.vue')
 const notes = ref<AudioNoteMeta[]>(listNotes())
 const titleInput = ref('')
 const notice = ref<{ kind: 'ok' | 'err'; text: string } | null>(null)
@@ -49,6 +54,10 @@ function reload(): void {
 }
 
 async function onStart(): Promise<void> {
+  if (panelGate.blocked(1)) {
+    flash('err', '宪法第 1 条（本地私有）门控未放行，已取消录音')
+    return
+  }
   const ok = await rec.start()
   if (!ok) flash('err', rec.error.value || '无法开始录音')
 }
@@ -57,6 +66,10 @@ async function onStop(): Promise<void> {
   const out = await rec.stop()
   if (!out) {
     flash('err', '录音为空或未开始')
+    return
+  }
+  if (panelGate.blocked(1)) {
+    flash('err', '宪法第 1 条（本地私有）门控已拦截本次保存')
     return
   }
   const saved = await saveNote(out, titleInput.value)
@@ -143,10 +156,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="anp">
+  <div class="anp" data-hf-clause="1">
     <div class="hf-panel-head anp-head">
       <span class="hf-panel-title anp-title">录音笔记</span>
-      <span class="anp-privacy">本地采集 · 仅存本机 · 零出网</span>
+      <span class="anp-privacy" :title="panelGate.guaranteeOf(1)">本地采集 · 仅存本机 · 零出网</span>
     </div>
 
     <p v-if="!rec.supported.value" class="anp-hint anp-hint--warn">
@@ -345,7 +358,7 @@ onBeforeUnmount(() => {
   background: transparent;
 }
 .anp-btn--danger {
-  color: #e08a7a;
+  color: var(--danger);
 }
 .anp-btn--sm {
   padding: 5px 12px;
@@ -402,8 +415,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.035);
   border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.07);
   transition: border-color 0.2s var(--hf-ease-base);

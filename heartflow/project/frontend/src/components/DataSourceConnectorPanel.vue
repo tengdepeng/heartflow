@@ -548,12 +548,12 @@ function clearErrors(): void {
 
 .dscp-btn--connect {
   border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.45);
-  color: #b9c9a6;
+  color: var(--success);
 }
 
 .dscp-btn--danger {
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.45);
-  color: #e0a08a;
+  color: var(--danger);
 }
 
 .dscp-btn--sm {

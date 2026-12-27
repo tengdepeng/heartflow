@@ -1,7 +1,7 @@
 // 命令面板 · 命令项类型
 // 房间 / 页面 / 动作 三类统一抽象，供 CommandPalette.vue 渲染与模糊检索。
 
-export type CommandKind = 'room' | 'page' | 'action' | 'search'
+export type CommandKind = 'room' | 'page' | 'action' | 'search' | 'bookmark'
 
 export interface CommandItem {
   /** 全局唯一 id（用于 listbox option 的 id 与 aria） */

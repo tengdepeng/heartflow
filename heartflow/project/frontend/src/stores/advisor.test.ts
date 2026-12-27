@@ -869,6 +869,9 @@ describe('advisor recordInteraction（安静登记互动）', () => {
     storage.setConfig({
       ...storage.getConfig(),
       advisorEnabled: true,
+      // 与上一个 describe 一致：冻结当日重置标记，避免季末最后 7 天真实日期触发
+      // onReset() → triggerQuarterlyDialogue() 污染「安静登记不弹气泡」的断言。
+      advisorResetDate: getLocalDateKey(),
       advisor: {
         ...storage.getConfig().advisor,
         affinityMax: 100,

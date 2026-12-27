@@ -383,18 +383,18 @@ function goBack() {
   flex: 1;
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(120,200,160,0.15);
-  background: rgba(120,200,160,0.04);
-  color: rgba(120,200,160,0.55);
+  border: 1px solid rgba(var(--success-rgb), .15);
+  background: rgba(var(--success-rgb), .04);
+  color: rgba(var(--success-rgb), .55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .aar-btn-unretire:hover {
-  background: rgba(120,200,160,0.08);
-  border-color: rgba(120,200,160,0.25);
-  color: #78c8a0;
+  background: rgba(var(--success-rgb), .08);
+  border-color: rgba(var(--success-rgb), .25);
+  color: var(--success);
 }
 
 

@@ -30,6 +30,20 @@ const STORAGE_KEY_EXCERPTS = 'hf:reading_excerpts'
 // 模块级单例：所有消费方共享同一份阅读内容
 const readingText = ref<string>('')
 const excerpts = ref<Excerpt[]>([])
+/** 外部导入（Android 打开方式等）后请求阅读器直达某本书；token 用于同 id 重复触发 */
+const pendingOpenBookId = ref<string | null>(null)
+const pendingOpenBookToken = ref(0)
+
+export function requestOpenBook(bookId: string): void {
+  pendingOpenBookId.value = bookId
+  pendingOpenBookToken.value += 1
+}
+
+export function consumePendingOpenBook(): string | null {
+  const id = pendingOpenBookId.value
+  pendingOpenBookId.value = null
+  return id
+}
 
 /**
  * 阅读内容数据层：正文 + 摘录的读取 / 写入
@@ -52,10 +66,22 @@ export function useReading() {
     storage.setKV(STORAGE_KEY_TEXT, readingText.value)
   }
 
+  /**
+   * 清除旧的全局正文副本（逐书正文已独立存 hf:reading:content:<id>）。
+   * 25MB 书若同时写全局键 + 逐书键，整库 JSON 会翻倍到 50MB，移动端写盘易 OOM。
+   */
+  function clearSavedText(): void {
+    if (storage.getKV<string>(STORAGE_KEY_TEXT, '')) storage.setKV(STORAGE_KEY_TEXT, '')
+  }
+
   /** 仅持久化摘录 */
   function saveExcerpts(): void {
     storage.setKV(STORAGE_KEY_EXCERPTS, excerpts.value)
   }
 
-  return { readingText, excerpts, load, save, saveText, saveExcerpts }
+  return {
+    readingText, excerpts, pendingOpenBookId, pendingOpenBookToken,
+    requestOpenBook, consumePendingOpenBook,
+    load, save, saveText, clearSavedText, saveExcerpts,
+  }
 }

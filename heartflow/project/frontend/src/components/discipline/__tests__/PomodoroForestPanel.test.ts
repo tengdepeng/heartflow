@@ -89,7 +89,7 @@ describe('PomodoroForestPanel 番茄树园', () => {
   it('记录中断并持久化', async () => {
     const wrapper = await mountPanel({}, [])
     await wrapper.find('.pfp-input').setValue('消息打扰')
-    await wrapper.find('.pfp-btn').trigger('click')
+    await wrapper.find('.pfp-intr-row .hf-btn').trigger('click')
     await wrapper.vm.$nextTick()
     const records = (await storedKV())[INTERRUPTIONS_KEY]
     expect(records.length).toBe(1)

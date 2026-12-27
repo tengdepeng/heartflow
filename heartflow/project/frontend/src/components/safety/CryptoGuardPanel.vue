@@ -275,8 +275,8 @@ function fmtTime(iso: string) {
   font-size: var(--hf-f-xs);
 }
 .cgp-rsa-btn {
-  border-color: rgba(52, 152, 219, 0.3);
-  color: #3498db;
+  border-color: rgba(var(--accent-rgb), .3);
+  color: var(--accent-text);
 }
 .cgp-key-list {
   display: flex;
@@ -311,11 +311,11 @@ function fmtTime(iso: string) {
   font-family: monospace;
 }
 .cgp-rotate-btn {
-  border-color: rgba(52, 152, 219, 0.3);
-  color: #3498db;
+  border-color: rgba(var(--accent-rgb), .3);
+  color: var(--accent-text);
 }
 .cgp-revoke-btn {
-  border-color: rgba(231, 76, 60, 0.3);
+  border-color: rgba(var(--danger-rgb), .3);
   color: var(--w2-cgp-revoke-fg, rgba(255, 120, 90, 0.95));
 }
 .cgp-test {

@@ -183,7 +183,7 @@ function clearQuery() {
 .ev-col { border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); background: rgba(var(--bg-card-rgb), 0.35); }
 .ev-col-head { font-size: var(--hf-f-xs); color: var(--text-bright); margin-bottom: 8px; }
 .ev-col-head b { color: var(--text-faint); font-weight: normal; }
-.ev-card { font-size: var(--hf-f-xs); color: var(--text-secondary); padding: 6px 8px; border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.06); margin-bottom: 6px; }
+.ev-card { font-size: var(--hf-f-xs); color: var(--text-secondary); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.06); margin-bottom: 6px; }
 .ev-calendar { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .ev-day { border-left: 2px solid var(--accent); padding-left: var(--hf-s-sm); }
 .ev-day-head { font-size: var(--hf-f-xs); color: var(--text-bright); margin-bottom: 6px; }

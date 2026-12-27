@@ -1,5 +1,5 @@
 <template>
-  <section class="rs-panel" aria-label="间隔复习会话">
+  <section class="rs-panel hf-paper" aria-label="间隔复习会话">
     <div class="hf-panel-head rs-panel-head">
       <span class="hf-panel-title rs-panel-title">🔁 间隔复习会话</span>
       <span class="hf-panel-sub rs-panel-sub">艾宾浩斯 · 会话式复习 · 统计沉淀</span>
@@ -134,10 +134,12 @@ function fmt(iso: string): string {
 
 <style scoped>
 .rs-panel {
-  border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: var(--hf-r-lg);
+  border: 1px solid rgba(47, 42, 36, 0.1);
+  border-radius: 20px;
   padding: var(--hf-s-lg) var(--hf-s-xl);
-  background: rgba(20, 24, 20, 0.35);
+  background: rgba(250, 247, 240, 0.97);
+  box-shadow: 0 10px 30px rgba(47, 42, 36, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  color: #2f2a24;
   margin-top: var(--hf-s-lg);
 }
 .rs-panel-head {
@@ -252,7 +254,7 @@ function fmt(iso: string): string {
 }
 .rs-btn-wrong {
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.6);
-  color: #d98c7a;
+  color: var(--accent-text);
 }
 .rs-progress {
   height: 6px;

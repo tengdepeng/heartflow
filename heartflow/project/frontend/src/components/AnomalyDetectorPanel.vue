@@ -282,7 +282,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12);
-  color: #cfe0c0;
+  color: var(--success);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }

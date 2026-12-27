@@ -1,5 +1,5 @@
 <template>
-  <section class="wmap-archive" aria-label="字镜档案">
+  <section class="wmap-archive hf-paper" aria-label="字镜档案">
     <!-- 空态（无词汇且无分析历史） -->
     <template v-if="!hasData">
       <div class="wmap-head">
@@ -154,6 +154,13 @@ function pct(v: number): string {
   display: block;
   width: 100%;
   max-width: 640px;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(47, 42, 36, 0.1);
+  background: rgba(250, 247, 240, 0.97);
+  box-shadow: 0 10px 30px rgba(47, 42, 36, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  color: #2f2a24;
 }
 .wmap-head {
   display: flex;

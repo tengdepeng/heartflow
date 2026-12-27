@@ -212,7 +212,7 @@ async function onOcr() {
 </script>
 
 <style scoped>
-.ls-panel { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--hf-border, rgba(255,255,255,0.12)); border-radius: 10px; }
+.ls-panel { margin-top: 12px; padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid var(--hf-border, rgba(255,255,255,0.12)); border-radius: var(--hf-r-md); }
 .ls-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .ls-attrs { display: grid; gap: 6px; margin-top: 10px; }
 .ls-attr-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }

@@ -380,15 +380,15 @@ function formatDate(iso: string | null): string {
 .cap-btn-new {
   width: 100%;
   padding: var(--hf-s-md);
-  border: 1px dashed rgba(124, 108, 240, 0.4);
+  border: 1px dashed rgba(var(--accent-rgb), .4);
   border-radius: var(--hf-r-md);
-  background: rgba(124, 108, 240, 0.06);
+  background: rgba(var(--accent-rgb), .06);
   color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.8);
   cursor: pointer;
   font-size: var(--hf-f-base);
   transition: background var(--hf-motion-md);
 }
-.cap-btn-new:hover { background: rgba(124, 108, 240, 0.14); }
+.cap-btn-new:hover { background: rgba(var(--accent-rgb), .14); }
 
 .cap-form {
   margin-top: var(--hf-s-md);
@@ -469,8 +469,8 @@ function formatDate(iso: string | null): string {
   background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.02);
   margin-bottom: var(--hf-s-md);
 }
-.cap-card.sealed { border-color: rgba(124, 108, 240, 0.25); }
-.cap-card.opened { border-color: rgba(52, 211, 153, 0.25); }
+.cap-card.sealed { border-color: rgba(var(--accent-rgb), .25); }
+.cap-card.opened { border-color: rgba(var(--success-rgb), .25); }
 
 .cap-card-head {
   display: flex;
@@ -522,7 +522,7 @@ function formatDate(iso: string | null): string {
   font-size: var(--hf-f-md);
   cursor: pointer;
 }
-.cap-btn-remove:hover { color: #f87171; }
+.cap-btn-remove:hover { color: var(--danger); }
 
 .cap-items { margin-top: var(--hf-s-sm); }
 .cap-items-label { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.55); }

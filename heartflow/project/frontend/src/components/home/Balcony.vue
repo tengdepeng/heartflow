@@ -321,10 +321,10 @@ onUnmounted(() => {
   border-radius: var(--hf-r-lg);
   background: linear-gradient(
     135deg,
-    rgba(184, 208, 232, 0.07) 0%,
-    rgba(184, 208, 232, 0.02) 100%
+    rgba(var(--accent-rgb), .07) 0%,
+    rgba(var(--accent-rgb), .02) 100%
   );
-  border: 1px solid rgba(184, 208, 232, 0.12);
+  border: 1px solid rgba(var(--accent-rgb), .12);
 }
 
 .clock-time {
@@ -498,7 +498,7 @@ onUnmounted(() => {
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   background: var(--hf-overlay-white-1);
-  border: 1px solid rgba(184, 208, 232, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), .08);
 }
 
 .stat-value {
@@ -527,7 +527,7 @@ onUnmounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-3xl);
   border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(184, 208, 232, 0.12);
+  border: 1px solid rgba(var(--accent-rgb), .12);
   background: var(--hf-overlay-black-7);
   color: var(--text-primary);
   cursor: pointer;
@@ -537,8 +537,8 @@ onUnmounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(184, 208, 232, 0.06);
-  border-color: rgba(184, 208, 232, 0.22);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .22);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(184, 208, 232, 0.04);
 }
@@ -560,7 +560,7 @@ onUnmounted(() => {
 }
 
 .nav-btn:hover .nav-btn-label {
-  color: #b8d0e8;
+  color: var(--accent-text);
 }
 
 /* ---- 响应式 ---- */

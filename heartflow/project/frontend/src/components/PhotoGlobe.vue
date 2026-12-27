@@ -267,7 +267,7 @@ function recenter(): void {
 .pgb-btn {
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-white-4);
-  color: #c7d3e4;
+  color: var(--accent-text);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);

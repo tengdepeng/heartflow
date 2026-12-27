@@ -11,6 +11,7 @@ export {
   altAz,
   sizeForMag,
   starToCanvas,
+  starToViewCanvas,
   bySeason,
   skyMapAt,
   ladlePointSeason,
@@ -22,6 +23,8 @@ export type {
   ProjectedStar,
   ProjectedConstellation,
   SkyMapConfig,
+  SkyViewConfig,
+  ArProjection,
   StarMapResult,
 } from './starfield'
 

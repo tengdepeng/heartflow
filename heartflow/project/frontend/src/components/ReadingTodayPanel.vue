@@ -24,7 +24,7 @@
           <div class="rtp-current-title">{{ s.currentBook.title }}</div>
           <div class="rtp-bar"><i :style="{ width: s.currentPercent + '%' }"></i></div>
           <div class="rtp-current-foot">
-            <span>{{ s.currentBook.currentPage }}/{{ s.currentBook.totalPages }} 页 · {{ s.currentPercent }}%</span>
+            <span>{{ s.currentPosition }}/{{ s.currentBook.totalPages }} 页 · {{ s.currentPercent }}%</span>
             <button type="button" class="rtp-go" data-test="rtp-open-book" @click="openCurrent">接着读</button>
           </div>
         </template>
@@ -82,9 +82,9 @@
     <!-- 读后成习：书 + 视频 → 幕僚提议 → 一键排成日常仪式 -->
     <PracticeSeedPanel />
 
-    <!-- 全部模块入口：一屏可达，不必在一排排标签里找 -->
+    <!-- 全部模块入口：横向滑动小卡片，不再铺成多行网格 -->
     <div class="rtp-entries">
-      <div class="rtp-entries-head">全部入口 <span>{{ tabs.length }} 个模块 · 一屏可达</span></div>
+      <div class="rtp-entries-head">全部入口 <span>{{ tabs.length }} 个模块 · 左右滑动</span></div>
       <div class="rtp-entry-grid">
         <button
           v-for="t in tabs"
@@ -179,11 +179,12 @@ function openCurrent(): void {
 .rtp-deposit-links button { min-height: 44px; border: 0; background: rgba(var(--accent-rgb), 0.1); color: var(--accent-text); border-radius: var(--hf-r-sm); padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .rtp-deposit-links button:hover { background: rgba(var(--accent-rgb), 0.2); }
 
-.rtp-entries { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.rtp-entries { display: flex; flex-direction: column; gap: var(--hf-s-xs); min-width: 0; }
 .rtp-entries-head { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .rtp-entries-head span { margin-left: var(--hf-s-xs); color: rgba(var(--accent-rgb), 0.85); }
-.rtp-entry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: var(--hf-s-xxs); }
-.rtp-entry { min-height: 44px; border: 1px solid rgba(var(--accent-rgb), 0.1); background: rgba(var(--bg-card-rgb), 0.5); color: var(--text-low); border-radius: var(--hf-r-sm); padding: var(--hf-s-xs); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.rtp-entry-grid { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 2px 4px; }
+.rtp-entry-grid::-webkit-scrollbar { display: none; }
+.rtp-entry { min-height: 44px; flex: 0 0 auto; min-width: 88px; border: 1px solid rgba(var(--accent-rgb), 0.1); background: rgba(var(--bg-card-rgb), 0.5); color: var(--text-low); border-radius: 999px; padding: 0 var(--hf-s-md); font-size: var(--hf-f-xs); font-family: inherit; white-space: nowrap; scroll-snap-align: start; cursor: pointer; transition: all var(--hf-motion-md); }
 .rtp-entry:hover, .rtp-entry.active { border-color: rgba(var(--accent-rgb), 0.55); color: var(--accent-text); background: rgba(var(--accent-rgb), 0.1); }
 
 @media (max-width: 720px) {

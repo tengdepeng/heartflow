@@ -231,7 +231,7 @@
             </div>
             <div class="bsf-book-meta">
               {{ b.author }}
-              <template v-if="b.totalPages"> · {{ b.currentPage }}/{{ b.totalPages }} 页</template>
+              <template v-if="b.totalPages"> · 进度 {{ progressPercent(b) }}%</template>
               <template v-if="b.totalReadingTime"> · 已读 {{ b.totalReadingTime }} 分</template>
             </div>
             <div class="bsf-tags">
@@ -359,8 +359,10 @@ import UiIcon from './ui/UiIcon.vue'
 import { computed, reactive, ref } from 'vue'
 import { useReadingBridge } from '../modules/reading/reading-bridge'
 import { READING_STATUS_META } from '../modules/reading/types'
-import { hasBookContent, parseBookFile, BOOK_ACCEPT, filterBooksByQuery } from '../modules/reading'
-import { saveBookContent } from '../modules/reading/book-content'
+import { hasBookContent, normalizeBookForReader, parseBookFile, BOOK_ACCEPT, filterBooksByQuery, structureText } from '../modules/reading'
+import { saveBookContentAsync, saveBookStructure } from '../modules/reading/book-content'
+import { showToast } from '../modules/toast'
+import type { BookChapter } from '../modules/reading/book-structure'
 import {
   useShelfOrganizer,
   orderBooks,
@@ -511,16 +513,23 @@ async function onImportBook(e: Event) {
   input.value = '' // 允许重复导入同名文件
   if (!file) return
   try {
-    const { title, text } = await parseBookFile(file)
+    const { title, text, chapters } = await parseBookFile(file)
     if (!text) return
-    bridge.addBookFromText(
-      title || file.name.replace(/\.[^.]+$/, ''),
+    const bookTitle = title || file.name.replace(/\.[^.]+$/, '')
+    const norm = normalizeBookForReader(text, chapters ?? [], bookTitle)
+    if (!norm.text) return
+    const book = await bridge.addBookFromTextAsync(
+      bookTitle,
       '',
-      Math.max(1, text.split(/\n+/).filter(p => p.trim()).length),
-      text,
+      Math.max(1, norm.paragraphCount),
+      norm.text,
+      [],
+      { normalized: true },
     )
+    saveBookStructure(book.id, norm.chapters?.length ? norm.chapters : structureText(norm.text, bookTitle).chapters)
   } catch (err) {
     console.error('[BookShelfPanel] 导入电子书失败', err)
+    showToast(`导入电子书失败：${err instanceof Error ? err.message : '未知错误'}`, 'error')
   }
 }
 
@@ -568,17 +577,25 @@ function removeMergePart(i: number): void {
   mergeParts.value = mergeParts.value.filter((_, idx) => idx !== i)
 }
 
-function confirmMerge(): void {
+async function confirmMerge(): Promise<void> {
   if (!mergeParts.value.length) return
   const title = mergeTitle.value.trim() || deriveMergeTitle(mergeParts.value)
   const text = composeMergedText(mergeParts.value, { withHeadings: mergeWithHeadings.value })
   if (!text.trim()) { mergeMsg.value = '合并后的正文为空'; return }
-  const pages = Math.max(1, text.split(/\n+/).filter((p) => p.trim()).length)
-  const book = bridge.addBookFromText(title, '', pages, text)
-  mergeMsg.value = `已合并 ${mergeParts.value.length} 章 →《${book.title}》，点书卡「打开阅读」即可续读`
-  mergeParts.value = []
-  mergeErrors.value = []
-  mergePicked.value = false
+  mergeMsg.value = '正在合并入书架…'
+  try {
+    const norm = normalizeBookForReader(text, [], title)
+    const pages = Math.max(1, norm.paragraphCount)
+    const book = await bridge.addBookFromTextAsync(title, '', pages, norm.text, [], { normalized: true })
+    saveBookStructure(book.id, norm.chapters?.length ? norm.chapters : structureText(norm.text, title).chapters)
+    mergeMsg.value = `已合并 ${mergeParts.value.length} 章 →《${book.title}》，点书卡「打开阅读」即可续读`
+    mergeParts.value = []
+    mergeErrors.value = []
+    mergePicked.value = false
+  } catch (err) {
+    console.error('[BookShelfPanel] 合并导入失败', err)
+    mergeMsg.value = `合并保存失败：${err instanceof Error ? err.message : '未知错误'}`
+  }
 }
 
 // ---- 状态 / 评分 / 移除 ----
@@ -603,12 +620,16 @@ function openReading(b: Book) {
 // ---- 补正文：任意书（含手动加入无正文的书）都能存入正文后沉浸阅读 ----
 const composerId = ref('')
 const composerText = ref('')
+const composerChapters = ref<BookChapter[]>([])
+const composerParsedSnapshot = ref('')
 const composerMsg = ref('')
 const composerTitle = computed(() => books.value.find(b => b.id === composerId.value)?.title ?? '')
 
 function openComposer(b: Book): void {
   composerId.value = b.id
   composerText.value = ''
+  composerChapters.value = []
+  composerParsedSnapshot.value = ''
   composerMsg.value = ''
 }
 function openComposerById(id: string): void {
@@ -618,12 +639,24 @@ function openComposerById(id: string): void {
 function closeComposer(): void {
   composerId.value = ''
   composerText.value = ''
+  composerChapters.value = []
+  composerParsedSnapshot.value = ''
   composerMsg.value = ''
 }
-function saveComposer(): void {
+async function saveComposer(): Promise<void> {
   if (!composerId.value || !composerText.value.trim()) return
   const book = books.value.find(b => b.id === composerId.value)
-  saveBookContent(composerId.value, composerText.value)
+  try {
+    await saveBookContentAsync(composerId.value, composerText.value)
+  } catch (err) {
+    console.error('[BookShelfPanel] 保存正文失败', err)
+    composerMsg.value = `保存失败：${err instanceof Error ? err.message : '未知错误'}`
+    return
+  }
+  const chapters = composerParsedSnapshot.value === composerText.value && composerChapters.value.length
+    ? composerChapters.value
+    : structureText(composerText.value, book?.title).chapters
+  saveBookStructure(composerId.value, chapters)
   const pages = Math.max(1, composerText.value.split(/\n+/).filter(p => p.trim()).length)
   if (book) bridge.updateBook(book.id, { totalPages: pages })
   composerMsg.value = '已保存，可点「打开阅读」开始'
@@ -635,9 +668,11 @@ async function onComposerFile(e: Event): Promise<void> {
   input.value = ''
   if (!file) return
   try {
-    const { text } = await parseBookFile(file)
+    const { text, chapters } = await parseBookFile(file)
     if (!text) { composerMsg.value = '文件里没有可读正文'; return }
     composerText.value = text
+    composerParsedSnapshot.value = text
+    composerChapters.value = chapters ?? []
     composerMsg.value = `已解析 ${file.name}，点保存到书架`
   } catch (err) {
     composerMsg.value = '解析失败，请改用粘贴正文'

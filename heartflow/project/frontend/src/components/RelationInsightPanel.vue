@@ -179,7 +179,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted } from 'vue'
-import { storageVersion } from '../engine/storage'
+import { storageVersion } from '../engine/storage/version-compat'
 import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
 import {
   computeForceLayout,

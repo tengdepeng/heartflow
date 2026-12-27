@@ -259,7 +259,7 @@ function duplicate(b: AIPromptTemplate): void {
 .pt-btn:hover { border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
 .pt-btn--primary { background: rgba(var(--hf-accent-rgb, 212,165,116), 0.18); color: var(--accent); border-color: rgba(var(--hf-accent-rgb, 212,165,116), 0.35); }
 .pt-btn--ghost { background: transparent; }
-.pt-btn--danger { color: #e08a7a; }
+.pt-btn--danger { color: var(--danger); }
 .pt-clone { align-self: flex-start; padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); }
 
 .pt-modal-mask {

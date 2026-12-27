@@ -12,8 +12,9 @@
 // - 覆盖不写 :root（那是全局引擎的职责），只对外提供变量集供内容容器就地绑定。
 // ============================================================
 
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { storage } from '../../engine/storage'
+import { storageVersion } from '../../engine/storage/version-compat'
 import type { PresetScene, BackgroundMediaConfig } from '../../types'
 
 export interface RoomStyleOverride {
@@ -58,6 +59,10 @@ function deriveRoomVars(colors: { accent: string; bgPrimary: string }): Record<s
   return {
     '--accent': colors.accent,
     '--accent-rgb': `${pr}, ${pg}, ${pb}`,
+    // 文字专用强调通道（与全局主题同名令牌对齐），保证房间主色覆盖后
+    // 按钮/链接文字也跟随本房间主色，而不是残留全局主题色。
+    '--accent-text': colors.accent,
+    '--accent-text-rgb': `${pr}, ${pg}, ${pb}`,
     '--accent-dim': `rgba(${pr},${pg},${pb},0.3)`,
     '--accent-cyan': `rgba(${pr},${pg},${Math.min(pb + 80, 255)},0.8)`,
     '--accent-blue': `rgba(${pr},${pg},${Math.min(pb + 80, 255)},0.8)`,
@@ -79,6 +84,13 @@ function deriveRoomVars(colors: { accent: string; bgPrimary: string }): Record<s
 const overrides = ref<Record<string, RoomStyleOverride>>(
   storage.getKV<Record<string, RoomStyleOverride>>(STORAGE_KEY, {}),
 )
+
+// 桌面端存储是异步从磁盘加载的：若本模块在 initStorage 完成前已被求值，
+// 顶层 getKV 只能读到空库。订阅 storageVersion，在初始化/解锁/导入/清空后
+// 重新同步覆盖表，避免「保存成功但重启后不生效」的静默假功能。
+watch(storageVersion, () => {
+  overrides.value = storage.getKV<Record<string, RoomStyleOverride>>(STORAGE_KEY, {})
+})
 
 function persist(): void {
   storage.setKV(STORAGE_KEY, overrides.value)

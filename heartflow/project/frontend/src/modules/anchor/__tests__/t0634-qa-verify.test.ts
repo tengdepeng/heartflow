@@ -792,7 +792,7 @@ describe('QA-I · PhotoDiaryPanel 照片详情抽屉', () => {
     await w.vm.$nextTick()
     expect(w.find('[data-test="pd-detail"]').exists()).toBe(true)
 
-    const closeBtn = w.findAll('.pd-viewer-bar .pd-btn').find(b => b.text() === '关闭')!
+    const closeBtn = w.findAll('.pd-viewer-bar .hf-btn').find(b => b.text() === '关闭')!
     await closeBtn.trigger('click')
     await w.vm.$nextTick()
     expect(w.find('.pd-viewer').exists()).toBe(false)
@@ -809,7 +809,7 @@ describe('QA-I · PhotoDiaryPanel 照片详情抽屉', () => {
     // 归属精确判定：抽屉里的说明必须逐字等于「第一张副本」的 caption
     expect(cap0).toContain(copies[0].caption)
 
-    const next = w.findAll('.pd-viewer-bar .pd-btn').find(b => b.text().includes('下一张'))!
+    const next = w.findAll('.pd-viewer-bar .hf-btn').find(b => b.text().includes('下一张'))!
     await next.trigger('click')
     await w.vm.$nextTick()
     const cap1 = w.find('[data-test="pd-detail-caption"]').text()

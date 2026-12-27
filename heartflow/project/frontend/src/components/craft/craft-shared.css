@@ -411,14 +411,14 @@
 }
 
 .craft-btn--primary {
-  background: rgba(184, 160, 128, 0.15);
-  border-color: rgba(184, 160, 128, 0.2);
+  background: rgba(var(--accent-rgb), .15);
+  border-color: rgba(var(--accent-rgb), .2);
   color: var(--craft-accent, #b8a080);
 }
 
 .craft-btn--primary:hover:not(:disabled) {
-  background: rgba(184, 160, 128, 0.25);
-  border-color: rgba(184, 160, 128, 0.35);
+  background: rgba(var(--accent-rgb), .25);
+  border-color: rgba(var(--accent-rgb), .35);
 }
 
 /* ---- Filter Chips ---- */
@@ -704,40 +704,40 @@
 }
 
 .work-btn--edit {
-  color: #8ab8d4;
-  border-color: rgba(138, 184, 212, 0.15);
-  background: rgba(138, 184, 212, 0.06);
+  color: var(--accent-text);
+  border-color: rgba(var(--accent-rgb), .15);
+  background: rgba(var(--accent-rgb), .06);
 }
 
 .work-btn--edit:hover {
-  background: rgba(138, 184, 212, 0.15);
-  border-color: rgba(138, 184, 212, 0.3);
+  background: rgba(var(--accent-rgb), .15);
+  border-color: rgba(var(--accent-rgb), .3);
 }
 
 .work-btn--delete {
   color: var(--danger);
-  border-color: rgba(212, 106, 106, 0.15);
-  background: rgba(212, 106, 106, 0.06);
+  border-color: rgba(var(--danger-rgb), .15);
+  background: rgba(var(--danger-rgb), .06);
 }
 [data-bg="light"] .work-btn--delete { color: #a32727; }
 
 .work-btn--delete:hover {
-  background: rgba(212, 106, 106, 0.15);
-  border-color: rgba(212, 106, 106, 0.3);
+  background: rgba(var(--danger-rgb), .15);
+  border-color: rgba(var(--danger-rgb), .3);
 }
 
 /* ---- Polish Button ---- */
 .work-btn--polish {
-  color: #e8c060;
-  border-color: rgba(232, 192, 96, 0.15);
-  background: rgba(232, 192, 96, 0.06);
+  color: var(--warning);
+  border-color: rgba(var(--warning-rgb), .15);
+  background: rgba(var(--warning-rgb), .06);
   position: relative;
   overflow: hidden;
 }
 
 .work-btn--polish:hover:not(:disabled) {
-  background: rgba(232, 192, 96, 0.15);
-  border-color: rgba(232, 192, 96, 0.3);
+  background: rgba(var(--warning-rgb), .15);
+  border-color: rgba(var(--warning-rgb), .3);
 }
 
 .work-btn--polish:disabled {
@@ -1157,14 +1157,14 @@
 }
 
 .deco-btn--primary {
-  background: rgba(184, 160, 128, 0.15);
-  border-color: rgba(184, 160, 128, 0.2);
+  background: rgba(var(--accent-rgb), .15);
+  border-color: rgba(var(--accent-rgb), .2);
   color: var(--craft-accent, #b8a080);
 }
 
 .deco-btn--primary:hover:not(:disabled) {
-  background: rgba(184, 160, 128, 0.25);
-  border-color: rgba(184, 160, 128, 0.35);
+  background: rgba(var(--accent-rgb), .25);
+  border-color: rgba(var(--accent-rgb), .35);
 }
 
 .deco-btn--sm {
@@ -1185,25 +1185,25 @@
 }
 
 .deco-btn--rename {
-  color: #8ab8d4;
-  border-color: rgba(138, 184, 212, 0.15);
-  background: rgba(138, 184, 212, 0.06);
+  color: var(--accent-text);
+  border-color: rgba(var(--accent-rgb), .15);
+  background: rgba(var(--accent-rgb), .06);
 }
 
 .deco-btn--rename:hover {
-  background: rgba(138, 184, 212, 0.15) !important;
-  border-color: rgba(138, 184, 212, 0.3) !important;
+  background: rgba(var(--accent-rgb), .15) !important;
+  border-color: rgba(var(--accent-rgb), .3) !important;
 }
 
 .deco-btn--delete {
   color: var(--danger);
-  border-color: rgba(212, 106, 106, 0.15);
-  background: rgba(212, 106, 106, 0.06);
+  border-color: rgba(var(--danger-rgb), .15);
+  background: rgba(var(--danger-rgb), .06);
 }
 
 .deco-btn--delete:hover {
-  background: rgba(212, 106, 106, 0.15) !important;
-  border-color: rgba(212, 106, 106, 0.3) !important;
+  background: rgba(var(--danger-rgb), .15) !important;
+  border-color: rgba(var(--danger-rgb), .3) !important;
 }
 
 /* ---- 空状态 ---- */
@@ -1589,13 +1589,13 @@
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: var(--craft-surface);
-  border: 1.5px dashed rgba(184, 160, 128, 0.2);
+  border: 1.5px dashed rgba(var(--accent-rgb), .2);
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .wip-card:hover {
   background: var(--craft-surface-hover);
-  border-color: rgba(184, 160, 128, 0.35);
+  border-color: rgba(var(--accent-rgb), .35);
 }
 
 .wip-card-header {

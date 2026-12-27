@@ -527,23 +527,23 @@ function conflictSeverityLabel(s: string): string {
 }
 
 .cep-btn-warn {
-  color: #d4b464;
-  border-color: rgba(212, 180, 100, 0.25);
+  color: var(--warning);
+  border-color: rgba(var(--warning-rgb), .25);
 }
 
 .cep-btn-warn:hover {
-  background: rgba(212, 180, 100, 0.12);
-  color: #d4b464;
+  background: rgba(var(--warning-rgb), .12);
+  color: var(--warning);
 }
 
 .cep-btn-danger {
-  color: #c87864;
-  border-color: rgba(200, 120, 100, 0.25);
+  color: var(--danger);
+  border-color: rgba(var(--danger-rgb), .25);
 }
 
 .cep-btn-danger:hover {
-  background: rgba(200, 120, 100, 0.12);
-  color: #c87864;
+  background: rgba(var(--danger-rgb), .12);
+  color: var(--danger);
 }
 
 .cep-btn-sm {

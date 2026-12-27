@@ -623,7 +623,7 @@ onMounted(() => {
 
 .mlp-icon-btn:hover {
   color: var(--text-primary);
-  background: rgba(184, 160, 128, 0.1);
+  background: rgba(var(--accent-rgb), .1);
   border-color: var(--mw-border-hover, rgba(184, 160, 128, 0.2));
 }
 
@@ -633,8 +633,8 @@ onMounted(() => {
 
 .mlp-icon-btn--danger:hover {
   color: var(--danger, #ff6b6b);
-  background: rgba(212, 106, 106, 0.08);
-  border-color: rgba(212, 106, 106, 0.2);
+  background: rgba(var(--danger-rgb), .08);
+  border-color: rgba(var(--danger-rgb), .2);
 }
 
 /* ---- 空状态 ---- */
@@ -689,14 +689,14 @@ onMounted(() => {
 }
 
 .mlp-btn--primary {
-  background: rgba(184, 160, 128, 0.15);
-  border-color: rgba(184, 160, 128, 0.2);
+  background: rgba(var(--accent-rgb), .15);
+  border-color: rgba(var(--accent-rgb), .2);
   color: var(--mw-accent, #b8a080);
 }
 
 .mlp-btn--primary:hover:not(:disabled) {
-  background: rgba(184, 160, 128, 0.25);
-  border-color: rgba(184, 160, 128, 0.35);
+  background: rgba(var(--accent-rgb), .25);
+  border-color: rgba(var(--accent-rgb), .35);
 }
 
 .mlp-message {

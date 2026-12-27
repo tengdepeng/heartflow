@@ -557,7 +557,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--error-rgb), 0.2);
   background: transparent;
-  color: #f87171;
+  color: var(--danger);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: background var(--hf-motion-sm);
@@ -577,22 +577,22 @@ section h3 {
 }
 .tiny-btn.restore-btn {
   border-color: rgba(var(--success-rgb), 0.15);
-  color: #6ee7b7;
+  color: var(--success);
 }
 .tiny-btn.restore-btn:hover {
   background: rgba(var(--success-rgb), 0.08);
 }
 .tiny-btn.send-btn {
-  border-color: rgba(167, 139, 250, 0.2);
-  color: #b5707a;
+  border-color: rgba(var(--accent-rgb), .2);
+  color: var(--accent-text);
 }
 .tiny-btn.send-btn:hover {
-  background: rgba(167, 139, 250, 0.1);
+  background: rgba(var(--accent-rgb), .1);
 }
 .tiny-btn.send-btn.linked {
-  border-color: rgba(167, 139, 250, 0.55);
-  color: #c4b5fd;
-  background: rgba(167, 139, 250, 0.18);
+  border-color: rgba(var(--accent-rgb), .55);
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), .18);
 }
 
 /* 映照反馈 toast（#87，非阻塞替代 alert） */

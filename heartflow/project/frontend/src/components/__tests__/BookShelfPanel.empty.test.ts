@@ -49,7 +49,8 @@ describe('BookShelfPanel 空态引导与继续阅读', () => {
     const cont = w.find('[data-test="continue-reading"]')
     expect(cont.exists()).toBe(true)
     expect(cont.text()).toContain('在读的书')
-    expect(cont.text()).toContain('30%')
+    // 进度口径与阅读器续读同源：lastPosition（段落/续读位置）优先于遗留 currentPage，5 / 100 = 5%
+    expect(cont.text()).toContain('5%')
     await w.find('[data-test="continue-reading-go"]').trigger('click')
     expect(w.emitted('open-reading')).toEqual([['b2']])
   })

@@ -180,7 +180,7 @@ onMounted(() => {
 .gsp-btn--primary {
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.6);
   background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
-  color: #f5d9d2;
+  color: var(--accent-text);
 }
 .gsp-btn--primary:hover {
   border-color: rgb(var(--hf-ink-warm-196-106-90-rgb));

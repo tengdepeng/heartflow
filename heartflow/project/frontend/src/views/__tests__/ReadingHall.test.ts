@@ -55,6 +55,12 @@ async function getWrapper() {
           props: ['title', 'kicker'],
           template: '<div><i class="stub-room-title">{{ title }}</i><i class="stub-room-kicker">{{ kicker }}</i><slot name="meta" /><slot /></div>',
         },
+        // 听书浮层改用 StackDeck 叠堆（shallow 下桩组件默认不渲染具名插槽）：
+        // 这里显式透传听书 / 音色两张卡的插槽，保住「载入正文后挂载听书 TtsControlPanel」契约。
+        StackDeck: {
+          props: ['modelValue', 'cards'],
+          template: '<div><slot name="listen" /><slot name="voice" /></div>',
+        },
       },
     },
   })
@@ -238,6 +244,34 @@ describe('ReadingHall 阅览殿', () => {
     const panel = wrapper.findComponent({ name: 'TtsControlPanel' })
     expect(panel.exists()).toBe(true)
     expect(panel.props('text')).toContain('第一段正文')
+  })
+
+  it('听书浮层与「空间切换」互斥：不再三层叠加（书页 / 听书 / 切换面板同时在场）', async () => {
+    mockStore['hf:reading_text'] = '第一段正文。第二段正文。'
+    const { useLayerSwitch } = await import('../../composables/useLayerSwitch')
+    const layerSwitch = useLayerSwitch()
+    layerSwitch.close()
+    const wrapper = await getWrapper()
+    const sheet = wrapper.find('[data-test="reading-audio-sheet"]')
+    expect((sheet.element as HTMLElement).style.display).toBe('none')
+
+    // 点阅读器顶栏「听书」→ 浮层展开
+    wrapper.findComponent({ name: 'ImmersiveReaderPanel' }).vm.$emit('audio')
+    await wrapper.vm.$nextTick()
+    expect((sheet.element as HTMLElement).style.display).not.toBe('none')
+
+    // 此时打开空间切换（长按空白/反引号）→ 听书浮层自动收起
+    layerSwitch.open()
+    await wrapper.vm.$nextTick()
+    expect((sheet.element as HTMLElement).style.display).toBe('none')
+
+    // 反向：空间切换开着时点「听书」→ 空间切换被收起
+    expect(layerSwitch.isOpen.value).toBe(true)
+    wrapper.findComponent({ name: 'ImmersiveReaderPanel' }).vm.$emit('audio')
+    await wrapper.vm.$nextTick()
+    expect(layerSwitch.isOpen.value).toBe(false)
+    expect((sheet.element as HTMLElement).style.display).not.toBe('none')
+    layerSwitch.close()
   })
 })
 

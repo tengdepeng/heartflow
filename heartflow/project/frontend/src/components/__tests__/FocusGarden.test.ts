@@ -7,11 +7,15 @@ import GardenFlower from '../GardenFlower.vue'
 import {
   resetPlantSlots, setGardenPlantCustom, setGardenShowcase, setPlantSlot,
 } from '../../modules/emotion/use-garden-plant-custom'
+import {
+  recordGardenFocusMinutes, reloadGardenGrowth, setActiveGardenSlot,
+} from '../../modules/garden/plant-growth'
 
 vi.mock('../../engine/storage', () => {
   const data = new Map<string, unknown>()
   return {
     storage: {
+      __data: data,
       getKV: (k: string, d: unknown) => (data.has(k) ? data.get(k) : d),
       setKV: (k: string, v: unknown) => { data.set(k, v) },
     },
@@ -19,7 +23,11 @@ vi.mock('../../engine/storage', () => {
 })
 
 describe('FocusGarden · 心流页三株', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    const { storage } = await import('../../engine/storage')
+    ;(storage as unknown as { __data: Map<string, unknown> }).__data.clear()
+    reloadGardenGrowth()
+    setActiveGardenSlot('novel')
     setGardenShowcase(true)
     setGardenPlantCustom(false)
     resetPlantSlots()
@@ -52,14 +60,40 @@ describe('FocusGarden · 心流页三株', () => {
     expect(flowers.map(f => f.props('variety'))).toEqual(['lotus', 'orchid', 'bamboo'])
   })
 
-  it('三株进度接真实专注进度，五档形态同步', async () => {
-    const wrapper = mount(FocusGarden, { props: { progress: 80 } })
+  it('实时专注只喂给正在照料的那一株，三株不再共用同一个进度', async () => {
+    const wrapper = mount(FocusGarden, { props: { progress: 80, sessionMinutes: 25 } })
     await nextTick()
     const flowers = wrapper.findAllComponents(GardenFlower)
     expect(flowers.length).toBe(3)
-    flowers.forEach(f => expect(f.props('progress')).toBe(80))
+    // 80% × 25 分钟 = 20 分钟；20/75 ≈ 27%，只有照料中的写小说涨
+    expect(flowers[0].props('progress')).toBe(27)
+    expect(flowers[1].props('progress')).toBe(0)
+    expect(flowers[2].props('progress')).toBe(0)
+  })
+
+  it('长期累计各自独立：读论文已长到 80%，切回写小说后仍保留', async () => {
+    recordGardenFocusMinutes('reading', 60)
+    setActiveGardenSlot('novel')
+    const wrapper = mount(FocusGarden, { props: { progress: 0 } })
+    await nextTick()
+    const flowers = wrapper.findAllComponents(GardenFlower)
+    expect(flowers[0].props('progress')).toBe(0)
+    expect(flowers[1].props('progress')).toBe(80)
+    expect(flowers[2].props('progress')).toBe(0)
     expect(wrapper.text()).toContain('盛放')
-    expect(wrapper.text()).toContain('繁花渐盛')
+  })
+
+  it('三株是活的可点物件：摆动动画开启，点击发出 select 且标记正在照料', async () => {
+    const wrapper = mount(FocusGarden, { props: { progress: 0 } })
+    await nextTick()
+    const flowers = wrapper.findAllComponents(GardenFlower)
+    flowers.forEach(f => expect(f.props('paused')).toBe(false))
+    const plants = wrapper.findAll('[data-slot]')
+    expect(plants.length).toBe(3)
+    expect(plants[0].attributes('data-active')).toBe('true')
+    await plants[1].trigger('click')
+    const selectEvents = wrapper.emitted('select') || []
+    expect(selectEvents[selectEvents.length - 1]).toEqual(['reading'])
   })
 
   it('品种/画风/墨色自定义仍生效（播种或面板改过则尊重）', async () => {

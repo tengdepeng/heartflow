@@ -1465,7 +1465,7 @@ export const useAdvisorStore = defineStore('advisor', () => {
     if (pausedForSanctuary.value) return
     // 顾问总开关：关闭时静默（除非合规覆盖允许幕僚主动问候）
     const cfg = storage.getConfig()
-    if (!cfg.advisorEnabled && !cfg.complianceOverride.advisorEnabled) return
+    if (!cfg.advisorEnabled && !cfg.complianceOverride?.advisorEnabled) return
     // 退休检查：如果指定了幕僚且已退休，不回应
     if (advisorId && isRetired(advisorId)) return
     // 限频：从配置读取限频间隔（定音锤和专注完成不受限频）

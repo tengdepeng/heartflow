@@ -3,6 +3,7 @@ import { showToast } from '../toast'
 import { getLocalDateKey } from '../../utils/time'
 import { isExternalLinkBlocked } from '../../engine/compliance-gate'
 import type { Bookmark } from './bookmarks'
+import { detectNativeBookmarkFormat, mergeNativeBookmarks, parseNativeBookmarkFile } from './native-sync'
 
 export interface TBookmarkActionDeps {
   bookmarks: Ref<Bookmark[]>
@@ -110,7 +111,26 @@ export function useBookmarkActions(deps: TBookmarkActionDeps) {
     const reader = new FileReader()
     reader.onload = () => {
       try {
-        const imported = JSON.parse(reader.result as string)
+        const text = reader.result as string
+        const format = detectNativeBookmarkFormat(text)
+        if (format === 'netscape' || format === 'chromium') {
+          // 浏览器原生书签只读同步：只新增或合并标签，不删除/覆盖用户已有书签，不触发抓取。
+          const { nodes } = parseNativeBookmarkFile(text)
+          const { bookmarks: merged, stats } = mergeNativeBookmarks(bookmarks.value, nodes, folderColor)
+          bookmarks.value = merged
+          save()
+          const label = format === 'netscape' ? '浏览器书签 HTML' : '浏览器原生书签 JSON'
+          showToast(
+            `${label}同步完成：新增 ${stats.created}、合并 ${stats.merged}、跳过 ${stats.skipped}` +
+              (stats.errors.length ? `，失败 ${stats.errors.length}` : ''),
+          )
+          return
+        }
+        if (format === 'unknown') {
+          showToast('文件格式不兼容，请使用心流工坊 JSON 或浏览器导出的书签 HTML / Bookmarks JSON', 'error')
+          return
+        }
+        const imported = JSON.parse(text)
         if (!Array.isArray(imported)) {
           showToast('文件格式不兼容，请使用心流工坊导出的书签文件', 'error'); return
         }

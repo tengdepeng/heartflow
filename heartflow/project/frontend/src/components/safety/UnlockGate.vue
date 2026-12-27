@@ -183,7 +183,7 @@ async function useDevice() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--hf-accent-rgb, 212,165,116), 0.4);
   background: rgba(var(--hf-accent-rgb, 212,165,116), 0.14);
-  color: #e6c878;
+  color: var(--warning);
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;

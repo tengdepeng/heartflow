@@ -22,6 +22,28 @@
         </button>
       </div>
 
+      <!-- 本地「不同自我」对话风格预设（默认无预设 · 只影响新回复） -->
+      <div class="md-preset-bar" data-test="dialogue-preset-bar">
+        <label class="md-preset-label" for="md-preset-select">对话风格</label>
+        <select id="md-preset-select" class="md-preset-select" v-model="presetChoice" data-test="dialogue-preset-select">
+          <option value="default">默认语气</option>
+          <option v-for="p in DEFAULT_DIALOGUE_PRESETS" :key="p.id" :value="p.id">{{ p.name }}（内置）</option>
+          <option v-for="p in presets.presets.value" :key="p.id" :value="p.id">{{ p.name }}（自定义）</option>
+        </select>
+        <button type="button" class="md-preset-btn" @click="showPresetForm = !showPresetForm" data-test="dialogue-preset-add">{{ showPresetForm ? '收起' : '+ 自定义' }}</button>
+        <button
+          v-if="presetChoice !== 'default' && presets.presets.value.some(p => p.id === presetChoice)"
+          type="button" class="md-preset-btn" data-test="dialogue-preset-del"
+          @click="presets.removePreset(presetChoice)"
+        >删除</button>
+        <span class="md-preset-hint">仅影响新回复 · 本地保存</span>
+      </div>
+      <form v-if="showPresetForm" class="md-preset-form" @submit.prevent="addCustomPreset">
+        <input v-model="customPresetName" class="md-preset-input" placeholder="预设名（最多 16 字）" maxlength="16" data-test="dialogue-preset-name" />
+        <input v-model="customPresetPrefix" class="md-preset-input" placeholder="回复前缀（可选）" maxlength="12" data-test="dialogue-preset-prefix" />
+        <button type="submit" class="md-preset-btn" :disabled="!customPresetName.trim()" data-test="dialogue-preset-save">保存</button>
+      </form>
+
       <!-- 消息列表 -->
       <div ref="messageListRef" class="md-messages">
         <!-- 空状态：意图场景卡片 -->
@@ -210,6 +232,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useMirrorDialogue } from '../modules/mirror/useMirrorDialogue'
+import { DEFAULT_DIALOGUE_PRESETS, useDialoguePresets } from '../modules/mirror/dialogue-presets'
 import { INTENT_INFO } from '../modules/mirror/intents'
 import type { IntentCategory, ExecutionAction, DialogueEntry } from '../modules/mirror/types'
 import { variantCount, activeVariantIndex, variantSummary, switchVariant } from '../modules/mirror/dialogue-branches'
@@ -250,6 +273,25 @@ const {
   send,
   regenerate,
 } = useMirrorDialogue()
+
+// ---- 本地对话风格预设（默认无预设；切换只影响新回复，不改历史） ----
+const presets = useDialoguePresets()
+const presetChoice = computed({
+  get: () => presets.activeId.value ?? 'default',
+  set: (v: string) => presets.setActive(v === 'default' ? null : v),
+})
+const showPresetForm = ref(false)
+const customPresetName = ref('')
+const customPresetPrefix = ref('')
+function addCustomPreset(): void {
+  const p = presets.addPreset({ name: customPresetName.value, prefix: customPresetPrefix.value })
+  if (p) {
+    presets.setActive(p.id)
+    customPresetName.value = ''
+    customPresetPrefix.value = ''
+    showPresetForm.value = false
+  }
+}
 
 // ---- 语音输入（M1，复用语丝同一套 Web Speech API 封装） ----
 const voice = useVoiceInput()
@@ -1238,9 +1280,9 @@ function getActionLabel(action: ExecutionAction): string {
   color: var(--text-bright);
 }
 .md-mic-btn.on {
-  border-color: rgba(255, 120, 120, 0.75);
-  color: #ff9a9a;
-  background: rgba(255, 120, 120, 0.08);
+  border-color: rgba(var(--danger-rgb), .75);
+  color: var(--danger);
+  background: rgba(var(--danger-rgb), .08);
   animation: md-mic-pulse 1.1s var(--hf-ease-in-out) infinite;
 }
 .md-mic-btn.is-gated:disabled {
@@ -1408,4 +1450,14 @@ function getActionLabel(action: ExecutionAction): string {
   .md-send-btn { width: 38px; height: 38px; }
   .md-close-btn { width: 30px; height: 30px; }
 }
+
+/* 本地对话风格预设条 */
+.md-preset-bar { display: flex; align-items: center; gap: var(--hf-s-xs); padding: 5px var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.12); border-bottom: 1px solid rgba(var(--accent-rgb), 0.12); flex-wrap: wrap; font-size: var(--hf-f-micro); }
+.md-preset-label { opacity: 0.65; }
+.md-preset-select { flex: 0 1 auto; min-width: 0; max-width: 150px; padding: 2px 6px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.25); background: transparent; color: inherit; font: inherit; }
+.md-preset-btn { padding: 2px 7px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.25); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.md-preset-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.md-preset-hint { opacity: 0.45; margin-left: auto; }
+.md-preset-form { display: flex; gap: var(--hf-s-xs); padding: 5px var(--hf-s-md); border-bottom: 1px solid rgba(var(--accent-rgb), 0.12); }
+.md-preset-input { flex: 1; min-width: 0; padding: 3px 7px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.25); background: transparent; color: inherit; font: inherit; }
 </style>

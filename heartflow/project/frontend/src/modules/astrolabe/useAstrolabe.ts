@@ -109,15 +109,15 @@ export function useAstrolabe(opts?: {
   // 舞台基准边长（设计稿 560px），最终可视尺寸 = STAGE_BASE * stageScale
   const STAGE_BASE = 560
   const stageScale = computed(() => {
-    const margin = 24 // 舞台四周安全留白
-    const reserveTop = 120 // 顶部搜索 / 控制区
-    const reserveBottom = 64 // 底部中心说明文字
-    // 节点坐标范围约 -12%~112%（外环半径最大时），需额外留白避免飞出屏幕
-    const overflowPad = 1.22
+    const margin = 16 // 舞台四周安全留白
+    const reserveTop = 84 // 顶部 HUD / 控制区
+    const reserveBottom = 52 // 底部提示条
+    // 节点坐标收在 500 舞台内（世界外环 ≤ 232 + 图标半径），只留少量标签余量
+    const overflowPad = 1.08
     const availW = Math.max(0, viewportW.value - margin * 2) / overflowPad
     const availH = Math.max(0, viewportH.value - reserveTop - reserveBottom) / overflowPad
     const maxStage = 760 // 超大屏封顶，避免环过大
-    const size = Math.max(240, Math.min(availW, availH, maxStage))
+    const size = Math.max(220, Math.min(availW, availH, maxStage))
     return size / STAGE_BASE
   })
   // 紧凑模式：舞台缩到较小尺寸（< 420px，即 stageScale < 0.75）时隐藏节点标签，避免宽标签互相压住造成遮挡
@@ -126,8 +126,9 @@ export function useAstrolabe(opts?: {
   // 主链路仅 3 个节点不挤，不受影响；此系数仅作用于世界节点（见 Astrolabe.vue）。
   const worldNodeScale = computed(() => {
     const n = worldRooms.value.length
-    const countFactor = n > 50 ? 0.62 : n > 35 ? 0.72 : n > 22 ? 0.82 : 0.92
-    const scaleFactor = Math.max(0.55, Math.min(1, stageScale.value * 1.1))
+    // 双环布局后节点间距更宽，不再大幅缩小图标（旧 0.62 在手机上仅约 13px，点不中也看不清）
+    const countFactor = n > 50 ? 0.9 : n > 35 ? 0.94 : n > 22 ? 0.96 : 1
+    const scaleFactor = Math.max(0.82, Math.min(1, stageScale.value * 1.25))
     return Math.round(Math.min(countFactor, scaleFactor) * 100) / 100
   })
   let resizeRaf = 0
@@ -483,14 +484,19 @@ export function useAstrolabe(opts?: {
     } as any
   }
 
-  /** 世界房间节点坐标 */
+  /** 世界房间节点坐标：始终收在 500 舞台内部，房间多时改用双环错位，杜绝飞边与重叠 */
   function worldCoord(index: number) {
     const total = worldRooms.value.length
     const angle = (index / total) * 360 + 270
     const rad = (angle * Math.PI) / 180
-    // 外环基准半径：房间较多时扩大外环，较少时缩小（视觉缩放由舞台 stageScale 统一负责）
-    const base = total > 25 ? 310 : total > 15 ? 280 : 250
-    const r = base
+    let r: number
+    if (total > 25) {
+      r = index % 2 === 0 ? 228 : 186
+    } else if (total > 15) {
+      r = 224
+    } else {
+      r = 208
+    }
     return {
       x: Math.round(250 + r * Math.cos(rad)),
       y: Math.round(250 + r * Math.sin(rad)),

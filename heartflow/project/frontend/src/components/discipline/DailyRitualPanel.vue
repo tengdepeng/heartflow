@@ -277,8 +277,8 @@ function formatDate(dateStr: string): string {
   transition: all var(--hf-motion-lg);
 }
 .drp-ritual-card.done-today {
-  border-color: rgba(16, 185, 129, 0.35);
-  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(var(--success-rgb), .35);
+  background: rgba(var(--success-rgb), .07);
 }
 .drp-ritual-head { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.6rem; }
 .drp-ritual-icon { font-size: 1.5rem; flex: 0 0 auto; }
@@ -314,7 +314,7 @@ function formatDate(dateStr: string): string {
 }
 .drp-done-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb, 212, 165, 116), 0.16); }
 .drp-done-btn.done {
-  background: rgba(16, 185, 129, 0.16); border-color: #10b981; color: #10b981;
+  background: rgba(var(--success-rgb), .16); border-color: var(--success); color: var(--success);
   cursor: default;
 }
 .drp-done-btn:disabled { cursor: not-allowed; }

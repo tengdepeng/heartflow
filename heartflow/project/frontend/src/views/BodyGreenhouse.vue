@@ -24,7 +24,7 @@
     >
       <!-- 藏象阁（隐藏房间父房内链） -->
       <template #actions>
-        <button type="button" class="hf-btn hf-btn--primary" @click="enterFourDiagnosis">藏象阁·四诊</button>
+        <button type="button" class="hf-btn hf-btn--primary bh-btn-primary" @click="enterFourDiagnosis">藏象阁·四诊</button>
       </template>
       <template #meta>
     <!-- 统计概览行 -->
@@ -1217,7 +1217,7 @@ const { recentLogs } = useBgRecentLogs(logs, searchQuery, filterType)
 
   .overview-card {
     padding: var(--hf-s-sm) var(--hf-s-xs);
-    min-height: 56px;
+    min-height: var(--hf-card-min-h, 56px);
 }
 
   .ov-value {

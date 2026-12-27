@@ -63,15 +63,15 @@
     <section data-enter class="bag-section">
       <div class="bag-overview">
         <div class="bag-overview-stat">
-          <span class="bos-value">{{ overview.totalItems }}</span>
+          <span class="bos-value">{{ store.overview.totalItems }}</span>
           <span class="bos-label">总物品</span>
         </div>
         <div class="bag-overview-stat">
-          <span class="bos-value">{{ overview.avgProficiency }}<span class="bos-unit">%</span></span>
+          <span class="bos-value">{{ store.overview.avgProficiency }}<span class="bos-unit">%</span></span>
           <span class="bos-label">平均熟练度</span>
         </div>
         <div class="bag-overview-stat">
-          <span class="bos-value">{{ overview.masteredItems }}</span>
+          <span class="bos-value">{{ store.overview.masteredItems }}</span>
           <span class="bos-label">已精通</span>
         </div>
       </div>
@@ -82,13 +82,13 @@
       <div class="bag-search">
         <span class="bag-search-icon">🔍</span>
         <input
-          v-model="searchQuery"
+          v-model="store.searchQuery"
           type="text"
           class="bag-search-input"
           aria-label="搜索物品或标签"
           placeholder="搜索物品或标签..."
         />
-        <button aria-label="清空搜索" v-if="searchQuery" class="bag-search-clear" @click="searchQuery = ''"><UiIcon name="close" /></button>
+        <button aria-label="清空搜索" v-if="store.searchQuery" class="bag-search-clear" @click="store.searchQuery = ''"><UiIcon name="close" /></button>
       </div>
     </section>
 
@@ -97,7 +97,7 @@
       <h3 class="section-label">物品分类</h3>
       <div class="bag-categories-grid">
         <div
-          v-for="cat in filteredCategories"
+          v-for="cat in store.filteredCategories"
           :key="cat.id"
           class="bag-category-card hf-press hf-lift"
           :style="{ '--cat-color': cat.color }"
@@ -153,7 +153,7 @@
       <h3 class="section-label">📂 物品类别映射</h3>
       <div class="bag-cat-map">
         <div
-          v-for="cat in categoryDistribution"
+          v-for="cat in store.categoryDistribution"
           :key="cat.value"
           class="bcm-card hf-press hf-lift"
           :style="{ '--bcm-color': cat.color, '--bcm-bg': cat.bgColor }"
@@ -201,11 +201,11 @@
     <section class="bag-section">
       <div class="bag-section-header">
         <h3 class="section-label">成长轨迹</h3>
-        <button class="bag-evo-add-btn" @click="showAddEvolution = true" title="添加成长轨迹">+ 添加</button>
+        <button class="bag-evo-add-btn" @click="store.showAddEvolution = true" title="添加成长轨迹">+ 添加</button>
       </div>
       <div class="bag-evolution">
         <div
-          v-for="(evo, idx) in evolution"
+          v-for="(evo, idx) in store.evolution"
           :key="idx"
           class="bag-evo-item"
           :style="{ '--evo-delay': idx * 0.08 + 's' }"
@@ -217,7 +217,7 @@
           </div>
           <span class="be-level" :class="'be-level--' + evo.levelClass">{{ evo.levelLabel }}</span>
         </div>
-        <EmptyState v-if="evolution.length === 0" icon="🌱" title="尚未记录成长轨迹" hint="开始使用工具和技能吧。" :glow="false" cta-label="" />
+        <EmptyState v-if="store.evolution.length === 0" icon="🌱" title="尚未记录成长轨迹" hint="开始使用工具和技能吧。" :glow="false" cta-label="" />
       </div>
     </section>
 
@@ -249,17 +249,17 @@
     </section>
 
     <!-- ===== 物品编辑模态框 ===== -->
-    <div v-if="editingCategory" class="bag-modal-overlay" @click.self="closeModal">
+    <div v-if="store.editingCategory" class="bag-modal-overlay" @click.self="closeModal">
       <div class="bag-modal" role="dialog" aria-modal="true" aria-label="编辑物品">
         <div class="bag-modal-header">
           <span class="bag-modal-title">
-            {{ editingCategory.icon }} {{ editingCategory.name }} — 编辑物品
+            {{ store.editingCategory.icon }} {{ store.editingCategory.name }} — 编辑物品
           </span>
           <button class="bag-modal-close" @click="closeModal" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
         <div class="bag-modal-body">
           <div
-            v-for="(item, idx) in editFormItems"
+            v-for="(item, idx) in store.editFormItems"
             :key="idx"
             class="bag-modal-item-row"
           >
@@ -307,29 +307,29 @@
     </div>
 
     <!-- ===== 添加成长轨迹模态框 ===== -->
-    <div v-if="showAddEvolution" class="bag-modal-overlay" @click.self="showAddEvolution = false">
+    <div v-if="store.showAddEvolution" class="bag-modal-overlay" @click.self="store.showAddEvolution = false">
       <div class="bag-modal bag-modal--evo" role="dialog" aria-modal="true" aria-label="添加成长轨迹">
         <div class="bag-modal-header">
           <span class="bag-modal-title">🌱 添加成长轨迹</span>
-          <button class="bag-modal-close" @click="showAddEvolution = false" aria-label="关闭"><UiIcon name="close" /></button>
+          <button class="bag-modal-close" @click="store.showAddEvolution = false" aria-label="关闭"><UiIcon name="close" /></button>
         </div>
         <div class="bag-modal-body">
           <div class="bag-evo-form">
             <div class="bef-field">
               <label class="bef-label">图标</label>
-              <input v-model="newEvoForm.icon" type="text" class="bef-input" aria-label="成长轨迹图标" placeholder="🌟" />
+              <input v-model="store.newEvoForm.icon" type="text" class="bef-input" aria-label="成长轨迹图标" placeholder="🌟" />
             </div>
             <div class="bef-field">
               <label class="bef-label">标题</label>
-              <input v-model="newEvoForm.title" type="text" class="bef-input" aria-label="成长轨迹标题" placeholder="如：掌握 TypeScript 高级类型" />
+              <input v-model="store.newEvoForm.title" type="text" class="bef-input" aria-label="成长轨迹标题" placeholder="如：掌握 TypeScript 高级类型" />
             </div>
             <div class="bef-field">
               <label class="bef-label">日期</label>
-              <input v-model="newEvoForm.date" type="date" class="bef-input" aria-label="成长轨迹日期" />
+              <input v-model="store.newEvoForm.date" type="date" class="bef-input" aria-label="成长轨迹日期" />
             </div>
             <div class="bef-field">
               <label class="bef-label">等级</label>
-              <select v-model="newEvoForm.levelLabel" class="bef-input" aria-label="成长轨迹等级" @change="syncLevelClass">
+              <select v-model="store.newEvoForm.levelLabel" class="bef-input" aria-label="成长轨迹等级" @change="syncLevelClass">
                 <option value="精通">精通</option>
                 <option value="进阶">进阶</option>
                 <option value="入门">入门</option>
@@ -339,8 +339,8 @@
           </div>
         </div>
         <div class="bag-modal-footer">
-          <button class="bag-modal-cancel" @click="showAddEvolution = false">取消</button>
-          <button class="bag-modal-save" :disabled="!newEvoForm.title" @click="addEvolution">添加</button>
+          <button class="bag-modal-cancel" @click="store.showAddEvolution = false">取消</button>
+          <button class="bag-modal-save" :disabled="!store.newEvoForm.title" @click="addEvolution">添加</button>
         </div>
       </div>
     </div>
@@ -379,17 +379,10 @@ function getGrowthStage(proficiency: number) {
 
 const store = useBagStore()
 
-// 解构为模板可直接使用的引用
+// 注意：状态字段（overview / filteredCategories / categoryDistribution / evolution /
+// searchQuery / editingCategory / editFormItems / showAddEvolution / newEvoForm）必须
+// 通过 store.xxx 在模板访问；解构会丢掉响应性（见下方 Esc 契约注释）。这里只解构动作方法。
 const {
-  overview,
-  filteredCategories,
-  categoryDistribution,
-  evolution,
-  searchQuery,
-  editingCategory,
-  editFormItems,
-  showAddEvolution,
-  newEvoForm,
   openEditModal,
   closeModal,
   addItemToEdit,

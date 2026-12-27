@@ -138,8 +138,8 @@ function fmtTime(iso: string) {
   cursor: pointer;
 }
 .sr-btn-primary {
-  background: rgba(120, 150, 200, 0.2);
-  border-color: rgba(140, 170, 220, 0.5);
+  background: rgba(var(--accent-rgb), .2);
+  border-color: rgba(var(--accent-rgb), .5);
   color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .sr-block { margin-bottom: var(--hf-s-md); }

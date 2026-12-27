@@ -65,6 +65,19 @@ open class BuildTask : DefaultTask() {
         if (!from.exists()) {
             throw GradleException("native lib not found after cargo build: $from")
         }
+        // Tauri 会把 frontend/dist 内嵌进 Rust 动态库（不是只读 APK 的 assets）。
+        // 本任务只复制预编译 .so，不会触发 cargo 重编；若前端比 .so 新必须明确拦住，
+        // 否则 APK 里的 assets 是新的、真机 WebView 实际拿到的仍是旧版内嵌页面。
+        val distDir = File(rootFile, "../frontend/dist").canonicalFile
+        if (distDir.isDirectory) {
+            val newest = distDir.walkTopDown().filter { it.isFile }.maxByOrNull { it.lastModified() }
+            if (newest != null && newest.lastModified() > from.lastModified()) {
+                throw GradleException(
+                    "frontend/dist 比预编译 Rust 库新（${newest.name}）：Gradle 不会重编 Rust 内嵌前端。" +
+                    "请先重跑 Rust 安卓构建（tauri android build 或 cargo build --target ${tripleFor(t)}），再重新 assemble。"
+                )
+            }
+        }
 
         dest.parentFile.mkdirs()
         from.copyTo(dest, overwrite = true)

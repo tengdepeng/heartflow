@@ -3,6 +3,10 @@ import { describe, it, expect, vi } from 'vitest'
 import { ref } from 'vue'
 import { useArticleReaderNav } from '../composables/use-article-reader-nav'
 import { useArticleReaderTts } from '../composables/use-article-reader-tts'
+import {
+  decodeFileTextPayload,
+  stripLeadingDuplicateTitle,
+} from '../composables/use-article-reader-document'
 
 function article(overrides: Record<string, any> = {}): any {
   return {
@@ -10,6 +14,23 @@ function article(overrides: Record<string, any> = {}): any {
     contentTextPath: 'txt/a1.txt', contentSource: 'summary', ...overrides,
   }
 }
+
+describe('正文解码与重复标题', () => {
+  it('裸正文原样返回，JSON 编码正文正确解码', () => {
+    expect(decodeFileTextPayload('# 标题\n正文')).toBe('# 标题\n正文')
+    expect(decodeFileTextPayload(JSON.stringify('# 标题\n\n正文'))).toBe('# 标题\n\n正文')
+    expect(decodeFileTextPayload('"未闭合')).toBe('"未闭合')
+    expect(decodeFileTextPayload(null)).toBe('')
+  })
+
+  it('仅当开头 H1 与文章标题一致时去重，不误删正文标题层级', () => {
+    const md = '# 我的文章\n\n第一段\n\n## 小节\n内容'
+    expect(stripLeadingDuplicateTitle(md, '我的文章')).toBe('第一段\n\n## 小节\n内容')
+    expect(stripLeadingDuplicateTitle(md, '其它标题')).toBe(md)
+    expect(stripLeadingDuplicateTitle('## 我的文章\n\n正文', '我的文章')).toBe('## 我的文章\n\n正文')
+    expect(stripLeadingDuplicateTitle(md, '')).toBe(md)
+  })
+})
 
 describe('导航与字号 composable', () => {
   it('上下篇由 siblings 与当前 id 派生；边界返回 null', () => {

@@ -827,7 +827,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   transition: all var(--hf-motion-md);
 }
 .tg-btn-save:hover {
-  background: #dcb48a;
+  background: var(--accent);
 }
 .tg-btn-save:disabled {
   opacity: 0.35;

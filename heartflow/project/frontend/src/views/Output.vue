@@ -25,9 +25,28 @@
             <span class="overview-num">{{ typeStats.anchor }}</span>
             <span class="overview-label">心锚</span>
           </div>
-          <span v-if="!hasAnyStats" class="overview-empty">尚无产出记录 · 从下方汇一条开始</span>
+          <span v-if="!hasAnyStats" class="overview-empty">尚无产出记录 · 在上方汇入第一条</span>
         </div>
       </template>
+
+    <!-- 汇入产出 -->
+    <div data-enter class="output-compose">
+      <select v-model="newType" class="output-select" aria-label="新产出类型">
+        <option value="note">📝 笔记</option>
+        <option value="emotion">💭 情绪</option>
+        <option value="anchor">⚓ 心锚</option>
+        <option value="crystal">💎 结晶</option>
+        <option value="session">⏱ 会话</option>
+      </select>
+      <input
+        v-model="newContent"
+        class="output-search output-compose-input"
+        placeholder="写一条产出，汇入输出管理…"
+        aria-label="新产出内容"
+        @keyup.enter="createOutput"
+      />
+      <button class="hf-btn hf-btn--primary" :disabled="!newContent.trim()" @click="createOutput">汇入产出</button>
+    </div>
 
     <!-- 统计面板 -->
     <div data-enter class="stats-panel">
@@ -205,7 +224,7 @@
     />
 
     <!-- 发布流水线（INCR-411：usePublishPipeline 引擎能力面零 UI 消费，薄委托直引） -->
-    <PublishPipelinePanel />
+    <PublishPipelinePanel :key="allRecords.length" />
     </RoomLayout>
   </div>
 </template>
@@ -242,6 +261,20 @@ const selectedIds = ref<string[]>([])
 const allRecords = ref<OutputRecord[]>([])
 // 手机端零值统计降为一行引导；桌面仍显示原始统计，数据口径不变
 const hasAnyStats = computed(() => allRecords.value.length > 0)
+
+// ---- 手动汇入产出 ----
+const newType = ref<OutputRecordType>('note')
+const newContent = ref('')
+
+function createOutput() {
+  const content = newContent.value.trim()
+  if (!content) return
+  const created = manager.create({ type: newType.value, content, roomSource: '手动汇集' })
+  if (!created) return
+  newContent.value = ''
+  allRecords.value = manager.getAll()
+  currentPage.value = 1
+}
 
 onMounted(() => {
   allRecords.value = manager.getAll()
@@ -877,6 +910,25 @@ function truncateContent(text: string, maxLen: number): string {
 [data-bg="light"] .stats-panel .stat-label { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.02→9.90（附带修复） */
 [data-bg="light"] .st-btn-export { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.16→9.90 */
 [data-bg="light"] .overview-num { color: rgba(var(--hf-white-rgb), 0.8); } /* 深卡浅底 1.16→~9.9；深底零变化 */
+
+/* 手动汇入产出 */
+.output-compose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-md) 0 var(--hf-s-lg);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--bg-card-rgb), 0.45);
+}
+.output-compose .output-compose-input {
+  flex: 1;
+  min-width: 220px;
+  width: auto;
+  margin: 0;
+}
 
 /* 手机首屏 IA：零值统计降为一行引导（桌面零变化） */
 .overview-empty { display: none; }

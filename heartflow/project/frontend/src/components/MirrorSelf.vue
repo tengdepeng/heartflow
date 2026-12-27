@@ -404,8 +404,8 @@ function onBeadClick() {
 }
 .ms-persona {
   display: block;
-  width: 54px;
-  height: 81px;
+  width: calc(54px * var(--hf-companion-size, 200) / 100);
+  height: calc(81px * var(--hf-companion-size, 200) / 100);
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
@@ -712,13 +712,19 @@ function onBeadClick() {
 @media (max-width: 639px) {
   .mirror-self-wrapper:not(.mirror-self--embedded):not(.mirror-self--home-centered) {
     right: auto;
-    left: calc(16px + env(safe-area-inset-left, 0px));
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    left: calc(6px + env(safe-area-inset-left, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    /* 手机端立绘上限 90%（约 49×73）：贴底落在滚动区外，避让设置项与书签分类标签 */
+    --hf-companion-mobile-cap: 90;
+  }
+  .mirror-self-wrapper:not(.mirror-self--embedded):not(.mirror-self--home-centered) .ms-persona {
+    width: calc(54px * min(var(--hf-companion-size, 200), var(--hf-companion-mobile-cap, 112)) / 100);
+    height: calc(81px * min(var(--hf-companion-size, 200), var(--hf-companion-mobile-cap, 112)) / 100);
   }
   .ms-restore-pill {
     right: auto;
-    left: calc(16px + env(safe-area-inset-left, 0px));
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    left: calc(6px + env(safe-area-inset-left, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   }
   /* 心流页珠列：豁免左下避让，保持居中珠列；珠体微缩（D7）。
      ★ 2026-11-26 真机修复：原偏移压缩到 150px 使珠心(y≈300)与计时文字(y262~300)重叠 24px，

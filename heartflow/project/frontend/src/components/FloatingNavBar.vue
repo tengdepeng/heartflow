@@ -43,7 +43,22 @@
         <span class="bar-room-name">{{ currentRoom?.name ?? '心流工坊' }}</span>
       </button>
 
-      <!-- 主链路前后切换（仅非心流页出现；心流页左岛仅 ≡ + 房间） -->
+      <!-- 3D 院落入口（仅心流页）：不再藏在星盘/命令面板里，首页左浮岛一键展开整座院子 -->
+      <button
+        v-if="isFocus"
+        type="button"
+        class="bar-btn bar-3d"
+        :class="{ 'is-on': hall3DActive }"
+        :title="hall3DActive ? '收起 3D 院落' : '展开 3D 院落 · 建筑即房间入口'"
+        :aria-label="hall3DActive ? '收起 3D 院落' : '展开 3D 院落'"
+        :aria-pressed="hall3DActive"
+        data-testid="bar-3d"
+        @click="toggleHall3D"
+      >
+        <span class="bar-3d-text" aria-hidden="true">3D</span>
+      </button>
+
+      <!-- 主链路前后切换（仅非心流页出现；心流页左岛仅 ≡ + 房间 + 3D 院落） -->
       <div v-if="!isFocus" class="bar-nav-cluster">
         <button
           class="bar-btn"
@@ -124,32 +139,25 @@
     <!-- ============ 右浮岛 · 返回添加类（右下角） ============ -->
     <div class="bar-cluster bar-cluster--right" :class="{ 'no-breath': !barBreathEnabled, 'bar--focus': isFocus }" :style="barStyle">
 
-      <!-- 世界壳三态循环键：3D 正厅 → 2D 宅院 → 全隐藏 → 3D（写 surfaceState 单一真源） -->
+      <!-- 世界壳三态循环键（仅非心流页；首页由左岛 3D 键承担）：3D 正厅 → 2D 宅院 → 屏风（写 surfaceState 单一真源） -->
       <button
+        v-if="!isFocus"
         class="bar-btn bar-mode"
         :class="{ 'is-3d': is3dHighlight }"
-        @click="cycleSurface"
+        @click="toggleSurfaceFromShell"
         :title="currentMeta.tip"
         :aria-label="currentMeta.aria"
       >
-        <!-- map-2d：水墨同心圆（本地静态资源，替代手机上易丢失的字形圆圈） -->
-        <img
-          v-if="surfaceState === 'map-2d'"
-          class="bar-mode-icon"
-          src="/icons/ink-surface.png"
-          alt=""
-          aria-hidden="true"
-        />
-        <!-- hall-3d：等距正厅矢量图标，与 2D 水墨圆明显区分（3D 激活时描金） -->
-        <svg v-else-if="surfaceState === 'hall-3d'" class="bar-mode-icon bar-mode-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <!-- 非 screen 态（3D 院落 / 2D 地图）：显示闭眼=退出壳层；screen 态：显示立方体=进入 3D 院落。
+             旧版三态循环在 screen 态也画闭眼但点击却进 3D，语义相反，是“退不出 3D”的直接诱因。 -->
+        <svg v-if="surfaceState !== 'screen'" class="bar-mode-icon bar-mode-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 12 C 5 7.5 19 7.5 22 12 C 19 16.5 5 16.5 2 12 Z" opacity="0.45" />
+          <path d="M4 4 L20 20" />
+        </svg>
+        <svg v-else class="bar-mode-icon bar-mode-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
           <path d="M12 3.2 L20 7.6 V16.4 L12 20.8 L4 16.4 V7.6 Z" />
           <path d="M4 7.6 L12 12 L20 7.6" />
           <path d="M12 12 V20.8" />
-        </svg>
-        <!-- screen：全隐藏（收合）保留眼形矢量，颜色/形状双重区分 -->
-        <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M2 12 C 5 7.5 19 7.5 22 12 C 19 16.5 5 16.5 2 12 Z" opacity="0.45" />
-          <path d="M4 4 L20 20" />
         </svg>
       </button>
 
@@ -213,10 +221,11 @@ import { useRoomManager } from '../modules/room-manager'
 import { useCanvasRoom } from '../modules/canvas'
 import { useAppearance } from '../modules/customization/useAppearance'
 import { clampNavFloat } from '../modules/customization/floatReanchor'
-import { useConfigStore } from '../stores/config'
-import type { SurfaceState } from '../types'
 import WritingIntentChooser from './WritingIntentChooser.vue'
 import { intentPath, type WritingIntentId } from '../modules/writing-intent'
+import { useConfigStore } from '../stores/config'
+import { rememberFourDSpaceMode, rememberLegacySpaceMode } from '../modules/canvas/space-mode'
+import type { SurfaceState } from '../types'
 
 defineEmits<{ (e: 'toggle-sidebar'): void }>()
 
@@ -227,6 +236,18 @@ const nav = useRoomNavigation()
 const rm = useRoomManager()
 const { state: canvasState, canvasCrystals, toggleLayout: toggleCanvasLayout } = useCanvasRoom()
 const { canvasAlpha, setCanvasAlpha, edgeBarAlpha, barBreathEnabled, barBreathSpeed, navFloatPos, setNavFloatPos } = useAppearance()
+const configStore = useConfigStore()
+const hall3DActive = computed(() => configStore.config.worldShell.surfaceState === 'hall-3d')
+function toggleHall3D() {
+  if (hall3DActive.value) {
+    // 退出 3D 院落：持久化 legacy，后续点房间/返回都不再自动回 4D。
+    rememberLegacySpaceMode()
+    configStore.setSurfaceState('screen')
+  } else {
+    rememberFourDSpaceMode()
+    configStore.setSurfaceState('hall-3d')
+  }
+}
 
 // ---- 悬浮液态栏 · docked/floating 自由定位（拖拽手柄） ----
 // navFloatPos 为 null = 贴底 docked；{x,y} = 自由悬浮中心（px）。状态持久化。
@@ -332,42 +353,38 @@ onUnmounted(() => {
   if (navReanchorRaf) cancelAnimationFrame(navReanchorRaf)
 })
 
-// ---- 世界壳三态循环键（hall-3d → map-2d → screen，常驻右浮岛任意 shell，D3） ----
-// 单一真源：直接写 config.worldShell.surfaceState，受 store 深层 watch 自动持久化。
-// 与 SwitchPanel / 反引号·长按触发器共用同一真源、天然同步（D2），
-// 不再写废弃的 starsMode/courtyardMode 双写字段。
-const configStore = useConfigStore()
-
-// 三态循环顺序（固定，单击前进一态）：3D 院落 ↔ 2D 地图 ↔ 收回屏风
-const SURFACE_CYCLE = ['hall-3d', 'map-2d', 'screen'] as const
-
-// 当前态 / 下一态（非法值回落 screen）
+// ---- 世界壳出口键（仅非心流页；与 SwitchPanel 共用单一真源） ----
+// 只做「进入 3D 院落 ↔ 退出回屏风」两态：
+// - screen（屏风）：立方体图标 = 进入 3D 院落；
+// - hall-3d / map-2d：闭眼图标 = 退出 3D/地图，回到屏风并进入 legacy 模式。
+// 不再做三态循环：原循环在 screen 态画闭眼却点击进 3D，造成“一退出再点又回 3D”。
 const surfaceState = computed<SurfaceState>(() => {
   const raw = configStore.config.worldShell.surfaceState
   return raw === 'hall-3d' || raw === 'map-2d' ? raw : 'screen'
 })
-const cycleIndex = computed(() => {
-  const i = SURFACE_CYCLE.indexOf(surfaceState.value as (typeof SURFACE_CYCLE)[number])
-  return i < 0 ? 2 : i
+
+const currentMeta = computed(() => {
+  if (surfaceState.value === 'hall-3d') {
+    return { label: '退出', tip: '退出 3D 院落 · 回到屏风', aria: '退出 3D 院落，回到屏风' }
+  }
+  if (surfaceState.value === 'map-2d') {
+    return { label: '退出', tip: '退出地图 · 回到屏风', aria: '退出地图，回到屏风' }
+  }
+  return { label: '3D', tip: '进入 3D 院落', aria: '进入 3D 院落' }
 })
-const nextSurface = computed(
-  () => SURFACE_CYCLE[(cycleIndex.value + 1) % SURFACE_CYCLE.length],
-)
 
-// 图标 / 文案 / tooltip / aria 映射
-const SURFACE_META: Record<string, { label: string; tip: string; aria: string }> = {
-  'hall-3d': { label: '院落', tip: '3D 院落 · 拖拽环视 / 点建筑进入', aria: '进入 3D 院落' },
-  'map-2d': { label: '2D', tip: '2D 宅院地图 · 点击收起屏风', aria: '进入 2D 宅院地图' },
-  screen: { label: '收起', tip: '已收起 · 点击进入 3D 院落', aria: '进入 3D 院落' },
-}
-const currentMeta = computed(() => SURFACE_META[surfaceState.value])
+// 非 screen 态描金，表示当前处于 3D/地图壳层（此键此时是退出键）
+const is3dHighlight = computed(() => surfaceState.value !== 'screen')
 
-// 3D 高亮（复用 .is-3d 描金语言，与 2D 水墨圆区分）
-const is3dHighlight = computed(() => surfaceState.value === 'hall-3d')
-
-// 单一动作：单击前进一态（深层 watch 自动持久化，不新增 store 方法）
-function cycleSurface() {
-  configStore.setSurfaceState(nextSurface.value)
+// 单一动作：screen → 进入 3D 院落（four-d）；3D/地图 → 退出到屏风（legacy）
+function toggleSurfaceFromShell() {
+  if (surfaceState.value === 'screen') {
+    rememberFourDSpaceMode()
+    configStore.setSurfaceState('hall-3d')
+  } else {
+    rememberLegacySpaceMode()
+    configStore.setSurfaceState('screen')
+  }
 }
 
 // 星盘（App 已 provide）
@@ -660,7 +677,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   padding: 0;
 }
 .bar-btn:hover:not(:disabled) {
-  color: #ecd6b5;
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1)));
   /* 触感微抬升 + 暖琥珀投影，hover 更「立得住」 */
@@ -685,6 +702,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .bar-room {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--hf-s-sm);
   min-width: 0;
   max-width: 168px;
@@ -750,6 +768,20 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 
 /* 返回 */
 .bar-back-icon { font-size: var(--hf-icon-sm); }
+
+/* 3D 院落入口：心流页左浮岛第三键，展开时描金与星盘 3D 态同源 */
+.bar-3d-text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+.bar-3d.is-on {
+  color: #ecd6b5;
+  border-color: rgba(var(--accent-rgb), 0.85);
+  background: rgba(var(--accent-rgb), 0.14);
+  box-shadow: 0 0 14px rgba(212, 165, 116, 0.14);
+}
 
 /* 2D/3D 形态切换：3D 激活时描金提示（与栏悬停同色系，区分当前态） */
 .bar-mode.is-3d {
@@ -882,7 +914,14 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   .bar-btn { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
   .bar-nav-cluster .bar-btn { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
   .bar-cluster { padding: var(--hf-s-sm) var(--hf-s-sm); gap: var(--hf-s-xxs); }
-  .bar-room { padding: var(--hf-s-xs) var(--hf-s-xs); max-width: 72px; }
+  /* 移动端房间键与其它键同尺寸同圆心（原 padding 4px 时隐藏文字后图标偏左） */
+  .bar-room {
+    padding: 0;
+    width: var(--tap-target, 44px);
+    height: var(--tap-target, 44px);
+    max-width: var(--tap-target, 44px);
+    justify-content: center;
+  }
   /* P2 修复：拖拽手柄与房间钮在移动端也撑到 44px 触控区（原 16px/31px 偏小，低于 36 好标准）；
      与 P0 的 .bar-btn 44px 一致，靠 --tap-target 令牌驱动。 */
   .bar-grip { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }

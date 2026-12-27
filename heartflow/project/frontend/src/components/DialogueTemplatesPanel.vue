@@ -360,14 +360,14 @@ function useTemplate(type: DialogueTemplateType): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(196, 160, 184, 0.25);
-  background: rgba(196, 160, 184, 0.12);
+  border: 1px solid rgba(var(--accent-rgb), .25);
+  background: rgba(var(--accent-rgb), .12);
   color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .dtp-btn:hover {
-  background: rgba(196, 160, 184, 0.22);
+  background: rgba(var(--accent-rgb), .22);
 }
 .dtp-empty {
   margin: 0;

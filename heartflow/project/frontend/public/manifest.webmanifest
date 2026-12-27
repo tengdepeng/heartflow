@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Heartflow 心流工坊",
+  "short_name": "心流工坊",
+  "description": "本地私有的心流工坊：阅读、花房、书房、幕僚阁与时间账本；Web 端可安装为 PWA，离线打开，大书正文自动存入 OPFS / IndexedDB。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0b09",
+  "theme_color": "#0d0b09",
+  "categories": ["productivity", "books", "lifestyle"],
+  "icons": [
+    {
+      "src": "pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -140,5 +140,5 @@ function commit(): void {
   background: rgb(var(--hf-ink-moss-138-154-122-rgb)); color: rgb(var(--hf-ink-moss-23-26-21-rgb));
   padding: var(--hf-s-xs) var(--hf-s-lg); font-size: var(--hf-f-xs);
 }
-.qep-btn--primary:hover { background: #9daf8c; }
+.qep-btn--primary:hover { background: var(--accent); }
 </style>

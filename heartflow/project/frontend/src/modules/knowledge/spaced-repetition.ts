@@ -51,6 +51,22 @@ export interface ReviewResult {
 
 const STORAGE_KEY = 'hf:knowledge_flashcards'
 
+/**
+ * 复习调度算法偏好（宪法第2条「超级自定义」· 默认 SM-2、零行为变化）。
+ * FSRS 由 fsrs.ts 提供可选引擎；用户显式切换后才生效，可随时切回。
+ * KV 键已登记于 check-kv-registry 基线（hf:srs:algorithm）。
+ */
+export type SrsAlgorithm = 'sm2' | 'fsrs'
+export const SRS_ALGORITHM_KEY = 'hf:srs:algorithm'
+
+export function getSrsAlgorithm(): SrsAlgorithm {
+  return storage.getKV<SrsAlgorithm>(SRS_ALGORITHM_KEY, 'sm2') === 'fsrs' ? 'fsrs' : 'sm2'
+}
+
+export function setSrsAlgorithm(algorithm: SrsAlgorithm): void {
+  storage.setKV(SRS_ALGORITHM_KEY, algorithm === 'fsrs' ? 'fsrs' : 'sm2')
+}
+
 export function createFlashcard(
   front: string,
   back: string,

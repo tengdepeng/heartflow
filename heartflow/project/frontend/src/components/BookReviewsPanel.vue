@@ -404,7 +404,7 @@ onMounted(() => {
 .brv-btn {
   border: 1px solid rgba(138, 122, 106, 0.3);
   background: rgba(138, 122, 106, 0.1);
-  color: #b8a088;
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-sm) var(--hf-s-md);

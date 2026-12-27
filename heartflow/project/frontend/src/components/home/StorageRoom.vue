@@ -524,7 +524,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-3xl);
   border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(184, 168, 144, 0.12);
+  border: 1px solid rgba(var(--accent-rgb), .12);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
@@ -534,8 +534,8 @@ onMounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(184, 168, 144, 0.06);
-  border-color: rgba(184, 168, 144, 0.22);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .22);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(184, 168, 144, 0.04);
 }
@@ -557,7 +557,7 @@ onMounted(() => {
 }
 
 .nav-btn:hover .nav-btn-label {
-  color: #b8a890;
+  color: var(--accent-text);
 }
 
 /* ---- 旧物详情 ---- */

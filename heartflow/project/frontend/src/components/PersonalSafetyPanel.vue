@@ -235,12 +235,12 @@ function fmtTime(ts: number) {
 .ps-btn-primary {
   background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
-  color: #b8c4a0;
+  color: var(--success);
 }
 .ps-btn-sos {
   background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.22);
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
-  color: #e0a08a;
+  color: var(--accent-text);
 }
 .ps-btn-cancel {
   background: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.16);

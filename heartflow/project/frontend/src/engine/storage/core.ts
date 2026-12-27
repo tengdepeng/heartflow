@@ -5,7 +5,7 @@
 
 import type { StorageSchema, AppConfig, WorldShellConfig } from '../../types'
 import { ref } from 'vue'
-import { isTauri } from '../../utils/platform'
+import { isTauri, isTauriRuntime } from '../../utils/platform'
 import { sqliteGetKv, sqliteSetKv } from './sqlite-kv-ipc'
 import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 import { getSQLiteEnvelopeBackend, STORAGE_ENVELOPE_KEY } from './sqlite-backend'
@@ -248,11 +248,17 @@ class PlaintextFileStorageBackend implements StorageBackend {
   private _firstScheduleAt = 0
   private _saveSeq = 0
   private _dirty = false
+  // 并发读合并：模块加载期可能有多个消费方同时触发 load()，若各自 _loadFromDisk()
+  // 会对大库（如 52MB）发起 N 次 IPC + JSON.parse（实测 30+ 次 / 1GB 堆抖动）。
+  private _loadPromise: Promise<void> | null = null
+  // 首次磁盘读取完成前，模块初始化阶段的消费方可能误用默认空库调用 save；
+  // 此时若落盘会用 7.7KB 默认库覆盖用户真实数据（52MB 压测实测），故直接忽略。
+  private _initialLoadSettled = false
 
   load(): StorageSchema | null {
     // 有缓存返回缓存；否则触发异步加载（结果稍后落入 _cache），本次返回 null
     if (this._cache) return this._cache
-    this._loadFromDisk().catch((e) => console.error('[storage] 加载失败：', e))
+    void this._loadFromDisk().catch((e) => console.error('[storage] 加载失败：', e))
     return null
   }
 
@@ -260,7 +266,14 @@ class PlaintextFileStorageBackend implements StorageBackend {
     await this._loadFromDisk()
   }
 
-  private async _loadFromDisk(): Promise<void> {
+  private _loadFromDisk(): Promise<void> {
+    if (!this._loadPromise) {
+      this._loadPromise = this._doLoadFromDisk().finally(() => { this._loadPromise = null })
+    }
+    return this._loadPromise
+  }
+
+  private async _doLoadFromDisk(): Promise<void> {
     try {
       const { invoke } = await import('@tauri-apps/api/core')
       const raw: string = await invoke('cmd_load_storage')
@@ -272,6 +285,8 @@ class PlaintextFileStorageBackend implements StorageBackend {
       this._rawCache = null
       this._cache = null
       this._loadedData = false
+    } finally {
+      this._initialLoadSettled = true
     }
   }
 
@@ -281,6 +296,11 @@ class PlaintextFileStorageBackend implements StorageBackend {
   }
 
   save(schema: StorageSchema): void {
+    // 首读尚未完成前忽略写入，避免以默认空库覆盖磁盘真实数据
+    if (!this._initialLoadSettled) {
+      console.warn('[Storage] 首读完成前的写入已忽略，防止覆盖磁盘数据')
+      return
+    }
     this._cache = schema
     this._loadedData = true
     this._dirty = true
@@ -409,7 +429,7 @@ class EncryptedStorageBackend implements StorageBackend {
     // 期间磁盘已是加密信封被明文覆盖、导致解锁态丢失。关闭加密走 getInner 直写
     // （不经此装饰层）；故只要磁盘当前为信封即跳过明文写，保留信封。
     const raw = this.inner.peekRaw?.() ?? null
-    if (raw) {
+    if (raw && /^\s*\{\s*"__hf_enc"\s*:/.test(raw.slice(0, 120))) {
       try {
         if (isEncryptedPayload(JSON.parse(raw))) return
       } catch {
@@ -475,9 +495,14 @@ export function setSqliteEnvelopeMode(enabled: boolean): void {
   } catch { /* localStorage 不可用时静默失败 */ }
 }
 
+/** Tauri 环境判定：优先确定性 runtime 标记（release WebView 必真），并兼容测试对 isTauri 的 mock。 */
+function inTauri(): boolean {
+  return isTauriRuntime() || isTauri()
+}
+
 function getInner(): StorageBackend {
   if (!_inner) {
-    if (isTauri()) {
+    if (inTauri()) {
       _inner = isSqliteEnvelopeMode()
         ? getSQLiteEnvelopeBackend()
         : new PlaintextFileStorageBackend()
@@ -1165,7 +1190,7 @@ export async function flushStorage(): Promise<void> {
  * fail-soft：任何失败都只返回错误，不抛异常、**不自动打开开关**。
  */
 export async function migrateToSqliteEnvelope(): Promise<{ ok: boolean; status?: string; error?: string }> {
-  if (!isTauri()) return { ok: false, error: '仅在桌面端可用' }
+  if (!inTauri()) return { ok: false, error: '仅在桌面端可用' }
   try {
     const { invoke } = await import('@tauri-apps/api/core')
     const raw = await invoke<string>('cmd_sqlite_migrate_storage')
@@ -1259,23 +1284,49 @@ export async function initStorage(): Promise<void> {
   const backend = getBackend()
   // 先预热底层，填 _rawCache（含原始磁盘字符串）
   await backend.init?.()
+  // 一次性兼容迁移：早期平台误判使桌面端把整库写进了 WebView localStorage；
+  // 当明文文件尚不存在（且未启用 SQLite 信封）时，把旧数据搬入文件后端，
+  // 避免切换后端后老用户看到「空库」。localStorage 副本保留不删，可回退。
+  if (inTauri() && !isSqliteEnvelopeMode() && !(backend.peekRaw?.() ?? '')) {
+    try {
+      const legacyRaw = localStorage.getItem(STORAGE_KEY)
+      if (legacyRaw) {
+        const legacy = JSON.parse(legacyRaw)
+        if (legacy && typeof legacy === 'object' && !Array.isArray(legacy) && Object.keys(legacy).length > 0) {
+          getInner().save(legacy as StorageSchema)
+          await getInner().flush?.()
+        }
+      }
+    } catch {
+      /* 旧 localStorage 损坏则跳过，按默认空库启动 */
+    }
+  }
   // 启动期判断：若磁盘已是加密信封，挂起加载、等待解锁（不读入明文）
   const raw = backend.peekRaw?.() ?? null
   if (raw) {
-    try {
-      const parsed = JSON.parse(raw)
-      if (isEncryptedPayload(parsed)) {
-        // 启动期检测到加密信封：挂起加载、等待解锁（不读入明文）
-        setEncryptionActive(true)
-        _schemaCache = null
-        return
+    // 仅当文本开头确实像信封时才整库 JSON.parse（52MB 明文库 40ms/次，不做无谓解析）
+    const head = raw.slice(0, 120)
+    if (/^\s*\{\s*"__hf_enc"\s*:/.test(head)) {
+      try {
+        const parsed = JSON.parse(raw)
+        if (isEncryptedPayload(parsed)) {
+          // 启动期检测到加密信封：挂起加载、等待解锁（不读入明文）
+          setEncryptionActive(true)
+          _schemaCache = null
+          return
+        }
+      } catch {
+        /* 非 JSON → 按明文默认处理 */
       }
-    } catch {
-      /* 非 JSON → 按明文默认处理 */
     }
   }
-  // 明文态：正常加载并预热缓存
+  // ★ 关键：模块加载期可能有消费方在 initStorage 完成前调用过 loadSchema()，
+  //   当时后端尚未读到磁盘 → _schemaCache 已被缓存成「默认空库」。若不丢弃这份
+  //   预初始化缓存，initStorage 末尾的 loadSchema() 会直接返回空库，随后任意保存
+  //   会把默认空库写回磁盘覆盖用户真实大数据（52MB 压测实测 7.7KB 覆盖）。
+  _schemaCache = null
   loadSchema()
+  storageVersion.value++
 }
 
 /** 清除所有数据（重置缓存 + 后端存储） */

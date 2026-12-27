@@ -162,7 +162,7 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-xl);
   background: rgba(30, 42, 30, 0.4);
-  border: 1px solid rgba(122, 184, 122, 0.08);
+  border: 1px solid rgba(var(--success-rgb), .08);
   border-radius: var(--hf-r-md);
 }
 
@@ -273,10 +273,10 @@ onMounted(() => {
 
 .rrp-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
-  background: rgba(122, 184, 122, 0.15);
-  border: 1px solid rgba(122, 184, 122, 0.25);
+  background: rgba(var(--success-rgb), .15);
+  border: 1px solid rgba(var(--success-rgb), .25);
   border-radius: var(--hf-r-xs);
-  color: #7ab87a;
+  color: var(--success);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   letter-spacing: 0.5px;
@@ -285,8 +285,8 @@ onMounted(() => {
 }
 
 .rrp-btn:hover {
-  background: rgba(122, 184, 122, 0.25);
-  border-color: rgba(122, 184, 122, 0.4);
+  background: rgba(var(--success-rgb), .25);
+  border-color: rgba(var(--success-rgb), .4);
 }
 
 .rrp-sim-result {
@@ -339,7 +339,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md);
   background: var(--hf-overlay-black-4);
-  border: 1px solid rgba(122, 184, 122, 0.08);
+  border: 1px solid rgba(var(--success-rgb), .08);
   border-radius: var(--hf-r-sm);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }

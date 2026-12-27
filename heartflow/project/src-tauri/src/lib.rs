@@ -20,6 +20,7 @@ use tauri_plugin_autostart::MacosLauncher;
 mod advisor_touchpoints;
 mod ai_agent;
 mod backup;
+mod bookmark_keeper;
 mod batch;
 mod calendar;
 pub mod crypto;
@@ -602,6 +603,110 @@ fn cmd_clear_storage(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+// ============================================================
+// 大文件导入 / 大书正文分块存储（无上限）
+// 背景：Android 自有 IPC 走 postMessage JSON，单次读写几百 MB 会触发
+// 原生 OOM/崩溃。这里把「导入源文件」与「大书正文」拆成小块读写：
+//   - 导入源文件：cmd_read_file_chunk 按字节区间返回 raw Response；
+//   - 大书正文：book_chunks/<safe_id>/<index>.txt 每块是独立 UTF-8 文本；
+// 前端按块拼装/写入，整库 JSON 不再承载几百 MB 正文。
+// ============================================================
+
+const BOOK_CHUNK_DIR: &str = "book_chunks";
+
+fn book_chunk_dir(app: &tauri::AppHandle, book_id: &str) -> Result<std::path::PathBuf, String> {
+    if book_id.trim().is_empty() {
+        return Err("book_id 为空".to_string());
+    }
+    let safe: String = book_id
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '_' || c == '-' { c } else { '_' })
+        .collect();
+    let dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| e.to_string())?
+        .join(BOOK_CHUNK_DIR)
+        .join(safe);
+    Ok(dir)
+}
+
+/// 按字节区间读取文件（最多 len 字节，读到 EOF 提前返回空/短块）。不设总大小上限。
+#[tauri::command]
+fn cmd_read_file_chunk(
+    path: String,
+    offset: u64,
+    len: u32,
+) -> Result<tauri::ipc::Response, String> {
+    use std::io::{Read, Seek, SeekFrom};
+    let capped = (len as usize).min(16 * 1024 * 1024);
+    if capped == 0 {
+        return Ok(tauri::ipc::Response::new(Vec::new()));
+    }
+    let mut file = fs::File::open(&path).map_err(|e| format!("打开文件失败：{e}"))?;
+    let total = file.metadata().map_err(|e| e.to_string())?.len();
+    if offset >= total {
+        return Ok(tauri::ipc::Response::new(Vec::new()));
+    }
+    file.seek(SeekFrom::Start(offset)).map_err(|e| e.to_string())?;
+    let want = std::cmp::min(capped as u64, total - offset) as usize;
+    let mut buf = vec![0u8; want];
+    let mut read = 0usize;
+    while read < want {
+        match file.read(&mut buf[read..]) {
+            Ok(0) => break,
+            Ok(n) => read += n,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(e) => return Err(format!("读取文件失败：{e}")),
+        }
+    }
+    buf.truncate(read);
+    Ok(tauri::ipc::Response::new(buf))
+}
+
+/// 写入大书正文的一小块（UTF-8 文本，由前端按字符边界切好）。
+#[tauri::command]
+fn cmd_book_chunk_write(
+    app: tauri::AppHandle,
+    book_id: String,
+    index: u32,
+    data: String,
+) -> Result<(), String> {
+    let dir = book_chunk_dir(&app, &book_id)?;
+    fs::create_dir_all(&dir).map_err(|e| format!("创建正文目录失败：{e}"))?;
+    let path = dir.join(format!("{index}.txt"));
+    fs::write(&path, data.as_bytes()).map_err(|e| format!("写入正文分块失败：{e}"))
+}
+
+/// 读取大书正文的一块。
+#[tauri::command]
+fn cmd_book_chunk_read(app: tauri::AppHandle, book_id: String, index: u32) -> Result<String, String> {
+    let path = book_chunk_dir(&app, &book_id)?.join(format!("{index}.txt"));
+    fs::read_to_string(&path).map_err(|e| format!("读取正文分块失败：{e}"))
+}
+
+/// 读取大书正文的一块（原始 UTF-8 字节，走 Tauri 二进制 IPC，避免大字符串 JSON 转义/解析开销）。
+#[tauri::command]
+fn cmd_book_chunk_read_raw(
+    app: tauri::AppHandle,
+    book_id: String,
+    index: u32,
+) -> Result<tauri::ipc::Response, String> {
+    let path = book_chunk_dir(&app, &book_id)?.join(format!("{index}.txt"));
+    let bytes = fs::read(&path).map_err(|e| format!("读取正文分块失败：{e}"))?;
+    Ok(tauri::ipc::Response::new(bytes))
+}
+
+/// 清空某本书的全部分块（覆盖保存 / 删除书籍时调用）。
+#[tauri::command]
+fn cmd_book_chunk_clear(app: tauri::AppHandle, book_id: String) -> Result<(), String> {
+    let dir = book_chunk_dir(&app, &book_id)?;
+    if dir.exists() {
+        fs::remove_dir_all(&dir).map_err(|e| format!("清理正文分块失败：{e}"))?;
+    }
+    Ok(())
+}
+
 /// 授权 fs 插件访问**用户通过系统对话框显式选择**的路径。
 ///
 /// ⚠️ 背景（2026-10-30 审查发现，属 release 版独有缺陷）：
@@ -705,6 +810,10 @@ fn focus_main_and_emit_room(app: &tauri::AppHandle, room: &str) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // reqwest 走 rustls-no-provider：进程启动即全局安装一次 crypto provider，
+    // 避免任何后台线程/插件在模块级 install 之前构造 Client 时 panic。
+    let _ = rustls::crypto::ring::default_provider().install_default();
+
     #[allow(unused_mut)]  // mobile target 下 cfg(desktop) 块不存在，builder 无 reassignment
     let mut builder = tauri::Builder::default()
         // shell 插件：Launcher 启动外部应用（open URI / 路径）
@@ -715,7 +824,9 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         // deep-link：识典古籍 DeepLinkHandlerActivity 对标
         // heartflow:///morphology → /morphology 路由
-        .plugin(tauri_plugin_deep_link::init());
+        .plugin(tauri_plugin_deep_link::init())
+        // fs：桌面备份读写 + 安卓外部打开大文件直读原生缓存（streamed pending import）
+        .plugin(tauri_plugin_fs::init());
 
     // 心流自研安卓插件：桌面小组件刷新 / 主屏快捷方式 / 系统状态栏显隐。
     // @TauriPlugin 只声明 Kotlin 类，不会自动注册；必须在 Rust 侧显式注册，
@@ -745,13 +856,9 @@ pub fn run() {
             Some(vec!["--guardian-mode"]),
         ));
 
-        // 第09类时光序：系统保存对话框 + 文件写入（让用户选备份路径再写 JSON/MD）
-        // dialog.save() → 用户选路径 → fs.writeTextFile() 落盘
-        // 本期不做移动端（仓库无 native 脚手架：无 gen/android、gen/apple），dialog/fs 桌面专用；
-        // capabilities 里的跨端授权不等于移动端已可用。未来若交付移动端，须重审 URI 路径模型
-        // （tauri-plugin-fs 移动端路径语义与桌面不同）并补齐 native 脚手架。
+        // 第09类时光序：系统保存对话框（让用户选备份路径再写 JSON/MD）
+        // fs 插件已在上方跨端统一注册（安卓外部打开大文件也依赖它直读 pending 文件）。
         builder = builder.plugin(tauri_plugin_dialog::init());
-        builder = builder.plugin(tauri_plugin_fs::init());
 
         // 单实例插件：桌面快捷方式二次点击须由既有进程接管 argv，
         // 否则会开出第二个窗口（且第二个窗口拿不到「跳哪个房间」的语义位置）。
@@ -781,6 +888,8 @@ pub fn run() {
             gateway::init();
             // T13-03：订阅源自动跟进后台调度器（错峰 + 有界并发 + 失败退避）
             feeds::start(app.handle().clone());
+            // Retain M3/M5：书签后台保活调度器（7 天重抓 + 正文哈希版本化快照）
+            bookmark_keeper::start(app.handle().clone());
 
             // aura 透明窗改由代码在桌面创建（conf 不再声明，避免移动端创建 transparent 窗报错）
             #[cfg(desktop)]
@@ -930,6 +1039,11 @@ pub fn run() {
             cmd_load_storage,
             cmd_save_storage,
             cmd_clear_storage,
+            cmd_read_file_chunk,
+            cmd_book_chunk_write,
+            cmd_book_chunk_read,
+            cmd_book_chunk_read_raw,
+            cmd_book_chunk_clear,
             // ============================================================
             // INCR-596：SQLite 存储引擎 8 条命令
             // 前端 storage/sqlite-backend.ts 已实现 StorageBackend 接口，
@@ -1039,6 +1153,15 @@ pub fn run() {
             library_bundle::cmd_lib_import_bundle,
             // 书架式文章收藏：Obsidian 兼容 Markdown 导出（T10）
             library_markdown::cmd_lib_export_markdown,
+            // Retain M3/M5：书签后台保活（同步清单 / 状态 / 开关 / 手动重抓 / 版本 / 安全查看）
+            bookmark_keeper::cmd_bk_keeper_sync,
+            bookmark_keeper::cmd_bk_keeper_status,
+            bookmark_keeper::cmd_bk_keeper_set_global,
+            bookmark_keeper::cmd_bk_keeper_set,
+            bookmark_keeper::cmd_bk_keeper_refresh,
+            bookmark_keeper::cmd_bk_keeper_versions,
+            bookmark_keeper::cmd_bk_keeper_read_version,
+            bookmark_keeper::cmd_bk_keeper_remove,
             // T13-03：订阅源自动跟进（列出 / 添加 / 更新 / 删除 / 立即刷新 / 条目 / 已读）
             feeds::cmd_feed_list,
             feeds::cmd_feed_add,

@@ -21,11 +21,22 @@ export interface IRoomStyleBridge {
 const EXCLUDED_ROOM_IDS = ['home', 'home-space', 'settings']
 
 const ROOM_BG_MODE_OPTIONS = [
-  { value: 'global', label: '跟随全局' },
-  { value: 'preset', label: '场景' },
-  { value: 'gradient', label: '渐变' },
-  { value: 'image', label: '图片' },
+  { value: 'global', label: '跟随全局', icon: '◎' },
+  { value: 'preset', label: '场景', icon: '◈' },
+  { value: 'gradient', label: '渐变', icon: '◐' },
+  { value: 'image', label: '图片', icon: '▣' },
 ] as const
+
+export type RoomBgMode = typeof ROOM_BG_MODE_OPTIONS[number]['value']
+export type RoomBgState = 'global' | 'preset' | 'gradient' | 'image' | 'video'
+
+const ROOM_BG_STATE_LABELS: Record<RoomBgState, string> = {
+  global: '跟随全局',
+  preset: '场景',
+  gradient: '渐变',
+  image: '图片',
+  video: '视频',
+}
 
 export function useSettingsRoomBackground(
   rooms: () => RoomNode[],
@@ -40,10 +51,20 @@ export function useSettingsRoomBackground(
     }
   })
 
+  const selectedRoom = computed(() => roomList.value.find((r) => r.id === selectedRoomId.value) ?? null)
+
   const roomBgModeOptions = ROOM_BG_MODE_OPTIONS
 
+  // 房间卡片查询：房间很多（50+），用关键词过滤后再横向滑动选择。
+  const roomBgRoomQuery = ref('')
+  const filteredRoomList = computed(() => {
+    const kw = roomBgRoomQuery.value.trim().toLowerCase()
+    if (!kw) return roomList.value
+    return roomList.value.filter((r) => `${r.name} ${r.icon ?? ''}`.toLowerCase().includes(kw))
+  })
+
   const roomCurrentBg = computed(() => roomStyle.roomBackground(selectedRoomId.value))
-  const roomBgMode = computed<typeof roomBgModeOptions[number]['value']>(() => {
+  const roomBgMode = computed<RoomBgMode>(() => {
     const bg = roomCurrentBg.value
     if (!bg) return 'global'
     if (bg.type === 'preset') return 'preset'
@@ -51,6 +72,21 @@ export function useSettingsRoomBackground(
     if (bg.type === 'image' || bg.type === 'video') return 'image'
     return 'global'
   })
+
+  // 点「图片」不再被迫立刻弹出文件选择器：先切到图片面板，由用户点“选择图片”再触发。
+  const roomBgDraftImage = ref(false)
+  const roomBgModeView = computed<RoomBgMode>(() => (roomBgDraftImage.value ? 'image' : roomBgMode.value))
+  watch(selectedRoomId, () => { roomBgDraftImage.value = false })
+  watch(roomBgMode, (mode) => { if (mode === 'image') roomBgDraftImage.value = false })
+
+  function roomBgStateFor(roomId: string): RoomBgState {
+    const bg = roomStyle.roomBackground(roomId)
+    if (!bg || bg.type === 'default') return 'global'
+    return bg.type
+  }
+  function roomBgStateLabel(roomId: string): string {
+    return ROOM_BG_STATE_LABELS[roomBgStateFor(roomId)]
+  }
 
   const roomGradient = computed<GradientConfig>(
     () => (roomBgMode.value === 'gradient' && roomCurrentBg.value?.gradient ? roomCurrentBg.value.gradient : DEFAULT_GRADIENT),
@@ -65,9 +101,16 @@ export function useSettingsRoomBackground(
     roomBgMessageTimer = window.setTimeout(() => { roomBgMessage.value = '' }, 1600)
   }
 
-  function setRoomBgMode(mode: typeof roomBgModeOptions[number]['value']) {
+  function setRoomBgMode(mode: RoomBgMode) {
     const id = selectedRoomId.value
     roomBgError.value = ''
+    if (mode === 'image') {
+      roomBgDraftImage.value = true
+      roomBgMessage.value = '选择一张图片作为该房间背景。'
+      scheduleRoomBgMessageClear()
+      return
+    }
+    roomBgDraftImage.value = false
     if (mode === 'global') {
       roomStyle.clearRoomBackground(id)
       roomBgMessage.value = '该房间已设为跟随全局背景。'
@@ -92,9 +135,6 @@ export function useSettingsRoomBackground(
         gradient: { angle: 160, stops: [{ color: '#1a1208', at: 0 }, { color: '#0a0a0f', at: 100 }] },
       })
       roomBgMessage.value = '已为该房间指定渐变背景。'
-    } else if (mode === 'image') {
-      pickRoomImage()
-      return
     }
     scheduleRoomBgMessageClear()
   }
@@ -151,6 +191,7 @@ export function useSettingsRoomBackground(
         updatedAt: new Date().toISOString(),
         muted: true,
       })
+      roomBgDraftImage.value = false
       roomBgMessage.value = '该房间的图片背景已经落下。'
       scheduleRoomBgMessageClear()
     } catch {
@@ -163,9 +204,15 @@ export function useSettingsRoomBackground(
   return {
     roomList,
     selectedRoomId,
+    selectedRoom,
+    roomBgRoomQuery,
+    filteredRoomList,
+    roomBgStateFor,
+    roomBgStateLabel,
     roomBgModeOptions,
     roomCurrentBg,
     roomBgMode,
+    roomBgModeView,
     roomGradient,
     roomBgMessage,
     roomBgError,

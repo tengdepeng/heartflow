@@ -1170,7 +1170,7 @@ onMounted(() => {
 }
 
 .ce-btn-save:hover {
-  background: #e0b88a;
+  background: var(--accent);
   box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.35);
 }
 

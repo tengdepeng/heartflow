@@ -333,7 +333,7 @@ async function onImportApply(): Promise<void> {
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent; color: rgb(var(--hf-ink-azure-170-182-201-rgb)); font-size: var(--hf-f-xs); cursor: pointer;
 }
-.sh-btn-mini:hover { background: rgba(120, 150, 200, 0.18); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
+.sh-btn-mini:hover { background: rgba(var(--accent-rgb), .18); color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
 .sh-pick-row { display: flex; gap: 6px; align-items: center; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); }
 .sh-perm { display: inline-flex; gap: 4px; align-items: center; font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-170-182-201-rgb)); cursor: pointer; }
 .sh-actions { margin-top: var(--hf-s-xs); }

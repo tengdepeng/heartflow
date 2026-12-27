@@ -776,13 +776,13 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
 
 .cleanup-row { text-align: center; margin-top: var(--hf-s-md); padding-top: var(--hf-s-xl); border-top: 1px solid var(--amber-border); }
 .cleanup-btn {
-  border-color: rgba(255, 120, 90, 0.2) !important;
-  background: rgba(255, 120, 90, 0.04) !important;
-  color: rgba(255, 120, 90, 0.9) !important;
+  border-color: rgba(var(--accent-rgb), .2) !important;
+  background: rgba(var(--accent-rgb), .04) !important;
+  color: rgba(var(--accent-rgb), .9) !important;
   font-size: var(--hf-f-xs) !important;
 }
 [data-bg="light"] .cleanup-btn { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9) !important; }
-.cleanup-btn:hover { background: rgba(255, 120, 90, 0.1) !important; color: #ff785a !important; }
+.cleanup-btn:hover { background: rgba(var(--accent-rgb), .1) !important; color: var(--accent-text) !important; }
 
 /* ========== 空状态 ========== */
 

@@ -103,6 +103,8 @@ function actionReceiverBlock() {
  */
 const FLOAT_PERMISSIONS = [
   'android.permission.SYSTEM_ALERT_WINDOW',
+  // 小米等桌面 requestPinAppWidget 偶发需要（旧 MIUI 会直接固定）
+  'com.android.launcher.permission.INSTALL_SHORTCUT',
   'android.permission.FOREGROUND_SERVICE',
   // API 34+ 前台服务必须声明 type；specialUse 需配套权限，否则启动即抛
   // MissingForegroundServiceTypeException。本地私有应用无需 Play 审核声明。
@@ -169,7 +171,24 @@ function patchManifest(log) {
   xml = float.xml
   added += float.added
   for (const [cls, info, label] of RECEIVERS) {
-    if (xml.includes(`.${cls}`)) continue
+    if (xml.includes(`.${cls}`)) {
+      // 旧版 receiver 可能缺 exported 或所有卡共用 app_name：逐块纠正，避免桌面组件选择器看不到/无法绑定
+      const re = new RegExp(`<receiver\\b[^>]*android:name="\\.${cls}"[^>]*>`)
+      const m = xml.match(re)
+      if (m) {
+        let tag = m[0]
+        if (/android:exported=/.test(tag)) tag = tag.replace(/android:exported="[^"]*"/, 'android:exported="true"')
+        else tag = tag.replace(/(android:name="[^"]*")/, '$1 android:exported="true"')
+        if (/android:label=/.test(tag)) tag = tag.replace(/android:label="[^"]*"/, `android:label="${label}"`)
+        else tag = tag.replace(/(android:name="[^"]*")/, `$1 android:label="${label}"`)
+        if (tag !== m[0]) {
+          xml = xml.slice(0, m.index) + tag + xml.slice(m.index + m[0].length)
+          added++
+          log.push(`AndroidManifest.xml ~ receiver ${cls} exported=true label=${label}`)
+        }
+      }
+      continue
+    }
     const anchor = xml.lastIndexOf('</application>')
     if (anchor < 0) {
       console.warn('[sync-android-widget] AndroidManifest.xml 无 </application> 锚点，跳过剩余 receiver')

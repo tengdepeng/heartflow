@@ -176,7 +176,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(196, 149, 96, 0.08), rgba(var(--hf-ink-warm-232-192-96-rgb), 0.04));
-  border: 1px solid rgba(196, 149, 96, 0.22);
+  border: 1px solid rgba(var(--accent-rgb), .22);
 }
 
 .spp-head {

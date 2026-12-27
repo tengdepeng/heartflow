@@ -291,7 +291,7 @@ function shortDate(iso: string): string {
 .ggap-panel {
   margin-top: var(--hf-s-lg);
   padding: var(--hf-s-lg) var(--hf-s-lg);
-  border: 1px solid rgba(195, 159, 106, 0.25);
+  border: 1px solid rgba(var(--accent-rgb), .25);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(180deg, rgba(195, 159, 106, 0.05), rgba(var(--hf-ink-moss-138-154-122-rgb), 0.04));
 }
@@ -385,7 +385,7 @@ function shortDate(iso: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.5);
   background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12);
-  color: #d98c7a;
+  color: var(--accent-text);
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -424,9 +424,9 @@ function shortDate(iso: string): string {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 1px solid rgba(195, 159, 106, 0.5);
-  background: rgba(195, 159, 106, 0.12);
-  color: #e6d3ad;
+  border: 1px solid rgba(var(--accent-rgb), .5);
+  background: rgba(var(--accent-rgb), .12);
+  color: var(--accent-text);
   cursor: pointer;
 }
 

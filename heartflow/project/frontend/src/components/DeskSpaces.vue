@@ -441,11 +441,11 @@ watch(() => route.query.desk, (id) => {
 .ds-name:hover, .ds-name:focus { border-color: color-mix(in srgb, var(--ds-accent, #c49a6a) 45%, transparent); outline: none; }
 .ds-count { font-size: var(--hf-f-xs); opacity: .55; }
 .ds-btn {
-  width: 28px; height: 28px; border-radius: var(--hf-r-sm); border: 1px solid rgba(150, 170, 210, .18);
-  background: var(--hf-overlay-white-2); color: #b6c0d8; font-size: var(--hf-f-sm); cursor: pointer; line-height: 1;
+  width: 28px; height: 28px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), .18);
+  background: var(--hf-overlay-white-2); color: var(--accent-text); font-size: var(--hf-f-sm); cursor: pointer; line-height: 1;
 }
-.ds-btn:hover { background: rgba(120, 140, 200, .18); color: var(--hf-white); }
-.ds-btn-danger:hover { background: rgba(220, 90, 90, .22); color: #ff9f9f; }
+.ds-btn:hover { background: rgba(var(--accent-rgb), .18); color: var(--hf-white); }
+.ds-btn-danger:hover { background: rgba(var(--danger-rgb), .22); color: var(--danger); }
 
 /* 删除二次确认 + 撤销条（键盘可达：按钮均有可见焦点） */
 .ds-del-confirm {
@@ -549,8 +549,8 @@ watch(() => route.query.desk, (id) => {
 
 .ds-foot { display: flex; gap: var(--hf-s-sm); flex: none; }
 .ds-foot-btn {
-  padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(150, 170, 210, .2);
-  background: var(--hf-overlay-white-2); color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer;
+  padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--accent-rgb), .2);
+  background: var(--hf-overlay-white-2); color: var(--accent-text); font-size: var(--hf-f-xs); cursor: pointer;
 }
 .ds-foot-btn:hover, .ds-foot-btn.is-on { background: color-mix(in srgb, var(--ds-accent, #c49a6a) 22%, transparent); border-color: var(--ds-accent, #c49a6a); color: var(--hf-white); }
 

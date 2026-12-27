@@ -300,7 +300,7 @@ function rebuildTimeline() {
 .fg-btn-primary {
   background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
-  color: #b8c4a0;
+  color: var(--success);
 }
 /* W2 reward B 类：fg-btn-primary 的 #b8c4a0 压中灰底 rgb(190,193,187) 仅 1.01 → 深墨 7.67。
    深底 base 不动；failed text=创建/添加/评估 均为 .fg-btn.fg-btn-primary（scope 误挂本文件正确） */

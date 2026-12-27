@@ -240,8 +240,8 @@ function typeColor(t: VisitType): string {
   cursor: pointer;
 }
 .fp-btn-primary {
-  background: rgba(107, 159, 196, 0.12);
-  border-color: rgba(107, 159, 196, 0.3);
+  background: rgba(var(--accent-rgb), .12);
+  border-color: rgba(var(--accent-rgb), .3);
   color: var(--accent-text);
 }
 .fp-btn:disabled {

@@ -214,8 +214,8 @@ function barHeight(count: number): string {
   cursor: pointer;
   color: var(--hf-white);
 }
-.srs-grade-btn.g-know { background: rgba(90, 184, 160, 0.28); }
-.srs-grade-btn.g-fuzzy { background: rgba(245, 158, 11, 0.28); }
+.srs-grade-btn.g-know { background: rgba(var(--success-rgb), .28); }
+.srs-grade-btn.g-fuzzy { background: rgba(var(--accent-rgb), .28); }
 .srs-grade-btn.g-forget { background: rgba(var(--error-rgb), 0.28); }
 .srs-grade-btn:hover { filter: brightness(1.2); }
 .srs-empty {
@@ -243,12 +243,12 @@ function barHeight(count: number): string {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: none;
-  background: rgba(107, 159, 196, 0.2);
+  background: rgba(var(--accent-rgb), .2);
   color: var(--w2-srs-btn-fg, #cfe0ff);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
-.srs-btn:hover { background: rgba(107, 159, 196, 0.32); }
+.srs-btn:hover { background: rgba(var(--accent-rgb), .32); }
 /* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
    本面板深底实测 0 违规、浅底全败 ⇒ 本段仅在浅底生效。
    浅底段改用达标档位（验算值见各条批注）。 */

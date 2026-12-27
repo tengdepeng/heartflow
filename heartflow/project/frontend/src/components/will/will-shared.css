@@ -144,13 +144,13 @@
 }
 
 .will-btn.danger {
-  border-color: rgba(196, 106, 90, 0.4);
-  background: rgba(196, 106, 90, 0.12);
-  color: rgba(196, 106, 90, 0.9);
+  border-color: rgba(var(--danger-rgb), .4);
+  background: rgba(var(--danger-rgb), .12);
+  color: rgba(var(--danger-rgb), .9);
 }
 
 .will-btn.danger:hover {
-  background: rgba(196, 106, 90, 0.22);
+  background: rgba(var(--danger-rgb), .22);
 }
 
 .will-btn:disabled {

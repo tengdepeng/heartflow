@@ -625,13 +625,13 @@ const showFinish = computed(() =>
 /* 结束记录：把无限/溢出会话收束为一次完成（不断链） */
 .btn-finish {
   min-width: 96px;
-  background: linear-gradient(180deg, rgba(95, 237, 187, 0.22), rgba(95, 237, 187, 0.12));
-  border-color: rgba(95, 237, 187, 0.28);
+  background: linear-gradient(180deg, rgba(var(--success-rgb), .22), rgba(var(--success-rgb), .12));
+  border-color: rgba(var(--success-rgb), .28);
   color: rgba(232, 255, 247, 0.94);
 }
 
 .btn-finish:hover {
-  background: linear-gradient(180deg, rgba(95, 237, 187, 0.28), rgba(95, 237, 187, 0.16));
+  background: linear-gradient(180deg, rgba(var(--success-rgb), .28), rgba(var(--success-rgb), .16));
   transform: translateY(-1px);
 }
 

@@ -20,8 +20,10 @@ describe('书签入口架手机首屏信息架构', () => {
     expect(bookmarks).toMatch(/\.overview-cards--empty \.overview-card\s*\{\s*display: none/)
   })
 
-  it('手机端把主行动「+ 新书签」前置到搜索/筛选之前', () => {
-    expect(bookmarks).toMatch(/\.toolbar > \.hf-btn:not\(\.bm-ghost-btn\)\s*\{\s*order: -1/)
+  it('手机端把搜索与主行动「+ 新书签」前置到筛选与次级操作之前', () => {
+    expect(bookmarks).toMatch(/\.toolbar\s*\{\s*display: grid/)
+    expect(bookmarks).toMatch(/\.toolbar > \.search-input \{ order: 1; grid-column: 1 \/ -1/)
+    expect(bookmarks).toMatch(/\.toolbar > \.hf-btn:not\(\.bm-ghost-btn\) \{ order: 2; grid-column: 1 \/ -1/)
   })
 
   it('hasAnyStats 走书签真实数据，不写死 0', () => {

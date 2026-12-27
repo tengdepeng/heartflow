@@ -53,7 +53,7 @@ function onCfg(e: Event) {
         :aria-expanded="!collapsed"
         aria-label="展开或收起语音合成设置"
         @click="toggleFold"
-      >{{ collapsed ? '▸' : '▾' }}</button>
+      >{{ collapsed ? '▶' : '▼' }}</button>
     </div>
 
     <div v-show="!collapsed" class="tts-body">
@@ -120,17 +120,30 @@ function onCfg(e: Event) {
 .tts-fold {
   flex: none;
   appearance: none;
-  border: 1px solid var(--hf-border, rgba(255, 255, 255, 0.12));
-  border-radius: var(--hf-radius-sm, 8px);
-  background: transparent;
-  color: var(--hf-text, #f0f0f0);
-  font-size: 15px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px !important;
+  width: 44px !important;
+  max-width: 44px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hf-accent, #9cc4ff) 30%, transparent);
+  background: var(--hf-accent-soft, rgba(120, 160, 220, 0.18));
+  color: var(--hf-accent, #9cc4ff);
+  font-size: 10px;
   line-height: 1;
-  min-width: 32px;
-  min-height: 32px;
   cursor: pointer;
 }
+.tts-fold:hover { background: color-mix(in srgb, var(--hf-accent, #9cc4ff) 22%, transparent); }
+.tts-fold::after { content: ''; position: absolute; inset: -10px -4px; }
 .tts-fold:focus-visible { outline: 2px solid var(--hf-accent, #9cc4ff); outline-offset: 2px; }
+[data-bg="light"] .tts-fold { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 .tts-summary {
   margin: 4px 0 0;
   font-size: 12px;

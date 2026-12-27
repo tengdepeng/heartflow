@@ -97,27 +97,27 @@ describe('style store', () => {
     expect(store.packs.length).toBe(before) // 替换而非新增
   })
 
-  it('applyEnvironmentConfig light 背景翻转文本/边框为浅底可读', () => {
+  it('默认纸白：applyEnvironmentConfig 翻转文本/边框为纸白可读', () => {
     const store = useStyleStore()
     store.applyEnvironmentConfig({ background: 'light' })
     const de = (document as any).documentElement
-    expect(de.style.getPropertyValue('--bg-primary')).toBe('#f5f3ee')
-    expect(de.style.getPropertyValue('--text-primary')).toBe('#1f1b16')
-    expect(de.style.getPropertyValue('--border-color')).toBe('rgba(31,27,22,0.12)')
+    expect(de.style.getPropertyValue('--bg-primary')).toBe('#f7f5ef')
+    expect(de.style.getPropertyValue('--text-primary')).toBe('#2f2a24')
+    expect(de.style.getPropertyValue('--border-color')).toBe('rgba(47, 42, 36, 0.12)')
     expect(de.getAttribute('data-bg')).toBe('light')
   })
 
-  it('applyEnvironmentConfig 非 light 背景可逆（重置回风格包派生值）', () => {
+  it('显式深色背景可逆（重置回风格包深色派生值）', () => {
     const store = useStyleStore()
     store.applyEnvironmentConfig({ background: 'light' })
-    store.applyEnvironmentConfig({ background: 'default' })
+    store.applyEnvironmentConfig({ background: 'dark' })
     const de = (document as any).documentElement
-    // 浅底翻转被移除，data-bg 置空
+    // 显式深色：纸白标记被移除，data-bg 置空
     expect(de.getAttribute('data-bg')).toBeNull()
     // 翻转令牌重置回当前风格包（default-gravity）派生值，而非：
     // ① 清空落到 design-tokens.css 暖琥珀默认 ② 残留浅底深色文字值
     expect(de.style.getPropertyValue('--text-primary')).toBe('#e8e8ed')
-    expect(de.style.getPropertyValue('--text-primary')).not.toBe('#1f1b16')
+    expect(de.style.getPropertyValue('--text-primary')).not.toBe('#2f2a24')
     expect(de.style.getPropertyValue('--border-color')).toBe('rgba(255,255,255,0.06)')
   })
 
@@ -167,7 +167,7 @@ describe('style store', () => {
     store.applyEnvironmentConfig({ background: 'light', accentColor: '#7c6cf0' })
     const deepened = (document as any).documentElement.style.getPropertyValue('--accent')
     expect(deepened).not.toBe('#7c6cf0')
-    store.applyEnvironmentConfig({ background: 'default', accentColor: '#7c6cf0' })
+    store.applyEnvironmentConfig({ background: 'dark', accentColor: '#7c6cf0' })
     expect((document as any).documentElement.style.getPropertyValue('--accent')).toBe('#7c6cf0')
   })
 
@@ -201,5 +201,50 @@ describe('style store', () => {
     reloaded.init()
     const matches = reloaded.packs.filter(p => p.name === '重复主题')
     expect(matches.length).toBe(1)
+  })
+
+  it('removePack 可卸载自定义风格包，激活态回落到默认内置包并持久化', async () => {
+    const { flushStorage, invalidateCache } = await import('../engine/storage/core')
+    const store = useStyleStore()
+    store.createFromBaseColor('待卸载主题', '#123456', 'dark')
+    const id = store.activeId
+    await flushStorage()
+    expect(store.removePack(id)).toBe(true)
+    expect(store.packs.some(p => p.id === id)).toBe(false)
+    expect(store.activeId).toBe('default-gravity')
+    await flushStorage()
+    invalidateCache()
+    setActivePinia(createPinia())
+    const reloaded = useStyleStore()
+    reloaded.init()
+    expect(reloaded.packs.some(p => p.id === id)).toBe(false)
+    expect(reloaded.activeId).toBe('default-gravity')
+  })
+
+  it('removePack 拒绝卸载内置风格包', () => {
+    const store = useStyleStore()
+    expect(store.removePack('default-gravity')).toBe(false)
+    expect(store.packs.some(p => p.id === 'default-gravity')).toBe(true)
+  })
+
+  it('importPack 拒绝覆盖内置风格包，合法自定义包可导入并激活', () => {
+    const store = useStyleStore()
+    const builtin = store.packs.find(p => p.id === 'default-gravity')!
+    const baseShare = {
+      formatVersion: 1 as const,
+      id: 'imported-test-pack',
+      name: '导入测试包',
+      version: '1.0.0',
+      author: 'test',
+      description: 'test',
+      createdAt: new Date().toISOString(),
+      theme: JSON.parse(JSON.stringify(builtin.theme)),
+      fonts: builtin.fonts,
+      animations: builtin.animations,
+    }
+    expect(store.importPack({ ...baseShare, id: 'default-gravity' })).toBe(false)
+    expect(store.importPack(baseShare)).toBe(true)
+    expect(store.activeId).toBe('imported-test-pack')
+    expect(store.packs.some(p => p.id === 'imported-test-pack')).toBe(true)
   })
 })

@@ -23,18 +23,19 @@ describe('外链房 /external', () => {
     storage.setKV('external:tab', 'ai')
   })
 
-  it('渲染房间标题与五个分区标签', () => {
+  it('渲染房间标题与六个分区标签', () => {
     const wrapper = mount(ExternalRoom)
     // 标题现由统一房间壳层 RoomLayout 渲染（.rh-title），原 bespoke .header-title 已移除
     expect(wrapper.find('.rh-title').text()).toBe('外链房')
     const tabs = wrapper.findAll('.tab')
-    expect(tabs).toHaveLength(5)
+    expect(tabs).toHaveLength(6)
     const labels = tabs.map((t) => t.text().trim())
     expect(labels[0]).toContain('AI 模型与接口')
     expect(labels[1]).toContain('技能')
     expect(labels[2]).toContain('同步盘（本地快照）')
     expect(labels[3]).toContain('写作提示词')
     expect(labels[4]).toContain('榜单通道')
+    expect(labels[5]).toContain('WebDAV')
   })
 
   it('默认停在 AI 分区并渲染模型设置面板（本轮已做实）', () => {
@@ -57,8 +58,8 @@ describe('外链房 /external', () => {
   it('所有分区均已做实，标签均不带待建圆点', () => {
     const wrapper = mount(ExternalRoom)
     const tabs = wrapper.findAll('.tab')
-    expect(tabs).toHaveLength(5)
-    for (let i = 0; i < 5; i++) {
+    expect(tabs).toHaveLength(6)
+    for (let i = 0; i < 6; i++) {
       expect(tabs[i].find('.tab-dot').exists()).toBe(false)
     }
   })

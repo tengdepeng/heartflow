@@ -65,6 +65,14 @@ describe('shelf-organizer · 进度计算', () => {
   it('无总页数时为 0', () => {
     expect(readingProgress(mkBook('1', 'A', { totalPages: 0, currentPage: 5 }))).toBe(0)
   })
+
+  it('续读位置优先于遗留 currentPage，避免旧大书进度虚高', () => {
+    const b = mkBook('huge', '巨型书', { totalPages: 639351, currentPage: 639303, lastPosition: 5 })
+    expect(readingProgress(b)).toBeLessThan(0.0001)
+    expect(progressPercent(b)).toBe(0)
+    const fresh = mkBook('ok', '正常书', { totalPages: 100, currentPage: 639303, lastPosition: 25 })
+    expect(progressPercent(fresh)).toBe(25)
+  })
 })
 
 describe('shelf-organizer · 排序', () => {

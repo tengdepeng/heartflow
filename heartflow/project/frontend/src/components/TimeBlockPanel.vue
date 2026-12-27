@@ -86,6 +86,9 @@
       <p v-if="lastScheduled !== null" class="tbp-auto-note">自动排程已放入 {{ lastScheduled }} 个时间块。</p>
     </div>
 
+    <!-- 智能清单自动分组（默认关，纯派生视图，勾选写回原任务） -->
+    <SmartListPanel :tasks="dayTasks" :blocks="dayBlocks" :today="activeDate" @toggle="tb.toggleTask" />
+
     <!-- 时间块模板：复用每日规划 -->
     <div class="tbp-templates" :class="{ 'tbp-dim': anyRunning }">
       <div class="tbp-templates-head">
@@ -375,6 +378,7 @@
 
 <script setup lang="ts">
 import UiIcon from './ui/UiIcon.vue'
+import SmartListPanel from './SmartListPanel.vue'
 import {
   useTimeBlock,
   useClepsydra,
@@ -680,7 +684,7 @@ const categoryOptions = (Object.keys(WORK_CATEGORY_META) as WorkCategory[]).map(
 .tbp-btn--ghost { background: transparent; color: var(--text-secondary); border-color: rgba(var(--accent-rgb), 0.25); }
 .tbp-btn--ghost:hover { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
 .tbp-btn--danger { background: transparent; color: rgb(var(--hf-ink-warm-196-106-90-rgb)); border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35); }
-.tbp-btn--danger:hover { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12); color: #d97b68; }
+.tbp-btn--danger:hover { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.12); color: var(--danger); }
 .tbp-report { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--accent-rgb), 0.12); }
 .tbp-report-head { display: flex; align-items: center; justify-content: space-between; font-size: var(--hf-f-sm); color: var(--text-primary); letter-spacing: 1px; }
 .tbp-report-scope { font-size: var(--hf-f-xs); color: var(--text-secondary); }

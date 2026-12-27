@@ -51,6 +51,7 @@ export {
   recognizeImage,
   recognizeImages,
   terminateOcrWorker,
+  OCR_LANG_LABELS,
 } from './ocr'
 export type { OcrLang, OcrInput, OcrResult } from './ocr'
 

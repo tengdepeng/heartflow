@@ -22,8 +22,15 @@
       </label>
     </div>
 
-    <button class="gesture-toggle" type="button" @click="expanded = !expanded">
-      {{ expanded ? '收起' : '展开更多' }}
+    <button
+      class="gesture-toggle"
+      type="button"
+      :aria-expanded="expanded"
+      :aria-label="expanded ? '收起更多手势' : '展开更多手势'"
+      @click="expanded = !expanded"
+    >
+      <span aria-hidden="true">{{ expanded ? '▼' : '▶' }}</span>
+      <span class="gesture-toggle__text">{{ expanded ? '收起' : '展开更多' }}</span>
     </button>
   </section>
 </template>
@@ -172,17 +179,40 @@ function onChange(gesture: GestureType, action: GestureAction) {
 }
 
 .gesture-toggle {
-  margin-top: var(--hf-s-sm);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: var(--hf-s-sm) 0 0 auto;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
   padding: 0;
-  border: none;
-  background: transparent;
-  color: rgba(198, 204, 255, 0.68);
-  font-size: var(--hf-f-xs);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hf-accent, #9cc4ff) 30%, transparent);
+  background: var(--hf-accent-soft, rgba(120, 160, 220, 0.18));
+  color: var(--hf-accent, #9cc4ff);
+  font-size: 10px;
+  line-height: 1;
   font-family: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gesture-toggle::after { content: ''; position: absolute; inset: -10px -4px; }
+.gesture-toggle__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .gesture-toggle:hover {
-  color: rgba(240, 243, 255, 0.9);
+  background: color-mix(in srgb, var(--hf-accent, #9cc4ff) 22%, transparent);
 }
 </style>

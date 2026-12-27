@@ -1,4 +1,5 @@
 <template>
+  <!-- 来源：蓝图内部规格 · 工痕（P20-3 愈合旅程 / 叙事增强 / 愈合阶段追踪），非外部 App 借鉴；借鉴台账（E:/Heartflow/借鉴分析/借鉴落地台账.md）无工痕对应外部 App 映射，L1 标注已补。 -->
   <div :class="entranceClass" ref="entranceRef" class="view-entrance sc">
     <!-- 氛围背景层：锻炉工痕 -->
     <div data-enter class="sc-ambient" aria-hidden="true">
@@ -808,14 +809,14 @@ const filteredMarks = computed(() => {
 }
 .sc-severity-label { font-size: var(--hf-f-xs); color: rgba(196, 138, 106, 0.9); margin-right: var(--hf-s-xs); }
 .sc-severity-btn {
-  width: 28px; height: 28px; border-radius: var(--hf-r-xs); border: 1px solid rgba(196,138,106,0.1);
-  background: transparent; color: rgba(196,138,106,0.85); font-size: var(--hf-f-xs); cursor: pointer;
+  width: 28px; height: 28px; border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), .1);
+  background: transparent; color: rgba(var(--accent-rgb), .85); font-size: var(--hf-f-xs); cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .sc-severity-btn.active {
-  background: rgba(196,138,106,0.15); color: var(--sc-accent); border-color: rgba(196,138,106,0.3);
+  background: rgba(var(--accent-rgb), .15); color: var(--sc-accent); border-color: rgba(var(--accent-rgb), .3);
 }
-.sc-severity-btn:hover { border-color: rgba(196,138,106,0.3); }
+.sc-severity-btn:hover { border-color: rgba(var(--accent-rgb), .3); }
 
 /* ---- Scar type ---- */
 .sc-type-group {
@@ -825,7 +826,7 @@ const filteredMarks = computed(() => {
   font-size: var(--hf-f-xs); color: rgba(196, 138, 106, 0.9); margin-right: var(--hf-s-xs); white-space: nowrap;
 }
 .sc-type-btn {
-  width: 32px; height: 32px; border-radius: var(--hf-r-sm); border: 1px solid rgba(196,138,106,0.1);
+  width: 32px; height: 32px; border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), .1);
   background: transparent; font-size: var(--hf-f-md); cursor: pointer;
   transition: all var(--hf-motion-md); display: flex; align-items: center; justify-content: center;
 }
@@ -845,14 +846,14 @@ const filteredMarks = computed(() => {
   border: 1px solid transparent; font-family: inherit; transition: all var(--hf-motion-md);
 }
 .sc-btn--primary {
-  background: rgba(196,138,106,0.15); color: var(--sc-accent); border-color: rgba(196,138,106,0.25);
+  background: rgba(var(--accent-rgb), .15); color: var(--sc-accent); border-color: rgba(var(--accent-rgb), .25);
 }
-.sc-btn--primary:hover:not(:disabled) { background: rgba(196,138,106,0.25); }
+.sc-btn--primary:hover:not(:disabled) { background: rgba(var(--accent-rgb), .25); }
 .sc-btn--primary:disabled { opacity: 0.3; cursor: not-allowed; }
 .sc-btn--cancel {
-  background: transparent; color: rgba(196,138,106,0.4); border-color: rgba(196,138,106,0.1);
+  background: transparent; color: rgba(var(--accent-rgb), .4); border-color: rgba(var(--accent-rgb), .1);
 }
-.sc-btn--cancel:hover { border-color: rgba(196,138,106,0.25); }
+.sc-btn--cancel:hover { border-color: rgba(var(--accent-rgb), .25); }
 
 /* ---- Timeline ---- */
 .sc-timeline-section {
@@ -964,12 +965,12 @@ const filteredMarks = computed(() => {
   display: flex; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); justify-content: flex-end;
 }
 .sc-timeline-btn {
-  width: 24px; height: 24px; border-radius: var(--hf-r-xs); border: 1px solid rgba(196,138,106,0.08);
-  background: transparent; color: rgba(196, 138, 106, 0.5); font-size: var(--hf-f-xs); cursor: pointer;
+  width: 24px; height: 24px; border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), .08);
+  background: transparent; color: rgba(var(--accent-rgb), .5); font-size: var(--hf-f-xs); cursor: pointer;
   display: flex; align-items: center; justify-content: center; transition: all var(--hf-motion-md);
 }
-.sc-timeline-btn:hover { border-color: rgba(196,138,106,0.25); color: var(--sc-accent); }
-.sc-timeline-btn--del:hover { border-color: rgba(200,80,60,0.3); color: #c8503c; }
+.sc-timeline-btn:hover { border-color: rgba(var(--accent-rgb), .25); color: var(--sc-accent); }
+.sc-timeline-btn--del:hover { border-color: rgba(var(--danger-rgb), .3); color: var(--danger); }
 
 /* ---- Filter bar ---- */
 .sc-filter-bar {
@@ -1000,16 +1001,16 @@ const filteredMarks = computed(() => {
   align-items: center;
   justify-content: center;
   
-  padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(196,138,106,0.1);
-  background: transparent; color: rgba(196,138,106,0.3); font-size: var(--hf-f-xs); cursor: pointer;
+  padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), .1);
+  background: transparent; color: rgba(var(--accent-rgb), .3); font-size: var(--hf-f-xs); cursor: pointer;
   transition: all var(--hf-motion-md); font-family: inherit;
 
   min-height: var(--hf-ctrl-mini);
 }
 .sc-sev-btn.active {
-  background: rgba(196,138,106,0.15); color: var(--sc-accent); border-color: rgba(196,138,106,0.3);
+  background: rgba(var(--accent-rgb), .15); color: var(--sc-accent); border-color: rgba(var(--accent-rgb), .3);
 }
-.sc-sev-btn:hover { border-color: rgba(196,138,106,0.3); }
+.sc-sev-btn:hover { border-color: rgba(var(--accent-rgb), .3); }
 
 /* ---- Empty（已迁共享 EmptyState，原 .sc-empty/.sc-empty-hint 死 CSS 删除） ---- */
 
@@ -1018,7 +1019,7 @@ const filteredMarks = computed(() => {
   margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-journey-card {
-  background: rgba(196,138,106,0.03); border: 1px solid rgba(196,138,106,0.08);
+  background: rgba(var(--accent-rgb), .03); border: 1px solid rgba(var(--accent-rgb), .08);
   border-radius: var(--hf-r-lg); padding: var(--hf-s-lg);
 }
 .sc-journey-stage {
@@ -1080,7 +1081,7 @@ const filteredMarks = computed(() => {
   margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-narrative-card {
-  background: rgba(196,138,106,0.03); border: 1px solid rgba(196,138,106,0.08);
+  background: rgba(var(--accent-rgb), .03); border: 1px solid rgba(var(--accent-rgb), .08);
   border-radius: var(--hf-r-lg); padding: var(--hf-s-lg);
 }
 .sc-narrative-mode {

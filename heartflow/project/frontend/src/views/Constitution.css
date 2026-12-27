@@ -699,7 +699,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 1px solid rgba(90, 184, 160, 0.2);
+  border: 1px solid rgba(var(--success-rgb), .2);
   background: transparent;
   color: var(--accent-cyan);
   font-size: var(--hf-f-xs);
@@ -713,8 +713,8 @@
 }
 
 .track-btn:hover {
-  background: rgba(90, 184, 160, 0.15);
-  border-color: rgba(90, 184, 160, 0.4);
+  background: rgba(var(--success-rgb), .15);
+  border-color: rgba(var(--success-rgb), .4);
 }
 
 /* ---- 按钮样式 ---- */
@@ -753,13 +753,13 @@
 }
 
 .stylus-btn-danger {
-  background: rgba(200, 120, 100, 0.12);
-  color: #c87864;
-  border-color: rgba(200, 120, 100, 0.2);
+  background: rgba(var(--danger-rgb), .12);
+  color: var(--danger);
+  border-color: rgba(var(--danger-rgb), .2);
 }
 
 .stylus-btn-danger:hover {
-  background: rgba(200, 120, 100, 0.2);
+  background: rgba(var(--danger-rgb), .2);
 }
 
 .stylus-icon {
@@ -807,8 +807,8 @@
 }
 
 .scroll-item-btn--delete:hover {
-  color: #c87864;
-  background: rgba(200, 120, 100, 0.1);
+  color: var(--danger);
+  background: rgba(var(--danger-rgb), .1);
 }
 
 .drag-handle {
@@ -1571,5 +1571,28 @@
   .neutral-ext-coverage {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* 移动端：弹性宪法标题区操作按钮改为 2×2 网格，避免四个按钮挤出屏幕 */
+@media (max-width: 639px) {
+  .mutable-section .section-header {
+    flex-wrap: wrap;
+    row-gap: var(--hf-s-sm);
+  }
+
+  .mutable-section .section-header-actions {
+    margin-left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hf-s-sm);
+  }
+
+  .mutable-section .section-header-actions .stylus-btn {
+    justify-content: center;
+    min-width: 0;
+    padding: var(--hf-s-sm) var(--hf-s-md);
+    white-space: nowrap;
   }
 }

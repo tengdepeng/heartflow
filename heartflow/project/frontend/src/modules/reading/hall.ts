@@ -8,7 +8,7 @@ import { getLocalDateKey } from '../../utils/time'
 import type { Book, BookQuote, ReadingSession, ReadingStatus, ReadingGoal } from './types'
 import { READING_STORAGE_KEYS } from './types'
 import { storage } from '../../engine/storage'
-import { saveBookContent, removeBookContent } from './book-content'
+import { saveBookContent, saveBookContentAsync, removeBookContent } from './book-content'
 
 function generateId(): string {
   return `read_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
@@ -66,12 +66,21 @@ export function useReadingHall() {
    * 从一段文本建书（导入 .txt / 粘贴正文时使用）。
    * 按标题去重：同名书已存在则复用并更新其按书正文，避免重复书目。
    * 返回该书对象（含 id，可用于加载按书正文做续读）。
+   * deferContent=true 时只建/复用书目与重置进度，正文由调用方按异步分块方式保存（超大书用）。
    */
-  function addBookFromText(title: string, author: string, totalPages: number, text: string, tags: string[] = []): Book {
+  function addBookFromText(
+    title: string,
+    author: string,
+    totalPages: number,
+    text: string,
+    tags: string[] = [],
+    options: { deferContent?: boolean } = {},
+  ): Book {
     const norm = title.trim()
+    const defer = !!options.deferContent
     const existing = books.value.find(b => b.title.trim() === norm)
     if (existing) {
-      saveBookContent(existing.id, text)
+      if (!defer) saveBookContent(existing.id, text)
       existing.lastPosition = 0
       existing.lastChunkOffset = 0
       existing.lastChunkRatio = 0
@@ -80,8 +89,50 @@ export function useReadingHall() {
       return existing
     }
     const book = addBook(norm, author, totalPages, tags)
-    saveBookContent(book.id, text)
+    if (!defer) saveBookContent(book.id, text)
     return book
+  }
+
+  /**
+   * 异步建书/换正文：小书仍走内联 KV，超过阈值的大书走分块存储
+   * （Tauri AppData / Web OPFS·IndexedDB），失败时回滚书目与进度，避免半截状态。
+   */
+  async function addBookFromTextAsync(
+    title: string,
+    author: string,
+    totalPages: number,
+    text: string,
+    tags: string[] = [],
+    options: { normalized?: boolean } = {},
+  ): Promise<Book> {
+    const norm = title.trim()
+    const existing = books.value.find(b => b.title.trim() === norm)
+    const snapshot = existing
+      ? {
+          lastPosition: existing.lastPosition,
+          currentPage: existing.currentPage,
+          lastChunkOffset: existing.lastChunkOffset,
+          lastChunkRatio: existing.lastChunkRatio,
+        }
+      : null
+    const book = addBookFromText(title, author, totalPages, '', tags, { deferContent: true })
+    try {
+      await saveBookContentAsync(book.id, text, { normalized: options.normalized })
+      return book
+    } catch (err) {
+      if (existing && snapshot) {
+        existing.lastPosition = snapshot.lastPosition
+        existing.currentPage = snapshot.currentPage
+        existing.lastChunkOffset = snapshot.lastChunkOffset
+        existing.lastChunkRatio = snapshot.lastChunkRatio
+        books.value = [...books.value]
+        saveBooks(books.value)
+      } else if (!existing) {
+        books.value = books.value.filter(b => b.id !== book.id)
+        saveBooks(books.value)
+      }
+      throw err
+    }
   }
 
   /** 记录续读位置（段落索引 + 段内句块偏移 + 句内进度，读↔听续接的词级精度） */
@@ -89,6 +140,7 @@ export function useReadingHall() {
     const book = books.value.find(b => b.id === id)
     if (!book) return false
     book.lastPosition = Math.max(0, Math.floor(position))
+    book.currentPage = book.lastPosition
     book.lastChunkOffset = Math.max(0, Math.floor(chunkOffset))
     book.lastChunkRatio = Math.min(1, Math.max(0, chunkRatio))
     books.value = [...books.value]
@@ -203,7 +255,7 @@ export function useReadingHall() {
 
   return {
     books, sessions, readingGoal,
-    addBook, addBookFromText, updateBookStatus, addQuote, rateBook, getBooksByStatus,
+    addBook, addBookFromText, addBookFromTextAsync, updateBookStatus, addQuote, rateBook, getBooksByStatus,
     recordSession, getReadingStats, setBookProgress,
     updateGoal, getGoalProgress,
     removeBook, updateBook,

@@ -156,6 +156,18 @@ export function useReadingBridge() {
     return hall.addBookFromText(title, author, totalPages, text, tags)
   }
 
+  /** 异步建书（大书正文自动走分块存储；失败抛错由调用方提示） */
+  function addBookFromTextAsync(
+    title: string,
+    author: string,
+    totalPages: number,
+    text: string,
+    tags?: string[],
+    options?: { normalized?: boolean },
+  ): Promise<Book> {
+    return hall.addBookFromTextAsync(title, author, totalPages, text, tags, options)
+  }
+
   /** 记录续读位置（按书正文段落索引） */
   function setBookProgress(id: string, position: number): boolean {
     return hall.setBookProgress(id, position)
@@ -286,6 +298,7 @@ export function useReadingBridge() {
     initialize,
     addBook,
     addBookFromText,
+    addBookFromTextAsync,
     setBookProgress,
     flowHighlightToStudy,
     updateBookStatus,

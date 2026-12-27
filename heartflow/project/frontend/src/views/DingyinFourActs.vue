@@ -239,7 +239,7 @@ onMounted(() => {
   align-items: center;
   gap: var(--hf-s-xs);
   background: none;
-  border: 1px solid rgba(200, 180, 160, 0.12);
+  border: 1px solid rgba(var(--accent-rgb), .12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.85);
@@ -251,7 +251,7 @@ onMounted(() => {
   margin-top: var(--hf-s-xs);
 }
 .dingyin-back-btn:hover {
-  border-color: rgba(200, 180, 160, 0.25);
+  border-color: rgba(var(--accent-rgb), .25);
   color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.75);
 }
 .back-label {
@@ -310,8 +310,8 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);
-  background: rgba(200, 180, 120, 0.08);
-  border: 1px solid rgba(200, 180, 120, 0.18);
+  background: rgba(var(--accent-rgb), .08);
+  border: 1px solid rgba(var(--accent-rgb), .18);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   color: rgba(var(--hf-ink-warm-220-200-180-rgb), 0.8);
@@ -322,8 +322,8 @@ onMounted(() => {
   transition: all var(--hf-motion-md);
 }
 .dfa-knock-btn:hover {
-  background: rgba(200, 180, 120, 0.16);
-  border-color: rgba(200, 180, 120, 0.35);
+  background: rgba(var(--accent-rgb), .16);
+  border-color: rgba(var(--accent-rgb), .35);
   transform: translateY(-1px);
 }
 .dfa-knock-btn:active {
@@ -346,8 +346,8 @@ onMounted(() => {
 
 /* ---- Act card ---- */
 .dingyin-act-card {
-  background: rgba(200, 180, 160, 0.03);
-  border: 1px solid rgba(200, 180, 160, 0.08);
+  background: rgba(var(--accent-rgb), .03);
+  border: 1px solid rgba(var(--accent-rgb), .08);
   border-radius: var(--hf-r-lg);
   overflow: hidden;
   cursor: pointer;
@@ -368,12 +368,12 @@ onMounted(() => {
   opacity: 1;
 }
 .dingyin-act-card:hover {
-  background: rgba(200, 180, 160, 0.06);
-  border-color: rgba(200, 180, 160, 0.15);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .15);
 }
 .dingyin-act-card.expanded {
-  background: rgba(200, 180, 160, 0.06);
-  border-color: rgba(200, 180, 160, 0.15);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .15);
 }
 
 /* ---- Card inner row ---- */

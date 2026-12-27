@@ -25,17 +25,22 @@
       <nav class="settings-nav" aria-label="设置分组导航">
         <p class="settings-nav__title">分组</p>
         <ul class="settings-nav__list">
-          <li
-            v-for="item in navItems"
-            :key="item.key"
-            class="settings-nav__item hf-press"
-            :class="{ 'is-active': activeKey === item.key }"
-            role="button"
-            tabindex="0"
-            @click="onNavClick(item.key)"
-            @keydown.enter="onNavClick(item.key)"
-            @keydown.space.prevent="onNavClick(item.key)"
-          >{{ item.label }}</li>
+          <template v-for="(item, idx) in visibleNavItems" :key="item.key">
+            <li
+              v-if="idx === 0 || visibleNavItems[idx - 1].category !== item.category"
+              class="settings-nav__group"
+              aria-hidden="true"
+            >{{ item.category }}</li>
+            <li
+              class="settings-nav__item hf-press"
+              :class="{ 'is-active': activeKey === item.key }"
+              role="button"
+              tabindex="0"
+              @click="onNavClick(item.key)"
+              @keydown.enter="onNavClick(item.key)"
+              @keydown.space.prevent="onNavClick(item.key)"
+            >{{ item.label }}</li>
+          </template>
         </ul>
       </nav>
       <div class="settings-content">
@@ -74,7 +79,7 @@
       <div class="layout-quick" data-test="layout-quick">
         <div class="layout-quick__head">
           <h3 class="layout-quick__title">排版与布局</h3>
-          <p class="layout-quick__desc">常显的高频布局开关，点选即时生效并本地保存；深度设置里仍可细调。</p>
+          <p class="layout-quick__desc">高频排版入口集中在这里；重复项已归并到对应分组，点胶囊可直接跳转并展开细调。</p>
         </div>
         <div class="layout-quick__grid">
           <div class="layout-quick__item" data-layout-quick="nav">
@@ -91,40 +96,28 @@
             </div>
           </div>
           <div class="layout-quick__item" data-layout-quick="wide">
-            <label class="layout-quick__label">桌面内容宽度 · {{ wideContentWidth }}px</label>
-            <input
-              type="range"
-              min="600" max="1200" step="20"
-              class="slider-input"
-              :value="wideContentWidth"
-              @input="onAlpha(setWideContentWidth, $event)"
-              aria-label="桌面内容宽度"/>
+            <span class="layout-quick__label">桌面内容宽度 · {{ wideContentWidth }}px</span>
+            <button
+              type="button"
+              class="layout-quick__jump hf-press"
+              @click="onNavClick('visual')"
+            >在「视觉强度」中调整 →</button>
           </div>
           <div class="layout-quick__item" data-layout-quick="tile">
-            <span class="layout-quick__label">瓦片减负</span>
-            <div class="seg seg--compact">
-              <button
-                v-for="opt in tileLiteModeOptions"
-                :key="opt.value"
-                type="button"
-                :class="['seg-btn', 'hf-press', { active: tileLiteMode === opt.value }]"
-                :aria-pressed="tileLiteMode === opt.value"
-                @click="setTileLiteMode(opt.value)"
-              >{{ opt.label }}</button>
-            </div>
+            <span class="layout-quick__label">瓦片减负 · {{ tileLiteModeLabel }}</span>
+            <button
+              type="button"
+              class="layout-quick__jump hf-press"
+              @click="onNavClick('tile')"
+            >在「瓦片减负」中调整 →</button>
           </div>
           <div class="layout-quick__item" data-layout-quick="sidebar">
-            <span class="layout-quick__label">侧栏密度</span>
-            <div class="seg seg--compact">
-              <button
-                v-for="d in sidebarDensityOptions"
-                :key="d.value"
-                type="button"
-                :class="['seg-btn', 'hf-press', { active: sidebarDensity === d.value }]"
-                :aria-pressed="sidebarDensity === d.value"
-                @click="setSidebarDensity(d.value)"
-              >{{ d.label }}</button>
-            </div>
+            <span class="layout-quick__label">侧栏密度 · {{ sidebarDensityLabel }}</span>
+            <button
+              type="button"
+              class="layout-quick__jump hf-press"
+              @click="onNavClick('sidebar')"
+            >在「侧边栏」中调整 →</button>
           </div>
           <div class="layout-quick__item" data-layout-quick="room">
             <span class="layout-quick__label">房间外观（内边距 / 对齐 / 标题尺度）</span>
@@ -147,7 +140,7 @@
 
       <div class="sub-group" :class="sectionClass('bg')" :data-section="'bg'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('bg')" @keydown.enter="toggleSection('bg')" @keydown.space.prevent="toggleSection('bg')">
-          <span class="sub-group__chevron">{{ openSections.bg ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.bg ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">背景介质</h3>
             <p class="sub-desc">图片 ≤ 2MB · 视频 ≤ 4MB，内容会留在当前设备。</p>
@@ -276,18 +269,22 @@
 
       <div class="bg-presets">
         <h3 class="hf-panel-title preset-title">预设场景</h3>
-        <div class="preset-grid">
+        <div class="option-deck preset-deck" role="listbox" aria-label="全局预设场景（左右滑动选择）" @wheel="onHorizontalDeckWheel">
           <button
             v-for="s in presetScenes"
             :key="s.value"
-            class="hf-btn"
-            :class="{ 'preset-btn--active': currentBackground.type === 'preset' && currentBackground.presetScene === s.value }"
+            class="option-card preset-card"
+            :class="{ 'is-active': currentBackground.type === 'preset' && currentBackground.presetScene === s.value }"
             type="button"
+            role="option"
+            :aria-selected="currentBackground.type === 'preset' && currentBackground.presetScene === s.value"
+            :data-preset="s.value"
             :disabled="backgroundBusy"
             @click="selectPresetScene(s.value)"
           >
-            <span class="preset-btn__dot" :style="{ background: s.color }" />
-            <span class="preset-btn__label">{{ s.label }}</span>
+            <span class="preset-card__preview" :style="{ '--preset-color': s.color }" aria-hidden="true"></span>
+            <span class="preset-card__label">{{ s.label }}</span>
+            <span v-if="currentBackground.type === 'preset' && currentBackground.presetScene === s.value" class="preset-card__check" aria-hidden="true">✓</span>
           </button>
         </div>
       </div>
@@ -325,7 +322,7 @@
       <!-- 房间背景（宪法第二条超级自定义 · 每个房间可单独设背景 / 跟随全局 / 多房间选同一项即天然分组） -->
       <div class="sub-group" :class="sectionClass('roombg')" :data-section="'roombg'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('roombg')" @keydown.enter="toggleSection('roombg')" @keydown.space.prevent="toggleSection('roombg')">
-          <span class="sub-group__chevron">{{ openSections.roombg ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.roombg ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">房间背景</h3>
             <p class="sub-desc">为每个房间单独指定背景，或统一跟随全局；多房间选同一项即天然「分组」。与主题色正交。</p>
@@ -333,56 +330,99 @@
         </div>
 
         <div class="roombg-body">
-          <div class="roombg-room-select">
-            <label class="rm-detail-label">选择房间</label>
-            <select class="roombg-select" v-model="selectedRoomId" aria-label="选择房间">
-              <option v-for="r in roomList" :key="r.id" :value="r.id">{{ r.icon }} {{ r.name }}</option>
-            </select>
+          <div class="roombg-picker">
+            <div class="roombg-picker__head">
+              <label class="rm-detail-label">选择房间</label>
+              <span class="roombg-picker__count">{{ filteredRoomList.length }} 间 · 左右滑动</span>
+            </div>
+            <div class="roombg-search">
+              <input
+                v-model="roomBgRoomQuery"
+                class="roombg-search__input"
+                type="search"
+                placeholder="搜索房间名或图标…"
+                aria-label="搜索房间"
+              />
+              <button v-if="roomBgRoomQuery" type="button" class="roombg-search__clear hf-press" @click="roomBgRoomQuery = ''">清空</button>
+            </div>
+            <div class="option-deck roombg-room-deck" role="listbox" aria-label="选择房间（左右滑动）" @wheel="onHorizontalDeckWheel">
+              <button
+                v-for="r in filteredRoomList"
+                :key="r.id"
+                type="button"
+                role="option"
+                class="option-card roombg-room-card"
+                :class="{ 'is-active': selectedRoomId === r.id, ['is-state-' + roomBgStateFor(r.id)]: true }"
+                :aria-selected="selectedRoomId === r.id"
+                :data-room-id="r.id"
+                @click="selectedRoomId = r.id"
+              >
+                <span class="roombg-room-card__top">
+                  <span class="roombg-room-card__icon" aria-hidden="true">{{ r.icon }}</span>
+                  <span class="roombg-room-card__status">{{ roomBgStateLabel(r.id) }}</span>
+                </span>
+                <span class="roombg-room-card__name">{{ r.name }}</span>
+              </button>
+              <p v-if="!filteredRoomList.length" class="roombg-empty">没有匹配的房间，换个关键词试试。</p>
+            </div>
+            <p class="roombg-selected-note">当前正在设置：<strong>{{ selectedRoom?.icon }} {{ selectedRoom?.name ?? '未选择' }}</strong></p>
           </div>
 
-          <div class="seg-row">
+          <div class="roombg-modes" role="group" aria-label="背景模式">
             <span class="seg-label">背景模式</span>
-            <div class="seg">
+            <div class="option-deck roombg-mode-deck" @wheel="onHorizontalDeckWheel">
               <button
                 v-for="m in roomBgModeOptions"
                 :key="m.value"
                 type="button"
-                :class="['seg-btn', 'hf-press', { active: roomBgMode === m.value }]"
+                class="option-card roombg-mode-card"
+                :class="{ 'is-active': roomBgModeView === m.value }"
+                :aria-pressed="roomBgModeView === m.value"
                 @click="setRoomBgMode(m.value)"
-              >{{ m.label }}</button>
-            </div>
-          </div>
-
-          <p v-if="roomBgMode === 'global'" class="sub-desc">该房间当前跟随全局背景（与其他房间共享同一背景）。切到其它模式可单独指定。</p>
-
-          <div v-else-if="roomBgMode === 'preset'" class="bg-presets">
-            <div class="preset-grid">
-              <button
-                v-for="s in presetScenes"
-                :key="s.value"
-                class="hf-btn"
-                :class="{ 'preset-btn--active': roomCurrentBg && roomCurrentBg.type === 'preset' && roomCurrentBg.presetScene === s.value }"
-                type="button"
-                :disabled="roomBgBusy"
-                @click="setRoomPreset(s.value)"
               >
-                <span class="preset-btn__dot" :style="{ background: s.color }" />
-                <span class="preset-btn__label">{{ s.label }}</span>
+                <span class="roombg-mode-card__icon" aria-hidden="true">{{ m.icon }}</span>
+                <span class="roombg-mode-card__label">{{ m.label }}</span>
               </button>
             </div>
           </div>
 
-          <div v-else-if="roomBgMode === 'gradient'" class="bg-gradient-edit">
+          <p v-if="roomBgModeView === 'global'" class="sub-desc">该房间当前跟随全局背景（与其他房间共享同一背景）。左右滑动上方卡片换房间，点「场景 / 渐变 / 图片」可单独指定。</p>
+
+          <div v-else-if="roomBgModeView === 'preset'" class="bg-presets roombg-presets">
+            <div class="option-deck preset-deck" role="listbox" aria-label="房间预设场景（左右滑动选择）" @wheel="onHorizontalDeckWheel">
+              <button
+                v-for="s in presetScenes"
+                :key="s.value"
+                class="option-card preset-card roombg-preset-card"
+                :class="{ 'is-active': roomCurrentBg && roomCurrentBg.type === 'preset' && roomCurrentBg.presetScene === s.value }"
+                type="button"
+                role="option"
+                :aria-selected="!!(roomCurrentBg && roomCurrentBg.type === 'preset' && roomCurrentBg.presetScene === s.value)"
+                :data-preset="s.value"
+                :disabled="roomBgBusy"
+                @click="setRoomPreset(s.value)"
+              >
+                <span class="preset-card__preview" :style="{ '--preset-color': s.color }" aria-hidden="true"></span>
+                <span class="preset-card__label">{{ s.label }}</span>
+                <span v-if="roomCurrentBg && roomCurrentBg.type === 'preset' && roomCurrentBg.presetScene === s.value" class="preset-card__check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <div v-else-if="roomBgModeView === 'gradient'" class="bg-gradient-edit">
             <GradientEditor :model-value="roomGradient" @update:model-value="onRoomGradientEdit" />
           </div>
 
-          <div v-else-if="roomBgMode === 'image'" class="roombg-image">
+          <div v-else-if="roomBgModeView === 'image'" class="roombg-image">
             <div class="bg-preview" :class="{ 'bg-preview--default': !(roomCurrentBg && roomCurrentBg.type === 'image' && roomCurrentBg.dataUrl) }">
               <img v-if="roomCurrentBg && roomCurrentBg.type === 'image' && roomCurrentBg.dataUrl" class="bg-preview__asset" :src="roomCurrentBg.dataUrl" :alt="roomCurrentBg.fileName ?? '房间背景预览'" />
-              <div v-else class="bg-preview__empty"><span>尚未导入图片</span></div>
+              <div v-else class="bg-preview__empty"><span>尚未选择图片</span></div>
             </div>
             <div class="bg-actions">
-              <button class="bg-btn" type="button" :disabled="roomBgBusy" @click="pickRoomImage">导入图片</button>
+              <button class="bg-btn" type="button" :disabled="roomBgBusy" @click="pickRoomImage">
+                {{ roomCurrentBg && roomCurrentBg.type === 'image' && roomCurrentBg.dataUrl ? '更换图片' : '选择图片' }}
+              </button>
+              <button v-if="roomBgMode !== 'global'" class="bg-btn bg-btn--ghost" type="button" :disabled="roomBgBusy" @click="setRoomBgMode('global')">改回跟随全局</button>
             </div>
             <input ref="roomImageInputRef" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" @change="onRoomImageChange"  aria-label="导入房间背景图片"/>
           </div>
@@ -393,9 +433,9 @@
       </div>
 
       <!-- 氛围主题（原右下角常驻浮层：迁至此处与幕僚阁两入口） -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.aura }">
+      <div class="sub-group" :class="sectionClass('aura')" :data-section="'aura'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('aura')" @keydown.enter="toggleSection('aura')" @keydown.space.prevent="toggleSection('aura')">
-          <span class="sub-group__chevron">{{ openSections.aura ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.aura ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">氛围主题</h3>
             <p class="sub-desc">星图 / 呼吸球 / 流体壁纸等多元氛围，本地保存。</p>
@@ -406,9 +446,9 @@
       </div>
 
       <!-- 字体库（INCR-501，借鉴 96 APK 组件岛字体包：正文/标题分别选字族，全局生效） -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.font }" :data-section="'font'">
+      <div class="sub-group" :class="sectionClass('font')" :data-section="'font'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('font')" @keydown.enter="toggleSection('font')" @keydown.space.prevent="toggleSection('font')">
-          <span class="sub-group__chevron">{{ openSections.font ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.font ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">字体</h3>
             <p class="sub-desc">正文与标题分别选择字族，选中即全局生效，本地保存。</p>
@@ -418,9 +458,9 @@
         <FontLibraryPanel />
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.taxonomy }">
+      <div class="sub-group" :class="sectionClass('taxonomy')" :data-section="'taxonomy'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('taxonomy')" @keydown.enter="toggleSection('taxonomy')" @keydown.space.prevent="toggleSection('taxonomy')">
-          <span class="sub-group__chevron">{{ openSections.taxonomy ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.taxonomy ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">侧栏分类</h3>
             <p class="sub-desc">切换导航树聚合维度，或自建分组拖拽归并。</p>
@@ -468,9 +508,9 @@
       </div>
 
       <!-- 房间设置（聚合面板：所有房间的显隐 / 自定义 / 钉入归属集中至此一处，与「房间管理器」路由同源） -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.rooms }">
+      <div class="sub-group" :class="sectionClass('rooms')" :data-section="'rooms'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('rooms')" @keydown.enter="toggleSection('rooms')" @keydown.space.prevent="toggleSection('rooms')">
-          <span class="sub-group__chevron">{{ openSections.rooms ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.rooms ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">房间设置</h3>
             <p class="sub-desc">集中管理每个房间在导航中的显隐、名称/图标/颜色与归入院中领域，归纳于一处。</p>
@@ -480,9 +520,9 @@
         <RoomSettingsPanel />
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.operation }">
+      <div class="sub-group" :class="sectionClass('operation')" :data-section="'operation'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('operation')" @keydown.enter="toggleSection('operation')" @keydown.space.prevent="toggleSection('operation')">
-          <span class="sub-group__chevron">{{ openSections.operation ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.operation ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">三级操作模式</h3>
             <p class="sub-desc">决定幕僚顾问主动动作与自动化流程如何被执行：静默自动 / 确认后执行 / 仅建议。</p>
@@ -505,9 +545,9 @@
         </div>
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.gesture }">
+      <div class="sub-group" :class="sectionClass('gesture')" :data-section="'gesture'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('gesture')" @keydown.enter="toggleSection('gesture')" @keydown.space.prevent="toggleSection('gesture')">
-          <span class="sub-group__chevron">{{ openSections.gesture ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.gesture ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">手势映射</h3>
             <p class="sub-desc">为不同手势指定对应动作，修改后立即生效，不重启，不唠叨。</p>
@@ -519,9 +559,9 @@
         />
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.anim }">
+      <div class="sub-group" :class="sectionClass('anim')" :data-section="'anim'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('anim')" @keydown.enter="toggleSection('anim')" @keydown.space.prevent="toggleSection('anim')">
-          <span class="sub-group__chevron">{{ openSections.anim ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.anim ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">界面动画</h3>
             <p class="sub-desc">控制房间切换动画的时长，适应你的心流节奏。</p>
@@ -570,9 +610,9 @@
       </div>
     </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.visual }">
+      <div class="sub-group" :class="sectionClass('visual')" :data-section="'visual'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('visual')" @keydown.enter="toggleSection('visual')" @keydown.space.prevent="toggleSection('visual')">
-          <span class="sub-group__chevron">{{ openSections.visual ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.visual ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">视觉强度</h3>
             <p class="sub-desc">微调环境氛围、粒子画布与自定义背景的呈现强度。</p>
@@ -765,6 +805,27 @@
       </div>
       <p class="field-desc seg-desc">全房间底部浮动栏避让统一值，拖动即时预览并本地保存。</p>
 
+      <div class="slider-group">
+        <label class="slider-label">
+          <span>幕僚小人大小</span>
+          <span class="slider-value">{{ companionSize }}%</span>
+        </label>
+        <input
+          type="range"
+          min="80"
+          max="320"
+          step="10"
+          class="slider-input"
+          :value="companionSize"
+          @input="onAlpha(setCompanionSize, $event)"
+         aria-label="幕僚小人大小"/>
+        <div class="slider-hints">
+          <span>小巧 80%</span>
+          <span>醒目 320%</span>
+        </div>
+      </div>
+      <p class="field-desc seg-desc">全站悬浮幕僚立绘大小，拖动即时预览并本地保存；默认 200%，手机与桌面端同步生效。</p>
+
       <div class="seg-row">
         <span class="seg-label">预置卡版式</span>
         <div class="seg">
@@ -928,9 +989,9 @@
       </div>
 
       <!-- 瓦片减负（实验性 · 单独开关，默认关闭；用于 A/B 分析移动端瓦片内存超限） -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.tile }">
+      <div class="sub-group" :class="sectionClass('tile')" :data-section="'tile'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('tile')" @keydown.enter="toggleSection('tile')" @keydown.space.prevent="toggleSection('tile')">
-          <span class="sub-group__chevron">{{ openSections.tile ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.tile ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">瓦片减负（实验）</h3>
             <p class="sub-desc">针对移动端 WebView 合成器瓦片内存超限导致的内容不绘制：关闭毛玻璃合成层、停掉装饰画布与无限动画，玻璃面改用实底承托。</p>
@@ -974,9 +1035,9 @@
         <p v-if="tileLiteMode === 'performance'" class="field-desc seg-desc">数值越高越不透明（默认 85%），用于在去除毛玻璃后保住面板文字对比度。侧栏玻璃为分层渐变、不占瓦片预算，两档均保留通透观感。</p>
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.chrome }">
+      <div class="sub-group" :class="sectionClass('chrome')" :data-section="'chrome'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('chrome')" @keydown.enter="toggleSection('chrome')" @keydown.space.prevent="toggleSection('chrome')">
-          <span class="sub-group__chevron">{{ openSections.chrome ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.chrome ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">界面显隐</h3>
             <p class="sub-desc">开启后，侧边栏与悬浮按钮（星盘、画布控制、笔记板）在桌面与移动端均会在静止数秒后自动隐藏，移动鼠标或触摸时再现，更专注。</p>
@@ -1035,6 +1096,16 @@
             <span class="switch-knob"></span>
           </span>
         </div>
+
+        <!-- 下拉快捷开关（Quick Settings Tile）：对标 DeepSeek Android Tile -->
+        <div class="toggle-row quick-tile-row">
+          <div class="toggle-info">
+            <span class="toggle-label">安卓下拉快捷开关</span>
+            <span class="toggle-desc">把「心流 · 今日心锚」加到系统控制中心，下拉一点直达；不联网、不常驻</span>
+          </div>
+          <button type="button" class="bg-btn" @click="onAddQuickTile">添加</button>
+        </div>
+        <p v-if="quickTileHint" class="toggle-desc quick-tile-hint">{{ quickTileHint }}</p>
 
         <div
           class="toggle-row"
@@ -1111,9 +1182,9 @@
         </div>
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.sidebar }">
+      <div class="sub-group" :class="sectionClass('sidebar')" :data-section="'sidebar'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('sidebar')" @keydown.enter="toggleSection('sidebar')" @keydown.space.prevent="toggleSection('sidebar')">
-          <span class="sub-group__chevron">{{ openSections.sidebar ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.sidebar ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">侧边栏</h3>
             <p class="sub-desc">自定义导航侧栏的宽度、背景质感、默认状态与密度。</p>
@@ -1298,9 +1369,9 @@
         </div>
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.edgebar }">
+      <div class="sub-group" :class="sectionClass('edgebar')" :data-section="'edgebar'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('edgebar')" @keydown.enter="toggleSection('edgebar')" @keydown.space.prevent="toggleSection('edgebar')">
-          <span class="sub-group__chevron">{{ openSections.edgebar ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.edgebar ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">悬浮浮岛通透度</h3>
             <p class="sub-desc">底部悬浮双浮岛的玻璃通透度，受全局「琉璃通透度」统管。</p>
@@ -1347,9 +1418,9 @@
         </div>
       </div>
 
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.astrolabe }">
+      <div class="sub-group" :class="sectionClass('astrolabe')" :data-section="'astrolabe'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('astrolabe')" @keydown.enter="toggleSection('astrolabe')" @keydown.space.prevent="toggleSection('astrolabe')">
-          <span class="sub-group__chevron">{{ openSections.astrolabe ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.astrolabe ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">星图主题</h3>
             <p class="sub-desc">自定义天星盘的背景配色与搜索栏造型，仅作用于星图，本地保存。</p>
@@ -1392,9 +1463,9 @@
       </div>
 
       <!-- 应用图标（自定义房间图标 + 电脑端 exe 图标向导） -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.appicon }" :data-section="'appicon'">
+      <div class="sub-group" :class="sectionClass('appicon')" :data-section="'appicon'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('appicon')" @keydown.enter="toggleSection('appicon')" @keydown.space.prevent="toggleSection('appicon')">
-          <span class="sub-group__chevron">{{ openSections.appicon ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.appicon ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">应用品牌</h3>
             <p class="sub-desc">自定义 app 品牌名 / 标语 / 图标（侧栏徽标 / favicon）与房间图标；电脑端窗口图标为构建期资源，见向导。</p>
@@ -1441,9 +1512,9 @@
       </div>
 
       <!-- 桌面小组件（系统级 widget 的「选组件/排布」编辑面；首页不再渲染，见 /widgets） -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.widget }" :data-section="'widget'">
+      <div class="sub-group" :class="sectionClass('widget')" :data-section="'widget'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('widget')" @keydown.enter="toggleSection('widget')" @keydown.space.prevent="toggleSection('widget')">
-          <span class="sub-group__chevron">{{ openSections.widget ? '▾' : '▸' }}</span>
+          <span class="sub-group__chevron">{{ openSections.widget ? '▼' : '▶' }}</span>
           <div class="sub-group__heading">
             <h3 class="sub-title">桌面小组件</h3>
             <p class="sub-desc">配置安卓桌面 / 电脑桌面的系统级小组件（番茄钟、心锚、四象限等）；此处仅作编辑面，常驻展示发生在系统桌面。</p>
@@ -1513,107 +1584,206 @@
       <!-- 性能调试（超级自定义 · 默认关闭：关闭时零 DOM、零采样） -->
       <PerfDebugPanel />
 
-      <!-- 数据整理（data:cleanup · 仅宪法显式启用后出现入口） -->
-      <DataCleanupPanel />
-
-      <!-- 同步中心（INCR-251 补挂载孤儿组件：多端同步 · 冲突协调 · 快照备份） -->
-      <SyncCenterPanel />
-
-      <!-- A/B 测试（开发者工具，自包含，INCR-178） -->
-      <ABTestPanel />
-
-      <!-- 语言设置（INCR-259 补挂载孤儿组件：界面语言 · 翻译状态） -->
-      <LanguageSettingsPanel />
-
-      <!-- H17 配置备份/恢复（独立于数据备份，覆盖 theme/background/gestures/compliance 等用户偏好） -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.cfgbackup }">
-        <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('cfgbackup')" @keydown.enter="toggleSection('cfgbackup')" @keydown.space.prevent="toggleSection('cfgbackup')">
-          <span class="sub-group__chevron">{{ openSections.cfgbackup ? '▾' : '▸' }}</span>
-          <div class="sub-group__heading">
-            <h3 class="sub-title">⚙️ 配置备份与恢复</h3>
-            <p class="sub-desc">导出/导入用户偏好（主题/背景/手势/合规开关等），独立于数据备份。</p>
+      <!-- 工具与数据：大卡片内嵌可横向滑动的小堆叠卡片（移动端），桌面端双列紧凑卡片。
+           把原纵向长列收成左右滑动卡片，点胶囊三角展开当前卡；只保留一张展开，减少纵向滚屏。 -->
+      <div class="settings-deck" data-test="settings-deck" :class="{ 'is-expanded': !!deckActiveKey, 'is-search-empty': !visibleDeck }">
+        <div class="settings-deck__head">
+          <div>
+            <h3 class="settings-deck__title">工具与数据</h3>
+            <p class="settings-deck__hint settings-deck__hint--mobile">左右滑动切换卡片 · 点三角展开</p>
+            <p class="settings-deck__hint settings-deck__hint--desktop">点三角展开卡片 · 双列紧凑排布</p>
           </div>
+          <span class="settings-deck__count" data-test="settings-deck-count" aria-live="polite">{{ deckIndex + 1 }} / {{ DECK_CARDS.length }}</span>
         </div>
-        <div class="sub-group__body">
-          <div class="cfgbackup-actions">
-            <button class="btn btn--ghost" @click="cfgExport" :disabled="cfgLoading === 'export'">
-              {{ cfgLoading === 'export' ? '导出中…' : '📤 导出配置为 JSON' }}
-            </button>
-            <button class="btn btn--ghost" @click="cfgImport" :disabled="cfgLoading === 'import'">
-              {{ cfgLoading === 'import' ? '导入中…' : '📥 从 JSON 导入配置' }}
-            </button>
-          </div>
-          <span v-if="cfgMsg" class="cfgbackup-msg" :class="cfgMsgType">{{ cfgMsg }}</span>
-        </div>
-      </div>
 
-      <!-- 正向反馈（超级自定义 · 默认关闭的例外）：不渲染/不计时/不写额外 KV，直到用户主动开启 -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.feedback }" :data-section="'feedback'">
-        <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('feedback')" @keydown.enter="toggleSection('feedback')" @keydown.space.prevent="toggleSection('feedback')">
-          <span class="sub-group__chevron">{{ openSections.feedback ? '▾' : '▸' }}</span>
-          <div class="sub-group__heading">
-            <h3 class="sub-title">正向反馈</h3>
-            <p class="sub-desc">可选的 if-then 奖励契约与完成时轻庆祝；默认关闭，不排行、不催促、不联网。</p>
-          </div>
-        </div>
-        <div class="sub-group__body">
-          <div
-            class="toggle-row"
-            role="switch"
-            :aria-checked="positiveFeedbackEnabled"
-            tabindex="0"
-            @click="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
-            @keydown.enter="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
-            @keydown.space.prevent="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
+        <div ref="deckTrackRef" class="settings-deck__track" data-test="settings-deck-track" @scroll.passive="onDeckScroll">
+          <!-- 数据整理（data:cleanup · 仅宪法显式启用后出现入口） -->
+          <article
+            class="settings-deck__card settings-deck__card--panel"
+            :class="{ 'is-open': deckOpenPanel === 'cleanup', 'is-current': deckIndex === 0 }"
+            data-deck-card="cleanup"
+            @click="onDeckPanelClick('cleanup')"
           >
-            <div class="toggle-info">
-              <span class="toggle-label">开启正向反馈</span>
-              <span class="toggle-desc">{{ positiveFeedbackEnabled ? '已开启：奖励契约与完成微反馈仅在本机生效' : '默认关闭：不渲染反馈 UI、不写入额外数据' }}</span>
-            </div>
-            <span class="switch" :class="{ on: positiveFeedbackEnabled }" aria-hidden="true">
-              <span class="switch-knob"></span>
-            </span>
-          </div>
-          <!-- 功能主体仅在开启时挂载：关闭时零 DOM / 零 timer / 零 CSS 注入 -->
-          <PositiveFeedbackPanel v-if="positiveFeedbackEnabled" />
-        </div>
-      </div>
+            <button
+              type="button"
+              class="deck-tri"
+              data-test="deck-tri-cleanup"
+              :aria-expanded="deckOpenPanel === 'cleanup'"
+              :aria-label="deckOpenPanel === 'cleanup' ? '收起整理旧数据' : '展开整理旧数据'"
+              @click.stop="toggleDeckPanel('cleanup')"
+            ><span class="deck-tri__icon" aria-hidden="true">{{ deckOpenPanel === 'cleanup' ? '▼' : '▶' }}</span></button>
+            <div class="settings-deck__panel-content"><DataCleanupPanel /></div>
+          </article>
 
-      <!-- 首次体验引导（超级自定义 · 默认关闭）：开启后首次进首页弹一次，可跳过/可勾选增强；跳过不开任何东西 -->
-      <div class="sub-group" :class="{ 'is-collapsed': !openSections.onboarding }" :data-section="'onboarding'">
-        <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('onboarding')" @keydown.enter="toggleSection('onboarding')" @keydown.space.prevent="toggleSection('onboarding')">
-          <span class="sub-group__chevron">{{ openSections.onboarding ? '▾' : '▸' }}</span>
-          <div class="sub-group__heading">
-            <h3 class="sub-title">首次引导</h3>
-            <p class="sub-desc">开启后首次进首页弹一次轻引导，可勾选想用的增强；跳过不开任何东西，只看一次不打扰。</p>
+          <!-- 同步中心（INCR-251 补挂载孤儿组件：多端同步 · 冲突协调 · 快照备份） -->
+          <article
+            class="settings-deck__card settings-deck__card--panel"
+            :class="{ 'is-open': deckOpenPanel === 'sync', 'is-current': deckIndex === 1 }"
+            data-deck-card="sync"
+            @click="onDeckPanelClick('sync')"
+          >
+            <button
+              type="button"
+              class="deck-tri"
+              data-test="deck-tri-sync"
+              :aria-expanded="deckOpenPanel === 'sync'"
+              :aria-label="deckOpenPanel === 'sync' ? '收起同步中心' : '展开同步中心'"
+              @click.stop="toggleDeckPanel('sync')"
+            ><span class="deck-tri__icon" aria-hidden="true">{{ deckOpenPanel === 'sync' ? '▼' : '▶' }}</span></button>
+            <div class="settings-deck__panel-content"><SyncCenterPanel /></div>
+          </article>
+
+          <!-- A/B 测试（开发者工具，自包含，INCR-178） -->
+          <article
+            class="settings-deck__card settings-deck__card--panel"
+            :class="{ 'is-open': deckOpenPanel === 'ab', 'is-current': deckIndex === 2 }"
+            data-deck-card="ab"
+            @click="onDeckPanelClick('ab')"
+          >
+            <button
+              type="button"
+              class="deck-tri"
+              data-test="deck-tri-ab"
+              :aria-expanded="deckOpenPanel === 'ab'"
+              :aria-label="deckOpenPanel === 'ab' ? '收起 A/B 测试' : '展开 A/B 测试'"
+              @click.stop="toggleDeckPanel('ab')"
+            ><span class="deck-tri__icon" aria-hidden="true">{{ deckOpenPanel === 'ab' ? '▼' : '▶' }}</span></button>
+            <div class="settings-deck__panel-content"><ABTestPanel /></div>
+          </article>
+
+          <!-- 语言设置（INCR-259 补挂载孤儿组件：界面语言 · 翻译状态） -->
+          <article
+            class="settings-deck__card settings-deck__card--panel"
+            :class="{ 'is-open': deckOpenPanel === 'language', 'is-current': deckIndex === 3 }"
+            data-deck-card="language"
+            @click="onDeckPanelClick('language')"
+          >
+            <button
+              type="button"
+              class="deck-tri"
+              data-test="deck-tri-language"
+              :aria-expanded="deckOpenPanel === 'language'"
+              :aria-label="deckOpenPanel === 'language' ? '收起语言设置' : '展开语言设置'"
+              @click.stop="toggleDeckPanel('language')"
+            ><span class="deck-tri__icon" aria-hidden="true">{{ deckOpenPanel === 'language' ? '▼' : '▶' }}</span></button>
+            <div class="settings-deck__panel-content"><LanguageSettingsPanel /></div>
+          </article>
+
+          <!-- H17 配置备份/恢复（独立于数据备份，覆盖 theme/background/gestures/compliance 等用户偏好） -->
+          <div
+            class="sub-group settings-deck__card settings-deck__card--sub"
+            :class="[sectionClass('cfgbackup'), { 'is-current': deckIndex === 4 }]"
+            data-section="cfgbackup"
+            data-deck-card="cfgbackup"
+          >
+            <div class="sub-group__head" role="button" tabindex="0" @click="onDeckSubToggle('cfgbackup')" @keydown.enter="onDeckSubToggle('cfgbackup')" @keydown.space.prevent="onDeckSubToggle('cfgbackup')">
+              <span class="sub-group__chevron" aria-hidden="true">{{ openSections.cfgbackup ? '▼' : '▶' }}</span>
+              <div class="sub-group__heading">
+                <h3 class="sub-title">⚙️ 配置备份与恢复</h3>
+                <p class="sub-desc">导出/导入用户偏好（主题/背景/手势/合规开关等），独立于数据备份。</p>
+              </div>
+            </div>
+            <div class="sub-group__body">
+              <div class="cfgbackup-actions">
+                <button class="btn btn--ghost" @click="cfgExport" :disabled="cfgLoading === 'export'">
+                  {{ cfgLoading === 'export' ? '导出中…' : '📤 导出配置为 JSON' }}
+                </button>
+                <button class="btn btn--ghost" @click="cfgImport" :disabled="cfgLoading === 'import'">
+                  {{ cfgLoading === 'import' ? '导入中…' : '📥 从 JSON 导入配置' }}
+                </button>
+              </div>
+              <span v-if="cfgMsg" class="cfgbackup-msg" :class="cfgMsgType">{{ cfgMsg }}</span>
+            </div>
+          </div>
+
+          <!-- 正向反馈（超级自定义 · 默认关闭的例外）：不渲染/不计时/不写额外 KV，直到用户主动开启 -->
+          <div
+            class="sub-group settings-deck__card settings-deck__card--sub"
+            :class="[sectionClass('feedback'), { 'is-current': deckIndex === 5 }]"
+            :data-section="'feedback'"
+            data-deck-card="feedback"
+          >
+            <div class="sub-group__head" role="button" tabindex="0" @click="onDeckSubToggle('feedback')" @keydown.enter="onDeckSubToggle('feedback')" @keydown.space.prevent="onDeckSubToggle('feedback')">
+              <span class="sub-group__chevron" aria-hidden="true">{{ openSections.feedback ? '▼' : '▶' }}</span>
+              <div class="sub-group__heading">
+                <h3 class="sub-title">正向反馈</h3>
+                <p class="sub-desc">可选的 if-then 奖励契约与完成时轻庆祝；默认关闭，不排行、不催促、不联网。</p>
+              </div>
+            </div>
+            <div class="sub-group__body">
+              <div
+                class="toggle-row"
+                role="switch"
+                :aria-checked="positiveFeedbackEnabled"
+                tabindex="0"
+                @click="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
+                @keydown.enter="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
+                @keydown.space.prevent="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
+              >
+                <div class="toggle-info">
+                  <span class="toggle-label">开启正向反馈</span>
+                  <span class="toggle-desc">{{ positiveFeedbackEnabled ? '已开启：奖励契约与完成微反馈仅在本机生效' : '默认关闭：不渲染反馈 UI、不写入额外数据' }}</span>
+                </div>
+                <span class="switch" :class="{ on: positiveFeedbackEnabled }" aria-hidden="true">
+                  <span class="switch-knob"></span>
+                </span>
+              </div>
+              <!-- 功能主体仅在开启时挂载：关闭时零 DOM / 零 timer / 零 CSS 注入 -->
+              <PositiveFeedbackPanel v-if="positiveFeedbackEnabled" />
+            </div>
+          </div>
+
+          <!-- 首次体验引导（超级自定义 · 默认关闭）：开启后首次进首页弹一次，可跳过/可勾选增强；跳过不开任何东西 -->
+          <div
+            class="sub-group settings-deck__card settings-deck__card--sub"
+            :class="[sectionClass('onboarding'), { 'is-current': deckIndex === 6 }]"
+            :data-section="'onboarding'"
+            data-deck-card="onboarding"
+          >
+            <div class="sub-group__head" role="button" tabindex="0" @click="onDeckSubToggle('onboarding')" @keydown.enter="onDeckSubToggle('onboarding')" @keydown.space.prevent="onDeckSubToggle('onboarding')">
+              <span class="sub-group__chevron" aria-hidden="true">{{ openSections.onboarding ? '▼' : '▶' }}</span>
+              <div class="sub-group__heading">
+                <h3 class="sub-title">首次引导</h3>
+                <p class="sub-desc">开启后首次进首页弹一次轻引导，可勾选想用的增强；跳过不开任何东西，只看一次不打扰。</p>
+              </div>
+            </div>
+            <div class="sub-group__body">
+              <div
+                class="toggle-row"
+                role="switch"
+                :aria-checked="onboardingEnabled"
+                tabindex="0"
+                data-testid="settings-onboarding-toggle"
+                @click="onboarding.setEnabled(!onboardingEnabled)"
+                @keydown.enter="onboarding.setEnabled(!onboardingEnabled)"
+                @keydown.space.prevent="onboarding.setEnabled(!onboardingEnabled)"
+              >
+                <div class="toggle-info">
+                  <span class="toggle-label">开启首次体验引导</span>
+                  <span class="toggle-desc">{{ onboardingEnabled ? '已开启：下次进首页弹一次；重新开启可再看一次' : '默认关闭：首页不弹任何引导' }}</span>
+                </div>
+                <span class="switch" :class="{ on: onboardingEnabled }" aria-hidden="true">
+                  <span class="switch-knob"></span>
+                </span>
+              </div>
+              <button
+                v-if="onboardingEnabled"
+                class="btn btn--ghost"
+                type="button"
+                data-testid="settings-onboarding-reset"
+                @click="onboarding.resetShown()"
+              >重新看一次引导</button>
+            </div>
           </div>
         </div>
-        <div class="sub-group__body">
-          <div
-            class="toggle-row"
-            role="switch"
-            :aria-checked="onboardingEnabled"
-            tabindex="0"
-            data-testid="settings-onboarding-toggle"
-            @click="onboarding.setEnabled(!onboardingEnabled)"
-            @keydown.enter="onboarding.setEnabled(!onboardingEnabled)"
-            @keydown.space.prevent="onboarding.setEnabled(!onboardingEnabled)"
-          >
-            <div class="toggle-info">
-              <span class="toggle-label">开启首次体验引导</span>
-              <span class="toggle-desc">{{ onboardingEnabled ? '已开启：下次进首页弹一次；重新开启可再看一次' : '默认关闭：首页不弹任何引导' }}</span>
-            </div>
-            <span class="switch" :class="{ on: onboardingEnabled }" aria-hidden="true">
-              <span class="switch-knob"></span>
-            </span>
-          </div>
-          <button
-            v-if="onboardingEnabled"
-            class="btn btn--ghost"
-            type="button"
-            data-testid="settings-onboarding-reset"
-            @click="onboarding.resetShown()"
-          >重新看一次引导</button>
+
+        <div class="settings-deck__dots" aria-hidden="true">
+          <span
+            v-for="(key, i) in DECK_CARDS"
+            :key="key"
+            class="settings-deck__dot"
+            :class="{ 'is-active': i === deckIndex }"
+          ></span>
         </div>
       </div>
     </div>
@@ -1631,31 +1801,31 @@
 // import UiIcon from '../components/ui/UiIcon.vue' 内的顶层绑定虽可在同 SFC 内引用，但无法被外部 import，
 // 放这里才能让测试断言 DOM 数量 === NAV_ITEMS.length（防止新增分组时测试静默腐烂）。
 export const SETTINGS_NAV_ITEMS = [
-  { key: 'bg', label: '背景介质' },
-  { key: 'roombg', label: '房间背景' },
-  { key: 'aura', label: '氛围主题' },
-  { key: 'font', label: '字体' },
-  { key: 'taxonomy', label: '侧栏分类' },
-  { key: 'rooms', label: '房间设置' },
-  { key: 'operation', label: '三级操作模式' },
-  { key: 'gesture', label: '手势映射' },
-  { key: 'anim', label: '界面动画' },
-  { key: 'visual', label: '视觉强度' },
-  { key: 'tile', label: '瓦片减负' },
-  { key: 'chrome', label: '界面显隐' },
-  { key: 'sidebar', label: '侧边栏' },
-  { key: 'edgebar', label: '上下边栏' },
-  { key: 'astrolabe', label: '星图主题' },
-  { key: 'appicon', label: '应用图标' },
-  { key: 'widget', label: '桌面小组件' },
-  { key: 'cfgbackup', label: '配置备份' },
-  { key: 'feedback', label: '正向反馈' },
-  { key: 'onboarding', label: '首次引导' },
+  { key: 'bg', label: '背景介质', category: '外观与氛围' },
+  { key: 'roombg', label: '房间背景', category: '外观与氛围' },
+  { key: 'aura', label: '氛围主题', category: '外观与氛围' },
+  { key: 'font', label: '字体', category: '外观与氛围' },
+  { key: 'taxonomy', label: '侧栏分类', category: '布局与房间' },
+  { key: 'rooms', label: '房间设置', category: '布局与房间' },
+  { key: 'operation', label: '三级操作模式', category: '交互与界面' },
+  { key: 'gesture', label: '手势映射', category: '交互与界面' },
+  { key: 'anim', label: '界面动画', category: '交互与界面' },
+  { key: 'visual', label: '视觉强度', category: '交互与界面' },
+  { key: 'tile', label: '瓦片减负', category: '交互与界面' },
+  { key: 'chrome', label: '界面显隐', category: '交互与界面' },
+  { key: 'sidebar', label: '侧边栏', category: '交互与界面' },
+  { key: 'edgebar', label: '上下边栏', category: '交互与界面' },
+  { key: 'astrolabe', label: '星图主题', category: '主题与品牌' },
+  { key: 'appicon', label: '应用图标', category: '主题与品牌' },
+  { key: 'widget', label: '桌面小组件', category: '主题与品牌' },
+  { key: 'cfgbackup', label: '配置备份', category: '数据与引导' },
+  { key: 'feedback', label: '正向反馈', category: '数据与引导' },
+  { key: 'onboarding', label: '首次引导', category: '数据与引导' },
 ] as const
 </script>
 
 <script setup lang="ts">
-import { ref, computed, watch, defineAsyncComponent, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, defineAsyncComponent, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { getKV, setKV } from '../engine/storage/kv'
 import { useConfig } from '../resonance/bridges/config'
@@ -1708,6 +1878,7 @@ import type { GestureType } from '../modules/gesture/types'
 import { useSettingsConfigBackup } from '../modules/settings/use-settings-config-backup'
 import { useSettingsWidgetTheme } from '../modules/settings/use-settings-widget-theme'
 import { useSettingsAppearanceControls, onAlpha } from '../modules/settings/use-settings-appearance-controls'
+import { addQuickTile } from '../modules/customization/android-quick-tile'
 import { useSettingsVideoPreview } from '../modules/settings/use-settings-video-preview'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -1770,6 +1941,151 @@ const {
   onNavClick,
   goWidgets,
 } = useSettingsNavigation(SETTINGS_NAV_ITEMS, router)
+
+// 分区归类：保留 NAV_ITEMS 顺序与索引映射，仅渲染时按 category 插入分类标题；
+// 搜索时只显示命中项，并在命中组第一项前显示其分类标题。
+const visibleNavItems = computed(() => {
+  const kw = sectionFilter.value.trim()
+  if (!kw) return navItems
+  return navItems.filter((item) => item.label.includes(kw))
+})
+// 搜索过滤时：若工具堆叠区没有任何命中卡片，整块隐藏但保留子卡 DOM（与分组过滤口径一致）。
+const visibleDeck = computed(() => {
+  const kw = sectionFilter.value.trim()
+  if (!kw) return true
+  return navItems.some((item) => DECK_SUB_KEYS.includes(item.key as typeof DECK_SUB_KEYS[number]) && item.label.includes(kw))
+})
+
+// ---- 工具与数据：大卡片内嵌可横向滑动的小堆叠卡片 ----
+// 移动端一屏只露主卡 + 下一张卡边，左右滑切换，减少纵向长滚动；
+// 桌面端改为双列紧凑网格。所有展开控件统一为「已开启」同款胶囊三角。
+const DECK_CARDS = ['cleanup', 'sync', 'ab', 'language', 'cfgbackup', 'feedback', 'onboarding'] as const
+type DeckCardKey = typeof DECK_CARDS[number]
+type DeckPanelKey = 'cleanup' | 'sync' | 'ab' | 'language'
+const DECK_SUB_KEYS = ['cfgbackup', 'feedback', 'onboarding'] as const
+const deckOpenPanel = ref<DeckPanelKey | null>(null)
+const deckTrackRef = ref<HTMLElement | null>(null)
+const deckIndex = ref(0)
+const deckActiveKey = computed<DeckCardKey | null>(() => (
+  deckOpenPanel.value ?? DECK_SUB_KEYS.find((k) => openSections[k]) ?? null
+))
+
+function closeOtherDeckSubs(keep?: string) {
+  for (const k of DECK_SUB_KEYS) {
+    if (k !== keep) openSections[k] = false
+  }
+}
+
+let deckScrollTimer: ReturnType<typeof setTimeout> | null = null
+let deckScrollLockUntil = 0
+let deckAutoScrollTarget: DeckCardKey | null = null
+function scrollDeckTo(key: DeckCardKey) {
+  // 程序化滑到某张卡时先别触发「滑走自动收起」，等目标卡落位后再恢复
+  deckAutoScrollTarget = key
+  deckScrollLockUntil = Date.now() + 1200
+  setTimeout(() => {
+    if (deckAutoScrollTarget === key) deckAutoScrollTarget = null
+  }, 1200)
+  nextTick(() => {
+    const track = deckTrackRef.value
+    if (!track) return
+    const el = track.querySelector<HTMLElement>(`[data-deck-card="${key}"]`)
+    const first = track.querySelector<HTMLElement>('[data-deck-card]')
+    if (!el || !first) return
+    const left = el.offsetLeft - first.offsetLeft
+    if (typeof track.scrollTo === 'function') {
+      track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' })
+    } else {
+      track.scrollLeft = Math.max(0, left)
+    }
+  })
+}
+
+function toggleDeckPanel(key: DeckPanelKey) {
+  if (deckOpenPanel.value === key) {
+    deckOpenPanel.value = null
+    return
+  }
+  deckOpenPanel.value = key
+  closeOtherDeckSubs()
+  scrollDeckTo(key)
+}
+
+function onDeckPanelClick(key: DeckPanelKey) {
+  if (deckOpenPanel.value === key) return
+  toggleDeckPanel(key)
+}
+
+function onDeckSubToggle(key: typeof DECK_SUB_KEYS[number]) {
+  if (!openSections[key]) {
+    deckOpenPanel.value = null
+    closeOtherDeckSubs(key)
+  }
+  toggleSection(key)
+  if (openSections[key]) scrollDeckTo(key)
+}
+
+// 导航锚点 / 搜索或程序化展开子分组时，同步关闭同组其他卡并滑到该卡
+watch(
+  () => DECK_SUB_KEYS.find((k) => openSections[k]) ?? '',
+  (opened) => {
+    if (!opened) return
+    closeOtherDeckSubs(opened)
+    deckOpenPanel.value = null
+    scrollDeckTo(opened)
+  },
+)
+
+function onDeckScroll() {
+  const track = deckTrackRef.value
+  if (!track) return
+  const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-deck-card]'))
+  if (!cards.length) return
+  const base = cards[0].offsetLeft
+  let activeIdx = 0
+  let maxVisible = -1
+  cards.forEach((card, i) => {
+    const left = card.offsetLeft - base - track.scrollLeft
+    const visible = Math.min(left + card.offsetWidth, track.clientWidth) - Math.max(left, 0)
+    if (visible > maxVisible) {
+      maxVisible = visible
+      activeIdx = i
+    }
+  })
+  deckIndex.value = activeIdx
+
+  // 滑到别的卡片后，自动收起留在屏外的展开卡，避免整块卡片区保持很高
+  if (deckScrollTimer) clearTimeout(deckScrollTimer)
+  deckScrollTimer = setTimeout(() => {
+    const t = deckTrackRef.value
+    if (!t) return
+    const openKey = deckOpenPanel.value ?? DECK_SUB_KEYS.find((k) => openSections[k])
+    if (!openKey) {
+      deckAutoScrollTarget = null
+      return
+    }
+    const card = t.querySelector<HTMLElement>(`[data-deck-card="${openKey}"]`)
+    const first = t.querySelector<HTMLElement>('[data-deck-card]')
+    if (!card || !first) return
+    const left = card.offsetLeft - first.offsetLeft - t.scrollLeft
+    const visible = Math.min(left + card.offsetWidth, t.clientWidth) - Math.max(left, 0)
+    if (deckAutoScrollTarget) {
+      // 仍在等程序化滚动落位：目标卡已露大半就解除锁定；超时也解除
+      if (visible >= card.offsetWidth * 0.6 || Date.now() > deckScrollLockUntil) {
+        deckAutoScrollTarget = null
+      }
+      return
+    }
+    if (visible < card.offsetWidth * 0.5) {
+      if (deckOpenPanel.value) deckOpenPanel.value = null
+      else closeOtherDeckSubs()
+    }
+  }, 160)
+}
+
+onUnmounted(() => {
+  if (deckScrollTimer) clearTimeout(deckScrollTimer)
+})
 
 // ---- H17 配置备份/恢复（逻辑见 modules/settings/use-settings-config-backup.ts）----
 const {
@@ -1874,11 +2190,16 @@ const IMAGE_MAX_BYTES = configRef.display.uploadImageMaxBytes
 // ---- 房间背景（逻辑见 modules/settings/use-settings-room-background.ts）----
 const roomStyle = useRoomStyle()
 const {
-  roomList,
   selectedRoomId,
+  selectedRoom,
+  roomBgRoomQuery,
+  filteredRoomList,
+  roomBgStateFor,
+  roomBgStateLabel,
   roomBgModeOptions,
   roomCurrentBg,
   roomBgMode,
+  roomBgModeView,
   roomGradient,
   roomBgMessage,
   roomBgError,
@@ -1894,6 +2215,16 @@ const {
   setRoomBackground: (id, cfg) => roomStyle.setRoomBackground(id, cfg),
   clearRoomBackground: id => roomStyle.clearRoomBackground(id),
 }, IMAGE_MAX_BYTES)
+
+// 横向堆叠卡片：桌面滚轮也能把纵向滚动转成卡片轨道横向滑动
+function onHorizontalDeckWheel(e: WheelEvent) {
+  const el = e.currentTarget as HTMLElement | null
+  if (!el) return
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    el.scrollLeft += e.deltaY
+    e.preventDefault()
+  }
+}
 
 // ---- 手势映射 ----
 function updateGestureBinding(gesture: GestureType, action: GestureAction) {
@@ -1924,6 +2255,7 @@ const {
   glassMulWhite,
   wideContentWidth,
   bottomSafeSpace,
+  companionSize,
   presetCardLayout,
   tileLiteMode,
   tileLiteBgAlpha,
@@ -1966,6 +2298,7 @@ const {
   setGlassMulWhite,
   setWideContentWidth,
   setBottomSafeSpace,
+  setCompanionSize,
   setPresetCardLayout,
   setTileLiteMode,
   setTileLiteBgAlpha,
@@ -2047,6 +2380,21 @@ const {
   onBgVideoRate,
   toggleSidebarDefaultCollapsed,
 } = useSettingsAppearanceControls(appearance)
+
+// 下拉快捷开关：只负责唤出系统添加入口，结果用一行文案反馈（不弹窗、不常驻）
+const quickTileHint = ref('')
+async function onAddQuickTile() {
+  const res = await addQuickTile()
+  quickTileHint.value = res.alreadyAdded
+    ? '已在控制中心中，无需重复添加'
+    : res.ok
+      ? '已添加到下拉控制中心'
+      : res.message || '未添加成功，可下拉控制中心点「编辑」手动添加'
+}
+
+// 快捷区不再放重复控件，只显示当前档位并跳转到对应深度分组。
+const tileLiteModeLabel = computed(() => tileLiteModeOptions.find((o) => o.value === tileLiteMode.value)?.label ?? String(tileLiteMode.value))
+const sidebarDensityLabel = computed(() => sidebarDensityOptions.find((o) => o.value === sidebarDensity.value)?.label ?? String(sidebarDensity.value))
 
 // ---- 星图主题换肤器（宪法第2条「超级自定义」：用户自选背景星图 × 搜索栏造型，本地保存） ----
 // 与 Astrolabe.vue 共享同一模块级单例，设置页写入、星图实时读取。

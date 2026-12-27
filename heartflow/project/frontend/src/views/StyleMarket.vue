@@ -50,7 +50,7 @@
           v-for="pack in packs"
           :key="pack.id"
           class="sm-pack-card hf-press hf-lift"
-          :class="{ 'sm-pack-card--active': pack.id === activeId }"
+          :class="{ 'sm-pack-card--active': pack.id === style.activeId }"
         >
           <div class="sm-pack-colors">
             <span :style="{ background: pack.theme.colors.accent }" />
@@ -65,11 +65,11 @@
           <div class="sm-pack-actions">
             <button
               class="sm-pack-btn"
-              :class="{ active: pack.id === activeId }"
-            :disabled="pack.id === activeId"
+              :class="{ active: pack.id === style.activeId }"
+            :disabled="pack.id === style.activeId"
             @click="style.activate(pack.id)"
             >
-              {{ pack.id === activeId ? '使用中' : '应用' }}
+              {{ pack.id === style.activeId ? '使用中' : '应用' }}
             </button>
             <button class="sm-pack-btn" @click="style.exportPack(pack.id)">
               导出
@@ -222,7 +222,7 @@ import type { StylePack } from '../types'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const style = useStyle()
-const { packs, activeId } = style
+const { packs } = style
 
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const importError = ref('')

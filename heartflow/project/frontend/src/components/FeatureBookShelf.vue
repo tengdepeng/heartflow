@@ -20,13 +20,15 @@
             v-for="b in booksOf(g.key)"
             :key="b.id"
             class="fbs-book"
-            :style="{ height: `${bookHeight(b)}px`, background: spineColor(b) }"
+            :style="{ background: spineColor(b) }"
             :title="`${b.prefix} ${b.title} · ${b.chapters.length} 章`"
             :data-test="`feature-book-${b.id}`"
             @click="openBook(b)"
           >
             <span class="fbs-spine"></span>
-            <span class="fbs-spine-title">{{ b.prefix }}</span>
+            <span class="fbs-book-prefix">{{ b.prefix }}</span>
+            <span class="fbs-book-title">{{ b.title }}</span>
+            <span class="fbs-book-meta">{{ b.chapters.length }} 章</span>
           </button>
         </div>
         <div class="fbs-wood"></div>
@@ -78,10 +80,6 @@ const TCM_SPINES = ['#3f5a56', '#4b4a6b', '#6b4f5e', '#405568', '#57543f']
 
 function booksOf(group: FeatureGroup): FeatureBook[] {
   return FEATURE_BOOKS.filter(b => b.group === group)
-}
-
-function bookHeight(b: FeatureBook): number {
-  return 84 + Math.min(b.chapters.length * 6, 42)
 }
 
 function spineColor(b: FeatureBook): string {
@@ -159,50 +157,64 @@ function goRoom(room: FeatureRoom): void {
 }
 
 .fbs-shelf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--hf-s-xs);
-  min-height: 132px;
-  padding: var(--hf-s-sm) var(--hf-s-md) 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+  padding: 4px 0 10px;
 }
 
 .fbs-book {
   position: relative;
-  width: 34px;
-  flex: 0 0 34px;
-  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.18);
-  border-radius: 3px 5px 2px 2px;
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 82px;
+  padding: 12px 12px 12px 20px;
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.22);
+  border-radius: 4px 10px 8px 4px;
   cursor: pointer;
-  box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.28), 2px 3px 6px rgba(0, 0, 0, 0.22);
+  text-align: left;
+  box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.22), 2px 3px 8px rgba(0, 0, 0, 0.2);
   transition: transform var(--hf-motion-sm);
 }
 
 .fbs-book:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
 
 .fbs-spine {
   position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 4px;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
   width: 2px;
+  border-radius: 1px;
   background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.42);
 }
 
-.fbs-spine-title {
-  position: absolute;
-  left: 11px;
-  right: 3px;
-  top: 12px;
-  writing-mode: vertical-rl;
-  font-size: var(--hf-f-xs);
+.fbs-book-prefix {
+  font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-medium);
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.72);
+}
+
+.fbs-book-title {
+  font-size: var(--hf-f-sm);
+  font-weight: var(--hf-fw-medium);
+  line-height: 1.35;
   color: rgb(var(--hf-ink-gray-255-255-255-rgb));
-  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fbs-book-meta {
+  font-size: var(--hf-f-micro);
+  color: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.62);
 }
 
 .fbs-wood {
@@ -316,8 +328,15 @@ function goRoom(room: FeatureRoom): void {
 }
 
 @media (max-width: 480px) {
-  .fbs-shelf { gap: 6px; padding-left: var(--hf-s-sm); padding-right: var(--hf-s-sm); }
-  .fbs-book { width: 28px; flex-basis: 28px; }
-  .fbs-spine-title { left: 8px; font-size: var(--hf-f-micro); }
+  .fbs-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .fbs-book {
+    width: auto;
+    padding: 10px 10px 10px 18px;
+  }
 }
 </style>

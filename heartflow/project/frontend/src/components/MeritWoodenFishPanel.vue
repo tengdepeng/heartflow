@@ -48,7 +48,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 .mwf-panel {
   margin: var(--hf-s-lg) 0;
   padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
-  border: 1px solid rgba(212, 163, 90, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), .28);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(58, 42, 28, 0.55), rgba(40, 30, 22, 0.5));
   box-shadow: var(--hf-shadow-md);

@@ -373,7 +373,7 @@ function tagStyle(tag: string) {
 .prefs-toggle-btn.is-active {
   color: var(--accent-cyan);
   border-color: var(--accent-cyan);
-  background: rgba(54, 214, 231, 0.1);
+  background: rgba(var(--accent-rgb), .1);
 }
 
 .prefs-wrap {
@@ -397,7 +397,7 @@ function tagStyle(tag: string) {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .sync-toggle-btn:hover { color: var(--text-primary); border-color: var(--accent-cyan); }
-.sync-toggle-btn.is-active { color: var(--accent-cyan); border-color: var(--accent-cyan); background: rgba(54, 214, 231, 0.1); }
+.sync-toggle-btn.is-active { color: var(--accent-cyan); border-color: var(--accent-cyan); background: rgba(var(--accent-rgb), .1); }
 .sync-wrap { margin-bottom: var(--hf-s-md); flex-shrink: 0; }
 
 /* ── Weekday Header ── */

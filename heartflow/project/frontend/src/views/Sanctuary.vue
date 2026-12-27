@@ -1492,7 +1492,7 @@ onUnmounted(() => {
 }
 
 .clear-notes-btn:hover {
-  border-color: rgba(180, 100, 80, 0.25);
+  border-color: rgba(var(--danger-rgb), .25);
   color: rgba(var(--hf-ink-warm-200-120-100-rgb), 0.5);
 }
 

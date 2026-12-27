@@ -258,7 +258,7 @@ onUnmounted(() => {
 
 .dw-card {
   background: var(--ww-bg, rgba(24, 30, 48, var(--ww-alpha, 0.82)));
-  border: 1px solid rgba(150, 170, 210, .16);
+  border: 1px solid rgba(var(--accent-rgb), .16);
   border-radius: var(--ww-radius, 12px); padding: var(--hf-s-sm) var(--hf-s-md);
   box-shadow: 0 6px 18px rgba(0, 0, 0, .3), inset 2px 0 0 var(--ww-accent, transparent);
   display: flex; flex-direction: column; gap: var(--hf-s-xs);
@@ -275,10 +275,10 @@ onUnmounted(() => {
   .dw-card-actions { opacity: 1; }
 }
 .dw-card-btn {
-  width: 20px; height: 20px; border-radius: var(--hf-r-xs); border: 1px solid rgba(150, 170, 210, .16);
+  width: 20px; height: 20px; border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), .16);
   background: rgba(30, 38, 58, .5); color: var(--ww-muted, #9fb0d4); font-size: var(--hf-f-micro); cursor: pointer; line-height: 1;
 }
-.dw-card-btn:hover { background: rgba(120, 140, 200, .2); color: var(--ww-ink, #dbe3f7); }
+.dw-card-btn:hover { background: rgba(var(--accent-rgb), .2); color: var(--ww-ink, #dbe3f7); }
 .dw-card-btn:focus-visible,
 .dw-act:focus-visible,
 .dw-close:focus-visible,
@@ -286,5 +286,5 @@ onUnmounted(() => {
   outline: 2px solid var(--ww-accent, var(--accent, #6b86d8));
   outline-offset: 2px;
 }
-.dw-card-btn-danger:hover { background: rgba(220, 90, 90, .25); color: #ff9f9f; }
+.dw-card-btn-danger:hover { background: rgba(var(--danger-rgb), .25); color: var(--danger); }
 </style>

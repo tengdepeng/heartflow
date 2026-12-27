@@ -255,7 +255,7 @@
       <div class="rest-recent">
         <div
           v-for="(entry, idx) in recentBreaks"
-          :key="idx"
+          :key="entry.id"
           class="rest-recent-card"
           :style="{ '--break-delay': idx * 0.06 + 's' }"
         >
@@ -263,8 +263,16 @@
           <div class="rrc-content">
             <span class="rrc-title">{{ entry.activity }}</span>
             <span class="rrc-meta">{{ entry.duration }} · {{ entry.date }}</span>
+            <span v-if="entry.note" class="rrc-note">{{ entry.note }}</span>
           </div>
           <span class="rrc-mood">{{ entry.mood }}</span>
+          <button
+            type="button"
+            class="rrc-withdraw"
+            title="撤回这条休憩记录"
+            :aria-label="`撤回${entry.activity}记录`"
+            @click="withdrawBreakRecord(entry.id)"
+          >撤回</button>
         </div>
         <EmptyState
           v-if="recentBreaks.length === 0"
@@ -469,6 +477,7 @@ import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 import { useRest } from '../modules/rest'
 import { saveWithDialog } from '../composables/useDataBackup'
+import { showToast } from '../modules/toast'
 import { getLocalDateKey } from '../utils/time'
 import type { RestPractice, BreakRecord } from '../modules/rest'
 import RestSleepPanel from './RestSleepPanel.vue'
@@ -564,21 +573,16 @@ function getMoodDisplay(mood: number): string {
 
 // ---- 近期休憩记录（从 breakRecords 派生） ----
 interface BreakEntry {
+  id: string
   icon: string
   activity: string
   duration: string
   date: string
   mood: string
+  note?: string
 }
 
-const DEFAULT_BREAKS: BreakEntry[] = [
-  { icon: '🧘', activity: '午间冥想', duration: '15 分钟', date: '今天', mood: '平静 😌' },
-  { icon: '🚶', activity: '公园散步', duration: '30 分钟', date: '昨天', mood: '舒畅 🌿' },
-  { icon: '🍵', activity: '下午茶时光', duration: '20 分钟', date: '前天', mood: '温暖 ☕' },
-  { icon: '😴', activity: '午后小憩', duration: '25 分钟', date: '3 天前', mood: '恢复 ⚡' },
-  { icon: '🎵', activity: '听古典乐', duration: '40 分钟', date: '4 天前', mood: '沉浸 🎻' },
-]
-
+// 真实记录优先；未记录时显示诚实空态（不塞演示数据冒充用户历史）
 const recentBreaks = computed<BreakEntry[]>(() => {
   // 如果有实际记录，从 breakRecords 派生
   if (breakRecords.value.length > 0) {
@@ -587,26 +591,23 @@ const recentBreaks = computed<BreakEntry[]>(() => {
       const q = searchQuery.value.toLowerCase()
       records = records.filter(r => {
         const practice = practicesData.value.find(p => p.id === r.activity)
-        return (practice?.name.toLowerCase().includes(q)) || r.activity.toLowerCase().includes(q)
+        return (practice?.name.toLowerCase().includes(q)) || r.activity.toLowerCase().includes(q) || (r.note ?? '').toLowerCase().includes(q)
       })
     }
     return records.slice().reverse().slice(0, 10).map(r => {
       const practice = practicesData.value.find(p => p.id === r.activity)
       return {
+        id: r.id,
         icon: practice?.icon || '🌿',
         activity: practice?.name || r.activity,
         duration: `${r.duration} 分钟`,
         date: r.date,
         mood: getMoodDisplay(r.mood),
+        note: r.note,
       }
     })
   }
-  // 无记录时回退到默认展示，但仍支持搜索
-  if (searchQuery.value) {
-    const q = searchQuery.value.toLowerCase()
-    return DEFAULT_BREAKS.filter(b => b.activity.toLowerCase().includes(q))
-  }
-  return DEFAULT_BREAKS
+  return []
 })
 
 // ---- 添加休憩记录 ----
@@ -626,6 +627,15 @@ function addBreakRecord() {
   // 重置表单
   newBreak.value = { activity: '', duration: 15, mood: 3, note: '' }
   showForm.value = false
+}
+
+// ---- 撤回休憩记录 ----
+function withdrawBreakRecord(id: string) {
+  const next = breakRecords.value.filter(r => r.id !== id)
+  if (next.length === breakRecords.value.length) return
+  breakRecords.value = next
+  rest.saveBreakRecords()
+  showToast('已撤回这条休憩记录')
 }
 
 // ---- 打开编辑实践弹窗 ----
@@ -960,11 +970,11 @@ const restTips: RestTip[] = [
 
 .rest-tab-btn:hover {
   color: var(--text-secondary);
-  background: rgba(122, 184, 122, 0.05);
+  background: rgba(var(--success-rgb), .05);
 }
 
 .rest-tab-btn--active {
-  background: rgba(122, 184, 122, 0.1);
+  background: rgba(var(--success-rgb), .1);
   color: var(--accent-text);
   font-weight: var(--hf-fw-regular);
 }
@@ -1222,13 +1232,13 @@ const restTips: RestTip[] = [
 }
 
 .rff-mood-btn:hover {
-  border-color: rgba(122, 184, 122, 0.2);
+  border-color: rgba(var(--success-rgb), .2);
   color: var(--text-secondary);
 }
 
 .rff-mood-btn--active {
-  background: rgba(122, 184, 122, 0.15);
-  border-color: rgba(122, 184, 122, 0.3);
+  background: rgba(var(--success-rgb), .15);
+  border-color: rgba(var(--success-rgb), .3);
   color: var(--accent-text);
 }
 
@@ -1249,14 +1259,14 @@ const restTips: RestTip[] = [
 }
 
 .rfa-btn--primary {
-  background: rgba(122, 184, 122, 0.15);
-  border-color: rgba(122, 184, 122, 0.25);
+  background: rgba(var(--success-rgb), .15);
+  border-color: rgba(var(--success-rgb), .25);
   color: var(--accent-text);
 }
 
 .rfa-btn--primary:hover:not(:disabled) {
-  background: rgba(122, 184, 122, 0.25);
-  border-color: rgba(122, 184, 122, 0.4);
+  background: rgba(var(--success-rgb), .25);
+  border-color: rgba(var(--success-rgb), .4);
 }
 
 .rfa-btn--primary:disabled {
@@ -1427,10 +1437,33 @@ const restTips: RestTip[] = [
   color: var(--text-secondary);
 }
 
+.rrc-note {
+  font-size: var(--hf-f-xs);
+  color: var(--text-secondary);
+  opacity: 0.82;
+  overflow-wrap: anywhere;
+}
+
 .rrc-mood {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   flex-shrink: 0;
+}
+
+.rrc-withdraw {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+}
+
+.rrc-withdraw:hover {
+  color: var(--accent-text);
+  border-color: rgba(var(--accent-rgb), 0.5);
 }
 
 /* 已迁共享 EmptyState */
@@ -1593,14 +1626,14 @@ const restTips: RestTip[] = [
 }
 
 .rma-btn--primary {
-  background: rgba(122, 184, 122, 0.15);
-  border-color: rgba(122, 184, 122, 0.25);
+  background: rgba(var(--success-rgb), .15);
+  border-color: rgba(var(--success-rgb), .25);
   color: var(--accent-text);
 }
 
 .rma-btn--primary:hover {
-  background: rgba(122, 184, 122, 0.25);
-  border-color: rgba(122, 184, 122, 0.4);
+  background: rgba(var(--success-rgb), .25);
+  border-color: rgba(var(--success-rgb), .4);
 }
 
 .rma-btn--cancel {
@@ -1753,8 +1786,8 @@ const restTips: RestTip[] = [
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-3xl);
   border-radius: var(--hf-r-pill);
-  background: rgba(122, 184, 122, 0.1);
-  border: 1px solid rgba(122, 184, 122, 0.15);
+  background: rgba(var(--success-rgb), .1);
+  border: 1px solid rgba(var(--success-rgb), .15);
   color: var(--text-secondary);
   font-size: var(--hf-f-base);
   font-family: inherit;
@@ -1764,8 +1797,8 @@ const restTips: RestTip[] = [
 }
 
 .rest-stroll-btn:hover:not(:disabled) {
-  background: rgba(122, 184, 122, 0.2);
-  border-color: rgba(122, 184, 122, 0.3);
+  background: rgba(var(--success-rgb), .2);
+  border-color: rgba(var(--success-rgb), .3);
   color: var(--text-primary);
   transform: translateY(-2px);
 }

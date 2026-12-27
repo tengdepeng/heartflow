@@ -122,6 +122,7 @@ const METRIC_REFERENCE_RANGES: Record<BodyMetricType, [number, number]> = {
   sleep: [6, 9],           // 小时
   weight: [45, 120],       // kg
   heart_rate: [50, 100],   // bpm
+  spo2: [90, 100],         // %（仅作参考区间，不提供医疗建议）
   energy: [1, 5],          // 级别
   mood: [1, 10],           // 分
   exercise: [0, 180],      // 分钟/天
@@ -860,7 +861,7 @@ function generatePriorityActions(anomalies: HealthAnomaly[]): string[] {
 
 function getMetricLabel(type: BodyMetricType): string {
   const labels: Record<string, string> = {
-    sleep: '睡眠', weight: '体重', heart_rate: '心率',
+    sleep: '睡眠', weight: '体重', heart_rate: '心率', spo2: '血氧',
     energy: '精力', mood: '情绪', exercise: '运动',
     water: '饮水', nutrition: '营养', custom: '自定义',
   }
@@ -869,7 +870,7 @@ function getMetricLabel(type: BodyMetricType): string {
 
 function getMetricUnit(type: BodyMetricType): string {
   const units: Record<string, string> = {
-    sleep: '小时', weight: 'kg', heart_rate: 'bpm',
+    sleep: '小时', weight: 'kg', heart_rate: 'bpm', spo2: '%',
     energy: '级', mood: '分', exercise: '分钟',
     water: 'ml', nutrition: '分', custom: '',
   }

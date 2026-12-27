@@ -48,7 +48,7 @@ describe('SpacedReviewPanel 间隔复习', () => {
 
   it('生成本日计划后展示统计与今日到期', async () => {
     const wrapper = await mountPanel([makeNode({ title: '记忆宫殿' })])
-    await wrapper.find('.srp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(wrapper.findAll('.srp-stat').length).toBe(5)
     expect(wrapper.text()).toContain('今日到期')
     expect(wrapper.text()).toContain('记忆宫殿')
@@ -56,7 +56,7 @@ describe('SpacedReviewPanel 间隔复习', () => {
 
   it('生成计划后可点击翻面打分完成复习', async () => {
     const wrapper = await mountPanel([makeNode({ title: '认知负荷', desc: '工作记忆有限' })])
-    await wrapper.find('.srp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     expect(wrapper.find('.srp-card').exists()).toBe(true)
     // 翻面显示描述
     await wrapper.find('.srp-card').trigger('click')
@@ -68,7 +68,7 @@ describe('SpacedReviewPanel 间隔复习', () => {
 
   it('复习卡片可键盘激活（role=button + Enter/Space 翻面）', async () => {
     const wrapper = await mountPanel([makeNode({ title: '认知负荷', desc: '工作记忆有限' })])
-    await wrapper.find('.srp-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     const card = wrapper.find('.srp-card')
     expect(card.attributes('role')).toBe('button')
     expect(card.attributes('tabindex')).toBe('0')

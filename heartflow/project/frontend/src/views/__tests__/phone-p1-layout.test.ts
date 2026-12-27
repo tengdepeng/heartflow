@@ -17,9 +17,10 @@ describe('手机 P1 布局', () => {
     expect(block).toMatch(/margin-top:\s*calc\(var\(--hf-s-md[^\n]*\+ 48px/)
   })
 
-  it('poster 手机端立绘上移并缩小，避让中央三株', () => {
+  it('poster 手机端立绘上移，并按「幕僚小人大小」设置缩放以避让中央三株', () => {
     expect(app).toMatch(/html\.hf-garden-poster \.mirror-self-wrapper\s*\{[^}]*--column-offset:\s*300px/)
-    expect(app).toMatch(/html\.hf-garden-poster \.ms-persona\s*\{[^}]*height:\s*44px/)
+    expect(app).toMatch(/html\.hf-garden-poster \.ms-persona\s*\{[^}]*width:\s*calc\(30px \* var\(--hf-companion-size, 200\) \/ 100\)/)
+    expect(app).toMatch(/html\.hf-garden-poster \.ms-persona\s*\{[^}]*height:\s*calc\(44px \* var\(--hf-companion-size, 200\) \/ 100\)/)
   })
 
   it('poster 深主题卡片覆写 --hf-text 令牌为深墨，保证浅宣纸上可读', () => {

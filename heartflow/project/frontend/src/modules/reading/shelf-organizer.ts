@@ -72,12 +72,19 @@ export function normalizeIdList(raw: unknown): string[] {
   return out
 }
 
-/** 阅读进度 0~1：已读恒为 1，其余按 当前页/总页 夹取 */
+/** 续读位置：优先段落级 lastPosition（与阅读器续读同源），旧数据回退 currentPage */
+export function readingPosition(book: Book): number {
+  const last = book.lastPosition
+  if (typeof last === 'number' && Number.isFinite(last) && last >= 0) return last
+  return Math.max(0, Number(book.currentPage) || 0)
+}
+
+/** 阅读进度 0~1：已读恒为 1，其余按 续读位置/总页 夹取 */
 export function readingProgress(book: Book): number {
   if (book.status === 'finished') return 1
   const total = book.totalPages || 0
   if (total <= 0) return 0
-  return Math.max(0, Math.min(1, (book.currentPage || 0) / total))
+  return Math.max(0, Math.min(1, readingPosition(book) / total))
 }
 
 /** 进度百分比（整数 0~100，供进度环与文案） */

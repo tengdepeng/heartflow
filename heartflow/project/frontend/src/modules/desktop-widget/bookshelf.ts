@@ -14,10 +14,10 @@ export interface ShelfBookLine {
 
 /**
  * 读最近在读 3 本：status=reading 优先，其余按顺序兜底。
- * 进度 = currentPage / totalPages（钳 0..100），缺页数则为 0。
+ * 进度 = 续读位置（优先 lastPosition）/ totalPages（钳 0..100），缺页数则为 0。
  */
 export function readWidgetShelf(): ShelfBookLine[] {
-  let books: Array<{ title?: string; currentPage?: number; totalPages?: number; status?: string }> = []
+  let books: Array<{ title?: string; currentPage?: number; lastPosition?: number; totalPages?: number; status?: string }> = []
   try {
     books = JSON.parse(storage.getKV<string>('hf:reading:books', '[]'))
   } catch {
@@ -28,11 +28,15 @@ export function readWidgetShelf(): ShelfBookLine[] {
   const reading = valid.filter(b => b.status === 'reading')
   // 先过滤空书名，再取前 3 本，避免空书名占位导致在读本被挤出
   const picked = (reading.length ? reading : valid).slice(0, 3)
+  const pos = (b: { currentPage?: number; lastPosition?: number }) =>
+    typeof b.lastPosition === 'number' && Number.isFinite(b.lastPosition) && b.lastPosition >= 0
+      ? b.lastPosition
+      : (b.currentPage ?? 0)
   return picked
     .map(b => ({
       title: b.title!.trim(),
       progress: b.totalPages && b.totalPages > 0
-        ? Math.max(0, Math.min(100, Math.round(((b.currentPage ?? 0) / b.totalPages) * 100)))
+        ? Math.max(0, Math.min(100, Math.round((pos(b) / b.totalPages) * 100)))
         : 0,
     }))
 }

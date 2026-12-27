@@ -243,7 +243,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-empty p { margin: 0; line-height: 1.6; }
 .hrp-card {
   margin: var(--hf-s-sm) 0; padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.7);
-  border: 1px solid rgba(107, 159, 196, 0.2); border-radius: var(--hf-r-md); cursor: pointer;
+  border: 1px solid rgba(var(--accent-rgb), .2); border-radius: var(--hf-r-md); cursor: pointer;
 }
 .hrp-card.unread { border-left: 3px solid var(--accent-blue); }
 .hrp-card.open { border-color: var(--accent-blue); }

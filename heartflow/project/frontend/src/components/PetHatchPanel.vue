@@ -177,7 +177,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xl) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: rgba(255, 252, 245, 0.06);
-  border: 1px solid rgba(180, 160, 130, 0.16);
+  border: 1px solid rgba(var(--accent-rgb), .16);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-lg);
@@ -307,7 +307,7 @@ onUnmounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(180, 160, 130, 0.18);
+  border: 1px solid rgba(var(--accent-rgb), .18);
   background: var(--bg-surface);
   cursor: pointer;
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);

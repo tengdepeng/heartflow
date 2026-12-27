@@ -219,8 +219,8 @@ function strategyLabel(s: MergeStrategy): string {
 .wmp-arrow { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .wmp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(195, 159, 106, 0.4); background: rgba(195, 159, 106, 0.14);
-  color: #e8d9a8; font-size: var(--hf-f-xs); cursor: pointer;
+  border: 1px solid rgba(var(--accent-rgb), .4); background: rgba(var(--accent-rgb), .14);
+  color: var(--accent-text); font-size: var(--hf-f-xs); cursor: pointer;
 }
 .wmp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .wmp-run { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.5); color: #cfe0b0; }

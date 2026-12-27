@@ -172,6 +172,7 @@ const METRIC_TARGETS: Record<BodyMetricType, { target: number; range: [number, n
   sleep: { target: 8, range: [7, 9], unit: '小时' },
   weight: { target: 70, range: [50, 90], unit: 'kg' },
   heart_rate: { target: 70, range: [60, 100], unit: 'bpm' },
+  spo2: { target: 97, range: [95, 100], unit: '%' },
   energy: { target: 4, range: [3, 5], unit: '级' },
   mood: { target: 7, range: [5, 10], unit: '分' },
   exercise: { target: 30, range: [20, 60], unit: '分钟' },
@@ -181,7 +182,7 @@ const METRIC_TARGETS: Record<BodyMetricType, { target: number; range: [number, n
 }
 
 /** 趋势分析追踪的指标类型 */
-const TRACKED_METRICS: BodyMetricType[] = ['sleep', 'exercise', 'nutrition', 'mood', 'energy', 'water', 'weight', 'heart_rate']
+const TRACKED_METRICS: BodyMetricType[] = ['sleep', 'exercise', 'nutrition', 'mood', 'energy', 'water', 'weight', 'heart_rate', 'spo2']
 
 // ============================================================
 // 工具函数

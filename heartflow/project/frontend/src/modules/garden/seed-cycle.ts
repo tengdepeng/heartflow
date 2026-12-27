@@ -1,10 +1,12 @@
 // ============================================================
-// 专注花园 · 种子库闭环（超级自定义 · 沉默默认）
-// 逸趣阁「心情种子」→ 播种为专注花园品种 → 专注完成收获回种子库。
+// 专注花园 · 种子映射与旧面板开关
+// ------------------------------------------------------------
+// 种子库与花株的长期生长档案统一由 plant-growth.ts 管理：
+// 满 75 分钟才可收成，收成 / 播种共用同一份档案与 usePlaySeeds 种子库。
+// 本文件只保留纯映射（心情 ↔ 花型、收获种子生成）和旧种子面板的默认关开关。
 //
 // 设计纪律：
 // - 总开关默认关：旧安装用户升级后零行为变化。
-// - 只做数据映射，不接管 timer / 专注判定；progress 由视图传入。
 // - 不造第二套种子：复用 usePlaySeeds 的 TimeSeed 与 FocusGarden 的槽位配置。
 // ============================================================
 
@@ -14,42 +16,6 @@ import type { TimeSeed } from '../play/seeds'
 import type { TPlantVariety } from '../emotion/garden-plants'
 
 export const GARDEN_SEED_CYCLE_KEY = 'ui:garden-seed-cycle-on'
-
-/** 收获记录 KV：记录每一轮专注（按完成序号）已收成过哪些槽位，切走/重启都不丢。
- *  结构 { [roundId: string]: string[] }，roundId = 当日完成序号。 */
-export const GARDEN_HARVEST_LOG_KEY = 'ui:garden-harvest-log'
-
-/** 收获日志：key=轮次 id，value=已收获槽位 id 列表 */
-export type HarvestLog = Record<string, string[]>
-
-/** 读取收获日志（fail-soft：脏数据回落空） */
-export function readHarvestLog(): HarvestLog {
-  try {
-    const raw = storage.getKV<unknown>(GARDEN_HARVEST_LOG_KEY, {})
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
-    const out: HarvestLog = {}
-    for (const [round, slots] of Object.entries(raw as Record<string, unknown>)) {
-      if (Array.isArray(slots)) out[round] = slots.filter((s): s is string => typeof s === 'string')
-    }
-    return out
-  } catch {
-    return {}
-  }
-}
-
-/** 某轮某槽位是否已收成过 */
-export function wasHarvested(log: HarvestLog, roundId: string, slotId: string): boolean {
-  return Array.isArray(log[roundId]) && log[roundId].includes(slotId)
-}
-
-/** 标记某轮某槽位已收成，并持久化（只增不删，保历史） */
-export function markHarvested(roundId: string, slotId: string): HarvestLog {
-  const log = readHarvestLog()
-  const slots = log[roundId] ?? []
-  if (!slots.includes(slotId)) log[roundId] = [...slots, slotId]
-  storage.setKV(GARDEN_HARVEST_LOG_KEY, log)
-  return log
-}
 
 /** 心情 → 花型（5 种心情映射到现有 12 品种，不新增品种） */
 export const MOOD_TO_VARIETY: Record<TimeSeed['mood'], TPlantVariety> = {

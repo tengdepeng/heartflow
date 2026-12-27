@@ -91,10 +91,11 @@ describe('useMwPalette', () => {
 describe('useMwPack', () => {
   it('创建包校验空名，创建后重置表单', () => {
     const style = {
+      activeId: 'active-1',
       createFromBaseColor: vi.fn(), activate: vi.fn(),
       exportPack: vi.fn(), importPack: vi.fn(),
     }
-    const p = useMwPack(style as any, 'active-1')
+    const p = useMwPack(style as any)
     p.handleCreatePack()
     expect(style.createFromBaseColor).not.toHaveBeenCalled()
     p.createForm.name = '  测试包  '
@@ -108,8 +109,8 @@ describe('useMwPack', () => {
   })
 
   it('导入解析失败给 error 提示，成功给 success 并激活', () => {
-    const style = { createFromBaseColor: vi.fn(), activate: vi.fn(), exportPack: vi.fn(), importPack: vi.fn() }
-    const p = useMwPack(style as any, 'a')
+    const style = { activeId: 'a', createFromBaseColor: vi.fn(), activate: vi.fn(), exportPack: vi.fn(), importPack: vi.fn() }
+    const p = useMwPack(style as any)
     // 直接验消息状态机（FileReader 回路交由视图真机探针）
     expect(p.importMessage.value).toBe('')
     expect(p.importMessageType.value).toBe('success')

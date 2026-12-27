@@ -62,7 +62,7 @@ function toggleShelfWidget(): void {
 </script>
 
 <style scoped>
-.p3x-panel { padding: 4px 0; }
+.p3x-panel { padding: var(--hf-s-xs) 0; }
 .p3x-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
 .p3x-title { font-size: 16px; }
 .p3x-sub { font-size: 12px; opacity: .7; }

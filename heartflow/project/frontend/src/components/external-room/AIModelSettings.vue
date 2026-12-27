@@ -571,7 +571,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   background: transparent;
 }
 .ai-btn--danger {
-  color: #e08a7a;
+  color: var(--hf-text-danger);
 }
 
 .ai-row {

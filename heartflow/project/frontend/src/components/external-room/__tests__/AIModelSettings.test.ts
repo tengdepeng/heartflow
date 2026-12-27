@@ -108,12 +108,12 @@ describe('外链房 · AI 模型与接口设置', () => {
 
   it('通过表单新增本地提供商：填写后保存即入列', async () => {
     const wrapper = mount(AIModelSettings)
-    await wrapper.find('.ai-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     const inputs = wrapper.findAll('.ai-modal .ai-input')
     await inputs[0].setValue(TEST_ID) // 标识
     await inputs[2].setValue('http://localhost:11434/v1') // baseUrl
     await inputs[4].setValue('qwen2.5:7b') // 模型名
-    await wrapper.findAll('.ai-modal .ai-btn--primary')[0].trigger('click')
+    await wrapper.findAll('.ai-modal .hf-btn--primary')[0].trigger('click')
 
     // 表单关闭且新提供商出现在列表
     expect(wrapper.find('.ai-modal').exists()).toBe(false)
@@ -122,12 +122,12 @@ describe('外链房 · AI 模型与接口设置', () => {
 
   it('标识含非法字符时拒绝保存并提示', async () => {
     const wrapper = mount(AIModelSettings)
-    await wrapper.find('.ai-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     const inputs = wrapper.findAll('.ai-modal .ai-input')
     await inputs[0].setValue('bad id!')
     await inputs[2].setValue('http://localhost:11434/v1')
     await inputs[4].setValue('qwen2.5:7b')
-    await wrapper.findAll('.ai-modal .ai-btn--primary')[0].trigger('click')
+    await wrapper.findAll('.ai-modal .hf-btn--primary')[0].trigger('click')
 
     // 表单不关闭，给出提示
     expect(wrapper.find('.ai-modal').exists()).toBe(true)
@@ -137,13 +137,13 @@ describe('外链房 · AI 模型与接口设置', () => {
 
   it('非本地类型未填 API Key 时拒绝保存', async () => {
     const wrapper = mount(AIModelSettings)
-    await wrapper.find('.ai-btn--primary').trigger('click')
+    await wrapper.find('.hf-btn--primary').trigger('click')
     const inputs = wrapper.findAll('.ai-modal .ai-input')
     await inputs[0].setValue(TEST_ID)
     await inputs[1].setValue('openai') // 类型切为 OpenAI 兼容
     await inputs[2].setValue('https://api.openai.com/v1')
     await inputs[4].setValue('gpt-4o-mini')
-    await wrapper.findAll('.ai-modal .ai-btn--primary')[0].trigger('click')
+    await wrapper.findAll('.ai-modal .hf-btn--primary')[0].trigger('click')
 
     expect(wrapper.find('.ai-modal').exists()).toBe(true)
     expect(wrapper.find('.ai-notice').text()).toContain('API Key')

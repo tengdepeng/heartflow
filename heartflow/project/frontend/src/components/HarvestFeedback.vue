@@ -21,12 +21,17 @@
 
 <script setup lang="ts">
 // 专注完成 · 收成反馈条：完成边沿出现一次，可关闭；开新一轮复位。
-// 门控三株展示（默认开）：花园可见则完成即告知「又长了一寸」，不依赖默认关的种子闭环。
+// 门控三株展示（默认开）：直接读花园长期生长档案，只有当前照料的那株真的满一轮
+// 可收成时才提示收成，否则只说这一株又长了一寸（不再看旧种子库开关）。
 // 只陈述事实，不评价人格、不比较、不制造损失焦虑（留存方案行为红线）。
 import { ref, computed, watch } from 'vue'
 import { useGardenPlantCustom } from '../modules/emotion/use-garden-plant-custom'
-import { useGardenSeedCycle } from '../modules/garden/seed-cycle'
 import { buildHarvestFeedbackCopy } from '../modules/garden/harvest-feedback'
+import {
+  gardenSlotLabel,
+  gardenSlotReady,
+  useGardenPlantGrowth,
+} from '../modules/garden/plant-growth'
 
 const props = withDefaults(defineProps<{
   active: boolean
@@ -34,9 +39,12 @@ const props = withDefaults(defineProps<{
 }>(), { count: 1 })
 
 const { showcase } = useGardenPlantCustom()
-const seedCycle = useGardenSeedCycle()
+const { growth, activeSlot } = useGardenPlantGrowth()
 const showing = ref(false)
-const copy = computed(() => buildHarvestFeedbackCopy(props.count, seedCycle.enabled.value))
+const activeEntry = computed(() => growth.value[activeSlot.value])
+const activeReady = computed(() => gardenSlotReady(activeEntry.value))
+const activeLabel = computed(() => gardenSlotLabel(activeSlot.value))
+const copy = computed(() => buildHarvestFeedbackCopy(props.count, activeReady.value, activeLabel.value))
 
 // 完成边沿（false→true）出现；新一轮（true→false）复位，可再提示下一次。
 watch(() => props.active, (now, was) => {

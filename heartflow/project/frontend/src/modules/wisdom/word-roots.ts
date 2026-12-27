@@ -281,3 +281,182 @@ export function wordRootInsights(word: string, limit = 3): string[] {
   }
   return insights.slice(0, limit)
 }
+
+// ============================================================
+// 词根树（词族）——把「单个词的拆解」升级为「一个词根带出的一族词」
+// ------------------------------------------------------------
+// 借鉴不背单词 / 无痛单词的「词根树 / 词族」落地：以词根为树干，
+// 以「只加前缀 / 只加后缀 / 前缀+后缀」为枝，挂在树上的每个词都由
+// 本文件的拆解引擎真实复核过（引擎拆不出来的词不进树，不硬塞）。
+//
+// 全部本地，零网络；种子词表只是常考词的子集，用户自己输入的词也会
+// 并入池子——所以「你查过的词」会逐步长成自己的词根树。
+// ============================================================
+
+/** 树上的一片叶子：一个实际可拆解的同根词 */
+export interface IFamilyWord {
+  word: string
+  /** 命中的前缀（无则 null） */
+  prefix: string | null
+  /** 命中的后缀（无则 null） */
+  suffix: string | null
+  /** 完整部件序列（前缀 / 词根 / 后缀） */
+  parts: WordPart[]
+}
+
+/** 一棵词根树：树干是词根，四类枝上挂派生词 */
+export interface IRootFamily {
+  root: WordPart
+  /** 只有词根、无词缀 */
+  base: IFamilyWord[]
+  /** 前缀 + 词根 */
+  prefixed: IFamilyWord[]
+  /** 词根 + 后缀 */
+  suffixed: IFamilyWord[]
+  /** 前缀 + 词根 + 后缀 */
+  both: IFamilyWord[]
+  /** 树上全部词数（含 base） */
+  total: number
+}
+
+/** 种子词表：常考词里能被本引擎稳定拆出的同根词（仅作例子，可被用户输入扩充） */
+export const COMMON_FAMILY_WORDS: readonly string[] = [
+  // port 搬运
+  'port', 'export', 'transport', 'report', 'portable', 'reporter',
+  // spect 看
+  'spect', 'inspect', 'respect', 'aspect', 'spectator', 'suspect',
+  // dict 说
+  'dict', 'predict', 'addict',
+  // struct 建造
+  'construct', 'instruct', 'obstruct',
+  // tract 拉
+  'tract', 'attract', 'distract', 'contract', 'tractor', 'subtract', 'retract',
+  // ject 投掷
+  'eject', 'reject', 'project', 'inject', 'object', 'subject',
+  // scrib 写
+  'describe', 'subscribe', 'inscribe',
+  // duct 引导
+  'product', 'conduct',
+  // graph 写画
+  'biography', 'telegraph',
+  // cred 相信
+  'credit', 'incredible', 'credible',
+  // vid / vis 看
+  'video', 'provide', 'visible',
+  // aud 听
+  'audio', 'audience', 'audible',
+  // phon 声音
+  'telephone', 'microphone',
+  // therm 热
+  'thermal', 'thermos',
+  // loc 地方
+  'local', 'location',
+  // mort 死亡
+  'mortal', 'immortal', 'mortality',
+  // mem 记忆
+  'memory', 'remember',
+  // nav 航行
+  'navy', 'navigation',
+  // sens / sent 感觉
+  'sensitive', 'sensation', 'sentiment',
+  // sequ 跟随
+  'sequence',
+  // nov 新
+  'novel',
+  // man 手
+  'manual',
+  // log / bio 生命学问
+  'biology', 'antibiotic',
+]
+
+/** 该词被引擎拆出的核心词根（拆不出时若本身就是词根也认） */
+export function findRootOf(word: string): WordPart | null {
+  const w = word.trim().toLowerCase()
+  if (!w) return null
+  const d = decomposeWord(w)
+  const hit = d.parts.find((p) => p.type === 'root' && p.meaning !== '（未识别）')
+  if (hit) return hit
+  const own = lookupPart(w)
+  return own && own.type === 'root' ? own : null
+}
+
+/** 把一个词折成树上的一片叶子（用于池子里的每个候选词） */
+function toFamilyWord(word: string, rootText: string): IFamilyWord | null {
+  const d = decomposeWord(word)
+  const hit = d.parts.find((p) => p.type === 'root' && p.text === rootText && p.meaning !== '（未识别）')
+  if (!hit) return null
+  const pre = d.parts.find((p) => p.type === 'prefix') || null
+  const suf = d.parts.find((p) => p.type === 'suffix') || null
+  return {
+    word: d.word,
+    prefix: pre ? pre.text : null,
+    suffix: suf ? suf.text : null,
+    parts: d.parts,
+  }
+}
+
+/**
+ * 建一棵词根树。
+ * @param seed 任意词（用户输入的词或某个词根），用于定位树干
+ * @param pool 候选词池，缺省为内置种子词表；会与 seed 合并去重
+ * @returns 找不到词根或一个同根词都没有时返回 null
+ */
+export function buildRootFamily(
+  seed: string,
+  pool: readonly string[] = COMMON_FAMILY_WORDS,
+): IRootFamily | null {
+  const root = findRootOf(seed)
+  if (!root) return null
+
+  const seen = new Set<string>()
+  const base: IFamilyWord[] = []
+  const prefixed: IFamilyWord[] = []
+  const suffixed: IFamilyWord[] = []
+  const both: IFamilyWord[] = []
+
+  const candidates = [seed.trim().toLowerCase(), ...pool]
+  for (const raw of candidates) {
+    const w = (raw || '').trim().toLowerCase().replace(/[^a-z]/g, '')
+    if (w.length < 3 || seen.has(w)) continue
+    seen.add(w)
+    const leaf = toFamilyWord(w, root.text)
+    if (!leaf) continue
+    if (leaf.prefix && leaf.suffix) both.push(leaf)
+    else if (leaf.prefix) prefixed.push(leaf)
+    else if (leaf.suffix) suffixed.push(leaf)
+    else base.push(leaf)
+  }
+
+  const byWord = (a: IFamilyWord, b: IFamilyWord) => a.word.length - b.word.length || a.word.localeCompare(b.word)
+  base.sort(byWord)
+  prefixed.sort(byWord)
+  suffixed.sort(byWord)
+  both.sort(byWord)
+
+  const total = base.length + prefixed.length + suffixed.length + both.length
+  if (total === 0) return null
+  return { root, base, prefixed, suffixed, both, total }
+}
+
+/** 池子里能成族（≥2 词）的词根，按词数降序；供面板做「点词根看词族」的入口 */
+export function listRootFamilies(
+  pool: readonly string[] = COMMON_FAMILY_WORDS,
+  minWords = 2,
+): Array<{ root: WordPart; count: number }> {
+  const counts = new Map<string, { part: WordPart; n: number }>()
+  const seen = new Set<string>()
+  for (const raw of pool) {
+    const w = (raw || '').trim().toLowerCase().replace(/[^a-z]/g, '')
+    if (w.length < 3 || seen.has(w)) continue
+    seen.add(w)
+    const part = findRootOf(w)
+    if (!part) continue
+    const cur = counts.get(part.text)
+    if (cur) cur.n++
+    else counts.set(part.text, { part, n: 1 })
+  }
+  return [...counts.values()]
+    .filter((x) => x.n >= minWords)
+    .map((x) => ({ root: x.part, count: x.n }))
+    .sort((a, b) => b.count - a.count || a.root.text.localeCompare(b.root.text))
+}

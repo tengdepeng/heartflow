@@ -20,8 +20,9 @@
 // - 幂等重放 applyRoomShellAppearance()：App.vue onMounted 调用，确保首屏变量就位。
 // ============================================================
 
-import { ref, type Ref } from 'vue'
+import { ref, watch, type Ref } from 'vue'
 import { storage } from '../../engine/storage'
+import { storageVersion } from '../../engine/storage/version-compat'
 
 export type ContentPadDensity = 'compact' | 'normal' | 'spacious'
 export type HeaderAlign = 'left' | 'center'
@@ -77,6 +78,16 @@ function persistTitleScale(v: TitleScale): void {
   titleScaleRef.value = v
   storage.setKV('room-shell:title-scale', v)
 }
+
+// 桌面端异步存储加载完成后（或导入/清空后）重新同步，防止模块先于 initStorage 求值时丢设置
+watch(storageVersion, () => {
+  contentPadRef.value = storage.getKV<ContentPadDensity>('room-shell:content-pad', 'normal')
+  headerAlignRef.value = storage.getKV<HeaderAlign>('room-shell:header-align', 'left')
+  ornamentRef.value = storage.getKV<boolean>('room-shell:ornament', true)
+  showKickerRef.value = storage.getKV<boolean>('room-shell:show-kicker', true)
+  titleScaleRef.value = storage.getKV<TitleScale>('room-shell:title-scale', 'hero')
+  syncRootVars()
+})
 
 // 模块加载即写一次 :root（首屏即生效，无需等待设置页打开）
 syncRootVars()

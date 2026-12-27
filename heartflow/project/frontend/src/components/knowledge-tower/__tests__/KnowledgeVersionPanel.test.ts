@@ -81,7 +81,7 @@ describe('KnowledgeVersionPanel 版本留档', () => {
     expect(wrapper.text()).toContain('捕获快照')
     expect(wrapper.text()).toContain('这个节点还没有留档')
 
-    await wrapper.find('.kvp-btn').trigger('click')
+    await wrapper.findAll('.hf-btn').find(b => b.text().includes('捕获快照'))!.trigger('click')
     expect(wrapper.text()).toContain('已捕获 v1')
 
     const versions = await storedVersions()

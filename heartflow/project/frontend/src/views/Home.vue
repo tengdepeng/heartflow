@@ -7,9 +7,7 @@
     @pointerup="onAstrolabeLongPressEnd"
     @pointerleave="onAstrolabeLongPressCancel"
   >
-    <!-- 样图复刻·顶部：品牌标识 / 莲花计数。
-         2026-12-16 移除右上统计卡（滕图1/图2 圈注「不要这个东西」）：样图只留品牌+计数，
-         统计在普通首页（关 showcase）仍由决策台/专注小结承载，数据不丢。 -->
+    <!-- 样图复刻·顶部：品牌标识 / 莲花计数（数据来自今日已完成专注数，不丢）。 -->
     <template v-if="gardenPoster">
       <div class="poster-brand">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18 L8 8 L12 14 L16 6 L22 18 Z" /></svg>
@@ -157,8 +155,13 @@
         </div>
       </div>
 
-      <!-- 心流花园：三株为首页核心视觉，默认可见、随本轮专注进度生长（可关：ui:home-garden-showcase） -->
-      <FocusGarden :progress="progress * 100" :poster-mode="gardenPoster" />
+      <!-- 心流花园：三株各自背长期生长档案；点任意一株 → 设为照料中并打开花园小笺 -->
+      <FocusGarden
+        :progress="liveGardenPercent"
+        :session-minutes="currentSessionMinutes"
+        :poster-mode="gardenPoster"
+        @select="openPlantSheet"
+      />
 
       <!-- 今日决策台 / 陪伴条：样图模式（gardenPoster）下收进「今日小笺」的「今日」Tab，
            默认画面只留三株+计时+诗句；关 showcase 回普通首页照常平铺，数据不丢。 -->
@@ -172,7 +175,7 @@
 
       <!-- 收成反馈：专注完成后一条信息性提示（门控种子闭环默认关，仅陈述事实，可关闭） -->
       <HarvestFeedback
-        :active="timer.isCompleted && session.mode === 'focus'"
+        :active="timer.isCompleted && isGardenFocusMode(session.mode)"
         :count="timer.todayCompletedCount"
       />
 
@@ -186,11 +189,7 @@
         />
       </div>
 
-      <GardenSeedCyclePanel
-        v-if="!gardenPoster"
-        :progress="progress * 100"
-        :roundId="gardenRoundId"
-      />
+      <GardenSeedCyclePanel v-if="!gardenPoster" />
 
       <!-- 专注成功 · 水墨庆祝层：仅 focus 模式完成触发，默认关（宪法第二条） -->
       <FocusCelebration
@@ -293,8 +292,17 @@
     <!-- 首次体验引导：总开关默认关、一次展示持久化、勾选才写 KV（超级自定义第二条） -->
     <HomeOnboarding />
 
-    <!-- 桌面收纳空间（安卓桌面文件夹 / 游戏空间式：把常用房间收进一个空间图标） -->
-    <DeskSpaces />
+    <!-- 花园小笺：点三株任一一株打开，看长期累计 / 设为照料 / 收成 / 播种 -->
+    <GardenPlantSheet
+      v-model:open="plantSheetOpen"
+      :slot-id="plantSheetSlot"
+      :live-percent="liveGardenPercent"
+      :live-minutes="currentSessionMinutes"
+      :focus-state="plantSheetFocusState"
+      @start-focus="startFocusFromPlant"
+    />
+
+    <!-- 空间收纳属于安卓桌面小组件，不放在软件首页 -->
   </div>
 </template>
 
@@ -329,7 +337,14 @@ import { useChromeAutoHide } from '../modules/customization/useChromeAutoHide'
 import { useAppearance } from '../modules/customization/useAppearance'
 import FocusStats from '../components/FocusStats.vue'
 import FocusGarden from '../components/FocusGarden.vue'
+import GardenPlantSheet from '../components/GardenPlantSheet.vue'
 import { useGardenPlantCustom } from '../modules/emotion/use-garden-plant-custom'
+import {
+  creditGardenFocusSession,
+  GARDEN_CYCLE_TARGET_MINUTES,
+  isGardenFocusMode,
+  setActiveGardenSlot,
+} from '../modules/garden/plant-growth'
 import HarvestFeedback from '../components/HarvestFeedback.vue'
 import GardenSeedCyclePanel from '../components/GardenSeedCyclePanel.vue'
 import FocusCelebration from '../components/FocusCelebration.vue'
@@ -338,7 +353,6 @@ import TodayDashboard from '../components/TodayDashboard.vue'
 import TodayPocketCard from '../components/TodayPocketCard.vue'
 import GentleNudgeBar from '../components/GentleNudgeBar.vue'
 import QuietRecognitionBar from '../components/QuietRecognitionBar.vue'
-import DeskSpaces from '../components/DeskSpaces.vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
@@ -379,9 +393,87 @@ const {
   remainingSeconds, pomodoroPhase, elapsed, overflowEnabled, isOverflowing,
 } = toRefs(timer)
 
-/** 种子闭环轮次：真实完成序号 = 当日日期 + 今日已完成次数。
- *  完成一轮专注 ⇒ 次数+1 ⇒ 新一轮可收成；跨日自动换轮。 */
-const gardenRoundId = computed(() => `${getLocalDateKey()}-#${timer.todayCompletedCount}`)
+// ---- 心流花园 · 长期生长 / 花园小笺 ----
+const plantSheetOpen = ref(false)
+const plantSheetSlot = ref('novel')
+
+/** 只在真正进行中的专注（运行/暂停，且是会长花的模式）把实时进度加到「照料中」那株；
+ *  完成后立刻交由落盘数据接管，避免已交付的进度在界面重复叠加。
+ *  正计时没有有限总时长，按 75 分钟一轮折算；其余模式按本轮 plannedDuration 折算。 */
+const liveGardenPercent = computed(() => {
+  if (!isGardenFocusMode(session.value?.mode)) return 0
+  if (!isFocusing.value && !isPaused.value) return 0
+  if (session.value?.mode === 'countup') {
+    const targetMs = GARDEN_CYCLE_TARGET_MINUTES * 60000
+    const elapsedMs = Number(elapsed.value)
+    return Number.isFinite(elapsedMs) ? Math.min(100, Math.max(0, (elapsedMs / targetMs) * 100)) : 0
+  }
+  const p = Number(progress.value)
+  return Number.isFinite(p) ? Math.min(100, Math.max(0, p * 100)) : 0
+})
+const currentSessionMinutes = computed(() => {
+  if (session.value?.mode === 'countup') return GARDEN_CYCLE_TARGET_MINUTES
+  const ms = Number(session.value?.plannedDuration ?? 0)
+  if (!Number.isFinite(ms) || ms <= 0) return 25
+  return Math.min(240, Math.max(1, Math.round(ms / 60000)))
+})
+/**
+ * 花园小笺里的计时状态：
+ * - running/paused：本轮是会长进花园的专注模式；
+ * - busy：其他计时（小憩/番茄等）占着，不能从花园小笺另起一轮打断它；
+ * - idle：可以开始照料。
+ */
+const plantSheetFocusState = computed<'idle' | 'running' | 'paused' | 'busy'>(() => {
+  if (!isFocusing.value && !isPaused.value) return 'idle'
+  if (!isGardenFocusMode(session.value?.mode)) return 'busy'
+  return isFocusing.value ? 'running' : 'paused'
+})
+
+/** 点哪株就照料哪株；只有计时完全空闲时才切换「正在照料」，避免中途把进度改记到别的株 */
+function openPlantSheet(slotId: string) {
+  if (plantSheetFocusState.value === 'idle') setActiveGardenSlot(slotId)
+  plantSheetSlot.value = slotId
+  plantSheetOpen.value = true
+}
+
+/** 从小笺直接开始/继续/收起这一轮照料 */
+function startFocusFromPlant(slotId: string) {
+  const state = plantSheetFocusState.value
+  if (state === 'running') {
+    plantSheetOpen.value = false
+    return
+  }
+  if (state === 'paused') {
+    timer.resume()
+    plantSheetOpen.value = false
+    return
+  }
+  if (state === 'busy') return
+  setActiveGardenSlot(slotId)
+  const mode = session.value?.mode
+  if (!isGardenFocusMode(mode) || mode === 'countup') {
+    // 小憩/番茄/正计时不适合直接当这株的一轮：用这株展示的分钟数起一个倒计时
+    const minutes = isGardenFocusMode(mode) && mode !== 'countup' ? currentSessionMinutes.value : 25
+    timer.setMode('countdown', minutes)
+  }
+  timer.start()
+  plantSheetOpen.value = false
+}
+
+/** 一轮专注完成：把真实分钟记到当前照料的那株（sessionId 去重，刷新/切页不重复） */
+watch(
+  () => timer.isCompleted,
+  (completed) => {
+    if (!completed) return
+    if (!isGardenFocusMode(session.value?.mode)) return
+    const sessionId = String(session.value?.id ?? '')
+    if (!sessionId) return
+    const elapsedMs = Number(session.value?.elapsed ?? 0)
+    const minutes = Math.max(1, Math.round(elapsedMs > 0 ? elapsedMs / 60000 : currentSessionMinutes.value))
+    creditGardenFocusSession(sessionId, minutes)
+  },
+  { immediate: true },
+)
 
 function toggle() {
   if (isFocusing.value) timer.pause()
@@ -1206,11 +1298,15 @@ watch(() => timer.isCompleted, (done) => {
    复刻水墨样图布局：把占据 C 位的大玉盘移到角落，三株自然顶到画面中心。
    全部属性只在 .garden-poster 下生效；关掉 showcase 即回旧构图，零残留。 */
 
-/* 样图基调：通篇宣纸暖黄。深色主题原本的暗氛围层会把暖调压成黑，
-   与样图（暖米黄）差得最远；故在 poster 门控下统一铺宣纸底、撤掉暗氛围层。
+/* 2026-12-21 暗夜墨金：从宣纸明调整机收口到深墨底。
+   晨光只留右上角一抹暖晕与底部冷墨呼吸，三株和计时珠才是画面主角；
    关 showcase 后本块全失效，非 poster 页面零影响。 */
 .garden-poster {
-  background: linear-gradient(180deg, #ecdcbd 0%, #e6d4b0 42%, #dcc6a0 100%) !important;
+  background:
+    radial-gradient(86% 50% at 82% 0%, rgba(214, 158, 96, 0.18) 0%, rgba(214, 158, 96, 0) 64%),
+    radial-gradient(72% 44% at 10% 96%, rgba(66, 82, 98, 0.22) 0%, rgba(66, 82, 98, 0) 66%),
+    linear-gradient(180deg, #0b0d12 0%, #101319 46%, #090a0f 100%) !important;
+  color: #efe5d6;
 }
 /* 用户设了自定义壁纸（App.vue 派生 hf-custom-bg）时，样图的不透明宣纸底整块盖住
    全局壁纸 ⇒ 透出壁纸，让「自定义背景」真正可见（滕 12-09 真机截图反馈）。
@@ -1219,48 +1315,87 @@ html.hf-custom-bg .garden-poster {
   background: transparent !important;
 }
 
+/* 花园 poster 模式下，完成反馈条不再夹在三株中间挡住花与标签：
+   改成贴顶的暖宣纸小提示条，桌面/手机都离开画面主体。 */
+.garden-poster :deep(.hf-harvest-feedback) {
+  position: fixed;
+  top: max(70px, env(safe-area-inset-top, 0px) + 16px);
+  left: 50%;
+  z-index: var(--hf-z-toast, 60);
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 28px));
+  margin: 0;
+  border-color: rgba(212, 165, 116, 0.26);
+  background: rgba(22, 20, 18, 0.86);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.42);
+  color: #efe3d1;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.garden-poster :deep(.hf-harvest-feedback__mark) {
+  color: #d9ae74;
+}
+.garden-poster :deep(.hf-harvest-feedback__close) {
+  color: rgba(239, 227, 209, 0.58);
+}
+.garden-poster :deep(.hf-harvest-feedback__close:hover) {
+  color: #efe3d1;
+  background: rgba(212, 165, 116, 0.12);
+}
+
 /* 样图顶部三件套：品牌标识（左上）/ 莲花计数（正中）/ 真实统计卡（右上）。
    fixed 贴视口顶部，z-index 高于远山铺底、低于三株主体；关 showcase 零 DOM。 */
 .poster-brand {
   position: fixed;
-  top: 20px;
-  left: 28px;
+  top: calc(24px + env(safe-area-inset-top, 0px));
+  left: clamp(20px, 3vw, 36px);
   z-index: var(--hf-z-raised, 3);
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1rem;
-  letter-spacing: 0.14em;
-  color: #6b4a24;
-  text-shadow: 0 1px 0 rgba(255, 250, 235, 0.5);
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: rgba(240, 230, 214, 0.84);
+  text-shadow: none;
 }
 .poster-brand svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   fill: none;
-  stroke: #8a6636;
-  stroke-width: 1.4;
+  stroke: #d4a574;
+  stroke-width: 1.5;
   stroke-linejoin: round;
+  opacity: 0.92;
 }
 .poster-bloom-count {
   position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  right: clamp(20px, 3vw, 36px);
+  left: auto;
+  transform: none;
   z-index: var(--hf-z-raised, 3);
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.9rem;
-  letter-spacing: 0.08em;
-  color: #6b4a24;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: #e7d4b6;
 }
 .poster-bloom-count svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   fill: none;
-  stroke: #9a7440;
-  stroke-width: 1.2;
+  stroke: #d4a574;
+  stroke-width: 1.4;
+  opacity: 0.95;
 }
 .poster-stats-slot {
   position: fixed;
@@ -1273,37 +1408,40 @@ html.hf-custom-bg .garden-poster {
   opacity: 0 !important;
 }
 
-/* 水墨远山铺底：样图上半段纯远景（裁掉了大字/三株/计时器），
-   底部渐隐到宣纸底色；深底浅底同一张图，关 showcase 即零残留。 */
+/* 夜山铺底：把原本的米黄山水压成冷墨远山（色相转青蓝、压暗、降饱和），
+   顶部与底部用遮罩融进深墨底；太阳转为冷月意象，只作气氛不抢三株。 */
 .garden-poster::before {
   content: '';
   position: fixed;
-  left: 0; right: 0; top: 0;
-  height: 74vh;
+  left: 0; right: 0; top: 0; bottom: 0;
   z-index: 0;
   pointer-events: none;
   background-image: url('/icons/garden-ink-far.png');
-  /* 原图 1536×330 是宽幅山水横卷（≈4.65:1）；100% 100% 会把它硬拉成竖屏
-     （实测横向压到 25%/纵向拉到 189%，山形塔影全变形）。cover 保持原比例，
-     居中偏上取景，山水不变形；底缘已有 mask 渐隐到宣纸色，衔接自然。 */
   background-size: cover;
-  background-position: center 38%;
+  background-position: center 32%;
   background-repeat: no-repeat;
-  opacity: 0.9;
-  filter: saturate(1.08) brightness(1.04);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.9) 48%, transparent 94%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.9) 48%, transparent 94%);
+  opacity: 0.34;
+  filter: brightness(0.44) saturate(0.52) hue-rotate(168deg) contrast(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 38%, transparent 74%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 38%, transparent 74%);
 }
-[data-bg="light"] .garden-poster::before {
-  opacity: 0.86;
-  filter: saturate(0.95) brightness(1.02);
+/* 前景光场：三株背后一团极淡暖金月晕 + 四周暗角，把视线收进画面中央。 */
+.garden-poster::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 34% at 50% 46%, rgba(224, 178, 116, 0.11) 0%, rgba(224, 178, 116, 0) 70%),
+    radial-gradient(120% 95% at 50% 46%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.42) 100%);
 }
-/* 有自定义壁纸时远山收敛为极淡意象，避免 74vh 水墨图盖住用户选的背景 */
+/* 有自定义壁纸时远山收敛为极淡意象，避免山水图盖住用户选的背景 */
 html.hf-custom-bg .garden-poster::before {
-  opacity: 0.28;
+  opacity: 0.14;
 }
-html.hf-custom-bg[data-bg="light"] .garden-poster::before {
-  opacity: 0.24;
+html.hf-custom-bg .garden-poster::after {
+  background: radial-gradient(120% 95% at 50% 46%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.28) 100%);
 }
 .garden-poster .home-atmosphere,
 .garden-poster .moonlight-hills,
@@ -1332,27 +1470,29 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   transform: translateX(-50%);
   width: min(440px, calc(100vw - 24px));
   z-index: calc(var(--hf-z-raised) + 3);
-  padding: 10px 14px;
-  border-radius: 14px;
-  border-color: rgba(122, 74, 19, 0.24);
-  background: rgba(255, 250, 240, 0.95);
-  box-shadow: 0 10px 28px rgba(66, 42, 18, 0.16);
+  padding: 12px 14px;
+  border-radius: 16px;
+  border-color: rgba(212, 165, 116, 0.24);
+  background: rgba(22, 20, 18, 0.88);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   transition: opacity var(--hf-motion-md, 160ms) var(--hf-ease-base, ease), visibility var(--hf-motion-md, 160ms);
 }
-.garden-poster .hf-focus-nudge-text { color: #3d2b18; font-size: 0.82rem; line-height: 1.5; }
-.garden-poster .hf-focus-nudge-text b { color: #9c3f2e; }
+.garden-poster .hf-focus-nudge-text { color: #efe3d1; font-size: 0.82rem; line-height: 1.5; }
+.garden-poster .hf-focus-nudge-text b { color: #e3b47a; }
 .garden-poster .hf-focus-nudge-accept {
-  border-color: #7a4a13;
-  background: #7a4a18;
-  color: #fff6e6;
+  border-color: rgba(212, 165, 116, 0.6);
+  background: #d4a574;
+  color: #1c150d;
 }
 .garden-poster .hf-focus-nudge-dismiss {
-  border-color: rgba(122, 74, 19, 0.24);
-  color: #6b4216;
+  border-color: rgba(240, 230, 214, 0.16);
+  color: rgba(240, 230, 214, 0.72);
 }
 .garden-poster .hf-focus-nudge-accept:focus-visible,
 .garden-poster .hf-focus-nudge-dismiss:focus-visible {
-  outline: 2px solid #9c3f2e;
+  outline: 2px solid #d4a574;
   outline-offset: 2px;
 }
 .garden-poster.pocket-open .hf-focus-nudge {
@@ -1366,8 +1506,8 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
    拖动坐标与边界钳制同步改为视口坐标系。 */
 .garden-poster .focus-orb {
   position: fixed;
-  right: clamp(16px, 3vw, 44px);
-  bottom: clamp(150px, 24vh, 230px);
+  right: clamp(22px, 3.6vw, 48px);
+  bottom: clamp(124px, 16vh, 168px);
   margin: 0;
   z-index: calc(var(--hf-z-raised) + 2);
 }
@@ -1382,14 +1522,22 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   position: absolute;
   right: -2px;
   top: -30px;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(var(--hf-ink-warm-224-169-109-rgb), 0.55);
-  background: rgba(24, 18, 14, 0.86);
-  color: #ecd6b5;
-  font-size: var(--hf-f-micro);
-  letter-spacing: 0.04em;
-  line-height: 1.5;
+  border: 1px solid rgba(240, 230, 214, 0.14);
+  background: rgba(24, 21, 18, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  color: rgba(240, 230, 214, 0.78);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
   cursor: pointer;
   z-index: 8;
@@ -1398,27 +1546,35 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   top: auto;
   bottom: -30px;
 }
-[data-bg="light"] .garden-poster .orb-reset-pos {
-  background: rgba(255, 250, 240, 0.92);
-  color: #7a4a13;
-  border-color: rgba(122, 74, 19, 0.45);
-}
 .garden-poster .orb-reset-pos:hover,
 .garden-poster .orb-reset-pos:focus-visible {
   outline: 2px solid var(--accent, #d4a15a);
   outline-offset: 2px;
 }
 .garden-poster .focus-orb :deep(.bead-svg) {
-  width: 190px;
-  height: 190px;
-  filter: drop-shadow(0 2px 10px rgba(var(--accent-rgb), 0.28));
+  width: 180px;
+  height: 180px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.38));
 }
 .garden-poster .focus-orb :deep(.bead-time) {
-  font-size: var(--hf-f-3xl);
-  text-shadow: 0 1px 2px rgba(255, 240, 210, 0.6);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.94;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
 }
 .garden-poster .focus-orb :deep(.bead-aura) {
-  inset: -22px;
+  inset: -18px;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 165, 116, 0.16) 0%, rgba(212, 165, 116, 0) 68%);
+}
+/* JadeBead 内部还嵌着一颗 orb 玻璃球（.bead-glass > .ms-orb）与涟漪/粒子；
+   海报模式把它们全部收起，只留上面的暗铜表盘 + 时间，避免白玻璃球盖住金盘。 */
+.garden-poster .focus-orb :deep(.bead-glass),
+.garden-poster .focus-orb :deep(.bead-ripples),
+.garden-poster .focus-orb :deep(.bead-particles),
+.garden-poster .focus-orb :deep(.bead-svg) {
+  display: none !important;
 }
 /* 右下角计时器换皮：暖金发光环 + 琥珀实心盘 + 白字（复刻样图金线圆）。
    JadeBead 全局复用，不动组件本身，只在样图构图下隐藏白瓷玻璃层、垫琥珀盘。
@@ -1435,102 +1591,144 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   content: '';
   position: absolute;
   left: 50%; top: 50%;
-  width: 62%; height: 62%;
+  width: 68%; height: 68%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 28%, rgba(255,228,170,0.95) 0%, rgba(214,158,88,0.95) 45%, rgba(150,96,44,0.92) 100%);
+  /* 暗铜墨金计时珠：不再用发光糖果球，改成深色磨砂表盘 + 一圈金线，
+     与暗夜墨金背景同族，时间用暖象牙金，一眼可读。 */
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 226, 178, 0.16) 0%, rgba(255, 226, 178, 0) 42%),
+    linear-gradient(158deg, #3a3024 0%, #241e17 48%, #14110d 100%);
   box-shadow:
-    0 0 0 2px rgba(255,214,140,0.9),
-    0 0 0 5px rgba(255,196,110,0.45),
-    0 0 18px 6px rgba(255,190,100,0.55),
-    inset 0 2px 10px rgba(255,240,200,0.35);
+    0 0 0 1px rgba(226, 184, 122, 0.62),
+    0 0 0 5px rgba(212, 165, 116, 0.09),
+    0 16px 36px rgba(0, 0, 0, 0.48),
+    inset 0 1px 1px rgba(255, 236, 204, 0.18);
   z-index: 1;
   pointer-events: none;
 }
-/* 四刻度点（样图上/下/左/右各一个小白点） */
+/* 四刻度点（上/下/左/右）：极细金点，只作仪盘暗示 */
 .garden-poster .focus-orb .gesture-surface::after {
   content: '';
   position: absolute;
   left: 50%; top: 50%;
-  width: 78%; height: 78%;
+  width: 88%; height: 88%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgba(255,220,150,0.95) 2px, transparent 2.5px) 50% 0% / 100% 100% no-repeat,
-    radial-gradient(circle, rgba(255,220,150,0.95) 2px, transparent 2.5px) 100% 50% / 100% 100% no-repeat,
-    radial-gradient(circle, rgba(255,220,150,0.95) 2px, transparent 2.5px) 50% 100% / 100% 100% no-repeat,
-    radial-gradient(circle, rgba(255,220,150,0.95) 2px, transparent 2.5px) 0% 50% / 100% 100% no-repeat;
+    radial-gradient(circle, rgba(236, 198, 142, 0.55) 1.5px, transparent 2px) 50% 0% / 100% 100% no-repeat,
+    radial-gradient(circle, rgba(236, 198, 142, 0.55) 1.5px, transparent 2px) 100% 50% / 100% 100% no-repeat,
+    radial-gradient(circle, rgba(236, 198, 142, 0.55) 1.5px, transparent 2px) 50% 100% / 100% 100% no-repeat,
+    radial-gradient(circle, rgba(236, 198, 142, 0.55) 1.5px, transparent 2px) 0% 50% / 100% 100% no-repeat;
   z-index: 2;
   pointer-events: none;
 }
 .garden-poster .focus-orb .bead-svg { z-index: 3; position: relative; }
 .garden-poster .focus-orb .bead-time {
-  color: rgb(var(--hf-ink-gray-255-255-255-rgb));
-  text-shadow: 0 1px 3px rgba(80,40,10,0.5);
-}
-/* 浅底：琥珀盘加深一档，避免白字压浅盘对比度不足 */
-[data-bg="light"] .garden-poster .focus-orb .gesture-surface::before {
-  background: radial-gradient(circle at 38% 28%, rgba(196,132,62,0.96) 0%, rgba(158,100,44,0.96) 48%, rgba(112,66,28,0.94) 100%);
+  color: #f3ddb9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
-/* 三株：下移到样图的画面中下区、放大到更接近样图体量。
-   transform 只做视觉位移，不动 flex 布局；关 showcase 后整块失效。 */
+/* 三株：暗夜里的三株墨金花。错落排布（中株略高、左右略低）形成呼吸感，
+   不再三等分平铺；只做视觉位移，点击区仍随按钮走。关 showcase 后整块失效。 */
 .garden-poster :deep(.fg) {
   max-width: 880px;
   margin: 0 auto;
-  transform: translateY(clamp(40px, 16vh, 160px));
+  transform: translateY(clamp(8px, 4vh, 46px));
 }
 .garden-poster :deep(.fg-plants) {
-  gap: clamp(28px, 6vw, 84px);
+  gap: clamp(10px, 5vw, 64px);
+  align-items: end;
 }
 .garden-poster :deep(.fg-plant) {
-  transform: scale(1.3);
+  background: transparent;
+  padding: 10px 2px 6px;
+  border-radius: 22px;
+  transition: transform 260ms var(--hf-ease-smooth, cubic-bezier(.22,.61,.36,1)), background 200ms ease;
 }
-/* 诗句：样图在画面底部、深褐大字。poster 统一暖宣纸底 ⇒ 深褐大字保证可读 */
+.garden-poster :deep(.fg-plant:nth-child(1)) { transform: translateY(14px); }
+.garden-poster :deep(.fg-plant:nth-child(2)) { transform: translateY(-10px); }
+.garden-poster :deep(.fg-plant:nth-child(3)) { transform: translateY(20px); }
+.garden-poster :deep(.fg-plant:hover),
+.garden-poster :deep(.fg-plant:focus-visible) {
+  background: rgba(212, 165, 116, 0.065);
+  transform: translateY(-4px);
+}
+.garden-poster :deep(.fg-plant:nth-child(1):hover),
+.garden-poster :deep(.fg-plant:nth-child(1):focus-visible) { transform: translateY(8px); }
+.garden-poster :deep(.fg-plant:nth-child(3):hover),
+.garden-poster :deep(.fg-plant:nth-child(3):focus-visible) { transform: translateY(14px); }
+.garden-poster :deep(.fg-plant:active) {
+  transform: scale(0.97);
+}
+.garden-poster :deep(.flower-svg) {
+  filter: drop-shadow(0 10px 22px rgba(212, 165, 116, 0.13));
+}
+.garden-poster :deep(.fg-soil) {
+  background: radial-gradient(ellipse at center, rgba(212, 165, 116, 0.34) 0%, rgba(212, 165, 116, 0.12) 46%, transparent 74%);
+}
+/* 诗句：暗夜底部一行低饱和象牙金小字，克制、留白 */
 .garden-poster :deep(.fg-footnote) {
-  margin-top: 56px;
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: #5a3f22;
-  text-shadow: 0 1px 1px rgba(255, 248, 230, 0.6);
+  margin-top: clamp(30px, 6vh, 54px);
+  font-size: clamp(0.86rem, 1vw, 0.98rem);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: rgba(235, 220, 198, 0.6);
+  text-shadow: none;
 }
 /* poster 暖底上的文字统一深墨褐：深主题的浅色文字在宣纸上会消失，
    这里给一档确定性深墨；关 showcase 后整块失效，组件原色不变。 */
 .garden-poster :deep(.fg-head) { display: none; }
-.garden-poster :deep(.fg-kicker) { color: #7a4a13 !important; }
-.garden-poster :deep(.fg-progress-note) { color: #6b5638 !important; }
-.garden-poster :deep(.fg-label) { color: #3d2b18 !important; order: -1; margin-bottom: 4px; }
+.garden-poster :deep(.fg-kicker) { color: #d4a574 !important; }
+.garden-poster :deep(.fg-progress-note) { color: rgba(235, 220, 198, 0.55) !important; }
+.garden-poster :deep(.fg-label) {
+  color: #efe4d3 !important;
+  order: -1;
+  margin-bottom: 4px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.garden-poster :deep(.fg-tending) {
+  color: #e6c08c;
+  border-color: rgba(212, 165, 116, 0.34);
+  background: rgba(212, 165, 116, 0.1);
+}
 /* 品种名「荷/兰/竹」：GardenFlower 内部 .flower-label 靠 0.7 透明继承浅色，
-   暖宣纸上会褪色 ⇒ poster 下定色深墨并提不透明度 */
+   暗底上提回不透明象牙白，避免发灰 */
 .garden-poster :deep(.flower-label) {
-  color: #4a3520 !important;
+  color: rgba(238, 227, 210, 0.86) !important;
   opacity: 1 !important;
 }
-.garden-poster :deep(.fg-stage) { color: #6b5638 !important; }
+.garden-poster :deep(.fg-stage) { color: rgba(235, 220, 198, 0.44) !important; letter-spacing: 0.04em; }
 .garden-poster :deep(.fg-progress) {
-  background: rgba(90, 63, 34, 0.24) !important;
+  width: 64%;
+  height: 2px;
+  background: rgba(240, 226, 206, 0.12) !important;
 }
-/* 墨色块面：样图是粉荷、墨叶、深墨勾线。poster 统一暖宣纸底 ⇒
-   深墨色保证可读；只覆盖 poster 视觉，关 showcase 后组件原色不变。 */
+.garden-poster :deep(.fg-progress-fill) {
+  background: linear-gradient(90deg, rgba(212, 165, 116, 0.5), #ecc891);
+}
+/* 墨色块面：暗底上改用低饱和墨金/苍绿，提亮花瓣与勾线但不荧光；
+   只覆盖 poster 视觉，关 showcase 后组件原色不变。 */
 .garden-poster :deep(.fg-plant:nth-child(1) .flower-svg > g:first-of-type > g:first-of-type > path) {
-  fill: #c9716c !important;
+  fill: #d9a886 !important;
 }
 .garden-poster :deep(.fg-plant:nth-child(2) .flower-svg > g:first-of-type > g:first-of-type > path),
 .garden-poster :deep(.fg-plant:nth-child(3) .flower-svg > g:first-of-type > g:first-of-type > path) {
-  fill: #4a5c46 !important;
+  fill: #93a888 !important;
 }
 .garden-poster :deep(.leaf-fill path) {
-  fill: #46563f !important;
-  opacity: 0.86 !important;
+  fill: #647a61 !important;
+  opacity: 0.8 !important;
 }
 .garden-poster :deep(.form-skeleton path) {
-  stroke: #4a3f30 !important;
-  opacity: 0.9 !important;
+  stroke: #a3957e !important;
+  opacity: 0.95 !important;
 }
 .garden-poster :deep(.flower-svg > line) {
-  stroke: #5a4c38 !important;
-  opacity: 0.85 !important;
+  stroke: #9e8f77 !important;
+  opacity: 0.8 !important;
 }
 
 /* 种子库引导卡：只在首页这一处挂载，删不得。收进珠子，点击展开才浮出（触屏可点）。
@@ -1551,12 +1749,14 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   opacity: 1;
   transform: translateY(0);
 }
-/* 种子库卡与沉浸条同为深底组件，浮到宣纸上时白字看不清；统一换浅底墨褐字 */
+/* 种子库卡：暗夜墨金浮层，与今日小笺同材质（深墨玻璃 + 金发丝线），不再切回浅宣纸。 */
 .garden-poster :deep(.gsc) {
-  border-color: rgba(122, 74, 19, 0.2);
-  background: rgba(255, 250, 240, 0.96);
-  box-shadow: 0 12px 34px rgba(66, 42, 18, 0.18);
-  color: #5c3d19;
+  border-color: rgba(212, 165, 116, 0.22);
+  background: linear-gradient(170deg, rgba(34, 29, 24, 0.93), rgba(17, 15, 13, 0.95));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.46);
+  color: #efe4d4;
 }
 .garden-poster :deep(.gsc-badge),
 .garden-poster :deep(.gsc-note),
@@ -1564,14 +1764,14 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
 .garden-poster :deep(.gsc-desc),
 .garden-poster :deep(.gsc-mood),
 .garden-poster :deep(.gsc-variety),
-.garden-poster :deep(.gsc-content) { color: #5c3d19; }
+.garden-poster :deep(.gsc-content) { color: rgba(239, 228, 212, 0.68); }
 .garden-poster :deep(.gsc-card),
-.garden-poster :deep(.gsc-item) { border-color: rgba(122, 74, 19, 0.16); }
+.garden-poster :deep(.gsc-item) { border-color: rgba(240, 230, 214, 0.09); }
 .garden-poster :deep(.gsc-btn--ghost),
 .garden-poster :deep(.gsc-sow),
-.garden-poster :deep(.gsc-harvest) { color: #6b4216; border-color: rgba(122, 74, 19, 0.28); }
-.garden-poster :deep(.gsc-btn) { background: #c8912f; color: #3a2408; border-color: #a9751f; }
-.garden-poster :deep(.gsc-harvest--ready) { color: #8a5a22; border-color: #8a5a22; }
+.garden-poster :deep(.gsc-harvest) { color: #e6c08c; border-color: rgba(212, 165, 116, 0.34); }
+.garden-poster :deep(.gsc-btn) { background: #d4a574; color: #1c150d; border-color: #d4a574; }
+.garden-poster :deep(.gsc-harvest--ready) { color: #e6c08c; border-color: rgba(212, 165, 116, 0.5); }
 /* poster 宣纸底上的深主题卡片（今日决策台 / 陪伴条 / 专注小结）文字发灰：
    这些卡片浮在浅宣纸上却沿用深主题的 --text-* 浅色变量，截图实测近不可读。
    局部重定义文字令牌为深墨褐（与 .gsc / 沉浸条同套路），一处覆盖全部后代；
@@ -1663,19 +1863,32 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
     transform: none;
     margin-top: calc(var(--hf-s-md, 16px) + 48px);
   }
+  /* 暗夜墨金构图校正：去掉旧宣纸卡片后，三株+诗句需要往下沉到画面中段，
+     与右下计时珠/底部浮岛形成上中下呼吸，不留上半截拥挤+下半截空洞。 */
+  .garden-poster :deep(.fg) {
+    transform: translateY(clamp(44px, 12vh, 104px));
+  }
   .garden-poster :deep(.fg-plant) {
     transform: none;
   }
+  .garden-poster :deep(.fg-plant:nth-child(1)) { transform: translateY(8px); }
+  .garden-poster :deep(.fg-plant:nth-child(2)) { transform: translateY(-4px); }
+  .garden-poster :deep(.fg-plant:nth-child(3)) { transform: translateY(12px); }
   .garden-poster :deep(.fg-plants) {
-    gap: 4px;
+    gap: 2px;
   }
+  .garden-poster :deep(.fg-label) {
+    font-size: 0.86rem;
+    letter-spacing: 0.1em;
+  }
+  .garden-poster :deep(.fg-progress) { width: 58%; }
   .garden-poster :deep(.fg-footnote) {
-    margin-top: 20px;
-    font-size: 0.9rem;
-    /* 窄屏计时器在右下、与诗句同高：收窄并左对齐，避免末字被琥珀盘压住 */
-    max-width: calc(100% - 118px);
+    margin-top: 26px;
+    max-width: 100%;
     margin-left: 0;
-    text-align: left;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
   }
 }
 
@@ -1717,14 +1930,14 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   gap: 3px;
   padding: 10px 4px;
   border-radius: 12px;
-  background: linear-gradient(160deg, rgba(255, 251, 240, 0.9), rgba(243, 230, 205, 0.8));
-  border: 1px solid rgba(122, 74, 19, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(240, 230, 214, 0.08);
   text-align: center;
 }
-.pocket-stat-k { font-size: 0.7rem; letter-spacing: 0.04em; color: #7a5630; }
-.pocket-stat-v { font-size: 1.12rem; font-weight: 600; color: #4a3118; line-height: 1.15; }
-.pocket-stat-v small { font-size: var(--hf-f-micro); font-weight: 500; color: #7a5630; }
-.pocket-stat-note { font-size: var(--hf-f-micro); color: rgba(92, 61, 25, 0.62); line-height: 1.3; }
+.pocket-stat-k { font-size: 0.7rem; letter-spacing: 0.04em; color: rgba(239, 228, 212, 0.52); }
+.pocket-stat-v { font-size: 1.12rem; font-weight: 600; color: #f0e4d2; line-height: 1.15; }
+.pocket-stat-v small { font-size: var(--hf-f-micro); font-weight: 500; color: rgba(239, 228, 212, 0.55); }
+.pocket-stat-note { font-size: var(--hf-f-micro); color: rgba(239, 228, 212, 0.42); line-height: 1.3; }
 .pocket-week {
   display: flex;
   align-items: flex-end;
@@ -1732,17 +1945,17 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   height: 46px;
   margin-top: 12px;
   padding: 8px 10px 0;
-  border-top: 1px solid rgba(122, 74, 19, 0.14);
+  border-top: 1px solid rgba(240, 230, 214, 0.08);
 }
 .pocket-week-bar {
   flex: 1;
   min-height: 3px;
   border-radius: 3px 3px 0 0;
-  background: linear-gradient(to top, rgba(158, 116, 62, 0.45), rgba(206, 168, 106, 0.8));
+  background: rgba(212, 165, 116, 0.22);
 }
 .pocket-week-bar.is-today {
-  background: linear-gradient(to top, #b8863f, #e6bd77);
-  box-shadow: 0 0 8px rgba(184, 134, 63, 0.4);
+  background: linear-gradient(to top, #b98650, #e8c38d);
+  box-shadow: 0 0 10px rgba(212, 165, 116, 0.35);
 }
 .pocket-immersive {
   display: flex;
@@ -1751,30 +1964,30 @@ html.hf-custom-bg[data-bg="light"] .garden-poster::before {
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(122, 74, 19, 0.14);
+  border-top: 1px solid rgba(240, 230, 214, 0.08);
 }
 .pocket-immersive-modes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .pocket-mode-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(122, 74, 19, 0.24);
-  background: rgba(255, 250, 240, 0.9);
-  color: #7a5630;
+  border: 1px solid rgba(240, 230, 214, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(239, 228, 212, 0.68);
   font-size: 0.72rem;
   cursor: pointer;
 }
-.pocket-mode-chip.active { background: #8a5a22; color: #fff6e6; border-color: #6b4216; }
+.pocket-mode-chip.active { background: rgba(212, 165, 116, 0.18); color: #f2d8b2; border-color: rgba(212, 165, 116, 0.45); }
 .pocket-mode-chip:focus-visible,
 .pocket-immersive-btn:focus-visible {
-  outline: 2px solid var(--accent, #d4a15a);
+  outline: 2px solid #d4a574;
   outline-offset: 2px;
 }
 .pocket-immersive-btn {
   padding: 6px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(122, 74, 19, 0.28);
-  background: rgba(122, 74, 19, 0.08);
-  color: #6b4216;
+  border: 1px solid rgba(212, 165, 116, 0.28);
+  background: rgba(212, 165, 116, 0.08);
+  color: #e6c08c;
   font-size: 0.76rem;
   cursor: pointer;
 }

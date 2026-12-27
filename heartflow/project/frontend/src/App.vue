@@ -1,4 +1,6 @@
 <template>
+  <!-- 伪装模式（一本日记 · 默认关）：激活时整棵主壳不渲染，杜绝真实条目文本与计数泄漏到 DOM -->
+  <template v-if="!decoyActive">
   <!-- 全局启动锁（静读天下 P3 · 默认关）：独立节点不打断 UnlockGate/app-shell 条件链；
        未配置时组件内部不渲染任何内容，零行为变化 -->
   <AppLockGate :suspended="showUnlock" />
@@ -11,7 +13,9 @@
         'rail-text': sidebarCollapseMode === 'rail-text',
         'rail-three': sidebarCollapseMode === 'three-state',
         'chrome-hidden': chromeHidden, 'immersive-timer': immersiveTimer, 'is-mobile': isMobile, 'docked-mode': navMode === 'docked', 'surface-3d': is3dShell, 'sidebar-glass': sidebarBgMode === 'glass',
-        'tile-lite': tileLiteMode !== 'off', 'tile-lite-deep': tileLiteMode === 'performance', 'route-home': currentRoomId === 'home'
+        'tile-lite': tileLiteMode !== 'off', 'tile-lite-deep': tileLiteMode === 'performance', 'route-home': currentRoomId === 'home',
+        'mobile-drawer-open': isMobileOrTablet && !sidebarCollapsed,
+        'has-base-media': hasBaseMedia
       }" :style="shellStyle">
     <!-- 全局自定义背景层：垫在画布之下，跨路由持久化 -->
     <!-- effectiveBackground 已注入单房间覆盖的背景场景（否则跟随全局） -->
@@ -222,7 +226,7 @@
     <div v-if="isMobileOrTablet && !sidebarCollapsed" class="sidebar-overlay" @click="setSidebarCollapsed(true); setSidebarPinned(false)"></div>
 
     <!-- 主内容区（就地绑定单房间覆盖的 CSS 变量，不污染侧栏/壳层） -->
-    <main class="main-content" :style="mainStyleVars">
+    <main ref="mainContentRef" class="main-content" :style="mainStyleVars">
       <!--
         真太阳时 · 共享时钟条（形态① · time:solar-clock）
         挂在此处而非各房间内部 ⇒ **一处改动、全房间生效**，这正是「跨房间联动」的落法。
@@ -330,6 +334,8 @@
   <!-- 桌面美化层 AuraLayer：透明常驻浮层 + 多元氛围主题。
        aura 窗（Tauri 透明窗）下主壳经 v-else-if 隐藏，仅渲染此层。 -->
   <AuraLayer />
+  </template>
+  <DecoyModeOverlay v-else />
 </template>
 
 <script setup lang="ts">
@@ -348,7 +354,12 @@ const UnlockGate = defineAsyncComponent(() => import('./components/safety/Unlock
 // 静读天下 P3 · 应用锁（默认关）：未配置时组件内部零渲染，异步加载不进首屏关键包
 const AppLockGate = defineAsyncComponent(() => import('./components/AppLockGate.vue'))
 const ShelfLockGate = defineAsyncComponent(() => import('./components/ShelfLockGate.vue'))
+// 伪装模式（一本日记 · 默认关）：仅 decoyActive 时加载无害界面
+const DecoyModeOverlay = defineAsyncComponent(() => import('./components/DecoyModeOverlay.vue'))
+import { decoyActive, useDecoyMode } from './modules/reward/decoy-mode'
 import { useRoomNavigation } from './composables/useRoomNavigation'
+import { suppressNextFourDRouteRedirect } from './modules/canvas/four-d-route-entry'
+import { rememberFourDSpaceMode, rememberLegacySpaceMode, isLegacySpaceMode } from './modules/canvas/space-mode'
 import { getAllRooms, getRoomByPath, type RoomNode, type RoomGroup, type RoomSlot, type RoomDomain } from './engine/room-graph'
 import { getRoomTemplate } from './engine/room-template'
 import NavTreeNode from './components/NavTreeNode.vue'
@@ -360,6 +371,7 @@ import type { BackgroundMediaConfig } from './types'
 import { useAstrolabe } from './modules/astrolabe'
 import { useLayerSwitch } from './composables/useLayerSwitch'
 import { useGlobalFileDrop } from './composables/useGlobalFileDrop'
+import { useNativeBookImport } from './modules/reading/use-native-book-import'
 import { safePush } from '@/utils/router-safe'
 const CommandPalette = defineAsyncComponent(() => import('./components/CommandPalette.vue'))
 const RoomAppearancePopover = defineAsyncComponent(() => import('./components/RoomAppearancePopover.vue'))
@@ -369,6 +381,9 @@ import { applyAndroidStatusBar } from './modules/customization/android-status-ba
 import { applyAdvisorFloat } from './modules/customization/android-advisor-float'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
 import { showToast } from './modules/toast'
+import { useBookmarks } from './modules/bookmarks'
+import { syncKeeperFromBookmarks } from './modules/bookmarks/keeper'
+import { isExternalLinkBlocked } from './engine/compliance-gate'
 import { useRoomStyle } from './modules/customization/useRoomStyle'
 import { useRoomPalette } from './modules/customization/useRoomPalette'
 import { initDesignTokens, roomTokenVars } from './composables/useDesignTokens'
@@ -424,6 +439,7 @@ import { initAppearance } from './modules/customization/useAppearance'
 import { ROUTE_TRANSITION_DONE_KEY } from './composables/useViewEntrance'
 import { useConfig } from './resonance/bridges/config'
 import HomeBackgroundMedia from './components/HomeBackgroundMedia.vue'
+import { useBackgroundSlideshow } from './modules/background'
 import RouteProgress from './components/RouteProgress.vue'
 import GlowOverlay from './components/GlowOverlay.vue'
 import MobileSilentOverlay from './components/MobileSilentOverlay.vue'
@@ -518,6 +534,8 @@ const router = useRouter()
 const { open: openLayerSwitch } = useLayerSwitch()
 // 全局文件拖入监听：拖入 .md/.txt/.pdf/图片 → emit hf://files-dropped
 useGlobalFileDrop()
+// Android 文档“打开方式”/分享文件：原生桥 → 入书架 → 自动打开阅读器
+useNativeBookImport()
 
 const commandItems = computed<CommandItem[]>(() => {
   const roomPaths = new Set(getAllRooms().map((r) => r.path))
@@ -599,7 +617,24 @@ const commandItems = computed<CommandItem[]>(() => {
       }
     }
   }
-  return [...roomActions, ...actions, ...rooms, ...pages]
+  // ---- 书签直达（Cmd/Ctrl+K 输入标题/URL/标签，回车直达；受宪法第1条外链闸约束）----
+  const bookmarkItems: CommandItem[] = useBookmarks()
+    .bookmarks.value.filter((b) => b.status !== 'archived')
+    .map((b) => ({
+      id: 'bm:' + b.bookmark_id,
+      kind: 'bookmark',
+      label: b.title || b.url,
+      keywords: `${b.url} ${(b.tags || []).join(' ')} ${b.folder || ''}`,
+      hint: (() => { try { return new URL(b.url).hostname } catch { return '书签' } })(),
+      run: () => {
+        if (isExternalLinkBlocked()) {
+          showToast('外链已被本地私有闸门阻断', 'error')
+          return
+        }
+        window.open(b.url, '_blank', 'noopener')
+      },
+    }))
+  return [...roomActions, ...actions, ...bookmarkItems, ...rooms, ...pages]
 })
 
 function onCommandSelect(item: CommandItem) {
@@ -616,6 +651,12 @@ function onCommandKeydown(e: KeyboardEvent) {
   if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
     e.preventDefault()
     cmdOpen.value = !cmdOpen.value
+    return
+  }
+  // 伪装模式紧急避让（默认关，未启用时零行为变化）
+  if (e.altKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+    e.preventDefault()
+    useDecoyMode().emergencyExit()
   }
 }
 onMounted(() => document.addEventListener('keydown', onCommandKeydown))
@@ -655,7 +696,7 @@ const {
 // 侧边浮动窗的「无操作自动吸附最近边框并隐藏」由独立的 sidebarAutoHidden 控制
 // （侧栏显示时全局无操作超时 → 吸附边框滑出完全隐藏；对侧栏操作 → 原位置出现），
 // 与 chromeHidden 解耦、互不打架。
-const { chromeHidden, sidebarAutoHidden, autoHideChrome, immersiveTimer, poke, pokeSidebar, setSidebarPinned, initChromeAutoHide } =
+const { chromeHidden, sidebarAutoHidden, sidebarPinned, autoHideChrome, immersiveTimer, poke, pokeSidebar, setSidebarPinned, initChromeAutoHide } =
   useChromeAutoHide()
 // 悬浮侧栏：自由位置（持久化） + 收缩时贴附的最近边（持久化）
 const { sidebarFloatEdge, setSidebarFloatEdge, sidebarFloatPos, setSidebarFloatPos } =
@@ -800,6 +841,19 @@ let companionCmdUnsub: (() => void) | null = null
 // - 其余路由 0.35：弱化到环境级（粒子数、连线、帧率、透明度随 intensity 缩放，语义不变）。
 const $router = useRouter()
 const route = useRoute()
+// .main-content 是唯一的纵向滚动容器：切换房间/路由时若不复位，新房间会沿用上一个
+// 房间的 scrollTop（真机实测：从书架滚到 1354px 再切花房，花房直接从半页开始、顶部标题全跳过）。
+const mainContentRef = ref<HTMLElement | null>(null)
+function resetMainScroll() {
+  const el = mainContentRef.value || document.querySelector<HTMLElement>('.main-content')
+  if (el) el.scrollTop = 0
+}
+watch(() => route.path, () => {
+  nextTick(() => {
+    resetMainScroll()
+    requestAnimationFrame(resetMainScroll)
+  })
+})
 const canvasIntensity = computed(() => {
   const path = $router.currentRoute.value.path
   if (path === '/') return 1
@@ -986,6 +1040,19 @@ function onResize() {
 //   「原位置」（sidebarFloatPos 拖动位置）可见。
 // - 隐藏（collapsed → true）：加 .collapsed 类滑出，用户主动收起。
 function onToggleSidebar() {
+  // 移动/平板端：nav-bar 是覆盖式抽屉，只能通过自身 × 或遮罩关闭；≡ 永远只负责「展开」。
+  // 真机实测坑：冷启动/空闲后 sidebarCollapsed=false 但 chrome-hidden 把 nav opacity 压成 0，
+  // 旧逻辑按 !sidebarCollapsed 取反 → 第一次点 ≡ 反而把（本来看不见的）侧栏设为 collapsed，
+  // 用户看到的就是「点了没反应，要点两次」。以 sidebarPinned 判定抽屉是否真的可见。
+  if (isMobileOrTablet.value) {
+    const drawerVisible = !sidebarCollapsed.value && sidebarPinned.value
+    const nextCollapsed = drawerVisible
+    setSidebarCollapsed(nextCollapsed)
+    railHidden.value = false
+    setSidebarPinned(!nextCollapsed)
+    if (!nextCollapsed) { poke(); pokeSidebar() }
+    return
+  }
   // 三态循环：展开 → 窄栏(rail) → 隐藏(hidden) → 展开
   if (sidebarCollapseMode.value === 'three-state') {
     if (!sidebarCollapsed.value) {
@@ -1012,7 +1079,43 @@ function closeMobileDrawer() {
   if (isMobileOrTablet.value) { setSidebarCollapsed(true); setSidebarPinned(false) }
 }
 
+// 整屏 3D/2D 壳态下用户切到任意 Vue 功能页时先收起壳：
+// .shell-hit-layer 全屏 pointer-events:auto，不收起会盖住新页面所有按钮（真机 4D 书签房 → 导入页实测）。
+watch(() => route.path, () => {
+  if (configStore.config.worldShell.surfaceState !== 'screen') {
+    configStore.setSurfaceState('screen')
+  }
+})
+
 onMounted(() => {
+  // 命令面板书签直达需要提前载入书签单例
+  const bookmarkStore = useBookmarks()
+  bookmarkStore.load()
+  // 书签后台保活：启动即把现有清单交给 Rust 调度器（非 Tauri 环境静默跳过）
+  void syncKeeperFromBookmarks(bookmarkStore.bookmarks.value)
+  // 从 4D 独立页书签房点「导入 / 同步书签」回到 Vue 工作台时，收起可能残留的整屏 3D/2D 壳
+  // 并复位 .main-content 旧滚动位置（WebView 会恢复同一 URL 上次的 scrollTop，导致直达引导条滚出首屏）
+  if (route.query.legacy === '1' || route.query.intent === 'import') {
+    rememberLegacySpaceMode()
+    configStore.setSurfaceState('screen')
+    nextTick(() => {
+      resetMainScroll()
+      requestAnimationFrame(resetMainScroll)
+    })
+  }
+  // 从 3D 阅览殿 / 长廊点“← 院落”回来时，自动重新展开 3D 院落（四维时间游标存在 localStorage，回来仍在原地）
+  if (route.query.surface === 'hall-3d') {
+    rememberFourDSpaceMode()
+    configStore.setSurfaceState('hall-3d')
+    const q = { ...route.query }
+    delete q.surface
+    // 抹掉 surface 后的 replace 没有 query，需显式放行一次，避免主路由守卫又把用户送回 4D。
+    suppressNextFourDRouteRedirect()
+    void router.replace({ path: route.path, query: q })
+  } else if (isLegacySpaceMode()) {
+    // 用户已明确退出 3D：进入旧版工作台时，不让残留的 3D 壳配置重新盖住页面。
+    configStore.setSurfaceState('screen')
+  }
   window.addEventListener('resize', onResize)
   onResize()
 
@@ -1167,6 +1270,12 @@ const effectiveBackground = computed<BackgroundMediaConfig>(() => {
   return base
 })
 
+const backgroundSlideshow = useBackgroundSlideshow()
+// 画布背景层是否真的有可见媒体：自定义背景（image/video/preset/gradient）或随机轮播激活。
+// 真机实测用户开着背景轮播时 background.type 仍是 default，但 .app-base-bg 有一张满亮度照片；
+// 只按 hf-custom-bg 判断会漏，素页透明底 + 照片透出导致文字不可读。
+const hasBaseMedia = computed(() => isCustomBackground(effectiveBackground.value.type) || backgroundSlideshow.active.value)
+
 // ---- 房间数据 ----
 const currentRoomId = computed(() => nav.currentRoomId.value)
 
@@ -1180,7 +1289,7 @@ const currentRoomId = computed(() => nav.currentRoomId.value)
 //    setup 期同步求值；放在定义前会触发 TDZ（真机探针 currentRoomId before initialization）。
 const CUSTOM_BG_HTML_CLASS = 'hf-custom-bg'
 watch(
-  () => isCustomBackground(effectiveBackground.value.type),
+  () => hasBaseMedia.value,
   (on) => {
     if (on) document.documentElement.classList.add(CUSTOM_BG_HTML_CLASS)
     else document.documentElement.classList.remove(CUSTOM_BG_HTML_CLASS)
@@ -1634,18 +1743,13 @@ watch(() => nav.currentRoomId.value, () => {
    此处只加浅底覆写：深底零匹配、渲染逐字节不变；显式设 color 的元素不受继承影响。 */
 [data-bg="light"] body { color: var(--text-primary); }
 
-/* 首页样图复刻（garden-poster）：幕僚球是 App 全局挂载、与 Home 平级的兄弟节点，
-   Home 内的 .garden-poster 选择器命中不了，故由 Home.vue watch 往 <html> 挂
-   .hf-garden-poster 驱动。样图顶部是纯净日出、没有珠子，白玉珠钉在正中很突兀。
-   这里让它在 poster 下静态淡隐为暖墨微光融进晨曦；hover / 键盘聚焦 / 拖动时
-   浮现至常态——点击对话、拖动重定位、hover 面板功能全保留，关 showcase 即复原。
-   注意：wrapperStyle 用 inline transform 定位（置中上移 220px），此处只动 opacity /
-   filter，不碰定位，故不影响拖动坐标换算与 homeCentered 布局。 */
+/* 首页样图复刻（garden-poster）：幕僚小人必须可见、可点、可拖。
+   2026-12-22 恢复：此前 poster 把立绘淡到 0.55 并在文末把 img 隐藏换成一枚 ✦ 圆球，
+   用户明确反馈「幕僚悬浮窗小人哪去了」。这里去掉淡隐/去色，让立绘以原样显示；
+   hover / 键盘聚焦 / 拖动 / 点击对话与拖动定位逻辑均保持不变。 */
 html.hf-garden-poster .mirror-self-wrapper {
-  /* 0.16 太淡 ⇒ 用户看得到却觉得「点了没反应」（滕 12-09 真机反馈）。
-     提到 0.55：仍融进样图晨曦，但立绘与单击台词气泡清晰可辨。 */
-  opacity: 0.55;
-  filter: sepia(0.35) saturate(0.9) brightness(0.9);
+  opacity: 1;
+  filter: none;
   transition: opacity 320ms var(--hf-ease-base, ease), filter 320ms var(--hf-ease-base, ease);
 }
 /* 交互态浮现：hover 是桌面路径；触屏没有 hover，单击展开流星菜单 / 台词气泡 /
@@ -1663,13 +1767,18 @@ html.hf-garden-poster .mirror-self-wrapper.is-active {
    真机量 persona y=148–229 正压中间植株 y=152–329。挪到顶部品牌/stats（y≤58）
    与植株（y≥152）之间的空隙：--column-offset 加大把珠列上移，立绘缩到 44px 高。
    只改 CSS 变量与尺寸，不碰 inline transform 的拖动坐标换算。 */
+/* 2026-12-22 恢复：3D 院落整屏接管时不再隐藏全局幕僚小人。
+   原规则 `.surface-3d .ms-root { display:none!important }` 直接把用户原设想的
+   悬浮窗小人删了；保留它作为全局陪伴入口，3D 房自己的六区标注照常工作。 */
+
 @media (max-width: 639px) {
   html.hf-garden-poster .mirror-self-wrapper {
     --column-offset: 300px;
   }
+  /* 手机端基准 30×44（100%），跟随「幕僚小人大小」设置缩放；默认 200% 即 60×88 */
   html.hf-garden-poster .ms-persona {
-    width: 30px;
-    height: 44px;
+    width: calc(30px * var(--hf-companion-size, 200) / 100);
+    height: calc(44px * var(--hf-companion-size, 200) / 100);
   }
   html.hf-garden-poster .mirror-self .ms-orb {
     width: 40px;
@@ -1689,8 +1798,8 @@ html.hf-garden-poster .mirror-self-wrapper.is-active {
     left: 10% !important;
   }
   html.hf-garden-poster .ms-persona {
-    width: 30px;
-    height: 44px;
+    width: calc(30px * var(--hf-companion-size, 200) / 100);
+    height: calc(44px * var(--hf-companion-size, 200) / 100);
   }
   html.hf-garden-poster .mirror-self .ms-orb {
     width: 40px;
@@ -1829,6 +1938,133 @@ html.hf-garden-poster .main-content::-webkit-scrollbar {
   html.hf-garden-poster .home.garden-poster {
     padding-bottom: calc(var(--nav-safe-bottom, 120px) + env(safe-area-inset-bottom, 0px)) !important;
   }
+}
+
+/* ============================================================
+   2026-12-21 暗夜墨金 · 首页全局收口
+   只命中 html.hf-garden-poster（首页 showcase 开启时由 Home watch 挂上），
+   其它页面/关 showcase 后零影响。不改组件定位与 inline transform，只换表皮。
+   ============================================================ */
+/* 用户主题若存的是紫色强调色，会在首页和墨金主屏撞色（顶部两只 Drag 把手发紫就是信号）。
+   首页海报态统一收回墨金强调色；主题变量原样保留，退出首页即恢复。 */
+html.hf-garden-poster {
+  --accent: #d4a574;
+  --accent-rgb: 212, 165, 116;
+  --accent-text: #e7c493;
+}
+/* 顶部左右两只拉手（GlobalDropDrawer）：保留功能与 28px 热区，颜色从紫收回极淡金。 */
+html.hf-garden-poster .gdd-grip-bar {
+  background: linear-gradient(180deg, rgba(212, 165, 116, 0.62) 0%, rgba(212, 165, 116, 0.24) 100%) !important;
+  box-shadow: 0 0 10px rgba(212, 165, 116, 0.18) !important;
+}
+html.hf-garden-poster .gdd-grip:hover .gdd-grip-bar,
+html.hf-garden-poster .gdd-grip:focus-visible .gdd-grip-bar {
+  background: linear-gradient(180deg, #d4a574 0%, rgba(212, 165, 116, 0.45) 100%) !important;
+}
+/* 全局 Toast 在首页也收回墨金：原 info 类型吃紫色强调色，弹在暗夜主屏上像外来客。 */
+html.hf-garden-poster .toast-item {
+  background-image: none !important;
+  border-color: rgba(47, 42, 36, 0.12) !important;
+  color: #2f2a24 !important;
+}
+html.hf-garden-poster .toast-item.toast--info {
+  background-color: rgba(250, 247, 240, 0.72) !important;
+}
+html.hf-garden-poster .toast-item .toast-icon {
+  color: #a04636 !important;
+}
+html.hf-garden-poster .toast-item .toast-close {
+  color: rgba(47, 42, 36, 0.55) !important;
+}
+/* 底部浮岛：原「净透琉璃」在暗夜里会泛灰白，改成深墨玻璃 + 金发丝内高光，
+   直接匹配新主屏；呼吸扫光/发光层压到很低，避免旧拟物感。 */
+html.hf-garden-poster .bar-cluster {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.68) 0%, rgba(247, 245, 239, 0.78) 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.25) !important;
+  backdrop-filter: blur(24px) saturate(1.25) !important;
+  border-color: rgba(47, 42, 36, 0.12) !important;
+  box-shadow:
+    0 18px 46px rgba(47, 42, 36, 0.18),
+    0 2px 10px rgba(47, 42, 36, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(47, 42, 36, 0.06) !important;
+}
+html.hf-garden-poster .bar-cluster::after {
+  opacity: 0 !important;
+}
+html.hf-garden-poster .bar-sheen-mask {
+  opacity: 0.16 !important;
+}
+html.hf-garden-poster .bar-btn,
+html.hf-garden-poster .bar-grip {
+  color: rgba(47, 42, 36, 0.72) !important;
+}
+html.hf-garden-poster .bar-btn:hover,
+html.hf-garden-poster .bar-grip:hover {
+  color: #a04636 !important;
+  background: rgba(196, 106, 90, 0.12) !important;
+  border-color: rgba(196, 106, 90, 0.28) !important;
+}
+html.hf-garden-poster .bar-room-name {
+  color: #2f2a24 !important;
+}
+html.hf-garden-poster .bar-room-icon {
+  color: #a04636 !important;
+}
+html.hf-garden-poster .bar-menu-line {
+  background: currentColor;
+}
+html.hf-garden-poster .bar-back-icon {
+  color: rgba(47, 42, 36, 0.66) !important;
+}
+
+/* 2026-12-22 恢复：海报模式保留林晓满小人立绘。
+   原规则把 `.ms-persona` 改成 44px 墨金圆球并 `display:none!important` 隐藏 `img`，
+   等于把小人删掉；这里不再覆盖尺寸/背景/伪元素，尺寸沿用 MirrorSelf 与手机 P1
+   的 `--hf-companion-size` 缩放规则，只保留轻微投影让人物落在暖纸底上更清晰。 */
+html.hf-garden-poster .ms-persona {
+  filter: drop-shadow(0 6px 14px rgba(42, 24, 8, 0.32));
+}
+/* 手机海报态：全局 Toast 默认挂右上（top 44px），在 390px 会横跨整屏盖住顶栏品牌。
+   改挂右下、浮岛上方，收成一张单行宽度的墨金小笺；不改变任何弹出/关闭逻辑。 */
+@media (max-width: 639px) {
+  html.hf-garden-poster .toast-container {
+    top: auto !important;
+    right: 14px !important;
+    bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 14px !important;
+    align-items: stretch;
+  }
+  html.hf-garden-poster .toast-item {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: 14px !important;
+    background-color: rgba(250, 247, 240, 0.97) !important;
+    box-shadow:
+      0 14px 34px rgba(47, 42, 36, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  }
+  html.hf-garden-poster .toast-item .toast-text {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+  html.hf-garden-poster .toast-item .toast-icon {
+    width: 16px !important;
+    font-size: 13px !important;
+  }
+  html.hf-garden-poster .toast-item .toast-close {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.hf-garden-poster .ms-persona { animation: none !important; }
 }
 </style>
 

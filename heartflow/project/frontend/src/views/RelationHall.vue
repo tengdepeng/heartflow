@@ -804,7 +804,7 @@ const {
 
 // 三张浮层共用一份「是否有浮层打开」状态：Esc 关闭（合并确认 → 快速记录 → 编辑弹窗）+ 背景滚动锁
 const overlayOpen = computed(() => !!mergeTarget.value || showQuickLog.value || showModal.value)
-useEscapeDismiss(overlayOpen, () => {
+useEscapeDismiss(() => overlayOpen.value, () => {
   if (mergeTarget.value) mergeTarget.value = null
   else if (showQuickLog.value) closeQuickLog()
   else if (showModal.value) showModal.value = false

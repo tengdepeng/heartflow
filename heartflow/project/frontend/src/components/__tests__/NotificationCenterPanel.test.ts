@@ -176,7 +176,7 @@ describe('NotificationCenterPanel 通知中心', () => {
   it('全部标为已读按钮存在并触发', async () => {
     mockNotifications.value = sampleNotifications
     const wrapper = await mountPanel()
-    const btn = wrapper.find('.hf-btn')
+    const btn = wrapper.find('.ncp-actions .hf-btn')
     expect(btn.exists()).toBe(true)
     await btn.trigger('click')
     expect(mockMarkAllAsRead).toHaveBeenCalled()

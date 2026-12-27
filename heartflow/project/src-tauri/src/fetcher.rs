@@ -23,7 +23,7 @@ use std::path::Path;
 use tauri::AppHandle;
 
 const UA_DESKTOP: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
-const UA_WECHAT: &str = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.49(0x18002929) NetType/WIFI Language/zh_CN";
+pub(crate) const UA_WECHAT: &str = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.49(0x18002929) NetType/WIFI Language/zh_CN";
 
 /// 单篇最多离线缓存的图片数（超过则保留远程地址并标记 assets_partial）
 const MAX_ASSETS: usize = 12;
@@ -60,15 +60,15 @@ const NOISE_KEYS: &[&str] = &[
 ];
 
 /// 抽取结果
-struct Extracted {
-    title: String,
-    author: String,
-    source_account: String,
-    published_at: Option<i64>,
-    markdown: String,
-    text: String,
-    cover: String,
-    images: Vec<String>,
+pub(crate) struct Extracted {
+    pub(crate) title: String,
+    pub(crate) author: String,
+    pub(crate) source_account: String,
+    pub(crate) published_at: Option<i64>,
+    pub(crate) markdown: String,
+    pub(crate) text: String,
+    pub(crate) cover: String,
+    pub(crate) images: Vec<String>,
 }
 
 // ============================================================
@@ -131,7 +131,7 @@ fn build_client(ua: &str) -> Result<reqwest::Client, String> {
 }
 
 /// 抓取 HTML（纯本地直连目标站点）
-async fn http_get(url: &str, ua: &str) -> Result<String, String> {
+pub(crate) async fn http_get(url: &str, ua: &str) -> Result<String, String> {
     let client = build_client(ua)?;
     let mut resp = client
         .get(url)
@@ -227,7 +227,7 @@ fn normalize_fetch_url(raw: &str) -> String {
     format!("https://{u}")
 }
 
-fn is_wechat(url: &str) -> bool {
+pub(crate) fn is_wechat(url: &str) -> bool {
     url.contains("mp.weixin.qq.com")
 }
 
@@ -236,7 +236,7 @@ fn is_wechat(url: &str) -> bool {
 /// 本层只拦 IP 字面量（如 `http://127.0.0.1:8080/a`）；域名解析到私网 IP
 /// 由 `build_client` 装的 `SsrfSafeResolver` 在解析层拦截（见 ssrf.rs）。
 /// 两层配合才构成完整出口防护，缺一不可。
-fn fetch_validate_url(url: &str) -> Result<(), String> {
+pub(crate) fn fetch_validate_url(url: &str) -> Result<(), String> {
     let trimmed = url.trim();
     let lower = trimmed.to_ascii_lowercase();
     if !(lower.starts_with("http://") || lower.starts_with("https://")) {
@@ -256,7 +256,7 @@ fn fetch_validate_url(url: &str) -> Result<(), String> {
 }
 
 /// 从 URL 中取出主机名（去掉 userinfo 与端口；IPv6 保留方括号内内容）
-fn fetch_extract_host(url: &str) -> Option<String> {
+pub(crate) fn fetch_extract_host(url: &str) -> Option<String> {
     let rest = url.split_once("://")?.1;
     let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
     // 去掉 userinfo（最后一个 '@' 之后）

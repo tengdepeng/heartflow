@@ -50,12 +50,13 @@ export const useBagStore = defineStore('bag', () => {
   })
 
   // ---- 缓存数据 ----
-  const savedCategories = getKV<CategoryItem[]>(CATEGORIES_KEY, DEFAULT_CATEGORIES)
-  const evolution = getKV<EvolutionEntry[]>(EVOLUTION_KEY, DEFAULT_EVOLUTION)
+  // 用 ref 包裹，保证编辑物品/调熟练度/新增成长轨迹后 computed 与页面立即更新
+  const savedCategories = ref<CategoryItem[]>(getKV(CATEGORIES_KEY, DEFAULT_CATEGORIES))
+  const evolution = ref<EvolutionEntry[]>(getKV(EVOLUTION_KEY, DEFAULT_EVOLUTION))
 
   // ---- 计算属性 ----
   const categories = computed<CategoryItem[]>(() => {
-    const saved = savedCategories
+    const saved = savedCategories.value
     if (saved.length === 7) {
       return saved.map(normalizeCategory)
     }
@@ -126,10 +127,10 @@ export const useBagStore = defineStore('bag', () => {
 
   function saveCategoryItems() {
     if (!editingCategory.value) return
-    const target = savedCategories.find((c: any) => c.id === editingCategory.value!.id)
+    const target = savedCategories.value.find((c: any) => c.id === editingCategory.value!.id)
     if (target) {
       target.items = editFormItems.value.map(item => ({ ...item }))
-      setKV(CATEGORIES_KEY, savedCategories)
+      setKV(CATEGORIES_KEY, savedCategories.value)
     }
     closeModal()
   }
@@ -142,19 +143,19 @@ export const useBagStore = defineStore('bag', () => {
     const pct = Math.round((x / rect.width) * 100)
     const stepped = Math.round(pct / 5) * 5
     const clamped = Math.max(0, Math.min(100, stepped))
-    const target = savedCategories.find((c: any) => c.id === cat.id)
+    const target = savedCategories.value.find((c: any) => c.id === cat.id)
     if (target) {
       target.proficiency = clamped
-      setKV(CATEGORIES_KEY, savedCategories)
+      setKV(CATEGORIES_KEY, savedCategories.value)
     }
   }
 
   /** 键盘步进熟练度（Enter/方向键），与点击定位共用持久化逻辑 */
   function setProficiencyByStep(cat: CategoryItem, delta: number) {
-    const target = savedCategories.find((c: any) => c.id === cat.id)
+    const target = savedCategories.value.find((c: any) => c.id === cat.id)
     if (!target) return
     target.proficiency = Math.max(0, Math.min(100, target.proficiency + delta))
-    setKV(CATEGORIES_KEY, savedCategories)
+    setKV(CATEGORIES_KEY, savedCategories.value)
   }
 
   function syncLevelClass() {
@@ -179,8 +180,8 @@ export const useBagStore = defineStore('bag', () => {
 
   function addEvolution() {
     if (!newEvoForm.value.title.trim()) return
-    evolution.push({ ...newEvoForm.value })
-    setKV(EVOLUTION_KEY, evolution)
+    evolution.value.push({ ...newEvoForm.value })
+    setKV(EVOLUTION_KEY, evolution.value)
     showAddEvolution.value = false
     resetEvoForm()
   }

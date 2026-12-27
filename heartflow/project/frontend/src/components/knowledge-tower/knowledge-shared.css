@@ -1349,7 +1349,8 @@
 .kt-steward-btn {
   position: fixed;
   right: var(--hf-s-xl);
-  bottom: 80px;
+  /* 让开右下幕僚立绘（fixed 108×162 @ bottom 80）与统计卡区域：按钮落在二者之间的空档 */
+  bottom: calc(80px + 220px);
   z-index: var(--hf-z-panel);
   display: flex;
   align-items: center;
@@ -1388,10 +1389,11 @@
 .kt-steward-panel {
   position: fixed;
   right: var(--hf-s-xl);
-  bottom: 130px;
+  /* 与按钮同列上抬（按钮 bottom = 80+220），再叠在按钮之上并限制高度避免顶出视口 */
+  bottom: calc(80px + 220px + 46px);
   z-index: calc(var(--hf-z-local) + 89);
   width: 320px;
-  max-height: 60vh;
+  max-height: min(60vh, calc(100dvh - 330px));
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(16, 13, 10, 0.92);

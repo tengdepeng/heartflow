@@ -4,7 +4,7 @@
 // ============================================================
 
 /** 身体指标类型 */
-export type BodyMetricType = 'sleep' | 'weight' | 'heart_rate' | 'energy' | 'mood' | 'exercise' | 'water' | 'nutrition' | 'custom'
+export type BodyMetricType = 'sleep' | 'weight' | 'heart_rate' | 'spo2' | 'energy' | 'mood' | 'exercise' | 'water' | 'nutrition' | 'custom'
 
 /** 外部导入指标的可追溯引用（#118）；手工录入的记录不带该字段 */
 export interface BodyMetricRawRef {
@@ -239,6 +239,7 @@ export const BODY_METRIC_META: Record<BodyMetricType, { label: string; icon: str
   sleep: { label: '睡眠', icon: '😴', unit: '小时', target: 8 },
   weight: { label: '体重', icon: '⚖️', unit: 'kg', target: 0 },
   heart_rate: { label: '心率', icon: '💓', unit: 'bpm', target: 70 },
+  spo2: { label: '血氧', icon: '🩸', unit: '%', target: 97 },
   energy: { label: '精力', icon: '⚡', unit: '级', target: 4 },
   mood: { label: '情绪', icon: '😊', unit: '分', target: 7 },
   exercise: { label: '运动', icon: '🏃', unit: '分钟', target: 30 },

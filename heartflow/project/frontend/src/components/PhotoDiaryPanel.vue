@@ -146,6 +146,8 @@
     <PhotoVoiceSearchPanel />
     <!-- D5：端侧增强面板（默认关，副本另存、不碰原图） -->
     <PhotoEnhancePanel :entries="diary.entries.value" />
+    <!-- 扫描全能王：文档边缘检测 + 透视校正（默认关，校正图走增强/OCR/索引） -->
+    <DocumentScanPanel :entries="diary.entries.value" />
     <!-- E1：回忆频率与排除项（默认关，只读派生过滤 + 页面内提醒） -->
     <PhotoMemoryPanel />
     <!-- E2：回忆故事页 / 静默 WebM 导出（默认关，全本地） -->
@@ -928,6 +930,7 @@ import PhotoCollectionPanel from './PhotoCollectionPanel.vue'
 import PhotoAttributesPanel from './PhotoAttributesPanel.vue'
 import PhotoVoiceSearchPanel from './PhotoVoiceSearchPanel.vue'
 import PhotoEnhancePanel from './PhotoEnhancePanel.vue'
+import DocumentScanPanel from './DocumentScanPanel.vue'
 import PhotoMemoryPanel from './PhotoMemoryPanel.vue'
 import PhotoStoryExportPanel from './PhotoStoryExportPanel.vue'
 import PhotoYearReviewPanel from './PhotoYearReviewPanel.vue'

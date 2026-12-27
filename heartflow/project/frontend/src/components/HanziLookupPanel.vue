@@ -119,6 +119,7 @@
       <p class="hz-detail-line">释义：{{ detail.meaning }}</p>
       <p class="hz-detail-line" v-if="detail.words.length">组词：{{ detail.words.join('、') }}</p>
       <StrokeOrderPlayer v-if="detail" :char="detail.char" class="hz-stroke-order" />
+      <GlyphEvolutionTimeline v-if="detail" :char="detail.char" :etymology="detail.etymology" />
     </div>
   </section>
 </template>
@@ -128,6 +129,7 @@ import { ref, computed } from 'vue'
 import { loadHanziAll, type HanziEntry } from '../modules/hanzi/hanzi-data'
 import { searchHanzi, byPinyin, byRadical, byStrokeRange, listRadicals, strokeBuckets } from '../modules/hanzi/lookup'
 import StrokeOrderPlayer from './StrokeOrderPlayer.vue'
+import GlyphEvolutionTimeline from './GlyphEvolutionTimeline.vue'
 
 const db = loadHanziAll()
 /** 笔画快捷分桶预设（与 strokeBuckets 的 key 对齐） */

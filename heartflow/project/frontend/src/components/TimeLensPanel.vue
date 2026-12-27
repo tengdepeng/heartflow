@@ -164,7 +164,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
-import { storage, storageVersion } from '../engine/storage'
+import { storage } from '../engine/storage'
+import { storageVersion } from '../engine/storage/version-compat'
 import {
   generateTimelineRadarReport,
   createRiverItems,

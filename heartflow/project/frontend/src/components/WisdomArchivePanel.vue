@@ -164,8 +164,8 @@ function formatDate(iso: string | null): string {
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(168, 160, 104, 0.05);
-  border: 1px solid rgba(168, 160, 104, 0.12);
+  background: rgba(var(--accent-rgb), .05);
+  border: 1px solid rgba(var(--accent-rgb), .12);
 }
 .wap-head {
   display: flex;
@@ -209,7 +209,7 @@ function formatDate(iso: string | null): string {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
-  border: 1px solid rgba(168, 160, 104, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), .1);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);

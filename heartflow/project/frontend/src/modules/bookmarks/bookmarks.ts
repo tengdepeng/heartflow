@@ -6,6 +6,7 @@
 
 import { ref } from 'vue'
 import { storage } from '../../engine/storage'
+import { keeperItemsFromBookmarks, normalizeKeeperUrl, removeKeeperItem, scheduleKeeperSync } from './keeper'
 
 export interface Bookmark {
   bookmark_id: string
@@ -79,9 +80,10 @@ export function useBookmarks() {
     }
   }
 
-  /** 整体持久化当前书签列表 */
+  /** 整体持久化当前书签列表，并防抖同步给后台保活调度器 */
   function save(): void {
     storage.setKV(KEY, bookmarks.value)
+    scheduleKeeperSync(() => bookmarks.value)
   }
 
   /** 追加一条书签 */
@@ -90,10 +92,15 @@ export function useBookmarks() {
     save()
   }
 
-  /** 删除指定 id 的书签 */
+  /** 删除指定 id 的书签；若该 URL 已无其他书签，同步清理其保活状态与本地快照 */
   function remove(id: string): void {
+    const target = bookmarks.value.find((b) => b.bookmark_id === id)
     bookmarks.value = bookmarks.value.filter((b) => b.bookmark_id !== id)
     save()
+    const canonical = target ? normalizeKeeperUrl(target.url) : ''
+    if (canonical && !keeperItemsFromBookmarks(bookmarks.value).some((i) => i.url === canonical)) {
+      void removeKeeperItem(canonical)
+    }
   }
 
   /** 归档指定 id 的书签 */

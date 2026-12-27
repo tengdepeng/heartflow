@@ -206,7 +206,7 @@ onMounted(scoreToday)
 }
 .ob-btn-danger {
   align-self: flex-start;
-  color: #e88a76;
+  color: var(--danger);
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.3);
 }
 .ob-factors {

@@ -3,8 +3,8 @@
 import { reactive, ref } from 'vue'
 import { importStylePack } from '../style'
 
-/** activeId 由调用方从 reactive style bridge 解构传入（已解包为 string | undefined） */
-export function useMwPack(style: any, activeId: string | undefined) {
+/** style 由调用方注入响应式 bridge；activeId 需在方法调用时实时读取（不可解构快照） */
+export function useMwPack(style: any) {
   const createForm = reactive({
     name: '',
     color: '#b8a080',
@@ -30,7 +30,7 @@ export function useMwPack(style: any, activeId: string | undefined) {
   const importMessageType = ref<'success' | 'error'>('success')
 
   function handleExportPack() {
-    style.exportPack(activeId)
+    style.exportPack(style.activeId)
   }
 
   function handleImportPack(event: Event) {
@@ -43,9 +43,14 @@ export function useMwPack(style: any, activeId: string | undefined) {
       const text = e.target?.result as string
       const share = importStylePack(text)
       if (share) {
-        style.importPack(share)
-        importMessage.value = `风格包「${share.name}」已导入并激活`
-        importMessageType.value = 'success'
+        const ok = style.importPack(share)
+        if (ok) {
+          importMessage.value = `风格包「${share.name}」已导入并激活`
+          importMessageType.value = 'success'
+        } else {
+          importMessage.value = '导入失败：不能覆盖内置风格包或文件字段不完整'
+          importMessageType.value = 'error'
+        }
       } else {
         importMessage.value = '导入失败：无效的风格包文件'
         importMessageType.value = 'error'
@@ -56,8 +61,19 @@ export function useMwPack(style: any, activeId: string | undefined) {
     reader.readAsText(file)
   }
 
+  function handleRemovePack(packId: string) {
+    const ok = style.removePack?.(packId)
+    if (ok) {
+      importMessage.value = '风格包已卸载'
+      importMessageType.value = 'success'
+    } else {
+      importMessage.value = '无法卸载：内置风格包不可卸载'
+      importMessageType.value = 'error'
+    }
+  }
+
   return {
-    createForm, handleCreatePack, handleActivatePack,
+    createForm, handleCreatePack, handleActivatePack, handleRemovePack,
     fileInputRef, importMessage, importMessageType, handleExportPack, handleImportPack,
   }
 }

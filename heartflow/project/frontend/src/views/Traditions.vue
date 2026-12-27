@@ -609,13 +609,13 @@ onMounted(async () => {
 }
 
 .trad-btn--primary {
-  background: rgba(196, 160, 96, 0.18);
-  border-color: rgba(196, 160, 96, 0.5);
-  color: #ecd6b5;
+  background: rgba(var(--accent-rgb), .18);
+  border-color: rgba(var(--accent-rgb), .5);
+  color: var(--accent-text);
 }
 
 .trad-btn--primary:hover {
-  background: rgba(196, 160, 96, 0.28);
+  background: rgba(var(--accent-rgb), .28);
 }
 
 .trad-btn--sm {
@@ -624,12 +624,12 @@ onMounted(async () => {
 }
 
 .trad-btn--danger {
-  border-color: rgba(214, 120, 96, 0.45);
-  color: #e0a890;
+  border-color: rgba(var(--danger-rgb), .45);
+  color: var(--danger);
 }
 
 .trad-btn--danger:hover {
-  background: rgba(214, 120, 96, 0.18);
+  background: rgba(var(--danger-rgb), .18);
 }
 
 .trad-form {

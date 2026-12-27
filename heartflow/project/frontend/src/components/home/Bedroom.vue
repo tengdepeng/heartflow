@@ -421,7 +421,7 @@ onMounted(() => {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--hf-overlay-white-1);
-  border: 1px solid rgba(240, 213, 176, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), .06);
   backdrop-filter: blur(8px);
 }
 
@@ -439,13 +439,13 @@ onMounted(() => {
   padding: var(--hf-s-lg) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-black-7);
-  border: 1px solid rgba(240, 213, 176, 0.04);
+  border: 1px solid rgba(var(--accent-rgb), .04);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .sleep-card:hover {
   background: var(--hf-overlay-black-9);
-  border-color: rgba(240, 213, 176, 0.08);
+  border-color: rgba(var(--accent-rgb), .08);
 }
 
 .sleep-value {
@@ -489,8 +489,8 @@ onMounted(() => {
   width: 100%;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(240, 213, 176, 0.14);
-  background: rgba(240, 213, 176, 0.04);
+  border: 1px solid rgba(var(--accent-rgb), .14);
+  background: rgba(var(--accent-rgb), .04);
   color: var(--amber-100);
   font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
@@ -500,8 +500,8 @@ onMounted(() => {
 }
 
 .sleep-record-btn:hover {
-  background: rgba(240, 213, 176, 0.09);
-  border-color: rgba(240, 213, 176, 0.24);
+  background: rgba(var(--accent-rgb), .09);
+  border-color: rgba(var(--accent-rgb), .24);
 }
 
 /* 记录表单 */
@@ -578,8 +578,8 @@ onMounted(() => {
   position: relative;
   padding: var(--hf-s-xl) var(--hf-s-xl) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(240, 213, 176, 0.03);
-  border: 1px solid rgba(240, 213, 176, 0.08);
+  background: rgba(var(--accent-rgb), .03);
+  border: 1px solid rgba(var(--accent-rgb), .08);
 }
 
 .dream-quote {
@@ -625,12 +625,12 @@ onMounted(() => {
   gap: var(--hf-s-md);
   width: 100%;
   padding: var(--hf-s-lg) var(--hf-s-xl);
-  border: 1px solid rgba(240, 213, 176, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), .1);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(
     135deg,
-    rgba(240, 213, 176, 0.06) 0%,
-    rgba(240, 213, 176, 0.02) 100%
+    rgba(var(--accent-rgb), .06) 0%,
+    rgba(var(--accent-rgb), .02) 100%
   );
   color: var(--text-primary);
   cursor: pointer;
@@ -642,10 +642,10 @@ onMounted(() => {
 .action-btn:hover {
   background: linear-gradient(
     135deg,
-    rgba(240, 213, 176, 0.1) 0%,
-    rgba(240, 213, 176, 0.04) 100%
+    rgba(var(--accent-rgb), .1) 0%,
+    rgba(var(--accent-rgb), .04) 100%
   );
-  border-color: rgba(240, 213, 176, 0.2);
+  border-color: rgba(var(--accent-rgb), .2);
   transform: translateY(-1px);
   box-shadow: 0 4px 20px rgba(240, 213, 176, 0.04);
 }
@@ -816,7 +816,7 @@ onMounted(() => {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--hf-overlay-white-1);
-  border: 1px solid rgba(240, 213, 176, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), .06);
 }
 
 .nav-buttons {
@@ -832,7 +832,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(240, 213, 176, 0.08);
+  border: 1px solid rgba(var(--accent-rgb), .08);
   background: var(--hf-overlay-black-4);
   color: var(--text-primary);
   cursor: pointer;
@@ -841,8 +841,8 @@ onMounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(240, 213, 176, 0.06);
-  border-color: rgba(240, 213, 176, 0.15);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .15);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(240, 213, 176, 0.03);
 }

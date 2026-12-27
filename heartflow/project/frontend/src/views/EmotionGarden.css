@@ -441,15 +441,15 @@
 .sp-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(43, 108, 176, 0.3);
-  background: rgba(43, 108, 176, 0.12);
-  color: rgba(43, 108, 176, 0.9);
+  border: 1px solid rgba(var(--accent-rgb), .3);
+  background: rgba(var(--accent-rgb), .12);
+  color: rgba(var(--accent-rgb), .9);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
-.sp-btn:hover { background: rgba(43, 108, 176, 0.2); }
+.sp-btn:hover { background: rgba(var(--accent-rgb), .2); }
 .safety-fade-enter-active, .safety-fade-leave-active { transition: opacity var(--hf-motion-3xl) var(--hf-ease-base); }
 .safety-fade-enter-from, .safety-fade-leave-to { opacity: 0; }
 
@@ -1684,7 +1684,7 @@
   .garden-stat-label { font-size: var(--hf-f-micro); }
 
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xs); }
-  .stat-card { padding: var(--hf-s-sm); min-height: 56px; }
+  .stat-card { padding: var(--hf-s-sm); min-height: var(--hf-card-min-h, 56px); }
   .stat-value { font-size: var(--hf-f-md); }
   .stat-label { font-size: var(--hf-f-xs); }
 

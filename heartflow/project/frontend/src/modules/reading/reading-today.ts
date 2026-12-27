@@ -16,6 +16,7 @@ import { useReadingHall } from './hall'
 import { useReadingInbox } from './inbox'
 import { useReadingSrs } from './srs'
 import { useReadingInsights } from './reading-insights'
+import { readingPosition } from './shelf-organizer'
 
 export interface IReadingTodayInput {
   sessions: ReadingSession[]
@@ -49,6 +50,8 @@ export interface IReadingTodaySnapshot {
   speed: number
   currentBook: Book | null
   currentPercent: number
+  /** 当前进度位置（与阅读器同口径：优先 lastPosition，段落索引） */
+  currentPosition: number
   week: ITodayWeekDay[]
   pendingInbox: number
   dueReviews: number
@@ -98,8 +101,11 @@ export function buildReadingToday(input: IReadingTodayInput): IReadingTodaySnaps
     books.find(b => b.status === 'reading' && (b.lastPosition ?? 0) > 0)
     ?? books.find(b => b.status === 'reading')
     ?? null
+  const currentPosition = currentBook
+    ? readingPosition(currentBook)
+    : 0
   const currentPercent = currentBook && currentBook.totalPages > 0
-    ? Math.max(0, Math.min(100, Math.round((currentBook.currentPage / currentBook.totalPages) * 100)))
+    ? Math.max(0, Math.min(100, Math.round((currentPosition / currentBook.totalPages) * 100)))
     : 0
 
   return {
@@ -109,6 +115,7 @@ export function buildReadingToday(input: IReadingTodayInput): IReadingTodaySnaps
     streak: input.streak ?? 0,
     speed: input.speed ?? 0,
     currentBook,
+    currentPosition,
     currentPercent,
     week,
     pendingInbox: (input.inbox ?? []).filter(i => i.status === 'pending').length,

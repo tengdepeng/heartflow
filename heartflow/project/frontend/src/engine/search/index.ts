@@ -247,11 +247,12 @@ interface Posting {
 }
 const index = new Map<string, Posting[]>()
 const entriesMap = new Map<string, KnowledgeEntry>()
-let _dirty = true // 首次/数据源变化时重建
+let _dirty = true // 条目池需要重建（数据源变化）
+let _indexDirty = true // 倒排词表需要重建（仅在真正搜索时才分词）
+let _cachedEntries: KnowledgeEntry[] = []
 
-/** 把一个 entry 编入索引 */
+/** 把一个 entry 编入倒排索引（分词成本高，仅搜索时触发） */
 function indexEntry(entry: KnowledgeEntry): void {
-  entriesMap.set(entry.id, entry)
   const fields: TextField[] = [
     { text: entry.title ?? '', weight: FIELD_WEIGHTS.title },
     { text: (entry.tags ?? []).join(' '), weight: FIELD_WEIGHTS.tags },
@@ -276,9 +277,8 @@ function indexEntry(entry: KnowledgeEntry): void {
   }
 }
 
-/** 重建索引（拉取所有源 → 转 KnowledgeEntry → 编入倒排） */
-function rebuildIndex(): void {
-  index.clear()
+/** 重建条目池（不做分词，供卡片/图谱等只读展示快速读取） */
+function rebuildEntries(): void {
   entriesMap.clear()
   for (const src of SOURCES) {
     let raws: unknown[] = []
@@ -286,7 +286,7 @@ function rebuildIndex(): void {
     for (const raw of raws) {
       const entry = src.toEntry(raw)
       if (!entry || !entry.id) continue
-      indexEntry({
+      entriesMap.set(entry.id, {
         id: entry.id,
         type: entry.type ?? src.type,
         title: entry.title ?? '',
@@ -301,11 +301,27 @@ function rebuildIndex(): void {
       } as KnowledgeEntry)
     }
   }
+  _cachedEntries = [...entriesMap.values()]
   _dirty = false
+  _indexDirty = true
+}
+
+/** 重建倒排索引（拉取所有源 → 转 KnowledgeEntry → 编入倒排）；仅搜索需要 */
+function rebuildIndex(): void {
+  if (_dirty || _cachedEntries.length === 0) rebuildEntries()
+  index.clear()
+  for (const entry of _cachedEntries) indexEntry(entry)
+  _indexDirty = false
+}
+
+/** 确保条目池可用；不触发开销巨大的全量分词 */
+function ensureEntries(): KnowledgeEntry[] {
+  if (_dirty) rebuildEntries()
+  return _cachedEntries
 }
 
 /** 强制重建索引（数据源变更后手动触发） */
-export function invalidateIndex(): void { _dirty = true }
+export function invalidateIndex(): void { _dirty = true; _indexDirty = true }
 
 // ============================================================
 // 全局搜索主入口
@@ -335,7 +351,7 @@ export function globalSearch(
   query: string,
   opts?: { limit?: number; typeFilter?: KnowledgeEntryType[]; debounceMs?: number },
 ): GlobalSearchHit[] {
-  if (_dirty) rebuildIndex()
+  if (_dirty || _indexDirty) rebuildIndex()
   const keywords = query.toLowerCase().trim().split(/\s+/).filter(Boolean)
   if (keywords.length === 0) return []
 
@@ -457,7 +473,7 @@ class GlobalSearchAggregator implements IKnowledgeAggregator {
         entries: hits.map((h) => entriesMap.get(h.id)!).filter(Boolean),
         total: hits.length,
         latency: Math.round(latency),
-        cached: !_dirty,
+        cached: !_dirty && !_indexDirty,
       },
     }
   }
@@ -472,12 +488,11 @@ export const globalAggregator = new GlobalSearchAggregator()
 
 /** 获取全部索引过的 KnowledgeEntry（search engine 重建时自动刷新） */
 export function getAllEntries(): KnowledgeEntry[] {
-  if (_dirty) rebuildIndex()
-  return [...entriesMap.values()]
+  return ensureEntries()
 }
 
 /** 按 ID 获取单条 Entry */
 export function getEntryById(id: string): KnowledgeEntry | undefined {
-  if (_dirty) rebuildIndex()
+  ensureEntries()
   return entriesMap.get(id)
 }

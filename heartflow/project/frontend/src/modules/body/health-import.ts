@@ -15,7 +15,7 @@ import type { SensitiveField } from './privacy-consent'
 import { recordImportBatch } from './import-audit'
 import type { DataAuditBatch } from './import-audit'
 
-export type HealthImportTemplate = 'weight' | 'bloodPressure' | 'cgm' | 'custom'
+export type HealthImportTemplate = 'weight' | 'bloodPressure' | 'cgm' | 'spo2' | 'custom'
 export type HealthImportFormat = 'csv' | 'apple-health' | 'health-connect'
 export type MappingKey = 'measuredAt' | 'primary' | 'secondary' | 'unit' | 'note' | 'externalId'
 
@@ -94,6 +94,21 @@ export const HEALTH_IMPORT_TEMPLATES: Record<HealthImportTemplate, HealthImportT
     fields: [
       { key: 'measuredAt', label: '测量时间', aliases: MEASURED_AT_ALIASES, required: true },
       { key: 'primary', label: '血糖读数', aliases: ['glucose', 'bloodglucose', 'cgm', '血糖', '葡萄糖'], required: true },
+      { key: 'unit', label: '单位（可选）', aliases: ['unit', '单位'], required: false },
+      { key: 'externalId', label: '外部 ID（可选）', aliases: EXTERNAL_ID_ALIASES, required: false },
+      { key: 'note', label: '备注（可选）', aliases: ['note', '备注', '说明'], required: false },
+    ],
+  },
+  spo2: {
+    id: 'spo2',
+    label: '血氧（SpO2）',
+    hint: '血氧饱和度必填，单位 %；Apple Health 的小数比例（0.98）会自动换算为 98%。',
+    metricType: 'spo2',
+    defaultUnit: '%',
+    sensitiveField: 'bloodPressure',
+    fields: [
+      { key: 'measuredAt', label: '测量时间', aliases: MEASURED_AT_ALIASES, required: true },
+      { key: 'primary', label: '血氧饱和度', aliases: ['spo2', 'bloodoxygen', 'oxygensaturation', '血氧', '氧饱和度', '血氧饱和度', 'oxygen'], required: true },
       { key: 'unit', label: '单位（可选）', aliases: ['unit', '单位'], required: false },
       { key: 'externalId', label: '外部 ID（可选）', aliases: EXTERNAL_ID_ALIASES, required: false },
       { key: 'note', label: '备注（可选）', aliases: ['note', '备注', '说明'], required: false },
@@ -372,6 +387,7 @@ const APPLE_HEALTH_TYPE_MAP: Record<string, { template: HealthImportTemplate; de
   HKQuantityTypeIdentifierBloodPressureSystolic: { template: 'bloodPressure', defaultUnit: 'mmHg' },
   HKQuantityTypeIdentifierBloodPressureDiastolic: { template: 'bloodPressure', defaultUnit: 'mmHg' },
   HKQuantityTypeIdentifierBloodGlucose: { template: 'cgm', defaultUnit: 'mmol/L' },
+  HKQuantityTypeIdentifierOxygenSaturation: { template: 'spo2', defaultUnit: '%' },
 }
 
 /** 从属性值里取字符串；兼容单双引号与 HTML 实体。 */
@@ -454,6 +470,10 @@ function normalizeAppleValue(value: number, unit: string): { value: number; unit
   }
   if (u === 'mg/dl' && value > 0) {
     return { value: Math.round((value / 18) * 100) / 100, unit: 'mmol/L', note: `原始 ${value} mg/dL` }
+  }
+  // Apple Health 血氧常以 0.98 比例导出，统一换算为 98%，留原始值备注可追溯
+  if (u === '%' && value > 0 && value <= 1) {
+    return { value: Math.round(value * 10000) / 100, unit: '%', note: `原始 ${value} 比例` }
   }
   return { value, unit }
 }
@@ -737,6 +757,14 @@ function parseHealthConnectEntry(entry: unknown, sourceRow: number): HealthConne
     if (primary === undefined) return { row: null, issue: '血糖数值缺失' }
     const unit = String(pick(obj, 'unit', 'units') ?? 'mmol/L')
     return { row: jsonRow(sourceRow, id, 'cgm', at, primary, unit, undefined, undefined, obj) }
+  }
+
+  if (lower.includes('oxygensaturation') || lower.includes('spo2') || lower.includes('血氧')) {
+    const raw = pick(obj, 'percentage', 'spo2', 'value', 'qty')
+    const num = pickNumber(raw)
+    if (num === undefined) return { row: null, issue: '血氧数值缺失' }
+    const primary = num > 0 && num <= 1 ? Math.round(num * 10000) / 100 : num
+    return { row: jsonRow(sourceRow, id, 'spo2', at, primary, '%', undefined, undefined, obj) }
   }
 
   return { row: null, issue: `暂不支持的记录类型：${type || '(空)'}` }

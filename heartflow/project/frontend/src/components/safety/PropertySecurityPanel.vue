@@ -75,7 +75,7 @@
 import { computed, ref } from 'vue'
 import { showToast } from '../../modules/toast'
 import { useViewEntrance } from '../../composables/useViewEntrance'
-import { getSafetyConfig, updatePropertySecurity } from '../../modules/safety'
+import { getSafetyConfig, updatePropertySecurity, detectFraud } from '../../modules/safety'
 import { storage } from '../../engine/storage'
 
 useViewEntrance()
@@ -109,8 +109,13 @@ function toggleCheckin(e: Event) {
 
 function handleVerify() {
   if (!verifyText.value.trim()) return
-  // 模拟核验
-  verifyResult.value = '已提交至本地核验（模拟）—— 未发现已知风险模式。'
+  const result = detectFraud(verifyText.value)
+  if (!result) {
+    verifyResult.value = '未发现已知诈骗关键词模式；涉及转账、验证码或陌生链接仍请通过官方渠道核实。'
+    return
+  }
+  const riskLabel: Record<string, string> = { low: '低', medium: '中', high: '高', critical: '极高' }
+  verifyResult.value = `${result.warning}（${result.type} · 风险${riskLabel[result.risk] ?? result.risk} · 置信度 ${Math.round(result.confidence * 100)}% · 命中：${result.matchedKeywords.join('、')}）`
 }
 
 function triggerSOS() {
@@ -284,13 +289,13 @@ function triggerCheckin() {
 }
 
 .emer-btn.fake {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.3);
-  color: #f59e0b;
+  background: rgba(var(--accent-rgb), .1);
+  border-color: rgba(var(--accent-rgb), .3);
+  color: var(--accent-text);
 }
 
 .emer-btn.fake:hover {
-  background: rgba(245, 158, 11, 0.2);
+  background: rgba(var(--accent-rgb), .2);
 }
 
 .emer-btn.safe {

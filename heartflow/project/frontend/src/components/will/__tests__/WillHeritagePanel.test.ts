@@ -94,7 +94,7 @@ describe('WillHeritagePanel 遗志谱系', () => {
     const wrapper = await mountPanel({
       [WILLS_KEY]: [parent, child],
     })
-    const buttons = wrapper.findAll('.will-btn')
+    const buttons = wrapper.findAll('.hf-btn')
     const chainBtn = buttons.find(b => b.text() === '谱系')
     await chainBtn!.trigger('click')
     await wrapper.vm.$nextTick()
@@ -106,7 +106,7 @@ describe('WillHeritagePanel 遗志谱系', () => {
     const wrapper = await mountPanel({
       [WILLS_KEY]: [will({ id: 'w_del', name: '待删遗志' })],
     })
-    const delBtn = wrapper.findAll('.will-btn.danger').find(b => b.text() === '删除')
+    const delBtn = wrapper.findAll('.hf-btn.danger').find(b => b.text() === '删除')
     await delBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     const records = (await storedKV())[WILLS_KEY]
@@ -118,7 +118,7 @@ describe('WillHeritagePanel 遗志谱系', () => {
     const wrapper = await mountPanel({
       [WILLS_KEY]: [will(), will()],
     })
-    const clearBtn = wrapper.findAll('.will-btn.danger').find(b => b.text() === '清空全部遗志')
+    const clearBtn = wrapper.findAll('.hf-btn.danger').find(b => b.text() === '清空全部遗志')
     await clearBtn!.trigger('click')
     await wrapper.vm.$nextTick()
     expect((await storedKV())[WILLS_KEY]).toEqual([])

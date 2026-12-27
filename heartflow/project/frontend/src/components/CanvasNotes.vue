@@ -339,12 +339,12 @@ onUnmounted(() => {
 
 .cn-btn.pinned {
   opacity: 1;
-  color: #e74c3c;
+  color: var(--danger);
 }
 
 .cn-btn-close:hover {
-  background: rgba(224, 49, 49, 0.15);
-  color: #e03131;
+  background: rgba(var(--danger-rgb), .15);
+  color: var(--danger);
 }
 
 /* 内容 */

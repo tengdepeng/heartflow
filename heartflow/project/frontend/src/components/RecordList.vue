@@ -283,7 +283,7 @@ function tagStyle(tag: string) {
 
 .filter-btn.active {
   color: var(--accent-cyan);
-  background: rgba(54, 214, 231, 0.1);
+  background: rgba(var(--accent-rgb), .1);
   border-color: var(--accent-cyan);
 }
 

@@ -307,7 +307,7 @@ onMounted(load)
 }
 .smv-field textarea { resize: vertical; }
 .smv-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.smv-btn-danger { border-color: rgba(220, 90, 90, 0.5); color: #e88; }
+.smv-btn-danger { border-color: rgba(var(--danger-rgb), .5); color: var(--danger); }
 .smv-error { margin: 0; font-size: var(--hf-f-xs); color: #e88; }
 .smv-feedback { margin: 0; font-size: var(--hf-f-xs); color: var(--accent-text); }
 .smv-confirm {

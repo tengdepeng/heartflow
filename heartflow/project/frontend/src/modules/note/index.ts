@@ -329,6 +329,7 @@ export function useNote() {
     saveStickyState()
     // 真删才清链：归档只隐藏不断链，永久删除才清理其出入链
     removeLinksForNote(id)
+    removeRing(id)
   }
 
   /** 清空回收站 */
@@ -336,6 +337,7 @@ export function useNote() {
     const deletedIds = new Set(notes.value.filter(n => n.deletedAt).map(n => n.id))
     notes.value = notes.value.filter(n => !n.deletedAt)
     stickyNotes.value = stickyNotes.value.filter(s => !deletedIds.has(s.id))
+    for (const id of deletedIds) removeRing(id)
     persistNotesState()
     saveStickyState()
   }

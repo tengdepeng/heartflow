@@ -243,9 +243,9 @@ function resetToAuto() {
   margin-left: auto;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(107, 159, 196, 0.4);
-  background: rgba(107, 159, 196, 0.16);
-  color: #cfe0ff;
+  border: 1px solid rgba(var(--accent-rgb), .4);
+  background: rgba(var(--accent-rgb), .16);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

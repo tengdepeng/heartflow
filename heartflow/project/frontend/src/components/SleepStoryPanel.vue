@@ -192,14 +192,14 @@ function playPrompt() {
 }
 
 .story-card:hover {
-  border-color: rgba(200, 200, 255, 0.25);
+  border-color: rgba(var(--accent-rgb), .25);
   background: var(--hf-overlay-white-4);
   transform: translateY(-1px);
 }
 
 .story-card.active {
-  border-color: rgba(200, 200, 255, 0.5);
-  background: rgba(180, 180, 255, 0.1);
+  border-color: rgba(var(--accent-rgb), .5);
+  background: rgba(var(--accent-rgb), .1);
   box-shadow: 0 0 14px rgba(180, 180, 255, 0.12);
 }
 
@@ -262,21 +262,21 @@ function playPrompt() {
 .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .ctrl-btn.primary {
-  background: rgba(180, 180, 255, 0.18);
-  border-color: rgba(200, 200, 255, 0.35);
+  background: rgba(var(--accent-rgb), .18);
+  border-color: rgba(var(--accent-rgb), .35);
   color: var(--text-primary);
 }
 .ctrl-btn.primary:hover:not(:disabled) {
-  background: rgba(180, 180, 255, 0.28);
+  background: rgba(var(--accent-rgb), .28);
   transform: translateY(-1px);
 }
 
 .ctrl-btn.warning {
-  background: rgba(255, 200, 120, 0.12);
-  border-color: rgba(255, 200, 120, 0.3);
+  background: rgba(var(--warning-rgb), .12);
+  border-color: rgba(var(--warning-rgb), .3);
   color: var(--text-primary);
 }
-.ctrl-btn.warning:hover:not(:disabled) { background: rgba(255, 200, 120, 0.2); }
+.ctrl-btn.warning:hover:not(:disabled) { background: rgba(var(--warning-rgb), .2); }
 
 .ctrl-btn.ghost {
   background: transparent;

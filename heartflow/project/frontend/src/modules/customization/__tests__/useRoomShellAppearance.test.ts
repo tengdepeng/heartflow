@@ -17,12 +17,18 @@ const { mockGetKV, mockSetKV, store } = vi.hoisted(() => {
   return { mockGetKV, mockSetKV, store }
 })
 
-vi.mock('@/engine/storage', () => ({
-  storage: {
-    getKV: (...a: any[]) => (mockGetKV as any)(...a),
-    setKV: (...a: any[]) => (mockSetKV as any)(...a),
-  },
-}))
+let storageVersion: { value: number }
+vi.mock('@/engine/storage', async () => {
+  const { ref } = await import('vue')
+  storageVersion = ref(0)
+  return {
+    storage: {
+      getKV: (...a: any[]) => (mockGetKV as any)(...a),
+      setKV: (...a: any[]) => (mockSetKV as any)(...a),
+    },
+    storageVersion,
+  }
+})
 
 async function loadApi() {
   vi.resetModules()

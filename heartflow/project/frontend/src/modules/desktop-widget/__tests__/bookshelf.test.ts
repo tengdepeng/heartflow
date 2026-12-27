@@ -55,4 +55,11 @@ describe('书架卡数据 readWidgetShelf', () => {
       { title: 'Z', progress: 0 },
     ])
   })
+
+  it('有 lastPosition 时以续读位置为准，不被遗留 currentPage 抬高', () => {
+    setBooks([
+      { title: '巨型书', status: 'reading', currentPage: 639303, lastPosition: 5, totalPages: 639351 },
+    ])
+    expect(readWidgetShelf()).toEqual([{ title: '巨型书', progress: 0 }])
+  })
 })

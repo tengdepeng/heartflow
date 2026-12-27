@@ -586,7 +586,7 @@ describe('集成：访客足迹面板', () => {
     await (inputs[0] as any).setValue('清风')
     await (wrapper.findAll('.vfp-chip')[1] as any).trigger('click') // 💧 浇水
     await (inputs[1] as any).setValue('路过，看见你的花开了')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.vfp .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.vfp-item').length).toBe(1)
     const item = wrapper.find('.vfp-item')
@@ -602,7 +602,7 @@ describe('集成：访客足迹面板', () => {
     const wrapper = await getWrapper()
     const inputs = wrapper.findAll('.vfp-input')
     await (inputs[0] as any).setValue('青鸟')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.vfp .hf-btn--primary').trigger('click')
     await wrapper.vm.$nextTick()
     // 未回复时显示回复输入区
     expect(wrapper.find('.vfp-item .vfp-reply').exists()).toBe(true)

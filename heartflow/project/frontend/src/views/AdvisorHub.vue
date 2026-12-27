@@ -111,7 +111,7 @@
       </section>
 
       <!-- 幕僚卡片 -->
-      <div data-enter class="ah-advisor-grid" v-if="advisors.length">
+      <div data-enter class="ah-advisor-grid" data-hf-open v-if="advisors.length">
         <div v-for="a in advisors" :key="a.id" class="ah-advisor-card" :class="{ dormant: a.state === 'slumber' }" role="button" tabindex="0" :aria-label="'编辑幕僚 ' + a.name" @click="editAdvisor(a)" @keydown.enter.prevent="editAdvisor(a)" @keydown.space.prevent="editAdvisor(a)">
           <div class="a-avatar" :style="{ background: (a.customColorScheme?.primary ?? '#a08a7a') + '22', borderColor: (a.customColorScheme?.primary ?? '#a08a7a') + '44' }">
             <img v-if="carrierIsImage(a.carrier, advisorCarrierStageOf(a))" :src="a.carrier?.imageData" class="a-avatar-img" :alt="a.name" />
@@ -591,7 +591,8 @@ onMounted(() => crud.migrateLegacyAdvisors())
 }
 .ah-advisor-card:hover .a-icon,
 .ah-advisor-card:hover .a-avatar-img {
-  animation: ah-avatar-hop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  --ah-anim: ah-avatar-hop;
+  animation: var(--ah-anim) 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ah-advisor-card.dormant .a-icon,
 .ah-advisor-card.dormant .a-avatar-img {
@@ -623,33 +624,6 @@ onMounted(() => crud.migrateLegacyAdvisors())
 }
 .a-status.dormant {
   background: #555;
-}
-@keyframes ah-avatar-idle {
-  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-  50% { transform: translateY(-1.5px) rotate(-1.4deg) scale(1.02); }
-}
-@keyframes ah-avatar-sway {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(2.4deg) translateY(-1px) scale(1.015); }
-  55% { transform: rotate(-2deg) translateY(-2px) scale(1.02); }
-  80% { transform: rotate(1deg) translateY(0) scale(1.01); }
-}
-@keyframes ah-avatar-peek {
-  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-  18% { transform: translateX(-1.5px) rotate(-4deg) scale(1.015); }
-  36% { transform: translateX(1.5px) rotate(4deg) scale(1.015); }
-  54% { transform: translateY(-3px) rotate(0deg) scale(1.03); }
-  72% { transform: translateY(0) rotate(-1.5deg) scale(1); }
-}
-@keyframes ah-avatar-hop {
-  0% { transform: translateY(0) scale(1) rotate(0deg); }
-  30% { transform: translateY(-4px) scale(1.06, 0.96) rotate(4deg); }
-  58% { transform: translateY(1px) scale(0.97, 1.04) rotate(-2deg); }
-  100% { transform: translateY(0) scale(1) rotate(0deg); }
-}
-@keyframes ah-status-pulse {
-  0% { transform: scale(1); opacity: 0.55; }
-  70%, 100% { transform: scale(2.1); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .a-icon,
@@ -908,7 +882,7 @@ onMounted(() => crud.migrateLegacyAdvisors())
   transition: all var(--hf-motion-md);
 }
 .ah-btn-save:hover {
-  background: #debc8c;
+  background: var(--accent);
 }
 .ah-btn-save:disabled {
   opacity: 0.35;
@@ -1261,9 +1235,46 @@ onMounted(() => crud.migrateLegacyAdvisors())
 
 @media (max-width: 639px) {
   .ah { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
-  .ah-advisor-grid { grid-template-columns: 1fr; gap: var(--hf-s-sm); }
-  .ah-action-row { flex-direction: column; }
-  .ah-btn-new { width: 100%; }
+  .ah-advisor-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: var(--hf-s-md); }
+  /* 安卓窄屏：幕僚卡片改横向紧凑行，触屏常显操作按钮，六人一屏半内看完 */
+  .ah-advisor-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
+    border-radius: var(--hf-r-md);
+  }
+  .ah-advisor-card .a-avatar { width: 38px; height: 38px; flex: 0 0 38px; }
+  .ah-advisor-card .a-icon { font-size: var(--hf-f-lg); }
+  .ah-advisor-card .a-info { flex: 1 1 0; min-width: 0; gap: 1px; }
+  .ah-advisor-card .a-name { font-size: var(--hf-f-sm); line-height: 1.35; }
+  .ah-advisor-card .a-role,
+  .ah-advisor-card .a-personality {
+    font-size: 10px;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ah-advisor-card .a-affinity-tier {
+    position: static;
+    flex: 0 0 auto;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    background: rgba(var(--accent-rgb), 0.08);
+  }
+  .ah-advisor-card .a-actions {
+    position: static;
+    flex: 0 0 auto;
+    opacity: 1;
+    gap: 4px;
+  }
+  .ah-advisor-card .a-actions button { width: 24px; height: 24px; }
+  .ah-advisor-card .a-actions button:first-child { width: auto; padding: 0 5px; white-space: nowrap; }
+  .ah-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: var(--hf-s-md); }
+  .ah-action-row .hf-btn { width: 100%; min-width: 0; padding: 9px 8px; font-size: var(--hf-f-xs); }
+  .ah-btn-new { grid-column: span 2; }
   .ah-btn-affinity { width: 100%; }
   /* 笔记栏在窄屏换行，避免「新建笔记 / 浮层」按钮被 min-content 撑出视口 */
   .ah-notes-bar { flex-wrap: wrap; }
@@ -1296,4 +1307,35 @@ onMounted(() => crud.migrateLegacyAdvisors())
 .ah-embedded-back { padding: var(--hf-s-xxs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.16); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6)); color: var(--accent-text); font: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
 .ah-embedded-back:hover { border-color: rgba(var(--accent-rgb), 0.4); }
 .ah-embedded-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<style>
+/* 全局动画名：scoped 不会重命名 CSS 变量里的 animation-name，必须放全局块 */
+@keyframes ah-avatar-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-1.5px) rotate(-1.4deg) scale(1.02); }
+}
+@keyframes ah-avatar-sway {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(2.4deg) translateY(-1px) scale(1.015); }
+  55% { transform: rotate(-2deg) translateY(-2px) scale(1.02); }
+  80% { transform: rotate(1deg) translateY(0) scale(1.01); }
+}
+@keyframes ah-avatar-peek {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  18% { transform: translateX(-1.5px) rotate(-4deg) scale(1.015); }
+  36% { transform: translateX(1.5px) rotate(4deg) scale(1.015); }
+  54% { transform: translateY(-3px) rotate(0deg) scale(1.03); }
+  72% { transform: translateY(0) rotate(-1.5deg) scale(1); }
+}
+@keyframes ah-avatar-hop {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  30% { transform: translateY(-4px) scale(1.06, 0.96) rotate(4deg); }
+  58% { transform: translateY(1px) scale(0.97, 1.04) rotate(-2deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes ah-status-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
+}
 </style>

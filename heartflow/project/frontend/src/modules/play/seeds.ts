@@ -41,5 +41,8 @@ export function usePlaySeeds() {
     storage.setKV(SEEDS_KEY, list)
   }
 
+  // 每次接入时从存储同步一次，避免刷新后模块级单例仍为空列表
+  load()
+
   return { seeds, load, save }
 }

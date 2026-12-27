@@ -496,9 +496,9 @@ function syncReminders() {
 .mp-slot-btn {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(200, 162, 74, 0.4);
-  background: rgba(200, 162, 74, 0.12);
-  color: #e6c878;
+  border: 1px solid rgba(var(--accent-rgb), .4);
+  background: rgba(var(--accent-rgb), .12);
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

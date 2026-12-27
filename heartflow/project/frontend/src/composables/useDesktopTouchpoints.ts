@@ -74,6 +74,15 @@ export function useDesktopTouchpoints() {
     return storage.getKV<string>('hf:lock_screen_glow', '0') === '1'
   }
 
+  /** 锁屏光痕颜色（持久化） */
+  function setGlowColor(color: string) {
+    storage.setKV('hf:lock_screen_glow_color', color)
+  }
+
+  function getGlowColor(): string {
+    return storage.getKV<string>('hf:lock_screen_glow_color', 'purple')
+  }
+
   /** 设置幕僚问候浮窗（浮窗组件已经在 MirrorSelf 中实现） */
   function setGreetingFloating(enabled: boolean) {
     storage.setKV('hf:greeting_floating', enabled ? '1' : '0')
@@ -81,6 +90,23 @@ export function useDesktopTouchpoints() {
 
   function getGreetingFloating(): boolean {
     return storage.getKV<string>('hf:greeting_floating', '1') !== '0'
+  }
+
+  /** 幕僚问候浮窗尺寸 / 位置（持久化） */
+  function setGreetingFloatingSize(size: string) {
+    storage.setKV('hf:greeting_floating_size', size)
+  }
+
+  function getGreetingFloatingSize(): string {
+    return storage.getKV<string>('hf:greeting_floating_size', 'medium')
+  }
+
+  function setGreetingFloatingPosition(position: string) {
+    storage.setKV('hf:greeting_floating_position', position)
+  }
+
+  function getGreetingFloatingPosition(): string {
+    return storage.getKV<string>('hf:greeting_floating_position', 'bottom-right')
   }
 
   /** 设置第三方美化覆盖层 */
@@ -99,8 +125,14 @@ export function useDesktopTouchpoints() {
     unpinFromDesktop,
     setLockScreenGlow,
     getLockScreenGlow,
+    setGlowColor,
+    getGlowColor,
     setGreetingFloating,
     getGreetingFloating,
+    setGreetingFloatingSize,
+    getGreetingFloatingSize,
+    setGreetingFloatingPosition,
+    getGreetingFloatingPosition,
     setOverlayMode,
     getOverlayMode,
   }

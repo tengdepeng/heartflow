@@ -65,7 +65,8 @@
     {
       "key": "hf:advisor:witnesses",
       "files": [
-        "src/modules/advisor/types.ts"
+        "src/modules/advisor/types.ts",
+        "src/modules/canvas/spatial-time.ts"
       ]
     },
     {
@@ -276,13 +277,20 @@
     {
       "key": "hf:anchor_journals",
       "files": [
-        "src/modules/anchor/anchor-journal.ts"
+        "src/modules/anchor/anchor-journal.ts",
+        "src/modules/canvas/spatial-time.ts"
       ]
     },
     {
       "key": "hf:anchor:celebration_history",
       "files": [
         "src/modules/anchor/celebration.ts"
+      ]
+    },
+    {
+      "key": "hf:anchor:document_scans",
+      "files": [
+        "src/modules/anchor/document-scan-store.ts"
       ]
     },
     {
@@ -955,12 +963,6 @@
       ]
     },
     {
-      "key": "hf:carrier",
-      "files": [
-        "src/components/guard-room/GovernPanel.vue"
-      ]
-    },
-    {
       "key": "hf:civilization_mirrors",
       "files": [
         "src/modules/traditions/traditions-store.ts"
@@ -1000,6 +1002,12 @@
       "key": "hf:clepsydra_time_blocks",
       "files": [
         "src/modules/clepsydra/time-block.ts"
+      ]
+    },
+    {
+      "key": "hf:clepsydra:smart_lists_on",
+      "files": [
+        "src/modules/clepsydra/smart-lists.ts"
       ]
     },
     {
@@ -1059,14 +1067,7 @@
     {
       "key": "hf:config",
       "files": [
-        "src/components/guard-room/GovernPanel.vue",
         "src/modules/safety/backup-recovery.ts"
-      ]
-    },
-    {
-      "key": "hf:constitution",
-      "files": [
-        "src/components/guard-room/GovernPanel.vue"
       ]
     },
     {
@@ -1138,7 +1139,6 @@
     {
       "key": "hf:contacts",
       "files": [
-        "src/components/guard-room/GovernPanel.vue",
         "src/components/guard-room/HealthPanel.vue",
         "src/modules/guard/useGuard.ts"
       ]
@@ -1510,7 +1510,6 @@
     {
       "key": "hf:emotion",
       "files": [
-        "src/components/guard-room/GovernPanel.vue",
         "src/modules/data-sovereignty/composables/useDataExtradition.ts"
       ]
     },
@@ -1691,15 +1690,21 @@
       ]
     },
     {
-      "key": "hf:growth-garden:active-view",
+      "key": "hf:greeting_floating_position",
       "files": [
-        "src/views/GrowthGarden.vue"
+        "src/composables/useDesktopTouchpoints.ts"
       ]
     },
     {
-      "key": "hf:guard",
+      "key": "hf:greeting_floating_size",
       "files": [
-        "src/components/guard-room/GovernPanel.vue"
+        "src/composables/useDesktopTouchpoints.ts"
+      ]
+    },
+    {
+      "key": "hf:growth-garden:active-view",
+      "files": [
+        "src/views/GrowthGarden.vue"
       ]
     },
     {
@@ -1755,6 +1760,12 @@
       "key": "hf:guard:active-view",
       "files": [
         "src/views/GuardRoom.vue"
+      ]
+    },
+    {
+      "key": "hf:guard:file_tree_enabled",
+      "files": [
+        "src/components/guard-room/LogicalFileTreePanel.vue"
       ]
     },
     {
@@ -2165,9 +2176,27 @@
       ]
     },
     {
+      "key": "hf:lock_screen_glow_color",
+      "files": [
+        "src/composables/useDesktopTouchpoints.ts"
+      ]
+    },
+    {
       "key": "hf:long_press_speed",
       "files": [
         "src/modules/long-press-speed/long-press-speed.ts"
+      ]
+    },
+    {
+      "key": "hf:longhall:plain-access",
+      "files": [
+        "src/modules/canvas/reading-3d-entry.ts"
+      ]
+    },
+    {
+      "key": "hf:longhall:puzzle-order",
+      "files": [
+        "src/modules/canvas/Hall3DSurface.vue"
       ]
     },
     {
@@ -2252,6 +2281,12 @@
       "key": "hf:mirror_tool_cards",
       "files": [
         "src/modules/mirror/tool-cards.ts"
+      ]
+    },
+    {
+      "key": "hf:mirror:dialogue_presets",
+      "files": [
+        "src/modules/mirror/dialogue-presets.ts"
       ]
     },
     {
@@ -2383,7 +2418,6 @@
     {
       "key": "hf:note",
       "files": [
-        "src/components/guard-room/GovernPanel.vue",
         "src/modules/data-sovereignty/composables/useDataExtradition.ts"
       ]
     },
@@ -2493,6 +2527,12 @@
       "key": "hf:note:write-goal:words",
       "files": [
         "src/modules/note/use-note-goal.ts"
+      ]
+    },
+    {
+      "key": "hf:note:wysiwyg",
+      "files": [
+        "src/modules/note/wysiwyg.ts"
       ]
     },
     {
@@ -2810,12 +2850,6 @@
       ]
     },
     {
-      "key": "hf:plugin",
-      "files": [
-        "src/components/guard-room/GovernPanel.vue"
-      ]
-    },
-    {
       "key": "hf:plugin:policy",
       "files": [
         "src/modules/plugin/plugin-marketplace.ts"
@@ -2894,6 +2928,12 @@
       ]
     },
     {
+      "key": "hf:reader:pomodoro:v1",
+      "files": [
+        "src/modules/reading/reader-pomodoro.ts"
+      ]
+    },
+    {
       "key": "hf:reading_excerpts",
       "files": [
         "src/modules/reading/reading-content.ts"
@@ -2918,6 +2958,13 @@
       ]
     },
     {
+      "key": "hf:reading:active-book",
+      "files": [
+        "src/modules/reading/use-reading-signal.ts",
+        "src/modules/reading/use-reading-text.ts"
+      ]
+    },
+    {
       "key": "hf:reading:analytics",
       "files": [
         "src/modules/reading/reading-insights.ts"
@@ -2932,8 +2979,10 @@
     {
       "key": "hf:reading:books",
       "files": [
+        "src/modules/canvas/spatial-time.ts",
         "src/modules/desktop-widget/bookshelf.ts",
         "src/modules/mirror/dingyin-engine.ts",
+        "src/modules/reading/book-content.ts",
         "src/modules/reading/types.ts"
       ]
     },
@@ -3042,6 +3091,7 @@
     {
       "key": "hf:reading:sessions",
       "files": [
+        "src/modules/canvas/spatial-time.ts",
         "src/modules/mirror/dingyin-engine.ts",
         "src/modules/reading/types.ts"
       ]
@@ -3085,7 +3135,6 @@
     {
       "key": "hf:relation",
       "files": [
-        "src/components/guard-room/GovernPanel.vue",
         "src/modules/data-sovereignty/composables/useDataExtradition.ts"
       ]
     },
@@ -3188,6 +3237,7 @@
     {
       "key": "hf:rest:sleep_records",
       "files": [
+        "src/modules/canvas/spatial-time.ts",
         "src/modules/rest/sleep-quality.ts"
       ]
     },
@@ -3297,6 +3347,12 @@
       "key": "hf:reward:active-view",
       "files": [
         "src/views/Reward.vue"
+      ]
+    },
+    {
+      "key": "hf:reward:decoy_mode",
+      "files": [
+        "src/modules/reward/decoy-mode.ts"
       ]
     },
     {
@@ -3568,12 +3624,6 @@
       ]
     },
     {
-      "key": "hf:scene",
-      "files": [
-        "src/components/guard-room/GovernPanel.vue"
-      ]
-    },
-    {
       "key": "hf:scene_presets",
       "files": [
         "src/modules/scene/scene.ts"
@@ -3747,6 +3797,12 @@
       "key": "hf:space_configs",
       "files": [
         "src/modules/customization/engine.ts"
+      ]
+    },
+    {
+      "key": "hf:spatial:day-offset",
+      "files": [
+        "src/modules/canvas/spatial-time.ts"
       ]
     },
     {
@@ -3968,7 +4024,6 @@
     {
       "key": "hf:timer",
       "files": [
-        "src/components/guard-room/GovernPanel.vue",
         "src/modules/data-sovereignty/composables/useDataExtradition.ts"
       ]
     },
@@ -4774,6 +4829,12 @@
       ]
     },
     {
+      "key": "ui:companion-size",
+      "files": [
+        "src/modules/customization/useAppearance.ts"
+      ]
+    },
+    {
       "key": "ui:constitution-literary-titles",
       "files": [
         "src/modules/constitution/literary-titles.ts"
@@ -4848,6 +4909,12 @@
       ]
     },
     {
+      "key": "ui:focus-garden-active-slot",
+      "files": [
+        "src/modules/garden/plant-growth.ts"
+      ]
+    },
+    {
       "key": "ui:focus-garden-plant-custom",
       "files": [
         "src/modules/customization/home-onboarding.ts",
@@ -4867,9 +4934,16 @@
       ]
     },
     {
-      "key": "ui:garden-harvest-log",
+      "key": "ui:garden-credited-sessions",
       "files": [
-        "src/modules/garden/seed-cycle.ts"
+        "src/modules/garden/plant-growth.ts"
+      ]
+    },
+    {
+      "key": "ui:garden-plant-growth",
+      "files": [
+        "src/modules/canvas/spatial-time.ts",
+        "src/modules/garden/plant-growth.ts"
       ]
     },
     {
@@ -5289,6 +5363,10 @@
       "expr": "ON_KEY"
     },
     {
+      "file": "src/components/guard-room/LogicalFileTreePanel.vue",
+      "expr": "ENABLE_KEY"
+    },
+    {
       "file": "src/components/home/EntranceHall.vue",
       "expr": "MOOD_KEY"
     },
@@ -5597,6 +5675,10 @@
       "expr": "CELEBRATION_KEYS.REMINDERS"
     },
     {
+      "file": "src/modules/anchor/document-scan-store.ts",
+      "expr": "DOCUMENT_SCAN_KEY"
+    },
+    {
       "file": "src/modules/anchor/photo-attachments.ts",
       "expr": "PHOTO_ATTACHMENTS_KEY"
     },
@@ -5811,6 +5893,14 @@
     {
       "file": "src/modules/bag/bag-analytics.ts",
       "expr": "LEARNING_PATHS_KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-store.ts",
+      "expr": "CATEGORIES_KEY"
+    },
+    {
+      "file": "src/modules/bag/bag-store.ts",
+      "expr": "EVOLUTION_KEY"
     },
     {
       "file": "src/modules/bag/bag-store.ts",
@@ -6107,6 +6197,10 @@
     {
       "file": "src/modules/clepsydra/countdown.ts",
       "expr": "COUNTDOWN_STORAGE_KEY"
+    },
+    {
+      "file": "src/modules/clepsydra/smart-lists.ts",
+      "expr": "SMART_LISTS_KEY"
     },
     {
       "file": "src/modules/clepsydra/time-block.ts",
@@ -6785,8 +6879,16 @@
       "expr": "key"
     },
     {
-      "file": "src/modules/garden/seed-cycle.ts",
-      "expr": "GARDEN_HARVEST_LOG_KEY"
+      "file": "src/modules/garden/plant-growth.ts",
+      "expr": "GARDEN_PLANT_GROWTH_KEY"
+    },
+    {
+      "file": "src/modules/garden/plant-growth.ts",
+      "expr": "GARDEN_CREDITED_SESSIONS_KEY"
+    },
+    {
+      "file": "src/modules/garden/plant-growth.ts",
+      "expr": "GARDEN_ACTIVE_SLOT_KEY"
     },
     {
       "file": "src/modules/garden/seed-cycle.ts",
@@ -6827,6 +6929,10 @@
     {
       "file": "src/modules/guard/eye-care.ts",
       "expr": "SCHEDULE_KEY"
+    },
+    {
+      "file": "src/modules/guard/logical-file-tree.ts",
+      "expr": "key"
     },
     {
       "file": "src/modules/guard/sun-schedule.ts",
@@ -7157,6 +7263,10 @@
       "expr": "LEARNING_MODEL_KEY"
     },
     {
+      "file": "src/modules/mirror/dialogue-presets.ts",
+      "expr": "DIALOGUE_PRESETS_KEY"
+    },
+    {
       "file": "src/modules/mirror/dingyin-engine.ts",
       "expr": "DINGYIN_KNOCK_KEY"
     },
@@ -7363,6 +7473,10 @@
     {
       "file": "src/modules/note/version-history.ts",
       "expr": "VERSION_CONFIG_KEY"
+    },
+    {
+      "file": "src/modules/note/wysiwyg.ts",
+      "expr": "WYSIWYG_MODE_KEY"
     },
     {
       "file": "src/modules/observing/observing.ts",
@@ -7593,6 +7707,30 @@
       "expr": "contentKey(bookId"
     },
     {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "contentKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "fileMetaKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "fileMetaKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "contentKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "structureKey(bookId"
+    },
+    {
+      "file": "src/modules/reading/book-content.ts",
+      "expr": "structureKey(bookId"
+    },
+    {
       "file": "src/modules/reading/book-recommendations.ts",
       "expr": "RECOMMENDATIONS_KEY"
     },
@@ -7663,6 +7801,10 @@
     {
       "file": "src/modules/reading/reading-content.ts",
       "expr": "STORAGE_KEY_EXCERPTS"
+    },
+    {
+      "file": "src/modules/reading/reading-content.ts",
+      "expr": "STORAGE_KEY_TEXT"
     },
     {
       "file": "src/modules/reading/reading-content.ts",
@@ -7843,6 +7985,10 @@
     {
       "file": "src/modules/reward/data-encryption.ts",
       "expr": "BACKUP_KEY"
+    },
+    {
+      "file": "src/modules/reward/decoy-mode.ts",
+      "expr": "DECOY_MODE_KEY"
     },
     {
       "file": "src/modules/reward/finance-analysis.ts",

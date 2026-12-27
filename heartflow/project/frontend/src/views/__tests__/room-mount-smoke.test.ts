@@ -89,6 +89,8 @@ vi.mock('vue-router', () => ({
   useRoute: () => ({ path: '/', params: {}, query: {}, meta: {}, name: 'home' }),
   RouterLink: { name: 'RouterLink', template: '<a><slot/></a>' },
   RouterView: { name: 'RouterView', template: '<div><slot/></div>' },
+  // Bookmarks.vue 用 inject(routeLocationKey, null) 兼容无 router 挂载，mock 需导出该注入键
+  routeLocationKey: Symbol('routeLocationKey'),
 }))
 
 // ---- storage：不 mock，使用真实实现 ----

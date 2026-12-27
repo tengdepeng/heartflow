@@ -888,7 +888,7 @@ const {
   display: flex; align-items: center; justify-content: center; transition: all var(--hf-motion-md);
 }
 .rw-timeline-btn:hover { border-color: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.25); color: var(--rw-accent); }
-.rw-timeline-btn--del:hover { border-color: rgba(200,80,60,0.3); color: #c8503c; }
+.rw-timeline-btn--del:hover { border-color: rgba(var(--danger-rgb), .3); color: var(--danger); }
 
 /* ---- Trend section ---- */
 .rw-trend-section {

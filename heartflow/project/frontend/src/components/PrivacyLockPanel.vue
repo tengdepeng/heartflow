@@ -39,6 +39,28 @@
         <button v-if="!locked" class="pl-mini pl-mini--warn" @click="doLock">立即锁定</button>
       </div>
 
+      <!-- 伪装模式（一本日记 · 默认关）：紧急避让或连续错误密码切到无害视图 -->
+      <div class="pl-form pl-decoy">
+        <label class="pl-decoy-toggle">
+          <input type="checkbox" data-test="decoy-toggle" :checked="decoyConfig.enabled" @change="onDecoyToggle" />
+          <span>伪装模式（默认关）</span>
+        </label>
+        <template v-if="decoyConfig.enabled">
+          <span class="pl-form-t">无害界面</span>
+          <div class="pl-form-row">
+            <button v-for="v in decoyViews" :key="v.id" class="pl-mini"
+              :class="{ active: decoyConfig.view === v.id }" :data-test="`decoy-view-${v.id}`"
+              @click="decoy.setView(v.id)">{{ v.label }}</button>
+          </div>
+          <input v-model="decoyTitleInput" class="pl-input" placeholder="自定义标题（可选，最多 16 字）"
+            maxlength="16" data-test="decoy-title" @change="onDecoyTitle" />
+          <div class="pl-form-row">
+            <button class="pl-mini pl-mini--warn" data-test="decoy-emergency" @click="onDecoyEmergency">紧急避让</button>
+            <span class="pl-decoy-hint">或连续 {{ decoyConfig.maxFailures }} 次密码错误自动切入；退出须主密码；Alt+Shift+D</span>
+          </div>
+        </template>
+      </div>
+
       <!-- 修改密码 -->
       <form class="pl-form" @submit.prevent="doChange">
         <span class="pl-form-t">修改主密码</span>
@@ -67,6 +89,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { usePrivacyLock } from '../modules/reward/privacy-lock'
+import { DECOY_VIEW_LABELS, useDecoyMode, type TDecoyView } from '../modules/reward/decoy-mode'
 import { useBodyScrollLock } from '../composables/useBodyScrollLock'
 
 const props = defineProps<{ moduleLabel?: string }>()
@@ -74,8 +97,15 @@ const props = defineProps<{ moduleLabel?: string }>()
 const label = props.moduleLabel ?? '账本'
 
 const store = usePrivacyLock()
+const decoy = useDecoyMode()
 const locked = computed(() => store.locked.value)
 const config = computed(() => store.config.value)
+const decoyConfig = computed(() => decoy.config.value)
+const decoyTitleInput = ref(decoyConfig.value.title)
+const decoyViews: Array<{ id: TDecoyView; label: string }> = [
+  { id: 'calendar', label: DECOY_VIEW_LABELS.calendar },
+  { id: 'calculator', label: DECOY_VIEW_LABELS.calculator },
+]
 // 隐私锁遮罩覆盖全屏期间锁住背景滚动（不可 Esc 关闭，需先解锁）
 useBodyScrollLock(() => locked.value && store.isConfigured())
 
@@ -101,8 +131,29 @@ function doSetup(): void {
   setupHint.value = ''
 }
 function doUnlock(): void {
-  unlockErr.value = !store.unlock(unlockPwd.value)
-  if (!unlockErr.value) unlockPwd.value = ''
+  const ok = store.unlock(unlockPwd.value)
+  if (ok) {
+    unlockErr.value = false
+    unlockPwd.value = ''
+    decoy.resetFailures()
+    return
+  }
+  unlockErr.value = true
+  if (decoy.recordFailure()) {
+    unlockPwd.value = ''
+    unlockErr.value = false
+    decoy.emergencyExit()
+  }
+}
+function onDecoyToggle(e: Event): void {
+  const checked = (e.target as HTMLInputElement).checked
+  if (!decoy.setEnabled(checked)) (e.target as HTMLInputElement).checked = false
+}
+function onDecoyTitle(): void {
+  decoy.setTitle(decoyTitleInput.value)
+}
+function onDecoyEmergency(): void {
+  decoy.emergencyExit()
 }
 function nothing(): void {
   /* 阻止点击遮罩空白处关闭 */
@@ -172,4 +223,8 @@ function doDisable(): void {
 .pl-status-dot.off { background: rgb(var(--hf-ink-warm-196-106-90-rgb)); box-shadow: 0 0 8px #c46a5a; }
 .pl-mini { margin-left: auto; background: transparent; border: 1px solid #4a5243; color: rgb(var(--hf-ink-moss-217-222-207-rgb)); border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer; }
 .pl-mini--warn:hover { border-color: rgb(var(--hf-ink-warm-196-106-90-rgb)); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+.pl-decoy-toggle { display: inline-flex; align-items: center; gap: var(--hf-s-xs); cursor: pointer; }
+.pl-decoy-toggle input { accent-color: rgb(var(--hf-ink-warm-232-192-96-rgb)); }
+.pl-decoy .pl-mini.active { border-color: rgb(var(--hf-ink-warm-232-192-96-rgb)); color: rgb(var(--hf-ink-warm-232-192-96-rgb)); }
+.pl-decoy-hint { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); line-height: 1.5; }
 </style>

@@ -144,7 +144,8 @@ import TimelineSearchPanel from '../components/TimelineSearchPanel.vue'
 import TimelineExportPanel from '../components/TimelineExportPanel.vue'
 import AnniversaryPanel from '../components/AnniversaryPanel.vue'
 import { useTraceMode } from '../modules/trace/use-trace-mode'
-import { storage, storageVersion } from '../engine/storage'
+import { storage } from '../engine/storage'
+import { storageVersion } from '../engine/storage/version-compat'
 import { useDataPort } from '../composables/useDataPort'
 import { createReplayTimer, createRiverItems, getRiverItemKey, getRiverSource } from '../modules/timeline/river'
 import type { RiverItemType, RiverItem } from '../modules/timeline/river'
@@ -1027,7 +1028,7 @@ onUnmounted(stopReplay)
   .stat-card {
     padding: var(--hf-s-sm) var(--hf-s-sm);
     min-width: 60px;
-    min-height: 56px;
+    min-height: var(--hf-card-min-h, 56px);
     flex: 1;
   }
 

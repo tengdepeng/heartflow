@@ -15,7 +15,7 @@ import type { StylePackShareFormat } from '../modules/style'
 export const STYLE_PACKS: StylePack[] = [
   {
     id: 'default-gravity', name: '心流科技风', version: '1.0.0',
-    theme: { mode: 'dark', colors: { accent: '#7c6cf0', bgPrimary: '#0a0a0f', bgSecondary: '#141218', textPrimary: '#e8e8ed', textSecondary: '#8e8e93', border: 'rgba(255,255,255,0.06)' } },
+    theme: { mode: 'dark', colors: { accent: '#c46a5a', bgPrimary: '#0a0a0f', bgSecondary: '#141218', textPrimary: '#e8e8ed', textSecondary: '#8e8e93', border: 'rgba(255,255,255,0.06)' } },
     fonts: { display: "'Inter','Noto Sans SC',system-ui", body: "'Inter','Noto Sans SC',system-ui", mono: "'JetBrains Mono',monospace" },
     animations: { breathingSpeed: 1.0, particleDensity: 1.0 },
   },
@@ -172,6 +172,69 @@ const LIGHT_FLIP: Record<string, string> = {
   '--border': 'rgba(31,27,22,0.12)',
 }
 
+/** 纸白底色（与阅读器 paper 主题同源：#f7f5ef 纸白 / #2f2a24 深墨 / #c46a5a 暖赭） */
+const PAPER_BG = '#f7f5ef'
+const PAPER_INK = '#2f2a24'
+
+/** 全局表面模式：paper = 纸白（默认），dark = 旧深色 */
+export type TSurfaceMode = 'paper' | 'dark'
+
+/**
+ * 纸白表面覆盖层（paper 模式内联令牌）。
+ * 用途：deriveVars 产出的是深底口径（白叠加/浅字），默认纸白模式下必须由本函数
+ * 把「被 deriveVars 内联过」的令牌整体翻到纸白口径（内联优先级高于 [data-bg="light"] CSS）；
+ * 未被 deriveVars 内联的令牌（--bg-panel/--bg-deep/--hf-ink-* 等）由 design-tokens.css
+ * 的 [data-bg="light"] 段负责。文案色沿用纸白深墨 #2f2a24 及其 alpha 阶梯（对比度 ≥6:1）。
+ */
+export function paperLightVars(colors: StylePack['theme']['colors']): Record<string, string> {
+  const accent = deepenForLight(colors.accent, 0.42)
+  return {
+    // 强调色：浅底上保色相压明度，文字通道同步用加深后的 RGB
+    '--accent': accent.hex,
+    '--accent-rgb': accent.rgb,
+    '--accent-dim': `rgba(${accent.rgb}, 0.16)`,
+    '--accent-glow': `rgba(${accent.rgb}, 0.08)`,
+    '--accent-cyan': '#3e8e7e',
+    '--accent-cyan-rgb': '62, 142, 126',
+    '--accent-blue': '#4b7fa8',
+    '--accent-blue-rgb': '75, 127, 168',
+    '--accent-purple': '#8a5f86',
+    '--accent-purple-rgb': '138, 95, 134',
+    '--accent-text-rgb': accent.rgb,
+    '--accent-text': 'rgb(var(--accent-text-rgb))',
+
+    // 表面：纸白底 + 暖白卡片（与 .hf-paper 同值）
+    '--bg-primary': PAPER_BG,
+    '--bg-primary-rgb': '247, 245, 239',
+    '--bg-secondary': 'rgba(47, 42, 36, 0.03)',
+    '--bg-card': 'rgba(255, 252, 246, 0.62)',
+    '--bg-card-hover': 'rgba(255, 255, 255, 0.82)',
+    '--bg-card-rgb': '255, 252, 246',
+    '--bg-card-hover-rgb': '255, 255, 255',
+    '--bg-surface': 'rgba(255, 253, 249, 0.5)',
+    '--bg-input': 'rgba(47, 42, 36, 0.04)',
+
+    // 文字：纸白深墨 + 分层 alpha（faint 0.80 保证小字仍 ≥4.5:1）
+    '--text-primary': PAPER_INK,
+    '--text-primary-rgb': '47, 42, 36',
+    '--text-secondary': 'rgba(47, 42, 36, 0.85)',
+    '--text-high': 'rgba(47, 42, 36, 0.95)',
+    '--text-medium': 'rgba(47, 42, 36, 0.88)',
+    '--text-medium-rgb': '47, 42, 36',
+    '--text-dim': 'rgba(47, 42, 36, 0.84)',
+    '--text-bright': 'rgba(47, 42, 36, 0.90)',
+    '--text-faint': 'rgba(47, 42, 36, 0.80)',
+    '--text-low': 'rgba(47, 42, 36, 0.92)',
+    '--text-muted': 'rgba(47, 42, 36, 0.85)',
+
+    '--border-color': 'rgba(47, 42, 36, 0.12)',
+    '--border': 'rgba(47, 42, 36, 0.12)',
+    '--shadow': '0 4px 24px rgba(47, 42, 36, 0.10)',
+  }
+}
+
+export const PAPER_SURFACE_BG = PAPER_BG
+
 /**
  * 浅底强调色加深：保色相、压明度，使强调色文字在浅底上达到 WCAG AA。
  *
@@ -183,7 +246,7 @@ const LIGHT_FLIP: Record<string, string> = {
  * 明度压到 0.28、饱和度上限 0.72 ⇒ 任何用户色都能得到对比度 ≥4.5 的深色版本。
  * 明度已足够低的色（如深蓝）保持不变（避免压过头变黑失色）。
  */
-function deepenForLight(hex: string): { hex: string; rgb: string } {
+function deepenForLight(hex: string, targetL = 0.28): { hex: string; rgb: string } {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
   if (!m) return { hex, rgb: '' }
   const n = parseInt(m[1], 16)
@@ -200,12 +263,10 @@ function deepenForLight(hex: string): { hex: string; rgb: string } {
     h *= 60
     if (h < 0) h += 360
   }
-  // 明度已 ≤0.34（对比度约 ≥4.5）⇒ 不动
-  if (l <= 0.34) return { hex, rgb: `${r}, ${g}, ${b}` }
-  // 明度目标 0.28：实测覆盖全部内置强调色（紫/琥珀/苔绿/蓝/青绿/金/粉/黑），
-  // 最低对比度 4.75（青绿 #6ee7b7，最难的一个）⇒ 全部达 WCAG AA。
-  // 取 0.28 而非 0.30 是为覆盖高饱和青绿（0.30 时仅 4.23，差 0.27）。
-  const nl = 0.28
+  // 明度已足够低（对比度达标）⇒ 不动；纸白模式用更柔和的 0.42 档（≈ #a34c3e 纸白赭红），
+  // 深色「明亮清新」旧档保持 0.28。两种目标都保证在纸白底上 ≥4.5:1。
+  if (l <= targetL + 0.06) return { hex, rgb: `${r}, ${g}, ${b}` }
+  const nl = targetL
   const ns = Math.min(s * 1.05, 0.72)
   const c = (1 - Math.abs(2 * nl - 1)) * ns
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
@@ -267,14 +328,64 @@ export const useStyleStore = defineStore('style', () => {
   const builtinEditEnabled = ref(false)
   const packOverrides = ref<Record<string, Partial<StylePack>>>({})
 
+  /** 全局表面模式（默认纸白；旧深色可通过环境编辑器「深色静谧/自然绿意/海洋蓝调」选回） */
+  const surfaceMode = ref<TSurfaceMode>('paper')
+
+  /** 从环境配置解析表面模式：只有显式深色选项落到 dark，其余（含默认/未配置）一律纸白 */
+  function resolveSurface(cfg: any): TSurfaceMode {
+    const b = cfg && typeof cfg.background === 'string' ? cfg.background : 'default'
+    return b === 'dark' || b === 'nature' || b === 'ocean' ? 'dark' : 'paper'
+  }
+
+  /**
+   * 应用表面模式（paper = 纸白默认 / dark = 旧深色）。
+   * 所有被 deriveVars 内联的令牌在此整体翻转：paper 用 paperLightVars（深墨字/纸白卡/暖赭强调），
+   * dark 还原为风格包派生值；data-bg 同步切换（paper → "light"，dark → 移除）。
+   */
+  function applySurface(mode: TSurfaceMode, cfg?: any) {
+    const root = document.documentElement
+    const base = activePack.value.theme.colors
+    const userAccent = cfg && typeof cfg.accentColor === 'string' && cfg.accentColor ? cfg.accentColor : ''
+    surfaceMode.value = mode
+    if (mode === 'paper') {
+      const vars = paperLightVars(userAccent ? { ...base, accent: userAccent } : base)
+      for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v)
+      root.setAttribute('data-bg', 'light')
+      document.body.style.background = PAPER_BG
+      return
+    }
+    const derived = deriveVars(base)
+    for (const k of Object.keys(LIGHT_FLIP)) {
+      root.style.setProperty(k, derived[k])
+    }
+    const accent = userAccent || base.accent
+    const [ar, ag, ab] = hexToRgb(accent)
+    root.style.setProperty('--accent', accent)
+    root.style.setProperty('--accent-rgb', `${ar}, ${ag}, ${ab}`)
+    root.style.setProperty('--accent-dim', `rgba(${ar},${ag},${ab},0.3)`)
+    root.style.setProperty('--accent-glow', `rgba(${ar},${ag},${ab},0.08)`)
+    root.style.setProperty('--accent-cyan', derived['--accent-cyan'])
+    root.style.setProperty('--accent-blue', derived['--accent-blue'])
+    root.style.setProperty('--accent-purple', derived['--accent-purple'])
+    // 深底强调色文字通道：按参考深底面板提亮到 WCAG AA
+    root.style.setProperty('--accent-text-rgb', accentTextRgb(accent))
+    root.style.setProperty('--accent-text', 'rgb(var(--accent-text-rgb))')
+    root.style.setProperty('--bg-primary', base.bgPrimary)
+    root.style.setProperty('--bg-primary-rgb', hexToRgb(base.bgPrimary).join(', '))
+    root.style.setProperty('--bg-card-rgb', derived['--bg-card-rgb'])
+    root.style.setProperty('--bg-card-hover-rgb', '55, 48, 40')
+    root.removeAttribute('data-bg')
+    document.body.style.background = base.bgPrimary
+  }
+
   function applyPack(pack: StylePack) {
     const root = document.documentElement
     const vars = deriveVars(pack.theme.colors)
     for (const [k, v] of Object.entries(vars)) {
       root.style.setProperty(k, v)
     }
-    // 也存储 body 背景色
-    document.body.style.background = pack.theme.colors.bgPrimary
+    // deriveVars 产出的是深底口径；按当前表面模式立即叠加纸白覆盖层（默认纸白）
+    applySurface(surfaceMode.value)
   }
 
   /**
@@ -293,67 +404,9 @@ export const useStyleStore = defineStore('style', () => {
       root.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`)
     }
 
-    if (typeof cfg.background === 'string' && cfg.background) {
-      const bgMap: Record<string, string> = {
-        default: '#0a0a0f',
-        dark: '#050507',
-        light: '#f5f3ee',
-        nature: '#0a0f0a',
-        ocean: '#020617',
-      }
-      const bg = bgMap[cfg.background]
-      if (bg) {
-        root.style.setProperty('--bg-primary', bg)
-        document.body.style.background = bg
-      }
-      // 「明亮清新」浅底：dark-on-light 翻转。这些令牌同时也被 deriveVars 内联为
-      // 深色值（内联优先级高于 [data-bg="light"] CSS 覆盖），故必须用 JS 显式翻转，
-      // 否则 deriveVars 改成内联后浅底会残留深色文字而不可读。
-      // 切换背景必须可逆：非 light 时把翻转令牌重置回当前风格包派生值（而非 removeProperty
-      // 落到 design-tokens.css 暖琥珀默认，导致深海/引力风等包文字被回退成暖白）。
-      if (cfg.background === 'light') {
-        for (const [k, v] of Object.entries(LIGHT_FLIP)) {
-          root.style.setProperty(k, v)
-        }
-        // 强调色加深：浅底上浅色强调作为文字色不可读（占浅底违规 36.4%）。
-        // 强调色是用户资产（设置面板自选 / 风格包派生），故按 HLS 保色相压明度，
-        // 而不是硬编码某个紫；明度已足够低的色保持不变。
-        // 读取顺序：内联 style（本函数开头刚写入的用户自选色）→ 风格包派生色。
-        // ⚠️ 不用 getComputedStyle：happy-dom 不接受 documentElement，且 CSS 变量
-        //    在该环境不可靠 ⇒ 用内联 style 直接读。
-        const curAccent = root.style.getPropertyValue('--accent').trim()
-          || activePack.value.theme.colors.accent
-        if (curAccent) {
-          const deep = deepenForLight(curAccent)
-          if (deep.hex !== curAccent) {
-            root.style.setProperty('--accent', deep.hex)
-            root.style.setProperty('--accent-rgb', deep.rgb)
-          }
-          // 浅底上强调色文字通道必须用加深后的深色（否则深底提亮版在浅底上对比度不足）。
-          // deepenForLight 对任意用户色都已保证 ≥4.5:1；明度已够低时 rgb 即原色，无需特殊处理。
-          root.style.setProperty('--accent-text-rgb', deep.rgb)
-          root.style.setProperty('--accent-text', 'rgb(var(--accent-text-rgb))')
-        }
-        root.setAttribute('data-bg', 'light')
-      } else {
-        const derived = deriveVars(activePack.value.theme.colors)
-        for (const k of Object.keys(LIGHT_FLIP)) {
-          root.style.setProperty(k, derived[k])
-        }
-        // 切回非浅底：强调色必须还原为用户原始选色 / 风格包派生值
-        // （浅底时已被 deepenForLight 加深过，不还原会永久改变用户的强调色）。
-        const cfgAccent = typeof cfg.accentColor === 'string' && cfg.accentColor
-          ? cfg.accentColor
-          : activePack.value.theme.colors.accent
-        const [ar, ag, ab] = hexToRgb(cfgAccent)
-        root.style.setProperty('--accent', cfgAccent)
-        root.style.setProperty('--accent-rgb', `${ar}, ${ag}, ${ab}`)
-        // 切回非浅底：强调色文字通道还原为深底提亮版（accentTextRgb 按参考深底面板保证 ≥4.6:1）。
-        root.style.setProperty('--accent-text-rgb', accentTextRgb(cfgAccent))
-        root.style.setProperty('--accent-text', 'rgb(var(--accent-text-rgb))')
-        root.removeAttribute('data-bg')
-      }
-    }
+    // 表面模式：默认纸白；显式深色选项才回到深色。background 可能是旧的字符串取值，
+    // 也可能是背景媒体对象（BackgroundMediaConfig）——非字符串按默认（纸白）处理。
+    applySurface(resolveSurface(cfg), cfg)
 
     if (typeof cfg.fontFamily === 'string' && cfg.fontFamily) {
       const fontMap: Record<string, string> = {
@@ -453,8 +506,10 @@ export const useStyleStore = defineStore('style', () => {
     activate(pack.id)
   }
 
-  /** 导入并激活风格包 */
-  function importPack(share: StylePackShareFormat) {
+  /** 导入并激活风格包；拒绝覆盖内置包，返回是否安装成功 */
+  function importPack(share: StylePackShareFormat): boolean {
+    if (!share || typeof share.id !== 'string' || typeof share.name !== 'string' || !share.theme?.colors) return false
+    if (isBuiltinPack(share.id)) return false
     const pack = shareToStylePack(share)
     const idx = packs.value.findIndex(p => p.id === pack.id)
     if (idx >= 0) {
@@ -464,6 +519,31 @@ export const useStyleStore = defineStore('style', () => {
     }
     persistCustomPacks()
     activate(pack.id)
+    return true
+  }
+
+  /** 卸载用户创建/导入的风格包；内置包不可卸载。若正激活则回落到默认内置包 */
+  function removePack(id: string): boolean {
+    if (isBuiltinPack(id)) return false
+    const idx = packs.value.findIndex(p => p.id === id)
+    if (idx < 0) return false
+    packs.value.splice(idx, 1)
+    if (Object.prototype.hasOwnProperty.call(packOverrides.value, id)) {
+      const next = { ...packOverrides.value }
+      delete next[id]
+      packOverrides.value = next
+    }
+    if (activeId.value === id) {
+      const fallback = packs.value.find(p => p.id === STYLE_PACKS[0].id) ?? packs.value[0]
+      if (fallback) {
+        activeId.value = fallback.id
+        applyPack(fallback)
+        applyEnvironmentConfig(storage.getConfig())
+        storage.setActiveStylePack(fallback.id)
+      }
+    }
+    persistCustomPacks()
+    return true
   }
 
   // ---- 弹性条款：内置风格包可编辑（默认关，覆盖层持久化，可恢复默认） ----
@@ -537,8 +617,8 @@ export const useStyleStore = defineStore('style', () => {
   }
 
   return {
-    packs, activeId, activePack, installedPacks, init, activate, applyEnvironmentConfig,
-    exportPack, createFromBaseColor, importPack,
+    packs, activeId, activePack, installedPacks, init, activate, applyEnvironmentConfig, surfaceMode, applySurface,
+    exportPack, createFromBaseColor, importPack, removePack,
     builtinEditEnabled,
     isBuiltinEditEnabled, setBuiltinEditEnabled,
     updateBuiltinPack, resetBuiltinPack, hasPackOverride, isBuiltinPack,

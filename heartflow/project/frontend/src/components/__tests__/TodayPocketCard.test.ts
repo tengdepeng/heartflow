@@ -1,34 +1,32 @@
 // ============================================================
-// 今日小笺：四块旧卡（统计/决策台/大开始胶囊/计时宣纸笺）收进一张
-// 「点击才出现」的精致浮层，三个 Tab 复用现有组件，功能一条不丢。
+// 今日小笺：点击计时球弹出的 Apple 风格浮层（统计 / 今日 / 计时）。
+// 不再保留独立朱印入口；三个 Tab 复用现有组件，功能不变。
 // ============================================================
 import { describe, expect, it } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mount, type MountingOptions } from '@vue/test-utils'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import TodayPocketCard from '../TodayPocketCard.vue'
 
 const src = readFileSync(resolve(__dirname, '../TodayPocketCard.vue'), 'utf-8')
 
-/** 组件根节点是 <Teleport to="body">，单测里 stub 掉 Teleport 以便用 wrapper.find 断言 */
-function mountPocket(options: Parameters<typeof mount>[1] = {}) {
-  return mount(TodayPocketCard, {
-    ...options,
-    global: { ...(options.global ?? {}), stubs: { teleport: true, ...(options.global?.stubs ?? {}) } },
+function mountPocket(options: Record<string, unknown> = {}) {
+  const opts = options as MountingOptions<any>
+  return mount(TodayPocketCard as any, {
+    ...opts,
+    global: {
+      ...(opts.global ?? {}),
+      stubs: { teleport: true, ...((opts.global?.stubs as Record<string, unknown>) ?? {}) },
+    },
   })
 }
 
 describe('TodayPocketCard 今日小笺', () => {
-  it('默认只渲染朱印入口，小笺本体不出现', () => {
+  it('不再渲染独立朱印入口；关闭时小笺本体不出现', () => {
     const w = mountPocket({ props: { open: false, tab: 'today' } })
-    expect(w.find('[data-test="pocket-trigger"]').exists()).toBe(true)
     expect(w.find('[data-test="pocket-card"]').exists()).toBe(false)
-  })
-
-  it('点入口发出 open=true（点击才出现）', async () => {
-    const w = mountPocket({ props: { open: false, tab: 'today' } })
-    await w.find('[data-test="pocket-trigger"]').trigger('click')
-    expect(w.emitted('update:open')?.[0]).toEqual([true])
+    expect(w.find('[data-test="pocket-trigger"]').exists()).toBe(false)
+    expect(src).not.toMatch(/pocket-seal|pocket-trigger/)
   })
 
   it('展开后三个 Tab 齐备，关闭键发出 open=false', async () => {
@@ -57,13 +55,14 @@ describe('TodayPocketCard 今日小笺', () => {
     expect(w.emitted('update:tab')?.[0]).toEqual(['timer'])
   })
 
-  it('计时 Tab 隐藏重复的大表盘/进度环，保留全部控件（麻雀虽小五脏俱全）', () => {
+  it('计时 Tab 隐藏重复的大表盘/进度环，并使用暗夜墨金令牌', () => {
     expect(src).toMatch(/:deep\(\.timer-display\)/)
     expect(src).toMatch(/:deep\(\.progress-ring\)/)
     expect(src).toMatch(/display:\s*none\s*!important/)
-    // 浅墨令牌覆写：决策台/陪伴条在宣纸笺上不变深灰块
-    expect(src).toMatch(/--hf-panel:\s*#f6eddb/)
-    expect(src).toMatch(/--hf-panel-2:\s*#f0e2c8/)
+    expect(src).toMatch(/--hf-panel:\s*#2a241d/)
+    expect(src).toMatch(/--hf-panel-2:\s*#1c1814/)
+    expect(src).not.toMatch(/#f6eddb/)
+    expect(src).not.toMatch(/pocket-seal/)
   })
 
   it('Esc 与点击外部都能收起小笺', async () => {
@@ -75,19 +74,22 @@ describe('TodayPocketCard 今日小笺', () => {
     expect(w.emitted('update:open')?.[0]).toEqual([false])
 
     document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
-    expect(w.emitted('update:open')?.at(-1)).toEqual([false])
+    const calls = w.emitted('update:open') ?? []
+    expect(calls[calls.length - 1]).toEqual([false])
     w.unmount()
   })
 
-  it('朱印与小笺 Teleport 到 body，不再被困在主内容栈层里被悬浮导航遮住', () => {
+  it('小笺 Teleport 到 body，不再被困在主内容栈层里被悬浮导航遮住', async () => {
     const w = mount(TodayPocketCard, {
       props: { open: true, tab: 'today' },
       attachTo: document.body,
     })
-    const root = document.body.querySelector(':scope > .pocket-root')
+    await w.vm.$nextTick()
+    await w.vm.$nextTick()
+    const root = document.body.querySelector('.pocket-card')
     expect(root).toBeTruthy()
-    expect(root?.querySelector('[data-test="pocket-trigger"]')).toBeTruthy()
-    expect(root?.querySelector('[data-test="pocket-card"]')).toBeTruthy()
+    expect(root?.getAttribute('data-test')).toBe('pocket-card')
     w.unmount()
+    document.body.innerHTML = ''
   })
 })

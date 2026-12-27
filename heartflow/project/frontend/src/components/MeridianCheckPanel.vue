@@ -140,7 +140,7 @@ function fmtTime(iso: string): string {
 .mc-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
-  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14); color: #dfa093;
+  background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14); color: var(--accent-text);
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
   transition: background var(--hf-motion-lg), border-color var(--hf-motion-lg);
 }

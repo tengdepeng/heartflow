@@ -119,8 +119,8 @@ function fmtDate(iso: string): string {
   width: 100%;
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(196, 138, 90, 0.06);
-  border: 1px solid rgba(196, 138, 90, 0.16);
+  background: rgba(var(--accent-rgb), .06);
+  border: 1px solid rgba(var(--accent-rgb), .16);
   box-shadow: 0 1px 10px rgba(0, 0, 0, 0.12);
 }
 .sanp-head {
@@ -162,7 +162,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
-  border: 1px solid rgba(196, 138, 90, 0.14);
+  border: 1px solid rgba(var(--accent-rgb), .14);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);

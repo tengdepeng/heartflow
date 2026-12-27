@@ -7,6 +7,7 @@
 // ============================================================
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
 import type { PresetScene } from '../../../types'
 
 const { mockGetKV, mockSetKV, store } = vi.hoisted(() => {
@@ -18,12 +19,18 @@ const { mockGetKV, mockSetKV, store } = vi.hoisted(() => {
   return { mockGetKV, mockSetKV, store }
 })
 
+let storageVersion: { value: number }
 vi.mock('@/engine/storage', () => ({
   storage: {
     getKV: (...a: any[]) => (mockGetKV as any)(...a),
     setKV: (...a: any[]) => (mockSetKV as any)(...a),
   },
 }))
+vi.mock('@/engine/storage/version-compat', async () => {
+  const { ref } = await import('vue')
+  storageVersion = ref(0)
+  return { storageVersion }
+})
 
 async function loadApi() {
   vi.resetModules()
@@ -58,6 +65,8 @@ describe('useRoomStyle · 单房间风格覆盖', () => {
     expect(vars['--accent']).toBe('#ff8800')
     expect(vars['--bg-primary']).toBe('#101020')
     expect(vars['--accent-rgb']).toBe('255, 136, 0')
+    expect(vars['--accent-text']).toBe('#ff8800')
+    expect(vars['--accent-text-rgb']).toBe('255, 136, 0')
     expect(mockSetKV).toHaveBeenCalledWith(
       'customization:room-style-overrides',
       expect.objectContaining({ study: expect.objectContaining({ enabled: true, accent: '#ff8800' }) }),
@@ -98,6 +107,20 @@ describe('useRoomStyle · 单房间风格覆盖', () => {
     expect(bg!.type).toBe('preset')
     expect(r.isRoomOverridden('study')).toBe(false)
     expect(r.roomStyleVars('study')).toEqual({})
+  })
+
+  it('存储异步初始化完成后会重新同步房间覆盖（重启不丢）', async () => {
+    const r = await loadApi()
+    // 模拟模块先求值读到空库，随后 initStorage 回填磁盘数据并递增 storageVersion
+    expect(r.isRoomOverridden('anchor')).toBe(false)
+    store['customization:room-style-overrides'] = {
+      anchor: { enabled: true, accent: '#ff3366', bgPrimary: '#102030', presetScene: 'rainy-window', background: null },
+    }
+    storageVersion.value++
+    await nextTick()
+    expect(r.isRoomOverridden('anchor')).toBe(true)
+    expect(r.roomStyleVars('anchor')['--accent']).toBe('#ff3366')
+    expect(r.roomStyleVars('anchor')['--bg-primary']).toBe('#102030')
   })
 
   it('clearRoomBackground 清除独立背景', async () => {

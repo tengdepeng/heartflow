@@ -1,5 +1,5 @@
 <template>
-  <section class="wgp" aria-label="词汇游戏">
+  <section class="wgp hf-paper" aria-label="词汇游戏">
     <div class="hf-panel-head wgp-head">
       <span class="hf-panel-title wgp-title">🎮 词汇游戏</span>
       <span class="hf-panel-sub wgp-sub">闪卡 · 配对 · 填空 · 词源</span>
@@ -190,10 +190,12 @@ const resultRing = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
-  border-radius: var(--hf-r-md);
-  background: var(--bg-panel, #1a1612);
+  padding: var(--hf-s-lg);
+  border: 1px solid rgba(47, 42, 36, 0.1);
+  border-radius: 20px;
+  background: rgba(250, 247, 240, 0.97);
+  box-shadow: 0 10px 30px rgba(47, 42, 36, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  color: #2f2a24;
 }
 .wgp-head {
   display: flex;

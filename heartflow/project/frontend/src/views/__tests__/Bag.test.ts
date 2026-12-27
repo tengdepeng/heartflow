@@ -3,7 +3,7 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { ref, computed } from 'vue'
+import { ref, computed, reactive } from 'vue'
 import { DEFAULT_CATEGORIES, DEFAULT_EVOLUTION } from '../../modules/bag/defaults'
 import { useLauncher } from '../../modules/launcher/useLauncher'
 
@@ -106,7 +106,9 @@ const mockCategoryDistribution = computed(() => {
 
 /** 假 store 形状（桶 mock 与 bag-store mock 共用，保证两条路径拿到同一份数据） */
 function createMockBagStore() {
-  return {
+  // 真实 Pinia store 会把 ref/computed 解包成响应式属性；模板通过 store.xxx 访问，
+  // mock 也需保持同样形态，否则 plain object 会让 ref/computed 以未解包对象暴露。
+  return reactive({
     searchQuery: searchQueryRef,
     showAddEvolution: showAddEvolutionRef,
     editingCategory: editingCategoryRef,
@@ -128,7 +130,7 @@ function createMockBagStore() {
     setProficiencyByStep: mockSetProficiencyByStep,
     syncLevelClass: mockSyncLevelClass,
     addEvolution: mockAddEvolution,
-  }
+  })
 }
 
 vi.mock('../../modules/bag', () => ({
@@ -502,7 +504,7 @@ describe('集成：外部应用启动台', () => {
     expect(wrapper.find('.lcp-input--name').exists()).toBe(true)
     expect(wrapper.find('.lcp-input--icon').exists()).toBe(true)
     expect(wrapper.find('.lcp-input--launch').exists()).toBe(true)
-    expect(wrapper.find('.hf-btn--primary').exists()).toBe(true)
+    expect(wrapper.find('.lcp .hf-btn--primary').exists()).toBe(true)
   })
 
   it('添加条目后按分类分组渲染并显示计数', async () => {
@@ -511,7 +513,7 @@ describe('集成：外部应用启动台', () => {
     await wrapper.find('.lcp-input--icon').setValue('🎵')
     await wrapper.find('.lcp-input--cat').setValue('影音')
     await wrapper.find('.lcp-input--launch').setValue('netease-music://')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.lcp .hf-btn--primary').trigger('click')
     expect(wrapper.text()).toContain('网易云音乐')
     // 分类分组 + 计数
     expect(wrapper.find('.lcp-group-cat').text()).toBe('影音')
@@ -524,14 +526,14 @@ describe('集成：外部应用启动台', () => {
     const wrapper = await getWrapper()
     await wrapper.find('.lcp-input--name').setValue('网易云音乐')
     await wrapper.find('.lcp-input--launch').setValue('netease-music://')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.lcp .hf-btn--primary').trigger('click')
     // 点击「编辑」
-    await wrapper.findAll('.hf-btn').find(b => b.text() === '编辑')!.trigger('click')
+    await wrapper.findAll('.lcp .hf-btn').find(b => b.text() === '编辑')!.trigger('click')
     // 表单回填
     expect((wrapper.find('.lcp-input--name').element as HTMLInputElement).value).toBe('网易云音乐')
     // 改名称并保存更新
     await wrapper.find('.lcp-input--name').setValue('网易云音乐 Pro')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.lcp .hf-btn--primary').trigger('click')
     expect(wrapper.find('.lcp-item-name').text()).toBe('网易云音乐 Pro')
   })
 
@@ -539,9 +541,9 @@ describe('集成：外部应用启动台', () => {
     const wrapper = await getWrapper()
     await wrapper.find('.lcp-input--name').setValue('网易云音乐')
     await wrapper.find('.lcp-input--launch').setValue('netease-music://')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.lcp .hf-btn--primary').trigger('click')
     expect(wrapper.findAll('.lcp-item').length).toBe(1)
-    await wrapper.find('.hf-btn--danger').trigger('click')
+    await wrapper.find('.lcp .hf-btn--danger').trigger('click')
     expect(wrapper.findAll('.lcp-item').length).toBe(0)
     expect(wrapper.find('.lcp-empty').exists()).toBe(true)
   })
@@ -551,13 +553,13 @@ describe('集成：外部应用启动台', () => {
     await wrapper.find('.lcp-input--name').setValue('网易云音乐')
     await wrapper.find('.lcp-input--cat').setValue('影音')
     await wrapper.find('.lcp-input--launch').setValue('netease-music://')
-    await wrapper.find('.hf-btn--primary').trigger('click')
+    await wrapper.find('.lcp .hf-btn--primary').trigger('click')
     // 点「重命名」→ 输入新名 → 确定
-    await wrapper.findAll('.hf-btn').find(b => b.text() === '重命名')!.trigger('click')
+    await wrapper.findAll('.lcp .hf-btn').find(b => b.text() === '重命名')!.trigger('click')
     const renameInput = wrapper.find('.lcp-input--rename')
     expect(renameInput.exists()).toBe(true)
     await renameInput.setValue('音乐工具')
-    await wrapper.findAll('.hf-btn').find(b => b.text() === '确定')!.trigger('click')
+    await wrapper.findAll('.lcp .hf-btn').find(b => b.text() === '确定')!.trigger('click')
     expect(wrapper.find('.lcp-group-cat').text()).toBe('音乐工具')
   })
 })

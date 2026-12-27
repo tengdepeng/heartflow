@@ -293,5 +293,5 @@ const tickMarks = computed(() =>
 }
 
 .rot-btn:hover { background: rgba(122, 168, 178, 0.2); }
-.rot-btn--ghost { color: #a9d2d8; }
+.rot-btn--ghost { color: var(--accent-text); }
 </style>

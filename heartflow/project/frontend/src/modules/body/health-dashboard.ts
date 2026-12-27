@@ -328,7 +328,7 @@ function computeGreenhouseHealth(metrics: BodyMetric[]): number {
 }
 
 function generateTrends(metrics: BodyMetric[]): MetricTrend[] {
-  const metricTypes: BodyMetricType[] = ['sleep', 'exercise', 'water', 'weight', 'heart_rate']
+  const metricTypes: BodyMetricType[] = ['sleep', 'exercise', 'water', 'weight', 'heart_rate', 'spo2']
   const trends: MetricTrend[] = []
 
   metricTypes.forEach((type) => {
@@ -384,7 +384,7 @@ function generateTrends(metrics: BodyMetric[]): MetricTrend[] {
 function getMetricLabel(type: BodyMetricType): string {
   const labels: Record<string, string> = {
     sleep: '睡眠', exercise: '运动', water: '饮水',
-    weight: '体重', heart_rate: '心率', steps: '步数',
+    weight: '体重', heart_rate: '心率', spo2: '血氧', steps: '步数',
     calories: '卡路里', mood: '心情', energy: '精力',
   }
   return labels[type] || type
@@ -393,7 +393,7 @@ function getMetricLabel(type: BodyMetricType): string {
 function getMetricUnit(type: BodyMetricType): string {
   const units: Record<string, string> = {
     sleep: '小时', exercise: '分钟', water: 'ml',
-    weight: 'kg', heart_rate: 'bpm', steps: '步',
+    weight: 'kg', heart_rate: 'bpm', spo2: '%', steps: '步',
     calories: 'kcal', mood: '分', energy: '分',
   }
   return units[type] || ''
@@ -402,7 +402,7 @@ function getMetricUnit(type: BodyMetricType): string {
 function getTargetRange(type: BodyMetricType): [number, number] {
   const ranges: Record<string, [number, number]> = {
     sleep: [7, 9], exercise: [30, 60], water: [1500, 2500],
-    weight: [50, 80], heart_rate: [60, 100], steps: [8000, 12000],
+    weight: [50, 80], heart_rate: [60, 100], spo2: [95, 100], steps: [8000, 12000],
     calories: [1800, 2500], mood: [6, 10], energy: [6, 10],
   }
   return ranges[type] || [0, 100]

@@ -344,7 +344,7 @@ onMounted(() => { evaluate() })
 .sr-stat-label { font-size: 0.72rem; color: var(--text-bright); letter-spacing: 0.08em; }
 
 .sr-new-entry { margin-bottom: 2rem; }
-.sr-toggle-btn { display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; padding: 0.6rem 1.4rem; background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.08); border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.25); border-radius: var(--hf-r-pill); color: #b4aafa; font-size: 0.88rem; cursor: pointer; transition: all var(--hf-motion-md); }
+.sr-toggle-btn { display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; padding: 0.6rem 1.4rem; background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.08); border: 1px solid rgba(var(--hf-ink-warm-232-192-96-rgb), 0.25); border-radius: var(--hf-r-pill); color: var(--accent-text); font-size: 0.88rem; cursor: pointer; transition: all var(--hf-motion-md); }
 [data-bg="light"] .sr-toggle-btn { color: #8a6d2f; } /* W2: keep light-surface accent contrast */
 .sr-toggle-btn:hover { background: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.15); border-color: rgba(var(--hf-ink-warm-232-192-96-rgb), 0.45); }
 .sr-toggle-icon { font-size: 1.1rem; line-height: 1; }
@@ -395,7 +395,7 @@ onMounted(() => { evaluate() })
 .sr-mini-btn--undo { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.12); border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.3); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .sr-mini-btn--undo:hover { background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.2); }
 .sr-mini-btn--del { background: transparent; border-color: var(--hf-overlay-white-7); color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }
-.sr-mini-btn--del:hover { border-color: rgba(217,140,122,0.4); color: #d98c7a; }
+.sr-mini-btn--del:hover { border-color: rgba(var(--danger-rgb), .4); color: var(--danger); }
 
 /* 空态已迁共享 EmptyState（原 .sr-empty/.sr-empty-icon/.sr-empty-text/.sr-empty-sub 死 CSS 删除） */
 

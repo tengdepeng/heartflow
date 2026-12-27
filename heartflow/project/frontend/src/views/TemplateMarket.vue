@@ -866,13 +866,13 @@ function handleImport(event: Event) {
 }
 
 .tm-template-btn--danger {
-  color: #e07060;
-  border-color: rgba(224, 112, 96, 0.28);
+  color: var(--danger);
+  border-color: rgba(var(--danger-rgb), .28);
 }
 
 .tm-template-btn--danger:hover {
-  background: rgba(224, 112, 96, 0.14);
-  border-color: rgba(224, 112, 96, 0.5);
+  background: rgba(var(--danger-rgb), .14);
+  border-color: rgba(var(--danger-rgb), .5);
 }
 
 [data-bg="light"] .tm-search-input::placeholder { color: rgba(var(--text-primary-rgb), 0.7); }

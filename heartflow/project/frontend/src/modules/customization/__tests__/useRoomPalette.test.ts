@@ -36,12 +36,15 @@ describe('useRoomPalette · 房间主题分区', () => {
     expect(r.enabled.value).toBe(true)
   })
 
-  it('传统房间 seasonal 命中暖琥珀（accent=#d4a574）', async () => {
+  it('传统房间 seasonal 命中暖琥珀纸白档（强调色加深可读）', async () => {
     const r = await loadApi()
     expect(r.isTraditionalRoom('seasonal')).toBe(true)
     const vars = r.paletteVars('seasonal')
-    expect(vars['--accent']).toBe('#d4a574')
-    expect(vars['--accent-rgb']).toBe('212, 165, 116')
+    // 全局纸白默认：强调色按 HLS 保色相压明度到浅底可读（不再直接给浅琥珀）
+    expect(vars['--accent']).not.toBe('#d4a574')
+    expect(vars['--accent']).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(vars['--bg-primary']).toBe('#f7f5ef')
+    expect(vars['--text-primary']).toBe('#2f2a24')
   })
 
   it('非传统房间返回空对象（跟随全局，零行为变化）', async () => {

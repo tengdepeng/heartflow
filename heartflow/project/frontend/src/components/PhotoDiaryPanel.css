@@ -127,8 +127,8 @@
   cursor: pointer;
 }
 .pd-btn-primary {
-  background: rgba(120, 150, 200, 0.2);
-  border-color: rgba(140, 170, 220, 0.5);
+  background: rgba(var(--accent-rgb), .2);
+  border-color: rgba(var(--accent-rgb), .5);
   color: #dce4f0;
 }
 .pd-btn:disabled {
@@ -451,8 +451,8 @@
   margin-bottom: var(--hf-s-xs);
 }
 .pd-corridor-bar .pd-btn.is-active {
-  background: rgba(140, 190, 255, 0.18);
-  border-color: rgba(140, 190, 255, 0.5);
+  background: rgba(var(--accent-rgb), .18);
+  border-color: rgba(var(--accent-rgb), .5);
 }
 .pd-sel-toolbar {
   grid-column: 1 / -1;

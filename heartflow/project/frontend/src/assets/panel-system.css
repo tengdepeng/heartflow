@@ -16,9 +16,9 @@
   min-height: var(--hf-ctrl-btn, 40px);
   padding: var(--hf-s-md, 12px) var(--hf-s-xl, 20px);
   /* 默认态＝安静玻璃按钮：任何裸 hf-btn 都不再露出浏览器原生灰底 */
-  border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.22);
-  background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
-  color: var(--text-primary, var(--hf-text, #e8edf5));
+  border: 1px solid var(--hf-btn-border, rgba(var(--accent-rgb, 212, 165, 116), 0.22));
+  background: var(--hf-btn-bg, rgba(var(--accent-rgb, 212, 165, 116), 0.08));
+  color: var(--hf-btn-text, var(--text-primary, var(--hf-text, #e8edf5)));
   border-radius: var(--hf-r-md, 10px);
   font-family: var(--font-body-zh, inherit);
   font-size: var(--hf-f-base, 14px);
@@ -75,8 +75,8 @@
 @media (hover: hover) {
   /* :where 保持零特异性：只给默认态补悬停，不覆盖 primary/secondary/ghost/danger */
   :where(.hf-btn:hover:not(:disabled)) {
-    background: rgba(var(--accent-rgb, 212, 165, 116), 0.15);
-    border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.34);
+    background: var(--hf-btn-bg-hover, rgba(var(--accent-rgb, 212, 165, 116), 0.15));
+    border-color: var(--hf-btn-border-hover, rgba(var(--accent-rgb, 212, 165, 116), 0.34));
   }
   .hf-btn--primary:hover::before,
   .hf-btn.primary:hover::before,
@@ -85,8 +85,8 @@
 }
 .hf-btn--primary,
 .hf-btn.primary {
-  background: var(--accent);
-  color: #1a1208;
+  background: var(--hf-btn-primary-bg, var(--accent));
+  color: var(--hf-btn-primary-text, #1a1208);
 }
 .hf-btn--secondary,
 .hf-btn.secondary {
@@ -137,6 +137,15 @@
 .hf-btn.ghost:active:not(:disabled) {
   background: var(--bg-surface);
   color: var(--text-primary);
+}
+
+/* ---- 标准内容卡统一最小高度 ----
+   各房间的概览/统计卡（.overview-card / .stat-card）共用 --hf-card-min-h，
+   默认 56px，可在「外观定制 · 卡片」按全局/分组/房间三层调整；
+   房间内更具体的 scoped 规则仍可覆盖本基线。 */
+.overview-card,
+.stat-card {
+  min-height: var(--hf-card-min-h, 56px);
 }
 
 /* ---- 房间内漏样式按钮兜底 ----

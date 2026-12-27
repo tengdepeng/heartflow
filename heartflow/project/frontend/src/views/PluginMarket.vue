@@ -1036,8 +1036,8 @@ onUnmounted(() => {
 
 .pm-btn-uninstall:hover {
   color: var(--pm-danger);
-  border-color: rgba(232,115,115,0.25);
-  background: rgba(232,115,115,0.06);
+  border-color: rgba(var(--danger-rgb), .25);
+  background: rgba(var(--danger-rgb), .06);
 }
 
 .pm-installed-label {
@@ -1416,7 +1416,7 @@ onUnmounted(() => {
 
   .pm-overview-card {
     padding: var(--hf-s-sm) var(--hf-s-sm);
-    min-height: 56px;
+    min-height: var(--hf-card-min-h, 56px);
   }
 
   .pm-overview-number {
@@ -1613,13 +1613,13 @@ onUnmounted(() => {
 }
 
 .pm-doc-tier-card.tier-bg-L2 {
-  border-color: rgba(127, 209, 167, 0.34);
-  background: rgba(127, 209, 167, 0.06);
+  border-color: rgba(var(--success-rgb), .34);
+  background: rgba(var(--success-rgb), .06);
 }
 
 .pm-doc-tier-card.tier-bg-L1 {
-  border-color: rgba(232, 184, 122, 0.34);
-  background: rgba(232, 184, 122, 0.06);
+  border-color: rgba(var(--accent-rgb), .34);
+  background: rgba(var(--accent-rgb), .06);
 }
 
 .pm-doc-tier-card.tier-bg-L0 {

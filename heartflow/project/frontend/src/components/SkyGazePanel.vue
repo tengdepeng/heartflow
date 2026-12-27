@@ -28,8 +28,23 @@
       </label>
     </div>
 
+    <!-- AR 姿态（借鉴 AR星座：陀螺仪朝向驱动视野投影，纯本地读取） -->
+    <div class="sg-ar-row">
+      <button
+        class="sg-ar-btn"
+        :class="{ active: arOn }"
+        :aria-pressed="arOn"
+        @click="toggleAR"
+      >🧭 {{ arOn ? 'AR 姿态已开 · 点此关闭' : 'AR 姿态（跟随手机朝向）' }}</button>
+      <span v-if="arOn && pose" class="sg-ar-pose" aria-live="polite">
+        朝向 {{ pose.heading.toFixed(0) }}° {{ headingLabel(pose.heading) }} · 俯仰 {{ pose.pitch.toFixed(0) }}°
+      </span>
+      <span v-else-if="arOn" class="sg-ar-pose">{{ arMsg || '等待方向传感器…' }}</span>
+      <span v-else-if="arMsg" class="sg-ar-warn">{{ arMsg }}</span>
+    </div>
+
     <!-- 星图 SVG -->
-    <div class="sg-stage">
+    <div class="sg-stage" :class="{ 'ar-on': arOn && !!pose }">
       <svg :viewBox="`0 0 ${vw} ${vh}`" class="sg-svg" role="img" aria-label="可交互星座星图">
         <defs>
           <radialGradient id="skyCard" cx="50%" cy="42%" r="75%">
@@ -39,7 +54,15 @@
         </defs>
 
         <circle :cx="cx" :cy="cy" :r="radius" fill="url(#skyCard)" stroke="rgba(148,163,184,0.28)" />
-        <circle :cx="cx" :cy="cy" :r="radius * 0.5" fill="none" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 5" />
+        <circle v-if="!arView" :cx="cx" :cy="cy" :r="radius * 0.5" fill="none" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 5" />
+
+        <!-- AR 视野：视场圆 + 中心准星（视线指向） -->
+        <g v-if="arView" class="sg-reticle" aria-hidden="true">
+          <circle :cx="cx" :cy="cy" :r="radius" fill="none" stroke="rgba(138,180,255,0.4)" stroke-dasharray="4 6" />
+          <line :x1="cx - 12" :y1="cy" :x2="cx + 12" :y2="cy" />
+          <line :x1="cx" :y1="cy - 12" :x2="cx" :y2="cy + 12" />
+          <circle :cx="cx" :cy="cy" :r="3" fill="none" />
+        </g>
 
         <!-- 方位标记 -->
         <text v-for="d in cardinals" :key="d.label" :x="d.x" :y="d.y"
@@ -86,15 +109,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import {
   seasonAtMonth,
   SEASONS,
   skyMapAt,
+  starToViewCanvas,
   ladlePointSeason,
   useStargazingSpots,
 } from '../modules/sky'
-import type { SeasonKey, Constellation, ProjectedStar, ProjectedConstellation } from '../modules/sky'
+import type { SeasonKey, Constellation, ProjectedStar, ProjectedConstellation, SkyViewConfig } from '../modules/sky'
+import { subscribeDevicePose, headingLabel, isOrientationSupported } from '../modules/safety/device-orientation'
+import type { IDevicePose } from '../modules/safety'
 
 const cx = 205
 const cy = 205
@@ -112,6 +138,46 @@ const seasons = SEASONS
 // INCR-511：观测地来源于观星地点库（选中即驱动投影，否则默认北京）
 const { selectedSpot } = useStargazingSpots()
 
+// AR 姿态（借鉴 AR星座「GPS + 陀螺仪朝向」）：手动开启，离场即移除监听，纯本地不落盘
+const arOn = ref(false)
+const pose = ref<IDevicePose | null>(null)
+const arMsg = ref('')
+let stopPose: (() => void) | null = null
+
+const arView = computed<SkyViewConfig | undefined>(() =>
+  arOn.value && pose.value
+    ? { headingDeg: pose.value.heading, pitchDeg: pose.value.pitch, fovDeg: 90 }
+    : undefined,
+)
+
+function stopAR(): void {
+  if (stopPose) {
+    stopPose()
+    stopPose = null
+  }
+  arOn.value = false
+  pose.value = null
+}
+
+function toggleAR(): void {
+  if (arOn.value) {
+    stopAR()
+    return
+  }
+  if (!isOrientationSupported()) {
+    arMsg.value = '本设备未暴露方向传感器（DeviceOrientation），暂无法开启 AR 姿态；全天地平星图仍可用'
+    return
+  }
+  arMsg.value = ''
+  arOn.value = true
+  pose.value = null
+  stopPose = subscribeDevicePose(p => {
+    pose.value = p
+  })
+}
+
+onUnmounted(stopAR)
+
 const skyDate = computed<Date>(() => {
   const d = new Date()
   d.setHours(nightSlot.value % 24, 0, 0, 0)
@@ -123,6 +189,7 @@ const map = computed(() => skyMapAt(skyDate.value, {
   lngDeg: selectedSpot.value ? selectedSpot.value.lng : 116.4,
   cx, cy, radius,
   season: season.value,
+  view: arView.value,
 }))
 
 const visibleStars = computed(() => map.value.visibleStars)
@@ -136,7 +203,21 @@ function onHourChange() {
   hover.value = null
 }
 
+const CARDINAL_AZ: Array<{ label: string; az: number }> = [
+  { label: '北', az: 0 },
+  { label: '东', az: 90 },
+  { label: '南', az: 180 },
+  { label: '西', az: 270 },
+]
+
 const cardinals = computed(() => {
+  const view = arView.value
+  if (view) {
+    return CARDINAL_AZ.map(d => {
+      const p = starToViewCanvas(0, d.az, view, cx, cy, radius)
+      return { label: d.label, x: p.x, y: p.y, inView: p.inView }
+    }).filter(d => d.inView)
+  }
   const r = radius + 20
   return [
     { label: '北', x: cx, y: cy - r },
@@ -194,6 +275,17 @@ function hoverSeasonLabel(c: Constellation): string {
 .sg-hint { margin: var(--hf-s-xs) 0 var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.62; }
 .sg-meta { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-138-180-255-rgb)); opacity: 0.9; white-space: nowrap; }
 .sg-toolbar { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
+.sg-ar-row { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
+.sg-ar-btn {
+  padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); border-radius: var(--hf-r-pill);
+  border: 1px solid rgba(148, 163, 184, 0.3); background: var(--bg-surface); color: inherit; cursor: pointer;
+  transition: all calc(var(--hf-motion-sm) + 10ms);
+}
+.sg-ar-btn.active { border-color: rgb(var(--hf-ink-azure-138-180-255-rgb)); color: rgb(var(--hf-ink-azure-138-180-255-rgb)); background: rgba(138, 180, 255, 0.12); }
+.sg-ar-pose { font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-azure-138-180-255-rgb)); }
+.sg-ar-warn { font-size: var(--hf-f-xs); color: var(--hf-ink-warn, #fbbf24); }
+.sg-reticle line { stroke: rgba(138, 180, 255, 0.55); stroke-width: 1; }
+.sg-reticle circle { stroke: rgba(138, 180, 255, 0.55); stroke-width: 1; }
 .sg-seasons { display: flex; gap: var(--hf-s-sm); }
 .sg-season {
   display: inline-flex; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs);
@@ -215,7 +307,7 @@ function hoverSeasonLabel(c: Constellation): string {
 .sg-card {
   position: absolute; transform: translateX(-14px); z-index: calc(var(--hf-z-raised) + 4);
   display: flex; gap: var(--hf-s-sm); max-width: 300px; padding: var(--hf-s-sm) var(--hf-s-md);
-  border: 1px solid rgba(138, 180, 255, 0.4); border-radius: var(--hf-r-md);
+  border: 1px solid rgba(var(--accent-rgb), .4); border-radius: var(--hf-r-md);
   background: rgba(14, 18, 34, 0.92); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 .sg-card-icon { font-size: var(--hf-icon-md); }

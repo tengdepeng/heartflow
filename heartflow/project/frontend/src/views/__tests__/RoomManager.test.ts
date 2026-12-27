@@ -30,6 +30,7 @@ vi.mock('../../modules/room-manager', () => ({
     stats: mockStats,
     toggleVisibility: (id: string) => mockToggleVisibility(id),
     resetRoomConfig: (id: string) => mockResetRoomConfig(id),
+    getRoomConfig: () => null,
   }),
   RoomNode: {},
   RoomConfig: {},
@@ -612,7 +613,7 @@ describe('集成：空间路线谱面板', () => {
     const wrapper = await getWrapper()
     // 配置非空不触发自动初始化，仅 2 条
     expect(Object.keys(mockStore[K_ROUTES]).length).toBe(2)
-    const syncBtn = wrapper.find('.hf-btn')
+    const syncBtn = wrapper.findAll('.hf-btn').find(b => b.text().includes('同步房间布线'))!
     await syncBtn.trigger('click')
     await wrapper.vm.$nextTick()
     const persisted = (mockStore[K_ROUTES] ?? {}) as Record<string, any>

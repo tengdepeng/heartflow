@@ -372,13 +372,13 @@ async function handleImportFileChange(event: Event) {
 }
 
 .export-btn {
-  border-color: rgba(90, 184, 160, 0.25);
+  border-color: rgba(var(--success-rgb), .25);
   color: var(--accent-cyan);
 }
 
 .export-btn:hover {
-  background: rgba(90, 184, 160, 0.08);
-  border-color: rgba(90, 184, 160, 0.4);
+  background: rgba(var(--success-rgb), .08);
+  border-color: rgba(var(--success-rgb), .4);
 }
 
 .import-btn {

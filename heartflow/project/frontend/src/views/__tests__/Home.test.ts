@@ -260,6 +260,30 @@ describe('Home 心流视图', () => {
   })
 
   // ==========================================================
+  // 功能保留回归：2026-12-20 审计发现被静默删掉，锁死防再丢
+  // ==========================================================
+  describe('功能保留回归', () => {
+    afterEach(() => setGardenShowcase(true))
+
+    it('桌面收纳空间不挂载到首页（属于安卓桌面小组件，不在首页底部）', async () => {
+      const wrapper = await createWrapper()
+      expect(wrapper.find('.desk-spaces').exists()).toBe(false)
+      expect(wrapper.find('.ds-new').exists()).toBe(false)
+    })
+
+    it('样图模式保留品牌与今日开花进度', async () => {
+      setGardenShowcase(true)
+      const { useTimer } = await import('../../resonance/bridges/timer')
+      const mockT: any = useTimer()
+      mockT.todayCompletedCount = 4
+      const wrapper = await createWrapper()
+      expect(wrapper.find('.poster-brand').text()).toContain('山间晨景')
+      expect(wrapper.find('.poster-bloom-count').text()).toContain('4/10')
+      expect(wrapper.find('.poster-bloom-count').attributes('aria-valuenow')).toBe('4')
+    })
+  })
+
+  // ==========================================================
   // 集成：专注小结胶囊 FocusStats（INCR-233 补挂载孤儿组件）
   // ==========================================================
   describe('集成：专注小结胶囊 FocusStats', () => {

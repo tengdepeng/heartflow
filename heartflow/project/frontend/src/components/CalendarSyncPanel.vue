@@ -239,8 +239,8 @@ onMounted(refresh)
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
-.cs-btn-primary { background: rgba(120, 150, 200, 0.24); border-color: rgba(140, 170, 220, 0.6); color: #eaf5fb; }
-.cs-btn-danger { color: #f0b8b8; border-color: rgba(220, 140, 140, 0.5); }
+.cs-btn-primary { background: rgba(var(--accent-rgb), .24); border-color: rgba(var(--accent-rgb), .6); color: #eaf5fb; }
+.cs-btn-danger { color: var(--danger); border-color: rgba(var(--danger-rgb), .5); }
 .cs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .cs-source, .cs-event {
   border: 1px solid rgba(140, 160, 190, 0.16);

@@ -270,7 +270,7 @@ describe('Dictionary 视图', () => {
     expect(wrapper.find('.poetry-card').exists()).toBe(true)
     expect(wrapper.find('.poetry-card-title').exists()).toBe(true)
     expect(wrapper.find('.poetry-fav').exists()).toBe(true)
-    expect(wrapper.findAll('.hf-btn').length).toBe(2)
+    expect(wrapper.findAll('.poetry-actions .hf-btn').length).toBe(2)
   })
 
   it('搜索诗词列表', async () => {

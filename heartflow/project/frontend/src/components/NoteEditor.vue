@@ -95,6 +95,13 @@
               @click="characterCardsOn = !characterCardsOn"
               :title="characterCardsOn ? '角色/场景卡：人物与场景索引（已开启）' : '开启角色/场景卡：人物与场景索引'"
             >🎭 角色卡</button>
+            <!-- G2 所见即所得（默认关） -->
+            <button
+              :class="['tool-btn', { active: wysiwygEnabled }]"
+              @click="toggleWysiwyg"
+              :title="wysiwygEnabled ? '所见即所得：已开启（点此回到源码编辑）' : '开启所见即所得：块级就地渲染'"
+              data-test="wysiwyg-toggle"
+            >👁 所见即所得</button>
           </div>
 
           <!-- 正文区：编辑/预览 + 可选大纲侧栏（G3） -->
@@ -104,12 +111,18 @@
               <div class="editor-tabs">
                 <button
                   :class="['tab-btn', { active: editMode === 'edit' }]"
-                  @click="editMode = 'edit'"
+                  @click="switchMode('edit')"
                 >编辑</button>
                 <button
                   :class="['tab-btn', { active: editMode === 'preview' }]"
-                  @click="editMode = 'preview'"
+                  @click="switchMode('preview')"
                 >预览</button>
+                <button
+                  v-if="wysiwygEnabled"
+                  :class="['tab-btn', { active: editMode === 'wysiwyg' }]"
+                  @click="switchMode('wysiwyg')"
+                  data-test="wysiwyg-tab"
+                >所见即所得</button>
               </div>
 
               <!-- 正文编辑区 -->
@@ -127,11 +140,31 @@
               />
               <!-- 预览区 -->
               <div
-                v-else
+                v-else-if="editMode === 'preview'"
                 class="preview-area"
                 v-html="previewHtml"
                 @click="onPreviewClick"
               />
+              <!-- G2 所见即所得：块级就地渲染，失焦/切模式回写 Markdown 原文 -->
+              <div
+                v-else
+                ref="wysiwygRef"
+                class="preview-area wysiwyg-area"
+                data-test="wysiwyg-area"
+                @click="onWysiwygClick"
+                @blur.capture="commitWysiwyg"
+              >
+                <div
+                  v-for="(b, i) in wysiwygBlocks"
+                  :key="i"
+                  class="wysi-block"
+                  :data-block-index="i"
+                  :data-source="b.source"
+                  :data-rendered="b.html"
+                  contenteditable="true"
+                  v-html="b.html"
+                ></div>
+              </div>
             </div>
 
             <!-- G3 文档大纲侧栏（可收起） -->
@@ -306,6 +339,12 @@ import { useNotePreview } from '../modules/note/use-note-preview'
 import { useNoteGoal } from '../modules/note/use-note-goal'
 import { useNoteCharacterCards } from '../modules/note/use-note-character-cards'
 import { useNoteLinkInsert } from '../modules/note/use-note-link-insert'
+import {
+  commitWysiwygBlocks,
+  isWysiwygEnabled,
+  renderWysiwygBlocks,
+  setWysiwygEnabled,
+} from '../modules/note/wysiwyg'
 
 const props = defineProps<{
   visible: boolean
@@ -333,7 +372,43 @@ const form = reactive({
 })
 
 const tagInput = ref('')
-const editMode = ref<'edit' | 'preview'>('edit')
+const editMode = ref<'edit' | 'preview' | 'wysiwyg'>('edit')
+const wysiwygEnabled = ref<boolean>(isWysiwygEnabled())
+const wysiwygRef = ref<HTMLDivElement | null>(null)
+const wysiwygBlocks = computed(() => renderWysiwygBlocks(form.content))
+
+/** 把当前所见即所得 DOM 状态回写 form.content；非 wysiwyg 模式零操作 */
+function commitWysiwyg(): void {
+  if (editMode.value !== 'wysiwyg' || !wysiwygRef.value) return
+  const blocks = [...wysiwygRef.value.querySelectorAll<HTMLElement>('.wysi-block')].map(el => ({
+    source: el.dataset.source ?? '',
+    html: el.dataset.rendered ?? '',
+    currentHtml: el.innerHTML,
+  }))
+  const next = commitWysiwygBlocks(blocks)
+  if (next !== form.content) form.content = next
+}
+
+function switchMode(mode: 'edit' | 'preview' | 'wysiwyg'): void {
+  if (mode === editMode.value) return
+  commitWysiwyg()
+  editMode.value = mode
+}
+
+function toggleWysiwyg(): void {
+  const next = !wysiwygEnabled.value
+  wysiwygEnabled.value = setWysiwygEnabled(next)
+  switchMode(next ? 'wysiwyg' : 'edit')
+}
+
+function onWysiwygClick(e: MouseEvent): void {
+  const target = e.target as HTMLElement | null
+  if (!target) return
+  if (target.closest('.task-cb') || target.closest('.wikilink') || target.closest('a')) {
+    commitWysiwyg()
+    onPreviewClick(e)
+  }
+}
 
 const study = useStudy()
 
@@ -448,7 +523,7 @@ const {
 // 打开时载入正文；块引用跳转定位到锚点；关闭时停计时器
 watch(() => props.visible, async (v) => {
   if (v) {
-    editMode.value = 'edit'
+    editMode.value = wysiwygEnabled.value ? 'wysiwyg' : 'edit'
     resetElapsed()
     if (props.note) {
       form.title = props.note.title
@@ -1500,4 +1575,15 @@ function chipStyle(tag: string) {
 @media (max-width: 600px) {
   .goal-wrap { justify-content: flex-start; }
 }
+
+/* G2 所见即所得：块级就地编辑，沿用预览排版 */
+.wysiwyg-area { display: flex; flex-direction: column; gap: 6px; }
+.wysi-block {
+  border-radius: var(--hf-r-sm);
+  padding: 2px 6px;
+  outline: none;
+  transition: background var(--hf-motion-sm) var(--hf-ease-base);
+}
+.wysi-block:hover { background: var(--hf-overlay-black-6); }
+.wysi-block:focus { background: var(--hf-overlay-black-9); box-shadow: inset 0 0 0 1px var(--glass-border); }
 </style>

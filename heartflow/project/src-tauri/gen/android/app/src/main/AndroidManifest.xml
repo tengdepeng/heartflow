@@ -18,6 +18,24 @@
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
 
+    <!-- P0 采集端权限闭环（2026-12-27）：源码已有 getUserMedia 链路但缺声明：
+         语音日记 / 录音速记 / 心镜语音输入 → RECORD_AUDIO；
+         局域网扫码 / 引导拍摄 → CAMERA；太阳时与星图定位 → ACCESS_*_LOCATION。
+         WebView 的 onPermissionRequest 由 wry 内置处理：先弹系统运行时授权，授权后 grant。 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- 相机 / 麦克风非必需硬件：不因缺硬件而阻止安装 -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- 开机自启（零强制）：仅当用户主动开启悬浮球且仍授权时，重启后恢复悬浮球；默认无行为 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 往小米等桌面请求固定原生小组件所需（部分 MIUI 版本对 requestPinAppWidget 要求） -->
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+
     <!-- AndroidTV support -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
 
@@ -53,6 +71,26 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="heartflow" />
+            </intent-filter>
+            <!-- 文档/电子书“打开方式”：WPS、文件管理器、浏览器下载完成页选其他应用时可见心流 -->
+            <!-- 支持 PDF / EPUB / TXT / Markdown / HTML / DOC(X) / MOBI / FB2 / 通用流 -->
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="application/epub+zip" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/x-markdown" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <data android:mimeType="application/msword" />
+                <data android:mimeType="application/x-fictionbook+xml" />
+                <data android:mimeType="application/fb2" />
+                <data android:mimeType="application/octet-stream" />
             </intent-filter>
             <!-- 系统分享接收（text/plain）：浏览器/便签/IM 选中文字后"分享"可选心流，文本直达思绪书房快速捕获 -->
             <!-- 借鉴源：OneNote/微信读书/纯纯写作/Obsidian 都注册 SEND text/plain -->
@@ -100,9 +138,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/pdf" />
             </intent-filter>
-            <!-- Phase 3 SEND_MULTIPLE: 批量分享多张图片/多个文件 → 全部导入心流 -->
-            <!-- 竞品 OneNote/时光序独有: 用户相册选 3 张图分享时系统面板只出现批量支持的 app -->
-            <!-- 复用 handleFileShare 循环处理 ArrayList<Uri>，ContentResolver + base64 逻辑不变 -->
+            <!-- Phase 3 SEND_MULTIPLE: 用户从相册选多张图批量分享进来 -->
+            <!-- 竞品独有: OneNote/时光序, Heartflow 之前缺失 -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -128,8 +165,8 @@
         <!-- 心流桌面小组件（AppWidgetProvider）：读取 filesDir/widget_data.json 渲染 -->
         <receiver
             android:name=".HeartflowWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 一言">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -140,8 +177,8 @@
     <!-- 心流桌面小组件：HeartflowAnchorsWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
         <receiver
             android:name=".HeartflowAnchorsWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 心锚">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -152,8 +189,8 @@
     <!-- 心流桌面小组件：HeartflowCountdownWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
         <receiver
             android:name=".HeartflowCountdownWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 倒数日">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -164,8 +201,8 @@
     <!-- 心流桌面小组件：HeartflowFocusWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
         <receiver
             android:name=".HeartflowFocusWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 专注">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -176,8 +213,8 @@
     <!-- 心流桌面小组件：HeartflowCalendarWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
         <receiver
             android:name=".HeartflowCalendarWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 月历">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -188,8 +225,8 @@
     <!-- 心流桌面小组件：HeartflowEmotionWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
         <receiver
             android:name=".HeartflowEmotionWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 情绪">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -200,8 +237,8 @@
     <!-- 心流桌面小组件：HeartflowNoteWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
         <receiver
             android:name=".HeartflowNoteWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 便签">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -218,8 +255,8 @@
 <!-- 心流桌面小组件：HeartflowHeatmapWidgetProvider（读取 filesDir/widget_data.json 渲染） -->
         <receiver
             android:name=".HeartflowHeatmapWidgetProvider"
-            android:exported="false"
-            android:label="@string/app_name">
+            android:exported="true"
+            android:label="心流 · 热力图">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -239,6 +276,34 @@
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_overview_info" />
+    </receiver>
+    <receiver android:name=".HeartflowShelfWidgetProvider" android:exported="true" android:label="心流 · 书架">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_shelf_info" />
+    </receiver>
+    <!-- 下拉快捷开关（Quick Settings Tile）：对标 DeepSeek Android Tile，一键回到心锚 -->
+    <service
+        android:name=".HeartflowTileService"
+        android:label="心流"
+        android:icon="@drawable/ic_tile_heartflow"
+        android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.service.quicksettings.action.QS_TILE" />
+        </intent-filter>
+    </service>
+    <!-- 开机自启（零强制）：仅恢复用户已开启的悬浮球 + 刷新原生小组件快照 -->
+    <receiver
+        android:name=".HeartflowBootReceiver"
+        android:exported="true"
+        android:enabled="true">
+        <intent-filter>
+            <action android:name="android.intent.action.BOOT_COMPLETED" />
+            <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+        </intent-filter>
     </receiver>
 </application>
 </manifest>

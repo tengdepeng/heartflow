@@ -277,7 +277,7 @@ function mark(item: ChecklistItem, passed: boolean) {
   color: var(--accent-text);
 }
 .crv-btn-fail:hover {
-  border-color: #d64545;
-  color: #d64545;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 </style>

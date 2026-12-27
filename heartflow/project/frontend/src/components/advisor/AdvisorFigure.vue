@@ -1,8 +1,10 @@
 <template>
   <span
     class="adp-doll"
-    :class="[`act-${activity}`, `adp-doll--${size}`, reaction ? `react-${reaction}` : '']"
-    :style="{ '--doll-phase': `${delay}s`, '--doll-color': dollColor }"
+    :class="[`act-${activity}`, `adp-doll--${size}`, reaction ? `react-${reaction}` : '', shifting ? 'adp-doll--shift' : '']"
+    :style="dollStyle"
+    :data-move="currentMove?.id"
+    :data-move-name="currentMove?.name"
     :role="interactive ? 'button' : undefined"
     :tabindex="interactive ? 0 : undefined"
     :aria-label="interactive ? `点点${label}，看看小人反应` : `${label}：${activityLabel}`"
@@ -44,9 +46,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ACTIVITY_META } from '../../modules/advisor/types'
 import type { ActivityType } from '../../modules/advisor/types'
+import { movesForActivity, moveToCssVars, type DollMove } from '../../modules/advisor/figure-moves'
 import {
   carrierGlyph,
   carrierIsImage,
@@ -94,24 +97,115 @@ const glyph = computed(() => {
   return carrierGlyph(a.carrier, advisorCarrierStageOf(a)) ?? ROLE_GLYPH[a.role] ?? '✦'
 })
 
-// 点击小人触发不同反应动画：挥手 / 蹦跳 / 转圈 / 鞠躬，循环轮换
-const REACTIONS = ['wave', 'hop', 'spin', 'bow'] as const
+// 点击互动反应：挥手 / 蹦跳 / 转圈 / 鞠躬 / 点头 / 欢呼 / 害羞 / 指向前方
+const REACTIONS = ['wave', 'hop', 'spin', 'bow', 'nod', 'cheer', 'shy', 'point'] as const
+const REACTION_MS: Record<(typeof REACTIONS)[number], number> = {
+  wave: 820, hop: 760, spin: 860, bow: 820, nod: 760, cheer: 900, shy: 880, point: 800,
+}
 let reactionIndex = 0
 let reactionTimer: ReturnType<typeof setTimeout> | null = null
 const reaction = ref('')
 function react(e?: Event) {
   if (!props.interactive) return
   if (e) e.stopPropagation()
-  reaction.value = REACTIONS[reactionIndex % REACTIONS.length]
+  const next = REACTIONS[reactionIndex % REACTIONS.length]
+  reaction.value = next
   reactionIndex += 1
   if (reactionTimer) clearTimeout(reactionTimer)
   reactionTimer = setTimeout(() => {
     reaction.value = ''
     reactionTimer = null
-  }, 860)
+  }, REACTION_MS[next])
 }
+
+// 动作库调度：10 个活动 × 12 个动作 = 120 个动作，按幕僚自身种子错开顺序与相位
+function hashCode(s: string): number {
+  let h = 0
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0
+  return Math.abs(h)
+}
+const seed = computed(() => hashCode(`${label.value}|${props.advisor?.id ?? ''}|${props.delay}`))
+const currentMove = ref<DollMove | null>(null)
+const shifting = ref(false)
+let moveCursor = 0
+let lastMoveId = ''
+let moveTimer: ReturnType<typeof setTimeout> | null = null
+let shiftTimer: ReturnType<typeof setTimeout> | null = null
+
+function prefersReduced(): boolean {
+  return typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function pickMove(reset = false): DollMove {
+  const list = movesForActivity(props.activity)
+  if (reset) {
+    moveCursor = seed.value % list.length
+    lastMoveId = ''
+  }
+  let idx = moveCursor % list.length
+  if (list.length > 1 && list[idx].id === lastMoveId) idx = (idx + 1) % list.length
+  const move = list[idx]
+  lastMoveId = move.id
+  // 每次跨 1~3 个动作取下一个，六个小人不会同步摆同一个动作
+  moveCursor = (idx + 1 + ((seed.value + moveCursor) % 3)) % list.length
+  return move
+}
+
+function pulseShift() {
+  if (prefersReduced()) return
+  shifting.value = true
+  if (shiftTimer) clearTimeout(shiftTimer)
+  shiftTimer = setTimeout(() => {
+    shifting.value = false
+    shiftTimer = null
+  }, 480)
+}
+
+function scheduleNextMove() {
+  if (moveTimer) clearTimeout(moveTimer)
+  if (prefersReduced()) return
+  const secs = currentMove.value?.seconds ?? 5
+  moveTimer = setTimeout(() => {
+    if (typeof document !== 'undefined' && document.hidden) {
+      scheduleNextMove()
+      return
+    }
+    currentMove.value = pickMove()
+    pulseShift()
+    scheduleNextMove()
+  }, Math.max(2600, secs * 1000))
+}
+
+function resetMoves() {
+  currentMove.value = pickMove(true)
+  pulseShift()
+  scheduleNextMove()
+}
+
+onMounted(() => {
+  currentMove.value = pickMove(true)
+  scheduleNextMove()
+})
+
+watch(() => props.activity, () => resetMoves())
+
 onBeforeUnmount(() => {
   if (reactionTimer) clearTimeout(reactionTimer)
+  if (moveTimer) clearTimeout(moveTimer)
+  if (shiftTimer) clearTimeout(shiftTimer)
+})
+
+const dollStyle = computed<Record<string, string>>(() => {
+  const style: Record<string, string> = {
+    '--doll-phase': `${props.delay}s`,
+    '--doll-color': dollColor.value,
+  }
+  if (currentMove.value) {
+    Object.assign(style, moveToCssVars(currentMove.value, seed.value, props.delay))
+  }
+  return style
 })
 </script>
 
@@ -449,8 +543,57 @@ onBeforeUnmount(() => {
 }
 
 /* ============================================================
-   基础待机动作（会呼吸、会眨眼、手臂轻摆）
+   各关节读取动作编译器写入的 --mv-* 变量（120 个动作共用同一组关节）
    ============================================================ */
+.adp-doll { --adp-anim: var(--mv-root, adp-root-idle); --adp-dur: var(--mv-root-d, 4.8s); --adp-delay: var(--mv-root-dl, var(--doll-phase, 0s)); }
+.adp-shadow { --adp-anim: var(--mv-shadow, adp-shadow-idle); --adp-dur: var(--mv-shadow-d, 4.2s); --adp-delay: var(--mv-shadow-dl, var(--doll-phase, 0s)); }
+.adp-body { --adp-anim: var(--mv-body, adp-body-breathe); --adp-dur: var(--mv-body-d, 4.8s); --adp-delay: var(--mv-body-dl, var(--doll-phase, 0s)); }
+.adp-head { --adp-anim: var(--mv-head, adp-head-idle); --adp-dur: var(--mv-head-d, 4.6s); --adp-delay: var(--mv-head-dl, var(--doll-phase, 0s)); }
+.adp-eyes { --adp-anim: var(--mv-eyes, adp-blink); --adp-dur: var(--mv-eyes-d, 5.4s); --adp-delay: var(--mv-eyes-dl, calc(var(--doll-phase, 0s) - 1.2s)); }
+.adp-torso { --adp-anim: var(--mv-torso, adp-torso-idle); --adp-dur: var(--mv-torso-d, 4.6s); --adp-delay: var(--mv-torso-dl, var(--doll-phase, 0s)); }
+.adp-arm--l { --adp-anim: var(--mv-armL, adp-arm-idle-l); --adp-dur: var(--mv-armL-d, 4.2s); --adp-delay: var(--mv-armL-dl, var(--doll-phase, 0s)); }
+.adp-arm--r { --adp-anim: var(--mv-armR, adp-arm-idle-r); --adp-dur: var(--mv-armR-d, 4.2s); --adp-delay: var(--mv-armR-dl, calc(var(--doll-phase, 0s) - 0.22s)); }
+.adp-arm--l .adp-forearm { --adp-anim: var(--mv-forearmL, adp-forearm-idle); --adp-dur: var(--mv-forearmL-d, 4.2s); --adp-delay: var(--mv-forearmL-dl, calc(var(--doll-phase, 0s) - 0.1s)); }
+.adp-arm--r .adp-forearm { --adp-anim: var(--mv-forearmR, adp-forearm-idle); --adp-dur: var(--mv-forearmR-d, 4.2s); --adp-delay: var(--mv-forearmR-dl, calc(var(--doll-phase, 0s) - 0.1s)); }
+.adp-leg--l { --adp-anim: var(--mv-legL, adp-leg-idle-l); --adp-dur: var(--mv-legL-d, 4.4s); --adp-delay: var(--mv-legL-dl, var(--doll-phase, 0s)); }
+.adp-leg--r { --adp-anim: var(--mv-legR, adp-leg-idle-r); --adp-dur: var(--mv-legR-d, 4.4s); --adp-delay: var(--mv-legR-dl, calc(var(--doll-phase, 0s) - 0.15s)); }
+.adp-leg--l .adp-shin { --adp-anim: var(--mv-shinL, adp-shin-idle); --adp-dur: var(--mv-shinL-d, 4.4s); --adp-delay: var(--mv-shinL-dl, calc(var(--doll-phase, 0s) - 0.08s)); }
+.adp-leg--r .adp-shin { --adp-anim: var(--mv-shinR, adp-shin-idle); --adp-dur: var(--mv-shinR-d, 4.4s); --adp-delay: var(--mv-shinR-dl, calc(var(--doll-phase, 0s) - 0.08s)); }
+.adp-prop { --adp-anim: var(--mv-prop, adp-prop-float); --adp-dur: var(--mv-prop-d, 2.8s); --adp-delay: var(--mv-prop-dl, calc(var(--doll-phase, 0s) - 0.4s)); }
+.adp-zzz { --adp-anim: var(--mv-zzz, adp-zzz); --adp-dur: var(--mv-zzz-d, 2.4s); --adp-delay: var(--mv-zzz-dl, var(--doll-phase, 0s)); }
+
+.act-meditating .adp-eyes,
+.act-resting .adp-eyes,
+.act-dreaming .adp-eyes {
+  animation: none;
+  transform: scaleY(0.3) scaleX(1.18);
+  opacity: 0.85;
+}
+
+/* 动作切换时的一次短促重心缓冲，遮住关节切换的硬切感 */
+.adp-doll.adp-doll--shift { --adp-anim: adp-move-shift; --adp-dur: 0.46s; animation-iteration-count: 1; }
+
+/* 点击互动反应：单次播放（覆盖循环动作） */
+.adp-doll.react-wave { --adp-anim: adp-react-wave; --adp-dur: 0.8s; animation-iteration-count: 1; }
+.adp-doll.react-hop { --adp-anim: adp-react-hop; --adp-dur: 0.75s; animation-iteration-count: 1; }
+.adp-doll.react-spin { --adp-anim: adp-react-spin; --adp-dur: 0.85s; animation-iteration-count: 1; }
+.adp-doll.react-bow { --adp-anim: adp-react-bow; --adp-dur: 0.8s; animation-iteration-count: 1; }
+.adp-doll.react-nod { --adp-anim: adp-react-nod; --adp-dur: 0.76s; animation-iteration-count: 1; }
+.adp-doll.react-cheer { --adp-anim: adp-react-cheer; --adp-dur: 0.9s; animation-iteration-count: 1; }
+.adp-doll.react-shy { --adp-anim: adp-react-shy; --adp-dur: 0.88s; animation-iteration-count: 1; }
+.adp-doll.react-point { --adp-anim: adp-react-point; --adp-dur: 0.8s; animation-iteration-count: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .adp-doll,
+  .adp-doll * {
+    animation: none !important;
+  }
+}
+</style>
+
+<style>
+/* Global keyframes: animation names are referenced through CSS variables (--adp-anim),
+   which Vue scoped CSS does not rewrite to the scoped keyframes name. Keep them global. */
 @keyframes adp-root-idle {
   0%, 100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-0.6em) scale(1.004); }
@@ -509,16 +652,6 @@ onBeforeUnmount(() => {
   30% { opacity: 0.92; }
   100% { transform: translate(6px, -13px) scale(1.12); opacity: 0; }
 }
-
-/* ============================================================
-   阅读：身体随呼吸轻晃，低头看书，双臂抬起捧书，右手翻页
-   ============================================================ */
-.act-reading .adp-body { --adp-anim: adp-body-read; --adp-dur: 3.4s; }
-.act-reading .adp-head { --adp-anim: adp-head-read; --adp-dur: 3.4s; }
-.act-reading .adp-arm--l { --adp-anim: adp-read-arm-l; --adp-dur: 3.4s; }
-.act-reading .adp-arm--r { --adp-anim: adp-read-arm-r; --adp-dur: 3.4s; }
-.act-reading .adp-arm--l .adp-forearm { --adp-anim: adp-read-forearm-l; --adp-dur: 3.4s; }
-.act-reading .adp-arm--r .adp-forearm { --adp-anim: adp-read-forearm-r; --adp-dur: 2.3s; }
 @keyframes adp-body-read {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-0.7em) rotate(1.2deg); }
@@ -546,16 +679,6 @@ onBeforeUnmount(() => {
   75% { transform: rotate(66deg); }
   100% { transform: rotate(55deg); }
 }
-
-/* ============================================================
-   写作：左手按纸，右手腕快速书写，头随笔画轻点
-   ============================================================ */
-.act-writing .adp-body { --adp-anim: adp-body-write; --adp-dur: 0.95s; }
-.act-writing .adp-head { --adp-anim: adp-head-write; --adp-dur: 0.95s; }
-.act-writing .adp-arm--l { --adp-anim: adp-write-arm-l; --adp-dur: 1.9s; }
-.act-writing .adp-arm--r { --adp-anim: adp-write-arm-r; --adp-dur: 0.5s; }
-.act-writing .adp-arm--l .adp-forearm { --adp-anim: adp-write-forearm-l; --adp-dur: 1.9s; }
-.act-writing .adp-arm--r .adp-forearm { --adp-anim: adp-write-forearm-r; --adp-dur: 0.5s; }
 @keyframes adp-body-write {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-0.5em) rotate(0.8deg); }
@@ -583,16 +706,6 @@ onBeforeUnmount(() => {
   75% { transform: rotate(72deg); }
   100% { transform: rotate(48deg); }
 }
-
-/* ============================================================
-   烹饪：颠勺、搅拌，身体有节奏地轻弹，头看锅
-   ============================================================ */
-.act-cooking .adp-body { --adp-anim: adp-body-cook; --adp-dur: 1.05s; }
-.act-cooking .adp-head { --adp-anim: adp-head-cook; --adp-dur: 1.05s; }
-.act-cooking .adp-arm--l { --adp-anim: adp-cook-arm-l; --adp-dur: 1.05s; }
-.act-cooking .adp-arm--r { --adp-anim: adp-cook-arm-r; --adp-dur: 1.05s; }
-.act-cooking .adp-arm--l .adp-forearm { --adp-anim: adp-cook-forearm-l; --adp-dur: 1.05s; }
-.act-cooking .adp-arm--r .adp-forearm { --adp-anim: adp-cook-forearm-r; --adp-dur: 0.85s; }
 @keyframes adp-body-cook {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   25% { transform: translateY(-0.8em) rotate(-1.2deg); }
@@ -622,16 +735,6 @@ onBeforeUnmount(() => {
   75% { transform: rotate(68deg); }
   100% { transform: rotate(42deg); }
 }
-
-/* ============================================================
-   园艺：下蹲弯腰、双手培土，头看地面
-   ============================================================ */
-.act-gardening .adp-body { --adp-anim: adp-body-garden; --adp-dur: 2.6s; }
-.act-gardening .adp-head { --adp-anim: adp-head-garden; --adp-dur: 2.6s; }
-.act-gardening .adp-arm--l { --adp-anim: adp-garden-arm-l; --adp-dur: 2.6s; }
-.act-gardening .adp-arm--r { --adp-anim: adp-garden-arm-r; --adp-dur: 2.6s; }
-.act-gardening .adp-arm--l .adp-forearm { --adp-anim: adp-garden-forearm-l; --adp-dur: 2.6s; }
-.act-gardening .adp-arm--r .adp-forearm { --adp-anim: adp-garden-forearm-r; --adp-dur: 2.6s; }
 @keyframes adp-body-garden {
   0%, 100% { transform: translateY(0) scaleY(1) rotate(0deg); }
   50% { transform: translateY(1em) scaleY(0.955) rotate(2deg); }
@@ -656,16 +759,6 @@ onBeforeUnmount(() => {
   0%, 100% { transform: rotate(12deg); }
   50% { transform: rotate(34deg); }
 }
-
-/* ============================================================
-   匠作：右臂举锤落下敲击，左手扶住工件，身体前倾
-   ============================================================ */
-.act-crafting .adp-body { --adp-anim: adp-body-craft; --adp-dur: 0.7s; }
-.act-crafting .adp-head { --adp-anim: adp-head-craft; --adp-dur: 0.7s; }
-.act-crafting .adp-arm--l { --adp-anim: adp-craft-arm-l; --adp-dur: 0.7s; }
-.act-crafting .adp-arm--r { --adp-anim: adp-craft-arm-r; --adp-dur: 0.7s; }
-.act-crafting .adp-arm--l .adp-forearm { --adp-anim: adp-craft-forearm-l; --adp-dur: 0.7s; }
-.act-crafting .adp-arm--r .adp-forearm { --adp-anim: adp-craft-forearm-r; --adp-dur: 0.7s; }
 @keyframes adp-body-craft {
   0%, 100% { transform: rotate(0deg) translateY(0); }
   50% { transform: rotate(1.4deg) translateY(-0.4em); }
@@ -693,24 +786,6 @@ onBeforeUnmount(() => {
   45% { transform: rotate(20deg); }
   55% { transform: rotate(18deg); }
   100% { transform: rotate(-70deg); }
-}
-
-/* ============================================================
-   冥想：闭眼、身体缓慢悬浮，双臂打开、前臂舒展
-   ============================================================ */
-.act-meditating .adp-body { --adp-anim: adp-body-meditate; --adp-dur: 4.6s; }
-.act-meditating .adp-head { --adp-anim: adp-head-meditate; --adp-dur: 4.6s; }
-.act-meditating .adp-arm--l { --adp-anim: adp-meditate-arm-l; --adp-dur: 4.6s; }
-.act-meditating .adp-arm--r { --adp-anim: adp-meditate-arm-r; --adp-dur: 4.6s; }
-.act-meditating .adp-arm--l .adp-forearm { --adp-anim: adp-meditate-forearm-l; --adp-dur: 4.6s; }
-.act-meditating .adp-arm--r .adp-forearm { --adp-anim: adp-meditate-forearm-r; --adp-dur: 4.6s; }
-.act-meditating .adp-shadow { --adp-anim: adp-shadow-float; --adp-dur: 4.6s; }
-.act-meditating .adp-eyes,
-.act-resting .adp-eyes,
-.act-dreaming .adp-eyes {
-  animation: none;
-  transform: scaleY(0.3) scaleX(1.18);
-  opacity: 0.85;
 }
 @keyframes adp-body-meditate {
   0%, 100% { transform: translateY(0) scale(1); }
@@ -740,17 +815,6 @@ onBeforeUnmount(() => {
   0%, 100% { transform: scaleX(1); opacity: 0.82; }
   50% { transform: scaleX(0.82); opacity: 0.55; }
 }
-
-/* ============================================================
-   休息：闭眼、垂头、深呼吸，手臂自然垂落
-   ============================================================ */
-.act-resting .adp-body { --adp-anim: adp-body-rest; --adp-dur: 4.8s; }
-.act-resting .adp-head { --adp-anim: adp-head-rest; --adp-dur: 4.8s; }
-.act-resting .adp-arm--l { --adp-anim: adp-rest-arm-l; --adp-dur: 4.8s; }
-.act-resting .adp-arm--r { --adp-anim: adp-rest-arm-r; --adp-dur: 4.8s; }
-.act-resting .adp-arm--l .adp-forearm,
-.act-resting .adp-arm--r .adp-forearm { --adp-anim: adp-rest-forearm; --adp-dur: 4.8s; }
-.act-resting .adp-shadow { --adp-anim: adp-rest-shadow; --adp-dur: 4.8s; }
 @keyframes adp-body-rest {
   0%, 100% { transform: scaleY(1) translateY(0) rotate(0deg); }
   50% { transform: scaleY(0.952) translateY(0.8em) rotate(0.8deg); }
@@ -775,21 +839,6 @@ onBeforeUnmount(() => {
   0%, 100% { transform: scaleX(1); opacity: 0.82; }
   50% { transform: scaleX(0.93); opacity: 0.66; }
 }
-
-/* ============================================================
-   入梦：闭眼、侧头、像羽毛一样上下漂浮，双臂轻轻张开
-   ============================================================ */
-.act-dreaming .adp-body { --adp-anim: adp-body-dream; --adp-dur: 5.2s; }
-.act-dreaming .adp-head { --adp-anim: adp-head-dream; --adp-dur: 5.2s; }
-.act-dreaming .adp-arm--l { --adp-anim: adp-dream-arm-l; --adp-dur: 5.2s; }
-.act-dreaming .adp-arm--r { --adp-anim: adp-dream-arm-r; --adp-dur: 5.2s; }
-.act-dreaming .adp-arm--l .adp-forearm { --adp-anim: adp-dream-forearm-l; --adp-dur: 5.2s; }
-.act-dreaming .adp-arm--r .adp-forearm { --adp-anim: adp-dream-forearm-r; --adp-dur: 5.2s; }
-.act-dreaming .adp-shadow { --adp-anim: adp-dream-shadow; --adp-dur: 5.2s; }
-.act-dreaming .adp-leg--l { --adp-anim: adp-dream-leg-l; --adp-dur: 5.2s; }
-.act-dreaming .adp-leg--r { --adp-anim: adp-dream-leg-r; --adp-dur: 5.2s; }
-.act-dreaming .adp-leg--l .adp-shin { --adp-anim: adp-dream-shin; --adp-dur: 5.2s; }
-.act-dreaming .adp-leg--r .adp-shin { --adp-anim: adp-dream-shin-r; --adp-dur: 5.2s; }
 @keyframes adp-body-dream {
   0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); }
   50% { transform: translateY(-4em) rotate(3deg) scale(1.012); }
@@ -834,21 +883,6 @@ onBeforeUnmount(() => {
   0%, 100% { transform: rotate(2deg); }
   50% { transform: rotate(6deg); }
 }
-
-/* ============================================================
-   漫步：迈步摆臂——大腿交替前后摆动、小腿抬脚，身体起伏、左右张望
-   ============================================================ */
-.act-wandering .adp-body { --adp-anim: adp-body-wander; --adp-dur: 1.05s; }
-.act-wandering .adp-head { --adp-anim: adp-head-wander; --adp-dur: 2.1s; }
-.act-wandering .adp-arm--l { --adp-anim: adp-wander-arm-l; --adp-dur: 1.05s; }
-.act-wandering .adp-arm--r { --adp-anim: adp-wander-arm-r; --adp-dur: 1.05s; }
-.act-wandering .adp-arm--l .adp-forearm { --adp-anim: adp-wander-forearm-l; --adp-dur: 1.05s; }
-.act-wandering .adp-arm--r .adp-forearm { --adp-anim: adp-wander-forearm-r; --adp-dur: 1.05s; }
-.act-wandering .adp-leg--l { --adp-anim: adp-wander-leg-l; --adp-dur: 1.05s; }
-.act-wandering .adp-leg--r { --adp-anim: adp-wander-leg-r; --adp-dur: 1.05s; }
-.act-wandering .adp-leg--l .adp-shin { --adp-anim: adp-wander-shin-l; --adp-dur: 1.05s; }
-.act-wandering .adp-leg--r .adp-shin { --adp-anim: adp-wander-shin-r; --adp-dur: 1.05s; }
-.act-wandering .adp-shadow { --adp-anim: adp-wander-shadow; --adp-dur: 1.05s; }
 @keyframes adp-body-wander {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   25% { transform: translateY(-1em) rotate(-1.2deg); }
@@ -904,18 +938,6 @@ onBeforeUnmount(() => {
   0%, 100% { transform: scaleX(1); opacity: 0.82; }
   25%, 75% { transform: scaleX(0.88); opacity: 0.64; }
 }
-
-/* ============================================================
-   观察：背手前倾、左右巡视，重心在双腿间缓慢移动
-   ============================================================ */
-.act-observing .adp-body { --adp-anim: adp-body-observe; --adp-dur: 4.2s; }
-.act-observing .adp-head { --adp-anim: adp-head-observe; --adp-dur: 4.2s; }
-.act-observing .adp-arm--l { --adp-anim: adp-observe-arm-l; --adp-dur: 4.2s; }
-.act-observing .adp-arm--r { --adp-anim: adp-observe-arm-r; --adp-dur: 4.2s; }
-.act-observing .adp-arm--l .adp-forearm { --adp-anim: adp-observe-forearm-l; --adp-dur: 4.2s; }
-.act-observing .adp-arm--r .adp-forearm { --adp-anim: adp-observe-forearm-r; --adp-dur: 4.2s; }
-.act-observing .adp-leg--l { --adp-anim: adp-observe-leg-l; --adp-dur: 4.2s; }
-.act-observing .adp-leg--r { --adp-anim: adp-observe-leg-r; --adp-dur: 4.2s; }
 @keyframes adp-body-observe {
   0%, 100% { transform: rotate(-1.5deg); }
   50% { transform: rotate(1.5deg); }
@@ -950,14 +972,6 @@ onBeforeUnmount(() => {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(0deg); }
 }
-
-/* ============================================================
-   点击互动反应：单次播放（覆盖无限循环）
-   ============================================================ */
-.adp-doll.react-wave { --adp-anim: adp-react-wave; --adp-dur: 0.8s; animation-iteration-count: 1; }
-.adp-doll.react-hop { --adp-anim: adp-react-hop; --adp-dur: 0.75s; animation-iteration-count: 1; }
-.adp-doll.react-spin { --adp-anim: adp-react-spin; --adp-dur: 0.85s; animation-iteration-count: 1; }
-.adp-doll.react-bow { --adp-anim: adp-react-bow; --adp-dur: 0.8s; animation-iteration-count: 1; }
 @keyframes adp-react-wave {
   0%, 100% { transform: rotate(0deg) translateY(0); }
   20% { transform: rotate(-12deg) translateY(-2em); }
@@ -982,10 +996,125 @@ onBeforeUnmount(() => {
   70% { transform: rotate(-4deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .adp-doll,
-  .adp-doll * {
-    animation: none !important;
-  }
+@keyframes adp-move-shift {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(4em) scale(0.985, 0.98); }
+  65% { transform: translateY(-2.5em) scale(1.01); }
+}
+@keyframes adp-gest-torso-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.8deg); }
+}
+@keyframes adp-gest-body-sway-l {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(-0.9em) rotate(-2.2deg); }
+}
+@keyframes adp-gest-body-sway-r {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(0.9em) rotate(2.2deg); }
+}
+@keyframes adp-gest-body-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-1.4em) scale(1.01); }
+  50% { transform: translateY(0) scale(1); }
+  75% { transform: translateY(-1.1em) scale(1.008); }
+}
+@keyframes adp-gest-body-lean {
+  0%, 100% { transform: translateY(0.3em) rotate(1.8deg); }
+  50% { transform: translateY(1.2em) rotate(3.4deg); }
+}
+@keyframes adp-gest-body-tiptoe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2.2em) scaleY(1.025); }
+}
+@keyframes adp-gest-head-nod {
+  0%, 100% { transform: rotate(3deg) translateY(0.3em); }
+  45% { transform: rotate(9deg) translateY(1.4em); }
+  65% { transform: rotate(5deg) translateY(0.8em); }
+}
+@keyframes adp-gest-head-tilt-l {
+  0%, 100% { transform: rotate(-7deg) translateY(0.2em); }
+  50% { transform: rotate(-11deg) translateY(0.6em); }
+}
+@keyframes adp-gest-head-tilt-r {
+  0%, 100% { transform: rotate(9deg) translateY(0.2em); }
+  50% { transform: rotate(13deg) translateY(0.6em); }
+}
+@keyframes adp-gest-head-up {
+  0%, 100% { transform: rotate(-8deg) translateY(-0.4em); }
+  50% { transform: rotate(-12deg) translateY(-1.2em); }
+}
+@keyframes adp-gest-head-glance {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  35% { transform: rotate(-8deg) translateY(0.2em); }
+  68% { transform: rotate(8deg) translateY(0.2em); }
+}
+@keyframes adp-gest-arm-l-high {
+  0%, 100% { transform: rotate(-148deg); }
+  50% { transform: rotate(-158deg); }
+}
+@keyframes adp-gest-arm-r-high {
+  0%, 100% { transform: rotate(148deg); }
+  50% { transform: rotate(158deg); }
+}
+@keyframes adp-gest-forearm-wave-l {
+  0%, 100% { transform: rotate(-45deg); }
+  50% { transform: rotate(-85deg); }
+}
+@keyframes adp-gest-forearm-wave-r {
+  0%, 100% { transform: rotate(45deg); }
+  50% { transform: rotate(85deg); }
+}
+@keyframes adp-gest-arm-l-out {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(26deg); }
+}
+@keyframes adp-gest-arm-r-out {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(-26deg); }
+}
+@keyframes adp-gest-leg-tap-l {
+  0%, 100% { transform: rotate(1deg); }
+  40% { transform: rotate(7deg); }
+  55% { transform: rotate(2deg); }
+}
+@keyframes adp-gest-leg-tap-r {
+  0%, 100% { transform: rotate(-1deg); }
+  40% { transform: rotate(-7deg); }
+  55% { transform: rotate(-2deg); }
+}
+@keyframes adp-gest-shin-bounce-l {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(8deg); }
+}
+@keyframes adp-gest-shin-bounce-r {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(-8deg); }
+}
+@keyframes adp-gest-prop-sway {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(12deg) translateY(-2px) scale(1.06); }
+}
+@keyframes adp-react-nod {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(7deg) translateY(2.2em); }
+  55% { transform: rotate(-2deg) translateY(-0.8em); }
+  75% { transform: rotate(5deg) translateY(1.6em); }
+}
+@keyframes adp-react-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-7em) scale(1.03) rotate(-2deg); }
+  50% { transform: translateY(0) scale(0.98, 1.02); }
+  72% { transform: translateY(-9em) scale(1.03, 1.04) rotate(2deg); }
+}
+@keyframes adp-react-shy {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  35% { transform: rotate(-4deg) translateX(-2em) scale(0.98); }
+  65% { transform: rotate(4deg) translateX(2em) scale(0.98); }
+}
+@keyframes adp-react-point {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  35% { transform: translateX(3em) rotate(2deg); }
+  70% { transform: translateX(1.5em) rotate(-1deg); }
 }
 </style>

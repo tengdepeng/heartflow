@@ -28,6 +28,31 @@
       </ul>
     </div>
 
+    <!-- 实时姿态（AR 姿态闭环）：借鉴 AR星座 GPS+陀螺仪朝向，纯本地读取 -->
+    <div class="si-block">
+      <span class="si-block-label">实时姿态（朝向 / 俯仰 / 横滚）</span>
+      <div class="si-row">
+        <button class="hf-btn" @click="toggleOrientation">
+          {{ orientationOn ? '停止姿态感知' : '开启姿态感知' }}
+        </button>
+        <span class="si-hint">{{ orientationHint }}</span>
+      </div>
+      <div v-if="pose" class="si-pose-grid" aria-live="polite">
+        <div class="si-pose-cell">
+          <span class="si-pose-k">朝向</span>
+          <span class="si-pose-v">{{ pose.heading.toFixed(0) }}° {{ headingLabel(pose.heading) }}</span>
+        </div>
+        <div class="si-pose-cell">
+          <span class="si-pose-k">俯仰</span>
+          <span class="si-pose-v">{{ pose.pitch.toFixed(0) }}°</span>
+        </div>
+        <div class="si-pose-cell">
+          <span class="si-pose-k">横滚</span>
+          <span class="si-pose-v">{{ pose.roll.toFixed(0) }}°</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 读数录入 -->
     <div class="si-block">
       <span class="si-block-label">录入读数（异常自动预警）</span>
@@ -61,9 +86,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { useSensorIntegration } from '../modules/safety'
-import type { SensorType, SafetyAlert } from '../modules/safety'
+import { subscribeDevicePose, headingLabel } from '../modules/safety/device-orientation'
+import type { SensorType, SafetyAlert, IDevicePose } from '../modules/safety'
 
 const s = useSensorIntegration()
 
@@ -93,6 +119,42 @@ const readUnit = ref('bpm')
 const sensorStatuses = computed(() => s.sensorStatuses.value)
 const activeAlerts = computed(() => s.activeAlerts.value)
 const availableCount = computed(() => s.availableSensors.value.length)
+
+// 实时姿态：用户手动开启才订阅，停止/卸载即移除监听（零常驻、零联网）
+const pose = ref<IDevicePose | null>(null)
+const orientationOn = ref(false)
+const orientationHint = ref('纯本地读取，不上传、不写库')
+let stopOrientation: (() => void) | null = null
+
+function toggleOrientation() {
+  if (orientationOn.value) {
+    stopOrientation?.()
+    stopOrientation = null
+    orientationOn.value = false
+    pose.value = null
+    orientationHint.value = '已停止姿态感知'
+    return
+  }
+  stopOrientation = subscribeDevicePose(
+    (p) => {
+      pose.value = p
+      orientationHint.value = '感应中…（纯本地）'
+    },
+    {
+      onUnsupported: () => {
+        orientationOn.value = false
+        orientationHint.value = '当前设备/环境不支持方向传感器'
+      },
+    },
+  )
+  orientationOn.value = true
+  orientationHint.value = '等待方向传感器数据…（纯本地）'
+}
+
+onUnmounted(() => {
+  stopOrientation?.()
+  stopOrientation = null
+})
 
 async function runDetect() {
   detecting.value = true
@@ -206,7 +268,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
 .si-btn-primary {
   background: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.18);
   border-color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.35);
-  color: #b8c4a0;
+  color: var(--success);
 }
 .si-btn-sm {
   display: inline-flex;
@@ -327,6 +389,33 @@ function severityLabel(sev: SafetyAlert['severity']) {
   font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
+
+/* 实时姿态读数（朝向 / 俯仰 / 横滚） */
+.si-pose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hf-s-sm);
+}
+.si-pose-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--hf-ink-gray-255-255-255-rgb), 0.05);
+  border: 1px solid rgba(var(--hf-ink-gray-255-255-255-rgb), 0.06);
+}
+.si-pose-k {
+  font-size: var(--hf-f-micro);
+  color: var(--text-low);
+  letter-spacing: 1px;
+}
+.si-pose-v {
+  font-size: var(--hf-f-sm);
+  color: rgba(240, 242, 255, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+[data-bg="light"] .si-pose-v { color: rgba(var(--hf-ink-warm-62-52-40-rgb), 0.9); }
 
 /* W2 guard 路由浅底对比度收编：深底 base 逐字节不动，仅加浅底后代覆写。 */
 [data-bg="light"] .si-btn,

@@ -169,6 +169,20 @@ describe('阅读层 ArticleReaderPanel', () => {
     expect(apiMock.deleteAnnotation).toHaveBeenCalledWith('anno_1')
   })
 
+  it('网页本地后端把正文 JSON 编码返回时正确解码并渲染段落', async () => {
+    apiMock.readMarkdown.mockResolvedValue({
+      success: true,
+      data: JSON.stringify('# 正文标题\n\n这是第一段正文。\n\n这是第二段正文。'),
+    })
+    const wrapper = await mountPanel()
+    expect(wrapper.find('.arp-content').html()).toContain('<p>这是第一段正文。</p>')
+    expect(wrapper.find('.arp-content').html()).toContain('<p>这是第二段正文。</p>')
+    expect(wrapper.text()).not.toContain('\\n')
+    expect(document.body.classList.contains('hf-article-reader-open')).toBe(true)
+    wrapper.unmount()
+    expect(document.body.classList.contains('hf-article-reader-open')).toBe(false)
+  })
+
   it('环境不支持语音合成时不显示朗读条', async () => {
     const wrapper = await mountPanel()
     // jsdom 无 speechSynthesis → 朗读条应隐藏

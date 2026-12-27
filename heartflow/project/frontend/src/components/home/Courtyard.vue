@@ -623,12 +623,12 @@ onMounted(() => {
   align-items: center;
   gap: var(--hf-s-lg);
   padding: var(--hf-s-xl) var(--hf-s-2xl);
-  border: 1px solid rgba(216, 232, 200, 0.1);
+  border: 1px solid rgba(var(--success-rgb), .1);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(
     135deg,
-    rgba(216, 232, 200, 0.06) 0%,
-    rgba(216, 232, 200, 0.02) 100%
+    rgba(var(--success-rgb), .06) 0%,
+    rgba(var(--success-rgb), .02) 100%
   );
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
@@ -637,10 +637,10 @@ onMounted(() => {
 .origin-tree-card:hover {
   background: linear-gradient(
     135deg,
-    rgba(216, 232, 200, 0.1) 0%,
-    rgba(216, 232, 200, 0.04) 100%
+    rgba(var(--success-rgb), .1) 0%,
+    rgba(var(--success-rgb), .04) 100%
   );
-  border-color: rgba(216, 232, 200, 0.2);
+  border-color: rgba(var(--success-rgb), .2);
   transform: translateY(-1px);
   box-shadow: 0 4px 20px rgba(216, 232, 200, 0.04);
 }
@@ -733,14 +733,14 @@ onMounted(() => {
   padding: 0;
   border-radius: var(--hf-r-lg);
   background: var(--hf-overlay-white-1);
-  border: 1px solid rgba(240, 213, 176, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), .06);
   overflow: hidden;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .feature-card:hover {
   background: var(--bg-surface);
-  border-color: rgba(240, 213, 176, 0.1);
+  border-color: rgba(var(--accent-rgb), .1);
 }
 
 .feature-card-header {
@@ -942,7 +942,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-3xl);
   border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(240, 213, 176, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), .1);
   background: var(--hf-overlay-black-7);
   color: var(--text-primary);
   cursor: pointer;
@@ -952,8 +952,8 @@ onMounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(240, 213, 176, 0.06);
-  border-color: rgba(240, 213, 176, 0.2);
+  background: rgba(var(--accent-rgb), .06);
+  border-color: rgba(var(--accent-rgb), .2);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(240, 213, 176, 0.03);
 }

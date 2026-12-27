@@ -64,7 +64,7 @@ function submit(): void {
 
 <style scoped>
 .slg-mask { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(8, 10, 20, .86); }
-.slg-card { width: min(360px, 88vw); padding: 32px 28px; border-radius: 20px; border: 1px solid rgba(var(--accent-rgb, 150, 160, 200), .22); background: var(--bg-card, rgba(20, 24, 40, .94)); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.slg-card { width: min(360px, 88vw); padding: var(--hf-s-3xl) var(--hf-s-2xl); border-radius: var(--hf-r-badge); border: 1px solid rgba(var(--accent-rgb, 150, 160, 200), .22); background: var(--bg-card, rgba(20, 24, 40, .94)); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
 .slg-icon { font-size: 40px; margin-bottom: 12px; }
 .slg-title { margin: 0 0 8px; font-size: 20px; }
 .slg-sub { margin: 0 0 22px; font-size: 13px; opacity: .72; }

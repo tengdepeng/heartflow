@@ -277,7 +277,7 @@ function formatBytes(n: number) {
 }
 .syc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .syc-btn--primary { background: var(--hf-primary); color: #0d0b09; border-color: var(--hf-primary); }
-.syc-btn--danger { color: #e06c75; border-color: #e06c75; }
+.syc-btn--danger { color: var(--danger); border-color: var(--danger); }
 .syc-list { list-style: none; margin: var(--hf-s-sm) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .syc-item { display: flex; justify-content: space-between; align-items: center; gap: var(--hf-s-sm); background: var(--hf-bg); border: 1px solid var(--hf-border); border-radius: var(--hf-r-xs); padding: var(--hf-s-sm); }
 .syc-item--success { border-left: 3px solid #98c379; }

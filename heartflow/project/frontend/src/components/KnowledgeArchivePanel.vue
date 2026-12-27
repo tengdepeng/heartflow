@@ -100,8 +100,8 @@ const empty = computed(() => props.nodes.length === 0)
   width: 100%;
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(122, 138, 184, 0.05);
-  border: 1px solid rgba(122, 138, 184, 0.12);
+  background: rgba(var(--accent-rgb), .05);
+  border: 1px solid rgba(var(--accent-rgb), .12);
 }
 .kap-head {
   display: flex;
@@ -142,7 +142,7 @@ const empty = computed(() => props.nodes.length === 0)
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
-  border: 1px solid rgba(122, 138, 184, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), .1);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);

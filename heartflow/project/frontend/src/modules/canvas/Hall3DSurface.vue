@@ -1,5 +1,5 @@
 <template>
-  <div ref="rootRef" class="hall-3d-surface" aria-label="3D 院落 · 可环视可点触">
+  <div ref="rootRef" class="hall-3d-surface" :class="timeClass" aria-label="3D 院落 · 可环视可点触">
     <canvas ref="canvasRef" class="hall-3d-canvas" aria-hidden="true"></canvas>
 
     <!-- 院落标注：键盘可达、与 3D 区域同一热点（点击进入对应房间 / 影壁收回屏风） -->
@@ -20,7 +20,7 @@
       >
         <span class="hall-label-dot" aria-hidden="true"></span>
         <span class="hall-label-name">{{ z.name }}</span>
-        <span class="hall-label-hint">{{ z.hint }}</span>
+        <span class="hall-label-hint">{{ zoneHint(z) }}</span>
       </button>
     </div>
 
@@ -30,12 +30,221 @@
       <p class="hall-fallback-sub">当前设备未启用 WebGL，可直接进入：</p>
       <div class="hall-fallback-list">
         <button v-for="z in ZONES" :key="z.id" type="button" class="hall-fallback-btn" @click="enter(z)">
-          {{ z.name }} · {{ z.hint }}
+          {{ z.name }} · {{ zoneHint(z) }}
         </button>
       </div>
     </div>
 
     <div class="surface-hint">3D 院落 · 拖拽环视 ±22° · 点建筑 / 院落进入</div>
+
+    <!-- 四维时间环：往回是已发生记录（只读）；往前是近 7 天记录推算的预判；与 3D 深房共用游标 -->
+    <div
+      v-if="ready && !error"
+      class="hall-time"
+      :class="timeClass"
+      :data-offset="timeOffset"
+      data-testid="hall-time"
+      role="group"
+      aria-label="院落四维时间环：往回看真实记录，往前看预判"
+    >
+      <div class="hall-time-head">
+        <span class="hall-time-badge">{{ timeModeText }}</span>
+        <strong class="hall-time-date" data-testid="hall-time-label">{{ timeFacts.label }}</strong>
+        <span class="hall-time-summary" data-testid="hall-time-summary">{{ timeSummary }}</span>
+        <button
+          type="button"
+          class="hall-time-ledger-btn hall-time-tour-btn"
+          data-testid="hall-tour-start"
+          aria-label="按拼图顺序开始六房巡礼（保留当前四维时间）"
+          title="按拼图顺序开始六房巡礼 · 保留当前四维时间"
+          @click="startTour"
+        >巡礼</button>
+        <button
+          type="button"
+          class="hall-time-ledger-btn"
+          data-testid="hall-time-ledger-btn"
+          aria-haspopup="dialog"
+          :aria-expanded="ledgerOpen"
+          aria-label="打开当天时间账本"
+          @click="openLedger"
+        >账本</button>
+      </div>
+      <div class="hall-time-controls">
+        <button type="button" class="hall-time-arrow" aria-label="往回看一天（记录）" @click="stepTime(-1)">‹</button>
+        <input
+          class="hall-time-range"
+          type="range"
+          :min="SPATIAL_DAY_MIN"
+          :max="SPATIAL_DAY_MAX"
+          step="1"
+          :value="timeOffset"
+          aria-label="四维时间：过去是记录，未来是预判"
+          data-testid="hall-time-range"
+          @input="onTimeRangeInput"
+        />
+        <button type="button" class="hall-time-arrow" aria-label="往前看一天（预判）" @click="stepTime(1)">›</button>
+        <button type="button" class="hall-time-today" :class="{ 'is-current': timeOffset === 0 }" data-testid="hall-time-today" @click="resetTime">今天</button>
+      </div>
+      <div class="hall-time-legend" aria-hidden="true"><span>← 过去 · 记录</span><span>未来 · 预判 →</span></div>
+    </div>
+
+    <!-- 时间账本：给“这一天”一份可逐条核对的账；过去/今天只列真实记录，未来只列依据与公式 -->
+    <div
+      v-if="ready && !error && ledgerOpen && timeLedger"
+      class="hall-ledger-backdrop"
+      data-testid="hall-ledger-backdrop"
+      @click.self="closeLedger"
+    >
+      <section
+        class="hall-ledger"
+        :class="timeClass"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hall-ledger-title"
+        data-testid="hall-ledger"
+      >
+        <header class="hall-ledger-head">
+          <div class="hall-ledger-title-wrap">
+            <span class="hall-ledger-stamp">{{ timeModeText }}</span>
+            <h2 id="hall-ledger-title" data-testid="hall-ledger-title"><b class="hall-ledger-title-date">{{ timeLedger.facts.label }}</b><span class="hall-ledger-title-sub"> · 时间账本</span></h2>
+          </div>
+          <button
+            type="button"
+            class="hall-ledger-close"
+            data-testid="hall-ledger-close"
+            aria-label="关闭时间账本"
+            @click="closeLedger"
+          >×</button>
+        </header>
+        <p class="hall-ledger-summary" data-testid="hall-ledger-summary">{{ timeSummary }}</p>
+
+        <template v-if="!timeLedger.facts.isFuture">
+          <template v-if="timeLedger.recentDays.length">
+            <div class="hall-ledger-week-head">
+              <span>近 7 天记录</span>
+              <small>只列已发生 · 点日期回看</small>
+            </div>
+            <div class="hall-ledger-week" data-testid="hall-ledger-week" role="group" aria-label="近 7 天真实记录（点击切换查看某一天）">
+              <button
+                v-for="day in timeLedger.recentDays"
+                :key="day.dateKey"
+                type="button"
+                class="hall-ledger-day"
+                :class="{ 'is-active': day.offset === timeLedger.facts.offset, 'is-empty': !day.count }"
+                data-testid="hall-ledger-day"
+                :data-offset="day.offset"
+                :data-count="day.count"
+                :data-rooms="day.rooms.join(',')"
+                :aria-pressed="day.offset === timeLedger.facts.offset"
+                :aria-label="`${day.offset === 0 ? '今天 ' : ''}${day.label} 真实记录 ${day.count} 条${day.count ? `，${day.roomCount} 间房` : '，无记录'}；点击查看`"
+                :title="day.count ? `${day.label} · ${day.count} 条真实记录 · ${day.roomCount} 间房` : `${day.label} · 无记录`"
+                @click="selectLedgerDay(day.offset)"
+              >
+                <span class="hall-ledger-day-date">{{ day.label }}</span>
+                <span class="hall-ledger-day-count">{{ day.count ? `${day.count} 条` : '无记录' }}</span>
+              </button>
+            </div>
+          </template>
+          <div class="hall-ledger-scroll" data-testid="hall-ledger-scroll">
+          <div v-if="timeTrail.length" class="hall-ledger-trail" data-testid="hall-ledger-trail">
+            <span class="hall-ledger-trail-label">{{ timeLedger.facts.offset === 0 ? '今日足迹' : '当日足迹' }}</span>
+            <span v-for="(stop, idx) in timeTrail" :key="stop.id" class="hall-ledger-stop-wrap">
+              <span v-if="idx > 0" class="hall-ledger-arrow" aria-hidden="true">→</span>
+              <button
+                type="button"
+                class="hall-ledger-stop"
+                data-testid="hall-ledger-stop"
+                :data-room="stop.roomId"
+                :aria-label="`进入${stop.label}（来自${stop.time || '当天'}真实记录，保留 ${timeLedger.facts.label} 日期）`"
+                :title="`进入${stop.label} · ${stop.time || '当天'}${stop.count > 1 ? ` 起 ${stop.count} 条记录` : ''}`"
+                @click="goLedgerItem({ roomId: stop.roomId })"
+              >
+                <small v-if="stop.time">{{ stop.time }}</small>
+                <span>{{ stop.label }}</span>
+                <em v-if="stop.count > 1">×{{ stop.count }}</em>
+              </button>
+            </span>
+          </div>
+          <h3 class="hall-ledger-h3">
+            <span>这一天的真实记录</span>
+            <small>{{ timeLedger.items.length }} 条</small>
+          </h3>
+          <ul v-if="timeLedger.items.length" class="hall-ledger-list" data-testid="hall-ledger-list">
+            <li
+              v-for="item in timeLedger.items"
+              :key="item.id"
+              :class="[`is-${item.kind}`, 'is-linkable']"
+              :data-room="item.roomId"
+              role="button"
+              tabindex="0"
+              :aria-label="`进入${SPATIAL_ROOM_NAMES[item.roomId]}（保留 ${timeLedger.facts.label} 日期）`"
+              :title="`进入${SPATIAL_ROOM_NAMES[item.roomId]} · 保留当天四维日期`"
+              data-testid="hall-ledger-item"
+              @click="goLedgerItem(item)"
+              @keydown="onLedgerRowKeydown($event, item)"
+            >
+              <span class="hall-ledger-time">{{ item.time || '—' }}</span>
+              <span class="hall-ledger-kind">{{ item.label }}</span>
+              <div class="hall-ledger-body">
+                <strong>{{ item.title }}</strong>
+                <small>{{ item.detail }}</small>
+              </div>
+              <span class="hall-ledger-go" aria-hidden="true">进房 ›</span>
+            </li>
+          </ul>
+          <p v-else class="hall-ledger-empty" data-testid="hall-ledger-empty">这一天没有留下记录。没有记录就是没有，不补写、不借用别的日期。</p>
+          <div v-if="timeLedger.plannedItems.length" class="hall-ledger-planned" data-testid="hall-ledger-planned">
+            已排计划（不是已完成，也不是预判）：
+            <span v-for="p in timeLedger.plannedItems" :key="p.id">「{{ p.text }}」</span>
+          </div>
+          <p class="hall-ledger-note">过去与今天均为已发生记录；此页只读，不改写任何档案。</p>
+          </div>
+        </template>
+
+        <template v-else>
+          <div class="hall-ledger-scroll hall-ledger-scroll-future" data-testid="hall-ledger-scroll">
+          <h3 class="hall-ledger-h3">
+            <span>预判依据 · 最近 7 天</span>
+            <small>{{ timeLedger.basisActiveDays }} 天有记录</small>
+          </h3>
+          <div class="hall-ledger-basis" data-testid="hall-ledger-basis">
+            <div
+              v-for="d in timeLedger.basisDays"
+              :key="d.dateKey"
+              class="hall-ledger-basis-row"
+              :class="{ 'is-empty': !d.records }"
+              data-testid="hall-ledger-basis-row"
+            >
+              <span class="basis-date">{{ d.label }}</span>
+              <span class="basis-bars" aria-hidden="true">
+                <i class="basis-bar-focus" :style="{ width: barWidth(d.focusMinutes, basisMax.focus) + '%' }"></i>
+                <i class="basis-bar-reading" :style="{ width: barWidth(d.readingPages, basisMax.pages) + '%' }"></i>
+              </span>
+              <span class="basis-text">
+                {{ d.records ? `专注 ${d.focusMinutes} · 阅 ${d.readingPages} 页${d.restBreaks ? ` · 休 ${d.restBreaks}` : ''}${d.advisorMessages ? ` · 幕 ${d.advisorMessages}` : ''}${d.studyNotes ? ` · 思 ${d.studyNotes}` : ''} · ${d.records} 条` : '无记录' }}
+              </span>
+            </div>
+          </div>
+          <div class="hall-ledger-legend" aria-hidden="true">
+            <span><i class="is-focus"></i>专注分钟</span>
+            <span><i class="is-reading"></i>阅读页数</span>
+          </div>
+          <h3 class="hall-ledger-h3">
+            <span>推算过程</span>
+            <small>分母固定按 7 天计</small>
+          </h3>
+          <ul class="hall-ledger-formulas" data-testid="hall-ledger-formulas">
+            <li v-for="f in timeLedger.formulas" :key="f">{{ f }}</li>
+          </ul>
+          <div v-if="timeLedger.plannedItems.length" class="hall-ledger-planned" data-testid="hall-ledger-planned">
+            已排心锚（计划，不是预判）：
+            <span v-for="p in timeLedger.plannedItems" :key="p.id">「{{ p.text }}」</span>
+          </div>
+          <p class="hall-ledger-note">预判只是近 7 天记录的线性外推，不是承诺；没有记录就暂不预判。只有今天可写入。</p>
+          </div>
+        </template>
+      </section>
+    </div>
 
     <!-- 拖动环视后出现：一键回正（双击空白也可回正） -->
     <button
@@ -62,19 +271,40 @@
 // 走查后按用户反馈重做：不是室内单间，而是完整院子——
 //   后墙/侧墙/前矮墙围合的院落，中轴正堂 + 东西厢房 + 后花园 + 影壁 + 角门，
 //   中央石板庭院、松树、石灯、竹影；斜 45° 固定机位，拖拽仅水平 ±22° / 俯仰小范围。
-// 交互：影壁→收回屏风；前院→心流 `/`；正堂→研习 `/study`；
-//       西厢→阅读 `/reading`；后院→休息 `/rest`；角门→时间线 `/timeline`。
+// 交互：影壁→收回屏风；前院→3D 情绪花房；正堂→3D 思绪书房；西厢→3D 阅览殿；
+//       东厢→3D 幕僚阁；后院→3D 息壤；角门→3D 时间长廊（六画框与 3D 拼图地图）。
+//       六间 4D 深房与院落 / 长廊组成闭环：院落可直进五间 + 经长廊进逐日心锚，各房顶栏一键回院落 / 长廊。
+//       v1.4 头部「巡礼」按已保存的拼图顺序首间进入六房巡礼（保留四维游标），与长廊 / 拼图同序。
+//       所有 3D 深房与 app 共用同一份 localStorage 真实档案，旧版 2D 路由仍保留可经侧栏进入。
 // 性能：静止不跑 rAF（仅拖拽 / hover / resize / 视口变化渲一帧）；DPR ≤ 1.5；
 //       低算力/移动端关抗锯齿；按视口宽高比自适应相机距离（竖屏不裁切、不挤标注）；
 //       three.js 随本异步组件拆包，屏风态零成本；无 WebGL 降级为 DOM 入口。
 // ============================================================
 
-import { onMounted, onUnmounted, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import * as THREE from 'three'
 import { useConfigStore } from '../../stores/config'
+import { GARDEN_CYCLE_TARGET_MINUTES, useGardenPlantGrowth } from '../garden/plant-growth'
+import {
+  SPATIAL_DAY_MAX,
+  SPATIAL_DAY_MIN,
+  SPATIAL_DAY_OFFSET_KEY,
+  SPATIAL_ROOM_NAMES,
+  buildSpatialDayTrail,
+  buildSpatialTimeSummary,
+  clampSpatialDayOffset,
+  loadSpatialDayFacts,
+  loadSpatialDayLedger,
+  readSpatialDayOffset,
+  resolveBootSpatialDayOffset,
+  writeSpatialDayOffset,
+} from './spatial-time'
+import type { TSpatialRoomId } from './spatial-time'
+import { buildReading3DHref } from './reading-3d-entry'
+import { rememberFourDSpaceMode, rememberLegacySpaceMode } from './space-mode'
 
-type ZoneId = 'screen' | 'front' | 'hall' | 'west' | 'back' | 'corner'
+type ZoneId = 'screen' | 'front' | 'hall' | 'west' | 'east' | 'back' | 'corner'
 
 interface CourtyardZone {
   id: ZoneId
@@ -82,19 +312,22 @@ interface CourtyardZone {
   hint: string
   /** 缺省表示特殊动作（影壁→收回屏风） */
   path?: string
+  /** true 表示跳出 Vue 外壳进入同源静态 3D 深房页面 */
+  external?: boolean
 }
 
 const ZONES: CourtyardZone[] = [
   { id: 'screen', name: '影壁', hint: '回到屏风' },
-  { id: 'front', name: '前院', hint: '心流专注', path: '/' },
-  { id: 'hall', name: '正堂', hint: '研习思考', path: '/study' },
-  { id: 'west', name: '西厢', hint: '阅读沉淀', path: '/reading' },
-  { id: 'back', name: '后院', hint: '休憩安放', path: '/rest' },
-  { id: 'corner', name: '角门', hint: '时序脉络', path: '/timeline' },
+  { id: 'front', name: '前院', hint: '3D 情绪花房', path: 'reading-3d.html?start=room&room=garden&from=courtyard', external: true },
+  { id: 'hall', name: '正堂', hint: '3D 思绪书房', path: 'reading-3d.html?start=room&room=study&from=courtyard', external: true },
+  { id: 'west', name: '西厢', hint: '3D 阅览殿', path: 'reading-3d.html?start=room&room=reading&from=courtyard', external: true },
+  { id: 'east', name: '东厢', hint: '3D 幕僚阁', path: 'reading-3d.html?start=room&room=advisor&from=courtyard', external: true },
+  { id: 'back', name: '后院', hint: '3D 息壤', path: 'reading-3d.html?start=room&room=rest&from=courtyard', external: true },
+  { id: 'corner', name: '角门', hint: '3D 时间长廊', path: 'reading-3d.html?start=gallery&from=courtyard', external: true },
 ]
 
 function zoneAria(z: CourtyardZone) {
-  return z.path ? `进入${z.name}（${z.hint}）` : `${z.name} · ${z.hint}`
+  return z.path ? `进入${z.name}（${zoneHint(z)}）` : `${z.name} · ${zoneHint(z)}`
 }
 
 // 世界锚点（标注投影 + 悬停光圈中心 + 半径）
@@ -103,6 +336,7 @@ const LAYOUT: Record<ZoneId, { anchor: [number, number, number]; ring: [number, 
   front: { anchor: [-0.5, 0.72, 1.15], ring: [0, 0.085, 1.0], radius: 2.35 },
   hall: { anchor: [0, 3.68, -3.55], ring: [0, 0.085, -2.25], radius: 2.95 },
   west: { anchor: [-4.92, 2.85, -0.3], ring: [-4.92, 0.085, -0.3], radius: 1.85 },
+  east: { anchor: [4.95, 2.85, -0.55], ring: [4.95, 0.085, -0.55], radius: 1.85 },
   back: { anchor: [4.15, 2.05, -3.55], ring: [4.15, 0.085, -3.4], radius: 1.45 },
   corner: { anchor: [4.95, 2.5, 5.05], ring: [5.35, 0.085, 3.5], radius: 1.2 },
 }
@@ -137,6 +371,187 @@ const labelPos = reactive<Record<string, { x: number; y: number }>>({})
 
 const router = useRouter()
 const configStore = useConfigStore()
+const garden = useGardenPlantGrowth()
+garden.reload()
+
+// ---- 四维时间轴（院落与 3D 阅览殿 / 长廊共用同一游标）----
+const timeOffset = ref(resolveBootSpatialDayOffset())
+const timeClass = computed(() => (timeOffset.value < 0 ? 'is-past' : timeOffset.value > 0 ? 'is-future' : 'is-today'))
+const timeModeText = computed(() => (timeOffset.value < 0 ? '过去 · 记录' : timeOffset.value > 0 ? '未来 · 预判' : '今天 · 现在'))
+const timeFacts = computed(() => {
+  // 触摸花园响应式状态：从花园直接进入院落时拿到最新今日生长
+  void garden.growth.value
+  return loadSpatialDayFacts(timeOffset.value)
+})
+const timeSummary = computed(() => buildSpatialTimeSummary(timeFacts.value))
+const ledgerOpen = ref(false)
+const timeLedger = computed(() => {
+  if (!ledgerOpen.value) return null
+  // 触摸花园响应式状态：账本里的今日花园条目与真实数据保持一致
+  void garden.growth.value
+  return loadSpatialDayLedger(timeOffset.value)
+})
+const timeTrail = computed(() => {
+  const ledger = timeLedger.value
+  if (!ledger || ledger.facts.isFuture) return []
+  return buildSpatialDayTrail(ledger.items)
+})
+const basisMax = computed(() => {
+  const ledger = timeLedger.value
+  if (!ledger) return { focus: 1, pages: 1 }
+  let focus = 1
+  let pages = 1
+  for (const day of ledger.basisDays) {
+    focus = Math.max(focus, day.focusMinutes)
+    pages = Math.max(pages, day.readingPages)
+  }
+  return { focus, pages }
+})
+
+function barWidth(value: number, max: number): number {
+  if (value <= 0) return 0
+  return Math.max(8, Math.min(100, Math.round((value / Math.max(1, max)) * 100)))
+}
+
+const gardenHint = computed(() => {
+  const f = timeFacts.value
+  const slots = Object.values(garden.growth.value)
+  if (f.isFuture) {
+    if (!f.forecast.hasBasis || f.forecast.avgFocusMinutes <= 0) return '3D 心流花园 · 暂无足够记录'
+    const active = slots[0]
+    const activeKey = garden.activeSlot.value
+    const cycle = Number(garden.growth.value[activeKey]?.cycleMinutes ?? active?.cycleMinutes ?? 0)
+    if (slots.some(g => garden.isReady(g))) return '3D 心流花园 · 已可收成'
+    const remaining = Math.max(0, GARDEN_CYCLE_TARGET_MINUTES - cycle)
+    const days = Math.max(1, Math.ceil(remaining / f.forecast.avgFocusMinutes))
+    return `3D 心流花园 · 预判 ${days} 天后可收成`
+  }
+  if (f.isToday) {
+    if (slots.some(g => garden.isReady(g))) return `3D 心流花园 · 今日 ${Math.round(Math.max(f.gardenTodayMinutes, f.focusMinutes))} 分 · 可收成`
+    const today = Math.round(Math.max(f.gardenTodayMinutes, f.focusMinutes))
+    return today > 0 ? `3D 心流花园 · 今日 ${today} 分` : '3D 心流花园 · 今日无记录'
+  }
+  return f.focusMinutes > 0 ? `3D 心流花园 · 专注 ${f.focusMinutes} 分` : '3D 心流花园 · 当日无记录'
+})
+
+function zoneHint(z: CourtyardZone) {
+  const f = timeFacts.value
+  if (z.id === 'front') return gardenHint.value
+  if (z.id === 'screen') return z.hint
+  if (z.id === 'east') {
+    if (f.isFuture) {
+      return f.forecast.hasBasis && f.forecast.forecastAdvisorMessages > 0
+        ? `3D 幕僚阁 · 预判 +${f.forecast.forecastAdvisorMessages} 条`
+        : '3D 幕僚阁 · 暂无记录'
+    }
+    return f.advisorMessages > 0 ? `3D 幕僚阁 · 对白 ${f.advisorMessages} 条` : '3D 幕僚阁 · 当日无对白'
+  }
+  if (f.isFuture) {
+    if (!f.forecast.hasBasis) {
+      return z.id === 'west' ? '3D 阅览殿 · 暂无记录' : z.id === 'hall' ? '3D 思绪书房 · 暂无记录' : z.id === 'back' ? '3D 息壤 · 暂无记录' : '3D 时间长廊 · 暂无记录'
+    }
+    if (z.id === 'west') {
+      return f.forecast.forecastReadingPages > 0 || f.forecast.forecastReadingMinutes > 0
+        ? `3D 阅览殿 · 预判 +${f.forecast.forecastReadingPages} 页`
+        : '3D 阅览殿 · 暂无记录'
+    }
+    if (z.id === 'hall') {
+      if (f.forecast.forecastStudyNotes > 0) return `3D 思绪书房 · 预判 +${f.forecast.forecastStudyNotes} 篇`
+      return f.forecast.forecastJournals > 0 ? `3D 思绪书房 · 手札预判 +${f.forecast.forecastJournals} 篇` : '3D 思绪书房 · 暂无记录'
+    }
+    if (z.id === 'back') {
+      if (f.forecast.forecastRestMinutes > 0) return `3D 息壤 · 预判 +${f.forecast.forecastRestMinutes} 分`
+      if (f.forecast.forecastRestBreaks > 0) return `3D 息壤 · 预判 +${f.forecast.forecastRestBreaks} 次`
+      return f.forecast.forecastNapMinutes > 0 ? `3D 息壤 · 预判 +${f.forecast.forecastNapMinutes} 分` : '3D 息壤 · 暂无记录'
+    }
+    return f.forecast.forecastRecords > 0 ? `3D 时间长廊 · 预判 +${f.forecast.forecastRecords} 条` : '3D 时间长廊 · 暂无记录'
+  }
+  if (z.id === 'west') {
+    return f.readingMinutes > 0 || f.readingPages > 0 ? `3D 阅览殿 · 阅读 ${f.readingMinutes} 分 / ${f.readingPages} 页` : '3D 阅览殿 · 当日无阅读'
+  }
+  if (z.id === 'hall') {
+    if (f.studyNotes > 0) return `3D 思绪书房 · 思绪 ${f.studyNotes} 篇`
+    return f.journals > 0 ? `3D 思绪书房 · 手札 ${f.journals} 篇` : '3D 思绪书房 · 当日无思绪'
+  }
+  if (z.id === 'back') {
+    if (f.restBreaks > 0 || f.restMinutes > 0) return `3D 息壤 · 休憩 ${f.restBreaks} 次 / ${f.restMinutes} 分`
+    return f.napMinutes > 0 ? `3D 息壤 · 小憩 ${f.napMinutes} 分` : '3D 息壤 · 当日无休憩'
+  }
+  return f.totalRecords > 0 ? `3D 时间长廊 · ${f.totalRecords} 条记录` : '3D 时间长廊 · 当日无记录'
+}
+
+function setTimeOffset(value: number) {
+  timeOffset.value = writeSpatialDayOffset(clampSpatialDayOffset(value))
+  applyTimeMood()
+  requestRender()
+}
+
+function stepTime(delta: number) {
+  setTimeOffset(timeOffset.value + delta)
+}
+
+function selectLedgerDay(offset: number) {
+  if (offset === timeOffset.value) return
+  setTimeOffset(offset)
+}
+
+function resetTime() {
+  setTimeOffset(0)
+}
+
+function onTimeRangeInput(e: Event) {
+  setTimeOffset(Number((e.target as HTMLInputElement).value))
+}
+
+function openLedger() {
+  // 打开账本前读一次最新真实档案；计算全部发生在 loadSpatialDayLedger 内，不在 3D 帧循环里
+  garden.reload()
+  ledgerOpen.value = true
+}
+
+function closeLedger() {
+  ledgerOpen.value = false
+}
+
+/** v1.5 记录即门：点真实记录条目，直达发生这件事的 4D 房；日期偏移已写入 localStorage，进房保留同一 T */
+function goLedgerItem(item: { roomId?: TSpatialRoomId }) {
+  const roomId = item?.roomId
+  if (!roomId) return
+  ledgerOpen.value = false
+  configStore.setSurfaceState('screen')
+  rememberFourDSpaceMode()
+  const path = `reading-3d.html?start=room&room=${encodeURIComponent(roomId)}&from=courtyard&record=1`
+  window.location.href = new URL(path, window.location.href).href
+}
+
+function onLedgerRowKeydown(e: KeyboardEvent, item: { roomId?: TSpatialRoomId }) {
+  if (e.key !== 'Enter' && e.key !== ' ') return
+  e.preventDefault()
+  goLedgerItem(item)
+}
+
+function syncExternalTimeState() {
+  // 从 3D 深房返回（含浏览器后退 bfcache）或另一标签页改动四维游标时同步，不重置用户视图
+  const next = readSpatialDayOffset()
+  if (next !== timeOffset.value) {
+    timeOffset.value = next
+    applyTimeMood()
+    requestRender()
+  }
+  garden.reload()
+}
+
+function onStorageSync(e: StorageEvent) {
+  if (!e.key || e.key === SPATIAL_DAY_OFFSET_KEY || e.key === 'heartflow:storage') syncExternalTimeState()
+}
+
+function onPageShow() {
+  syncExternalTimeState()
+}
+
+function onLedgerKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && ledgerOpen.value) closeLedger()
+}
 
 let renderer: THREE.WebGLRenderer | null = null
 let scene: THREE.Scene | null = null
@@ -170,7 +585,45 @@ function labelStyle(id: ZoneId) {
 
 function enter(z: CourtyardZone) {
   configStore.setSurfaceState('screen')
-  if (z.path) void router.push(z.path)
+  if (!z.path) {
+    // 影壁 = 明确退出 3D 院落回到屏风：持久化 legacy，回去后再点房间也不再被拽回 4D。
+    rememberLegacySpaceMode()
+    return
+  }
+  // 点建筑 = 明确进入 4D 深房：恢复 4D 主体验模式。
+  rememberFourDSpaceMode()
+  if (z.external) {
+    // WebGL 降级入口直接进深房素页；正常院落尊重用户已保存的素页偏好，未选过则保持 3D。
+    window.location.href = buildReading3DHref(z.path, { plain: error.value ? true : undefined })
+    return
+  }
+  void router.push(z.path)
+}
+
+// 六房巡礼：与长廊 / 拼图共用 hf:longhall:puzzle-order（损坏或长度不符时回退默认顺序），时间游标原样保留在 localStorage
+const TOUR_FALLBACK_ORDER = ['reading', 'garden', 'anchor', 'study', 'rest', 'advisor']
+function readTourOrderIds(): string[] {
+  try {
+    const raw = localStorage.getItem('hf:longhall:puzzle-order')
+    if (!raw) return TOUR_FALLBACK_ORDER
+    const list = JSON.parse(raw)
+    if (
+      Array.isArray(list) &&
+      list.length === TOUR_FALLBACK_ORDER.length &&
+      new Set(list).size === TOUR_FALLBACK_ORDER.length &&
+      list.every(id => TOUR_FALLBACK_ORDER.includes(id))
+    ) return list
+  } catch {
+    // ignore
+  }
+  return TOUR_FALLBACK_ORDER
+}
+function startTour() {
+  configStore.setSurfaceState('screen')
+  rememberFourDSpaceMode()
+  const first = readTourOrderIds()[0]
+  const path = `reading-3d.html?start=room&room=${encodeURIComponent(first)}&from=courtyard&tour=1`
+  window.location.href = new URL(path, window.location.href).href
 }
 
 function syncRotated() {
@@ -206,12 +659,13 @@ const RIDGE = 0x5d6a75
 const BRONZE = 0x9a7c54
 const STONE = 0x726d63
 const STONE_LIGHT = 0x918a7c
-const STONE_DARK = 0x4d4a43
 const PAPER = 0xf3d095
 const MOSS = 0x3d5644
 
 let roofTexShared: THREE.CanvasTexture | null = null
 let roofMatShared: THREE.MeshStandardMaterial | null = null
+let hemiMoodLight: THREE.HemisphereLight | null = null
+let moonMoodLight: THREE.DirectionalLight | null = null
 
 function getRoofTexture() {
   if (roofTexShared) return roofTexShared
@@ -865,11 +1319,14 @@ function buildCourtyard() {
   const s = new THREE.Scene()
   s.background = null
 
-  // 暮色冷月主光 + 暖灯点光（无阴影，单帧成本低）
-  s.add(new THREE.HemisphereLight(0xdfe9f4, 0x2b2118, 1.22))
+  // 暮色冷月主光 + 暖灯点光（无阴影，单帧成本低）；时间轴只调色温/曝光，不伪造任何内容
+  const hemi = new THREE.HemisphereLight(0xdfe9f4, 0x2b2118, 1.22)
+  s.add(hemi)
+  hemiMoodLight = hemi
   const moon = new THREE.DirectionalLight(0xe2ecf8, 1.35)
   moon.position.set(-5.5, 7.5, 4.5)
   s.add(moon)
+  moonMoodLight = moon
   const hallGlow = new THREE.PointLight(0xffbe7c, 6.8, 8.5, 2)
   hallGlow.position.set(0, 2.0, -1.35)
   s.add(hallGlow)
@@ -904,9 +1361,10 @@ function buildCourtyard() {
   wallLattice(s, -6.05, 1.02, 3.75, Math.PI / 2)
   moonGate(s, 4.15, 0.98, -5.4)
 
-  // ---- 建筑：中轴正堂 / 西厢 ----
+  // ---- 建筑：中轴正堂 / 西厢（阅览殿）/ 东厢（幕僚阁） ----
   house(s, { x: 0, z: -3.55, w: 5.4, d: 2.35, bodyH: 1.9, roofH: 1.12, kind: 'main' })
   house(s, { x: -4.95, z: -0.3, w: 3.4, d: 1.8, bodyH: 1.5, roofH: 0.78, rotY: Math.PI / 2, kind: 'wing' })
+  house(s, { x: 4.95, z: -0.55, w: 3.3, d: 1.8, bodyH: 1.5, roofH: 0.78, rotY: -Math.PI / 2, kind: 'wing' })
 
   // ---- 前院：方砖庭院 + 中轴石径 + 砖缝 ----
   box(s, 5.1, 0.035, 4.15, 0x6d685f, 0, 0.04, 1.0)
@@ -930,7 +1388,7 @@ function buildCourtyard() {
   // ---- 庭院松树（左前）+ 曲池（右中）+ 石灯 ----
   pine(s, -2.65, 2.2)
   stoneTable(s, -4.2, 3.35)
-  pond(s, 2.75, 0.5, 1.42, 0.98)
+  pond(s, 2.45, 0.45, 1.32, 0.92)
   stoneLantern(s, 1.25, 1.85)
 
   // ---- 后院：竹丛 + 石水钵 + 苔地 + 小径 ----
@@ -957,6 +1415,7 @@ function addPickTargets(s: THREE.Scene) {
     ['front', 4.9, 0.6, 4.3, 0, 0.32, 0.9],
     ['hall', 6.3, 3.2, 3.2, 0, 1.6, -3.55],
     ['west', 2.3, 2.5, 3.9, -4.95, 1.25, -0.3],
+    ['east', 2.0, 2.5, 3.6, 4.95, 1.25, -0.55],
     ['back', 2.9, 2.0, 2.8, 4.15, 1.0, -3.55],
     ['corner', 2.0, 2.1, 1.5, 6.15, 1.05, 3.5],
   ]
@@ -1009,23 +1468,137 @@ function updateCamera() {
   camera.lookAt(TARGET)
 }
 
+/** 3D 画布实际可绘制区域：矮横屏时顶部让出四维时间条，投影/拾取/尺寸都以画布矩形为准 */
+function canvasRect(): { left: number; top: number; width: number; height: number } {
+  const rect = boundCanvas?.getBoundingClientRect?.()
+  if (rect && rect.width > 0 && rect.height > 0) {
+    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+  }
+  return { left: 0, top: 0, width: Math.max(1, window.innerWidth), height: Math.max(1, window.innerHeight) }
+}
+
+type ProjectedLabelBox = { left: number; right: number; top: number; bottom: number }
+
+function labelBoxesOverlap(a: ProjectedLabelBox, b: ProjectedLabelBox, gap: number) {
+  return a.left < b.right + gap && a.right + gap > b.left && a.top < b.bottom + gap && a.bottom + gap > b.top
+}
+
+// 底部浮岛实际顶沿：真机上 bottom 含 safe-area-inset-bottom，会随导航条/旋转在 304~335px 间变化，
+// 不能写死 vh-100（曾导致角门底沿 311 与浮岛顶 304 叠 7px）。用计算后的 bottom + 实际高度反推。
+function bottomDockTop(vh: number) {
+  let top = vh
+  if (typeof document === 'undefined') return top
+  document.querySelectorAll<HTMLElement>('.bar-cluster').forEach((el) => {
+    const cs = window.getComputedStyle(el)
+    if (cs.display === 'none' || cs.visibility === 'hidden') return
+    const h = el.offsetHeight || el.getBoundingClientRect().height
+    const bottom = Number.parseFloat(cs.bottom)
+    if (h > 0 && Number.isFinite(bottom)) top = Math.min(top, vh - bottom - h)
+  })
+  return top
+}
+
 function projectLabels() {
   if (!camera) return
-  const w = window.innerWidth
-  const h = window.innerHeight
+  const rect = canvasRect()
+  const w = rect.width
+  const h = rect.height
   const v = new THREE.Vector3()
-  anchorVecs.forEach((anchor, id) => {
+  // 矮横屏真机（触屏）上标注受 44px 触控下限钳制，投影锚点又密集；这里按真实盒子做避让，
+  // 并把底沿抬到底部浮岛上方，避免「后院/东厢」叠字和「角门」被浮岛盖住。
+  const compactLandscape = typeof window.matchMedia === 'function'
+    && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches
+  const labelEls = compactLandscape ? rootRef.value?.querySelectorAll<HTMLElement>('.hall-label') : null
+  const vh = window.innerHeight
+  const regularMinY = rect.top > 0 ? rect.top + 36 : 0
+  const regularMaxY = rect.top + h - 6
+  const compactMaxY = Math.min(regularMaxY, vh - 100, bottomDockTop(vh) - 12)
+  const placed: ProjectedLabelBox[] = []
+  ZONES.forEach((z, index) => {
+    const anchor = anchorVecs.get(z.id)
+    if (!anchor) return
     v.copy(anchor).project(camera!)
-    const x = (v.x * 0.5 + 0.5) * w
-    const y = (-v.y * 0.5 + 0.5) * h
-    const prev = labelPos[id]
+    const rawX = (v.x * 0.5 + 0.5) * w
+    const rawY = (-v.y * 0.5 + 0.5) * h
+    let x = rect.left + Math.min(w - 8, Math.max(8, rawX))
+    let y = Math.min(regularMaxY, Math.max(regularMinY, rect.top + rawY))
+    if (compactLandscape) {
+      const el = labelEls?.[index]
+      const lw = Math.max(44, el?.offsetWidth || 56)
+      const lh = Math.max(28, el?.offsetHeight || 30)
+      const gap = 4
+      const clampX = (candidate: number) => rect.left + Math.min(w - 8 - lw / 2, Math.max(8 + lw / 2, candidate))
+      const clampY = (candidate: number) => Math.min(compactMaxY, Math.max(rect.top + 4 + lh, candidate))
+      x = clampX(x)
+      y = clampY(y)
+      let box: ProjectedLabelBox = { left: x - lw / 2, right: x + lw / 2, top: y - lh, bottom: y }
+      const collides = (candidate: ProjectedLabelBox) => placed.some((p) => labelBoxesOverlap(p, candidate, gap))
+      if (collides(box)) {
+        const candidates: { x: number; y: number }[] = []
+        for (const p of placed) {
+          if (!labelBoxesOverlap(p, box, gap)) continue
+          // 0.5px 余量：候选盒子恰好贴边时浮点误差会让 collides 误判，导致只能往上跳
+          candidates.push({ x: clampX(p.left - gap - lw / 2 - 0.5), y })
+          candidates.push({ x: clampX(p.right + gap + lw / 2 + 0.5), y })
+          candidates.push({ x, y: clampY(p.top - gap - 0.5) })
+        }
+        let best: { x: number; y: number } | null = null
+        let bestCost = Number.POSITIVE_INFINITY
+        for (const candidate of candidates) {
+          const nextBox: ProjectedLabelBox = {
+            left: candidate.x - lw / 2,
+            right: candidate.x + lw / 2,
+            top: candidate.y - lh,
+            bottom: candidate.y,
+          }
+          if (collides(nextBox)) continue
+          const cost = Math.abs(candidate.x - x) + Math.abs(candidate.y - y) * 1.5
+          if (cost < bestCost) {
+            bestCost = cost
+            best = candidate
+          }
+        }
+        if (best) {
+          x = best.x
+          y = best.y
+          box = { left: x - lw / 2, right: x + lw / 2, top: y - lh, bottom: y }
+        }
+      }
+      placed.push(box)
+    }
+    const prev = labelPos[z.id]
     if (!prev) {
-      labelPos[id] = { x, y }
+      labelPos[z.id] = { x, y }
     } else if (Math.abs(prev.x - x) > 0.3 || Math.abs(prev.y - y) > 0.3) {
       prev.x = x
       prev.y = y
     }
   })
+}
+
+function applyTimeMood() {
+  const offset = timeOffset.value
+  const strength = Math.min(1, Math.abs(offset) / 7)
+  if (moonMoodLight && hemiMoodLight) {
+    if (offset < 0) {
+      // 回看：偏暖旧宣纸色温，越往回越沉静
+      moonMoodLight.color.setHex(0xdcc7a6)
+      moonMoodLight.intensity = 1.35 - strength * 0.22
+      hemiMoodLight.intensity = 1.22 - strength * 0.18
+    } else if (offset > 0) {
+      // 预判：偏冷晨曦色温，越往前越亮（仍是同一院落，不是“未来特效”）
+      moonMoodLight.color.setHex(0xe9f0f9)
+      moonMoodLight.intensity = 1.35 + strength * 0.24
+      hemiMoodLight.intensity = 1.22 + strength * 0.18
+    } else {
+      moonMoodLight.color.setHex(0xe2ecf8)
+      moonMoodLight.intensity = 1.35
+      hemiMoodLight.intensity = 1.22
+    }
+  }
+  if (renderer) {
+    renderer.toneMappingExposure = offset < 0 ? 1.12 - strength * 0.1 : offset > 0 ? 1.12 + strength * 0.1 : 1.12
+  }
 }
 
 function renderFrame() {
@@ -1049,8 +1622,10 @@ function requestRender() {
 
 function pickAt(clientX: number, clientY: number): ZoneId | null {
   if (!raycaster || !camera) return null
-  const nx = (clientX / window.innerWidth) * 2 - 1
-  const ny = -(clientY / window.innerHeight) * 2 + 1
+  const rect = canvasRect()
+  if (clientX < rect.left || clientX > rect.left + rect.width || clientY < rect.top || clientY > rect.top + rect.height) return null
+  const nx = ((clientX - rect.left) / rect.width) * 2 - 1
+  const ny = -((clientY - rect.top) / rect.height) * 2 + 1
   raycaster.setFromCamera(new THREE.Vector2(nx, ny), camera)
   const hits = raycaster.intersectObjects(pickMeshes, false)
   const id = hits[0]?.object.userData.hallZoneId as ZoneId | undefined
@@ -1125,14 +1700,26 @@ function onClick(e: MouseEvent) {
   if (zone) enter(zone)
 }
 
+let resizeSettleTimer = 0
+let resizeSettleLateTimer = 0
 function onResize() {
   if (!renderer || !camera) return
-  const w = window.innerWidth
-  const h = window.innerHeight
+  const rect = canvasRect()
+  const w = rect.width
+  const h = rect.height
   renderer.setSize(w, h, false)
   camera.aspect = w / Math.max(1, h)
   camera.updateProjectionMatrix()
   requestRender()
+  // 旋转/返回院落时安全区与海报模式底栏 bottom 往往晚几帧才稳定，补两次重投影，避免标注压到底栏
+  window.clearTimeout(resizeSettleTimer)
+  window.clearTimeout(resizeSettleLateTimer)
+  resizeSettleTimer = window.setTimeout(() => {
+    if (!disposed) requestRender()
+  }, 180)
+  resizeSettleLateTimer = window.setTimeout(() => {
+    if (!disposed) requestRender()
+  }, 700)
 }
 
 onMounted(() => {
@@ -1140,8 +1727,9 @@ onMounted(() => {
   if (!canvas) return
   boundCanvas = canvas
   canvas.addEventListener('webglcontextlost', onContextLost)
-  const w = window.innerWidth
-  const h = window.innerHeight
+  const startRect = canvasRect()
+  const w = window.innerWidth || startRect.width
+  const h = startRect.height
   const lowPower = w < 768 || (navigator.hardwareConcurrency || 4) <= 4
   try {
     renderer = new THREE.WebGLRenderer({
@@ -1151,7 +1739,7 @@ onMounted(() => {
       powerPreference: 'low-power',
     })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
-    renderer.setSize(w, h, false)
+    renderer.setSize(startRect.width, h, false)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.12
@@ -1161,8 +1749,9 @@ onMounted(() => {
     addRings(scene)
     addAnchors()
 
-    camera = new THREE.PerspectiveCamera(BASE_FOV, w / Math.max(1, h), 0.3, 200)
+    camera = new THREE.PerspectiveCamera(BASE_FOV, startRect.width / Math.max(1, h), 0.3, 200)
     raycaster = new THREE.Raycaster()
+    applyTimeMood()
     updateCamera()
     renderFrame()
   } catch {
@@ -1194,16 +1783,38 @@ onMounted(() => {
     sharedHit.addEventListener('dblclick', onDblClick)
   }
   window.addEventListener('resize', onResize)
+  window.addEventListener('storage', onStorageSync)
+  window.addEventListener('pageshow', onPageShow)
+  window.addEventListener('keydown', onLedgerKeydown)
   resizeObs = new ResizeObserver(() => onResize())
   resizeObs.observe(document.documentElement)
+  resizeObs.observe(canvas)
+
+  // v1.6 回程门：从 3D 房间点「← 时间账本」回到院落时，自动打开同一天时间账本（T 已保存在 localStorage）
+  if (router.currentRoute.value.query.ledger === '1') {
+    window.setTimeout(() => {
+      if (disposed) return
+      openLedger()
+      const q = { ...router.currentRoute.value.query }
+      delete q.ledger
+      delete q.surface
+      void router.replace({ path: router.currentRoute.value.path, query: q })
+    }, 320)
+  }
 })
 
 function cleanup() {
   disposed = true
   cancelAnimationFrame(rafId)
+  window.clearTimeout(resizeSettleTimer)
+  window.clearTimeout(resizeSettleLateTimer)
   resizeObs?.disconnect()
   resizeObs = null
   window.removeEventListener('resize', onResize)
+  window.removeEventListener('storage', onStorageSync)
+  window.removeEventListener('pageshow', onPageShow)
+  window.removeEventListener('keydown', onLedgerKeydown)
+  ledgerOpen.value = false
   if (sharedHit) {
     sharedHit.removeEventListener('pointerdown', onPointerDown)
     sharedHit.removeEventListener('pointermove', onPointerMove)
@@ -1249,6 +1860,7 @@ onUnmounted(cleanup)
 
 <style scoped>
 .hall-3d-surface {
+  --hall-canvas-top: 0px;
   position: fixed;
   inset: 0;
   /* 高于 SurfaceStage 的共享命中层（raised+4），否则标注按钮会被命中层盖住；
@@ -1264,9 +1876,12 @@ onUnmounted(cleanup)
 }
 .hall-3d-canvas {
   position: fixed;
-  inset: 0;
+  top: var(--hall-canvas-top, 0px);
+  left: 0;
+  right: 0;
+  bottom: auto;
   width: 100%;
-  height: 100%;
+  height: calc(100% - var(--hall-canvas-top, 0px));
   display: block;
   pointer-events: none;
 }
@@ -1329,6 +1944,630 @@ onUnmounted(cleanup)
   opacity: 0.62;
   white-space: nowrap;
 }
+.hall-3d-surface.is-past {
+  background:
+    radial-gradient(62% 46% at 70% 4%, rgba(208, 180, 132, 0.16), transparent 68%),
+    radial-gradient(120% 90% at 30% 8%, #35302a 0%, #1d1812 52%, #0a0806 100%);
+}
+.hall-3d-surface.is-future {
+  background:
+    radial-gradient(62% 46% at 70% 4%, rgba(194, 216, 236, 0.2), transparent 68%),
+    radial-gradient(120% 90% at 30% 8%, #2c3b45 0%, #17232c 52%, #080f14 100%);
+}
+.hall-time {
+  position: fixed;
+  left: 50%;
+  top: calc(40px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 9px 13px 7px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 165, 116, 0.32);
+  background: rgba(9, 11, 15, 0.82);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(10px);
+  color: #efe0c7;
+  pointer-events: auto;
+  z-index: 3;
+}
+.hall-time.is-future {
+  border-color: rgba(156, 190, 218, 0.42);
+  background: rgba(9, 15, 21, 0.84);
+}
+.hall-time-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.hall-time-badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(212, 165, 116, 0.18);
+  color: #f0d0a2;
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+}
+.hall-time.is-past .hall-time-badge {
+  background: rgba(198, 160, 106, 0.24);
+  color: #f6dcb4;
+}
+.hall-time.is-future .hall-time-badge {
+  background: rgba(140, 180, 212, 0.24);
+  color: #d6e9f8;
+}
+.hall-time-date {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #f7ebd7;
+}
+.hall-time-summary {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: rgba(241, 228, 208, 0.8);
+}
+.hall-time-ledger-btn {
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 165, 116, 0.34);
+  background: rgba(212, 165, 116, 0.12);
+  color: #f2d8b2;
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hall-time-ledger-btn:hover,
+.hall-time-ledger-btn:focus-visible {
+  border-color: rgba(212, 165, 116, 0.88);
+  background: rgba(56, 40, 26, 0.94);
+  outline: none;
+}
+.hall-time.is-future .hall-time-ledger-btn {
+  border-color: rgba(156, 190, 218, 0.42);
+  background: rgba(140, 180, 212, 0.14);
+  color: #dcebf7;
+}
+.hall-time-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+.hall-time-arrow,
+.hall-time-today {
+  flex: 0 0 auto;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  background: rgba(34, 25, 18, 0.78);
+  color: #f0dcc0;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hall-time-arrow {
+  width: 24px;
+  padding: 0;
+  font-size: 15px;
+}
+.hall-time-today {
+  padding: 0 9px;
+  letter-spacing: 0.3px;
+}
+.hall-time-arrow:hover,
+.hall-time-arrow:focus-visible,
+.hall-time-today:hover,
+.hall-time-today:focus-visible {
+  border-color: rgba(212, 165, 116, 0.86);
+  background: rgba(56, 40, 26, 0.92);
+  outline: none;
+}
+.hall-time-today.is-current {
+  opacity: 0.55;
+}
+.hall-time.is-future .hall-time-arrow,
+.hall-time.is-future .hall-time-today {
+  border-color: rgba(156, 190, 218, 0.36);
+  background: rgba(18, 31, 42, 0.82);
+  color: #dcebf7;
+}
+.hall-time-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  accent-color: #d4a574;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hall-time.is-future .hall-time-range {
+  accent-color: #9cc2dc;
+}
+.hall-time-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1px;
+  padding: 0 2px;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  color: rgba(239, 224, 199, 0.48);
+}
+.hall-time.is-future .hall-time-legend {
+  color: rgba(198, 222, 240, 0.56);
+}
+.hall-ledger-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 18px;
+  background: rgba(4, 5, 8, 0.62);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+}
+.hall-ledger {
+  width: min(560px, 100%);
+  max-height: min(76vh, 660px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 16px 18px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(147, 108, 66, 0.36);
+  background: linear-gradient(180deg, #f5ebda 0%, #eadbc2 100%);
+  color: #2f2418;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52);
+  text-align: left;
+}
+.hall-ledger.is-future {
+  border-color: rgba(92, 126, 154, 0.42);
+  background: linear-gradient(180deg, #eef1ef 0%, #dee5e2 100%);
+  color: #22303a;
+}
+.hall-ledger-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hall-ledger-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.hall-ledger-stamp {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(122, 66, 34, 0.12);
+  color: #8a4f31;
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+.hall-ledger.is-future .hall-ledger-stamp {
+  background: rgba(44, 87, 112, 0.12);
+  color: #2c5970;
+}
+.hall-ledger h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.hall-ledger-close {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(95, 70, 45, 0.28);
+  background: rgba(255, 255, 255, 0.35);
+  color: inherit;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hall-ledger-close:hover,
+.hall-ledger-close:focus-visible {
+  border-color: rgba(95, 70, 45, 0.7);
+  background: rgba(255, 255, 255, 0.62);
+  outline: none;
+}
+.hall-ledger-summary {
+  margin: 8px 0 12px;
+  padding: 8px 10px;
+  border-left: 2px solid rgba(145, 96, 54, 0.45);
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hall-ledger.is-future .hall-ledger-summary {
+  border-left-color: rgba(51, 100, 126, 0.45);
+}
+.hall-ledger-week-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: #6b543c;
+}
+.hall-ledger-week-head small {
+  font-size: 9.5px;
+  opacity: 0.62;
+  letter-spacing: 0;
+}
+.hall-ledger-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 0 8px;
+}
+.hall-ledger-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 4px 2px;
+  border: 1px solid rgba(120, 85, 50, 0.16);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.24);
+  color: #4a3522;
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.hall-ledger-day-date {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+.hall-ledger-day-count {
+  font-size: 9.5px;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+.hall-ledger-day.is-empty {
+  opacity: 0.62;
+}
+.hall-ledger-day.is-active {
+  border-color: rgba(120, 80, 45, 0.62);
+  background: rgba(255, 246, 225, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(120, 80, 45, 0.2);
+  opacity: 1;
+}
+.hall-ledger-day.is-active .hall-ledger-day-count {
+  opacity: 0.82;
+  color: #7a4e26;
+}
+.hall-ledger-day:hover,
+.hall-ledger-day:focus-visible {
+  border-color: rgba(120, 85, 50, 0.52);
+  background: rgba(255, 250, 238, 0.72);
+  outline: none;
+}
+.hall-ledger-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 3px;
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: #6b543c;
+}
+.hall-ledger-trail-label {
+  margin-right: 3px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  opacity: 0.72;
+}
+.hall-ledger-stop-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.hall-ledger-arrow {
+  opacity: 0.42;
+  font-size: 10px;
+}
+.hall-ledger-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  line-height: 1.2;
+  padding: 2px 7px;
+  border: 1px solid rgba(120, 85, 50, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  color: #4a3522;
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.hall-ledger-stop small {
+  font-size: 9.5px;
+  opacity: 0.62;
+  font-variant-numeric: tabular-nums;
+}
+.hall-ledger-stop em {
+  font-style: normal;
+  font-size: 9.5px;
+  color: #8a5628;
+}
+.hall-ledger-stop:hover,
+.hall-ledger-stop:focus-visible {
+  border-color: rgba(120, 85, 50, 0.52);
+  background: rgba(255, 250, 238, 0.72);
+  outline: none;
+}
+.hall-ledger-h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.hall-ledger-h3 small {
+  font-size: 10.5px;
+  font-weight: 400;
+  opacity: 0.62;
+}
+.hall-ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hall-ledger-list li {
+  display: grid;
+  grid-template-columns: 42px 40px 1fr;
+  align-items: start;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(120, 85, 50, 0.12);
+}
+.hall-ledger-list li.is-linkable {
+  position: relative;
+  padding-right: 52px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.hall-ledger-list li.is-linkable:hover,
+.hall-ledger-list li.is-linkable:focus-visible {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(120, 85, 50, 0.38);
+  outline: none;
+}
+.hall-ledger-go {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: #7d4a23;
+  opacity: 0.72;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hall-ledger-time {
+  padding-top: 1px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.68;
+}
+.hall-ledger-kind {
+  justify-self: start;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(140, 94, 48, 0.14);
+  color: #7d4a23;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.hall-ledger-list li.is-reading .hall-ledger-kind {
+  background: rgba(54, 96, 82, 0.13);
+  color: #2f6152;
+}
+.hall-ledger-list li.is-journal .hall-ledger-kind {
+  background: rgba(96, 86, 44, 0.14);
+  color: #655a2c;
+}
+.hall-ledger-list li.is-anchor .hall-ledger-kind {
+  background: rgba(130, 58, 48, 0.13);
+  color: #7c3a32;
+}
+.hall-ledger-list li.is-nap .hall-ledger-kind {
+  background: rgba(68, 84, 104, 0.13);
+  color: #41566b;
+}
+.hall-ledger-list li.is-garden .hall-ledger-kind {
+  background: rgba(55, 104, 58, 0.14);
+  color: #356a39;
+}
+.hall-ledger-list li.is-rest .hall-ledger-kind {
+  background: rgba(46, 98, 98, 0.14);
+  color: #2c6060;
+}
+.hall-ledger-list li.is-advisor .hall-ledger-kind {
+  background: rgba(98, 74, 128, 0.14);
+  color: #5e467e;
+}
+.hall-ledger-list li.is-study .hall-ledger-kind {
+  background: rgba(64, 100, 92, 0.14);
+  color: #3c665c;
+}
+.hall-ledger-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hall-ledger-body strong {
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hall-ledger-body small {
+  font-size: 10.5px;
+  line-height: 1.4;
+  opacity: 0.72;
+  overflow-wrap: anywhere;
+}
+.hall-ledger-empty {
+  margin: 0;
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(120, 85, 50, 0.32);
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hall-ledger-basis {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hall-ledger-basis-row {
+  display: grid;
+  grid-template-columns: 42px minmax(40px, 1fr) 142px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 10.5px;
+}
+.hall-ledger-basis-row.is-empty {
+  opacity: 0.58;
+}
+.basis-date {
+  font-variant-numeric: tabular-nums;
+}
+.basis-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.basis-bars i {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+}
+.basis-bar-focus {
+  background: linear-gradient(90deg, #b77a3e, #d6a45f);
+}
+.basis-bar-reading {
+  background: linear-gradient(90deg, #3e7a69, #6ea691);
+}
+.basis-text {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.86;
+}
+.hall-ledger-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 10px;
+  opacity: 0.68;
+}
+.hall-ledger-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.hall-ledger-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 5px;
+  border-radius: 999px;
+}
+.hall-ledger-legend .is-focus {
+  background: #b77a3e;
+}
+.hall-ledger-legend .is-reading {
+  background: #3e7a69;
+}
+.hall-ledger-formulas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hall-ledger-formulas li {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 11px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.hall-ledger-planned {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px dashed rgba(100, 80, 50, 0.28);
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.hall-ledger-planned span {
+  display: inline-block;
+  margin: 2px 4px 0 0;
+  font-weight: 600;
+}
+.hall-ledger-note {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(100, 80, 50, 0.16);
+  font-size: 10.5px;
+  line-height: 1.5;
+  opacity: 0.7;
+}
 .hall-reset {
   position: fixed;
   left: calc(14px + env(safe-area-inset-left, 0px));
@@ -1375,21 +2614,58 @@ onUnmounted(cleanup)
 .hall-fallback-btn {
   padding: 8px 14px;
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(212, 165, 116, 0.35);
+  border: 1px solid rgba(var(--accent-rgb), .35);
   background: rgba(24, 19, 15, 0.85);
-  color: #efe0c7;
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .hall-fallback-btn:hover,
-.hall-fallback-btn:focus-visible { border-color: rgba(212, 165, 116, 0.9); }
+.hall-fallback-btn:focus-visible { border-color: rgba(var(--accent-rgb), .9); }
 
 @media (max-width: 640px) {
   .hall-label { padding: 5px 8px; }
   .hall-label-hint { display: none; }
   .surface-hint { font-size: 11px; }
-  /* 窄屏顶部提示条变宽，回正键下移一行避免相叠 */
-  .hall-reset { top: calc(42px + env(safe-area-inset-top, 0px)); }
+  .hall-time {
+    top: calc(38px + env(safe-area-inset-top, 0px));
+    width: calc(100vw - 20px);
+    padding: 7px 10px 5px;
+    border-radius: 12px;
+  }
+  .hall-time-head { gap: 3px 6px; }
+  .hall-time-summary { flex-basis: 100%; padding-right: 100px; font-size: 10.5px; }
+  .hall-time-ledger-btn { position: absolute; right: 9px; top: 7px; height: 24px; padding: 0 9px; }
+  /* 两个按钮并排固定在右上：账本占 right:9px，巡礼让位到其左侧，互不遮挡 */
+  .hall-time-tour-btn { right: 56px; }
+  .hall-time-controls { margin-top: 3px; gap: 5px; }
+  .hall-time-arrow, .hall-time-today { height: 26px; }
+  .hall-time-arrow { width: 26px; }
+  .hall-time-legend { display: none; }
+  .hall-ledger-backdrop { padding: 10px; }
+  .hall-ledger { width: 100%; max-height: 74vh; padding: 13px 13px 12px; border-radius: 16px; }
+  .hall-ledger h2 { font-size: 15px; }
+  .hall-ledger-summary { margin: 6px 0 8px; padding: 6px 8px; font-size: 11px; }
+  .hall-ledger-week-head { margin-bottom: 3px; font-size: 9.5px; }
+  .hall-ledger-week-head small { font-size: 9px; }
+  .hall-ledger-week { gap: 3px; margin-bottom: 6px; }
+  .hall-ledger-day { padding: 2px 1px; border-radius: 8px; }
+  .hall-ledger-day-date { font-size: 9.5px; }
+  .hall-ledger-day-count { font-size: 9px; }
+  .hall-ledger-trail { gap: 4px 3px; margin-bottom: 6px; font-size: 10px; }
+  .hall-ledger-arrow { display: none; }
+  .hall-ledger-stop { padding: 2px 7px; font-size: 10px; }
+  .hall-ledger-stop small, .hall-ledger-stop em { font-size: 9px; }
+  .hall-ledger-list li { grid-template-columns: 38px 38px 1fr; gap: 6px; padding: 6px 7px; }
+  .hall-ledger-list li.is-linkable { padding-right: 44px; }
+  .hall-ledger-go { right: 6px; font-size: 9.5px; }
+  .hall-ledger-basis-row { grid-template-columns: 34px minmax(32px, 1fr) 118px; gap: 6px; font-size: 10px; }
+  /* 窄屏回正键移到左下，避开顶部四维时间卡 */
+  .hall-reset {
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+  }
 }
 
 /* 竖屏手机：院落横向较宽、按宽度适配后标注会挤在一起，
@@ -1411,5 +2687,597 @@ onUnmounted(cleanup)
     font-size: 12px;
   }
   .hall-label-dot { width: 4px; height: 4px; }
+}
+
+/* 矮横屏（安卓真机 914×411 等）：四维时间条压成顶栏一行，3D 画布让出顶栏高度，
+   投影与拾取按画布实际矩形计算，避免时间面板盖住院落、标注被压住或掉出视口 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hall-3d-surface {
+    --hall-canvas-top: calc(50px + env(safe-area-inset-top, 0px));
+  }
+  .surface-hint { display: none; }
+  .hall-time {
+    top: calc(6px + env(safe-area-inset-top, 0px));
+    width: min(760px, calc(100vw - 24px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 230px);
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+  .hall-time-head {
+    flex-wrap: nowrap;
+    gap: 4px 6px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .hall-time-summary {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10.5px;
+  }
+  .hall-time-ledger-btn {
+    position: static;
+    right: auto;
+    top: auto;
+    height: 20px;
+    padding: 0 7px;
+  }
+  .hall-time-tour-btn { right: auto; }
+  .hall-time-controls {
+    margin-top: 0;
+    gap: 4px;
+  }
+  .hall-time-arrow,
+  .hall-time-today { height: 22px; }
+  .hall-time-arrow { width: 22px; }
+  .hall-time-legend { display: none; }
+  .hall-label {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .hall-label-hint { display: none; }
+  .hall-reset {
+    left: auto;
+    top: auto;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* 触屏矮横屏：全局触控下限会把顶栏按钮抬到 44px、顶栏实际高约 54px，
+   画布让到 62px；标注也受 44px 下限影响变得臃肿，这里保留 44px 命中区
+   但把可见胶囊压回 30px 高，配合 projectLabels 的盒子避让避免叠字 */
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  .hall-3d-surface {
+    --hall-canvas-top: calc(62px + env(safe-area-inset-top, 0px));
+  }
+  .hall-3d-surface .hall-labels .hall-label {
+    min-height: 30px !important;
+    min-width: 44px !important;
+    padding: 4px 9px;
+  }
+  .hall-3d-surface .hall-labels .hall-label::before {
+    content: '';
+    position: absolute;
+    inset: -7px -2px;
+  }
+}
+
+/* ============================================================
+   v1.8 视觉整容 · 墨金时鉴
+   夜庭深色漆面 + 铜金发丝线 + 宋体日期 + 星轨式 7 天条；
+   去掉浅色通用弹窗感，让账本像夜色庭院里的一只时鉴匣。
+   ============================================================ */
+.hall-ledger-backdrop {
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(10, 16, 26, 0.42), rgba(3, 5, 9, 0.8) 74%);
+  backdrop-filter: blur(8px) saturate(0.82);
+  -webkit-backdrop-filter: blur(8px) saturate(0.82);
+}
+.hall-ledger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: min(80vh, 720px);
+  padding: 22px 22px 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(222, 184, 112, 0.28);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(226, 184, 102, 0.1), transparent 46%),
+    radial-gradient(90% 60% at 0% 100%, rgba(92, 130, 124, 0.08), transparent 55%),
+    linear-gradient(168deg, #151a23 0%, #0f131b 46%, #0a0d14 100%);
+  color: #f1e7d7;
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 236, 200, 0.08);
+  text-align: left;
+}
+.hall-ledger::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(226, 184, 102, 0.11);
+  border-radius: 16px;
+  pointer-events: none;
+}
+.hall-ledger > * { position: relative; z-index: 1; }
+.hall-ledger.is-future {
+  border-color: rgba(150, 190, 220, 0.28);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(140, 186, 224, 0.13), transparent 48%),
+    linear-gradient(168deg, #131c27 0%, #0d141d 48%, #090e15 100%);
+  color: #edf2f6;
+}
+.hall-ledger.is-future::before { border-color: rgba(150, 190, 220, 0.11); }
+
+.hall-ledger-head { align-items: flex-start; gap: 12px; }
+.hall-ledger-title-wrap { gap: 6px; }
+.hall-ledger-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 184, 102, 0.28);
+  background: rgba(226, 184, 102, 0.09);
+  color: #e5c487;
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: 1.4px;
+}
+.hall-ledger-stamp::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e2b866;
+  box-shadow: 0 0 8px rgba(226, 184, 102, 0.85);
+}
+.hall-ledger.is-future .hall-ledger-stamp {
+  border-color: rgba(156, 198, 230, 0.3);
+  background: rgba(140, 186, 224, 0.1);
+  color: #cfe5f6;
+}
+.hall-ledger.is-future .hall-ledger-stamp::before {
+  background: #9cc8e6;
+  box-shadow: 0 0 8px rgba(156, 200, 230, 0.8);
+}
+.hall-ledger h2 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: inherit;
+}
+.hall-ledger-title-date {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fbf1df;
+}
+.hall-ledger.is-future .hall-ledger-title-date { color: #f3f8fc; }
+.hall-ledger-title-sub {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+  color: #b9aa93;
+}
+.hall-ledger.is-future .hall-ledger-title-sub { color: #9eb3c4; }
+.hall-ledger-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 184, 102, 0.22);
+  background: rgba(255, 245, 225, 0.045);
+  color: #d8c6aa;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.hall-ledger-close:hover,
+.hall-ledger-close:focus-visible {
+  border-color: rgba(226, 184, 102, 0.62);
+  background: rgba(226, 184, 102, 0.14);
+  color: #ffe4b4;
+  outline: none;
+}
+.hall-ledger-summary {
+  margin: 12px 0 14px;
+  padding: 10px 13px;
+  border-left: 2px solid rgba(226, 184, 102, 0.62);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, rgba(226, 184, 102, 0.09), rgba(226, 184, 102, 0.025));
+  color: #d9cbb6;
+  font-size: 12.5px;
+  line-height: 1.65;
+  letter-spacing: 0.2px;
+}
+.hall-ledger.is-future .hall-ledger-summary {
+  border-left-color: rgba(156, 198, 230, 0.6);
+  background: linear-gradient(90deg, rgba(140, 186, 224, 0.1), rgba(140, 186, 224, 0.025));
+  color: #cbd9e4;
+}
+
+.hall-ledger-week-head {
+  margin: 0 2px 7px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #d8b981;
+}
+.hall-ledger-week-head small {
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  color: #8d8478;
+  opacity: 1;
+}
+.hall-ledger-week {
+  position: relative;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 5px 5px 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(226, 184, 102, 0.13);
+  background: linear-gradient(180deg, rgba(255, 240, 212, 0.055), rgba(255, 240, 212, 0.018));
+  overflow: visible;
+}
+.hall-ledger-week::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: 13px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(226, 184, 102, 0.08), rgba(226, 184, 102, 0.22) 55%, rgba(226, 184, 102, 0.45));
+  pointer-events: none;
+}
+.hall-ledger-day {
+  position: relative;
+  z-index: 1;
+  gap: 3px;
+  padding: 5px 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #c7bba8;
+  opacity: 1;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.hall-ledger-day::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  background: #4d5662;
+  border: 1px solid rgba(226, 184, 102, 0.25);
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.hall-ledger-day-date {
+  font-size: 10.5px;
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  letter-spacing: 0.3px;
+  color: #b9ad9a;
+  opacity: 1;
+}
+.hall-ledger-day-count {
+  font-size: 9.5px;
+  letter-spacing: 0.2px;
+  color: #7f786d;
+  opacity: 1;
+}
+.hall-ledger-day.is-empty { opacity: 1; }
+.hall-ledger-day.is-empty .hall-ledger-day-date { color: #8d8579; }
+.hall-ledger-day.is-empty .hall-ledger-day-count { color: #655f56; }
+.hall-ledger-day.is-empty::before { background: #2d3641; border-color: rgba(255, 255, 255, 0.08); }
+.hall-ledger-day.is-active {
+  border-color: rgba(226, 184, 102, 0.42);
+  background: linear-gradient(180deg, rgba(226, 184, 102, 0.22), rgba(226, 184, 102, 0.06));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 236, 196, 0.14);
+  opacity: 1;
+}
+.hall-ledger-day.is-active::before {
+  background: #f2cb82;
+  border-color: #ffe9bd;
+  box-shadow: 0 0 10px rgba(242, 203, 130, 0.85);
+}
+.hall-ledger-day.is-active .hall-ledger-day-date { color: #ffe8bc; }
+.hall-ledger-day.is-active .hall-ledger-day-count { color: #e6c07a; opacity: 1; }
+.hall-ledger-day:hover,
+.hall-ledger-day:focus-visible {
+  border-color: rgba(226, 184, 102, 0.34);
+  background: rgba(255, 240, 212, 0.07);
+  outline: none;
+}
+.hall-ledger-day.is-active:hover {
+  background: linear-gradient(180deg, rgba(226, 184, 102, 0.27), rgba(226, 184, 102, 0.09));
+}
+
+.hall-ledger-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -8px;
+  padding: 2px 8px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 184, 102, 0.32) transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+}
+.hall-ledger-scroll::-webkit-scrollbar { width: 5px; }
+.hall-ledger-scroll::-webkit-scrollbar-thumb { background: rgba(226, 184, 102, 0.28); border-radius: 999px; }
+.hall-ledger-scroll::-webkit-scrollbar-track { background: transparent; }
+
+.hall-ledger-trail {
+  align-items: center;
+  gap: 6px 4px;
+  margin: 0 0 12px;
+  padding: 9px 10px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 184, 102, 0.12);
+  background: linear-gradient(90deg, rgba(226, 184, 102, 0.075), rgba(226, 184, 102, 0.012));
+  color: #b9ad9a;
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+.hall-ledger-trail-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 3px;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  color: #d9b97f;
+  opacity: 1;
+  white-space: nowrap;
+}
+.hall-ledger-trail-label::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e2b866;
+  box-shadow: 0 0 7px rgba(226, 184, 102, 0.7);
+}
+.hall-ledger-stop-wrap { gap: 2px; }
+.hall-ledger-arrow {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 1px;
+  overflow: hidden;
+  font-size: 0;
+  color: transparent;
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(226, 184, 102, 0.2), rgba(226, 184, 102, 0.55));
+}
+.hall-ledger-stop {
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(226, 184, 102, 0.13);
+  background: rgba(255, 244, 224, 0.045);
+  color: #eadeca;
+  font-size: 10.5px;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.hall-ledger-stop small {
+  font-size: 9px;
+  letter-spacing: 0.3px;
+  color: #c7a46a;
+  opacity: 1;
+}
+.hall-ledger-stop em {
+  font-style: normal;
+  font-size: 9px;
+  color: #e7bf7b;
+  padding-left: 1px;
+}
+.hall-ledger-stop:hover,
+.hall-ledger-stop:focus-visible {
+  border-color: rgba(226, 184, 102, 0.5);
+  background: rgba(226, 184, 102, 0.15);
+  color: #fff1d8;
+  outline: none;
+}
+
+.hall-ledger-h3 {
+  align-items: baseline;
+  margin: 15px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(226, 184, 102, 0.12);
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: #eedec5;
+}
+.hall-ledger-h3 small {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: #9b9080;
+  opacity: 1;
+}
+.hall-ledger-list { gap: 6px; }
+.hall-ledger-list li {
+  grid-template-columns: 42px 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(255, 244, 224, 0.052), rgba(255, 244, 224, 0.022));
+  border: 1px solid rgba(226, 184, 102, 0.085);
+}
+.hall-ledger-list li.is-linkable {
+  padding-right: 58px;
+  transition: background 0.18s, border-color 0.18s;
+}
+.hall-ledger-list li.is-linkable:hover,
+.hall-ledger-list li.is-linkable:focus-visible {
+  background: linear-gradient(180deg, rgba(226, 184, 102, 0.13), rgba(226, 184, 102, 0.055));
+  border-color: rgba(226, 184, 102, 0.38);
+  outline: none;
+}
+.hall-ledger-time {
+  padding-top: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #cfb78d;
+  opacity: 1;
+}
+.hall-ledger-kind {
+  justify-self: start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 184, 102, 0.22);
+  background: rgba(226, 184, 102, 0.11);
+  color: #e8c480;
+  font-size: 9.5px;
+  line-height: 1.35;
+  letter-spacing: 0.4px;
+}
+.hall-ledger-list li.is-reading .hall-ledger-kind { background: rgba(104, 176, 152, 0.14); border-color: rgba(104, 176, 152, 0.28); color: #94d0bb; }
+.hall-ledger-list li.is-journal .hall-ledger-kind { background: rgba(196, 166, 96, 0.14); border-color: rgba(196, 166, 96, 0.28); color: #dfc98f; }
+.hall-ledger-list li.is-anchor .hall-ledger-kind { background: rgba(214, 110, 96, 0.14); border-color: rgba(214, 110, 96, 0.28); color: #efa594; }
+.hall-ledger-list li.is-nap .hall-ledger-kind { background: rgba(136, 158, 186, 0.14); border-color: rgba(136, 158, 186, 0.28); color: #aec4dc; }
+.hall-ledger-list li.is-garden .hall-ledger-kind { background: rgba(114, 168, 116, 0.14); border-color: rgba(114, 168, 116, 0.28); color: #9fd0a1; }
+.hall-ledger-list li.is-rest .hall-ledger-kind { background: rgba(92, 164, 164, 0.14); border-color: rgba(92, 164, 164, 0.28); color: #92cfcf; }
+.hall-ledger-list li.is-advisor .hall-ledger-kind { background: rgba(154, 122, 196, 0.15); border-color: rgba(154, 122, 196, 0.3); color: #c7b0e8; }
+.hall-ledger-list li.is-study .hall-ledger-kind { background: rgba(116, 162, 150, 0.14); border-color: rgba(116, 162, 150, 0.28); color: #9ccfc2; }
+.hall-ledger-body { gap: 2px; }
+.hall-ledger-body strong { font-size: 12.5px; font-weight: 550; letter-spacing: 0.2px; color: #f4ead9; }
+.hall-ledger-body small { font-size: 10.5px; line-height: 1.45; color: #9f9482; opacity: 1; }
+.hall-ledger-go { right: 12px; font-size: 10px; letter-spacing: 0.3px; color: #d9b26f; opacity: 0.9; }
+.hall-ledger-empty {
+  margin: 0;
+  padding: 22px 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(226, 184, 102, 0.22);
+  background: rgba(255, 240, 212, 0.025);
+  color: #b7ab98;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+.hall-ledger-planned {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(226, 184, 102, 0.2);
+  background: rgba(255, 240, 212, 0.03);
+  color: #cbbda7;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.hall-ledger-note {
+  margin: 14px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid rgba(226, 184, 102, 0.1);
+  color: #837a6d;
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: 0.2px;
+  opacity: 1;
+}
+
+.hall-ledger.is-future .hall-ledger-h3 { color: #e6f0f8; border-bottom-color: rgba(156, 198, 230, 0.14); }
+.hall-ledger.is-future .hall-ledger-h3 small { color: #8da2b3; }
+.hall-ledger-basis { gap: 5px; }
+.hall-ledger-basis-row {
+  grid-template-columns: 42px minmax(42px, 1fr) 152px;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #cfdbe5;
+  font-size: 10.5px;
+}
+.hall-ledger-basis-row.is-empty { opacity: 0.55; }
+.basis-date { color: #c8b48e; }
+.basis-bars i { height: 4px; }
+.basis-bar-focus { background: linear-gradient(90deg, #c58f4d, #ecc27e); }
+.basis-bar-reading { background: linear-gradient(90deg, #4f9282, #8bc4b1); }
+.basis-text { color: #c7d4de; opacity: 0.92; }
+.hall-ledger-legend { gap: 14px; margin-top: 8px; color: #8da0b0; opacity: 1; }
+.hall-ledger-formulas li {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(156, 198, 230, 0.08);
+  color: #c9d6e0;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.hall-ledger.is-future .hall-ledger-note { color: #7d8e9d; border-top-color: rgba(156, 198, 230, 0.1); }
+
+@media (max-width: 640px) {
+  .hall-ledger-backdrop { padding: 56px 10px 116px; }
+  .hall-ledger {
+    width: 100%;
+    max-height: 100%;
+    padding: 16px 14px 0;
+    border-radius: 18px;
+  }
+  .hall-ledger::before { inset: 5px; border-radius: 14px; }
+  .hall-ledger-stamp { padding: 2px 8px 2px 7px; font-size: 9px; letter-spacing: 1.1px; }
+  .hall-ledger-title-date { font-size: 23px; }
+  .hall-ledger-title-sub { font-size: 12px; }
+  .hall-ledger-close { width: 32px; height: 32px; font-size: 18px; }
+  .hall-ledger-summary { margin: 9px 0 11px; padding: 8px 10px; font-size: 11px; line-height: 1.6; }
+  .hall-ledger-week-head { margin-bottom: 5px; font-size: 10px; letter-spacing: 0.6px; }
+  .hall-ledger-week-head small { font-size: 9px; }
+  .hall-ledger-week { gap: 2px; padding: 4px 4px 3px; margin-bottom: 10px; border-radius: 12px; }
+  .hall-ledger-week::before { left: 22px; right: 22px; top: 11px; }
+  .hall-ledger-day { padding: 4px 1px 3px; gap: 2px; border-radius: 10px; }
+  .hall-ledger-day::before { width: 5px; height: 5px; margin-bottom: 1px; }
+  .hall-ledger-day-date { font-size: 9.5px; }
+  .hall-ledger-day-count { font-size: 8.5px; }
+  .hall-ledger-scroll { margin: 0 -5px; padding: 2px 5px 16px; }
+  .hall-ledger-trail { gap: 4px 3px; margin-bottom: 10px; padding: 7px 8px 8px; border-radius: 11px; font-size: 9.5px; }
+  .hall-ledger-trail-label { margin-right: 2px; font-size: 9px; letter-spacing: 0.6px; }
+  .hall-ledger-arrow { display: none; }
+  .hall-ledger-stop { gap: 3px; padding: 3px 6px; border-radius: 7px; font-size: 10px; }
+  .hall-ledger-stop small { font-size: 8.5px; }
+  .hall-ledger-stop em { font-size: 8.5px; }
+  .hall-ledger-h3 { margin: 12px 0 7px; padding-bottom: 5px; font-size: 12.5px; }
+  .hall-ledger-h3 small { font-size: 9.5px; }
+  .hall-ledger-list { gap: 5px; }
+  .hall-ledger-list li { grid-template-columns: 36px 38px minmax(0, 1fr); gap: 6px; padding: 7px 8px; border-radius: 10px; }
+  .hall-ledger-list li.is-linkable { padding-right: 44px; }
+  .hall-ledger-time { font-size: 10.5px; }
+  .hall-ledger-kind { padding: 1px 5px; font-size: 9px; }
+  .hall-ledger-body strong { font-size: 12px; }
+  .hall-ledger-body small { font-size: 10px; line-height: 1.4; }
+  .hall-ledger-go { right: 7px; font-size: 9.5px; }
+  .hall-ledger-empty { padding: 16px 12px; font-size: 11.5px; line-height: 1.7; }
+  .hall-ledger-basis-row { grid-template-columns: 34px minmax(32px, 1fr) 116px; gap: 6px; padding: 5px 6px; font-size: 10px; }
+  .hall-ledger-note { margin-top: 12px; padding-top: 8px; font-size: 9.5px; }
 }
 </style>

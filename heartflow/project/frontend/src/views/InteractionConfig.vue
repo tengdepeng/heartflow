@@ -404,7 +404,7 @@ function closeRuleEditor() {
 
 // 三张浮层共用一份「是否有浮层打开」状态：Esc 关闭（删除确认优先，其次规则编辑、配置编辑）+ 背景滚动锁
 const overlayOpen = computed(() => !!deleteTarget.value || ruleEditorVisible.value || editorVisible.value)
-useEscapeDismiss(overlayOpen, () => {
+useEscapeDismiss(() => overlayOpen.value, () => {
   if (deleteTarget.value) deleteTarget.value = null
   else if (ruleEditorVisible.value) closeRuleEditor()
   else if (editorVisible.value) closeEditor()
@@ -599,11 +599,11 @@ function saveRule() {
 
 .ic-btn-danger {
   padding: var(--hf-s-sm) var(--hf-s-xl); border: none; border-radius: var(--hf-r-sm);
-  background: rgba(239, 68, 68, 0.15); color: var(--error);
+  background: rgba(var(--danger-rgb), .15); color: var(--error);
   font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
-.ic-btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+.ic-btn-danger:hover { background: rgba(var(--danger-rgb), .25); }
 
 /* ---- 配置列表 ---- */
 .config-list {

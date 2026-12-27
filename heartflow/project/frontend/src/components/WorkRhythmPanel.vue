@@ -228,7 +228,7 @@ onMounted(() => worklog.load())
 .wrh-day-card {
   display: flex; flex-direction: column; gap: var(--hf-s-xs);
   padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md);
-  background: rgba(232, 182, 76, 0.05); border: 1px solid rgba(232, 182, 76, 0.08);
+  background: rgba(var(--warning-rgb), .05); border: 1px solid rgba(var(--warning-rgb), .08);
   text-align: center;
 }
 .wrh-day-kicker { font-size: var(--hf-f-micro); color: rgba(232, 182, 76, 0.5); }

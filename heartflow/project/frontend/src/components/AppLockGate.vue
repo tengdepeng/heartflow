@@ -61,7 +61,7 @@ function doUnlock(): void {
 
 <style scoped>
 .alg-mask { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: rgba(8, 10, 20, 0.86); }
-.alg-card { width: min(360px, 88vw); padding: 32px 28px; border-radius: 20px; border: 1px solid rgba(var(--accent-rgb, 150, 160, 200), 0.22); background: var(--bg-card, rgba(20, 24, 40, 0.94)); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.alg-card { width: min(360px, 88vw); padding: var(--hf-s-3xl) var(--hf-s-2xl); border-radius: var(--hf-r-badge); border: 1px solid rgba(var(--accent-rgb, 150, 160, 200), 0.22); background: var(--bg-card, rgba(20, 24, 40, 0.94)); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
 .alg-orb { width: 64px; height: 64px; margin: 0 auto 18px; position: relative; }
 .alg-orb-core { position: absolute; inset: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(var(--accent-rgb, 150,160,200),.9), rgba(var(--accent-rgb, 150,160,200),.2)); }
 .alg-orb-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(var(--accent-rgb, 150,160,200),.4); }

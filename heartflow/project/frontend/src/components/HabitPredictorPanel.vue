@@ -322,7 +322,7 @@ function pct(v: number): string {
 }
 .hpp-card {
   background: #fffdf7;
-  border: 1px solid #e8dcc8;
+  border: 1px solid var(--accent);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-md) var(--hf-s-lg);
 }

@@ -658,8 +658,8 @@ function importAll(e: Event) {
 }
 .gw-mini-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.16); color: var(--accent); }
 .gw-mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.gw-mini-btn.gw-danger { border-color: rgba(224, 112, 80, 0.25); color: rgba(224, 112, 80, 0.8); }
-.gw-mini-btn.gw-danger:hover { background: rgba(224, 112, 80, 0.12); color: #e07050; }
+.gw-mini-btn.gw-danger { border-color: rgba(var(--danger-rgb), .25); color: rgba(var(--danger-rgb), .8); }
+.gw-mini-btn.gw-danger:hover { background: rgba(var(--danger-rgb), .12); color: var(--danger); }
 
 .gw-cocoon-hook {
   margin-top: var(--hf-s-sm);

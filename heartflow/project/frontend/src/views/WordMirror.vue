@@ -234,17 +234,19 @@
 
     <EmptyState data-enter v-if="!analysis.words.length && !history.length && !words.length" icon="🪞" title="在这里映照你的文字，或添加词汇开始学习" :glow="false" cta-label="" />
 
-    <!-- 间隔复习会话 -->
-    <ReviewSessionPanel :words="wordEntries" />
-
-    <!-- 词根词缀拆解（wisdom/word-roots 引擎，INCR-187） -->
-    <WordRootPanel />
-
-    <!-- 词汇游戏（word-mirror/word-games 引擎：闪卡·配对·填空·词源，INCR-192） -->
-    <WordGamesPanel :words="wordEntries" />
-
-    <!-- 字镜档案（INCR-289 补挂载孤儿组件 WordMirrorArchivePanel：概览/熟练度分布/词条状态/复习节律/近期打磨词/字镜健康/温和回看，消费 word-mirror-analytics 纯函数，引擎应用库内唯一，零 props 自持读桥经 useWordMirror） -->
-    <WordMirrorArchivePanel />
+    <!-- 底部学习工坊：可堆叠 / 旋转 / 滑动的卡片叠（听书浮层同款 StackDeck） -->
+    <div data-enter class="wm-study-deck">
+      <StackDeck v-model="studyDeckIndex" :cards="studyDeckCards">
+        <!-- 间隔复习会话 -->
+        <template #review><ReviewSessionPanel :words="wordEntries" /></template>
+        <!-- 词根词缀拆解（wisdom/word-roots 引擎，INCR-187） -->
+        <template #roots><WordRootPanel /></template>
+        <!-- 词汇游戏（word-mirror/word-games 引擎：闪卡·配对·填空·词源，INCR-192） -->
+        <template #games><WordGamesPanel :words="wordEntries" /></template>
+        <!-- 字镜档案（INCR-289 补挂载孤儿组件 WordMirrorArchivePanel：概览/熟练度分布/词条状态/复习节律/近期打磨词/字镜健康/温和回看，消费 word-mirror-analytics 纯函数，引擎应用库内唯一，零 props 自持读桥经 useWordMirror） -->
+        <template #archive><WordMirrorArchivePanel /></template>
+      </StackDeck>
+    </div>
     </template>
 
     <!-- ============== Tab 3: 联想网络 ============== -->
@@ -444,6 +446,8 @@ import WritingAssistantPanel from '../components/WritingAssistantPanel.vue'
 import ReviewSessionPanel from '../components/ReviewSessionPanel.vue'
 import DailyRecommendationPanel from '../components/DailyRecommendationPanel.vue'
 import WordMirrorArchivePanel from '../components/WordMirrorArchivePanel.vue'
+import StackDeck from '../components/StackDeck.vue'
+import type { IStackCardMeta } from '../modules/ui/card-stack'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const wordAssoc = useWordAssociation()
@@ -455,6 +459,15 @@ watch(dimStale, (v) => storage.setKV('hf:wordmirror_dim_stale', v))
 const reviewOpen = ref(true)
 type WmTab = 'analyze' | 'vocabulary' | 'association' | 'writing'
 const activeTab = ref<WmTab>('analyze')
+
+/** 底部学习工坊叠堆：当前最前卡与卡片元数据（key 同时是 StackDeck 具名插槽） */
+const studyDeckIndex = ref(0)
+const studyDeckCards: IStackCardMeta[] = [
+  { key: 'review', title: '🔁 间隔复习会话', hint: '艾宾浩斯 · 会话式复习' },
+  { key: 'roots', title: '🔍 词根词缀拆解', hint: '拆词根 · 记词义' },
+  { key: 'games', title: '🎮 词汇游戏', hint: '闪卡 · 配对 · 填空 · 词源' },
+  { key: 'archive', title: '✨ 字镜档案', hint: '概览 · 熟练度 · 节律' },
+]
 
 const wm = useWordMirror()
 const words = wm.words
@@ -1523,5 +1536,32 @@ section h3 {
 .tag-weakness {
   background: rgba(var(--error-rgb), 0.1);
   color: var(--error);
+}
+
+/* ============== 底部学习工坊 · 卡片叠（StackDeck） ============== */
+.wm-study-deck {
+  margin-top: 20px;
+}
+/* 卡片头由 StackDeck 承担：隐藏各面板自带的标题条，避免双标题 */
+.wm-study-deck :deep(.sdeck-card-body .hf-panel-head) {
+  display: none;
+}
+.wm-study-deck :deep(.wmap-head) {
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.wm-study-deck :deep(.wmap-head .wmap-title) {
+  display: none;
+}
+/* 去壳：面板自身的外框/底色/阴影交给叠堆卡片，避免卡中卡 */
+.wm-study-deck :deep(.rs-panel),
+.wm-study-deck :deep(.wroot),
+.wm-study-deck :deep(.wgp),
+.wm-study-deck :deep(.wmap-archive) {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
 }
 </style>

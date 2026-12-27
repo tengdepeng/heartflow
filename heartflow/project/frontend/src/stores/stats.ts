@@ -5,7 +5,8 @@
 
 import { defineStore } from 'pinia'
 import { computed } from 'vue'
-import { storage, storageVersion } from '../engine/storage'
+import { storage } from '../engine/storage'
+import { storageVersion } from '../engine/storage/version-compat'
 import type { FocusSession } from '../modules/timer'
 import { getLocalDateKey } from '../utils/time'
 

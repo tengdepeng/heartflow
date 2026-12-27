@@ -16,7 +16,7 @@
 // 全部为静态本地数据，不联网、不上传（宪法第一条「本地私有」）。
 // ============================================================
 
-export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon' | 'zindex' | 'motion' | 'weight'
+export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'card' | 'icon' | 'zindex' | 'motion' | 'weight'
 
 export interface TokenDef {
   group: TokenGroup
@@ -98,6 +98,11 @@ export const TOKEN_DEFS: TokenDef[] = [
   // 紧凑排布（如 16×16 的删除钮），故单列一档，用户仍可在模块统一调整。
   { group: 'control', key: 'mini', varName: '--hf-ctrl-mini', label: '小控件高度（图标钮/chip）', default: 26 },
 
+  // ---- 卡片 ----
+  // 标准内容卡（overview-card / stat-card 等）统一最小高度。
+  // 圆角与内边距不另立令牌，继续复用「圆角 · 大」与「间距」刻度，避免双源漂移。
+  { group: 'card', key: 'minHeight', varName: '--hf-card-min-h', label: '卡片 · 标准最小高度', default: 56, max: 240 },
+
   // ---- 图标刻度（字形） ----
   // 微标档 14px 承接行内小图标（展开箭头、chip 图标等，紧贴 12–14px 正文）。
   // 这类图标一律抬到 16px 会撑破紧凑行内布局，故单列一档，与主刻度并存，
@@ -167,6 +172,7 @@ export const TOKEN_GROUP_LABELS: Record<TokenGroup, string> = {
   space: '间距',
   font: '字号',
   control: '控件高度',
+  card: '卡片',
   icon: '图标尺寸',
   zindex: '层级',
   motion: '动效时长',

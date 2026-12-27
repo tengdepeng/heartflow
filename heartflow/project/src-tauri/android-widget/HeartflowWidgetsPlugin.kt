@@ -8,8 +8,11 @@
 package com.heartflow.app
 
 import android.app.Activity
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import app.tauri.annotation.Command
 import app.tauri.annotation.TauriPlugin
 import app.tauri.plugin.JSArray
@@ -65,6 +68,59 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         val n = runCatching { WidgetBridge.refreshAll(activity) }.getOrDefault(0)
         val ret = JSObject()
         ret.put("refreshed", n)
+        invoke.resolve(ret)
+    }
+
+    /**
+     * 请求把某张原生小组件固定到系统桌面（Android 8+ 的 requestPinAppWidget）。
+     * 不依赖各厂商桌面「小部件列表」是否收录本应用；系统会弹一次确认框由用户点添加。
+     * key 对应 11 张卡：heartflow/anchors/countdown/focus/calendar/emotion/note/
+     * quadrant/heatmap/overview/shelf。
+     */
+    @Command
+    fun requestPinWidget(invoke: Invoke) {
+        val key = invoke.getArgs().getString("key", "") ?: ""
+        val cls: Class<*>? = when (key) {
+            "heartflow" -> HeartflowWidgetProvider::class.java
+            "anchors" -> HeartflowAnchorsWidgetProvider::class.java
+            "countdown" -> HeartflowCountdownWidgetProvider::class.java
+            "focus" -> HeartflowFocusWidgetProvider::class.java
+            "calendar" -> HeartflowCalendarWidgetProvider::class.java
+            "emotion" -> HeartflowEmotionWidgetProvider::class.java
+            "note" -> HeartflowNoteWidgetProvider::class.java
+            "quadrant" -> HeartflowQuadrantWidgetProvider::class.java
+            "heatmap" -> HeartflowHeatmapWidgetProvider::class.java
+            "overview" -> HeartflowOverviewWidgetProvider::class.java
+            "shelf" -> HeartflowShelfWidgetProvider::class.java
+            else -> null
+        }
+        val ret = JSObject()
+        if (cls == null) {
+            ret.put("ok", false)
+            ret.put("message", "未知的小组件类型：$key")
+            invoke.resolve(ret)
+            return
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            ret.put("ok", false)
+            ret.put("message", "当前安卓版本不支持一键添加小组件")
+            invoke.resolve(ret)
+            return
+        }
+        val mgr = AppWidgetManager.getInstance(activity)
+        if (!mgr.isRequestPinAppWidgetSupported) {
+            ret.put("ok", false)
+            ret.put("message", "当前桌面不支持一键添加，请在桌面空白处手动添加小组件")
+            invoke.resolve(ret)
+            return
+        }
+        // 先刷新一次，确保刚固定出来的卡片立即读到最新快照
+        runCatching { WidgetBridge.refreshAll(activity) }
+        val ok = runCatching {
+            mgr.requestPinAppWidget(ComponentName(activity, cls), null, null)
+        }.getOrDefault(false)
+        ret.put("ok", ok)
+        if (!ok) ret.put("message", "系统未接受添加请求，请稍后重试")
         invoke.resolve(ret)
     }
 
@@ -283,5 +339,44 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         ret.put("needPermission", on && !permitted)
         ret.put("running", on && permitted)
         invoke.resolve(ret)
+    }
+
+    /**
+     * 请系统把「心流」下拉快捷开关加入控制中心（Android 13+ 原生引导弹窗）。
+     * 低版本无该 API，返回 ok=false + 引导文案（用户可在下拉面板编辑里手动添加）。
+     */
+    @Command
+    fun requestAddQuickTile(invoke: Invoke) {
+        val ret = JSObject()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            ret.put("ok", false)
+            ret.put("message", "当前系统不支持一键添加，请下拉控制中心点「编辑」手动添加「心流」")
+            invoke.resolve(ret)
+            return
+        }
+        runCatching {
+            val sbm = activity.getSystemService(android.app.StatusBarManager::class.java)
+            if (sbm == null) {
+                ret.put("ok", false)
+                ret.put("message", "系统未提供快捷开关服务，请手动添加")
+                invoke.resolve(ret)
+                return
+            }
+            val comp = ComponentName(activity, HeartflowTileService::class.java)
+            val icon = android.graphics.drawable.Icon.createWithResource(activity, R.drawable.ic_tile_heartflow)
+            sbm.requestAddTileService(comp, "心流", icon, activity.mainExecutor) { result ->
+                val added = result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                    result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+                val out = JSObject()
+                out.put("ok", added)
+                out.put("alreadyAdded", result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED)
+                if (!added) out.put("message", "未添加到控制中心，可下拉面板点「编辑」手动添加")
+                runCatching { invoke.resolve(out) }
+            }
+        }.onFailure { e ->
+            ret.put("ok", false)
+            ret.put("message", "唤起系统添加入口失败：" + (e.message ?: "未知原因"))
+            runCatching { invoke.resolve(ret) }
+        }
     }
 }

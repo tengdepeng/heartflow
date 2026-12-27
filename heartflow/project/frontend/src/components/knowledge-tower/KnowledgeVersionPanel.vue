@@ -428,17 +428,17 @@ function fmtDate(iso: string): string {
 
 .kvp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid rgba(240, 192, 96, 0.3);
+  border: 1px solid rgba(var(--warning-rgb), .3);
   border-radius: var(--hf-r-sm);
-  background: rgba(240, 192, 96, 0.08);
-  color: #f0c060;
+  background: rgba(var(--warning-rgb), .08);
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 
-.kvp-btn:hover { background: rgba(240, 192, 96, 0.16); }
+.kvp-btn:hover { background: rgba(var(--warning-rgb), .16); }
 
 .kvp-btn--rollback { border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.35); color: rgb(var(--hf-ink-warm-196-106-90-rgb)); background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.06); }
 .kvp-btn--rollback:hover { background: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.14); }

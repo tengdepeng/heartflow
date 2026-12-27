@@ -218,7 +218,7 @@
           <div class="sub-card-section">
             <h5 class="sub-card-section-title">反诈骗核验</h5>
             <textarea v-model="verifyText" placeholder="粘贴可疑短信/链接/电话…" class="verify-input" rows="2" />
-            <button class="guard-btn" @click="verifyText=''; verified='已提交至本地核验（模拟）'" style="margin-top:var(--hf-s-sm)">核验</button>
+            <button class="guard-btn" @click="verifyFraud" style="margin-top:var(--hf-s-sm)">核验</button>
             <p v-if="verified" class="verify-result">{{ verified }}</p>
           </div>
           <!-- 紧急操作 -->
@@ -352,7 +352,7 @@ import { useGuard } from '../../modules/guard'
 import { useConfig } from '../../resonance/bridges/config'
 import { usePerceptionStore } from '../../stores/perception'
 import { useSecurityDashboard, THREAT_LEVEL_META, THREAT_TYPE_META } from '../../modules/safety'
-import { useCryptoGuard } from '../../modules/safety'
+import { useCryptoGuard, detectFraud } from '../../modules/safety'
 
 const guard = useGuard()
 const { sessionActivity, contacts, visitLogs, anonymousMode, dataReflux, externalLinkControl, externalDictionary } = guard
@@ -477,6 +477,17 @@ function clearSessionActivity() {
 
 const verifyText = ref('')
 const verified = ref('')
+
+function verifyFraud() {
+  if (!verifyText.value.trim()) return
+  const result = detectFraud(verifyText.value)
+  if (!result) {
+    verified.value = '未发现已知诈骗关键词模式；涉及转账、验证码或陌生链接仍请通过官方渠道核实。'
+    return
+  }
+  const riskLabel: Record<string, string> = { low: '低', medium: '中', high: '高', critical: '极高' }
+  verified.value = `${result.warning}（${result.type} · 风险${riskLabel[result.risk] ?? result.risk} · 置信度 ${Math.round(result.confidence * 100)}% · 命中：${result.matchedKeywords.join('、')}）`
+}
 
 function triggerSOS() { showToast('SOS 已触发！将向紧急联系人发送位置。（此功能需设备权限）', 'info') }
 function triggerFakeCall() { showToast('假来电将在 5 秒后触发…', 'info') }

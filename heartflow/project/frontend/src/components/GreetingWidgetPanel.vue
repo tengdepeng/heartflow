@@ -375,11 +375,11 @@ function resetWidgets() {
 }
 .gwp-btn--danger {
   border-color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.4);
-  color: #e88a76;
+  color: var(--danger);
 }
 .gwp-btn--danger:hover {
   border-color: rgb(var(--hf-ink-warm-196-106-90-rgb));
-  color: #e88a76;
+  color: var(--danger);
 }
 .gwp-stats {
   display: grid;

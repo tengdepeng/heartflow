@@ -71,7 +71,7 @@ describe('AlchemyPanel', () => {
   it('炼化提取：调 ingest + alchemize，展示提取统计', async () => {
     const w = mountPanel()
     await w.find('textarea.alchemy-input').setValue('随便一段内容')
-    await w.find('button.alchemy-btn-primary').trigger('click')
+    await w.find('button.hf-btn--primary').trigger('click')
     await flushPromises()
     expect(ingest).toHaveBeenCalledWith('随便一段内容')
     expect(alchemize).toHaveBeenCalled()
@@ -82,9 +82,9 @@ describe('AlchemyPanel', () => {
   it('默认不勾选产物，点一键生成提示勾选', async () => {
     const w = mountPanel()
     await w.find('textarea.alchemy-input').setValue('内容')
-    await w.find('button.alchemy-btn-primary').trigger('click')
+    await w.find('button.hf-btn--primary').trigger('click')
     await flushPromises()
-    const buttons = w.findAll('button.alchemy-btn-primary')
+    const buttons = w.findAll('button.hf-btn--primary')
     await buttons[1].trigger('click')
     expect(w.text()).toContain('请至少勾选一种产物')
     expect(commitArtifacts).not.toHaveBeenCalled()
@@ -93,10 +93,10 @@ describe('AlchemyPanel', () => {
   it('勾选思维导图后一键生成，提交到真源', async () => {
     const w = mountPanel()
     await w.find('textarea.alchemy-input').setValue('内容')
-    await w.find('button.alchemy-btn-primary').trigger('click')
+    await w.find('button.hf-btn--primary').trigger('click')
     await flushPromises()
     await w.find('input[type="checkbox"]').setValue(true)
-    const buttons = w.findAll('button.alchemy-btn-primary')
+    const buttons = w.findAll('button.hf-btn--primary')
     await buttons[1].trigger('click')
     await flushPromises()
     expect(commitArtifacts).toHaveBeenCalled()

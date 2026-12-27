@@ -318,7 +318,7 @@ defineExpose({ script })
 .isp-project-meta { font-size: 12px; opacity: 0.7; }
 .isp-project-actions { display: flex; gap: 6px; }
 .isp-btn-sm { font-size: 12px; padding: 4px 10px; }
-.isp-btn-danger { color: #d9736a; }
+.isp-btn-danger { color: var(--danger); }
 .isp-logline-view { font-size: 13px; opacity: 0.8; margin: 8px 0 0; font-style: italic; }
 .isp-tabs { display: flex; gap: 4px; margin: 12px 0; border-bottom: 1px solid var(--hf-border, rgba(232, 192, 96, 0.18)); }
 .isp-tab {

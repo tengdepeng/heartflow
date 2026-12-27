@@ -133,13 +133,13 @@ function onRemove(layer: FloatingLayerState) {
   border: 1px solid transparent;
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: #cbbfa9;
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), color calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base);
 }
 .fl-btn:hover {
-  background: rgba(212, 175, 116, 0.16);
+  background: rgba(var(--accent-rgb), .16);
   color: var(--accent-text, var(--accent));
 }
 .fl-remove:hover {
