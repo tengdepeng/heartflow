@@ -75,4 +75,45 @@ describe('FullTextSearchPanel 全文搜索', () => {
     const btn = wrapper.find('button.hf-btn--primary')
     expect((btn.attributes() as any).disabled).toBeDefined()
   })
+
+  it('K29 默认全量结果，按房间收窄后分组计数与清除筛选均生效', async () => {
+    const wrapper = await mountPanel([
+      entry({ indexId: 'idx_a', timestamp: '2026-08-20T08:00:00', roomSource: '思绪书房', summary: { snippet: '时间主题甲' } }),
+      entry({ indexId: 'idx_b', timestamp: '2026-08-21T08:00:00', roomSource: '阅览殿', summary: { snippet: '时间主题乙' } }),
+    ])
+    await wrapper.find('input.fts-input').setValue('时间')
+    await wrapper.find('button.hf-btn--primary').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('[data-test="fts-result"]').length).toBe(2)
+    expect(wrapper.find('[data-test="fts-refine-summary"]').text()).toContain('命中 2 / 2')
+
+    await wrapper.find('[data-test="fts-refine-room"]').setValue('阅览殿')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('[data-test="fts-result"]').length).toBe(1)
+    expect(wrapper.find('[data-test="fts-refine-summary"]').text()).toContain('命中 1 / 2')
+
+    await wrapper.find('[data-test="fts-refine-clear"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('[data-test="fts-result"]').length).toBe(2)
+  })
+
+  it('K29 点击分组胶囊按类型收窄，日期区间可进一步过滤', async () => {
+    const wrapper = await mountPanel([
+      entry({ indexId: 'idx_a', timestamp: '2026-08-20T08:00:00', type: 'note', summary: { snippet: '时间主题甲' } }),
+      entry({ indexId: 'idx_b', timestamp: '2026-08-22T08:00:00', type: 'crystal', summary: { snippet: '时间主题乙' } }),
+    ])
+    await wrapper.find('input.fts-input').setValue('时间')
+    await wrapper.find('button.hf-btn--primary').trigger('click')
+    await wrapper.vm.$nextTick()
+    const chips = wrapper.findAll('[data-test="fts-group-chip"]')
+    expect(chips.length).toBeGreaterThan(0)
+    await chips.find(c => c.text().includes('💎 结晶'))!.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('[data-test="fts-result"]').length).toBe(1)
+
+    await wrapper.find('[data-test="fts-refine-from"]').setValue('2026-08-23')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('[data-test="fts-result"]').length).toBe(0)
+    expect(wrapper.text()).toContain('当前筛选下没有匹配')
+  })
 })

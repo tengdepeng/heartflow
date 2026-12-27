@@ -2494,6 +2494,12 @@
       ]
     },
     {
+      "key": "hf:note:paper_template",
+      "files": [
+        "src/modules/note/paper-template.ts"
+      ]
+    },
+    {
       "key": "hf:note:status-machine",
       "files": [
         "src/modules/study/use-study-filters.ts"
@@ -2503,6 +2509,12 @@
       "key": "hf:note:status-map",
       "files": [
         "src/modules/study/use-study-filters.ts"
+      ]
+    },
+    {
+      "key": "hf:note:tag_templates",
+      "files": [
+        "src/modules/note/tag-templates.ts"
       ]
     },
     {
@@ -5399,6 +5411,22 @@
     {
       "file": "src/components/LineageThreads.vue",
       "expr": "ON_KEY"
+    },
+    {
+      "file": "src/components/NoteEditor.vue",
+      "expr": "PAPER_TEMPLATE_KEY"
+    },
+    {
+      "file": "src/components/NoteEditor.vue",
+      "expr": "PAPER_TEMPLATE_KEY"
+    },
+    {
+      "file": "src/components/NoteEditor.vue",
+      "expr": "TAG_TEMPLATES_KEY"
+    },
+    {
+      "file": "src/components/NoteEditor.vue",
+      "expr": "TAG_TEMPLATES_KEY"
     },
     {
       "file": "src/components/NoteEditor.vue",

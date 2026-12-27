@@ -34,6 +34,30 @@
               @keyup.enter.prevent="addTag"
               @keydown.backspace="handleBackspace"
             />
+            <!-- K31 标签组合模板（默认收起，套用仅合并去重） -->
+            <div class="tag-template-bar">
+              <button
+                :class="['tool-btn', { active: tagTplOpen }]"
+                @click="tagTplOpen = !tagTplOpen"
+                title="标签组合：一键套用预设标签集合，或把当前标签存为组合"
+                data-test="tag-tpl-toggle"
+              >🏷 组合</button>
+              <div v-if="tagTplOpen" class="tag-tpl-pop" data-test="tag-tpl-pop">
+                <button
+                  v-for="t in tagTemplates"
+                  :key="t.id"
+                  class="tag-tpl-item"
+                  :data-test="'tag-tpl-' + t.id"
+                  @click="applyTagTemplateToForm(t)"
+                >
+                  <span class="tag-tpl-name">{{ t.name }}</span>
+                  <span class="tag-tpl-tags">{{ t.tags.join(' / ') }}</span>
+                </button>
+                <div v-if="form.tags.length" class="tag-tpl-save">
+                  <button class="tool-btn" data-test="tag-tpl-save" @click="saveCurrentAsTagTemplate">存为组合</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- 原子笔记 + 块锚点工具 -->
@@ -102,6 +126,16 @@
               :title="wysiwygEnabled ? '所见即所得：已开启（点此回到源码编辑）' : '开启所见即所得：块级就地渲染'"
               data-test="wysiwyg-toggle"
             >👁 所见即所得</button>
+            <!-- K30 纸张模板（默认空白，纯追加） -->
+            <select
+              v-model="paperTemplate"
+              class="tool-select"
+              aria-label="纸张模板"
+              title="纸张模板：仅改变正文编辑区底纹，不改保存内容"
+              data-test="paper-template-select"
+            >
+              <option v-for="p in PAPER_TEMPLATES" :key="p.id" :value="p.id" :title="p.description">{{ p.label }}</option>
+            </select>
           </div>
 
           <!-- 正文区：编辑/预览 + 可选大纲侧栏（G3） -->
@@ -130,7 +164,8 @@
                 v-if="editMode === 'edit'"
                 ref="contentRef"
                 v-model="form.content"
-                :class="['content-area', { 'typewriter-on': typewriter }]"
+                :class="['content-area', 'paper-' + paperTemplate, { 'typewriter-on': typewriter }]"
+                :style="paperStyle"
                 placeholder="支持 Markdown 语法：**加粗** *斜体* `代码` [链接](url)"
                 @keydown="handleKeydown"
                 @input="updateTypewriterScroll"
@@ -340,6 +375,22 @@ import { useNoteGoal } from '../modules/note/use-note-goal'
 import { useNoteCharacterCards } from '../modules/note/use-note-character-cards'
 import { useNoteLinkInsert } from '../modules/note/use-note-link-insert'
 import {
+  PAPER_TEMPLATES,
+  PAPER_TEMPLATE_KEY,
+  normalizePaperTemplate,
+  paperBackgroundImage,
+  paperBackgroundSize,
+} from '../modules/note/paper-template'
+import type { PaperTemplate } from '../modules/note/paper-template'
+import {
+  TAG_TEMPLATES_KEY,
+  normalizeTagTemplates,
+  applyTagTemplate,
+  upsertTagTemplate,
+  allTagTemplates,
+} from '../modules/note/tag-templates'
+import type { TagTemplate } from '../modules/note/tag-templates'
+import {
   commitWysiwygBlocks,
   isWysiwygEnabled,
   renderWysiwygBlocks,
@@ -443,6 +494,29 @@ const {
   getLineHeightPx,
   typewriter,
 })
+
+// K30 纸张模板（默认 blank，纯追加，不改保存内容）
+const paperTemplate = ref<PaperTemplate>(normalizePaperTemplate(storage.getKV(PAPER_TEMPLATE_KEY, 'blank')))
+watch(paperTemplate, (v) => storage.setKV(PAPER_TEMPLATE_KEY, v))
+const paperStyle = computed(() => ({
+  backgroundImage: paperBackgroundImage(paperTemplate.value),
+  backgroundSize: paperBackgroundSize(paperTemplate.value),
+}))
+
+// K31 标签组合模板（默认收起，不自动改动已有标签）
+const tagTplOpen = ref(false)
+const customTagTemplates = ref<TagTemplate[]>(normalizeTagTemplates(storage.getKV(TAG_TEMPLATES_KEY, [])))
+watch(customTagTemplates, v => storage.setKV(TAG_TEMPLATES_KEY, v))
+const tagTemplates = computed(() => allTagTemplates(customTagTemplates.value))
+function applyTagTemplateToForm(t: TagTemplate) {
+  form.tags = applyTagTemplate(form.tags, t)
+  tagTplOpen.value = false
+}
+function saveCurrentAsTagTemplate() {
+  const name = form.tags.slice(0, 2).join(' · ')
+  if (!name) return
+  customTagTemplates.value = upsertTagTemplate(customTagTemplates.value, name, form.tags)
+}
 
 // ============================================================
 // G4 专注/沉浸全屏（默认关，本地持久化 hf:note:focus）
@@ -702,6 +776,58 @@ function chipStyle(tag: string) {
   gap: var(--hf-s-xs);
 }
 
+/* K31 标签组合模板浮层 */
+.tag-template-bar {
+  position: relative;
+  margin-left: auto;
+}
+.tag-tpl-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 30;
+  min-width: 210px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-card, #1c1c24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tag-tpl-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--hf-r-hair);
+  background: transparent;
+  color: var(--hf-ink-strong-2);
+  text-align: left;
+  cursor: pointer;
+}
+.tag-tpl-item:hover {
+  background: var(--hf-overlay-white-4);
+}
+.tag-tpl-name {
+  font-size: var(--hf-f-xs);
+  font-weight: var(--hf-fw-semibold);
+}
+.tag-tpl-tags {
+  font-size: var(--hf-f-xs);
+  opacity: 0.65;
+}
+.tag-tpl-save {
+  border-top: 1px solid var(--glass-border-faint);
+  padding-top: 4px;
+  margin-top: 4px;
+}
+
 .tag-chip {
   display: inline-flex;
   align-items: center;
@@ -768,6 +894,17 @@ function chipStyle(tag: string) {
 .tool-btn:hover {
   background: var(--hf-overlay-white-4);
   color: rgba(var(--hf-ink-white-rgb), 0.8);
+}
+
+.tool-select {
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid var(--glass-border-faint);
+  background: transparent;
+  color: var(--hf-ink-strong-2);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .tool-btn.active {
@@ -942,6 +1079,15 @@ function chipStyle(tag: string) {
 
 .content-area:focus {
   border-color: var(--glass-border);
+}
+/* K30 纸张底纹随正文滚动；横线纸行距与 28px 纸线对齐 */
+.content-area.paper-lined,
+.content-area.paper-grid,
+.content-area.paper-dotted {
+  background-attachment: local;
+}
+.content-area.paper-lined {
+  line-height: 28px;
 }
 
 .content-area::placeholder {

@@ -89,4 +89,58 @@ describe('NoteEditor 双向链接插入 UI', () => {
     expect(wrapper.emitted('save')).toBeUndefined()
     expect((wrapper.vm as any).form.content).toBe('# 改后的标题\n\n原文 **加粗** 保留')
   })
+
+  it('K30 纸张模板默认空白，切换横线后正文区叠加纯 CSS 底纹且不改保存内容', async () => {
+    const { storage } = await import('../../engine/storage')
+    const { PAPER_TEMPLATE_KEY } = await import('../../modules/note/paper-template')
+    storage.setKV(PAPER_TEMPLATE_KEY, 'blank')
+    storage.setKV('hf:note:wysiwyg', false)
+    wrapper = mount(NoteEditor, {
+      props: { visible: false, editing: true, note: makeNote({ content: '正文不变' }) },
+      attachTo: document.body,
+    })
+    await wrapper.setProps({ visible: true })
+    await flushPromises()
+    const select = document.querySelector('[data-test="paper-template-select"]') as HTMLSelectElement
+    expect(select).toBeTruthy()
+    expect(select.value).toBe('blank')
+    const area = document.querySelector('textarea.content-area') as HTMLTextAreaElement
+    expect(area.style.backgroundImage).toBe('none')
+
+    select.value = 'lined'
+    select.dispatchEvent(new Event('change'))
+    await flushPromises()
+    expect(area.classList.contains('paper-lined')).toBe(true)
+    expect(area.style.backgroundImage).toContain('repeating-linear-gradient')
+    expect((wrapper.vm as any).form.content).toBe('正文不变')
+  })
+
+  it('K31 标签组合模板默认收起，套用合并去重、存为组合后持久化', async () => {
+    const { storage } = await import('../../engine/storage')
+    const { TAG_TEMPLATES_KEY } = await import('../../modules/note/tag-templates')
+    storage.setKV(TAG_TEMPLATES_KEY, [])
+    storage.setKV('hf:note:wysiwyg', false)
+    wrapper = mount(NoteEditor, {
+      props: { visible: false, editing: true, note: makeNote({ tags: ['阅读'] }) },
+      attachTo: document.body,
+    })
+    await wrapper.setProps({ visible: true })
+    await flushPromises()
+    expect(document.querySelector('[data-test="tag-tpl-pop"]')).toBeNull()
+
+    const toggle = document.querySelector('[data-test="tag-tpl-toggle"]') as HTMLButtonElement
+    toggle.click()
+    await flushPromises()
+    expect(document.querySelector('[data-test="tag-tpl-builtin_reading"]')).toBeTruthy()
+    ;(document.querySelector('[data-test="tag-tpl-builtin_reading"]') as HTMLButtonElement).click()
+    await flushPromises()
+    expect((wrapper.vm as any).form.tags).toEqual(['阅读', '摘录', '待复盘'])
+    expect(document.querySelector('[data-test="tag-tpl-pop"]')).toBeNull()
+
+    toggle.click()
+    await flushPromises()
+    ;(document.querySelector('[data-test="tag-tpl-save"]') as HTMLButtonElement).click()
+    await flushPromises()
+    expect((wrapper.vm as any).customTagTemplates.length).toBe(1)
+  })
 })
