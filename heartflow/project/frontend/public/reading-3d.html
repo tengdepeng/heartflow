@@ -5666,5 +5666,30 @@ three/build/three.module.min.js:
     if(h.indexOf("legacy=1")>=0){ e.preventDefault(); leave(a.href,"legacy"); return; }
     if(h.indexOf("surface=hall-3d")>=0){ e.preventDefault(); leave(a.href,"four-d"); return; }
   },true);
-})();</script></body>
+})();</script><style id="hf-step23-bookmarks">
+/* 书签星图条目：文件夹名不再溢出固定 38px 列压住标题；长文件夹名收略，标题列保留弹性宽度 */
+#sheet .ledger-item.bm-item{grid-template-columns:40px max-content minmax(0,1fr);}
+#sheet .ledger-item.bm-item .ledger-kind{max-width:78px;overflow:hidden;text-overflow:ellipsis;}
+</style>
+<script id="hf-step23-external-open">
+/* 4D 内外部来源链接：Tauri WebView 不处理 target=_blank，改为调用已授权的 opener 插件打开系统默认浏览器；纯浏览器环境保留原跳转 */
+(function(){
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    if(!/^https?:\/\//i.test(href)) return;
+    if((a.getAttribute("target") || "") !== "_blank") return;
+    var inv = window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke;
+    if(typeof inv !== "function") return;
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      var pr = inv("plugin:opener|open_url", { url: a.href });
+      if(pr && pr.catch) pr.catch(function(){ try{ window.open(a.href, "_blank", "noopener"); }catch(_e){} });
+    } catch(_e) { try { window.open(a.href, "_blank", "noopener"); } catch(__e){} }
+  }, true);
+})();
+</script>
+</body>
 </html>
